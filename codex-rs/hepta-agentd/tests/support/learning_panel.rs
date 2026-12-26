@@ -5,6 +5,46 @@ use codex_hepta_agentd::AgentdTerminalComparisonV1 as Item;
 use codex_hepta_agentd::AgentdTerminalPanelV1 as Panel;
 use codex_hepta_agentd::AgentdTerminalUseV1 as PendingUse;
 
+pub(super) fn closed_result(
+    root: &Path,
+    snapshot: &Snapshot,
+    selected: &[u8],
+    ticket: &[u8],
+) -> TestResult<(
+    codex_hepta_types::StableId,
+    codex_hepta_types::StableId,
+    FixedQ32,
+)> {
+    use codex_hepta_learning_ledger::LedgerWitnessStore;
+    let binding = owners::digest("native-ledger-binding");
+    let witness = LedgerWitnessStore::recover(File::open(root.join("witness"))?, binding)?;
+    let pin = witness.frontier()?.anchor;
+    let inspect = |anchor| -> TestResult<_> {
+        Ok(PendingUse::inspect_terminal_result(
+            snapshot,
+            selected,
+            ticket,
+            File::open(root.join("ledger"))?,
+            binding,
+            64,
+            anchor,
+        )?)
+    };
+    let mut wrong = pin;
+    wrong.chain_digest = Digest32::ZERO;
+    assert!(inspect(wrong).is_err());
+    inspect(pin)
+}
+
+pub(super) fn copy_ledger(host: &host::DriverHost, root: &Path) -> TestResult<()> {
+    std::fs::create_dir(root)?;
+    for name in ["ledger", "witness"] {
+        let bytes = std::fs::read(host.root.path().join("learning").join(name))?;
+        persist(&root.join(name), &bytes)?;
+    }
+    Ok(())
+}
+
 fn assignment(count: usize) -> Vec<Item> {
     (0..count)
         .map(|i| Item {
@@ -276,8 +316,12 @@ async fn exercise_use(
             .is_err()
     );
     assert_eq!(std::fs::metadata(directory.join("payload"))?.len(), prior);
+    let history = directory.join("closed");
+    copy_ledger(&host, &history)?;
+    let historical = closed_result(&history, &next, &selected, &ticket);
     let resumed = PendingUse::resume_observed(&ports.handle, &next, &selected, &ticket).await;
     if mismatch {
+        assert!(historical.is_err());
         assert!(resumed.is_err());
         assert!(
             lane.confirm_panel_use(&use_window, &c, &bytes, proof, observed)
@@ -294,6 +338,18 @@ async fn exercise_use(
         host.shutdown().await;
         return Ok(());
     }
+    let checked = historical?;
+    assert_eq!(checked.0, fixture::id("c-next-use.episode"));
+    assert_eq!(checked.1.as_str(), action);
+    assert_eq!(
+        checked.2,
+        if action == "read" {
+            FixedQ32::ONE
+        } else {
+            FixedQ32::ZERO
+        }
+    );
+    assert!(closed_result(&history, &next, &selected, &changed_record).is_err());
     let resumed = resumed?;
     assert_eq!(resumed.action(), use_window.action());
     resumed.verify_receipt(&c, &bytes, proof, &observed).await?;
@@ -335,6 +391,14 @@ async fn exercise_use(
     })
     .await??;
     assert_eq!(recovered.snapshot(), Ok(done.as_ref()));
+    assert_eq!(closed_result(&history, &done, &selected, &ticket)?, checked);
+    let ledger = history.join("ledger");
+    let len = std::fs::metadata(&ledger)?.len();
+    let file = std::fs::OpenOptions::new().write(true).open(ledger)?;
+    file.set_len(len - 1)?;
+    file.sync_all()?;
+    drop(file);
+    assert!(closed_result(&history, &done, &selected, &ticket).is_err());
     let chosen = recovered
         .selected()
         .expect("read")

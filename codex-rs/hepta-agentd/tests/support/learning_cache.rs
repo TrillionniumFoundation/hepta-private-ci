@@ -2,6 +2,7 @@
 //! response server still echoes fixed actions. No answer is used to fit after A.
 use super::*;
 use codex_hepta_agentd::AgentdTerminalUseV1 as PendingUse;
+const HISTORY: &str = "HEPTA_TEST_CACHE_TERMINAL_HISTORY";
 const PENDING: &str = "HEPTA_TEST_CACHE_PENDING_REVIEW";
 use codex_hepta_agentd::AgentdTerminalComparisonV1 as Item;
 use codex_hepta_agentd::AgentdTerminalPanelV1 as Panel;
@@ -193,11 +194,13 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     for name in ["payload", "witness", "selection", "reservation"] {
         persist(&copy.path().join(name), &std::fs::read(dir.join(name))?)?;
     }
+    panel::copy_ledger(&host, &copy.path().join("terminal"))?;
     let start = restart_input(&ports, &binding, frozen.head_digest, &selected_bundle)?;
     let cold = std::process::Command::new(std::env::current_exe()?)
         .current_dir(copy.path())
         .env(COLD, start)
         .env(PENDING, "1")
+        .env(HISTORY, copy.path().join("terminal"))
         .env_remove(PEER)
         .env_remove(SLOT)
         .args(["--ignored", "--exact", TEST])
@@ -206,6 +209,11 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     assert_eq!(
         std::fs::read(copy.path().join("pending-action"))?,
         chosen.as_bytes()
+    );
+    let observed_bit = [u8::from(next == chosen)];
+    assert_eq!(
+        std::fs::read(copy.path().join("observed-score"))?,
+        observed_bit
     );
     let saved_intent = std::fs::read(dir.join("reservation"))?;
     let resumed =
@@ -220,6 +228,8 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     assert_eq!(done.receipts.len(), if update { 7 } else { 6 });
     assert_eq!(ports.dispatched.len(), done.receipts.len());
     assert_eq!(host.records().await?.len(), 34);
+    // Keep the original terminal ledger and its separate witness after shutdown.
+    let retained_root = std::mem::replace(&mut host.root, tempfile::tempdir()?);
     host.shutdown().await;
     drop(lane);
     let head = done.head_digest;
@@ -228,11 +238,13 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
         .current_dir(&dir)
         .env(COLD, restart)
         .env_remove(PENDING)
+        .env(HISTORY, retained_root.path().join("learning"))
         .env_remove(PEER)
         .env_remove(SLOT)
         .args(["--ignored", "--exact", TEST])
         .status()?;
     assert!(status.success());
+    assert_eq!(std::fs::read(dir.join("observed-score"))?, observed_bit);
     assert_eq!(std::fs::read(dir.join("cache-action"))?, chosen.as_bytes());
     let [accepted] = peer.ask(&format!("R {slot} {chosen} {} 34", done.receipts.len()))?;
     assert_eq!(accepted, "recorded");
@@ -317,6 +329,17 @@ fn cold(input: &str) -> TestResult<()> {
             Err(e) => return Err(format!("failed resume {e:?}").into()),
         }
     };
+    let terminal = std::path::PathBuf::from(std::env::var_os(HISTORY).ok_or("missing history")?);
+    let ticket = std::fs::read("reservation")?;
+    let bytes = std::fs::read("selection")?;
+    let frozen = owner.snapshot().map_err(|e| format!("reader {e:?}"))?;
+    let (observed_run, observed_action, score) =
+        panel::closed_result(&terminal, frozen, &bytes, &ticket)?;
+    assert_eq!(observed_run, fixture::id("c-cache-use.episode"));
+    persist(
+        Path::new("observed-score"),
+        &[u8::from(score == FixedQ32::ONE)],
+    )?;
     if std::env::var_os(PENDING).is_some() {
         assert_eq!(
             owner.reserve(u64::MAX),
@@ -328,10 +351,10 @@ fn cold(input: &str) -> TestResult<()> {
             .snapshot()
             .map_err(|e| format!("pending snapshot {e:?}"))?;
         assert_eq!(pending.head_digest.to_string(), *head);
-        let ticket = std::fs::read("reservation")?;
-        let bytes = std::fs::read("selection")?;
+
         let (run, action) = PendingUse::expected_use(pending, &bytes, &ticket)?;
-        assert_eq!(run, fixture::id("c-cache-use.episode"));
+        assert_eq!(run, observed_run);
+        assert_eq!(action, observed_action);
         persist(Path::new("pending-action"), action.as_str().as_bytes())?;
         return Ok(());
     }
@@ -371,6 +394,7 @@ fn cold(input: &str) -> TestResult<()> {
         let a = model.predict(&input, &fixture::id("abstain"))?;
         if r.value > a.value { "read" } else { "abstain" }
     };
+    assert_eq!(observed_action.as_str(), action);
     persist(Path::new("cache-action"), action.as_bytes())?;
     Ok(())
 }

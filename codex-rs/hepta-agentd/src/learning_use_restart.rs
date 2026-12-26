@@ -8,6 +8,7 @@ use super::Coordinator;
 use super::Digest32;
 use super::Disposition;
 use super::Error;
+use super::FixedQ32;
 use super::INVALID;
 use super::LedgerEvent;
 use super::Observation;
@@ -18,6 +19,11 @@ use super::Snapshot;
 use super::StableId;
 use super::Stage;
 use super::require_stage;
+use codex_hepta_learning_ledger::AuthenticatedOutcomeTerminality;
+use codex_hepta_learning_ledger::LedgerAnchor;
+use codex_hepta_learning_ledger::LedgerSnapshot;
+use codex_hepta_learning_ledger::inspect_ledger;
+use std::fs::File;
 
 const MAX_RECORD: usize = 2048;
 
@@ -92,7 +98,14 @@ struct Restored {
 
 fn restore(frozen: &Snapshot, selection: &[u8], record: &[u8]) -> Result<Restored, Error> {
     require_stage(frozen, Stage::NextUse)?;
+    restore_record(frozen, selection, record)
+}
+
+fn restore_record(frozen: &Snapshot, selection: &[u8], record: &[u8]) -> Result<Restored, Error> {
     let state = Coordinator::from_snapshot(frozen.clone()).map_err(|_| INVALID)?;
+    if state.next_stage() != Some(Stage::NextUse) {
+        return Err(INVALID);
+    }
     let bundle = state.next_task_bundle().ok_or(INVALID)?;
     let selected = bundle.digest().map_err(|_| INVALID)?;
     let retained = bundle == &frozen.request.selected_bundle;
@@ -145,7 +158,117 @@ fn restore(frozen: &Snapshot, selection: &[u8], record: &[u8]) -> Result<Restore
     })
 }
 
+fn witnessed(
+    saved: &Restored,
+    frozen: &Snapshot,
+    ledger: &LedgerSnapshot,
+) -> Result<(Digest32, FixedQ32), Error> {
+    let (before, after) = ledger
+        .records()
+        .split_at_checked(saved.offset)
+        .ok_or(INVALID)?;
+    let [decision, outcome] = after else {
+        return Err(INVALID);
+    };
+    let LedgerEvent::AuthenticatedDecisionV2(chosen) = &decision.event else {
+        return Err(INVALID);
+    };
+    let LedgerEvent::AuthenticatedOutcomeV2(result) = &outcome.event else {
+        return Err(INVALID);
+    };
+    if before.last().ok_or(INVALID)?.chain_digest != saved.predecessor
+        || decision.predecessor_chain_digest != saved.predecessor
+        || outcome.predecessor_chain_digest != decision.chain_digest
+        || ledger.head_digest != outcome.chain_digest
+        || chosen.episode_id != saved.probe.run
+        || chosen.selected_candidate_id != saved.probe.action
+        || result.episode_id != saved.probe.run
+        || result.unit_profile_digest != saved.unit
+        || chosen.objective_digest != frozen.request.envelope.objective_digest
+    {
+        return Err(INVALID);
+    }
+    let score = result.value.ok_or(INVALID)?;
+    if (score != FixedQ32::ZERO && score != FixedQ32::ONE)
+        || result.terminality != AuthenticatedOutcomeTerminality::Terminal
+        || result.observed_at.is_none()
+        || result.correction_predecessor.is_some()
+        || result.observer_controller_id == chosen.generator_controller_id
+        || result.observer_id == chosen.generator_id
+        || result.observer_signing_key_digest == chosen.generator_signing_key_digest
+    {
+        return Err(INVALID);
+    }
+    Ok((outcome.event_digest, score))
+}
+
 impl<'a> AgentdTerminalUseV1<'a> {
+    /// Read a closed, fully witnessed single-segment terminal journal against
+    /// either a recovered NextUse reservation or its completion. The caller
+    /// supplies an independently opened file, trusted domain and current
+    /// external anchor. Returns the observed run, action and binary result.
+    /// Historical inspection does not dispatch, acknowledge, renew authority
+    /// or replace live capture and signature validation.
+    pub fn inspect_terminal_result(
+        frozen: &Snapshot,
+        selection: &[u8],
+        record: &[u8],
+        ledger: File,
+        binding: Digest32,
+        max_records: usize,
+        anchor: LedgerAnchor,
+    ) -> Result<(StableId, StableId, FixedQ32), Error> {
+        let state = Coordinator::from_snapshot(frozen.clone()).map_err(|_| INVALID)?;
+        let mut prefix = frozen.clone();
+        let receipt = match state.next_stage() {
+            Some(Stage::NextUse) => None,
+            None => {
+                let last = prefix.receipts.pop().ok_or(INVALID)?;
+                prefix.head_digest = last.predecessor;
+                Some(last)
+            }
+            _ => return Err(INVALID),
+        };
+        let saved = restore_record(&prefix, selection, record)?;
+        let history = inspect_ledger(ledger, binding, max_records, anchor).map_err(|_| INVALID)?;
+        let (event, score) = witnessed(&saved, &prefix, &history)?;
+        if let Some(last) = receipt {
+            let (committed, checkpoint, partition) = match &last.observation {
+                Observation::NextUse {
+                    committed_step_receipt,
+                    checkpoint_digest,
+                    state_partition,
+                    ..
+                } if !saved.retained => {
+                    (committed_step_receipt, checkpoint_digest, state_partition)
+                }
+                Observation::RetainedModelNextUse {
+                    committed_step_receipt,
+                    checkpoint_digest,
+                    state_partition,
+                    task_owner_publication,
+                    ..
+                } if saved.retained && *task_owner_publication == history.head_digest => {
+                    (committed_step_receipt, checkpoint_digest, state_partition)
+                }
+                _ => return Err(INVALID),
+            };
+            let mut checkpoint_bytes = saved.selected.as_array().to_vec();
+            checkpoint_bytes.extend_from_slice(event.as_array());
+            if *committed != event
+                || last.evidence_digest != history.head_digest
+                || *checkpoint != Digest32::of_bytes(&checkpoint_bytes)
+                || partition.run_id != saved.probe.run
+                || partition.agent_id != frozen.request.agent_id
+                || partition.principal_id != frozen.request.principal_id
+                || partition.cell_id != frozen.request.cell_id
+            {
+                return Err(INVALID);
+            }
+        }
+        Ok((saved.probe.run, saved.probe.action, score))
+    }
+
     /// Check a recovered, pending journal against persisted use bytes.
     /// This is a comparison target for read-back only, never a dispatch grant.
     pub fn expected_use(
@@ -170,31 +293,7 @@ impl<'a> AgentdTerminalUseV1<'a> {
         let Reply::Snapshot(ledger) = terminal.call(Request::Snapshot).await? else {
             return Err(INVALID);
         };
-        let (before, after) = ledger
-            .records()
-            .split_at_checked(saved.offset)
-            .ok_or(INVALID)?;
-        let [decision, outcome] = after else {
-            return Err(INVALID);
-        };
-        let LedgerEvent::AuthenticatedDecisionV2(chosen) = &decision.event else {
-            return Err(INVALID);
-        };
-        let LedgerEvent::AuthenticatedOutcomeV2(result) = &outcome.event else {
-            return Err(INVALID);
-        };
-        if before.last().ok_or(INVALID)?.chain_digest != saved.predecessor
-            || decision.predecessor_chain_digest != saved.predecessor
-            || outcome.predecessor_chain_digest != decision.chain_digest
-            || ledger.head_digest != outcome.chain_digest
-            || chosen.episode_id != saved.probe.run
-            || chosen.selected_candidate_id != saved.probe.action
-            || result.episode_id != saved.probe.run
-            || result.unit_profile_digest != saved.unit
-            || chosen.objective_digest != frozen.request.envelope.objective_digest
-        {
-            return Err(INVALID);
-        }
+        witnessed(&saved, frozen, &ledger)?;
         Ok(Self {
             terminal,
             unit: saved.unit,
