@@ -1485,3 +1485,50 @@
        "bytes": 7934,
        "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
      }
+   ],
+   "source_freeze": {
+-    "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/SOURCE_FREEZE.json",
+-    "blob": "7a87d36f5c3806eb91d36d8336562e92bf460583",
+-    "bytes": 2289,
+-    "sha256": "555f1ddd337d8b4bd0b0af6f6969fe52dbbcfa4f31a48dddb2b6e5476d3290c2"
++    "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/SOURCE_FREEZE.json",
++    "blob": "bd8911e523ead51c5e8701b990eabd62acd83673",
++    "bytes": 2290,
++    "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
+   },
+   "fixed_file_count_excluding_authorization": 16,
+-  "fixed_file_bytes_excluding_authorization": 139577,
++  "fixed_file_bytes_excluding_authorization": 148370,
+   "approvals": [
+     {
+       "stage": "acquire",
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v1/AUTH.acquire.json",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v2/AUTH.acquire.json",
+       "actual_blob": null,
+       "actual_pin": null
+     },
+     {
+       "stage": "install",
+-      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v1/AUTH.install.json",
++      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v2/AUTH.install.json",
+       "actual_blob": null,
+       "actual_pin": null
+     }
+@@ -124,11 +124,15 @@
+     {
+       "root": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3",
+       "scope": "only after independent successful H0/fullMF acceptance; no mutation"
++    },
++    {
++      "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
++      "scope": "d177 source_v1/transport_v1/acquire_v1/install_v1 are never overwritten by this candidate."
+     }
+   ],
+   "created_by_runner_only": [
+-    "acquire_v1",
+-    "install_v1",
++    "acquire_v2",
++    "install_v2",
+     "wheelhouse_v1",
+     "model_v1",
+     "venv_v1"
