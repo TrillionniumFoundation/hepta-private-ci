@@ -60,7 +60,7 @@ impl PreparedHostAuthoritySession {
     /// Root can concurrently serialize its actual material observations. This
     /// creates no second authority owner and retains all original lane checks.
     pub fn serve_retained(&self) -> io::Result<()> {
-        if self.learning.is_some() {
+        if self.learning.is_some() || self.paired_training.is_some() {
             return Err(io::Error::other(
                 "registered learning requires the consuming original session serve scope",
             ));
@@ -164,6 +164,7 @@ impl PreparedHostAuthoritySession {
             publication: None,
             initial_publication: None,
             historical_read: None,
+            paired_training: None,
         })
     }
 
@@ -199,6 +200,7 @@ impl PreparedHostAuthoritySession {
             publication: None,
             initial_publication: None,
             historical_read: None,
+            paired_training: None,
         })
     }
 
@@ -230,6 +232,7 @@ impl PreparedHostAuthoritySession {
             publication: None,
             initial_publication: None,
             historical_read: None,
+            paired_training: None,
         })
     }
 }

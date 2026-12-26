@@ -707,3 +707,24 @@ fn require_original_thread_call(
 #[cfg(test)]
 #[path = "notes_thread_sender_tests.rs"]
 mod thread_sender_tests;
+
+impl AgentdNotesLiteralAdapter {
+    pub(crate) fn check_paired_preparation_lifetime(
+        &self,
+        verified: &crate::VerifiedPairedTurn,
+    ) -> Result<(), AgentdError> {
+        self.check_available()?;
+        if self
+            .root
+            .clock()
+            .now_unix_ms()
+            .map_err(|_| invalid("original protected clock unavailable"))?
+            >= verified.expires_at_ms()
+        {
+            return Err(invalid(
+                "original paired observation expired during preparation",
+            ));
+        }
+        Ok(())
+    }
+}

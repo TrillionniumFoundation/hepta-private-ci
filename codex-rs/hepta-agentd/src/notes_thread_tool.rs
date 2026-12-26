@@ -26,6 +26,10 @@ use crate::text_session::AgentdTextSessionConfig;
 
 #[path = "notes_thread_human.rs"]
 pub(crate) mod human;
+#[path = "notes_thread_items.rs"]
+mod items;
+#[path = "paired_training_trigger.rs"]
+mod training_trigger;
 #[path = "notes_thread_proof.rs"]
 mod proof;
 #[path = "notes_thread_runtime.rs"]
@@ -85,6 +89,11 @@ pub struct AgentdNotesThreadToolRuntime {
     route: AgentdTextSessionConfig,
     session: Option<crate::AgentdNotesSessionLifetime>,
     seed: Option<crate::NotesThreadSeedReceipt>,
+    paired_turns:
+        Option<tokio::sync::mpsc::Receiver<crate::paired_original_turn::PendingPairedTurn>>,
+    paired_preparation: Option<crate::paired_preparation::PreparationLane>,
+    paired_training: Option<crate::paired_preparation::training::TrainingLane>,
+    paired_training_trigger: Option<training_trigger::OriginalTrainingTrigger>,
 }
 
 impl AgentdConfig {
@@ -128,6 +137,10 @@ impl AgentdConfig {
             route,
             session: None,
             seed: None,
+            paired_turns: None,
+            paired_preparation: None,
+            paired_training: None,
+            paired_training_trigger: None,
         }
     }
 }
@@ -386,3 +399,80 @@ impl AgentdNotesThreadToolRuntime {
 #[cfg(test)]
 #[path = "notes_thread_tool_tests.rs"]
 mod tests;
+
+impl AgentdNotesThreadToolRuntime {
+    pub(crate) fn install_paired_training_consumer(
+        &mut self,
+        plan: crate::PairedTrainingPlanV1,
+        training: crate::AgentdPairedTraining,
+    ) -> Result<
+        (
+            crate::paired_preparation::training::consumer::OriginalPairedTrainingConsumer,
+            tokio::sync::oneshot::Receiver<
+                crate::paired_preparation::training::consumer::OriginalPairedTrainingDelivery,
+            >,
+        ),
+        AgentdError,
+    > {
+        if self.paired_training_trigger.is_some() || self.paired_training.is_none() {
+            return Err(invalid(
+                "original paired consumer requires one installed training lane",
+            ));
+        }
+        let (trigger, request) =
+            training_trigger::OriginalTrainingTrigger::new(plan, self.route.thread_id.clone())?;
+        let owner =
+            crate::paired_preparation::training::consumer::OriginalPairedTrainingConsumer::new(
+                training, request,
+            );
+        self.paired_training_trigger = Some(trigger);
+        Ok(owner)
+    }
+
+    pub(crate) fn install_paired_training(
+        &mut self,
+        client: crate::AgentdPairedMaterialClient,
+    ) -> Result<crate::AgentdPairedTraining, AgentdError> {
+        if self.paired_training.is_some() {
+            return Err(invalid("original paired training owner already installed"));
+        }
+        self.adapter.check_available()?;
+        let preparation = self.paired_preparation.as_ref().ok_or_else(|| {
+            invalid("original paired preparation journal must already be installed")
+        })?;
+        let (handle, lane) = crate::paired_preparation::training::TrainingLane::attach(
+            &preparation.journal,
+            client,
+        )?;
+        self.paired_training = Some(lane);
+        Ok(handle)
+    }
+
+    pub(crate) fn install_paired_preparation(
+        &mut self,
+        registration: crate::PairedPreparationRegistration,
+    ) -> Result<crate::AgentdPairedPreparation, AgentdError> {
+        if self.paired_preparation.is_some() {
+            return Err(invalid("original paired preparation already installed"));
+        }
+        self.adapter.check_available()?;
+        let (handle, lane) = crate::paired_preparation::channel(
+            Arc::clone(&self.adapter.writer),
+            registration,
+            self.route.clone(),
+        )?;
+        self.paired_preparation = Some(lane);
+        Ok(handle)
+    }
+
+    pub(crate) fn install_paired_verifier(
+        &mut self,
+    ) -> Result<crate::AgentdPairedTurnVerifier, AgentdError> {
+        if self.paired_turns.is_some() {
+            return Err(invalid("original paired verifier already installed"));
+        }
+        let (handle, receiver) = crate::paired_original_turn::channel();
+        self.paired_turns = Some(receiver);
+        Ok(handle)
+    }
+}

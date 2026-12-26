@@ -305,3 +305,10 @@ impl RegisteredWriter {
             .map_err(unavailable)
     }
 }
+
+#[path = "authority_host_paired_startup.rs"]
+mod paired_startup;
+pub(crate) use paired_startup::RegisteredPairedTrainingPlan;
+#[path = "authority_host_paired_enrollment.rs"]
+mod paired_enrollment;
+

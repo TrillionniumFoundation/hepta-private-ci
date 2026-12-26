@@ -402,3 +402,24 @@ fn envelope(
 #[cfg(test)]
 #[path = "deployment_text_tests.rs"]
 mod tests;
+
+impl IssuerState {
+    pub(super) fn require_text_route(
+        &self,
+        identity: &AgentdIdentity,
+        destination: &str,
+    ) -> io::Result<()> {
+        if !self.policies.iter().any(|policy| {
+            policy.subject_id == identity.agent_id.as_str()
+                && policy.destination_id == destination
+                && policy.scope_sha256 == DeploymentFinalUseIssuer::text_scope(&identity.agent_id)
+                && (1..=300_000).contains(&policy.lifetime_ms)
+        }) {
+            return Err(io::Error::new(
+                io::ErrorKind::PermissionDenied,
+                "text route is not installed",
+            ));
+        }
+        Ok(())
+    }
+}

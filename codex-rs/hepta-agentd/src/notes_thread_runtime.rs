@@ -10,7 +10,6 @@ use codex_app_server_protocol::DynamicToolCallParams;
 use codex_app_server_protocol::DynamicToolCallResponse;
 use codex_app_server_protocol::RequestId;
 use codex_app_server_protocol::ServerRequest;
-use codex_app_server_protocol::SortDirection;
 use codex_app_server_protocol::ThreadItemsListParams;
 use codex_app_server_protocol::ThreadItemsListResponse;
 use serde::de::DeserializeOwned;
@@ -33,12 +32,8 @@ fn recorded_unknown(
         "instruction":"No exact original result was verified. Do not repeat the effect or infer a new original identity."})
 }
 
-#[derive(Clone, Copy)]
-enum OriginalItemSelection<'a> {
-    Call(&'a str),
-    FirstReplace,
-    UserInput,
-}
+use super::items::OriginalHumanInput;
+use super::items::OriginalItemSelection;
 
 struct OriginalConnection {
     client: RemoteAppServerClient,
@@ -166,9 +161,10 @@ impl OriginalConnection {
         state: &crate::AgentdState,
         adapter: &AgentdNotesLiteralAdapter,
         turn_id: &str,
+        selection: OriginalHumanInput,
     ) -> Result<VerifiedHumanTurn, AgentdError> {
         let user = self
-            .find_original_item(turn_id, OriginalItemSelection::UserInput)
+            .find_original_item(turn_id, OriginalItemSelection::UserInput(selection))
             .await?;
         let client_id = human::original_client_id(&user)?.to_owned();
         let delivery_id = client_id
@@ -223,75 +219,43 @@ impl OriginalConnection {
         Ok(human)
     }
 
+    async fn verify_paired_turn(
+        &mut self,
+        state: &crate::AgentdState,
+        adapter: &AgentdNotesLiteralAdapter,
+        request: crate::PairedTurnRequest,
+    ) -> Result<crate::VerifiedPairedTurn, AgentdError> {
+        let human = self
+            .verify_human_turn(
+                state,
+                adapter,
+                &request.turn_id,
+                OriginalHumanInput::ExactDelivery(request.delivery_id),
+            )
+            .await?;
+        request.match_original(
+            human.delivery_id(),
+            &human.ingress().body.text,
+            human.owner(),
+        )?;
+        let host = crate::authbus_ingress::attached(state)?;
+        host.sync_replay_checkpoint().await?;
+        crate::authbus_ingress::require_ready(state)?;
+        let current = adapter
+            .verify_original_human_text(human.ingress(), human.route())
+            .await?;
+        crate::authbus_ingress::require_ready(state)?;
+        adapter.check_available()?;
+        crate::VerifiedPairedTurn::from_original(request, &human, current)
+    }
+
     async fn find_original_item(
         &mut self,
         original_turn_id: &str,
         selection: OriginalItemSelection<'_>,
     ) -> Result<codex_app_server_protocol::ThreadItem, AgentdError> {
-        let end = tokio::time::Instant::now() + Duration::from_secs(5);
-        let mut cursor = None;
-        for _ in 0..16 {
-            let thread_id = self.route.thread_id.clone();
-            let turn_id = original_turn_id.to_owned();
-            let page: ThreadItemsListResponse = tokio::time::timeout_at(
-                end,
-                self.call(|request_id| ClientRequest::ThreadItemsList {
-                    request_id,
-                    params: ThreadItemsListParams {
-                        thread_id,
-                        turn_id: Some(turn_id),
-                        cursor,
-                        limit: Some(128),
-                        sort_direction: Some(SortDirection::Asc),
-                    },
-                }),
-            )
-            .await
-            .map_err(|_| invalid("original callback preview deadline elapsed"))??;
-            if page.data.len() > 128
-                || page
-                    .data
-                    .iter()
-                    .any(|item| item.turn_id != original_turn_id)
-            {
-                return Err(invalid("original callback page escaped its turn"));
-            }
-            for item in page.data {
-                if matches!(selection, OriginalItemSelection::UserInput)
-                    && matches!(
-                        &item.item,
-                        codex_app_server_protocol::ThreadItem::UserMessage { .. }
-                    )
-                {
-                    return Ok(item.item);
-                }
-                if let codex_app_server_protocol::ThreadItem::DynamicToolCall {
-                    id,
-                    namespace,
-                    tool,
-                    ..
-                } = &item.item
-                {
-                    let selected = match selection {
-                        OriginalItemSelection::Call(call_id) => id == call_id,
-                        OriginalItemSelection::FirstReplace => {
-                            namespace.is_none() && tool == REPLACE_TOOL
-                        }
-                        OriginalItemSelection::UserInput => false,
-                    };
-                    if selected {
-                        return Ok(item.item);
-                    }
-                }
-            }
-            cursor = page.next_cursor;
-            if cursor.is_none() {
-                break;
-            }
-        }
-        Err(invalid(
-            "original Core item is absent; no Notes operation prepared",
-        ))
+        let thread_id = self.route.thread_id.clone();
+        items::find_original_item(&thread_id, original_turn_id, selection, self).await
     }
 }
 
@@ -336,10 +300,100 @@ impl AgentdNotesThreadToolRuntime {
         loop {
             let event = tokio::select! {
                 _ = cancellation.cancelled() => return connection.client.shutdown().await.map_err(AgentdError::from),
+                pending = async {
+                    match self.paired_turns.as_mut() {
+                        Some(receiver) => receiver.recv().await,
+                        None => std::future::pending().await,
+                    }
+                } => {
+                    let Some(pending) = pending else {
+                        self.paired_turns = None;
+                        continue;
+                    };
+                    let request = pending.request.clone();
+                    pending.verify_on_owner(&cancellation,
+                        connection.verify_paired_turn(&state, &self.adapter, request),
+                    ).await;
+                    continue;
+                }
+                pending = async {
+                    match self.paired_preparation.as_mut() {
+                        Some(lane) => lane.receiver.recv().await,
+                        None => std::future::pending().await,
+                    }
+                } => {
+                    let Some(pending) = pending else {
+                        self.paired_preparation = None;
+                        continue;
+                    };
+                    let request = pending.request.clone();
+                    let preparing = Arc::clone(&pending.preparing);
+                    let journal = &self.paired_preparation.as_ref()
+                        .ok_or_else(|| invalid("original paired preparation owner absent"))?.journal;
+                    pending.complete_on_owner(&cancellation, async {
+                        if let Some(retained) = journal.retained(&request).await? {
+                            return Ok(crate::PairedPreparationResponse::RetainedReadOnly(retained));
+                        }
+                        let verified = connection.verify_paired_turn(
+                            &state, &self.adapter, request.original.clone(),
+                        ).await?;
+                        self.adapter.check_paired_preparation_lifetime(&verified)?;
+                        let result = journal.prepare_verified(&request, &verified, &preparing).await?;
+                        self.adapter.check_paired_preparation_lifetime(&verified)?;
+                        Ok(result)
+                    }).await;
+                    continue;
+                }
+                pending = async {
+                    match self.paired_training.as_mut() {
+                        Some(lane) => lane.receiver.recv().await,
+                        None => std::future::pending().await,
+                    }
+                } => {
+                    let Some(pending) = pending else {
+                        self.paired_training = None;
+                        continue;
+                    };
+                    let request = pending.request.clone();
+                    let preparing = Arc::clone(&pending.preparing);
+                    let lane = self.paired_training.as_ref()
+                        .ok_or_else(|| invalid("original paired training owner absent"))?;
+                    pending.complete_on_owner(&cancellation, async {
+                        if lane.journal.retained(&request).await?.is_some() {
+                            return Ok(crate::PairedTrainingReadResult::RetainedReadOnly {
+                                original_delivery: request.original.delivery_id,
+                            });
+                        }
+                        // The Core completion hint may precede the relay's Ack.
+                        // Wait under this same pending owner's absolute deadline,
+                        // after the journal read has released its storage locks.
+                        crate::authbus_ingress::attached(&state)?
+                            .wait_for_original_ack(request.original.delivery_id).await?;
+                        let verified = connection.verify_paired_turn(
+                            &state, &self.adapter, request.original.clone(),
+                        ).await?;
+                        self.adapter.check_paired_preparation_lifetime(&verified)?;
+                        let result = lane.read_verified(&request, &verified, &preparing).await?;
+                        self.adapter.check_paired_preparation_lifetime(&verified)?;
+                        Ok(result)
+                    }).await;
+                    continue;
+                }
                 event = connection.client.next_observed_event() => event.ok_or_else(|| invalid("original Notes thread disconnected; retained operations cannot resend"))?,
             };
             if event.connection_id() != connection.client.connection_id() {
                 return Err(invalid("original Notes callback connection changed"));
+            }
+            if let AppServerEvent::ServerNotification(notification) = event.event()
+                && let codex_app_server_protocol::ServerNotification::ItemCompleted(completed) =
+                    notification.as_ref()
+                && let Some(trigger) = self.paired_training_trigger.as_mut()
+            {
+                trigger.observe_completed(
+                    &completed.thread_id,
+                    &completed.turn_id,
+                    &completed.item,
+                )?;
             }
             let (request_id, params) = match event.event() {
                 AppServerEvent::ServerRequest(request) => {
@@ -364,7 +418,7 @@ impl AgentdNotesThreadToolRuntime {
             let mut human_observation = None;
             let result = async {
                 let call = connection.verify(&params).await?;
-                let human = connection.verify_human_turn(&state, &self.adapter, call.turn_id()).await?;
+                let human = connection.verify_human_turn(&state, &self.adapter, call.turn_id(), OriginalHumanInput::First).await?;
                 human_observation = Some(json!({"authbus_client_id":human.delivery_id(), "principal_id":human.owner().principal_id,
                     "session_id":human.owner().session_id,"permission_revision":human.owner().permission_revision,
                     "expires_at_ms":human.owner().expires_at_ms}));
