@@ -1,14 +1,17 @@
-# 两次增量审计与训练结果复算
+# 三次增量审计与训练结果复算
 
-2026 年 12 月 25 日美东时间 21:01 左右再次核对两仓主线。[上一批](REFRESH.md)的 Hepta 签出为 5bb826a4，Chain 仍为 [660e56dd](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/660e56ddb933c9a30740599d86ea932d07dc6f5e)。每次按相同的 15 种后缀重读主线常规文件，并另验所有增量内容对象，包括范围外二进制文件。路径遍历、文件身份、声明检索和端到端执行是不同层次的证据。全路径计数不能推导每行语义都审过。
+2026 年 12 月 25 日美东时间 21:35 左右再次核对两仓主线。[上一批](REFRESH.md)的 Hepta 签出为 5bb826a4，Chain 仍为 [660e56dd](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/660e56ddb933c9a30740599d86ea932d07dc6f5e)。每次按相同的 15 种后缀重读主线常规文件，并另验所有增量内容对象，包括范围外二进制文件。路径遍历、文件身份、声明检索和端到端执行是不同层次的证据。全路径计数不能推导每行语义都审过。
 
 | Hepta 版本 | 路径 | 范围内文件 | 范围内字节 | 相对前一行新增和修改 |
 |---|---:|---:|---:|---|
 | [5bb826a4](fresh.json) | 18,918 | 11,518 | 129,226,030 | 见前轮 |
 | [11384a64](latest.json) | 19,017 | 11,571 | 129,652,506 | 99 新增、2 修改，1,478,476 字节 |
 | [a7c1c3e0](v2_snapshot.json) | 19,055 | 11,592 | 129,775,369 | 38 新增、2 修改，498,184 字节 |
+| [6d5a8bf8](v3_snapshot.json) | 19,164 | 11,660 | 130,200,352 | 109 新增、3 修改，993,197 字节 |
 
-三次 Hepta 更新都在研究目录，codex-rs 根树仍为 0cf15ef38da5904b6c2c99cb7488fc75324a4201。[实际宿主检查](../host/import_owner/README.md)的适用版本因此可以精确定位。不能据此认定主线已默认获得观察授权。Chain 此时仍有 41,872 条路径，按相同扫描规则复核 5,123 个文件共 75,525,027 字节。[311 个可见头](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/98848e7ee978975a19d89abf49b29cb04f538065/qualification/trajectory-useful-learning/public_fit_heads.md)中，按旧基准去重最多 31 条异路径异内容，按 293 个头全量排除则真正新增至多 2 条。两种口径都凑不出新三组各 20 条合格样本。
+四次签出间的 Hepta 更新都在研究目录，codex-rs 根树仍为 0cf15ef38da5904b6c2c99cb7488fc75324a4201。[实际宿主检查](../host/import_owner/README.md)的适用版本因此可以精确定位。不能据此认定主线已默认获得观察授权。Chain 此时仍有 41,872 条路径，按相同扫描规则复核 5,123 个文件共 75,525,027 字节。[311 个可见头](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/98848e7ee978975a19d89abf49b29cb04f538065/qualification/trajectory-useful-learning/public_fit_heads.md)中，按旧基准去重最多 31 条异路径异内容，按 293 个头全量排除则真正新增至多 2 条。两种口径都凑不出新三组各 20 条合格样本。
+
+本轮核对 3 次一阶父提交和全部 112 份增量文件。新主线包括 147 参数版本的研究结果与三偏置版本的实现，后者在此签出中没有新一批测试结果。Chain 的[331 分支复查](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/81e71b4ab99606a5aff45c1aeb971f53c381f94d/qualification/trajectory-useful-learning/public_fit_next.md)覆盖 329 棵根树。新增 20 个头、更改 3 个头，按全部旧路径及内容排重后无新增候选。
 
 ## 主线算法复算
 
@@ -27,6 +30,7 @@
 ```sh
 python -B -m recheck.latest "$MAIN_TREE" | cmp - recheck/latest.json
 python -B -m recheck.v2_snapshot "$MAIN_TREE" | cmp - recheck/v2_snapshot.json
+python -B -m recheck.v3_snapshot "$MAIN_TREE" | cmp - recheck/v3_snapshot.json
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 python -B -m budget159.replay_v2 "$V2_PATH" "$E6_CHECKPOINT" "$NEW_RECEIPT"
 cmp budget159/reproduced_v2.json "$NEW_RECEIPT"
