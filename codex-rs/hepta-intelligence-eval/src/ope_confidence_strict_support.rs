@@ -134,4 +134,3 @@ pub fn estimate_cluster_intervals_strict_support_v3(
     receipt.receipt_seal = cluster_estimate_receipt_seal(&receipt)?;
     Ok(receipt)
 }
-

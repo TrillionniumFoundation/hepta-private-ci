@@ -145,4 +145,3 @@ fn map_propensity_error(error: SupportError) -> OpeError {
         SupportError::NumericResolution => OpeError::InsufficientSupport,
     }
 }
-

@@ -277,4 +277,3 @@ fn map_propensity_error(error: SupportError) -> SequentialError {
         }
     }
 }
-

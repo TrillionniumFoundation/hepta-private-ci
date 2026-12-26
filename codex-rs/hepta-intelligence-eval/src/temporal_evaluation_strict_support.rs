@@ -120,4 +120,3 @@ pub(crate) fn evaluate_temporal_holdout_strict_support_v3(
     receipt.receipt_seal = temporal_receipt_seal(&receipt)?;
     Ok(receipt)
 }
-
