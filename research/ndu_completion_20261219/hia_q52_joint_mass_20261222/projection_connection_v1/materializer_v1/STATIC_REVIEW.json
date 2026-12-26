@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.q52-connect.materializer-author-static-review.v1",
+  "scope": "Author full-source/metadata/diff review; no Python parse/compile/exec or H. Not an independent peer.",
+  "parent": {
+    "blob_sha": "a49453f785ca8738d37200779a500a957bbcbf29",
+    "bytes": 23454,
+    "sha256": "65972198979d7599bff7d1187d9577e1d1bd70371291126746b4bec9655e7d47"
+  },
+  "core": {
+    "name": "materialize_q52_connection.py",
+    "blob_sha": "89c43c01ffd5dd68fc06b119b2f7320251fdca6f",
+    "bytes": 34348,
+    "sha256": "287eb27a13d90466d0eddf43c89abfb9e561483cc5c65e41d0c3a91dce46c2ec"
+  },
+  "delta": {
+    "parent": {
+      "blob_sha": "a49453f785ca8738d37200779a500a957bbcbf29",
+      "bytes": 23454,
+      "sha256": "65972198979d7599bff7d1187d9577e1d1bd70371291126746b4bec9655e7d47"
+    },
+    "target": {
+      "name": "materialize_q52_connection.py",
+      "blob_sha": "89c43c01ffd5dd68fc06b119b2f7320251fdca6f",
+      "bytes": 34348,
+      "sha256": "287eb27a13d90466d0eddf43c89abfb9e561483cc5c65e41d0c3a91dce46c2ec"
+    },
+    "hunks": 10,
+    "added": 332,
+    "removed": 194,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "checks": [
+    {
+      "name": "source_bundle_pin_literal",
+      "passed": true
+    },
+    {
+      "name": "AUTH_template_whole_pin",
+      "passed": true
+    },
+    {
+      "name": "fixed_31_payloads_join_freeze",
+      "passed": true
+    },
+    {
+      "name": "ELF_one_binary_only",
+      "passed": true
+    },
+    {
+      "name": "Python_count_eight",
+      "passed": true
+    },
+    {
+      "name": "phase_A_AUTH_null",
+      "passed": true
+    },
+    {
+      "name": "phase_B_requires_accepted_H",
+      "passed": true
+    },
+    {
+      "name": "only_five_AUTH_fields_change",
+      "passed": true
+    },
+    {
+      "name": "immutable_source_full_first_last",
+      "passed": true
+    },
+    {
+      "name": "O_EXCL_NOFOLLOW",
+      "passed": true
+    },
+    {
+      "name": "late_close_H_gate",
+      "passed": true
+    },
+    {
+      "name": "no_payload_import_exec_or_process",
+      "passed": true
+    },
+    {
+      "name": "no_run_directory_create",
+      "passed": true
+    },
+    {
+      "name": "stdin_1MiB_hard_cap",
+      "passed": true
+    }
+  ],
+  "source31_inventory_full_join": true,
+  "proof_of_actual_materialization": false,
+  "approved_AUTH_actual": null,
+  "critical_order": [
+    "all stdin/bundle/authority checks",
+    "all8 compile-only",
+    "A creates source and receipt; B admits all current source against accepted A before new AUTH",
+    "full readbacks",
+    "close source/read descriptors",
+    "create/read own bounded receipt",
+    "all remaining closes and final stdout/H"
+  ],
+  "actuals": {
+    "Python_candidate_execution": 0,
+    "H": 0,
+    "host": 0,
+    "FFI": 0,
+    "rustc": 0,
+    "Owner": 0,
+    "projection": 0,
+    "model": 0,
+    "normal_ref": 0
+  },
+  "limits_note": "The exact normal IO counts are a source bound under complete regular-file reads/writes, not a physical-I/O claim or an executed resource observation."
+}
