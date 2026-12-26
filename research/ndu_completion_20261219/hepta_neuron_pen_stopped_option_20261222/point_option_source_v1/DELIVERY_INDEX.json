@@ -190,3 +190,80 @@
     "mutant_byte_pins": {
       "head": {
         "bytes": 10664,
+        "sha256": "6929994db7f8053cb5a9abd579968c3646acf6edf991ae54aa4d6a079e8848e1"
+      },
+      "projection": {
+        "bytes": 10664,
+        "sha256": "e986f7a304a38b757172042d6a727d13170f107df199e388c32a1ef33d230c8b"
+      }
+    }
+  },
+  "dependencies": {
+    "trace_package": "cde669c0d5c14de42d472e9f0344520db825a55e",
+    "trace_source_commit": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+    "trace_proof": "7bda3f25cb63d1054b13317dfa4fb29b2062f294",
+    "old_cases_replayed": false,
+    "new_deps_features_lock_changes": 0
+  },
+  "publication_groups": [
+    {
+      "id": 1,
+      "items": [
+        "new point kernel",
+        "2 minimal hooks"
+      ],
+      "added": 329,
+      "removed": 0
+    },
+    {
+      "id": 2,
+      "items": [
+        "new point tests",
+        "PEN_POINT_OPTION_ZH.md"
+      ],
+      "new_lines": 355
+    },
+    {
+      "id": 3,
+      "items": [
+        "PLAN.json",
+        "SOURCE_BINDINGS.json"
+      ],
+      "new_lines": 479
+    },
+    {
+      "id": 4,
+      "items": [
+        "POINT_HOOKS.patch",
+        "SOURCE_MANIFEST.json",
+        "DELIVERY_INDEX.json"
+      ],
+      "new_lines": "26+89+index; verify below499"
+    }
+  ],
+  "actual": {
+    "compiler": null,
+    "workspace": null,
+    "trace_parent_tests": null,
+    "point_tests": null,
+    "utility": null,
+    "physical_gate": null
+  },
+  "authority": {
+    "immutable_sources_only": true,
+    "H": false,
+    "host": false,
+    "Cargo": false,
+    "model": false,
+    "candidate_JS": false,
+    "refs": false
+  },
+  "boundaries": [
+    "No hidden Brownian or streaming-input claim.",
+    "No free readout, caller-label oracle or post-hoc budget saving.",
+    "Affined model-time continuation needs full utility, timing and failure binding.",
+    "Operation caps do not establish a full physical budget.",
+    "Same-mu root constraints remain nonrectangular.",
+    "Root selects a separate isolated epoch; active Native35 remains untouched."
+  ]
+}
