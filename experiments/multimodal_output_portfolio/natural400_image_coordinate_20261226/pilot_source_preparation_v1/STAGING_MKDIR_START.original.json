@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path; import json; p=Path('/home/qian-qi/work/ndu-coordinate-source-stage-29c21622-20261226-v1'); p.mkdir(mode=0o700,exist_ok=False); print(json.dumps({'created_staging_directory':str(p),'source_only':True}))\"\n    ],\n    \"created_unix_ms\": 1798280396821,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b1dd4015-d253-2e79b\",\n    \"idempotency_key\": \"ndu-natural400-image-coordinate-staging-directory-29c21622-20261226-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b1dd4015-d253-2e79b\",\n    \"request_digest\": \"4d99b27b58641605e50c99def02f79904f6605e62bd20ecb9600fce66ae1b37d\",\n    \"request_fingerprint\": 5591696655190857221,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b1dd4015-d253-2e79b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b1dd4015-d253-2e79b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

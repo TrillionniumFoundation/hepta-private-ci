@@ -1,0 +1,105 @@
+{
+  "schema": "natural400.image-interval.execution-plan.v1",
+  "source_manifest": "c774e903ccf817e5e8907e32de2cacc93e462f9b4b86444033af31dc807d08bd",
+  "python": "/usr/bin/python3.14",
+  "result_schema": "natural400.image-interval.qualification-result.v1",
+  "resources": {
+    "work_seconds": 60,
+    "child_wait_seconds": 120,
+    "outer_deadline_seconds": 180,
+    "normal_operator_seconds": 210,
+    "cpu_percent": 100,
+    "memory_bytes": 1073741824,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        75,
+        90
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 67108864,
+    "archive_cap": 134217728,
+    "outer_archive_cap": 268435456,
+    "min_new_free_disk": 536870912,
+    "four_thread_vars_one": true,
+    "parent_IO_and_scheduling_not_hard_realtime": true
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "expected_setup": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "source_import_attempted": true,
+    "source_import_returned": true,
+    "qualification_attempted": 1,
+    "qualification_returned": 1
+  },
+  "case_names": [
+    "E01_zero",
+    "E02_plus_four",
+    "E03_minus_four",
+    "E04_plus_third",
+    "E05_minus_third",
+    "G01_three_bounds_certified",
+    "G02_intervals_overlap_keep_incumbent",
+    "G03_original_real_law_is_stronger",
+    "G04_original_word_threshold_is_stronger",
+    "R01_non_fraction",
+    "R02_above_plus_four",
+    "R03_below_minus_four",
+    "R04_original_denominator_257_bits",
+    "R05_formed_argument_overflow",
+    "F01_complete_prefix_unacknowledged",
+    "F02_deadline_partial_prefix",
+    "F03_primary_survives_secondary_retainer",
+    "F04_final_gate_not_acknowledged"
+  ],
+  "expected_counts": {
+    "cases": 18,
+    "direct_exp_invocations": 12,
+    "direct_exp_returns": 5,
+    "gate_invocations": 6,
+    "gate_returns": 4,
+    "expected_error_cases": 9,
+    "reference_calls": 5,
+    "reference_returns": 5,
+    "dyadic_prefixes": 138,
+    "complete_math_answers_in_prefixes": 136,
+    "partial_math_prefixes": 2,
+    "aggregate_prefixes": 6,
+    "directed_divisions_attempted": 9428,
+    "directed_divisions_returned": 9428,
+    "series_stages_returned": 4354,
+    "nested_enclosures_requested": 131,
+    "nested_enclosures_returned": 130,
+    "all_enclosure_entries_derived": 143,
+    "all_enclosure_returns_derived": 135,
+    "keep_calls_before_summary": 199,
+    "keep_calls_after_final_assertion": 201
+  },
+  "automatic_retry": false,
+  "owned_work_root": "/home/qian-qi/work/ndu-natural400-image-interval-29c21622-20261226-v1",
+  "output_name": "first_qualification_v1",
+  "actual_normal_operator_terminal_required": true,
+  "qualification_does_not_authorize_natural_owner_adoption": true
+}
