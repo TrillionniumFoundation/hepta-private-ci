@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE28.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4fb37fd2d48fd0f74c88ba0509f91142e5f2a7b3/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE31.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4fb37fd2d48fd0f74c88ba0509f91142e5f2a7b3/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -87,6 +87,8 @@
 [Chain 独立重放](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4fb37fd2d48fd0f74c88ba0509f91142e5f2a7b3/qualification/trajectory-useful-learning/circuit_transfer/RISK.md)从五份公开数据复算所有分组计数与 HIA 调用路径。[主线第 28 次增量核验](UPDATE28.md)复现 40 次生成与 3,328 组对偶检查。并行线的秩一改动能恢复动作词元，旧故事仍有大幅变化。
 
 [从条件图写成六轮网络](LOOP.md)在未改动的通用执行器上复现原图。[只读矩阵转成 HIA](PLANES.md)能在 456 次调用内完成 28,726 次决策。64 项满批快于解释遍历，单项慢，预展表仍然适合这张小图。不能把编译等同于学会未知算法。
+
+[三次主线更新](UPDATE31.md)复核 147 参数预注册与数值区间。允许负影响的 343 张小图中，局部非负仍有 234 张存在根部退步的取值。先合并共同后继的所有路径再定界，可额外证明 14 张图不退步。
 
 ## 阻碍真实部署的证据缺口
 
