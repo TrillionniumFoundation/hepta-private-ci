@@ -1098,3 +1098,400 @@
 +      "bytes": 1755097,
 +      "sha256": "e35cad1d057d8b8df6721dda944f312e286c8b9df6bf793c430b278c21966068"
 +    },
++    "tree": {
++      "bytes": 1788354,
++      "sha256": "733e7c83579c490bc589dd2b8a2f1024b59db03d7da0559bf89d7bcbaafa0a60"
++    },
++    "compiler_before": {
++      "bytes": 64682,
++      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    },
++    "compiler_after": {
++      "bytes": 64682,
++      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    }
++  },
++  "authority_destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_cli6_v6/AUTH.cli6.json",
++  "runner_creates_only": {
++    "output": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6",
++    "short_tmp": "/home/qian-qi/.cache/n35c6-282018167c22-v1"
++  },
+   "actual_materialization": null,
+-  "source_file_count": 10,
+-  "source_total_bytes": 155551,
+-  "new_or_changed_native": 4,
++  "source_file_count": 11,
++  "source_total_bytes": 184344,
++  "new_or_changed_native": 5,
+   "unchanged_reused_native": 6
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -1,199 +1,181 @@
+ {
+-  "schema": "hepta.native35.headroom-budget.v1",
+-  "actual_failed_parent": {
+-    "passed": false,
+-    "passed_cases": 0,
+-    "install_writes": 54,
+-    "install_written_bytes": 719819,
+-    "commands": 1,
+-    "returncode": 101,
+-    "whole_tree": {
+-      "files": 10494,
+-      "bytes": 110737394
+-    },
+-    "backup_bytes": 546527462,
+-    "IO_before_result": {
+-      "read_bytes": 3752266513,
+-      "read_calls": 78654,
+-      "write_bytes": 549562589,
+-      "write_calls": 604
+-    }
++  "schema": "hepta.native35.cli6-single-process-budget.v1",
++  "caps": {
++    "H_seconds": 600,
++    "memory_bytes": 8589934592,
++    "cpu_percent": 200,
++    "work_seconds": 540,
++    "final_seconds": 580,
++    "compile_seconds": 1500,
++    "list_seconds": 10,
++    "unit_group_seconds": 60,
++    "CLI_group_seconds": 180,
++    "compile_stream_bytes_each": 16777216,
++    "test_stream_bytes_each": 1048576,
++    "artifact_bytes_each": 536870912,
++    "artifact_bytes_total": 1073741824,
++    "read_bytes": 8589934592,
++    "read_calls": 200000,
++    "write_bytes": 1073741824,
++    "metadata_bytes": 8388608,
++    "output_bytes": 1073741824,
++    "output_files": 256,
++    "disk_total_bytes": 21474836480,
++    "disk_active_bytes": 12884901888,
++    "bootstrap_bytes": 2097152,
++    "bootstrap_reads": 32,
++    "disk_free_reserve_bytes": 2147483648,
++    "disk_free_interval_ns": 1000000000,
++    "disk_free_sample_cap": 4096
+   },
+-  "minimal_source_delta": {
+-    "Rust_targets_written": 1,
+-    "Rust_candidate_bytes": 13597,
+-    "source_backup_bytes": 13558,
+-    "normal_source_write_bytes": 27155,
+-    "tree_files_before": 10494,
+-    "tree_files_after": 10494,
+-    "tree_bytes_before": 110737394,
+-    "tree_bytes_after": 110737433,
+-    "old_artifact_copy_writes": 0,
+-    "old_65_overlay_replayed": false
++  "inherited_caps_byte_equal_to_old_approved_CLI6": true,
++  "workload": {
++    "Cargo": 0,
++    "source_overlay": 0,
++    "new_tests": 0,
++    "original_cli_cases": 6,
++    "old_unit29_not_replayed": true,
++    "owner_commands": 8,
++    "original_inventory_commands": 2,
++    "independent_exact_test_commands": 6,
++    "inventory_seconds_each": 10,
++    "group_shared_seconds": 180,
++    "groups": 2,
++    "each_process_upper_seconds": 180,
++    "global_work_seconds": 540,
++    "global_final_seconds": 580,
++    "per_command_stdout_bytes": 1048576,
++    "per_command_stderr_bytes": 1048576,
++    "maximum_all_test_stream_bytes": 16777216,
++    "failed_prior_CLI_replayed": false
+   },
+-  "fixed_reader_changes": {
+-    "external_files_before": 16,
+-    "external_files_after": 18,
+-    "added_before_after_bytes": 6174784,
+-    "added_files": [
+-      "unit29_v3/RESULT.json",
+-      "unit29_v3/SOURCE_TREE.json"
++  "source": {
++    "runtime_payloads": 10,
++    "runtime_payload_bytes": 177244,
++    "native_with_freeze_files": 11,
++    "native_with_freeze_bytes": 184344,
++    "bootstrap_reads": 17,
++    "bootstrap_reads_cap": 32,
++    "bootstrap_bytes_cap": 2097152,
++    "external_static_files": 22,
++    "external_static_bytes_one_pass": 17360943,
++    "dynamic_unit29_files": 4,
++    "source_before_after_required": true,
++    "input_before_after_required": true,
++    "new_fixed_old_failure_files": [
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/RESULT.json",
++        "bytes": 1383931,
++        "sha256": "c671ac9b88a7feed1d1327760da50d0e350a50dbefb0fc928f8224dbe2cbde23"
++      },
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.stdout.bin",
++        "bytes": 3984,
++        "sha256": "ddd259e50ee05968d9ac83143d26800d28418f03a489a371ccf5b06b56fcd271"
++      },
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.receipt.json",
++        "bytes": 25966,
++        "sha256": "480ff6ca2813331b4f81f9ad7f7e5fa2ba041b669bb7f96ba2a82395af153e46"
++      },
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.argv.json",
++        "bytes": 654,
++        "sha256": "caf3d210be724dfe6156692ac7bb372ae6cf8bb35a22cc83d0f16e4d5a523681"
++      }
+     ],
+-    "four_backup_bytes_each_pass": 546527462,
+-    "four_backup_before_after_bytes": 1093054924,
+-    "backup_files_each_pass": 4,
+-    "metadata_before_after_required": true
+-  },
+-  "bootstrap": {
+-    "source_payloads": 9,
+-    "source_payload_bytes": 149574,
+-    "native_with_freeze_files": 10,
+-    "native_with_freeze_bytes": 155551,
+-    "before_reads": 16,
+-    "cap_bytes": 2097152,
+-    "cap_reads": 32,
+-    "authority_template_approved": false,
+-    "actual_authority_bytes_unknown": true,
+-    "before_read_count_delta": 0,
+-    "old_owner_bootstrap_replaced_by_new_owner": true,
+-    "old_owner_still_external_before_after": true,
+-    "source_plus_freeze_byte_delta": 18976,
+-    "bootstrap_byte_delta_before_authority": 8441
+-  },
+-  "complete_tree_reads": {
+-    "unit29": 3,
+-    "unit29_normal_bytes": 332212260,
+-    "cli6": 2,
+-    "cli6_normal_bytes": 221474866,
+-    "description": "unit29: full current tree before replacement, complete replacement tree before Cargo, full after tree; CLI6: same successful unit tree before and after."
+-  },
+-  "artifacts": {
+-    "old_four_backups": "Four complete reads before and four after, pin+fresh metadata equality. No old target inode is treated as the old artifact.",
+-    "new_three": "Original select_three_lib_tests then original test-stage before/after identity; each <=512 MiB, total <=1 GiB. No new artifact-copy directory.",
+-    "CLI": "Only CLI6 reads the fixed 286754152-byte executable before/after; --version does not establish AppServer compatibility."
+-  },
+-  "child_commands": {
+-    "unit29": 9,
+-    "unit29_breakdown": "One original three-package Cargo --lib --no-run, four original list and four original run.",
+-    "cli6": 4,
+-    "cli6_breakdown": "Two original CLI groups, each one list and one run; zero Cargo."
++    "new_fixed_old_failure_bytes_two_passes": 2829070
+   },
+-  "count_scope": "The 8 GiB read/200000 calls/1 GiB write limits are the existing Python byte_inputs meter, not a claim that all child-process filesystem IO is measured by Python.",
+-  "output_inventory": {
+-    "normal_base_members_unit29_before_manifest": 50,
+-    "normal_base_members_cli6_before_manifest": 23,
+-    "normal_base_member_detail": "Unit: 45 command argv/stdin/stdout/stderr/receipt files + two compiler snapshots + SOURCE_TREE + one source backup + RESULT; manifest is 51st. CLI: 20 command files + two compiler snapshots + RESULT; manifest is 24th. Any test temp residue is additionally inventoried under the unchanged cap.",
+-    "file_cap": 256,
+-    "payload_cap_bytes": 1073741824,
+-    "json_metadata_cap_bytes": 8388608
++  "original_complete_reads": {
++    "tree_files": 10494,
++    "tree_bytes": 110737433,
++    "tree_full_passes": 2,
++    "tree_normal_bytes": 221474866,
++    "cache_files": 2268,
++    "cache_bytes": 343508292,
++    "cache_passes": 2,
++    "old_four_artifact_backups_bytes_each_pass": 546527462,
++    "old_four_artifact_backups_passes": 2,
++    "unchanged_three_artifacts": "Original artifact selector identities from actual unit29; read fully before and after six cases.",
++    "unchanged_CLI_bytes": 286754152,
++    "CLI_full_passes": 2
+   },
+-  "failure": "First error and partial command/repair flags remain. Output roots are create-only; no automatic rerun, rollback or rmtree. Failure to satisfy any read, metadata, disk, time, close, source or artifact gate is retained.",
+-  "caps_do_not_guarantee_completion": true,
+-  "actual_new_unit29": null,
+-  "actual_new_cli6": null,
+-  "caps": {
+-    "unit29": {
+-      "H_seconds": 1800,
+-      "memory_bytes": 8589934592,
+-      "cpu_percent": 200,
+-      "work_seconds": 1680,
+-      "final_seconds": 1760,
+-      "compile_seconds": 1500,
+-      "list_seconds": 10,
+-      "unit_group_seconds": 60,
+-      "CLI_group_seconds": 180,
+-      "compile_stream_bytes_each": 16777216,
+-      "test_stream_bytes_each": 1048576,
+-      "artifact_bytes_each": 536870912,
+-      "artifact_bytes_total": 1073741824,
+-      "read_bytes": 8589934592,
+-      "read_calls": 200000,
+-      "write_bytes": 1073741824,
+-      "metadata_bytes": 8388608,
+-      "output_bytes": 1073741824,
+-      "output_files": 256,
+-      "disk_total_bytes": 21474836480,
+-      "disk_active_bytes": 12884901888,
+-      "bootstrap_bytes": 2097152,
+-      "bootstrap_reads": 32,
+-      "disk_free_reserve_bytes": 2147483648,
+-      "disk_free_interval_ns": 1000000000,
+-      "disk_free_sample_cap": 4096
+-    },
+-    "cli6": {
+-      "H_seconds": 600,
+-      "memory_bytes": 8589934592,
+-      "cpu_percent": 200,
+-      "work_seconds": 540,
+-      "final_seconds": 580,
+-      "compile_seconds": 1500,
+-      "list_seconds": 10,
+-      "unit_group_seconds": 60,
+-      "CLI_group_seconds": 180,
+-      "compile_stream_bytes_each": 16777216,
+-      "test_stream_bytes_each": 1048576,
+-      "artifact_bytes_each": 536870912,
+-      "artifact_bytes_total": 1073741824,
+-      "read_bytes": 8589934592,
+-      "read_calls": 200000,
+-      "write_bytes": 1073741824,
+-      "metadata_bytes": 8388608,
+-      "output_bytes": 1073741824,
+-      "output_files": 256,
+-      "disk_total_bytes": 21474836480,
+-      "disk_active_bytes": 12884901888,
+-      "bootstrap_bytes": 2097152,
+-      "bootstrap_reads": 32,
+-      "disk_free_reserve_bytes": 2147483648,
+-      "disk_free_interval_ns": 1000000000,
+-      "disk_free_sample_cap": 4096
++  "short_tmp": {
++    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
++    "create_only": true,
++    "mode": "0700",
++    "filesystem": "must equal counted RUN_ROOT",
++    "normal_observations": 14,
++    "maximum_observations": 20,
++    "maximum_entries_per_observation": 128,
++    "normal_directory_lstats": 58,
++    "normal_scandir_calls": 14,
++    "normal_directory_open_attempts": 2,
++    "normal_fsync_returns": 2,
++    "regular_content_bytes_created_by_runner": 0,
++    "child_temp_files": "Counted in the same active/aggregate disk caps; full strict admission/final scan. No runner rmtree/unlink.",
++    "active_socket_exception": {
++      "paths": "exact tempfile .tmp + six ASCII alphanumeric characters; fixed ctl/app key or cognitive-authority.sock",
++      "max_per_sample": 3,
++      "type": "Unix socket",
++      "uid": 1000,
++      "nlink": 1,
++      "size": 0,
++      "strict_scan_allows_socket": false,
++      "metadata_records_saved": true,
++      "metadata_or_external_writer_upper_bound_proved": false
+     }
+   },
+-  "headroom": {
+-    "old_fixed_free_gate_bytes": 12884901888,
+-    "new_active_limit_L_bytes": 12884901888,
+-    "new_reserve_bytes": 2147483648,
+-    "A": "This H's newly completed strict full 21-root sample, not a saved measurement",
+-    "G": "L-A; require nonnegative",
+-    "F": "Fresh usable free from f_bavail*f_frsize on the active filesystem",
+-    "gate": "F >= G+reserve",
+-    "full_scan_limit": 600,
++  "disk": {
++    "roots_before": 21,
++    "roots_after": 22,
++    "active_roots_before": 2,
++    "active_roots_after": 3,
++    "active_limit_L_bytes": 12884901888,
++    "aggregate_limit_bytes": 21474836480,
++    "minimum_free_reserve_bytes": 2147483648,
++    "admission": "Fresh full strict sample A includes warm v6, existing native35 root and empty short root; require F >= (L-A)+2GiB",
++    "cheap_free_interval_ns": 1000000000,
+     "full_scan_interval_ns": 10000000000,
+-    "free_interval_ns": 1000000000,
++    "full_scan_attempt_cap": 600,
+     "free_sample_cap": 4096,
+-    "statvfs_attempt_cap": 4096,
+-    "added_lstat_cap": 8192,
+-    "added_payload_file_read_bytes": 0,
+-    "added_payload_file_writes": 0,
+-    "free_monitor_summary": "Fixed fields/minimum/latest/first-error/counts and actual maximum gap. No array of all samples.",
+-    "source_delta_and_observation_summary_within_original_caps": true,
+-    "allocation_metadata_external_writer_bound": false,
+-    "exclusive_free_reservation": false,
+-    "hard_realtime_reaction_bound": false
++    "hard_realtime_latency_guarantee": false,
++    "exclusive_free_reservation": false
+   },
+-  "owner": {
+-    "parent_blob_sha": "6b52886a069e834bb7a76ec6302da90ab971b423",
+-    "parent_sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+-    "candidate": {
+-      "blob_sha": "add9c9520cfbf54fa8cacab0e5a03dda94cb9120",
+-      "bytes": 11465,
+-      "sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d"
+-    },
+-    "new_optional_hook": true,
+-    "close_chain_byte_equal": true,
+-    "popen_count_unchanged": 1,
+-    "old_v16_source_untouched": true
++  "output": {
++    "normal_command_files": 40,
++    "compiler_snapshots": 2,
++    "result": 1,
++    "manifest": 1,
++    "normal_total_regular_files": 44,
++    "command_files_per_owner": [
++      "argv.json",
++      "stdin.bin",
++      "stdout.bin",
++      "stderr.bin",
++      "receipt.json"
++    ],
++    "cap_regular_files": 256,
++    "cap_payload_bytes": 1073741824,
++    "cap_json_metadata_bytes": 8388608,
++    "short_tmp_in_output_inventory": false,
++    "short_tmp_separately_counted_and_must_be_empty": true
+   },
+-  "retained_v4_failure": {
+-    "result": {
+-      "bytes": 1255569,
+-      "sha256": "6546f8005ac50bb78228d63d3300a992617c51b52dd6032e7050e3fb581e45e4"
+-    },
+-    "facts_source": "Root complete reception; not a new author actual read",
+-    "first_error": "original_minimum_free_disk",
+-    "owner_calls": 0,
+-    "cargo_calls": 0,
+-    "workspace_writes": 0,
+-    "fixture_plus39_still_not_installed": true
+-  }
++  "accounting_scope": "8GiB/200000 reads and 1GiB writes are original Python byte_inputs/metadata bounds; they are not all child filesystem IO or physical MAC. File payload limits and disk/Owner limits remain separate.",
++  "prior_failed_CLI_observation": {
++    "python_read_bytes": 5216977050,
++    "python_read_calls": 59130,
++    "scope": "One actual failed v5 run. This is evidence, not an upper bound for six successful AppServer tests.",
++    "wall_ns_before_result": 25933416391
++  },
++  "source_only_qualification": {
++    "H": 0,
++    "Cargo": 0,
++    "models": 0,
++    "tests_executed": 0,
++    "host_writes": 0,
++    "ref_writes": 0
++  },
++  "completion_guaranteed": false,
++  "actual_successor": null
+ }
