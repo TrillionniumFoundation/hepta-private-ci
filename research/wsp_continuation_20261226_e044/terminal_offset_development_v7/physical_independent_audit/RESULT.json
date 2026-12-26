@@ -1,0 +1,173 @@
+{
+  "Actor_calls": 0,
+  "CPU_seconds": 2.4400192080000003,
+  "PMF_or_CVaR_recomputations": 0,
+  "archives": [
+    {
+      "block": "train_0",
+      "identity": {
+        "bytes": 396923,
+        "sha256": "6d70fd3ed30018ac3e5d6016b2a7eef435405ff5882259c790a387cb685ddd7c"
+      },
+      "physical_rows_checked": 4317
+    },
+    {
+      "block": "train_1",
+      "identity": {
+        "bytes": 260112,
+        "sha256": "1a02a5286ea05dfcada66727da95406eeda98b11477b65bb86b17d3f30141ad3"
+      },
+      "physical_rows_checked": 2800
+    },
+    {
+      "block": "train_2",
+      "identity": {
+        "bytes": 310646,
+        "sha256": "4bd2fa9ccb7a5d18da3d9db20e33873154cc467f1587d66053274cd429976aa6"
+      },
+      "physical_rows_checked": 3413
+    },
+    {
+      "block": "train_3",
+      "identity": {
+        "bytes": 475213,
+        "sha256": "3a98c906ab2073ad1c9ce2858e5d54e02f8dd59c04ae8eb7d1952fdc90792a7b"
+      },
+      "physical_rows_checked": 4841
+    },
+    {
+      "block": "selection_0",
+      "identity": {
+        "bytes": 340312,
+        "sha256": "85c360b219bb81b91e8ad812d32246d35063f29d21d07c6070bf5bb022698766"
+      },
+      "physical_rows_checked": 3603
+    },
+    {
+      "block": "selection_1",
+      "identity": {
+        "bytes": 529608,
+        "sha256": "a14f7d9b3347aa1ba4d758a20f9df27a3227d93c0d9667cc388c4d8e88646e62"
+      },
+      "physical_rows_checked": 5786
+    }
+  ],
+  "audit_protocol": {
+    "bytes": 2695,
+    "sha256": "5f56a8678b0fc4e431e4ff2a6b7eeed29aa38e990f487b846003d6c95efb820c"
+  },
+  "cached_charge_eta_terms": 2034,
+  "cohorts": {
+    "selection": {
+      "effects": {
+        "offset_eta_0": {
+          "physical_continuation_blocks_STOP": 1828,
+          "physical_full_action_changes": 7928,
+          "physical_terminal_triple_changes": 8433
+        },
+        "offset_eta_1": {
+          "physical_continuation_blocks_STOP": 913,
+          "physical_full_action_changes": 5653,
+          "physical_terminal_triple_changes": 5825
+        },
+        "offset_eta_original_train": {
+          "physical_continuation_blocks_STOP": 189,
+          "physical_full_action_changes": 1524,
+          "physical_terminal_triple_changes": 1625
+        }
+      },
+      "physical": 9389,
+      "roots": {
+        "offset_eta_0": 15,
+        "offset_eta_1": 0,
+        "offset_eta_original_train": 0
+      },
+      "structural": {
+        "STOP_and_both_SUBMIT_legal": 9389,
+        "STOP_excluded_by_nonhalf_p": 9389,
+        "epsilon_1_over_64_cannot_reach_half": 8857,
+        "p_exactly_half": 0,
+        "physical_states": 9389,
+        "roots_with_STOP_excluded": 16
+      },
+      "worlds": 16
+    },
+    "train": {
+      "effects": {
+        "offset_eta_0": {
+          "physical_continuation_blocks_STOP": 4961,
+          "physical_full_action_changes": 10810,
+          "physical_terminal_triple_changes": 13460
+        },
+        "offset_eta_1": {
+          "physical_continuation_blocks_STOP": 3844,
+          "physical_full_action_changes": 8789,
+          "physical_terminal_triple_changes": 10595
+        },
+        "offset_eta_original_train": {
+          "physical_continuation_blocks_STOP": 711,
+          "physical_full_action_changes": 2434,
+          "physical_terminal_triple_changes": 2675
+        }
+      },
+      "physical": 15371,
+      "roots": {
+        "offset_eta_0": 15,
+        "offset_eta_1": 0,
+        "offset_eta_original_train": 0
+      },
+      "structural": {
+        "STOP_and_both_SUBMIT_legal": 15371,
+        "STOP_excluded_by_nonhalf_p": 15371,
+        "epsilon_1_over_64_cannot_reach_half": 14220,
+        "p_exactly_half": 0,
+        "physical_states": 15371,
+        "roots_with_STOP_excluded": 32
+      },
+      "worlds": 32
+    }
+  },
+  "counts": {
+    "offset_and_pair_order_checks": 74280,
+    "original_decoder_and_masked_argmax_checks": 24760,
+    "saved_witness_physical_action_matches": 409,
+    "world_score_hash_matches": 144,
+    "zero_shift_six_word_identities": 12224
+  },
+  "experiment_protocol": {
+    "bytes": 30263,
+    "sha256": "ceb0de697d56807a53f9aa1ad1dcb733eca4e9055a5f1c5f22683c84a17b0112"
+  },
+  "fits": 0,
+  "graph_reconstructions": 0,
+  "limits": {
+    "AS": [
+      268435456,
+      268435456
+    ],
+    "CPU": [
+      12,
+      13
+    ],
+    "affinity": [
+      0
+    ],
+    "nice": 19,
+    "wall_seconds": 20
+  },
+  "not_verified_here": [
+    "mask legality against reconstructed states",
+    "all augmented node to physical mappings",
+    "PMF/occupancy/J calculations",
+    "neural forward provenance beyond retained receipts"
+  ],
+  "peak_RSS_KiB": 29768,
+  "schema": "hepta-terminal48-saved-words-independent-audit",
+  "scope": "saved physical words and masks; no old-ROG word equivalence or graph-preimage proof",
+  "source": {
+    "bytes": 9903,
+    "sha256": "446f85946dcf25c70bb30c5505b5b521a18b907a639efafb9a9781c32881653d"
+  },
+  "status": "PASS",
+  "wall_seconds": 2.593518469002447
+}
