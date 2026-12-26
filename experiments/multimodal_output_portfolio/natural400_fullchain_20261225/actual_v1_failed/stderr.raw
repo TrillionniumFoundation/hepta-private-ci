@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/run_first_qualification.py", line 109, in main
+    result=modules["qualify_fullchain"].run(meter,fixture,fixture_capture)
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/qualify_fullchain.py", line 81, in run
+    returned=tree(candidate,meter.case)
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/qualify_fullchain.py", line 28, in tree
+    value=core.forward(owner,fixture["embedding"],fixture["packets"],fixture["kernel"],static=static)
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py", line 96, in wrapped
+    return self.meter.call(label,original,*args,**kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py", line 56, in call
+    try:value=function(*args,**kwargs)
+              ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/natural400_core.py", line 306, in forward
+    visit((),initial,np.zeros(n,dtype="<f8"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/natural400_core.py", line 303, in visit
+    visit(path+((action,sign),),trace.state(TICKS),
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          reach+logs[:,action]+np.log(mass))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/natural400_core.py", line 298, in visit
+    trace=q.rollout(owner.body,driven,TICKS,state=state)
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py", line 96, in wrapped
+    return self.meter.call(label,original,*args,**kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py", line 56, in call
+    try:value=function(*args,**kwargs)
+              ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/qvi_batch.py", line 242, in rollout
+    tick = step(p, current, input_tick)
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py", line 96, in wrapped
+    return self.meter.call(label,original,*args,**kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_meter.py", line 34, in call
+    try:self.store.gate()
+        ~~~~~~~~~~~~~~~^^
+  File "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1/source/n4_retention.py", line 50, in gate
+    raise RuntimeError("Cooperative boundary reached before next operation")
+RuntimeError: Cooperative boundary reached before next operation
+
