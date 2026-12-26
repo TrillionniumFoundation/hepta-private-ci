@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.stopped-option-bridge.contract.v1",
+  "status": "source_only_conditions_not_automatic_verifier",
+  "objective_profile": "NF_literal_scalar_y_only_stopped_BSDE_with_explicit_hybrid_boundaries",
+  "proof": {
+    "blob": "cadfdbdbff148ae84c26b043cfb9eb3f1efcfb54",
+    "bytes": 24674,
+    "sha256": "e9ba1773aedb33acdd779e2cde96b96b42b3e797d0565d4902f4ae6592b2dfe5",
+    "lines": 218
+  },
+  "fixed_epoch": [
+    "driver_definition",
+    "generator_parameters",
+    "encoder_parameters",
+    "decoder",
+    "scorer",
+    "numeric_operators",
+    "physical_cost_units",
+    "root_input_law_or_coupled_set",
+    "admissible_options"
+  ],
+  "filtration": {
+    "evaluation": "usual conditions; driver progressive; all evaluation martingales relative to this declared filtration",
+    "controls": "adapted only to authorized public information; labels never added to action information by a scoring convenience",
+    "total_martingale": "square integrable; preserve orthogonal components or jumps when required",
+    "segment_identity": "filtered observation timing and stopping/reset law, not merely endpoint/duration/cost joint law",
+    "hidden_driver": "public conditional averaging is not an automatic substitute for a hidden-filtration BSDE"
+  },
+  "stopped_flow": {
+    "bounded_stops": "sigma <= tau <= T; fixed finite T",
+    "forward": "fixed option and internal controller; no dependence on the unknown backward Y/Z",
+    "driver": "|F(t,0)| <= c0, |F(t,y)-F(t,y')| <= L|y-y'| uniformly; finite constants",
+    "terminal": "xi in L_infinity(F_tau)",
+    "picard_domain": "progressively measurable bounded adapted processes",
+    "reset": "F_tau-measurable J(omega,v), nondecreasing in v, uniform |J(omega,0)| <= J0 and finite L_J",
+    "terminal_G": "uniformly bounded",
+    "formula": "Y_t = xi + integral_t^tau F(s,Y_s)ds - (M_tau-M_t)",
+    "comparison": "same forward, driver, filtration and boundary semantics",
+    "stability": "exp(L*d)*L_J on the compared continuation box",
+    "stopping_tower": "restriction and unique gluing of the same BSDE, not a frozen old-prefix driver",
+    "nonidentity_reset": "explicit hybrid boundary; global representation needs its actual jump/impulse terms"
+  },
+  "state_and_update": {
+    "coordinates": [
+      "time_or_age",
+      "public_information_state",
+      "hidden_belief_if_closed",
+      "encoder_state",
+      "cache_and_mode",
+      "remaining_path_capacity",
+      "cumulative_payment_and_risk",
+      "root_policy_and_measure_commitments",
+      "remaining_event_rank",
+      "epoch"
+    ],
+    "encoder_initialization": "explicit initial state plus paid preprocessing/encoder work",
+    "information_update": "pi'(x') = sum_x pi(x)P_a(o,x'|x)/ell_o when ell_o>0; o includes timing/stopping/reset; zero branch never divided",
+    "hidden_accumulated_payoff": "entropic sigma may be needed; arbitrary recursive F need not close in (pi,sigma)",
+    "public_resources": "unobserved exact resource totals cannot be silently exposed; use a valid information/safe-support state",
+    "reset_update": "R may clear cache; real time, spent resources, risk and root commitments survive unless the declared objective explicitly transforms them"
+  },
+  "finite_bridge": {
+    "menu": "finite nonempty implementable option/allocation class; child witnesses share the same public state and commitments",
+    "termination": "fixed finite event rank; each positive branch terminates or strictly lowers rank",
+    "operator_condition": "B_h,a(v) identical throughout each encoder fiber for the full relevant continuation box",
+    "physical_expectations": "same physical p; conditional resource transfer T has nonnegative entries",
+    "hard_path_gate": "every positive path and each imminent jump cost fits the current capacity before spending",
+    "value_recursion": "V(s)=max_a B_s,a(V(children)); equality only for this finite option class",
+    "existence": "finite maximum with witnesses; continuous allocation/control selections require separate compactness/measurability arguments",
+    "root_ambiguity": "static W_epsilon stays coupled at root; independent conditional inf changes the admissible measure set"
+  },
+  "affine_adapter": {
+    "D": "exp(-integral lambda)",
+    "A_e": "E[1_e*(D*k_e + integral D*r)]",
+    "B_e": "E[1_e*D*d_e] >= 0",
+    "p_e": "physical conditional probability; B_e is not a probability",
+    "finite_step": "h=1, designated dimension=0, r_e=A_e/p_e, beta_e=1-B_e/p_e, gamma=0, relu=[]",
+    "requirements": [
+      "p_e>0 or explicitly removed zero branch",
+      "actual J=k+d*v, d>=0",
+      "clip inactive over relevant box",
+      "full physical cost/time/reset contract retained"
+    ],
+    "noise_claim": "zero-dimensional integrated value-map evaluation does not assert absence of continuous martingale noise",
+    "general_nonlinear_driver": "use its real stopped operator or a proved uniform defect; do not substitute this affine map"
+  },
+  "HJB_verification": {
+    "assumptions": "sufficient Markov state, complete Brownian model, smooth bounded v and integrability",
+    "inequalities": [
+      "v_t+L^a v+F(t,s,a,v)<=0",
+      "v>=G_Emit",
+      "v>=J_reset(v after R)",
+      "v>=G_terminal on deadline, failure and every forced-terminal boundary"
+    ],
+    "attaining_feedback": "all reached operator and actual boundary inequalities equalities, with admissible state/resource updates",
+    "claim": "conditional verification only; no smooth-solution existence, neural optimum or Merton market equivalence"
+  },
+  "production_unknowns": {
+    "actual_stopped_option_law": null,
+    "encoder_sufficiency": null,
+    "library_or_machine_error": null,
+    "decoder_scoring_error": null,
+    "nonlinear_coin_loading_selector_cost": null,
+    "continuation_operator_uniform_defect": null,
+    "physical_resource_error": null,
+    "continuous_control_catalog_gap": null,
+    "general_z_or_jump_comparison": null
+  },
+  "actual": {
+    "new_fixtures": null,
+    "production_encoder": null,
+    "continuous_solver": null
+  },
+  "unchanged": "All original scientific experiments, primary epsilon and prior qualifications remain unchanged."
+}

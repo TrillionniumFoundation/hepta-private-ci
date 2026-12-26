@@ -1,0 +1,221 @@
+{
+  "schema": "hepta.stopped-option-bridge.fixed-plan.v1",
+  "status": "frozen_source_only_not_executed",
+  "proposed_path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/stopped_option_bridge_v1",
+  "fixed_id": "STOPPED_OPTION_BRIDGE_V1",
+  "owner": "Root only; no H/host/HIA/model needed for the fixed V8 invocation",
+  "dependencies": [
+    {
+      "name": "ndu_exact_arithmetic_v1.js",
+      "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102,
+      "factory": "makeNduRationalV1",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "9cedb2a584a0144911efed109effbd9bbe5bfb57",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/source_v2/ndu_exact_arithmetic_v1.js",
+      "modified": false
+    },
+    {
+      "name": "finite_ndu_control_v1.js",
+      "blob": "f38cc5c357a99052ebf306d0df23a4a2c4f87f9e",
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa",
+      "lines": 201,
+      "factory": "makeFiniteNduControlV1",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "9cedb2a584a0144911efed109effbd9bbe5bfb57",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/source_v2/finite_ndu_control_v1.js",
+      "modified": false
+    }
+  ],
+  "new_sources": [
+    {
+      "name": "stopped_option_algebra.js",
+      "blob": "977ea89477171a7ea3bca924cd383bb74dc71b71",
+      "bytes": 2593,
+      "sha256": "0dcdf3e42d47671f0f3946d939beabc4f8fac96029d6b4fcfbe799a72831ad31",
+      "lines": 65
+    },
+    {
+      "name": "fixed_stopped_option_checks.js",
+      "blob": "a9f9869c98584f8b49da9eaf373d5017aa247f8a",
+      "bytes": 14025,
+      "sha256": "e01579de75887bda69f81b20b6906b14104f4704d560c0f9174541a05e800b41",
+      "lines": 234
+    }
+  ],
+  "load_order": [
+    "ndu_exact_arithmetic_v1.js",
+    "finite_ndu_control_v1.js",
+    "stopped_option_algebra.js",
+    "fixed_stopped_option_checks.js"
+  ],
+  "entry": "runStoppedOptionBridgeV1(makeNduRationalV1,makeFiniteNduControlV1,makeStoppedOptionAlgebraV1)",
+  "invocation_count": 1,
+  "retries": 0,
+  "prior_qualification_entrypoints": 0,
+  "input": "All four cases and all rational constants are fixed in the new source. No runtime scientific inputs or choice of observations.",
+  "fixtures": [
+    {
+      "id": "F1",
+      "assertions": 16,
+      "exact": [
+        "duration means D=R=2",
+        "D=3/4",
+        "R=11/16",
+        "gap=1/16",
+        "positive duration-3 path rejected under budget 2"
+      ],
+      "finite_calls": 3
+    },
+    {
+      "id": "F2",
+      "assertions": 16,
+      "exact": [
+        "early reveal=2/3",
+        "late reveal=4/7",
+        "gap=2/21",
+        "first quarter=8/15",
+        "quarter composition=half flow",
+        "quadratic(1,1)=2 reaches clip boundary",
+        "late terminal jump (-1/2,1/2) has physical mean 0",
+        "early reveal jump (-2/3,2/3) has physical mean 0",
+        "out-of-clip closed form rejected"
+      ],
+      "finite_calls": 0
+    },
+    {
+      "id": "F3",
+      "assertions": 18,
+      "policy_maps": 4,
+      "exact": [
+        "EE=3/16",
+        "ER counterfactual=7/32",
+        "RE=1/4",
+        "RR counterfactual=9/32",
+        "ER/RR infeasible",
+        "legal path max=13/4",
+        "selected expected cost=11/4"
+      ],
+      "finite_calls": 2
+    },
+    {
+      "id": "F4",
+      "assertions": 14,
+      "root_vertices": 4,
+      "epsilon": "1/512",
+      "exact": [
+        "root worst=511/1024",
+        "wrong independent conditional worst=511/1026",
+        "pasted min coordinate=511/2052 below 511/2048"
+      ],
+      "finite_calls": 0
+    }
+  ],
+  "expected_not_observed": {
+    "structural": {
+      "affine": 15,
+      "quadratic": 7,
+      "clock_multiplications": 31,
+      "weighted_atoms": 57,
+      "branch_gates": 6,
+      "policy_maps": 4,
+      "root_vertices": 4,
+      "posterior_ratios": 8,
+      "checks": 64,
+      "designated_rejections": 2,
+      "finite_api": 5
+    },
+    "finite": {
+      "api": 5,
+      "complete": 4,
+      "rejected": 1,
+      "actions": 4,
+      "atoms": 6,
+      "neural_units": 0,
+      "q32_products": 0
+    },
+    "fixtures": 4,
+    "assertions": 64
+  },
+  "expected_rejections": [
+    {
+      "id": "F1_R_path_cap",
+      "source": "unchanged finite step admission",
+      "code": "pathwise_budget"
+    },
+    {
+      "id": "F2_flow_domain",
+      "source": "new closed-form domain guard",
+      "code": "quadratic_flow_leaves_clip_domain"
+    }
+  ],
+  "arithmetic_caps": {
+    "main": {
+      "integer_ops": 200000,
+      "gcd_steps": 100000,
+      "rational_ops": 30000,
+      "comparisons": 10000,
+      "input_rationals": 1024,
+      "states": 0,
+      "actions": 0,
+      "atoms": 0,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "each_of_five_finite_calls": {
+      "integer_ops": 20000,
+      "gcd_steps": 10000,
+      "rational_ops": 3000,
+      "comparisons": 1000,
+      "input_rationals": 512,
+      "states": 0,
+      "actions": 1,
+      "atoms": 2,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "aggregate_upper": {
+      "integer_ops": 300000,
+      "gcd_steps": 150000,
+      "rational_ops": 45000,
+      "comparisons": 15000,
+      "input_rationals": 3584,
+      "actions": 5,
+      "atoms": 10,
+      "states": 0,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "integer_bit_cap": 4096,
+    "input_integer_bit_cap": 256,
+    "explanatory": "Exact rational/BigInt operations consume the unchanged dependency account. Structural JS counters, bounded array iterations and JSON output are separately bounded; they are not MAC or machine-instruction counts."
+  },
+  "structural_caps": {
+    "affine": 32,
+    "quadratic": 16,
+    "clock_multiplications": 96,
+    "weighted_atoms": 128,
+    "branch_gates": 24,
+    "policy_maps": 4,
+    "root_vertices": 4,
+    "posterior_ratios": 8,
+    "checks": 64,
+    "designated_rejections": 2,
+    "finite_api": 5
+  },
+  "output": {
+    "schema": "hepta.stopped-option-bridge.fixed-result.v1",
+    "normal_ascii_bytes_cap": 262144,
+    "transport_bytes_cap": 262144,
+    "fields": [
+      "status",
+      "phase on rejection",
+      "first_error on rejection",
+      "partial fixtures/checks/finite calls/rejections",
+      "actual work",
