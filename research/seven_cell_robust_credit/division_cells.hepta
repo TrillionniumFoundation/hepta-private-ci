@@ -1,0 +1,46 @@
+hia-asm.v1 hepta.hia.program.v8 conditional_choice
+exports(division_act)
+fn division_act(x:u64,y:u64,g:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,y:u64,g:u64)
+  scale:u64 = const() {"value":50331648}
+  limit:u64 = const() {"value":538974326599188480}
+  a:bool = compare.le(g,scale)
+  b:bool = compare.le(x,y)
+  c:bool = compare.le(y,limit)
+  first:bool = bool.and(a,b)
+  ok:bool = bool.and(first,c)
+  branch ok wide(x,y,g,scale) invalid()
+block wide(value:u64,den:u64,blank:u64,mass:u64)
+  radix:u64 = const() {"value":4294967296}
+  call_mass:u64 = int.sub.checked(mass,blank)
+  vtop:u64 = int.div.checked(value,radix)
+  dtop:u64 = int.div.checked(den,radix)
+  vb:u64 = int.mul.checked(vtop,radix)
+  db:u64 = int.mul.checked(dtop,radix)
+  vtail:u64 = int.sub.checked(value,vb)
+  dtail:u64 = int.sub.checked(den,db)
+  vlo:u64 = int.mul.checked(vtail,call_mass)
+  dlo:u64 = int.mul.checked(dtail,blank)
+  heavy_v:u64 = int.mul.checked(vtop,call_mass)
+  heavy_d:u64 = int.mul.checked(dtop,blank)
+  carry_v:u64 = int.div.checked(vlo,radix)
+  carry_d:u64 = int.div.checked(dlo,radix)
+  vback:u64 = int.mul.checked(carry_v,radix)
+  dback:u64 = int.mul.checked(carry_d,radix)
+  vl:u64 = int.sub.checked(vlo,vback)
+  dl:u64 = int.sub.checked(dlo,dback)
+  vh:u64 = int.add.checked(heavy_v,carry_v)
+  dh:u64 = int.add.checked(heavy_d,carry_d)
+  high:bool = compare.gt(vh,dh)
+  level:bool = compare.eq(vh,dh)
+  low:bool = compare.gt(vl,dl)
+  tail:bool = bool.and(level,low)
+  win:bool = bool.or(high,tail)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  result:u64 = select(win,one,zero)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
