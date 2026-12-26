@@ -291,6 +291,27 @@ pub(crate) async fn handle_output_item_done(
     item: ResponseItem,
     previously_active_item: Option<TurnItem>,
 ) -> Result<OutputItemResult> {
+    handle_output_item_done_inner(ctx, item, previously_active_item, None).await
+}
+
+pub(crate) async fn handle_observed_output_item_done(
+    ctx: &mut HandleOutputCtx,
+    item: ResponseItem,
+    previously_active_item: Option<TurnItem>,
+    provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+) -> Result<OutputItemResult> {
+    if provider_tool_origin.is_none() {
+        return handle_output_item_done(ctx, item, previously_active_item).await;
+    }
+    handle_output_item_done_inner(ctx, item, previously_active_item, provider_tool_origin).await
+}
+
+async fn handle_output_item_done_inner(
+    ctx: &mut HandleOutputCtx,
+    item: ResponseItem,
+    previously_active_item: Option<TurnItem>,
+    provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+) -> Result<OutputItemResult> {
     let mut output = OutputItemResult::default();
     let plan_mode = ctx.turn_context.mode == ModeKind::Plan;
 
@@ -317,11 +338,22 @@ pub(crate) async fn handle_output_item_done(
                 .await;
 
             let cancellation_token = ctx.cancellation_token.child_token();
-            let tool_future: InFlightFuture<'static> = Box::pin(
-                ctx.tool_runtime
-                    .clone()
-                    .handle_tool_call(call, cancellation_token),
-            );
+            let tool_future: InFlightFuture<'static> = match provider_tool_origin {
+                Some(origin) => Box::pin(
+                    ctx.tool_runtime
+                        .clone()
+                        .handle_tool_call_with_provider_origin(
+                            call,
+                            cancellation_token,
+                            Some(origin),
+                        ),
+                ),
+                None => Box::pin(
+                    ctx.tool_runtime
+                        .clone()
+                        .handle_tool_call(call, cancellation_token),
+                ),
+            };
 
             output.needs_follow_up = true;
             output.tool_future = Some(tool_future);

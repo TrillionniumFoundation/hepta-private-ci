@@ -103,17 +103,42 @@ fn strip_image_details(items: &mut [ResponseItem]) {
 }
 
 pub struct ResponseStream {
-    pub(crate) rx_event: mpsc::Receiver<Result<ResponseEvent>>,
+    pub(crate) rx_event: mpsc::Receiver<ProviderEventEnvelope>,
     /// Signals the mapper task that the consumer stopped polling before the
     /// provider stream reached its own terminal event.
     pub(crate) consumer_dropped: CancellationToken,
+}
+
+// A ticket can only arrive with its original mapper event. The public Stream
+// deliberately discards it; no call-ID lookup or public provenance constructor.
+#[derive(Debug)]
+pub(crate) struct ProviderEventEnvelope {
+    pub(crate) event: Result<ResponseEvent>,
+    pub(crate) tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+}
+
+impl ProviderEventEnvelope {
+    pub(crate) fn plain(event: Result<ResponseEvent>) -> Self {
+        Self {
+            event,
+            tool_origin: None,
+        }
+    }
+}
+
+impl ResponseStream {
+    pub(crate) async fn next_observed(&mut self) -> Option<ProviderEventEnvelope> {
+        self.rx_event.recv().await
+    }
 }
 
 impl Stream for ResponseStream {
     type Item = Result<ResponseEvent>;
 
     fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        self.rx_event.poll_recv(cx)
+        self.rx_event
+            .poll_recv(cx)
+            .map(|envelope| envelope.map(|envelope| envelope.event))
     }
 }
 
