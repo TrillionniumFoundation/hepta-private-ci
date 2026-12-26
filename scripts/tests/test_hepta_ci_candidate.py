@@ -124,7 +124,6 @@ class CandidatePlanTests(unittest.TestCase):
                 git.assert_not_called()
 
 
-
 class EventMergeWorkflowTests(unittest.TestCase):
     """Run the Ubuntu workflow's Bash/jq guards against real local Git objects."""
 
@@ -155,7 +154,9 @@ class EventMergeWorkflowTests(unittest.TestCase):
         self.endpoint = "repos/TrillionniumFoundation/hepta-private-ci/git/"
         self.responses = {
             self.endpoint + "commits/" + self.event["sha"]: self.event,
-            self.endpoint + "ref/pull/8589/merge": {"object": {"sha": self.event["sha"]}},
+            self.endpoint + "ref/pull/8589/merge": {
+                "object": {"sha": self.event["sha"]}
+            },
         }
         self.responses_path = self.root / "responses.json"
         self.trace = self.root / "trace.jsonl"
@@ -190,7 +191,9 @@ class EventMergeWorkflowTests(unittest.TestCase):
     def git(self, *args):
         return subprocess.check_output(
             ["git", "--no-replace-objects", *args],
-            cwd=self.repo, stderr=subprocess.PIPE, text=True,
+            cwd=self.repo,
+            stderr=subprocess.PIPE,
+            text=True,
         ).strip()
 
     def merge_record(self, tree, parents):
@@ -199,7 +202,8 @@ class EventMergeWorkflowTests(unittest.TestCase):
             args.extend(["-p", parent])
         sha = self.git(*args, "-m", "fixture merge")
         return {
-            "sha": sha, "tree": {"sha": tree},
+            "sha": sha,
+            "tree": {"sha": tree},
             "parents": [{"sha": parent} for parent in parents],
         }
 
@@ -211,18 +215,28 @@ class EventMergeWorkflowTests(unittest.TestCase):
     def run_step(self, script, **overrides):
         self.responses_path.write_text(json.dumps(self.responses))
         env = dict(
-            os.environ, SOURCE_SHA=self.source, BASE_SHA=self.declared_base,
-            EVENT_MERGE_SHA=self.event["sha"], PR_NUMBER="8589",
+            os.environ,
+            SOURCE_SHA=self.source,
+            BASE_SHA=self.declared_base,
+            EVENT_MERGE_SHA=self.event["sha"],
+            PR_NUMBER="8589",
             REPO="TrillionniumFoundation/hepta-private-ci",
-            GH_TOKEN="fixture-only", RUNNER_TEMP=str(self.root / "runner"),
-            GITHUB_ENV=str(self.env_path), FIXTURE_TRACE=str(self.trace),
+            GH_TOKEN="fixture-only",
+            RUNNER_TEMP=str(self.root / "runner"),
+            GITHUB_ENV=str(self.env_path),
+            FIXTURE_TRACE=str(self.trace),
             FIXTURE_RESPONSES=str(self.responses_path),
             PATH=str(self.bin) + os.pathsep + os.environ["PATH"],
         )
         env.update(overrides)
         return subprocess.run(
-            ["bash", "-c", script], cwd=self.repo, env=env,
-            capture_output=True, text=True, timeout=15, check=False,
+            ["bash", "-c", script],
+            cwd=self.repo,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
         )
 
     def freeze_base(self):
@@ -247,8 +261,12 @@ class EventMergeWorkflowTests(unittest.TestCase):
         self.assertIn("exact_merge_identity_match=true\n", log.read_text())
 
     def test_event_parent_population_and_source_identity_are_required(self):
-        for parents in ([self.base], [self.base, self.source, self.declared_base],
-                        [self.source, self.base], [self.base, self.declared_base]):
+        for parents in (
+            [self.base],
+            [self.base, self.source, self.declared_base],
+            [self.source, self.base],
+            [self.base, self.declared_base],
+        ):
             with self.subTest(parents=parents):
                 record = dict(self.event, parents=[{"sha": value} for value in parents])
                 self.responses[self.endpoint + "commits/" + self.event["sha"]] = record
