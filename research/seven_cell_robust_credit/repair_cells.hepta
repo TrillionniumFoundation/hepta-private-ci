@@ -1,0 +1,24 @@
+hia-asm.v1 hepta.hia.program.v8 repair
+exports(repair_project)
+fn repair_project(old:u64,vote:u64,wanted:u64) -> (u64) effects(trap) entry(entry)
+block entry(old:u64,vote:u64,wanted:u64)
+  ceiling:u64 = const() {"value":17}
+  one:u64 = const() {"value":1}
+  p:bool = compare.le(old,ceiling)
+  v:bool = compare.lt(vote,ceiling)
+  t:bool = compare.le(wanted,one)
+  pv:bool = bool.and(p,v)
+  ok:bool = bool.and(pv,t)
+  branch ok adjust(old,vote,wanted,one) invalid()
+block adjust(initial:u64,point:u64,target:u64,unit:u64)
+  lower:u64 = int.add.checked(point,unit)
+  missing:bool = compare.gt(initial,point)
+  present:u64 = select(missing,point,initial)
+  absent:u64 = select(missing,initial,lower)
+  needs:bool = compare.eq(target,unit)
+  out:u64 = select(needs,present,absent)
+  ret(out)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
