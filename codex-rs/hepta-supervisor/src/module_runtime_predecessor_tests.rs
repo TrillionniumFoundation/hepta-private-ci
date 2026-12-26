@@ -202,3 +202,71 @@ fn stateless_direct_and_staged_replacements_keep_the_existing_fast_path() {
     assert_eq!(selected.active[0].generation, generation(/*value*/ 2));
     assert!(staged.pending_promotions.is_empty());
 }
+
+#[test]
+fn checkpoint_restore_retains_staged_predecessor_handoff_obligations() {
+    for obligation in [
+        Obligation::Stateful,
+        Obligation::ExternalStateful,
+        Obligation::Domain,
+        Obligation::Effect,
+    ] {
+        let mut owner = replacement(obligation);
+        let candidate = stage_topology(&mut owner);
+        let serving = owner.topology();
+        let witness = RuntimeModulePromotionWitnessV1 {
+            selection_digest: digest("selection"),
+            canary_digest: digest("canary"),
+            handoff_digest: digest("retained-owner-handoff"),
+        };
+        // Use the existing private witness-shape seam and real staging path.
+        // The public host still admits physical handoffs independently.
+        assert_eq!(
+            owner
+                .promote_or_stage(&id("owner"), generation(/*value*/ 2), witness)
+                .expect("staged readiness with predecessor handoff"),
+            serving,
+        );
+        let checkpoint = owner.checkpoint();
+        assert_eq!(checkpoint.pending_promotions.len(), 1);
+        let mut restored = RuntimeModuleSupervisorV1::restore_checkpoint(checkpoint.clone())
+            .expect("retained predecessor and pending readiness");
+        assert_eq!(restored.checkpoint(), checkpoint);
+        assert_eq!(restored.topology(), serving);
+        let mut incomplete = checkpoint;
+        incomplete.pending_promotions[0].witness.handoff_digest = Digest32::ZERO;
+        assert!(matches!(
+            RuntimeModuleSupervisorV1::restore_checkpoint(incomplete),
+            Err(RuntimeModuleSupervisorErrorV1::Registry(
+                RuntimeModuleRegistryError::MissingWriterHandoff,
+            )),
+        ));
+        let selected = restored
+            .finalize_topology_candidate(candidate)
+            .expect("recovered readiness publishes through the existing owner");
+        assert_eq!(selected.active[0].generation, generation(/*value*/ 2));
+    }
+}
+
+#[test]
+fn checkpoint_restore_keeps_stateless_staged_fast_path() {
+    let mut owner = replacement(Obligation::Stateless);
+    let candidate = stage_topology(&mut owner);
+    let serving = owner.topology();
+    assert_eq!(
+        owner
+            .promote_stateless(&id("owner"), generation(/*value*/ 2), digest("canary"))
+            .expect("stateless readiness"),
+        serving,
+    );
+    let checkpoint = owner.checkpoint();
+    assert!(checkpoint.pending_promotions[0].witness.handoff_digest.is_zero());
+    let mut restored = RuntimeModuleSupervisorV1::restore_checkpoint(checkpoint.clone())
+        .expect("stateless readiness survives cold restore");
+    assert_eq!(restored.checkpoint(), checkpoint);
+    let selected = restored
+        .finalize_topology_candidate(candidate)
+        .expect("stateless publication");
+    assert_eq!(selected.active[0].generation, generation(/*value*/ 2));
+    assert!(restored.checkpoint().pending_promotions.is_empty());
+}
