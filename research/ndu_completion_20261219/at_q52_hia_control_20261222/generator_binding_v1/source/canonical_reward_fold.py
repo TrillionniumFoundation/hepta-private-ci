@@ -160,3 +160,100 @@ def score_group(group, target_hex, label, binding, *, work, deadline):
                     need(leaf["image_hex"] is None and leaf["call_index"] is None
                          and leaf["output_evaluated"] is False, "zero_mass_has_no_output")
                     return n, None
+                index = leaf["call_index"]
+                need(leaf["output_evaluated"] is True and type(index) is int
+                     and 0 <= index < len(calls) and index not in used_calls,
+                     "positive_leaf_unique_output")
+                returned = observed_call(calls[index], index, k, route, choices, group["policy"])
+                used_calls.add(index)
+                return n, returned
+            n, call_counts = account.block("admit_leaf/" + str(k),
+                dict(record_units=32, integer_expression_units_reserved=512), admit_leaf)
+            if n == 0:
+                rows.append(dict(leaf_index=k, numerator_hex="0x0", score_evaluated=False,
+                    pixel_numerator_hex=None, quality_numerator_hex=None,
+                    observed_linear_mac=None, argument_numerator_hex=None, exponential160=None))
+                continue
+            def exact_leaf_score():
+                p = pixel_numerator(leaf["image_hex"], clean, weights, pixel_den, account)
+                q = pixel_den - p if token == label else 0
+                cost = call_counts["linear_mac"]
+                argument = account.integer(-5 * (FEE_DENOMINATOR * q - FEE_NUMERATOR * cost * pixel_den))
+                return p, q, cost, argument
+            p, q, cost, argument = account.block("exact_pixel_quality_argument/" + str(k),
+                dict(word_decodes=64, pixel_terms=64, integer_expression_units_reserved=8192),
+                exact_leaf_score)
+            exponential = account.exponential(argument, argument_den)
+            def accumulate():
+                for j, value in enumerate((1, p, q, cost, exponential.lo, exponential.hi)):
+                    totals[j] = account.integer(totals[j] + n * value)
+                for name, value in call_counts.items():
+                    weighted[name] = account.integer(weighted[name] + n * value)
+                    unweighted[name] += value
+                rows.append(dict(leaf_index=k, numerator_hex=hex(n), score_evaluated=True,
+                    pixel_numerator_hex=hex(p), quality_numerator_hex=hex(q),
+                    correct=(token == label), observed_linear_mac=cost,
+                    common_linear_mac=COMMON_MAC, branch_linear_mac=cost - COMMON_MAC,
+                    argument_numerator_hex=hex(argument),
+                    exponential160=interval_record(exponential.lo, exponential.hi)))
+                work["positive_leaves"] += 1
+            account.block("fold_leaf/" + str(k),
+                dict(integer_expression_units_reserved=1024), accumulate)
+
+        def finish():
+            need(totals[0] == D and used_calls == set(range(len(calls)))
+                 and work["positive_leaves"] == len(calls) == old_work["positive_mass_leaves"]
+                 and old_work["zero_mass_leaves"] == 320 - len(calls)
+                 and old_work["calls_started"] == old_work["calls_returned"] == len(calls)
+                 and unweighted == old_work["network_returned"], "reward_complete_law_join")
+            need(work["reward_moment_exp_started"] == work["reward_moment_exp_returned"] == len(calls)
+                 and work["interval_observed"] == {k: v * len(calls) for k, v in EXP_COUNTS.items()},
+                 "complete_reward_exp_graph")
+            denominator = account.integer(D * pixel_den)
+            lo, hi = totals[4] // D, ceil_div(totals[5], D)
+            need(0 < lo <= hi, "positive_reward_moment")
+            budget = max(c["returned"]["linear_mac"] for c in calls)
+            return dict(schema="hepta.canonical-reward.context.v1", profile=PROFILE,
+                policy=group["policy"], index=group["index"], identity=group["identity"],
+                binding=dict(binding), label=label, positive_leaves=len(calls), leaves=rows,
+                pixel_denominator_hex=hex(pixel_den), argument_denominator_hex=hex(argument_den),
+                mass_denominator_hex=hex(D), probability_normalized=True,
+                expectations=dict(
+                    pixel=ratio_record(totals[1], denominator),
+                    quality=ratio_record(totals[2], denominator),
+                    negative_quality=ratio_record(-totals[2], denominator),
+                    raw_linear_mac=ratio_record(totals[3], D),
+                    normalized_linear_mac=ratio_record(totals[3], D * 18000),
+                    net_linear_reward=ratio_record(
+                        FEE_DENOMINATOR * totals[2] - FEE_NUMERATOR * pixel_den * totals[3],
+                        FEE_DENOMINATOR * denominator)),
+                reward_moment160=interval_record(lo, hi),
+                expected_observed_operation_counts={k: ratio_record(v, D) for k, v in weighted.items()},
+                inherited_enumeration_operation_totals=unweighted,
+                common_linear_mac=COMMON_MAC, maximum_observed_path_linear_mac=budget,
+                known_linear_path_budget_pass=(budget <= 18000),
+                known_linear_expected_budget_pass=(totals[3] <= 18000 * D),
+                fee=dict(numerator=FEE_NUMERATOR, denominator=FEE_DENOMINATOR,
+                         source_literal="5e-6", intermediate_rounding=False),
+                eta=5, mathematical_conditional_CE_log=None,
+                original_binary64_scorer_equivalence=None, torch_exp_word_equivalence=None,
+                original_3234_gate_transfer=None, complete_P1078_or_C512_certificate=None,
+                total_physical_cost=None, physical_budget_pass=None, decoder_cost=None,
+                root_ticket_uniformity=None,
+                missing_physical_costs=["root ticket source/selection", "Q52 sampler pricing",
+                    "nonlinear and scalar operation pricing", "output decoder", "delivery overhead"],
+                scope="Exact original formula on saved output/target words; linear-MAC cost profile only.")
+        result = account.block("close_reward_law",
+            dict(integer_expression_units_reserved=8192), finish)
+        need(work["attempted"] == work["returned"], "reward_complete_work")
+        work["completed"] = True
+        return result
+    except BaseException as error:
+        if type(work) is dict and work.get("schema") == new_work()["schema"]:
+            if work.get("first_error") is None:
+                work["first_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+            work["partial_leaf_scores"] = rows
+            work["partial_accumulators_hex"] = [hex(v) for v in totals]
+            work["partial_observed_operation_counts_hex"] = {k: hex(v) for k, v in weighted.items()}
+            work["normalization_and_final_bounds_proven"] = False
+        raise
