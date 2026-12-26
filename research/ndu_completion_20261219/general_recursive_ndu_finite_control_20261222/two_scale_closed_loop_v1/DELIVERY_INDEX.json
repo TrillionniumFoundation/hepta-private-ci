@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.two-scale-bootstrap.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "intended_prefix": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/two_scale_closed_loop_v1",
+  "state": "frozen_source_only_unexecuted",
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob": "9976bd157b9d447961b4daf7738ab188b2179b21",
+    "bytes": 2862,
+    "sha256": "693d46b5d56f2ac2fae4e04311a9c6fccab2477f0b7b080f930236a277a3654c",
+    "lines": 87
+  },
+  "payloads": [
+    {
+      "name": "two_scale_bounds.js",
+      "blob": "967e2d06f6393963757ffc3f5742baef687c2e49",
+      "bytes": 2256,
+      "sha256": "453053b3b8b2e387912b994337d0de075ee4ee4e71bc2fb8c3b64249a5691d8e",
+      "lines": 36
+    },
+    {
+      "name": "two_scale_bootstrap_fixture.js",
+      "blob": "b12039f708c375dd617ee9d222b43813b53ad519",
+      "bytes": 16989,
+      "sha256": "a3ff3c111a5d5d070a2258c3513b185b0485cdbe866337ae38f6119e34170b07",
+      "lines": 252
+    },
+    {
+      "name": "TWO_SCALE_NDU_ZH.md",
+      "blob": "e5f20a0fb99006a8e8e2efed5bc2493d12e44390",
+      "bytes": 16183,
+      "sha256": "33bf7294f5a037f0e1e0df379a37acd8e27123f0ee26bd256efb7f926d89ab53",
+      "lines": 219
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "71c75e891c05b36db9f40bd7af7c28a0eed37bd5",
+      "bytes": 7433,
+      "sha256": "ddc97bb51d481de77972a0defc42e5ed08bd5afa5d611bf144b6d87f7d97dd81",
+      "lines": 100
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "72e35b06e12b92a0427f3dcf02632c3a8d75dbd2",
+      "bytes": 3136,
+      "sha256": "d76c4aea64a552218a83a9ed2d366eb5599c31ca15da5a802376f1b645eb1303",
+      "lines": 87
+    }
+  ],
+  "unchanged_executable_dependencies": [
+    {
+      "name": "ndu_exact_arithmetic_v1.js",
+      "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "factory": "makeNduRationalV1",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102
+    },
+    {
+      "name": "finite_ndu_control_v1.js",
+      "blob": "f38cc5c357a99052ebf306d0df23a4a2c4f87f9e",
+      "factory": "makeFiniteNduControlV1",
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa",
+      "lines": 201
+    },
+    {
+      "name": "finite_critic_update.js",
+      "blob": "51c7d06d8650a44d9b2a97f7333ab78cc91322a2",
+      "factory": "makeFiniteCriticUpdateV1",
+      "bytes": 1613,
+      "sha256": "d9b05ca7f6bf14b7fcd41d0665c2465a656df9d0c2799d4ed1c45f7dd15f5740",
+      "lines": 29
+    }
+  ],
+  "invocation": "runTwoScaleBootstrapFixtureV1(makeNduRationalV1,makeFiniteNduControlV1,makeFiniteCriticUpdateV1,makeTwoScaleBoundsV1)",
+  "expected_normal": {
+    "step_calls": 24,
+    "atoms": 31,
+    "critic_updates": 4,
+    "full_menus": 3,
+    "resource_audits": 5,
+    "positive_paths": 15,
+    "assertions": 64,
+    "committed_finite_epoch_tag": "generator_good"
+  },
+  "major_results": [
+    "Finite DAG policy evaluation is contractive in a rank-weighted norm; critic realization, backup and target drift errors remain explicit.",
+    "Joint gain is bounded below by within-model actor gain plus a signed paired generator gain, under the same objective/root mu and freshly certified resources.",
+    "The fixed nontrivial bootstrap has zero first-fit loss but root Bellman residual 1/16; the second update resolves the new incumbent value.",
+    "A within-model gain 1/32 is outweighed by generator drift -1/16. The joint candidate is rejected despite exact critic and argmax.",
+    "A positive generator proposal is accepted by its signed paired +1/16 certificate, while the absolute drift rule conservatively rejects.",
+    "Positive-path cost 3>2 and a false child budget allocation are separately rejected before any utility or critic update."
+  ],
+  "source_limits": [
+    "The example uses the existing noise_dimension 0/1 finite primitive, not a production neural model.",
+    "Exact synthetic error zeros do not authorize zero unknown production machine/scorer/cost bounds.",
+    "The four slow proposals are fixed, not a claim of generator SGD training convergence.",
+    "The certificate reducer does not independently prove supplied identity/resource booleans.",
+    "All old actual98 and prior experiments remain unchanged and are not rerun."
+  ],
+  "publication_groups": [
+    {
+      "group": 1,
+      "files": [
+        "two_scale_bounds.js",
+        "two_scale_bootstrap_fixture.js"
+      ],
+      "lines": 288
+    },
+    {
+      "group": 2,
+      "files": [
+        "TWO_SCALE_NDU_ZH.md",
+        "PLAN.json"
+      ],
+      "lines": 319
+    },
+    {
+      "group": 3,
+      "files": [
+        "SOURCE_BINDINGS.json",
+        "MANIFEST.json",
+        "DELIVERY_INDEX.json"
+      ],
+      "lines": 308
+    }
+  ],
+  "proofs_read_full": true,
+  "new_payloads_final_readback_equal": true,
+  "author_candidate_runs": 0,
+  "author_H_host_HIA_ref_actions": 0,
+  "actual": null
+}

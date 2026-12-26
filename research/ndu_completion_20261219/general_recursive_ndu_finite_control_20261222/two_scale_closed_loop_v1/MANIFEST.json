@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.two-scale-bootstrap.manifest.v1",
+  "status": "source_only_unexecuted",
+  "payload_count": 5,
+  "payload_bytes": 45997,
+  "payload_lines": 694,
+  "files": [
+    {
+      "name": "two_scale_bounds.js",
+      "blob": "967e2d06f6393963757ffc3f5742baef687c2e49",
+      "bytes": 2256,
+      "sha256": "453053b3b8b2e387912b994337d0de075ee4ee4e71bc2fb8c3b64249a5691d8e",
+      "lines": 36,
+      "full_readback_equal": true
+    },
+    {
+      "name": "two_scale_bootstrap_fixture.js",
+      "blob": "b12039f708c375dd617ee9d222b43813b53ad519",
+      "bytes": 16989,
+      "sha256": "a3ff3c111a5d5d070a2258c3513b185b0485cdbe866337ae38f6119e34170b07",
+      "lines": 252,
+      "full_readback_equal": true
+    },
+    {
+      "name": "TWO_SCALE_NDU_ZH.md",
+      "blob": "e5f20a0fb99006a8e8e2efed5bc2493d12e44390",
+      "bytes": 16183,
+      "sha256": "33bf7294f5a037f0e1e0df379a37acd8e27123f0ee26bd256efb7f926d89ab53",
+      "lines": 219,
+      "full_readback_equal": true
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "71c75e891c05b36db9f40bd7af7c28a0eed37bd5",
+      "bytes": 7433,
+      "sha256": "ddc97bb51d481de77972a0defc42e5ed08bd5afa5d611bf144b6d87f7d97dd81",
+      "lines": 100,
+      "full_readback_equal": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "72e35b06e12b92a0427f3dcf02632c3a8d75dbd2",
+      "bytes": 3136,
+      "sha256": "d76c4aea64a552218a83a9ed2d366eb5599c31ca15da5a802376f1b645eb1303",
+      "lines": 87,
+      "full_readback_equal": true
+    }
+  ],
+  "unchanged_executable_dependencies": [
+    {
+      "name": "ndu_exact_arithmetic_v1.js",
+      "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "factory": "makeNduRationalV1",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102,
+      "full_readback_equal": true
+    },
+    {
+      "name": "finite_ndu_control_v1.js",
+      "blob": "f38cc5c357a99052ebf306d0df23a4a2c4f87f9e",
+      "factory": "makeFiniteNduControlV1",
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa",
+      "lines": 201,
+      "full_readback_equal": true
+    },
+    {
+      "name": "finite_critic_update.js",
+      "blob": "51c7d06d8650a44d9b2a97f7333ab78cc91322a2",
+      "factory": "makeFiniteCriticUpdateV1",
+      "bytes": 1613,
+      "sha256": "d9b05ca7f6bf14b7fcd41d0665c2465a656df9d0c2799d4ed1c45f7dd15f5740",
+      "lines": 29,
+      "full_readback_equal": true
+    }
+  ],
+  "source_scope": "Five new payloads; three existing factories reused byte for byte. Metadata JSON was read; candidate functions were not parsed, imported or executed.",
+  "intended_actual": {
+    "schema": "hepta.two-scale-bootstrap.result.v1",
+    "assertions": 64,
+    "step_calls": 24,
+    "atoms": 31,
+    "critic_updates": 4
+  },
+  "actual": null
+}

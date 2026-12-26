@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.two-scale-bootstrap.plan.v1",
+  "status": "source_only_unexecuted",
+  "intended_prefix": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/two_scale_closed_loop_v1",
+  "invocation": {
+    "owner": "Root only",
+    "method": "One bounded in-session JavaScript invocation after exact source reads; no host/H/HIA/model imports.",
+    "load_order": ["ndu_exact_arithmetic_v1.js", "finite_ndu_control_v1.js", "finite_critic_update.js", "two_scale_bounds.js", "two_scale_bootstrap_fixture.js"],
+    "call": "runTwoScaleBootstrapFixtureV1(makeNduRationalV1,makeFiniteNduControlV1,makeFiniteCriticUpdateV1,makeTwoScaleBoundsV1)",
+    "number_of_calls": 1,
+    "retries": 0,
+    "candidate_executed_by_author": false,
+    "old_98_or_20_or_42_or_74_replayed": false
+  },
+  "fixed_model": {
+    "state_order": ["L", "R", "root"],
+    "ranks": [0, 0, 1],
+    "path_budgets": [1, 1, 2],
+    "root_mu": ["1"],
+    "terminal_generator": "g(theta)=1-theta",
+    "driver": "f(y,z)=1/2-y/2+z/8; h=1; clip=[0,2]",
+    "root_refine": {"p": ["1/2", "1/2"], "m": ["-1", "1"], "immediate_path_costs": [1, 1], "covariance": "1", "brackets": ["3/8", "5/8"], "lipschitz": "1/2"},
+    "root_alternative_emit": {"terminal": "31/32", "path_cost": 2},
+    "resource_order": ["synthetic_risk_mark", "negative_quality_mark", "pixel_mark", "physical_cost_units"],
+    "root_resource_budget": ["1", "0", "1/4", "2"],
+    "resource_semantics": "Defined finite marks. The constant first mark is not an eta5 moment of the general-recursive objective; toy cost units are not measured production MAC.",
+    "incumbent_policy": [0, 0, 0],
+    "initial_critic": ["1", "1", "1"],
+    "slow_proposal_count": 4,
+    "comparison_checkpoint": "Every proposal independently compares to the same immutable old epoch; no re-ranking or tuning after results.",
+    "critic_training": "Four exact tabular stopped-target half-squared-loss gradient updates; learning rate=1.",
+    "generator_training_scope": "Four predetermined scalar/metadata proposals with acceptance certificates. No generator SGD, network optimization or convergence result is experimentally claimed."
+  },
+  "profiles": [
+    {"name": "old", "theta": "0", "leaf_costs": [1, 1], "leaf_pixels": ["1/4", "1/4"], "child_pixel_promises": ["1/4", "1/4"]},
+    {"name": "drift_bad", "theta": "1/8", "leaf_costs": [1, 1], "leaf_pixels": ["1/4", "1/4"], "child_pixel_promises": ["1/4", "1/4"]},
+    {"name": "generator_good", "theta": "-1/8", "leaf_costs": [1, 1], "leaf_pixels": ["1/4", "1/4"], "child_pixel_promises": ["1/4", "1/4"]},
+    {"name": "lift_bad", "theta": "0", "leaf_costs": [2, 1], "leaf_pixels": ["1/4", "1/4"], "child_pixel_promises": ["1/4", "1/4"]},
+    {"name": "allocation_bad", "theta": "0", "leaf_costs": [1, 1], "leaf_pixels": ["3/8", "3/8"], "child_pixel_promises": ["3/8", "1/8"]}
+  ],
+  "fixed_oracles": {
+    "baseline_values": ["1", "1", "1"],
+    "drift_bad": {
+      "target_rounds": [["7/8", "7/8", "1"], ["7/8", "7/8", "15/16"]],
+      "loss_before": ["1/64", "1/512"], "loss_after": ["0", "0"],
+      "root_residual_after_first_fit": "1/16",
+      "selected": [0, 0, 1], "within_gain": "1/32", "model_gain": "-1/16", "joint_gain": "-1/32",
+      "accepted": false, "reason": "no_certified_joint_gain", "critic_stale_for_candidate": true
+    },
+    "generator_good": {
+      "target_rounds": [["9/8", "9/8", "1"], ["9/8", "9/8", "17/16"]],
+      "loss_before": ["1/64", "1/512"], "loss_after": ["0", "0"],
+      "root_residual_after_first_fit": "1/16",
+      "selected": [0, 0, 0], "within_gain": "0", "model_gain": "1/16", "joint_gain": "1/16",
+      "paired_accepted": true, "absolute_bound_accepted": false, "absolute_gain_lower": "-1/16"
+    },
+    "tracking_for_each_computable_proposal": {
+      "kappa": "1/2", "state_weights": ["1", "1", "2"], "alpha": "1",
+      "frozen_block_backup_error": "0", "fit_realization_error": "0", "within_block_target_drift": "0",
+      "exact_weighted_errors": ["1/8", "1/32", "0"],
+      "certified_upper_bounds": ["1/8", "1/16", "1/32"],
+      "note": "Zeros follow from the declared exact finite block, not assumed zero production error."
+    },
+    "lift_bad": {"positive_path_costs": [3, 2, 2], "reason": "path_budget_no_legal_lift", "step_calls": 0, "critic_updates": 0, "utility": null, "alternate_emit_feasible": true},
+    "allocation_bad": {"parent_promised_pixel": "1/4", "right_child_actual": "3/8", "right_child_promise": "1/8", "right_margin": "-1/4", "root_actual_pixel": "3/8", "root_margin": "-1/8", "reason": "conditional_allocation_no_child_witness", "step_calls": 0, "critic_updates": 0, "utility": null, "alternate_emit_feasible": true},
+    "committed_epoch": "generator_good",
+    "assertions": 64,
+    "oracle_basis": "Hand derivation in TWO_SCALE_NDU_ZH.md; no author numerical execution."
+  },
+  "expected_normal_work": {
+    "step_calls": 24, "actions": 24, "atoms": 31, "neural_units": 0, "states": 0, "q32_products": 0, "policies": 0,
+    "critic_updates": 4, "target_passes": 4, "full_menus": 3, "resource_audits": 5, "resource_rows": 25,
+    "positive_paths": 15, "identity_checks": 26, "generator_commits": 1, "assertions": 64,
+    "partition": {"baseline_menu": 4, "drift_bad_targets": 6, "generator_good_targets": 6, "drift_bad_menu": 4, "generator_good_menu": 4, "resource_rejected_steps": 0},
+    "exact_arithmetic_actual": null
+  },
+  "ceilings": {
+    "outer": {"step_calls": 24, "critic_updates": 4, "target_passes": 4, "full_menus": 3, "resource_audits": 5, "resource_rows": 25, "positive_paths": 15, "identity_checks": 26, "generator_commits": 1, "assertions": 64},
+    "per_step": {"integer_ops": 40000, "gcd_steps": 20000, "rational_ops": 5000, "comparisons": 5000, "input_rationals": 64, "states": 0, "actions": 1, "atoms": 2, "neural_units": 0, "q32_products": 0, "policies": 0},
+    "reductions": {"integer_ops": 1000000, "gcd_steps": 500000, "rational_ops": 100000, "comparisons": 50000, "input_rationals": 4096, "states": 0, "actions": 0, "atoms": 0, "neural_units": 0, "q32_products": 0, "policies": 0},
+    "aggregate_reserved": {"integer_ops": 1960000, "gcd_steps": 980000, "rational_ops": 220000, "comparisons": 170000, "input_rationals": 5632},
+    "maximum_intermediate_integer_bits": 4096,
+    "input_component_bits": 256,
+    "result_transport_bytes": 3145728,
+    "transport_scope": "Root checks serialized output against this limit before publishing; the finite entry returns an object and performs no file transport.",
+    "wall_clock_hard_limit": null,
+    "clock_scope": "No hidden host timer or claimed hard wall-clock guarantee. Record one observed duration if Root executes."
+  },
+  "failure": {
+    "status": "rejected",
+    "retained": ["phase", "first_error", "exception_name", "models", "baseline", "trials", "checks", "step_calls_with_partial_responses", "all_completed_and_partial_work", "committed_epoch_tag"],
+    "semantics": "A later assertion or cap failure rejects the whole call. A staged committed_epoch tag is finite result data, never external activation.",
+    "retry": false,
+    "uncomputed_resource_rejected_utility": "null"
+  },
+  "dependencies_manifest": "SOURCE_BINDINGS.json",
+  "external_data_inputs": [],
+  "author_actions": {"source_reads": true, "immutable_blobs": true, "candidate_execution": false, "model_imports": false, "H": false, "host": false, "HIA": false, "ref_write": false},
+  "actual": null
+}

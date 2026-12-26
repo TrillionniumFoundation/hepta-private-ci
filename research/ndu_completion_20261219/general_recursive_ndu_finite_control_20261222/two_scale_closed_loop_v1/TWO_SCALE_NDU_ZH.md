@@ -190,3 +190,30 @@ Refine比较括号=(3/8,5/8)，L=1/2、Σ=1。若两个child均v，z=0，root值
 - 第1次同步停止目标为(7/8,7/8,1)，lr1使该批半平方loss从1/64到0，critic变成(7/8,7/8,1)。根仍不是新Bellman固定点。
 - 第2次完整π目标为(7/8,7/8,15/16)，root旧residual为1/16；第2次loss从1/512到0后才精确。
 - 新完整菜单选root Emit31/32，α=0，域内增益G=1/32；π跨epoch S=−1/16，联合根损失1/32。
+
+全law/比较性/critic/argmax/资源门都合法，联合门仍应拒绝。仅把旧actor留在新生成器上得15/16，不能恢复旧根1。对任意小正θ且将固定竞争动作设为1−θ/4，同样有域内增益θ/4、跨epoch净损失θ/4；新源码只用预定1/8，不改参数挑收益。
+
+**正向对照。** θ=−1/8，两个同步target分别为(9/8,9/8,1)及(9/8,9/8,17/16)，相同两次loss序列。新π仍是root最优，G=0、S=1/16，联合门接受。绝对drift规则G−D=−1/16会保守拒绝，paired有符号证书可接受。
+
+**合法lift否例。** 固定第三提案仅将L的Emit实际成本由1改2，root即时cost仍1、root路径预算仍2。正概率1/2的root→L路径成本3，且L只有预算1。旧π不能合法提升；不计算/伪填该非法continuation效用，不能用旧critic和成本表放行。
+
+**重新分配否例。** 固定第四提案的两个child实际pixel都为3/8。给child承诺(3/8,1/8)时，父分配均值1/4通过原root pixel预算；但R唯一动作实际3/8超过承诺1/8，没有child witness。真实root pixel是3/8，也违规。仅核父均值而省child可行性会错收。
+
+四个提案都预先固定、各自对同一old checkpoint比较。负面不被覆盖。初始完整菜单4次step；两个可计算提案各两轮3次π目标加4次完整菜单，共24次step、31atoms、0ReLU、4次critic参数更新。两个资源否例在数值更新前由完整有限资源表拒绝，效用留null，不补算非法模型。
+
+fast范数取κ=1/2、Lbar=1、a=(1,1,2)。两可计算提案的初始weighted error都是1/8，首轮真实error1/32，二轮0；(3)给两轮上界1/16、1/32。后验error依据已付费全菜单及完整DAG验证取得，不当作额外免费model eval。
+
+## 10. 实现边界
+
+加权收缩不证明encoder充分性，不解决forward依赖待求Y/Z的全耦合问题，也不证明神经generator全局最优、continuous FBSDE或生产η5已闭合。
+
+零资源裕量不能吸收未知正误差。更小slow步不能消除常数machine/scorer/费用界或新增超帽正支。需要真实slack、可证明paired cancellation或完整资源证书，不能由旧两输入/LP/资格补出。
+
+two_scale_bounds.js只归约给定证书：tracking不签发κ/η/ξ/Δ，joint不认证传入布尔身份或资源前提。固定fixture用完整有理模型和原step建立其有限前提。生产caller必须提供全部证书和来源。
+
+## 固定来源
+
+[F] FINITE_RECURSIVE_NDU_ZH.md，blob97445b8e5bf430b83ab6fe966c68ff7f89651e66，本轮全文读。
+[B] CONDITIONAL_BUDGET_DP_ZH.md，blob1ae6f0c09df6af5d8196b511666b96aefee5d2fd，本轮全文读。
+[A] 近似改进证明blob1feb5b41d093161c56342078df817dc962b15a2b，本轮全文读；本文扩展其§8跨epoch条件。
+[C] critic/actor索引626447105c8480d7e8045d947a584c31b9006250。Root已报告CRITIC_ACTOR_FIXED133一次98/98，RESULT106864B、SHA3b0d4e88051cf11acd412718c8388396aeacf2b2cb80d7ea0bfe9c8287b83952；本包不重跑，也不冒称独立读取该actual。fit helper原字复用。

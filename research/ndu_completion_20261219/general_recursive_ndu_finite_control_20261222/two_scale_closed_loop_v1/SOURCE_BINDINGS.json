@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.two-scale-bootstrap.source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "unchanged_executable_dependencies": [
+    {
+      "name": "ndu_exact_arithmetic_v1.js",
+      "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "factory": "makeNduRationalV1",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102,
+      "full_readback_equal": true
+    },
+    {
+      "name": "finite_ndu_control_v1.js",
+      "blob": "f38cc5c357a99052ebf306d0df23a4a2c4f87f9e",
+      "factory": "makeFiniteNduControlV1",
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa",
+      "lines": 201,
+      "full_readback_equal": true
+    },
+    {
+      "name": "finite_critic_update.js",
+      "blob": "51c7d06d8650a44d9b2a97f7333ab78cc91322a2",
+      "factory": "makeFiniteCriticUpdateV1",
+      "bytes": 1613,
+      "sha256": "d9b05ca7f6bf14b7fcd41d0665c2465a656df9d0c2799d4ed1c45f7dd15f5740",
+      "lines": 29,
+      "full_readback_equal": true
+    }
+  ],
+  "proof_definitions": [
+    {
+      "name": "finite_definition",
+      "blob": "97445b8e5bf430b83ab6fe966c68ff7f89651e66",
+      "bytes": 16567,
+      "sha256": "686d712ca6e7807c5b8142841ec4cc1fc1d07d75d8019efb73587c6c90eea63b",
+      "lines": 182,
+      "full_text_read_in_this_task": true
+    },
+    {
+      "name": "conditional_budget",
+      "blob": "1ae6f0c09df6af5d8196b511666b96aefee5d2fd",
+      "bytes": 15588,
+      "sha256": "30661a71dc30ad7eae5f585c7eaf7a9d7fd91330be890d3cb5e582b15fa32136",
+      "lines": 191,
+      "full_text_read_in_this_task": true
+    },
+    {
+      "name": "approximate_improvement",
+      "blob": "1feb5b41d093161c56342078df817dc962b15a2b",
+      "bytes": 23559,
+      "sha256": "720d53fdd286112ce45723237dab52ca56be6fa904e9b58d58745e4a2f40f0e8",
+      "lines": 289,
+      "full_text_read_in_this_task": true
+    }
+  ],
+  "prior_fixed_critic_actor": {
+    "index": "626447105c8480d7e8045d947a584c31b9006250",
+    "peer_manifest": "a51f4a934443b9950e944a6cdc84651389fe6a84",
+    "peer_review": "c9a3fc57635f8da3a463c7bb092c4f9880f2f077",
+    "peer_scope": "Received independent report of the prior98 source review; no new two-scale source review inferred.",
+    "root_report": {
+      "identity": "CRITIC_ACTOR_FIXED133",
+      "assertions": 98,
+      "step_calls": 50,
+      "atoms": 56,
+      "relu": 12,
+      "result_bytes": 106864,
+      "result_sha256": "3b0d4e88051cf11acd412718c8388396aeacf2b2cb80d7ea0bfe9c8287b83952",
+      "actual_result_read_in_this_task": false
+    },
+    "reuse": "Only the unchanged finite_critic_update factory; prior98 entry is never called."
+  },
+  "external_data_inputs": [],
+  "source_scope": "Original definitions and dependency source read in full. New finite example is independent; no production-law, neural-global-optimum or eta5 realization claim.",
+  "permissions": {
+    "immutable_blob_creation": true,
+    "H": false,
+    "host": false,
+    "HIA": false,
+    "ref_mutation": false,
+    "candidate_execution": false
+  },
+  "new_actual": null
+}
