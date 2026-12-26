@@ -78,8 +78,10 @@ impl RootPairedTrainingPlanV1 {
         let signed = codex_hepta_authbus::SignedMessage {
             claims: crate::authbus_text_claims(&original.identity.agent_id, ingress)
                 .map_err(io::Error::other)?,
-            signature: crate::authbus_trust::hex_bytes(&ingress.signature_hex)
-                .map_err(io::Error::other)?,
+            signature: codex_hepta_authbus::AuthBusSignature::Ed25519(
+                crate::authbus_trust::hex_bytes::<64>(&ingress.signature_hex)
+                    .map_err(io::Error::other)?,
+            ),
         };
         let request = self
             .training

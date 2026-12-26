@@ -87,25 +87,4 @@ impl AgentdState {
         }
         Ok(micros / 1_000)
     }
-
-    #[cfg(target_os = "linux")]
-    pub(crate) async fn wait_original_app_server_ready(&self) -> Result<(), AgentdError> {
-        loop {
-            let notified = self.app_server_ready_notify.notified();
-            tokio::pin!(notified);
-            notified.as_mut().enable();
-            {
-                let runtime = self.runtime.lock().map_err(poisoned_state)?;
-                if runtime.fenced {
-                    return Err(AgentdError::GenerationFenced(
-                        "original App Server was fenced".into(),
-                    ));
-                }
-                if runtime.app_server_ready {
-                    return Ok(());
-                }
-            }
-            notified.await;
-        }
-    }
 }
