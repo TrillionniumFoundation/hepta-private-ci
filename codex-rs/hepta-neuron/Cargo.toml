@@ -11,7 +11,9 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+# No signed-admission route is activated by the default product graph.
 default = []
+ndu-final-use = ["dep:codex-hepta-contracts"]
 qualification-owned-file-read = ["codex-hepta-infer-core/qualification-owned-file-read"]
 
 [lints]
@@ -19,6 +21,7 @@ workspace = true
 
 [dependencies]
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
+codex-hepta-contracts = { workspace = true, optional = true }
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
 codex-hepta-types = { path = "../hepta-types" }
 hmac = { workspace = true }

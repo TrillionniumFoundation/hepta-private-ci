@@ -8,6 +8,12 @@
 
 use std::fs::File;
 
+#[cfg(any(test, all(unix, feature = "cell-split-operator-bridge")))]
+#[path = "neuron_runtime_authorized.rs"]
+mod authorized;
+#[cfg(any(test, all(unix, feature = "cell-split-operator-bridge")))]
+pub use authorized::neuron_ndu_final_use_binding_v1;
+
 use codex_hepta_neuron::AnchorWitnessStore;
 use codex_hepta_neuron::InferenceControlModelPort;
 use codex_hepta_neuron::NeuronInferenceControlPort;
@@ -50,6 +56,8 @@ where
 {
     runtime: NeuronRuntime<W>,
     inference_control: P,
+    #[cfg(any(test, all(unix, feature = "cell-split-operator-bridge")))]
+    authorization: Option<authorized::NeuronAuthorizationV1>,
 }
 
 impl<W, P> AgentdNeuronOwner<W, P>
@@ -61,6 +69,8 @@ where
         Self {
             runtime,
             inference_control,
+            #[cfg(any(test, all(unix, feature = "cell-split-operator-bridge")))]
+            authorization: None,
         }
     }
 
@@ -68,6 +78,10 @@ where
         &mut self,
         input: NeuronTickInputV1,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        #[cfg(any(test, all(unix, feature = "cell-split-operator-bridge")))]
+        if self.authorization.is_some() {
+            return Err(NeuronRuntimeError::MissingFinalUseAuthorization);
+        }
         let mut model = InferenceControlModelPort::new(&mut self.inference_control);
         self.runtime.tick_with_inference_control(&mut model, input)
     }
@@ -79,6 +93,10 @@ where
         &mut self,
         input: NeuronTickInputV1,
     ) -> Result<PreparedAgentdNeuronTickV1, NeuronRuntimeError> {
+        #[cfg(any(test, all(unix, feature = "cell-split-operator-bridge")))]
+        if self.authorization.is_some() {
+            return Err(NeuronRuntimeError::MissingFinalUseAuthorization);
+        }
         let mut model = InferenceControlModelPort::new(&mut self.inference_control);
         let prepared = self
             .runtime
@@ -93,6 +111,10 @@ where
         &mut self,
         prepared: PreparedAgentdNeuronTickV1,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        #[cfg(any(test, all(unix, feature = "cell-split-operator-bridge")))]
+        if self.authorization.is_some() {
+            return Err(NeuronRuntimeError::MissingFinalUseAuthorization);
+        }
         self.runtime.commit_prepared(prepared.prepared)
     }
 

@@ -27,7 +27,7 @@ qualification-cognitive-write = ["production-cognitive-write"]
 qualification-legacy-learning-write = ["codex-hepta-learning-ledger/qualification-legacy-write"]
 # Opt-in source bridge: independent NDU/Selector preflight before the pinned
 # four-owner CellSplit coordinator. No default serving or release authority.
-cell-split-operator-bridge = ["dep:codex-hepta-operator-acceptance"]
+cell-split-operator-bridge = ["dep:codex-hepta-operator-acceptance", "codex-hepta-neuron/ndu-final-use"]
 
 # Isolated SQLite host qualification; ordinary Agentd never selects this owner.
 qualification-standalone-operations = []
@@ -178,7 +178,7 @@ hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional 
 
 [dev-dependencies]
 codex-extension-api = { workspace = true }
-codex-hepta-neuron = { path = "../hepta-neuron", features = ["qualification-owned-file-read"] }
+codex-hepta-neuron = { path = "../hepta-neuron", features = ["qualification-owned-file-read", "ndu-final-use"] }
 codex-hepta-memory = { workspace = true, features = ["qualification-lease-clock"] }
 insta = { workspace = true }
 codex-hepta-operations = { workspace = true }

@@ -612,6 +612,8 @@ pub use runtime::NeuronRuntime;
 pub use runtime::NeuronShadowRuntime;
 pub use runtime::NeuronShadowRuntimeV1;
 pub use runtime::PreparedNeuronTickV1;
+#[cfg(feature = "ndu-final-use")]
+pub use runtime::neuron_tick_final_use_binding_v1;
 pub use runtime_binding::NeuronRuntimeBindingErrorV2;
 pub use runtime_binding::NeuronRuntimeBindingV2;
 pub use runtime_shadow_types::NeuronShadowConfigV1;

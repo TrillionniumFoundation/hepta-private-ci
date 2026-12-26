@@ -16,6 +16,12 @@ use crate::SparseJournal;
 use crate::runtime_types::*;
 use crate::validate_deletion_rebuild;
 
+#[cfg(feature = "ndu-final-use")]
+#[path = "runtime_authorized.rs"]
+mod authorized;
+#[cfg(feature = "ndu-final-use")]
+pub use authorized::neuron_tick_final_use_binding_v1;
+
 #[path = "runtime_bound.rs"]
 mod bound;
 
