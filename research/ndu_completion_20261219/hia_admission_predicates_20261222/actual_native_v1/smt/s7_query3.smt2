@@ -197,3 +197,172 @@
                   a!22)))
 (let ((a!18 (not (or (= (bvnot a!1) #x0000000000000000)
                      a!2
+                     a!3
+                     a!4
+                     a!6
+                     a!7
+                     a!8
+                     a!9
+                     a!10
+                     a!11
+                     a!12
+                     a!14
+                     a!16
+                     a!17)))
+      (a!25 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 a!5
+                 (bvule abi_word_1 (bvmul #x0000000000000002 abi_word_1))
+                 (bvule abi_word_2 (bvmul #x0000000000000002 abi_word_2))
+                 (bvule (bvmul #x0000000000000002 abi_word_2)
+                        (bvmul #x0000000000000004 abi_word_2))
+                 (bvule (bvmul #x0000000000000004 abi_word_2)
+                        (bvmul #x0000000000000008 abi_word_2))
+                 (bvule (bvmul #x0000000000000008 abi_word_2)
+                        (bvmul #x000000000000000c abi_word_2))
+                 (bvule (bvmul #x000000000000000c abi_word_2)
+                        (bvmul #x000000000000000e abi_word_2))
+                 (bvule (bvmul #x000000000000000e abi_word_2)
+                        (bvadd (bvmul #x000000000000000e abi_word_2) abi_word_0))
+                 (bvule (bvadd (bvmul #x000000000000000e abi_word_2) abi_word_0)
+                        (bvmul #x0000000000000002 abi_word_1))))
+      (a!26 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 a!5
+                 (bvule abi_word_1 (bvmul #x0000000000000002 abi_word_1))
+                 (bvule abi_word_2 (bvmul #x0000000000000002 abi_word_2))
+                 (bvule (bvmul #x0000000000000002 abi_word_2)
+                        (bvmul #x0000000000000004 abi_word_2))
+                 (bvule (bvmul #x0000000000000004 abi_word_2)
+                        (bvmul #x0000000000000008 abi_word_2))
+                 (bvule (bvmul #x0000000000000008 abi_word_2)
+                        (bvmul #x000000000000000c abi_word_2))
+                 (bvule (bvmul #x000000000000000c abi_word_2)
+                        (bvmul #x000000000000000e abi_word_2))
+                 (bvule (bvmul #x000000000000000e abi_word_2)
+                        (bvadd (bvmul #x000000000000000e abi_word_2) abi_word_0))
+                 a!15))
+      (a!27 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 a!5
+                 (bvule abi_word_1 (bvmul #x0000000000000002 abi_word_1))
+                 (bvule abi_word_2 (bvmul #x0000000000000002 abi_word_2))
+                 (bvule (bvmul #x0000000000000002 abi_word_2)
+                        (bvmul #x0000000000000004 abi_word_2))
+                 (bvule (bvmul #x0000000000000004 abi_word_2)
+                        (bvmul #x0000000000000008 abi_word_2))
+                 (bvule (bvmul #x0000000000000008 abi_word_2)
+                        (bvmul #x000000000000000c abi_word_2))
+                 (bvule (bvmul #x000000000000000c abi_word_2)
+                        (bvmul #x000000000000000e abi_word_2))
+                 a!13))
+      (a!28 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 a!5
+                 (bvule abi_word_1 (bvmul #x0000000000000002 abi_word_1))
+                 (bvule abi_word_2 (bvmul #x0000000000000002 abi_word_2))
+                 (bvule (bvmul #x0000000000000002 abi_word_2)
+                        (bvmul #x0000000000000004 abi_word_2))
+                 (bvule (bvmul #x0000000000000004 abi_word_2)
+                        (bvmul #x0000000000000008 abi_word_2))
+                 (bvule (bvmul #x0000000000000008 abi_word_2)
+                        (bvmul #x000000000000000c abi_word_2))
+                 (not (bvule (bvmul #x000000000000000c abi_word_2)
+                             (bvmul #x000000000000000e abi_word_2)))))
+      (a!29 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 a!5
+                 (bvule abi_word_1 (bvmul #x0000000000000002 abi_word_1))
+                 (bvule abi_word_2 (bvmul #x0000000000000002 abi_word_2))
+                 (bvule (bvmul #x0000000000000002 abi_word_2)
+                        (bvmul #x0000000000000004 abi_word_2))
+                 (bvule (bvmul #x0000000000000004 abi_word_2)
+                        (bvmul #x0000000000000008 abi_word_2))
+                 (not (bvule (bvmul #x0000000000000008 abi_word_2)
+                             (bvmul #x000000000000000c abi_word_2)))))
+      (a!30 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 a!5
+                 (bvule abi_word_1 (bvmul #x0000000000000002 abi_word_1))
+                 (bvule abi_word_2 (bvmul #x0000000000000002 abi_word_2))
+                 (bvule (bvmul #x0000000000000002 abi_word_2)
+                        (bvmul #x0000000000000004 abi_word_2))
+                 (not (bvule (bvmul #x0000000000000004 abi_word_2)
+                             (bvmul #x0000000000000008 abi_word_2)))))
+      (a!31 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 a!5
+                 (bvule abi_word_1 (bvmul #x0000000000000002 abi_word_1))
+                 (bvule abi_word_2 (bvmul #x0000000000000002 abi_word_2))
+                 (not (bvule (bvmul #x0000000000000002 abi_word_2)
+                             (bvmul #x0000000000000004 abi_word_2)))))
+      (a!32 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 a!5
+                 (bvule abi_word_1 (bvmul #x0000000000000002 abi_word_1))
+                 (not (bvule abi_word_2 (bvmul #x0000000000000002 abi_word_2)))))
+      (a!33 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 a!5
+                 (not (bvule abi_word_1 (bvmul #x0000000000000002 abi_word_1)))))
+      (a!34 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 a!24
+                 (not a!5)))
+      (a!35 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (bvule (bvadd abi_word_1 abi_word_2)
+                        (bvadd abi_word_1 abi_word_2 abi_word_3))
+                 (not a!24)))
+      (a!36 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))
+                 (not (bvule (bvadd abi_word_1 abi_word_2)
+                             (bvadd abi_word_1 abi_word_2 abi_word_3)))))
+      (a!37 (and (not (= (bvnot a!23) #x0000000000000000))
+                 (not (bvule abi_word_1 (bvadd abi_word_1 abi_word_2))))))
+(let ((a!38 (not (or a!25
+                     a!26
+                     a!27
+                     a!28
+                     a!29
+                     a!30
+                     a!31
+                     a!32
+                     a!33
+                     a!34
+                     a!35
+                     a!36
+                     a!37
+                     (= (bvnot a!23) #x0000000000000000)))))
+  (or a!18 a!38))))))
+
+(check-sat)
