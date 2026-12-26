@@ -123,7 +123,7 @@ pub(super) async fn writer_fixture(temp: &tempfile::TempDir) -> anyhow::Result<W
     let verifier: Arc<dyn ProductionAuthorityVerifier> = Arc::new(Verifier(Arc::clone(&revoked)));
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)?
-        .as_secs() as i64;
+        .as_secs();
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner,
         Sha256Digest::for_bytes(b"authored test grant"),
