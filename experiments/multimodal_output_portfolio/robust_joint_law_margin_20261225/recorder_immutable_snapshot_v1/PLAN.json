@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.robust-recorder.immutable-snapshot-candidate.v1",
+  "status": "source_only_no_qualification_execution",
+  "basis": {
+    "commit": "7dc00f24e0f87bbbf2efd8425c68f37e62729be2",
+    "original_recorder_sha256": "9bdbcfffdaa6575fa82e2493b21b44e0923926f37f1e41b6191cc207fa0eab10",
+    "original_diagnostic_archive_sha256": "348c1005530b9627fe61f4852e9b86447643c39991026b0f704caf8f2b2fe3f1",
+    "original_journal_sha256": "fd1d6e0af91c5c6841e8e7022e42bd7cfe95296eaf2c8c9af8f5ec8a18df48ea",
+    "original_LAST_sha256": "72ce080149a9f09fabc403c4d3d4f666c92692c7e8e99f4c5891f31b5478d3c2"
+  },
+  "change": "Only last_event storage changes to immutable successfully serialized bytes, committed after write_all and fsync; property returns a fresh detached parse.",
+  "preserves": [
+    "all old diagnostic bytes and failures",
+    "numerical source and100-row matrix",
+    "original serialization text format",
+    "write/cap rules and counters"
+  ],
+  "failure_scope": [
+    "A serialization/cap refusal leaves the last committed snapshot unchanged.",
+    "A write or fsync exception does not publish an attempted snapshot as durable.",
+    "Physical partial/full attempted suffix remains in the original journal file and close detects complete_bytes mismatch; no rollback or diagnostic rerun.",
+    "This patch does not make filesystem failure transactional or add recovery/retry; the stopped failure prefix is reported.",
+    "Only single-threaded original Recorder caller scope is claimed."
+  ],
+  "fixed_cases": [
+    "nested_input_mutation",
+    "property_copy_mutation",
+    "two_consecutive_events",
+    "unicode_and_escaped_newline",
+    "serialization_failure",
+    "byte_cap_failure",
+    "partial_write_failure",
+    "fsync_failure",
+    "invoke_return_mutation",
+    "invoke_error_snapshot"
+  ],
+  "execution_plan": {
+    "science_reruns": 0,
+    "diagnostic_calls": 0,
+    "exp_log_solver_model_calls": 0,
+    "qualification_executions_so_far": 0,
+    "maximum_new_qualification_jobs": 1,
+    "requires_parent_publication_before_run": true,
+    "scope": "10 tiny temporary-file I/O and reference-alias fixtures; no saved-law input.",
+    "limits_proposed": {
+      "cpu_seconds": 10,
+      "wall_seconds": 20,
+      "address_space_bytes": 268435456,
+      "output_bytes": 1048576
+    },
+    "preserve": "Every case captures exact journal bytes/last_event/counters/exception before assertion; first failure stops and keeps prefix; no retry."
+  }
+}
