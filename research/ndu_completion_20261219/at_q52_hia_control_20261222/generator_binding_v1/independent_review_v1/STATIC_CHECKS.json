@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.independent-at-hia-source-static-checks.v1",
+  "candidate_executed": false,
+  "H_dispatched": false,
+  "host_write": false,
+  "ref_write": false,
+  "native_load": false,
+  "formal_proof_replayed": false,
+  "patch_and_ELF": {
+    "files": [
+      {
+        "old": "at_profile_control.py",
+        "new": "at_profile_control.py",
+        "hunks": 3,
+        "added": 10,
+        "deleted": 4,
+        "forward_full_equal": true,
+        "reverse_full_equal": true
+      },
+      {
+        "old": "single_path_generate.py",
+        "new": "single_path_generate.py",
+        "hunks": 3,
+        "added": 10,
+        "deleted": 3,
+        "forward_full_equal": true,
+        "reverse_full_equal": true
+      },
+      {
+        "old": "at_profile_study.py",
+        "new": "at_profile_study.py",
+        "hunks": 2,
+        "added": 3,
+        "deleted": 2,
+        "forward_full_equal": true,
+        "reverse_full_equal": true
+      },
+      {
+        "old": "run_at_profile.py",
+        "new": "run_at_hia.py",
+        "hunks": 13,
+        "added": 60,
+        "deleted": 12,
+        "forward_full_equal": true,
+        "reverse_full_equal": true
+      }
+    ],
+    "hunks": 21,
+    "added": 83,
+    "deleted": 21,
+    "elf": {
+      "bytes": 13720,
+      "sha256": "4b4e6b21332945dc750349a3a2e37b2b98ffa46288c10f0c951aa17eeaf046f5",
+      "magic": [
+        127,
+        69,
+        76,
+        70,
+        2,
+        1
+      ],
+      "e_type": 3,
+      "e_machine": 62
+    },
+    "execution": "only string reconstruction/base64 decoding/hashing; no Python/native/model execution"
+  },
+  "metadata_and_integer_accounting": {
+    "source_payloads": 42,
+    "source_payload_bytes": 531078,
+    "native_files": 44,
+    "native_bytes": 559107,
+    "reused_parent_payloads": 32,
+    "loaded_local_modules": 32,
+    "input_files": 15,
+    "input_bytes": 14817999,
+    "named_calls": 120,
+    "named_reserved_max": 30885404,
+    "named_reserved_template": 30793076,
+    "adapter_reserved": 41163,
+    "combined_max": 30926567,
+    "headroom": 2627865,
+    "qual_MAC": 258848,
+    "positive_MAC": 13133440,
+    "total_MAC": 13392288,
+    "FFI": {
+      "positive": 600,
+      "qualification": 18,
+      "bound_nonT": 480,
+      "legacy": 6,
+      "bad_profile": 3
+    },
+    "unchanged_outer_functions": [
+      "need",
+      "pin",
+      "stamp",
+      "checked",
+      "put",
+      "json_bytes",
+      "closed_prior",
+      "admit_history"
+    ],
+    "source_runtime_and_request_paths_equal": true,
+    "future_auth_unfilled": true,
+    "actual_H": null,
+    "method": "Independent literal and integer/JSON bookkeeping only; no candidate evaluation"
+  },
+  "additional_expected_only": {
+    "generation_calls": 1107,
+    "generation_returns": 1102,
+    "designated_generation_rejections": 5,
+    "argument_cases": 8,
+    "argument_case_FFI_calls": 0,
+    "bindings": 1098,
+    "FFI_calls": 618,
+    "FFI_arguments": 1236,
+    "FFI_reference_comparison_slots": 9888,
+    "audit_rows": 1107,
+    "audit_comparison_slots": 26568,
+    "certified_exp_calls": 1,
+    "certified_factor_products": 300,
+    "previous_80_replayed": 0,
+    "normal_output_files": 6,
+    "normal_output_caps_sum": 30539776,
+    "with_late_failure_caps_sum": 31588352,
+    "output_cap": 33554432
+  },
+  "conclusion": {
+    "new_definite_source_blocker_found": false,
+    "actual_run": null,
+    "current_host_loaded_union": null,
+    "current_mapping": null,
+    "wall": null,
+    "memory_peak": null,
+    "total_physical_cost": null
+  }
+}

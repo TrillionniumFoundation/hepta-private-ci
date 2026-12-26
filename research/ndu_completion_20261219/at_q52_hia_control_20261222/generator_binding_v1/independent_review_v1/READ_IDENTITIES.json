@@ -385,3 +385,114 @@
       "sha256": "dde3f6042758d77479a2da875f3380564de967b1cac6ee95e2e69c4d204c4dec",
       "first_last_full_equal": true
     },
+    {
+      "name": "source/training_shape.py",
+      "blob_sha": "58a0f116308069b26c11d826882735d4ca30ebd2",
+      "bytes": 1820,
+      "sha256": "2aa3e865e5841bb7cc1e0369e2b40d72dadad9b26e40ca922c4de634cdb6d1be",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "support/CORE_INDEX.json",
+      "blob_sha": "5f52bb27c5841909d1038d847deabc4303c8adc0",
+      "bytes": 6540,
+      "sha256": "83bb3a30e9c5621d8d6634752e6caf9c904bbffa808e6d8b287880287052402b",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "support/HIA_BINDING.patch",
+      "blob_sha": "de69f8cf797dc20fe69e9d33a644fb2606a5e30e",
+      "bytes": 17652,
+      "sha256": "c55d3afe79145cc62d70721bf0ed629fd1495a68ff9607c4ef8c32dae145eff1",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "support/STATIC_CHECKS.json",
+      "blob_sha": "a1038eab590f56422c9a88ea9728f2ce6ba07b0a",
+      "bytes": 4808,
+      "sha256": "21dd48c162616038a238a09174a9363a4156457e9a59028d6952495e4c219612",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "source/train.py",
+      "blob_sha": "2a953759ed032f5443c8afad7938b97fc77ef81e",
+      "bytes": 15367,
+      "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "source/single_path_cases.py",
+      "blob_sha": "50bbb4f85bf66ddd3e81068893d860b68227f1d2",
+      "bytes": 17303,
+      "sha256": "22c9706f79db6f03ffcb16efcb2993e33ca5ca4b558a6544bb19b7fad3b73bc9",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "support/READ_IDENTITIES.json",
+      "blob_sha": "853adacd44cd2d497792e4e0fb558c87c72e5d90",
+      "bytes": 22515,
+      "sha256": "e929b8d5fbfdcefcfaae68207e17ed16d66701b0bb945d41e0bce2e194003397",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "source/single_law_graph.py",
+      "blob_sha": "36890c634adc6a8cb73dee40aae7ec5a1a620b31",
+      "bytes": 6618,
+      "sha256": "25f27f0d799b98d388e9452f426b851f3a313dfa787d48bdfbb6b2290cb463d0",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "DELIVERY_MANIFEST.json",
+      "blob_sha": "b0b82316eef01e93665f444b805d9d5b0034af4d",
+      "bytes": 17925,
+      "sha256": "55877cbe1c048a0868adeea5fc05815575ade8711fbfedd8911aec8d1d0811e2",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "parents/OUTER_DELIVERY_INDEX.json",
+      "blob_sha": "2277c63817d0cc3d64e3a2b17c28593ef1873d33",
+      "bytes": 18051,
+      "sha256": "f01855d4a85f16ff8c4addec7addb5cecdafca58736e657ed959837acfd30045",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "DELIVERY_INDEX.json",
+      "blob_sha": "f9a9f97c118805c2e974c700191f2c8b14923d38",
+      "bytes": 22402,
+      "sha256": "196e01cfb2c92d90f1fe3a35fddf06c3e7cf1fdf8dc98f49f729cd5ed11a39a3",
+      "first_last_full_equal": true
+    }
+  ],
+  "unique_objects": 65,
+  "unique_bytes": 849358,
+  "full_first_last_readback_equal": true,
+  "semantic_review": {
+    "candidate_python_full": [
+      "source/at_hia_native.py",
+      "source/at_hia_checks.py",
+      "source/at_profile_control.py",
+      "source/single_path_generate.py",
+      "source/at_profile_study.py",
+      "source/run_at_hia.py"
+    ],
+    "candidate_python_lines": 1427,
+    "candidate_python_bytes": 82722,
+    "necessary_reused_python_full": [
+      "source/rescore_runtime.py",
+      "source/recovered_runtime.py",
+      "source/single_path_support.py",
+      "source/at_q52_control.py",
+      "source/at_profile_reward.py",
+      "source/bootstrap.py"
+    ],
+    "necessary_reused_partial": [
+      {
+        "relative": "source/path_comparison_study.py",
+        "scope": "imports, identity_pass and prepare; source lines 1 through 95; old full-tree run is not called by this outer"
+      }
+    ],
+    "parents": "Four complete affected parent Python files and parent delivery index; exact forward/reverse patch reconstruction",
+    "metadata": "All final plan, freeze, manifest, materialization, AUTH, REQUEST, budgets and binding/test scope; saved HIA build/machine evidence identity and limitation review",
+    "other_reused_sources": "Full-byte/hash retrieval and final reread only in this review unless listed above; inherited exact pins do not imply a fresh semantic audit of every old library"
+  }
+}
