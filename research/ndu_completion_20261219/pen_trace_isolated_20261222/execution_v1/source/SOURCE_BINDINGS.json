@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.pen-trace.isolated-source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "Rust": {
+    "source_publication": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+    "source_index": "cde669c0d5c14de42d472e9f0344520db825a55e",
+    "independent_review_index": "28de50e31c0294b8356a2148b9e3fce76bb78171",
+    "complete_source_map": {
+      "blob_sha": "e57e34e53286bdc4ac3caf5b9346a38650d3f459",
+      "bytes": 132856,
+      "sha256": "027b9670b04f19d3d1b16565b10d5fa678c997a0803c89b746caad205b64a960"
+    },
+    "isolated_workspace_plan": "ac8c4306fc87e3cf7cbff7409f76b22e1b1ae6b6",
+    "isolation_normal_publication": "439cbc481f6b6654c6d47311f903e0ef0241df2c",
+    "source_files": 178,
+    "source_bytes": 1930018,
+    "source_binding_digest": "eda5dbd7dcb29edf730d0ce2e6fe48331cfb2848a2f24ae9f26e04a4e87fab82",
+    "root_Cargo": {
+      "blob_sha": "72a81a6ef0ef82fa81a2f4648c5523ffad27f471",
+      "bytes": 1767,
+      "sha256": "3cfaf8392eb85c9162b2c1e02e1c8e4a081f292596d5f0f066f7eac68a2cdc1a"
+    },
+    "lock": {
+      "blob_sha": "e5912875bbb213af85264edac4fd1c81018af62e",
+      "bytes": 5811,
+      "sha256": "817c3697cdb69e797a7780adec0e9b214e938bf56657f1b7ad7b3ab75de2cebc"
+    },
+    "manifest_patch": {
+      "blob_sha": "b997b515c203ece7acec5b6bc090ee855b05d9fd",
+      "bytes": 23945,
+      "sha256": "cd0663e3fbeee51c8aa243b419f154e3b1a4a63e9151a0dff2bc0dd7fbd9fd9e"
+    },
+    "lock_gate": "Registry blocks and checksums are retained; actual --locked --offline must accept the explicit three-workspace-package projection or this stage fails. No lock regeneration."
+  },
+  "runner": {
+    "core_index": {
+      "blob_sha": "0a3e8452b62708f589cc9697180168f41a056913",
+      "bytes": 4897,
+      "sha256": "b13c88d749548f6a19d0e533a956fd2697ecfad9af10e6a4dd001d813c254e94"
+    },
+    "parents": {
+      "run_golden_rust2.py": {
+        "blob_sha": "779733b8879c9d71b17a6c50e1fa7daf0e713981",
+        "bytes": 21961,
+        "sha256": "2fbc9700eec74b435c1c8d2123a656cd530f5a3c542e78744011903bc631af19"
+      },
+      "golden_prepare.py": {
+        "blob_sha": "6ac53d335cae03966a9ac1530948f194fb81fe24",
+        "bytes": 10515,
+        "sha256": "c692421d1a829fa34de357531d2e6fe5042f6b79ec4fb2b5b4d36965f04fc1cf"
+      },
+      "golden_checks.py": {
+        "blob_sha": "bdb0d3eb2f724bcbd1a9987016e80dc6c8af2b73",
+        "bytes": 8312,
+        "sha256": "80f1008232db2cad87627070b6039af1c4d5c3c3c03d81967494e537a604af75"
+      }
+    },
+    "parent_successful_GoldenRust2": "9207d26de8269ce64c50f7861e61635dc5be1d9a",
+    "exact_patch": {
+      "blob_sha": "ebea230507a9cd2b7175d0f8e1e581f51e64e0ef",
+      "bytes": 32530,
+      "sha256": "ba810e43e44f6a139ea610fe49b6ceca39d052430f2d0e94410c6c7b16cad97b"
+    },
+    "patches": [
+      {
+        "new": "run_pen_trace.py",
+        "old": "run_golden_rust2.py",
+        "hunks": 12,
+        "add": 37,
+        "del": 61,
+        "exact_both": true
+      },
+      {
+        "new": "pen_prepare.py",
+        "old": "golden_prepare.py",
+        "hunks": 5,
+        "add": 57,
+        "del": 36,
+        "exact_both": true
+      },
+      {
+        "new": "pen_checks.py",
+        "old": "golden_checks.py",
+        "hunks": 7,
+        "add": 113,
+        "del": 21,
+        "exact_both": true
+      }
+    ],
+    "unchanged_original_modules": {
+      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/byte_inputs.py": {
+        "bytes": 9535,
+        "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757"
+      },
+      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/build_profile.py": {
+        "bytes": 1778,
+        "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e"
+      },
+      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/worker_checks.py": {
+        "bytes": 15909,
+        "sha256": "0cebf7d0c59fdc612c4f9961044eeb140657eb3ba4f1832f64427535589534d1"
+      },
+      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/owned_command.py": {
+        "bytes": 10535,
+        "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e"
+      }
+    }
+  },
+  "compiler_epoch": {
+    "original": "historical Rust/Cargo 1.95 source build retained",
+    "current_profile": {
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+    },
+    "current_profile_path": "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json",
+    "target": "x86_64-unknown-linux-gnu",
+    "new_test_build": true
+  },
+  "source_freeze": {
+    "blob_sha": "c021d0896674c871e6a37b054a170a6debba4c44",
+    "bytes": 10450,
+    "sha256": "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11"
+  },
+  "data": {
+    "model": {
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    "rows": {
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    },
+    "negative_model": {
+      "bytes": 10664,
+      "sha256": "6929994db7f8053cb5a9abd579968c3646acf6edf991ae54aa4d6a079e8848e1"
+    },
+    "negative_model_derivation": "Same fixture with 48 first-head f32::MAX little-endian weights as the original fixed negative test; all other bytes retained."
+  },
+  "actual": {
+    "source_publication": null,
+    "job_id": null,
+    "result": null,
+    "cases": null
+  },
+  "construction": "Only immutable Git reads/writes and pure-JS byte/text reconstruction. No Python/Rust import, AST, compiler, test, model, H or host operation."
+}

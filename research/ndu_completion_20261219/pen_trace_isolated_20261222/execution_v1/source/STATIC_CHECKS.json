@@ -1,0 +1,64 @@
+{
+  "source_files": 178,
+  "source_bytes": 1930018,
+  "binary_files": 2,
+  "source_bundles": 4,
+  "bundles_exact": true,
+  "runtime_files": 8,
+  "runtime_bytes": 2123780,
+  "freeze": {
+    "bytes": 10450,
+    "sha256": "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11"
+  },
+  "external_files": 31,
+  "external_bytes": 2326690,
+  "owner_commands": 5,
+  "exact_tests": [
+    "real_eight_rows_preserve_native_words_and_complete_state",
+    "invalid_input_preserves_original_error_and_zero_model_work",
+    "failed_decoder_keeps_completed_cells_and_attempted_logits"
+  ],
+  "patch": [
+    {
+      "new": "run_pen_trace.py",
+      "old": "run_golden_rust2.py",
+      "hunks": 12,
+      "add": 37,
+      "del": 61,
+      "exact_both": true
+    },
+    {
+      "new": "pen_prepare.py",
+      "old": "golden_prepare.py",
+      "hunks": 5,
+      "add": 57,
+      "del": 36,
+      "exact_both": true
+    },
+    {
+      "new": "pen_checks.py",
+      "old": "golden_checks.py",
+      "hunks": 7,
+      "add": 113,
+      "del": 21,
+      "exact_both": true
+    }
+  ],
+  "candidate_execution": false,
+  "source_binding_digest": "eda5dbd7dcb29edf730d0ce2e6fe48331cfb2848a2f24ae9f26e04a4e87fab82",
+  "patches": [
+    {
+      "name": "run_pen_trace.py",
+      "exact_forward": true,
+      "exact_reverse": true
+    },
+    {
+      "name": "pen_prepare.py",
+      "exact_forward": true,
+      "exact_reverse": true
+    },
+    {
+      "name": "pen_checks.py",
+      "exact_forward": true,
+      "exact_reverse": true
+    }
