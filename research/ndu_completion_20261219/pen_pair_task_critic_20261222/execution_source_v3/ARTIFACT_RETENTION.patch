@@ -170,3 +170,10 @@
 +                            observed=dict(path=str(child),pin=p,metadata=meta)
 +                            need(observed==result["execution_artifacts_after"][child.name],
 +                                 "retained_manifest_metadata_full_join")
++                            files["execution_artifacts/"+child.name]=p
++                        need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,
++                             "compile_evidence_includes_retained_artifacts")
++                        continue
+                     need(path.name in {"workspace","vendor","cargo_home","target","tmp"},"only_owned_build_directories")
+                     continue
+                 files[path.name]=bio.file_identity(path,final,32*1024**2)
