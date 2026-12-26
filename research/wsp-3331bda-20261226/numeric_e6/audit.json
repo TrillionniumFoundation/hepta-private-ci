@@ -1,0 +1,64 @@
+{
+ "ties": {
+  "f16": {
+   "ties_checked": 512,
+   "legacy_closed_bin_with_rejected_endpoint": 128,
+   "half_width_zero": 2.9802322387695312e-08,
+   "legacy_pad_over_half_width_zero": 3.3554432e-05,
+   "legacy_pad_over_half_width_1e_5": 3.3554432e-05
+  },
+  "bf16": {
+   "ties_checked": 512
+  },
+  "f32": {
+   "ties_checked": 512,
+   "legacy_closed_bin_with_rejected_endpoint": 128,
+   "half_width_zero": 7.006492321624085e-46,
+   "legacy_pad_over_half_width_zero": 1.4272476927059599e+33,
+   "legacy_pad_over_half_width_1e_5": 2.199023255552
+  }
+ },
+ "lattice": {
+  "f32": {
+   "q": 0.1875,
+   "r": 0.125,
+   "matching_doses": 1,
+   "matching_words": 1
+  },
+  "f16": {
+   "q": 0.1875,
+   "r": 0.125,
+   "matching_doses": 129,
+   "matching_words": 1
+  },
+  "bf16": {
+   "q": 0.1875,
+   "r": 0.125,
+   "matching_doses": 1025,
+   "matching_words": 1
+  }
+ },
+ "monotonicity": {
+  "argument_limit": 128,
+  "adjacent_pairs": 2248146944,
+  "results": {
+   "native": {
+    "decreases": 2,
+    "first_bad": [
+     1.4999998807907104,
+     1.5,
+     0.9051482677459717,
+     0.9051482081413269
+    ],
+    "largest_drop": 5.960464477539063e-08
+   },
+   "wide": {
+    "decreases": 0,
+    "first_bad": null,
+    "largest_drop": 0
+   }
+  }
+ },
+ "numpy": "2.3.5",
+ "sha256": "fb61c3b5a163f760706f8ff275f0e9f3fb668f6f3a3fe2ad7d1c8bfb783499d7"
+}

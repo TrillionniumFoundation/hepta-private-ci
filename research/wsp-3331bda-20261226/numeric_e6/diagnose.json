@@ -1,0 +1,202 @@
+{
+ "replay": {
+  "single": {
+   "f32_f32": {
+    "n": 64,
+    "tangent_edits": 64,
+    "tangent_exact": 13,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 4.850339675022732e-09,
+    "tangent_miss": 0,
+    "rejected": 2,
+    "proved_extra": 2,
+    "diff_test": 2
+   },
+   "f16_f32": {
+    "n": 64,
+    "tangent_edits": 64,
+    "tangent_exact": 33,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 4.88065251455765e-09,
+    "tangent_miss": 0,
+    "rejected": 2,
+    "proved_extra": 2,
+    "diff_test": 2
+   },
+   "bf16_f32": {
+    "n": 64,
+    "tangent_edits": 64,
+    "tangent_exact": 36,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 1.182455820785e-08,
+    "tangent_miss": 1,
+    "rejected": 44,
+    "proved_extra": 44,
+    "diff_test": 30
+   },
+   "f16_f16": {
+    "n": 64,
+    "tangent_edits": 64,
+    "tangent_exact": 14,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 5.087121833555952e-09,
+    "tangent_miss": 0,
+    "rejected": 4,
+    "proved_extra": 4,
+    "diff_test": 4
+   },
+   "bf16_bf16": {
+    "n": 64,
+    "tangent_edits": 63,
+    "tangent_exact": 13,
+    "tangent_wrong_pass": 1,
+    "tangent_mse": 2.0226738359742134e-08,
+    "tangent_miss": 2,
+    "rejected": 34,
+    "proved_extra": 34,
+    "diff_test": 22
+   }
+  },
+  "clean": {
+   "f32_f32": {
+    "n": 16,
+    "tangent_edits": 0,
+    "tangent_exact": 16,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 0.0,
+    "tangent_miss": 0,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   },
+   "f16_f32": {
+    "n": 16,
+    "tangent_edits": 0,
+    "tangent_exact": 16,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 0.0,
+    "tangent_miss": 0,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   },
+   "bf16_f32": {
+    "n": 16,
+    "tangent_edits": 0,
+    "tangent_exact": 16,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 0.0,
+    "tangent_miss": 0,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   },
+   "f16_f16": {
+    "n": 16,
+    "tangent_edits": 0,
+    "tangent_exact": 16,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 0.0,
+    "tangent_miss": 0,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   },
+   "bf16_bf16": {
+    "n": 16,
+    "tangent_edits": 0,
+    "tangent_exact": 16,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 0.0,
+    "tangent_miss": 0,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   }
+  },
+  "double": {
+   "f32_f32": {
+    "n": 16,
+    "tangent_edits": 16,
+    "tangent_exact": 0,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 9.526344591681785e-05,
+    "tangent_miss": 59,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   },
+   "f16_f32": {
+    "n": 16,
+    "tangent_edits": 16,
+    "tangent_exact": 0,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 9.52990949212752e-05,
+    "tangent_miss": 59,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   },
+   "bf16_f32": {
+    "n": 16,
+    "tangent_edits": 16,
+    "tangent_exact": 0,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 9.476989610482617e-05,
+    "tangent_miss": 56,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   },
+   "f16_f16": {
+    "n": 16,
+    "tangent_edits": 16,
+    "tangent_exact": 0,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 9.530068343084605e-05,
+    "tangent_miss": 59,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   },
+   "bf16_bf16": {
+    "n": 16,
+    "tangent_edits": 16,
+    "tangent_exact": 0,
+    "tangent_wrong_pass": 0,
+    "tangent_mse": 9.477352326116146e-05,
+    "tangent_miss": 56,
+    "rejected": 0,
+    "proved_extra": 0,
+    "diff_test": 0
+   }
+  }
+ },
+ "challenge_extra_probe": {
+  "f32_f32_random_good_pass": 16,
+  "f32_f32_active_good_pass": 16,
+  "f32_f32_random_bad_pass": 16,
+  "f32_f32_active_bad_pass": 0,
+  "f16_f32_random_good_pass": 16,
+  "f16_f32_active_good_pass": 16,
+  "f16_f32_random_bad_pass": 16,
+  "f16_f32_active_bad_pass": 0,
+  "bf16_f32_random_good_pass": 16,
+  "bf16_f32_active_good_pass": 16,
+  "bf16_f32_random_bad_pass": 16,
+  "bf16_f32_active_bad_pass": 0,
+  "f16_f16_random_good_pass": 16,
+  "f16_f16_active_good_pass": 16,
+  "f16_f16_random_bad_pass": 16,
+  "f16_f16_active_bad_pass": 0,
+  "bf16_bf16_random_good_pass": 16,
+  "bf16_bf16_active_good_pass": 16,
+  "bf16_bf16_random_bad_pass": 16,
+  "bf16_bf16_active_bad_pass": 0
+ },
+ "hashes": {
+  "diagnose.py": "64a4ca5d91733cd311ef1a0ad41848510966d42736f4b993d2b00e836fb4c78b",
+  "challenge.py": "8226f3256ddfd3507be8bba00222c0b7364a09c1886cccab22685bcbd16107d8",
+  "stress.py": "c1e37a6a89dcea5f9af09b0371178b155a507e9b54ba284e7ce287ef4fb7e5d2"
+ }
+}
