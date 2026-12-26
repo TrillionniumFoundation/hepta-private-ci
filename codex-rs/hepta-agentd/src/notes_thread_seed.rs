@@ -397,16 +397,27 @@ fn inspect_metadata(receipt: &NotesThreadSeedReceipt) -> Result<String, AgentdEr
         .meta
         .dynamic_tools
         .ok_or_else(|| invalid("original seed catalog was not persisted"))?;
-    if meta.meta.id.to_string() != receipt.thread_id
-        || meta.meta.cwd != receipt.execution_cwd
-        || meta.meta.session_id.to_string() != receipt.app_server_session_id
-        || meta.meta.model_provider.as_deref() != Some(receipt.model_provider.as_str())
-        || catalog != expected
-        || Digest32::of_bytes(&serde_json::to_vec(&catalog)?).to_string() != receipt.catalog_sha256
+    let mismatch = if meta.meta.id.to_string() != receipt.thread_id {
+        Some("thread_id")
+    } else if meta.meta.cwd != receipt.execution_cwd {
+        Some("cwd")
+    } else if meta.meta.session_id.to_string() != receipt.app_server_session_id {
+        Some("session_id")
+    } else if meta.meta.model_provider.as_deref() != Some(receipt.model_provider.as_str()) {
+        Some("model_provider")
+    } else if catalog != expected {
+        Some("catalog")
+    } else if Digest32::of_bytes(&serde_json::to_vec(&catalog)?).to_string()
+        != receipt.catalog_sha256
     {
-        return Err(invalid(
-            "original persisted thread/session/provider/catalog mismatch",
-        ));
+        Some("catalog_sha256")
+    } else {
+        None
+    };
+    if let Some(field) = mismatch {
+        return Err(invalid(&format!(
+            "original persisted thread/session/provider/catalog mismatch ({field})",
+        )));
     }
     Ok(Digest32::of_bytes(&line).to_string())
 }

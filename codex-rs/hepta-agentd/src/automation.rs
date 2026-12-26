@@ -359,6 +359,7 @@ async fn stop_after_automation_error(
         ));
     }
     tracing::error!(error = %error, "Automation scheduler stopped before owner drain");
+    eprintln!("hepta-agentd automation scheduler stopped before owner drain: {error}");
     state.mark_automation_unavailable()?;
     wait_for_cancellation(cancellation).await
 }
@@ -373,6 +374,7 @@ async fn stop_after_recovery_error(
         return Err(error);
     }
     tracing::error!(error = %error, "Automation recovery stopped before owner drain");
+    eprintln!("hepta-agentd automation recovery stopped before owner drain: {error}");
     state.mark_automation_unavailable()?;
     wait_for_cancellation(cancellation).await
 }
