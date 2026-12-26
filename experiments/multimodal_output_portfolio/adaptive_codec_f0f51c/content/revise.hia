@@ -1,0 +1,28 @@
+hia-asm.v2 hepta.hia.program.v8 ndu_output_revision
+fn revise(keep:u32,t:u32,i:u32,a:u32,v:u32,receipt:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  zero:u8 = const 0
+  one:u8 = const 1
+  two:u8 = const 2
+  three:u8 = const 3
+  four:u8 = const 4
+  after_a:u8 = const 11
+  after_v:u8 = const 17
+  deny:u8 = const 255
+  pt:bool = compare.lt(keep,t)
+  wt:u32 = select(pt,t,keep)
+  it:u8 = select(pt,one,zero)
+  pi:bool = compare.lt(wt,i)
+  wi:u32 = select(pi,i,wt)
+  ii:u8 = select(pi,two,it)
+  pa:bool = compare.lt(wi,a)
+  wa:u32 = select(pa,a,wi)
+  ia:u8 = select(pa,three,ii)
+  pv:bool = compare.lt(wa,v)
+  best:u8 = select(pv,four,ia)
+  ra:bool = compare.eq(receipt,after_a)
+  rv:bool = compare.eq(receipt,after_v)
+  trial:u8 = select(rv,best,deny)
+  answer:u8 = select(ra,best,trial)
+  ret(answer)
+end
