@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.q52-native.resource-budget.v1",
+  "status": "proposed finite qualification ceilings; no observed runtime or capacity",
+  "H_seconds": 300,
+  "work_seconds": 240,
+  "final_seconds": 285,
+  "H_memory_max_bytes": 1073741824,
+  "H_cpu_quota_percent": 100,
+  "child_commands": [
+    {
+      "id": "rustc_exact_q52",
+      "count": 1,
+      "seconds": 120,
+      "stdout_bytes": 1048576,
+      "stderr_bytes": 1048576
+    },
+    {
+      "id": "native24",
+      "count": 1,
+      "seconds": 30,
+      "stdout_bytes": 524288,
+      "stderr_bytes": 524288
+    }
+  ],
+  "profile": {
+    "paths": 97,
+    "unique_objects": 97,
+    "manifests": 5,
+    "fixed": 7,
+    "object_bytes_one_pass": 637943421,
+    "fixed_manifest_bytes_one_pass": 89083605,
+    "raw_original_bytes": 64682,
+    "original_ns_integrity": "raw original text is reused byte-for-byte; only Python integer JSON decoding compares actual snapshots; no JS Number reserialization"
+  },
+  "named_reader": {
+    "returned_bytes_plus_reserved_Owner_stdout_cap": 4294967296,
+    "read_calls_cap": 32768,
+    "max_request_each": 1048576,
+    "requested_byte_bound": 34359738368,
+    "known_complete_read_components_upper_bytes": {
+      "source_before_after": 749416,
+      "compiler_snapshot_before_after": 1454081612,
+      "owner_runtime_before_after": 37936908,
+      "original_profile_parse": 64682,
+      "saved_inputs_parse": 184894,
+      "AUTH_twice_max": 131072,
+      "two_Owner_receipts_max": 2097152,
+      "two_Owner_complete_stream_pairs_max": 3145728,
+      "two_Owner_stdout_unmetered_reserved": 1572864,
+      "two_argv_jsons_max": 131072,
+      "retained_artifact_four_full_reads_max": 67108864,
+      "output_inventory_max": 134217728,
+      "output_readbacks_with_failed_marker_max": 3342336
+    },
+    "known_complete_read_sum_with_output_caps": 1704764328,
+    "bootstrap_separate_requested_cap": 16777216,
+    "bootstrap_opens_cap": 68,
+    "scope": "explicit byte reader + two reserved complete Owner stdout readbacks. Not rustc's implicit filesystem IO or total physical IO; arbitrary short reads remain bounded by call cap."
+  },
+  "writer": {
+    "byte_reader_write_cap": 67108864,
+    "Owner_direct_streams_cap": 3145728,
+    "rustc_child_output_accepted_executable_cap": 16777216,
+    "scope": "retention and JSON writes charged by original byte writer; Owner streams separately capped. Compiler temporary writes are observed under sampled disk limits, not claimed to be byte-writer writes."
+  },
+  "disk": {
+    "new_root_aggregate_limit": 268435456,
+    "min_free": 536870912,
+    "full_walks_cap": 50,
+    "free_observations_cap": 360,
+    "free_throttle_ns": 1000000000,
+    "Owner_full_sample_interval_ns": 10000000000,
+    "entries_per_walk_cap": 1024,
+    "dirs_per_walk_cap": 256,
+    "depth_cap": 16,
+    "inventory_max_members": 32,
+    "inventory_max_returned_bytes": 134217728,
+    "inventory_each_max_bytes": 67108864,
+    "sampled_not_atomic": true
+  },
+  "accepted_output_caps": {
+    "compiled_ELF": 16777216,
+    "retained_independent_ELF": 16777216,
+    "Owner_streams": 3145728,
+    "Owner_argv": 131072,
+    "Owner_stdin": 0,
+    "Owner_receipts": 2097152,
+    "ADAPTER": 65536,
+    "COMPARISON": 1048576,
+    "RESULT": 2097152,
+    "MANIFEST": 65536,
+    "optional_FINALIZATION_FAILED": 65536
+  },
+  "native_logical_limits": {
+    "calls": 24,
+    "normal_limb_limit": 8192,
+    "zero_budget_case_limit": 0,
+    "completed_calls_expected": 19,
+    "expected_rejects": 5,
+    "complete_call_static_limb_upper": 2390,
+    "completed_call_total_static_limb_upper": 45410,
+    "derivation": "58*18 additions +28*18 negations +41*18 comparisons +4*18 left shifts +24 shifted construction visits +8 high-extraction visits =2390; data rejects occur before decode. C26 visits0 but shifts1.",
+    "JS_step_limit_reused": false,
+    "physical_cost": null
+  },
+  "actual": {
+    "H": null,
+    "wall_seconds": null,
+    "memory": null,
+    "disk_peak": null,
+    "compiler_result": null,
+    "native_result": null
+  },
+  "accepted_output_with_failed_marker_max_bytes": 42270720,
+  "accepted_output_normal_max_bytes": 42205184,
+  "materialization": {
+    "native_source_file_count": 18,
+    "native_source_bytes": 374708,
+    "AUTH_cap": 65536,
+    "max_source_plus_AUTH_bytes": 440244,
+    "source_files_compile_only": 8,
+    "execution_in_materialization": false
+  }
+}

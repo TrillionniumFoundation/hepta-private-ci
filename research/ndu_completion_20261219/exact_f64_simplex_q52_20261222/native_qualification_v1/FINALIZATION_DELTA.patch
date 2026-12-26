@@ -1,0 +1,20 @@
+--- a/run_q52_native.py
++++ b/run_q52_native.py
+@@ -188,6 +188,7 @@
+         for name in ("commands", "compiled", "execution_artifacts", "tmp"):
+             (OUT/name).mkdir(mode=0o700)
+         sync_dir(OUT)
++        sync_dir(ROOT)
+         runtime_snapshot(work, record["owner_runtime_before"])
+         expected, profile_row = read_json(SOURCE/"COMPILER_PROFILE.original.json",
+                                          work, PROFILE_PIN)
+@@ -302,7 +303,8 @@
+             "passed": record["passed"], "first_error": record["first_error"],
+             "cleanup_errors": record["cleanup_errors"], "commands": len(checks.OBSERVED),
+             "actual_native_calls": record["actual_native_calls"],
+-            "io_after_outputs": dict(bio.IO), "elapsed_seconds": time.monotonic()-started,
++            "io_after_outputs": dict(bio.IO), "io_cleanup_after_outputs": list(bio.CLEANUP),
++            "elapsed_seconds": time.monotonic()-started,
+             "no_retry": True}
+         print(json.dumps(terminal, sort_keys=True, separators=(",", ":"), allow_nan=False),
+               flush=True)
