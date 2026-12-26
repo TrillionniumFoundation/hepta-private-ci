@@ -115,3 +115,41 @@
         "name": "SOURCE_BINDINGS.json",
         "hunks": 1,
         "adds": 12,
+        "dels": 1,
+        "forward_equal": true,
+        "reverse_equal": true
+      }
+    ]
+  },
+  "mathematical_review": {
+    "conditions": "bounded F_tau terminal; progressive uniform Lipschitz y driver; complete usual filtration and total martingale; bounded monotone Lipschitz reset, all forced-terminal HJB boundary conditions",
+    "hand_results": {
+      "duration": "3/4 versus 11/16",
+      "observation": "2/3 versus 4/7; gap 2/21; quarter 8/15; boundary 2",
+      "reset": "RE 1/4 feasible; RR 9/32 infeasible",
+      "nonrectangular": "511/1024 versus 511/1026, pasted coordinate 511/2052 below 511/2048"
+    },
+    "fixed_case_refinement": "Four repeated numerical checks replaced before first run by quarter-flow, clip boundary, and both zero-mean martingale jumps."
+  },
+  "execution_scope": {
+    "new_fixed_cases": 4,
+    "assertions": 64,
+    "finite_step_calls": 5,
+    "expected_complete": 4,
+    "expected_designated_step_rejection": 1,
+    "expected_total_rejections": 2,
+    "invocations_allowed": 1,
+    "old_qualifications": 0,
+    "exp": 0,
+    "log": 0,
+    "model": 0,
+    "H": 0,
+    "host": 0,
+    "HIA": 0,
+    "output_bytes_cap": 262144,
+    "hard_wall_or_RSS_claim": false
+  },
+  "production_unknowns_preserved": true,
+  "independent_peer_review": null,
+  "new_result": null
+}
