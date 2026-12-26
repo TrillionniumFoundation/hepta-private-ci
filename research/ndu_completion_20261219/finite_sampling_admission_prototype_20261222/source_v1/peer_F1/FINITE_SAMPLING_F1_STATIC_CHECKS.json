@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.independent.finite-sampling-F1-static.v1",
+  "candidate_execution": false,
+  "scope": "F1 amendment and rank gate only",
+  "patches": [
+    {
+      "patch": "SAMPLING_r2.patch",
+      "files": [
+        {
+          "name": "FINITE_CONDITIONAL_SAMPLING_NDU_ZH.md",
+          "hunks": 5,
+          "added": 6,
+          "removed": 4,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "FINITE_SAMPLING_ADMISSION_CONTRACT.json",
+          "hunks": 5,
+          "added": 17,
+          "removed": 5,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ],
+      "total": {
+        "hunks": 10,
+        "added": 23,
+        "removed": 9
+      }
+    },
+    {
+      "patch": "ENCODER_v5.patch",
+      "files": [
+        {
+          "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+          "hunks": 3,
+          "added": 4,
+          "removed": 2,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "STATE_TRAIN_INFER_CONTRACT.json",
+          "hunks": 4,
+          "added": 10,
+          "removed": 7,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ],
+      "total": {
+        "hunks": 7,
+        "added": 14,
+        "removed": 9
+      }
+    }
+  ],
+  "findings": {
+    "F1_closed_for_adjacent_profile": true,
+    "all_continuation_edges_adjacent_required": true,
+    "early_terminal_error_single_owner": true,
+    "identity_padding_recompute_required": true,
+    "original_policy_and_work_preserved_as_explicit_obligation": true,
+    "zero_frequency_rank_gate_unconditional": true,
+    "nodewise_corollary_mathematically_valid_not_implemented": true,
+    "TV_and_S7_blocks_unchanged": true,
+    "all_11_cases_executed": false,
+    "full_new_arithmetic_kernel_peer_claimed": false
+  },
+  "C11": {
+    "input_identity": {
+      "bytes": 2792,
+      "sha256": "e0afb1b625cb9fb64cd781fd9d1155f061b1eb90ab59a7677784a0c00dbe26e5",
+      "lines": 1
+    },
+    "expected_error": {
+      "code": "NonAdjacentRank",
+      "stage": "structural_budget",
+      "row": "r0L",
+      "atom": "a0"
+    },
+    "declared_structural": {
+      "parses": 1,
+      "rows_entered": 1,
+      "rows_completed": 0,
+      "counts_checked": 3,
+      "atoms_checked": 1,
+      "rank_steps": 0
+    },
+    "reason": "full atom loop at lines212-222 checks every child before composition, preserving the current row",
+    "actual": null
+  },
+  "counterexample_preserved": {
+    "T": 3,
+    "L": [
+      1,
+      0,
+      1
+    ],
+    "d": [
+      0,
+      0,
+      0
+    ],
+    "terminal_error": 1,
+    "old_layer_bound_root": 0,
+    "actual_root_difference": 1,
+    "skip_to_nonterminal_rank2": true,
+    "new_unpadded_profile_admissible": false,
+    "new_padded_layer_L1_at_least": 1
+  }
+}

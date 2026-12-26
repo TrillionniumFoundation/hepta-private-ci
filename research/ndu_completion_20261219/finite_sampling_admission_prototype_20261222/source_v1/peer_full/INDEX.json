@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.review.delivery-index.v1",
+  "title": "Independent full static review of finite sampling arithmetic prototype and eleven fixed cases",
+  "status": "complete_static_review_no_candidate_execution",
+  "subject": {
+    "index_blob": "79d4cf4ed206a6628f020192c7e0179740b23219",
+    "index_bytes": 7589,
+    "index_sha256": "bc822baf715d90232702bf52225a132e18d8a906394fcf70476b1876b842d7f7",
+    "kernel_blob": "8e45796ac2b1b72c66b1aa58a8b5675bbacf4bd4",
+    "driver_blob": "ee0204b9b967d48a50dfc38026b2657e464c43c0",
+    "inputs_blob": "44a9223ded0715309c430503bf30b682a5ba4fcc"
+  },
+  "prior_scope_preserved": {
+    "index": "5a216362dc75b04bce13c32710ada5e62aa99eef",
+    "sampling_F1_report": "d32e4c7c29d9454af7f3fd0e0aee2c670605bd8d",
+    "statement": "Earlier F1-only scope is unchanged; this is a separately created full source/driver/input review."
+  },
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob_sha": "c19432de251c2128a249a56fc1255b3ab65a6401",
+    "bytes": 1084,
+    "sha256": "0294ffa63cf3094bd0499c1de904f926fa80aac1efbd17f1b2f861f882062c1d",
+    "full_readback_equal": true
+  },
+  "files": [
+    {
+      "name": "FINITE_SAMPLING_FULL_STATIC_REVIEW.md",
+      "bytes": 15479,
+      "sha256": "24ca12d8212bfff96fa9b5dcc3fcc61979d452c9e26a0149995ca4b0453904fa",
+      "blob_sha": "c6a1540d68e0b3bbb7d31c04eab766aa2d3ed709",
+      "full_readback_equal": true
+    },
+    {
+      "name": "STATIC_CASE_AUDIT.json",
+      "bytes": 15309,
+      "sha256": "be1adbafb8120b6cf85f7caceb97b8689a6ea096cf58581995fe74f3498ba342",
+      "blob_sha": "590e6cf96f714532194b2251ef0f30682494eb73",
+      "full_readback_equal": true
+    },
+    {
+      "name": "READS.json",
+      "bytes": 2693,
+      "sha256": "e6b581d19272d3df58eb5a0f03a28ab7dfcd587352f2a679e25c3914e085d2c2",
+      "blob_sha": "9022fe13452f8d1e9c08730b7b9d0bb4910c1d6d",
+      "full_readback_equal": true
+    }
+  ],
+  "source_read_scope": {
+    "objects": 8,
+    "bytes": 170025,
+    "kernel_lines": 292,
+    "driver_lines": 101,
+    "fixed_cases": 11,
+    "all_full_first_final_bytes_equal": true
+  },
+  "finding": {
+    "definite_source_blockers": [],
+    "source_changes_requested": [],
+    "static_expected_verdicts": {
+      "accepted": 2,
+      "designated_rejects": 9
+    },
+    "static_structural_totals": {
+      "parses": 11,
+      "rows_entered": 22,
+      "rows_completed": 16,
+      "counts_checked": 63,
+      "atoms_checked": 57,
+      "rank_steps": 6
+    },
+    "static_driver_checks": 328,
+    "static_driver_serializations": 47
+  },
+  "principal_boundaries": [
+    "accepted=true is conditional arithmetic admission, not verified sampling/lift/runtime hypotheses.",
+    "All zero-frequency structural atoms enter adjacent-rank and path-budget checks and capital spans.",
+    "128-bit checks precede fraction reduction; mathematically reducible intermediates may be refused.",
+    "One scalar risk column and synthetic finite fixed cases do not establish all production risks or global NDU optimality.",
+    "No normal-path execution, exact actual low-level counters, native/HIA parity or empirical confidence guarantee is supplied."
+  ],
+  "operations": {
+    "source_json_hash_bookkeeping": true,
+    "candidate_function_construction": 0,
+    "candidate_execution": 0,
+    "fixed_driver_execution": 0,
+    "model_execution": 0,
+    "H": 0,
+    "host_commands": 0,
+    "normal_ref_mutations": 0
+  },
+  "actual_qualification": null
+}
