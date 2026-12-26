@@ -14,3 +14,90 @@
     "test_stream_bytes_each": 1048576,
     "owner_commands": 10,
     "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "python_write_bytes": 1073741824,
+    "controlled_metadata_bytes": 33554432,
+    "new_owned_disk_bytes": 12884901888,
+    "free_reserve_bytes": 2147483648,
+    "artifact_bytes": 536870912,
+    "evidence_files": 64,
+    "evidence_bytes": 100663296,
+    "source_copy_files": 10492,
+    "source_copy_bytes": 110705193,
+    "cache_copy_files": 2268,
+    "cache_copy_bytes": 343508292
+  },
+  "reader": {
+    "components": {
+      "source": 221410386,
+      "cache": 841638164,
+      "old_evidence": 17508578,
+      "old_inputs": 10072014,
+      "observation_outputs": 201326592,
+      "runtime": 37931164,
+      "proc": 67108864,
+      "bootstrap_and_new_fixed_input_allowance": 16777216,
+      "observation_receipts_auth_unit_allowance": 8388608
+    },
+    "sum": 1422161586,
+    "reserve": 1610612736,
+    "remaining": 188451150
+  },
+  "compiler_artifact_command": {
+    "components": {
+      "compiler_two_snapshots": 4473162066,
+      "artifact_four_reads": 2147483648,
+      "Owner_returned_stdout_reserved": 26214400,
+      "command_receipts": 10485760,
+      "command_stream_reads": 52428800,
+      "output_inventory_reads": 100663296,
+      "result_extra_read": 12582912,
+      "manifest_extra_read": 12582912,
+      "ancestor_config_allowance": 1048576,
+      "license_allowance": 1048576
+    },
+    "sum": 6837700946,
+    "reserve": 6979321856,
+    "remaining": 141620910
+  },
+  "combined_read_upper_bytes": 8259862532,
+  "combined_read_margin_bytes": 330072060,
+  "read_calls": {
+    "source_full_read_calls": 41954,
+    "cache_primary_full_read_calls": 9412,
+    "cache_alias_full_read_calls_upper": 188,
+    "process_combined_call_cap": 20000,
+    "other_reader_calls_allowance": 2048,
+    "reader_combined_call_bound": 73602,
+    "reader_call_cap": 80000,
+    "runtime_bytes": 18965582,
+    "source_license_count": 1,
+    "source_max_path_components": 10,
+    "cache_max_path_components": 7
+  },
+  "write": {
+    "artifact": 536870912,
+    "Owner_streams": 52428800,
+    "all_metadata": 33554432,
+    "conservative_sum": 622854144,
+    "cap": 1073741824,
+    "Owner_metadata_reserved": 11141120
+  },
+  "metadata": {
+    "cap": 33554432,
+    "one_output_cap": 12582912,
+    "generated_tree_inventory_summary_only": true
+  },
+  "fixed_sources": {
+    "count": 9,
+    "bytes": 141481
+  },
+  "normal_evidence": {
+    "members": 57,
+    "late_failure_additional": 1,
+    "cap_members": 64,
+    "artifact_files_separate_maximum": 1
+  },
+  "normal_read_completion_guarantee_for_unknown_current_processes_or_trees": false,
+  "actual": null
+}

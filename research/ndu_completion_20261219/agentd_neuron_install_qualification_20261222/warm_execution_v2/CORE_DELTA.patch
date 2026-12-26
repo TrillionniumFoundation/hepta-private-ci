@@ -1,0 +1,348 @@
+--- a/run_agentd_neuron.py
++++ b/run_agentd_neuron.py
+@@ -1,4 +1,4 @@
+-"""One original Owner build and eight actual Agentd lib cases in a private full workspace."""
++"""One bounded warm Agentd build, preserved execution artifact and the same eight exact cases."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -9,9 +9,11 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1")
+-SOURCE = ROOT / "source_v1"
+-OUTPUT = ROOT / "run_v1"
+-AUTH_PATH = ROOT / "transport_v1/AUTH.json"
++SOURCE = ROOT / "source_v2"
++OUTPUT = ROOT / "run_v2"
++AUTH_PATH = ROOT / "transport_v2/AUTH.json"
++RETAINED = ROOT / "run_v1"
++OBSERVER_SOURCE = Path("/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1")
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+ TREE_MANIFEST = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5/SOURCE_TREE.json")
+@@ -89,17 +91,22 @@
+         "sha256": "d762324f374a96e8388cac45540c7e2ce79ec11e7de7a0d16f657a33139c50c1"
+     }
+ }
+-SOURCE_NAMES = {"run_agentd_neuron.py", "agentd_prepare.py", "agentd_checks.py",
+-    "AGENTD_PLAN.json", "SOURCE_BUNDLE.json", "SOURCE_MAP_01.json", "SOURCE_MAP_02.json",
+-    "SOURCE_MAP_03.json", "SOURCE_MAP_04.json"}
+-OLD_PY = ("byte_inputs.py", "build_profile.py", "worker_checks.py", "owned_command.py", "worker_inputs.py")
++SOURCE_NAMES = {"run_agentd_neuron.py", "agentd_warm.py", "agentd_checks.py",
++    "owned_command.py", "AGENTD_WARM_PLAN.json", "OWNER_RUNTIME.json",
++    "OWNER7_QUALIFICATION.json", "FAILED_H.json"}
++OLD_PY = ("byte_inputs.py", "build_profile.py", "worker_checks.py")
++OBSERVER_PY = {
++    "observe_agentd.py": {"bytes": 34044, "sha256": "d087fcc49114cff02d483ddd25529f02a67e53af85e0fd6e3b808a304dd1abb9"},
++    "observe_io.py": {"bytes": 11903, "sha256": "9cd52c543183da1f318a1aa70b124cd444c090af0eba813b230dfab9b98f689d"},
++    "observe_process.py": {"bytes": 8028, "sha256": "65c2138c26407b6c414f6aa61ba7b96c1218d06796867a9afb2db458a934566b"},
++}
+ BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
+ OWNER_METADATA_RESERVED = 10 * (1024 ** 2 + 65536)
+ OWNER_STREAM_WRITE_RESERVED = 2 * (16 + 9) * 1024 ** 2
+ META_RESERVED = OWNER_METADATA_RESERVED
+ START = time.monotonic()
+ WORK, FINAL = START + 1680, START + 1760
+-bio = checks = profile_module = inputs_module = prep_module = test_module = None
++bio = checks = profile_module = warm = test_module = None
+ LAST_RESULT = None
+ OUTPUT_CREATED = False
+ 
+@@ -182,22 +189,22 @@
+ 
+ 
+ def main():
+-    global bio, checks, profile_module, inputs_module, prep_module, test_module
++    global bio, checks, profile_module, warm, test_module
+     global LAST_RESULT, OUTPUT_CREATED
+     need(ROOT.resolve(strict=True) == ROOT and stat.S_ISDIR(ROOT.lstat().st_mode),
+          "fixed_plain_parent_before_output_creation")
+     OUTPUT.mkdir(mode=0o700)
+     OUTPUT_CREATED = True
+-    result = {"schema": "hepta.agentd-neuron.qualification-result.v1", "passed": False,
++    result = {"schema": "hepta.agentd-neuron.warm-qualification-result.v2", "passed": False,
+         "first_error": None, "cleanup_errors": [], "passed_cases": 0,
+-        "phases": {n: "not_run" for n in ("admission", "prepare", "rust")},
++        "phases": {n: "not_run" for n in ("admission", "warm", "rust")},
+         "inputs_before": {}, "inputs_after": {}, "compiler_snapshots": {},
+         "old_worker40_replayed": False, "Native35_replayed": False, "CLI_calls": 0,
+-        "pretrained_weights_used": False, "artifact_before": None, "artifact_after": None}
++        "pretrained_weights_used": False, "artifact_before": None, "artifact_after": None,
++        "execution_artifact_after": None, "cold_source_copy_calls": 0, "cold_cache_copy_calls": 0}
+     LAST_RESULT = result
+-    expected_inputs, raw_inputs = {}, {}
+-    freeze = plan = expected_profile = authority = meter = preparation = None
+-    files = members = cache_files = pairs = old_tree = cache_manifest = workspace = expected_tree = None
++    freeze = plan = expected_profile = authority = meter = runtime = None
++    files = workspace = target = None
+     phase = "admission"
+     result["phases"][phase] = "started"
+     try:
+@@ -206,112 +213,141 @@
+             sys.argv[1] == "--source-freeze-sha256" and sys.argv[3] == "--authority-sha256" and
+             all(len(v) == 64 and set(v) <= set("0123456789abcdef") for v in (sys.argv[2], sys.argv[4])),
+             "fixed_isolated_Python_and_Root_pins")
+-        need(Path(__file__).resolve() == SOURCE / "run_agentd_neuron.py" and
+-            ROOT.resolve(strict=True) == ROOT, "canonical_fixed_runtime_paths")
++        need(Path(__file__).resolve() == SOURCE / "run_agentd_neuron.py",
++             "canonical_fixed_warm_entry")
+         fr, ar = boot(SOURCE / "SOURCE_FREEZE.json"), boot(AUTH_PATH)
+         need(pin(fr)["sha256"] == sys.argv[2] and pin(ar)["sha256"] == sys.argv[4],
+              "Root_fixed_freeze_authority")
+         freeze, authority = json.loads(fr), json.loads(ar)
+-        need(set(freeze["files"]) == SOURCE_NAMES, "nine_exact_payloads")
+-        for name, expected in freeze["files"].items():
+-            boot(SOURCE / name, expected)
+-        plan = json.loads(boot(SOURCE / "AGENTD_PLAN.json", freeze["files"]["AGENTD_PLAN.json"]))
++        need(set(freeze["files"]) == SOURCE_NAMES and
++             {p.name for p in SOURCE.iterdir()} == SOURCE_NAMES | {"SOURCE_FREEZE.json"},
++             "eight_exact_warm_payloads_and_no_extra_import_file")
++        for name, wanted in freeze["files"].items():
++            boot(SOURCE / name, wanted)
++        plan = json.loads(boot(SOURCE / "AGENTD_WARM_PLAN.json",
++                              freeze["files"]["AGENTD_WARM_PLAN.json"]))
+         paths = {"root": str(ROOT), "source_root": str(SOURCE), "output_root": str(OUTPUT),
+-            "authority": str(AUTH_PATH), "workspace": str(OUTPUT / "workspace"),
+-            "cargo_home": str(OUTPUT / "cargo_home"), "target": str(OUTPUT / "target"),
+-            "tmp": str(OUTPUT / "tmp"), "original_runtime_source": str(OLD_SOURCE),
+-            "original_workspace": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+-            "original_cache": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home"}
+-        need(freeze["schema"] == "hepta.agentd-neuron.qualification-freeze.v1" and
+-            plan["schema"] == "hepta.agentd-neuron.qualification-plan.v1" and
+-            freeze["paths"] == plan["paths"] == paths and plan["limits"] == LIMITS and
+-            freeze["external_files"] == plan["external"] == EXTERNAL and
+-            plan["source_commit"] == SOURCE_COMMIT, "exact_paths_inputs_source_and_limits")
++            "authority": str(AUTH_PATH), "retained_source": str(ROOT / "source_v1"),
++            "retained_output": str(RETAINED), "workspace": str(RETAINED / "workspace"),
++            "cargo_home": str(RETAINED / "cargo_home"), "target": str(RETAINED / "target"),
++            "tmp": str(RETAINED / "tmp"), "execution_artifacts": str(OUTPUT / "execution_artifacts"),
++            "original_runtime_source": str(OLD_SOURCE), "observer_source": str(OBSERVER_SOURCE),
++            "observation_receipts": str(ROOT / "transport_v2/OBSERVATION_RECEIPTS.json")}
++        writes = {"Python": [str(OUTPUT)],
++            "Cargo_generated": [str(RETAINED / n) for n in ("cargo_home", "target", "tmp")],
++            "protected_workspace": str(RETAINED / "workspace"),
++            "protected_old_outputs": str(RETAINED),
++            "other_tasks_writes": False, "cold_copy_or_overlay": False}
++        need(freeze["schema"] == "hepta.agentd-neuron.warm-freeze.v2" and
++            plan["schema"] == "hepta.agentd-neuron.warm-plan.v2" and
++            freeze["paths"] == plan["paths"] == paths and freeze["limits"] == plan["limits"] == LIMITS and
++            freeze["external_files"] == plan["external"] and plan["write_scope"] == writes and
++            plan["source_commit"] == SOURCE_COMMIT and
++            plan["failed_actual_publication"] == "4f9d3ab5a93027bcc8c20094d8726b2d13cd2ba8" and
++            plan["actual"] == {"observation": None, "H": None, "artifact": None, "eight_cases": None},
++            "explicit_warm_paths_epoch_write_scope_and_unchanged_limits")
+         need(set(authority) == {"schema", "approved", "source_freeze_sha256", "paths", "limits",
+-            "source_publication", "Cargo_calls", "new_tests", "workspace_commit",
+-            "old_workspace_target_cache_writes_authorized"} and
+-            authority["schema"] == "hepta.agentd-neuron.qualification-authority.v1" and
++            "source_publication", "Cargo_calls", "new_tests", "workspace_commit", "write_scope",
++            "bounded_writer_scope_accepted", "execution_from_copy_authorized", "observation_actual"} and
++            authority["schema"] == "hepta.agentd-neuron.warm-authority.v2" and
+             authority["approved"] is True and authority["source_freeze_sha256"] == sys.argv[2] and
+             authority["paths"] == paths and authority["limits"] == LIMITS and
+             authority["Cargo_calls"] == 1 and authority["new_tests"] == plan["names"] and
+-            authority["workspace_commit"] == SOURCE_COMMIT and
+-            authority["old_workspace_target_cache_writes_authorized"] is False and
++            authority["workspace_commit"] == SOURCE_COMMIT and authority["write_scope"] == writes and
++            authority["bounded_writer_scope_accepted"] is True and
++            authority["execution_from_copy_authorized"] is True and
+             type(authority["source_publication"]) is str and len(authority["source_publication"]) == 40 and
+             set(authority["source_publication"]) <= set("0123456789abcdef"),
+-            "only_Root_authorized_exact_stage")
++            "Root_explicit_warm_and_copy_execution_authority")
+         for name in OLD_PY:
+             boot(OLD_SOURCE / name, EXTERNAL[str(OLD_SOURCE / name)])
+-        sys.path[:0] = [str(SOURCE), str(OLD_SOURCE)]
++        for name, wanted in OBSERVER_PY.items():
++            boot(OBSERVER_SOURCE / name, wanted)
++        sys.path[:0] = [str(SOURCE), str(OLD_SOURCE), str(OBSERVER_SOURCE)]
+         bio = importlib.import_module("byte_inputs")
+-        checks = importlib.import_module("worker_checks")
+         profile_module = importlib.import_module("build_profile")
+-        inputs_module = importlib.import_module("worker_inputs")
+-        prep_module = importlib.import_module("agentd_prepare")
+-        test_module = importlib.import_module("agentd_checks")
+-        for name in ("byte_inputs", "worker_checks", "build_profile", "owned_command", "worker_inputs"):
++        warm = importlib.import_module("agentd_warm")
++        for name in ("byte_inputs", "build_profile"):
+             need(Path(sys.modules[name].__file__).resolve() == OLD_SOURCE / (name + ".py"),
+                  "original_import_path:" + name)
+-        for name in ("agentd_prepare", "agentd_checks"):
+-            need(Path(sys.modules[name].__file__).resolve() == SOURCE / (name + ".py"),
+-                 "new_import_path:" + name)
+-        need(bio.SOURCE == OLD_SOURCE and not checks.OBSERVED and not checks.RESERVATIONS and
+-            not inputs_module.CACHE_PASSES and
+-            str(inputs_module.CACHE) == paths["original_cache"] and
++        for name in OBSERVER_PY:
++            need(Path(sys.modules[name[:-3]].__file__).resolve() == OBSERVER_SOURCE / name,
++                 "frozen_observer_import_path:" + name)
++        need(Path(warm.__file__).resolve() == SOURCE / "agentd_warm.py" and bio.SOURCE == OLD_SOURCE and
+             bio.READ_CAP == LIMITS["read_bytes"] and bio.READ_CALL_CAP == LIMITS["read_calls"] and
+-            bio.WRITE_CAP == LIMITS["python_write_bytes"], "original_IO_and_fresh_Owner")
+-        # Bootstrap file reads and Owner stream writes are included without weakening old gates.
+-        bio.READ_CAP -= BOOT["read_bytes"]
+-        bio.READ_CALL_CAP -= BOOT["read_calls"]
++            bio.WRITE_CAP == LIMITS["python_write_bytes"], "original_primitives_and_new_warm_helper")
++        warm.initialize(WORK, BOOT)
++        # Disjoint reservations keep the observer reads and compiler/artifact/Owner reads under one 8GiB cap.
++        bio.READ_CAP -= warm.READ_RESERVE
++        bio.READ_CALL_CAP -= warm.CALL_RESERVE
+         bio.WRITE_CAP -= OWNER_STREAM_WRITE_RESERVED
+-        meter = test_module.Meter(OUTPUT)
+-        preparation = prep_module.new_work()
+-        expected_inputs = {**EXTERNAL, **{str(SOURCE / n): p for n, p in freeze["files"].items()},
+-                           str(SOURCE / "SOURCE_FREEZE.json"): pin(fr), str(AUTH_PATH): pin(ar)}
+-        for path, expected in expected_inputs.items():
+-            raw, observed = read(Path(path), expected, WORK)
+-            raw_inputs[path] = raw
+-            result["inputs_before"][path] = observed
++        for path, wanted in {**freeze["external_files"],
++                **{str(SOURCE / n): p for n, p in freeze["files"].items()},
++                str(SOURCE / "SOURCE_FREEZE.json"): pin(fr), str(AUTH_PATH): pin(ar)}.items():
++            warm.take(path, wanted, path in {str(PROFILE), str(SOURCE / "OWNER_RUNTIME.json"),
++                str(SOURCE / "OWNER7_QUALIFICATION.json"), str(SOURCE / "FAILED_H.json")})
++        runtime = warm.document(SOURCE / "OWNER_RUNTIME.json", freeze["files"]["OWNER_RUNTIME.json"])
++        need(runtime["schema"] == "hepta.agentd-warm.Owner7-runtime.v1" and
++            runtime["qualified_owner"] == {"bytes": 18154,
++                "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"} and
++            runtime["warm_owner"] == freeze["files"]["owned_command.py"] ==
++                {"bytes": 18154, "sha256": "a41289b932d1b8e72a9c40c071e42591404a5c3741f524f8017c1d37d0de9b97"} and
++            runtime["cadence_ns"] == 60000000000, "qualified_close_chain_new_cadence_explicit")
++        warm.runtime(runtime["files"], "BEFORE")
++        # New native dependency contents are bound before importing the Owner that loads ctypes.
++        checks = importlib.import_module("worker_checks")
++        test_module = importlib.import_module("agentd_checks")
++        need(Path(checks.__file__).resolve() == OLD_SOURCE / "worker_checks.py" and
++            Path(sys.modules["owned_command"].__file__).resolve() == SOURCE / "owned_command.py" and
++            Path(test_module.__file__).resolve() == SOURCE / "agentd_checks.py" and
++            sys.modules["owned_command"].DISK_INTERVAL_NS == 60000000000 and
++            not checks.OBSERVED and not checks.RESERVATIONS, "unchanged_command_wrapper_new_Owner_pin")
++        qualified = warm.document(SOURCE / "OWNER7_QUALIFICATION.json",
++                                  freeze["files"]["OWNER7_QUALIFICATION.json"])
++        need(qualified["schema"] == "hepta.owner.group-reaping-qualification.v1" and
++            qualified["passed"] is True and qualified["first_error"] is None and
++            qualified["cleanup_errors"] == [] and qualified["source_equal"] is True and
++            qualified["source_before"] == qualified["source_after"] and
++            len(qualified["cases"]) == 7 and all(row["passed"] is True for row in qualified["cases"]),
++            "retained_seven_qualification_result_not_new_cadence_execution")
++        failed = warm.document(SOURCE / "FAILED_H.json", freeze["files"]["FAILED_H.json"])
++        old_status, old_dispatch = json.loads(failed["H_STATUS_utf8"]), json.loads(failed["H_DISPATCH_utf8"])
++        need(failed["publication"] == plan["failed_actual_publication"] and
++            old_status["job_id"] == old_dispatch["start_response"]["job"]["id"] ==
++            "1a2b0e9a25c-d253-2cbe5" and old_status["state"] == "failed" and
++            old_status["exit_code"] == 1 and old_status["output_complete"] is True and
++            old_status["output_durable"] is True and old_status["terminal_publication_confirmed"] is True,
++            "fixed_failed_H_retained")
+         result["source_freeze"], result["authority"] = pin(fr), pin(ar)
+-        old_tree = json.loads(raw_inputs[str(TREE_MANIFEST)])
+-        cache_manifest = json.loads(raw_inputs[str(CACHE_MANIFEST)])
+-        files, members, cache_files, pairs = prep_module.admit(plan,
+-            {n: raw_inputs[str(SOURCE / n)] for n in plan["source_maps"]},
+-            raw_inputs[str(SOURCE / "SOURCE_BUNDLE.json")], old_tree, cache_manifest,
+-            raw_inputs[str(OLD_SOURCE / "CACHE_LINK_PAIRS.json")], preparation, WORK)
+-        workspace = OUTPUT / "workspace"
+-        expected_tree = {n: {k: r[k] for k in ("mode", "bytes", "sha256")} for n, r in files.items()}
+-        need(files["codex-rs/Cargo.lock"]["sha256"] ==
+-            "71937635d074a715049bac1a4bbbfd042423414f91c2652e0d758849739dd756" and
+-            sum(n.startswith("registry/cache/") and n.endswith(".crate") for n in cache_files) == 1087,
+-            "same_original_full_workspace_lock_and_registry_archives")
++        files = warm.admit(authority)
++        workspace, target = RETAINED / "workspace", RETAINED / "target"
++        need(plan["names"] == list(test_module.NAMES) and
++            plan["compile_argv"] == warm.io.decode(warm.RAW[warm.prior.OLD_SOURCE + "/AGENTD_PLAN.json"])["compile_argv"] and
++            files["codex-rs/Cargo.lock"]["sha256"] ==
++            "71937635d074a715049bac1a4bbbfd042423414f91c2652e0d758849739dd756",
++            "same_locked_workspace_and_exact_Cargo_command")
+         result["scope"] = {"source_commit": SOURCE_COMMIT, "source_files": 10492,
+-            "source_bytes": 110705193, "bundle_files": 11, "cache_files": 2268,
+-            "cache_bytes": 343508292, "new_tests": plan["names"], "actual_package": "codex-hepta-agentd",
++            "source_bytes": 110705193, "cache_files": 2268, "cache_bytes": 343508292,
++            "new_tests": plan["names"], "actual_package": "codex-hepta-agentd",
+             "default_features_retained": True, "matrix_fixture_is_deployment_weights": False,
+-            "old_40_or_Native35_replayed": False, "new_full_multimodal_claim": False}
+-        expected_profile = json.loads(raw_inputs[str(PROFILE)])
++            "source_or_cache_copies": 0, "old_40_or_Native35_replayed": False,
++            "new_full_multimodal_claim": False, "target_cache_hit_is_not_predeclared": True}
++        expected_profile = warm.document(PROFILE, EXTERNAL[str(PROFILE)])
+         current = profile_module.snapshot(WORK)
+         result["compiler_snapshots"]["before"] = put("COMPILER_BEFORE.json", current)
+         need(current == expected_profile and current["target"] == "x86_64-unknown-linux-gnu",
+              "full_current_compiler_epoch_before")
+-        inputs_module.cache_snapshot(cache_manifest, WORK)
+-        need(inputs_module.CACHE_PASSES[-1]["complete"] and
+-             len(inputs_module.CACHE_PASSES[-1]["files"]) == 2268 and
+-             inputs_module.CACHE_PASSES[-1]["bytes"] == 343508292, "complete_original_cache_before")
+-        meter.sample(OUTPUT, WORK, strict=True)
+-        meter.admit_headroom(WORK)
+-        result["phases"][phase], phase = "completed", "prepare"
++        meter = test_module.Meter(ROOT)
++        result["phases"][phase], phase = "completed", "warm"
+         result["phases"][phase] = "started"
+-        workspace, expected_tree = prep_module.prepare(files, members, cache_files, pairs,
+-            old_tree, inputs_module.CACHE_PASSES[-1], OUTPUT, preparation, WORK)
+-        result["source_tree"] = put("SOURCE_TREE.json", expected_tree)
++        for kind in ("SOURCE", "CACHE", "TARGET", "TMP"):
++            warm.snapshot(kind, "BEFORE")
++        result["source_tree"] = put("SOURCE_TREE.json", files)
+         result["ancestor_configs_before"] = ancestor_configs(workspace, files, WORK)
+-        result["phases"][phase], phase = "completed", "rust"
+-        result["phases"][phase] = "started"
+         toolchain = Path(current["toolchain"])
+         env = {"PATH": str(toolchain / "bin") + ":/usr/bin:/bin", "LANG": "C.UTF-8",
+-            "LC_ALL": "C.UTF-8", "TMPDIR": str(OUTPUT / "tmp"),
+-            "CARGO_HOME": str(OUTPUT / "cargo_home"), "CARGO_TARGET_DIR": str(OUTPUT / "target"),
++            "LC_ALL": "C.UTF-8", "TMPDIR": str(RETAINED / "tmp"),
++            "CARGO_HOME": str(RETAINED / "cargo_home"), "CARGO_TARGET_DIR": str(target),
+             "CARGO_NET_OFFLINE": "true", "CARGO_TERM_COLOR": "never", "CARGO_INCREMENTAL": "0",
+             "RUST_BACKTRACE": "0", "RUSTC": str(toolchain / "bin/rustc"),
+             "RUSTDOC": str(toolchain / "bin/rustdoc"), "CC": "/usr/bin/x86_64-linux-gnu-gcc-13",
+@@ -319,9 +355,18 @@
+             "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER": "/usr/bin/x86_64-linux-gnu-gcc-13",
+             "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": str(bio.ROOT / "empty_git_config"),
+             "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1"}
++        need(env == warm.io.decode(warm.RAW[warm.prior.OLD + "/RESULT.json"])["approved_environment"],
++             "same_original_actual_Cargo_and_test_environment")
+         result["approved_environment"] = env
+-        meter.sample(OUTPUT, WORK, strict=True)
+-        test_module.run(plan, workspace, OUTPUT, env, current, WORK, meter)
++        meter.sample(ROOT, WORK, strict=True)
++        meter.admit_headroom(WORK)
++        warm.process("BEFORE_CARGO")
++        need(not warm.io.CLEANUP and not bio.CLEANUP, "warm_admission_all_python_closes")
++        warm.STATE["admitted"] = True
++        result["warm_admission"] = put("WARM_ADMISSION.json", warm.STATE)
++        result["phases"][phase], phase = "completed", "rust"
++        result["phases"][phase] = "started"
++        test_module.run(plan, workspace, OUTPUT, target, env, current, WORK, meter)
+         result["phases"][phase], phase = "completed", None
+         result["passed"] = True
+     except BaseException as exc:
+@@ -336,69 +381,51 @@
+             result["cleanup_errors"].append(error)
+             result["first_error"] = result["first_error"] or error
+             result["passed"] = False
+-    if bio is not None:
++    if warm is not None:
++        warm.io.DEADLINE = FINAL
++        if warm.STATE["admitted"]:
++            close_check("bounded_process_after", lambda: warm.process("AFTER"))
+         if expected_profile is not None:
+             def compiler_after():
+                 actual = profile_module.snapshot(FINAL)
+                 result["compiler_snapshots"]["after"] = put("COMPILER_AFTER.json", actual)
+                 need(actual == expected_profile, "full_current_compiler_epoch_after")
+             close_check("compiler_after", compiler_after)
+-        for path, before in result["inputs_before"].items():
+-            def input_after(path=path, before=before):
+-                raw, observed = read(Path(path), expected_inputs[path], FINAL)
+-                result["inputs_after"][path] = observed
+-                need(raw == raw_inputs[path] and observed == before, "input_full_before_after")
+-            close_check("input:" + path, input_after)
+-        if old_tree is not None and preparation is not None and preparation["old_tree_before"] is not None:
+-            def original_tree_after():
+-                bio.tree_identities(prep_module.OLD_TREE, old_tree, FINAL)
+-                actual = prep_module.metadata_digest(prep_module.OLD_TREE, old_tree, FINAL)
+-                preparation["old_tree_after"] = actual
+-                need(actual == preparation["old_tree_before"], "original_source_full_metadata_unchanged")
+-            close_check("original_source_after", original_tree_after)
