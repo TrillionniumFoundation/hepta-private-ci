@@ -125,3 +125,166 @@
       "hunks": 1,
       "added": 1,
       "deleted": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "TEST_PLAN.json",
+      "parent": {
+        "bytes": 28565,
+        "sha256": "97d0a49a114ee73700d082c13f0261d1f860cf398e6e5ed5bfc841ecb43dc11b",
+        "lines": 570
+      },
+      "candidate": {
+        "bytes": 28565,
+        "sha256": "d0fc218e2079300200d21121052532f828b6816b757871a148fa8400cd5b3862",
+        "lines": 570
+      },
+      "hunks": 1,
+      "added": 1,
+      "deleted": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "metadata_deltas": [
+    {
+      "name": "SOURCE_FREEZE.json",
+      "parent": {
+        "bytes": 7100,
+        "sha256": "41c01dcf0b3c0923f900070d3476a4a8e0af9766036adfd9a2919f005f2dd0bf",
+        "lines": 143
+      },
+      "candidate": {
+        "bytes": 8016,
+        "sha256": "b08b1c7ac4cf07bf6e2f13aaec4d2e180f95736c2c4897fd731bade01af86972",
+        "lines": 160
+      },
+      "hunks": 5,
+      "added": 25,
+      "deleted": 8,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "AUTH.cli6.template.json",
+      "parent": {
+        "bytes": 3051,
+        "sha256": "05df45725df9db1c47004f7f616ad23185113ca15811d834f894cf97d3cd8f4d",
+        "lines": 84
+      },
+      "candidate": {
+        "bytes": 3260,
+        "sha256": "39c046ba1faeb52ef18c21653765ff132e90bbdef49561a324472f4ab78fe111",
+        "lines": 91
+      },
+      "hunks": 2,
+      "added": 12,
+      "deleted": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "REQUESTS.json",
+      "parent": {
+        "bytes": 2585,
+        "sha256": "b25251e16c55d25679990579112de3d3db9f467ccb4acd17aa5b47a3029d4925",
+        "lines": 70
+      },
+      "candidate": {
+        "bytes": 4468,
+        "sha256": "a7cfcf16bbc556a4ff1288c3abd362d27742d80632a5e92f05156a1c60fcc903",
+        "lines": 107
+      },
+      "hunks": 3,
+      "added": 48,
+      "deleted": 11,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "MATERIALIZATION_MAP.json",
+      "parent": {
+        "bytes": 13511,
+        "sha256": "7031e5d8bdbf31fb10d66f12610a0af6dfafed091cbffeac636ca497fcebbc67",
+        "lines": 278
+      },
+      "candidate": {
+        "bytes": 14971,
+        "sha256": "9a6657fd09fd252e8358d18c5a7872247ffe3667fc4fc9403b81d0c7241c167c",
+        "lines": 316
+      },
+      "hunks": 3,
+      "added": 98,
+      "deleted": 60,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "BUDGET.json",
+      "parent": {
+        "bytes": 6503,
+        "sha256": "75c56eea31a8116b4c50eca41e0a20f84259bf43438dd125c83296f3ad64065d",
+        "lines": 181
+      },
+      "candidate": {
+        "bytes": 9741,
+        "sha256": "a128cf4caff73f6150146788c43c04266c4c16a4ddbc0d4dd3bd40a809718257",
+        "lines": 252
+      },
+      "hunks": 7,
+      "added": 87,
+      "deleted": 16,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "parent": {
+        "bytes": 9639,
+        "sha256": "aede72b10b5a16bcda136d9e35968a3bbf917f05a2a4e46c855c16048a4b06ce",
+        "lines": 243
+      },
+      "candidate": {
+        "bytes": 9770,
+        "sha256": "25f0b3b98b397b218470ace2a90c17920b1a697d1a83bb9deb4980fbe88e5273",
+        "lines": 200
+      },
+      "hunks": 1,
+      "added": 179,
+      "deleted": 222,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "source": {
+    "payloads": 10,
+    "payload_bytes": 186833,
+    "files_with_freeze": 11,
+    "bytes_with_freeze": 194849,
+    "external_files": 26,
+    "dynamic_unit29_inputs": 4,
+    "dynamic_cache_recovery_inputs": 2,
+    "bootstrap_reads": 17,
+    "strict_disk_roots": 23
+  },
+  "inherited_guards": {
+    "cache_snapshot": "Original worker_inputs.py unchanged; live before/after required",
+    "tree": "10494 files /110737433 bytes, complete before/after",
+    "Owner": "original add9c9520cfbf54fa8cacab0e5a03dda94cb9120 unchanged"
+  },
+  "observations": {
+    "author_python_imports": 0,
+    "author_AST": 0,
+    "author_H": 0,
+    "author_host_writes": 0,
+    "author_ref_writes": 0,
+    "actual_cli7": null,
+    "peer_review": null
+  },
+  "limitations": [
+    "Future repair schema is not asserted by this source. Root must review the fixed full actual JSON, closed H and publication before approving; original live guard remains mandatory.",
+    "Runtime caps are unchanged; completion under them is not promised.",
+    "Fixed later file_info link count14 is not the failed attempt's saved metadata."
+  ]
+}
