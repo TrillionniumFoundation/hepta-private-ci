@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.usps-next512.preparation.root-actual-review.v1",
+  "passed": true,
+  "support": {
+    "job": "1a2b0091a2c-d253-2b19e",
+    "exit_code": 0,
+    "preserved": 4,
+    "created": 14,
+    "written_bytes": 111720,
+    "full_pins_and_same_epoch": 18,
+    "original_failed_support_preserved": true
+  },
+  "science": {
+    "job": "1a2b00a1a08-d253-2b1b8",
+    "request_digest": "0809ecbf4bc1b7d70daae78ce8da4bd57b3407a6c2528670c45a45e5282b53f1",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "EOF": {
+      "stdout": 752,
+      "stderr": 0
+    },
+    "fixed_cases": {
+      "verified": 8,
+      "returns": 2,
+      "expected_rejections": 6,
+      "synthetic_fixture_only": true
+    },
+    "selected_rows": [
+      512,
+      1024
+    ],
+    "identities": [
+      4000512,
+      4001023
+    ],
+    "count": 512,
+    "known_exact_duplicates": 0,
+    "source_epoch_files": 15,
+    "input_epoch_files": 8,
+    "loaded_files": 205,
+    "modules": 230,
+    "mapped_files": 26,
+    "all_full_identities_equal": true,
+    "raw_maps_text_equal": false,
+    "explicit_epoch_IO": {
+      "returned_bytes": 1105609040,
+      "returned_calls": 1848,
+      "reserved_bytes": 1151182704,
+      "reserved_calls": 2258
+    },
+    "whole_outputs_bytes": 1217321,
+    "cohort": {
+      "bytes": 795526,
+      "sha256": "926a700383e676fe0f00cc9d0d34758de531a33a2c173d85723db813353db939",
+      "four_fragments_reconstructed": true,
+      "array_payloads": [
+        {
+          "name": "x.npy",
+          "payload_bytes": 524288,
+          "payload_sha256": "98e2a252f90ea8c9afcc2076f17432cd707ff43c52693e88ec4f6c94588ffb86",
+          "header": "{'descr': '<f8', 'fortran_order': False, 'shape': (512, 128)}                                                        \n"
+        },
+        {
+          "name": "target.npy",
+          "payload_bytes": 262144,
+          "payload_sha256": "3f7340be45ad084a0edc7dda6b756820a33bf25036f6606113620529ae2e0f6c",
+          "header": "{'descr': '<f8', 'fortran_order': False, 'shape': (512, 64)}                                                         \n"
+        },
+        {
+          "name": "labels.npy",
+          "payload_bytes": 4096,
+          "payload_sha256": "63c2b85f2e0052c450edcbacb271947c6e7aa77f67239407f1e79ba51d8862fe",
+          "header": "{'descr': '<i8', 'fortran_order': False, 'shape': (512,)}                                                            \n"
+        },
+        {
+          "name": "ids.npy",
+          "payload_bytes": 4096,
+          "payload_sha256": "94b9f869b9675235f5382733fa5863445401cf7dc698084d96fab5d15399c223",
+          "header": "{'descr': '<i8', 'fortran_order': False, 'shape': (512,)}                                                            \n"
+        }
+      ],
+      "fixed_ids_independently_verified": true,
+      "finite_arrays_verified": true,
+      "label_counts": [
+        127,
+        55,
+        79,
+        42,
+        31,
+        22,
+        38,
+        29,
+        52,
+        37
+      ]
+    },
+    "model_calls": 0,
+    "reverse_calls": 0,
+    "training_updates": 0,
+    "random_draws": 0,
+    "wall_before_RESULT_seconds": 9.267701599979773
+  },
+  "scope": {
+    "data_conversion_and_known_exact_deduplication": true,
+    "full_raw_previously_decoded": true,
+    "real_holdout_qualified": false,
+    "private_history_complete": false,
+    "writer_disjointness_certified": false,
+    "semantic_independence_certified": false,
+    "model_evaluation_started": false
+  }
+}
