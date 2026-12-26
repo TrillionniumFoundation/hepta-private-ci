@@ -1,0 +1,61 @@
+hia-asm.v1 hepta.hia.program.v8 weighted_pruning
+exports(prune_merge,prune_robust)
+fn prune_merge(skip:u64,buy:u64,keep:u64,split:u64,parent:u64,child:u64) -> (u64) effects(trap) entry(entry)
+block entry(skip:u64,buy:u64,keep:u64,split:u64,parent:u64,child:u64)
+  cap:u64 = const() {"value":268435456}
+  one:u64 = const() {"value":1}
+  grid:u64 = const() {"value":16777216}
+  a:bool = compare.lt(skip,cap)
+  b:bool = compare.lt(buy,cap)
+  c:bool = compare.lt(keep,cap)
+  d:bool = compare.lt(split,cap)
+  e:bool = compare.le(parent,one)
+  f:bool = compare.le(child,grid)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  weights:bool = bool.and(ab,cd)
+  valid:bool = bool.and(weights,ef)
+  branch valid calc(skip,buy,keep,split,parent,child,grid) invalid()
+block calc(x:u64,y:u64,z:u64,k:u64,kept:u64,below:u64,q:u64)
+  zero:u64 = const() {"value":0}
+  uv:u64 = int.add.checked(x,y)
+  wz:u64 = int.add.checked(z,k)
+  mass:u64 = int.add.checked(uv,wz)
+  present:bool = compare.gt(mass,zero)
+  chosen:u64 = int.mul.checked(z,kept)
+  all:u64 = int.add.checked(y,chosen)
+  active:u64 = int.mul.checked(all,q)
+  fractional:u64 = int.mul.checked(k,below)
+  sum:u64 = int.add.checked(active,fractional)
+  branch present divide(sum,mass) invalid()
+block divide(total:u64,normal:u64)
+  value:u64 = int.div.checked(total,normal)
+  ret(value)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn prune_robust(first:u64,last:u64) -> (u64) effects(trap) entry(entry)
+block entry(first:u64,last:u64)
+  cap:u64 = const() {"value":16777216}
+  a:bool = compare.le(first,cap)
+  b:bool = compare.le(last,cap)
+  valid:bool = bool.and(a,b)
+  branch valid calc(first,last) invalid()
+block calc(x:u64,y:u64)
+  flip:bool = compare.gt(x,y)
+  lo:u64 = select(flip,y,x)
+  hi:u64 = select(flip,x,y)
+  gain:u64 = const() {"value":15}
+  loss:u64 = const() {"value":17}
+  width:u64 = const() {"value":32}
+  left:u64 = int.mul.checked(gain,hi)
+  right:u64 = int.mul.checked(loss,lo)
+  numerator:u64 = int.add.checked(left,right)
+  answer:u64 = int.div.checked(numerator,width)
+  ret(answer)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
