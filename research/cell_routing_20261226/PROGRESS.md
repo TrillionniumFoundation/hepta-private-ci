@@ -160,3 +160,54 @@ python3 -B main16.py "$HEPTA_3f5116a5" "$HEPTA_94019531" | cmp - main16_results.
 ~~~sh
 python3 -B main17.py "$HEPTA_8d24b825" | cmp - main17_results.json
 ~~~
+
+## 15:20 UTC 主线、动作许可与停止阈值
+
+[新增 16 个文件](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/8d24b8251f8479faa90508191fabe05ff6869b4f...d4f3532506da2951b5b8f04645e04063eaf97b05)共 54,598 字节，合计 20,510 个文件。Chain 主线仍为 660e56dd。[清单](main_files18.json) · [回执核对](main18.py) · [独立公式](terminal_box.py) · [两次一致的记录](main18_results.json)。
+
+- 受保护 Fisher 方向的首轮固定资格完成 14 项。核对三次小矩阵误差、三次放弃编辑、五次输入拒绝和三次请求半径。实际保存参数、新世界、模型与原生调用均不在本次结果范围内。
+- 新版 E6 注册按容器版本区分两种相同布局，固定了 32 项资格条件。本次固定头中可见设计、静审和协议，未把协议计划计成已通过。
+- [终端效用推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d4f3532506da2951b5b8f04645e04063eaf97b05/research/wsp_continuation_20261226_e044/root_theory/terminal_decoder_ndu_scope/TERMINAL_DECODER_NDU_SCOPE.zh.md)指出原来两项提交分数互为相反数。两项都合法时，只要 p≠1/2，零分停止动作就无法胜出。修改三个继续头无法解除这一约束。
+
+### 独立推导，费用项可收紧到 5
+
+仅考虑 STOP 与至多两个提交动作，STOP 总可用且在平局时优先。令 x=C−η，成功概率 t。对第一个提交 t=1−p，另一个 t=p。原文的阈值效用减去 STOP 的阈值效用可写成
+
+    x≤−1           q = 2t−1
+    −1≤x≤0         q = 2t−1−5(1−t)(x+1)
+    0≤x≤1          q = t(7+5x)−6
+    x≥1            q = 6(2t−1)
+
+连续分段斜率分别为 0、−5(1−t)、5t、0。对 x 的全域 Lipschitz 常数是 5，对 t 是 12。前者在 t=0、−1<x<0 取等，后者在 x>1 取等。联合误差至多 12|δp|+5|δC−δη|。这里利用相对 STOP 的共同项抵消，优于对两个原始效用分别计入误差。浮点实现还须计入舍入误差。
+
+若 p 和 x 的可能域为闭矩形，q 随 t 严格递增。最小值在最小 t 以及离零最近的 x，最大值在最大 t 和两个 x 端点之一。两个提交不可能同时严格为正，所以某个合法提交下界严格为正便确定提交。若所有合法提交上界均不为正便确定 STOP。其他情形保留不确定。对于有相关约束的非矩形可达域，外包矩形可能更保守。
+
+对分母 8 的概率和费用偏移网格，从原效用有理数逐点评价 441 个点，以二维累计表单独检查每种许可下全部矩形，共 220,500 项。下表每格为能确定唯一固定动作的矩形数，不能解释为用户决策准确率。验证使用完整许可组合，未运行 E6 或对其增益作推断。
+
+| 允许提交 | 矩形数 | 两项常数均取 12 | 改成 12 和 5 | 直接求极值 |
+|---|---:|---:|---:|---:|
+| 无 | 55,125 | 55,125 | 55,125 | 55,125 |
+| 仅第一项 | 55,125 | 2,728 | 5,385 | 25,575 |
+| 仅第二项 | 55,125 | 2,728 | 5,385 | 25,575 |
+| 两项 | 55,125 | 1,981 | 4,157 | 15,058 |
+
+相邻分支包括[32 次限额 HIA 方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c0b1dbd3c33f240891d1bba2234cbbff2e09139/research/cell_utility/circuit_transfer/LIMIT_HIA_PLAN.md)、[批量顺序上下界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bbada8de1d1c3df656d134094933691908bd10cb/qualification/trajectory-useful-learning/circuit_transfer/BATCH.md)、[重启后的实际消费](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/47801e5b52c8c551bc7f74e60e3b27bcf97717bb)与[保留前缀的回放](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/bdcbea8da68410702cce159bdd1272b06c91a16c)。其中 54 次人工调用恢复后多拿到答复，却没有更多实际消费，不应按恢复次数结算。
+
+### 15:05 UTC 六个关联 PR
+
+检查按查询时的源头提交统计，包含取消、跳过和排队。工作流是另一层汇总，不能加到检查总数。全部仍未合并。
+
+| 仓库与 PR | 源头 | 检查总数 | 失败 | 排队 | 工作流失败 |
+|---|---|---:|---:|---:|---:|
+| Hepta #8811 | 3706286e | 47 | 5 | 0 | 1 |
+| Hepta #8795 | 77db76ad | 47 | 4 | 0 | 1 |
+| Hepta #8806 | 28fe7090 | 9 | 0 | 9 | 0 |
+| Hepta #8809 | 191525da | 88 | 0 | 88 | 0 |
+| Chain #1107 | f1c354e8 | 136 | 33 | 0 | 8 |
+| Chain #1118 | 800125f7 | 147 | 1 | 135 | 0 |
+
+#1118 的检查失败项标记为 CodeQL。检查和工作流未显示相同失败数，不能据此认定它已修复。#8811 与 #8795 目标为另外的研究或修复分支。这些状态没有作为本分支的测试结果计数。
+
+~~~sh
+python3 -B main18.py "$HEPTA_d4f35325" | cmp - main18_results.json
+~~~
