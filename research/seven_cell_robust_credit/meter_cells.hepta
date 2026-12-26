@@ -1,0 +1,51 @@
+hia-asm.v1 hepta.hia.program.v8 meter
+exports(meter_rank)
+fn meter_rank(n:u64,s:u64,m:u64,r:u64,h:u64,a:u64) -> (u64) effects(trap) entry(entry)
+block entry(n:u64,s:u64,m:u64,r:u64,h:u64,a:u64)
+  three:u64 = const() {"value":3}
+  five:u64 = const() {"value":5}
+  one:u64 = const() {"value":1}
+  max:u64 = const() {"value":1000000}
+  sentinel:u64 = const() {"value":1000001}
+  b1:bool = compare.eq(n,three)
+  b2:bool = compare.eq(n,five)
+  ok_n:bool = bool.or(b1,b2)
+  ok_m:bool = compare.le(m,max)
+  ok_s:bool = compare.le(m,s)
+  ok_r:bool = compare.le(r,one)
+  ok_h:bool = compare.le(h,sentinel)
+  ok_a:bool = compare.le(a,one)
+  pair1:bool = bool.and(ok_n,ok_m)
+  pair2:bool = bool.and(ok_s,ok_r)
+  pair3:bool = bool.and(ok_h,ok_a)
+  combined:bool = bool.and(pair1,pair2)
+  ok:bool = bool.and(combined,pair3)
+  branch ok check(n,s,m,r,h,a) bad()
+block check(k:u64,t:u64,peak:u64,tail:u64,prior:u64,pay:u64)
+  cap:u64 = int.mul.checked(k,peak)
+  within:bool = compare.le(t,cap)
+  branch within rank(k,t,cap,tail,prior,pay) bad()
+block rank(length:u64,amount:u64,worst:u64,stress:u64,history:u64,change:u64)
+  zero:u64 = const() {"value":0}
+  factor:u64 = const() {"value":3}
+  absent:u64 = const() {"value":1000001}
+  charge:u64 = const() {"value":10000}
+  robust:bool = compare.gt(stress,zero)
+  last:u64 = select(robust,worst,amount)
+  twice:u64 = int.add.checked(amount,amount)
+  fresh:u64 = int.add.checked(twice,last)
+  no_prior:bool = compare.eq(history,absent)
+  past:u64 = select(no_prior,zero,history)
+  earlier:u64 = int.mul.checked(past,factor)
+  score:u64 = int.add.checked(fresh,earlier)
+  add:u64 = select(no_prior,zero,factor)
+  weight:u64 = int.mul.checked(length,factor)
+  width:u64 = int.add.checked(weight,add)
+  due:u64 = int.mul.checked(change,charge)
+  fee:u64 = int.mul.checked(width,due)
+  result:u64 = int.add.checked(score,fee)
+  ret(result)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
