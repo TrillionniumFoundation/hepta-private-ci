@@ -6,3 +6,185 @@
     "bytes": 40610,
     "sha256": "f968d43d6e9b9cb1155c656af06fb85bf73eb5f10837f918cf891afc697b6c1f",
     "lines": 409,
+    "blob": "47bacc96428650654610249396819bfd7adc8766",
+    "readback_equal": true
+  },
+  "original_draft": {
+    "blob": "1657141d74a7d9117b67b8d621a4db251dc86dc3",
+    "bytes": 38977,
+    "sha256": "37c77c63c7b1b8adb2830d1cee1f9758ed2d0ec5d1c8c5eb5b7e341ad3d60ce6",
+    "lines": 403,
+    "readback_equal": true
+  },
+  "revision_patch": {
+    "name": "REVISION_04_FROM_V2.patch",
+    "blob": "7f58371dd5b209e3d9b6716ab5a54e054a37367d",
+    "bytes": 11440,
+    "sha256": "31a90e10ff25ca79bd0af888f8972ff7ade59b366dd4fef82f79efded0e91a5b",
+    "lines": 154,
+    "readback_equal": true,
+    "static": {
+      "files": [
+        {
+          "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+          "hunks": 5,
+          "added": 10,
+          "removed": 9
+        },
+        {
+          "name": "STATE_TRAIN_INFER_CONTRACT.json",
+          "hunks": 7,
+          "added": 27,
+          "removed": 12
+        }
+      ],
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "base_document": {
+      "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+      "blob": "368390d833cb5918bbdf28eee123d8d81a20203e",
+      "bytes": 39782,
+      "sha256": "a57c24bec302776b1fff3ada9afc9c2fb3600f57f56d4830919a039451e127b4",
+      "lines": 408,
+      "readback_equal": true
+    },
+    "base_contract": {
+      "name": "STATE_TRAIN_INFER_CONTRACT.json",
+      "blob": "20d7bb5681325c01f39385bbd9c822221ea705f4",
+      "bytes": 15622,
+      "sha256": "32e5d0cf8623cb733814971b315b7f73b5f26989266c90e51d07d129a33a5ad0",
+      "lines": 374,
+      "readback_equal": true
+    }
+  },
+  "parents": [
+    {
+      "id": "S1",
+      "name": "CONTINUOUS_NDU_BRIDGE_ZH.md",
+      "blob": "e6d37b013e1ab35a06231101e5a2eb99ed0a485f",
+      "bytes": 48979,
+      "sha256": "9a1acdbbacfb5fba5c38d1d2ae54743e7bce78dba7b20427b34f778c00af28b9",
+      "lines": 490,
+      "reading": "full retained immutable source reviewed; current content hash checked",
+      "normal_ref": "f891f02d4422a70e89d24d646443078cf38844cf",
+      "path": "research/ndu_completion_20261219/continuous_ndu_bridge_20261222/v2/CONTINUOUS_NDU_BRIDGE_ZH.md"
+    },
+    {
+      "id": "S2",
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "8c9b51bd623eb26ff849ee6ddd132ade018befed",
+      "bytes": 13119,
+      "sha256": "b8a83532beb05ebd930f7cff31bb97fef106dabe818ccb524fe9fccd16d32567",
+      "lines": 296,
+      "reading": "full retained immutable source reviewed; current content hash checked",
+      "normal_ref": "f891f02d4422a70e89d24d646443078cf38844cf",
+      "path": "research/ndu_completion_20261219/continuous_ndu_bridge_20261222/v2/SOURCE_BINDINGS.json"
+    },
+    {
+      "id": "S3",
+      "name": "ROOT_REVIEW.json",
+      "blob": "a6f23036a31fca876314e40d7769caed8f8297f7",
+      "bytes": 3123,
+      "sha256": "e20cddf57bea79fb9182e73c7bd4b6d64df280d804e7343fb8491e5838f67e92",
+      "lines": 1,
+      "reading": "full retained immutable source reviewed; current content hash checked",
+      "normal_ref": "f891f02d4422a70e89d24d646443078cf38844cf",
+      "path": "research/ndu_completion_20261219/continuous_ndu_bridge_20261222/v2/ROOT_REVIEW.json"
+    },
+    {
+      "id": "S4",
+      "name": "hcsn_pen_portfolio.rs",
+      "blob": "ac26a4f90343f55a19e6464cd8050efc78c16121",
+      "bytes": 11860,
+      "sha256": "fa3a3f8c59795a2fff108af50872c39bccee7de77033a6208ed0d4f2497ac56b",
+      "lines": 254,
+      "reading": "full retained immutable source reviewed; current content hash checked",
+      "normal_ref": null,
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio.rs"
+    },
+    {
+      "id": "S5",
+      "name": "hcsn_pen_point.rs",
+      "blob": "b421c3b84f95dacabecfe573ca8bff83eb82b56d",
+      "bytes": 12984,
+      "sha256": "b1c35601c01eb891b5c7f8c92aff9681a73ff6498086d9c960d126b43dffc17b",
+      "lines": 318,
+      "reading": "full retained immutable source reviewed; current content hash checked",
+      "normal_ref": null,
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_point.rs"
+    }
+  ],
+  "new_mathematics": [
+    "finite horizon comparison and optimal-lift theorem",
+    "one-sided action coverage",
+    "explicit y-only finite operator error",
+    "belief update error and rare-observation counterexample",
+    "separate critic/action and root-risk error",
+    "concrete state/paid-resource training-inference interface"
+  ],
+  "scope": {
+    "original_NF": "parent source binding supplies y-only original definition; z/jump are conditional extensions",
+    "fresh_primary_papers": "none fetched or newly claimed fully read in this task",
+    "candidate_execution": false,
+    "host_or_H": false,
+    "models_or_new_data": false,
+    "ref_updates": false,
+    "source_only": true
+  },
+  "implementation_boundary": "No change to original PEN/fixed48/UJI/scientific gates. Contract describes conditions required by a future adapter, not an existing globally certified encoder.",
+  "contract": {
+    "name": "STATE_TRAIN_INFER_CONTRACT.json",
+    "blob": "af3c9c9491085580cd19ac255ba9fe90033a3730",
+    "bytes": 16567,
+    "sha256": "95e267b8a2e842d954dccf0b5469242e952909c617dbe9c0e1cf9251e7495e04",
+    "lines": 389,
+    "readback_equal": true
+  },
+  "previous_delivery": {
+    "name": "DELIVERY_INDEX.json",
+    "blob": "fd94f9a502e7ce2920fe48b08ff99323b9e5a9b4",
+    "bytes": 3032,
+    "sha256": "bb97d78cc420362ea885b412d4a630cc33b156f2688f5c09146e82b61d983bdd",
+    "lines": 84,
+    "readback_equal": true
+  },
+  "preserved_intermediate_v3": {
+    "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+    "blob": "798be56f7cbf27034042ccd9c331375de3eaeb52",
+    "bytes": 39997,
+    "sha256": "6e73a36b7541c2761cf9f60bc34931cb0257676189c2b138a1b46cdb40ab3978",
+    "lines": 408,
+    "readback_equal": true
+  },
+  "revision_04": [
+    "execution D versus scalar Delta remains separated",
+    "worst recursive objective ranges over complete U, not just vertices",
+    "E18 actual point residual/gap separated from selected uniform bounds",
+    "E25 explicitly L>=0",
+    "actual type HcsnPenPortfolioV1",
+    "pre/post-settlement failure distinctions",
+    "inline failure/deadline terminal error epsilon_term, with exclusive ownership versus e_N"
+  ],
+  "fixed_example": {
+    "source": {
+      "name": "encoder_recursive_fixed_example.js",
+      "blob": "f09eea7002f713a3002f41ead0a24e763995ce4d",
+      "bytes": 10530,
+      "sha256": "c22d48d119c8d8a439343c88d5ed26f2d89bd0f321ae070f0efeaa7ae9e8931b",
+      "lines": 243,
+      "readback_equal": true
+    },
+    "plan": {
+      "name": "FIXED_EXAMPLE_PLAN.json",
+      "blob": "c75a2b6a19edc902edbb8ff04e8912a47cb7ea59",
+      "bytes": 6496,
+      "sha256": "b16e61f36ce51ec20bfaaa3e8789eaaa138039bfd1b12bf72a59082f8b9beff6",
+      "lines": 212,
+      "readback_equal": true
+    },
+    "execution_by_author": false,
+    "structural_counts": "4 full policies, 2 alias policies, 1 sound subcatalogue, 8 paths, 24 actions, 32 snapshots",
+    "not_scientific_validation": true
+  }
+}
