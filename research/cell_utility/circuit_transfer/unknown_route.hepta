@@ -1,0 +1,146 @@
+hia-asm.v1 hepta.hia.program.v8 schema_choice_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  length:usize = buffer.len(input)
+  capacity:usize = buffer.len(output)
+  full:usize = const() {"value":520}
+  three:usize = const() {"value":3}
+  in_ok:bool = compare.eq(length,full)
+  out_ok:bool = compare.eq(capacity,three)
+  ready:bool = bool.and(in_ok,out_ok)
+  branch ready header(input,output) bad_size()
+block header(hi:readbuf,ho:mutbuf)
+  pos0:usize = const() {"value":0}
+  pos1:usize = const() {"value":1}
+  pos2:usize = const() {"value":2}
+  pos3:usize = const() {"value":3}
+  pos4:usize = const() {"value":4}
+  marker:u8 = buffer.load(hi,pos0)
+  rows:u8 = buffer.load(hi,pos1)
+  mode:u8 = buffer.load(hi,pos2)
+  clause:u8 = buffer.load(hi,pos3)
+  magic:u8 = const() {"value":193}
+  one:u8 = const() {"value":1}
+  two:u8 = const() {"value":2}
+  four:u8 = const() {"value":4}
+  tag:bool = compare.eq(marker,magic)
+  low:bool = compare.ge(rows,two)
+  high:bool = compare.le(rows,four)
+  op:bool = compare.le(mode,two)
+  state:bool = compare.le(clause,one)
+  row_ok:bool = bool.and(low,high)
+  flags:bool = bool.and(op,state)
+  both:bool = bool.and(row_ok,flags)
+  good:bool = bool.and(both,tag)
+  branch good table(hi,ho,rows,pos4) bad_header()
+block table(ti:readbuf,to0:mutbuf,tn:u8,tp:usize)
+  route:u8 = buffer.load(ti,tp)
+  two_max:u8 = const() {"value":2}
+  route_ok:bool = compare.le(route,two_max)
+  inc:usize = const() {"value":1}
+  next:usize = int.add.wrap(tp,inc)
+  branch route_ok tnext(ti,to0,tn,next) bad_header()
+block tnext(ki:readbuf,ko:mutbuf,kn:u8,kp:usize)
+  first:usize = const() {"value":8}
+  base:usize = const() {"value":264}
+  index:u8 = const() {"value":0}
+  nil:u64 = const() {"value":0}
+  done:bool = compare.eq(kp,first)
+  branch done dot(ki,ko,kn,base,first,index,index,nil,nil,nil) table(ki,ko,kn,kp)
+block dot(di:readbuf,do0:mutbuf,dn:u8,dx:usize,dw:usize,dr:u8,drank:u8,db:u64,ds:u64,dt:u64)
+  element:u8 = buffer.load(di,dx)
+  x:u64 = int.cast(element) {"mode":"wrap"}
+  limit:u64 = const() {"value":64}
+  off:u64 = const() {"value":134217728}
+  top:u64 = const() {"value":268435456}
+  stride:usize = const() {"value":4}
+  unit:usize = const() {"value":1}
+  w:u64 = call(di,dw,stride) {"function":"hr_read"}
+  x_ok:bool = compare.le(x,limit)
+  w_ok:bool = compare.le(w,top)
+  valid:bool = bool.and(x_ok,w_ok)
+  deficit:u64 = int.sub.wrap(limit,x)
+  adjustment:u64 = int.mul.wrap(deficit,off)
+  term:u64 = int.mul.wrap(x,w)
+  aligned:u64 = int.add.wrap(term,adjustment)
+  total:u64 = int.add.wrap(dt,aligned)
+  xnext:usize = int.add.wrap(dx,unit)
+  wnext:usize = int.add.wrap(dw,stride)
+  branch valid check(di,do0,dn,xnext,wnext,dr,drank,db,ds,total) bad_input()
+block check(ci:readbuf,co:mutbuf,cn:u8,cx:usize,cw:usize,cr:u8,crank:u8,cb:u64,cs:u64,ct:u64)
+  endw:usize = const() {"value":264}
+  complete:bool = compare.eq(cw,endw)
+  branch complete rank(ci,co,cn,cx,cr,crank,cb,cs,ct) dot(ci,co,cn,cx,cw,cr,crank,cb,cs,ct)
+block rank(ri:readbuf,ro:mutbuf,rn:u8,rx:usize,rr:u8,rank0:u8,rb:u64,rs:u64,rt:u64)
+  larger:bool = compare.gt(rt,rb)
+  branch larger advance(ri,ro,rn,rx,rr,rr,rt,rb) runner(ri,ro,rn,rx,rr,rank0,rb,rs,rt)
+block runner(si:readbuf,so:mutbuf,sn:u8,sx:usize,sr:u8,srank:u8,sb:u64,ss:u64,st:u64)
+  second:bool = compare.gt(st,ss)
+  branch second advance(si,so,sn,sx,sr,srank,sb,st) advance(si,so,sn,sx,sr,srank,sb,ss)
+block advance(ai:readbuf,ao:mutbuf,an:u8,ax:usize,ar:u8,arank:u8,ab:u64,as0:u64)
+  step:u8 = const() {"value":1}
+  next_row:u8 = int.add.wrap(ar,step)
+  last:bool = compare.eq(next_row,an)
+  start:usize = const() {"value":8}
+  reset:u64 = const() {"value":0}
+  branch last margin(ai,ao,arank,ab,as0) dot(ai,ao,an,ax,start,next_row,arank,ab,as0,reset)
+block margin(mi:readbuf,mo:mutbuf,mrank:u8,mb:u64,ms:u64)
+  gap:u64 = int.sub.wrap(mb,ms)
+  cutoff:u64 = const() {"value":268435456}
+  confident:bool = compare.ge(gap,cutoff)
+  yes:u8 = const() {"value":1}
+  no:u8 = const() {"value":0}
+  branch confident decide(mi,mo,mrank,yes) decide(mi,mo,mrank,no)
+block decide(ei:readbuf,eo:mutbuf,chosen:u8,confidence:u8)
+  zero:usize = const() {"value":0}
+  p1:usize = const() {"value":1}
+  p2:usize = const() {"value":2}
+  p3:usize = const() {"value":3}
+  p4:usize = const() {"value":4}
+  stop:u8 = const() {"value":0}
+  code:u8 = buffer.load(ei,p2)
+  flag:u8 = buffer.load(ei,p3)
+  repeat:u8 = int.add.wrap(flag,flag)
+  bucket:u8 = int.add.wrap(repeat,confidence)
+  slot:usize = int.cast(bucket) {"mode":"wrap"}
+  addr:usize = int.add.wrap(p4,slot)
+  hop:u8 = buffer.load(ei,addr)
+  probe:bool = compare.eq(code,stop)
+  _ = buffer.store(eo,zero,chosen)
+  _ = buffer.store(eo,p2,bucket)
+  branch probe emit(eo,p1,hop) emit(eo,p1,stop)
+block emit(out:mutbuf,at:usize,value:u8)
+  _ = buffer.store(out,at,value)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block bad_size()
+  error0:u32 = const() {"value":100}
+  ret(error0)
+block bad_header()
+  error1:u32 = const() {"value":101}
+  ret(error1)
+block bad_input()
+  error2:u32 = const() {"value":102}
+  ret(error2)
+end
+
+fn hr_read(input:readbuf, offset:usize, width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf, offset:usize, width:usize)
+  zero:usize = const() {"value":0}
+  empty:u64 = const() {"value":0}
+  jump loop(input,offset,width,zero,empty,empty)
+block loop(li:readbuf,lp:usize,lw:usize,ln:usize,ls:u64,lv:u64)
+  raw:u8 = buffer.load(li,lp)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  part:u64 = int.shl.checked(byte,ls)
+  value:u64 = bit.or(lv,part)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ln,one)
+  next_at:usize = int.add.wrap(lp,one)
+  eight:u64 = const() {"value":8}
+  next_shift:u64 = int.add.wrap(ls,eight)
+  done:bool = compare.eq(next,lw)
+  branch done finish(value) loop(li,next_at,lw,next,next_shift,value)
+block finish(result:u64)
+  ret(result)
+end
