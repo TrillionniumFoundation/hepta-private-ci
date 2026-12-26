@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.pen-portfolio.hia.toolchain-request-templates.v1",
+  "source_only": true,
+  "not_executable_until_bound": true,
+  "Root_only": true,
+  "original_request_evidence": {
+    "blob_sha": "6580e189cdc721c49d96f15fe8a0e6cf8aa07db2",
+    "bytes": 27443,
+    "sha256": "5a99d1a651443d2846f0d7e848e252acf3cfe4c0af1436f56805f78521e9545d"
+  },
+  "substitution_rules": [
+    "$full_utf8_blob is the exact entire stored UTF-8 source text; it is not sent to the API as a placeholder object.",
+    "$bind must be replaced by the complete actual server-issued artifact/context reference from the immediately preceding successful response. Never invent IDs, derive hia:// URIs or use the old program's references.",
+    "Fresh describe/read must first match these retained profile/catalog identities and admit the same schema. Any mismatch stops; no silent refresh or schema conversion.",
+    "Save each exact typed request before its one call. Uncertain transport is reconciled only under that identical key and arguments, never replaced with another emit/context."
+  ],
+  "requests": [
+    {
+      "sequence": 1,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.assembly",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },

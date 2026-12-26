@@ -1516,3 +1516,457 @@
       "adapter_owner_started": 10,
       "adapter_owner_returned": 10,
       "reference_steps": 9,
+      "extra_closed_step_rejection": 1,
+      "original_step_invocations": 20,
+      "original_admitted_steps": 19,
+      "adapter_position_reads": 16,
+      "reference_position_reads": 9,
+      "synthetic_callback_faults": 6
+    },
+    "native": {
+      "per_ELF_bytes_cap": 262144,
+      "processes_loading_ELF": 3,
+      "load_attempts": 3,
+      "returned_loads_expected": 3,
+      "symbol_lookups_expected": 3,
+      "whole_ELF_read_passes": 9,
+      "read_requested_formula": "9*(N+1)",
+      "maximum_requested_ELF_bytes": 2359305,
+      "maximum_read_calls_total": 96,
+      "fd_close_attempts_expected": 3,
+      "dlclose_calls": 0,
+      "returned_ffi": 80,
+      "ffi_case_counts": [
+        70,
+        0,
+        9,
+        1
+      ],
+      "per_process_FFI_cap": 128,
+      "stdout_intents": 80,
+      "root_build_proof_budget": "Separate fixed HIA toolchain operation. No build/proof/evaluation is performed or charged as completed by this source package.",
+      "unknown": [
+        "physical FFI price",
+        "dynamic-loader CPU and allocations",
+        "machine instruction duration",
+        "syscall latency",
+        "runtime identity until new before/after evidence"
+      ]
+    },
+    "control": {
+      "HIA_ops_per_call": 46,
+      "total_HIA_operation_slots_for_80_calls": 3680,
+      "meaning": "Declared Core instruction count, not measured native instruction count or elapsed work.",
+      "adapter_full_budget_words_per_snapshot": 45,
+      "log_record_cap": 40,
+      "budget_predicate_coordinate_loop": 15,
+      "score_candidates_per_attempt": 4,
+      "ABI_words_per_callback": 5,
+      "FFI_and_callback_counters_separate": true,
+      "additional": "Original validation, state copies/views, fixture SHA, DP input/table copies, callbacks, formatting, JSON, allocation, read/stat/canonicalization and close calls remain additional work. Recorded named primitive vectors are not a total physical cost certificate."
+    },
+    "scope": "Predeclared successful-case counts only, not an actual observation. Python reference comparisons, parsing, hash/read/stat, formatting, FFI and loader costs are additional; physical price remains unknown."
+  },
+  "scope": "Four new Rust tests and 80 new unsigned scalar HIA FFI. Existing safe two-output owner retains all fifteen operation coordinates, paid Emit and failed prefixes. HIA selects among already computed exact finite backups; no new continuous solver, utility producer, training or generator. Old portfolio3/point3/trace3 and HIA618 are not replayed.",
+  "isolation_parent": {
+    "source_plan": "cb895f947a4c8f312850b0886c58ff4600a432c3",
+    "actual": "b39bae672901ccbba7d6d90ac995ca77436e88e1",
+    "workspace_files": 183,
+    "workspace_bytes": 1987197,
+    "old_tree_writes": false
+  },
+  "source_delta": {
+    "source_blob": "26b59a4f30e7fac2ea8a8900d3f59536d5f50964",
+    "replacements": 2,
+    "creates": 3,
+    "full_changed_file_bytes": 60955,
+    "net_bytes": 34755,
+    "source_name_note": "The exact loader blob/inline target is used; no read of the legacy source_name alias pen_portfolio_hia_native_v2.rs."
+  },
+  "portfolio_parent": {
+    "output_root": "/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/run_v1",
+    "source_index": "18af29dbebb16d46d39bacf525424d724a5eddb7",
+    "source_freeze": {
+      "bytes": 10490,
+      "sha256": "e78f12516d0268dfe9e628a614f6e3651e34e20f4a530b53f595bd6a16bc2b51"
+    },
+    "binding": {
+      "result": {
+        "bytes": 80833,
+        "sha256": "989a88a7f7773b0ca8f24b83f5dba4dfcdadc44fe1f6681613e947af1acb8a22"
+      },
+      "manifest": {
+        "bytes": 3903,
+        "sha256": "bd96e2718a26c929f935869de71c72a8c0d3843fc38305e1bcb1f048cda25515"
+      },
+      "authority": {
+        "bytes": 2839,
+        "sha256": "e9c0557ae048993cdf134c40a806e368c520d765cf29aa30c2f268babda1f6f4"
+      },
+      "H": {
+        "job_id": "1a2b0e0b026-d253-2caaf",
+        "request_digest": "5260172846255333c14972c751584ad78ceb84ea5fc0637c9d978f34f4d15f71",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal": true,
+        "stdout_eof": true,
+        "stderr_eof": true,
+        "cancelled": false,
+        "timed_out": false
+      },
+      "publication": "b39bae672901ccbba7d6d90ac995ca77436e88e1"
+    },
+    "exact_names": [
+      "joint_integer_dp_matches_all_action_orders",
+      "joint_policy_runs_real_points_and_pays_both_heads",
+      "joint_global_budget_closed_output_and_partial_failure"
+    ],
+    "lock_pin": {
+      "bytes": 5811,
+      "sha256": "817c3697cdb69e797a7780adec0e9b214e938bf56657f1b7ad7b3ab75de2cebc",
+      "mode": "100644"
+    },
+    "root_cargo_pin": {
+      "bytes": 1767,
+      "sha256": "3cfaf8392eb85c9162b2c1e02e1c8e4a081f292596d5f0f066f7eac68a2cdc1a",
+      "mode": "100644"
+    }
+  },
+  "output_records": {
+    "raw_logs": "Preserve complete Owner argv/stdin/stdout/stderr/receipt for all six attempted commands, plus full compiler JSON artifact row.",
+    "JSON": "One case record with matching schema per exact test. Cases 1/3/4 also exactly one native ledger; case2 no native ledger and no FFI intent. JSON may share the test harness prefix on a line; parse the exact bounded JSON substring and reject duplicates/trailing junk.",
+    "stdout_lines_cap_each": 256,
+    "JSON_line_cap": 65536,
+    "case_JSON_records": 4,
+    "native_ledgers": 3,
+    "FFI_intents": 80,
+    "JSON_records_total": 87,
+    "parsed_JSON_total_cap": 262144,
+    "native_call_sequence": "Ledger tuples must equal all preceding intents in order and exact u64 words; total70/0/9/1. Require intents=ffi_started=ffi_returned for completed native cases; three loads/lookups/closes and nine full checkpoints.",
+    "test4_expected_stderr": "The fixed callback panic is intentionally caught. Do not treat every stderr byte as a test failure; accept only overall exact harness pass plus complete Owner/ledger and preserved original stderr.",
+    "pass_accounting": "Keep individual Rust assertion status and Owner closure separate. Increment passed_names only after full case/ledger/Owner checks; preserve failures/unattempted names and partial counts.",
+    "source_invariants": "Full 186-file tree, vendor set, 24 archive pins, compiler snapshot and selected test artifact before/after; preserve full failure prefix. Old workspace/target is never mutated.",
+    "record_storage": "Preserve the 87 parsed JSON records once in HIA_RECORDS.json under the 262144-byte combined cap. RESULT keeps its full pin and bounded count/status summaries, not a second full embedded copy. Original stdout remains complete."
+  },
+  "hia_paths": {
+    "accepted": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v2/HIA_ACCEPTED.json",
+    "elf": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/libpen_portfolio_select_v1.so",
+    "loader": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+  },
+  "runtime_fixed": {
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "bytes": 2190608,
+      "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "bytes": 1198376,
+      "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+    },
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "bytes": 187120,
+      "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+    }
+  },
+  "hia_source_pins": {
+    "070a00ea4c37ce2c7ae642e5db5dd624e45f3999": {
+      "bytes": 2198,
+      "sha256": "a2b887739f906d21b32bb66533514dad48a99ccdbe93b35ab07b7250e68df9a2"
+    },
+    "b3b03db7ef66035cdee0ab911fd27262b0674bac": {
+      "bytes": 5055,
+      "sha256": "1737e5605c623a708a278917abfca40f7aaf4e1807e1265b236b23e6a596996f"
+    },
+    "eaf77f09794df695d90fea1addcfe73bc8c4cbd7": {
+      "bytes": 8307,
+      "sha256": "d86f9a7dae66456c9bd3a1439ada02f66055dac75452f67ad4a5e53b70b00d2a"
+    },
+    "cd144e8516357a8b302e090d1b7c9e652b2d5b68": {
+      "bytes": 244,
+      "sha256": "4cbede83c4ca67e1c71b3683f9163d70f69c969dcd4c70a71a51a619b6ccc40f"
+    },
+    "c123ab4db60c347fbbecb7bb6258eaac07a124a2": {
+      "bytes": 188,
+      "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f"
+    }
+  },
+  "hia_request_template": {
+    "bytes": 9488,
+    "sha256": "37e37b29042606ae127af2e4687b83ecdcafc555521cf1a5e249da5f9b319dea"
+  },
+  "actual_contract": "AUTH.hia four actual slots remain null until Root accepts the five new context/candidate/Core/emit/native completions together with the five exact old retained reports. All ten reports remain one linked provenance projection at one final publication. No repeat of the rejected old context or retentions; no runner HIA mutation. Original ELF path remains compiled into the unchanged Rust loader.",
+  "hia_context_epoch": {
+    "epoch": 2,
+    "retained_publication": "ab190cee0c95786a977a15b23a99777ebe32984a",
+    "previous_rejection": {
+      "publication": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1",
+      "root_review": {
+        "blob_sha": "3089972a0aab0f6a872073552e650899f7e7de82",
+        "bytes": 2070,
+        "sha256": "eed82effef0ca42a27d07adbd219038ae4d619d8fc26e9926670bdcaafc2db5e",
+        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_rejection_ROOT.json",
+        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
+      },
+      "worker_report": {
+        "blob_sha": "49adfc80b193027a9d8ed106f7fc78968fa02d57",
+        "bytes": 812,
+        "sha256": "6e0ea69ac933deeced4c0ef1074876694ef0c9ce58a78866720ef6b0b5ba155f",
+        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_report.json",
+        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
+      },
+      "response_status": "rejected",
+      "error": {
+        "code": "E_HIA_BUDGET",
+        "details_artifact": null,
+        "message": "context total wall budget has expired",
+        "phase": "context",
+        "retry_action": "correct_input"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2b18fab84-d253-2e08b",
+        "report_artifact": null,
+        "request_sha256": "66b9ab594d43faebc0d73dbe42c130155a684939576a9c83a1ad61a7f2703a1a"
+      },
+      "previous_max_total_wall_ms": 300000,
+      "core_equivalence_proved": false,
+      "new_native_evaluations": 0
+    },
+    "previous_context": {
+      "id": "ctx-9c3f63e805c049f283a15c68bf441c0b",
+      "sha256": "7fd2fd4928630763bd3ff3bae87a040770a4bbbb6c12dbec2af148bfd6dfa295"
+    },
+    "previous_candidate": {
+      "id": "a-ddc09dde4b8d4f1ca8a60118d5d2fa71",
+      "sha256": "aad5d5e63ece7479c198e202abbc55208636706dc6d1cd166a32fbcbb41279d8",
+      "uri": "hia://artifacts/35affb95604146e99c77d3432415ec0b"
+    },
+    "retained_operations": [
+      {
+        "sequence": 1,
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2b186b77c-d253-2df9d",
+          "report_artifact": null,
+          "request_sha256": "6b1098104dbfb31de99c459e55b37f4be9068b4a5a77590a779143da8b3b4fc6"
+        },
+        "report": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "complete": true,
+          "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+          "request_sha256": "6b1098104dbfb31de99c459e55b37f4be9068b4a5a77590a779143da8b3b4fc6",
+          "response": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "request_id": "r-91fba43dafca1e89446b897a5bd4c0b5ea6a37470e456400d65ab424ff8d790e",
+            "result": {
+              "artifact": {
+                "id": "a-7af8da89c0544af2a623227f73ab88c0",
+                "sha256": "a2b887739f906d21b32bb66533514dad48a99ccdbe93b35ab07b7250e68df9a2",
+                "uri": "hia://artifacts/adfb974867fd49648205415442dad401"
+              },
+              "byte_length": "2198",
+              "content_admitted_as_program": false,
+              "execution_authority_granted": false
+            },
+            "status": "completed"
+          },
+          "schema": "hia-agent-worker-report-v1",
+          "tool": "hia_artifact",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "origin_path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_01/WORKER_REPORT.json",
+        "origin_pin": {
+          "bytes": 952,
+          "sha256": "c3964946abaee051d93d6d1200cf35af15e26cbe6528cf921c8860c6feebab43"
+        },
+        "original_report_blob": "8280f1a1a6a17f712d7bdadb0f3b4962873e0ae2"
+      },
+      {
+        "sequence": 2,
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2b186ccf3-d253-2df9e",
+          "report_artifact": null,
+          "request_sha256": "8128b712c6f3a9e2a379af4e1b6a39632895c8bdf44835cefd061af719d19837"
+        },
+        "report": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "complete": true,
+          "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+          "request_sha256": "8128b712c6f3a9e2a379af4e1b6a39632895c8bdf44835cefd061af719d19837",
+          "response": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "request_id": "r-8d5b7d1761857c6fa026edf0789e10982fa9b8297895899f71f9d61fa0df9346",
+            "result": {
+              "artifact": {
+                "id": "a-8918bf4891c74dfa8166793d8808dc45",
+                "sha256": "1737e5605c623a708a278917abfca40f7aaf4e1807e1265b236b23e6a596996f",
+                "uri": "hia://artifacts/ae71bb8b97ab4834be4b7f597a631148"
+              },
+              "byte_length": "5055",
+              "content_admitted_as_program": false,
+              "execution_authority_granted": false
+            },
+            "status": "completed"
+          },
+          "schema": "hia-agent-worker-report-v1",
+          "tool": "hia_artifact",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "origin_path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_02/WORKER_REPORT.json",
+        "origin_pin": {
+          "bytes": 952,
+          "sha256": "73fd844b05c970090c3cca038f0b15be8506af087ed931dc447a4468fd6a939f"
+        },
+        "original_report_blob": "2b64ee5b2c152408a7d8c55e485ce8eea21437c4"
+      },
+      {
+        "sequence": 3,
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2b186d7a2-d253-2dfa1",
+          "report_artifact": null,
+          "request_sha256": "8f13ac94fb2ae01d067979b31c9a2fc40332252eaa5d0fa2c13124983bccd2b9"
+        },
+        "report": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "complete": true,
+          "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+          "request_sha256": "8f13ac94fb2ae01d067979b31c9a2fc40332252eaa5d0fa2c13124983bccd2b9",
+          "response": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "request_id": "r-cc581ff9e6e534efe13f3fa7b4b67b705ef510bb4efac9dfa34f9f5b2172a2b8",
+            "result": {
+              "artifact": {
+                "id": "a-aa6b470ade8d4e098faf1b35c154c51d",
+                "sha256": "d86f9a7dae66456c9bd3a1439ada02f66055dac75452f67ad4a5e53b70b00d2a",
+                "uri": "hia://artifacts/bddc508fa2cb4b7facd85a961077acfc"
+              },
+              "byte_length": "8307",
+              "content_admitted_as_program": false,
+              "execution_authority_granted": false
+            },
+            "status": "completed"
+          },
+          "schema": "hia-agent-worker-report-v1",
+          "tool": "hia_artifact",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "origin_path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_03/WORKER_REPORT.json",
+        "origin_pin": {
+          "bytes": 952,
+          "sha256": "d187ee06d1f5b8493ec0930ad9492078671b13e6aaa5e0a63e2130f667b76dd8"
+        },
+        "original_report_blob": "a5d82158468376b98006cafd7b9427a521030ccf"
+      },
+      {
+        "sequence": 4,
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2b186dd17-d253-2dfa2",
+          "report_artifact": null,
+          "request_sha256": "f42fd58fcf96e5099b1cfd5902cce35fb3aeac78fd9dd68b48be7b0b53b19053"
+        },
+        "report": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "complete": true,
+          "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+          "request_sha256": "f42fd58fcf96e5099b1cfd5902cce35fb3aeac78fd9dd68b48be7b0b53b19053",
+          "response": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "request_id": "r-2679df04659ea108c77bfe881c755358edb037da35a46fb376391a42700068e5",
+            "result": {
+              "artifact": {
+                "id": "a-dee019e6c19f4d21b8ffe9a07c7702cf",
+                "sha256": "4cbede83c4ca67e1c71b3683f9163d70f69c969dcd4c70a71a51a619b6ccc40f",
+                "uri": "hia://artifacts/6c2abc8ecd54475b978ce44ba4faf335"
+              },
+              "byte_length": "244",
+              "content_admitted_as_program": false,
+              "execution_authority_granted": false
+            },
+            "status": "completed"
+          },
+          "schema": "hia-agent-worker-report-v1",
+          "tool": "hia_artifact",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "origin_path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_04/WORKER_REPORT.json",
+        "origin_pin": {
+          "bytes": 951,
+          "sha256": "8b0331aa73771c835bacaa3959511a1431f359a6b4f4be2f75124350afb28e89"
+        },
+        "original_report_blob": "d495a2c3746c6d7fcb5ece825fe15060b8d6529b"
+      },
+      {
+        "sequence": 5,
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2b186e99c-d253-2dfa6",
+          "report_artifact": null,
+          "request_sha256": "f4d99c90d6d30cfa8cdcf1f0697119dad6800a6abe156dc10336242c6f9fa7f2"
+        },
+        "report": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "complete": true,
+          "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+          "request_sha256": "f4d99c90d6d30cfa8cdcf1f0697119dad6800a6abe156dc10336242c6f9fa7f2",
+          "response": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "request_id": "r-89a79ae0c16191ea312491a4d67426765fbed25a7f812b9772b3473663584f6c",
+            "result": {
+              "artifact": {
+                "id": "a-692ca0f1e305408181862721cdfc8cec",
+                "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+                "uri": "hia://artifacts/f2a24cc4818840beb4c45b20f8710c79"
+              },
+              "byte_length": "188",
+              "content_admitted_as_program": false,
+              "execution_authority_granted": false
+            },
+            "status": "completed"
+          },
+          "schema": "hia-agent-worker-report-v1",
+          "tool": "hia_artifact",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "origin_path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_05/WORKER_REPORT.json",
+        "origin_pin": {
+          "bytes": 951,
+          "sha256": "247b44b4e73c1043bf00eaf4dc04a3e47b4d8472403543e90f98d98cae88ea05"
+        },
+        "original_report_blob": "22df19aa7f943d2af6f54cb65b5103b7c0e27938"
+      }
+    ],
+    "new_call_sequences": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "old_retention_replay": false,
+    "old_rejected_operation_replay": false,
+    "only_budget_change": {
+      "field": "max_total_wall_ms",
+      "before": 300000,
+      "after": 1800000,
+      "purpose": "Explicit orchestration waiting allowance; native wall, memory, candidates and model-token limits are unchanged."
+    },
+    "final_publication_rule": "AUTH.hia.publication is one final normal commit that contains the exact unchanged five old report paths and all five newly completed operation files. Each origin is read at that final commit. It does not change the original publication or report bytes.",
+    "fixed_ELF_path_note": "The unchanged Rust loader binds the original source_v1 ELF path. Root creates the newly proved ELF there only if absent; all v2 Python, run output and authority use their separate v2 paths.",
+    "actual": {
+      "context": null,
+      "candidate": null,
+      "core_verification": null,
+      "build": null,
+      "native_verification": null,
+      "ELF": null
+    }
+  }
+}
