@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.fixed-at-profile.outer-budget.v1",
+  "parent_runner": {
+    "blob_sha": "e3b87a7418a299d6752a82a7805c889638916143",
+    "bytes": 19244,
+    "sha256": "1cb41c573887d9291fb0dbf1e0a1adb22722d0de3d10f90ac1802cdae5c268bf"
+  },
+  "new_runner": {
+    "relative": "at_profile_execution_v1/source/run_at_profile.py",
+    "blob_sha": "89867efd7cc573514e842bdb286004378fd5a4fb",
+    "bytes": 24113,
+    "sha256": "a0d6c18fbedc0aa85605d449f6fe0a0cc6c27d886ee9f64a311d625a8172728d",
+    "lines": 384,
+    "full_readback": "full_equal"
+  },
+  "H": {
+    "timeout_seconds": 600,
+    "work_seconds": 480,
+    "final_seconds": 540,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100
+  },
+  "source": {
+    "payload_files": 37,
+    "payload_bytes": 463690,
+    "metadata_files": 2,
+    "metadata_bytes": 22152,
+    "native_files": 39,
+    "native_bytes": 485842
+  },
+  "input": {
+    "scientific_files": 11,
+    "scientific_bytes": 7384383,
+    "original_receipt_files": 4,
+    "original_receipt_bytes": 7433616,
+    "total_files": 15,
+    "total_bytes": 14817999
+  },
+  "named_read": {
+    "normal_open_and_high_level_read_calls": 110,
+    "formula": "2*37 payload +2*15 input +2*(AUTH,freeze,manifest)",
+    "bound_AUTH_at_65536": 30738864,
+    "limit_bytes": 33554432,
+    "limit_opens": 192,
+    "remaining_headroom_bytes": 2815568,
+    "normal_source_input_metadata_bytes_with_current_template": 30644646,
+    "template_bytes": 18482,
+    "note": "Each admitted operation reserves exact expected bytes+1, opens once, and performs one bounded Python stream.read. Not a count of underlying kernel short reads. Existing checked function unchanged.",
+    "core_plan_relation": "Within the core proposal's64MiB/256 maxima; tighter original32MiB/192 gates retained."
+  },
+  "epoch": {
+    "old_critical_files": 14,
+    "current_system_files": 2,
+    "virtual_defining_sources": 2,
+    "global_bytes": 2147483648,
+    "global_calls": 16384,
+    "global_opens": 4100,
+    "file_union_cap": 2048,
+    "module_cap": 4096,
+    "readers": 8,
+    "files_per_reader": 512,
+    "old_local_opens": 1024,
+    "old_local_calls": 8192,
+    "old_local_bytes": 2147483648,
+    "before_after_complete_required": true,
+    "gate_unchanged": true
+  },
+  "NPZ": {
+    "archives": 8,
+    "max_members_each": 32,
+    "max_members_total": 256,
+    "max_uncompressed_total": 16777216,
+    "max_NPY_member": 2097152,
+    "header_bytes": 10000,
+    "max_elements": 262144,
+    "C_or_F_then_C_copy": true,
+    "unchanged": true
+  },
+  "model_identity": {
+    "passes": 2,
+    "policies": 3,
+    "bytes_per_model": 119864,
+    "total_reserved_and_returned": 719184,
+    "failed_after_attempt_not_repeated": true
+  },
+  "calls": {
+    "schema": "hepta.fixed-at-profile.symbolic-work-plan.v1",
+    "source": "saved original returned work plus inspected code delta; not a new execution",
+    "candidate_executed": false,
+    "phases": {
+      "qualification": {
+        "calls": 27,
+        "returned": 22,
+        "MAC": 258848
+      },
+      "complete_laws": {
+        "calls": 1080,
+        "returned": 1080,
+        "MAC": 13133440
+      }
+    },
+    "route_counts": {
+      "keep_at/1059/STOP": 10,
+      "keep_at/1059/T": 100,
+      "keep_at/1059/TI": 50,
+      "keep_at/1059/I": 10,
+      "keep_at/1059/IT": 100,
+      "omit_at/1059/STOP": 10,
+      "omit_at/1059/T": 100,
+      "omit_at/1059/TI": 50,
+      "omit_at/1059/I": 10,
+      "omit_at/1059/IT": 100,
+      "keep_at/205/STOP": 10,
+      "keep_at/205/T": 100,
+      "keep_at/205/TI": 50,
+      "keep_at/205/I": 10,
+      "keep_at/205/IT": 100,
+      "omit_at/205/STOP": 10,
+      "omit_at/205/T": 100,
+      "omit_at/205/TI": 50,
+      "omit_at/205/I": 10,
+      "omit_at/205/IT": 100
+    },
+    "network_returned_if_all_checks_hold": {
+      "linear_mac": 13392288,
+      "linear_bias_add": 245371,
+      "tanh": 106432,
+      "sigmoid": 112128,
+      "softmax": 26811,
+      "add": 51672,
+      "sub": 180129,
+      "div": 178272,
+      "sort": 18570,
+      "gather": 1857,
+      "copy": 842683,
+      "predicates": 17728443,
+      "float_export": 205083,
+      "scalar_flags": 3714,
+      "q52_calls": 3981,
+      "q52_ratio_reserved": 26811,
+      "q52_div_reserved": 26811
+    },
+    "network_attempted_if_all_checks_hold": {
+      "linear_mac": 13392288,
+      "linear_bias_add": 245371,
+      "tanh": 106432,
+      "sigmoid": 112128,
+      "softmax": 26811,
+      "add": 51672,
+      "sub": 180129,
+      "div": 178272,
+      "sort": 18570,
+      "gather": 1857,
+      "copy": 842683,
+      "predicates": 17728467,
+      "float_export": 205083,
+      "scalar_flags": 3714,
+      "q52_calls": 3981,
+      "q52_ratio_reserved": 26811,
+      "q52_div_reserved": 26811
