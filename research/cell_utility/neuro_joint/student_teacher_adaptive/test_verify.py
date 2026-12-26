@@ -32,3 +32,14 @@ class CrossCheck(TestCase):
         self.assertEqual(arrivals[1][1],a.G)
         self.assertEqual(fees[1][1],2*a.G)
         self.assertEqual(a.lifetime(row)[63][1],63*a.G)
+
+    def test_unreachable_open(self):
+        row=[0]*(2*a.R+1)
+        row[-1]=a.S
+        table=bytearray(a.W*17)
+        table[a.K]=1
+        table[a.W-1]=table[2*a.W-1]=2
+        cols=[a.v.columns(row,a.W,False)]
+        seen,_=a.conditional(table,cols,{a.R},0,[[a.G,a.G]],a.r.MAIN)
+        self.assertLessEqual(seen[0],a.G)
+        self.assertEqual(seen[1],a.G)

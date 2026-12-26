@@ -69,8 +69,9 @@ def conditional(table,cols,possible,loss,rates,q):
             if mode==0:
                 nxt.append(0)
             elif mode==2:
-                check(j>0)
-                nxt.append(rates[j-1][0])
+                # At time zero, only the central (ASK) state is reachable.
+                check(j>0 or i!=K)
+                nxt.append(rates[j-1][0] if j else 0)
             else:
                 check(mode==1 and 0<i<R)
                 best=max(v.value(side[i],prior,top) for side in cols)
