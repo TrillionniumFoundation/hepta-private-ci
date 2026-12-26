@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.normal-colab-recovery-attempt.v1",
+  "status": "blocked_by_normal_system_keyring",
+  "launcher": "/home/qian-qi/.local/bin/hepta-colab-account",
+  "launcher_sha256": "0046bc9967c8ffa320f22e46bf5627fb139393827dbcfb2b19ffc87285d3175e",
+  "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+  "job_id": "1a2b0301e18-d253-2b53d",
+  "actual_process_status": {
+    "at_unix_ms": 1798252287168,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 2,
+    "job_id": "1a2b0301e18-d253-2b53d",
+    "launch_nonce": "e68e10a6a81ee7f997a8763f9ba823fc",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 59,
+        "stored": 59
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "actual_process_logs": {
+    "audit_recorded": true,
+    "job_id": "1a2b0301e18-d253-2b53d",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b226572726f725f636f6465223a2022415554485f4b455952494e475f4c4f434b4544222c2022737461747573223a2022626c6f636b6564227d0a",
+      "eof": true,
+      "next_offset": 59,
+      "offset": 0,
+      "size": 59,
+      "text": "{\"error_code\": \"AUTH_KEYRING_LOCKED\", \"status\": \"blocked\"}\n"
+    }
+  },
+  "authorization_attempts": 1,
+  "normal_authorize_operation": true,
+  "credential_values_included": false,
+  "cloud_allocations": 0,
+  "cloud_scientific_calls": 0,
+  "automatic_retry": false,
+  "next_step": "User unlocks the existing login keyring in the normal ROG desktop UI; no passwords or codes requested in chat.",
+  "prior_readiness_observation": "2026-12-26T02:00:11.968712+00:00",
+  "prior_observation_preserved": true
+}

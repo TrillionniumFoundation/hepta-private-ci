@@ -1,0 +1,98 @@
+{
+  "activity": {
+    "allowed_preparation": "Source and primary-literature reads, mathematical derivation, plain-text construction, SHA-256 and Git-blob identity/readback only.",
+    "executed_source_imports": 0,
+    "new_benchmark_or_holdout_reads": 0,
+    "new_model_calls": 0,
+    "new_qualification_runs": 0,
+    "new_scientific_numerical_calls": 0,
+    "new_training_runs": 0,
+    "rog_calls": 0
+  },
+  "closed_by_candidate_proof": [
+    "Given bounded measurable velocity, Dirichlet heat-kernel Volterra construction without nu-prime.",
+    "Explicit moving-source spatial gradient bound and endpoint first-hit density identification.",
+    "Finite-horizon bounded flux and delayed release density via an a priori finite recursion.",
+    "Girsanov drift TV and internal-start reflected-coupling TV for compressed first-hit records.",
+    "Full active/wait/escape TV response including release-location motion.",
+    "Self-map via filtered B^v; equality B^v=b^v only at the unique fixed point.",
+    "Explicit q(h)<=1/2 step-size sufficient condition and finite method-of-steps extension.",
+    "Mass conservation, boundary invariance, population-law uniqueness and initial-carry stability."
+  ],
+  "mathematical_profile": {
+    "cells": 8,
+    "feedback": "Deterministic law-level finite bounded observables; fixed visible piecewise W1-infinity input. No instantaneous flux feedback.",
+    "fixed_parameters": [
+      "D>0",
+      "L>0",
+      "tau>0",
+      "kappa>0",
+      "SPAN>0",
+      "LOW",
+      "mu",
+      "physical reset r",
+      "finite T"
+    ],
+    "initial_encoder": "Fixed compactly supported smooth relative-active bases and bounded age bases; joint softmax masses over active/age/escape; boundary sigmoid.",
+    "no_joint_law_inference": "Eight marginal population laws do not determine cross-cell noise, target belief, or multimodal output dependence.",
+    "reset_condition": "d0=min(r-(LOW+SPAN), LOW+L-r)>0",
+    "state": "Each cell is a probability measure on active (0,L), elapsed wait age (0,tau), and one permanent escape atom."
+  },
+  "not_claimed": [
+    "Unconditional strong continuous parameter differentiability: KR remains a separately stated missing lemma.",
+    "A C2 boundary from merely measurable velocity or bounded initial age.",
+    "A proof that the existing 400-coordinate phase/encoder already matches this new continuous profile.",
+    "Convergence of existing grids, discrete VJPs, IEEE/libm/codec computation, or first-passage pathwise derivative.",
+    "A full joint output/target law, learned posterior, continuous NDU optimum, or training gain."
+  ],
+  "primary_references": [
+    {
+      "authors": "Elton P. Hsu and Karl-Theodor Sturm",
+      "read_scope": "Mirror coupling and Gaussian meeting-time tail; no attribution of the new killed-record feedback theorem to this paper.",
+      "title": "Maximal Coupling of Euclidean Brownian Motions",
+      "url": "https://sites.math.northwestern.edu/~ehsu/CouplingNewVersion.pdf"
+    },
+    {
+      "institution": "Universität Mannheim",
+      "read_scope": "Interval Dirichlet heat kernel and scaling; source-gradient and FIFO bounds are explicitly derived in this candidate.",
+      "title": "Heat Equation, Chapter 4, section 4.5",
+      "url": "https://www.wim.uni-mannheim.de/media/Lehrstuehle/wim/schmidt/HWS2024/IntroPDE/introPDE-script-2024-004-corrected.pdf"
+    }
+  ],
+  "publication_prefix": "experiments/multimodal_output_portfolio/continuous_feedback_existence_20261225",
+  "review_status": {
+    "author_self_review": "completed for this candidate",
+    "independent_peer_review": "not claimed",
+    "root_review": "pending"
+  },
+  "schema": "hepta.pure_mathematical_source_provenance.v1",
+  "status": "SOURCE_ONLY_MATHEMATICAL_CANDIDATE_REQUIRES_ROOT_REVIEW",
+  "storage": {
+    "branch_tree_commit_ref_mutations": 0,
+    "mode": "immutable_unattached_git_blobs_and_parent_publication_payload",
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "rog_operations": 0
+  },
+  "study": "continuous_feedback_existence_20261225",
+  "title": "八单元完整概率律反馈：构造性前向适定性与条件式切向合同",
+  "upstream_sources": [
+    {
+      "blob_sha": "05ea84565053c8cccd6bf518282fcc4e195c1a14",
+      "bytes": 35590,
+      "modified": false,
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "role": "Moving FIFO v2 theory; full text read; fixed-physical reset, elapsed-age and weak tangent/interface semantics.",
+      "sha256": "9ea377b6b15b01876c58508055281f7c13d59b60bc8b3a44a6b135fcfb1e0d5e"
+    },
+    {
+      "blob_sha": "bf8a50aa595d30513303ee744c6fcbcf6ecc2890",
+      "bytes": 18739,
+      "commit": "bd714104183b16ba6d117dac911b0aaced50e9f1",
+      "modified": false,
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "role": "Constants and initial_state, step, law_step sections read; not a full repository audit.",
+      "sha256": "540d06d0bb38d1e5bf8ffcbdc10fadfcfbf7c782286b5c060a03290372f15d00"
+    }
+  ]
+}
