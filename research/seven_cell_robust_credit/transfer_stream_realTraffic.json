@@ -1,0 +1,994 @@
+{
+  "code": {
+    "branch_kernel.json": "dccf592b8298998121af7ddb0d5d7c6c99aaf6b80f942bcd3db48e6871a9b548",
+    "branch_menu.py": "fa1b8c9b8d15b5872daee9a20a8724af6028d50d128ca88d3f754630def9e1f6",
+    "branch_parent.py": "2ac63c5563060ef8aa9b8ca5e9907a48a28d8600eabe4a553adb60fbdb10a5ba",
+    "branching.py": "6d4f82ba557fa4adc00367c2059b666722e138b262740446aa1a43a70f9e7665",
+    "evidence_kernel.json": "d8b100387b76bef1b98e5382e77b913e9b0e958b3c4855118270fdb75e4132e6",
+    "overlap.py": "acfc45a3d188d3d360be2f925157854d4bfca3635310bab62a5b7de4c40e481a",
+    "overlap_kernel.json": "a4de4d790c04b3cfd49434987b329a30fa9dbf82c611233d6e8911d34e8ee161",
+    "pending.py": "5f67cc85024f3a6341b41f1bba035445c621e45af7f392c4dcd653aea24f5136",
+    "pending_kernel.json": "935216ae63e4ac2e665e6d3aabff70e8b1afd75a78955484015b213122285a7e",
+    "station_controller.py": "3b7cc9f2772eb3c1c216aa024f0bbd8c5aed2d88083b250022b5a1afdfd943b4",
+    "station_data.py": "0b60918089f1825914ba52864a733733e92b1302c1d047c0adc15b934615e23a",
+    "station_fit.py": "9dcea63d9a0f671a1acbd7d6b97a6335b39268745a3972c35b01ae58f09aee71",
+    "station_kernel.json": "8868c5539360a6f74fdfd7042775bd6f0ea033d3fe871de9ac5c02f5f8e6b99b",
+    "station_online.py": "25cf71432765e652b3778928185c8160f511f5f32c00bf36f40a203d6aadcae9",
+    "station_replay.py": "752c3c62fd40a80cdc74474a68fabf8ed24fd41e8f4173e89dba6dad5a049aa6",
+    "station_validate.json": "26f85ad6d92ba3feaaaa97f4b1cf3011ebe7eeb3f1d9b89cc60557cf64c74bc4",
+    "station_validate.py": "5dd8a6727c8e2289a0f33fb885cfba30df72f2478d30488908e1effe37e815b4",
+    "traffic_judge.py": "bc394f8de680f393a2adf498f6df92ebc3d9df581bad82fc1dc6240be9460fea",
+    "traffic_policy.py": "8960c03d5494715bd8a1785f5199a8026e182c4d37ca848d6647015b6ad38725",
+    "traffic_stream.py": "1e3aaea5c0adc66f601f293a5d06691e842a85c880626315da1767ce7559cd2b",
+    "transfer_judge.py": "bde2bc6fcea2f5ccc32c2e6df1dcc0b5681226c41f14de12362f8936004636c4",
+    "transfer_policy.py": "28896780e0def3173e2bf295cbaa153a5096b0d8f51c25853acf101f0b93a3e6",
+    "transfer_stream.py": "ec7af3a4276c71411fcda07bf312802e4e404e19e27d60fa82e3f1023e126ac7",
+    "transfer_tree.py": "ef026b5b5317fa445e53b6f27faccbe47ac9473e8070d4ee48b9c593811b058b",
+    "year_clock.py": "4f03a8925a6c1e2c604e5c5bf5911d495c15a34744221eb2c339e71e1268ed4b",
+    "year_data.py": "a0e284be4541ce5f340aa74947ff23e79164fe7c1a32e79a6da79c2e6d37188a",
+    "year_kernel.json": "eef6798fb28ffe65d39ed6d6d2d4b5765a8f4c1d74a4fc779c60fc3c3a857ec7"
+  },
+  "mode": "realTraffic",
+  "plan": "04ec3e85eca4cb3c32c420b18ed8fdfbc2eb81a66942aa9b02ab2520309e67c6",
+  "rows": [
+    {
+      "meta": {
+        "clock": {
+          "distinct": 161,
+          "equal": 0,
+          "off_mode": 909,
+          "reversed": 0
+        },
+        "label": "TravelTime_387.csv",
+        "oid": "4dce2024b3549f279af18026065c1ece04987890"
+      },
+      "trial": {
+        "arms": [
+          0,
+          49010,
+          60421,
+          57089,
+          59111,
+          67642,
+          67537,
+          52685
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          79,
+          0,
+          0
+        ],
+        "cut": 1000,
+        "decisions": {
+          "keep": {
+            "agree": 66481,
+            "agree_changed": 19,
+            "agree_shadow": 66481,
+            "agree_vetoes": 0,
+            "best": 67642,
+            "ceil_error": 0,
+            "certificate": 87798,
+            "mixed": 270947036,
+            "n": 1499,
+            "parent": 67642,
+            "plain": 66368,
+            "plain_changed": 22,
+            "plain_shadow": 66368,
+            "plain_vetoes": 0,
+            "risk": 67351,
+            "risk_changed": 8,
+            "risk_shadow": 67351,
+            "risk_vetoes": 0,
+            "wide": 67404,
+            "wide_changed": 7,
+            "wide_shadow": 67404,
+            "wide_vetoes": 0
+          },
+          "keep_paid": {
+            "agree": 67642,
+            "agree_changed": 0,
+            "agree_shadow": 67642,
+            "agree_vetoes": 0,
+            "best": 67642,
+            "ceil_error": 0,
+            "certificate": 3386,
+            "mixed": 276726660,
+            "n": 1499,
+            "parent": 67642,
+            "plain": 67642,
+            "plain_changed": 0,
+            "plain_shadow": 67642,
+            "plain_vetoes": 0,
+            "risk": 67642,
+            "risk_changed": 0,
+            "risk_shadow": 67642,
+            "risk_vetoes": 0,
+            "wide": 67642,
+            "wide_changed": 0,
+            "wide_shadow": 67642,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 64152,
+            "agree_changed": 185,
+            "agree_shadow": 61612,
+            "agree_vetoes": 104,
+            "best": 63573,
+            "ceil_error": -1638,
+            "certificate": 139091,
+            "mixed": 259247494,
+            "n": 1499,
+            "parent": 67642,
+            "plain": 64152,
+            "plain_changed": 185,
+            "plain_shadow": 61475,
+            "plain_vetoes": 107,
+            "risk": 64269,
+            "risk_changed": 186,
+            "risk_shadow": 62631,
+            "risk_vetoes": 80,
+            "wide": 64252,
+            "wide_changed": 205,
+            "wide_shadow": 63730,
+            "wide_vetoes": 48
+          }
+        },
+        "detail": "3b325d5ba7a4fdfb7279f6de8d68b98443a00ec1de670b74c242d5fb67b79647",
+        "init": [
+          0,
+          34722,
+          30705,
+          33268,
+          31564,
+          35445,
+          33576,
+          23452
+        ],
+        "issued": "4f981905fc62487ea1a24f898974aa3088f3c72df3d5030235adc1ffb8a622d3",
+        "n": 2500,
+        "original": 64396,
+        "parent": "slow",
+        "relative": [
+          -1765,
+          0,
+          0
+        ],
+        "settled": 1499,
+        "source": "ad3872364c4a08479344849c35f4db805c8ce0d6a0965d1166c64d5d9d8dd2cc",
+        "states": "8e2c7ae88c3186b28787fc1e5092c88ea8bfd07697e406726e068496fcc46765",
+        "worst": [
+          -1765,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 170,
+          "equal": 0,
+          "off_mode": 1372,
+          "reversed": 0
+        },
+        "label": "TravelTime_451.csv",
+        "oid": "bd26288979e11844c928162765cf4f333ff352e1"
+      },
+      "trial": {
+        "arms": [
+          0,
+          19702,
+          36156,
+          30446,
+          29913,
+          30666,
+          31053,
+          24032
+        ],
+        "blocks": [
+          13,
+          0,
+          0
+        ],
+        "changes": [
+          177,
+          22,
+          1
+        ],
+        "cut": 864,
+        "decisions": {
+          "keep": {
+            "agree": 35250,
+            "agree_changed": 160,
+            "agree_shadow": 35250,
+            "agree_vetoes": 0,
+            "best": 37673,
+            "ceil_error": 0,
+            "certificate": 39712,
+            "mixed": 145336898,
+            "n": 1297,
+            "parent": 30446,
+            "plain": 36225,
+            "plain_changed": 162,
+            "plain_shadow": 36225,
+            "plain_vetoes": 0,
+            "risk": 34356,
+            "risk_changed": 160,
+            "risk_shadow": 34356,
+            "risk_vetoes": 0,
+            "wide": 33688,
+            "wide_changed": 163,
+            "wide_shadow": 33688,
+            "wide_vetoes": 0
+          },
+          "keep_paid": {
+            "agree": 29462,
+            "agree_changed": 98,
+            "agree_shadow": 29462,
+            "agree_vetoes": 0,
+            "best": 32681,
+            "ceil_error": 0,
+            "certificate": 65624,
+            "mixed": 127518102,
+            "n": 1297,
+            "parent": 30446,
+            "plain": 30719,
+            "plain_changed": 101,
+            "plain_shadow": 30719,
+            "plain_vetoes": 0,
+            "risk": 30877,
+            "risk_changed": 110,
+            "risk_shadow": 30877,
+            "risk_vetoes": 0,
+            "wide": 30877,
+            "wide_changed": 109,
+            "wide_shadow": 30877,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 37109,
+            "agree_changed": 226,
+            "agree_shadow": 37109,
+            "agree_vetoes": 0,
+            "best": 37309,
+            "ceil_error": 0,
+            "certificate": 24020,
+            "mixed": 148831780,
+            "n": 1297,
+            "parent": 30446,
+            "plain": 37109,
+            "plain_changed": 226,
+            "plain_shadow": 37109,
+            "plain_vetoes": 0,
+            "risk": 36246,
+            "risk_changed": 226,
+            "risk_shadow": 36246,
+            "risk_vetoes": 0,
+            "wide": 36246,
+            "wide_changed": 226,
+            "wide_shadow": 36246,
+            "wide_vetoes": 0
+          }
+        },
+        "detail": "bd4f220b1f38fd486b255cdb7bda28093653eec3d9590c3f0c8619993659c036",
+        "init": [
+          0,
+          10498,
+          17147,
+          18351,
+          14072,
+          10259,
+          15064,
+          12671
+        ],
+        "issued": "9dbc38767dea421cce60dab7ca8688cdd4d1e16bae5ac56cfd4a1bd8e65763ae",
+        "n": 2162,
+        "original": 28475,
+        "parent": "recent",
+        "relative": [
+          1138,
+          -366,
+          -431
+        ],
+        "settled": 1297,
+        "source": "869f574d045686125c59b7e49099a0248687e195ba373ba4c3fbed65c416a874",
+        "states": "beb13280c5988dcdd817e89c06f3d753ba2cedf62377b75a35820b2071daff83",
+        "worst": [
+          -2856,
+          -366,
+          -431
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 40,
+          "equal": 0,
+          "off_mode": 625,
+          "reversed": 0
+        },
+        "label": "occupancy_6005.csv",
+        "oid": "5f9fa59b7cb2830f206bbc2f4daa27e8e72fe710"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -84744,
+          -61680,
+          -52233,
+          -58691,
+          -46001,
+          -52823,
+          -11745
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          466,
+          5,
+          5
+        ],
+        "cut": 952,
+        "decisions": {
+          "keep": {
+            "agree": 9419,
+            "agree_changed": 351,
+            "agree_shadow": 9419,
+            "agree_vetoes": 0,
+            "best": 10839,
+            "ceil_error": 0,
+            "certificate": 24622,
+            "mixed": 37695272,
+            "n": 1427,
+            "parent": -11745,
+            "plain": 9419,
+            "plain_changed": 351,
+            "plain_shadow": 9419,
+            "plain_vetoes": 0,
+            "risk": 8806,
+            "risk_changed": 355,
+            "risk_shadow": 8806,
+            "risk_vetoes": 0,
+            "wide": 8805,
+            "wide_changed": 356,
+            "wide_shadow": 8805,
+            "wide_vetoes": 0
+          },
+          "keep_paid": {
+            "agree": 8825,
+            "agree_changed": 341,
+            "agree_shadow": 8825,
+            "agree_vetoes": 0,
+            "best": 10972,
+            "ceil_error": 0,
+            "certificate": 70975,
+            "mixed": 36523652,
+            "n": 1427,
+            "parent": -11745,
+            "plain": 9348,
+            "plain_changed": 348,
+            "plain_shadow": 9348,
+            "plain_vetoes": 0,
+            "risk": 10205,
+            "risk_changed": 357,
+            "risk_shadow": 10205,
+            "risk_vetoes": 0,
+            "wide": 10205,
+            "wide_changed": 357,
+            "wide_shadow": 10205,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 13096,
+            "agree_changed": 394,
+            "agree_shadow": 13096,
+            "agree_vetoes": 0,
+            "best": 13096,
+            "ceil_error": 0,
+            "certificate": 1594,
+            "mixed": 53216686,
+            "n": 1427,
+            "parent": -11745,
+            "plain": 13096,
+            "plain_changed": 394,
+            "plain_shadow": 13096,
+            "plain_vetoes": 0,
+            "risk": 13096,
+            "risk_changed": 394,
+            "risk_shadow": 13096,
+            "risk_vetoes": 0,
+            "wide": 13096,
+            "wide_changed": 394,
+            "wide_shadow": 13096,
+            "wide_vetoes": 0
+          }
+        },
+        "detail": "ade9cede394296400b70eee758a43849f34f08f854f1ca29c93c3f0e10e4aa4d",
+        "init": [
+          0,
+          -42147,
+          -33196,
+          -30741,
+          -35169,
+          -26579,
+          -29956,
+          888
+        ],
+        "issued": "535e720e6563e4deff7df379fcdd5532c9fa48f32dfa87d220af0625ed10d22f",
+        "n": 2380,
+        "original": -15088,
+        "parent": "season",
+        "relative": [
+          10816,
+          -831,
+          -831
+        ],
+        "settled": 1427,
+        "source": "10fccd645aff1c3f710e777cd9eecc9a09d11a27b6bd8b6d7ba7e287c20d2de9",
+        "states": "ad322df5b14b934da8d4da3a51d02bf033555cf7a0b9da97a19ac1e72ada1e62",
+        "worst": [
+          -614,
+          -831,
+          -831
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 41,
+          "equal": 1,
+          "off_mode": 590,
+          "reversed": 0
+        },
+        "label": "occupancy_t4013.csv",
+        "oid": "0f2387f7f79a9966254f8e89de5c6824ebcec08c"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -87526,
+          -69171,
+          -68939,
+          -63484,
+          -51508,
+          -52767,
+          -19262
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          18,
+          0,
+          0
+        ],
+        "cut": 1000,
+        "decisions": {
+          "keep": {
+            "agree": 2370,
+            "agree_changed": 139,
+            "agree_shadow": 2370,
+            "agree_vetoes": 0,
+            "best": 3808,
+            "ceil_error": 0,
+            "certificate": 28762,
+            "mixed": 11579726,
+            "n": 1499,
+            "parent": 0,
+            "plain": 2370,
+            "plain_changed": 139,
+            "plain_shadow": 2370,
+            "plain_vetoes": 0,
+            "risk": 2307,
+            "risk_changed": 136,
+            "risk_shadow": 2307,
+            "risk_vetoes": 0,
+            "wide": 2307,
+            "wide_changed": 136,
+            "wide_shadow": 2307,
+            "wide_vetoes": 0
+          },
+          "keep_paid": {
+            "agree": 2240,
+            "agree_changed": 123,
+            "agree_shadow": 2240,
+            "agree_vetoes": 0,
+            "best": 2720,
+            "ceil_error": 0,
+            "certificate": 17475,
+            "mixed": 8972420,
+            "n": 1499,
+            "parent": 0,
+            "plain": 2240,
+            "plain_changed": 123,
+            "plain_shadow": 2240,
+            "plain_vetoes": 0,
+            "risk": 1993,
+            "risk_changed": 120,
+            "risk_shadow": 1993,
+            "risk_vetoes": 0,
+            "wide": 1625,
+            "wide_changed": 119,
+            "wide_shadow": 1625,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 2370,
+            "agree_changed": 139,
+            "agree_shadow": 2370,
+            "agree_vetoes": 0,
+            "best": 3808,
+            "ceil_error": 0,
+            "certificate": 28762,
+            "mixed": 11579726,
+            "n": 1499,
+            "parent": 0,
+            "plain": 2370,
+            "plain_changed": 139,
+            "plain_shadow": 2370,
+            "plain_vetoes": 0,
+            "risk": 2307,
+            "risk_changed": 136,
+            "risk_shadow": 2307,
+            "risk_vetoes": 0,
+            "wide": 2307,
+            "wide_changed": 136,
+            "wide_shadow": 2307,
+            "wide_vetoes": 0
+          }
+        },
+        "detail": "bb2e76a604e662f0d951c0390c400bf15091d19e8eb367e5b21faf19aab1fe58",
+        "init": [
+          0,
+          -50853,
+          -44533,
+          -43367,
+          -42059,
+          -40409,
+          -42025,
+          -6684
+        ],
+        "issued": "1bf2e8d3827cd235ecb9bb038694ee2f687acd7f5e13295ac7f84187ca62fc15",
+        "n": 2500,
+        "original": -3639,
+        "parent": "skip",
+        "relative": [
+          -425,
+          0,
+          0
+        ],
+        "settled": 1499,
+        "source": "66ee12a01f322531645b296e1872c6a0f57d6eb8e652bda8b6162c96d5e0b350",
+        "states": "f306004d66a5575a82be53a81dd4ade9ea792878753d60853a77fe97ef43bd7e",
+        "worst": [
+          -425,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 42,
+          "equal": 0,
+          "off_mode": 677,
+          "reversed": 0
+        },
+        "label": "speed_6005.csv",
+        "oid": "c16e9787e760c972400cbfeb0b9d0109a4600f57"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -78932,
+          -66904,
+          -62567,
+          -55054,
+          -32072,
+          -33412,
+          -6558
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          1,
+          0,
+          0
+        ],
+        "cut": 1000,
+        "decisions": {
+          "keep": {
+            "agree": 3588,
+            "agree_changed": 27,
+            "agree_shadow": 3588,
+            "agree_vetoes": 0,
+            "best": 3817,
+            "ceil_error": 0,
+            "certificate": 31291,
+            "mixed": 13868066,
+            "n": 1499,
+            "parent": 0,
+            "plain": 3494,
+            "plain_changed": 29,
+            "plain_shadow": 3494,
+            "plain_vetoes": 0,
+            "risk": 3577,
+            "risk_changed": 18,
+            "risk_shadow": 3577,
+            "risk_vetoes": 0,
+            "wide": 3577,
+            "wide_changed": 18,
+            "wide_shadow": 3577,
+            "wide_vetoes": 0
+          },
+          "keep_paid": {
+            "agree": 2871,
+            "agree_changed": 14,
+            "agree_shadow": 2871,
+            "agree_vetoes": 0,
+            "best": 3337,
+            "ceil_error": 0,
+            "certificate": 7084,
+            "mixed": 12295848,
+            "n": 1499,
+            "parent": 0,
+            "plain": 2871,
+            "plain_changed": 14,
+            "plain_shadow": 2871,
+            "plain_vetoes": 0,
+            "risk": 2871,
+            "risk_changed": 14,
+            "risk_shadow": 2871,
+            "risk_vetoes": 0,
+            "wide": 2871,
+            "wide_changed": 14,
+            "wide_shadow": 2871,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 3588,
+            "agree_changed": 27,
+            "agree_shadow": 3588,
+            "agree_vetoes": 0,
+            "best": 3817,
+            "ceil_error": 0,
+            "certificate": 31291,
+            "mixed": 13868066,
+            "n": 1499,
+            "parent": 0,
+            "plain": 3494,
+            "plain_changed": 29,
+            "plain_shadow": 3494,
+            "plain_vetoes": 0,
+            "risk": 3577,
+            "risk_changed": 18,
+            "risk_shadow": 3577,
+            "risk_vetoes": 0,
+            "wide": 3577,
+            "wide_changed": 18,
+            "wide_shadow": 3577,
+            "wide_vetoes": 0
+          }
+        },
+        "detail": "3196d57d7cf694448a2d7c2bcfd0a76b08a3da3069152d1215a3726ed77800a1",
+        "init": [
+          0,
+          -49051,
+          -42809,
+          -42723,
+          -37038,
+          -29467,
+          -32900,
+          -8511
+        ],
+        "issued": "b3147da547d3a6137d7a658ef735f7fb8a676a5c548c573d5c8092b57aae31e4",
+        "n": 2500,
+        "original": -3049,
+        "parent": "skip",
+        "relative": [
+          248,
+          0,
+          0
+        ],
+        "settled": 1499,
+        "source": "67363d1d0f5a0881022cd8449476506b4a0885ecdae212788c2416aa30551176",
+        "states": "e55036d0e1e8060ebbed00c77e358908b566a059c55055f44656b5b3a32e0b7b",
+        "worst": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 49,
+          "equal": 0,
+          "off_mode": 391,
+          "reversed": 0
+        },
+        "label": "speed_7578.csv",
+        "oid": "8acfcfc06c24c1d67297b3c965ede5e75770365b"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -37664,
+          -25198,
+          -25474,
+          -28800,
+          -28010,
+          -29544,
+          -9790
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          2,
+          0,
+          0
+        ],
+        "cut": 450,
+        "decisions": {
+          "keep": {
+            "agree": 9458,
+            "agree_changed": 104,
+            "agree_shadow": 9458,
+            "agree_vetoes": 0,
+            "best": 9458,
+            "ceil_error": 0,
+            "certificate": 3068,
+            "mixed": 36654572,
+            "n": 676,
+            "parent": 0,
+            "plain": 9458,
+            "plain_changed": 104,
+            "plain_shadow": 9458,
+            "plain_vetoes": 0,
+            "risk": 9458,
+            "risk_changed": 104,
+            "risk_shadow": 9458,
+            "risk_vetoes": 0,
+            "wide": 9458,
+            "wide_changed": 104,
+            "wide_shadow": 9458,
+            "wide_vetoes": 0
+          },
+          "keep_paid": {
+            "agree": 9458,
+            "agree_changed": 104,
+            "agree_shadow": 9458,
+            "agree_vetoes": 0,
+            "best": 9458,
+            "ceil_error": 0,
+            "certificate": 0,
+            "mixed": 38739968,
+            "n": 676,
+            "parent": 0,
+            "plain": 9458,
+            "plain_changed": 104,
+            "plain_shadow": 9458,
+            "plain_vetoes": 0,
+            "risk": 9458,
+            "risk_changed": 104,
+            "risk_shadow": 9458,
+            "risk_vetoes": 0,
+            "wide": 9458,
+            "wide_changed": 104,
+            "wide_shadow": 9458,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 9458,
+            "agree_changed": 104,
+            "agree_shadow": 9458,
+            "agree_vetoes": 0,
+            "best": 9458,
+            "ceil_error": 0,
+            "certificate": 3068,
+            "mixed": 36654572,
+            "n": 676,
+            "parent": 0,
+            "plain": 9458,
+            "plain_changed": 104,
+            "plain_shadow": 9458,
+            "plain_vetoes": 0,
+            "risk": 9458,
+            "risk_changed": 104,
+            "risk_shadow": 9458,
+            "risk_vetoes": 0,
+            "wide": 9458,
+            "wide_changed": 104,
+            "wide_shadow": 9458,
+            "wide_vetoes": 0
+          }
+        },
+        "detail": "f5da41bf31929a7385d189007e94382e5439983bbb5df804773e988dc72485a8",
+        "init": [
+          0,
+          -12090,
+          -10594,
+          -11086,
+          -9838,
+          -8286,
+          -9976,
+          -104
+        ],
+        "issued": "a3bb5576241749dd3f97d805cd4ad89fad9c199f872c41af2c476ecb0f669d1d",
+        "n": 1127,
+        "original": -3646,
+        "parent": "skip",
+        "relative": [
+          -1120,
+          0,
+          0
+        ],
+        "settled": 676,
+        "source": "3a1aef3b7fefae20baa32c32e975c1ab0be1a337d0897d14efc0ca151181cef9",
+        "states": "1fd221638f11cbe44516494c5abcae9395c1df47c351d643effac5040fe99467",
+        "worst": [
+          -1120,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 42,
+          "equal": 1,
+          "off_mode": 591,
+          "reversed": 0
+        },
+        "label": "speed_t4013.csv",
+        "oid": "07b3d64d9ee9256807b3a25252b9c59368cb1f16"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -79374,
+          -65264,
+          -61066,
+          -55692,
+          -36690,
+          -41932,
+          -11450
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          123,
+          0,
+          0
+        ],
+        "cut": 998,
+        "decisions": {
+          "keep": {
+            "agree": 9854,
+            "agree_changed": 86,
+            "agree_shadow": 9854,
+            "agree_vetoes": 0,
+            "best": 10760,
+            "ceil_error": 0,
+            "certificate": 17002,
+            "mixed": 41200772,
+            "n": 1496,
+            "parent": 0,
+            "plain": 9854,
+            "plain_changed": 86,
+            "plain_shadow": 9854,
+            "plain_vetoes": 0,
+            "risk": 9854,
+            "risk_changed": 86,
+            "risk_shadow": 9854,
+            "risk_vetoes": 0,
+            "wide": 9854,
+            "wide_changed": 86,
+            "wide_shadow": 9854,
+            "wide_vetoes": 0
+          },
+          "keep_paid": {
+            "agree": 10760,
+            "agree_changed": 85,
+            "agree_shadow": 10760,
+            "agree_vetoes": 0,
+            "best": 10760,
+            "ceil_error": 0,
+            "certificate": 342,
+            "mixed": 43593400,
+            "n": 1496,
+            "parent": 0,
+            "plain": 10760,
+            "plain_changed": 85,
+            "plain_shadow": 10760,
+            "plain_vetoes": 0,
+            "risk": 10760,
+            "risk_changed": 85,
+            "risk_shadow": 10760,
+            "risk_vetoes": 0,
+            "wide": 10760,
+            "wide_changed": 85,
+            "wide_shadow": 10760,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 9854,
+            "agree_changed": 86,
+            "agree_shadow": 9854,
+            "agree_vetoes": 0,
+            "best": 10760,
+            "ceil_error": 0,
+            "certificate": 17002,
+            "mixed": 41200772,
+            "n": 1496,
+            "parent": 0,
+            "plain": 9854,
+            "plain_changed": 86,
+            "plain_shadow": 9854,
+            "plain_vetoes": 0,
+            "risk": 9854,
+            "risk_changed": 86,
+            "risk_shadow": 9854,
+            "risk_vetoes": 0,
+            "wide": 9854,
+            "wide_changed": 86,
+            "wide_shadow": 9854,
+            "wide_vetoes": 0
+          }
+        },
+        "detail": "a72ff0840f2d68b4945b8118b4536b547f4d86108071338dbd468b9fecf84c9f",
+        "init": [
+          0,
+          -57366,
+          -49970,
+          -48660,
+          -43396,
+          -36690,
+          -39328,
+          -7788
+        ],
+        "issued": "1e39d701255003fb0fdc4af6853bb061199aa10c53e135693e8af54b2de2c3ca",
+        "n": 2495,
+        "original": -3388,
+        "parent": "skip",
+        "relative": [
+          -2366,
+          0,
+          0
+        ],
+        "settled": 1496,
+        "source": "f1faf9c7fd7e802f241747013f9f9d0eacb308d6c021f2b4356950492f422147",
+        "states": "53449f5506cefd8225f374fedea66b456c18a23fb9e537135b05b619cc2d7fd6",
+        "worst": [
+          -2366,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

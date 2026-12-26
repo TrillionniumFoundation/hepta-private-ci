@@ -1,0 +1,555 @@
+{
+  "code": {
+    "branch_kernel.json": "dccf592b8298998121af7ddb0d5d7c6c99aaf6b80f942bcd3db48e6871a9b548",
+    "branch_menu.py": "fa1b8c9b8d15b5872daee9a20a8724af6028d50d128ca88d3f754630def9e1f6",
+    "branch_parent.py": "2ac63c5563060ef8aa9b8ca5e9907a48a28d8600eabe4a553adb60fbdb10a5ba",
+    "branching.py": "6d4f82ba557fa4adc00367c2059b666722e138b262740446aa1a43a70f9e7665",
+    "evidence_kernel.json": "d8b100387b76bef1b98e5382e77b913e9b0e958b3c4855118270fdb75e4132e6",
+    "overlap.py": "acfc45a3d188d3d360be2f925157854d4bfca3635310bab62a5b7de4c40e481a",
+    "overlap_kernel.json": "a4de4d790c04b3cfd49434987b329a30fa9dbf82c611233d6e8911d34e8ee161",
+    "pending.py": "5f67cc85024f3a6341b41f1bba035445c621e45af7f392c4dcd653aea24f5136",
+    "pending_kernel.json": "935216ae63e4ac2e665e6d3aabff70e8b1afd75a78955484015b213122285a7e",
+    "station_controller.py": "3b7cc9f2772eb3c1c216aa024f0bbd8c5aed2d88083b250022b5a1afdfd943b4",
+    "station_data.py": "0b60918089f1825914ba52864a733733e92b1302c1d047c0adc15b934615e23a",
+    "station_fit.py": "9dcea63d9a0f671a1acbd7d6b97a6335b39268745a3972c35b01ae58f09aee71",
+    "station_kernel.json": "8868c5539360a6f74fdfd7042775bd6f0ea033d3fe871de9ac5c02f5f8e6b99b",
+    "station_online.py": "25cf71432765e652b3778928185c8160f511f5f32c00bf36f40a203d6aadcae9",
+    "station_replay.py": "752c3c62fd40a80cdc74474a68fabf8ed24fd41e8f4173e89dba6dad5a049aa6",
+    "station_validate.json": "26f85ad6d92ba3feaaaa97f4b1cf3011ebe7eeb3f1d9b89cc60557cf64c74bc4",
+    "station_validate.py": "5dd8a6727c8e2289a0f33fb885cfba30df72f2478d30488908e1effe37e815b4",
+    "traffic_judge.py": "bc394f8de680f393a2adf498f6df92ebc3d9df581bad82fc1dc6240be9460fea",
+    "traffic_policy.py": "8960c03d5494715bd8a1785f5199a8026e182c4d37ca848d6647015b6ad38725",
+    "traffic_stream.py": "1e3aaea5c0adc66f601f293a5d06691e842a85c880626315da1767ce7559cd2b",
+    "transfer_judge.py": "bde2bc6fcea2f5ccc32c2e6df1dcc0b5681226c41f14de12362f8936004636c4",
+    "transfer_policy.py": "28896780e0def3173e2bf295cbaa153a5096b0d8f51c25853acf101f0b93a3e6",
+    "transfer_stream.py": "ec7af3a4276c71411fcda07bf312802e4e404e19e27d60fa82e3f1023e126ac7",
+    "transfer_tree.py": "ef026b5b5317fa445e53b6f27faccbe47ac9473e8070d4ee48b9c593811b058b",
+    "year_clock.py": "4f03a8925a6c1e2c604e5c5bf5911d495c15a34744221eb2c339e71e1268ed4b",
+    "year_data.py": "a0e284be4541ce5f340aa74947ff23e79164fe7c1a32e79a6da79c2e6d37188a",
+    "year_kernel.json": "eef6798fb28ffe65d39ed6d6d2d4b5765a8f4c1d74a4fc779c60fc3c3a857ec7"
+  },
+  "mode": "warm",
+  "plan": "04ec3e85eca4cb3c32c420b18ed8fdfbc2eb81a66942aa9b02ab2520309e67c6",
+  "rows": [
+    {
+      "meta": {
+        "label": "warm-0"
+      },
+      "trial": {
+        "arms": [
+          0,
+          14698,
+          17990,
+          14562,
+          7768,
+          11966,
+          15230,
+          49710
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          30,
+          0,
+          0
+        ],
+        "cut": 1040,
+        "decisions": {
+          "keep": {
+            "agree": 46379,
+            "agree_changed": 89,
+            "agree_shadow": 43571,
+            "agree_vetoes": 21,
+            "best": 49257,
+            "ceil_error": -1685,
+            "certificate": 115895,
+            "mixed": 176288144,
+            "n": 1559,
+            "parent": 49710,
+            "plain": 46154,
+            "plain_changed": 91,
+            "plain_shadow": 43793,
+            "plain_vetoes": 21,
+            "risk": 46267,
+            "risk_changed": 89,
+            "risk_shadow": 44582,
+            "risk_vetoes": 22,
+            "wide": 46322,
+            "wide_changed": 88,
+            "wide_shadow": 44988,
+            "wide_vetoes": 28
+          },
+          "keep_paid": {
+            "agree": 49505,
+            "agree_changed": 23,
+            "agree_shadow": 49505,
+            "agree_vetoes": 0,
+            "best": 50357,
+            "ceil_error": 0,
+            "certificate": 27334,
+            "mixed": 199833030,
+            "n": 1559,
+            "parent": 49710,
+            "plain": 49505,
+            "plain_changed": 23,
+            "plain_shadow": 49505,
+            "plain_vetoes": 0,
+            "risk": 49587,
+            "risk_changed": 23,
+            "risk_shadow": 49587,
+            "risk_vetoes": 0,
+            "wide": 49203,
+            "wide_changed": 26,
+            "wide_shadow": 49203,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 46447,
+            "agree_changed": 25,
+            "agree_shadow": 26180,
+            "agree_vetoes": 555,
+            "best": 28724,
+            "ceil_error": -19739,
+            "certificate": 51624,
+            "mixed": 107109176,
+            "n": 1559,
+            "parent": 49710,
+            "plain": 46447,
+            "plain_changed": 25,
+            "plain_shadow": 26105,
+            "plain_vetoes": 556,
+            "risk": 46425,
+            "risk_changed": 27,
+            "risk_shadow": 26686,
+            "risk_vetoes": 553,
+            "wide": 46425,
+            "wide_changed": 27,
+            "wide_shadow": 26686,
+            "wide_vetoes": 553
+          }
+        },
+        "detail": "0632a057732b32dbaea2fb60008e46f0e05820f90276922195faa39d40285305",
+        "init": [
+          0,
+          27810,
+          32412,
+          31873,
+          23586,
+          29548,
+          28161,
+          42641
+        ],
+        "issued": "5efaada44c231b366dae299a91a1d65a3c94ff44aa6d7290633cf450e1dd59e3",
+        "n": 2600,
+        "original": 46274,
+        "parent": "season",
+        "relative": [
+          -1921,
+          0,
+          0
+        ],
+        "settled": 1559,
+        "source": "785bff140bc225ca43c7b856382a4327222f9ffb7c8b083505020696689f173c",
+        "states": "314fc1f57176e141941d8075ba0d93cb60c123208348cb21f1026f24d12f21d3",
+        "worst": [
+          -1921,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "label": "warm-0-alt"
+      },
+      "trial": {
+        "arms": [
+          0,
+          15322,
+          18614,
+          15186,
+          8392,
+          12590,
+          15854,
+          49974
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          30,
+          0,
+          0
+        ],
+        "cut": 1040,
+        "decisions": {
+          "keep": {
+            "agree": 46643,
+            "agree_changed": 89,
+            "agree_shadow": 43835,
+            "agree_vetoes": 21,
+            "best": 49521,
+            "ceil_error": -1685,
+            "certificate": 115895,
+            "mixed": 177369488,
+            "n": 1559,
+            "parent": 49974,
+            "plain": 46418,
+            "plain_changed": 91,
+            "plain_shadow": 44057,
+            "plain_vetoes": 21,
+            "risk": 46531,
+            "risk_changed": 89,
+            "risk_shadow": 44846,
+            "risk_vetoes": 22,
+            "wide": 46586,
+            "wide_changed": 88,
+            "wide_shadow": 45252,
+            "wide_vetoes": 28
+          },
+          "keep_paid": {
+            "agree": 49769,
+            "agree_changed": 23,
+            "agree_shadow": 49769,
+            "agree_vetoes": 0,
+            "best": 50621,
+            "ceil_error": 0,
+            "certificate": 27334,
+            "mixed": 200914374,
+            "n": 1559,
+            "parent": 49974,
+            "plain": 49769,
+            "plain_changed": 23,
+            "plain_shadow": 49769,
+            "plain_vetoes": 0,
+            "risk": 49851,
+            "risk_changed": 23,
+            "risk_shadow": 49851,
+            "risk_vetoes": 0,
+            "wide": 49467,
+            "wide_changed": 26,
+            "wide_shadow": 49467,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 46711,
+            "agree_changed": 25,
+            "agree_shadow": 26804,
+            "agree_vetoes": 555,
+            "best": 29348,
+            "ceil_error": -19379,
+            "certificate": 51624,
+            "mixed": 109665080,
+            "n": 1559,
+            "parent": 49974,
+            "plain": 46711,
+            "plain_changed": 25,
+            "plain_shadow": 26729,
+            "plain_vetoes": 556,
+            "risk": 46689,
+            "risk_changed": 27,
+            "risk_shadow": 27310,
+            "risk_vetoes": 553,
+            "wide": 46689,
+            "wide_changed": 27,
+            "wide_shadow": 27310,
+            "wide_vetoes": 553
+          }
+        },
+        "detail": "0632a057732b32dbaea2fb60008e46f0e05820f90276922195faa39d40285305",
+        "init": [
+          0,
+          27810,
+          32412,
+          31873,
+          23586,
+          29548,
+          28161,
+          42641
+        ],
+        "issued": "5efaada44c231b366dae299a91a1d65a3c94ff44aa6d7290633cf450e1dd59e3",
+        "n": 2600,
+        "original": 46538,
+        "parent": "season",
+        "relative": [
+          -1921,
+          0,
+          0
+        ],
+        "settled": 1559,
+        "source": "c6752cacb86b2f54e1d242ecc37a14827ead08620ce34bc9876fb86b61c11896",
+        "states": "314fc1f57176e141941d8075ba0d93cb60c123208348cb21f1026f24d12f21d3",
+        "worst": [
+          -1921,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "label": "warm-6"
+      },
+      "trial": {
+        "arms": [
+          0,
+          249344,
+          244288,
+          243888,
+          233520,
+          240960,
+          243232,
+          243296
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          43,
+          0,
+          0
+        ],
+        "cut": 1040,
+        "decisions": {
+          "keep": {
+            "agree": 249344,
+            "agree_changed": 0,
+            "agree_shadow": 249344,
+            "agree_vetoes": 0,
+            "best": 249344,
+            "ceil_error": 0,
+            "certificate": 0,
+            "mixed": 1021313024,
+            "n": 1559,
+            "parent": 249344,
+            "plain": 249344,
+            "plain_changed": 0,
+            "plain_shadow": 249344,
+            "plain_vetoes": 0,
+            "risk": 249344,
+            "risk_changed": 0,
+            "risk_shadow": 249344,
+            "risk_vetoes": 0,
+            "wide": 248400,
+            "wide_changed": 1,
+            "wide_shadow": 248400,
+            "wide_vetoes": 0
+          },
+          "keep_paid": {
+            "agree": 249344,
+            "agree_changed": 0,
+            "agree_shadow": 249344,
+            "agree_vetoes": 0,
+            "best": 249344,
+            "ceil_error": 0,
+            "certificate": 0,
+            "mixed": 1021313024,
+            "n": 1559,
+            "parent": 249344,
+            "plain": 249344,
+            "plain_changed": 0,
+            "plain_shadow": 249344,
+            "plain_vetoes": 0,
+            "risk": 249344,
+            "risk_changed": 0,
+            "risk_shadow": 249344,
+            "risk_vetoes": 0,
+            "wide": 249344,
+            "wide_changed": 0,
+            "wide_shadow": 249344,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 249344,
+            "agree_changed": 0,
+            "agree_shadow": 249344,
+            "agree_vetoes": 0,
+            "best": 249344,
+            "ceil_error": 0,
+            "certificate": 0,
+            "mixed": 1021313024,
+            "n": 1559,
+            "parent": 249344,
+            "plain": 249344,
+            "plain_changed": 0,
+            "plain_shadow": 249344,
+            "plain_vetoes": 0,
+            "risk": 249344,
+            "risk_changed": 0,
+            "risk_shadow": 249344,
+            "risk_vetoes": 0,
+            "wide": 248400,
+            "wide_changed": 1,
+            "wide_shadow": 248400,
+            "wide_vetoes": 0
+          }
+        },
+        "detail": "936bc2eddf4aa440835e93dbaa35d8a8d35ce3fbc25ff4b306b715f64264a4b8",
+        "init": [
+          0,
+          162196,
+          157568,
+          161060,
+          157360,
+          156768,
+          156740,
+          157476
+        ],
+        "issued": "d0379d5ed03de77b4a46322f17ac9dc657f021e22d4e90ebbda1997561956069",
+        "n": 2600,
+        "original": 246144,
+        "parent": "all",
+        "relative": [
+          -2912,
+          0,
+          0
+        ],
+        "settled": 1559,
+        "source": "ff3e5ad0559bfbd7031cf14a09f4fec8131f20587f65bd89a5fffcff5f0391df",
+        "states": "4b1b37498bfceeaaff75cb2a7b46869edbb56495db9357029d9540c21fcaaafc",
+        "worst": [
+          -2912,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "label": "warm-6-alt"
+      },
+      "trial": {
+        "arms": [
+          0,
+          250304,
+          245248,
+          244848,
+          234480,
+          241920,
+          243168,
+          243232
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          43,
+          0,
+          0
+        ],
+        "cut": 1040,
+        "decisions": {
+          "keep": {
+            "agree": 250304,
+            "agree_changed": 0,
+            "agree_shadow": 250304,
+            "agree_vetoes": 0,
+            "best": 250304,
+            "ceil_error": 0,
+            "certificate": 0,
+            "mixed": 1025245184,
+            "n": 1559,
+            "parent": 250304,
+            "plain": 250304,
+            "plain_changed": 0,
+            "plain_shadow": 250304,
+            "plain_vetoes": 0,
+            "risk": 250304,
+            "risk_changed": 0,
+            "risk_shadow": 250304,
+            "risk_vetoes": 0,
+            "wide": 249360,
+            "wide_changed": 1,
+            "wide_shadow": 249360,
+            "wide_vetoes": 0
+          },
+          "keep_paid": {
+            "agree": 250304,
+            "agree_changed": 0,
+            "agree_shadow": 250304,
+            "agree_vetoes": 0,
+            "best": 250304,
+            "ceil_error": 0,
+            "certificate": 0,
+            "mixed": 1025245184,
+            "n": 1559,
+            "parent": 250304,
+            "plain": 250304,
+            "plain_changed": 0,
+            "plain_shadow": 250304,
+            "plain_vetoes": 0,
+            "risk": 250304,
+            "risk_changed": 0,
+            "risk_shadow": 250304,
+            "risk_vetoes": 0,
+            "wide": 250304,
+            "wide_changed": 0,
+            "wide_shadow": 250304,
+            "wide_vetoes": 0
+          },
+          "move_first": {
+            "agree": 250304,
+            "agree_changed": 0,
+            "agree_shadow": 250304,
+            "agree_vetoes": 0,
+            "best": 250304,
+            "ceil_error": 0,
+            "certificate": 0,
+            "mixed": 1025245184,
+            "n": 1559,
+            "parent": 250304,
+            "plain": 250304,
+            "plain_changed": 0,
+            "plain_shadow": 250304,
+            "plain_vetoes": 0,
+            "risk": 250304,
+            "risk_changed": 0,
+            "risk_shadow": 250304,
+            "risk_vetoes": 0,
+            "wide": 249360,
+            "wide_changed": 1,
+            "wide_shadow": 249360,
+            "wide_vetoes": 0
+          }
+        },
+        "detail": "936bc2eddf4aa440835e93dbaa35d8a8d35ce3fbc25ff4b306b715f64264a4b8",
+        "init": [
+          0,
+          162196,
+          157568,
+          161060,
+          157360,
+          156768,
+          156740,
+          157476
+        ],
+        "issued": "d0379d5ed03de77b4a46322f17ac9dc657f021e22d4e90ebbda1997561956069",
+        "n": 2600,
+        "original": 247104,
+        "parent": "all",
+        "relative": [
+          -2912,
+          0,
+          0
+        ],
+        "settled": 1559,
+        "source": "e428ad86dd38443d7c9d52994033cb85a663a0c29e17a977cbde6275ff419edd",
+        "states": "4b1b37498bfceeaaff75cb2a7b46869edbb56495db9357029d9540c21fcaaafc",
+        "worst": [
+          -2912,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
