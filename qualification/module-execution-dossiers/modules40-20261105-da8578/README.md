@@ -18,3 +18,7 @@ bb55 的平台阻断检查随后在真实 merge `d5c18539ee6f256c52d1f80d40d3b74
 本分支是证据文件载体；证据提交自身不被当作已执行代码。所有 40 个 production 标记仍为 false，公共拓扑保持 DENY_ALL，平台、部署和独立验收继续分项记录。
 
 原始平台日志按无损 gzip 存储；用 `gzip -dc platform-bb55/logs/job-127354031805.log.gz` 读回完整原件。SHA-256、字节长度和行号均针对解压后的原样内容，记录在同目录的校验清单。
+
+## Later fixed historical checkpoint
+
+The separate 865/775/797 package is preserved as a complete original Git snapshot. See [the immutable package index](HISTORICAL_INDEX.md) for its original commit, full directory, manifests, archives and exact extraction instructions. The bb55 and f581 results above keep their original source identities and are not rewritten or transferred.
