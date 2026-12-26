@@ -165,3 +165,43 @@ async fn timeout_drops_a_pending_review_and_cancels_its_token() {
     assert!(dropped.get());
     assert!(cancel.is_cancelled());
 }
+
+#[tokio::test(flavor = "current_thread")]
+async fn run_before_review_deadline_rejects_ready_result_after_deadline() {
+    let mut polled = false;
+    let outcome = run_before_review_deadline(
+        tokio::time::Instant::now() - Duration::from_secs(1),
+        /*external_cancel*/ None,
+        async {
+            polled = true;
+        },
+    )
+    .await;
+
+    assert!(matches!(
+        outcome,
+        Err(GuardianReviewSessionOutcome::TimedOut)
+    ));
+    assert!(!polled, "expired review work must not be polled");
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn run_before_review_deadline_aborts_before_polling_ready_result() {
+    let cancel_token = CancellationToken::new();
+    cancel_token.cancel();
+    let mut polled = false;
+    let outcome = run_before_review_deadline(
+        tokio::time::Instant::now() + Duration::from_secs(60),
+        Some(&cancel_token),
+        async {
+            polled = true;
+        },
+    )
+    .await;
+
+    assert!(matches!(
+        outcome,
+        Err(GuardianReviewSessionOutcome::Aborted)
+    ));
+    assert!(!polled, "cancelled review work must not be polled");
+}
