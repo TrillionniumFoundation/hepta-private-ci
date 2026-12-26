@@ -2014,3 +2014,9 @@ fn legacy_workspace_write_cmd_rejects_deny_read_overrides() {
 
 #[path = "delete_permission_tests.rs"]
 mod delete_permission_tests;
+
+#[path = "elevated_admission_regressions_tests.rs"]
+mod elevated_admission_regressions_tests;
+
+#[path = "delete_admission_regressions_tests.rs"]
+mod delete_admission_regressions_tests;
