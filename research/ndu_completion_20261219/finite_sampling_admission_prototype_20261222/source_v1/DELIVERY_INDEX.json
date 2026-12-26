@@ -1,0 +1,201 @@
+{
+  "schema": "hepta.finite-sampling.admission.prototype-delivery.v1",
+  "package": "finite_sampling_admission_prototype_v1",
+  "status": "complete immutable source-only package; no author candidate execution",
+  "recommended_prefix": "research/ndu_completion_20261219/finite_sampling_admission_prototype_20261222/source_v1/",
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob": "4213667e0b77641fb6e23ff31ee8e41ec51858b0",
+    "bytes": 3571,
+    "sha256": "663c9201a55805e295ea559c79f43b6e083803a302339363bf894b9de1f8e55f",
+    "lines": 105,
+    "readback_equal": true
+  },
+  "payload_count": 12,
+  "payload_bytes": 290085,
+  "read_first": [
+    "PROTOTYPE_ZH.md",
+    "finite_sampling_admission.js",
+    "finite_sampling_fixed_cases.js",
+    "FIXED_PLAN.json",
+    "FIXED_INPUTS.json",
+    "SAMPLING_ADJACENT_R2.patch",
+    "ENCODER_ADJACENT_V5.patch"
+  ],
+  "executable_sources": [
+    {
+      "name": "finite_sampling_admission.js",
+      "blob": "8e45796ac2b1b72c66b1aa58a8b5675bbacf4bd4",
+      "bytes": 15016,
+      "sha256": "1fc13659cc849fc2aeec320e40c7969b373b85fee9bfc1c28813f3a313ba0d74",
+      "lines": 292,
+      "readback_equal": true
+    },
+    {
+      "name": "finite_sampling_fixed_cases.js",
+      "blob": "ee0204b9b967d48a50dfc38026b2657e464c43c0",
+      "bytes": 5466,
+      "sha256": "fd7e957c032213a32fbf8eb32314dd10a37328f1a23200bfd86e67e8eebcba63",
+      "lines": 101,
+      "readback_equal": true
+    }
+  ],
+  "fixed_inputs": {
+    "name": "FIXED_INPUTS.json",
+    "blob": "44a9223ded0715309c430503bf30b682a5ba4fcc",
+    "bytes": 101445,
+    "sha256": "9043572a289b016e13aece383347a4c23666cb4b21c235c70351c4279e9ec594",
+    "lines": 2794,
+    "readback_equal": true
+  },
+  "fixed_plan": {
+    "name": "FIXED_PLAN.json",
+    "blob": "52b8352c00c84e269eaab3500f25a34bcc0ac8ff",
+    "bytes": 11729,
+    "sha256": "4e61f113ba145b416a1b32dda0b2f201b3810daa0c12d1c976e802d6ee6771e2",
+    "lines": 294,
+    "readback_equal": true
+  },
+  "explanations": {
+    "name": "PROTOTYPE_ZH.md",
+    "blob": "46733086e5ca93e843d9fe8ccf0f9d9a28ffc717",
+    "bytes": 11106,
+    "sha256": "6c3b629897f5ce9e8195ae2247f03482e8c3e3979d9474d14c4e71a2b991f133",
+    "lines": 107,
+    "readback_equal": true
+  },
+  "sampling_amendment": {
+    "preserved_original_index": "3d01a5f10689d053d49f3ff71eeb615b971c6381",
+    "proof": {
+      "name": "FINITE_CONDITIONAL_SAMPLING_NDU_ZH_r2.md",
+      "blob": "a5db59e9e6c5473387866edb8d9cbf1176449d37",
+      "bytes": 36080,
+      "sha256": "f963df044140f0dd98de1c511dc69522d23c3185618af8502e751f3d3b8e7e57",
+      "lines": 452,
+      "readback_equal": true
+    },
+    "contract": {
+      "name": "FINITE_SAMPLING_ADMISSION_CONTRACT_r2.json",
+      "blob": "67ac2612599a7c0d5ca09e2fcea1f806bf3475e8",
+      "bytes": 18899,
+      "sha256": "c9c80bdf3866a4eb30c7d03666d2ef60d46c22878b212d3cedc96131d7121602",
+      "lines": 410,
+      "readback_equal": true
+    },
+    "exact_patch": {
+      "name": "SAMPLING_ADJACENT_R2.patch",
+      "blob": "1db45e9445ca15952c62bf309c39519a1906a51d",
+      "bytes": 9801,
+      "sha256": "7b361c2056bf0c30f1b4e604155ebc32a13ee0f71a0ddd26ad9f9275c560a69e",
+      "lines": 105,
+      "readback_equal": true
+    },
+    "patch_summary": {
+      "files": 2,
+      "hunks": 10,
+      "added": 23,
+      "removed": 9,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "probability_constants_changed": false
+  },
+  "encoder_parent_amendment": {
+    "original_proof": "47bacc96428650654610249396819bfd7adc8766",
+    "original_contract": "af3c9c9491085580cd19ac255ba9fe90033a3730",
+    "proof": {
+      "name": "ENCODER_RECURSIVE_ERROR_ZH_v5.md",
+      "blob": "9510d42c23872e3f8f0ec90f284d1c3da4eb8700",
+      "bytes": 41814,
+      "sha256": "1942fd6443d3653afa6cfd66884a2ac8c204b6bf56d97924abda47aeb1a3dd03",
+      "lines": 411,
+      "readback_equal": true
+    },
+    "contract": {
+      "name": "STATE_TRAIN_INFER_CONTRACT_v5.json",
+      "blob": "49b074ea25880c4071479cf8b595d62cdbf178b6",
+      "bytes": 17306,
+      "sha256": "91ca239708aeb511e1ac4506bc12100770320ea332dec4eb7c191abbcd038d6d",
+      "lines": 392,
+      "readback_equal": true
+    },
+    "exact_patch": {
+      "name": "ENCODER_ADJACENT_V5.patch",
+      "blob": "8f86cc76ab7ec9b283056cd2d6d0846ce3a37c47",
+      "bytes": 7320,
+      "sha256": "f64eb3a52edeecd4ab5465bd7f649b148b6b8ca4633c2103456c86afe1aadd1e",
+      "lines": 80,
+      "readback_equal": true
+    },
+    "patch_summary": {
+      "files": 2,
+      "hunks": 7,
+      "added": 14,
+      "removed": 9,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "scope": "Only adjacent-layer domain, identity-padding/early-terminal ownership and supporting counterexample, plus derived identity/version metadata.",
+    "old_unit_rank_example_source_and_actual": "unchanged; not rerun"
+  },
+  "bindings": {
+    "name": "SOURCE_BINDINGS.json",
+    "blob": "66c702c631a6dab671d66f2ce230b6e5fceb2b4d",
+    "bytes": 14103,
+    "sha256": "7696e42839f01ae98c64c838b54a6d98eeafdb0dfa8bba3065f4f7de1fe59741",
+    "lines": 367,
+    "readback_equal": true
+  },
+  "expected_boundary_suite": {
+    "cases": 11,
+    "kernel_calls": 11,
+    "accepted": 2,
+    "designated_rejected": 9,
+    "structural_totals": {
+      "parses": 11,
+      "rows_entered": 22,
+      "rows_completed": 16,
+      "counts_checked": 63,
+      "atoms_checked": 57,
+      "rank_steps": 6
+    },
+    "checks": [
+      "n985 versus n986 for the fixed conservative S7 profile",
+      "complete normalized counts including zero atoms",
+      "zero-frequency possible branch hard budget refusal",
+      "risk slack insufficient versus exact-zero non-strict boundary",
+      "incomplete action-coverage profile and known alias lower-bound deficiency",
+      "total confidence allocation",
+      "strict zero gain refusal",
+      "nonadjacent continuation rank refusal"
+    ],
+    "exact_semantics": "Full expected mathematical objects and row/error prefixes are in FIXED_INPUTS.json.",
+    "low_level_work": "Preserve and check actual counters against fixed caps; no fabricated prior measurements."
+  },
+  "general_DAG_corollary": {
+    "location": "PROTOTYPE_ZH.md section5.2",
+    "delta": "terminal e_v; otherwise d_v+L_v*max_all_structural_children Delta_child",
+    "critic": "corresponding rho/alpha plus max-child propagation",
+    "implementation": "not included in the JS prototype; it remains layered",
+    "identity_padding": "No new observation, time, Emit, driver, cost, or policy freedom; cross-copy policy restrictions require verification."
+  },
+  "implementation_boundaries": [
+    "conditional exact arithmetic only, not proof of row iid or population representativeness",
+    "declared uniform operator/representation/risk bounds remain external hypotheses",
+    "scalar per-atom resource witness does not replace the original full protected runtime state",
+    "one scalar conditional risk column, not automatic satisfaction of all output risk gates",
+    "no imports/tools/I/O/clock/random/model/H/host/ref",
+    "no new exp/log/sqrt calls",
+    "bounded BigInt prototype is not an already translated or executed HIA object/ELF"
+  ],
+  "next_allowed_step": "Root independently reviews full pins, then may make the one planned V8 invocation; preserve any failure without automatic replay.",
+  "actual": {
+    "root_invocation": null,
+    "result": null,
+    "result_sha256": null,
+    "passed": null,
+    "observed_work": null,
+    "normal_ref": null
+  },
+  "full_new_peer_pass": "not claimed; original F1 report preserved and successor pointers sent for optional narrow review"
+}

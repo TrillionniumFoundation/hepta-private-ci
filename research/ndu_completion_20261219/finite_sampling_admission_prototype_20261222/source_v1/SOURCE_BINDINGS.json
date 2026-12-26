@@ -215,3 +215,153 @@
       "sha256": "9043572a289b016e13aece383347a4c23666cb4b21c235c70351c4279e9ec594",
       "lines": 2794,
       "readback_equal": true
+    },
+    "individual_cases": [
+      {
+        "id": "C01",
+        "bytes": 2792,
+        "sha256": "11661fa354aa96267b4ca2ab43c0e1b1959286a760b7c065cbbed769ee447cfa",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": true,
+        "expected_error": null
+      },
+      {
+        "id": "C02",
+        "bytes": 2792,
+        "sha256": "7196a9a13ad6db137fe00e343c0abc17ed6e204355dd00fa6dc982592a1e03ec",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "ConfidenceSampleSize"
+      },
+      {
+        "id": "C03",
+        "bytes": 2792,
+        "sha256": "9ac86e65991f016976d407ccd045e2ab487f7fa4b5d6a3925c47d608e6519f25",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "PathBudget"
+      },
+      {
+        "id": "C04",
+        "bytes": 2793,
+        "sha256": "184ab747b17a72b8268785db1cc38d80238b3d8ea22d94bde00fa49db826d12f",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "ConditionalRisk"
+      },
+      {
+        "id": "C05",
+        "bytes": 2793,
+        "sha256": "57d798347c143e7af0306219e7d623017de46ad65bb10d8dff869da60b5594a2",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": true,
+        "expected_error": null
+      },
+      {
+        "id": "C06",
+        "bytes": 2794,
+        "sha256": "03c6c7d1cb3a93582dc062150b92af5e324bddee9006dadd5541180c6ccc88a6",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "FullCoverageRequired"
+      },
+      {
+        "id": "C07",
+        "bytes": 2793,
+        "sha256": "9a5510708f6559750f4cc4693ddc1ed3a1395e1ece448a4503ba1a8cb6bd3f04",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "AliasDefect"
+      },
+      {
+        "id": "C08",
+        "bytes": 2768,
+        "sha256": "0b0a3f081c3b33bef2374fd3f1641619d74db8e32b55a97dc0a7853dfbbc25f9",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "CountsAtomSet"
+      },
+      {
+        "id": "C09",
+        "bytes": 2793,
+        "sha256": "d5935a753c4a736e70c010ecf7bd2c0f556af5aae611501a82f89287f8f6d1b8",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "ConfidenceAllocation"
+      },
+      {
+        "id": "C10",
+        "bytes": 2796,
+        "sha256": "1e655a79240c6bb0e566b2dd8602bf2aadcb119787e2c85329017c17440392e8",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "GainNotStrict"
+      },
+      {
+        "id": "C11",
+        "bytes": 2792,
+        "sha256": "e0afb1b625cb9fb64cd781fd9d1155f061b1eb90ab59a7677784a0c00dbe26e5",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "NonAdjacentRank"
+      }
+    ],
+    "generation": "Literal synthetic tables and manually specified exact rational expected fields, assembled as immutable JSON; not generated samples.",
+    "oracle": "Not obtained by calling the admission function.",
+    "expected_semantics": "Complete semantic output and successful/failed row prefixes; actual low-level work is separately retained and bounded.",
+    "expected_case_count": 11,
+    "expected_accepts": 2,
+    "expected_rejects": 9,
+    "expected_structural_totals": {
+      "parses": 11,
+      "rows_entered": 22,
+      "rows_completed": 16,
+      "counts_checked": 63,
+      "atoms_checked": 57,
+      "rank_steps": 6
+    }
+  },
+  "implementation_scope": {
+    "kernel_lines": 292,
+    "fixed_entry_lines": 101,
+    "existing_scientific_or_runtime_source_modified": false,
+    "new_owner_scheduler_or_H_request": false,
+    "import_io_clock_random_model_calls": 0,
+    "utility_exp_log_sqrt_calls": 0,
+    "exact_scalar_risk_columns": 1,
+    "true_uniform_bounds_and_sampler_design": "External prerequisites; not proven by passing this arithmetic function.",
+    "exact_PEN_runtime_budget_paid_completion_state": "Not replaced by the scalar per-atom arithmetic witness.",
+    "HIA": "Future typed ABI/lowering/overflow and native parity required; no new compiler/object/ELF or execution claimed.",
+    "numeric": "bounded JS BigInt with128-bit stored magnitudes; not an assertion that the existing HIA backend already implements this profile"
+  },
+  "author_validation": {
+    "source_and_document_text_read": true,
+    "JSON_syntax_and_raw_input_hashes_checked": true,
+    "immutable_full_readback": true,
+    "candidate_compiled_or_called": false,
+    "fixed_entry_called": false,
+    "new_random_samples": false,
+    "old_fixed_cases_replayed": false,
+    "model_or_H_or_host": false,
+    "ref_update": false
+  },
+  "independent_successor_review": "not claimed; corrected bytes sent to the original reviewer for a possible narrow follow-up",
+  "actual": {
+    "result": null,
+    "result_sha256": null,
+    "observed_counters": null,
+    "passed": null,
+    "normal_publication": null
+  }
+}
