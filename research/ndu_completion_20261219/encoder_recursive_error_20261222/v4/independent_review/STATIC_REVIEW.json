@@ -272,3 +272,153 @@
     {
       "id": "real_step",
       "matched": true
+    },
+    {
+      "id": "failure_before_explicit",
+      "matched": true
+    },
+    {
+      "id": "failure_after_explicit",
+      "matched": true
+    },
+    {
+      "id": "term_error_in_bound",
+      "matched": true
+    },
+    {
+      "id": "term_error_not_assumed_zero",
+      "matched": true
+    },
+    {
+      "id": "term_error_no_double_count",
+      "matched": true
+    },
+    {
+      "id": "bindings_theorem_join",
+      "matched": true
+    },
+    {
+      "id": "bindings_contract_join",
+      "matched": true
+    },
+    {
+      "id": "bindings_parent_v2",
+      "matched": true
+    },
+    {
+      "id": "patch_only_two_documents",
+      "matched": true
+    },
+    {
+      "id": "MF_six_declared",
+      "matched": true
+    },
+    {
+      "id": "no_execution_claim",
+      "matched": true
+    }
+  ],
+  "exact_patch_reconstructions": {
+    "v1_to_v2": {
+      "parent": {
+        "bytes": 38977,
+        "sha256": "37c77c63c7b1b8adb2830d1cee1f9758ed2d0ec5d1c8c5eb5b7e341ad3d60ce6"
+      },
+      "candidate": {
+        "bytes": 39782,
+        "sha256": "a57c24bec302776b1fff3ada9afc9c2fb3600f57f56d4830919a039451e127b4"
+      },
+      "patch": {
+        "bytes": 12249,
+        "sha256": "37da38797a83dde342f8ffd4f6846c7ee8c008c92496250260acbfb6aa6f9723"
+      },
+      "hunks": 9,
+      "additions": 26,
+      "deletions": 21,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    "v2_to_v3": [
+      {
+        "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+        "hunks": 4,
+        "added": 4,
+        "removed": 4,
+        "forward_equal": true,
+        "reverse_equal": true,
+        "parent": {
+          "bytes": 39782,
+          "sha256": "a57c24bec302776b1fff3ada9afc9c2fb3600f57f56d4830919a039451e127b4"
+        },
+        "candidate": {
+          "bytes": 39997,
+          "sha256": "6e73a36b7541c2761cf9f60bc34931cb0257676189c2b138a1b46cdb40ab3978"
+        }
+      },
+      {
+        "name": "STATE_TRAIN_INFER_CONTRACT.json",
+        "hunks": 4,
+        "added": 18,
+        "removed": 9,
+        "forward_equal": true,
+        "reverse_equal": true,
+        "parent": {
+          "bytes": 15622,
+          "sha256": "32e5d0cf8623cb733814971b315b7f73b5f26989266c90e51d07d129a33a5ad0"
+        },
+        "candidate": {
+          "bytes": 16093,
+          "sha256": "a6bbf216030eba56ca4093cff9514beaa05bfff7b0e1beba6916db35c606af59"
+        }
+      }
+    ],
+    "v2_to_v4": [
+      {
+        "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+        "hunks": 5,
+        "added": 10,
+        "removed": 9,
+        "forward_equal": true,
+        "reverse_equal": true,
+        "parent": {
+          "bytes": 39782,
+          "sha256": "a57c24bec302776b1fff3ada9afc9c2fb3600f57f56d4830919a039451e127b4"
+        },
+        "candidate": {
+          "bytes": 40610,
+          "sha256": "f968d43d6e9b9cb1155c656af06fb85bf73eb5f10837f918cf891afc697b6c1f"
+        }
+      },
+      {
+        "name": "STATE_TRAIN_INFER_CONTRACT.json",
+        "hunks": 7,
+        "added": 27,
+        "removed": 12,
+        "forward_equal": true,
+        "reverse_equal": true,
+        "parent": {
+          "bytes": 15622,
+          "sha256": "32e5d0cf8623cb733814971b315b7f73b5f26989266c90e51d07d129a33a5ad0"
+        },
+        "candidate": {
+          "bytes": 16567,
+          "sha256": "95e267b8a2e842d954dccf0b5469242e952909c617dbe9c0e1cf9251e7495e04"
+        }
+      }
+    ]
+  },
+  "excluded_from_semantic_review": [
+    "encoder_recursive_fixed_example.js",
+    "FIXED_EXAMPLE_PLAN.json",
+    "fresh original-paper and continuous-theory re-audit"
+  ],
+  "execution": {
+    "candidate_runs": 0,
+    "host_calls": 0,
+    "H": 0,
+    "compiler_calls": 0,
+    "models": 0,
+    "ref_writes": 0
+  },
+  "interpretation": "Static source and mathematical review, not an actual execution certificate."
+}

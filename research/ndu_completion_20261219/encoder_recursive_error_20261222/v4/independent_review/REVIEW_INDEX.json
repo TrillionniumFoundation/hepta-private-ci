@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.encoder-recursive.independent-peer-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "runtime_hia",
+  "suggested_normal_prefix": "research/ndu_completion_20261219/encoder_recursive_state_error_20261222/peer_runtime_hia_v4/",
+  "task_input": {
+    "blob": "fd94f9a502e7ce2920fe48b08ff99323b9e5a9b4",
+    "bytes": 3032,
+    "sha256": "bb97d78cc420362ea885b412d4a630cc33b156f2688f5c09146e82b61d983bdd"
+  },
+  "final_reviewed_index": {
+    "name": "V4_INDEX.json",
+    "blob": "f88ba939650a5a9679962a54c4c0f2e7bafedc95",
+    "bytes": 5017,
+    "sha256": "b732fe916e3911b6e4fcbd14c16c8c4a08e82f15164168af475e762d3b999055"
+  },
+  "final_theorem": {
+    "name": "V4_ENCODER_RECURSIVE_ERROR_ZH.md",
+    "blob": "47bacc96428650654610249396819bfd7adc8766",
+    "bytes": 40610,
+    "sha256": "f968d43d6e9b9cb1155c656af06fb85bf73eb5f10837f918cf891afc697b6c1f"
+  },
+  "final_contract": {
+    "name": "V4_STATE_TRAIN_INFER_CONTRACT.json",
+    "blob": "af3c9c9491085580cd19ac255ba9fe90033a3730",
+    "bytes": 16567,
+    "sha256": "95e267b8a2e842d954dccf0b5469242e952909c617dbe9c0e1cf9251e7495e04"
+  },
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob": "4ae01a8ad85a60ee9ec50a8df48a5aa91ebee386",
+    "bytes": 1022,
+    "sha256": "40967ec16601d55a2ed725ad223ea4623d69083c2fa38a95e5f7e70347c12cea",
+    "readback_equal": true
+  },
+  "files": [
+    {
+      "name": "REVIEW_ZH.md",
+      "blob": "1f44130d98a7423e3888694b43bf39ca3ea715d2",
+      "bytes": 7629,
+      "sha256": "bd9acb4ed0e5cd1b4b4acfc142987e41b6e9fc8198b410a247b0e5db0c0ccee9",
+      "readback_equal": true
+    },
+    {
+      "name": "STATIC_REVIEW.json",
+      "blob": "2b5bee61e0f463c5fd0c54824373a3409663110b",
+      "bytes": 15027,
+      "sha256": "a0019788ca28025e7e9e497a46e2539ce8dde4b9bf7d1d550b4da9a325e033a4",
+      "readback_equal": true
+    },
+    {
+      "name": "READS.json",
+      "blob": "babc657651ab17b46e265743a083eec7859f0336",
+      "bytes": 6318,
+      "sha256": "a451f33460561db275cb6ebe31bb119c86baf1f7628630ad379d14eef9fd2bb3",
+      "readback_equal": true
+    }
+  ],
+  "conclusion": "Four localized issues identified in revision 02 are closed in revision 04. No remaining definite blocker in the reviewed finite-horizon mathematics and fixed PEN interface scope.",
+  "corrected_findings": [
+    "E25 requires L>=0 for the stated exp(L*T) shortcut",
+    "Actual type/call is HcsnPenPortfolioV1::step",
+    "Before-settle and after-settle failure accounting differ",
+    "Inline failure/deadline terminal-assessment error belongs in d via epsilon_term; external terminal-child error has separate ownership"
+  ],
+  "verified_scope": {
+    "source_objects": 18,
+    "bytes_per_complete_read": 286271,
+    "first_last_whole_byte_equal": true,
+    "complete_v2_theorem_contract_read": true,
+    "final_v4_changes_fully_read": true,
+    "fixed_pen_rust_lines": 572,
+    "independent_mathematical_checks": 13,
+    "original_interface_text_checks": 21,
+    "final_join_checks": 16,
+    "final_cumulative_patch": {
+      "files": 2,
+      "hunks": 12,
+      "added": 37,
+      "removed": 21,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  },
+  "limitations": [
+    "Finite fixed executable catalogue, common invariant boxes, full positive support, comparison, Lipschitz and pasting hypotheses remain necessary.",
+    "No implemented or numerically admitted new encoder/belief/critic/risk-capital adapter is certified.",
+    "No uniform operator/risk defect or complete physical price has been measured.",
+    "New fixed-example JavaScript and plan are outside this semantic review; their 102 expected checks are not counted as passed.",
+    "No fresh original-paper or full continuous-BSDE audit."
+  ],
+  "activity": {
+    "candidate_execution": 0,
+    "host_calls": 0,
+    "H": 0,
+    "models": 0,
+    "compiler_calls": 0,
+    "ref_updates": 0,
+    "immutable_review_only": true
+  }
+}
