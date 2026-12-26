@@ -1,0 +1,1555 @@
+{
+  "all_pass": false,
+  "budget": 3,
+  "comparisons": 13,
+  "cut": {
+    "claude": {
+      "ok": 119,
+      "prior_action": 13
+    },
+    "gpt": {
+      "ok": 131,
+      "prior_action": 1
+    },
+    "o4": {
+      "ok": 112,
+      "prior_action": 20
+    }
+  },
+  "draws": 10000,
+  "files": {
+    "live.py": "3bf000967db4277c1e4ea58543cf253ac52d8a86f4e73132b87770f4b13e3d02",
+    "lock.json": "7a6a3f04fca490b69361857dc6e589aea9984dc3c29616ebddcb132830a691fe",
+    "test_live.py": "fab6cea094051deb0503553584fadabd100bfaae4087a7bde329fdb41833933f"
+  },
+  "old_tool_calls": 27782,
+  "old_verified": true,
+  "paired": {
+    "choose": {
+      "ci": [
+        -0.2078095039018952,
+        0.0046452526941657005
+      ],
+      "diff": -0.058478260869565216,
+      "losses": 2,
+      "positive": false,
+      "wins": 5
+    },
+    "fixed": {
+      "ci": [
+        -0.18633788554440728,
+        0.07404895949461163
+      ],
+      "diff": -0.04036231884057972,
+      "losses": 2,
+      "positive": false,
+      "wins": 6
+    },
+    "joint_1": {
+      "ci": [
+        -0.18680908584169453,
+        0.0734450947603121
+      ],
+      "diff": -0.04057971014492755,
+      "losses": 2,
+      "positive": false,
+      "wins": 4
+    },
+    "joint_2": {
+      "ci": [
+        -0.20793784838350057,
+        0.004420289855072456
+      ],
+      "diff": -0.058695652173913045,
+      "losses": 2,
+      "positive": false,
+      "wins": 3
+    },
+    "joint_3": {
+      "ci": [
+        -0.20793784838350057,
+        0.004420289855072456
+      ],
+      "diff": -0.058695652173913045,
+      "losses": 2,
+      "positive": false,
+      "wins": 3
+    },
+    "joint_4": {
+      "ci": [
+        0.0,
+        0.22485507246376812
+      ],
+      "diff": 0.06181159420289856,
+      "losses": 0,
+      "positive": false,
+      "wins": 4
+    },
+    "joint_5": {
+      "ci": [
+        0.0,
+        0.09057971014492752
+      ],
+      "diff": 0.018115942028985504,
+      "losses": 0,
+      "positive": false,
+      "wins": 1
+    },
+    "joint_6": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diff": 0.0,
+      "losses": 0,
+      "positive": false,
+      "wins": 0
+    },
+    "mask_7": {
+      "ci": [
+        -0.11133872166480863,
+        0.3557307692307692
+      ],
+      "diff": 0.11833333333333332,
+      "losses": 8,
+      "positive": false,
+      "wins": 7
+    },
+    "member_stop": {
+      "ci": [
+        -0.005310293571163128,
+        0.5580243868450385
+      ],
+      "diff": 0.28876811594202895,
+      "losses": 2,
+      "positive": false,
+      "wins": 16
+    },
+    "plain": {
+      "ci": [
+        -0.007873676142697867,
+        0.24050956893348072
+      ],
+      "diff": 0.09248792270531403,
+      "losses": 10,
+      "positive": false,
+      "wins": 7
+    },
+    "set_full": {
+      "ci": [
+        -0.11044969342251951,
+        0.33574363619472275
+      ],
+      "diff": 0.10944444444444444,
+      "losses": 2,
+      "positive": false,
+      "wins": 10
+    },
+    "stop": {
+      "ci": [
+        -0.009830197881828314,
+        0.08966868729096983
+      ],
+      "diff": 0.015615942028985506,
+      "losses": 3,
+      "positive": false,
+      "wins": 2
+    }
+  },
+  "results": {
+    "1": {
+      "choose": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "fixed": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "joint_1": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "joint_2": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "joint_3": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "joint_4": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "joint_5": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "joint_6": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "joint_7": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "plain": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      },
+      "stop": {
+        "by_source": {
+          "claude": {
+            "correct": 0.30434782608695654,
+            "net": 0.28528985507246374,
+            "reads": 0.9528985507246377
+          },
+          "gpt": {
+            "correct": 0.30434782608695654,
+            "net": 0.2844202898550725,
+            "reads": 0.9963768115942028
+          },
+          "o4": {
+            "correct": 0.2971014492753623,
+            "net": 0.2791666666666667,
+            "reads": 0.8967391304347826
+          }
+        },
+        "correct": 0.30193236714975846,
+        "net": 0.28295893719806764,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 362,
+          "changed_calls": 0,
+          "correct": 96,
+          "early": 0,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 194,
+          "lost": 0,
+          "not_covered": 266,
+          "omitted_after_read": 0,
+          "reads": 362,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 0,
+          "trials": 396,
+          "unnecessary_reads": 194
+        },
+        "reads": 0.9486714975845411
+      }
+    },
+    "2": {
+      "choose": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.43826086956521754,
+            "reads": 1.818840579710145
+          },
+          "gpt": {
+            "correct": 0.4782608695652174,
+            "net": 0.44014492753623197,
+            "reads": 1.9057971014492752
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40072463768115935,
+            "reads": 1.7028985507246375
+          }
+        },
+        "correct": 0.46256038647343,
+        "net": 0.426376811594203,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 337,
+          "changed_calls": 0,
+          "correct": 177,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 144,
+          "lost": 0,
+          "not_covered": 138,
+          "omitted_after_read": 24,
+          "reads": 699,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 356
+        },
+        "reads": 1.8091787439613525
+      },
+      "fixed": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.43826086956521754,
+            "reads": 1.818840579710145
+          },
+          "gpt": {
+            "correct": 0.4782608695652174,
+            "net": 0.44014492753623197,
+            "reads": 1.9057971014492752
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40072463768115935,
+            "reads": 1.7028985507246375
+          }
+        },
+        "correct": 0.46256038647343,
+        "net": 0.426376811594203,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 337,
+          "changed_calls": 0,
+          "correct": 177,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 144,
+          "lost": 0,
+          "not_covered": 138,
+          "omitted_after_read": 24,
+          "reads": 699,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 356
+        },
+        "reads": 1.8091787439613525
+      },
+      "joint_1": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.43826086956521754,
+            "reads": 1.818840579710145
+          },
+          "gpt": {
+            "correct": 0.4782608695652174,
+            "net": 0.44014492753623197,
+            "reads": 1.9057971014492752
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40072463768115935,
+            "reads": 1.7028985507246375
+          }
+        },
+        "correct": 0.46256038647343,
+        "net": 0.426376811594203,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 337,
+          "changed_calls": 0,
+          "correct": 177,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 144,
+          "lost": 0,
+          "not_covered": 138,
+          "omitted_after_read": 24,
+          "reads": 699,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 356
+        },
+        "reads": 1.8091787439613525
+      },
+      "joint_2": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.43826086956521754,
+            "reads": 1.818840579710145
+          },
+          "gpt": {
+            "correct": 0.4782608695652174,
+            "net": 0.44014492753623197,
+            "reads": 1.9057971014492752
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40072463768115935,
+            "reads": 1.7028985507246375
+          }
+        },
+        "correct": 0.46256038647343,
+        "net": 0.426376811594203,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 337,
+          "changed_calls": 0,
+          "correct": 177,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 144,
+          "lost": 0,
+          "not_covered": 138,
+          "omitted_after_read": 24,
+          "reads": 699,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 356
+        },
+        "reads": 1.8091787439613525
+      },
+      "joint_3": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.43826086956521754,
+            "reads": 1.818840579710145
+          },
+          "gpt": {
+            "correct": 0.4782608695652174,
+            "net": 0.44014492753623197,
+            "reads": 1.9057971014492752
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40072463768115935,
+            "reads": 1.7028985507246375
+          }
+        },
+        "correct": 0.46256038647343,
+        "net": 0.426376811594203,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 337,
+          "changed_calls": 0,
+          "correct": 177,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 144,
+          "lost": 0,
+          "not_covered": 138,
+          "omitted_after_read": 24,
+          "reads": 699,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 356
+        },
+        "reads": 1.8091787439613525
+      },
+      "joint_4": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.43826086956521754,
+            "reads": 1.818840579710145
+          },
+          "gpt": {
+            "correct": 0.4782608695652174,
+            "net": 0.44014492753623197,
+            "reads": 1.9057971014492752
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40072463768115935,
+            "reads": 1.7028985507246375
+          }
+        },
+        "correct": 0.46256038647343,
+        "net": 0.426376811594203,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 337,
+          "changed_calls": 0,
+          "correct": 177,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 144,
+          "lost": 0,
+          "not_covered": 138,
+          "omitted_after_read": 24,
+          "reads": 699,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 356
+        },
+        "reads": 1.8091787439613525
+      },
+      "joint_5": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.43826086956521754,
+            "reads": 1.818840579710145
+          },
+          "gpt": {
+            "correct": 0.4782608695652174,
+            "net": 0.44014492753623197,
+            "reads": 1.9057971014492752
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40072463768115935,
+            "reads": 1.7028985507246375
+          }
+        },
+        "correct": 0.46256038647343,
+        "net": 0.426376811594203,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 337,
+          "changed_calls": 0,
+          "correct": 177,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 144,
+          "lost": 0,
+          "not_covered": 138,
+          "omitted_after_read": 24,
+          "reads": 699,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 356
+        },
+        "reads": 1.8091787439613525
+      },
+      "joint_6": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.43826086956521754,
+            "reads": 1.818840579710145
+          },
+          "gpt": {
+            "correct": 0.4782608695652174,
+            "net": 0.44014492753623197,
+            "reads": 1.9057971014492752
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40072463768115935,
+            "reads": 1.7028985507246375
+          }
+        },
+        "correct": 0.46256038647343,
+        "net": 0.426376811594203,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 337,
+          "changed_calls": 0,
+          "correct": 177,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 144,
+          "lost": 0,
+          "not_covered": 138,
+          "omitted_after_read": 24,
+          "reads": 699,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 356
+        },
+        "reads": 1.8091787439613525
+      },
+      "joint_7": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.43826086956521754,
+            "reads": 1.818840579710145
+          },
+          "gpt": {
+            "correct": 0.4782608695652174,
+            "net": 0.44014492753623197,
+            "reads": 1.9057971014492752
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40072463768115935,
+            "reads": 1.7028985507246375
+          }
+        },
+        "correct": 0.46256038647343,
+        "net": 0.426376811594203,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 337,
+          "changed_calls": 0,
+          "correct": 177,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 144,
+          "lost": 0,
+          "not_covered": 138,
+          "omitted_after_read": 24,
+          "reads": 699,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 356
+        },
+        "reads": 1.8091787439613525
+      },
+      "plain": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4746376811594203,
+            "net": 0.4394202898550726,
+            "reads": 1.7608695652173914
+          },
+          "gpt": {
+            "correct": 0.4746376811594203,
+            "net": 0.4385869565217391,
+            "reads": 1.8025362318840579
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40141304347826084,
+            "reads": 1.6684782608695652
+          }
+        },
+        "correct": 0.46135265700483097,
+        "net": 0.42647342995169085,
+        "raw": {
+          "added": 0,
+          "affected": 32,
+          "at_cap": 305,
+          "changed_calls": 32,
+          "correct": 176,
+          "early": 33,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 143,
+          "lost": 1,
+          "not_covered": 139,
+          "omitted_after_read": 24,
+          "reads": 667,
+          "refused": 34,
+          "saved_reads": 32,
+          "surplus_only": 23,
+          "trials": 396,
+          "unnecessary_reads": 332
+        },
+        "reads": 1.7439613526570048
+      },
+      "stop": {
+        "by_source": {
+          "claude": {
+            "correct": 0.43478260869565216,
+            "net": 0.4034782608695652,
+            "reads": 1.565217391304348
+          },
+          "gpt": {
+            "correct": 0.43478260869565216,
+            "net": 0.4017391304347826,
+            "reads": 1.652173913043478
+          },
+          "o4": {
+            "correct": 0.4094202898550725,
+            "net": 0.38032608695652176,
+            "reads": 1.454710144927536
+          }
+        },
+        "correct": 0.426328502415459,
+        "net": 0.39518115942028986,
+        "raw": {
+          "added": 0,
+          "affected": 84,
+          "at_cap": 253,
+          "changed_calls": 84,
+          "correct": 165,
+          "early": 85,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 156,
+          "lost": 12,
+          "not_covered": 171,
+          "omitted_after_read": 24,
+          "reads": 615,
+          "refused": 34,
+          "saved_reads": 84,
+          "surplus_only": 2,
+          "trials": 396,
+          "unnecessary_reads": 309
+        },
+        "reads": 1.557367149758454
+      }
+    },
+    "3": {
+      "choose": {
+        "by_source": {
+          "claude": {
+            "correct": 0.6231884057971014,
+            "net": 0.5721014492753623,
+            "reads": 2.5543478260869565
+          },
+          "gpt": {
+            "correct": 0.6630434782608695,
+            "net": 0.6093478260869565,
+            "reads": 2.6847826086956523
+          },
+          "o4": {
+            "correct": 0.5833333333333333,
+            "net": 0.5357608695652174,
+            "reads": 2.378623188405797
+          }
+        },
+        "correct": 0.6231884057971014,
+        "net": 0.5724033816425121,
+        "raw": {
+          "added": 10,
+          "affected": 10,
+          "at_cap": 265,
+          "changed_calls": 10,
+          "correct": 250,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 60,
+          "lost": 0,
+          "not_covered": 33,
+          "omitted_after_read": 52,
+          "reads": 964,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 516
+        },
+        "reads": 2.539251207729469
+      },
+      "fixed": {
+        "by_source": {
+          "claude": {
+            "correct": 0.6068840579710144,
+            "net": 0.5557971014492754,
+            "reads": 2.5543478260869565
+          },
+          "gpt": {
+            "correct": 0.6467391304347825,
+            "net": 0.5930434782608696,
+            "reads": 2.6847826086956523
+          },
+          "o4": {
+            "correct": 0.5615942028985507,
+            "net": 0.5140217391304348,
+            "reads": 2.378623188405797
+          }
+        },
+        "correct": 0.6050724637681159,
+        "net": 0.5542874396135266,
+        "raw": {
+          "added": 0,
+          "affected": 0,
+          "at_cap": 265,
+          "changed_calls": 0,
+          "correct": 240,
+          "early": 1,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 60,
+          "lost": 0,
+          "not_covered": 33,
+          "omitted_after_read": 62,
+          "reads": 964,
+          "refused": 34,
+          "saved_reads": 0,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 516
+        },
+        "reads": 2.539251207729469
+      },
+      "joint_1": {
+        "by_source": {
+          "claude": {
+            "correct": 0.6068840579710144,
+            "net": 0.5559420289855072,
+            "reads": 2.5471014492753623
+          },
+          "gpt": {
+            "correct": 0.6467391304347825,
+            "net": 0.5934057971014493,
+            "reads": 2.6666666666666665
+          },
+          "o4": {
+            "correct": 0.5615942028985507,
+            "net": 0.5141666666666667,
+            "reads": 2.3713768115942027
+          }
+        },
+        "correct": 0.6050724637681159,
+        "net": 0.5545048309178743,
+        "raw": {
+          "added": 0,
+          "affected": 9,
+          "at_cap": 256,
+          "changed_calls": 9,
+          "correct": 240,
+          "early": 10,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 59,
+          "lost": 0,
+          "not_covered": 33,
+          "omitted_after_read": 62,
+          "reads": 955,
+          "refused": 34,
+          "saved_reads": 9,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 507
+        },
+        "reads": 2.5283816425120773
+      },
+      "joint_2": {
+        "by_source": {
+          "claude": {
+            "correct": 0.6231884057971014,
+            "net": 0.5722463768115941,
+            "reads": 2.5471014492753623
+          },
+          "gpt": {
+            "correct": 0.6630434782608695,
+            "net": 0.6097101449275362,
+            "reads": 2.6666666666666665
+          },
+          "o4": {
+            "correct": 0.5833333333333333,
+            "net": 0.5359057971014493,
+            "reads": 2.3713768115942027
+          }
+        },
+        "correct": 0.6231884057971014,
+        "net": 0.5726207729468599,
+        "raw": {
+          "added": 10,
+          "affected": 19,
+          "at_cap": 256,
+          "changed_calls": 19,
+          "correct": 250,
+          "early": 10,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 59,
+          "lost": 0,
+          "not_covered": 33,
+          "omitted_after_read": 52,
+          "reads": 955,
+          "refused": 34,
+          "saved_reads": 9,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 507
+        },
+        "reads": 2.5283816425120773
+      },
+      "joint_3": {
+        "by_source": {
+          "claude": {
+            "correct": 0.6231884057971014,
+            "net": 0.5722463768115941,
+            "reads": 2.5471014492753623
+          },
+          "gpt": {
+            "correct": 0.6630434782608695,
+            "net": 0.6097101449275362,
+            "reads": 2.6666666666666665
+          },
+          "o4": {
+            "correct": 0.5833333333333333,
+            "net": 0.5359057971014493,
+            "reads": 2.3713768115942027
+          }
+        },
+        "correct": 0.6231884057971014,
+        "net": 0.5726207729468599,
+        "raw": {
+          "added": 10,
+          "affected": 19,
+          "at_cap": 256,
+          "changed_calls": 19,
+          "correct": 250,
+          "early": 10,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 59,
+          "lost": 0,
+          "not_covered": 33,
+          "omitted_after_read": 52,
+          "reads": 955,
+          "refused": 34,
+          "saved_reads": 9,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 507
+        },
+        "reads": 2.5283816425120773
+      },
+      "joint_4": {
+        "by_source": {
+          "claude": {
+            "correct": 0.4873188405797101,
+            "net": 0.43927536231884057,
+            "reads": 2.402173913043478
+          },
+          "gpt": {
+            "correct": 0.5706521739130433,
+            "net": 0.5193478260869565,
+            "reads": 2.5652173913043477
+          },
+          "o4": {
+            "correct": 0.44202898550724634,
+            "net": 0.3977173913043478,
+            "reads": 2.2155797101449273
+          }
+        },
+        "correct": 0.49999999999999994,
+        "net": 0.4521135265700483,
+        "raw": {
+          "added": 0,
+          "affected": 64,
+          "at_cap": 225,
+          "changed_calls": 64,
+          "correct": 199,
+          "early": 41,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 105,
+          "lost": 41,
+          "not_covered": 50,
+          "omitted_after_read": 86,
+          "reads": 924,
+          "refused": 34,
+          "saved_reads": 40,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 493
+        },
+        "reads": 2.3943236714975846
+      },
+      "joint_5": {
+        "by_source": {
+          "claude": {
+            "correct": 0.5307971014492753,
+            "net": 0.4828985507246377,
+            "reads": 2.3949275362318843
+          },
+          "gpt": {
+            "correct": 0.6141304347826086,
+            "net": 0.5631884057971015,
+            "reads": 2.5471014492753623
+          },
+          "o4": {
+            "correct": 0.4855072463768116,
+            "net": 0.441340579710145,
+            "reads": 2.208333333333333
+          }
+        },
+        "correct": 0.5434782608695651,
+        "net": 0.4958091787439614,
+        "raw": {
+          "added": 0,
+          "affected": 49,
+          "at_cap": 216,
+          "changed_calls": 49,
+          "correct": 223,
+          "early": 50,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 104,
+          "lost": 17,
+          "not_covered": 50,
+          "omitted_after_read": 62,
+          "reads": 915,
+          "refused": 34,
+          "saved_reads": 49,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 484
+        },
+        "reads": 2.383454106280193
+      },
+      "joint_6": {
+        "by_source": {
+          "claude": {
+            "correct": 0.5471014492753623,
+            "net": 0.49920289855072475,
+            "reads": 2.3949275362318843
+          },
+          "gpt": {
+            "correct": 0.6304347826086956,
+            "net": 0.5794927536231885,
+            "reads": 2.5471014492753623
+          },
+          "o4": {
+            "correct": 0.5072463768115941,
+            "net": 0.4630797101449276,
+            "reads": 2.208333333333333
+          }
+        },
+        "correct": 0.5615942028985507,
+        "net": 0.5139251207729469,
+        "raw": {
+          "added": 10,
+          "affected": 59,
+          "at_cap": 216,
+          "changed_calls": 59,
+          "correct": 233,
+          "early": 50,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 104,
+          "lost": 17,
+          "not_covered": 50,
+          "omitted_after_read": 52,
+          "reads": 915,
+          "refused": 34,
+          "saved_reads": 49,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 484
+        },
+        "reads": 2.383454106280193
+      },
+      "joint_7": {
+        "by_source": {
+          "claude": {
+            "correct": 0.5471014492753623,
+            "net": 0.49920289855072475,
+            "reads": 2.3949275362318843
+          },
+          "gpt": {
+            "correct": 0.6304347826086956,
+            "net": 0.5794927536231885,
+            "reads": 2.5471014492753623
+          },
+          "o4": {
+            "correct": 0.5072463768115941,
+            "net": 0.4630797101449276,
+            "reads": 2.208333333333333
+          }
+        },
+        "correct": 0.5615942028985507,
+        "net": 0.5139251207729469,
+        "raw": {
+          "added": 10,
+          "affected": 59,
+          "at_cap": 216,
+          "changed_calls": 59,
+          "correct": 233,
+          "early": 50,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 104,
+          "lost": 17,
+          "not_covered": 50,
+          "omitted_after_read": 52,
+          "reads": 915,
+          "refused": 34,
+          "saved_reads": 49,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 484
+        },
+        "reads": 2.383454106280193
+      },
+      "plain": {
+        "by_source": {
+          "claude": {
+            "correct": 0.44384057971014496,
+            "net": 0.40996376811594204,
+            "reads": 1.693840579710145
+          },
+          "gpt": {
+            "correct": 0.4873188405797101,
+            "net": 0.45112318840579707,
+            "reads": 1.809782608695652
+          },
+          "o4": {
+            "correct": 0.4347826086956523,
+            "net": 0.40322463768115946,
+            "reads": 1.577898550724638
+          }
+        },
+        "correct": 0.4553140096618358,
+        "net": 0.42143719806763286,
+        "raw": {
+          "added": 10,
+          "affected": 236,
+          "at_cap": 53,
+          "changed_calls": 236,
+          "correct": 184,
+          "early": 227,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 137,
+          "lost": 66,
+          "not_covered": 152,
+          "omitted_after_read": 24,
+          "reads": 663,
+          "refused": 34,
+          "saved_reads": 301,
+          "surplus_only": 2,
+          "trials": 396,
+          "unnecessary_reads": 338
+        },
+        "reads": 1.6938405797101448
+      },
+      "stop": {
+        "by_source": {
+          "claude": {
+            "correct": 0.5307971014492753,
+            "net": 0.4868115942028986,
+            "reads": 2.199275362318841
+          },
+          "gpt": {
+            "correct": 0.6105072463768115,
+            "net": 0.5627536231884058,
+            "reads": 2.3876811594202896
+          },
+          "o4": {
+            "correct": 0.4855072463768116,
+            "net": 0.44536231884057975,
+            "reads": 2.0072463768115942
+          }
+        },
+        "correct": 0.5422705314009661,
+        "net": 0.49830917874396136,
+        "raw": {
+          "added": 0,
+          "affected": 85,
+          "at_cap": 193,
+          "changed_calls": 85,
+          "correct": 222,
+          "early": 86,
+          "empty": 34,
+          "extra_reads": 0,
+          "extra_selected": 105,
+          "lost": 18,
+          "not_covered": 63,
+          "omitted_after_read": 50,
+          "reads": 856,
+          "refused": 34,
+          "saved_reads": 108,
+          "surplus_only": 27,
+          "trials": 396,
+          "unnecessary_reads": 450
+        },
+        "reads": 2.1980676328502415
+      }
+    }
+  },
+  "tool_calls": 21536,
+  "unchanged": true
+}
