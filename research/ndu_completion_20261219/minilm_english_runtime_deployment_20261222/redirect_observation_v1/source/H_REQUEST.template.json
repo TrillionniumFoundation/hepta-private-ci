@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.minilm.fixed-redirect-observation-request-template.v1",
+  "approved": false,
+  "source_publication": null,
+  "source": {
+    "bytes": 11853,
+    "sha256": "5f557f0b90823550536d0dfa924bc806e42f2793114bb708e831e3c1ee986f15",
+    "blob": "173f269cd8ae3628ee5b2c474f140d8409040f7f"
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-minilm-redirect-observation-282018167c22-v1/source_v1/observe_redirect.py",
+      "--source-sha256",
+      "5f557f0b90823550536d0dfa924bc806e42f2793114bb708e831e3c1ee986f15"
+    ],
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-minilm-fixed-redirect-metadata-282018167c22-v1"
+  },
+  "stdout_json_limit": 16384,
+  "Root_readback_required": true,
+  "actual": {
+    "H": null,
+    "request_digest": null,
+    "stdout": null,
+    "stderr": null
+  }
+}

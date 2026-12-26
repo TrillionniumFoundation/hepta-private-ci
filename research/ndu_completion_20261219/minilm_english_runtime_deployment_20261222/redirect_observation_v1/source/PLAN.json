@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.minilm.fixed-redirect-observation-plan.v1",
+  "status": "source_only_not_executed",
+  "purpose": "One metadata-only observation of the fixed original unsigned ONNX resolve URL; do not follow the Location and do not change the frozen downloader.",
+  "source": {
+    "name": "observe_redirect.py",
+    "bytes": 11853,
+    "sha256": "5f557f0b90823550536d0dfa924bc806e42f2793114bb708e831e3c1ee986f15",
+    "blob": "173f269cd8ae3628ee5b2c474f140d8409040f7f",
+    "path": "/home/qian-qi/.cache/ndu-minilm-redirect-observation-282018167c22-v1/source_v1/observe_redirect.py"
+  },
+  "frozen_origin": {
+    "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_quint8_avx2.onnx",
+    "method": "GET",
+    "range": "bytes=0-524287",
+    "headers": {
+      "Host": "huggingface.co",
+      "Accept-Encoding": "identity",
+      "User-Agent": "hepta-fixed-minilm-inputs/2",
+      "Range": "bytes=0-524287",
+      "Connection": "close"
+    }
+  },
+  "prior_failure": {
+    "H": "1a2b2eb629b-d253-30850",
+    "exit_code": 1,
+    "RESULT": {
+      "blob": "d4fbe6b848ec0eb49fde46adb44783985a73b610",
+      "bytes": 380539,
+      "sha256": "61e12817ea9ffe55d2cfdb259a15da72413c2dd0b977b40b84053fff8e4a8bef"
+    },
+    "MF": {
+      "blob": "09535c19b8c23d4c2f221bcbb8beebd09e5640a6",
+      "bytes": 15893,
+      "sha256": "5e116e067341d570fbc8fbe9669ca7ace0746abd8f3d04ecbd6a6503ce1065d6"
+    },
+    "failed_stdout": {
+      "blob": "871d9886250540428b8ab0dd084a3a5f1cb19763",
+      "bytes": 3226,
+      "sha256": "f4b974f7c94688eb60818bf6b3729ce700c6221546f2d77c34443b37124596ff"
+    },
+    "rule": "fixed_https_origin",
+    "first_status": 302,
+    "target_recorded": false,
+    "body_bytes": 0,
+    "read_calls": 0,
+    "old_target_preserved": true,
+    "normal_publication": null
+  },
+  "operation": {
+    "Root_only_dispatch": true,
+    "new_unique_H": true,
+    "read_old_prefix": false,
+    "new_HTTP_requests": 1,
+    "automatic_retries": 0,
+    "redirect_followups": 0,
+    "application_body_read_calls": 0,
+    "application_body_bytes": 0,
+    "file_writes": 0,
+    "installations": 0,
+    "model_forwards": 0,
+    "download_authorized": false
+  },
+  "network": {
+    "connection": "http.client.HTTPSConnection to huggingface.co:443",
+    "proxy_environment_used": false,
+    "credentials_or_cookies_used": false,
+    "TLS": "ssl.create_default_context, CERT_REQUIRED and check_hostname verified",
+    "request_body": null,
+    "expected_status": 302,
+    "expected_Location_count": 1,
+    "relative_Location_resolution": "URL joining only; no connection to target",
+    "raw_location_or_query_logged": false,
+    "location_projection": [
+      "scheme",
+      "hostname",
+      "port",
+      "effective_port",
+      "userinfo_present",
+      "username_present",
+      "password_present",
+      "fragment_present",
+      "fragment_delimiter_present",
+      "fragment_sha256",
+      "path_sha256",
+      "query_sha256",
+      "location_bytes",
+      "location_sha256",
+      "relative_location",
+      "legacy_origin_gate_pass",
+      "download_authorized=false"
+    ],
+    "other_status": "Record observed status, fail without reading the body or repeating the request."
+  },
+  "input_contract": {
+    "explicit_files": 5,
+    "files": [
+      "fixed source",
+      "/usr/bin/python3.14",
+      "loaded http.client source",
+      "loaded urllib.parse source",
+      "loaded ssl source"
+    ],
+    "source_hash_argument": "exact source SHA256 in request",
+    "python_pin": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "python_flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "source_single_link": true,
+    "loaded_stdlib_scope": "ordinary canonical files strictly below /usr/lib/python3.14, at most1MiB each; actual complete hashes and metadata recorded twice",
+    "full_passes": 2,
+    "transitive_runtime_catalog": false,
+    "numeric_epoch_admitted": false
+  },
+  "budget": {
+    "H_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "cooperative_work_seconds": 35,
+    "cooperative_final_seconds": 50,
+    "socket_timeout_seconds": 10,
+    "input_read_returned_bytes": 33554432,
+    "input_read_calls": 256,
+    "full_input_content_upper_bound": 21376848,
+    "source_size_cap": 65536,
+    "known_python_bytes": 7477160,
+    "three_stdlib_file_caps": 3145728,
+    "stdout_JSON_bytes": 16384,
+    "stderr_collection_cap": 65536,
+    "Location_raw_and_resolved_UTF8_bytes_each": 8192,
+    "header_parser": {
+      "original_MAXLINE": 65536,
+      "original_MAXHEADERS": 100,
+      "new_MAXLINE": 16384,
+      "new_MAXHEADERS": 64,
+      "one_status_line": true,
+      "restore_before_return": true
+    },
+    "explicit_owned_handles": "Sequential one regular-file stream; one HTTPS connection/response pair. DNS/TLS/CA implementation-internal handles are outside this source's explicit handle inventory.",
+    "physical_network_byte_cap": null,
+    "file_payload_writes": 0
+  },
+  "time_boundary": "35s/50s are cooperative checks, and10s is a socket timeout; neither proves a complete DNS/request/getresponse call hard deadline. Root's separate60s H termination remains the outer boundary. Interrupted H must not be interpreted as a completed observation.",
+  "failure_contract": "Retain first error, classify later close/input failures separately, redact exception messages except fixed local rules, require response+connection closure and exact five-input first/last equality. Any final encoding/stdout write or flush failure yields nonzero H and cannot pass.",
+  "acceptance": [
+    "Root checks the exact materialized source SHA before starting once.",
+    "Only H0 plus complete=true, no errors, one302/oneLocation, both closes, restored parser limits, exact input first/last and full stdout is an accepted observation.",
+    "A completed metadata observation does not authorize any target, body download, installation or inference.",
+    "The new observation identifies its own current302 only; the old unrecorded redirect destination remains unknown."
+  ],
+  "actual": {
+    "source_publication": null,
+    "approval": null,
+    "H": null,
+    "stdout": null,
+    "stderr": null,
+    "target_projection": null
+  },
+  "non_actions": [
+    "No candidate executed by author",
+    "No old file is read or changed by this observer",
+    "No source/ref update performed by the observer",
+    "No access to private configuration, tokens, cookies or model cache"
+  ]
+}
