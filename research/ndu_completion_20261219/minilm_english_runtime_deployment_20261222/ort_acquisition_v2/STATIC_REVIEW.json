@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.minilm.ort-acquisition-author-static-review.v1",
+  "scope": "Author source/data joins only; no candidate execution, HTTP, Python import, H, host write or ref mutation.",
+  "checks": [
+    "byte_inputs.py forward",
+    "byte_inputs.py reverse",
+    "acquire_support.py forward",
+    "acquire_support.py reverse",
+    "full old source freeze",
+    "legacy run_minilm_deploy.py",
+    "legacy deploy_network.py",
+    "legacy deploy_wheels.py",
+    "legacy deploy_support.py",
+    "legacy inspect_minilm_install.py",
+    "legacy byte_inputs.py",
+    "legacy owned_command.py",
+    "legacy WHEEL_INPUTS.json",
+    "legacy DEPENDENCY_GRAPH.json",
+    "legacy requirements-cp314.lock",
+    "legacy MODEL_SOURCE.json",
+    "source7",
+    "source bytes run_ort_acquire.py",
+    "map run_ort_acquire.py",
+    "source bytes ort_response.py",
+    "map ort_response.py",
+    "source bytes byte_inputs.py",
+    "map byte_inputs.py",
+    "source bytes acquire_support.py",
+    "map acquire_support.py",
+    "source bytes owned_command.py",
+    "map owned_command.py",
+    "source bytes OWNER_RUNTIME.json",
+    "map OWNER_RUNTIME.json",
+    "source bytes LEGACY_SOURCE_FREEZE.json",
+    "map LEGACY_SOURCE_FREEZE.json",
+    "AUTH freeze",
+    "request freeze",
+    "AUTH limits",
+    "AUTH unapproved",
+    "request unexecuted",
+    "Owner byte exact",
+    "range",
+    "range response",
+    "full mode",
+    "no redirect",
+    "strict SHA",
+    "finite requests",
+    "defaultTLS",
+    "read cap",
+    "one Owner call",
+    "no inference imports",
+    "legacy unchanged"
+  ],
+  "checks_count": 48,
+  "exact_diff": {
+    "byte_inputs": "2 hunks +2/-2, header/root only; file gates unchanged",
+    "support": "docstring, 64MiB/512-entry cap, reject all symlinks; original free callback and scan cadence unchanged",
+    "owner": "full bytes unchanged"
+  },
+  "original_failure_read": {
+    "files": [
+      {
+        "name": "ROOT_REVIEW.json",
+        "blob": "dbbdb94b0a71e3c73810fe9e9678621f4988795b",
+        "bytes": 4838,
+        "sha256": "617dfd41bd8fe10720697a140a420cd72eba5e199996c864edd9beb8eadb89aa"
+      },
+      {
+        "name": "OUTPUT_MANIFEST.json",
+        "blob": "1173a31cb8d41661bdd0490e6828c6215c16c1e5",
+        "bytes": 894,
+        "sha256": "6d6d80eb80bacfa93ac622d9b820157b37f832089c15f5c6aca8292b2863704f"
+      },
+      {
+        "name": "RESULT.json",
+        "blob": "d01c0ab46a306f4e0d19ace0872b19addc1c4770",
+        "bytes": 50112,
+        "sha256": "e0c5e8d55e38be8fd6ddac2bb17b6a7f7ea6b2b76ab035e584d5929276b81647"
+      },
+      {
+        "name": "jobs/00.json",
+        "blob": "33e927ceb971b79e393d5af333d351ce227bdd9c",
+        "bytes": 597,
+        "sha256": "7770b6ef96b5609bc968b50012c711853b8c15ae6182a69599bc887c0a7aa81a"
+      },
+      {
+        "name": "commands/fetch_00.receipt.json",
+        "blob": "bc636b2d01f78dbce5e54f024129284319f69c5a",
+        "bytes": 4320,
+        "sha256": "bb420187f57a719dade463b2660e8aa9cfe6031f0de9a10963dd74b5eba4fb7f"
+      }
+    ],
+    "old_originals_not_read_from_host_here": true
+  },
+  "reviewed_failure_edges": [
+    "Authority/source/old-prefix rejection before any request",
+    "206 wrong/missing/duplicate range, 200 with range, redirect or other status rejection",
+    "Short/overlong/body-SHA mismatch leaves new prefix and failed record",
+    "Original Owner death/receipt absence prevents accepted wheel",
+    "Possible remaining writer disables wheel inventory hashing",
+    "Late output close errors prevent final H success"
+  ],
+  "limits_not_proven": [
+    "Future network rate",
+    "TLS trust-store byte epoch",
+    "Global writer absence",
+    "Physical wire/library IO",
+    "Successful installation or numerical execution"
+  ],
+  "actual": null
+}
