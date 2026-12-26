@@ -1,0 +1,124 @@
+{
+  "capture": {
+    "current_segment_counts": {
+      "FAILURE": 58,
+      "QUOTE": 0
+    },
+    "data_state": "CAPTURE_UNAVAILABLE",
+    "last_valid_quote_unknown": true,
+    "prior_regular_session_outage_unrecovered": true,
+    "quote_fresh_now": false
+  },
+  "capture_progress": {
+    "count_semantics": "CAPTURE_RECORDS_NOT_INDEPENDENT_MARKET_UPDATES",
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 58
+    },
+    "first_continuous_failure_ms": 1798266121468,
+    "started_at_ms": 1798266121411
+  },
+  "claim_scope": "Live status refresh only; does not independently census all processes, hash changed model files or establish trading performance.",
+  "comparison": {
+    "bytes": 10133,
+    "file": "fresh_read_v4/FRESH_STATUS.public.json",
+    "sha256": "6df11dc6313843ff41067d8f4197e278ca9825e4b68c2054fe3806b225fe791e"
+  },
+  "evaluation": {
+    "active_prediction_workers": 0,
+    "canonical_owner_connected": false,
+    "censored": 3431,
+    "counts": {
+      "REJECTED": 71
+    },
+    "latest_quote_ms": null,
+    "latest_quote_scope": "OUTCOME_SOURCE_SNAPSHOT_NOT_GLOBAL_SOURCE_HEALTH",
+    "observed": 1005
+  },
+  "observer_operations": {
+    "broker_queries": 0,
+    "model_forward": 0,
+    "new_model_weight_reads": 0,
+    "orders": 0,
+    "service_changes": 0,
+    "status_files_read": 3,
+    "training": 0
+  },
+  "read_interval_utc": {
+    "after": {
+      "current_time": "2026-12-26 06:48:49 UTC"
+    },
+    "before": {
+      "current_time": "2026-12-26 06:48:44 UTC"
+    }
+  },
+  "registration": {
+    "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "future_observations": 0,
+    "next_action": "NEW_CANDIDATE_AFTER_TRAINING_ADMISSION",
+    "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+    "registration_is_performance_result": false,
+    "state": "NO_FORWARD_TRIAL",
+    "training_state": "COMPLETED",
+    "trial_allocated": false
+  },
+  "registration_times": {
+    "checked_new_york": "2026-11-05T06:52:00.349000-05:00",
+    "embedded_historical_event_not_new_training": true,
+    "training_end_new_york": "2026-11-04T17:15:00.959000-05:00"
+  },
+  "resources": {
+    "available_bytes": 11760840704,
+    "causality": "NOT_ESTABLISHED",
+    "current_reasons": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
+    "full_memory_psi": {
+      "avg10": 1.28,
+      "avg60": 1.99
+    },
+    "minimum_available_bytes": 8589934592
+  },
+  "same_as_previous": {
+    "candidate": true,
+    "collector_segment": false,
+    "job_counts": true
+  },
+  "schema": "hepta.wsp.pocket4.bounded-status-read.v5",
+  "scope": "Three independently version-bound live status files in one connector request; not an atomic host snapshot.",
+  "source_files": {
+    "control": {
+      "bytes": 16421,
+      "sha256": "6c5ebce14b988987d6efd9ed12b421db93b382feca61da2925443af1fe270dc1",
+      "source_time_new_york": "2026-12-26T01:48:24.630000-05:00",
+      "version": "66306:33428629:16421:1798267704630602843:1798267704640072312"
+    },
+    "evaluation": {
+      "bytes": 2893,
+      "sha256": "7adbe7ed11e77e5940227d2d235bef6a82fef0f908973e976dc0e9a3953bdc1d",
+      "source_time_new_york": "2026-12-26T01:48:47.206000-05:00",
+      "version": "66306:33428615:2893:1798267727207137237:1798267727215607296"
+    },
+    "input": {
+      "bytes": 2869,
+      "sha256": "104b37e783bb19af7a0483ca20891167e439bbf473f83774c22601fde7479521",
+      "source_time_new_york": "2026-12-26T01:48:46.200000-05:00",
+      "version": "66306:33428619:2869:1798267726200589955:1798267726201960811"
+    }
+  },
+  "training": {
+    "current_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
+      "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+    ],
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+    "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW"
+  }
+}

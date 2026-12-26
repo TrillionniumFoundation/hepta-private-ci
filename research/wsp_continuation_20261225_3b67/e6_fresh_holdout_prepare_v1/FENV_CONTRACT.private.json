@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.e6-u4.gnu-x86_64-readonly-fenv.v1",
+  "platform": "linux",
+  "machine": "x86_64",
+  "byteorder": "little",
+  "pointer_bytes": 8,
+  "femode_bytes": 8,
+  "control_word_offset": 0,
+  "mxcsr_offset": 4,
+  "library": {
+    "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+    "bytes": 1198376,
+    "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+  },
+  "libc": {
+    "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+    "bytes": 2190608,
+    "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+  },
+  "headers": [
+    {
+      "path": "/usr/include/x86_64-linux-gnu/bits/fenv.h",
+      "bytes": 3370,
+      "sha256": "7a0c516b3dfbcf3d92947769fa8b8e829fda076adb9f55d2d871ff34f565e2c6"
+    },
+    {
+      "path": "/usr/include/fenv.h",
+      "bytes": 5862,
+      "sha256": "9489f9fd6585c88ddf3ceee759b0c97cc8071b3cad457c1d3ccfa127bcd6fda5"
+    },
+    {
+      "path": "/usr/include/x86_64-linux-gnu/gnu/libc-version.h",
+      "bytes": 1264,
+      "sha256": "42f8b40601829209b23b82953268eddc0d55f9bbe88185ca77e29f6ac528652c"
+    }
+  ],
+  "function": "fegetmode",
+  "round_function": "fegetround",
+  "required": {
+    "fegetround": 0,
+    "x87_rounding_mask": 3072,
+    "x87_rounding_value": 0,
+    "mxcsr_control_mask": 65472,
+    "mxcsr_control_value": 8064,
+    "x87_exception_mask": 63,
+    "x87_exception_value": 63,
+    "x87_control_word": 895,
+    "x87_control_word_note": "Declared narrow profile 0x037f; not a measurement of the historical process."
+  },
+  "mutation_functions_permitted": [],
+  "missing_symbol_or_profile": "REFUSE_NO_FALLBACK",
+  "historical_unsaved_floating_environment_claim": false
+}

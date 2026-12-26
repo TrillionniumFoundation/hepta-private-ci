@@ -1,0 +1,26 @@
+--- qualified_inverse_ENTRY.py
++++ rank_ENTRY.py
+@@ -1,4 +1,4 @@
+-"""One source-pinned, resource-bounded execution of the synthetic inverse menu."""
++"""One source-pinned, resource-bounded execution of the synthetic rank-lock menu."""
+ from fractions import Fraction
+ import hashlib
+ import json
+@@ -73,7 +73,7 @@
+             for name in ("RLIMIT_CPU","RLIMIT_AS","RLIMIT_FSIZE")}})
+     error, result, module = None, None, None
+     try:
+-        for name in ("rn64_reference", "threshold", "test_tiny"):
++        for name in ("rn64_reference", "threshold", "rank_lock", "test_rank_lock"):
+             require(name not in sys.modules, "NO_PRELOADED_SOURCE")
+             module = types.ModuleType(name)
+             module.__file__ = str(root / (name + ".py"))
+@@ -92,7 +92,7 @@
+         error = {"type":"SourceChanged","message":"source, protocol or approval changed"}
+     signal.alarm(0)
+     payload = write("DETAILS.json", {"completed_menu":result,
+-        "attempted_prefix":getattr(sys.modules.get("test_tiny"),"RUN_STATE",None)})
++        "attempted_prefix":getattr(sys.modules.get("test_rank_lock"),"STATE",None)})
+     summary = None if result is None else {k:v for k,v in result.items() if k != "rows"}
+     result_pin = write("RESULT.json", {"status":"PASS" if error is None else "FAIL",
+         "error":error,"summary":summary,"details":payload,"protocol":pin(protocol_raw),
