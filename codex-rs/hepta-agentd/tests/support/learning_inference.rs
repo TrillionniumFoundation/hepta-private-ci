@@ -154,7 +154,7 @@ pub(super) async fn invoke(
     server: &wiremock::MockServer,
     name: &str,
     commitment: &'static str,
-    truth: &'static str,
+    mode: observer::ObserverMode,
     head: Head,
 ) -> TestResult<Capture> {
     host.admit_action(name, commitment).await?;
@@ -169,10 +169,12 @@ pub(super) async fn invoke(
         .up_to_n_times(1)
         .mount(server)
         .await;
-    let observer = observer::Observer::new(
-        Arc::clone(&host.signing),
-        observer::ObserverMode::ExactMatch(truth),
-    );
+    let expected = match &mode {
+        observer::ObserverMode::ExactMatch(truth) => Some(*truth == commitment),
+        observer::ObserverMode::DeferredMatch { expected, .. } if *expected == commitment => None,
+        _ => return Err("inconsistent observation".into()),
+    };
+    let observer = observer::Observer::new(Arc::clone(&host.signing), mode);
     let monitor = host.learning(observer, Duration::from_secs(5))?;
     let mut request = host.request();
     request.prompt = prompt(name);
@@ -185,13 +187,14 @@ pub(super) async fn invoke(
     };
     let actual = answered.lock().map_err(|_| "response lock")?;
     assert_eq!(actual.as_slice(), [commitment]);
-    assert_eq!(
-        capture.intent.outcome.value,
-        Some(if truth == commitment {
-            FixedQ32::ONE
-        } else {
-            FixedQ32::ZERO
-        })
-    );
+    let value = capture
+        .intent
+        .outcome
+        .value
+        .ok_or("missing binary result")?;
+    assert!(value == FixedQ32::ZERO || value == FixedQ32::ONE);
+    if let Some(hit) = expected {
+        assert_eq!(value == FixedQ32::ONE, hit);
+    }
     Ok(*capture)
 }

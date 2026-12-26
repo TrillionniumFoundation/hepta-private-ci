@@ -18,9 +18,21 @@ pub(super) async fn through_training(
 }
 
 pub(super) async fn train_questions(
-    mut request: LearningIterationRequestV1,
+    request: LearningIterationRequestV1,
     expected_turns: u8,
     labels: &[&'static str],
+) -> TestResult<Trained> {
+    train_scored(request, expected_turns, labels.len(), |j, _| {
+        observer::ObserverMode::ExactMatch(labels[j])
+    })
+    .await
+}
+
+pub(super) async fn train_scored(
+    mut request: LearningIterationRequestV1,
+    expected_turns: u8,
+    questions: usize,
+    scoring: impl Fn(usize, &'static str) -> observer::ObserverMode,
 ) -> TestResult<Trained> {
     let server = responses::start_mock_server().await;
     let mut handle = None;
@@ -35,10 +47,10 @@ pub(super) async fn train_questions(
         })
         .await?;
     let mut lane = handle.ok_or("host lane")?;
-    let capacity = if labels.len() > 1 { 32 } else { 16 };
+    let capacity = if questions > 1 { 32 } else { 16 };
     let mut control = DurableInferenceControl::open(host.root.path().join("driver"), capacity)?;
     let mut captures = Vec::new();
-    for (j, label) in labels.iter().enumerate() {
+    for j in 0..questions {
         let left = if j == 0 {
             "capture-first".to_owned()
         } else {
@@ -50,7 +62,17 @@ pub(super) async fn train_questions(
             format!("a-abstain-{j}")
         };
         for (name, action) in [(left, "read"), (right, "abstain")] {
-            captures.push(trial(&mut host, &mut control, &server, &name, action, label).await?);
+            let capture = match scoring(j, action) {
+                observer::ObserverMode::ExactMatch(label) => {
+                    trial(&mut host, &mut control, &server, &name, action, label).await?
+                }
+                deferred @ observer::ObserverMode::DeferredMatch { .. } => {
+                    observed_trial(&mut host, &mut control, &server, &name, action, deferred)
+                        .await?
+                }
+                _ => return Err("expected binary observation".into()),
+            };
+            captures.push(capture);
         }
     }
     let last = captures.last().ok_or("no training observations")?.clone();

@@ -23,6 +23,10 @@ pub(super) enum ObserverMode {
     Censored,
     NeverReturns,
     ExactMatch(&'static str),
+    DeferredMatch {
+        expected: &'static str,
+        score: Arc<dyn Fn() -> Result<bool, String> + Send + Sync>,
+    },
     Priced {
         expected: &'static str,
         settle: Arc<dyn Fn() -> Result<codex_hepta_types::FixedQ32, String> + Send + Sync>,
@@ -100,6 +104,21 @@ impl NativeTerminalObserverV1 for Observer {
             } else {
                 None
             };
+            let exact = match &self.mode {
+                ObserverMode::ExactMatch(expected) => Some(output.output.trim() == *expected),
+                ObserverMode::DeferredMatch { expected, score } => {
+                    if output.output.trim() != *expected {
+                        return Err("task observation action mismatch".to_string());
+                    }
+                    let score = Arc::clone(score);
+                    Some(
+                        tokio::task::spawn_blocking(move || score())
+                            .await
+                            .map_err(|error| error.to_string())??,
+                    )
+                }
+                _ => None,
+            };
             let now = owners::now_ms().map_err(|error| error.to_string())?;
             let mut outcome = AuthenticatedOutcomeV1 {
                 record_id: id(&format!("{}.outcome-record", binding.observation.run_id))
@@ -126,8 +145,7 @@ impl NativeTerminalObserverV1 for Observer {
                     finalized_at: Some(now),
                 },
             };
-            if let ObserverMode::ExactMatch(expected) = self.mode {
-                let correct = output.output.trim() == expected;
+            if let Some(correct) = exact {
                 outcome.observed_at = Some(now);
                 outcome.value = Some(codex_hepta_types::FixedQ32::from_raw(
                     i64::from(correct) << 32,

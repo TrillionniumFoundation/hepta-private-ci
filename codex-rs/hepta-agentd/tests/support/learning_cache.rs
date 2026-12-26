@@ -1,5 +1,7 @@
 //! Optional qualification with externally assigned cache questions. The local
 //! endpoint predicts at request time on B/C. A uses controlled probes.
+#[path = "learning_deferred.rs"]
+mod deferred;
 #[path = "learning_inference.rs"]
 mod inference;
 use super::*;
@@ -16,21 +18,27 @@ const SLOT: &str = "HEPTA_TEST_CACHE_SLOT";
 const PEER: &str = "HEPTA_TEST_CACHE_SOCKET";
 const TEST: &str = "learning_fit::cache::calendar_refresh_with_external_questions";
 
-struct Questions(BufReader<UnixStream>);
+#[derive(Clone)]
+struct Questions(Arc<std::sync::Mutex<BufReader<UnixStream>>>);
 
 impl Questions {
     fn connect() -> TestResult<Self> {
         let peer = UnixStream::connect(std::env::var_os(PEER).ok_or("missing task owner")?)?;
+        Self::from_stream(peer)
+    }
+
+    fn from_stream(peer: UnixStream) -> TestResult<Self> {
         let timeout = Some(Duration::from_secs(10));
         peer.set_read_timeout(timeout)?;
         peer.set_write_timeout(timeout)?;
-        Ok(Self(BufReader::new(peer)))
+        Ok(Self(Arc::new(std::sync::Mutex::new(BufReader::new(peer)))))
     }
 
-    fn ask<const N: usize>(&mut self, data: &str) -> TestResult<[String; N]> {
-        writeln!(self.0.get_mut(), "{data}")?;
+    fn ask<const N: usize>(&self, data: &str) -> TestResult<[String; N]> {
+        let mut stream = self.0.lock().map_err(|_| "task stream")?;
+        writeln!(stream.get_mut(), "{data}")?;
         let mut response = String::new();
-        (&mut self.0).take(1025).read_line(&mut response)?;
+        (&mut *stream).take(1025).read_line(&mut response)?;
         if response.len() > 1024 || !response.ends_with('\n') {
             return Err("unterminated question".into());
         }
@@ -55,18 +63,42 @@ fn request_for_panel(evaluation: Digest32) -> LearningIterationRequestV1 {
     request
 }
 
-async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
-    let [a, b, c, t0, t1, t2, t3, t4] = peer.ask(&format!("A {slot}"))?;
+async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
+    let (assignment, labels, tasks) = if std::env::var_os(deferred::DEFERRED).is_some() {
+        let assignment = deferred::Assignment::open(peer, slot)?;
+        let tasks = assignment.tasks[3..8].to_vec();
+        (Some(assignment), None, tasks)
+    } else {
+        let [a, b, c, t0, t1, t2, t3, t4] = peer.ask(&format!("A {slot}"))?;
+        (
+            None,
+            Some([key(&a)?, key(&b)?, key(&c)?]),
+            vec![t0, t1, t2, t3, t4],
+        )
+    };
     let mut plan = Vec::new();
-    for (i, digest) in [t0, t1, t2, t3, t4].iter().enumerate() {
+    let mut names = Vec::new();
+    for (i, digest) in tasks.iter().enumerate() {
+        let id = if assignment.is_some() {
+            digest.clone()
+        } else {
+            i.to_string()
+        };
+        let left = format!("cache-left-{id}");
+        let right = format!("cache-right-{id}");
         plan.push(Item {
             task_digest: digest.parse()?,
-            candidate_run: fixture::id(&format!("cache-left-{i}.episode")),
-            parent_run: fixture::id(&format!("cache-right-{i}.episode")),
+            candidate_run: fixture::id(&format!("{left}.episode")),
+            parent_run: fixture::id(&format!("{right}.episode")),
         });
+        names.push((left, right));
     }
+    let use_name = assignment.as_ref().map_or_else(
+        || "c-cache-use".to_owned(),
+        |a| format!("c-use-{}", a.tasks[8]),
+    );
+    let use_id = fixture::id(&format!("{use_name}.episode"));
     let request = request_for_panel(Panel::evaluation_profile(&plan)?);
-    let labels = [key(&a)?, key(&b)?, key(&c)?];
     let setup::Trained {
         server,
         mut host,
@@ -74,7 +106,11 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
         mut control,
         binding,
         mut ports,
-    } = setup::train_questions(request, 17, &labels).await?;
+    } = if let Some(a) = &assignment {
+        setup::train_scored(request, 17, 3, |j, action| a.after(j, "train", action)).await?
+    } else {
+        setup::train_questions(request, 17, &labels.ok_or("missing labels")?).await?
+    };
     let dir = ports.storage.path().to_path_buf();
     let payload = std::fs::read(dir.join("candidate"))?;
     let window = Panel::open_models(
@@ -96,16 +132,27 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     let (challenger, incumbent) = inference::Head::pair(&ports, &binding)?;
     challenger.negative_controls()?;
     let mut pairs = Vec::new();
-    for i in 0..5 {
-        let [target] = peer.ask(&format!("B {slot} {i} {action} abstain"))?;
-        let correct = key(&target)?;
+    for (i, (left_name, right_name)) in names.iter().enumerate() {
+        let (test, control_score) = if let Some(a) = &assignment {
+            (
+                a.after(i + 3, "candidate", action),
+                a.after(i + 3, "parent", "abstain"),
+            )
+        } else {
+            let [target] = peer.ask(&format!("B {slot} {i} {action} abstain"))?;
+            let correct = key(&target)?;
+            (
+                observer::ObserverMode::ExactMatch(correct),
+                observer::ObserverMode::ExactMatch(correct),
+            )
+        };
         let left = inference::invoke(
             &mut host,
             &mut control,
             &server,
-            &format!("cache-left-{i}"),
+            left_name,
             action,
-            correct,
+            test,
             challenger.clone(),
         )
         .await?;
@@ -113,9 +160,9 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
             &mut host,
             &mut control,
             &server,
-            &format!("cache-right-{i}"),
+            right_name,
             "abstain",
-            correct,
+            control_score,
             incumbent.clone(),
         )
         .await?;
@@ -123,9 +170,7 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     }
     let decision = window.read_back(&pairs).await?;
     let update = decision.0 == LearningEvaluationDispositionV1::Qualified;
-    let (reservation, seal) = window
-        .prepare_next_use(&pairs, fixture::id("c-cache-use.episode"))
-        .await?;
+    let (reservation, seal) = window.prepare_next_use(&pairs, use_id.clone()).await?;
     persist(&dir.join("reservation"), &reservation)?;
     ports.selection_evidence = Some(seal);
     ports.evaluation = Some(decision);
@@ -152,24 +197,24 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     };
     let frozen = ports.pending.clone().ok_or("missing pending use")?;
     let use_window = window
-        .open_next_use(
-            &frozen,
-            &pairs,
-            fixture::id("c-cache-use.episode"),
-            &selected,
-        )
+        .open_next_use(&frozen, &pairs, use_id.clone(), &selected)
         .await?;
     assert_eq!(use_window.action().as_str(), chosen);
     drop(window);
     drop(pairs);
-    let [next] = peer.ask(&format!("C {slot} {chosen}"))?;
+    let scoring = if let Some(a) = &assignment {
+        a.after(8, "use", chosen)
+    } else {
+        let [next] = peer.ask(&format!("C {slot} {chosen}"))?;
+        observer::ObserverMode::ExactMatch(key(&next)?)
+    };
     let used = inference::invoke(
         &mut host,
         &mut control,
         &server,
-        "c-cache-use",
+        &use_name,
         chosen,
-        key(&next)?,
+        scoring,
         (if update { challenger } else { incumbent }).selected(&dir),
     )
     .await?;
@@ -202,7 +247,13 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
         persist(&copy.path().join(name), &std::fs::read(dir.join(name))?)?;
     }
     panel::copy_ledger(&host, &copy.path().join("terminal"))?;
-    let start = restart_input(&ports, &binding, frozen.head_digest, &selected_bundle)?;
+    let start = restart_input(
+        &ports,
+        &binding,
+        frozen.head_digest,
+        &selected_bundle,
+        use_id.as_str(),
+    )?;
     let cold = std::process::Command::new(std::env::current_exe()?)
         .current_dir(copy.path())
         .env(COLD, start)
@@ -217,7 +268,7 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
         std::fs::read(copy.path().join("pending-action"))?,
         chosen.as_bytes()
     );
-    let observed_bit = [u8::from(next == chosen)];
+    let observed_bit = [u8::from(used.intent.outcome.value == Some(FixedQ32::ONE))];
     assert_eq!(
         std::fs::read(copy.path().join("observed-score"))?,
         observed_bit
@@ -240,7 +291,7 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     host.shutdown().await;
     drop(lane);
     let head = done.head_digest;
-    let restart = restart_input(&ports, &binding, head, &selected_bundle)?;
+    let restart = restart_input(&ports, &binding, head, &selected_bundle, use_id.as_str())?;
     let status = std::process::Command::new(std::env::current_exe()?)
         .current_dir(&dir)
         .env(COLD, restart)
@@ -253,7 +304,11 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     assert!(status.success());
     assert_eq!(std::fs::read(dir.join("observed-score"))?, observed_bit);
     assert_eq!(std::fs::read(dir.join("cache-action"))?, chosen.as_bytes());
-    let [accepted] = peer.ask(&format!("R {slot} {chosen} {} 34", done.receipts.len()))?;
+    let mut message = format!("R {slot} {chosen} {} 34", done.receipts.len());
+    if assignment.is_some() {
+        message.push_str(&format!(" {}", observed_bit[0]));
+    }
+    let [accepted] = peer.ask(&message)?;
     assert_eq!(accepted, "recorded");
     Ok(())
 }
@@ -263,6 +318,7 @@ fn restart_input(
     binding: &Binding,
     head: Digest32,
     chosen: &CellCompatibilityBundleV1,
+    use_id: &str,
 ) -> TestResult<String> {
     let fit = ports.fitted.as_ref().ok_or("training")?;
     let model = fit.trained.artifact();
@@ -282,6 +338,7 @@ fn restart_input(
         model.sensor_core_digest.to_string(),
         model.training_profile_digest.to_string(),
         request.evaluation_profile.to_string(),
+        use_id.to_owned(),
     ])?)
 }
 
@@ -302,6 +359,7 @@ fn cold(input: &str) -> TestResult<()> {
         sensor,
         profile,
         evaluation,
+        expected_use,
     ] = tokens.as_slice()
     else {
         return Err("restart evidence".into());
@@ -342,7 +400,7 @@ fn cold(input: &str) -> TestResult<()> {
     let frozen = owner.snapshot().map_err(|e| format!("reader {e:?}"))?;
     let (observed_run, observed_action, score) =
         panel::closed_result(&terminal, frozen, &bytes, &ticket)?;
-    assert_eq!(observed_run, fixture::id("c-cache-use.episode"));
+    assert_eq!(observed_run.as_str(), expected_use);
     persist(
         Path::new("observed-score"),
         &[u8::from(score == FixedQ32::ONE)],
@@ -415,9 +473,9 @@ async fn calendar_refresh_with_external_questions() -> TestResult<()> {
     if let Ok(text) = std::env::var(SLOT) {
         let slot = text.parse::<u8>()?;
         assert!(slot < 8);
-        let mut peer = Questions::connect()?;
+        let peer = Questions::connect()?;
         return tokio::task::LocalSet::new()
-            .run_until(run_slot(&mut peer, slot))
+            .run_until(run_slot(&peer, slot))
             .await;
     }
     // Each daemon owns one process-wide Codex home. Start fresh for every
