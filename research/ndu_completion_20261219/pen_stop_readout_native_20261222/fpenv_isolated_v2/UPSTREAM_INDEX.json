@@ -217,3 +217,351 @@
     "disk_bytes": 2147483648,
     "read_bytes_cap": 8589934592,
     "conservative_parent_read_plus_Owner_reservations": 1781326271,
+    "read_calls_cap": 200000,
+    "normal_read_calls_upper": 20000,
+    "write_bytes_cap": 1073741824,
+    "evidence_bytes_cap": 100663296,
+    "retained_binary_bytes_cap": 16777216
+  },
+  "peer": {
+    "scope": "Only frozen PNPS v1 and FENV core; new full isolated outer not yet independently reviewed.",
+    "index": "bb7dde828cbf75017338d49328dadded0e9afd8e",
+    "review": "6d5a4ada10f6264af08a2d19ec22f37508dd04f7",
+    "manifest": "06494d6b6aba312581c3bce6deb540eba36f32f1",
+    "new_outer": null
+  },
+  "erratum": {
+    "blob": "33e6babfa1194bb4644886b6166304831911782a",
+    "bytes": 1316,
+    "sha256": "10110fc35c49489898ca60059767e8079ee4928c4d8952eaed843ef9866cc12f"
+  },
+  "limitations": [
+    "All compile/H/test/current FENV/actual new costs remain null.",
+    "Synthetic fixture comparisons do not establish learned-weight accuracy, task quality or cross-language bit equality on unknown parameters.",
+    "Endpoint control equality does not prove absence of transient changes inside the interval.",
+    "Original disk cadence is sampled, not a hard 10-second maximum observation gap.",
+    "The ordinary StopReadout branch has the same envelope but this qualification only runs bin test artifact; a future trained normal invocation still needs its own actual bind.",
+    "An early RESULT.passed never overrides later H, Owner, manifest, output readback or cleanup failure.",
+    "New readout is Rust native; no HIA F64 instruction or performance claim."
+  ],
+  "files": [
+    {
+      "relative": "source/byte_inputs.py",
+      "blob": "389ef67adcc409a9b530bbafbed9be0b80ee73a5",
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/build_profile.py",
+      "blob": "6e6b62e24ac1bb67b50f9476056031d6167c3007",
+      "bytes": 1778,
+      "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/worker_checks.py",
+      "blob": "229e7805b9dfa31068c74f8c5165e7ddeb370e4d",
+      "bytes": 16322,
+      "sha256": "9ad1b7287c9fe7549724d2c851669ca2653a142705bc40c7d78a92bdf9e53758",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/owned_command.py",
+      "blob": "6b52886a069e834bb7a76ec6302da90ab971b423",
+      "bytes": 10535,
+      "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/pen_checks.py",
+      "blob": "e381ad5e9cbc7285b7966c44cd1691e1da14219c",
+      "bytes": 15013,
+      "sha256": "99c265b3bb71463f389e2a0a35b41ca7771488156bca5f44c867da7cddd380db",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/BASE_PEN_PLAN.json",
+      "blob": "6aee0f4a94194370bab9cff14effae0db3be92fb",
+      "bytes": 69222,
+      "sha256": "fd2efe991f27ff0cb853f2da08a11745020a567befe60ba5aef46759fc6820f9",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/SOURCE_BUNDLE_01.json",
+      "blob": "489b4ea2fc675f44a4364056b391b0f7e1175a03",
+      "bytes": 497872,
+      "sha256": "73251aaacab1635d50d5b969af8bd47c242a02ae863cda696b6530861302a683",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/SOURCE_BUNDLE_02.json",
+      "blob": "a23a935d3d67c2d95a238afda7d313ea4d5a8764",
+      "bytes": 511253,
+      "sha256": "38337082324c0446dace67d5f2ffc4ca479c0f79b4267512bcc813c96199b1ed",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/SOURCE_BUNDLE_03.json",
+      "blob": "673666b7059c92ce7d33b059826549ca432de9d4",
+      "bytes": 564836,
+      "sha256": "a2d39e75c0f0c7c6f77a54a643333a9a8a3fcdd9a029a7ccc42c79c783a813f6",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/SOURCE_BUNDLE_04.json",
+      "blob": "51129a6c02ea56df88546bc12667b613e767dbd8",
+      "bytes": 504838,
+      "sha256": "9b1dc73a4596ec9aed81884aebdae1a39772cfd190ce3dc44c03682bfde918b6",
+      "role": "unchanged_live8_parent"
+    },
+    {
+      "relative": "source/pen_prepare.py",
+      "blob": "fe83e101483934a102cc680cb56d516fcaaab494",
+      "bytes": 14076,
+      "sha256": "91c2f512ce088ed81e2fb18bf32eaf6d4ace5545276bde56baa23ec585c11cdc",
+      "role": "new_fenv_successor"
+    },
+    {
+      "relative": "source/pen_readout_build.py",
+      "blob": "a4b8991db66aed2f2b9855fbb3eebff3659b0176",
+      "bytes": 19412,
+      "sha256": "93a6a366884c83caa6fff2db64e56c4ea9268f7fcd693e8699af267fa72d21c6",
+      "role": "new_fenv_successor"
+    },
+    {
+      "relative": "source/pen_readout_cases.py",
+      "blob": "35e0f53973df2e215e22e1c8f21a6af1817a320a",
+      "bytes": 10786,
+      "sha256": "6902c464921dbfe47fae1c085b2abb337789251b0177bafac677846f0720bb33",
+      "role": "new_fenv_successor"
+    },
+    {
+      "relative": "source/run_pnps8.py",
+      "blob": "197e2d768a12abc87ea235da42dded8139dbce81",
+      "bytes": 17345,
+      "sha256": "b0721a296936fe04b5754b9e4037fd608e42798aa0bbe4490ef442b322a46e6f",
+      "role": "new_fenv_successor"
+    },
+    {
+      "relative": "source/WORKSPACE_OVERLAY.json",
+      "blob": "8d5b63aa8aad2621176c969a070839c04f331abd",
+      "bytes": 163156,
+      "sha256": "dd85fe70ab5a27027c12971ba66ac01b218cedfbf79f4286be6baf01bac92f0e",
+      "role": "new_fenv_successor"
+    },
+    {
+      "relative": "source/LIVE8_ROOT_REVIEW.json",
+      "blob": "dbaa3ec0ba431582ed973752d10cc12b334ff3cd",
+      "bytes": 3960,
+      "sha256": "74ee94901347dad8ac350429e8eac8daddbb0220c21f569058b5985346504418",
+      "role": "exact_actual_parent_review"
+    },
+    {
+      "relative": "source/EXECUTION_PLAN.json",
+      "blob": "6a422fbd982f88ca74fbcf0f0231bcd0c0c96d11",
+      "bytes": 14401,
+      "sha256": "7ee5787d3b7667b8ef25620bbcce8a7acaf61d069b2ec92b558189b890a75836",
+      "role": "current_execution_plan"
+    },
+    {
+      "relative": "source/SOURCE_FREEZE.json",
+      "blob": "94614f39e4df4bab5a448338126d3cdde94fcc8d",
+      "bytes": 2548,
+      "sha256": "ba11b53f44d5d75d99292378eac666a88745b482d5cc7ccbb9b4b358d0512d70",
+      "role": "derived_whole_source_freeze"
+    },
+    {
+      "relative": "BUDGET.json",
+      "blob": "9f630d164e9cffee3f0601579d14f9bd071a7290",
+      "bytes": 11252,
+      "sha256": "44fdd4e33aefa49da8b5da2608c9893d1cb702d23eb2b343595f01de3d7741ba",
+      "role": "support"
+    },
+    {
+      "relative": "EXECUTION_CONTRACT_ZH.md",
+      "blob": "ea57fcbb5204f45e59af59f9f77682e1219bcebe",
+      "bytes": 6583,
+      "sha256": "db5f6e3c12477e4d35ba0b9b86f03158de3548b5f4b9c82fde99d79864a9cd62",
+      "role": "support"
+    },
+    {
+      "relative": "SUPPORT_ERRATUM.json",
+      "blob": "33e6babfa1194bb4644886b6166304831911782a",
+      "bytes": 1316,
+      "sha256": "10110fc35c49489898ca60059767e8079ee4928c4d8952eaed843ef9866cc12f",
+      "role": "support"
+    },
+    {
+      "relative": "PREPARE_DELTA.patch",
+      "blob": "b4f20eed40288776612a406e349fb668fc6f014d",
+      "bytes": 3922,
+      "sha256": "d2669552c4839c6e750000e048ed760db0be88e6503e0214560ffd82d759f804",
+      "role": "support"
+    },
+    {
+      "relative": "BUILD_DELTA.patch",
+      "blob": "9bd7e01f377ece280fa72cc03c9323b18c18d19a",
+      "bytes": 7486,
+      "sha256": "106e4511281da4c102fac33e4c050682ce5295bf55c569f3f19ff7c95fa0cce8",
+      "role": "support"
+    },
+    {
+      "relative": "ENTRY_DELTA.patch",
+      "blob": "03a1ffce089a09568fcbc4d0b396996521dc1198",
+      "bytes": 16871,
+      "sha256": "be7c71090b8c2bc3113bff6f52b546cf855379f7030d1c007dfb292189d0797b",
+      "role": "support"
+    },
+    {
+      "relative": "SOURCE_BINDINGS.json",
+      "blob": "14d54afc71d11faca3a9c0fe00e54459be7908e6",
+      "bytes": 26534,
+      "sha256": "61847b9a8395ef9c7b393fa49aab1951197c14360b0a37e0ff0caedeb5add503",
+      "role": "support"
+    },
+    {
+      "relative": "STATIC_CHECKS.json",
+      "blob": "a8df3e0e3123bcd30abc4a85797e52fd2220ddd5",
+      "bytes": 55649,
+      "sha256": "56f6b9e2a8f744cddf0f5d8370d31f1b42580b46086297e0bc028060c49b95dd",
+      "role": "support"
+    },
+    {
+      "relative": "AUTH.template.json",
+      "blob": "e1377e89a63effe9cf2c845bbad99b8f9dd3c317",
+      "bytes": 1829,
+      "sha256": "3c2cd2eb24232d4e84c3f145d090188cb9174f7700fcf41c7447769738452571",
+      "role": "support"
+    },
+    {
+      "relative": "REQUEST.template.json",
+      "blob": "0fc8cf3144d6945b72e7794af5ae1f00badce9c6",
+      "bytes": 1658,
+      "sha256": "acf1f8e3feeca36f9d22c3e670043cfee6f1c27e03a371d5ae3ae102281a73a7",
+      "role": "support"
+    },
+    {
+      "relative": "MATERIALIZATION_MAP.json",
+      "blob": "1490f92d65c4bba5167be33ed445b1ab6c3b2014",
+      "bytes": 10826,
+      "sha256": "2f35a61ce5d01553ecb836fefff25c008ff63567cb49cc3a0dcb0bb86ed153c3",
+      "role": "support"
+    },
+    {
+      "relative": "ACTUAL_BINDING.template.json",
+      "blob": "160765552b63b9f09d221041c2ad3fa58c97622f",
+      "bytes": 902,
+      "sha256": "66c5327f712d086b64967a0c49289a2cd9f9866494a33ad9262a645fae5aba5f",
+      "role": "support"
+    },
+    {
+      "relative": "core/CORE_INDEX.json",
+      "blob": "9386711e9c5cb869056e81de3b3b0471adb6a163",
+      "bytes": 8667,
+      "sha256": "552b59d5c4cdbce0f319c2086ff10d11056db358bf639616668ffef4b80c7ec2",
+      "role": "frozen_FENV_core"
+    },
+    {
+      "relative": "rust/observer_lib.rs",
+      "blob": "c56572d283091b77c39c11342da807285d7f28e9",
+      "bytes": 2081,
+      "sha256": "02d1d65a887dcd1c8e73e967ad342b1e05451b8ca67753b19eadaa8e8df5e81f",
+      "role": "frozen_FENV_core_payload"
+    },
+    {
+      "relative": "rust/observer_Cargo.toml",
+      "blob": "23b5bc01d2614915e112b5cdb614fc05f11ff71e",
+      "bytes": 258,
+      "sha256": "3a7aea54729bfe82f20aca7e30d69fc3dc3833d7d9ab7a2ad519c4f57ac1a176",
+      "role": "frozen_FENV_core_payload"
+    },
+    {
+      "relative": "rust/fp_observe.rs",
+      "blob": "4f8e6fb37e9184880365f42c44a233eac8af11cb",
+      "bytes": 4770,
+      "sha256": "1163d67e77585d7e1a434ba091f4f486c36c33bfb5b85961fc5a8972d3276f07",
+      "role": "frozen_FENV_core_payload"
+    },
+    {
+      "relative": "rust/stop_readout_tests.rs",
+      "blob": "f24a2a28bf51fda218a837357f64dea31742c27f",
+      "bytes": 18979,
+      "sha256": "41701d497186c6b6a5c1f728068d5d5bafec3661e3b33fc65d426f6b1a0e6f3a",
+      "role": "frozen_FENV_core_payload"
+    },
+    {
+      "relative": "rust/hepta-pen-pair-experiment.rs",
+      "blob": "b062aa6d5e6f468abe972642ca65bccf7a87ec2b",
+      "bytes": 21838,
+      "sha256": "cc8c480328f41a04d63247ca0773d5d66d85efcce1b3e691d26d57bde32dd307",
+      "role": "frozen_FENV_core_payload"
+    },
+    {
+      "relative": "rust/workspace_Cargo.toml",
+      "blob": "493911079fbef4f0364312f47ee1ca0e4d27df40",
+      "bytes": 1791,
+      "sha256": "f53b3adc9047e8c75ee577a85546e437d301b364816b9cd882bfeedf51e2178d",
+      "role": "frozen_FENV_core_payload"
+    },
+    {
+      "relative": "rust/neuron_Cargo.toml",
+      "blob": "7749734642c63afe460d1471e1c4ee3f8253d2a0",
+      "bytes": 561,
+      "sha256": "754cd84b625db48f6b8899e0252600a8ec8c9db6354a6a6bb4d5516e84071a89",
+      "role": "frozen_FENV_core_payload"
+    },
+    {
+      "relative": "rust/Cargo.lock",
+      "blob": "ff9c95508b35d55bfa8e690f2aa569ccf8f54ede",
+      "bytes": 5909,
+      "sha256": "3b082df7b56d625caae1b63d6ea51087fcd5519eb7fe9351c6e3ead28ba68399",
+      "role": "frozen_FENV_core_payload"
+    },
+    {
+      "relative": "rust/FENV_RUST_SUCCESSOR.patch",
+      "blob": "ce14a15614ebd82ec5179bfa558bd5a430c6a735",
+      "bytes": 13663,
+      "sha256": "5436b1edddbd3ec28028f4e1df39e632cf2023aa460a5fe8c4addf2853534f09",
+      "role": "frozen_FENV_core_payload"
+    },
+    {
+      "relative": "rust/pen_pair_policy.rs",
+      "blob": "e7c734f14686e6fb6db658b3857e47418a5435d1",
+      "bytes": 11200,
+      "sha256": "e76b86efe380a03729dc533258d890bd3f7edb29024a6986b3e0dfcdc798de74",
+      "role": "unchanged_exact_v1_or_actual_source"
+    },
+    {
+      "relative": "rust/stop_readout.rs",
+      "blob": "383968b66562edbf41316e56253b670183acbe6f",
+      "bytes": 19463,
+      "sha256": "ddda18b7d106e4d110608e6c950eb3cdb2dc91e3b5934e8f1aa77e4776ae4203",
+      "role": "unchanged_exact_v1_or_actual_source"
+    },
+    {
+      "relative": "rust/continuation.rs",
+      "blob": "29546b36f3c6e87860e393107909144acbdaa7e0",
+      "bytes": 22079,
+      "sha256": "d452b760d3d8b0f037f9268edeb9b19dc9de2bdfb7037ca0be6b092222f8fb4f",
+      "role": "unchanged_exact_v1_or_actual_source"
+    },
+    {
+      "relative": "rust/pen-pair-original-fit-v1.json",
+      "blob": "883596f7e9f2c6d9f8fb2eb9d8114c2ee9f26c2b",
+      "bytes": 13686,
+      "sha256": "1311fd2f1b8810d09f8b7096703b5cd370e895ee4e39ab10ac49ca5747c48bde",
+      "role": "unchanged_exact_v1_or_actual_source"
+    },
+    {
+      "relative": "READBACK.json",
+      "blob": "8bc187b27acb899749507a7869f7da25cd42bfc5",
+      "bytes": 12211,
+      "sha256": "8ee61805f69ea7615914ee904ff2f2c9d267e8428d16273989aa060127f030f5",
+      "role": "full_original_readback"
+    }
+  ],
+  "candidate_execution": false,
+  "H_or_host_calls": 0,
+  "refs_written": false
+}
