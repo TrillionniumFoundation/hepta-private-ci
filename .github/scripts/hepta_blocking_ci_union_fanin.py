@@ -23,6 +23,8 @@ SOURCE_JOBS = frozenset(
         "sdk",
         "learning-operator-qualification",
         "hepta-scoped",
+        "authbus-owner-replay",
+        "recovery-owner-replay",
         "ledgerwriter-owner-replay",
         "taskflow-owner-replay",
         "taskflow-owner-current",
@@ -70,6 +72,8 @@ def source_allowed_skipped(environment):
         allowed.append("hepta-contract-gate")
     if not full:
         allowed += ["bazel", "cargo-deny", "repo-checks", "rust-ci", "sdk"]
+    if not full or environment["EVENT_NAME"] != "pull_request":
+        allowed += ["authbus-owner-replay", "recovery-owner-replay"]
     if not (learning or full):
         allowed.append("learning-operator-qualification")
     if not (native and not full):

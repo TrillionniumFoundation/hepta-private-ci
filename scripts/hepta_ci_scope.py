@@ -76,6 +76,7 @@ FILE_GROUPS = {
 # full Bazel matrix active for either source path.
 BAZEL_SENSITIVE_TESTS = frozenset(
     {
+        "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
         "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
         "codex-rs/hepta-automation/tests/automation.rs",
     }

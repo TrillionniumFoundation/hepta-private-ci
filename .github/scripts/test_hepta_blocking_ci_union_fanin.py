@@ -47,13 +47,15 @@ def needs(skipped=()):
 class CombinedBlockingFanInTests(unittest.TestCase):
     def test_exact_current_and_source_job_inventory_is_retained(self):
         self.assertEqual(len(gate.CURRENT_JOBS), 16)
-        self.assertEqual(len(gate.SOURCE_JOBS), 16)
-        self.assertEqual(len(gate.EXPECTED_JOBS), 21)
+        self.assertEqual(len(gate.SOURCE_JOBS), 18)
+        self.assertEqual(len(gate.EXPECTED_JOBS), 23)
         self.assertEqual(
             gate.SOURCE_JOBS - gate.CURRENT_JOBS,
             {
                 "ndu-v6",
                 "learning-operator-qualification",
+                "authbus-owner-replay",
+                "recovery-owner-replay",
                 "ledgerwriter-owner-replay",
                 "taskflow-owner-replay",
                 "taskflow-owner-current",
@@ -115,6 +117,8 @@ class CombinedBlockingFanInTests(unittest.TestCase):
             ("ledgerwriter-owner-replay", {"ledger": True}),
             ("taskflow-owner-replay", {"taskflow": True}),
             ("taskflow-owner-current", {}),
+            ("authbus-owner-replay", {"full": True, "windows": True}),
+            ("recovery-owner-replay", {"full": True, "windows": True}),
         )
         for job, extra in selected:
             env = environment(native=True, memory=True, **extra)

@@ -121,6 +121,12 @@ class ScopeTests(unittest.TestCase):
             with self.subTest(path=unknown):
                 self.assertTrue(select([unknown])["full_repo"])
 
+    def test_authbus_outbox_fixture_requires_full_repo_bazel_validation(self):
+        scope = select(["codex-rs/hepta-evidence/src/authbus_outbox_tests.rs"])
+        self.assertTrue(all(scope[key] for key in GROUPS))
+        self.assertTrue(scope["native"])
+        self.assertTrue(scope["full_repo"])
+
     def test_plasticity_process_fixture_requires_full_repo_bazel_validation(self):
         scope = select(["codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs"])
         self.assertTrue(all(scope[key] for key in GROUPS))
