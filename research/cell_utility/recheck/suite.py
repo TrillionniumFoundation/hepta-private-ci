@@ -1,4 +1,4 @@
-"""Match every separately selected SDK or Torch test by its full unittest case name."""
+"""Match every separately selected SDK, Torch or HIA test by its full unittest case name."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -19,10 +19,13 @@ def parse(f):
     return set(ids),missing
 
 
-def report(main,sdk,torch):
+def report(main,sdk,torch,hia=None):
     coverage = {}
     others = set()
-    for key,path in (("discovery",main),("sdk",sdk),("torch",torch)):
+    paths = [("discovery",main),("sdk",sdk),("torch",torch)]
+    if hia is not None:
+        paths.append(("hia",hia))
+    for key,path in paths:
         ids,missing = parse(path)
         if key=="discovery":
             must = missing
