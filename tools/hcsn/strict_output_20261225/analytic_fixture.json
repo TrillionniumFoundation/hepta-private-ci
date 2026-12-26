@@ -1,0 +1,70 @@
+{
+  "schema": "hcsn-analytic-edit-source-v1",
+  "evidence_kind": "synthetic_analytic_fixture",
+  "production_claim": false,
+  "method": "protected_strict_output_robust_edit",
+  "feature_dimension": 1,
+  "classes": 2,
+  "features": [
+    [
+      1.0
+    ]
+  ],
+  "weights_before": [
+    [
+      1.914213562373095,
+      -0.914213562373095
+    ]
+  ],
+  "delta": [
+    [
+      -0.9142135623730949,
+      0.9142135623730951
+    ]
+  ],
+  "weights_after": [
+    [
+      1.0,
+      1.1102230246251565e-16
+    ]
+  ],
+  "protected_columns": [
+    []
+  ],
+  "ridge": 0.25,
+  "target_encoding": "absolute paired coordinates; orthogonal sum/difference order",
+  "target_lower": [
+    [
+      0.7071067811865475,
+      -0.7071067811865475
+    ]
+  ],
+  "target_upper": [
+    [
+      0.7071067811865475,
+      0.7071067811865475
+    ]
+  ],
+  "robust_primal_lower": 1.2536796564403576,
+  "robust_dual_upper": 1.2536796564403572,
+  "robust_gap": -4.440892098500626e-16,
+  "output_probability": [
+    [
+      1.0,
+      1.1102230246251565e-16
+    ]
+  ],
+  "output_tolerance": 1e-09,
+  "independent_primal_value": 1.2536796564404005,
+  "query_features_used": false,
+  "query_labels_used": false,
+  "limitations": [
+    "One synthetic support point; no SHD or production quality evidence",
+    "FP64 numerical residuals; not an interval proof or global probability guarantee"
+  ],
+  "implementation_sha256": {
+    "strict_output.py": "400208b5cd28c8bf60ba7768795abef5f5628e0f3ab3ada5ebf721bd2e341740",
+    "check.py": "34a081778fdfff3d4b1bacd84b750e6386143fe6cf4c9f1d2f839f69ed3ace9c",
+    "target_domain.py": "472c4cf3b788f643757d65952c45281d665dfa5fa589c7bf46661f63f239f9e0"
+  }
+}

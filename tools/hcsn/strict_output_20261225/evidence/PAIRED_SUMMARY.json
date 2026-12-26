@@ -1,0 +1,344 @@
+{
+  "metrics": {
+    "primary": {
+      "wall_seconds": 169.46296705999976,
+      "cpu_affinity": [
+        4
+      ],
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "version": "0.3.30",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "filepath": "/workspace/scratch/4ee13ef21c5c/py/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "version": "0.3.30",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        }
+      ],
+      "strict_factor_seconds": 2.325067138997838,
+      "baseline_factor_seconds": 0.2504973160021109,
+      "target_only": {
+        "converged": 324,
+        "edit_seconds": 31.067082293003295,
+        "max_gap": 5.307811079546809e-09,
+        "min_gap": -1.0658141036401503e-13,
+        "max_support_violation": 0.9151690599479402,
+        "max_query_violation": 1.6230237892954833,
+        "violated_query_exposures": 287064,
+        "total_query_exposures": 287064,
+        "max_protected_anchor_drift": 1.1964170973377541e-14
+      },
+      "strict_output": {
+        "converged": 324,
+        "edit_seconds": 121.72319932399114,
+        "max_gap": 5.828989486644787e-07,
+        "min_gap": -4.760636329592671e-13,
+        "max_support_violation": 1.481971019440148e-13,
+        "max_query_violation": 1.6638596322338333,
+        "violated_query_exposures": 287064,
+        "total_query_exposures": 287064,
+        "max_protected_anchor_drift": 8.600051344187693e-16
+      }
+    },
+    "equal_tolerance": {
+      "wall_seconds": 312.32446564699967,
+      "cpu_affinity": [
+        4
+      ],
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "version": "0.3.30",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "filepath": "/workspace/scratch/4ee13ef21c5c/py/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+          "version": "0.3.30",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        }
+      ],
+      "strict_factor_seconds": 2.7869445930045913,
+      "baseline_factor_seconds": 0.31101923300593626,
+      "target_only": {
+        "converged": 324,
+        "edit_seconds": 34.707872872001644,
+        "max_gap": 5.307811079546809e-09,
+        "min_gap": -1.0658141036401503e-13,
+        "max_support_violation": 0.9151690599479402,
+        "max_query_violation": 1.6230237892954833,
+        "violated_query_exposures": 287064,
+        "total_query_exposures": 287064,
+        "max_protected_anchor_drift": 1.1964170973377541e-14
+      },
+      "strict_output": {
+        "converged": 324,
+        "edit_seconds": 259.70282380800927,
+        "max_gap": 5.565674143781507e-09,
+        "min_gap": -4.973799150320701e-14,
+        "max_support_violation": 1.4324640416022753e-14,
+        "max_query_violation": 1.6638596322338322,
+        "violated_query_exposures": 287064,
+        "total_query_exposures": 287064,
+        "max_protected_anchor_drift": 8.018409221411171e-16
+      }
+    }
+  },
+  "stability": {
+    "target_only": {
+      "query": 0,
+      "older": 0
+    },
+    "strict_output": {
+      "query": 0,
+      "older": 0
+    }
+  },
+  "cells": [
+    {
+      "protected": false,
+      "level": "physical12",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 21041,
+      "strict_hits": 20841,
+      "query_difference": -200,
+      "gain": 4,
+      "tie": 0,
+      "loss": 23,
+      "older_difference": -525
+    },
+    {
+      "protected": false,
+      "level": "physical16",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 21165,
+      "strict_hits": 20920,
+      "query_difference": -245,
+      "gain": 1,
+      "tie": 1,
+      "loss": 25,
+      "older_difference": -530
+    },
+    {
+      "protected": false,
+      "level": "physical20",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 21176,
+      "strict_hits": 20927,
+      "query_difference": -249,
+      "gain": 1,
+      "tie": 1,
+      "loss": 25,
+      "older_difference": -524
+    },
+    {
+      "protected": false,
+      "level": "direct12",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 21175,
+      "strict_hits": 20927,
+      "query_difference": -248,
+      "gain": 1,
+      "tie": 1,
+      "loss": 25,
+      "older_difference": -521
+    },
+    {
+      "protected": false,
+      "level": "direct16",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 21175,
+      "strict_hits": 20926,
+      "query_difference": -249,
+      "gain": 1,
+      "tie": 1,
+      "loss": 25,
+      "older_difference": -524
+    },
+    {
+      "protected": false,
+      "level": "direct20",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 21176,
+      "strict_hits": 20927,
+      "query_difference": -249,
+      "gain": 1,
+      "tie": 1,
+      "loss": 25,
+      "older_difference": -524
+    },
+    {
+      "protected": true,
+      "level": "physical12",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 19518,
+      "strict_hits": 19184,
+      "query_difference": -334,
+      "gain": 2,
+      "tie": 1,
+      "loss": 24,
+      "older_difference": -118
+    },
+    {
+      "protected": true,
+      "level": "physical16",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 19718,
+      "strict_hits": 19370,
+      "query_difference": -348,
+      "gain": 2,
+      "tie": 1,
+      "loss": 24,
+      "older_difference": -139
+    },
+    {
+      "protected": true,
+      "level": "physical20",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 19724,
+      "strict_hits": 19380,
+      "query_difference": -344,
+      "gain": 3,
+      "tie": 0,
+      "loss": 24,
+      "older_difference": -132
+    },
+    {
+      "protected": true,
+      "level": "direct12",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 19727,
+      "strict_hits": 19382,
+      "query_difference": -345,
+      "gain": 3,
+      "tie": 0,
+      "loss": 24,
+      "older_difference": -135
+    },
+    {
+      "protected": true,
+      "level": "direct16",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 19727,
+      "strict_hits": 19381,
+      "query_difference": -346,
+      "gain": 3,
+      "tie": 0,
+      "loss": 24,
+      "older_difference": -134
+    },
+    {
+      "protected": true,
+      "level": "direct20",
+      "groups": 27,
+      "exposures": 23922,
+      "base_query_hits": 15125,
+      "target_only_hits": 19727,
+      "strict_hits": 19381,
+      "query_difference": -346,
+      "gain": 3,
+      "tie": 0,
+      "loss": 24,
+      "older_difference": -134
+    }
+  ],
+  "archive": {
+    "smoke-v1_result.json.gz": {
+      "sha256": "4be3678e2fa3cae54bbf4790baae53ec8211fb7648253163ae7cd602c827ab96",
+      "original_sha256": "8b602a616d9b9e25b6dd8ea71af68eed8e77a51c6c6c55ec0372aab7ac5b6f85",
+      "original_bytes": 38446,
+      "bytes": 6922
+    },
+    "smoke-v1_strict_traces.jsonl.gz": {
+      "sha256": "6ac0bc4e8f6ef9d5f3a5baca8c0f447f4018be1b253971505d6bb25a3025b0c8",
+      "original_sha256": "997dff885f985076c2beedae76daf3f665e35e4d4103bf916f33318f8e2cbdfc",
+      "original_bytes": 6002,
+      "bytes": 1344
+    },
+    "full-v1_result.json.gz": {
+      "sha256": "4631af0e413b8f6bcd3e6363680871833aff7b3d04bde581db5a89ba5b14d935",
+      "original_sha256": "0cb1de6362348c63066fb968f3c698fff31202446015c4ad0ec019a9e9bfc656",
+      "original_bytes": 2242606,
+      "bytes": 213659
+    },
+    "full-v1_strict_traces.jsonl.gz": {
+      "sha256": "db893eeae49242d34ca4450a91be57ef317928a7ac45c26fda495f8b5f98f8c8",
+      "original_sha256": "2646ec96ba88b81ed2e252face769d6bc0ecc173d0c16d74a81b65539f52fe02",
+      "original_bytes": 533211,
+      "bytes": 79785
+    },
+    "equal-tolerance-v1_result.json.gz": {
+      "sha256": "570b4b510275ddd73fbaf809228a6bd39647041a0c9883ad76553e37b92ff32c",
+      "original_sha256": "12b58b475981ff82b94f09909e7ce7dd56062ca9b0febb42e32f74da7bca2587",
+      "original_bytes": 2242658,
+      "bytes": 211856
+    },
+    "equal-tolerance-v1_strict_traces.jsonl.gz": {
+      "sha256": "892dac00479dd57a2b81d4720e248d512003782e281abcf6ea49282b5ddb2de5",
+      "original_sha256": "2f2e471f139cf499a6566a3c40b1f52f21d4e7bcb5a2e7d74012befef26d7162",
+      "original_bytes": 961140,
+      "bytes": 103430
+    }
+  },
+  "all_real_cases_full_row_rank": true,
+  "zero_feasible_factors": 0
+}
