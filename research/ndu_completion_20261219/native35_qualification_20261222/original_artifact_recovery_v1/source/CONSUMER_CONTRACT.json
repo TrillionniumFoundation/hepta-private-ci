@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.native35.original-artifact-recovery-consumer-contract.v1",
+  "producer_core_index": {
+    "relative": "artifact_recovery_v1/CORE_INDEX.json",
+    "blob_sha": "61553e4d1fd06d0c29e80b4220afa167c75d686c",
+    "bytes": 13874,
+    "sha256": "2ce7c3eacd88733dfe39271389c2ff649f58e603931e1bf6999e6fde423aa012",
+    "lines": 347,
+    "full_readback": "full_equal"
+  },
+  "producer_source_freeze": {
+    "relative": "artifact_recovery_v1/SOURCE_FREEZE.json",
+    "blob_sha": "19bdad7d03928b73560a6522b1569f1278846c3d",
+    "bytes": 9339,
+    "sha256": "a793070066b705690463eb369dba9ea9d7aa598356d997ecf8a12b4fdfbb5189",
+    "lines": 185,
+    "full_readback": "full_equal"
+  },
+  "producer_H": null,
+  "producer_Root_review": null,
+  "actual_file_pins": null,
+  "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/artifact_recovery_v1",
+  "files": {
+    "result": "RESULT.json",
+    "manifest": "OUTPUT_MANIFEST.json",
+    "compiler_before": "COMPILER_BEFORE.json",
+    "compiler_after": "COMPILER_AFTER.json",
+    "command_prefix": "commands/compile_native35_three_lib_tests"
+  },
+  "require": {
+    "H": "Exact independently bound logical H: exit0, complete/durable/terminal, both full EOF. RESULT alone is insufficient.",
+    "RESULT": {
+      "schema": "hepta.native35.original-artifact-recovery.v1",
+      "stage": "recover",
+      "passed": true,
+      "first_error": null,
+      "cleanup_errors": [],
+      "python_cleanup": [],
+      "expected_cases": 0,
+      "passed_cases": 0,
+      "expected_commands": 1,
+      "Cargo_calls": 1,
+      "actual_owner_attempts": 1,
+      "actual_started_count": 1,
+      "source_writes": 0,
+      "original_overlay_replayed": false,
+      "tree_after_complete": true,
+      "phases": {
+        "admission": "completed",
+        "compile": "completed",
+        "artifact_identity": "completed"
+      }
+    },
+    "equations": [
+      "source_freeze_sha256 equals this exact freeze SHA; authority_pin equals the actual approved authority bytes",
+      "source_before==source_after; inputs_before==inputs_after",
+      "unit29_parent and retained_cli7 fixed original evidence match",
+      "compiler_snapshots.before==compiler_snapshots.after==the original 64682B/76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4 pin",
+      "all artifacts path/pin equal the three original unit29 saved entries",
+      "artifact_recovery.restored_by_original_bytes==true",
+      "all three compiler_row_comparisons.path_equal/pin_equal/compiler_row_equal_except_fresh==true",
+      "artifact_recovery.artifact_observations.after has all three present/matches true and actual==expected",
+      "old_tmp has exactly before_compile/after_compile, both complete, empty entries, no error, same original identity",
+      "unit29_original_evidence has all 50 exact names/pins",
+      "tests.stage==null; tests.groups=={}; install.started==false; install.writes==[]",
+      "full tree/cache/compiler/disk guards completed; original pair metadata exception and sampled scope remain"
+    ],
+    "command": "Exactly one compile_native35_three_lib_tests, complete=true, exact old argv. Read original receipt+all command files in full. Returncode0; started/wait_returned/waitpid_ECHILD/process_group_absent true; eof stdout/stderr true; passed true; first_error/cleanup_error null.",
+    "manifest": "Full raw bytes/SHA of every file, including RESULT, receipt, streams, argv, empty stdin and two snapshots, match the independently authenticated OUTPUT_MANIFEST. Any FINALIZATION_FAILED or nonzero H prevents success."
+  },
+  "meaning": {
+    "source_writes": "runner source-overlay write calls only; not all child filesystem IO",
+    "tests": "All original test groups stay unexecuted; their historical passes are not replayed or recreated by this recovery."
+  },
+  "subsequent_cli8": "Only after Root accepts actual original recovery evidence. Rehash current three artifacts under the unchanged CLI gate; never replace expected pins or infer recovery from this proposal.",
+  "actual": null
+}
