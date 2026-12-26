@@ -1,0 +1,42 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_annual_credit
+exports(year_credit)
+fn year_credit(stale:u64,current:u64,scale:u64) -> (u64) effects(trap) entry(entry)
+block entry(stale:u64,current:u64,scale:u64)
+  limit:u64 = const() {"value":2251799813685248}
+  zero:u64 = const() {"value":0}
+  a:bool = compare.le(stale,limit)
+  b:bool = compare.le(current,limit)
+  c:bool = compare.le(scale,limit)
+  d:bool = compare.gt(scale,zero)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid credit(stale,current,scale) reject()
+block credit(x:u64,y:u64,s:u64)
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  unit:u64 = const() {"value":16}
+  cap:u64 = const() {"value":64}
+  place:u64 = const() {"value":2048}
+  half:u64 = int.div.checked(s,two)
+  a0:u64 = int.mul.checked(x,unit)
+  b0:u64 = int.mul.checked(y,unit)
+  a1:u64 = int.add.checked(a0,half)
+  b1:u64 = int.add.checked(b0,half)
+  a2:u64 = int.div.checked(a1,s)
+  b2:u64 = int.div.checked(b1,s)
+  clip_a:bool = compare.gt(a2,cap)
+  clip_b:bool = compare.gt(b2,cap)
+  qa:u64 = select(clip_a,cap,a2)
+  qb:u64 = select(clip_b,cap,b2)
+  square_a:u64 = int.mul.checked(qa,qa)
+  square_b:u64 = int.mul.checked(qb,qb)
+  loss_a:u64 = int.div.checked(square_a,four)
+  loss_b:u64 = int.div.checked(square_b,four)
+  high:u64 = int.mul.checked(loss_a,place)
+  combined:u64 = int.add.checked(high,loss_b)
+  ret(combined)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
