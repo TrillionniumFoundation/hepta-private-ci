@@ -20,7 +20,7 @@ def limits(row,peak):
     return down[high],up[low]
 
 
-def upper(row,out,t):
+def upper(row,out,t,intervals=limits):
     if not (row.shape==out.shape and row.ndim==1 and row.dtype==out.dtype==np.float32 and
             2<=len(row)<=100000 and type(t) is int and 0<=t<len(row) and
             bool((np.abs(row)<2**22).all()) and bool((np.abs(out)<2**22).all())):
@@ -30,11 +30,11 @@ def upper(row,out,t):
     x = row.astype(float)
     y = out.astype(float)
     peak = max(float(x.max()),float(y.max()))
-    lower,high = limits(x,peak)
+    lower,high = intervals(x,peak)
     denom = int(lower.sum())
     if denom<=0:
         raise ValueError("upper bound unavailable")
-    _,upper_out = limits(y,peak)
+    _,upper_out = intervals(y,peak)
     ratio = F(int(upper_out.sum()),denom)-1
     shift = 1<<24
     amount = 0
