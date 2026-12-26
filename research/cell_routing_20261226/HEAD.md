@@ -36,3 +36,5 @@ python3 -B head_fit.py "$TAU" "$RUST" "$work/heads" "$work/lock.json"
 cmp "$work/lock.json" head_lock.json
 python3 -B head_eval.py "$TAU" "$work/heads" | cmp - head_results.json
 ~~~
+
+[原生 HIA 复算](HEAD_HIA.md)随后执行了三档阈值上的全部 335,325 个输出坐标。
