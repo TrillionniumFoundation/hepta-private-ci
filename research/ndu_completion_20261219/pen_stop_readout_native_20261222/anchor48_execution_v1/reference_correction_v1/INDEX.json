@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.anchor48.reference-correction-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "source-and-saved-data-only; candidate reference awaits one new native parity",
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob_sha": "92545d1acaa4fc474c9c3941dbe6bccdf8540dd4",
+    "bytes": 1111,
+    "sha256": "fb2d80ccd856610c5914eed988744eb14096862da56553fe411d6ec4d8e2ff29"
+  },
+  "files": [
+    {
+      "name": "SAVED_PARITY_PAIR256.json",
+      "blob_sha": "b4d51e3954405503f0f40702509efd381f8a2594",
+      "bytes": 6914,
+      "sha256": "d30373ed0e0a000b9b01670d13415b5f6a9fd5ea04845a3792c370edf93367d2"
+    },
+    {
+      "name": "ROOT_CAUSE_REVIEW_ZH.md",
+      "blob_sha": "9c3c276652139238b50bbec4e81396b77f5ec8fc",
+      "bytes": 9486,
+      "sha256": "2540d4a91e6e12d004be0735463ce9d642435bf1cc290727fdaa0e5a3b42449b"
+    },
+    {
+      "name": "STATIC_EVIDENCE.json",
+      "blob_sha": "2770293e1e9d8fdab9ca337b52217f189405c8b4",
+      "bytes": 2813,
+      "sha256": "991523dddc68eff727bcc7c7172a13b1bab679a18edeb247283645b3d5b9e98e"
+    },
+    {
+      "name": "OBSERVED_NATIVE_HEAD_DELTA.patch",
+      "blob_sha": "c41b5855501bd6100cd3ca7fb0905b35330bc705",
+      "bytes": 4496,
+      "sha256": "9a0e5b03817b4ea98e9c18ccb4553804853a575736afa26ed653b895b498a123"
+    }
+  ],
+  "root_cause": "FIT.risk_training_head_outputs.digit is local to producer states[512:1024]; old reference joined its local0 scores to global0 input. Correct reference is fixed original pair256/global512,513.",
+  "preserve": {
+    "old_reference_blob": "fd4bfd86ccc386c82b7b4b5f215dc5c84276ee90",
+    "failed_actual_publication": "a7e334f447bd28407181782083f82fdbb6dc918e",
+    "old_H_exit": 1,
+    "original_quality_passed": false
+  },
+  "reference_candidate": {
+    "name": "SAVED_PARITY_PAIR256.json",
+    "blob_sha": "b4d51e3954405503f0f40702509efd381f8a2594",
+    "bytes": 6914,
+    "sha256": "d30373ed0e0a000b9b01670d13415b5f6a9fd5ea04845a3792c370edf93367d2"
+  },
+  "source_evidence": {
+    "producer": "976f06e895f1c72ef0c393eba28d6e83ebea25ca",
+    "training_core": "17510ca6f2fbea0499da40fd286ee8f97a16bfb0",
+    "actual_FIT": "35e231658b93a43ed579542cc68a61c352472cd9",
+    "actual_HEADS": "47485a8a0aa21bb7af26b384b573da802ffba0bc",
+    "teacher06": "4d2bbc2c067265c6ac46569a0465cb2a161ef2ba",
+    "original_inference": "3dcb8153339e54226fd6b71327cc2c686832f3b9"
+  },
+  "next": {
+    "compile_calls": 0,
+    "old_exact_cases": 0,
+    "new_parity_commands": 1,
+    "Owner_blob": "6b52886a069e834bb7a76ec6302da90ab971b423",
+    "retained_inference": {
+      "bytes": 2741128,
+      "sha256": "43353ed391d7df2ed0941caeac563cd567cedc39240ab0d438a079685f508585"
+    },
+    "actual": null
+  },
+  "scope": {
+    "source_files_full_read": [
+      "pen_stop_readout.py",
+      "pen_stop_readout_saved.py"
+    ],
+    "native": "relevant loader/feature/head functions and exact existing head extraction delta",
+    "saved_data": "full pins; FIT local-record index order; full teacher06 row identities; complete teacher512/513; original inference pair256",
+    "new_head_prediction": false,
+    "new_runtime_qualification": false
+  }
+}

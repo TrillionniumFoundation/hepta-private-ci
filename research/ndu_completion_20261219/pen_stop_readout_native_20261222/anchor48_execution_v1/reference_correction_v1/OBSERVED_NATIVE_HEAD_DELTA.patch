@@ -1,0 +1,103 @@
+diff --git a/codex-rs/hepta-neuron/src/bin/pen_pair_support/stop_readout.rs b/codex-rs/hepta-neuron/src/bin/pen_pair_support/stop_readout.rs
+--- a/codex-rs/hepta-neuron/src/bin/pen_pair_support/stop_readout.rs
++++ b/codex-rs/hepta-neuron/src/bin/pen_pair_support/stop_readout.rs
+@@ -243,48 +243,53 @@
+     }
+     Ok((best, clipped, feasible))
+ }
++fn head_from_blocks(heads: &[HeadBlock; 3], stop: u8, words: &[u32; 48], work: &mut ExtraWorkV1,
++        r: &mut HeadAttemptV1) -> Result<u8, String> {
++    need(r.stop.is_none() && r.feature_words.is_none()
++        && r.score_words.iter().all(Option::is_none) && r.finite_rows == 0
++        && r.predicted_class.is_none() && r.first_error.is_none() && !r.complete,
++        "fresh_head_attempt")?;
++    r.stop = Some(stop);
++    let answer: Result<u8, String> = (|| {
++        let index = STOPS.iter().position(|&v| v == stop).ok_or("one_fixed_stop_head")?;
++        work.charge(3, 1)?;
++        let (x, bits) = feature(words, work)?;
++        r.feature_words = Some(bits.to_vec());
++        let b = &heads[index];
++        work.charge(5, 48)?; work.charge(6, 48)?;
++        let z: [f64; 48] = std::array::from_fn(|i| {
++            let centered = x[i] - b.mean[i]; centered / b.scale[i]
++        });
++        need(z.iter().all(|v| v.is_finite()), "finite_head_normalized_features")?;
++        let mut scores = [0.0; 10];
++        for c in 0..10 {
++            let mut value = b.weights[c][48];
++            for j in 0..48 {
++                work.charge(7, 1)?; let term = b.weights[c][j] * z[j];
++                work.charge(8, 1)?; value += term;
++            }
++            r.score_words[c] = Some(le_hex(value.to_bits()));
++            need(value.is_finite(), "finite_new_head_score")?;
++            r.finite_rows += 1; scores[c] = value;
++        }
++        let mut best = 0;
++        for c in 1..10 {
++            work.charge(9, 1)?;
++            if scores[c] > scores[best] { best = c; }
++        }
++        r.predicted_class = Some(best as u8);
++        work.charge(4, 1)?;
++        r.complete = true;
++        Ok(best as u8)
++    })();
++    if let Err(ref e) = answer { r.first_error = Some(e.clone()); }
++    answer
++}
++
+ impl StopReadoutsV1 {
+     fn head(&self, stop: u8, words: &[u32; 48], work: &mut ExtraWorkV1,
+             r: &mut HeadAttemptV1) -> Result<u8, String> {
++        head_from_blocks(&self.heads, stop, words, work, r)
+-        need(r.stop.is_none() && r.feature_words.is_none()
+-            && r.score_words.iter().all(Option::is_none) && r.finite_rows == 0
+-            && r.predicted_class.is_none() && r.first_error.is_none() && !r.complete,
+-            "fresh_head_attempt")?;
+-        r.stop = Some(stop);
+-        let answer: Result<u8, String> = (|| {
+-            let index = STOPS.iter().position(|&v| v == stop).ok_or("one_fixed_stop_head")?;
+-            work.charge(3, 1)?;
+-            let (x, bits) = feature(words, work)?;
+-            r.feature_words = Some(bits.to_vec());
+-            let b = &self.heads[index];
+-            work.charge(5, 48)?; work.charge(6, 48)?;
+-            let z: [f64; 48] = std::array::from_fn(|i| {
+-                let centered = x[i] - b.mean[i]; centered / b.scale[i]
+-            });
+-            need(z.iter().all(|v| v.is_finite()), "finite_head_normalized_features")?;
+-            let mut scores = [0.0; 10];
+-            for c in 0..10 {
+-                let mut value = b.weights[c][48];
+-                for j in 0..48 {
+-                    work.charge(7, 1)?; let term = b.weights[c][j] * z[j];
+-                    work.charge(8, 1)?; value += term;
+-                }
+-                r.score_words[c] = Some(le_hex(value.to_bits()));
+-                need(value.is_finite(), "finite_new_head_score")?;
+-                r.finite_rows += 1; scores[c] = value;
+-            }
+-            let mut best = 0;
+-            for c in 1..10 {
+-                work.charge(9, 1)?;
+-                if scores[c] > scores[best] { best = c; }
+-            }
+-            r.predicted_class = Some(best as u8);
+-            work.charge(4, 1)?;
+-            r.complete = true;
+-            Ok(best as u8)
+-        })();
+-        if let Err(ref e) = answer { r.first_error = Some(e.clone()); }
+-        answer
+     }
+     fn risk(&self, words: &[u32; 192], work: &mut ExtraWorkV1,
+             r: &mut RiskAttemptV1) -> Result<usize, String> {
+@@ -411,3 +416,6 @@
+ #[cfg(test)]
+ #[path = "stop_readout_tests.rs"]
+ mod tests;
++
++#[path = "anchor48.rs"]
++pub mod anchor48;
