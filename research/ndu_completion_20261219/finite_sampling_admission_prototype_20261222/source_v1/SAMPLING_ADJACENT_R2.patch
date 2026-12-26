@@ -1,0 +1,105 @@
+--- a/FINITE_CONDITIONAL_SAMPLING_NDU_ZH.md
++++ b/FINITE_CONDITIONAL_SAMPLING_NDU_ZH.md
+@@ -10,7 +10,7 @@
+ 
+ ### 1.1 图、状态和程序
+ 
+-令 rank 为 t=0,...,T，所有边严格前进。允许提前 failure、deadline 和成功终止，但每一种都作为完整图中的显式终端，不能只在成功条件下归一化。精确执行状态记 D_t，误差记 Delta_t，二者不混用。D_t 至少包含：
++令 rank 为 t=0,...,T，本稿递推的每条 continuation 边必须从 t 到相邻 t+1。任意严格前进但跳级的 DAG 不直接满足此 profile；须先显式补 identity 节点并重算层、行及 L。允许提前 failure、deadline 和成功终止：若它作为依赖 e_T 的 terminal child，先补 identity 吸收链到 T；若本步直接 inline assessment，则其误差归本步 epsilon_term、之后不再传播该终值误差。补齐保留全部精确执行状态和原费用，只是证明的 bookkeeping：不新增观察、物理时间、paid Emit、driver flow、资源成本或 policy 自由度，不授予新的免费在线操作。若展开在不同深度复制同一原状态，原受限 policy class 的跨副本一致性仍须单独验证，不能凭新层标签增加策略自由度。不能只在成功条件下归一化。精确执行状态记 D_t，误差记 Delta_t，二者不混用。D_t 至少包含：
+ 
+ | 字段 | 本定理的处理 |
+ |---|---|
+@@ -30,7 +30,7 @@
+ 
+ ### 1.2 完整联合 atom
+ 
+-每行预先规定有限 alphabet A_r，大小 k_r。一个 atom 联合绑定后继 state、duration／clock 更新、实际资源与已付输出更新、成功／失败类型、可见 observation、reset／completion 标记，以及该 profile 需要的终端 assessment 或其固定条件表示。不能把这些变量分别拟合成互相独立的边际再称为同一 joint kernel。
++每行预先规定有限 alphabet A_r，大小 k_r。一个 atom 联合绑定相邻 rank+1 的后继 state、duration／clock 更新、实际资源与已付输出更新、成功／失败类型、可见 observation、reset／completion 标记，以及该 profile 需要的终端 assessment 或其固定条件表示。inline 常量终值可以忽略后继的值，但不能据此漏记本步误差。不能把这些变量分别拟合成互相独立的边际再称为同一 joint kernel。
+ 
+ 必须知道所有结构上可能的分支；真实概率可为零，经验频率也可为零。具有未知新分支的连续 law，只有在另行给出完整离散化、盒覆盖和误差界后才能进入此有限 profile。样本中观察到的最小／最大值不自动成为真实值域。资源／paid／completion 等精确字段不能为了减小 k_r 而合并。
+ 
+@@ -196,7 +196,7 @@
+ 
+ |V_t^{lift(sigma)}(h)-Vhat_t^sigma(Eh)|<=Delta_t。               (S13)
+ 
+-**证明。** 在事件 G_K 上固定一份任意样本表。终端由 e_T 成立。假设 rank t+1 成立。在 rank t 取 sigma 的同一个合法动作，加减 B_h^a(Vhat_(t+1)^sigma o E)。第一差由真实 B 的 L_t 与归纳假设控制为 L_t Delta_(t+1)；第二差由 S11 对整个模型 continuation 盒的统一界控制为 d_t。相加得到 S12。failure 等提前终端按其已指定终端误差处理，也可补吸收层到 T。所有动作与 history 都在预先覆盖目录，故归纳对任意事后选择的 sigma 同时成立。
++**证明。** 在事件 G_K 上固定一份任意样本表。终端由 e_T 成立。假设 rank t+1 成立。在 rank t 取 sigma 的同一个合法动作，加减 B_h^a(Vhat_(t+1)^sigma o E)。第一差由真实 B 的 L_t 与归纳假设控制为 L_t Delta_(t+1)；第二差由 S11 对整个模型 continuation 盒的统一界控制为 d_t。相加得到 S12。failure 等提前终端严格按第 1.1 节的两种互斥归属处理：inline 终值差进入本步 d；依赖 e_T 的 terminal-child 路径必须已用 identity 层补齐到 T。每个受传播后继均在 t+1，因此归纳不能跳过中间的 Lipschitz 因子。所有动作与 history 都在预先覆盖目录，故归纳对任意事后选择的 sigma 同时成立。
+ 
+ 展开递推：
+ 
+@@ -407,7 +407,7 @@
+ 
+ ### 8.1 明确拒绝条件
+ 
+-下列任一情形阻止相应保证：完整 alphabet 未知；少于固定 n 的结果被静默丢弃；基于本批数据重定义 encoder／law／目标；共同值盒不成立；仅 Lipschitz 而比较性失败；unknown operator／risk 常数填零；缺失动作却声称完整最优；零频分支不核 hard budget；把 root 同 mu 换成节点独立最坏权重；未核数学 backup 而仅报告 F64 loss；baseline 不在同一合法比较目录。
++下列任一情形阻止相应保证：完整 alphabet 未知；存在未补齐的跳级 continuation 边；少于固定 n 的结果被静默丢弃；基于本批数据重定义 encoder／law／目标；共同值盒不成立；仅 Lipschitz 而比较性失败；unknown operator／risk 常数填零；缺失动作却声称完整最优；零频分支不核 hard budget；把 root 同 mu 换成节点独立最坏权重；未核数学 backup 而仅报告 F64 loss；baseline 不在同一合法比较目录。
+ 
+ 拒绝本统计保证不等于证明模型没有用，也不抹去已有实测；只是不能把缺失前件当成已经满足。当前已保存 PEN teacher／cal／test、fixed48 和 UJI 记录不会由本文自动变成 iid per-row 训练 oracle。
+ 
+@@ -442,6 +442,8 @@
+ 
+ ## 10. 与既有结果的精确关系
+ 
++本 r2 保留初稿 blob 7e8b94b30ffc11ae16c21a1932c7d9cd64995a79。初稿“任意严格前进 rank”比 S12／S19 的相邻层递推前件更宽：T=2，root rank0 以 identity 直接到 rank2，L0=1、d0=0；rank1 的另一节点是常量，L1=d1=0；terminal error e2=1。旧式给 Delta2=1、Delta1=Delta0=0，实际 root 差为 1。补入 identity rank1 后该层全目录 L1 至少为 1，不能沿用原来的零。本修订明确相邻层准入及早停误差归属；TV、S7、样本量和原解析数值不变。新算术核会对包括零频率在内的每个 atom 核 child_rank=rank+1。
++
+ - S11 将本批 kernel sampling 误差接入父 v4 E11；新增的是一个有明确 iid／置信分配前件的统一随机事件，不替代 representation 或 driver 证明。
+ - S12–S21 是在该事件上对父 E4／E15–E19 的完整有限归纳；保持非加性 recursive backup、same-menu lift 和独立风险门。
+ - S23–S25 保留父 v4 第 7 节的同根 law／条件资本与完整 U 范围；不会因有限样本而获得 rectangularity。
+--- a/FINITE_SAMPLING_ADMISSION_CONTRACT.json
++++ b/FINITE_SAMPLING_ADMISSION_CONTRACT.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.finite-conditional-sampling-ndu.admission-contract.v1",
++  "schema": "hepta.finite-conditional-sampling-ndu.admission-contract.v2",
+   "status": "source_only_mathematical_interface_no_candidate_execution",
+   "parent": {
+     "theorem": {
+@@ -70,11 +70,15 @@
+     ],
+     "catalogue": {
+       "finite_row_id": "(rank, encoded_state_id, action_id, law_affecting_allocation_id)",
+-      "rank": "integer 0..T; every nonterminal successor has larger rank",
++      "rank": "integer 0..T; every continuation successor is exactly rank+1",
+       "action_coverage": "both_directions | sound_lift_only | representation_only | explicit_closed_subcatalogue",
+       "complete_structural_support": "every possibly positive branch including zero observed counts",
+       "pasting_condition": "proved for the exact protected state and conditional budget commitments",
+-      "randomized_policy": "only if its full lottery, law, and fees are already represented by the declared operator/catalogue"
++      "randomized_policy": "only if its full lottery, law, and fees are already represented by the declared operator/catalogue",
++      "skipped_rank": "reject until explicit identity padding is supplied and all layers/row catalogue/L maxima are recomputed",
++      "early_terminal": "inline assessment defect is owned by this step; an e_T-owned terminal child must be identity-absorbed to T. Do not count both.",
++      "padding_scope": "proof-only bookkeeping: no new observation, physical time, paid Emit, driver flow, resource cost, or policy freedom; exact execution state and original paid costs preserved",
++      "padding_policy_consistency": "Copies at different proof depths must retain the original restricted policy class; no new observation or layer-dependent freedom without a valid original lift."
+     },
+     "value_boxes": {
+       "required_for": [
+@@ -119,7 +123,7 @@
+     "atom_ids": "complete ordered unique finite list",
+     "atom_payload_contract": [
+       "next_exact_execution_state",
+-      "child_state_or_terminal",
++      "child_state_or_terminal with exact adjacent child_rank=rank+1",
+       "duration_clock_update",
+       "spent_held_paid_update",
+       "observation",
+@@ -287,6 +291,7 @@
+       "all_possible_atoms": true,
+       "include_zero_frequency": true,
+       "tests": [
++        "adjacent continuation rank or previously explicit identity padding",
+         "exact budget conservation",
+         "deadline",
+         "paid and completion",
+@@ -394,5 +399,12 @@
+     "no arbitrary z/jump driver sensitivity from TV alone",
+     "no independent-output law inferred from scalar moment",
+     "no resource exception for a branch with zero empirical count"
+-  ]
++  ],
++  "revision": {
++    "original_theorem_blob": "7e8b94b30ffc11ae16c21a1932c7d9cd64995a79",
++    "original_contract_blob": "1ea7cdc457461ec8e366cdbb5497bc1c0da6a88b",
++    "issue": "unrestricted larger ranks do not justify the t+1 propagation",
++    "correction": "adjacent-rank profile including every structurally possible atom, with exclusive early terminal error ownership",
++    "probability_and_sample_constants_changed": false
++  }
+ }

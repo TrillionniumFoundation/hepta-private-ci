@@ -173,3 +173,238 @@
       "implication": "TV bound only; not kernel accuracy"
     },
     "row_tail_bound": "(2^k-2)*exp(-2*n*beta^2)",
+    "extra_two_sided_factor": 1,
+    "simultaneous_event": "all predeclared rows have TV(pbar,q)<=beta",
+    "probability": "at least 1-delta_kernel, conditional on the sampling hypotheses",
+    "auxiliary_events": "add proven failure budgets by union bound; do not charge an event twice",
+    "acceptance_claim": "P(accept AND false claimed gain/risk conclusion)<=delta_total under all design assumptions",
+    "conditional_on_accept_claim": "not asserted"
+  },
+  "operator_admission": {
+    "general_profile": {
+      "requires": [
+        "same feasible action/lift",
+        "same exact protected transitions",
+        "common value boxes",
+        "monotonicity",
+        "L_r>=0",
+        "uniform full-box d_r"
+      ],
+      "sampling_value_event_uniform_after_data_selection": true,
+      "post_sample_changes_not_covered": [
+        "encoder law",
+        "generator",
+        "decoder",
+        "external utility",
+        "atom partition",
+        "new action family"
+      ]
+    },
+    "explicit_y_only": {
+      "success_branch": "psi_i(y)=J_i(y)+h_i*f_i(J_i(y))",
+      "failure_deadline_branch": "its declared terminal assessment; success J is not applied",
+      "monotonicity_conditions": [
+        "true and model J each monotone with common LJ bound",
+        "true and model f each satisfy the common absolute and negative-secant bounds",
+        "h_i*Lf_minus<=1"
+      ],
+      "lipschitz": "L_r<=LJ*(1+hmax*Lf), all constants nonnegative and domains certified",
+      "branch_defect": "(1+hmax*Lf)*epsilon_J+hmax*epsilon_f+epsilon_inline_terminal",
+      "sampling_defect": "span_of_model_transformed_branch_over_all_atoms_and_box * beta_r",
+      "total_defect": "d_rep_r+branch_defect+sampling_defect",
+      "terminal_error_ownership": "inline G difference uses epsilon_inline_terminal; terminal-child difference uses e_T; do not charge both",
+      "non_additive_recursive_utility": true
+    },
+    "z_jump_profile": {
+      "automatic_admission": false,
+      "reason": "Z/Q/covariance/compensator may depend on p; TV reweighting alone does not bound that change",
+      "requirement": "separate full-box complete-operator law sensitivity and comparison proof, or direct parent E2 bound"
+    },
+    "representation": {
+      "fixed_reference": "pbar_r/reference operator predeclared",
+      "d_rep": "true history/fiber to reference full-box value defect",
+      "risk_tv_rep": "separate true joint-kernel TV or direct risk-operator defect; not inferred from d_rep",
+      "alias_floor": "if two histories in one row differ by c at a continuation, worst uniform model defect>=c/2",
+      "vanishes_with_more_samples": false
+    },
+    "error_ownership": "Each defect has a declared owner (representation, mathematical branch, sampling, terminal, backup arithmetic/residual, action, or risk); reused terms are not added twice."
+  },
+  "recurrences": {
+    "rank_bounds": "d_t=max row d_r; L_t=max row L_r",
+    "fixed_policy": {
+      "terminal": "Delta_T=e_T",
+      "step": "Delta_t=d_t+L_t*Delta_(t+1)",
+      "expanded_root": "e_T*product L + sum_t d_t*product_(j<t)L_j"
+    },
+    "complete_menu": {
+      "optimum_error": "<=Delta_t",
+      "lifted_model_argmax_regret": "<=2*Delta_t",
+      "requires": "bidirectional feasible action coverage, finite attained maxima, pasting, same boxes"
+    },
+    "one_sided": {
+      "sound_lift_only": "Vtrue_star>=Vtrue_lift(model_opt)>=Vhat_star-Delta; no full true regret upper bound",
+      "reverse_only": "Vtrue_star<=Vhat_star+Delta if policy representations/error hold; no executable argmax guarantee"
+    },
+    "critic": {
+      "actual_residual": "r_B(z)=abs(u(z)-max_a Bhat_z^a(u_next))",
+      "actual_gap": "g_A(z)=max_a Bhat_z^a(u_next)-Bhat_z^sigma(u_next)",
+      "rho_alpha": "nonnegative uniform certified upper bounds over the full declared state/action menu",
+      "interval_residual": "max(abs(u-max ell_a),abs(u-max upper_a))",
+      "interval_gap": "max upper_a-ell_selected",
+      "terminal": "E_star_T=E_sigma_T=e_T+rho_T",
+      "optimal_step": "E_star_t=rho_t+d_t+L_t*E_star_(t+1)",
+      "selected_step": "E_sigma_t=rho_t+alpha_t+d_t+L_t*E_sigma_(t+1)",
+      "direct_selected_residual": "may replace rho+alpha; never add both for the same defect"
+    },
+    "gain": "G_lower=u_new-u_incumbent-E_new-E_incumbent",
+    "accept_gain": "G_lower > predeclared_strict_gain_margin",
+    "no_guarantee_of_finding_improvement": true
+  },
+  "risk_and_resource_admission": {
+    "joint_kernel_required": true,
+    "risk_error_not_utility_error": true,
+    "true_to_empirical_radius": "b_r=min(1,b_rep_r+beta_r), if the independent risk TV representation bound exists",
+    "capital_gate": "sum_i q_i*c_i + span(c)*b_r <= C_parent",
+    "alternate_capital_gate": "sum_i q_i*c_i+span(c)*beta_r+kappa_rep_risk<=C_parent",
+    "child_capital": "valid true conditional risk upper bound on every structurally possible child",
+    "inline_assessment_error": "explicitly owned, no omission or double count",
+    "same_event_multiple_metrics": "no extra confidence split for metrics already within fixed boxes covered by the same TV event",
+    "risk_recursion": "zeta_t=kappa_rep_risk+kappa_assessment+S_risk*beta_t+zeta_(t+1), with real terminal initialization",
+    "root_family": {
+      "reference": "rho(I)>0 on all root-law supports",
+      "U": "complete convex hull of predeclared finite root weight vertices",
+      "terminal_transform": "Z_(nu,ell)=(mu_vertex_nu(I)/rho(I))*(Loss_ell-b_ell(I))",
+      "root_capital_gate": "E_rho C0_(nu,ell)<=0 for each vertex and each separate risk",
+      "all_U_risk_claim": "from linearity in the root weights",
+      "no_nodewise_reselection_of_mu": true,
+      "likelihood_weight_span_must_be_bounded": true,
+      "online_observation_permission": "Mathematical weighting grants no new access: unrevealed I requires original-information admissible action/capital or a proved sufficient belief."
+    },
+    "recursive_root_objective": {
+      "finite_vertex_check_sufficient": false,
+      "full_U_requirement": "uniform complete operator/root bounds for every mu in U",
+      "sufficient_root_adapter": "exact or bounded-error fixed R_mu, uniform monotone/L_root, input-conditional graph bounds uniform and kernels unchanged by root mixture or accounted for",
+      "bound": "d_root+L_root*max_I Delta(I)",
+      "worst_mu_acceptance": "inf over all U of the same-mu gain lower bound; no vertex shortcut without additional proof"
+    },
+    "hard_path_gate": {
+      "all_possible_atoms": true,
+      "include_zero_frequency": true,
+      "tests": [
+        "adjacent continuation rank or previously explicit identity padding",
+        "exact budget conservation",
+        "deadline",
+        "paid and completion",
+        "held and failure prefix",
+        "successor legal menu",
+        "necessary future paid Emit reserve"
+      ],
+      "zero_count_is_impossibility_proof": false,
+      "missing_price": "unknown; not zero",
+      "quality_absolute_cap_vs_cost_dominance": "separate acceptance modes"
+    }
+  },
+  "implementation_calls": [
+    {
+      "name": "freeze_epoch",
+      "output": "immutable scientific/sampling/operator/resource contract before current samples"
+    },
+    {
+      "name": "admit_samples",
+      "output": "all rows with exact counts and no censored unknown attempts"
+    },
+    {
+      "name": "admit_confidence",
+      "output": "exact row radii, total failure budget, design scope"
+    },
+    {
+      "name": "form_operator_bounds",
+      "output": "full-box d/L/terminal values with source of each component"
+    },
+    {
+      "name": "fit_critic_and_propose_actor",
+      "output": "data-dependent critic and candidate within the frozen task"
+    },
+    {
+      "name": "recompute_full_menu",
+      "output": "math backup intervals, rho/alpha, all positive-branch capital and execution gates"
+    },
+    {
+      "name": "accept_or_reject",
+      "output": "strict gain lower bound and separate risk/cost outcomes, or retained incumbent and first rejection"
+    },
+    {
+      "name": "execute_frozen_policy",
+      "output": "existing authoritative session transition and paid work; future actual implementation required"
+    }
+  ],
+  "sample_design_and_work": {
+    "sensitivity_weights": "w_t=product_(j<t)L_j",
+    "single_policy_statistical_root_bound": "sum_t w_t*S_t*beta_t",
+    "two_policy_statistical_bound": "2*sum_t w_t*S_t*beta_t unless a separately proved sharper joint bound is used",
+    "precision_allocation": "sum_t tau_t<=tau_stat/2; for w_t*S_t>0 require beta_t<=tau_t/(w_t*S_t)",
+    "N_draw": "sum_r n_r",
+    "total_work": "sum setup_r + sum n_r*draw_cost_max_r + storage/counting + full-menu backups + fitting/actor verification",
+    "draw_cost_includes": [
+      "legal state preparation",
+      "encoder and model work",
+      "paid decoder",
+      "reset",
+      "failure prefix",
+      "observation and storage"
+    ],
+    "unavailable_conditional_sampler": "no executable bounded training claim",
+    "repeated_saved_data": "not new population samples",
+    "counts_storage_order": "O(sum_r k_r), excluding source/raw/provenance storage",
+    "count_updates_order": "O(sum_r n_r+sum_r k_r)",
+    "physical_price_unknown_retained": true
+  },
+  "outcome_fields": [
+    "task_epoch",
+    "catalogue_identity",
+    "sampling_design_scope",
+    "counts_identity",
+    "confidence_profile",
+    "delta_kernel",
+    "delta_auxiliary",
+    "delta_total",
+    "row_beta",
+    "row_d_rep",
+    "row_branch_defect",
+    "row_sampling_defect",
+    "L",
+    "e_terminal",
+    "rho",
+    "alpha_or_direct_selected_residual",
+    "incumbent_E",
+    "candidate_E",
+    "root_gain_lower",
+    "root_law_scope",
+    "per_output_risk_upper",
+    "conditional_capital_gates",
+    "zero_frequency_branch_resource_checks",
+    "exact_execution_admission",
+    "sample_and_fit_work",
+    "physical_price_status",
+    "accepted_or_rejected",
+    "first_rejection",
+    "preserved_incumbent_identity"
+  ],
+  "nonclaims": [
+    "no model/data/H/host/ref execution in this package",
+    "no neural-network global optimum",
+    "no new scientific result for PEN/fixed48/UJI",
+    "no unchanged-source guarantee for future runtime without its own identity checks",
+    "no general adaptive online sampling confidence theorem",
+    "no arbitrary z/jump driver sensitivity from TV alone",
+    "no independent-output law inferred from scalar moment",
+    "no resource exception for a branch with zero empirical count"
+  ],
+  "revision": {
+    "original_theorem_blob": "7e8b94b30ffc11ae16c21a1932c7d9cd64995a79",
+    "original_contract_blob": "1ea7cdc457461ec8e366cdbb5497bc1c0da6a88b",
+    "issue": "unrestricted larger ranks do not justify the t+1 propagation",
+    "correction": "adjacent-rank profile including every structurally possible atom, with exclusive early terminal error ownership",
+    "probability_and_sample_constants_changed": false
+  }
+}
