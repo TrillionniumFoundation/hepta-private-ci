@@ -60,3 +60,170 @@
       "x86_64-unknown-linux-gnu",
       "-j",
       "1",
+      "--message-format=json"
+    ],
+    "compile_seconds": 1500,
+    "no_completion_guarantee": true
+  },
+  "source": {
+    "payloads": 11,
+    "native_with_freeze": 12,
+    "native_bytes": 213504,
+    "unchanged_payloads": 8,
+    "changed_existing_payloads": 2,
+    "new_helper": 1,
+    "bootstrap_reads": 18,
+    "bootstrap_known_bytes_excluding_authority": 324030,
+    "AUTH_bytes_cap": 65536,
+    "bootstrap_max_bytes": 389566,
+    "bootstrap_normal_template_bytes": 329399,
+    "external_fixed_files": 31,
+    "external_fixed_bytes": 18968328,
+    "unit29_original_files": 50,
+    "unit29_original_file_bytes": 5687093,
+    "cache_evidence_files": 2,
+    "cache_evidence_bytes": 2442672,
+    "evidence_unique_files": 83,
+    "evidence_two_pass_bytes": 54196186
+  },
+  "read_accounting": {
+    "complete_original_tree": {
+      "files": 10494,
+      "bytes": 110737433,
+      "passes": 2,
+      "returned_bytes": 221474866
+    },
+    "compiler": {
+      "distinct_objects": 97,
+      "bytes_each_full_object_pass": 637943421,
+      "passes": 2,
+      "object_returned_bytes": 1275886842,
+      "extra_fixed_tool_and_manifest_files_per_pass": 12,
+      "extra_fixed_returned_bytes_per_pass": 89083605,
+      "tool_plan_reread_bytes_per_pass": 13780
+    },
+    "cache": {
+      "manifest_files": 2268,
+      "manifest_bytes": 343508292,
+      "extra_alias_names": 10,
+      "extra_alias_bytes": 77310790,
+      "passes": 2,
+      "returned_bytes": 841638164
+    },
+    "older_four_backup_files": {
+      "bytes_each_pass": 546527462,
+      "passes": 2,
+      "returned_bytes": 1093054924
+    },
+    "three_saved_binaries": {
+      "total_saved_bytes": 496730512,
+      "successful_post_Cargo_reads": 2,
+      "post_Cargo_returned_bytes": 993461024,
+      "optional_existing_before_max_if_all_original_bytes": 496730512,
+      "successful_total_max_if_all_three_preexist": 1490191536,
+      "wrong_or_growing_files": "Original per-file512MiB/global8GiB gates still apply; mismatches fail, partial observations preserved."
+    },
+    "full_evidence_before_after_bytes": 54196186,
+    "known_successful_fixed_payload_subtotal_if_all_three_preexist": 5154637288,
+    "excluded_from_that_subtotal": [
+      "bootstrap plus source/auth tail reads",
+      "three original small plan/bundle rereads",
+      "two bounded proc samples",
+      "sampled disk link checks",
+      "new compiler/receipt/stream/RESULT/manifest readbacks",
+      "actual child filesystem IO (not Python IO meter)"
+    ],
+    "Owner_stdout_reservation_bytes": 16777216,
+    "Owner_stdout_return_is_reserved_not_unmetered_credit": true,
+    "proc_samples": 2,
+    "proc_each_seconds": 10,
+    "proc_each_entries": 8192,
+    "proc_each_PIDs": 4096,
+    "all_actual_python_reads_still_share_original_global_cap": true,
+    "source_changes_add_no_relaxation": true
+  },
+  "disk": {
+    "roots": 23,
+    "old_assets": 1,
+    "retained": 20,
+    "active": 2,
+    "active_paths": [
+      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
+      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1"
+    ],
+    "new_independent_tmp_roots": 0,
+    "retained_short_v1": {
+      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
+      "identity": [
+        66306,
+        47633450,
+        16832,
+        1000,
+        1000
+      ]
+    },
+    "retained_short_v2": {
+      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
+      "identity": [
+        66306,
+        47710550,
+        16832,
+        1000,
+        1000
+      ]
+    },
+    "retained_short_emptiness": "both directories must remain empty; fresh complete metadata epoch must stay equal within this H",
+    "full_scans_max": 600,
+    "full_scan_interval_ns": 10000000000,
+    "free_samples_max": 4096,
+    "free_interval_ns": 1000000000,
+    "headroom": "At strict admission A<=12GiB and usable F >= (12GiB-A)+2GiB. No exclusive/realtime guarantee; unchanged sampled guards may reject."
+  },
+  "original_tmp": {
+    "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5/tmp",
+    "runner_creates_clears_removes": 0,
+    "normal_observations": 2,
+    "entries_limit_each": 128,
+    "normal_scandir": 2,
+    "within_each_observation_full_metadata_equal": true,
+    "between_observations_same_device_inode_mode_uid_gid": true,
+    "required_empty_before_after": true,
+    "allowed_writer": "one original Cargo and its children under original Owner",
+    "old_unit29_entire_root_readonly": false,
+    "unknown_writer_exclusion_proved": false
+  },
+  "outputs": {
+    "normal_regular_files": 9,
+    "Owner_files": 5,
+    "compiler_snapshots": 2,
+    "result": 1,
+    "manifest": 1,
+    "compile_stream_bytes_each": 16777216,
+    "compile_stream_total_cap": 33554432,
+    "JSON_metadata_cap": 8388608,
+    "normal_command_files": [
+      "argv.json",
+      "stdin.bin",
+      "stdout.bin",
+      "stderr.bin",
+      "receipt.json"
+    ],
+    "global_output_cap": 1073741824,
+    "global_files_cap": 256,
+    "additional_failure": "FINALIZATION_FAILED.json only if needed and budget permits; never overwrites earlier RESULT or repairs/removes prior files"
+  },
+  "historical_measurement": {
+    "unit29_total_wall_seconds_before_result": 892.053975657,
+    "unit29_compile_wall_seconds_before_receipt": 855.005956866,
+    "scope": "historical only; not a timing or byte-reproducibility guarantee for recovery"
+  },
+  "actual": null,
+  "actions": {
+    "H": 0,
+    "Cargo": 0,
+    "Python_execution": 0,
+    "tests": 0,
+    "host_writes": 0,
+    "ref_updates": 0
+  }
+}
