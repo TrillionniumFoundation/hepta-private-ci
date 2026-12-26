@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.hcsn.non-bp-learning-contract.validation.v2",
+  "source_baseline": "829c8f4e7397e323ebed94058566d423aaaa2a6f",
+  "main_snapshot_checked": "5bb826a44b29a15edfb3edafcae25be5f0c24461",
+  "baseline_candidate_and_lib_match_main_snapshot": true,
+  "status": "passed_for_versioned_parameter_publication_and_numeric_consumption",
+  "production_adoption": false,
+  "bp_replacement_claim": false,
+  "tools": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "just": "just 1.60.0",
+    "rustfmt": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)",
+    "cargo-nextest": "cargo-nextest 0.9.154 (9849ad241 2026-12-14)\nrelease: 0.9.154\ncommit-hash: 9849ad24192005e6bea8180681ceb80686fcd5ee\ncommit-date: 2026-12-14\nhost: x86_64-unknown-linux-musl"
+  },
+  "execution": {
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "cargo_build_jobs": 2,
+    "private_target": "/tmp/hcsn-learning-eff61133/target",
+    "tls_verification_disabled": false
+  },
+  "validation_runs": [
+    {
+      "command": "just test -p codex-hepta-learning-artifacts --locked --offline",
+      "attempt": 1,
+      "exit_code": 101,
+      "result": "blocked before compilation by uncached workspace Git patch",
+      "log": "logs/test_attempt1.log"
+    },
+    {
+      "command": "just test -p codex-hepta-learning-artifacts --locked",
+      "attempt": 2,
+      "exit_code": 0,
+      "passed": 201,
+      "skipped": 2,
+      "log": "logs/test_attempt2.log"
+    },
+    {
+      "command": "just test -p codex-hepta-learning-artifacts --locked --offline",
+      "attempt": "final with real SHD vector and cold source binding case",
+      "exit_code": 0,
+      "passed": 202,
+      "skipped": 2,
+      "new_v2_tests_passed": 12,
+      "log": "logs/test_final.log"
+    },
+    {
+      "command": "just fix -p codex-hepta-learning-artifacts",
+      "exit_code": 0,
+      "log": "logs/fix.log"
+    },
+    {
+      "command": "just fmt",
+      "exit_code": 0,
+      "log": "logs/fmt.log",
+      "note": "formatter produced no output on success; actual official DotSlash and pinned Buildifier used"
+    }
+  ],
+  "ignored_tests": [
+    {
+      "name": "owner_host_process_fault_worker",
+      "reason": "invoked only by owner_host_process_kill_reopen_matrix"
+    },
+    {
+      "name": "owner_sharded_cold_worker",
+      "reason": "called only by the new-process owner parent test"
+    }
+  ],
+  "tests_rerun_after_fix_or_fmt": false,
+  "source_mutation_checks": {
+    "passed": 2,
+    "cases": [
+      "changed live strict_output.py rejected despite matching historical archive",
+      "changed live target_domain.py rejected despite matching historical archive"
+    ],
+    "executed_before_fix": true
+  },
+  "research_replay": {
+    "em_weight_max_error": 9.992007221626409e-16,
+    "synthetic_edit_weight_max_error": 0.0,
+    "shd_weight_max_error": 1.1102230246251565e-16,
+    "numeric_format": "FP64 coefficients, inputs, FMA accumulation and outputs",
+    "rust_shd_scope": "first support row, 960 inputs and 20 actual outputs; no whole-support or global probability certification"
+  },
+  "preserved_negative_shd_evidence": {
+    "strict_query_hits": 685,
+    "target_only_query_hits": 690,
+    "query_n": 978,
+    "strict_invalid_query_rows": 978,
+    "strict_older_hits": 1360,
+    "target_only_older_hits": 1380
+  },
+  "unchanged_v1_and_dependency_files": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs",
+      "sha256": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate_tests.rs",
+      "sha256": "48ec2e584da41e43d1ed2fa3e92465caa61bed5532f36b535485626a0ef7848e",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "sha256": "c6452adc17615c78dfc27b22a4ea12f9f9674a633e6ec3bf0491a81106f41728",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "unchanged_from_baseline": true
+    }
+  ],
+  "tested_before_format_sha256": {
+    "codex-rs/hepta-learning-artifacts/BUILD.bazel": "116e8de42dbffd36bd73c071e04d64dcda1ad0afbc1faf7a8fc94d7b57db6ffd",
+    "codex-rs/hepta-learning-artifacts/src/lib.rs": "6cf52aa8e5ac1b6ebdb72c9cea1e08e337350131a8ed2d19354652e92b476e58",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_learning_v2.rs": "703e114fb4ed80fded64cb050e48f1fd64b21d222474dcb1c98b194b00456151",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_parameters_v2.rs": "577fa3922c3c2a2278bf4e442aba26ac4bf96262bb5008ef56992a96b260de57",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_parameter_consumer_v2.rs": "5d7a98ec76148165364e040a9b1c9a7de555b1d24532b95c35e22d7ffd20b02f",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_learning_v2_tests.rs": "0063303c757fa9fae49d3756452865848caa6a626d9004a16287b5882fcf6809",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_learning_v2_test_fixture.rs": "d4069d878c0801510080e5feefb5d55e9e7b112cd145487219577042c515c167",
+    "codex-rs/hepta-learning-artifacts/tests/fixtures/hcsn_v2/em.vector": "88f408e0677405480a71980a6672a46401c1296894ba88742e6a8a30c0fc728d",
+    "codex-rs/hepta-learning-artifacts/tests/fixtures/hcsn_v2/edit.vector": "0301d9afad6897b164829177e04c438c9c5ef8f45562f40a7aac2d47dc771264",
+    "codex-rs/hepta-learning-artifacts/tests/fixtures/hcsn_v2/shd.vector": "dea48163ede924b216e22aa75fbb9c20d0f3e57c69eec0f6dc6a0a210718af53"
+  },
+  "final_formatted_sha256": {
+    "codex-rs/hepta-learning-artifacts/BUILD.bazel": "355afb29d7c89ee8b7c54e52ba5549d5ed91c5cb293909b41028d2bea92d378d",
+    "codex-rs/hepta-learning-artifacts/src/lib.rs": "6cf52aa8e5ac1b6ebdb72c9cea1e08e337350131a8ed2d19354652e92b476e58",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_learning_v2.rs": "f20ebcff7dd503846ff3715f1e07eeaf910b528d3658bef649e7aaf05135ddd7",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_parameters_v2.rs": "2d2437e7865c0b289fe46fd0dd140724624a179458549140239d8f5856355f06",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_parameter_consumer_v2.rs": "b008eaa5786cd0ed2d3c74127f7fa8afd39e60756376ef892535cc438bfb463e",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_learning_v2_tests.rs": "b0ca90d608067ca4ced9c9ee552ef9875dbcfbc9758e3edf2a01d4ac96d689da",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_learning_v2_test_fixture.rs": "aa307a7bae6c1822c7423d0f4697e3344f8b62a2a474e1fa3d16aefa40acfe93",
+    "codex-rs/hepta-learning-artifacts/tests/fixtures/hcsn_v2/em.vector": "88f408e0677405480a71980a6672a46401c1296894ba88742e6a8a30c0fc728d",
+    "codex-rs/hepta-learning-artifacts/tests/fixtures/hcsn_v2/edit.vector": "0301d9afad6897b164829177e04c438c9c5ef8f45562f40a7aac2d47dc771264",
+    "codex-rs/hepta-learning-artifacts/tests/fixtures/hcsn_v2/shd.vector": "dea48163ede924b216e22aa75fbb9c20d0f3e57c69eec0f6dc6a0a210718af53"
+  },
+  "limitations": [
+    "No Memory Replay grant is issued; host integration remains separate",
+    "No selection, activation, HIA issuer or production adoption",
+    "Digest/shape consistency does not prove solver correctness or independent evaluation",
+    "Synthetic and SHD fixed-feature results do not establish full-network or multimodal BP replacement"
+  ]
+}
