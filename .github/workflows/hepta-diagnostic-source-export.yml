@@ -25,6 +25,11 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      - name: Verify public diagnostic summary boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p 'test_hepta_public_diagnostic_summary.py'
       - name: Export immutable source snapshot
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -33,17 +38,27 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           archive="$RUNNER_TEMP/hepta-source-$EXPECTED_SHA.tar.gz"
-          tar --exclude=.git --exclude=.hepta-evidence --exclude=.hepta-diagnostics -czf "$archive" .
+          tar --exclude=.git --exclude=.hepta-evidence --exclude=.hepta-diagnostics -czf "$archive" . > "$archive.log" 2>&1
           sha256sum "$archive" > "$archive.sha256"
-          printf 'archive=%s\n' "$archive" >> "$GITHUB_ENV"
 
-      - name: Retain diagnostic snapshot
+      - name: Stage public diagnostic summary
+        id: public-summary
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        env:
+          PUBLIC_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+          PUBLIC_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_public_diagnostic_summary.py --kind source \
+            --source "$PUBLIC_SOURCE" --status "$PUBLIC_STATUS" \
+            --raw "$RUNNER_TEMP" --output "$RUNNER_TEMP/hepta-public-source/summary.json"
+      - name: Retain public diagnostic summary only
+        if: ${{ always() && !cancelled() && steps.public-summary.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-diagnostic-source-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            ${{ env.archive }}
-            ${{ env.archive }}.sha256
+          name: hepta-diagnostic-source-public-summary-v1-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/hepta-public-source/summary.json
           if-no-files-found: error
           retention-days: 1
 
@@ -90,12 +105,24 @@ jobs:
           set -e
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
 
-      - name: Retain Rust policy diagnostics
+      - name: Stage public diagnostic summary
+        id: public-summary
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        env:
+          PUBLIC_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+          PUBLIC_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_public_diagnostic_summary.py --kind rust-policy \
+            --source "$PUBLIC_SOURCE" --status "$PUBLIC_STATUS" \
+            --raw ".hepta-diagnostics" --output "$RUNNER_TEMP/hepta-public-rust-policy/summary.json"
+      - name: Retain public diagnostic summary only
+        if: ${{ always() && !cancelled() && steps.public-summary.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-rust-policy-diagnostics-${{ github.event.pull_request.head.sha || github.sha }}
-          path: .hepta-diagnostics
-          include-hidden-files: true
+          name: hepta-rust-policy-diagnostics-public-summary-v1-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/hepta-public-rust-policy/summary.json
           if-no-files-found: error
           retention-days: 1
 
@@ -133,12 +160,24 @@ jobs:
           cp MODULE.bazel.lock .hepta-diagnostics/MODULE.bazel.lock
           set -e
 
-      - name: Retain Bazel lock diagnostics
+      - name: Stage public diagnostic summary
+        id: public-summary
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        env:
+          PUBLIC_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+          PUBLIC_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_public_diagnostic_summary.py --kind bazel-lock \
+            --source "$PUBLIC_SOURCE" --status "$PUBLIC_STATUS" \
+            --raw ".hepta-diagnostics" --output "$RUNNER_TEMP/hepta-public-bazel-lock/summary.json"
+      - name: Retain public diagnostic summary only
+        if: ${{ always() && !cancelled() && steps.public-summary.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-bazel-lock-diagnostics-${{ github.event.pull_request.head.sha || github.sha }}
-          path: .hepta-diagnostics
-          include-hidden-files: true
+          name: hepta-bazel-lock-diagnostics-public-summary-v1-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/hepta-public-bazel-lock/summary.json
           if-no-files-found: error
           retention-days: 1
 
@@ -177,12 +216,24 @@ jobs:
           printf '%s\n' "$?" > .hepta-diagnostics/python-sdk.exit
           set -e
 
-      - name: Retain Python SDK diagnostics
+      - name: Stage public diagnostic summary
+        id: public-summary
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        env:
+          PUBLIC_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+          PUBLIC_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_public_diagnostic_summary.py --kind python-sdk \
+            --source "$PUBLIC_SOURCE" --status "$PUBLIC_STATUS" \
+            --raw ".hepta-diagnostics" --output "$RUNNER_TEMP/hepta-public-python-sdk/summary.json"
+      - name: Retain public diagnostic summary only
+        if: ${{ always() && !cancelled() && steps.public-summary.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-python-sdk-diagnostics-${{ github.event.pull_request.head.sha || github.sha }}
-          path: .hepta-diagnostics
-          include-hidden-files: true
+          name: hepta-python-sdk-diagnostics-public-summary-v1-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/hepta-public-python-sdk/summary.json
           if-no-files-found: error
           retention-days: 1
 
@@ -207,8 +258,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
-          uv run --frozen --project scripts ruff format scripts
           mkdir -p .hepta-diagnostics/formatted-scripts
+          uv run --frozen --project scripts ruff format scripts > .hepta-diagnostics/ruff-format.log 2>&1
           for path in \
             scripts/hepta-algorithm-docs.py \
             scripts/hepta-docs.py \
@@ -217,17 +268,27 @@ jobs:
             scripts/hepta-repository-integrity.py; do
             install -D -m 0644 "$path" ".hepta-diagnostics/formatted-scripts/$path"
           done
-          tar -C .hepta-diagnostics/formatted-scripts -czf .hepta-diagnostics/formatted-scripts.tar.gz scripts
-          git diff --check
+          tar -C .hepta-diagnostics/formatted-scripts -czf .hepta-diagnostics/formatted-scripts.tar.gz scripts > .hepta-diagnostics/formatted-scripts.tar.log 2>&1
+          git diff --check > .hepta-diagnostics/formatted-scripts.check 2>&1
           git diff --stat -- scripts > .hepta-diagnostics/formatted-scripts.stat
 
-      - name: Retain formatter candidate
+      - name: Stage public diagnostic summary
+        id: public-summary
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        env:
+          PUBLIC_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+          PUBLIC_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_public_diagnostic_summary.py --kind python-format \
+            --source "$PUBLIC_SOURCE" --status "$PUBLIC_STATUS" \
+            --raw ".hepta-diagnostics" --output "$RUNNER_TEMP/hepta-public-python-format/summary.json"
+      - name: Retain public diagnostic summary only
+        if: ${{ always() && !cancelled() && steps.public-summary.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-python-format-candidate-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            .hepta-diagnostics/formatted-scripts.tar.gz
-            .hepta-diagnostics/formatted-scripts.stat
-          include-hidden-files: true
+          name: hepta-python-format-candidate-public-summary-v1-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/hepta-public-python-format/summary.json
           if-no-files-found: error
           retention-days: 1
