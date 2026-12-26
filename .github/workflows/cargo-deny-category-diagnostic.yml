@@ -1,0 +1,64 @@
+name: Cargo dependency policy category diagnostic
+
+on:
+  pull_request:
+    branches:
+      - fix/rust-codespell-context-20261225-dot
+    paths:
+      - .github/workflows/cargo-deny-category-diagnostic.yml
+
+permissions:
+  contents: read
+
+jobs:
+  category:
+    name: cargo-deny category ${{ matrix.category }}
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.sha == '68c602b090e11bcac14fb1861e1a5d76a0431e57'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        category: [advisories, bans, licenses, sources]
+    steps:
+      - name: Checkout exact diagnostic head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact reviewed source and sole workflow addition
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD^)" = 68c602b090e11bcac14fb1861e1a5d76a0431e57
+          test "$(git diff --name-status HEAD^ HEAD)" = "$(printf 'A\t.github/workflows/cargo-deny-category-diagnostic.yml')"
+          test "$(git rev-parse HEAD:codex-rs/Cargo.toml)" = 7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8
+          test "$(git rev-parse HEAD:codex-rs/Cargo.lock)" = f6e76802cbc4c30923a7324a28086d9860588155
+          test "$(git rev-parse HEAD:codex-rs/deny.toml)" = 77c98c1343d14e2963de9278c31d2e1b5f183f26
+          test "$(git rev-parse HEAD:.github/workflows/cargo-deny.yml)" = 3b7a31910653acafaefd73a1ad3d6733e9578474
+          test "$(git rev-parse HEAD:scripts/check_hepta_rustsec_advisories.py)" = 2a3769b97d348fcf11b3f474ac2746de183b14d4
+          test "$(git rev-parse HEAD:scripts/tests/test_hepta_rustsec_guard.py)" = cc3d47493dd5bf25595d8a65b49bf38cdaad9741
+          test -z "$(git status --porcelain)"
+      - uses: ./.github/actions/setup-ci-build
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+      - name: Check tracked RustSec advisory policy
+        run: |
+          python3 -B scripts/check_hepta_rustsec_advisories.py --repo-root .
+          python3 -B -m unittest scripts.tests.test_hepta_rustsec_guard
+      - name: Run one existing cargo-deny check category
+        uses: EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246
+        with:
+          rust-version: 1.96.0
+          manifest-path: ./codex-rs/Cargo.toml
+          command: check
+          arguments: --all-features
+          command-arguments: ${{ matrix.category }}
+          log-level: warn
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
