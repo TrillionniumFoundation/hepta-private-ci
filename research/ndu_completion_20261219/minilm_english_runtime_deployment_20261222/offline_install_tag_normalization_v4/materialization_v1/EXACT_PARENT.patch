@@ -1,0 +1,145 @@
+--- a/materialize_minilm_continued.py
++++ b/materialize_minilm_continued.py
+@@ -1,17 +1,22 @@
+-"""Create only the fixed continued MiniLM source and approved acquire authority."""
++"""Create only the frozen offline-install v4 source and exact approved authority."""
+ import sys, os, stat, time, json, hashlib
+ 
+ ROOT = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2"
+-SOURCE_COMMIT = "bb9ef324f09dd090f1506967abf82fe3fa2f158d"
+-FREEZE_PIN = {"bytes": 2594, "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"}
+-TEMPLATE_PIN = {"bytes": 9625, "sha256": "909ae3c615f93879dd8c799b702b7b92593eeb225eff26fa4c754984470fed92"}
+-RECEIPT = "MATERIALIZATION_CONTINUED_SOURCE_v3.json"
+-OUTPUTS = {"acquire_v3", "install_v3", "wheelhouse_v2", "model_v2", "venv_v1"}
++SOURCE_COMMIT = "6517df39b3cd36e9633bbcb901957e8f0990d7e4"
++FREEZE_PIN = {"bytes": 2893, "sha256": "85f168e3bd8174d4003f981695c38409168e27dbb1ef08afe13cb2186713d37e"}
++TEMPLATE_PIN = {"bytes": 13672, "sha256": "fb1cc83645c04ae8379a12e2be3fe5e05b96f7da29f0ee6a3a46c21b9742f74b"}
++PREVIOUS_AUTH_PIN = {"bytes": 9278, "sha256": "9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33"}
++PYTHON_NAMES = {"run_minilm_continued.py", "deploy_network.py", "deploy_wheels.py",
++                "deploy_support.py", "inspect_minilm_install.py", "byte_inputs.py",
++                "owned_command.py"}
++RECEIPT = "MATERIALIZATION_OFFLINE_INSTALL_SOURCE_v4.json"
++OUTPUTS = {"install_v4", "venv_v1"}
+ START = time.monotonic()
+ DEADLINE = START + 30
+ FD, CLEANUP, WRITES, FINAL, WRITE_PREFIX = {}, [], {}, {}, []
+ INITIAL, AFTER, CFG, CONFIG_PIN, ROOT_CREATED = {}, {}, {}, None, False
+ NEW_DIR_IDENTITIES = {}
++COMPILES = []
+ IO = {"read_requested": 0, "read_bytes": 0, "read_calls": 0,
+       "write_bytes": 0, "write_calls": 0, "opens": 0,
+       "metadata_calls": 0, "directory_entries": 0, "fsync_calls": 0}
+@@ -171,7 +176,7 @@
+ 
+ def verify_old_root(include_receipt=False):
+     global AFTER
+-    additions = {"source_v3", "transport_v3"} | ({RECEIPT} if include_receipt else set())
++    additions = {"source_v4", "transport_v4"} | ({RECEIPT} if include_receipt else set())
+     need(names(FD["root"]) == set(INITIAL) | additions, "only_fixed_root_additions")
+     for name, expected in NEW_DIR_IDENTITIES.items():
+         need(stamp(metadata(directory=FD["root"], name=name))[:5] == expected,
+@@ -195,60 +200,86 @@
+     CONFIG_PIN = pin(raw_cfg)
+     need(len(raw_cfg) == size and sha(raw_cfg) == sys.argv[2], "full_configuration_identity")
+     parsed = parse(raw_cfg)
+-    need(type(parsed) is dict, "configuration_object")
++    need(type(parsed) is dict and set(parsed) == {"schema", "materialization_approved",
++         "root", "source_publication", "approval_publication", "rows", "authority_template",
++         "authority", "previous_install_authority"}, "exact_configuration_object")
+     CFG = parsed
+-    need(CFG["schema"] == "hepta.minilm.continued-materialization-config.v1"
++    need(CFG["schema"] == "hepta.minilm.offline-install-materialization-config.v4"
+          and CFG["materialization_approved"] is True and CFG["root"] == ROOT
+          and CFG["source_publication"] == SOURCE_COMMIT
+          and hexword(CFG["approval_publication"], 40), "exact_Root_configuration")
+     rows = CFG["rows"]
+-    need(type(rows) is list and len(rows) == 18, "fixed_eighteen_sources")
++    need(type(rows) is list and len(rows) == 20, "fixed_twenty_sources")
+     values, expected = {}, set()
+     for row in rows:
++        need(type(row) is dict and set(row) == {"name", "directory", "content", "pin"}
++             and type(row["content"]) is str, "exact_source_row")
+         name = row["name"]
+         need(type(name) is str and name not in ("", ".", "..") and "/" not in name
+-             and "\\" not in name and row["directory"] == "source_v3" and name not in expected,
++             and "\\" not in name and row["directory"] == "source_v4" and name not in expected,
+              "flat_unique_source_member")
+         raw = row["content"].encode("utf-8", errors="strict")
+         need(pin(raw) == row["pin"], "embedded_source_bytes:" + name)
+-        values["source_v3/" + name] = raw
++        values["source_v4/" + name] = raw
+         expected.add(name)
+-    need(sum(len(raw) for raw in values.values()) == 180333, "fixed_source_bytes")
+-    need(pin(values["source_v3/SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact_frozen_manifest")
+-    freeze = parse(values["source_v3/SOURCE_FREEZE.json"])
+-    need(freeze["schema"] == "hepta.minilm.continued-deployment-source-freeze.v1"
+-         and freeze["source"] == ROOT + "/source_v3"
++    need(sum(len(raw) for raw in values.values()) == 195929, "fixed_source_bytes")
++    need(pin(values["source_v4/SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact_frozen_manifest")
++    freeze = parse(values["source_v4/SOURCE_FREEZE.json"])
++    need(type(freeze) is dict and set(freeze) == {"schema", "source", "files"}
++         and freeze["schema"] == "hepta.minilm.continued-deployment-source-freeze.v1"
++         and freeze["source"] == ROOT + "/source_v4"
+          and set(freeze["files"]) == expected - {"SOURCE_FREEZE.json"}, "exact_freeze_inventory")
+     for name, expected_pin in freeze["files"].items():
+-        need(pin(values["source_v3/" + name]) == expected_pin, "source_freeze_join:" + name)
+-    template_raw = CFG["authority_template"].encode("utf-8")
++        need(pin(values["source_v4/" + name]) == expected_pin, "source_freeze_join:" + name)
++    need(type(CFG["authority_template"]) is str, "authority_template_text")
++    template_raw = CFG["authority_template"].encode("utf-8", errors="strict")
+     need(pin(template_raw) == TEMPLATE_PIN, "original_authority_template")
+     template = parse(template_raw)
++    old_row = CFG["previous_install_authority"]
++    need(type(old_row) is dict and set(old_row) == {"content", "pin"}
++         and type(old_row["content"]) is str and old_row["pin"] == PREVIOUS_AUTH_PIN,
++         "exact_previous_install_authority_input")
++    old_raw = old_row["content"].encode("utf-8", errors="strict")
++    need(pin(old_raw) == PREVIOUS_AUTH_PIN, "previous_install_authority_full_pin")
++    old_auth = parse(old_raw)
++    need(type(old_auth) is dict and old_auth["approved"] is True
++         and old_auth["stage"] == "install" and old_auth["source"] == ROOT + "/source_v3"
++         and old_auth["output"] == ROOT + "/install_v3", "exact_failed_install_authority")
+     authority = CFG["authority"]
+-    need(authority["directory"] == "transport_v3" and authority["name"] == "AUTH.acquire.json"
++    need(type(authority) is dict and set(authority) == {"directory", "name", "content", "pin"},
++         "exact_authority_row")
++    need(authority["directory"] == "transport_v4" and authority["name"] == "AUTH.install.json"
+          and type(authority["content"]) is str, "exact_authority_target")
+     auth_raw = authority["content"].encode("utf-8", errors="strict")
+     need(1 <= len(auth_raw) <= 65536 and pin(auth_raw) == authority["pin"], "approved_authority_bytes")
+     auth = parse(auth_raw)
+-    need(auth["approved"] is True and all(auth.get(key) == value for key, value in template.items()
+-         if key not in {"approved", "ort_acquisition"}), "unchanged_stage_authority_contract")
+-    binding = auth["ort_acquisition"]
+-    need(type(binding) is dict and binding["accepted_by_Root"] is True
+-         and hexword(binding["publication"], 40) and type(binding["Root_review"]) is dict,
+-         "actual_ORT_Root_binding")
+-    need(bool(binding["Root_review"]) and all(binding.get(key) == value
+-         for key, value in template["ort_acquisition"].items() if key != "Root_review"),
+-         "unchanged_actual_ORT_binding")
+-    prior = binding["H"]
+-    need(type(prior) is dict and type(prior["job_id"]) is str and prior["job_id"]
+-         and hexword(prior["request_digest"], 64) and prior["exit_code"] == 0
+-         and all(prior.get(key) is True for key in ("complete", "durable", "terminal")),
+-         "closed_actual_ORT_H")
+-    for key in ("manifest_pin", "result_pin"):
+-        item = binding[key]
+-        need(type(item) is dict and type(item["bytes"]) is int and item["bytes"] > 0
+-             and hexword(item["sha256"], 64), "actual_ORT_original_pin:" + key)
+-    values["transport_v3/AUTH.acquire.json"] = auth_raw
++    need(type(auth) is dict and set(auth) == set(template) and auth["approved"] is True
++         and all(auth[key] == value for key, value in template.items()
++                 if key not in {"approved", "ort_acquisition", "continuation_acquisition"}),
++         "unchanged_stage_authority_contract")
++    for key in ("ort_acquisition", "continuation_acquisition"):
++        binding, original = auth[key], template[key]
++        need(type(binding) is dict and set(binding) == set(original)
++             and type(binding["Root_review"]) is dict and bool(binding["Root_review"])
++             and all(binding[name] == value for name, value in original.items()
++                     if name != "Root_review"), "only_original_Root_review_slot:" + key)
++        need(binding == old_auth[key], "unchanged_actual_prior_binding:" + key)
++    inherited = ("python_pin", "abi", "bootstrap_roots", "original_Owner", "limits",
++                 "resolution", "ort_acquisition", "bootstrap_actual_reference",
++                 "previous_failed_acquisition", "redirect_observation", "continuation_acquisition")
++    need(all(auth[key] == old_auth[key] for key in inherited), "all_inherited_authority_fields")
++    values["transport_v4/AUTH.install.json"] = auth_raw
