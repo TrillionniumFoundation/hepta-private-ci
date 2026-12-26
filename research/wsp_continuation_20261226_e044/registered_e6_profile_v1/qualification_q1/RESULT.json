@@ -1,0 +1,295 @@
+{
+  "case_count": 32,
+  "cases": [
+    {
+      "case": "register_two_actual_archived_e6_containers",
+      "passed": true,
+      "profiles": [
+        "7aee9564359232491226db968ca26bae1b96b4bb2b982467632f3678cac4e23e",
+        "f06c11bfe6b27aacd66412c4aaf1bb7db243fa7795f95e6fc13766fd52ea9812"
+      ]
+    },
+    {
+      "candidate": {
+        "bytes": 162023,
+        "sha256": "795dbb4e1af015b2f728f159a427df7ad1c4176a46ce082422f89d1311f8e054"
+      },
+      "case": "A_to_B_network",
+      "changed_words": 147,
+      "passed": true,
+      "receipt": {
+        "actual_squared_difference": "355515269145676218068492683401353321/1361129467683753853853498429727072845824",
+        "before_checkpoint": {
+          "bytes": 172222,
+          "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+        },
+        "before_network": {
+          "bytes": 34592,
+          "sha256": "046e8f3119ff8767c9348bd660b908f6c487569c3c79b0ddda1e7905e5cb5689"
+        },
+        "candidate_checkpoint": {
+          "bytes": 162023,
+          "sha256": "795dbb4e1af015b2f728f159a427df7ad1c4176a46ce082422f89d1311f8e054"
+        },
+        "changed_words": 147,
+        "layout": "e6-json-f64-85x48x4-head147-v1",
+        "model_quality_evaluated": false,
+        "model_revision": "archive-e6-original-da7e7701",
+        "model_revision_published": false,
+        "profile_id": "7aee9564359232491226db968ca26bae1b96b4bb2b982467632f3678cac4e23e",
+        "protected_fields": {
+          "bytes": 380750,
+          "sha256": "1270e3d68b487cb39ebed7dfea12952e564d9512a54781c9351f0093d01318e8"
+        },
+        "protected_words": 4177,
+        "registered_radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+        "returned_network": {
+          "bytes": 34592,
+          "sha256": "5e4fa08250ce817a517c86637fbc5317a7094f7c0ec006a235eaa67549ac37e1"
+        },
+        "schema": "hepta.weight.registered-e6-host-codec.v1",
+        "scope": "host codec; returned-buffer origin is not authenticated here",
+        "unchanged_container_passthrough": false
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 161922,
+        "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+      },
+      "case": "B_to_A_network",
+      "changed_words": 147,
+      "passed": true,
+      "receipt": {
+        "actual_squared_difference": "355515269145676218068492683401353321/1361129467683753853853498429727072845824",
+        "before_checkpoint": {
+          "bytes": 161927,
+          "sha256": "1292ce86342a61bb29bed2d083e0dc7c5b3a1fad57cca67f03e7f20127dd9bcd"
+        },
+        "before_network": {
+          "bytes": 34592,
+          "sha256": "5e4fa08250ce817a517c86637fbc5317a7094f7c0ec006a235eaa67549ac37e1"
+        },
+        "candidate_checkpoint": {
+          "bytes": 161922,
+          "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+        },
+        "changed_words": 147,
+        "layout": "e6-json-f64-85x48x4-head147-v1",
+        "model_quality_evaluated": false,
+        "model_revision": "archive-v6-direct-wait-1292ce86",
+        "model_revision_published": false,
+        "profile_id": "f06c11bfe6b27aacd66412c4aaf1bb7db243fa7795f95e6fc13766fd52ea9812",
+        "protected_fields": {
+          "bytes": 380564,
+          "sha256": "af49f8373053a77aff68d741dc746c927db4e5aca0adfef16c99eb7000f3d900"
+        },
+        "protected_words": 4177,
+        "registered_radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+        "returned_network": {
+          "bytes": 34592,
+          "sha256": "046e8f3119ff8767c9348bd660b908f6c487569c3c79b0ddda1e7905e5cb5689"
+        },
+        "schema": "hepta.weight.registered-e6-host-codec.v1",
+        "scope": "host codec; returned-buffer origin is not authenticated here",
+        "unchanged_container_passthrough": false
+      }
+    },
+    {
+      "case": "zero_edit_original_container_passthrough",
+      "passed": true
+    },
+    {
+      "case": "wrong_approved_sha",
+      "expected_rejection": "checkpoint differs from caller-approved identity",
+      "passed": true
+    },
+    {
+      "case": "stale_revision",
+      "expected_rejection": "stale model revision or profile identity",
+      "passed": true
+    },
+    {
+      "case": "wrong_profile",
+      "expected_rejection": "stale model revision or profile identity",
+      "passed": true
+    },
+    {
+      "case": "wrong_returned_extent",
+      "expected_rejection": "complete returned network buffer extent",
+      "passed": true
+    },
+    {
+      "case": "protected_encoder_word_changed",
+      "expected_rejection": "returned buffer changes protected network word",
+      "passed": true
+    },
+    {
+      "case": "returned_nan",
+      "expected_rejection": "returned network words must be finite F64",
+      "passed": true
+    },
+    {
+      "case": "returned_infinity",
+      "expected_rejection": "returned network words must be finite F64",
+      "passed": true
+    },
+    {
+      "case": "finite_saved_difference_over_budget",
+      "expected_rejection": "actual returned F64 difference exceeds registered exact radius",
+      "passed": true
+    },
+    {
+      "case": "saved_one_ulp_radius_equality",
+      "passed": true,
+      "squared": "1/20769187434139310514121985316880384"
+    },
+    {
+      "case": "same_saved_word_half_radius",
+      "expected_rejection": "actual returned F64 difference exceeds registered exact radius",
+      "passed": true
+    },
+    {
+      "case": "stale_current_candidate",
+      "expected_rejection": "stale candidate checkpoint identity",
+      "passed": true
+    },
+    {
+      "case": "modified_materialization_receipt",
+      "expected_rejection": "candidate is not the bound materialization or receipt differs",
+      "passed": true
+    },
+    {
+      "case": "wrong_inverse_buffer",
+      "expected_rejection": "returned inverse does not exactly restore registered network",
+      "passed": true
+    },
+    {
+      "case": "cross_base_restore",
+      "expected_rejection": "candidate is not the bound materialization or receipt differs",
+      "passed": true
+    },
+    {
+      "case": "duplicate_json_key",
+      "expected_rejection": "duplicate JSON object key",
+      "passed": true
+    },
+    {
+      "case": "nonstandard_nan_json",
+      "expected_rejection": "nonstandard nonfinite JSON constant",
+      "passed": true
+    },
+    {
+      "case": "overflow_json_float",
+      "expected_rejection": "nonfinite JSON number",
+      "passed": true
+    },
+    {
+      "case": "multiple_gzip_members",
+      "expected_rejection": "bounded complete single gzip member required",
+      "passed": true
+    },
+    {
+      "case": "trailing_gzip_bytes",
+      "expected_rejection": "bounded complete single gzip member required",
+      "passed": true
+    },
+    {
+      "case": "truncated_gzip",
+      "expected_rejection": "bounded complete single gzip member required",
+      "passed": true
+    },
+    {
+      "case": "corrupted_gzip_crc",
+      "expected_rejection": "invalid gzip member or CRC",
+      "passed": true
+    },
+    {
+      "case": "compressed_extent_limit",
+      "expected_rejection": "compressed checkpoint extent",
+      "passed": true
+    },
+    {
+      "case": "decompressed_extent_limit",
+      "expected_rejection": "bounded complete single gzip member required",
+      "passed": true
+    },
+    {
+      "case": "structural_depth_limit",
+      "expected_rejection": "checkpoint JSON structural bound",
+      "passed": true
+    },
+    {
+      "case": "dimension_type_not_integer",
+      "expected_rejection": "registered E6 dimensions",
+      "passed": true
+    },
+    {
+      "case": "bool_network_scalar",
+      "expected_rejection": "real network scalar; bool forbidden",
+      "passed": true
+    },
+    {
+      "case": "integer_not_finite_f64",
+      "expected_rejection": "network scalar not representable as finite F64",
+      "passed": true
+    },
+    {
+      "case": "bias_extent_wrong",
+      "expected_rejection": "network bias extent: b2",
+      "passed": true
+    }
+  ],
+  "checkpoint_container_types": [
+    "complete original E6",
+    "archived v6 fit-only candidate"
+  ],
+  "cpu_seconds": 3.705015609,
+  "fixtures": {
+    "original_complete_e6": {
+      "identity": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "model_revision": "archive-e6-original-da7e7701",
+      "path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/ORIGINAL_CHECKPOINT.private.json.gz"
+    },
+    "v6_direct_wait_fit_container": {
+      "identity": {
+        "bytes": 161927,
+        "sha256": "1292ce86342a61bb29bed2d083e0dc7c5b3a1fad57cca67f03e7f20127dd9bcd"
+      },
+      "model_revision": "archive-v6-direct-wait-1292ce86",
+      "path": "/dev/shm/e044_r26/neuron_v6_complete/artifacts/candidates/direct_wait.private.json.gz"
+    }
+  },
+  "max_RSS_KiB": 37360,
+  "new_Actor_calls": 0,
+  "new_fits": 0,
+  "new_native_calls": 0,
+  "new_worlds": 0,
+  "passed": true,
+  "protocol": {
+    "bytes": 1769,
+    "sha256": "b95540716aa0fb67ceb6e64848dca22575986ff64606fdddbd7a7e22b98d378a"
+  },
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "quality_gain_claimed": false,
+  "schema": "registered-e6-host-codec-qualification-v1",
+  "scope": "host codec and existing P641 ABI construction; not native execution or live revision CAS",
+  "source_pins": {
+    "DESIGN.zh.md": {
+      "bytes": 4254,
+      "sha256": "ca0e12376ccfc85744e6f1f722fc2fe203560107c40c6dc8c81289c52c656844"
+    },
+    "qualify_registered.py": {
+      "bytes": 11294,
+      "sha256": "e2c766c6c0163890efb016d3fa1030800bfdb9e5934526bec25b1273f73d7754"
+    },
+    "registered_e6.py": {
+      "bytes": 12990,
+      "sha256": "50e1910ffbd318474b9219ffb52abe36e4aa195c7d4ba2c912649ec18415315a"
+    }
+  },
+  "wall_seconds": 3.8155384979982045
+}
