@@ -797,7 +797,7 @@ def is_starlark_file(path: Path) -> bool:
     # BUILD.json and similar metadata are retained execution records, not
     # Starlark sources. Keep them out of both full and changed-file formatting.
     # Retain the current document/lock boundary while accepting BUILD.fixture.
-    if path.suffix in {".json", ".md", ".txt", ".lock"}:
+    if path.suffix in {".json", ".yaml", ".yml", ".md", ".txt", ".lock"}:
         return False
     return (
         name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
