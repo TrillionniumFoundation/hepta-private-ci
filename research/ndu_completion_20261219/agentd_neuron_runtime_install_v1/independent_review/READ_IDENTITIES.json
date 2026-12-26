@@ -1,0 +1,250 @@
+{
+  "schema": "hepta.agentd-neuron-install.independent-read-identities.v1",
+  "reviewer": "runtime_hia",
+  "target_index": {
+    "blob_sha": "7d0238b04505feddf3b26cdbfefa3e393c360077",
+    "bytes": 12832,
+    "sha256": "85c2e26bf01244147576eba93ee90397b69148a15ac0359f5bc2414a282fe7f9"
+  },
+  "objects": [
+    {
+      "role": "delivery_index",
+      "name": "DELIVERY_INDEX.json",
+      "blob_sha": "7d0238b04505feddf3b26cdbfefa3e393c360077",
+      "bytes": 12832,
+      "sha256": "85c2e26bf01244147576eba93ee90397b69148a15ac0359f5bc2414a282fe7f9",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整候选支持文本；索引/计划/差分按该窄审范围核对。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/config.rs",
+      "bytes": 25844,
+      "sha256": "4d8a99655e107b414aeacac7a692b1f9349f8e5f01b35ffd8d5c4adf8b741802",
+      "blob_sha": "197c27dc87cd9436cf0cda5734e10931737696e0",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整新旧字节与增量；identity 类型、默认构造、with/take；不声称该配置其余字段全语义复审。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/runtime.rs",
+      "bytes": 22684,
+      "sha256": "65799091ab423c06fdbf0d10848112c7bc5c53f0e9486ea19d7b43793270c7ad",
+      "blob_sha": "2192003f4a52f69d6b2e3f16d9ffb3ce7d24c96f",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整新旧字节与增量；run 的启动事务、take/spawn、原失败 shutdown 和 run_until。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 16505,
+      "sha256": "9e043fe1427ef380c7020ffdba3be5fa6a9a4c95a7ed405713e4e609d907d7c6",
+      "blob_sha": "4f3060160bd7dfdfb41d15a4a30920f435b8f03a",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整新旧字节与增量；三个导出。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "bytes": 2379,
+      "sha256": "4f9486716fd8d2f359f063633327ebb17cd5f8c43fc78e30f33d3d60017bfa56",
+      "blob_sha": "765c405666b54a111bd5cb59426c625ff1ae0fc1",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整原 owner 与新增模块附着；tick/rollover/recover 原字。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/neuron_runtime_task.rs",
+      "bytes": 7414,
+      "sha256": "77dbb07ce8f7fa7eeeb5ecf019eb1780a7ca1743940ea7ff455afb23f3732c4a",
+      "blob_sha": "2ae23422a569ed3a20abfb96714d5005dce832ac",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整204行。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/neuron_runtime_task_fixture.rs",
+      "bytes": 22003,
+      "sha256": "88f4e28db61f66b8a5c7af981979555b9a01addd91f0cb772f9bfcd95d8615de",
+      "blob_sha": "6b9a259c38f6942522c95171c42478b1f3d93b9a",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整390行。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/neuron_runtime_task_tests.rs",
+      "bytes": 9016,
+      "sha256": "9662a01af046d9f34d5a1407eb7df48cd7a0ffc67e308cfcc36c9014109a0d84",
+      "blob_sha": "b7ec185ccca99cc51166c485d1e50cfc7489508f",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整200行及八名。"
+    },
+    {
+      "name": "01_production.patch",
+      "bytes": 13265,
+      "sha256": "dab570c5918108981d1cec7f276e7ec252a530e64e7d31431f4f36cf04981895",
+      "blob_sha": "947b05d6aaae8912896551f45e959b6d826c58cc",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整候选支持文本；索引/计划/差分按该窄审范围核对。"
+    },
+    {
+      "name": "02_fixture.patch",
+      "bytes": 22727,
+      "sha256": "02287b52caa2a3718763c855beadd4b2a174ebe7f6a6501311b07de4d78b8360",
+      "blob_sha": "1f0408d3d84c44c81957fe59b33daa198ccb0168",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整候选支持文本；索引/计划/差分按该窄审范围核对。"
+    },
+    {
+      "name": "03_behavior_tests.patch",
+      "bytes": 9544,
+      "sha256": "ee38151497531c85717aefb53cc9df1c5782cd56d0f7e4fd662847c4b08db75d",
+      "blob_sha": "2d54a49974bb306ccd7c92b6a20d02e39a090c28",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整候选支持文本；索引/计划/差分按该窄审范围核对。"
+    },
+    {
+      "name": "SOURCE_EVIDENCE.json",
+      "bytes": 7516,
+      "sha256": "3bf08bbdd7401cbf359a324d8bf1b4d720fa89b54bb5f359ac43ebbf222abd39",
+      "blob_sha": "02809aa6e30e648f863170cb7f79305b17e8ee4c",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整候选支持文本；索引/计划/差分按该窄审范围核对。"
+    },
+    {
+      "name": "TEST_PLAN.json",
+      "bytes": 4762,
+      "sha256": "7330ce55b005436b9f24c58ede93f547f10a8b9218552016c1ec60de58fa5432",
+      "blob_sha": "ffc722dda4a13501d95b5791e1559a218c6ebf18",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整候选支持文本；索引/计划/差分按该窄审范围核对。"
+    },
+    {
+      "name": "INSTALLATION_REVIEW_ZH.md",
+      "bytes": 6223,
+      "sha256": "cdd2049b0b440f0c5d10975d919f80a0d9f01f075bc33aa5da81a1c65c7cfb66",
+      "blob_sha": "1435be3386112e9faa6b7213f1453d32400a5f50",
+      "role": "candidate_or_support",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整候选支持文本；索引/计划/差分按该窄审范围核对。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/config.rs",
+      "blob_sha": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "bytes": 24990,
+      "sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整新旧字节与增量；identity 类型、默认构造、with/take；不声称该配置其余字段全语义复审。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/runtime.rs",
+      "blob_sha": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "bytes": 21991,
+      "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整新旧字节与增量；run 的启动事务、take/spawn、原失败 shutdown 和 run_until。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/lib.rs",
+      "blob_sha": "4cdc074bf8d5a820c03c245322388742c8e15529",
+      "bytes": 16344,
+      "sha256": "26690e0121a2c59595650fb005b9a8c541b50e1dc7eb9456e2e6c34a43639ba3",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整新旧字节与增量；三个导出。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "blob_sha": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "bytes": 2221,
+      "sha256": "d97993fc823d4167a4d2f1b9e89187a0b8b33915008c857d98f3d66639ef4342",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整原 owner 与新增模块附着；tick/rollover/recover 原字。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+      "blob_sha": "8d083db1da3d9473e67012b2f661e3ea4b3d0ee6",
+      "bytes": 17929,
+      "sha256": "456a21ce0b186dc664b2af3877a9c6fa0a376b1dceb445d50e0d721f9de1b655",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整原 RuntimeTasks：spawn_required、单次名称、run_until、shutdown、Drop 与不自动重启。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/state.rs",
+      "blob_sha": "5753e77eca9fca3ba8c5ecbac35bf5b57c844c3e",
+      "bytes": 39364,
+      "sha256": "85aa32f09238760ad5983d0b26d430a67ed5d665c74687513ad084f5cdd23ba5",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整字节；仅 identity/refresh_generation/automation_admission_ready/mark_draining 及相关 readiness 条件。"
+    },
+    {
+      "name": "codex-rs/hepta-agentd/Cargo.toml",
+      "blob_sha": "8e6a2589e754d1daf2df7572ff2b7ca96a0b95a0",
+      "bytes": 4897,
+      "sha256": "7000a23a1be37c6c5b95e8ca36b26b24750a6ebf1f9c4028efb41c108093cdb2",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整依赖/平台/feature 声明，必要 API 无新增依赖。"
+    },
+    {
+      "name": "codex-rs/hepta-neuron/src/inference_control.rs",
+      "blob_sha": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "bytes": 5438,
+      "sha256": "9034e220b6481a4051cfecb65de88bdfa55c39f3755ad4f1b57906ce521125d5",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整原 typed port/借用fallback/receipt/status/runtime tuple 转换。"
+    },
+    {
+      "name": "codex-rs/hepta-neuron/src/runtime_prepared.rs",
+      "blob_sha": "108f8ba75c2ed18ff796aac36a2448db46676bec",
+      "bytes": 9329,
+      "sha256": "5207cc5ef390b5c06c30a571417528cb2155874e03e14e20ba907becfc4419e4",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整字节；prepare/commit/reconcile/preflight 的原输入、frontier、witness 保留范围。"
+    },
+    {
+      "name": "codex-rs/hepta-neuron/src/runtime_types.rs",
+      "blob_sha": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "bytes": 21476,
+      "sha256": "e9d8f982810b4f76bcc000644acaa596af2dfd369ffb2ff371ec17f41f1b097b",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整字节；TickInput semantic_digest/validation、Output/Error 类型及来源。"
+    },
+    {
+      "name": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "blob_sha": "5c9d45924ffa8696f64413b750213ce3d37c0068",
+      "bytes": 10876,
+      "sha256": "928eea38bc41288f259503bc4183c24ff32158fdc446fee9cdb900eaa66e0362",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整字节；run_authorized_feature_v2/recover/owner binding/控制与worker两日志的原接合。"
+    },
+    {
+      "name": "codex-rs/hepta-neuron/src/runtime.rs",
+      "blob_sha": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "bytes": 15566,
+      "sha256": "eb83a9458ab100a12ef6154f21cc59ec7b7f5b4d580d692e9edc0f9328517a5a",
+      "role": "parent_or_original_interface",
+      "last_full_read_equal": true,
+      "semantic_scope": "完整原 runtime；bootstrap/model_request/apply_tick/原pending委托/恢复签名。"
+    }
+  ],
+  "objects_total": 26,
+  "unique_blobs": 26,
+  "bytes_total": 373135,
+  "full_first_last_equal": true,
+  "executed": false
+}

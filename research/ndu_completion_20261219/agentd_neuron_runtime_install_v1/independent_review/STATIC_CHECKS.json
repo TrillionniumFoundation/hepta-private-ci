@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.agentd-neuron-install.independent-static.v1",
+  "reviewer": "runtime_hia",
+  "target_index": {
+    "blob_sha": "7d0238b04505feddf3b26cdbfefa3e393c360077",
+    "bytes": 12832,
+    "sha256": "85c2e26bf01244147576eba93ee90397b69148a15ac0359f5bc2414a282fe7f9"
+  },
+  "patches": [
+    {
+      "patch": "01_production.patch",
+      "hunks": 9,
+      "add": 253,
+      "del": 0,
+      "exact_forward": true,
+      "exact_reverse": true
+    },
+    {
+      "patch": "02_fixture.patch",
+      "hunks": 1,
+      "add": 390,
+      "del": 0,
+      "exact_forward": true,
+      "exact_reverse": true
+    },
+    {
+      "patch": "03_behavior_tests.patch",
+      "hunks": 1,
+      "add": 200,
+      "del": 0,
+      "exact_forward": true,
+      "exact_reverse": true
+    }
+  ],
+  "total_hunks": 11,
+  "total_added": 843,
+  "total_removed": 0,
+  "source_test_inventory": [
+    "neuron_runtime::task::tests::neuron_owner_config_default_disabled_and_explicit_identity_is_exact",
+    "neuron_runtime::task::tests::neuron_owner_config_rejects_duplicate_and_out_of_range_queue",
+    "neuron_runtime::task::tests::neuron_owner_installed_tick_crosses_final_use_control_runtime_and_witness",
+    "neuron_runtime::task::tests::neuron_owner_readiness_shape_and_fleet_drain_reject_before_model",
+    "neuron_runtime::task::tests::neuron_owner_invalid_final_use_reaches_original_rejection_without_a_tick",
+    "neuron_runtime::task::tests::neuron_owner_pending_witness_reconciles_exact_input_without_second_dispatch",
+    "neuron_runtime::task::tests::neuron_owner_post_execution_drain_keeps_the_completed_fact_and_blocks_next",
+    "neuron_runtime::task::tests::neuron_owner_full_queue_has_no_hidden_retry_and_shutdown_joins"
+  ],
+  "inventory_exact": true,
+  "normal_model_calls_planned": 4,
+  "normal_port_calls_planned": 5,
+  "matrix_integer_products_per_call": 10,
+  "compiled": false,
+  "tests_executed": false,
+  "H": null,
+  "checks": [
+    "四原文件逐字正反复现；三新增文件逐字等于新文件patch正文。",
+    "完整AgentdIdentity实现Eq/PartialEq；new+with+spawn+run四点类型/identity接合。",
+    "run take在into_parts之前；启动事务只插入原required RuntimeTasks。",
+    "input.semantic_digest在enqueue前；capacity 1..64；try_send满即Busy；active生命周期Drop关闭。",
+    "前后原Fleet/currentness/readiness门；后置失败保持completed；回执未知不触发重试。",
+    "原runtime pending分支在新model前；八有限例四matrix/五port的手核账。"
+  ],
+  "not_claimed": [
+    "Cargo/rustc/rustfmt/AST/tests执行",
+    "完整daemon/CLI handshake",
+    "部署权重/模型或四模态生成",
+    "当前host物理资源与强制同步取消",
+    "Agentd其余生产模块完整语义审阅"
+  ]
+}
