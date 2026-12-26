@@ -16,6 +16,7 @@ struct Driver {
     fail_load_after_allocation: bool,
     fail_run_after_execution: bool,
     fail_feature_after_execution: bool,
+    fail_shared_after_execution: bool,
     reported_run_memory_bytes: Option<u64>,
     reported_feature_memory_bytes: Option<u64>,
     loaded: usize,
@@ -470,6 +471,11 @@ impl NeuronSharedFeatureBatchDriverV2 for Driver {
         requests: &[SharedNeuronFeatureRequestV2],
     ) -> Result<Vec<NeuronFeatureBatchItemObservationV2>, Error> {
         self.batch_calls += 1;
+        if self.fail_shared_after_execution {
+            return Err(Error::DriverFailure(
+                "physical V2 batch may have executed".into(),
+            ));
+        }
         let mut rows: Vec<_> = requests
             .iter()
             .map(|request| NeuronFeatureBatchItemObservationV2 {
@@ -554,4 +560,68 @@ fn nonterminal_shared_batch_never_publishes_earlier_success_or_allows_retry() {
     assert_eq!(worker.driver.batch_calls, 1);
     assert_eq!(worker.driver.run_calls, 0);
     assert_eq!(worker.driver.feature_calls, 0);
+}
+
+#[test]
+fn ambiguous_zero_copy_physical_batch_seals_generation_before_any_retry() {
+    let snapshot = frame(2);
+    let grant = ResourceGrant {
+        grant_id: "grant.shared-v2".into(),
+        authority_epoch: 2,
+        generation: 3,
+        expires_at_ms: 10_000,
+        revoked: false,
+        maximum_models: 1,
+        maximum_active_requests: 4,
+        maximum_memory_bytes: 4096,
+        semantic_digest: "1".repeat(64),
+    };
+    let mut worker = InferenceWorker::new(
+        100,
+        "worker.shared-v2".into(),
+        3,
+        grant,
+        Driver {
+            fail_shared_after_execution: true,
+            ..Driver::default()
+        },
+    )
+    .expect("worker");
+    let manifest = ModelManifest {
+        model_id: "model.shared-v2".into(),
+        model_digest: "b".repeat(64),
+        weights_digest: "e".repeat(64),
+        tokenizer_digest: snapshot.identity.tokenizer_digest.to_string(),
+        preprocessor_digest: snapshot.identity.preprocessor_digest.to_string(),
+        quantization_digest: snapshot.identity.quantization_digest.to_string(),
+        runtime_digest: "1".repeat(64),
+        device_digest: "2".repeat(64),
+        maximum_tokens: 64,
+    };
+    worker
+        .load_model_for_batch(100, manifest, snapshot.identity.normalizer_digest)
+        .expect("loaded");
+    let requests = vec![
+        req("cell.a", "request.a", Arc::clone(&snapshot)),
+        req("cell.b", "request.b", Arc::clone(&snapshot)),
+    ];
+    assert_eq!(
+        worker.run_shared_neuron_features_batch_v2(100, "model.shared-v2", requests.clone()),
+        Err(Error::DriverFailure(
+            "physical V2 batch may have executed".into(),
+        ))
+    );
+    assert!(worker.poisoned);
+    assert!(worker.active_requests.is_empty());
+    assert_eq!(worker.models["model.shared-v2"].active_requests, 0);
+    assert_eq!(worker.driver.batch_calls, 1);
+    assert_eq!(
+        worker.run_shared_neuron_features_batch_v2(100, "model.shared-v2", requests),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(worker.driver.batch_calls, 1);
+    assert_eq!(
+        worker.unload_model(100, "model.shared-v2"),
+        Err(Error::IndeterminateLifecycle)
+    );
 }
