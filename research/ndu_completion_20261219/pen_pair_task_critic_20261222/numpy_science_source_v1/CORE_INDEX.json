@@ -1,0 +1,239 @@
+{
+  "schema": "hepta.pen-pair.numpy-only-successor.core-index.v1",
+  "status": "source_only_no_Python_NumPy_model_or_H_execution",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": {
+    "pen_numpy_epoch.py": {
+      "blob_sha": "91b69353ec952126ec774d15a4e12f77abd2a224",
+      "bytes": 22698,
+      "sha256": "c250a2f6bba00796cd41cbd29c4e4a49df873f49d82c29f515d32a0ffb6926cd",
+      "lines": 419
+    },
+    "run_numpy_probe.py": {
+      "blob_sha": "e460c528da700056e0b1064fd77fa9be3fc79871",
+      "bytes": 16208,
+      "sha256": "92f73d3580cf0a968b8b1373a9e9665b610d58dd4a86b5fa6edb748e11e6948a",
+      "lines": 256
+    },
+    "run_pen_pair.py": {
+      "blob_sha": "7398a96e846cbde722fdc100db5200960b588258",
+      "bytes": 15853,
+      "sha256": "68d62c20f92b3ebb4eec12629cea243a2a29afacddb507a5f30ce6a7a21c1510",
+      "lines": 241
+    },
+    "pen_pair_transport.py": {
+      "blob_sha": "db53f19ca017f4541b0c113fcaf3de06430b8c57",
+      "bytes": 10110,
+      "sha256": "ad9cadc83964396e2c737737ae1cbc695ba608ddff59b3c710de928399987588",
+      "lines": 170
+    },
+    "NUMPY_ONLY_SUCCESSOR.patch": {
+      "blob_sha": "3494bd3c313fb2d132ce6dfc509297cf07c885c0",
+      "bytes": 39156,
+      "sha256": "24933bcde594ca9e7a9bcdc4ba06dae1dc17a05abecc9dad6a87073ccdc31c19",
+      "lines": 607
+    },
+    "NUMPY_RUNTIME_INPUT_CONTRACT.json": {
+      "blob_sha": "7ab0439532b9f4f1e8267b37306195a10d9f51c8",
+      "bytes": 6464,
+      "sha256": "19c52cd4472aec8c60c8d344b8c8b45699912a4952b7c591b878411490b52961",
+      "lines": 148
+    },
+    "NUMPY_DEPENDENCY_CLOSURE_ZH.md": {
+      "blob_sha": "fd96fd75db6460b4e4383affa9ffa58e027bc9c7",
+      "bytes": 9874,
+      "sha256": "4f27da36b62381042321f6527431204a7a49edee7dd1d053a837cefa4ae757e2",
+      "lines": 71
+    },
+    "RUNTIME_PROFILE.template.json": {
+      "blob_sha": "6761a64dcdd237c3a4f128d94db46ea802eae37f",
+      "bytes": 557,
+      "sha256": "9524dc5ec2334b38bb4324be3ae3a91fa3bb13c94fc0cce8b00bbb26f2b55635",
+      "lines": 24
+    }
+  },
+  "Root_system_discovery": {
+    "blob": "2897dc3a942e0458ff1285c4bb6300d84a5f8a19",
+    "bytes": 4081,
+    "sha256": "5df9223b9f7828590652bce4611fb954122008677ebdecf9c13428c5a48fa8d2",
+    "lines": 1
+  },
+  "originals": {
+    "parent_entry": {
+      "name": "run_pen_pair.py",
+      "blob": "a50e989d38718078eeca5e66be202b8fa70ca97d",
+      "bytes": 20526,
+      "sha256": "bdbf1c2fc31de3a5456c242409c1bb4e5f35e812136c8bafa0b6b4c1f7ad559a",
+      "lines": 305
+    },
+    "parent_epoch": {
+      "blob": "e1a2291e91fdf72bcba2909969265f0a93a711c6",
+      "bytes": 17066,
+      "sha256": "e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab",
+      "lines": 320
+    },
+    "parent_transport": {
+      "blob": "bce28a77cd301fc09932a36dac785d7b547ee3bc",
+      "bytes": 10108,
+      "sha256": "919b45139cd90a6422c07986f164e7369dc92760cf4f5aa0fb63c3766ccf37b8",
+      "lines": 170
+    },
+    "Reader": {
+      "blob": "14bc62ea36985ae392dfb1c02967837b8a44ed7e",
+      "bytes": 11678,
+      "sha256": "93abf140d802ba69e19d37690175f7b171811b0acb3b37582ec8f97004bf4ef6",
+      "lines": 201
+    },
+    "byte_IO": {
+      "blob": "389ef67adcc409a9b530bbafbed9be0b80ee73a5",
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757",
+      "lines": 245
+    },
+    "Owner": {
+      "blob": "6b52886a069e834bb7a76ec6302da90ab971b423",
+      "bytes": 10535,
+      "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+      "lines": 222
+    }
+  },
+  "exact_delta": [
+    {
+      "old": "rescore_runtime.py",
+      "new": "pen_numpy_epoch.py",
+      "parent": {
+        "blob": "e1a2291e91fdf72bcba2909969265f0a93a711c6",
+        "bytes": 17066,
+        "sha256": "e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab",
+        "lines": 320
+      },
+      "candidate": {
+        "bytes": 22698,
+        "sha256": "c250a2f6bba00796cd41cbd29c4e4a49df873f49d82c29f515d32a0ffb6926cd",
+        "lines": 419
+      },
+      "hunks": 7,
+      "adds": 162,
+      "dels": 63,
+      "forward_and_reverse_byte_exact": true
+    },
+    {
+      "old": "run_pen_pair.py",
+      "new": "run_pen_pair.py",
+      "parent": {
+        "name": "run_pen_pair.py",
+        "blob": "a50e989d38718078eeca5e66be202b8fa70ca97d",
+        "bytes": 20526,
+        "sha256": "bdbf1c2fc31de3a5456c242409c1bb4e5f35e812136c8bafa0b6b4c1f7ad559a",
+        "lines": 305
+      },
+      "candidate": {
+        "bytes": 15853,
+        "sha256": "68d62c20f92b3ebb4eec12629cea243a2a29afacddb507a5f30ce6a7a21c1510",
+        "lines": 241
+      },
+      "hunks": 7,
+      "adds": 89,
+      "dels": 153,
+      "forward_and_reverse_byte_exact": true
+    },
+    {
+      "old": "pen_pair_transport.py",
+      "new": "pen_pair_transport.py",
+      "parent": {
+        "blob": "bce28a77cd301fc09932a36dac785d7b547ee3bc",
+        "bytes": 10108,
+        "sha256": "919b45139cd90a6422c07986f164e7369dc92760cf4f5aa0fb63c3766ccf37b8",
+        "lines": 170
+      },
+      "candidate": {
+        "bytes": 10110,
+        "sha256": "ad9cadc83964396e2c737737ae1cbc695ba608ddff59b3c710de928399987588",
+        "lines": 170
+      },
+      "hunks": 1,
+      "adds": 1,
+      "dels": 1,
+      "forward_and_reverse_byte_exact": true
+    }
+  ],
+  "prospective_runtime": null,
+  "prospective_science": null,
+  "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_numpy_v1",
+  "probe_output": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/numpy_epoch_v1",
+  "science_output": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1",
+  "build_parent": {
+    "publication": "16e8545ee1f0c6daf5579c4169d5e187571d1d94",
+    "source_root": "source_v3",
+    "output_root": "compile_run_v3",
+    "freeze": {
+      "blob_sha": "f464cadfebe78bfd5c5da766a7fa2510a08deaa9",
+      "bytes": 4511,
+      "sha256": "31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c"
+    }
+  },
+  "data_parent": {
+    "publication": "4859a5202773a46abf2224fa6bfa193d5556d764",
+    "output_root": "data_run_v1",
+    "replay": false
+  },
+  "scope": [
+    "Seven Root-pinned preimport system Python/NumPy files, not old venv",
+    "Current complete modules/native maps SHA+metadata before/after",
+    "Actual supported OpenBLAS int(void) query; unsupported stays unknown",
+    "Probe 0 model/fit/qualification; unchanged science separately Root-authorized",
+    "Original 8 cases, 5888 native sessions, one ridge, two certified exponents preserved",
+    "No Rust compilation, package install, old directory write or automatic replay"
+  ],
+  "whole_readback": [
+    {
+      "name": "pen_numpy_epoch.py",
+      "blob_sha": "91b69353ec952126ec774d15a4e12f77abd2a224",
+      "bytes": 22698,
+      "whole_readback": true
+    },
+    {
+      "name": "run_numpy_probe.py",
+      "blob_sha": "e460c528da700056e0b1064fd77fa9be3fc79871",
+      "bytes": 16208,
+      "whole_readback": true
+    },
+    {
+      "name": "run_pen_pair.py",
+      "blob_sha": "7398a96e846cbde722fdc100db5200960b588258",
+      "bytes": 15853,
+      "whole_readback": true
+    },
+    {
+      "name": "pen_pair_transport.py",
+      "blob_sha": "db53f19ca017f4541b0c113fcaf3de06430b8c57",
+      "bytes": 10110,
+      "whole_readback": true
+    },
+    {
+      "name": "NUMPY_ONLY_SUCCESSOR.patch",
+      "blob_sha": "3494bd3c313fb2d132ce6dfc509297cf07c885c0",
+      "bytes": 39156,
+      "whole_readback": true
+    },
+    {
+      "name": "NUMPY_RUNTIME_INPUT_CONTRACT.json",
+      "blob_sha": "7ab0439532b9f4f1e8267b37306195a10d9f51c8",
+      "bytes": 6464,
+      "whole_readback": true
+    },
+    {
+      "name": "NUMPY_DEPENDENCY_CLOSURE_ZH.md",
+      "blob_sha": "fd96fd75db6460b4e4383affa9ffa58e027bc9c7",
+      "bytes": 9874,
+      "whole_readback": true
+    },
+    {
+      "name": "RUNTIME_PROFILE.template.json",
+      "blob_sha": "6761a64dcdd237c3a4f128d94db46ea802eae37f",
+      "bytes": 557,
+      "whole_readback": true
+    }
+  ],
+  "metadata_completion": "Final plan/source freeze/AUTH/request/map are being assembled; this core alone is not a dispatch authorization."
+}
