@@ -1,0 +1,277 @@
+{
+  "schema": "hepta.english384.reference-training-contract.v1",
+  "status": "frozen source; no candidate execution",
+  "source_core_index": {
+    "blob_sha": "5ee437e8294a95509ce62a5b2cb0add24f0513a7",
+    "bytes": 5237,
+    "sha256": "f40c451a1cb792f57c70540cb2cc70e178b5de9c64ce5c337e77b673a7ab0669"
+  },
+  "subject": "One Episode with left and right outputs. Neither the two outputs nor their Cell artifact IDs create separate NDU subjects.",
+  "authoritative_spec": {
+    "publication": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+    "blob_sha": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+    "scope": "Preserve separate endogenous P and encoder X/H; full384 must not be silently truncated; future outcomes are labels only. This experiment defines an explicit reference profile rather than changing production J."
+  },
+  "experiment": {
+    "objective_file": "REFERENCE_OBJECTIVE.json",
+    "pin": {
+      "blob_sha": "8cf34e9b59c83703c00c8568462180bcebb2eb43",
+      "bytes": 2365,
+      "sha256": "0cb9b96034008a1347e0e353e25c5856567b167012b3a2a46b31eb6ac5af7b8f"
+    },
+    "utility": "-(eL+eR+encoder_attempts/32+paid_task_readers/1024+critic_decisions/4096+preference_attempts/4096)",
+    "law": "Fixed nominal successful finite catalogue; fit root uniform on all64 original fit rows.",
+    "recursive_profile": "f=0 conditional expectation special case. No claim that arbitrary nonlinear recursive psi or root robust law is solved.",
+    "failure_law": "Not identified. A hard execution failure stops this run and retains its prefix; zero failure mass is not certified for production.",
+    "adoption": false
+  },
+  "data": {
+    "spec": {
+      "blob_sha": "bbfc38c40dfcd8497eb91316bb9e05e862eb4268",
+      "bytes": 8236,
+      "sha256": "8f249f97b02ed9fc3121c9fc521ed399f9f6c57536764f9c1fd7abe211b486d0"
+    },
+    "episodes": 128,
+    "families": 16,
+    "split": {
+      "fit": {
+        "families": 8,
+        "episodes": 64
+      },
+      "calibration": {
+        "families": 4,
+        "episodes": 32
+      },
+      "test": {
+        "families": 4,
+        "episodes": 32
+      }
+    },
+    "world_rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "world_row_layout": [
+      "initialL",
+      "initialR",
+      "flipL",
+      "flipR",
+      "terminalL",
+      "terminalR"
+    ],
+    "duplicate_rows": "Both original rows2 and6 remain, with their original root masses.",
+    "distribution": "Fixed controlled synthetic task and language templates; neither natural distribution generalization nor IID population guarantee.",
+    "label_security": "Synthetic labels are publicly specified and the owner input includes later suffix text. The intended policy receives only selected visible packets/controls; this is not malicious-host or secret-label isolation.",
+    "label_use_boundaries": [
+      "fit acquisition committed before fit outcomes are parsed/used",
+      "all96 saved calibration outputs committed before calibration outcomes are parsed/used",
+      "all96 live test outputs committed before test outcomes are parsed/used"
+    ]
+  },
+  "state": {
+    "encoder": "Full384 F64 MiniLM normalized embedding plus exact384 Q24 packet; every head projection consumes every coordinate.",
+    "P": {
+      "dimension": 2,
+      "format": "signed Q32",
+      "initial": [
+        0,
+        0
+      ],
+      "input": "32 declared effort/history/P/budget controls only",
+      "drift_abs": "1/8",
+      "state_abs": 1,
+      "dt_us": 1000000,
+      "diffusion": "zero",
+      "meaning": "Learned reconstructible effort/history state; not identified true preference, reward bonus, or independent source of oracle information."
+    },
+    "controls": "NORMALIZATION.json fixed32 layout; includes exact declared fractions, legal mask and history/order; other full budget fields are retained by the boundary and teacher key.",
+    "observable_history": [
+      [],
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "action_names": [
+      "EmitPair",
+      "RefineLeft",
+      "RefineRight",
+      "Abstain"
+    ],
+    "legal_menu_sizes": [
+      4,
+      3,
+      3,
+      2,
+      2
+    ],
+    "complete_menu_slots": 14,
+    "rank": "At most two once-per-side refinements, then one terminal decision."
+  },
+  "teacher": {
+    "grouping": "Condition over all64 root atoms by full currently visible left/right transcript and declared history/P/budget/clock/paid boundary. No hidden family/case normalization.",
+    "ready_rows": 320,
+    "legal_action_labels": 896,
+    "backup": "Conditional expectation of child group values, then legal maximum. Repeated child groups retain atom multiplicity; no per-world clairvoyant maximum.",
+    "schedule": [
+      "fit shared task reader",
+      "compute exact P0 teacher",
+      "fit preference drift",
+      "freeze drift and compute its states on every fit history",
+      "recompute same-policy/same-suffix finite teacher",
+      "fit critic"
+    ],
+    "same_P0_and_learned_P_Q": "Exact equality is checked for this P-independent objective and full-history law. Any approximate policy difference is not a proof of new preference value."
+  },
+  "fits": {
+    "count": 3,
+    "updates_each": 200,
+    "learning_rate": "1/8",
+    "ridge": "1/1024",
+    "initialization": "all W and B zero; no random seed/search",
+    "algorithm": "Fixed full-batch gradient update followed by radial norm scaling of each declared block and bias clipping; L1 scaling is not Euclidean projection onto an L1 ball.",
+    "interior_factor": "65535/65536",
+    "exact_export_validation": true,
+    "convergence_claim": "No classic Euclidean PGD/global-optimum theorem or cross-platform F64 word equality is claimed.",
+    "task": {
+      "shape": [
+        256,
+        384,
+        1
+      ],
+      "target": "terminal +/-1/16 for both prefix/full inputs; fit labels only",
+      "block": "L2 radius1/8",
+      "bias_abs": "1/8",
+      "export": "two original Sequence Reader artifacts, one shared learned classifier with distinct left/right IDs"
+    },
+    "preference": {
+      "shape": [
+        256,
+        32,
+        2
+      ],
+      "target": "fixed auxiliary per-side continuation gain from P0 teacher, clipped[-1,1]; completed side declared zero, not fabricated unavailable Q label",
+      "block": "L1 radius1/8",
+      "bias_abs": "1/16"
+    },
+    "critic": {
+      "shape": [
+        320,
+        800,
+        4
+      ],
+      "features": "full384 left + full384 right +32 controls; not one800-wide original Reader artifact",
+      "target": "true finite Q divided by64; unavailable actions masked,896 legal labels; registered target range checked without clipping",
+      "blocks": [
+        "left384 L2 radius1/8",
+        "right384 L2 radius1/8",
+        "control32 L1 radius1/2"
+      ],
+      "bias_abs": "1/8",
+      "export": "8 original384-wide side/action heads plus explicit4x32 control coefficients; normalized predicted values clipped[-1/16,1/16] and clips counted"
+    }
+  },
+  "evaluation": {
+    "policies": [
+      "baseline",
+      "learned",
+      "P0"
+    ],
+    "baseline": "Always refine left, refine right, then sequential paid reference outputs.",
+    "learned": "One unique highest legal critic score; tied maximum yields explicit reference Abstain.",
+    "P0": "Same trained critic/drift computation and cost, but actual P remains zero.",
+    "calibration": "Acquire128 real packets once, then96 saved-feature reference trajectories. Physical catalogue work is counted once, per-policy costs are nominal counterfactual.",
+    "test": "96 live reference trajectories; fresh real encoder calls for each fixed policy and episode. No feature cache replaces a test forward.",
+    "selection": "No calibration-based refit, policy selection or production adoption. Technical calibration completion precedes the one fixed test diagnostic even if finite quality is negative.",
+    "comparison": "All32 paired original rows, exact rational uniform common-law utility differences, joint error table and both per-output counts."
+  },
+  "boundaries": {
+    "reference_paid_Emit": "Reserve and settle task_reader fee before each side readout: left paid/readout must return before right paid/readout. A left failure does not execute right.",
+    "original_native_Emit_executed": false,
+    "original13_executed": false,
+    "Rust_or_Cell_executed": false,
+    "encoder_weights_updated": false,
+    "physical_cost_certificate": false,
+    "finite_error_to_true_dynamic_NDU_certificate": null
+  },
+  "actual": {
+    "H": null,
+    "outputs": null,
+    "trained_weights": null,
+    "calibration": null,
+    "test": null,
+    "peer": null
+  }
+}
