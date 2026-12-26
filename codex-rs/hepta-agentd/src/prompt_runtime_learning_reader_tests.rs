@@ -33,7 +33,7 @@ async fn schema8_cold_reader_preserves_full_signed_intent_and_real_phase_switch(
         serde_json::to_vec(&original).expect("original DTO")
     );
     assert!(read.acknowledgement().expect("pending").is_none());
-    let result = owner.persist_canonical_learning_intent(original.clone());
+    let result = owner.persist_canonical_learning_intent(original);
     assert_eq!(
         result.is_ok(),
         PROMPT_RUNTIME_RETAIN_OUTPUT_HISTORY_V1,
@@ -45,7 +45,7 @@ async fn schema8_cold_reader_preserves_full_signed_intent_and_real_phase_switch(
         "reader and idempotent repeat never renew time"
     );
     assert_eq!(read.verified_unix_ms(), format_fixture::VERIFIED_UNIX_MS);
-    let mut changed = binding.output.clone();
+    let mut changed = binding.output;
     changed.dispatch.attempt_id = "different.nonce".into();
     assert!(read.bind_output(changed).is_err());
 }

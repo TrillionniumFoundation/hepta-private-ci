@@ -166,7 +166,7 @@ async fn old_schema_cannot_silently_import_new_policy_ack_or_drop_completed_outp
             "schema {schema} cannot adopt all new fields"
         );
     }
-    let mut missing = original.clone();
+    let mut missing = original;
     missing["canonical_runs"][0]
         .as_object_mut()
         .expect("checkpoint")

@@ -2,7 +2,9 @@
 // verbatim from the exact original source recorded in binary64_affine_original_source.json.
 // The raw oracle uses only identity equality, ordered feature placement and that method;
 // the complete original loader and authority tests remain real consumer obligations.
-use std::io::{self, Read, Write};
+use std::io::Read;
+use std::io::Write;
+use std::io::{self};
 
 type Digest32 = [u8; 32];
 
