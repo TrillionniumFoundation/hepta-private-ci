@@ -395,13 +395,13 @@ pub(super) fn historical(
 
 pub(super) fn current() -> Result<SchemaProfile, CognitiveRecoveryError> {
     // Future migrations require an explicit upgrade-policy review.
-    if MIGRATOR.iter().last().map(|migration| migration.version) != Some(23) {
+    if MIGRATOR.iter().last().map(|migration| migration.version) != Some(24) {
         return Err(CognitiveRecoveryError::Invalid(
             "compiled upgrade target is not approved".into(),
         ));
     }
     Ok(SchemaProfile {
-        version: 23,
+        version: 24,
         oracle: REQUIRED_SCHEMA_ORACLE_SHA256,
         objects: REQUIRED_SCHEMA_OBJECTS.to_vec(),
         legacy_fork: false,
@@ -491,7 +491,9 @@ async fn verify_ledger(
     connection: &mut SqliteConnection,
     profile: &SchemaProfile,
 ) -> Result<(), CognitiveRecoveryError> {
-    let rows = sqlx::query("SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version LIMIT 24")
+    // Read one row beyond the explicitly approved 24-migration target so an
+    // unapproved suffix cannot be hidden by the bounded query.
+    let rows = sqlx::query("SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version LIMIT 25")
         .fetch_all(&mut *connection).await.map_err(indeterminate)?;
     let compiled = ledger_entries(profile)?;
     if rows.len() != compiled.len() {
@@ -614,3 +616,7 @@ pub(super) async fn migrate_verified(
 pub(super) fn indeterminate(error: impl std::fmt::Display) -> CognitiveRecoveryError {
     CognitiveRecoveryError::Indeterminate(error.to_string())
 }
+
+#[cfg(test)]
+#[path = "cognitive_schema_profile_tests.rs"]
+mod tests;

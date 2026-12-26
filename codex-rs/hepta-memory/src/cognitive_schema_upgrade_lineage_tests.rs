@@ -30,7 +30,7 @@ async fn historical_0017_and_current_0021_preserve_every_prior_ledger_column() {
         let actual = ledger(&store.pool).await;
         assert_eq!(
             actual.iter().map(|row| row.0).collect::<Vec<_>>(),
-            (1..=23).collect::<Vec<_>>()
+            (1..=24).collect::<Vec<_>>()
         );
         for old in &old_ledger {
             let mut expected = old.clone();
