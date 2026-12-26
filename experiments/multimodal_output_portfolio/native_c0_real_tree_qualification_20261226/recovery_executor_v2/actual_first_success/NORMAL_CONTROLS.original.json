@@ -1,0 +1,224 @@
+{
+  "schema": "ndu.native-c0.recovery.normal-controls.v2",
+  "request": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/execution/supervise.py",
+      "--source",
+      "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/source",
+      "--output",
+      "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1",
+      "--commit",
+      "6499e7e47052e0f1b1ea3f1eebc6dce7395df592",
+      "--source-manifest",
+      "59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551",
+      "--executor-manifest",
+      "8bc85697acde7cdcf484e82afc6a4ef2b7716df0ec30fcc03fee0ccec103910d",
+      "--publication",
+      "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/execution",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "ndu-native-c0-real-n2-recovery-qualification-v2-29c216-20261226",
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 240
+  },
+  "request_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"d5e3158cce4f71539c83e4562d88e3093be1b7a85977f184c89ee98ffb618382\",\"size\":1292,\"version\":\"66306:32964479:1292:1798310394918811611:1798310394923219723\",\"written\":1292}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "request_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/FIRST_RECOVERY_REQUEST.original.json\",\"sha256\":\"d5e3158cce4f71539c83e4562d88e3093be1b7a85977f184c89ee98ffb618382\",\"size\":1292,\"text\":\"{\\n  \\\"args\\\": [\\n    \\\"-I\\\",\\n    \\\"-S\\\",\\n    \\\"-B\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/execution/supervise.py\\\",\\n    \\\"--source\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/source\\\",\\n    \\\"--output\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1\\\",\\n    \\\"--commit\\\",\\n    \\\"6499e7e47052e0f1b1ea3f1eebc6dce7395df592\\\",\\n    \\\"--source-manifest\\\",\\n    \\\"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551\\\",\\n    \\\"--executor-manifest\\\",\\n    \\\"8bc85697acde7cdcf484e82afc6a4ef2b7716df0ec30fcc03fee0ccec103910d\\\",\\n    \\\"--publication\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json\\\"\\n  ],\\n  \\\"cpu_quota_percent\\\": 100,\\n  \\\"cwd\\\": \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/execution\\\",\\n  \\\"env\\\": {\\n    \\\"MKL_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"NUMEXPR_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OMP_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OPENBLAS_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"PYTHONDONTWRITEBYTECODE\\\": \\\"1\\\"\\n  },\\n  \\\"executable\\\": \\\"/usr/bin/python3.14\\\",\\n  \\\"host\\\": \\\"rog\\\",\\n  \\\"idempotency_key\\\": \\\"ndu-native-c0-real-n2-recovery-qualification-v2-29c216-20261226\\\",\\n  \\\"memory_max_bytes\\\": 2147483648,\\n  \\\"nice\\\": 15,\\n  \\\"timeout_seconds\\\": 240\\n}\\n\",\"version\":\"66306:32964479:1292:1798310394918811611:1798310394923219723\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/execution/supervise.py\",\n      \"--source\",\n      \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/source\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1\",\n      \"--commit\",\n      \"6499e7e47052e0f1b1ea3f1eebc6dce7395df592\",\n      \"--source-manifest\",\n      \"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551\",\n      \"--executor-manifest\",\n      \"8bc85697acde7cdcf484e82afc6a4ef2b7716df0ec30fcc03fee0ccec103910d\",\n      \"--publication\",\n      \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json\"\n    ],\n    \"created_unix_ms\": 1798310434353,\n    \"cwd\": \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/execution\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b3a79631-d253-32b1a\",\n    \"idempotency_key\": \"ndu-native-c0-real-n2-recovery-qualification-v2-29c216-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b3a79631-d253-32b1a\",\n    \"request_digest\": \"e597681068e9a3be1f5d64e8de8cb3a7493f0839fa9bb2cf4eeb24d2194fe5b4\",\n    \"request_fingerprint\": 16543806175857714110,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b3a79631-d253-32b1a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b3a79631-d253-32b1a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798310464274,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b3a79631-d253-32b1a\",\n  \"launch_nonce\": \"a41b164021e5d5ff992348b571bcbb05\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 424,\n      \"stored\": 424\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b3a79631-d253-32b1a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b22616c6c5f6d656d6265725f7368615f616e645f4352435f726561646261636b223a20747275652c20226279746573223a203330393638393438392c20226d656d62657273223a203138322c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d6e61746976652d63302d7265616c2d747265652d696e746567726174696f6e2d32396332313632322d32303236313232362d76322f66697273745f7175616c696669636174696f6e5f71312e6f726967696e616c2e7a6970222c2022736861323536223a202235336431373035383338336431373836633438353462356238616366613066306263323533353430396333653133626336626230626537653733393630643732227d2c20226f7574707574223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d6e61746976652d63302d7265616c2d747265652d696e746567726174696f6e2d32396332313632322d32303236313232362d76322f66697273745f7175616c696669636174696f6e5f7131222c2022737461747573223a2022504153534544227d0a\",\n    \"eof\": true,\n    \"next_offset\": 424,\n    \"offset\": 0,\n    \"size\": 424,\n    \"text\": \"{\\\"archive\\\": {\\\"all_member_sha_and_CRC_readback\\\": true, \\\"bytes\\\": 309689489, \\\"members\\\": 182, \\\"path\\\": \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1.original.zip\\\", \\\"sha256\\\": \\\"53d17058383d1786c4854b5b8acfa0f0bc2535409c3e13bc6bb0be7e73960d72\\\"}, \\\"output\\\": \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1\\\", \\\"status\\\": \\\"PASSED\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "publication_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json\",\"sha256\":\"e4846d5ef0efc96e16ef47546ad63eafecc77690579d95a156db2e9298d0e367\",\"size\":575,\"text\":\"{\\n  \\\"schema\\\": \\\"ndu.native-c0.real-tree.recovery.publication.v2\\\",\\n  \\\"commit\\\": \\\"6499e7e47052e0f1b1ea3f1eebc6dce7395df592\\\",\\n  \\\"source_manifest_sha256\\\": \\\"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551\\\",\\n  \\\"executor_manifest_sha256\\\": \\\"8bc85697acde7cdcf484e82afc6a4ef2b7716df0ec30fcc03fee0ccec103910d\\\",\\n  \\\"authorize_once\\\": \\\"first_qualification_q1\\\",\\n  \\\"source_full_readback_passed\\\": true,\\n  \\\"paired372_train_only_original_success_verified\\\": true,\\n  \\\"prior_failed_job\\\": \\\"1a2b3966cc1-d253-32811\\\",\\n  \\\"prior_compile_artifact_verified\\\": true,\\n  \\\"new_compile_runs\\\": 0\\n}\\n\",\"version\":\"66306:32964477:575:1798310302803262403:1798310302806262402\"},{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/preparation/PENDING_SCIENCE_REQUEST.json\",\"sha256\":\"04ffbca0de18a8d8ea75b88defdeac7180994e809601c98ef6791daef1a173c2\",\"size\":1282,\"text\":\"{\\n  \\\"args\\\": [\\n    \\\"-I\\\",\\n    \\\"-S\\\",\\n    \\\"-B\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/execution/supervise.py\\\",\\n    \\\"--source\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/source\\\",\\n    \\\"--output\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1\\\",\\n    \\\"--commit\\\",\\n    \\\"ROOT_PUBLISHED_COMMIT_REQUIRED\\\",\\n    \\\"--source-manifest\\\",\\n    \\\"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551\\\",\\n    \\\"--executor-manifest\\\",\\n    \\\"8bc85697acde7cdcf484e82afc6a4ef2b7716df0ec30fcc03fee0ccec103910d\\\",\\n    \\\"--publication\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json\\\"\\n  ],\\n  \\\"cpu_quota_percent\\\": 100,\\n  \\\"cwd\\\": \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/execution\\\",\\n  \\\"env\\\": {\\n    \\\"MKL_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"NUMEXPR_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OMP_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OPENBLAS_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"PYTHONDONTWRITEBYTECODE\\\": \\\"1\\\"\\n  },\\n  \\\"executable\\\": \\\"/usr/bin/python3.14\\\",\\n  \\\"host\\\": \\\"rog\\\",\\n  \\\"idempotency_key\\\": \\\"ndu-native-c0-real-n2-recovery-qualification-v2-29c216-20261226\\\",\\n  \\\"memory_max_bytes\\\": 2147483648,\\n  \\\"nice\\\": 15,\\n  \\\"timeout_seconds\\\": 240\\n}\\n\",\"version\":\"66306:33595330:1282:1798309796715510209:1798309796715510209\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "cargo_copy_and_science_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/CARGO_PRODUCT_COPY.json\",\"sha256\":\"5ca7b691052bf1861e7a0b4336c9133e01069aec217fd61d67adfb1d4b1a5211\",\"size\":542,\"text\":\"{\\n  \\\"complete_copy_readback\\\": true,\\n  \\\"destination\\\": \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/ndu-finite-law-numeric\\\",\\n  \\\"destination_link_count\\\": 1,\\n  \\\"identity\\\": {\\n    \\\"bytes\\\": 593656,\\n    \\\"sha256\\\": \\\"45713b4fdfe2fdb8d786a70ab63fb60b18548be93d9fa88633789fcb79bb9972\\\"\\n  },\\n  \\\"new_compile_runs\\\": 0,\\n  \\\"source\\\": \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/first_qualification_q1.build_target/release/ndu-finite-law-numeric\\\",\\n  \\\"source_link_count\\\": 2\\n}\\n\",\"version\":\"66306:32964520:542:1798310435149201235:1798310435149201235\"},{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/SCIENCE_START.json\",\"sha256\":\"eb8dfedb4d398c48cee88360f8b4ff1730d020249f16cbdaf2a93ce90310bcaa\",\"size\":602,\"text\":\"{\\n  \\\"argv\\\": [\\n    \\\"/usr/bin/python3.14\\\",\\n    \\\"-I\\\",\\n    \\\"-B\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/source/validation/run_integration.py\\\",\\n    \\\"--source-manifest\\\",\\n    \\\"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551\\\",\\n    \\\"--build-binding\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/BUILD_BINDING.json\\\",\\n    \\\"--output\\\",\\n    \\\"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science\\\"\\n  ],\\n  \\\"pid\\\": 1960426\\n}\\n\",\"version\":\"66306:32964526:602:1798310435162201229:1798310435162201229\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "complete_original_identities": [
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/PROCESS.json",
+      "bytes": 9364,
+      "sha256": "9afeb1b629e05c84a343e6cc8eea85f953cfaf5ebfffe6232c57bf747eb13206"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/ACTUAL_COUNTS.json",
+      "bytes": 8388,
+      "sha256": "3d23fbf0664bd7f3d7f65db475672886d553bed3b967f249f7acbc06197c36d9"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/FILE_MANIFEST.json",
+      "bytes": 2186,
+      "sha256": "3510c5146175aa67bded743c3e682a20fdf548ce247d126f9f234d4b6cbbe7ac"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/EXECUTION.json",
+      "bytes": 1857,
+      "sha256": "b7c1f3bc0ea32967277a0f354d2b23c3b9492b140d177631024209a4745261ae"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1.RECEIPT.json",
+      "bytes": 2378,
+      "sha256": "589df004a3b96ed7ce0708aa119182c5929473313bd66dfc7c84929423924ad5"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/ADMISSION.json",
+      "bytes": 1846,
+      "sha256": "da9c0096a7ac09e41bde48dfa565cdf7166aedaa91808bb1bae7206d5f4196f2"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/ACTUAL_LIMITS.json",
+      "bytes": 545,
+      "sha256": "92827d39f707eb75297c08312c2ae0e0e66df8ce2a527bf32c0eea421963bf36"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/ENVIRONMENT_BEFORE.json",
+      "bytes": 28788,
+      "sha256": "f5ed00809ceb18c9d412ce4357c0927687dca6020f49a2d43b0be18a62fe4319"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/ENVIRONMENT_AFTER.json",
+      "bytes": 28831,
+      "sha256": "b7b4ac6aa02c76a1dc2c3340d98d6d877a0e4bd3fd54684b3737f47c34912268"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science/SOURCE_AFTER.json",
+      "bytes": 19745,
+      "sha256": "2f99f41ce298a3d738404e102819743cf1f381035d710b22c90d12a59f4de627"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/SCIENCE_REQUEST.json",
+      "bytes": 1060,
+      "sha256": "a489343d871a5f84eb7454124e69b4a5bbeb33cdb9983e838c7d14baa2a174b0"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/SCIENCE_RETURN.json",
+      "bytes": 938,
+      "sha256": "829b68719b91dbf989d92eafe28b3dbbf8830e640e706f4afc87a6c64fcb07c6"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/SCIENCE.stdout",
+      "bytes": 280,
+      "sha256": "53b7c613d463e85804cf39a24f67688b301b11626b15ed988c84f4035df326d0"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/SCIENCE.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "result_full_readback": {
+    "bytes": 291150,
+    "sha256": "c840780738e999b22feb78b7d4ce209a7baa741e1e1e173f166b1024c16b72ab",
+    "chunks": 5,
+    "all_version_pinned": true,
+    "copy_write": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":384,\"sha256\":\"c840780738e999b22feb78b7d4ce209a7baa741e1e1e173f166b1024c16b72ab\",\"size\":291150,\"version\":\"66306:33598624:291150:1798310873178618049:1798310873179004061\",\"written\":291150}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "retention": {
+    "all_fixed_selected_counts_equal": true,
+    "actual_call_ids": 2888,
+    "open_call_ids": 0,
+    "logging_errors": 0,
+    "environment_before_files_unchanged": true,
+    "source_after_unchanged": true
+  },
+  "archive": {
+    "all_member_sha_and_CRC_readback": true,
+    "bytes": 309689489,
+    "members": 182,
+    "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1.original.zip",
+    "sha256": "53d17058383d1786c4854b5b8acfa0f0bc2535409c3e13bc6bb0be7e73960d72"
+  },
+  "scientific_execution_counts": {
+    "new_compile": 0,
+    "real_N2_trees": 5,
+    "full_physical_reverse": 1,
+    "initial_pullback": 1,
+    "input_pullback": 1,
+    "native_primal": 100,
+    "native_vjp": 20,
+    "native_protocol_commands": 122,
+    "old25_and10": 0,
+    "new_targets_eval_codec_encoder_training": 0
+  },
+  "original_v1_failure_remains": true
+}

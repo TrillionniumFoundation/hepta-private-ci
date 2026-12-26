@@ -1,0 +1,23 @@
+{
+  "all4_final_and_tested_sha_verified": true,
+  "changed_files": [
+    "codex-rs/hepta-neuron/examples/cost_api_support/cost_admission_tests.rs",
+    "codex-rs/hepta-neuron/examples/cost_api_support/mod.rs",
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_cost_api.rs"
+  ],
+  "diff_sha256": "78e6377a824e68f53dea4f2631819935e202d5ae704ff74a3847a8d100cc9a28",
+  "final_source_manifest_sha256": "0c8d24fc0541ad07c049e0020814506a618227a888bd81ad4d7e6834d15df304",
+  "result": "No behavior change found in complete tested-to-final diff.",
+  "review": "Every hunk read: rustfmt line breaks, indentation, trailing delimiters and one match-arm expression block. Admission, requests, dispatch, full2warm+20sweeps, timer boundaries, mismatch originals and count fields unchanged. record.rs byte-identical.",
+  "schema": "hepta.cost.final-format.independent-review.v1",
+  "scope": [
+    "Static format review only. First tests and measurements bind tested source/binary, not final formatted source.",
+    "Keep frozen e27baf manifest tied to tested bytes; HEAD after final publication is not that old closure.",
+    "No model, codec, test, compiler, timing or old science executed by this review."
+  ],
+  "tested_binary_sha256": "8d643a988913711302057ef186487c72a880257079182a5527745a3feca598f0",
+  "tested_manifest_sha256": "e27baf82367230b80bdb3d4a24027bb45919c7d360539eb1c3d0bae513742d4d",
+  "unchanged_files": [
+    "codex-rs/hepta-neuron/examples/cost_api_support/record.rs"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.critic-hia.independent-qualification-plan.v1",
+  "status": "prepared_not_published_not_executed",
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "native_profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+  "route_quote": {
+    "source": "route_quote_cap39.hia",
+    "signature": "route_quote(u8)->u32",
+    "operations": 26,
+    "functions": 1,
+    "blocks": 1,
+    "abi_words": 1,
+    "workload": "WORKLOAD.json",
+    "cases": 256,
+    "finite_tests_cover_entire_u8_domain": true,
+    "invalid_sentinel": 4294967295,
+    "root_cap": 39,
+    "linear_critic_fee": 4,
+    "not_legacy_cap38_q_controller": true
+  },
+  "binary64_comparison": {
+    "source": "finite_binary64_le.hia",
+    "signature": "finite_le(u64,u64)->u32",
+    "operations": 29,
+    "functions": 1,
+    "blocks": 1,
+    "abi_words": 2,
+    "workload": "PREDICATE_WORKLOAD.json",
+    "cases": 256,
+    "finite_tests_cover_all_bit_patterns": false,
+    "results": {"false": 0, "true": 1, "invalid_nonfinite": 2},
+    "signed_zero_equal": true,
+    "floating_arithmetic_in_hia": false,
+    "learned_tree_thresholds_supplied": false
+  },
+  "required_results_per_source": [
+    "retained original source and workload",
+    "frozen context and scoped Core admission",
+    "actual direct shared emit and original object",
+    "encoding_check of exact image",
+    "independent native_artifact lowering_refinement",
+    "all 256 actual native workload cases",
+    "unchanged baseline identity when used, with no optimization claim",
+    "complete original stdout/stderr/failure/cost and stop state"
+  ],
+  "execution_budget_per_source": {
+    "max_candidates": 1,
+    "max_model_tokens": 0,
+    "max_memory_bytes": "268435456",
+    "max_native_wall_ms": 30000,
+    "max_total_wall_ms": 180000
+  },
+  "claims_not_made": [
+    "F64 linear critic executes in HIA",
+    "current native executor already transfers Prepared400",
+    "new model inference or production adoption occurred",
+    "integer Core-to-machine proof proves IEEE or whole-model semantics",
+    "tree thresholds, tree fee or risk selection can be changed by this gate",
+    "finite binary64 boundary tests are exhaustive",
+    "HIA or abstract units imply a performance gain"
+  ]
+}

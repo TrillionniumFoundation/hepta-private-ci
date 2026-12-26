@@ -1,0 +1,332 @@
+{
+  "schema": "natural400.remaining-head-actual-handoff.v1",
+  "source_commit": "d77cc7cccefe5a5d5aa291c39c133ee83eea6fb4",
+  "source_manifest_sha256": "8fea8c7ff4566723a621c7aba0712cdcacb080e3c01fe9dbe2db9d6a6a2477f9",
+  "job_id": "1a2b2ccc398-d253-30435",
+  "normal_terminal": {
+    "at_unix_ms": 1798296153485,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b2ccc398-d253-30435",
+    "launch_nonce": "92e4d2a8227b031d9bda14e1447bcdb8",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 585,
+        "stored": 585
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "normal_controls": {
+    "path": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1/OBSERVATION_CONTROL_ORIGINALS.json",
+    "bytes": 11865,
+    "sha256": "02c4429df7092fd2a7388c8a4c656c68db37d88cc8524c0f03560f7263985cf2"
+  },
+  "result": {
+    "path": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1/first_observation_v1/metadata/RESULT.json",
+    "bytes": 26050,
+    "sha256": "eefa02865ecf5836e93c95e5a11bf3474803116e7884656e670bc21eb55a64ba",
+    "version": "66306:32130044:26050:1798296153198371787:1798296153198371787"
+  },
+  "process": {
+    "path": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1/first_observation_v1/metadata/PROCESS.json",
+    "bytes": 7280,
+    "sha256": "eb7e053b75934d271e68edfe4deb55e83b4b628e63e98513e15d6bb2b77a940b",
+    "version": "66306:32130047:7280:1798296153248372169:1798296153248372169"
+  },
+  "child_terminal": {
+    "path": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1/first_observation_v1/CHILD_TERMINAL.json",
+    "bytes": 1122,
+    "sha256": "9d9ff15824504577d4a66da79a7e9dac8da9275106c4c381be32f21de5033d04",
+    "version": "66306:32130049:1122:1798296153321372726:1798296153321372726"
+  },
+  "outer_receipt": {
+    "path": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1/first_observation_v1/ARCHIVE_RECEIPT.json",
+    "bytes": 262,
+    "sha256": "5d043936dc038aaf88e1f869790ee0825d5a51cabf4a7d88be004062426cff70",
+    "version": "66306:32130053:262:1798296153415373444:1798296153415373444"
+  },
+  "file_manifest": {
+    "path": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1/first_observation_v1/FILE_MANIFEST.json",
+    "bytes": 9532,
+    "sha256": "6516b7879c685a14738b813f68d29c161231e3e024027a0bf80c0777deb21226",
+    "version": "66306:32130052:9532:1798296153393606816:1798296153393606816"
+  },
+  "archive": {
+    "all_member_SHA_CRC_EOF_verified": true,
+    "bytes": 76609,
+    "members": 73,
+    "path": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1/first_observation_v1.original.zip",
+    "sha256": "2b41a610b36545812c5ad683fe83959c22fe8b8b04af577016d01713fd70b553"
+  },
+  "counts": {
+    "new_HEAD_attempts": 15,
+    "observed": 15,
+    "retained": 15,
+    "HTTP200": 15,
+    "inherited_first": 1,
+    "new_GETs": 0,
+    "new_Range_requests": 0,
+    "retries": 0,
+    "substitutions": 0,
+    "source_total_bytes": "52253030373",
+    "over_old_512MiB": 15
+  },
+  "rows": [
+    {
+      "index": 0,
+      "episode_id": "P25_05",
+      "status": 200,
+      "size_bytes": 5614967064,
+      "etag": [
+        "\"59e0dc51-14ead9918\""
+      ],
+      "accept_ranges": null,
+      "origin": "inherited_original_first_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 1,
+      "episode_id": "P30_113",
+      "status": 200,
+      "size_bytes": 1110663765,
+      "etag": [
+        "\"5ea7ffcf-42336255\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 2,
+      "episode_id": "P18_08",
+      "status": 200,
+      "size_bytes": 250738851,
+      "etag": [
+        "\"59775bd7-ef1f8a3\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": false
+    },
+    {
+      "index": 3,
+      "episode_id": "P31_06",
+      "status": 200,
+      "size_bytes": 706680077,
+      "etag": [
+        "\"5a0577ea-2a1f150d\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 4,
+      "episode_id": "P29_02",
+      "status": 200,
+      "size_bytes": 1093214947,
+      "etag": [
+        "\"5a170b02-412922e3\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 5,
+      "episode_id": "P05_08",
+      "status": 200,
+      "size_bytes": 4820001334,
+      "etag": [
+        "\"5919771e-11f4b6236\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 6,
+      "episode_id": "P35_103",
+      "status": 200,
+      "size_bytes": 4582241643,
+      "etag": [
+        "\"5ea8163b-1111f756b\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 7,
+      "episode_id": "P27_101",
+      "status": 200,
+      "size_bytes": 4120358548,
+      "etag": [
+        "\"5ea78252-f597ae94\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 8,
+      "episode_id": "P10_03",
+      "status": 200,
+      "size_bytes": 6934290716,
+      "etag": [
+        "\"592ec812-19d50e11c\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 9,
+      "episode_id": "P19_06",
+      "status": 200,
+      "size_bytes": 881235390,
+      "etag": [
+        "\"59848998-348695be\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 10,
+      "episode_id": "P21_01",
+      "status": 200,
+      "size_bytes": 2612987022,
+      "etag": [
+        "\"59d6113c-9bbf048e\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 11,
+      "episode_id": "P01_103",
+      "status": 200,
+      "size_bytes": 539901275,
+      "etag": [
+        "\"5ea72b05-202e3d5b\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 12,
+      "episode_id": "P20_04",
+      "status": 200,
+      "size_bytes": 8472455139,
+      "etag": [
+        "\"59848706-1f8ff67e3\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 13,
+      "episode_id": "P23_02",
+      "status": 200,
+      "size_bytes": 6278959115,
+      "etag": [
+        "\"59d3a938-17641500b\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 14,
+      "episode_id": "P13_05",
+      "status": 200,
+      "size_bytes": 1500080154,
+      "etag": [
+        "\"59415947-5969681a\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    },
+    {
+      "index": 15,
+      "episode_id": "P24_01",
+      "status": 200,
+      "size_bytes": 2734255333,
+      "etag": [
+        "\"59db9563-a2f96ce5\""
+      ],
+      "accept_ranges": [
+        "bytes"
+      ],
+      "origin": "one_new_HEAD",
+      "over_original_full_get_cap": true
+    }
+  ],
+  "original_phase_still_FAILED": true,
+  "first_accept_ranges_unknown": true,
+  "source_checksums_unverified": true,
+  "new_GET_support_untested": true,
+  "independent_readback_scope": [
+    "Complete actual RESULT/PROCESS/CHILD_TERMINAL/FILE_MANIFEST/ARCHIVE_RECEIPT normal binary reads with individual SHA and EOF.",
+    "Result/process/child identities and ten source snapshots agree with actual FILE_MANIFEST.",
+    "Full ZIP member SHA/CRC/EOF was performed by the frozen outer; this later readback has not rerun ZIP decompression."
+  ],
+  "next_scope": "Only source preparation for independent bounded Range; original private annotation window rule must be used; no media GET authorized by this completion."
+}

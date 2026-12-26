@@ -1,0 +1,54 @@
+{
+  "cases": 480,
+  "candidate_rejects": 240,
+  "native_mismatches": 0,
+  "both_native_returned": true,
+  "vm_native_values_equal": true,
+  "native_total_ns": {
+    "baseline": "1082941",
+    "candidate": "1101136"
+  },
+  "planned_workload_complete": true,
+  "scope": "frozen workload return/trap behavior; VM first-trap/resource observations recorded separately",
+  "model_counts": {
+    "core_terminal_paths": 6,
+    "decoded_instructions": 364,
+    "machine_terminal_paths": 41,
+    "maximum_observed_stack_bytes": 728,
+    "symbolic_machine_steps": 2100
+  },
+  "solver_checks": [
+    {
+      "name": "caller_contract_nonvacuous",
+      "expected": "sat",
+      "result": "sat"
+    },
+    {
+      "name": "machine_memory_access_bounds",
+      "expected": "unsat",
+      "result": "unsat"
+    },
+    {
+      "name": "sysv_stack_alignment_and_preservation",
+      "expected": "unsat",
+      "result": "unsat"
+    },
+    {
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "expected": "unsat",
+      "result": "unsat"
+    },
+    {
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "expected": "unsat",
+      "result": "unsat"
+    }
+  ],
+  "full_search_cost_complete": false,
+  "external_costs_complete": false,
+  "cost_scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+  "context_tool_wall_ns_before_evaluation": "2000725873",
+  "evaluation_wall_ns_through_report": "10502668344",
+  "native_child_wall_ns": "282312352",
+  "all_query_files_retained": true
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.qvi.finite-recursive-source.v1",
+  "files": {
+    "PROTOCOL.json": {
+      "bytes": 5022,
+      "sha256": "d03d35d6da0aeb0d90d6c509ad61bccb3544a972849c6008a6960c23f0ec31de"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 11727,
+      "sha256": "ae647fbabc3a4e7748292035a4d3c6550fc22179f2debaf2a1955e00192135b2"
+    },
+    "dependencies.py": {
+      "bytes": 2570,
+      "sha256": "a1ac281ee2d166dab19b2e7986b348175f803cee587d3687531be7115207657f"
+    },
+    "qualification_gradients.py": {
+      "bytes": 9201,
+      "sha256": "91af337161ae167a1394be2c8bfff4f884ea4f959e066f2ea0cb29dc7dacfbf4"
+    },
+    "qualification_math.py": {
+      "bytes": 3913,
+      "sha256": "5add289d53be3dd41dec16c7641b513c552d3181075359b0903472842be75317"
+    },
+    "recursive_adjoint.py": {
+      "bytes": 4949,
+      "sha256": "b733e50af14e30bb25cdfed720a83e12c289d93e58b0f5423b7fbce323597be9"
+    },
+    "recursive_kernel.py": {
+      "bytes": 2608,
+      "sha256": "b11a6627a62e6fcd2f10f70f4cb2eec4337b28185d8ddfb2fc9f2b094380839d"
+    },
+    "recursive_objective.py": {
+      "bytes": 4794,
+      "sha256": "1737d2c9f620275e779bb3cd10e283326d57c5f3770a3dad212fc742545d49a9"
+    },
+    "verify_recursive_control.py": {
+      "bytes": 2964,
+      "sha256": "3f29fab8789cff6919f8c9322aef0fba51af3180bb2e3749f4b1345fb6bd4735"
+    }
+  },
+  "reference_source_commit": "47f47a91152ccacad4de113a776370326c1e2c13",
+  "reference_qualification_sha256": "e3d61dd693b48f9d0e265c6c19815e465f89d0339ad7933f3f2fd66d1bab491a",
+  "syntax_only_checks_passed": true,
+  "scientific_execution": false,
+  "benchmark_rows_read": 0,
+  "optimizer_updates": 0,
+  "qualification_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 verify_recursive_control.py --teacher ORIGINAL_TEACHER --output NEW_OUTPUT_DIRECTORY"
+}

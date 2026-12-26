@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.fixed-commit-acquisition.author-static-review.v1",
+  "status": "SOURCE_ONLY_NO_EXECUTION",
+  "source_manifest": {
+    "bytes": 1201,
+    "sha256": "c111632386f3fbad68488c75ee1474c8333728fa76c26728dba3606af7fd96b2"
+  },
+  "coverage": [
+    "runtime_job_identity.py",
+    "acquisition_io.py",
+    "tracked_bytes.py",
+    "acquire_once.py",
+    "BASE_SOURCE_IDENTITIES.json",
+    "PLAN_FIXED.json",
+    "DESIGN_ZH.md",
+    "SOURCE_PROVENANCE.json",
+    "SOURCE_MANIFEST.json"
+  ],
+  "checks": {
+    "exact_fixed_commit_tree_and_4515_blob_metadata": true,
+    "eight_base_hashes_match_actual_immutable_tree": true,
+    "original_job_helper_unchanged": true,
+    "one_fetch_invocation_and_no_retry": true,
+    "fresh_repo_and_evidence_paths": true,
+    "normal_system_credential_helper_not_disabled": true,
+    "credential_values_not_inspected": true,
+    "raw_stream_retention_before_returncode_validation": true,
+    "individual_finalization_actions_attempted": true,
+    "all_tracked_files_raw_git_blob_and_sha256_plan": true,
+    "full_archive_rehash_plan": true
+  },
+  "actual_python_ast_or_compile": false,
+  "actual_git_fetch_or_checkout": false,
+  "actual_hia_or_solver": false,
+  "git_ref_mutation": false,
+  "independent_peer_review": false,
+  "limitations": [
+    "This is author static inspection, not a runtime success claim.",
+    "Git and Python 300-second host supervision is required; parent I/O is not hard-preempted by the 270-second admission clock.",
+    "512 MiB is a monitored and post-stage admission; it is not a new kernel disk quota.",
+    "Credential helper remains normal and host Git access has not been tested.",
+    "The actual complete ZIP may be unavailable on hard kill or storage failure; preserve the available prefix and report failure.",
+    "Root must publish and directly observe actual host exit and complete logs; a work_completed RESULT or caller-supplied source commit alone is not success."
+  ]
+}

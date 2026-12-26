@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.kr-strong-response-independent-review.v1",
+  "reviewer": "/root/repo_audit",
+  "decision": "NO_BLOCKER_FOUND_WITHIN_STATED_FINITE_PARAMETER_PROFILE",
+  "identities": [
+    {
+      "blob": "57039efbdc6065dd7b657fdb31ba8cb26b9e29f7",
+      "role": "KR_SUPPLEMENT",
+      "bytes": 29956,
+      "sha256": "862607949bd91fc41b44e9e961288f5e572d8eadef1de9fa0933d3efd06b3aa7",
+      "lines": 602,
+      "coverage": "complete text"
+    },
+    {
+      "blob": "18956016a432ce21dcd827dd39d897936556fa62",
+      "role": "FORWARD_PARENT",
+      "bytes": 36979,
+      "sha256": "1ab11d34872029d97f1f647271016341e22d88ac48cafeaddbe9906f8145a5e3",
+      "lines": 788,
+      "coverage": "complete text"
+    }
+  ],
+  "checked": [
+    "K2-K3 full record/common dominating measure",
+    "K4-K8 Girsanov Frechet derivatives and constants",
+    "K12-K18 cutoff signs, Gaussian constants, uniform Taylor and countable-additive TV limit",
+    "K19 signed-measure factor two",
+    "K20-K22 joint drift/reset derivative continuity",
+    "K23-K27 uniform-time active response and L1 first-exit densities",
+    "K28-K31 release/source mixed remainder",
+    "finite-dimensional L1 derivative uniform integrability",
+    "K32-K34 open-domain differentiable fixed point",
+    "fixed-step FIFO derivative continuation",
+    "K35-K37 weak tangent and mass account"
+  ],
+  "must_retain_assumptions": [
+    "fixed D,L,tau,r and switching times",
+    "finite-dimensional open parameter family",
+    "actual forward active/age/release bounds common on parameter neighborhoods",
+    "positive common reset margin",
+    "tests C1 into corresponding Linfinity function norms",
+    "input C1 into time Linfinity",
+    "no instantaneous flux or hidden-target feedback"
+  ],
+  "blocking_findings": [],
+  "new_execution": {
+    "imports": 0,
+    "numerical_calls": 0,
+    "model_calls": 0,
+    "solver_calls": 0,
+    "rog_calls": 0,
+    "ref_mutations": 0
+  },
+  "not_claimed": [
+    "F64 or finite-grid convergence",
+    "flux derivative Linfinity or pointwise",
+    "particle hitting-time pathwise derivative",
+    "unrestricted L1 source product-space C1",
+    "joint target/output law or control optimum",
+    "new scientific run"
+  ],
+  "historical_parent_unchanged": true
+}

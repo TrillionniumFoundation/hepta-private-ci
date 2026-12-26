@@ -1,0 +1,11 @@
+--- v2/n4_meter.py
++++ finalizer_revision_v1/n4_meter.py
+@@ -83,7 +83,7 @@
+ 
+     def finish(self):
+         self.store.event("final_actual_counts",self.record())
+-        self.store.event("complete_return_index",{"calls":self.completed,
++        self.store.event("complete_return_index",{"calls":{str(call_id):row for call_id,row in sorted(self.completed.items())},
+             "captures_attempted":self.store.capture_sequence,
+             "last_return_sha256":self.store.last_return_sha256,
+             "total_raw_bytes":self.store.bytes})

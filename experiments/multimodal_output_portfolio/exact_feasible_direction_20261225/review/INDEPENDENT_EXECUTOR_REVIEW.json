@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.independent-source-review.exact-direction-executor.v1",
+  "reviewer": "repo_audit",
+  "verdict": "No blocking defect found within the fixed stdlib single-child scope; not an execution claim",
+  "executor_manifest": {
+    "bytes": 389,
+    "sha256": "d3b64ed125ef590096cb852858d28c30476cbeb8a9b82348aae4eab9c6fc8291"
+  },
+  "files": {
+    "execute_once.py": {
+      "bytes": 5349,
+      "sha256": "ea77a30f985f99ce28ea24140727e3d52deeef12d5a19195c611936674f573b8"
+    },
+    "PLAN_FIXED.json": {
+      "bytes": 1045,
+      "sha256": "ca42863f7ceb1c29a780cc2361854a97d3b660ed8f13a9d2f1cecd5fa5e2d455"
+    },
+    "EXECUTOR_MANIFEST.json": {
+      "bytes": 389,
+      "sha256": "d3b64ed125ef590096cb852858d28c30476cbeb8a9b82348aae4eab9c6fc8291"
+    }
+  },
+  "scientific_manifest_sha256": "86e5f0506bc91e904e69757d50216298dee4dfdf7318f3ce18f6428affae8ed5",
+  "coverage": [
+    "Read all 75 executor lines, exact fixed plan and manifest; verified both executor member bytes, all frozen scientific members and actual child executable SHA",
+    "Popen starts a new session; absolute remaining time subtracts startup from monotonic start before Popen; timeout and BaseException kill the process group then wait",
+    "Exactly one Popen, no retry loop; create-only execution directory, stdout/stderr, plan, receipt and archive preserve the first attempt",
+    "Complete scientific source snapshot and executor snapshot retained before launch; returned child logs, durable qualification journal and partial outputs enter full byte manifest and ZIP",
+    "30 seconds bounds child launch/wait scope; snapshots and archive collection are outside that limit; no hard scheduling latency guarantee",
+    "Frozen qualification contains no background subprocesses; not a general supervisor for malicious detached descendants",
+    "External supervisor termination or storage failure can prevent final ZIP completion; create-only raw prefix remains; no retry permission."
+  ],
+  "operations": {
+    "python_ast_parse": 1,
+    "file_hash_readback": true,
+    "executor_imports": 0,
+    "child_launches": 0,
+    "qualification_runs": 0,
+    "model_runs": 0,
+    "scientific_source_changes": 0
+  },
+  "prior_scientific_review": "REVIEW_REPAIR_ADDENDUM.json SHA374e3eff4743e0ca534eaa7aa226e0a5a84dd803f690a38902da7ed8caf898f5"
+}

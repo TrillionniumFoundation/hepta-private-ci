@@ -1,0 +1,15 @@
+{
+  "schema": "hepta-hia-full400-code-independent-static-review-v2",
+  "status": "no_blocking_defect_found_in_compatibility_revision",
+  "source_manifest_sha256": "8a86fc814bb83cfd71b7989d3a517eb42281aef827a2d23b7b59c748d5c9d56b",
+  "predecessor_static_review_sha256": "87e5b92dc4101de3054587d44cac4dcd43c84b31e32d9c782578f116430e87b7",
+  "predecessor_actual_failure_retained": true,
+  "execution_files_hash_checked": 19,
+  "workload_input_manifest_native_bytes_unchanged": true,
+  "elf_loaded_by_reviewer": false,
+  "model_executions_by_reviewer": 0,
+  "source_mutations_by_reviewer": false,
+  "finding": "The new target-specific Linux x86_64 constants match local linux/fcntl.h, asm-generic/fcntl.h and glibc fcntl-linux.h. Existing fcntl exports, when present, must agree. The standard fcntl calls, successful F_GET_SEALS equality requirement, same sealed ELF bytes and cleanup on error are retained. This handles omitted Python macro exports without relaxing the actual sealing check.",
+  "unchanged_science": "The other three executable diffs are version identity strings only. The 172-trace workload, exact policy, model, probability law, costs and comparison gates retain their prior frozen identities.",
+  "scope": "Static compatibility review only. Actual successful kernel sealing/ELF calls/physical paths remain to be observed in this separately identified execution."
+}

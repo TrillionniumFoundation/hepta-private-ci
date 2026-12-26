@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.natural400.rb.execution_plan.v2",
+  "role": "explicit_io_or_qualify_no_automatic_sequence",
+  "source_manifest_sha256": "722bbbce7c53704ac8963104ec6c6a30273e77329fb8fb5f895ee9e20dce4173",
+  "actual_publication_commit": "REQUIRED_AT_FIRST_EXECUTION_NO_PLACEHOLDER_ACCEPTED",
+  "science_entry": "run_qualification.py",
+  "executor_entry": "execute_once.py",
+  "logical_run_count": 1,
+  "retry": 0,
+  "child": {
+    "python_flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "cpu_soft_hard_seconds": [
+      40,
+      45
+    ],
+    "address_space_bytes": 268435456,
+    "file_size_bytes": 33554432,
+    "cooperative_seconds": 50,
+    "popen_wait_seconds": 60,
+    "kill_wait_seconds": 3,
+    "nice": 15,
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "operator": {
+    "timeout_seconds": 90,
+    "cpu_percent": 100,
+    "memory_bytes": 536870912,
+    "nice": 15
+  },
+  "result": {
+    "expected_cases": 21,
+    "expected_fd_comparisons": 12,
+    "expected_named_math_returns": 2926,
+    "old_model_or_codec_replays": 0,
+    "actual_child_exit_zero_and_complete_archive_required": true
+  },
+  "storage": {
+    "science_original_json_bytes": 16777216,
+    "single_json_record_bytes": 2097152,
+    "control_reserve_bytes": 131072,
+    "archive_post_creation_bytes": 33554432,
+    "no_guarantee_that_fixed_resource_limits_suffice": true
+  },
+  "precondition": "Root full source review and immutable publication; first only independent role io. Root must directly admit its actual successful exit and complete archive before separately authorizing role qualify. No automatic followup or retry.",
+  "roles": [
+    "io",
+    "qualify"
+  ],
+  "intended_output_basename_by_role": {
+    "io": "first_io_qualification_r2_q1",
+    "qualify": "first_qualification_r2_q1"
+  },
+  "io_result": {
+    "expected_cases": 6,
+    "expected_fake_write_calls": 7,
+    "expected_injected_ack_write_calls": 2,
+    "scorer_calls": 0,
+    "model_calls": 0,
+    "scientific_modules_imported": 0
+  }
+}

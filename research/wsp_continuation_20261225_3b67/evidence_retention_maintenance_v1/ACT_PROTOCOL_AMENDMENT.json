@@ -1,0 +1,42 @@
+{
+  "authorization_scope": "The synthetic maintenance qualification does not authorize another actual 72-head run",
+  "base_commit": "d6fe5ded0b7c7e4f018f4d1b359e344b790a3783",
+  "base_source_path": "research/wsp_continuation_20261225_3b67/act_head_real_noop/NOOP_SOURCE.py",
+  "old_source_entry": "Replace the old NOOP_SOURCE.py/PLAN.zh.md source-file entries with the new entry/helpers/DESIGN.zh.md; preserve the complete old protocol bytes in its original archive",
+  "original_private_protocol": {
+    "bytes": 6942,
+    "sha256": "4d649451a07a62de4a78df6611f8762d345c8fe6fc44808bc1ff73b20ba620e7"
+  },
+  "required_new_fields": [
+    "retention_profile",
+    "new protocol publication identity",
+    "fresh output directory",
+    "separately pinned outer launcher for ACT_NOOP_V2.py"
+  ],
+  "retention_profile": "hepta.act-head-return-retention.v1",
+  "schema": "hepta.act-return-retention.future-protocol-recipe.v1",
+  "source_files": [
+    "ACT_NOOP_V2.py",
+    "wsp_retention_io.py",
+    "head_return_retention.py",
+    "tensor_return_snapshot.py",
+    "reference/integrity.py",
+    "reference/resident_action_v2_research.py",
+    "reference/resident_model.py",
+    "DESIGN.zh.md"
+  ],
+  "source_pins_from": "Complete new SOURCE_MANIFEST.json, never a replacement hash asserted to be the old scientific source",
+  "status": "declarative_only_no_private_protocol_read_or_written",
+  "unchanged_fields": [
+    "input_files",
+    "base_contract",
+    "expected_calls",
+    "roles",
+    "label_binding",
+    "torch",
+    "numpy",
+    "resource_request",
+    "environment_recovery",
+    "paths to private input/model/environment"
+  ]
+}

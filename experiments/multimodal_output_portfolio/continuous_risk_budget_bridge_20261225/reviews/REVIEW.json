@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "result": "The tower identity retains the joint target/output/decoder-cost law; C_tau must be F_tau-measurable. No conditional independence is used.",
+      "scope": "(4)–(5)"
+    },
+    {
+      "result": "The finite-variation product has drift -exp(eta*C)*kappa, with no covariance correction. Class-D supermartingale and bounded stopping justify the conditional optional-stopping inequality.",
+      "scope": "(6)–(10), forward implication"
+    },
+    {
+      "result": "K is bounded under the stated bounded-time/rate/terminal-kernel hypotheses; Delta is nonnegative F0-measurable and bounded. N=E[K|Ft]+Delta is bounded, nonnegative, and starts at m0. Brownian representation yields square-integrable H; Gamma=exp(-eta*C)*H remains square-integrable. K is F_tau-measurable, so the construction stops at tau and M_tau=L_tau+exp(-eta*C_tau)*Delta. No uniform pointwise Gamma bound follows.",
+      "scope": "(11), converse"
+    },
+    {
+      "result": "The equality of feasible physical strategies implies equality of supremum values, conditional on each original NDU being well posed. No optimal policy existence is inferred. A general filtration requires its full martingale component, including jumps; no Brownian PDE follows without the added representation assumption.",
+      "scope": "Corollary 3 and section 3.1"
+    },
+    {
+      "result": "For costs measurable with respect to X, the outer exponential-moment allocation is a correct standalone tower decomposition and its converse uses the exact conditional moment. It does not permit averaging conditional CEs, moving decoder costs outside the exponential, or fixing a common m0 without restricting the problem.",
+      "scope": "(12)–(13)"
+    },
+    {
+      "result": "The joint diffusion matrix [sigma;Gamma^T] gives cross term (sigma*Gamma)^T V_sm with coefficient one, plus one-half ||Gamma||^2 V_mm. The BSDE coefficient is sigma^T V_s + Gamma V_m. The drift signs for B and M and the maximization convention agree with the BSDE sign.",
+      "scope": "(14)–(17)"
+    },
+    {
+      "result": "The obstacle is restricted to points where Emit and continuation are both admissible. An infeasible terminal state cannot be assigned the Emit value. Larger m enlarges the policy set, hence V is nondecreasing in m. Unbounded Gamma and the viability boundary prevent automatic inheritance of prior bounded-control comparison/convergence results.",
+      "scope": "(18), feasibility, unbounded controls"
+    },
+    {
+      "result": "Branch-dependent paid cost multiplies each child moment by exp(eta*d). A deterministic parent cost discounts the available child budget by exp(-eta*d), consistent with the continuous drift. Exact fixed-policy conditional child moments prove the converse; fixed hidden laws require shared-policy per-law budgets rather than nodewise law replacement.",
+      "scope": "(19)–(20)"
+    }
+  ],
+  "conclusion": "Theorem 2 and the displayed identities are correct under their stated assumptions. One initial-information alignment condition must be explicit when using section 4 budgets as section 3 initial auxiliary states.",
+  "coverage": "All sections 1–9 and equations (1)–(20), including both directions of Theorem 2, outer context allocation, covariance/BSDE terms, stopping and finite-tree conditions.",
+  "findings": [
+    {
+      "exact_counterexample": "Let X be constant, an initial observed fair coin U belong to F0, tau=0, C=0, L=1 on U=0 and L=3 on U=1, and m0(X)=2. Then (12) holds with equality, but E[L|F0]=L exceeds 2 on U=1; M0=2 cannot satisfy the tau=0 terminal inequality on that event. This is an analytic example, not an executed numerical test.",
+      "id": "INITIAL_INFORMATION_ALIGNMENT",
+      "issue": "Theorem 2 conditions on complete F0, while (12) conditions on sigma(X). If F0 strictly contains sigma(X), the weaker conditional-X bound does not imply the theorem’s conditional-F0 bound for the same m0(X). The standalone statements remain valid, but their direct composition needs this alignment.",
+      "location": "section 4 used together with Theorem 2",
+      "minimal_resolution": "For this section declare F0=sigma(X), with deterministic known encoder output/cost, or replace X everywhere in the budget conditioning by the complete initial observable variable I0 with sigma(I0)=F0 and C_enc measurable with respect to I0. A stochastic encoder’s observed outcome and paid cost then belong to I0. Preserve the distinction between pooled and pointwise risk contracts.",
+      "severity": "narrow integration assumption gap"
+    },
+    {
+      "id": "DECODER_HARD_RESOURCE_SCOPE",
+      "issue": "The exponential moment includes random decoder cost, but it does not itself ensure a pathwise hard-resource limit. The text correctly retains a separate decoder admission condition; a future implementation must define a valid reservation/support bound or controlled decoder for all possible realizations. No such implementation is certified by this proof.",
+      "location": "section 5 Emit admission and section 7 inference",
+      "severity": "scope clarification, not a displayed-formula defect"
+    }
+  ],
+  "method": "Read-only symbolic review of the supplied self-contained proof. No numerical/model/library scientific imports or experiments; external bibliography was not independently read.",
+  "not_certified": [
+    "External cited papers’ exact theorems",
+    "Markov sufficiency of a learned encoder or a 400-coordinate state",
+    "Dynamic-programming measurable selection or viscosity comparison for unbounded Gamma",
+    "Uniform Gamma truncation or general HJB convergence",
+    "Learned joint-law calibration",
+    "Natural multimodal generation benefit",
+    "HIA execution or floating-point equivalence"
+  ],
+  "reviewer": "repo_audit",
+  "schema": "hepta.risk-budget-bridge.independent-review.v1",
+  "scientific_execution": 0,
+  "source": {
+    "bytes": 18210,
+    "lines": 319,
+    "path": "/tmp/hepta_risk_budget_bridge_29c21622cfa1/THEORY_ZH.md",
+    "sha256": "2153f0768e42fbb1847e75b5439cbbc91d1a4dc7520f5ff5056ed409bc129340"
+  },
+  "source_mutations": 0
+}

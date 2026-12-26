@@ -1,0 +1,44 @@
+{
+  "additional_model_or_reverse_or_fd_calls": 0,
+  "all_changed_paths": [
+    "PROTOCOL.json",
+    "SOURCE_MANIFEST.json",
+    "execution/EXECUTOR_MANIFEST.json",
+    "execution/PLAN_FIXED.json",
+    "optional_qualification_math.py"
+  ],
+  "changed_scientific_members": [
+    "PROTOCOL.json",
+    "optional_qualification_math.py"
+  ],
+  "executor_manifest": {
+    "bytes": 622,
+    "sha256": "1f90c8de14e52d3e17fe0273985ebe6f8276b03705082fc331ff6a6a6af7d974"
+  },
+  "omissions": 6,
+  "origin": "root full source review before first execution",
+  "original_library_file_id": "libfile_fde3_f-1b9818f7c7788191a6f3e29e4e7dbca2_8da960a3c0b48191a74898256d846263",
+  "original_source_zip_sha256": "1bfc693116fce97e7c68efd73a9bb4e33049665251230d8019e08a135e7f2ad7",
+  "parameters_hyperparameters_steps_and_prices_unchanged": true,
+  "patch": {
+    "bytes": 6289,
+    "sha256": "0cec496821c0815438ac74360c1dc414a004365cd4af5ec19bd65ef3ace76407"
+  },
+  "prior_executor_sha256": "4eee92ae9308493a74320d4e4837c98670d43c240cfd61ea43c8bf47c8a3c612",
+  "prior_science_manifest_sha256": "63f394409177297ae3714982094c08b2263f310f727d64a873705bc74a375497",
+  "reason": "The previous omission max-gap check established differing gradients only. New witness compares each bad gradient to the same 14 already-saved external FD scalars, before any acceptance claim.",
+  "rule": "Common fixed denominator max(1,abs(good pairing),abs(central)); one of 14 bad errors must exceed max(10*good scaled error,1e-10). Original max-gap test retained.",
+  "schema": "hepta.optional-query.prefreeze-omission-repair.v2",
+  "science_manifest": {
+    "bytes": 7738,
+    "sha256": "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba"
+  },
+  "scientific_executions": 0,
+  "static_compile_without_execution": 35,
+  "unchanged_full_graphs": 29,
+  "unchanged_refusals": 18,
+  "unchanged_scalar_fd_comparisons": 28,
+  "unchanged_scientific_members": 45,
+  "unchanged_static_prefixes": 1,
+  "witnesses_per_omission": 14
+}

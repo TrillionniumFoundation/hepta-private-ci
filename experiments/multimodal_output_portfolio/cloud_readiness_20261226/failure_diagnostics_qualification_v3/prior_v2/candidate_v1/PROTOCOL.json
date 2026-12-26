@@ -1,0 +1,75 @@
+{
+  "schema": "cloud-readiness-diagnostics.source-only.v1",
+  "prior": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "3cd48e7eee32c19e445c1b333c8e279f4b99df96",
+    "prefix": "experiments/multimodal_output_portfolio/cloud_readiness_20261226/all_configured_t4_v1",
+    "job_id": "1a2b1b1c47e-d253-2e2ad",
+    "original_pairs": 6,
+    "original_ready": 0,
+    "original_failure_unchanged": true
+  },
+  "scope": {
+    "actual_error_cause": "unknown",
+    "proven_defect": "safe diagnostic information discarded",
+    "deployment": false,
+    "network_calls": 0,
+    "credential_reads": 0,
+    "auth_changes": 0,
+    "allocations": 0,
+    "new_evaluate_calls": 0,
+    "science_runs": 0,
+    "git_refs_changed": 0
+  },
+  "qualification": {
+    "state": "NOT_EXECUTED",
+    "cases": 26,
+    "groups": {
+      "colab": 8,
+      "kaggle": 6,
+      "projection": 6,
+      "launcher_router": 6
+    },
+    "cli": "/usr/bin/python3 -I -S -B qualify_diagnostics.py --source <owned-candidate-dir> --output <fresh-owned-output-dir>",
+    "limits": {
+      "wall_seconds": 30,
+      "cpu_cores": 1,
+      "memory_bytes": 268435456,
+      "output_bytes": 1048576
+    },
+    "real_network": false,
+    "real_provider": false,
+    "real_sdk_imports": false,
+    "actual_source_subsets": true,
+    "retention": "one fsynced row before assert, final result, first failure stops"
+  },
+  "deployment": {
+    "state": "NOT_AUTHORIZED_OR_PERFORMED",
+    "route": "normal owner-reviewed new release with complete identity manifests",
+    "in_place_release_edits": false,
+    "modify_owner": false,
+    "lower_guards": false,
+    "automatic_install": false
+  },
+  "conditional_live_validation": {
+    "state": "PLAN_ONLY_REQUIRES_ROOT_RELEASE_AND_AUTHORIZATION",
+    "normal_jobs": 1,
+    "serial_provider_account_observations": 2,
+    "accounts": [
+      {
+        "provider": "colab",
+        "account": "qiqian"
+      },
+      {
+        "provider": "kaggle",
+        "account": "qiqian"
+      }
+    ],
+    "official_entry": "/home/qian-qi/.local/bin/hepta-compute evaluate --provider PROVIDER --account qiqian --accelerator T4 --timeout 20 --json",
+    "no_allocations": true,
+    "no_retries": true,
+    "no_six_pair_repeat": true,
+    "credential_refresh_scope": "normal OAuth implementation may refresh; cannot label strictly mutation-free",
+    "retain": "original request, normal terminal and full streams; semantic diagnostic enums only"
+  }
+}

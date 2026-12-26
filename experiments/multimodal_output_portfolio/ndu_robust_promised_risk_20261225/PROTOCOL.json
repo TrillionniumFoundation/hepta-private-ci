@@ -1,0 +1,257 @@
+{
+  "schema": "hepta.robust-promised-risk.protocol.v1",
+  "profile": "hepta.ndu.robust-promised-moment.rectangular-binary.v1",
+  "source_state": "unexecuted; complete publication and explicit first-run release precede every scientific execution",
+  "purpose": "Exact finite rectangular risk promises with complete possible-event witnesses and separate frozen nominal NDU ranking",
+  "old_promise_unchanged": {
+    "commit": "9733331d821574d7f718f61cf384b88b87ac04c9",
+    "source_manifest_sha256": "34e13ff35149d3e77fa3441e2f0ecd5422cb54faabb9529e9d33aaed63900093",
+    "qualification_repeated": false
+  },
+  "law_contract": {
+    "one_static_unknown_target": true,
+    "possible_true_laws": "Every actually positive visible history/action and terminal conditional moment must satisfy the declared bounds; this membership is an assumption, not inferred or calibrated here.",
+    "rectangular_ambiguity": "All local probability and terminal-moment parameters vary independently; this may overapproximate the compatible same-target law subset.",
+    "probability": "exact Fraction 0<=lower<=nominal<=upper<=1",
+    "tv_radius": "exact Fraction in [0,1]; clip nominal +/- radius to [0,1]",
+    "possible_events": "minus iff lower<1;plus iff upper>0",
+    "required_children": "Every possibly positive event has an explicit child, including nominally zero events and events absent under the selected worst-moment endpoint.",
+    "universal_zero_event": "child=None only when that event is impossible throughout the interval",
+    "terminal_moment_interval": "0<lower<=upper, exact Fraction; bounds on the complete conditional remaining net-return exponential moment",
+    "current_external_fee": "known per visible branch; factor in [1,4]",
+    "input_law_identity": "provenance only, not authentication or a proof of compatibility",
+    "nominal_zero_extension": "declared_bookkeeping_at_nominally_impossible_histories; all successor utilities/laws are declared but root nominal weighting is zero, not a recovered true conditional law"
+  },
+  "objective_and_budget": {
+    "external_backup": "max over p in {lower,upper} of (1-p)*factor_minus*child_upper_minus+p*factor_plus*child_upper_plus",
+    "endpoint_tie": "lower probability endpoint first",
+    "hard_work": "local_work + max child_work over the entire possible-event support",
+    "ndu_ranking": "unchanged frozen weighted implicit cubic at nominal p; current NDU fee outside the backup",
+    "nominal_zero_kernel_call": "pass None to the original NDU kernel for an exactly nominal-zero event while retaining its risk/work/execution child",
+    "ndu_coefficients": "external fixed 8-feature network from upstream; no trained preference weights",
+    "selection": "upper_moment<=risk_budget and max_work<=hard_cap, then greatest nominal NDU; first exact F64 tie in fixed enumeration order",
+    "policy_class": "all complete deterministic visible-history policies; no dominance pruning or action-lottery convexification",
+    "baseline": "including baseline and budgeting its rectangular worst moment guarantees baseline feasibility and nondecreasing nominal score; neither per-law paired noninferiority nor tight compatible-subset comparison follows",
+    "true_law_ndu_optimum_claim": false
+  },
+  "finite_limits": {
+    "max_nodes": 31,
+    "max_depth": 4,
+    "max_actions_per_history": 3,
+    "max_records": 20000,
+    "rational_numerator_denominator_bits": 4096,
+    "hard_work_cap_range": [
+      1,
+      16
+    ],
+    "local_work_range": [
+      1,
+      16
+    ],
+    "terminal_nominal_utility_range": [
+      0,
+      1
+    ],
+    "nominal_ndu_fee_range": [
+      0,
+      0.1
+    ],
+    "preference_feature_range": [
+      -8,
+      8
+    ],
+    "original_ndu_child_box": [
+      -0.35,
+      1
+    ],
+    "numeric_domain": "Risk intervals/moments never use binary64 to decide feasibility. A positive nominal probability still must be representable to the unchanged NDU kernel; inherited failures remain explicit.",
+    "resource_failure": "raise rather than returning a partial frontier"
+  },
+  "fixed_primary_cases": [
+    {
+      "name": "point_law",
+      "nominal": "1/2",
+      "lower": "1/2",
+      "upper": "1/2",
+      "point_terminals": true,
+      "factors": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "symmetric_tv",
+      "nominal": "1/2",
+      "lower": "1/4",
+      "upper": "3/4",
+      "tv_radius": "1/4",
+      "factors": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "clipped_tv",
+      "nominal": "9/10",
+      "lower": "7/10",
+      "upper": "1",
+      "tv_radius": "1/5",
+      "factors": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "nominal_zero_plus",
+      "nominal": "0",
+      "lower": "0",
+      "upper": "1/4",
+      "factors": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "nominal_zero_minus",
+      "nominal": "1",
+      "lower": "3/4",
+      "upper": "1",
+      "factors": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "risk_only_rare_plus",
+      "nominal": "0",
+      "lower": "0",
+      "upper": "1/2**1200",
+      "factors": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "universally_absent_plus",
+      "nominal": "0",
+      "lower": "0",
+      "upper": "0",
+      "factors": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "ordered_branch_fees",
+      "nominal": "2/5",
+      "lower": "1/5",
+      "upper": "4/5",
+      "factors": [
+        "1",
+        "4"
+      ]
+    }
+  ],
+  "fixture_generation": {
+    "source": "qualification_fixtures.specification",
+    "maximum_continues_per_path": 2,
+    "stop_work": 1,
+    "continue_work": 1,
+    "ndu_continue_fee": 0.02,
+    "histories": "visible binary histories of length0..2, with universally impossible children omitted",
+    "code": "2**depth+sum(bit*2**i for i,bit in enumerate(history))",
+    "terminal_lower": "(1+(code+3*output)%5)/16",
+    "terminal_upper": "lower for point_law;otherwise lower+1/8",
+    "nominal_terminal_utility": "1-float((lower+upper)/2), a declared synthetic ranking value; not claimed to be a learned or actual task NDU terminal",
+    "factors": "declared case factors at even depth and reversed factors at odd depth",
+    "preference_features": "(float(2*nominal-1),0 or last visible bit signed,depth/2,(3-depth)/3,0,0,0,0)",
+    "budget_role": "hard cap1/2/3 filters this fixed tree; it does not change utility features or target-law parameters"
+  },
+  "qualification": {
+    "primary_case_count": 8,
+    "hard_caps": [
+      1,
+      2,
+      3
+    ],
+    "case_cap_pairs": 24,
+    "oracle": "Independent complete policy syntax and explicit full endpoint assignments; sum root-to-leaf atom probabilities times all executed branch factors times leaf moment. It does not call production upper_backup or robust compilation.",
+    "terminal_endpoint_choices": "both lower/upper, not just the maximizer",
+    "endpoint_assignment_upper_bound": 38912,
+    "nominal_oracle": "independent policy recursion using the same previously qualified frozen scalar NDU kernel; not a new high-precision qualification of that scalar kernel",
+    "per_policy": [
+      "exact worst external moment",
+      "maximum work across all endpoint-law supports",
+      "nominal NDU value",
+      "complete child-policy syntax",
+      "stored adversarial witness reconstruction",
+      "all possible children remain executable"
+    ],
+    "budgets": "all distinct feasible policy upper moments, adjacent midpoints,zero,maximum plus one",
+    "numeric_risk_tolerance": "exact Fraction equality",
+    "numeric_work_tolerance": "exact integer equality",
+    "nominal_ndu_absolute_error_limit": 4e-14,
+    "semantic_groups": 7,
+    "semantic_cases": [
+      "clipped binary TV exact bound versus nonexact untruncated expression",
+      "nominal-zero possible event retained and zero-weight utility extension invariant",
+      "worst-moment endpoint support cannot replace possible-event work support",
+      "risk-only upper probability2^-1200 and exact budget distinction lost by F64",
+      "same-static-target compatible M=7/16 versus rectangular5/8 at budget1/2",
+      "worst-case baseline comparison does not imply per-law noninferiority",
+      "nominal NDU ranking can be worse under another allowed true law"
+    ],
+    "same_target_atom_fixture": "prior q=1/4,1/2,3/4;signal correct with probability3/4;output=signal;correct external exponential factor1/4;wrong factor1;query external factor1;continuous-q statement is proved algebraically, not inferred from three points",
+    "before_kernel_contract_refusals": 46,
+    "later_contract_refusals": 5,
+    "inherited_positive_nominal_underflow_refusals": 1,
+    "resource_refusals": 4,
+    "total_refusals": 56,
+    "resource_fixture": "4097-bit numerator;4097-bit denominator;32nodes;temporary record cap1 rejects the second record and is restored to20000",
+    "real_data_rows": 0,
+    "model_or_media_calls": 0,
+    "training_updates": 0,
+    "previous_qualifications_reexecuted": false
+  },
+  "execution_and_retention": {
+    "entrypoint": "PYTHONDONTWRITEBYTECODE=1 python verify_robust_promise.py --out <new-output-directory>",
+    "dependencies": [
+      "Python standard library"
+    ],
+    "first_run_after_complete_publication": true,
+    "first_run_after_root_release": true,
+    "outer_wall_cap_seconds": 120,
+    "parallel_workers": 1,
+    "new_random_draws": false,
+    "source_edits_during_execution": false,
+    "automatic_retry": false,
+    "retained_originals": [
+      "complete source/dependencies/protocol",
+      "all eight expanded fixed fixtures",
+      "admission and environment",
+      "streamed policy/oracle/budget/refusal/semantic prefix before assertions",
+      "all complete policy witnesses and independent worst endpoint assignments",
+      "all risk-breakpoint selections",
+      "counterexamples and refusals",
+      "first failure or success",
+      "stdout/stderr/exit/timeout",
+      "actual time and work counts",
+      "all produced files and hashes"
+    ],
+    "outer_wrapper": "unconditionally retain all originals on native timeout or failure; no overwrite or same-version rerun",
+    "output_directory": "must not already exist"
+  },
+  "excluded_claims": [
+    "learned calibrated posterior",
+    "population coverage of the declared intervals",
+    "same-Y compatibility of every rectangular endpoint assignment",
+    "per-law baseline noninferiority",
+    "true-law NDU optimality",
+    "randomized/global neural control optimum",
+    "full Hepta physical integration",
+    "continuous-time convergence",
+    "natural-modal quality benefit",
+    "hardware speedup",
+    "complete IEEE directed-rounding certificate"
+  ]
+}

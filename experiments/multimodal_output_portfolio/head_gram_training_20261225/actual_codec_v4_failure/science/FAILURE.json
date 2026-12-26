@@ -1,0 +1,5 @@
+{
+  "message": "module 'zlib' has no attribute '__file__'",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/source/run_gram_codec.py\", line 41, in main\n    env=environment();codec_env=environment_identity()\n                                ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/source/gt_frame_format.py\", line 71, in environment_identity\n    path=Path(zlib.__file__).resolve()\n              ^^^^^^^^^^^^^\nAttributeError: module 'zlib' has no attribute '__file__'. Did you mean: '__name__'?\n",
+  "type": "AttributeError"
+}

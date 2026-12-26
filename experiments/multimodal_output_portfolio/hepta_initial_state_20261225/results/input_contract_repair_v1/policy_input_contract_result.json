@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "synthetic_only": true,
+  "valid_ridge_roundtrips": [
+    {
+      "ridge": 0.1,
+      "native_envelope_bytes": 50652,
+      "policy_parameters_and_child_chain_preserved": true
+    },
+    {
+      "ridge": 1.0,
+      "native_envelope_bytes": 50652,
+      "policy_parameters_and_child_chain_preserved": true
+    },
+    {
+      "ridge": 10.0,
+      "native_envelope_bytes": 50656,
+      "policy_parameters_and_child_chain_preserved": true
+    }
+  ],
+  "rejected_by_both_python_and_export": [
+    "fractional_budget",
+    "floating_budget",
+    "boolean_budget",
+    "budget_vector",
+    "wrong_maximum_steps",
+    "fractional_maximum_steps",
+    "unsupported_ridge",
+    "nonfinite_ridge",
+    "ridge_vector",
+    "wrong_eta",
+    "f32_eta",
+    "integer_eta",
+    "wrong_reward_range",
+    "wrong_depth_order",
+    "floating_depths",
+    "wrong_action_order",
+    "wrong_terminal_action",
+    "wrong_model_binding",
+    "wrong_child_binding",
+    "target_vector",
+    "stale_child_parameters",
+    "nonfinite_coefficients",
+    "wrong_coefficient_shape",
+    "f32_coefficients",
+    "zero_scale",
+    "negative_scale",
+    "nonfinite_center",
+    "missing_profile_field",
+    "extra_field"
+  ],
+  "baseline_native_envelopes_identical_for_ridges": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "benchmark_or_historical_outputs_read_or_changed": false
+}

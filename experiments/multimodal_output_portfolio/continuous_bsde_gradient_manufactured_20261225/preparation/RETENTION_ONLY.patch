@@ -1,0 +1,217 @@
+--- v1/PROTOCOL.json
++++ v2/PROTOCOL.json
+@@ -76,6 +76,7 @@
+     "failure": "Nonfinite coefficients, negative stencil probabilities or nonpositive/nonfinite computed moments fail. No clamping."
+   },
+   "order": [
++    "Three pure fake-writer cases before all numerical references: partial progress, zero progress, exception. Save full fake call/prefix/progress rows before assertions; no scientific ledger calls.",
+     "2 continuous references",
+     "M ascending; ndu then external: forward+tangent, good adjoint, finite reference, retention, comparison",
+     "coordinate0..5; step2e-5 then1e-5; minus thenplus; ndu thenexternal: 48 value-only forwards, 24 saved central comparisons",
+@@ -102,8 +103,8 @@
+     "finite_gradient_coordinates_per_quantity": 48,
+     "FD_grid": 32,
+     "FD_steps": [
+-      0.00002,
+-      0.00001
++      2e-05,
++      1e-05
+     ],
+     "FD_parameter_points": 24,
+     "FD_forward_calls": 48,
+@@ -136,7 +137,7 @@
+     "scaled_error": "abs(a-b)/max(1,abs(a),abs(b))",
+     "finite_value_and_gradient": 8e-11,
+     "tangent_adjoint": 2e-11,
+-    "FD": 3e-8,
++    "FD": 3e-08,
+     "continuous_value_absolute": "<=4/M^2 for moment and utility",
+     "continuous_gradient_absolute": "<=16/M^2 for moment and utility gradients",
+     "reference_imaginary": 8e-11,
+@@ -196,7 +197,8 @@
+     "references": "all complex terms/derivative terms, values, gradients and work",
+     "comparisons": "raw arrays first, then derived comparison/refusal/witness row, then assertion",
+     "failure_IO": "Store has bounded raw quota; exception metadata attempts a separate small file. OS failure may leave only a prefix. Never call a failed write durable.",
+-    "archive": "all output+source, manifest, CRC and every SHA; preserve original even if32MiB transport gate fails"
++    "archive": "all output+source, manifest, CRC and every SHA; preserve original even if32MiB transport gate fails",
++    "raw_short_write": "write_all loops positive partial writes; zero/None/non-integer/oversized progress fails. Accepted prefix bytes are accounted as returned; completed layer advances only after both u and optional du buffers are complete. Fsync/durable retention remains separate."
+   },
+   "exclusions": [
+     "No nonzero rho/kappa credit-mass qualification.",
+@@ -205,5 +207,39 @@
+     "No old clock experiment repeated.",
+     "No empirical generation or global neural optimality claim."
+   ],
+-  "storage": "Existing Git repository project exception. Root publishes; original archive retained on authorized ROG. No Library save implied."
++  "storage": "Existing Git repository project exception. Root publishes; original archive retained on authorized ROG. No Library save implied.",
++  "source_revision": {
++    "candidate": 2,
++    "parent_manifest_sha256": "66cda798c66bdb4c092a7c97258a14efe93369caa5e98202763cc4c139b28005",
++    "kind": "raw-write retention only plus three declared pure fake-writer cases",
++    "scientific_matrix_changed": false
++  },
++  "pure_raw_write_qualification": {
++    "cases": 3,
++    "labels": [
++      "partial",
++      "zero",
++      "exception"
++    ],
++    "input_hex": "616263646566",
++    "plans": [
++      [
++        2,
++        1,
++        3
++      ],
++      [
++        2,
++        0
++      ],
++      [
++        2,
++        "exception"
++      ]
++    ],
++    "expected_virtual_attempts": 7,
++    "expected_accepted_bytes": 10,
++    "scientific_kernel_calls": 0,
++    "scope": "Fake writer only; no OS fault injection. None/non-integer/nonpositive/oversized returned progress is also rejected by the helper's explicit type/range guard, but not a separate executed fixture."
++  }
+ }
+--- v1/PROVENANCE.json
++++ v2/PROVENANCE.json
+@@ -22,5 +22,11 @@
+   "static_preparation": "Source text writes/reads, AST and compile without source import/execution, JSON parse, hashes, packaging only.",
+   "reconstruction": "Ephemeral functions runtime/store replaced during preparation. The candidate was reconstructed from visible drafts and saved to ROG; no identity to missing offline or ephemeral drafts is asserted.",
+   "publication": "Root reviews/publishes then authorizes unique first qualification. Numerical outcomes are absent.",
+-  "storage": "Existing Git-project exception; no standalone Library copy required."
++  "storage": "Existing Git-project exception; no standalone Library copy required.",
++  "prefreeze_revision": {
++    "parent_manifest_sha256": "66cda798c66bdb4c092a7c97258a14efe93369caa5e98202763cc4c139b28005",
++    "reason": "Unbuffered FileIO.write may accept only a prefix. Require complete writes or fail, account each accepted prefix byte, and advance a layer only after both u/du buffers complete. Preserve old candidate; scientific formulas/order/counts/tolerances unchanged.",
++    "old_archive_sha256": "2bcbabfcd722e8caf29204d7ff5c74d427ade6498887b0740a9314992db23528",
++    "scientific_execution": false
++  }
+ }
+--- v1/README.md
++++ v2/README.md
+@@ -33,3 +33,7 @@
+ An ephemeral functions-store replacement occurred while this candidate was incomplete. Current files were reconstructed from already visible drafts, then create-only saved to ROG. preparation/STATIC_BATCH_*.json binds actual bytes and AST/compile-only checks. No identity to lost in-memory or offline-disk drafts is claimed. Final manifests are generated from real saved bytes.
+ 
+ These are files of the existing hepta-private-ci repository project. Root owns Git publication under that storage exception. Source preparation implies neither Library upload nor scientific success.
++
++## Prefreeze retention revision 2
++
++The original candidate66cda798 is retained unchanged. Root found unchecked short returns from unbuffered writes. The new helper writes all bytes or raises, accounts each accepted prefix and advances a layer only after both buffers complete. Three separately declared pure fake-writer cases (partial, zero, exception; seven virtual attempts) precede numerical work. They are not an OS-failure experiment and do not change the56/8/20/11 scientific matrix or any tolerance. None of the new cases has run during source preparation.
+--- v1/ledger_store.py
++++ v2/ledger_store.py
+@@ -8,6 +8,17 @@
+     if isinstance(value,dict):return {str(k):plain(v) for k,v in value.items()}
+     if isinstance(value,(tuple,list)):return [plain(v) for v in value]
+     return value
++def write_all(handle,data,on_progress=None):
++    """Write the complete byte buffer or fail with its actual prefix preserved."""
++    view=memoryview(data);offset=0
++    while offset<len(view):
++        written=handle.write(view[offset:])
++        if (isinstance(written,bool) or not isinstance(written,int) or
++                written<=0 or written>len(view)-offset):
++            raise OSError("write made no valid positive progress")
++        offset+=written
++        if on_progress is not None:on_progress(written)
++    return offset
+ class Store:
+     def __init__(self,root,seconds,raw_limit=RAW_LIMIT):
+         self.root=Path(root);self.root.mkdir(parents=True,exist_ok=False)
+@@ -17,6 +28,7 @@
+         self.event("created",work_seconds=seconds,clock="monotonic")
+     def check_time(self):
+         if time.monotonic()>=self.deadline:raise ResourceError("cooperative deadline")
++    def _accepted_write(self,n):self.bytes+=n
+     def reserve(self,n):
+         if not isinstance(n,int) or n<0 or self.bytes+n>self.raw_limit:
+             raise ResourceError("raw evidence quota")
+@@ -36,8 +48,8 @@
+     def event(self,event,**fields):
+         data=(json.dumps({"sequence":self.sequence,"event":event,**plain(fields)},
+             sort_keys=True,allow_nan=False)+"\n").encode()
+-        self.reserve(len(data));self.journal.write(data);os.fsync(self.journal.fileno())
+-        self.bytes+=len(data);self.sequence+=1
++        self.reserve(len(data));write_all(self.journal,data,self._accepted_write)
++        os.fsync(self.journal.fileno());self.sequence+=1
+     def close(self):
+         if not self.journal.closed:os.fsync(self.journal.fileno());self.journal.close()
+ class Ledger:
+@@ -91,8 +103,8 @@
+     def _append(self,handle,values):
+         a=array.array("d",values)
+         if sys.byteorder!="little":a.byteswap()
+-        data=a.tobytes();self.store.reserve(len(data));handle.write(data)
+-        self.store.bytes+=len(data)
++        data=a.tobytes();self.store.reserve(len(data))
++        write_all(handle,data,self.store._accepted_write)
+     def layer(self,u,du=None):
+         self._append(self.handles[0],u)
+         if self.tangent:self._append(self.handles[1],[v for row in du for v in row])
+--- v1/qualification_raw_writes.py
++++ v2/qualification_raw_writes.py
+@@ -0,0 +1,41 @@
++"""Three pure fake-writer cases; no numerical kernel or real failure injection."""
++from ledger_store import write_all
++class FakeWriter:
++    def __init__(self,plan):
++        self.plan=plan;self.calls=[];self.accepted=bytearray()
++    def write(self,data):
++        item=self.plan[len(self.calls)]
++        self.calls.append({"requested_hex":bytes(data).hex(),"planned_return":item})
++        if item=="exception":
++            raise OSError("declared fake write failure")
++        n=min(item,len(data))
++        if n>0:self.accepted.extend(bytes(data[:n]))
++        return n
++def verify_raw_writes(store):
++    fixtures=[
++      ("partial",[2,1,3],None,6,3),
++      ("zero",[2,0],"OSError",2,2),
++      ("exception",[2,"exception"],"OSError",2,2)]
++    rows=[]
++    for label,plan,wanted,prefix,calls in fixtures:
++        writer=FakeWriter(plan);progress=[];returned=None;error=None
++        try:returned=write_all(writer,b"abcdef",progress.append)
++        except Exception as exc:error={"class":type(exc).__name__,"message":str(exc)}
++        row={"case":label,"input_hex":b"abcdef".hex(),"plan":plan,
++             "calls":writer.calls,"accepted_hex":bytes(writer.accepted).hex(),
++             "progress":progress,"returned":returned,"error":error,
++             "expected_exception":wanted,"expected_prefix_bytes":prefix,
++             "expected_calls":calls,"scientific_kernel_calls":0}
++        store.json("raw_write_qualification/"+label+".json",row)
++        rows.append(row)
++        if (None if error is None else error["class"])!=wanted:
++            raise AssertionError("write-all fixture exception: "+label)
++        if len(writer.calls)!=calls or bytes(writer.accepted)!=b"abcdef"[:prefix]:
++            raise AssertionError("write-all fixture exact prefix: "+label)
++        if sum(progress)!=prefix or (returned==6)!=(wanted is None):
++            raise AssertionError("write-all fixture progress: "+label)
++    return {"status":"passed","cases":rows,"case_count":3,
++            "virtual_write_attempts":sum(len(x["calls"]) for x in rows),
++            "virtual_accepted_bytes":sum(len(bytes.fromhex(x["accepted_hex"])) for x in rows),
++            "scientific_kernel_calls":0,
++            "scope":"Pure fake writers; no OS short-write or disk-failure experiment."}
+--- v1/run.py
++++ v2/run.py
+@@ -41,11 +41,14 @@
+     from config import COOPERATIVE_SECONDS
+     from ledger_store import Store,Ledger
+     from qualification import run
++    from qualification_raw_writes import verify_raw_writes
+     store=Store(out/"data",COOPERATIVE_SECONDS)
+     ledger=Ledger(store)
+     start=time.monotonic()
+     try:
++        raw_write_checks=verify_raw_writes(store)
+         result=run(store,ledger)
++        result["pure_raw_write_qualification"]=raw_write_checks
+         result["science_wall_seconds"]=time.monotonic()-start
+         result["environment"]=env
+         store.json("RESULT.json",result)

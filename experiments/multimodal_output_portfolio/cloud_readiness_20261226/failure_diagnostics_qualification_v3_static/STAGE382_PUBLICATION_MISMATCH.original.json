@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.stage382-source-publication-mismatch.v1",
+  "commit": "e77c41f09736a5ba6c8c75de86c11de720935acf",
+  "tree": "f26d6e26e87c03d466c0a0a139d4e76a962d2324",
+  "job": "1a2b2671bd9-d253-2f72f",
+  "status": {
+    "at_unix_ms": 1798289432608,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b2671bd9-d253-2f72f",
+    "launch_nonce": "396fe382fbacd65889682553d5403a60",
+    "log_bytes": {
+      "stderr": {
+        "seen": 517,
+        "stored": 517
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "logs": {
+    "audit_recorded": true,
+    "job_id": "1a2b2671bd9-d253-2f72f",
+    "stderr": {
+      "bytes_hex": "54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737472696e673e222c206c696e652032362c20696e203c6d6f64756c653e0a20202020636865636b726f7728726f772c64617461290a202020207e7e7e7e7e7e7e7e5e5e5e5e5e5e5e5e5e5e0a202046696c6520223c737472696e673e222c206c696e652031392c20696e20636865636b726f770a20202020617373657274206c656e2864617461293d3d726f775b226279746573225d20616e6420686173686c69622e7368613235362864617461292e68657864696765737428293d3d726f775b22736861323536225d2c726f775b2270617468225d0a20202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a417373657274696f6e4572726f723a206578706572696d656e74732f6d756c74696d6f64616c5f6f75747075745f706f7274666f6c696f2f636c6f75645f72656164696e6573735f32303236313232362f6661696c7572655f646961676e6f73746963735f7175616c696669636174696f6e5f76332f7072696f725f76322f63616e6469646174655f76312f7072696f725f61637475616c2f524f4f545f5245564945572e6a736f6e0a",
+      "eof": true,
+      "next_offset": 517,
+      "offset": 0,
+      "size": 517,
+      "text": "Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\n    checkrow(row,data)\n    ~~~~~~~~^^^^^^^^^^\n  File \"<string>\", line 19, in checkrow\n    assert len(data)==row[\"bytes\"] and hashlib.sha256(data).hexdigest()==row[\"sha256\"],row[\"path\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v3/prior_v2/candidate_v1/prior_actual/ROOT_REVIEW.json\n"
+    },
+    "stdout": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    }
+  },
+  "source_diff": [
+    {
+      "path": "prior_v2/candidate_v1/prior_actual/ROOT_REVIEW.json",
+      "originalSHA": "493731ccaece630da1cc5acd15e410f981f568721da6fe1408d325c9d87920d8",
+      "publishedSHA": "e1788b5c93c1d64c065513738da8d76954cc73e0594a7610df8603b4be981d20"
+    }
+  ],
+  "cause": "Root metadata update selected first path ending /ROOT_REVIEW.json instead of exact v3_static path, touching one historical frozen review.",
+  "scientific_runs": 0,
+  "production_changes": 0,
+  "correction": "Restore historical member from complete immutable source packet and update only exact separate static review path. Preserve failed publication and failed readback evidence; do not rewrite branch history."
+}

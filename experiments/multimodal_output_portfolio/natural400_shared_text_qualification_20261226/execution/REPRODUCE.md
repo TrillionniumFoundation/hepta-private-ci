@@ -1,0 +1,5 @@
+# Unique shared-text pure8 first qualification
+
+Source-only candidate. Root must first publish every source/executor byte and create its exact full publication receipt. The normal host is rog; executable /usr/bin/python3.14 -I -S -B. Invoke execution/supervise.py with --commit ACTUAL_FULL_COMMIT --executor-manifest EXACT_EXECUTOR_MANIFEST --publication ROOT_ACTUAL_PUBLICATION.json --output first_qualification_q1 under the owned root. No source tool runs a model, bank, old qualifier or real head. Full normal h request is separately handed off with60s timeout/512MiB/nice15/one CPU and four thread variables1. Do not bypass publication or replace an unknown prior job with a new key.
+
+The supervisor pre-import checks and copies complete source/executor originals, binds the normal runtime job, runs only one child, reads actual limits/environment and all119 typed originals, and requires actual exit0, no timeout and complete CRC/SHA-checked archives. Successful mathematical subchecks cannot override a write/readback/archive/finalization failure. Original first failure remains a failure. Resource budgets and recording grammar are in PLAN_FIXED.json/PROTOCOL.json.

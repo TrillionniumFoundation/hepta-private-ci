@@ -1,0 +1,56 @@
+setUpClass (test_format_rustfmt.RealRustfmtTests) ... ERROR
+test_all_remains_full_even_in_clean_checkout (test_hepta_format_scope.FormatterScopeTests.test_all_remains_full_even_in_clean_checkout) ... ok
+test_cached_rust_edition_still_checks_each_source_path (test_hepta_format_scope.FormatterScopeTests.test_cached_rust_edition_still_checks_each_source_path) ... ok
+test_changed_ruff_configuration_checks_the_owning_python_tree (test_hepta_format_scope.FormatterScopeTests.test_changed_ruff_configuration_checks_the_owning_python_tree) ... ok
+test_clean_checkout_does_not_start_any_formatter (test_hepta_format_scope.FormatterScopeTests.test_clean_checkout_does_not_start_any_formatter) ... ok
+test_committed_ruff_config_change_uses_requested_base (test_hepta_format_scope.FormatterScopeTests.test_committed_ruff_config_change_uses_requested_base) ... ok
+test_deleted_configuration_rechecks_owner_without_deleted_source (test_hepta_format_scope.FormatterScopeTests.test_deleted_configuration_rechecks_owner_without_deleted_source) ... ok
+test_deleted_rust_configuration_rechecks_its_subtree_and_other_actual_edit (test_hepta_format_scope.FormatterScopeTests.test_deleted_rust_configuration_rechecks_its_subtree_and_other_actual_edit) ... ok
+test_dependency_only_pyproject_edit_does_not_reformat_untouched_tree (test_hepta_format_scope.FormatterScopeTests.test_dependency_only_pyproject_edit_does_not_reformat_untouched_tree) ... ok
+test_exact_base_includes_committed_work_and_rejects_unknown_base (test_hepta_format_scope.FormatterScopeTests.test_exact_base_includes_committed_work_and_rejects_unknown_base) ... fatal: Needed a single revision
+ok
+test_explicit_full_python_scope_includes_github_helpers (test_hepta_format_scope.FormatterScopeTests.test_explicit_full_python_scope_includes_github_helpers) ... ok
+test_github_python_and_scripts_share_one_scoped_tool_invocation (test_hepta_format_scope.FormatterScopeTests.test_github_python_and_scripts_share_one_scoped_tool_invocation) ... ok
+test_github_ruff_configuration_affects_only_its_own_tree (test_hepta_format_scope.FormatterScopeTests.test_github_ruff_configuration_affects_only_its_own_tree) ... ok
+test_independent_qualification_rust_edit_keeps_its_own_edition (test_hepta_format_scope.FormatterScopeTests.test_independent_qualification_rust_edit_keeps_its_own_edition) ... ok
+test_json_build_record_only_change_does_not_start_starlark_tools (test_hepta_format_scope.FormatterScopeTests.test_json_build_record_only_change_does_not_start_starlark_tools) ... ok
+test_json_build_records_are_not_sent_to_buildifier_in_either_scope (test_hepta_format_scope.FormatterScopeTests.test_json_build_records_are_not_sent_to_buildifier_in_either_scope) ... ok
+test_nested_configuration_selects_subtree_and_other_actual_edits (test_hepta_format_scope.FormatterScopeTests.test_nested_configuration_selects_subtree_and_other_actual_edits) ... ok
+test_nested_rust_config_limits_tools_to_existing_owner_sources (test_hepta_format_scope.FormatterScopeTests.test_nested_rust_config_limits_tools_to_existing_owner_sources) ... ok
+test_newline_filename_is_not_split_and_symlink_escape_is_rejected (test_hepta_format_scope.FormatterScopeTests.test_newline_filename_is_not_split_and_symlink_escape_is_rejected) ... ok
+test_python_310_python_only_scope_requires_no_toml_dependency (test_hepta_format_scope.FormatterScopeTests.test_python_310_python_only_scope_requires_no_toml_dependency) ... ok
+test_python_only_does_not_construct_rust_bazel_sdk_or_just_commands (test_hepta_format_scope.FormatterScopeTests.test_python_only_does_not_construct_rust_bazel_sdk_or_just_commands) ... ok
+test_python_version_changes_affect_inferred_ruff_target (test_hepta_format_scope.FormatterScopeTests.test_python_version_changes_affect_inferred_ruff_target) ... ok
+test_real_staged_unstaged_new_and_deleted_paths (test_hepta_format_scope.FormatterScopeTests.test_real_staged_unstaged_new_and_deleted_paths) ... ok
+test_rust_batch_fallback_runs_metadata_once_per_owner (test_hepta_format_scope.FormatterScopeTests.test_rust_batch_fallback_runs_metadata_once_per_owner) ... ok
+test_rust_batch_reuses_owner_edition_and_next_batch_sees_edits (test_hepta_format_scope.FormatterScopeTests.test_rust_batch_reuses_owner_edition_and_next_batch_sees_edits) ... ok
+test_rust_check_batch_failure_is_reported (test_hepta_format_scope.FormatterScopeTests.test_rust_check_batch_failure_is_reported) ... ok
+test_rust_check_batches_sources_without_crossing_owner_or_config_context (test_hepta_format_scope.FormatterScopeTests.test_rust_check_batches_sources_without_crossing_owner_or_config_context) ... ok
+test_rust_check_splits_long_unicode_arguments_without_losing_inputs (test_hepta_format_scope.FormatterScopeTests.test_rust_check_splits_long_unicode_arguments_without_losing_inputs) ... ok
+test_rust_does_not_guess_an_inherited_edition_without_its_owner (test_hepta_format_scope.FormatterScopeTests.test_rust_does_not_guess_an_inherited_edition_without_its_owner) ... ok
+test_rust_edition_comes_from_nearest_or_explicit_workspace (test_hepta_format_scope.FormatterScopeTests.test_rust_edition_comes_from_nearest_or_explicit_workspace) ... ok
+test_rust_fix_preserves_per_file_stop_on_failure (test_hepta_format_scope.FormatterScopeTests.test_rust_fix_preserves_per_file_stop_on_failure) ... ok
+test_rust_formatter_executes_in_owner_context_without_touching_neighbor (test_hepta_format_scope.FormatterScopeTests.test_rust_formatter_executes_in_owner_context_without_touching_neighbor) ... ok
+test_rust_uses_own_edition_without_recursively_formatting_neighbors (test_hepta_format_scope.FormatterScopeTests.test_rust_uses_own_edition_without_recursively_formatting_neighbors) ... ok
+test_sdk_scopes_both_lint_and_format_to_changed_files (test_hepta_format_scope.FormatterScopeTests.test_sdk_scopes_both_lint_and_format_to_changed_files) ... ok
+test_workflow_only_edit_does_not_start_python_tools (test_hepta_format_scope.FormatterScopeTests.test_workflow_only_edit_does_not_start_python_tools) ... ok
+
+======================================================================
+ERROR: setUpClass (test_format_rustfmt.RealRustfmtTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_ndu_418b8fb2f8fc/ci_format_fix/scripts/test_format_rustfmt.py", line 25, in setUpClass
+    subprocess.run([tool, "--version"], check=True, capture_output=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'rustfmt'
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.486s
+
+FAILED (errors=1)

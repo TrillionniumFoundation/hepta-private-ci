@@ -1,0 +1,11 @@
+--- qualified15f4/execution/execute_once.py
++++ optional/execution/execute_once.py
+@@ -80,7 +80,7 @@
+         env = os.environ.copy()
+         env.update({key: "1" for key in plan["thread_variables"]})
+         env["PYTHONDONTWRITEBYTECODE"] = "1"
+-        command = [str(python), str(snapshot/"run_observation_qualification.py"),
++        command = [str(python), str(snapshot/"run_optional_qualification.py"),
+             "--source-manifest", plan["source_manifest_sha256"], "--source-commit", args.published_commit,
+             "--output", str(args.output/"science")]
+         write(args.output/"CHILD_INTENT.json", {"command": command, "source_commit": args.published_commit,

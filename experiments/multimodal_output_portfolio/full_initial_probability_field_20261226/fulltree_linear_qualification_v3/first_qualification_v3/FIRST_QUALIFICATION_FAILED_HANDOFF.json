@@ -1,0 +1,395 @@
+{
+  "schema": "hepta.initial-law.fulltree-v3.failed-handoff.v1",
+  "host": "desktop",
+  "owned_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3",
+  "source_commit": "5058b70ea5d2484e5147e258ba6fbef5b9a1136e",
+  "source_manifest_sha256": "5f595b0145ad3b5d029159ac69e46af2d5a4af7108398af3a625e2b2a2603edb",
+  "executor_manifest_sha256": "c9818a885a4fb3e9f651bde9e9fe181eb0504d584ea27c0fc975376b137e5e55",
+  "actual_publication": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/ROOT_ACTUAL_PUBLICATION.json",
+    "bytes": 5620,
+    "sha256": "b96eb9c623d7b473e72a213a79370654d4052902a6b4e0c8ef311884582bf21a"
+  },
+  "actual_input_binding": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/ROOT_INPUT_BINDING.json",
+    "bytes": 2291,
+    "sha256": "48920b983b31e5df33ac45429195c96d477786def3703105f83d0382892d34f4"
+  },
+  "request": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/NORMAL_REQUEST.original.json",
+    "bytes": 1777,
+    "sha256": "c89c2707ab597e3f96f51b45906255191a890d294042933bcf96df0e41dde17e"
+  },
+  "start": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/NORMAL_START.original.json",
+    "bytes": 2808,
+    "sha256": "af2338e488b98421eb7d5ba571a98ba519d5dc60fe02d849ff009e9f13ff3b97"
+  },
+  "normal_originals": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/NORMAL_TERMINAL_AND_LOGS.original.json",
+    "bytes": 17458,
+    "sha256": "514cedf68f60f718e82097d1a7fd87d6fc02a8e8a365d3d73da56d4ec81a8d14"
+  },
+  "readback_verification": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/FAILURE_READBACK_CHECKS.json",
+    "bytes": 19785,
+    "sha256": "c64bd2028a33fe18c22964c2ef3b275190c6d6093457d1528ecac17c5e3714c9"
+  },
+  "actual_status": "FAILED",
+  "scientific_passed": false,
+  "preservation_passed": true,
+  "normal_job": "1a2b448cfac-d253-34a4f",
+  "normal_terminal": {
+    "at_unix_ms": 1798321656789,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b448cfac-d253-34a4f",
+    "launch_nonce": "25eea03bab7dd327f36b7e60f64b5c37",
+    "log_bytes": {
+      "stderr": {
+        "seen": 427,
+        "stored": 427
+      },
+      "stdout": {
+        "seen": 1269,
+        "stored": 1269
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "failure": {
+    "stage": "First dynamic_base, before the 15th q_rollout invocation",
+    "type": "RuntimeError",
+    "message": "Cooperative or failed-storage boundary before next operation",
+    "cooperative_seconds": 600,
+    "store_failed": false,
+    "child_timed_out": false,
+    "normal_timed_out": false,
+    "finalization_errors": [],
+    "new_start_after_failure": false
+  },
+  "actual_matrix_prefix": {
+    "dynamic_trees_attempted": 1,
+    "dynamic_trees_completed": 0,
+    "static_trees_completed": 0,
+    "full_VJP_completed": 0,
+    "FD_comparisons_completed": 0,
+    "returned_rollouts": 14,
+    "returned_q_steps": 224,
+    "returned_composed_nodes": 15,
+    "returned_input_forward": 1,
+    "returned_initial_forward": 1,
+    "returned_kernel_forward": 8,
+    "next_rollout_refused_before_call": 1
+  },
+  "actual_call_totals": {
+    "requested": 304,
+    "attempted": 303,
+    "returned": 302,
+    "failed": 1,
+    "refused_before_call": 1
+  },
+  "actual_storage": {
+    "call_serial": 332,
+    "captures": 409,
+    "events": 228,
+    "frames": 637
+  },
+  "planned_matrix_not_claimed": {
+    "dynamic_trees": 9,
+    "static_trees": 1,
+    "full_VJP": 2,
+    "FD": 4,
+    "storage": {
+      "call_serial": 3919,
+      "captures": 4907,
+      "events": 2911,
+      "frames": 7818
+    }
+  },
+  "scope": {
+    "linear_critic_matrix_incomplete": true,
+    "accepted_gradient_or_derivative_claim": false,
+    "C0_or_NDU_or_CE_or_quality_claim": false,
+    "new_bank_private_target_foundation_codec_calls": 0,
+    "training_updates": 0,
+    "old_v2_failure_preserved": true,
+    "automatic_retry": false,
+    "source_changes_after_start": false
+  },
+  "pure8_prior_readback": {
+    "binding": {
+      "bytes": 6312,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/SUCCESS_BINDING_FOR_DENSE.json",
+      "sha256": "3d0c15fcce4a890822e8c3787e5651702ae138f50a73d102ae9333890e71524f"
+    },
+    "case_reports_verified": 8,
+    "executor_manifest_sha256": "bfe927c69e21f7320a53d0cdea9f44055ac9df8ab483d946c6c1ac55fefe9e47",
+    "expected_sync_failures": 3,
+    "new_ZIP_member_traversal": false,
+    "new_model_calls": 0,
+    "new_pure_case_calls": 0,
+    "normal_job_id": "1a2b43477a4-d253-34623",
+    "original_member_SHA_CRC_EOF_inherited_from_bound_receipts": true,
+    "passed": true,
+    "shared_current_members": [
+      "n4_meter.py",
+      "n4_retention.py",
+      "n4_return_pack.py",
+      "n4_return_reader.py",
+      "n4_fraction.py",
+      "ift_runtime.py",
+      "ENVIRONMENT_INPUT.json",
+      "CODEC_INSTALL_PLAN.json",
+      "NATIVE_EXTENSION.json"
+    ],
+    "source_commit": "4f08e17958c65d87d189eea1e2e16782f14b390e",
+    "source_manifest_sha256": "529d0a036c1588e4d4c8614f560ff5d5f5a847b7dcce3ae335643543288beaad",
+    "whole_archives": {
+      "OUTER": {
+        "bytes": 2674426,
+        "sha256": "76f9900e6424f4a17166c093e4d3da7ef3f5db31bbf79c998f38aad9abc2ddf5"
+      },
+      "SCIENCE": {
+        "bytes": 1242395,
+        "sha256": "39995244a91c09135482fbf2c4c72708a2387d1856f68a7b3f0aea97fa7c7d9f"
+      }
+    }
+  },
+  "source_after": {
+    "science_payloads": 39,
+    "executor_payloads": 6,
+    "all_exactly_equal": true
+  },
+  "original_files": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science/PROCESS.json",
+      "bytes": 11095,
+      "sha256": "fcae0b73293df86347abcd4f6356779de662744fa106241438cae5a87a6c7f76"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science/FAILURE.json",
+      "bytes": 6803,
+      "sha256": "9f0aecc9f5a113bd4342a3021314b046050d9f28cdfba85ba3f48c45f1ee2dc0"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science/ACTUAL_COUNTS.json",
+      "bytes": 3741,
+      "sha256": "8b2b5058eadc9587d46eac64dceb9de683db5bcd40d725b947dac81a8dafe861"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science/STORAGE_TIMING.original.json",
+      "bytes": 2043,
+      "sha256": "e5ae69dfc273ac81c39ec3d49c59aac460e64e1468864231cd93c34cecd9ca42"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science/STORAGE_COUNTS_RETURN_BEFORE_ASSERT.json",
+      "bytes": 267,
+      "sha256": "d10762090764a72fbe5d858432004476c9aa5d1c2c1adcd98044996bb0529288"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science/STORAGE_QUALIFICATION_RETURN_BEFORE_ASSERT.json",
+      "bytes": 1349,
+      "sha256": "dddeb09b47681643635edb1d5f60079e12934e2f18d6e9fdf55babac67ea9ebe"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science/SOURCE_AFTER.json",
+      "bytes": 5459,
+      "sha256": "011b199cc4f9ca8825fd1518cd2fcea7be2f8db23867dbf184c020702e2ec0f3"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/SOURCE_AFTER.json",
+      "bytes": 6317,
+      "sha256": "b3ce1bd803be4a6c07bde50f58dbd072aa1b85747d09c9d948d183cee7a8fc3c"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science/FILE_MANIFEST.json",
+      "bytes": 5317,
+      "sha256": "b255cf4c8de1f201434d0cefa732897001b21c40b18821183d4f4c78172837a1"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/FILE_MANIFEST.json",
+      "bytes": 14317,
+      "sha256": "59c778345a34538b1358dc4a2e51230f58ff3cb03fcb8f9086f228ad7c0ae1d8"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science.RECEIPT.json",
+      "bytes": 12505,
+      "sha256": "cb7a7f2322d9b441c46e5b6051080d8bcbfbbfbfce460609286386a925a6b186"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/OUTER_RESULT.json",
+      "bytes": 1100,
+      "sha256": "6bbcd5d8300b51f656ba34a4bcd17ba4c90ca7beff7f46b84a44d6ca65919977"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/CHILD_PROCESS.original.json",
+      "bytes": 380,
+      "sha256": "80d48f580c00160d1e8d8ae5b5aa5a4cbd4c1223d9c313b283b3314392057854"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/stdout.original",
+      "bytes": 6446,
+      "sha256": "0fd5d62108ae8161deef2d033de83ff8b51312603816d696e6487dd0dcb7a988"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/stderr.original",
+      "bytes": 2942,
+      "sha256": "dfedcbce0fe247da51202553ee1f4b76cd80ab6c764d416567bb14261aa6f276"
+    }
+  ],
+  "original_inventory": {
+    "science_members": 35,
+    "outer_members": 95,
+    "member_SHA_CRC_EOF_checked_by_frozen_executor": true,
+    "whole_ZIPs_independently_hashed": true
+  },
+  "frames": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science/records/RETURNS.frames",
+    "bytes": 63265451,
+    "sha256": "e728a71dd840c22364370602901155605e1dbb495570224f09cd856137b0c590",
+    "actual_recorded_frames": 637,
+    "closed": true,
+    "store_failed": false,
+    "whole_file_independent_SHA": true
+  },
+  "archives": {
+    "science": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 64461448,
+        "sha256": "09fbe1eba93929a842f5278974251181502e7fa1347570b955ef7ab6b185dea2"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 35,
+      "partial_files_are_retained": true,
+      "payload_files": 34,
+      "preservation_passed": true,
+      "within_fixed_cap": true,
+      "independent_file_info": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/science.original.zip",
+        "sha256": "09fbe1eba93929a842f5278974251181502e7fa1347570b955ef7ab6b185dea2",
+        "size": 64461448,
+        "version": "2050:4095690:64461448:1798321647823845017:1798321647823845017"
+      }
+    },
+    "outer": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 129295645,
+        "sha256": "8c2c5a8658da51ae07e35c572a6deb554b6e5fddaaab0860a54a7f23616742b1"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 95,
+      "partial_files_are_retained": true,
+      "payload_files": 94,
+      "preservation_passed": true,
+      "within_fixed_cap": true,
+      "independent_file_info": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3.original.zip",
+        "sha256": "8c2c5a8658da51ae07e35c572a6deb554b6e5fddaaab0860a54a7f23616742b1",
+        "size": 129295645,
+        "version": "2050:4095707:129295645:1798321653873468540:1798321653873468540"
+      }
+    }
+  },
+  "next_work_scope": "Independent scientific-only group-commit v4 source candidate requested by root; zero new Dense numerical authorization; failed v3 unchanged.",
+  "time_and_resources": {
+    "science_wall_before_archive": 609.0505629319998,
+    "science_user_CPU": 13.40246,
+    "science_system_CPU": 1.022153,
+    "science_CPU_sum": 14.424612999999999,
+    "science_max_RSS_KiB": 177588,
+    "science_receipt_total_wall": 610.90103097,
+    "child_wait_wall": 612.0808943939999,
+    "outer_total_wall": 650.3279454200001,
+    "frame_fsync": {
+      "attempted": 637,
+      "cpu_seconds": 0.5061658880000035,
+      "failed": 0,
+      "returned": 637,
+      "wall_seconds": 483.48854766199906
+    },
+    "frame_readback_and_hash": {
+      "attempted": 637,
+      "cpu_seconds": 0.42903984299999953,
+      "failed": 0,
+      "returned": 637,
+      "wall_seconds": 81.91811256200117
+    },
+    "disjoint_fsync_plus_readback_wall": 565.4066602240002,
+    "fraction_of_science_prearchive_wall": 0.9283410846910712,
+    "array_operations": {
+      "fresh_F64_words_and_hash": {
+        "attempted": 5512,
+        "cpu_seconds": 2.7410365540000106,
+        "failed": 0,
+        "returned": 5512,
+        "wall_seconds": 2.7534119770023153
+      },
+      "npy_cache_hit": {
+        "attempted": 3281,
+        "cpu_seconds": 0,
+        "failed": 0,
+        "returned": 3281,
+        "wall_seconds": 0
+      },
+      "numpy_save": {
+        "attempted": 2260,
+        "cpu_seconds": 0.20122895400000473,
+        "failed": 0,
+        "returned": 2260,
+        "wall_seconds": 0.20545320100382014
+      }
+    },
+    "timing_limit": "Observed elapsed/CPU; other layers overlap and are not summed. No identification of device, scheduler or concurrent encoder causation."
+  }
+}

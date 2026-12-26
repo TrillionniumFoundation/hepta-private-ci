@@ -1,0 +1,30 @@
+{
+  "resource_refusals": 4,
+  "before_implicit_kernel": true,
+  "records": [
+    {
+      "name": "rational_numerator_4097_bits",
+      "error_type": "ValueError",
+      "error": "terminal moment exceeds the declared arithmetic resource bound"
+    },
+    {
+      "name": "rational_denominator_4097_bits",
+      "error_type": "ValueError",
+      "error": "terminal moment exceeds the declared arithmetic resource bound"
+    },
+    {
+      "name": "node_count_32",
+      "error_type": "ValueError",
+      "error": "a bounded tuple of checked visible-history nodes is required"
+    },
+    {
+      "name": "attainable_record_limit_mock_one",
+      "error_type": "RuntimeError",
+      "error": "finite attainable-set resource limit exceeded",
+      "mock_limit": 1,
+      "terminal_records_attempted": 2
+    }
+  ],
+  "declared_production_record_limit": 20000,
+  "production_limit_restored": true
+}

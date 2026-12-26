@@ -1,0 +1,159 @@
+{
+  "bank_reads": 0,
+  "boundary_distance_comparisons": 376,
+  "codec_calls": 0,
+  "cohort_exact_comparisons": 760,
+  "complete_typed_readbacks": {
+    "bytes": 4542528,
+    "sha256": "a24317c8be324026a4b125e1c876cd7e658ca62f04d9dd4a6f66084653331ceb"
+  },
+  "continuous_exp_accuracy_or_real_argmin_proved": false,
+  "counts": {
+    "distance_returns": 524,
+    "exp_returns": 760,
+    "expected_sink_failures": 1,
+    "fsum_returns": 95,
+    "reference_returns": 2674,
+    "refusals": 20
+  },
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "exhaustive_distance_comparisons": 1530,
+  "groups": [
+    {
+      "comparisons": 1530,
+      "contexts": 510,
+      "name": "G01_exhaustive_small_grid",
+      "passed": true
+    },
+    {
+      "comparisons": 376,
+      "contexts": 4,
+      "name": "G02_boundaries_all94",
+      "passed": true
+    },
+    {
+      "candidate_rows": 760,
+      "name": "G03_full8_exact_and_f64_proposal",
+      "passed": true,
+      "real_bank_rows": 0
+    },
+    {
+      "cases": 3,
+      "exp_calls": 0,
+      "name": "G04_incumbent_then_ascii_ties",
+      "passed": true
+    },
+    {
+      "actual_head_calls": 0,
+      "cases": 2,
+      "name": "G05_constant_head_descriptors",
+      "passed": true
+    },
+    {
+      "cases": 20,
+      "name": "G06_contract_refusals",
+      "passed": true
+    },
+    {
+      "cases": 1,
+      "durable_filesystem_fault_test": false,
+      "name": "G07_return_prefix_failure",
+      "passed": true
+    }
+  ],
+  "math_provider": {
+    "exp_module": "math",
+    "file": null,
+    "fsum_module": "math",
+    "kind": "builtin",
+    "loader": "_frozen_importlib.BuiltinImporter",
+    "module": "math",
+    "origin": "built-in",
+    "python": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    }
+  },
+  "model_calls": 0,
+  "observed_state": {
+    "complete_actual_counts": {
+      "distance_returns": 524,
+      "exp_returns": 760,
+      "expected_sink_failures": 1,
+      "fsum_returns": 95,
+      "reference_returns": 2674,
+      "refusals": 20
+    },
+    "qualification_returned": true,
+    "retainer": {
+      "callbacks_entered": 12076,
+      "captures_acknowledged": 12076,
+      "checks_received": 3719,
+      "false_checks": 0,
+      "final_algorithm_counts": {
+        "distance_returns": 524,
+        "exp_returns": 760,
+        "expected_sink_failures": 1,
+        "fsum_returns": 95,
+        "reference_returns": 2674,
+        "refusals": 20
+      },
+      "last_callback": {
+        "capture_acknowledged": true,
+        "name": "text_012076",
+        "sequence": 12076,
+        "tag": "complete_function_return"
+      },
+      "returned_values_observed_at_callback": {
+        "distance_returns": 524,
+        "exp_returns": 760,
+        "fsum_returns": 95,
+        "reference_returns": 2674,
+        "refusal_exceptions": 20,
+        "sink_exception_records": 1
+      },
+      "tag_counts": {
+        "call_intent": 3194,
+        "call_return": 3194,
+        "check": 3719,
+        "complete_function_return": 1,
+        "nested.cohort_request": 3,
+        "nested.exact_candidate_return": 95,
+        "nested.exact_cohort_return": 1,
+        "nested.f64_candidate_return": 95,
+        "nested.levenshtein_request": 10,
+        "nested.levenshtein_return": 10,
+        "nested.primitive_intent": 855,
+        "nested.primitive_return": 855,
+        "nested.proposal_return": 1,
+        "qualification_return": 1,
+        "refusal_exception": 20,
+        "refusal_intent": 20,
+        "sink_failure_intent": 1,
+        "sink_failure_observed": 1
+      },
+      "unobserved_function_work_is_not_inferred": true
+    },
+    "unobserved_function_work_is_not_inferred": true
+  },
+  "old37_repeated": false,
+  "passed": true,
+  "published_commit": "e01ef380339d01bd6e3c8c7b5e86be3950da7878",
+  "real_generation_or_owner_validation": false,
+  "real_position_selected": false,
+  "schema": "natural400.fixed-text-coordinate.pure-qualification.v1",
+  "setup_actual": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "qualification_attempted": 1,
+    "qualification_returned": 1,
+    "source_import_attempted": true,
+    "source_import_returned": true
+  },
+  "source_manifest": "f6255cf629e9fd4ae977329d566bfaaf7b965663484ec4d727f7a038f85635d9",
+  "status": "passed",
+  "work_wall_seconds": 26.280053219990805
+}

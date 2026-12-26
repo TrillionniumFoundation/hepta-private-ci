@@ -1,0 +1,23 @@
+{
+  "schema": "saturated-diffusive-clock.pure-mathematical-profile.v1",
+  "status": "new theory only; no scientific implementation/qualification/run",
+  "equation": "(1+h*rho)y+h*kappa*y^3 = (1-p)u_minus+p*u_plus-h*A*tanh(sqrt(p*(1-p))*(u_plus-u_minus)/sqrt(h))^2",
+  "end_points": "p=0/1 reads only actual possible successor; absent child not evaluated",
+  "h": "fixed ex ante non-trainable grid; 0<h_n<=1; sum h_n=T; fixed units",
+  "coefficients": "original fixed base map/domain; nonnegative rho,kappa,A; current A<=1/4; h distinct from base coefficients",
+  "monotonicity": [
+    "common child box 2*A*width<1, any legal p",
+    "all-real child values for p in [1/16,15/16], A<=1/4, h<=1"
+  ],
+  "target": "V_t+L V+r-c-rho V-kappa V^3-A*tanh(sigma^T grad V)^2=0, one Brownian direction",
+  "physical_condition": "true mean/variance-matched successor law; not inferred from full400 driver offsets",
+  "cost": "current fee outside H_h; actual calls and all overhead counted; no silent 18P->18hP",
+  "invariants": [
+    "same utility/map, terminal horizon, tariff across comparisons",
+    "h not chosen after outcomes",
+    "one-time fees not duplicated/erased",
+    "old source/profile/results unchanged"
+  ],
+  "machine_scope": "No h=1 F64-word equivalence, libm outward bound, root solver accuracy or source qualification asserted",
+  "execution_authorized": false
+}

@@ -28,6 +28,14 @@ pub fn solve_backward_regression(
     moments: &ConditionalMomentsV1,
     profile: &AdmittedCovarianceProfileV1,
 ) -> Result<ZEstimateV1, CovarianceError> {
+    solve_backward_regression_with_factor(moments, profile).map(|(estimate, _)| estimate)
+}
+
+/// Internal reuse only: the public primal arithmetic and admission are unchanged.
+pub(crate) fn solve_backward_regression_with_factor(
+    moments: &ConditionalMomentsV1,
+    profile: &AdmittedCovarianceProfileV1,
+) -> Result<(ZEstimateV1, BackwardRegressionFactorV1), CovarianceError> {
     let spec = &profile.specification;
     let d = spec.driver_dimension;
     let u = spec.utility_dimension;
@@ -200,15 +208,103 @@ pub fn solve_backward_regression(
     {
         bytes.extend_from_slice(&value.to_bits().to_be_bytes());
     }
-    Ok(ZEstimateV1 {
-        z,
-        covariance_profile_digest: profile.digest,
-        condition_estimate,
-        increment_eigenvalue_lower_estimate: eigenvalue_floor,
-        maximum_relative_residual,
-        evidence_digest: Digest32::of_bytes(&bytes),
-        authority: AuthorityPosture::DENY_ALL,
-    })
+    Ok((
+        ZEstimateV1 {
+            z,
+            covariance_profile_digest: profile.digest,
+            condition_estimate,
+            increment_eigenvalue_lower_estimate: eigenvalue_floor,
+            maximum_relative_residual,
+            evidence_digest: Digest32::of_bytes(&bytes),
+            authority: AuthorityPosture::DENY_ALL,
+        },
+        BackwardRegressionFactorV1 {
+            factor,
+            covariance: moments.covariance.clone(),
+            covariance_time,
+            scale,
+            matrix_norm,
+            maximum_relative_residual: spec.maximum_relative_residual,
+        },
+    ))
+}
+
+/// Immutable factor captured from the same admitted primal solve.
+/// This is private to the crate and is not a ConditionalMoments provenance claim.
+#[derive(Clone, Debug)]
+pub(crate) struct BackwardRegressionFactorV1 {
+    factor: Vec<Vec<f64>>,
+    covariance: Vec<Vec<f64>>,
+    covariance_time: f64,
+    scale: f64,
+    matrix_norm: f64,
+    maximum_relative_residual: f64,
+}
+
+impl BackwardRegressionFactorV1 {
+    /// Solve rows X C = rhs in original increment units using the primal factor.
+    /// Derivative right sides are not masqueraded as new ConditionalMomentsV1.
+    pub(crate) fn solve_increment_rows(
+        &self,
+        rows: &[Vec<f64>],
+        maximum_absolute_solution: f64,
+    ) -> Result<(Vec<Vec<f64>>, f64), CovarianceError> {
+        let d = self.factor.len();
+        if !(1..=8).contains(&rows.len()) || rows.iter().any(|row| row.len() != d) {
+            return Err(CovarianceError::Dimension);
+        }
+        if !maximum_absolute_solution.is_finite() || maximum_absolute_solution <= 0.0 {
+            return Err(CovarianceError::InvalidProfile);
+        }
+        let mut solutions = Vec::with_capacity(rows.len());
+        let mut maximum_relative_residual: f64 = 0.0;
+        for row in rows {
+            if row.iter().any(|value| !value.is_finite()) {
+                return Err(CovarianceError::NonFinite);
+            }
+            // Same unit conversion and operation order as the admitted primal.
+            let rhs: Vec<f64> = row
+                .iter()
+                .map(|value| value / self.covariance_time / self.scale)
+                .collect();
+            if rhs.iter().any(|value| !value.is_finite()) {
+                return Err(CovarianceError::Arithmetic);
+            }
+            let solution = factor_solve(&self.factor, rhs.clone())?;
+            if solution
+                .iter()
+                .any(|value| value.abs() > maximum_absolute_solution)
+            {
+                return Err(CovarianceError::CoefficientBound);
+            }
+            let mut residual: f64 = 0.0;
+            for (j, expected) in rhs.iter().enumerate() {
+                let prediction: f64 = solution
+                    .iter()
+                    .enumerate()
+                    .map(|(i, value)| value * (self.covariance[i][j] / self.scale))
+                    .sum();
+                residual = residual.max((prediction - expected).abs());
+            }
+            let z_norm = solution.iter().map(|v| v.abs()).fold(0.0, f64::max);
+            let b_norm = rhs.iter().map(|v| v.abs()).fold(0.0, f64::max);
+            let denominator = z_norm * self.matrix_norm + b_norm;
+            let relative = if denominator == 0.0 {
+                0.0
+            } else {
+                residual / denominator
+            };
+            if !relative.is_finite() {
+                return Err(CovarianceError::Arithmetic);
+            }
+            maximum_relative_residual = maximum_relative_residual.max(relative);
+            solutions.push(solution);
+        }
+        if maximum_relative_residual > self.maximum_relative_residual {
+            return Err(CovarianceError::Residual);
+        }
+        Ok((solutions, maximum_relative_residual))
+    }
 }
 
 fn validate_value(value: f64, bound: f64) -> Result<(), CovarianceError> {

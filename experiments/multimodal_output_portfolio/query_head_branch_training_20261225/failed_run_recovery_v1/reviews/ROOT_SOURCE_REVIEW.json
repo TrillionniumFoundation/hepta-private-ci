@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.head_only.failed_run_recovery.root_source_review.v1",
+  "original_source_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+  "original_job": {
+    "id": "1a2afa1677c-d253-2a77d",
+    "exit_code": 1,
+    "archive_sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+  },
+  "source_manifest": "61bf61bad372a410534507ba4d9dab47a022e6b433700b27fe29303dc8004913",
+  "executor_manifest": "d7bdaf6eb629878855eae0eb50319f901d0168a3b385937152d2fdaa648699e1",
+  "source_review": {
+    "full_initial_science_and_executor_read": true,
+    "full_new_admission_function_read": true,
+    "all_changed_documents_read": true,
+    "delta": {
+      "changed_from_v1": [
+        "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/DESIGN_ZH.md",
+        "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/PROTOCOL.json",
+        "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/REPRODUCE.md",
+        "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/SOURCE_MANIFEST.json",
+        "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/execution/EXECUTOR_MANIFEST.json",
+        "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/execution/PLAN_FIXED.json",
+        "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/recovery_pins.py",
+        "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/run_recovery.py"
+      ],
+      "anchor_single_constant_repair": true,
+      "executor_plan_identity_only": true,
+      "new_scientific_execution": 0
+    },
+    "independent_final_review_sha256": "de41782d4eea912814938c423dc6670477ae03de6ebc78599f9487eed77fadb8"
+  },
+  "conclusions": [
+    "Future maintenance changes only the duplicate scope keyword; old numerical training source remains unchanged.",
+    "Finalization reads the complete failed archive, bounded data-only arrays and saved values; it does not replay training or model/reverse/implicit calls.",
+    "420 joint atoms retain event/target/token correlation and 19/37 work charges; scalar recovery is separately charged.",
+    "Successful logger RESULT/PROCESS/ADMISSION and manifest controls are required. Authoritative outer exit0 and complete preservation are separate root gates.",
+    "Original exit1, missing original selection/RESULT and null original scientific wall stay explicit."
+  ],
+  "execution_at_publication": {
+    "logger_runs": 0,
+    "finalizer_runs": 0,
+    "new_model_calls": 0,
+    "new_optimizer_updates": 0
+  },
+  "next_gate": "Actual publication and remote source verification, then one logger. Only after directly verified outer exit0, complete original archive and preservation authorize one finalizer."
+}

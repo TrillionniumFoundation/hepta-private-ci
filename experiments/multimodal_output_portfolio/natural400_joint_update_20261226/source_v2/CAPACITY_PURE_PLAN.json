@@ -1,0 +1,46 @@
+{
+  "schema": "natural400.joint.capacity-pure-plan.v2",
+  "status": "Unexecuted source plan; root complete publication and separate authorization required",
+  "cases": [
+    "index_larger_than_old_tail_is_retained",
+    "exhausted_tail_refuses_before_append",
+    "crossed_raw_cap_retains_event_then_stops",
+    "resource_limits_and_maximum_index_layout"
+  ],
+  "groups": 4,
+  "dummy_index_entries": 28609,
+  "resources": {
+    "operator_seconds": 60,
+    "cooperative_each_store_seconds": 30,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_bytes": 536870912,
+    "nice": 15,
+    "limits": {
+      "RLIMIT_CPU": [
+        45,
+        50
+      ],
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_FSIZE": [
+        134217728,
+        134217728
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "archive_bytes": 100663296
+  },
+  "scope": {
+    "models": 0,
+    "bank_reads": 0,
+    "old_six_groups": 0,
+    "training": 0,
+    "large_capacity_allocation": false
+  },
+  "root_gate": "Actual normal terminal exit0 and complete original archive/4 CASEs/PROCESS/RESULT before the separately authorized new training. This gate is root-enforced, not inferred by the training child from absent inputs."
+}

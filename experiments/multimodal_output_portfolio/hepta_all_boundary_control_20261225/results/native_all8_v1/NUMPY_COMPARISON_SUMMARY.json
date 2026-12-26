@@ -1,0 +1,29 @@
+{
+  "all_cdf_reference_margins_exceed_observed_difference": true,
+  "attempt": 1,
+  "cases": 72,
+  "charged_units": [
+    3,
+    4,
+    19,
+    35
+  ],
+  "continuous_coordinates": 45472,
+  "controller_cdf_checks": 8,
+  "failures": 0,
+  "file_manifest_sha256": "a6532c81375eb3073d2a3749233010fbc46bd38b9f9cb380aa522efc530efb91",
+  "fixed_scaled_tolerance": 1e-10,
+  "freeze_commit": "ecdbf7196edebdccba2d564264e432b92ec58348",
+  "maximum_control_cdf_difference": 0.0,
+  "maximum_scaled_error": 3.798476924587045e-15,
+  "maximum_token_cdf_difference": 1.1102230246251565e-15,
+  "minimum_reference_control_cdf_margin": 0.37,
+  "minimum_reference_token_cdf_margin": 0.048089105317166425,
+  "qualification_sha256": "4a479de827142356f721c208a21f387138a41daeb1f16193a4872a5fbbfbb5f4",
+  "quantized_pixel_matches": 4608,
+  "schema": "hepta.native-all8.numpy-parity.summary.v1",
+  "science_wall_seconds": 0.742361874999915,
+  "scope": "Two original trained joint seed17 checkpoints (cold/warm), four pre-fixed synthetic visible observations, nine modes; no benchmark evaluation, target reads, selection or optimizer update. Native emits u8, comparator encoded/decoded 72 PNGs. No universal branch-bitwise guarantee near CDF/argmax/quantizer boundaries. Exact request and weight envelopes verified against original checkpoint words.",
+  "status": "passed",
+  "token_matches": 72
+}

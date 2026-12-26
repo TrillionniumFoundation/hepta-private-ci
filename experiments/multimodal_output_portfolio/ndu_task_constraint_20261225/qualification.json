@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "profile": "hepta.recursive-ndu.external-net-risk-constrained-selection.v1",
+  "benchmark_rows_read": 0,
+  "real_media_training_performed": false,
+  "weighted_known_law_counterexample": {
+    "source_sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+    "target_observation_atoms": 8,
+    "preference_features_frozen_to_zero": true,
+    "unchanged_ndu_values": {
+      "query_once": 0.3224817725536238,
+      "query_twice": 0.35604101248391,
+      "direct_stop": 0.15874931316053387
+    },
+    "physical_ce_eta4": {
+      "query_once": 0.3546836964374316,
+      "query_twice": 0.3346836964374316,
+      "direct_stop": 0.1587493131605339
+    },
+    "correctness_probabilities_exact": {
+      "query_once": "4/5",
+      "query_twice": "4/5",
+      "direct_stop": "1/2"
+    },
+    "whole_path_work_bounds_from_complete_law": {
+      "query_once": 2,
+      "query_twice": 3,
+      "direct_stop": 1
+    },
+    "risk_rejected_higher_ndu_candidate": "query_twice",
+    "selected_id": "query_once",
+    "additional_query_cost_exact_binary64_literal": "5764607523034235/288230376151711744",
+    "analytic_order_certificate": "CE(query_twice) = CE(query_once) - query_fee < CE(query_once)",
+    "population_moment_arithmetic": "120-digit Decimal; strict rejected-candidate order also follows from the exact cost-shift identity",
+    "original_objective_or_dependencies_changed": false
+  },
+  "objective_and_hard_budget_checks": {
+    "known_selected": "safe_high_ndu",
+    "statistical_selected": "safe_high_ndu",
+    "lower_risk_but_lower_objective_candidate": "safe_best_ce",
+    "higher_objective_but_over_budget_candidate": "over_budget",
+    "deterministic_full_path_work": {
+      "baseline": 2,
+      "safe_high_ndu": 2,
+      "safe_best_ce": 2,
+      "over_budget": 4
+    },
+    "hard_cap": 3,
+    "risk_certification_sample_count": 4096,
+    "objective_preserved_as_frozen_ranking": true
+  },
+  "independent_exact_error_enumeration": [
+    {
+      "method": "hoeffding",
+      "candidate_count": 4,
+      "sample_sizes": [
+        32,
+        64
+      ],
+      "alpha": 0.05,
+      "paired_family_budget": 0.025,
+      "independently_checked_count_datasets": 2706,
+      "two_prefix_count_block_pairs": 314721,
+      "maximum_upper_bound_difference": 5.551115123125783e-17,
+      "false_adoption_over_any_inspection_exact": "5270284108514650817293072415308601009644124776675202812273836090674219124231733656215169001532453226029/108420217248550443400745280086994171142578125000000000000000000000000000000000000000000000000000000000000000",
+      "false_adoption_over_any_inspection": 4.860979107275413e-05,
+      "paired_bound_failure_over_any_inspection_exact": "110067692030764224770833065291474669170322023881670721826834860618228888052710082646768368485534988035901/542101086242752217003726400434970855712890625000000000000000000000000000000000000000000000000000000000000000",
+      "paired_bound_failure_over_any_inspection": 0.0002030390545675388,
+      "single_inspections": {
+        "32": {
+          "false_adoption_probability": 3.0443248161489516e-05,
+          "paired_bound_failure_probability": 8.464432230296654e-05,
+          "selection_probabilities": {
+            "baseline": 0.8511419467807347,
+            "bad_high_rank": 3.0441806175060362e-05,
+            "good_low_rank": 0.1488276099711038,
+            "bad_middle_rank": 1.4419864291526818e-09
+          }
+        },
+        "64": {
+          "false_adoption_probability": 1.9873636566358755e-05,
+          "paired_bound_failure_probability": 0.00012773511681472374,
+          "selection_probabilities": {
+            "baseline": 0.049939925699632265,
+            "bad_high_rank": 1.98736174705713e-05,
+            "good_low_rank": 0.9500402006638013,
+            "bad_middle_rank": 1.9095787453665335e-11
+          }
+        }
+      },
+      "true_population_moments": [
+        "355784372453781037/450359962737049600",
+        "364791571528378043/450359962737049600",
+        "4845873282277175/9007199254740992",
+        "40532396736406457/45035996273704960"
+      ],
+      "known_population_selected_id": "good_low_rank"
+    },
+    {
+      "method": "empirical_bernstein",
+      "candidate_count": 4,
+      "sample_sizes": [
+        32,
+        64
+      ],
+      "alpha": 0.05,
+      "paired_family_budget": 0.025,
+      "independently_checked_count_datasets": 2706,
+      "two_prefix_count_block_pairs": 314721,
+      "maximum_upper_bound_difference": 1.1102230246251565e-16,
+      "false_adoption_over_any_inspection_exact": "437101689849377074976462435729431629381125912913000352086349445247750646311338270280126132070503/677626357803440271254658000543713569641113281250000000000000000000000000000000000000000000000000000000000000",
+      "false_adoption_over_any_inspection": 6.450482405469942e-13,
+      "paired_bound_failure_over_any_inspection_exact": "7755646806976009442755244307432309393446734534438971272917647476213754972613178588986447322449733/1355252715606880542509316001087427139282226562500000000000000000000000000000000000000000000000000000000000000",
+      "paired_bound_failure_over_any_inspection": 5.7226572709747645e-12,
+      "single_inspections": {
+        "32": {
+          "false_adoption_probability": 3.573346182239303e-14,
+          "paired_bound_failure_probability": 3.573500539927948e-14,
+          "selection_probabilities": {
+            "baseline": 0.9999999999999643,
+            "bad_high_rank": 3.573346177944336e-14,
+            "good_low_rank": 2.1668381278454414e-17,
+            "bad_middle_rank": 4.294967296e-23
+          }
+        },
+        "64": {
+          "false_adoption_probability": 6.093417119280227e-13,
+          "paired_bound_failure_probability": 5.687008930757534e-12,
+          "selection_probabilities": {
+            "baseline": 0.9922658349156943,
+            "bad_high_rank": 6.093417117208321e-13,
+            "good_low_rank": 0.0077341650836964,
+            "bad_middle_rank": 2.0719058656610216e-22
+          }
+        }
+      },
+      "true_population_moments": [
+        "355784372453781037/450359962737049600",
+        "364791571528378043/450359962737049600",
+        "4845873282277175/9007199254740992",
+        "40532396736406457/45035996273704960"
+      ],
+      "known_population_selected_id": "good_low_rank"
+    }
+  ],
+  "session_contract_checks": {
+    "planned_prefixes_checked": [
+      32,
+      64
+    ],
+    "extra_prefix_rejected": 31,
+    "repeat_receipt_isolated": true,
+    "protocol_reference_read_only": true,
+    "duplicate_or_extra_rows_invalidate_session": true,
+    "realized_work_breach_invalidates_session": true,
+    "observed_maximum_used_as_all_path_certificate": false
+  },
+  "rejections": [
+    "sampled_ndu_as_external_risk",
+    "wrong_calibration_object",
+    "candidate_order_mismatch",
+    "baseline_hard_budget_failure",
+    "boolean_hard_cap",
+    "noninteger_work_bound",
+    "negative_work_bound",
+    "missing_bound_identity",
+    "missing_policy_identity",
+    "nonfinite_frozen_rank",
+    "boolean_rank",
+    "unknown_rank_semantics",
+    "missing_rank_identity",
+    "unplanned_inspection",
+    "missing_moment_column",
+    "invalid_moment_value",
+    "nonfinite_moment_value",
+    "missing_population_moment",
+    "invalid_population_moment",
+    "nonfinite_population_moment",
+    "change_frozen_rank",
+    "change_frozen_inspection_contract"
+  ],
+  "scope": "conditional finite-policy population feasibility; no pointwise or general neural-training optimality claim",
+  "source_sha256": {
+    "ndu_task_constraint.py": "f3f509c4d0f3d81cd0d74b25b227c83ab4f8ca2ab4aee5cac915ac2b86c4cd83",
+    "verify_ndu_task_constraint.py": "22be3d00999b04d831f8851a43d87b2b832fb4a62b7871bde5669893c78f0951",
+    "frozen_policy_moment_calibration.py": "22123a0b1931f7c3a3e05ab33396dd0ab74215b72e515bd07afd229f7b728938",
+    "frozen_weighted_implicit_feedback.py": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+    "QUALIFICATION_PROTOCOL.json": "15209d4f2e9f2b48eb021fde2cdbe231c25835a34b5e10b306c8f739fc24ca84"
+  },
+  "elapsed_seconds": 3.583916651999971
+}

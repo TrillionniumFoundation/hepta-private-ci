@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import ast,difflib,hashlib,json,os,pathlib,sys,time,traceback,zipfile\nSOURCE_PACKET=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v3/RANGE_ENCODER_V3_SOURCE_PACKET.original.json\")\nEXPECTED={\"bytes\":352899,\"sha256\":\"24ab23d2c23f6036064399d65523ba4b66a5ad4221eb11f60e0a8b660f8ffe8b\"}\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3\")\ndef ident(b):return {\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}\ndef canon(v):return (json.dumps(v,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+\"\\n\").encode()\ndef put(path,b):\n    path=pathlib.Path(path);path.parent.mkdir(parents=True,exist_ok=True)\n    fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)\n    try:\n        view=memoryview(b)\n        while view:\n            n=os.write(fd,view)\n            if n<=0:raise OSError(\"Non-progressing complete static write\")\n            view=view[n:]\n        os.fsync(fd)\n    finally:os.close(fd)\n    if path.read_bytes()!=b:raise OSError(\"Static exact readback\")\n    return ident(b)\nos.umask(0o077)\nraw=SOURCE_PACKET.read_bytes()\nif ident(raw)!=EXPECTED:raise ValueError(\"Exact original source packet\")\np=json.loads(raw)\nif p[\"workspace\"]!=str(root):raise ValueError(\"Exact owned candidate root\")\nroot.mkdir(exist_ok=False)\nstarted=time.monotonic();failure=None;members={};compiled=[];archive=None\ntry:\n    put(root/\"SOURCE_PACKET.original.json\",raw)\n    f=p[\"source_files\"];mf=f[\"SOURCE_MANIFEST.json\"].encode()\n    if ident(mf)!=p[\"source_manifest\"]:raise ValueError(\"Original source manifest\")\n    expected={r[\"path\"]:{k:r[k] for k in (\"bytes\",\"sha256\")} for r in json.loads(mf)[\"members\"]}\n    if set(expected)!=set(f)-{\"SOURCE_MANIFEST.json\"}:raise ValueError(\"Exact source membership\")\n    for name,text in f.items():\n        if not name or pathlib.Path(name).name!=name or name in (\".\",\"..\"):raise ValueError(\"Flat source name\")\n        b=text.encode()\n        if name!=\"SOURCE_MANIFEST.json\" and ident(b)!=expected[name]:raise ValueError(\"Source member SHA\")\n        members[name]=put(root/\"source\"/name,b)\n        if name.endswith(\".py\"):\n            tree=ast.parse(text,filename=name)\n            compile(tree,name,\"exec\",dont_inherit=True,optimize=0)\n            compiled.append(name)\n    before=p[\"predecessor\"][\"changed_files_before\"]\n    difference=\"\"\n    for name in sorted(before):\n        put(root/\"previous_changed_sources\"/name,before[name].encode())\n        difference+=\"\".join(difflib.unified_diff(before[name].splitlines(True),f[name].splitlines(True),\n            fromfile=\"v2r2/\"+name,tofile=\"v3/\"+name))\n    patch=put(root/\"MINIMAL_V3.patch\",difference.encode())\n    if len(compiled)!=18 or len(f)!=30:raise ValueError(\"Fixed eighteen Python and thirty files\")\n    result={\"schema\":\"natural400.ranged-encoder-static.v3\",\"status\":\"PASSED\",\n        \"source_packet\":EXPECTED,\"source_manifest\":p[\"source_manifest\"],\"source_root\":str(root/\"source\"),\n        \"members\":members,\"ast_and_compile_only\":compiled,\"python\":sys.version,\n        \"normal_job_id\":os.environ.get(\"HEPTA_RUNTIME_JOB_ID\"),\"candidate_imports\":0,\n        \"network_calls\":0,\"model_forwards\":0,\"private_target_reads\":0,\n        \"metadata_cases_executed\":0,\"pure_cases_are_source_only\":True,\n        \"difference\":patch,\"scope\":\"Source bytes/AST/compile only; no predecessor or model success claim.\"}\n    result[\"elapsed_seconds\"]=time.monotonic()-started\n    rr=put(root/\"STATIC_RESULT.json\",canon(result))\nexcept BaseException as exc:\n    failure={\"type\":type(exc).__name__,\"message\":str(exc),\"traceback\":traceback.format_exc()}\n    put(root/\"STATIC_FAILURE.json\",canon(failure))\noriginals={x.relative_to(root).as_posix():ident(x.read_bytes()) for x in sorted(root.rglob(\"*\")) if x.is_file()}\nfm=put(root/\"STATIC_FILE_MANIFEST.json\",canon({\"schema\":\"source-static-originals.v1\",\"members\":originals,\"failure\":failure}))\noriginals[\"STATIC_FILE_MANIFEST.json\"]=fm\ntry:\n    zpath=root/\"STATIC_ORIGINALS.zip\"\n    with zpath.open(\"xb\") as handle:\n        with zipfile.ZipFile(handle,\"w\",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n            for name in sorted(originals):z.write(root/name,name)\n        handle.flush();os.fsync(handle.fileno())\n    with zipfile.ZipFile(zpath) as z:\n        if set(z.namelist())!=set(originals) or len(z.infolist())!=len(originals):raise ValueError(\"Exact static archive\")\n        for name,wanted in originals.items():\n            if ident(z.read(name))!=wanted:raise ValueError(\"Full static SHA/CRC\")\n    archive={\"path\":str(zpath),**ident(zpath.read_bytes()),\"members\":len(originals),\"all_SHA_CRC\":True}\nexcept BaseException as exc:\n    error={\"type\":type(exc).__name__,\"message\":str(exc)}\n    put(root/\"ARCHIVE_FAILURE.json\",canon(error));failure=failure or error\nreceipt={\"schema\":\"natural400.ranged-encoder-static-receipt.v3\",\"status\":\"PASSED\" if failure is None else \"FAILED\",\n \"error\":failure,\"archive\":archive,\"candidate_imports\":0,\"network_calls\":0,\"model_forwards\":0,\"private_target_reads\":0,\n \"normal_job_id\":os.environ.get(\"HEPTA_RUNTIME_JOB_ID\")}\nreceipt_id=put(root/\"STATIC_RECEIPT.json\",canon(receipt))\nprint(json.dumps({\"root\":str(root),\"status\":receipt[\"status\"],\"receipt\":receipt_id,\n \"result\":None if failure else rr,\"archive\":archive,\"ast_python_count\":len(compiled)},sort_keys=True),flush=True)\nraise SystemExit(0 if failure is None else 1)\n"
+    ],
+    "created_unix_ms": 1798314240299,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v3",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2b3e1a92b-d253-33546",
+    "idempotency_key": "ndu-natural400-range-encoder-static-first-29c21622-20261226-v3",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b3e1a92b-d253-33546",
+    "request_digest": "c3722d4a497236657cd93967df11420e974f6d5801580968a6cbdc92737df164",
+    "request_fingerprint": 14083368781824013925,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b3e1a92b-d253-33546"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b3e1a92b-d253-33546"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

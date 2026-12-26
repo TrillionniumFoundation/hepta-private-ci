@@ -1,0 +1,234 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling codex-hepta-ndu-weighted-law-check v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-native-weighted-law-20261226-v1/projection_v1/codex-rs/weighted-law-check)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.97s
+────────────
+ Nextest run ID 7aa8d35a-bea5-49a1-acc5-08d7a70f5faa with nextest profile: local
+    Starting 25 tests across 1 binary
+        PASS [   0.009s] ( 1/25) codex-hepta-ndu-weighted-law-check coefficient_profile::tests::coefficient_profile_binds_covariance_conversion_units_and_dimensions
+  stdout ───
+
+    running 1 test
+    test coefficient_profile::tests::coefficient_profile_binds_covariance_conversion_units_and_dimensions ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] ( 2/25) codex-hepta-ndu-weighted-law-check coefficient_profile::tests::expired_coefficient_profile_rejects_projection
+  stdout ───
+
+    running 1 test
+    test coefficient_profile::tests::expired_coefficient_profile_rejects_projection ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] ( 3/25) codex-hepta-ndu-weighted-law-check coefficient_profile::tests::q24_projection_requires_exact_covariance_provenance
+  stdout ───
+
+    running 1 test
+    test coefficient_profile::tests::q24_projection_requires_exact_covariance_provenance ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] ( 4/25) codex-hepta-ndu-weighted-law-check covariance::tests::admission_binds_units_convention_and_bounds_without_silent_migration
+  stdout ───
+
+    running 1 test
+    test covariance::tests::admission_binds_units_convention_and_bounds_without_silent_migration ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] ( 5/25) codex-hepta-ndu-weighted-law-check covariance::tests::centers_both_terms_and_recovers_correlated_goldens
+  stdout ───
+
+    running 1 test
+    test covariance::tests::centers_both_terms_and_recovers_correlated_goldens ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] ( 6/25) codex-hepta-ndu-weighted-law-check covariance::tests::external_moments_are_revalidated_and_actual_values_are_digest_bound
+  stdout ───
+
+    running 1 test
+    test covariance::tests::external_moments_are_revalidated_and_actual_values_are_digest_bound ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.023s] ( 7/25) codex-hepta-ndu-weighted-law-check covariance::tests::full_pilot_dimensions_solve_multiple_utilities
+  stdout ───
+
+    running 1 test
+    test covariance::tests::full_pilot_dimensions_solve_multiple_utilities ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.02s
+
+
+        PASS [   0.009s] ( 8/25) codex-hepta-ndu-weighted-law-check covariance::tests::identity_covariance_reduces_to_cross_moment_over_dt
+  stdout ───
+
+    running 1 test
+    test covariance::tests::identity_covariance_reduces_to_cross_moment_over_dt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 9/25) codex-hepta-ndu-weighted-law-check covariance::tests::rejects_singular_indefinite_ill_conditioned_and_collapsed_covariance
+  stdout ───
+
+    running 1 test
+    test covariance::tests::rejects_singular_indefinite_ill_conditioned_and_collapsed_covariance ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (10/25) codex-hepta-ndu-weighted-law-check covariance::tests::sample_preflight_rejects_nonfinite_shape_overflow_and_mixed_conditioning
+  stdout ───
+
+    running 1 test
+    test covariance::tests::sample_preflight_rejects_nonfinite_shape_overflow_and_mixed_conditioning ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (11/25) codex-hepta-ndu-weighted-law-check covariance::tests::scaled_covariance_recovers_three_instead_of_six_and_converts_microseconds
+  stdout ───
+
+    running 1 test
+    test covariance::tests::scaled_covariance_recovers_three_instead_of_six_and_converts_microseconds ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (12/25) codex-hepta-ndu-weighted-law-check covariance::tests::zero_cross_moment_returns_zero_sensitivity
+  stdout ───
+
+    running 1 test
+    test covariance::tests::zero_cross_moment_returns_zero_sensitivity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (13/25) codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::asymmetric_two_point_unit_law_and_rate_keep_actual_probability
+  stdout ───
+
+    running 1 test
+    test weighted_conditional_moments::tests::asymmetric_two_point_unit_law_and_rate_keep_actual_probability ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (14/25) codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::correlated_multiple_utilities_reuse_regression_and_q24_projection
+  stdout ───
+
+    running 1 test
+    test weighted_conditional_moments::tests::correlated_multiple_utilities_reuse_regression_and_q24_projection ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (15/25) codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::invalid_weights_and_source_domains_fail_without_clipping
+  stdout ───
+
+    running 1 test
+    test weighted_conditional_moments::tests::invalid_weights_and_source_domains_fail_without_clipping ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (16/25) codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::mass_scaling_avoids_overflow_and_rejects_positive_mass_loss
+  stdout ───
+
+    running 1 test
+    test weighted_conditional_moments::tests::mass_scaling_avoids_overflow_and_rejects_positive_mass_loss ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (17/25) codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::raw_law_and_source_identity_are_bound_even_when_moments_agree
+  stdout ───
+
+    running 1 test
+    test weighted_conditional_moments::tests::raw_law_and_source_identity_are_bound_even_when_moments_agree ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.016s] (18/25) codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::support_cap_is_not_iid_count_and_translation_is_centered
+  stdout ───
+
+    running 1 test
+    test weighted_conditional_moments::tests::support_cap_is_not_iid_count_and_translation_is_centered ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.01s
+
+
+        PASS [   0.014s] (19/25) codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::weighted_non_linear_law_matches_independent_population_fractions
+  stdout ───
+
+    running 1 test
+    test weighted_conditional_moments::tests::weighted_non_linear_law_matches_independent_population_fractions ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.01s
+
+
+        PASS [   0.008s] (20/25) codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::zero_mass_is_validated_and_degeneracy_reaches_existing_solver_gate
+  stdout ───
+
+    running 1 test
+    test weighted_conditional_moments::tests::zero_mass_is_validated_and_degeneracy_reaches_existing_solver_gate ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (21/25) codex-hepta-ndu-weighted-law-check z_conversion::tests::conversion_rejects_wrong_shape_nonfinite_bound_and_missing_source_identity
+  stdout ───
+
+    running 1 test
+    test z_conversion::tests::conversion_rejects_wrong_shape_nonfinite_bound_and_missing_source_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (22/25) codex-hepta-ndu-weighted-law-check z_conversion::tests::coordinate_profile_digest_binds_transform_and_convention
+  stdout ───
+
+    running 1 test
+    test z_conversion::tests::coordinate_profile_digest_binds_transform_and_convention ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (23/25) codex-hepta-ndu-weighted-law-check z_conversion::tests::original_coordinates_quantize_q24_with_nearest_ties_even
+  stdout ───
+
+    running 1 test
+    test z_conversion::tests::original_coordinates_quantize_q24_with_nearest_ties_even ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (24/25) codex-hepta-ndu-weighted-law-check z_conversion::tests::profile_admission_rejects_ambiguous_or_singular_coordinate_conventions
+  stdout ───
+
+    running 1 test
+    test z_conversion::tests::profile_admission_rejects_ambiguous_or_singular_coordinate_conventions ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (25/25) codex-hepta-ndu-weighted-law-check z_conversion::tests::whitened_head_is_converted_back_to_original_increment_coordinates
+  stdout ───
+
+    running 1 test
+    test z_conversion::tests::whitened_head_is_converted_back_to_original_increment_coordinates ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+
+────────────
+     Summary [   0.241s] 25 tests run: 25 passed, 0 skipped

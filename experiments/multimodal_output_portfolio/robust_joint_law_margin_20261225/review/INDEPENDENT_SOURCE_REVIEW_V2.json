@@ -1,0 +1,491 @@
+{
+  "schema": "hepta.robust-margin-independent-source-review.v2",
+  "reviewer": "repo_audit",
+  "status": "NO_BLOCKER_WITHIN_FIXED_SOURCE_ONLY_SCOPE",
+  "review_timing": "Before this reviewer's execution of any qualification, diagnostic, interval program or saved input; no such execution performed",
+  "source_manifest_sha256": "db64134ed89dece1eda53f333fba23ebc555ad60533b94302b8c62569a647f22",
+  "executor_manifest_sha256": "c61af82b824ccc298cb032ab1cb44a61e54e120990f28852d46c7f1e8d1eaabc",
+  "git_prefix": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/",
+  "inputs_to_review": [
+    {
+      "kind": "original v2 source text packet",
+      "git_blob": "ecfbc4b01cc15643f1d5039e8cbfc00fb301737d",
+      "bytes": 88062,
+      "sha256": "76408b81acc23429b9cfe58ba65763a874d135c4bc289d951d8ed9185c973e15"
+    },
+    {
+      "kind": "actual generated publication group1",
+      "git_blob": "c33418410f1dc146020f55de644d273ea1a6c001",
+      "bytes": 54623,
+      "sha256": "aa8e3e92e01574ca4eb32d51bf76a5e5926b5fdd5090995f14c92a875cb85d48"
+    },
+    {
+      "kind": "actual generated publication group2",
+      "git_blob": "c9118f3166805550569144f8f8d9d59a11d3779d",
+      "bytes": 44781,
+      "sha256": "982b6596a12a50146bcd766fe35d4ffd2ffc27b5ceece3bf0e1c426dc2da36c3"
+    }
+  ],
+  "prior_review": {
+    "candidate_v1_sha256": "098920d679f921c478747825f50e349a105ce237b3937cc91b23da327db4938d",
+    "status": "Original source-only hold retained; no v1 numerical execution",
+    "interval_v2_review_sha256": "2f51a66b5978356368cb1f2a845b6c3b21e06fbb859df38526996573c5537878"
+  },
+  "summary_zh": "完整读取新资格准入、内层和实际外层监督器；核全部20发布成员、13科学成员和5执行成员的实际清单、16原payload文本与两份聚合SHA；MINIMAL_V2.patch对3旧文件精确复现新字节。三项原发现已在声明范围内闭合，没有发现新的阻断。47资格、420保存原子及100诊断行仍是预设计划，尚未当作本次已通过结果。真正h exit0、完整流与完整archive须由root直接核验后单独授权diagnose。",
+  "coverage": [
+    {
+      "files": [
+        "qualification_admission.py",
+        "execution/qualification_admission.py"
+      ],
+      "mode": "Full source including exact inventory, members, resource/source/process identity, complete47 result and journal terminal"
+    },
+    {
+      "files": [
+        "run_phase.py"
+      ],
+      "mode": "Full source and exact v1 diff; admission before diagnose import; actual limit readback and independent finalization attempts"
+    },
+    {
+      "files": [
+        "execution/execute_once.py",
+        "execution/PLAN_FIXED.json",
+        "checked_io.py",
+        "outer_support.py",
+        "recorder.py"
+      ],
+      "mode": "Full actual execution, child termination, byte writes and original-prefix/archive retention review; duplicate execution helpers byte-identical"
+    },
+    {
+      "files": [
+        "diagnose.py",
+        "qualify.py"
+      ],
+      "mode": "Full source read with original mathematical review inherited; new null-radius change exact; fixed qualification/data dimensions, range and scoring/cost declarations checked"
+    },
+    {
+      "files": [
+        "THEORY_ZH.md",
+        "README.md",
+        "PROTOCOL.json",
+        "SOURCE_PROVENANCE.json"
+      ],
+      "mode": "Changed theory §8.1, full new descriptions/protocol/provenance; remaining theorem is unchanged from prior review, not represented as a newly executed proof"
+    },
+    {
+      "files": [
+        "dyadic_intervals.py"
+      ],
+      "mode": "Byte-identical to previously reviewed a8086fb4 v2; no import or numerical replay"
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "QUALIFICATION_RESULT_ALONE",
+      "old": "A standalone passed RESULT could survive a later failed close/finalization.",
+      "new": "Exact six success members plus FILE_MANIFEST, no extra/failure files or symlinks, every bytes/SHA checked. RESULT same commit/source/role,47 passed cases and fixed15/10/10/12 counts. PROCESS PASSED/no error/no finalization_errors. Manifest finalization_errors empty. ADMISSION exact role/source, no NumPy/Torch, equal requested/actual limits,1 CPU,nice15. Complete journal length/newline/index, qualification_complete terminal47 and LAST_JOURNAL_EVENT equality. Outer original admission, full copy, copy admission; inner independent admission before diagnostic data.",
+      "scope": "Package checks cannot prove authoritative host exit. Root actual h exit0/full streams/full archive authorization remains required and documented.",
+      "status": "CLOSED_IN_SOURCE"
+    },
+    {
+      "id": "IEEE_COMPARISON_OVERCLAIM",
+      "old": "Theory described a difference from the old floating-point CE, although no old IEEE CE scalar was read.",
+      "new": "Theory/README now explicitly compare the unnormalized real log-transform of saved F64 coefficients with the normalized real-law CE. No old NumPy pipeline or IEEE CE comparison claimed.",
+      "status": "CLOSED_IN_TEXT"
+    },
+    {
+      "id": "UNPROVED_ZERO_RADIUS",
+      "old": "No proved nominal margin returned a zero sufficient radius.",
+      "new": "diagnose.py returns epsilon_sufficient=null/certified=false when no nonnegative margin is proved. A genuinely proved zero radius remains a different state.",
+      "status": "CLOSED_IN_SOURCE"
+    }
+  ],
+  "mathematical_and_input_scope": {
+    "law": "Exact saved F64 probabilities and net rewards as dyadic reals, normalized within each of two contexts and mixed with fixed prior1/2",
+    "cost": "Saved net reward already includes original F64 19/37 times0.0005; no second charge",
+    "support": "All complete context/event/target/token coordinates required, nonnegative masses, positive context mass, saved reward within each declared [-cost,1-cost]",
+    "uncertainty": "Fixed TV epsilon and uniform score-error d; exponential moment outward arithmetic and clipping, conservative CE lower/upper bounds, sufficient-vs-uncertain-bare comparison",
+    "limits": "No empirical TV/d estimate, no generalization/policy improvement claim, no whole IEEE graph proof, no numerical recursive-NDU result from this external-CE diagnostic",
+    "raw_input_order": "Only five pinned COMPLETE_ATOMS JSON, size/path/bytes/SHA checked; original bytes copied before parse/row validation. No NPZ/model/old517 read.",
+    "qualified_scientific_schedule": {
+      "exp": 15,
+      "log": 10,
+      "arithmetic": 10,
+      "refusal": 12,
+      "total": 47,
+      "diagnostic_laws": 5,
+      "atoms": 420,
+      "sensitivity_rows": 100
+    },
+    "independent_reference": "Existing unchanged full-argument Fraction Taylor128 and atanh256 reference checks; not executed by this review"
+  },
+  "executor_review": {
+    "source_and_identity": "Source and executor manifests exact; actual PLAN source SHA matches. CLI --commit validates lowercase40 only; root Git publication receipt is still needed.",
+    "source_snapshots": "Create-only copy of all declared source/executor files; complete write loop, fsync and byte readback. Source admitted again inside child.",
+    "deadline": "Entry-based parent deadline. Intent and stream creation precede immediate Popen time gate. Own process group, bounded wait, TERM3/KILL3, finally stop if still alive. Admission/wait accounting is not hard real time for parent I/O/scheduler.",
+    "inner_alarm": "Role SIGALRM starts after actual isolated interpreter/resource admission, not from entry; outer entry deadline supplies the separate bound.",
+    "resources": {
+      "qualify": {
+        "CPU": [
+          45,
+          50
+        ],
+        "inner_alarm_s": 55,
+        "child_wait_s": 60,
+        "parent_deadline_s": 65,
+        "h_timeout_s": 90
+      },
+      "diagnose": {
+        "CPU": [
+          30,
+          35
+        ],
+        "inner_alarm_s": 40,
+        "child_wait_s": 45,
+        "parent_deadline_s": 50,
+        "h_timeout_s": 75
+      },
+      "inner_AS_bytes": 536870912,
+      "inner_FSIZE_bytes": 4194304,
+      "NOFILE": 64,
+      "CORE": 0,
+      "affinity_count": 1,
+      "nice": 15,
+      "h_memory_bytes": 1073741824,
+      "h_cpu_percent": 100,
+      "archive_cap_bytes": 33554432,
+      "retry": 0,
+      "interpreter": {
+        "implementation": "cpython",
+        "version": "3.14.4",
+        "resolved_executable": "/usr/bin/python3.14",
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      }
+    },
+    "finalization": "Child LAST/close/PROCESS/inventory/manifest attempted independently. Parent EXECUTION failure does not suppress preserve; archive/receipt/stdout failures cause final nonzero/pass=false where possible. Full prefix plus CRC/SHA verified ZIP. Partial originals retained, never pruned to fit cap.",
+    "actual_exit_boundary": "A file written as passed before a later receipt/stdout failure can remain. Authoritative h terminal and full archive must be read by root; file-only success is not an execution attestation.",
+    "physical_limits": "No promise that disk errors, SIGKILL, power loss or filesystem failure preserve unavailable/in-memory bytes. Failure scope is actual saved prefix and explicit finalization errors, not all hypothetical returned state."
+  },
+  "verified_metadata": {
+    "passed": true,
+    "failures": [],
+    "member_checks": [
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/MINIMAL_V2.patch",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/PROTOCOL.json",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/README.md",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/SOURCE_PROVENANCE.json",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/THEORY_ZH.md",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/checked_io.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/diagnose.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/dyadic_intervals.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/outer_support.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/qualification_admission.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/qualify.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/recorder.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/run_phase.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/PLAN_FIXED.json",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/checked_io.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/execute_once.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/outer_support.py",
+        "passed": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/qualification_admission.py",
+        "passed": true
+      }
+    ],
+    "actual_files": 20,
+    "source_members": 13,
+    "executor_members": 5,
+    "payload_texts_matched": 16,
+    "prior_comparisons": [
+      {
+        "name": "recorder.py",
+        "unchanged": true,
+        "sha256": "9bdbcfffdaa6575fa82e2493b21b44e0923926f37f1e41b6191cc207fa0eab10"
+      },
+      {
+        "name": "qualify.py",
+        "unchanged": true,
+        "sha256": "155c7654bce15732c205dbcc9ae25b179aef6ee514e6c1af4ab557d50be8613d"
+      },
+      {
+        "name": "diagnose.py",
+        "unchanged": false,
+        "sha256": "f73b69769de1feedc455f38d6dd36ba712bfe3a6a82bbfc10f301bf887fe0f2c"
+      },
+      {
+        "name": "PROTOCOL.json",
+        "unchanged": true,
+        "sha256": "a6fa386bc855b639ef7c1c0e5b792895866c14ce335f70ff864f8990bc1e6f60"
+      },
+      {
+        "name": "run_phase.py",
+        "unchanged": false,
+        "sha256": "4bcb4ca039b650947c3e931588282440db6716c3115accbad20bf0accd3520fc"
+      },
+      {
+        "name": "dyadic_intervals.py",
+        "unchanged": true,
+        "sha256": "a8086fb4e9dacf7c78d01cefaabfdb869a8a17266e1f2e79637414d642ba51c3"
+      },
+      {
+        "name": "checked_io.py",
+        "unchanged": true,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      {
+        "name": "outer_support.py",
+        "unchanged": true,
+        "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+      },
+      {
+        "name": "THEORY_ZH.md",
+        "unchanged": false,
+        "sha256": "20c901e33607be01eef41c73d988604e023ed7b76361ccd3affdc5f648d1abbc"
+      }
+    ],
+    "plan_resources": {
+      "diagnose": {
+        "child_seconds": 45,
+        "h": {
+          "cpu_quota_percent": 100,
+          "memory_max_bytes": 1073741824,
+          "nice": 15,
+          "timeout_seconds": 75
+        },
+        "outer_deadline_seconds": 50
+      },
+      "qualify": {
+        "child_seconds": 60,
+        "h": {
+          "cpu_quota_percent": 100,
+          "memory_max_bytes": 1073741824,
+          "nice": 15,
+          "timeout_seconds": 90
+        },
+        "outer_deadline_seconds": 65
+      }
+    },
+    "source_manifest": {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/SOURCE_MANIFEST.json",
+      "bytes": 1868,
+      "sha256": "db64134ed89dece1eda53f333fba23ebc555ad60533b94302b8c62569a647f22",
+      "git_blob": "0f8078b7453bc5ac58ac38c6dc171fb30e86bbe0"
+    },
+    "executor_manifest": {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/EXECUTOR_MANIFEST.json",
+      "bytes": 709,
+      "sha256": "c61af82b824ccc298cb032ab1cb44a61e54e120990f28852d46c7f1e8d1eaabc",
+      "git_blob": "7dc547007d696ebac6f6fc2361bf6f07b126c8c2"
+    },
+    "plan_identity": {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/PLAN_FIXED.json",
+      "bytes": 916,
+      "sha256": "cd242ce3c4a3bc7d95c577c03866d708097f9f93b2b6c07352b7fba13aeb10f8",
+      "git_blob": "e9a91b03bd05f28cc7178453c7c1f5dbf28bc576"
+    }
+  },
+  "exact_patch": [
+    {
+      "name": "diagnose.py",
+      "hunks": 1,
+      "exact": true
+    },
+    {
+      "name": "run_phase.py",
+      "hunks": 2,
+      "exact": true
+    },
+    {
+      "name": "THEORY_ZH.md",
+      "hunks": 1,
+      "exact": true
+    }
+  ],
+  "all_members": [
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/MINIMAL_V2.patch",
+      "bytes": 4944,
+      "sha256": "2e02ccb15b28750c05540bc1adb979d4c580b10ab71e2593f2c296f050454237",
+      "git_blob": "e44a7ed6fff5479d871e2568f3f846f13b243705"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/PROTOCOL.json",
+      "bytes": 4818,
+      "sha256": "a6fa386bc855b639ef7c1c0e5b792895866c14ce335f70ff864f8990bc1e6f60",
+      "git_blob": "4ed7c184178b36d5483bf24e3c6842d4d93fb875"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/README.md",
+      "bytes": 2821,
+      "sha256": "ce383d0d555c28340b649d6cccb1a05eebc6ae48560fcee82d19898bfb52fe6c",
+      "git_blob": "9fb22b7c5c0e752dee0af8e181b973ddb75e023d"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/SOURCE_MANIFEST.json",
+      "bytes": 1868,
+      "sha256": "db64134ed89dece1eda53f333fba23ebc555ad60533b94302b8c62569a647f22",
+      "git_blob": "0f8078b7453bc5ac58ac38c6dc171fb30e86bbe0"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/SOURCE_PROVENANCE.json",
+      "bytes": 1520,
+      "sha256": "fb5ba8d6e711f21f93703360e136267e0ac755782ea483c91a161021075ba00a",
+      "git_blob": "1fb23841ea1019fe1280992957fe67f04053041d"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/THEORY_ZH.md",
+      "bytes": 13647,
+      "sha256": "20c901e33607be01eef41c73d988604e023ed7b76361ccd3affdc5f648d1abbc",
+      "git_blob": "b479ef834e48826a39783c4f3eb3f1fff8b25a8c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+      "git_blob": "2ecc8a99574c203e4be04dd246a9c46b0d5a0479"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/diagnose.py",
+      "bytes": 10063,
+      "sha256": "f73b69769de1feedc455f38d6dd36ba712bfe3a6a82bbfc10f301bf887fe0f2c",
+      "git_blob": "d7e864123ca9b066c05f1c3e96d9b9b2464f576b"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/dyadic_intervals.py",
+      "bytes": 8065,
+      "sha256": "a8086fb4e9dacf7c78d01cefaabfdb869a8a17266e1f2e79637414d642ba51c3",
+      "git_blob": "a020eacc095a36b4069b4e1276aa2b7d617bba1a"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/EXECUTOR_MANIFEST.json",
+      "bytes": 709,
+      "sha256": "c61af82b824ccc298cb032ab1cb44a61e54e120990f28852d46c7f1e8d1eaabc",
+      "git_blob": "7dc547007d696ebac6f6fc2361bf6f07b126c8c2"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/PLAN_FIXED.json",
+      "bytes": 916,
+      "sha256": "cd242ce3c4a3bc7d95c577c03866d708097f9f93b2b6c07352b7fba13aeb10f8",
+      "git_blob": "e9a91b03bd05f28cc7178453c7c1f5dbf28bc576"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+      "git_blob": "2ecc8a99574c203e4be04dd246a9c46b0d5a0479"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/execute_once.py",
+      "bytes": 9089,
+      "sha256": "2c9e2d28905328d7bb565444624b30ff3d23f580cbc2e2b3a5214a8603f0037a",
+      "git_blob": "b2e4183f9b05e7b98ef8afcc226c7f671055eee5"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/outer_support.py",
+      "bytes": 4017,
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245",
+      "git_blob": "d9f4b4a6a65e93402cdb9e20eb78d3693885ac48"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/execution/qualification_admission.py",
+      "bytes": 4112,
+      "sha256": "4f65022cf4e1c000fef3bb176771413a71cbc99ea7efa912dcd4281c093ed6d6",
+      "git_blob": "77f9334592d45c4626764510ed40ca36f0167601"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/outer_support.py",
+      "bytes": 4017,
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245",
+      "git_blob": "d9f4b4a6a65e93402cdb9e20eb78d3693885ac48"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/qualification_admission.py",
+      "bytes": 4112,
+      "sha256": "4f65022cf4e1c000fef3bb176771413a71cbc99ea7efa912dcd4281c093ed6d6",
+      "git_blob": "77f9334592d45c4626764510ed40ca36f0167601"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/qualify.py",
+      "bytes": 6173,
+      "sha256": "155c7654bce15732c205dbcc9ae25b179aef6ee514e6c1af4ab557d50be8613d",
+      "git_blob": "1f291880c18e11ed3e2f5b235934b09839f7de81"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/recorder.py",
+      "bytes": 2308,
+      "sha256": "9bdbcfffdaa6575fa82e2493b21b44e0923926f37f1e41b6191cc207fa0eab10",
+      "git_blob": "04bdd070f30c927800cf90ecf4bf7caf350750a5"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/robust_joint_law_margin_20261225/run_phase.py",
+      "bytes": 6328,
+      "sha256": "4bcb4ca039b650947c3e931588282440db6716c3115accbad20bf0accd3520fc",
+      "git_blob": "23cb416fff6f0d5f8b352159696c0751220d11e2"
+    }
+  ],
+  "actual_review_operations": {
+    "repository_python_imports": 0,
+    "compile_or_test": 0,
+    "interval_oracle_calls": 0,
+    "qualification_runs": 0,
+    "diagnostic_runs": 0,
+    "saved_atom_input_reads": 0,
+    "model_or_optimizer_calls": 0,
+    "ROG_probe": 0,
+    "source_mutations": 0,
+    "Git_tree_commit_ref_mutations": 0,
+    "metadata_text_SHA_and_patch_checks": true
+  },
+  "remaining_gate": "Root complete immutable Git publication and direct source readback, then separately authorized unique47 qualification; actual successful qualification/complete archive required before separately authorized diagnose."
+}

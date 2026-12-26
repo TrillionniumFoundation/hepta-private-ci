@@ -1,0 +1,52 @@
+hia-asm.v1 hepta.hia.program.v6 visible_risk_budget_general_v1
+exports(risk_budget_general)
+fn risk_budget_general(probability:u32,fee:u32,q0:u32,q1:u32,qp:u32) -> (u32) effects(trap) entry(entry)
+block entry(probability:u32,fee:u32,q0:u32,q1:u32,qp:u32)
+  zero:u32 = const() {"value":0}
+  probability_max:u32 = const() {"value":262143}
+  numerator_mask:u32 = const() {"value":511}
+  denominator_max:u32 = const() {"value":256}
+  fee_mask:u32 = const() {"value":65535}
+  shift9:u32 = const() {"value":9}
+  shift16:u32 = const() {"value":16}
+  probability_bits_ok:bool = compare.le(probability,probability_max)
+  n:u32 = bit.and(probability,numerator_mask)
+  d:u32 = int.shr.checked(probability,shift9)
+  d_positive:bool = compare.gt(d,zero)
+  d_bounded:bool = compare.le(d,denominator_max)
+  n_bounded:bool = compare.le(n,d)
+  fnumerator:u32 = bit.and(fee,fee_mask)
+  fdenominator:u32 = int.shr.checked(fee,shift16)
+  fn_positive:bool = compare.gt(fnumerator,zero)
+  fd_positive:bool = compare.gt(fdenominator,zero)
+  valid_pd:bool = bool.and(probability_bits_ok,d_positive)
+  valid_range:bool = bool.and(d_bounded,n_bounded)
+  valid_fee:bool = bool.and(fn_positive,fd_positive)
+  valid_probability:bool = bool.and(valid_pd,valid_range)
+  admitted:bool = bool.and(valid_probability,valid_fee)
+  branch admitted valid(n,d,fnumerator,fdenominator,q0,q1,qp) invalid()
+block valid(nv:u32,dv:u32,fnv:u32,fdv:u32,q0v:u32,q1v:u32,qpv:u32)
+  other:u32 = int.sub.wrap(dv,nv)
+  n64:u64 = int.cast(nv) {"mode":"wrap"}
+  d64:u64 = int.cast(dv) {"mode":"wrap"}
+  other64:u64 = int.cast(other) {"mode":"wrap"}
+  fn64:u64 = int.cast(fnv) {"mode":"wrap"}
+  fd64:u64 = int.cast(fdv) {"mode":"wrap"}
+  q064:u64 = int.cast(q0v) {"mode":"wrap"}
+  q164:u64 = int.cast(q1v) {"mode":"wrap"}
+  qp64:u64 = int.cast(qpv) {"mode":"wrap"}
+  weighted1:u64 = int.mul.wrap(n64,q164)
+  weighted0:u64 = int.mul.wrap(other64,q064)
+  weighted_sum:u64 = int.add.wrap(weighted1,weighted0)
+  left:u64 = int.mul.wrap(fn64,weighted_sum)
+  parent_mass:u64 = int.mul.wrap(d64,qp64)
+  right:u64 = int.mul.wrap(fd64,parent_mass)
+  within_budget:bool = compare.le(left,right)
+  accept:u32 = const() {"value":1}
+  deny:u32 = const() {"value":0}
+  answer:u32 = select(within_budget,accept,deny)
+  ret(answer)
+block invalid()
+  domain_error:u32 = const() {"value":2}
+  ret(domain_error)
+end

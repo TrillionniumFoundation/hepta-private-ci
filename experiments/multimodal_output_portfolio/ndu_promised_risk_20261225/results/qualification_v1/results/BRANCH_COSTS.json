@@ -1,0 +1,186 @@
+{
+  "production_branch_cost_fixtures": 2,
+  "fixtures": [
+    {
+      "fixture": "mean_fee_false_admission",
+      "probabilities": [
+        "1/2",
+        "1/2"
+      ],
+      "cost_factors": [
+        "1",
+        "4"
+      ],
+      "hard_cap": 2,
+      "expected_exact_moment": "5/4",
+      "budget": "11/10",
+      "continuation": {
+        "node_id": "root",
+        "action_id": "query",
+        "moment": "5/4",
+        "utility": 0.4339607316069314,
+        "max_work": 2,
+        "local_work": 1,
+        "branch_probabilities": [
+          "1/2",
+          "1/2"
+        ],
+        "branch_cost_factors": [
+          "1",
+          "4"
+        ],
+        "child_promises": [
+          "1/2",
+          "1/2"
+        ],
+        "children": [
+          {
+            "node_id": "minus",
+            "action_id": "emit",
+            "moment": "1/2",
+            "utility": 0.4,
+            "max_work": 1,
+            "local_work": 1,
+            "branch_probabilities": [],
+            "branch_cost_factors": [],
+            "child_promises": [],
+            "children": []
+          },
+          {
+            "node_id": "plus",
+            "action_id": "emit",
+            "moment": "1/2",
+            "utility": 0.6,
+            "max_work": 1,
+            "local_work": 1,
+            "branch_probabilities": [],
+            "branch_cost_factors": [],
+            "child_promises": [],
+            "children": []
+          }
+        ]
+      },
+      "selected": {
+        "node_id": "root",
+        "action_id": "baseline",
+        "moment": "1",
+        "utility": 0.0,
+        "max_work": 1,
+        "local_work": 1,
+        "branch_probabilities": [],
+        "branch_cost_factors": [],
+        "child_promises": [],
+        "children": []
+      },
+      "smaller_cap_excludes_the_entire_continuation": true
+    },
+    {
+      "fixture": "ordered_cost_and_worst_path",
+      "probabilities": [
+        "1/3",
+        "2/3"
+      ],
+      "cost_factors": [
+        "4",
+        "1"
+      ],
+      "hard_cap": 3,
+      "expected_exact_moment": "5/6",
+      "budget": "5/6",
+      "continuation": {
+        "node_id": "root",
+        "action_id": "query",
+        "moment": "5/6",
+        "utility": 0.46401528790812363,
+        "max_work": 3,
+        "local_work": 1,
+        "branch_probabilities": [
+          "1/3",
+          "2/3"
+        ],
+        "branch_cost_factors": [
+          "4",
+          "1"
+        ],
+        "child_promises": [
+          "1/4",
+          "3/4"
+        ],
+        "children": [
+          {
+            "node_id": "minus",
+            "action_id": "emit",
+            "moment": "1/4",
+            "utility": 0.4,
+            "max_work": 1,
+            "local_work": 1,
+            "branch_probabilities": [],
+            "branch_cost_factors": [],
+            "child_promises": [],
+            "children": []
+          },
+          {
+            "node_id": "plus",
+            "action_id": "emit",
+            "moment": "3/4",
+            "utility": 0.6,
+            "max_work": 2,
+            "local_work": 2,
+            "branch_probabilities": [],
+            "branch_cost_factors": [],
+            "child_promises": [],
+            "children": []
+          }
+        ]
+      },
+      "selected": {
+        "node_id": "root",
+        "action_id": "query",
+        "moment": "5/6",
+        "utility": 0.46401528790812363,
+        "max_work": 3,
+        "local_work": 1,
+        "branch_probabilities": [
+          "1/3",
+          "2/3"
+        ],
+        "branch_cost_factors": [
+          "4",
+          "1"
+        ],
+        "child_promises": [
+          "1/4",
+          "3/4"
+        ],
+        "children": [
+          {
+            "node_id": "minus",
+            "action_id": "emit",
+            "moment": "1/4",
+            "utility": 0.4,
+            "max_work": 1,
+            "local_work": 1,
+            "branch_probabilities": [],
+            "branch_cost_factors": [],
+            "child_promises": [],
+            "children": []
+          },
+          {
+            "node_id": "plus",
+            "action_id": "emit",
+            "moment": "3/4",
+            "utility": 0.6,
+            "max_work": 2,
+            "local_work": 2,
+            "branch_probabilities": [],
+            "branch_cost_factors": [],
+            "child_promises": [],
+            "children": []
+          }
+        ]
+      },
+      "smaller_cap_excludes_the_entire_continuation": true
+    }
+  ],
+  "changes_to_the_ten_primary_laws_or_earlier_tariffs": false
+}

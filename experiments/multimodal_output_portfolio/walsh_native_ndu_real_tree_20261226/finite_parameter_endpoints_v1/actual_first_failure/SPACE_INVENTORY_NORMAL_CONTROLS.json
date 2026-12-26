@@ -1,0 +1,95 @@
+{
+  "report_info": {
+    "content": [
+      {
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/failed_v1_archive_inventory_v1/REPORT.json\",\"sha256\":\"564c35eecaa4e4fa8d50927e8d50d6d306b1341907a32dcae4d1ad524c70f4da\",\"size\":123930,\"version\":\"66306:33600239:123930:1798319755265498290:1798319755265498290\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "request": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/READONLY_FAILED_V1_ARCHIVE_INVENTORY.py"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "ndu-endpoint-failed-v1-archive-readonly-29c216-20261226",
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 90
+  },
+  "request_write": {
+    "content": [
+      {
+        "text": "{\"mode\":384,\"sha256\":\"d5f108be59021ed6236b770d4cf51b930517d92492065470fc6cf99e45d8c30b\",\"size\":680,\"version\":\"66306:32041511:680:1798319750455500704:1798319750458487132\",\"written\":680}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "script_write": {
+    "content": [
+      {
+        "text": "{\"mode\":384,\"sha256\":\"8708806071206686eb5a5c333f8a836433162ba21c14b9d671835136c4651034\",\"size\":7298,\"version\":\"66306:32041509:7298:1798319737611818444:1798319737613411447\",\"written\":7298}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/READONLY_FAILED_V1_ARCHIVE_INVENTORY.py\"\n    ],\n    \"created_unix_ms\": 1798319754330,\n    \"cwd\": \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b435cc5a-d253-3466a\",\n    \"idempotency_key\": \"ndu-endpoint-failed-v1-archive-readonly-29c216-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b435cc5a-d253-3466a\",\n    \"request_digest\": \"636cbc15f0691b40aa04ed96028efaf9cce53de08828655146554a6de81861b7\",\n    \"request_fingerprint\": 7164307909653371712,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b435cc5a-d253-3466a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b435cc5a-d253-3466a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "start_write": {
+    "content": [
+      {
+        "text": "{\"mode\":384,\"sha256\":\"e077b08c1e962cebcde45ffc9181795921936ff23b903477dba6f92984343ab8\",\"size\":1608,\"version\":\"66306:32041513:1608:1798319759253010293:1798319759259507529\",\"written\":1608}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "status": {
+    "content": [
+      {
+        "text": "{\n  \"at_unix_ms\": 1798319755282,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b435cc5a-d253-3466a\",\n  \"launch_nonce\": \"0631201c2a0a7840c31829499483a5fc\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 353,\n      \"stored\": 353\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "streams": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b435cc5a-d253-3466a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22616c6c6f6361746564223a2033303333303838302c2022646570656e64656e63795f65786163745f6d617463686573223a20322c20226d656d62657273223a203135302c20227265706f7274223a207b226279746573223a203132333933302c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d6e61746976652d6e64752d656e64706f696e742d32396332313632322d32303236313232362d76312f7072657061726174696f6e2f6661696c65645f76315f617263686976655f696e76656e746f72795f76312f5245504f52542e6a736f6e222c2022736861323536223a202235363463333565656361613465346661386435303932376538643530643664333036623133343139303761333264636165346431616435323463373066346461227d2c2022737461747573223a20225041535345445f524541444f4e4c595f494e56454e544f5259227d0a\",\n    \"eof\": true,\n    \"next_offset\": 353,\n    \"offset\": 0,\n    \"size\": 353,\n    \"text\": \"{\\\"allocated\\\": 30330880, \\\"dependency_exact_matches\\\": 2, \\\"members\\\": 150, \\\"report\\\": {\\\"bytes\\\": 123930, \\\"path\\\": \\\"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/failed_v1_archive_inventory_v1/REPORT.json\\\", \\\"sha256\\\": \\\"564c35eecaa4e4fa8d50927e8d50d6d306b1341907a32dcae4d1ad524c70f4da\\\"}, \\\"status\\\": \\\"PASSED_READONLY_INVENTORY\\\"}\\n\"\n  }\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  }
+}

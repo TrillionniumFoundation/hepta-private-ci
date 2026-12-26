@@ -1,0 +1,203 @@
+{
+  "schema": "ndu.synthetic-modal-allocation.protocol.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "role": "synthetic_two_context_qualification",
+  "data": {
+    "contexts": [
+      "A",
+      "B"
+    ],
+    "weights": [
+      "1/2",
+      "1/2"
+    ],
+    "synthetic_only": true,
+    "bank_reads": 0,
+    "eval_reads": 0,
+    "target_release": "All ten complete four-modality hard generations and raw file readbacks precede construction of both manufactured target bundles.",
+    "initial_output_owner": "47808 frozen post-head F64 words: text16448 zero; image3072 -1; audio16000 zero; video12288 -1. No neural parameters or old owner restored.",
+    "observed_text": "A_",
+    "target_text": "A!",
+    "audio": "all-zero 16000 PCM16 words",
+    "A": {
+      "image_visible": 255,
+      "image_missing_filler": 128,
+      "image_target": 255,
+      "video_endpoints": 0,
+      "video_middle_filler": 128,
+      "video_target": 0
+    },
+    "B": {
+      "image_visible": 0,
+      "image_missing_filler": 128,
+      "image_target": 0,
+      "video_endpoints": 255,
+      "video_middle_filler": 128,
+      "video_target": 255
+    },
+    "mask": "Unchanged original memory_codec fixed input-only masks.",
+    "count_per_context": {
+      "visible_samples": 16449,
+      "missing_image": 768,
+      "missing_video": 6144
+    }
+  },
+  "controls": {
+    "arms": [
+      "none",
+      "image",
+      "video",
+      "allocator",
+      "direct_allocator"
+    ],
+    "legal_actions": [
+      "none",
+      "image",
+      "video"
+    ],
+    "forbidden_combined_action": "both costs11 > repair cap9",
+    "allocator": "Only two visible samples image[0],video[0]; greater a/255 versus b/255 wins; tie none.",
+    "direct_allocator": "Independent integer comparison of the same visible samples; same paid controller tariff.",
+    "predeclared_order": "arm-major, then A/B; ties choose earlier arm; no search or adaptive fixture."
+  },
+  "costs": {
+    "unit": "nu=1/16000",
+    "base_units": 48,
+    "emit_units": 72,
+    "image": {
+      "startup": 1,
+      "execution": 1,
+      "total": 2
+    },
+    "video": {
+      "startup": 1,
+      "execution": 8,
+      "total": 9,
+      "original_blocks": 16
+    },
+    "repair_cap": 9,
+    "controller": 1,
+    "common": "1/1024 + visible_sample_count/2^24",
+    "note": "New declared synthetic tariff; common base15 original units does not claim encoder/Hepta/head execution. Existing video V2 complete-repair pricing is unchanged."
+  },
+  "objectives": {
+    "eta": 4,
+    "actual_hard_quality": "sum(q_m)/8 + min(q_m)/2; exact Fraction from original codec.",
+    "exact_order": "Actual exact net values satisfy min<=real CE<=mean; independent literal quality table and rowwise dominance.",
+    "numeric_display": "Ordinary math.exp/fsum/log F64. Not an outward interval or an IEEE-global error proof.",
+    "NDU_scope": "Single terminal decision, no C0 recursion. NDU_single_leaf equals pooled CE only in this profile.",
+    "consistency_penalty": "No additional cross-modal consistency extractor: lambda=0; retain original min bottleneck.",
+    "baseline": "Actually generated fixed-none arm for this synthetic owner; no old natural baseline."
+  },
+  "frozen_work": {
+    "generations": 10,
+    "payload_files": 40,
+    "target_payload_files": 8,
+    "image_blocks": 4,
+    "image_assignments": 3072,
+    "video_original_blocks": 64,
+    "video_assignments": 24576,
+    "complete_repair_writes": 27648,
+    "codec_serialize": 56,
+    "codec_decode": 136,
+    "exact_reward_calls": 10,
+    "quality_calls": 40,
+    "numeric_SSE_sample_pairs": 313600,
+    "pooled_CE_calls": 14,
+    "exp": 28,
+    "fsum": 14,
+    "log": 14,
+    "derived_policy_tables": 9,
+    "physical_model_calls": 0,
+    "C0_calls": 0,
+    "HIA_calls": 0,
+    "reverse_calls": 0,
+    "named_calls": {
+      "study": 1,
+      "anchor": 1,
+      "observed_fixture": 2,
+      "serialize": 56,
+      "memory_admit": 8,
+      "decode": 136,
+      "input_packet": 2,
+      "video_geometry": 2,
+      "budget": 35,
+      "allocator": 2,
+      "direct_allocator": 2,
+      "image_work": 4,
+      "compose": 10,
+      "payload_write_read": 40,
+      "assert_visible": 120,
+      "video_block": 64,
+      "video_completed": 4,
+      "video_hard": 4,
+      "synthetic_target_release": 2,
+      "target_values": 2,
+      "target_corruption_check": 10,
+      "exact_reward": 10,
+      "modality_quality": 40,
+      "joint_quality": 10,
+      "pooled_ce": 14,
+      "exp": 28,
+      "fsum": 14,
+      "log": 14,
+      "analytic_bounds": 1,
+      "owner_recheck": 1
+    },
+    "named_calls_total": 639,
+    "snapshots": 59,
+    "captures": 1337,
+    "events": 641,
+    "frames": 1978,
+    "count_scope": "Named actual entrypoints and finite loops, not all validation/indexing/NumPy/libm/OS primitives."
+  },
+  "fixed_checks": 16,
+  "success": "Actual child0, complete counts/16 checks, typed frame reread, original-file SHA, archive CRC/SHA and normal-h exit0 complete/durable all required. A scientific return alone is insufficient.",
+  "resources": {
+    "cooperative_entry_seconds": 45,
+    "CPU_soft_hard": [
+      50,
+      55
+    ],
+    "child_AS_bytes": 805306368,
+    "child_FSIZE_bytes": 134217728,
+    "child_NOFILE": 256,
+    "outer_Popen_wait_seconds": 60,
+    "normal_h_timeout_seconds": 90,
+    "normal_h_memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "threads": 1,
+    "aggregate_raw_cap_bytes": 67108864,
+    "inherited_tail_event_reserve_bytes": 1048576,
+    "max_single_frame_bytes": 67108863,
+    "original_artifact_readback_cap_bytes": 167772160,
+    "archive_postwrite_cap_bytes": 100663296,
+    "max_artifact_files": 2048,
+    "retries": 0,
+    "timing_scope": "Computation admission checks include setup; retain each actual return before the next deadline gate. Finalization/OS I/O are not a universal 45s completion promise. Popen60 and normal90 are separate."
+  },
+  "failure": "Keep first exception/nonzero exit and all acknowledged/partial frames. No retry or matrix change. Independently attempt counters/process/manifest/failure-prefix archive. Metadata created after archive failure remains beside it and is declared outside that archive.",
+  "prohibited": [
+    "bank/natural/eval targets",
+    "old model/oracle replay",
+    "encoder/QVI/actor/kernel/C0",
+    "LP/SMT/HIA",
+    "changing original video/codec vendors",
+    "Git refs",
+    "execution before root publication"
+  ],
+  "execution_environment": {
+    "profile": "desktop.python312.numpy126.v1",
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "version": "3.12.3",
+    "numpy": "1.26.4",
+    "environment_lock": {
+      "bytes": 24960,
+      "sha256": "9bcd74d135abbc5ee1c6fcfe6fc98107298b8bf1649e7e71dae1aa4d7b6baaaf"
+    },
+    "prior_ROG_v1": "Root reported normal host_health SSH unreachability before any V1 scientific launch; original V1 source/AST remain preserved, science0.",
+    "numerical_word_equivalence_to_ROG": "Not claimed; complete fixed hard-codec checks are still required under this new environment."
+  }
+}

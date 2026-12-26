@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.direct-restart.training.v1",
+  "identity": {
+    "profile": "hepta.direct.explicit-zero-adam-restart240.v1",
+    "seed": 17,
+    "source": {
+      "manifest_sha256": "b56e64c5ced46f47d1f6bfade008cedb052308fc9f311c454950fe49ebae965f",
+      "dependencies": {
+        "qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+        "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+        "train_qvi_study.py": "6c540f5389a846497da026f9639238354eb66573094314be04f1fae8cf4bfb16",
+        "verify_joint_model.py": "fb3345ead1beaaf4e9b3e8591728fa61f0a848786b3acea6ea9ca4a3592aef2e"
+      }
+    },
+    "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+    "original": {
+      "checkpoint": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64",
+      "summary": "329832e42e14811cf104972b036458a6be4587303e769ff722d6114bd839c81c"
+    },
+    "hyperparameters": {
+      "steps": 240,
+      "learning_rate": 0.01,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "epsilon": 1e-08,
+      "gradient_norm_cap": 5.0,
+      "parameter_box": [
+        -16.0,
+        16.0
+      ]
+    },
+    "optimizer_initialization": "explicit_zero_first_and_second_moments",
+    "original_optimizer_continuation": false,
+    "original_updates": 240,
+    "new_updates": 240
+  },
+  "status": "completed",
+  "start_step": 0,
+  "stop_step": 240,
+  "checkpoint_sha256": "21c82322877db800e53d9941e0215231bc1e50fe5d341313cab43d36ecd19291",
+  "previous_checkpoint_sha256": null,
+  "qualification_sha256": "aa7d5d0f4634dd56fbd5024ee531027a891fe17fd248ec9acafda2f798c52a2e",
+  "full_history_sha256": "87541e61b20cf03080362ec577d00d5d3e9c37e9b2c11f8945a17fcf10900d2d",
+  "new_training_forward_examples": 122880,
+  "cumulative_new_training_forward_examples": 122880,
+  "new_training_qvi_tick_examples": 0,
+  "segment_optimizer_seconds": 1.118908544000078,
+  "cumulative_optimizer_seconds": 1.118908544000078,
+  "original_cost_once": {
+    "original_checkpoint_sha256": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64",
+    "original_summary_sha256": "329832e42e14811cf104972b036458a6be4587303e769ff722d6114bd839c81c",
+    "updates": 240,
+    "training_forward_examples": 122880,
+    "optimizer_seconds": 1.0009815259995776,
+    "original_total_wall_seconds": 5.175663370000166,
+    "original_training_qvi_tick_examples": 0,
+    "counted_once_per_seed": true
+  },
+  "aggregate_optimizer_seconds_including_original": 2.1198900699996557,
+  "lineage_updates": 480,
+  "parameter_count": 751,
+  "wall_seconds_before_summary": 1.1645603389997632,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "affinity_count": 2,
+    "thread_variables": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "validation_forward_examples": 0,
+  "confirmation_forward_examples": 0,
+  "confirmation_metrics_computed": false,
+  "global_optimality_claim": false
+}

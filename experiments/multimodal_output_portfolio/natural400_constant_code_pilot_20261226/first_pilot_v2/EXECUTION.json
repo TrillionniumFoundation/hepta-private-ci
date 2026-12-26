@@ -1,0 +1,667 @@
+{
+  "accepted": true,
+  "actual_counts_if_returned": {
+    "arithmetic": {
+      "constant_atanh_attempted": 1,
+      "constant_atanh_returned": 1,
+      "constant_exp_attempted": 2056,
+      "constant_exp_returned": 2056,
+      "constant_fsum_attempted": 257,
+      "constant_fsum_returned": 257,
+      "qualification_constant_exp_attempted": 4136,
+      "qualification_constant_exp_returned": 4136,
+      "qualification_constant_fsum_attempted": 517,
+      "qualification_constant_fsum_returned": 517
+    },
+    "calls": {
+      "constant_code_qualification:pure_qualification": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "constant_code_qualification:qualification_score": {
+        "attempted": 520,
+        "failed": 3,
+        "refused_before_call": 0,
+        "requested": 520,
+        "returned": 517
+      },
+      "constant_code_qualification:qualification_select": {
+        "attempted": 3,
+        "failed": 1,
+        "refused_before_call": 0,
+        "requested": 3,
+        "returned": 2
+      },
+      "natural_constant_code_pilot:actor": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "natural_constant_code_pilot:bank_construct": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:bank_observations": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:bank_postcheck": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:bank_targets": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:compose": {
+        "attempted": 16,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 16,
+        "returned": 16
+      },
+      "natural_constant_code_pilot:composed_forward": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "natural_constant_code_pilot:conditional_actual": {
+        "attempted": 16,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 16,
+        "returned": 16
+      },
+      "natural_constant_code_pilot:constant_bias": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:constant_candidate_checks": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:constant_enumeration_score": {
+        "attempted": 257,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 257,
+        "returned": 257
+      },
+      "natural_constant_code_pilot:constant_enumeration_select": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:constant_input_binding": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:constant_materialize": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:constant_owner_change": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:core_owner": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:decode": {
+        "attempted": 192,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 192,
+        "returned": 192
+      },
+      "natural_constant_code_pilot:direct_baseline_check": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:direct_observations_check": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:direct_preflight": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:emit_all": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "natural_constant_code_pilot:head_owner": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "natural_constant_code_pilot:input_forward": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "natural_constant_code_pilot:memory_admit": {
+        "attempted": 32,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 32,
+        "returned": 32
+      },
+      "natural_constant_code_pilot:objective_actual": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "natural_constant_code_pilot:q_initial": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "natural_constant_code_pilot:readout_forward": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "natural_constant_code_pilot:score_leaf": {
+        "attempted": 16,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 16,
+        "returned": 16
+      },
+      "natural_constant_code_pilot:score_tree": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "natural_constant_code_pilot:serialize": {
+        "attempted": 64,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 64,
+        "returned": 64
+      },
+      "natural_constant_code_pilot:tree_forward": {
+        "attempted": 2,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 2,
+        "returned": 2
+      },
+      "restoration:c0_adapter_construct": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      }
+    },
+    "last_call_id": 8844,
+    "logging_errors": [],
+    "measured_after_complete_retention": {
+      "actual_objective_exp_terms_returned": 16,
+      "c0_scalar_forwards_returned": 0,
+      "c0_scalar_reverses_returned": 0,
+      "complete_head_examples_returned": 16,
+      "complete_tree_examples_returned": 16,
+      "conditional_exp_terms_returned": 16,
+      "qvi_step_examples_returned": 0
+    },
+    "measured_prefix_may_lag_returned_counts_if_retention_failed": true,
+    "open_call_ids": [],
+    "retained_by_role": {
+      "constant_code_qualification:pure_qualification": 1,
+      "constant_code_qualification:qualification_score": 517,
+      "constant_code_qualification:qualification_select": 2,
+      "natural_constant_code_pilot:actor": 2,
+      "natural_constant_code_pilot:bank_construct": 1,
+      "natural_constant_code_pilot:bank_observations": 1,
+      "natural_constant_code_pilot:bank_postcheck": 1,
+      "natural_constant_code_pilot:bank_targets": 1,
+      "natural_constant_code_pilot:compose": 16,
+      "natural_constant_code_pilot:composed_forward": 2,
+      "natural_constant_code_pilot:conditional_actual": 16,
+      "natural_constant_code_pilot:constant_bias": 1,
+      "natural_constant_code_pilot:constant_candidate_checks": 1,
+      "natural_constant_code_pilot:constant_enumeration_score": 257,
+      "natural_constant_code_pilot:constant_enumeration_select": 1,
+      "natural_constant_code_pilot:constant_input_binding": 1,
+      "natural_constant_code_pilot:constant_materialize": 1,
+      "natural_constant_code_pilot:constant_owner_change": 1,
+      "natural_constant_code_pilot:core_owner": 1,
+      "natural_constant_code_pilot:decode": 192,
+      "natural_constant_code_pilot:direct_baseline_check": 1,
+      "natural_constant_code_pilot:direct_observations_check": 1,
+      "natural_constant_code_pilot:direct_preflight": 1,
+      "natural_constant_code_pilot:emit_all": 2,
+      "natural_constant_code_pilot:head_owner": 1,
+      "natural_constant_code_pilot:input_forward": 2,
+      "natural_constant_code_pilot:memory_admit": 32,
+      "natural_constant_code_pilot:objective_actual": 2,
+      "natural_constant_code_pilot:q_initial": 2,
+      "natural_constant_code_pilot:readout_forward": 2,
+      "natural_constant_code_pilot:score_leaf": 16,
+      "natural_constant_code_pilot:score_tree": 2,
+      "natural_constant_code_pilot:serialize": 64,
+      "natural_constant_code_pilot:tree_forward": 2,
+      "restoration:c0_adapter_construct": 1
+    },
+    "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+  },
+  "automatic_retry": false,
+  "child_returncode": 0,
+  "child_started": true,
+  "child_terminal": true,
+  "child_wait_seconds": 26.408673639874905,
+  "error": null,
+  "launched_monotonic": 1802727.244171827,
+  "parent_IO_and_scheduling_not_hard_realtime": true,
+  "pid": 766086,
+  "retained_count_prefix": {
+    "file": {
+      "bytes": 10203,
+      "sha256": "2bd528e32cc5d6cd2a29c1119a4f0a914543d00adbe523763ecba73e6d324117"
+    },
+    "prefix_is_not_success": true,
+    "raw_value": {
+      "counts": {
+        "arithmetic": {
+          "constant_atanh_attempted": 1,
+          "constant_atanh_returned": 1,
+          "constant_exp_attempted": 2056,
+          "constant_exp_returned": 2056,
+          "constant_fsum_attempted": 257,
+          "constant_fsum_returned": 257,
+          "qualification_constant_exp_attempted": 4136,
+          "qualification_constant_exp_returned": 4136,
+          "qualification_constant_fsum_attempted": 517,
+          "qualification_constant_fsum_returned": 517
+        },
+        "calls": {
+          "constant_code_qualification:pure_qualification": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "constant_code_qualification:qualification_score": {
+            "attempted": 520,
+            "failed": 3,
+            "refused_before_call": 0,
+            "requested": 520,
+            "returned": 517
+          },
+          "constant_code_qualification:qualification_select": {
+            "attempted": 3,
+            "failed": 1,
+            "refused_before_call": 0,
+            "requested": 3,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:actor": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:bank_construct": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:bank_observations": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:bank_postcheck": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:bank_targets": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:compose": {
+            "attempted": 16,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 16,
+            "returned": 16
+          },
+          "natural_constant_code_pilot:composed_forward": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:conditional_actual": {
+            "attempted": 16,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 16,
+            "returned": 16
+          },
+          "natural_constant_code_pilot:constant_bias": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_candidate_checks": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_enumeration_score": {
+            "attempted": 257,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 257,
+            "returned": 257
+          },
+          "natural_constant_code_pilot:constant_enumeration_select": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_input_binding": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_materialize": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:constant_owner_change": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:core_owner": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:decode": {
+            "attempted": 192,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 192,
+            "returned": 192
+          },
+          "natural_constant_code_pilot:direct_baseline_check": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:direct_observations_check": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:direct_preflight": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:emit_all": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:head_owner": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          },
+          "natural_constant_code_pilot:input_forward": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:memory_admit": {
+            "attempted": 32,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 32,
+            "returned": 32
+          },
+          "natural_constant_code_pilot:objective_actual": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:q_initial": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:readout_forward": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:score_leaf": {
+            "attempted": 16,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 16,
+            "returned": 16
+          },
+          "natural_constant_code_pilot:score_tree": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "natural_constant_code_pilot:serialize": {
+            "attempted": 64,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 64,
+            "returned": 64
+          },
+          "natural_constant_code_pilot:tree_forward": {
+            "attempted": 2,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 2,
+            "returned": 2
+          },
+          "restoration:c0_adapter_construct": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          }
+        },
+        "last_call_id": 8844,
+        "logging_errors": [],
+        "measured_after_complete_retention": {
+          "actual_objective_exp_terms_returned": 16,
+          "c0_scalar_forwards_returned": 0,
+          "c0_scalar_reverses_returned": 0,
+          "complete_head_examples_returned": 16,
+          "complete_tree_examples_returned": 16,
+          "conditional_exp_terms_returned": 16,
+          "qvi_step_examples_returned": 0
+        },
+        "measured_prefix_may_lag_returned_counts_if_retention_failed": true,
+        "open_call_ids": [],
+        "retained_by_role": {
+          "constant_code_qualification:pure_qualification": 1,
+          "constant_code_qualification:qualification_score": 517,
+          "constant_code_qualification:qualification_select": 2,
+          "natural_constant_code_pilot:actor": 2,
+          "natural_constant_code_pilot:bank_construct": 1,
+          "natural_constant_code_pilot:bank_observations": 1,
+          "natural_constant_code_pilot:bank_postcheck": 1,
+          "natural_constant_code_pilot:bank_targets": 1,
+          "natural_constant_code_pilot:compose": 16,
+          "natural_constant_code_pilot:composed_forward": 2,
+          "natural_constant_code_pilot:conditional_actual": 16,
+          "natural_constant_code_pilot:constant_bias": 1,
+          "natural_constant_code_pilot:constant_candidate_checks": 1,
+          "natural_constant_code_pilot:constant_enumeration_score": 257,
+          "natural_constant_code_pilot:constant_enumeration_select": 1,
+          "natural_constant_code_pilot:constant_input_binding": 1,
+          "natural_constant_code_pilot:constant_materialize": 1,
+          "natural_constant_code_pilot:constant_owner_change": 1,
+          "natural_constant_code_pilot:core_owner": 1,
+          "natural_constant_code_pilot:decode": 192,
+          "natural_constant_code_pilot:direct_baseline_check": 1,
+          "natural_constant_code_pilot:direct_observations_check": 1,
+          "natural_constant_code_pilot:direct_preflight": 1,
+          "natural_constant_code_pilot:emit_all": 2,
+          "natural_constant_code_pilot:head_owner": 1,
+          "natural_constant_code_pilot:input_forward": 2,
+          "natural_constant_code_pilot:memory_admit": 32,
+          "natural_constant_code_pilot:objective_actual": 2,
+          "natural_constant_code_pilot:q_initial": 2,
+          "natural_constant_code_pilot:readout_forward": 2,
+          "natural_constant_code_pilot:score_leaf": 16,
+          "natural_constant_code_pilot:score_tree": 2,
+          "natural_constant_code_pilot:serialize": 64,
+          "natural_constant_code_pilot:tree_forward": 2,
+          "restoration:c0_adapter_construct": 1
+        },
+        "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+      },
+      "null_means_not_observed": true,
+      "planned_counts_are_not_actual": true,
+      "setup": {
+        "numpy_import_attempted": true,
+        "numpy_import_returned": true,
+        "original_C_recovery_attempted": 1,
+        "original_C_recovery_returned": 1,
+        "pilot_attempted": 1,
+        "pilot_returned": 1,
+        "pure_qualification_attempted": 1,
+        "pure_qualification_returned": 1,
+        "source_import_attempted": true,
+        "source_import_returned": true
+      }
+    }
+  },
+  "science_file_manifest": {
+    "bytes": 2788,
+    "sha256": "0a55a8681c6c3706ee2a24d4665181833cfbe8f34cdc8cd110adde42f1e9af1b"
+  },
+  "science_passed": true,
+  "selected_owner_identity": "24e507fcde6bf039b8ee4da26736fa273aafe01b3e2409616cced6b2c227533d",
+  "timed_out": false,
+  "wall_before_archive_seconds": 26.72155305999331
+}

@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "\"\"\"Create-only source bytes and AST/compile metadata; imports no task module.\"\"\"\nimport ast,hashlib,json,os,platform,resource,sys,time,traceback\nfrom pathlib import Path\nENTERED=time.monotonic()\ndef digest(raw):return hashlib.sha256(raw).hexdigest()\ndef put(path,raw):\n    path.parent.mkdir(parents=True,exist_ok=True)\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n    try:\n        view=memoryview(raw)\n        while view:\n            n=os.write(fd,view)\n            if n<=0:raise OSError(\"non-progressing static source write\")\n            view=view[n:]\n        os.fsync(fd)\n    finally:os.close(fd)\n    if path.read_bytes()!=raw:raise OSError(\"Static source readback differs\")\ndef enc(value):return (json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+\"\\n\").encode()\ndef main():\n    incoming=sys.stdin.buffer.read(1048577)\n    if len(incoming)>1048576:raise ValueError(\"Static payload exceeds 1 MiB\")\n    payload=json.loads(incoming)\n    root=Path(payload[\"root\"])\n    if (not root.is_absolute() or str(root)!=payload[\"root\"] or \"..\" in root.parts\n            or not str(root).startswith(\"/home/qian-qi/work/ndu-natural400-\")):\n        raise ValueError(\"Explicit owned natural400 source root required\")\n    os.umask(0o077);root.mkdir(parents=True,exist_ok=False)\n    put(root/\"STATIC_INPUT.original.json\",incoming)\n    records={};asts=[];error=None\n    try:\n        allowed={\"science_files\",\"executor_files\"}\n        if set(payload[\"files\"])!=allowed:raise ValueError(\"Exact two source maps required\")\n        for group,files in payload[\"files\"].items():\n            prefix=root/\"frozen_source\"\n            if group==\"executor_files\":prefix=prefix/\"execution\"\n            if not 1<=len(files)<=64:raise ValueError(\"Bounded source map\")\n            for name,text in files.items():\n                if (not name or Path(name).name!=name or name in (\".\",\"..\")\n                        or any(c not in \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.\" for c in name)\n                        or type(text) is not str):\n                    raise ValueError(\"Flat source name and exact UTF8 text\")\n                raw=text.encode()\n                info={\"bytes\":len(raw),\"sha256\":digest(raw)}\n                if info!=payload[\"expected\"][group][name] or len(raw)>262144:\n                    raise ValueError(\"Static source identity differs\")\n                put(prefix/name,raw);records[group+\"/\"+name]=info\n                if name.endswith(\".py\"):\n                    tree=ast.parse(text,filename=str(prefix/name))\n                    compile(tree,str(prefix/name),\"exec\",dont_inherit=True)\n                    asts.append(group+\"/\"+name)\n        if any(k==\"numpy\" or k.startswith(\"numpy.\") for k in sys.modules):\n            raise ValueError(\"No NumPy/model import permitted in static preparation\")\n        report={\"passed\":True,\"source_only\":True,\"raw_input_sha256\":digest(incoming),\n            \"files\":records,\"AST_and_compile_only\":asts,\"AST_count\":len(asts),\n            \"numerical_execution\":False,\"task_module_imports\":0,\"bank_reads\":0,\n            \"python\":{\"executable\":sys.executable,\"version\":platform.python_version(),\n                      \"sha256\":digest(Path(sys.executable).resolve().read_bytes())},\n            \"runtime_job_id\":os.environ.get(\"HEPTA_RUNTIME_JOB_ID\"),\n            \"wall_seconds\":time.monotonic()-ENTERED,\n            \"CPU_user_seconds\":resource.getrusage(resource.RUSAGE_SELF).ru_utime,\n            \"CPU_system_seconds\":resource.getrusage(resource.RUSAGE_SELF).ru_stime}\n        put(root/\"STATIC_PREPARATION.json\",enc(report))\n    except BaseException as caught:\n        error={\"type\":type(caught).__name__,\"message\":str(caught),\"traceback\":traceback.format_exc(),\n               \"retained_files\":records,\"completed_AST\":asts,\"numerical_execution\":False}\n        put(root/\"STATIC_FAILURE.json\",enc(error))\n    summary={\"passed\":error is None,\"root\":str(root),\"retained_file_count\":len(records),\n             \"AST_count\":len(asts),\"error\":error,\"task_module_imports\":0,\"bank_reads\":0,\n             \"wall_seconds\":time.monotonic()-ENTERED}\n    sys.stdout.buffer.write(enc(summary));sys.stdout.buffer.flush()\n    return 0 if error is None else 1\nraise SystemExit(main())\n"
+    ],
+    "created_unix_ms": 1798275140771,
+    "cwd": "/home/qian-qi/work",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b18d0ca3-d253-2e062",
+    "idempotency_key": "ndu-natural400-constant-code-pilot-static-v2-29c21622-20261226",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b18d0ca3-d253-2e062",
+    "request_digest": "6a31526a9de39e930a1826b5ba1a55d7692111ac8494e1ba085ca5aa9109d408",
+    "request_fingerprint": 7651987859748134547,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b18d0ca3-d253-2e062"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b18d0ca3-d253-2e062"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

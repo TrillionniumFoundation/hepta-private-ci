@@ -1,0 +1,67 @@
+{
+  "schema": "risk.visible-f64-endpoint.executor-static-selfcheck.v1",
+  "status": "SOURCE_ONLY_PENDING_AST_AND_ROOT_REVIEW",
+  "scientific_sources_unchanged": 11,
+  "new_python": [
+    {
+      "name": "qualified_io.py",
+      "bytes": 5039,
+      "sha256": "4f8d5623825a761fd1b6eff4c02098fab3852081df3931dddf697f5bfc284dd0",
+      "lines": 116
+    },
+    {
+      "name": "admission.py",
+      "bytes": 4723,
+      "sha256": "9019ca2ce698536609388c065672f175293aa6e6a4f767abe59d04c14d6b0b58",
+      "lines": 90
+    },
+    {
+      "name": "success.py",
+      "bytes": 6913,
+      "sha256": "ddff5bf573baac583b68f78175f4311f17ff92eaf57a18f40705468f248ec2cc",
+      "lines": 107
+    },
+    {
+      "name": "run_qualification.py",
+      "bytes": 6954,
+      "sha256": "2f93145f664f361e71f65143459e1abd455dd73a8b757684ea8e949c4bfa8fe4",
+      "lines": 129
+    },
+    {
+      "name": "execute_once.py",
+      "bytes": 10350,
+      "sha256": "66a03da0d20ab5cf095f59467c26305aa04f0cc603cc6be9c4df011bff1fb8a8",
+      "lines": 192
+    }
+  ],
+  "reviewed_boundaries": [
+    "only one Popen with no retry and prelaunch fresh deadline",
+    "full original-source snapshot before import; child repeated source and actual environment/resource admission",
+    "record before source assertions, no deadline check in returned-value retainer",
+    "late finalization failure prohibits actual exit0/PASS",
+    "complete 325-record inner verification; parent child exit0 prerequisite; final archive full CRC/member SHA",
+    "original runtime job preserved and before/after verified"
+  ],
+  "limits": {
+    "work_seconds": 30,
+    "child_wait_seconds": 35,
+    "outer_seconds": 45,
+    "normal_seconds": 60,
+    "cpu_soft_seconds": 25,
+    "cpu_hard_seconds": 30,
+    "child_as_bytes": 268435456,
+    "normal_as_bytes": 536870912,
+    "nice": 15,
+    "cpus": 1,
+    "record_max_bytes": 4194304,
+    "records_total_bytes": 33554432,
+    "record_count": 1024,
+    "control_file_bytes": 4194304,
+    "archive_bytes": 67108864,
+    "child_fsize_bytes": 67108864,
+    "free_bytes": 536870912
+  },
+  "scientific_execution": 0,
+  "ast_execution": 0,
+  "git_ref_mutations": 0
+}

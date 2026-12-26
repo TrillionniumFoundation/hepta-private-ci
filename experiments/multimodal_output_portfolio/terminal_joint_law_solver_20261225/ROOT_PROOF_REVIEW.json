@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.terminal-joint-law-solver.root-proof-review.v1",
+  "status": "accepted_with_explicit_finite_class_scope",
+  "source_manifest_sha256": "3cc964ee92010b6461ddce1b10f99e1978d3a8a2f17b414aa372bf85d0187246",
+  "review_mode": "read complete theory and interface; independent algebraic derivation; no model or numerical experiment",
+  "identities_checked": [
+    "gradient 2W(J-T), DT=-2eta Cov_lambda(I)W, Hessian=2W+4eta W Cov W",
+    "weighted support diameter gives Cov spectral bound Delta_W^2/4",
+    "S_alpha weighted Jacobian eigeninterval [1-alpha(1+L),1-alpha]",
+    "alpha=2/(2+L), q=L/(2+L), including L=0 exact one-step case",
+    "strong convexity residual loss gap ||J-T||_W^2 and distance bound",
+    "finite-candidate simplex vertex reduction and paired lower/upper value bounds",
+    "one-dimensional unstable fixed point and existence of a nontrivial 2-cycle",
+    "external law-logit, reward and support partials; exact-output implicit VJP",
+    "nonlinear intermediate driver requires fees at the actual incurred node"
+  ],
+  "current_specialization": {
+    "eta": 4,
+    "missing_coordinates": 32,
+    "W": "I/128",
+    "L_upper": "1/2",
+    "damped_alpha": "4/5",
+    "damped_contraction": "1/5",
+    "residual_gap": "||J-T||_2^2/128"
+  },
+  "limitations": [
+    "complete finite joint law fixed before forward, no realized target argument",
+    "finite candidate and weighted quadratic continuous class only",
+    "free output optimum is not a shared neural parameter optimum or a QVI control optimum",
+    "F64 residual alone is not a rigorous real-arithmetic interval",
+    "law acquisition, all candidates and solver scans require explicit cost",
+    "fixed-law partials and input-dependent law totals must remain separate"
+  ],
+  "new_scientific_executions": 0,
+  "new_benchmark_or_media_reads": 0
+}

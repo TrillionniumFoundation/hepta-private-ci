@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.visible-policy.selection.v1",
+  "arm": "direct",
+  "training_eta": 4.0,
+  "seed": 71,
+  "model_checkpoint_sha256": "b2f5db2f804fa6c26d901cefc586b88acfe9eecfae93c7e9946a14c1e38c03f6",
+  "model_run_summary_sha256": "fe980b0c4ea07a20d0865d06a2fda512e89cb5752ed03bc95133b484dda0e4f6",
+  "input_export_sha256": {
+    "critic_fit": "34b8e8b5e67b59275e9f485df11219c4f36695069d30125a0c84918126db9ab2",
+    "validation": "282444386d311f538f9ed7eabaeb7c7d81f75cfb8e5c45630e7a56fcd14c03db"
+  },
+  "candidates": [
+    {
+      "candidate_id": "direct",
+      "candidate_index": 0,
+      "kind": "direct",
+      "static_depth": null,
+      "policy_path": null,
+      "policy_sha256": null,
+      "validation": {
+        "rows": 256,
+        "root_ce_eta4": 0.7323644921436463,
+        "mean_conditional_ce_eta4": 0.838917058492666,
+        "mean_net_reward": 0.8479357322944375,
+        "mean_correct_token_probability": 0.7272376867380066,
+        "greedy_token_accuracy_diagnostic": 0.73046875,
+        "mean_image_mse": 0.02736622214913139,
+        "mean_work": 4.0,
+        "maximum_work": 4.0,
+        "exit_counts": [
+          256,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "selected_candidate_id": "direct",
+  "best_static_candidate_id": "direct",
+  "validation_union_gain_over_selected_static": 0.0,
+  "selection_rule": "highest validation quantized joint root CE; exact ties lower mean work, then fixed index",
+  "candidate_order": [
+    "direct"
+  ],
+  "critic_fit_diagnostics": [],
+  "validation_laws_path": "validation_candidate_laws.npz",
+  "validation_laws_sha256": "46bbbd88d37cb4610420814a16b241b8b75bc41180cc3c4c6515d33b5502c885",
+  "all_candidate_laws_retained": true,
+  "image_codec_scope": "uint8 quantization; PNG roundtrip evaluated separately",
+  "confirmation_read": false,
+  "confirmation_metrics_computed": false,
+  "generalization_or_uniform_error_guarantee": false,
+  "fitting_seconds": 0.0,
+  "wall_seconds": 0.03170711799975834,
+  "source_sha256": {
+    "fit_visible_policy.py": "af5416ae286ee6d330730145f1589bc142d94ec9ebc5f9185ecb04028b1b74b7",
+    "visible_state.py": "d74961e7095338467bef4d82d53fd97d501d39724a7782da730b9eecaf2043eb",
+    "moment_profile.py": "c5f9639ee13e90fcc82270f0c7777b3ecabc72b944937e809bcc83573754fec7",
+    "visible_moment_critic.py": "22a1b6433def7dd0baf741b7c358aed6fa21ecc0aa10b2ef79b20a6e0640b3e7",
+    "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+    "TRAINING_PROTOCOL.json": "500056b24eca1ab225f2806ce83d75c2a65adec69931bbda8c671bc92af488f2"
+  }
+}

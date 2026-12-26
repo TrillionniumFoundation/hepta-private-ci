@@ -1,0 +1,54 @@
+{
+  "source_ref": "974eed25a1a7a8be7a7279114084d5221d802479",
+  "command": [
+    "python3",
+    "/tmp/hepta_ndu_29c21622cfa1/source/experiments/multimodal_output_portfolio/hepta_risk_advantage_critic_20261225/run_risk_critic.py",
+    "--runtime-profile",
+    "local_cpu_fallback_v1",
+    "--inputs",
+    "/tmp/hepta_ndu_runtime_recovery_29c21622cfa1/risk_critic_input_preparation_v2/inputs/digits_inputs.npz",
+    "--generator",
+    "/tmp/hepta_ndu_runtime_recovery_29c21622cfa1/risk_critic_input_preparation_v2/warm_joint_seed71.npz",
+    "--seed",
+    "71",
+    "--qualification",
+    "/tmp/hepta_recovery_20261225/risk_advantage_qualification_first_v1/science/qualification.json",
+    "--qualification-sha256",
+    "7c0ebd1f4212b405de08eec7506218c6fd337c8f6d7e4b67d77e157ec76ab3a6",
+    "--out",
+    "/tmp/hepta_recovery_20261225/risk_advantage_real_seed71_v1/science"
+  ],
+  "started_utc": "2026-12-25T14:13:25.228304+00:00",
+  "automatic_retry": false,
+  "timeout_seconds": 120,
+  "input_snapshots": {
+    "risk_advantage_source_prefirst.zip": {
+      "bytes": 34857,
+      "sha256": "83cebbd588014f0f00e105f605121195f7897426b7a02508405884607498ab67"
+    },
+    "risk_dependency_closure_v1.zip": {
+      "bytes": 67090,
+      "sha256": "013d1bd56329a7e36e97c75c08ce2b6a5dd6deb42a254bbf2fdf27a2ad52d625"
+    },
+    "qualification.json": {
+      "bytes": 10680,
+      "sha256": "7c0ebd1f4212b405de08eec7506218c6fd337c8f6d7e4b67d77e157ec76ab3a6"
+    },
+    "warm_joint_seed71.npz": {
+      "bytes": 65689,
+      "sha256": "ceadbf65e924e1a169020b959b784ee79e3c7ce52309631e22b4b1acc88ce35a"
+    },
+    "digits_inputs.npz": {
+      "bytes": 49640,
+      "sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f"
+    },
+    "FILE_MANIFEST.json": {
+      "bytes": 13700,
+      "sha256": "b4802950d3ad8353d97a90a68b2966fb61e5de1570a442a27bba863f5a59eec9"
+    }
+  },
+  "exit_code": 0,
+  "status": "completed",
+  "wall_seconds": 4.695555114999934,
+  "finished_utc": "2026-12-25T14:13:29.926242+00:00"
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.ndu.root-endpoint-first-failure-resource-recovery-review.v1",
+  "first_actual_failed": true,
+  "root_normal_status": {
+    "at_unix_ms": 1798319328098,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b42f4750-d253-34538",
+    "launch_nonce": "ef0e257048ff5a00bb744ce14f60f449",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 399,
+        "stored": 399
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "full_original_streams": {
+    "stdout": 399,
+    "stderr": 0
+  },
+  "originals_and_source_after_exact_match": true,
+  "source_members": 104,
+  "executor_members": 6,
+  "archive": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1.original.zip",
+    "sha256": "8669aef7166a3bf781467923aa22aefd9943eb24c9aa38c0658db08cd57fce20",
+    "size": 360959,
+    "version": "66306:32041502:360959:1798319328033660332:1798319328033660332"
+  },
+  "observed_work": {
+    "child_processes": 0,
+    "native_worker_commands": 0,
+    "new_tree_forward": 0,
+    "old_test_runs": 0,
+    "original_numerical_input_restores": 0,
+    "pure_scalar_groups": 0
+  },
+  "failure": {
+    "message": "At least 3 GiB output/archive headroom",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution/supervise.py\", line 160, in main\n    if shutil.disk_usage(output).free<3<<30:raise ValueError(\"At least 3 GiB output/archive headroom\")\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: At least 3 GiB output/archive headroom\n",
+    "type": "ValueError"
+  },
+  "first_attempt_free_bytes": 3197767680,
+  "required_free_bytes": 3221225472,
+  "shortfall_bytes": 23457792,
+  "source_commit": "e139aa0fad580285bd70b843691b594236b22029",
+  "source_manifest_sha256": "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+  "executor_manifest_sha256": "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+  "inventory_normal": {
+    "job_id": "1a2b435cc5a-d253-3466a",
+    "stdout": 353,
+    "stderr": 0
+  },
+  "inventory_report_full_body_read_by_root": false,
+  "recovery_current_free_bytes_agent_measured": 3799891968,
+  "deletions": 0,
+  "recovery_proposed_request": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/execution/supervise.py",
+      "--source",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/source",
+      "--output",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/first_endpoint_q1",
+      "--commit",
+      "e139aa0fad580285bd70b843691b594236b22029",
+      "--source-manifest",
+      "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+      "--executor-manifest",
+      "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+      "--publication",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/ROOT_ACTUAL_PUBLICATION.json"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-resource-recovery-v2/execution",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "ndu-walsh-native-ndu-endpoint-resource-recovery-q1-29c216-20261226",
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 240
+  },
+  "recovery_difference_only": [
+    "args",
+    "cwd",
+    "idempotency_key"
+  ],
+  "no_source_or_matrix_or_budget_changes": true,
+  "original_failed_key_and_output_preserved": true,
+  "fresh_unchanged_disk_gate_required": true
+}

@@ -1,0 +1,175 @@
+{
+  "actual_admission": {
+    "actual_limits": {
+      "address_space": [
+        805306368,
+        805306368
+      ],
+      "core": [
+        0,
+        0
+      ],
+      "cpu": [
+        550,
+        555
+      ],
+      "file_size": [
+        33554432,
+        33554432
+      ],
+      "open_files": [
+        64,
+        64
+      ]
+    },
+    "affinity": [
+      0
+    ],
+    "executable": "/usr/bin/python3.14",
+    "implementation": "CPython",
+    "new_model_calls": 0,
+    "new_reverse_calls": 0,
+    "published_commit": "1cb218e38134c3e32728a027b29847b91acc117c",
+    "python": "3.14.4",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "requested_limits": {
+      "address_space": [
+        805306368,
+        805306368
+      ],
+      "core": [
+        0,
+        0
+      ],
+      "cpu": [
+        550,
+        555
+      ],
+      "file_size": [
+        33554432,
+        33554432
+      ],
+      "open_files": [
+        64,
+        64
+      ]
+    },
+    "role": "diagnose",
+    "source_manifest": "6bb9f0e627358048045537a0b70e9c9c707124fdd0f9e68bc4e16ec356d13714",
+    "thread_variables": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "actual_work_counts": {
+    "contraction_updates": 576,
+    "coordinate_squared_terms": 57600,
+    "exp_points": 652,
+    "exp_requests": 1983,
+    "log_points": 20,
+    "log_requests": 10,
+    "log_series_advances": 1344,
+    "outward_rounds": 66750,
+    "problem_calls": 18,
+    "retained_atom_terms": 180,
+    "series_advances": 41728,
+    "support_scans": 1782
+  },
+  "checks": 3433,
+  "comparisons": {
+    "additional_query_fee_exact_real": {
+      "denominator": "1152921504606846976",
+      "numerator": "10376293541461623"
+    },
+    "baseline": {
+      "denominator": "562949953421312",
+      "numerator": "285404913913451"
+    },
+    "both_above_original_baseline": true,
+    "intrinsic_query_minus_static_ce": {
+      "lower": {
+        "denominator": "316912650057057350374175801344",
+        "numerator": "242631148408633606336764891"
+      },
+      "type": "Interval",
+      "upper": {
+        "denominator": "316912650057057350374175801344",
+        "numerator": "242631148408633606336766517"
+      }
+    },
+    "query_below_static_net": true,
+    "query_optimal_free_terminal_net_ce": {
+      "lower": {
+        "denominator": "316912650057057350374175801344",
+        "numerator": "187528941404036193533384094461"
+      },
+      "type": "Interval",
+      "upper": {
+        "denominator": "39614081257132168796771975168",
+        "numerator": "23441117675504524191673011911"
+      }
+    },
+    "static_optimal_free_terminal_net_ce": {
+      "lower": {
+        "denominator": "316912650057057350374175801344",
+        "numerator": "190138524106141076139788538883"
+      },
+      "type": "Interval",
+      "upper": {
+        "denominator": "158456325028528675187087900672",
+        "numerator": "95069262053070538069894269841"
+      }
+    }
+  },
+  "executor_manifest": "7eb1d706cde7bc55c8ef7fffdc5090e4327d08e93814c28d677fa05aef72c0cb",
+  "iterations": 576,
+  "journal": {
+    "events": {
+      "before_original_admission": 1,
+      "exp_return": 1983,
+      "iteration_before": 576,
+      "iteration_return": 576,
+      "log_return": 10,
+      "original_admitted": 1,
+      "qualification_admitted": 1,
+      "residual_before": 18,
+      "token_result": 18
+    },
+    "lines": 3184,
+    "record": {
+      "bytes": 8648841,
+      "sha256": "6d89896970d1deca94f9e92fb48cc95e4f4ae4b78a870c7df4bc56c86b8c2afe"
+    }
+  },
+  "original_archive": {
+    "bytes": 5482909,
+    "sha256": "2fd95896e412566f8dae1568b89745faff6d1823a2e27ace9e920a0df415fdf1"
+  },
+  "original_result": {
+    "bytes": 203607,
+    "sha256": "d082746d14f5bd69c6101ee014d4e2ddc84ef8e8a812294bc91092929123a285"
+  },
+  "original_timing": {
+    "child": 11.239029587013647,
+    "outer_before_archive": 11.699666385073215,
+    "science": 11.230944792041555
+  },
+  "passed": true,
+  "schema": "hepta.oracle-diagnostic-readback.v1",
+  "science_manifest": {
+    "bytes": 3983,
+    "sha256": "c174ece947293d8a98618414dcc5e4fec93e50925b09f356f3ad846407cb05c1"
+  },
+  "scope": [
+    "Independent action per visible history is a relaxation of the bounded shared head.",
+    "Exact real law uses separately normalized saved F64 words; not an IEEE graph enclosure.",
+    "No NDU optimum, shared head attainability, deployment gain, or new data claim.",
+    "No oracle/model/exp/log recomputation in this reader. Cost differences use saved exact intervals only."
+  ],
+  "six_histories": 6,
+  "source_commit": "1cb218e38134c3e32728a027b29847b91acc117c",
+  "source_manifest": "6bb9f0e627358048045537a0b70e9c9c707124fdd0f9e68bc4e16ec356d13714",
+  "terminal_solves": 18
+}

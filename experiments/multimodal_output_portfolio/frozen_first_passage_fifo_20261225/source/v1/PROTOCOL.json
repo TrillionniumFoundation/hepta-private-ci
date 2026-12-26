@@ -1,0 +1,132 @@
+{
+  "schema": "hepta-frozen-first-passage-protocol-v1",
+  "status": "unexecuted_candidate",
+  "scientific_scope": "Fixed b and nu autonomous active transport with deterministic FIFO. No moving-boundary, full-model, HIA or training convergence claim.",
+  "matrix": {
+    "r": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "b": [
+      "-9/20",
+      "-1/4",
+      "-19/80",
+      "-17/80",
+      "-1/20"
+    ],
+    "nu": [
+      "-11/10",
+      "-1/2",
+      "0",
+      "1/10"
+    ],
+    "s": [
+      "1/10",
+      "1/2",
+      "2"
+    ]
+  },
+  "constants": {
+    "D": "1/32",
+    "L": "2",
+    "reset": "1/5",
+    "tau": "1/10",
+    "J": "40*r",
+    "delta": "1/(20*r)",
+    "h": "1/(80*r*r)",
+    "correct_N": "8*r*r",
+    "wrong_N": 8,
+    "partial_b": "nu,D,L,s,tau held fixed"
+  },
+  "numeric": {
+    "precision": 90,
+    "rounding": "ROUND_HALF_EVEN",
+    "identity_tolerance": "1e-50",
+    "fd_epsilon": "1e-16",
+    "fd_tolerance": "1e-24"
+  },
+  "resources": {
+    "route": "Existing configured operator CPU; not Colab/Kaggle and no cloud authentication probe",
+    "affinity": [
+      0
+    ],
+    "memory_max_bytes": 1073741824,
+    "supervisor_wall_seconds": 180,
+    "soft_seconds": 150,
+    "child_hard_seconds": 160,
+    "owned_child_termination_grace_seconds": 5,
+    "artifact_cap_bytes": 33554432,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "coverage": {
+    "main_rows": 240,
+    "B3_phase_cases": 24,
+    "knot_pairs": 4,
+    "FIFO_impulses": 4,
+    "positive_operators": 16,
+    "mode_root_pairs": 48,
+    "tridiagonal_rhs": 96,
+    "finite_difference_cases": 144,
+    "dense_49_state_cases": 3,
+    "negative_domain_rejections": 11,
+    "negative_algebra_checks": 5
+  },
+  "rejection_names": [
+    "refinement_zero",
+    "grid_one",
+    "step_zero",
+    "step_negative",
+    "negative_rate",
+    "negative_stay",
+    "left_support_contact",
+    "right_support_contact",
+    "laplace_zero",
+    "laplace_negative",
+    "age_zero"
+  ],
+  "evidence": {
+    "before_assertion": "Persist raw arrays/values then check. Unexpected failure also retains current numerical state and last completed artifact.",
+    "convergence_ratios": "All fixed grids retained as diagnostics; not a fitted proof or a requirement of monotone fourfold ratios.",
+    "interval_certificate": false,
+    "counter_meaning": "Named call attempts and separately sealed successful coverage; not every arithmetic instruction. Failed-run counts do not imply completed rows.",
+    "no_retry": true,
+    "no_source_change_in_place_after_freeze": true
+  },
+  "authority": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "publication_before_execution": true,
+    "receipt_fields": [
+      "publication_verified=true",
+      "repository",
+      "source_commit",
+      "source_manifest_sha256",
+      "files[].source_relative_path",
+      "files[].git_path",
+      "files[].git_blob",
+      "files[].bytes",
+      "files[].sha256"
+    ],
+    "exact_source_tree_required": true
+  },
+  "source_anchor": {
+    "commit": "ff2a3a1c5882a8f931863ec4c6b67c8b066b6f0b",
+    "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+    "git_blob": "bf8a50aa595d30513303ee744c6fcbcf6ecc2890",
+    "sha256": "540d06d0bb38d1e5bf8ffcbdc10fadfcfbf7c782286b5c060a03290372f15d00"
+  },
+  "retained_prior_documents": {
+    "theory_sha256": "a9e9c1e1bdefefae3927e45e35aeeaabb9483c887b1f35e57de3ccf345c7c13b",
+    "specification_sha256": "9c3355c69e75e3aff603737cc957a2db0d25c996cd023887f565f41773c482da"
+  },
+  "adoption": false,
+  "new_model_or_HIA_or_native_calls": 0
+}

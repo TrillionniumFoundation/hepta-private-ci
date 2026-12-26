@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.walsh.environment-readback.v1",
+  "first_bounded_multi_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "oversized_single_file_multi_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "max_file_bytes must be 1..65536; larger files require binary_read"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "cause": "ENVIRONMENT_AFTER66500 exceeds65536 per-file multi-read bound; source/result unchanged.",
+  "resolved": "Two version-pinned binary chunks, independent chunk and complete SHA match; before54k and full child streams read normally.",
+  "after_chunks": [
+    {
+      "chunk_sha256": "6e4e3feff8f16ce61301b499ecdb2c8f32663fc271c92c9d9ca508b081f8071b",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1/science/ENVIRONMENT_AFTER.json",
+      "size": 66500,
+      "version": "66306:33312990:66500:1798312774155115897:1798312774155115897"
+    },
+    {
+      "chunk_sha256": "90064702d98de642142f6fb726cf7a8e6c936620811df3dabd2d7591b2c889de",
+      "eof": true,
+      "next_offset": 66500,
+      "offset": 65536,
+      "path": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1/science/ENVIRONMENT_AFTER.json",
+      "size": 66500,
+      "version": "66306:33312990:66500:1798312774155115897:1798312774155115897"
+    }
+  ],
+  "loaded_environment": {
+    "before_files": 205,
+    "after_files": 228,
+    "all_previous_files_unchanged": true
+  },
+  "no_scientific_reexecution": true
+}

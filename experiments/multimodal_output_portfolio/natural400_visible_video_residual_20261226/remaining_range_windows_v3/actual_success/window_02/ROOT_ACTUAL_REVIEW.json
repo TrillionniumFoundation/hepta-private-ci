@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.remaining-range-window.root-review.v3",
+  "status": "PASSED_FOR_FIXED_WINDOW_02",
+  "source_commit": "2b317f35dcaf48b5c85749ab0bda37f0338d1ac7",
+  "source_manifest_sha256": "c36ab08aa3a11c1f9751ec9f7b220ea3060e5c8ff040fd5bc2cf88257c4b9d22",
+  "job_id": "1a2b3c784e6-d253-330b9",
+  "selection_index": 2,
+  "episode_id": "P18_08",
+  "independently_checked": {
+    "normal_terminal": {
+      "at_unix_ms": 1798312888603,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b3c784e6-d253-330b9",
+      "launch_nonce": "fc1641ce87c9eaabb7aff0bec7a53eca",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 4127,
+          "stored": 4127
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "normal_logs_original_bytes": {
+      "stdout": 4127,
+      "stderr": 0
+    },
+    "source_after_members": 25,
+    "manifest_bound_originals": 8,
+    "embedded_original_SHA256_and_sizes": true,
+    "normal_output_equals_retained_archive_and_validation": true,
+    "outer_validation_equals_independent_readback": true,
+    "window_finalization_complete": true,
+    "archive_full_file_SHA256": "e93d3e23a0ddcfae52c7dbdf1a3524aa51f9f0e7425994196463fa5cd91f275d",
+    "archive_bytes": 11473314,
+    "byte_conservation": true
+  },
+  "actual": {
+    "new_GETs": 3,
+    "new_response_bytes": 3014656,
+    "imported_complete_bytes": 4323491,
+    "imported_partial_bytes": 131072,
+    "complete_fragment_bytes": 7469219,
+    "container_opens": 2,
+    "codec_returns": 8,
+    "pure_DNS_calls": 0,
+    "encoder_calls": 0,
+    "model_calls": 0
+  },
+  "readback_transport": {
+    "first_root_status_read": "SSH session open refused by peer; no process state returned and no science dispatch",
+    "same_job_read_retry": "Succeeded; original normal terminal unchanged"
+  },
+  "scope": {
+    "original_failure_remains_FAILED": true,
+    "all_15_remaining_windows_complete": false,
+    "full_source_MD5_verified": false,
+    "new_codec_or_target_recomputation_by_root": false,
+    "archive_all_members_SHA_CRC_EOF": "Frozen executor receipt inspected; root independently hashed whole ZIP and read bound small originals without re-expanding every binary member.",
+    "quality_improvement": false
+  }
+}

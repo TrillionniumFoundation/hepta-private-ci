@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.smooth-moving-boundary-fifo.independent-review.v2",
+  "verdict": "PASS_NARROW_REPAIR_WITH_EXPLICIT_TRACE_ASSUMPTIONS",
+  "source": {
+    "blob": "05ea84565053c8cccd6bf518282fcc4e195c1a14",
+    "bytes": 35590,
+    "sha256": "9ea377b6b15b01876c58508055281f7c13d59b60bc8b3a44a6b135fcfb1e0d5e"
+  },
+  "initial_review": {
+    "blob": "af4a4f136504577ee5aee0c00452a952e74c26dd",
+    "sha256": "dd7f96b2a7df8ea21307a22d105304cfd3add29d7203bd48de73ef0f4aa66723",
+    "retained": true
+  },
+  "intermediate_draft": {
+    "blob": "d0b093cfa1997f997f464250a6dedde20d7855ed",
+    "bytes": 35286,
+    "sha256": "cb1fc083a3d7dd7fdda1fc64e3e9d1073fd398039b30301f555c04e37f38f679",
+    "retained": true
+  },
+  "coverage": [
+    "Full revised A3/A3b",
+    "Revised §4.1/4.2 Duhamel and L1 convolution argument",
+    "Entire revised §5.2 graph-domain and tangent argument",
+    "§6 equation23a and unchanged distributional jumps",
+    "Scope/provenance update",
+    "Exact intermediate-to-final changed paragraph"
+  ],
+  "identity": {
+    "final_blob_text_sha_and_bytes_verified": true,
+    "sections_7_8_9_10_equal_original": true,
+    "complete_new_six_file_manifest_not_claimed_read": true
+  },
+  "closed_findings": [
+    {
+      "id": "FIFO_TANGENT_INITIAL_C1",
+      "status": "closed_by_explicit_narrower_hypotheses",
+      "details": "A3 now requires C1 active initial data in X_D with a common compact internal support, C1 age data in L1 and C1 escape scalar. A fixed internal cutoff makes initial mass differentiation legitimate. A3b separately assumes uniform integrable graph-norm control of initial endpoint test kernels/difference quotients and scalar source-endpoint parameter/location difference quotients. The proof no longer infers trace differentiability from bulk C1."
+    },
+    {
+      "id": "FIFO_DIRICHLET_TEST_SPACE",
+      "status": "closed_by_named_invariant_domain_and_dual",
+      "details": "Y=H² intersect H0¹ is the domain of the Dirichlet Laplacian in its graph norm. The sine-series norm formulas and dominated convergence establish strong continuity on Y and its Hilbert dual X_D. W^{2,infinity} multiplication preserves Y and acts boundedly on X_D. The delta-position derivative remains -zeta delta-prime; the original clamped H0² domain is explicitly excluded from this evolution argument."
+    }
+  ],
+  "additional_norm_clarification": {
+    "reported_after_intermediate_read": true,
+    "final_status": "closed",
+    "details": "The original L2 Dyson bound uses ||V||infinity. The final paragraph separately uses M_X=sup ||M_V||_{X_D->X_D}, bounded by C(D,L)||V||W2infinity, for the X_D series. The final textual difference from the reviewed intermediate consists only of this paragraph."
+  },
+  "mathematical_checks": [
+    "Initial and source endpoint bounds imply L1 flux estimates by dual pairing and the double-time convolution inequality; the release derivative is propagated across finitely many fixed-delay intervals.",
+    "The weak state derivative and distributional PDE are distinguished: no assertion that each second derivative separately lies in X_D.",
+    "Only compatible positive-time pieces receive classical pointwise flux/jump claims; L1 initial age is not silently upgraded to smooth time data.",
+    "Mass after initialization is still obtained from the separate boundary-flux weak formula, not a constant test function in the zero-Dirichlet domain.",
+    "The identity z_t-nu=r_t-mu is correct. Fixed physical reset has z_t=-b_t, so deleting that relative source velocity is still invalid."
+  ],
+  "scope_limits": [
+    "A3b is an explicit additional trace/linear-response assumption. This review does not establish it for every possible initial family or every learned full400 state.",
+    "No nonlinear eight-cell closed-loop existence theorem, continuum convergence rate, machine derivative theorem or training effect follows.",
+    "No numerical qualification/source implementation/executor is supplied by this pure proof revision.",
+    "The original v1 findings and intermediate norm clarification remain part of the record, not retroactive approval."
+  ],
+  "operations": {
+    "imports": 0,
+    "numerical_or_model_execution": 0,
+    "ROG": 0,
+    "native_or_HIA": 0,
+    "git_ref_mutations": 0
+  },
+  "original_text_modified_by_reviewer": false
+}

@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/source/run_gram_training.py", line 84, in main
+    result=(qualify if args.role=="assembly" else run)(store,admitted,ledgers,qp)
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/source/gt_study.py", line 113, in run
+    static=train(static_cache,support,hard,local("static_training"),qp_log)
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/source/gt_training.py", line 24, in train
+    produced,bindings=solve_and_consume(current,gradient,label,qp_log)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/source/gt_bridge.py", line 55, in solve_and_consume
+    result=proposals(req,direction,log.work)
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/source/gram_source/head_qp_bridge.py", line 260, in proposals
+    geometry=verify_head_direction(request,direction,work)
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/source/gram_source/head_qp_bridge.py", line 202, in verify_head_direction
+    n,m=admit_problem(solution.problem,work)
+        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/source/gram_source/qp_problem.py", line 43, in admit
+    work.emit("problem_admitted",identity=problem.identity,h=problem.h,g=problem.g,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              a=problem.a,b=problem.b,positive_ldl=factor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/source/gt_qp_log.py", line 50, in emit
+    self._charge(raw)
+    ~~~~~~~~~~~~^^^^^
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/source/gt_qp_log.py", line 28, in _charge
+    raise RuntimeError("Aggregate QP original-prefix cap; no reset or refund")
+RuntimeError: Aggregate QP original-prefix cap; no reset or refund

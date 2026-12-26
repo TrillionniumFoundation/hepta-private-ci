@@ -1,0 +1,154 @@
+{
+  "acceptance": {
+    "fallback": "legacy_anchor",
+    "gates": [
+      "pooled root CE",
+      "four mean modal qualities",
+      "nonempty text probability",
+      "valid complete output probability"
+    ],
+    "memory_anchor_references": [
+      "legacy_anchor"
+    ],
+    "modal_non_decrease_tolerance": 1e-12,
+    "mpmath_dps": 80,
+    "pooled_ce_margin": "0.00000001",
+    "statistical_generalization_claimed": false,
+    "stored_decimal_digits": 75,
+    "tie_order": [
+      "largest pooled CE",
+      "least expected fee",
+      "lowest fixed index"
+    ],
+    "updated_candidate_references": [
+      "legacy_anchor",
+      "memory_anchor"
+    ]
+  },
+  "actual_profile": {
+    "continuation_carry_calls": 8,
+    "decision_nodes": 9,
+    "initial_carry_calls": 1,
+    "innovation_atoms": [
+      -1,
+      1
+    ],
+    "innovation_probabilities": [
+      "1/2",
+      "1/2"
+    ],
+    "outputs_each_terminal": 4,
+    "payloads_per_tree": 76,
+    "policy": "original count16",
+    "refinements": 2,
+    "root_initial_outputs": 4,
+    "terminal_caches": 73
+  },
+  "candidates": [
+    "legacy_anchor",
+    "memory_anchor",
+    "pooled_step_1_8",
+    "pooled_step_1_32",
+    "pooled_step_1_128",
+    "conditional_step_1_8",
+    "conditional_step_1_32",
+    "conditional_step_1_128"
+  ],
+  "development_eval_contexts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "development_train_contexts": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "environment": "externally published SHA-bound python/torch/numpy/scipy/mpmath lock; little-endian CPU tensors/operators; CUDA-built wheel allowed without CUDA initialization",
+  "eta": 4,
+  "eval_role": "report all candidates only after TRAIN_SELECTION.json is sealed",
+  "execution": {
+    "archive_bytes_each": 83886080,
+    "archive_format": "incremental uncompressed USTAR",
+    "automatic_science_retry": false,
+    "cooperative_seconds_from_entry": 570,
+    "failed_prefixes_not_admissible": true,
+    "maximum_members_each": 6000,
+    "metadata_reserve_bytes_each": 2097152,
+    "native_seconds_each": 600,
+    "part_bytes": 4194304,
+    "parts_each": 20,
+    "phase2_and_phase3_gradients": 0,
+    "phase3_requires_complete_phase2_selection_seal": true,
+    "phases": [
+      "prepare",
+      "train",
+      "eval"
+    ],
+    "profile": "private-ml-cpu600-as16g-art96m-v1",
+    "qualification_time_admission_threshold_seconds": 500,
+    "raw_bytes_each": [
+      41943040,
+      75497472,
+      75497472
+    ]
+  },
+  "gradient_norm_cap": 1,
+  "independent_reference": "input_copy_only",
+  "limits": {
+    "private_file_bytes": 4194304,
+    "private_files": 20000,
+    "private_media_or_weights_in_public_git": false,
+    "private_total_raw_bytes": 268435456,
+    "source_before_run_required": true
+  },
+  "prices": {
+    "copy_only_raw_byte_copy": "1/16777216",
+    "early_stop": "1/256",
+    "hardware_price_claimed": false,
+    "initial": "1/8",
+    "memory_setup": "1/1024",
+    "refined_emission": [
+      "1/64",
+      "1/32",
+      "1/32",
+      "1/16"
+    ],
+    "transition": "1/32",
+    "visible_scalar_copy": "1/16777216"
+  },
+  "qualification": [
+    "pooled objective full graph and counterexample",
+    "legacy exact 76/9/73 parity",
+    "visible words exact incl Unicode and PCM -32768",
+    "target-only reward perturbation",
+    "complete law and fees",
+    "copy decoder VJP and real carry feedback branch",
+    "rejected all22 anchor unchanged"
+  ],
+  "schema": "natural-memory-pooled-study-protocol-v1",
+  "soft_profile": {
+    "actual_discrete_codec_gradient_claimed": false,
+    "feedback": "continuous composed samples / ASCII expected bytes; separate forward",
+    "numeric_reward": "continuous MSE in original integer units/spans",
+    "policy": "1/16 + 11/16 * F64 softmax(effective_logits)",
+    "text_reward": "expected aligned-byte agreement"
+  },
+  "status": "source-only; require root-published source and environment before qualification or media use",
+  "steps": [
+    0.125,
+    0.03125,
+    0.0078125
+  ],
+  "updates_each": 1
+}

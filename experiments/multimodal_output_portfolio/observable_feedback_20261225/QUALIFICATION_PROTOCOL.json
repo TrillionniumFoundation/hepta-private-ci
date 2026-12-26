@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.observable-feedback-qualification.v1",
+  "entry_point": "verify_observable_feedback.py",
+  "runtime": "Python 3.10+ standard library",
+  "reference": "60-digit Decimal complete hidden-target and observation-path integration",
+  "model_count": 3,
+  "priors_per_model": 5,
+  "horizons": [
+    0,
+    1,
+    2
+  ],
+  "budgets": [
+    1,
+    2,
+    3
+  ],
+  "configuration_count": 135,
+  "policy_evaluations": 2790,
+  "maximum_log_moment_error_required": 1e-12,
+  "observations": "Only actual visible classes; repeated query means a fresh conditionally independent measurement",
+  "checks": [
+    "point-mass priors",
+    "positive-cost independent coins",
+    "colliding visible payload classes",
+    "intentionally leaked hidden identity negative control",
+    "posterior martingale",
+    "decoder charged exactly once",
+    "hard path budget and decoder reserve",
+    "impossible observation and numerical-domain rejections"
+  ],
+  "natural_media_loaded": false,
+  "model_training_performed": false,
+  "objective": "terminal entropic certainty equivalent; not general recursive NDU"
+}

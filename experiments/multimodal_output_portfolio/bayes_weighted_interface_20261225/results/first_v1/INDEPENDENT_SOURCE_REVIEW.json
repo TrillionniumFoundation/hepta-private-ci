@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.joint-bayes-weighted.independent-source-review.v1",
+  "reviewer": "repo_audit",
+  "source_manifest_sha256": "fe375dfd334f0f030de15de82150c95a0083659ff821efdaf2a75e11c2d0ec45",
+  "all_15_source_identities_verified": true,
+  "reviewed_files": {
+    "joint_types.py": {
+      "bytes": 5180,
+      "sha256": "bc00613ed1fee93d9131ef974be986bd3473ea346f734a803b932b70b80928cb"
+    },
+    "joint_forward.py": {
+      "bytes": 3363,
+      "sha256": "396d75eccedfa5f4eb66acaa147baa425e5a48f112dfa945aa31f565f5a0f806"
+    },
+    "joint_adjoint.py": {
+      "bytes": 5938,
+      "sha256": "f18b7c79b5f7f241df6dda6c26e2e8d71c6b28f442d403ba2aba66656212ce53"
+    },
+    "joint_numerics.py": {
+      "bytes": 2555,
+      "sha256": "f8b8dcf71d8284e4d591fbbb58b1d2ab39143da2fb783e0e327592a99c4dc209"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8121,
+      "sha256": "828b274d0a1ea8c732b852bec1550389484f5b324532ab7cb6791b4b61651379"
+    },
+    "PROTOCOL.json": {
+      "bytes": 7515,
+      "sha256": "ec089e145089bd85a5198a1a9a0b395b273fda0516fb81c511b0c2888230f3f8"
+    },
+    "upstream/weighted_implicit_feedback.py": {
+      "bytes": 16665,
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    }
+  },
+  "scope": "Read-only source/formula review; selected original weighted-driver functions inspected, not every upstream utility. Qualification implementations were not independently fully audited in this pass.",
+  "blocking_findings": [],
+  "checks": [
+    "Joint masses are exactly normalized and both event marginals remain independently represented; fixed zero events require None before child evaluation.",
+    "Conditional terminal integrates complete target by categorical-output law before the unchanged cubic parent; future and current fees occur at their declared times.",
+    "Event probability credit and centered Bayes credit both enter normalized mass and masked joint-logit pullbacks. Fused a_e/q_e factors agree with the derivative of the weighted parent.",
+    "Output-logit score terms, complete payoff terms, signed value cotangent, both future fees, current fee and preference-input credit are connected.",
+    "Pairwise exponent and softmax contrasts retain supported small-tail contributions instead of subtracting a rounded dominant expectation.",
+    "Cotangents require the exact Evaluation object. Information and target-label ordering contracts are checked before terminal evaluation."
+  ],
+  "limitations": [
+    "This is a finite one-observable-step derivative interface, not a learned posterior or actual QVI/media controller.",
+    "Derivatives target the declared real model with represented coefficients; no derivative through IEEE rounding or universal libm error certificate is claimed.",
+    "Declared numerical guards may reject a computation whose intermediate nonzero product underflows; no larger admissible arithmetic domain is inferred.",
+    "Object identity binding is not protection against hostile mutation inside a Python process.",
+    "Successful synthetic numerical qualification remains an execution gate; this review does not predict its result."
+  ],
+  "science_executions": 0,
+  "model_imports": 0,
+  "media_reads": 0,
+  "review_rewrites_source": false
+}

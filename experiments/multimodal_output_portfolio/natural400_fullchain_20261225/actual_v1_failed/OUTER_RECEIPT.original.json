@@ -1,0 +1,254 @@
+{
+  "actual_operator_terminal_and_complete_logs_are_still_required": true,
+  "archive": {
+    "archive": "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 1481658293,
+      "sha256": "02320872d774a523b1a7184e6bbffb13fca82a80b435707ca6290a4049180893"
+    },
+    "archive_verification_does_not_read_entire_large_members_into_memory": true,
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "manifest_members": 60557,
+    "partial_files_are_retained": true,
+    "payload_files": 60556,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "execution": {
+    "actual_counts_if_returned": null,
+    "automatic_retry": false,
+    "child_returncode": 1,
+    "child_started": true,
+    "child_terminal": true,
+    "child_wait_seconds": 1525.3965426399373,
+    "error": {
+      "message": "First child failed/timed out; original prefix retained without retry",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/frozen_source/execution/supervise.py\", line 73, in main\n    raise RuntimeError(\"First child failed/timed out; original prefix retained without retry\")\nRuntimeError: First child failed/timed out; original prefix retained without retry\n",
+      "type": "RuntimeError"
+    },
+    "launched_monotonic": 1793063.523364179,
+    "parent_IO_and_scheduling_not_hard_realtime": true,
+    "pid": 243222,
+    "retained_count_prefix": {
+      "file": {
+        "bytes": 5048,
+        "sha256": "8069659d07b51cd371abaa56d51071325fbc15911ac32cfd0dba11a59f0f745d"
+      },
+      "prefix_is_not_a_success_claim": true,
+      "raw_value": {
+        "counts": {
+          "arithmetic": {
+            "analytic_dot_attempted": 17,
+            "analytic_dot_completed": 17,
+            "central_difference_attempted": 8,
+            "central_difference_completed": 8,
+            "critic_dot_attempted": 3582,
+            "critic_dot_completed": 3582,
+            "critic_fsum_attempted": 18,
+            "critic_fsum_completed": 18
+          },
+          "calls": {
+            "dynamic:actor": {
+              "attempted": 388,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 388,
+              "returned": 388
+            },
+            "dynamic:composed_forward": {
+              "attempted": 388,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 388,
+              "returned": 388
+            },
+            "dynamic:core_owner": {
+              "attempted": 18,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 18,
+              "returned": 18
+            },
+            "dynamic:critic_build": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "dynamic:critic_evaluate": {
+              "attempted": 18,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 18,
+              "returned": 18
+            },
+            "dynamic:head_owner": {
+              "attempted": 10,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 10,
+              "returned": 10
+            },
+            "dynamic:input_forward": {
+              "attempted": 19,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 19,
+              "returned": 19
+            },
+            "dynamic:input_owner": {
+              "attempted": 8,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 8,
+              "returned": 8
+            },
+            "dynamic:kernel_forward": {
+              "attempted": 185,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 185,
+              "returned": 185
+            },
+            "dynamic:q_initial": {
+              "attempted": 19,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 19,
+              "returned": 19
+            },
+            "dynamic:q_rollout": {
+              "attempted": 370,
+              "failed": 1,
+              "refused_before_call": 0,
+              "requested": 370,
+              "returned": 369
+            },
+            "dynamic:q_step": {
+              "attempted": 5905,
+              "failed": 0,
+              "refused_before_call": 1,
+              "requested": 5906,
+              "returned": 5905
+            },
+            "dynamic:readout_forward": {
+              "attempted": 388,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 388,
+              "returned": 388
+            },
+            "dynamic:tree_forward": {
+              "attempted": 19,
+              "failed": 1,
+              "refused_before_call": 0,
+              "requested": 19,
+              "returned": 18
+            },
+            "reverse:head_pullback": {
+              "attempted": 21,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 21,
+              "returned": 21
+            },
+            "reverse:input_pullback": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "reverse:kernel_pullback": {
+              "attempted": 10,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 10,
+              "returned": 10
+            },
+            "reverse:q_initial_pullback": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "reverse:q_pullback": {
+              "attempted": 20,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 20,
+              "returned": 20
+            },
+            "reverse:readout_pullback": {
+              "attempted": 21,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 21,
+              "returned": 21
+            },
+            "reverse:tree_pullback": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:core_owner": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:fixture_build": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:head_owner": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:input_owner": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "last_call_id": 7816,
+          "logging_errors": [],
+          "open_call_ids": []
+        },
+        "null_means_not_observed": true,
+        "planned_counts_are_not_actual_counts": true,
+        "setup": {
+          "fixture_build_attempted": 1,
+          "fixture_build_returned": 1,
+          "numerical_module_import_attempted": true,
+          "numerical_module_import_returned": true,
+          "numpy_import_attempted": true,
+          "numpy_import_returned": true,
+          "storage_gate_attempted": 1,
+          "storage_gate_returned": 1
+        }
+      }
+    },
+    "science_passed": false,
+    "timed_out": false,
+    "wall_before_archive_seconds": 1526.4788288259879
+  },
+  "finalization_errors": [],
+  "passed": false,
+  "total_wall_seconds": 1678.1935035649221
+}

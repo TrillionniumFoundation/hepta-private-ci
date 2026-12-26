@@ -1,0 +1,33 @@
+{
+  "execution_by_this_review": {
+    "compiler_calls": 0,
+    "native_probes": 0,
+    "numpy_probes": 0,
+    "rebind_calls": 0,
+    "tests": 0
+  },
+  "findings": [
+    "The probe delta is a compile-time recursion limit attribute; model and route semantics remain byte-identical.",
+    "Rebind verifies original source, payload, file manifest and first stderr before copying retained requests/models. Only source_commit/source_manifest_sha256 payload metadata may change.",
+    "The old checked_package validates the new copied package; no request regeneration or physics is imported or called.",
+    "First compile failure is preserved, not converted into completed tests."
+  ],
+  "new_files": [
+    "experiments/multimodal_output_portfolio/native_bounded_tree400_20261225/COMPILE_REVISION_V1.json",
+    "experiments/multimodal_output_portfolio/native_bounded_tree400_20261225/rebind_compile_revision.py"
+  ],
+  "new_manifest_sha256": "c41897d6959a5c3a9867c5102f6af5db6ffaa54cae794c918eee97dfb1f91784",
+  "new_members_verified": 25,
+  "next_gate": "After complete publication, run the strict metadata rebind once and then the unchanged original9 tests/16 native/16 NumPy checks. No old completed matrix is repeated.",
+  "old_source_commit": "35aaceb31bf2afe4f7becd5b1f09d19a3db36d47",
+  "probe_only_delta": "#![recursion_limit = \"256\"]\n\n",
+  "probe_prefix_bytes": 29,
+  "read_scope": [
+    "Complete revision contract",
+    "Complete metadata rebind program",
+    "Byte comparison of all23 old source members and hashes of all25 new members"
+  ],
+  "review_only_preflight_correction": "The first root validation script incorrectly asserted a28-byte prefix; the literal prefix is29 bytes. That assertion stopped the metadata review only. No source or scientific artifact was changed; the corrected assertion and exact byte comparison passed.",
+  "schema": "hepta.tree400.root-compile-revision-review.v1",
+  "unchanged_old_members": 22
+}

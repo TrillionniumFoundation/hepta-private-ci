@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.risk-advantage.first-qualification-public.v1",
+  "source_commit": "974eed25a1a7a8be7a7279114084d5221d802479",
+  "source_manifest_sha256": "d744ea7a477ce4c643b85f954e3f60a34e684a65e2c8e319188e91674be69f4e",
+  "qualification_sha256": "7c0ebd1f4212b405de08eec7506218c6fd337c8f6d7e4b67d77e157ec76ab3a6",
+  "passed": true,
+  "first_attempt": true,
+  "automatic_retry": false,
+  "complete_scalar_atoms": {
+    "absolute_tolerance": 5e-15,
+    "contexts": 3,
+    "maximum_errors": {
+      "complete_mean_loss": 1.1102230246251565e-16,
+      "complete_moment": 5.551115123125783e-17,
+      "paired_mean_loss": 1.6653345369377348e-16,
+      "paired_risk": 5.551115123125783e-17
+    },
+    "routes": 7,
+    "token_atoms": 210,
+    "zero_probability_tokens_included": true
+  },
+  "physical": {
+    "actual_old_actor_calls": 0,
+    "benchmark_rows": 0,
+    "fixed_routes": [
+      {
+        "maximum_error": 0.0,
+        "observed_calls": {
+          "head_calls": 1,
+          "head_examples": 3,
+          "initialization_calls": 1,
+          "initialization_examples": 3,
+          "step_calls": 0,
+          "tick_examples": 0
+        },
+        "route": []
+      },
+      {
+        "maximum_error": 0.0,
+        "observed_calls": {
+          "head_calls": 1,
+          "head_examples": 3,
+          "initialization_calls": 1,
+          "initialization_examples": 3,
+          "step_calls": 16,
+          "tick_examples": 48
+        },
+        "route": [
+          1
+        ]
+      },
+      {
+        "maximum_error": 0.0,
+        "observed_calls": {
+          "head_calls": 1,
+          "head_examples": 3,
+          "initialization_calls": 1,
+          "initialization_examples": 3,
+          "step_calls": 16,
+          "tick_examples": 48
+        },
+        "route": [
+          2
+        ]
+      },
+      {
+        "maximum_error": 0.0,
+        "observed_calls": {
+          "head_calls": 1,
+          "head_examples": 3,
+          "initialization_calls": 1,
+          "initialization_examples": 3,
+          "step_calls": 32,
+          "tick_examples": 96
+        },
+        "route": [
+          1,
+          1
+        ]
+      },
+      {
+        "maximum_error": 0.0,
+        "observed_calls": {
+          "head_calls": 1,
+          "head_examples": 3,
+          "initialization_calls": 1,
+          "initialization_examples": 3,
+          "step_calls": 32,
+          "tick_examples": 96
+        },
+        "route": [
+          1,
+          2
+        ]
+      },
+      {
+        "maximum_error": 0.0,
+        "observed_calls": {
+          "head_calls": 1,
+          "head_examples": 3,
+          "initialization_calls": 1,
+          "initialization_examples": 3,
+          "step_calls": 32,
+          "tick_examples": 96
+        },
+        "route": [
+          2,
+          1
+        ]
+      },
+      {
+        "maximum_error": 0.0,
+        "observed_calls": {
+          "head_calls": 1,
+          "head_examples": 3,
+          "initialization_calls": 1,
+          "initialization_examples": 3,
+          "step_calls": 32,
+          "tick_examples": 96
+        },
+        "route": [
+          2,
+          2
+        ]
+      }
+    ],
+    "mixed_maximum_state_error": 0.0,
+    "mixed_observed_calls": {
+      "head_calls": 1,
+      "head_examples": 3,
+      "initialization_calls": 1,
+      "initialization_examples": 3,
+      "step_calls": 32,
+      "tick_examples": 48
+    },
+    "mixed_route_indices": [
+      0,
+      1,
+      6
+    ]
+  },
+  "qualification_scientific_seconds": 2.7869220019997556,
+  "original_archive": {
+    "bytes": 5829545,
+    "sha256": "df00cbe932cc1ede47f92d268c3afa1e505aaf2dda7913bbabb0b58827500349",
+    "library_file_id": "libfile_fde3_f-d2c937faceac8191a9ba79c86150a375_8da960a3c0b48191a74898256d846263"
+  },
+  "original_manifest_sha256": "54519c241e378dd308e99eab837a805b1b90d242bdcd317cd631704e9ac2993e",
+  "benchmark_forward_examples": 0,
+  "generator_parameter_updates": 0,
+  "real_study_started": false
+}

@@ -1,0 +1,654 @@
+{
+  "schema": "hepta.natural400.online-prefix.execution-plan.v1",
+  "source_manifest": "b589128f4f23420568b85638a1954e042b9c11c86ecb318425a1288415b98d2c",
+  "protocol_schema": "hepta.natural400.online-prefix.protocol.v1",
+  "python": "/usr/bin/python3.14",
+  "result_schema": "hepta.natural400.actual-prefix.n1.cap52.v1.qualification",
+  "resources": {
+    "work_seconds": 300,
+    "child_wait_seconds": 360,
+    "outer_deadline_seconds": 420,
+    "normal_operator_seconds": 450,
+    "cpu_percent": 100,
+    "memory_bytes": 4294967296,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        330,
+        345
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 805306368,
+    "one_frame_cap": 67108863,
+    "archive_cap": 1073741824,
+    "outer_archive_cap": 2147483648,
+    "min_new_free_disk": 4294967296,
+    "four_thread_vars_one": true,
+    "parent_io_deadline_scope": "Admission and child-wait deadline accounting, not hard realtime interruption of synchronous parent I/O or OS scheduling.",
+    "restoration_scope": "Same complete original C integrity scan and five train snapshots inside the work budget; no initializer/model/codec replay.",
+    "budget_basis": "896 actual QVI ticks plus 44 N=1 terminal heads/compose and bounded full-word retention. Original 42-tree fullchain has larger numerical coverage; this profile counts all new reference and selected-prefix work separately."
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "binding_file": {
+    "bytes": 2637,
+    "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+  },
+  "binding_canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+  "C_source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "expected_setup": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "source_import_attempted": true,
+    "source_import_returned": true,
+    "original_C_recovery_attempted": 1,
+    "original_C_recovery_returned": 1,
+    "qualification_attempted": 1,
+    "qualification_returned": 1
+  },
+  "expected_calls": {
+    "reference:tree_forward": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:input_forward": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:q_initial": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:composed_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:readout_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:actor": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:kernel_forward": {
+      "requested": 10,
+      "attempted": 10,
+      "returned": 10,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:q_rollout": {
+      "requested": 20,
+      "attempted": 20,
+      "returned": 20,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:q_step": {
+      "requested": 320,
+      "attempted": 320,
+      "returned": 320,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:emit_all": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:compose": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:serialize": {
+      "requested": 88,
+      "attempted": 88,
+      "returned": 88,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:decode": {
+      "requested": 88,
+      "attempted": 88,
+      "returned": 88,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "schedule:build_schedule": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:online_inference": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:online_admit": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:input_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:q_initial": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:actor_boundary_features": {
+      "requested": 58,
+      "attempted": 58,
+      "returned": 58,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:actor": {
+      "requested": 58,
+      "attempted": 58,
+      "returned": 58,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:action_draw": {
+      "requested": 41,
+      "attempted": 41,
+      "returned": 41,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:kernel_forward": {
+      "requested": 36,
+      "attempted": 36,
+      "returned": 36,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:innovation_draw": {
+      "requested": 36,
+      "attempted": 36,
+      "returned": 36,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:selected_driver_input": {
+      "requested": 36,
+      "attempted": 36,
+      "returned": 36,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:q_rollout": {
+      "requested": 36,
+      "attempted": 36,
+      "returned": 36,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:q_step": {
+      "requested": 576,
+      "attempted": 576,
+      "returned": 576,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:composed_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:readout_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:compose": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:serialize": {
+      "requested": 88,
+      "attempted": 88,
+      "returned": 88,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:decode": {
+      "requested": 88,
+      "attempted": 88,
+      "returned": 88,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "comparison:compare_retained": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "pure:cdf_control": {
+      "requested": 20,
+      "attempted": 20,
+      "returned": 9,
+      "failed": 11,
+      "refused_before_call": 0
+    },
+    "prephysics:online_inference": {
+      "requested": 4,
+      "attempted": 4,
+      "returned": 0,
+      "failed": 4,
+      "refused_before_call": 0
+    },
+    "prephysics:online_admit": {
+      "requested": 4,
+      "attempted": 4,
+      "returned": 0,
+      "failed": 4,
+      "refused_before_call": 0
+    }
+  },
+  "expected_totals": {
+    "input_forward": 24,
+    "q_initial": 24,
+    "composed_forward": 44,
+    "readout_forward": 44,
+    "actor": 80,
+    "kernel_forward": 46,
+    "q_rollout": 56,
+    "q_step": 896,
+    "compose": 44,
+    "serialize": 176,
+    "decode": 176
+  },
+  "expected_actor_modes": {
+    "nontrivial": 46,
+    "forced_metadata": 34
+  },
+  "expected_requests": [
+    {
+      "case": "static15",
+      "path": [],
+      "static": true,
+      "draws": 0
+    },
+    {
+      "case": "dynamic_00",
+      "path": [],
+      "static": false,
+      "draws": 1
+    },
+    {
+      "case": "dynamic_01",
+      "path": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 3
+    },
+    {
+      "case": "dynamic_02",
+      "path": [
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_03",
+      "path": [
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_04",
+      "path": [
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_05",
+      "path": [
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_06",
+      "path": [
+        [
+          1,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 3
+    },
+    {
+      "case": "dynamic_07",
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_08",
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_09",
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_10",
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_11",
+      "path": [
+        [
+          2,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 3
+    },
+    {
+      "case": "dynamic_12",
+      "path": [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_13",
+      "path": [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_14",
+      "path": [
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_15",
+      "path": [
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_16",
+      "path": [
+        [
+          2,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 3
+    },
+    {
+      "case": "dynamic_17",
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_18",
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_19",
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    },
+    {
+      "case": "dynamic_20",
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "static": false,
+      "draws": 4
+    }
+  ],
+  "control_group_names": [
+    "cdf_boundaries",
+    "unnormalized_weights",
+    "zero_buckets",
+    "invalid_uniforms",
+    "invalid_weights",
+    "entry_before_physics"
+  ],
+  "zero_result_fields": [
+    "new_bank_reads",
+    "new_targets",
+    "new_scores",
+    "new_C0_calls",
+    "new_reverse_calls",
+    "new_foundation_forwards"
+  ],
+  "owned_work_root": "/home/qian-qi/work/ndu-natural400-online-prefix-29c21622-20261226-v1",
+  "output_name": "first_qualification_v1",
+  "operator_key": "ndu-natural400-online-prefix-first-29c21622-20261226-v1",
+  "automatic_retry": false,
+  "first_actual_use_requires_root_publication": true,
+  "acceptance": "Normal operator terminal0 + complete outer archive, and actual verify() of same-source child PROCESS/ADMISSION/result/counts/all22 comparisons/full-major-return readback. No claim of quality or generalization.",
+  "retained_input_scope": "Restorer may hash opaque eval bytes and restores the existing five train capture records, including old score metadata. Only owner/kernel and the observed row enter infer. No old N8 head output is used as a numerical reference. Admission also parses the already published original successful summary, including existing eval scalars; no new eval model or bank read."
+}

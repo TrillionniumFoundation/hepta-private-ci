@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.direct-restart.resource-execution.v1",
+  "source_and_qualification_commit": "f6f9c2911f4d53cefdaf874f9cba3bd576612d8f",
+  "source_manifest_sha256": "b56e64c5ced46f47d1f6bfade008cedb052308fc9f311c454950fe49ebae965f",
+  "qualification_sha256": "aa7d5d0f4634dd56fbd5024ee531027a891fe17fd248ec9acafda2f798c52a2e",
+  "provider": "hepta-runtime Colab",
+  "allocation_policy": "new owned standard CPU after original all8 cohort release; separate from natural private qualification",
+  "original_all8_release_utc": "2026-12-25T13:07:22.824310+00:00",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "seeds": [
+    17,
+    71
+  ],
+  "new_updates_per_seed": 240,
+  "original_updates_per_seed": 240,
+  "zero_moments_at_restart": true,
+  "exact_resume_of_original_optimizer": false,
+  "stages": [
+    "frozen240_training",
+    "two_fixed_candidate_physical_validation"
+  ],
+  "single_child_wall_seconds": 570,
+  "provider_wall_seconds": 600,
+  "max_artifact_bytes": 33554432,
+  "max_code_bytes": 262144,
+  "source_network_downloads": false,
+  "private_inputs": false,
+  "thread_variables": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "actual_environment_and_affinity_recorded_per_child": true,
+  "no_cpu_count_assumed_before_execution": true,
+  "fixed_validation_candidates": 2,
+  "validation_forward_examples_per_seed": 512,
+  "physical_pngs_per_seed": 512,
+  "physical_tokens_per_seed": 512,
+  "new_selection": false,
+  "confirmation_forward_examples": 0,
+  "source_parameters_steps_and_prices_unchanged": true,
+  "preserve_all_stage_logs_and_outputs": true,
+  "automatic_scientific_retry": false,
+  "cleanup_only_task_owned_resources": true,
+  "payloads": [
+    {
+      "seed": 17,
+      "bytes": 143779,
+      "sha256": "7d8b5b4a525c95b8723465d11c9dbed43eed1a742ade9a6ae3831da098933aa8"
+    },
+    {
+      "seed": 71,
+      "bytes": 143667,
+      "sha256": "3267fc72e94f3ea7e6f9499acab6539b4fe15b21c366875e38e8a54d372ddf8c"
+    }
+  ]
+}

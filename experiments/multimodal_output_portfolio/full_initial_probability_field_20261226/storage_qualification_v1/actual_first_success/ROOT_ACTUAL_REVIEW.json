@@ -1,0 +1,272 @@
+{
+  "schema": "hepta.ndu.root-storage-pure-actual-review.v1",
+  "source_commit": "4f08e17958c65d87d189eea1e2e16782f14b390e",
+  "source_manifest_sha256": "529d0a036c1588e4d4c8614f560ff5d5f5a847b7dcce3ae335643543288beaad",
+  "executor_manifest_sha256": "bfe927c69e21f7320a53d0cdea9f44055ac9df8ab483d946c6c1ac55fefe9e47",
+  "normal_status": {
+    "at_unix_ms": 1798319676146,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b43477a4-d253-34623",
+    "launch_nonce": "02546132c038547bb824d2692d97a2a3",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 752,
+        "stored": 752
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "normal_streams": {
+    "job_id": "1a2b43477a4-d253-34623",
+    "stdout": 752,
+    "stderr": 0
+  },
+  "all32_original_control_and_case_identities_verified": true,
+  "all16_case_returns_equal_original_before_assert_report_values": true,
+  "case_reports_original_whitespace_preserved": true,
+  "all19_science_and6_executor_payloads_equal_frozen_source": true,
+  "outer_archive": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1.original.zip",
+    "sha256": "76f9900e6424f4a17166c093e4d3da7ef3f5db31bbf79c998f38aad9abc2ddf5",
+    "size": 2674426,
+    "version": "2050:60426125:2674426:1798319676088356067:1798319676088356067"
+  },
+  "science_archive": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1/science.original.zip",
+    "sha256": "39995244a91c09135482fbf2c4c72708a2387d1856f68a7b3f0aea97fa7c7d9f",
+    "size": 1242395,
+    "version": "2050:4094802:1242395:1798319675868356363:1798319675868356363"
+  },
+  "case_order": [
+    "same_words_new_object",
+    "mutated_same_object",
+    "shape_and_dtype_separation",
+    "unacknowledged_cache_not_published",
+    "request_and_intent_one_commit",
+    "tick_intent_stays_durable",
+    "request_sync_failure_no_attempt",
+    "return_sync_failure_returned_not_acknowledged"
+  ],
+  "all8_actual_case_predicates_independently_checked": true,
+  "expected_actual_fsync_failures": 3,
+  "expected_failed_store_close_errors_preserved": 3,
+  "case_observations": [
+    {
+      "cache_hits": 1,
+      "fresh_word_reads": 2,
+      "numpy_saves": 1,
+      "original_bytes_equal": true
+    },
+    {
+      "cache_entries": 2,
+      "first_original": true,
+      "numpy_saves": 2,
+      "second_actual": true
+    },
+    {
+      "cache_entries": 2,
+      "dtype": [
+        "<f8",
+        "<f8",
+        "<f4"
+      ],
+      "numpy_saves": 3,
+      "shapes": [
+        [
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "acknowledged": 0,
+      "cache_entries": 0,
+      "content_entries": 0,
+      "failed": true,
+      "fsync_attempted": 1,
+      "fsync_returned": 0
+    },
+    {
+      "actual": {
+        "arithmetic": {},
+        "calls": {
+          "setup:literal": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          }
+        },
+        "last_call_id": 1,
+        "logging_errors": [],
+        "open_call_ids": [],
+        "retained_by_role": {
+          "setup:literal": 1
+        },
+        "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+      },
+      "inside": {
+        "call_intent": true,
+        "events": 0,
+        "frames": 1,
+        "pre_attempt": 0,
+        "request_acknowledged": 1
+      },
+      "return_equal": true
+    },
+    {
+      "actual": {
+        "arithmetic": {},
+        "calls": {
+          "setup:q_step": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          }
+        },
+        "last_call_id": 1,
+        "logging_errors": [],
+        "open_call_ids": [],
+        "retained_by_role": {
+          "setup:q_step": 1
+        },
+        "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+      },
+      "inside": {
+        "bound_present": true,
+        "captures": 0,
+        "events": 1,
+        "frames": 1,
+        "tag": "call_intent"
+      },
+      "return_equal": true
+    },
+    {
+      "acknowledged": 0,
+      "actual": {
+        "arithmetic": {},
+        "calls": {
+          "setup:literal": {
+            "attempted": 0,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 0
+          }
+        },
+        "last_call_id": 1,
+        "logging_errors": [],
+        "open_call_ids": [],
+        "retained_by_role": {},
+        "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+      },
+      "literal_calls": 0
+    },
+    {
+      "acknowledged": 1,
+      "actual": {
+        "arithmetic": {},
+        "calls": {
+          "setup:literal": {
+            "attempted": 1,
+            "failed": 0,
+            "refused_before_call": 0,
+            "requested": 1,
+            "returned": 1
+          }
+        },
+        "last_call_id": 1,
+        "logging_errors": [
+          {
+            "message": "fixed injected fsync failure",
+            "stage": "returned_value",
+            "type": "OSError"
+          }
+        ],
+        "open_call_ids": [],
+        "retained_by_role": {},
+        "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+      },
+      "completed_ids": [],
+      "literal_calls": 1
+    }
+  ],
+  "new_model_calls": 0,
+  "old_matrix_replays": 0,
+  "outer_wall_seconds": 7.894076401999996,
+  "science_process": {
+    "actual_counts": null,
+    "automatic_retry": false,
+    "error": null,
+    "finalization_errors": [],
+    "max_rss_kib": 56728,
+    "outer_normal_exit0_and_complete_archive_separately_required": true,
+    "science_returned_passed": true,
+    "self_system_cpu": 0.7597649999999999,
+    "self_user_cpu": 3.754726,
+    "setup": {
+      "environment_returned": true,
+      "numerical_imports_returned": true,
+      "pure_case_reports_retained": 8
+    },
+    "status": "PASSED",
+    "wall_before_archive": 6.4495791950000125
+  },
+  "aggregate_counts_null_preserved": true,
+  "scope": "Eight fixed literal storage cases; a later complete Dense matrix is still required. Actual wall/CPU counters do not identify scheduler/device causes."
+}

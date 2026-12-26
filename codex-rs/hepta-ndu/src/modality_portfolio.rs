@@ -8,7 +8,7 @@ use std::fmt;
 use codex_hepta_types::Digest32;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum ModalityV1 {
+pub enum ModalityV1 {
     Text,
     Audio,
     Image,
@@ -16,20 +16,29 @@ pub(crate) enum ModalityV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum ActionV1 {
+pub enum ActionV1 {
     Emit,
     Refine(ModalityV1),
 }
 
+/// Complete canonical action order for the fixed MP1 research profile.
+pub const ACTIONS: [ActionV1; 5] = [
+    ActionV1::Emit,
+    ActionV1::Refine(ModalityV1::Text),
+    ActionV1::Refine(ModalityV1::Audio),
+    ActionV1::Refine(ModalityV1::Image),
+    ActionV1::Refine(ModalityV1::Video),
+];
+
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) enum PolicyV1 {
+pub enum PolicyV1 {
     Adaptive,
     Committed(Vec<ModalityV1>),
     Clean,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct ConfigV1 {
+pub struct ConfigV1 {
     pub session_id: u64,
     pub q_index: u32,
     pub q_digest: Digest32,
@@ -43,7 +52,7 @@ pub(crate) struct ConfigV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum PhaseV1 {
+pub enum PhaseV1 {
     Ready,
     AwaitRefinement(ModalityV1),
     AwaitOutputs,
@@ -51,7 +60,7 @@ pub(crate) enum PhaseV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) struct SnapshotV1 {
+pub struct SnapshotV1 {
     pub session_id: u64,
     pub version: u64,
     pub remaining_macs: u64,
@@ -84,14 +93,14 @@ pub(crate) fn bundle_digest(domain: &[u8], hashes: &[Digest32; 4]) -> Digest32 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub(crate) struct ActionValueV1 {
+pub struct ActionValueV1 {
     pub action: ActionV1,
     pub value: f64,
     pub cost_macs: u64,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum PortfolioError {
+pub enum PortfolioError {
     InvalidConfiguration,
     InvalidProfile,
     InvalidTable,
@@ -117,7 +126,7 @@ impl fmt::Display for PortfolioError {
 impl Error for PortfolioError {}
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct SessionV1 {
+pub struct SessionV1 {
     config: ConfigV1,
     state: SnapshotV1,
     output_digests: Option<[Digest32; 4]>,
@@ -163,6 +172,115 @@ impl SessionV1 {
         self.output_digests
     }
 
+    /// Exact decision identity, including policy, goal, costs, budget, and phase.
+    /// The latent-only joint digest remains the acknowledgment wire identity.
+    pub fn decision_context_digest(&self) -> Digest32 {
+        let mut bytes = b"hepta.modality-portfolio.decision-context.v1\0".to_vec();
+        for value in [
+            self.config.session_id,
+            self.config.budget_macs,
+            self.config.init_macs,
+            self.state.session_id,
+            self.state.version,
+            self.state.remaining_macs,
+        ] {
+            bytes.extend_from_slice(&value.to_be_bytes());
+        }
+        bytes.extend_from_slice(&self.config.q_index.to_be_bytes());
+        bytes.extend_from_slice(self.config.q_digest.as_array());
+        bytes.extend_from_slice(&self.config.max_refinements.to_be_bytes());
+        for value in self
+            .config
+            .decoder_macs
+            .into_iter()
+            .chain(self.config.refine_macs)
+        {
+            bytes.extend_from_slice(&value.to_be_bytes());
+        }
+        for hash in self
+            .config
+            .latent_digests
+            .into_iter()
+            .chain(self.state.latent_digests)
+        {
+            bytes.extend_from_slice(hash.as_array());
+        }
+        for count in self.state.counts {
+            bytes.extend_from_slice(&count.to_be_bytes());
+        }
+        match &self.config.policy {
+            PolicyV1::Adaptive => bytes.push(0),
+            PolicyV1::Clean => bytes.push(1),
+            PolicyV1::Committed(plan) => {
+                bytes.extend_from_slice(&[2, plan.len() as u8]);
+                bytes.extend(plan.iter().map(|modality| *modality as u8));
+            }
+        }
+        match self.state.phase {
+            PhaseV1::Ready => bytes.push(0),
+            PhaseV1::AwaitRefinement(modality) => bytes.extend_from_slice(&[1, modality as u8]),
+            PhaseV1::AwaitOutputs => bytes.push(2),
+            PhaseV1::Sealed => bytes.push(3),
+        }
+        match self.output_digests {
+            None => bytes.push(0),
+            Some(hashes) => {
+                bytes.push(1);
+                for hash in hashes {
+                    bytes.extend_from_slice(hash.as_array());
+                }
+            }
+        }
+        Digest32::of_bytes(&bytes)
+    }
+
+    /// Candidate support under the registered MP1 profile and current policy.
+    pub fn eligible_actions(&self) -> Result<Vec<ActionV1>, PortfolioError> {
+        self.check_version(self.state.session_id, self.state.version)?;
+        if self.state.phase != PhaseV1::Ready {
+            return Err(PortfolioError::PendingExecution);
+        }
+        Ok(ACTIONS
+            .into_iter()
+            .filter(|action| self.action_is_eligible(*action))
+            .collect())
+    }
+
+    /// Registered physical cost, separate from any soft utility fee.
+    pub fn action_cost_macs(&self, action: ActionV1) -> u64 {
+        match action {
+            ActionV1::Emit => self.config.decoder_macs.into_iter().sum(),
+            ActionV1::Refine(modality) => self.config.refine_macs[modality as usize],
+        }
+    }
+
+    fn action_is_eligible(&self, action: ActionV1) -> bool {
+        let depth = self.state.total_refinements();
+        let emit_cost = self.action_cost_macs(ActionV1::Emit);
+        let physically_feasible = match action {
+            ActionV1::Emit => self.state.remaining_macs >= emit_cost,
+            ActionV1::Refine(_) => {
+                depth < self.config.max_refinements
+                    && self
+                        .action_cost_macs(action)
+                        .checked_add(emit_cost)
+                        .is_some_and(|cost| cost <= self.state.remaining_macs)
+            }
+        };
+        let policy_feasible = match &self.config.policy {
+            PolicyV1::Adaptive => true,
+            PolicyV1::Clean => action == ActionV1::Emit,
+            PolicyV1::Committed(plan) => {
+                action
+                    == plan
+                        .get(usize::from(depth))
+                        .copied()
+                        .map_or(ActionV1::Emit, ActionV1::Refine)
+            }
+        };
+        physically_feasible && policy_feasible
+    }
+
     fn check_version(&self, session_id: u64, version: u64) -> Result<(), PortfolioError> {
         if self.state.phase == PhaseV1::Sealed {
             return Err(PortfolioError::Sealed);
@@ -195,42 +313,20 @@ impl SessionV1 {
             if !candidate.value.is_finite() {
                 return Err(PortfolioError::NonFiniteValue);
             }
-            let (index, cost) = match candidate.action {
-                ActionV1::Emit => (0, 330_240),
-                ActionV1::Refine(m) => (1 + m as usize, self.config.refine_macs[m as usize]),
+            let index = match candidate.action {
+                ActionV1::Emit => 0,
+                ActionV1::Refine(m) => 1 + m as usize,
             };
-            if candidate.cost_macs != cost {
+            if candidate.cost_macs != self.action_cost_macs(candidate.action) {
                 return Err(PortfolioError::CostMismatch);
             }
             if ordered[index].replace(*candidate).is_some() {
                 return Err(PortfolioError::InvalidTable);
             }
         }
-        let depth = self.state.total_refinements();
         let mut selected: Option<ActionValueV1> = None;
         for candidate in ordered.into_iter().flatten() {
-            let physically_feasible = match candidate.action {
-                ActionV1::Emit => self.state.remaining_macs >= 330_240,
-                ActionV1::Refine(_) => {
-                    depth < self.config.max_refinements
-                        && candidate
-                            .cost_macs
-                            .checked_add(330_240)
-                            .is_some_and(|cost| cost <= self.state.remaining_macs)
-                }
-            };
-            let policy_feasible = match &self.config.policy {
-                PolicyV1::Adaptive => true,
-                PolicyV1::Clean => candidate.action == ActionV1::Emit,
-                PolicyV1::Committed(plan) => {
-                    candidate.action
-                        == plan
-                            .get(usize::from(depth))
-                            .copied()
-                            .map_or(ActionV1::Emit, ActionV1::Refine)
-                }
-            };
-            if !physically_feasible || !policy_feasible {
+            if !self.action_is_eligible(candidate.action) {
                 if candidate.value != 0.0 {
                     return Err(PortfolioError::NonZeroIneligible);
                 }

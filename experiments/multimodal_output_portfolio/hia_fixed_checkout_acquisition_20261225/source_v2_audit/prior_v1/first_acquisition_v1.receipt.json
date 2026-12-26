@@ -1,0 +1,40 @@
+{
+  "archive": {
+    "bytes": 20897240,
+    "complete": true,
+    "members": 32,
+    "path": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1/first_acquisition_v1.original.zip",
+    "sha256": "4945e005564c59f9977ea5e7ed10febecaf01c1f291c30e66cd38725c2b866dd"
+  },
+  "error": {
+    "message": "acquisition work deadline expired",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 212, in main\n    stage(\"03_fetch\", [\"fetch\", \"--no-tags\", \"--depth=1\", \"--no-recurse-submodules\", URL, COMMIT])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 205, in stage\n    return run_stage(root, label, common + command, job, environment,\n                     roots, io, observe_job, require_same_job)\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 120, in run_stage\n    raise error\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 77, in run_stage\n    remaining()\n    ~~~~~~~~~^^\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 41, in remaining\n    raise TimeoutError(\"acquisition work deadline expired\")\nTimeoutError: acquisition work deadline expired\n",
+    "type": "TimeoutError"
+  },
+  "execution": {
+    "credentials_inspected_or_copied": false,
+    "error": {
+      "message": "acquisition work deadline expired",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 212, in main\n    stage(\"03_fetch\", [\"fetch\", \"--no-tags\", \"--depth=1\", \"--no-recurse-submodules\", URL, COMMIT])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 205, in stage\n    return run_stage(root, label, common + command, job, environment,\n                     roots, io, observe_job, require_same_job)\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 120, in run_stage\n    raise error\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 77, in run_stage\n    remaining()\n    ~~~~~~~~~^^\n  File \"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1/source/acquire_once.py\", line 41, in remaining\n    raise TimeoutError(\"acquisition work deadline expired\")\nTimeoutError: acquisition work deadline expired\n",
+      "type": "TimeoutError"
+    },
+    "existing_repository_mutations": 0,
+    "hepta_imports": 0,
+    "hia_native_calls": 0,
+    "repository": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1/Hepta",
+    "retry_count": 0,
+    "schema": "hepta.isolated-git-acquisition.v1",
+    "solver_checks": 0,
+    "source_commit": "4bf0efd98e127f967fa19c9b43bbd3c56bedee36",
+    "source_manifest_sha256": "c111632386f3fbad68488c75ee1474c8333728fa76c26728dba3606af7fd96b2",
+    "target_commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+    "target_tree": "afcb128d7e718332bf4995105c331b1ed75b969c",
+    "url": "https://github.com/TrillionniumFoundation/Hepta.git",
+    "work_completed": false,
+    "z3_imports": 0
+  },
+  "finalization_errors": [],
+  "passed": false,
+  "scientific_qualification_or_overlay_authorized": false,
+  "wall_seconds_before_receipt": 270.18745814287104
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "natural400.range-v2.root-review.v1",
+  "normal_terminal": {
+    "at_unix_ms": 1798303281562,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b337f62a-d253-31615",
+    "launch_nonce": "f1c83a0d724920ae11ed0a8359a4fc35",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1258,
+        "stored": 1258
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_commit": "dd9983ece9bd90e32a903e532f48ae8a33f015de",
+  "source_manifest": "d43e662bb99255e2049d7013266540e1b5ed6b56122dc4aa9f5c6d0c470ac76c",
+  "integrity": {
+    "original_files": 16,
+    "source_members_matched": 22,
+    "manifest_members": 728,
+    "original_mapped": 70,
+    "before": 69,
+    "after": 72,
+    "new_dependencies": [
+      {
+        "bytes": 51536,
+        "path": "/usr/lib/x86_64-linux-gnu/libcap.so.2.66",
+        "sha256": "6ac6abc86ac891c6e13486470e26f1d939f47fda9e6b5d5508a7f5ec881adc84"
+      },
+      {
+        "bytes": 18664,
+        "path": "/usr/lib/x86_64-linux-gnu/libnss_mdns4_minimal.so.2",
+        "sha256": "53faea6504231025eaa74458f89690d1c5872d2bbef22c53bbb946696fb58cdf"
+      },
+      {
+        "bytes": 174512,
+        "path": "/usr/lib/x86_64-linux-gnu/libnss_resolve.so.2",
+        "sha256": "351acde4ff4e3d88685abdf1d32306ae15c02ea010d650a883c0a8100a568be9"
+      }
+    ],
+    "changed_existing": []
+  },
+  "actual_returned_prefix": {
+    "complete_saved_window": true,
+    "episode_id": "P25_05",
+    "pure10_groups": 10,
+    "pure_subruns": 15,
+    "pure_fake_GETs": 27,
+    "original_pure8_rerun": false,
+    "new_GETs": 9,
+    "new_retries": 0,
+    "new_network_bytes_retained": 8558872,
+    "imported_complete_bytes": 3145728,
+    "imported_partial_bytes": 720896,
+    "complete_fragment_bytes": 12425496,
+    "complete_blocks": 12,
+    "body_reads_attempted": 140,
+    "body_reads_returned": 140,
+    "virtual_reads_attempted": 309,
+    "virtual_reads_computed": 309,
+    "virtual_reads_retained": 309,
+    "virtual_seeks_attempted": 26,
+    "virtual_seeks_retained": 26,
+    "container_opens_attempted": 2,
+    "container_opens_returned": 2,
+    "codec_decode_attempted": 8,
+    "codec_decode_returned": 8,
+    "original_private_windows_returned": 16,
+    "actual_media_windows_extracted": 1,
+    "captures": 31,
+    "extraction_error": null,
+    "encoder_calls": 0,
+    "model_or_training_calls": 0,
+    "whole_MP4_publisher_MD5_verified": false
+  },
+  "known_failure": {
+    "class": "ValueError",
+    "message": "Unbound actual system native file",
+    "returned_complete_result": true,
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v2/first_window_v2/source/run_range_window.py\", line 121, in child\n    native_after=verify_native(env[\"codec_environment\"],out,\"AFTER\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v2/first_window_v2/source/range_runtime.py\", line 70, in verify_native\n    raise ValueError(\"Unbound actual system native file\")\nValueError: Unbound actual system native file\n"
+  },
+  "original_validator_executed": false,
+  "independent_next_producer_admission_pending": true,
+  "archive_scope": "Original frozen outer verified all729 ZIP member SHA/CRC/EOF. Root read full listed UTF8 controls and728-member manifest, not the complete binary ZIP/private payloads.",
+  "whole_source_MD5_verified": false
+}

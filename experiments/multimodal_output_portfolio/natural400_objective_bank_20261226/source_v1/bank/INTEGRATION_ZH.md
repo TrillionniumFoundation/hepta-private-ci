@@ -1,0 +1,11 @@
+# 原16自然样本的F64输入适配
+
+固定BANK_MANIFEST SHA256：c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc。
+
+读取原16行中固定8 train或8 eval，每行四个观测raw、原unit4x768.f32le、四份encoder返回JSON及raw/unit向量原字。以输入SHA、forward返回、向量原字、模型revision、runtime lock完整连接原始来源。仅astype('<f8')精确提升原F32；不归一、不再编码、不读取target决定mask或输出长度。missing比例来自memory.admit的实际原观测。
+
+所有bank读回、memory.admit、target decode均在后续断言前给显式retain回调，实际外层必须逐条完整保存字节/数值、计入时间与大小；无操作callback不满足执行合同。postcheck重新核对所有使用过的文件。保持旧bank与旧memory模块不变。
+
+reward_targets要求同一Observations的实际core.Tree、相同输入F64 words与packet、完整21节点（static为1节点）的实际无target emission，再首次读取目标raw。它只约束正常科研程序的数据流，不是恶意调用方安全隔离。caller不得把已缓存target传入core或观测建构。
+
+没有新增foundation encoder调用，历史64次返回的hidden tensors未全保存，此适配不证明完整foundation forward重放。全部16行都已暴露，8 eval仍为开发对照，不能当新增holdout。这里是源码候选，还没有bank适配/全链路资格或自然训练结果。

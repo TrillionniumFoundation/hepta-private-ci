@@ -1,0 +1,7 @@
+# 首跑前根审阅：科学执行继续为零
+
+完整候选packet cbada8492f288db1aedaee27ffe6d46257e997fd；科学manifest9413296fc902cc37c774ee00783114554f4a348ecb22989f0190e1815244070d，executor88e4ca9949af7a1dc263b092a02b34729e4f5945876d3ac773f8370d2581bafc。107文件物化/75 Python AST仅为静态准备，不是模型资格。根读取全部新增装配、训练、原件校验、身份、日志及executor，复核原选择器和Work。
+
+378参数W8×42+bias42，真实static2/query4行，event→context序，真实完整CE/NDU反传与均匀Gram metric权重区分清楚。固定16+16更新、96实际alpha候选、原CE门、7候选最终菜单、原失败和原数据身份保留。数学解唯一局部QP不等于全局NDU；验收用真实原评分。原环境/847词anchor恢复，不新derive、不碰未读confirmation。
+
+必须先修补：solve_and_consume在finally关闭request，随后actual_head调用同Work.float_parses；若此时deadline到期，Work.emit(work_refused)会因QPLog.current=None抛出No durable QP request，覆盖原Limited诊断。该路径仍失败且counter保留，不构成成功绕行，但不满足原始拒绝原因保全。首次科学必须等待新独立审阅修订和纯故障资格，不运行本v1。20M工作、CPU/wall、256MiB QP日志/512MiB新ROG原件合同不因修补提高。

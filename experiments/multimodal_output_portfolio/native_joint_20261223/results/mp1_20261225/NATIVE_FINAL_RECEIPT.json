@@ -1,0 +1,369 @@
+{
+  "schema": "hepta-native-joint-adapter-validation-v1",
+  "base_commit": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+  "scope": "qualification composition and typed MP1 interfaces; no production adoption or authority change",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "bazel": "9.0.0",
+  "nextest": "0.9.154",
+  "tests": {
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-ndu",
+      "-p",
+      "codex-hepta-shadow-qualification",
+      "-p",
+      "codex-hepta-bellman-operator"
+    ],
+    "exit_code": 0,
+    "passed": 273,
+    "skipped": 1,
+    "ignored_test": "codex-hepta-shadow-qualification::durable_learning_roundtrip process::worker",
+    "ignored_source": "codex-rs/hepta-shadow-qualification/tests/support/durable_process.rs",
+    "ignored_reason": "worker is executed only by the parent cross-process fixture",
+    "new_joint_adapter_tests_passed": 8
+  },
+  "development": {
+    "adaptiveSpecifications": 6,
+    "cnsOrgans": 24,
+    "cnsReferenceGaps": 22,
+    "contracts": 205,
+    "dataDomains": 67,
+    "declaredLeaseCount": 1,
+    "externallyAttestedLeaseCount": 0,
+    "historicalEvidenceRevalidated": false,
+    "hnmfReferenceGaps": 18,
+    "leaseActivationEvaluated": false,
+    "leasedPathCount": 1,
+    "legacyPaths": 0,
+    "moduleTechnicalDocuments": 40,
+    "modules": 40,
+    "paperSources": 4,
+    "planVersion": "8.0.0",
+    "protocols": 58,
+    "readinessDocumentationGaps": 54,
+    "readinessProtocols": 31,
+    "readinessSpecifications": 9,
+    "sourceBindings": 40,
+    "status": "PASS_HEPTA_DEVELOPMENT_DOCS_V8",
+    "touchedLeaseCount": 0,
+    "unresolvedPathConflicts": 0,
+    "verificationProfile": "development",
+    "workPackages": 91
+  },
+  "bazel_lock_refresh": {
+    "command": [
+      "just",
+      "bazel-lock-update"
+    ],
+    "exit_code": 0
+  },
+  "format_steps": [
+    {
+      "name": "final_fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-ndu",
+        "-p",
+        "codex-hepta-shadow-qualification",
+        "-p",
+        "codex-hepta-bellman-operator"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 143.40179776982404
+    },
+    {
+      "name": "final_fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.3369944151490927
+    }
+  ],
+  "post_format_cleanup": "removed one extra final blank line from MODULES.json; parsed JSON value unchanged; just fmt rerun exit0",
+  "tests_rerun_after_fix_or_fmt": false,
+  "git_diff_check_exit": 0,
+  "locks": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 419825,
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "changed_from_baseline": false
+    },
+    {
+      "path": "MODULE.bazel.lock",
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29",
+      "changed_from_baseline": false
+    }
+  ],
+  "package_graph": {
+    "shadow_qualification_reverse_consumers": [],
+    "qualification_dependencies": {
+      "codex-hepta-bellman-operator": null,
+      "codex-hepta-ndu": null,
+      "codex-hepta-types": null
+    },
+    "ndu_depends_on_bellman": false,
+    "module_rules_unchanged": true,
+    "changed_module_ids": [
+      "learning.eval"
+    ]
+  },
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+      "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "lines": 23,
+      "changed_from_baseline": false,
+      "changed_by_fix_or_fmt_or_eof_cleanup": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "bytes": 9630,
+      "sha256": "6f1929147928c311f07b2969d0dbd917a2f6e26794740a2061fb5a8c4319b216",
+      "git_blob": "79110fd9454264f22998c25578483c294e5d1037",
+      "lines": 221,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "bytes": 12876,
+      "sha256": "540bf2773fcaa8414197f35a740373ae95b181900667ecee1a1645814db5cb58",
+      "git_blob": "26d61bfc71d85dc72e87d30edf8a4de9df0618c9",
+      "lines": 405,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": true
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "bytes": 10607,
+      "sha256": "8343d30e9df6eea10758ce3c8be2a3e4f3a6fc6fe7c44133edceb6caf6e6d428",
+      "git_blob": "037c054f90da68a50fb251694d116bde87c81f32",
+      "lines": 297,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": true
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "bytes": 12180,
+      "sha256": "4f2f3139c55ca868436c2afd60aa5556d466bda136838effff08bb21687d7fc1",
+      "git_blob": "58cc027d16b9d3a051f9724d6651fc016c7d30e1",
+      "lines": 330,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": true
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/Cargo.toml",
+      "bytes": 1427,
+      "sha256": "6f813b01b8167b894ec1f39725a39cf1cb38049ef28fcd8eb9f64c1ddb40a7a4",
+      "git_blob": "a8804d7e9b22f124da8e23852caad71d5ee6ca9d",
+      "lines": 43,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": false
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/lib.rs",
+      "bytes": 2978,
+      "sha256": "b0dd974781d6bd6fb2530f41787f9a9fb791bf770b37b189c0879f49351b46cf",
+      "git_blob": "a9ee80f89f5c70f66830e79925cb80d524752cf0",
+      "lines": 114,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": false
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/modality_portfolio_joint.rs",
+      "bytes": 10188,
+      "sha256": "9b26b4f9fae1b585c6902d42c6046c80eadedf12087a56c5526377fd07ba6c63",
+      "git_blob": "7f60a385662c825e0d9f767f9518476a803ba705",
+      "lines": 286,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": true
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/modality_portfolio_joint_tests.rs",
+      "bytes": 17365,
+      "sha256": "e9bee08aae394365438fe8298694c9d103de38c8db29fa82f28fbc403d4d7a3a",
+      "git_blob": "ec594e5ded09175246bf6d4167567089a0ed8161",
+      "lines": 532,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": true
+    },
+    {
+      "path": "docs/modules/MODULES.json",
+      "bytes": 60169,
+      "sha256": "6b46c1514ef59ec1b9a593f01802d3daa3e6b159a17ed8bf58c98db652bf90f7",
+      "git_blob": "c1e7e3ddcb0b522d4997097cd705f7ddff7ff0cc",
+      "lines": 2021,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": true
+    },
+    {
+      "path": "docs/modules/learning.eval/TECHNICAL.md",
+      "bytes": 31892,
+      "sha256": "c750957f15cdb7b1b0db29168ea87d0eb129dbef1cea9612303ad4f307827ae5",
+      "git_blob": "e29ae2b14de86cba7423784b19d98daac07c2418",
+      "lines": 629,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": false
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/MP1_JOINT_ADAPTER_20261225_ZH.md",
+      "bytes": 5851,
+      "sha256": "af7190fbb9a1b6a28cef0f0f92673547e452c12d9c919e56c85e0e28e9c4927e",
+      "git_blob": "66219ea172692caca8f4e9d090e9f8c9d25840a2",
+      "lines": 93,
+      "changed_from_baseline": true,
+      "changed_by_fix_or_fmt_or_eof_cleanup": false
+    }
+  ],
+  "tested_source_files": [
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+      "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "bytes": 9631,
+      "sha256": "a899cee79e3ea33838da78c43c88122525cd7cc3f4b86f21a45531cb69295aea",
+      "git_blob": "0efa4d85ae4b70281db884f6855733ce819eaa48"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "bytes": 12520,
+      "sha256": "8153d3274b392af0588e8a3f302cbfa2878306558a29c1a5596f012616685b6a",
+      "git_blob": "8ec6e6d2cab0ad854b32583086b1843978fc39a1"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "bytes": 10608,
+      "sha256": "f1008deea6a2414290a6f187b556c4bc05a3f067f0cd326f479dabbe9f23e49e",
+      "git_blob": "49033b8435b1af3aa6c3a1b2cec3098f0a09df19"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "bytes": 12181,
+      "sha256": "1335e89ed50db61eaabe7224f02e30eb09b8946cf9c02086c0ea486aa4c61591",
+      "git_blob": "c40ffdac4084a1f27cdd46c5d93248a9ec6835ed"
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/Cargo.toml",
+      "bytes": 1427,
+      "sha256": "6f813b01b8167b894ec1f39725a39cf1cb38049ef28fcd8eb9f64c1ddb40a7a4",
+      "git_blob": "a8804d7e9b22f124da8e23852caad71d5ee6ca9d"
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/lib.rs",
+      "bytes": 2978,
+      "sha256": "b0dd974781d6bd6fb2530f41787f9a9fb791bf770b37b189c0879f49351b46cf",
+      "git_blob": "a9ee80f89f5c70f66830e79925cb80d524752cf0"
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/modality_portfolio_joint.rs",
+      "bytes": 9521,
+      "sha256": "637057678f7149041f893bbadbe00be32a95929ec341a39749d9f034daa5f32c",
+      "git_blob": "655a9e31e721dac030cff6727d722f9ee4e5fe9e"
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/modality_portfolio_joint_tests.rs",
+      "bytes": 14213,
+      "sha256": "2761da702a318275cb923581def792084a91d423632b350dc8ceda9432f7fa54",
+      "git_blob": "f5c7dcdf1bdcfe7153c7301fa947fc2bf245e7ca"
+    },
+    {
+      "path": "docs/modules/MODULES.json",
+      "bytes": 60170,
+      "sha256": "7e1aa83020c3cefaf97f8766535e639434154b0571f503dd0ae973947cd979c4",
+      "git_blob": "9924f48e9912419286f46aba0e8e00398e2227b8"
+    },
+    {
+      "path": "docs/modules/learning.eval/TECHNICAL.md",
+      "bytes": 31892,
+      "sha256": "c750957f15cdb7b1b0db29168ea87d0eb129dbef1cea9612303ad4f307827ae5",
+      "git_blob": "e29ae2b14de86cba7423784b19d98daac07c2418"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/MP1_JOINT_ADAPTER_20261225_ZH.md",
+      "bytes": 5851,
+      "sha256": "af7190fbb9a1b6a28cef0f0f92673547e452c12d9c919e56c85e0e28e9c4927e",
+      "git_blob": "66219ea172692caca8f4e9d090e9f8c9d25840a2"
+    }
+  ],
+  "diff_stats": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "added": 10,
+      "removed": 0
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "added": 7,
+      "removed": 0
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "added": 132,
+      "removed": 36
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/Cargo.toml",
+      "added": 3,
+      "removed": 3
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/lib.rs",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": "docs/modules/MODULES.json",
+      "added": 3,
+      "removed": 1
+    },
+    {
+      "path": "docs/modules/learning.eval/TECHNICAL.md",
+      "added": 19,
+      "removed": 0
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/modality_portfolio_joint.rs",
+      "added": 286,
+      "removed": 0
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/modality_portfolio_joint_tests.rs",
+      "added": 532,
+      "removed": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/MP1_JOINT_ADAPTER_20261225_ZH.md",
+      "added": 93,
+      "removed": 0
+    }
+  ],
+  "total_added": 1104,
+  "total_removed": 40,
+  "unrelated_formatter_paths_restored": [],
+  "warnings": [
+    "Existing unused imbl patch and vendored sqlx/time deprecations.",
+    "NDU binary reuses the MP1 module and warns that new public actions/context/eligibility interfaces are unused in that binary; they are consumed by the qualification library."
+  ],
+  "optional_metadata_probe": "Direct cargo-nextest list expanded workspace all-feature metadata and did not complete within its bounded diagnostic job; the required targeted test runner had already passed. The ignored worker was identified from its source annotation and integration module binding."
+}

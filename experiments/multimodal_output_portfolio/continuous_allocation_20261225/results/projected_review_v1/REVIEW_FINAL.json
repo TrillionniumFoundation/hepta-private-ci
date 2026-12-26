@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.continuous-allocation.projected-independent-review.v2",
+  "status": "passed_read_only_review",
+  "reviewed_at_utc": "2026-12-25T11:18:07.193918+00:00",
+  "source_sha256": {
+    "projected_search.py": "abc1ab239b085bea8bd22829f903046b5e275edc9a4634c253df7b76763e1530",
+    "train_allocation.py": "7a0a84832c7b058203c8305a8650cd0cf727f9d5031ec79e9436e77e206be363",
+    "verify_projected_search.py": "431151e692acf8fcbf0f276a20410854d8dccdee375d6edefe2ff20c41ca6719"
+  },
+  "initial_review_sha256": "1ee231631f594485d698ecfef40d565af5e908eb3ca89464a71818d50fb663d4",
+  "scope": "Narrow review of the two reported numerical/word-equality issues and the added checkpoint history guard. No scientific qualification, optimizer run, or benchmark execution.",
+  "resolved_findings": [
+    {
+      "initial_issue": "A nonzero representable displacement could have zero squared norm due to underflow and was classified as a zero step.",
+      "resolution": "The implementation first checks every displacement element for zero. A nonzero displacement with zero squared norm raises FloatingPointError. A nonnegative or nonfinite gradient inner product also raises. The predeclared synthetic verifier includes the 1e-200 gradient case."
+    },
+    {
+      "initial_issue": "Numeric array equality and Python history equality did not establish the claimed bitwise resume equivalence.",
+      "resolution": "The verifier now checks dtype, shape and byte strings for arrays, and canonical JSON strings for history. This verifies the planned synthetic execution only, not arbitrary platform equivalence."
+    },
+    {
+      "initial_issue": "Checkpoint history continuity was not explicitly cross-checked against the stored final parameter identity.",
+      "resolution": "The loader verifies attempt numbering, successive before/after parameter digest continuity, unchanged digest for rejected decisions, and equality of the final history digest to the stored parameters. The verifier includes a changed final history digest rejection."
+    }
+  ],
+  "remaining_limitations": [
+    "The search is over the fixed-coordinate feasible set, not over the unrestricted parameter box.",
+    "Zero representable displacement, rejected nonfinite proposals, and 24-proposal exhaustion do not establish global optimality or exact stationarity.",
+    "This source review is not an execution receipt; the first frozen qualification remains pending.",
+    "The digest chain is an internal consistency check, not independent authentication of a scientific record."
+  ],
+  "source_mutation": false,
+  "science_executed": false,
+  "blocking_findings": []
+}

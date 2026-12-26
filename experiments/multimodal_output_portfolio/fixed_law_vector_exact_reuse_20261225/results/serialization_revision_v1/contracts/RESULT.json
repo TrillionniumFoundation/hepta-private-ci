@@ -1,0 +1,42 @@
+{
+  "status": "serialization_contract_passed",
+  "cases": [
+    {
+      "name": "original_fraction_failure",
+      "error_type": "TypeError",
+      "error": "Object of type Fraction is not JSON serializable"
+    },
+    {
+      "name": "patched_saved_ownership",
+      "bytes": 3188,
+      "sha256": "cb130c87bd4f055eab1fb76703162fedc0f875a30d5fc657dcccd82e0976fbc6"
+    },
+    {
+      "name": "pre_reference_failure",
+      "bytes": 63,
+      "sha256": "539b1de4b67477187e2d06945cd80b1ada00fbc6d958111afe29c5365132033f"
+    },
+    {
+      "name": "nested_signed_words",
+      "bytes": 81,
+      "sha256": "74868c46c6c3e3f8bbbe4fff2f4a511df2eb0aabef80d4941eddefa144f731f1"
+    },
+    {
+      "name": "nonfinite_still_refused",
+      "error_type": "ValueError",
+      "error": "Out of range float values are not JSON compliant: nan"
+    },
+    {
+      "name": "unsupported_still_refused",
+      "error_type": "TypeError",
+      "error": "Object of type object is not JSON serializable"
+    }
+  ],
+  "original_reference_converter_source_sha256": "0f51b7173bc8a72e35142ee5d635e338e6f970df537e4c6e489cfedbed0e1aec",
+  "new_verify_source_sha256": "4ee16431845b3e95831210bdf8d3b8966565795a9ec107a315ee9ed6ee0e69d6",
+  "scientific_module_imports": 0,
+  "original_main_calls": 0,
+  "numerical_kernel_calls": 0,
+  "qualification_repeats": 0,
+  "original_scientific_exit_code_unchanged": 1
+}

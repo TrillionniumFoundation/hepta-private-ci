@@ -1,0 +1,3895 @@
+--- v3/EXECUTION_COMMANDS.md
++++ v4/EXECUTION_COMMANDS.md
+@@ -1,21 +1,17 @@
+-# v3 first attempts after actual publication
++# v4 explicit commands after actual publication
+ 
+-The source lives in an independent v3 directory. Parent publication and launch authorization precede every new role. The old v2 I/O result is an explicit immutable prerequisite and is never rerun or relabeled. Its complete science directory and FILE_MANIFEST67c75c6e61c2a3e541f39b0177f0c15fc51f97503fe8d8e0d4e0d0c701bd1cdb are supplied as OLD_IO_ROOT / OLD_IO_MANIFEST. All output directories are create-only.
++These are templates, not execution evidence. SOURCE and immutable receipt fields must be replaced by the real published candidate. All output directories are create-only. No automatic retry.
+ 
+-## Six-case serialization
++## Unique new codec gate
+ 
+-/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role serialization --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --io-qualification-root OLD_IO_ROOT --io-qualification-manifest OLD_IO_MANIFEST --output SERIALIZATION_OUTPUT
++/usr/bin/python3.14 -I -S -B SOURCE/execution/execute_once.py --role codec --commit ACTUAL_FULL_COMMIT --executor-manifest ACTUAL_EXECUTOR_MANIFEST --publication ACTUAL_PUBLICATION.json --output NEW_CODEC_OUTPUT
+ 
+-Caller60s, oneCPU,512MiB,nice15. Child uses locked Python3.14.4 with NumPy2.3.5 imported only for original Store. No --head-archive, --gram-archive, prior serialization or assembly input is allowed. Six fixed cases;0 QP/model/old scientific input/exp/log; no old ten-case replay.
++Operator: existing authorized ROG, one CPU,1GiB request,nice15,90s. Child: locked Python3.14.4,20/25CPU,512MiBAS,35s cooperative; parent fixed40s child wait/45s launch budget. No old-original flags allowed. Source declaration22 cases is not a result.
+ 
+-## Complete new assembly after actual serialization PASS
++## Separately authorized full training after actual new codec PASS
+ 
+-/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role assembly --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --head-archive ORIGINAL_HEAD_ZIP --gram-archive ORIGINAL_GRAM_ZIP --io-qualification-root OLD_IO_ROOT --io-qualification-manifest OLD_IO_MANIFEST --serialization-root SERIALIZATION_OUTPUT/science --serialization-manifest SERIALIZATION_FILE_MANIFEST_SHA --output ASSEMBLY_OUTPUT
++/usr/bin/python3.14 -I -S -B SOURCE/execution/execute_once.py --role train --commit ACTUAL_FULL_COMMIT --executor-manifest ACTUAL_EXECUTOR_MANIFEST --publication ACTUAL_PUBLICATION.json --head-archive ORIGINAL_HEAD_ZIP --gram-archive ORIGINAL_GRAM_ZIP --prior-serialization-outer /home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_serialization_q1 --prior-assembly-outer /home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_assembly_q1 --codec-root NEW_CODEC_OUTPUT/science --codec-manifest NEW_CODEC_SCIENCE_MANIFEST --output NEW_TRAIN_OUTPUT
+ 
+-Use the original frozen input ZIPs and an actual complete successful serialization manifest. Caller300s/oneCPU/2GiB/nice15; original child caps unchanged. This is a new explicit source revision's84-column gate, not an unknown-effect retry of v2; old static42 work remains charged.
++Operator900s/oneCPU/2GiB/nice15 as original training. Child540/550CPU,2GiBAS,560s cooperative/570s wait, parent600s launch budget. Every stage's original stdout/stderr/source/returns/frames/ledgers/failure/prefix/ZIP is retained. Root actual host status remains authoritative.
+ 
+-## Training only after actual complete assembly PASS
+-
+-/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role train --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --head-archive ORIGINAL_HEAD_ZIP --gram-archive ORIGINAL_GRAM_ZIP --io-qualification-root OLD_IO_ROOT --io-qualification-manifest OLD_IO_MANIFEST --serialization-root SERIALIZATION_OUTPUT/science --serialization-manifest SERIALIZATION_FILE_MANIFEST_SHA --qualification-root ASSEMBLY_OUTPUT/science --qualification-manifest ASSEMBLY_FILE_MANIFEST_SHA --output TRAIN_OUTPUT
+-
+-Caller900s/oneCPU/2GiB/nice15. All old training limits and32/96 matrix remain. Real outer exit0, durable complete originals, final close and exact manifests are required; an inner RESULT alone never admits a successor. Unknown durable operations use their original key, never a new output/key retry.
++The old data archives retain original SHA44b596... andabf6b8... from PROTOCOL. The new code never invokes old49, old6 or old84 qualification. The old two gate directories are evidence inputs only; hash/copy costs are paid. New full training after this storage repair repeats the original schedule from the anchor and is charged independently of the failed v3 prefix. Actual new training needs explicit authorization after the new gate; source publication alone does not execute it.
+--- v3/FRAME_STORAGE_REVISION_ZH.md
++++ v4/FRAME_STORAGE_REVISION_ZH.md
+@@ -0,0 +1,64 @@
++# Gram v4：完整原字节的独立帧存储合同
++
++本片仅修复 QP 事件/返回记录的存储表示。当前是源码候选，未执行新的 codec 资格、QP 或模型。原 v3 训练实际 exit1 保持不变。它完成 query16 与 static8，随后在 static 请求索引08的消费者中碰到原268435456字节总门；不能把这个前缀称为32更新完成或作最终七候选选择。
++
++## 1. 原失败与本次改变
++
++原 source c8c4fbbc、executor39988531，完整提交4d54b136cc18f5cb17b0e6e71c340c6526577e04。真实失败ZIP48018793字节，SHA39d70d4acd73e161616a8b1a670a998a410a8b09e196b6ff9ca5c8e11e80ac53。原FAILURE和最终QP计数身份、1050生产列/25生产头、24消费头、7367264算术尝试记录在PRIOR_V3_FAILURE.json。全部原件不覆盖、不删记录、不改成PASS。
++
++v3限制的是未压缩完整原字节总量256MiB。v4明确采用**新的逻辑总量1GiB**合同；存储在磁盘上的完整QP帧，包括头部和payload，仍共同受**物理总门256MiB**限制。每请求的逻辑/物理门均64MiB，每记录原字节门64MiB；最多32请求加一个role频道、最多1048576记录。不能把这说成原raw256MiB门没有改变。模型自身返回原件的64MiB门、各阶段CPU/AS/Work、所有数学和科学次数保持原合同。
++
++无跨记录字典，无采样、截尾、只存摘要或省略重复事件。codec level1，不能缩小时存原字节。压缩是存储表示，不是删除已经发生的成本。
++
++## 2. 一条完整记录
++
++唯一输入是既有、未改的qp_store.encoded返回的bytes，包括其JSON表示、Fraction numerator_hex/denominator_hex、字段顺序和结尾换行。新编码不会重算QP/浮点数组，也不改变plain转换。
++
++每条记录一帧。固定104字节头使用<8sB3xIQQQ32s32s，包含magic/codec、metadata长度、全role序号、原长度、payload长度、原SHA256与metadata SHA256；metadata额外保存channel、event或artifact、逻辑文件名、本频道记录序号、event序号。metadata最多2048字节。所有计数必须是规定范围的整数，bool不是整数接口。padding和metadata必须是规定的canonical格式。
++
++每帧独立zlib stream或raw。写前由独立解码器完整还原并逐字比较；写时循环处理short write，zero/None/越界返回显式失败；fsync后用受限pread逐字核对物理帧，随后才推进完整记录/逻辑原件完成计数。长度和摘要用于原件身份，不宣称抵抗任意恶意进程或验证了QP数学来源。
++
++存储库同时接受收紧的测试门和固定生产门。真实QP入口不接任意codec参数，直接使用预注册默认值。所有生产与消费者仍共享原来同一个Work；压缩不创建新Work，不重置计数，不给失败退款。
++
++## 3. 独立解码与边界
++
++gt_frame_decode.py不调用encoder、solver或model。先读固定头，检查原长度不超过64MiB、payload不超过原长度、整帧不超物理剩余额度，再读取payload。解压唯一调用的max_length是raw_len+1；多出的一个字节用于发现超长，不能无界flush，不接受第二条zlib stream或尾随payload。必须同时满足eof、没有unused_data/unconsumed_tail、准确长度与SHA。
++
++扫描核每频道local序号、journal序号、唯一不冲突artifact名以及全role序号。raw和compressed均保持完整原字节；可create-only还原journal.jsonl和每个逻辑artifact。全role扫描跨频道校对全局序号，但不把不同频道物理文件顺序当作实际事件顺序。
++
++一个已解码的完整前缀不等于完整成功执行：尾部截断/坏帧必须返回显式错误。fsync失败时文件可能恰好含完整可解码字节，仍是原写操作失败。读取器从来不能用文件可解码代替actual exit0、预算满足、完整计数或原模型成功。独立还原可能输出比物理输入更大的文件，输出仍受本合同逻辑总门1GiB/频道64MiB限制；实际CPU/AS预算须由调用方施加，本片不宣称任意文件解码是硬实时。
++
++## 4. 计数和失败前缀
++
++日志返回同时保留：
++
++- logical_bytes_generated：已生成的完整原bytes，包括随后被拒的尝试；
++- logical_bytes_admitted：逻辑配额已预留，不退款；
++- logical_bytes_completed：write-all、fsync和物理读回全部完成；
++- physical_bytes_generated：已构建的整个frame；
++- physical_bytes_reserved：首次write前整帧预留，后续短写/异常不退款；
++- write_bytes_returned：真实os.write成功返回的字节数；
++- actual_file_bytes_observed：fstat观察值，观察失败另列，绝不以预算数冒充实际文件字节；
++- physical_bytes_verified：读回相等的完整frame长度；
++- 真实write/pread/fsync/close调用、codec尝试和完成数、首个错误、最后一条尝试的原长度/SHA/阶段。
++
++配额拒绝或I/O失败后不再append，独立尝试关闭当前请求与role频道，保留已写帧和实际尾部。无法写入的原字节不会被称为已持久化，也不能绕过物理门另存巨大原件。失败记录保存其原长度/摘要和实际首错；原始操作已付费用仍在Work/physical ledger。正常Work拒绝的immutable原事件先在内存截取，再尝试完整frame记录，若记录成功必须继续抛出原Limited；若日志本身失败则诚实报告日志实际异常及拒绝尝试，不能伪造Limited已抛出。
++
++没有操作系统I/O总能成功的保证。关闭/PROCESS/manifest/ZIP的独立保全路径沿用已审实现；任何缺失、异常、资源门或非零actual exit都拒绝成功。
++
++## 5. 为什么保持原数学/事件语义
++
++对每个成功记录r，encoder给有限frame f，独立decoder验证decode(f)=r，落盘读回又验证f与实际存储字节相等。连接成功event记录，依其原sequence排列得到原journal字节；artifact依据原名字逐字恢复。global_sequence明确不同频道之间的发生顺序。此结论只关于已经完成的原件保全，不是QP或模型正确性的额外证明。
++
++代码不改86个上游成员；gt_bridge、gt_training、gt_study、初始head/anchor、42列排列、sameWork、消费者KKT、三个alpha、CE/NDU门、固定B19、价格、预算与数据均不变。新存储耗费CPU/内存/I/O，不进入既有QP算术计数，另保留实际时间与usage。更小磁盘字节不等于推理收费变小，也不承诺新训练能在原CPU门内结束。
++
++## 6. 明确继承与新资格
++
++INHERITED_V3.json同时绑定旧六项和84项的outer与science清单：
++serialization为outer7271b6…/science361c55…；assembly为outer8c1e97…/sciencecf5234…。早期交接把内层SHA叫outer的文字错误在本片来源中纠正；旧文件不变。继承程序核全部旧outer原字节、其完整source/executor、ADMISSION/PROCESS/EXECUTION、同环境和95个当前不变数学/报告依赖，再消费原六项/84固定结果。没有旧算子或资格重演。
++
++旧日志I/O测试不构成新codec的资格。本片先固定22纯codec/I/O案例，包含独立stream还原、原记录不变、频道顺序、坏头/坏payload/夸大长度/解压炸弹、逻辑/物理/记录/次数门、short/zero/raised write、独立关闭和正常Work拒绝。所有fixture原输入先落盘；完整返回/异常、实际帧/尾部和计数在断言前保存。仅一项产生1次纯Work拒绝计数，拒绝发生在算术前；0QP solve/0model/0旧输入/0训练。
++
++codec新预算20/25CPU、512MiBAS、35秒协作、40秒child wait、45秒父deadline、90秒操作器。其失败不能触发训练。原训练540/550CPU、2GiBAS、560协作/570child/600父/900操作器、20M算术、32更新96候选和512MiB归档门完全保留。新codec版本与实际zlib动态模块SHA/版本在资格中观察，训练必须相同；不冒称标准库跨环境压缩字节天然相同。
++
++若另获授权，v4从原anchor完整执行原query16/static16，明确是新版本新尝试，并非旧24步断点续跑。原v3全部成本与部分结果另存。取得完整新结果之前没有新32完成、选择或收益声明。
+--- v3/INHERITED_V3.json
++++ v4/INHERITED_V3.json
+@@ -0,0 +1,1048 @@
++{
++  "schema": "hepta.gram-v4.inherited-v3-evidence.v1",
++  "source_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
++  "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
++  "executor_manifest": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49",
++  "source_packet": "d2d252aa67a0ff58ccbfa4127de8ef8aa0b71a5e",
++  "source_manifest_original": "V3_SOURCE_MANIFEST.original.json",
++  "executor_manifest_original": "V3_EXECUTOR_MANIFEST.original.json",
++  "serialization": {
++    "outer_manifest": "7271b6a2bdb0cbe5abf1913a93106b9079bc5f7929389b1a1e7cbd6b67fa745f",
++    "science_manifest": "361c55a5c4592f0f5ef9fd54122cdb374fc8cfea9686806b8d45be6060658b1e",
++    "execution_sha256": "bb89e6626cd8c7b89e57d45f0421bf0177a72cbd2f2faa286b065cca30871f15",
++    "fixed_cases": 6,
++    "observed_outer": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_serialization_q1"
++  },
++  "assembly": {
++    "outer_manifest": "8c1e9764b0e09be5d2852a13ad606595bb7656875c0afc5adbb752b17c8eaae7",
++    "science_manifest": "cf5234029b3c7bf0bfd9d22d7a0ef7bacf31cc275cf79e94cce4c86ff9f8ab4b",
++    "execution_sha256": "3eeb33b88b789fcf0232d4da4ca3154daf69ee3d1383a37d6b4e1881d03e89af",
++    "producer_columns": 84,
++    "consumer_columns": 84,
++    "observed_outer": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_assembly_q1"
++  },
++  "io_manifest": "67c75c6e61c2a3e541f39b0177f0c15fc51f97503fe8d8e0d4e0d0c701bd1cdb",
++  "unchanged_members": {
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "gram_source/PROTOCOL.json": {
++      "bytes": 8035,
++      "sha256": "567cdd813067d6d97bd54cf14609ef3ee44d11d29bd1b1b6c8505a374553cd0a"
++    },
++    "gram_source/REPRODUCE.md": {
++      "bytes": 3356,
++      "sha256": "da685912ceae5ec37d91874707e0be63900e9ff05fdc836447fe0f3f94d52a50"
++    },
++    "gram_source/SOURCE_MANIFEST.json": {
++      "bytes": 2278,
++      "sha256": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c"
++    },
++    "gram_source/SOURCE_PROVENANCE.json": {
++      "bytes": 3010,
++      "sha256": "50d508436cbfebf950a672e4e593fbd158ce33a42e45a3dd14beb56a3ddc9fb2"
++    },
++    "gram_source/THEORY_ZH.md": {
++      "bytes": 12152,
++      "sha256": "bcc323426e1f584a1adfe05b593fc85d0f2355e938ffe14a08b4a2304fba24ab"
++    },
++    "gram_source/checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "gram_source/head_qp_bridge.py": {
++      "bytes": 12746,
++      "sha256": "e8a25995bd3afccd9747f2337cfd23f23f9a98ede44c0d4207e65b1f7163d7a0"
++    },
++    "gram_source/outer_support.py": {
++      "bytes": 4017,
++      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
++    },
++    "gram_source/qp_active_set.py": {
++      "bytes": 5288,
++      "sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be"
++    },
++    "gram_source/qp_arithmetic.py": {
++      "bytes": 6112,
++      "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
++    },
++    "gram_source/qp_face_reference.py": {
++      "bytes": 3307,
++      "sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3"
++    },
++    "gram_source/qp_fixtures.py": {
++      "bytes": 4182,
++      "sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345"
++    },
++    "gram_source/qp_linear.py": {
++      "bytes": 2915,
++      "sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd"
++    },
++    "gram_source/qp_problem.py": {
++      "bytes": 3150,
++      "sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc"
++    },
++    "gram_source/qp_store.py": {
++      "bytes": 2130,
++      "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
++    },
++    "gram_source/qualify_qp.py": {
++      "bytes": 13053,
++      "sha256": "b689515081bf19fbd5a967c761a1d749ba711a73bb3e62363377741546deaf8c"
++    },
++    "gram_source/run_qp.py": {
++      "bytes": 4962,
++      "sha256": "3ca6d3e8fb4f0451586615247df92bb6834d537802b1269a64bb9cda95ae239f"
++    },
++    "gt_bridge.py": {
++      "bytes": 4392,
++      "sha256": "40db3b0118d58f0a625375da5cf4142da1fc69ce91e06b9fe8543ffe84ade96b"
++    },
++    "gt_identity.py": {
++      "bytes": 4854,
++      "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
++    },
++    "gt_pins.py": {
++      "bytes": 1535,
++      "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
++    },
++    "gt_retained.py": {
++      "bytes": 7991,
++      "sha256": "27dc12cce8bca11bfc0dad06392ca0230f2744fa2a974786c99d62ff6f545d08"
++    },
++    "gt_serialization_cases.py": {
++      "bytes": 12757,
++      "sha256": "fc54bb5474cacaccb0da630707cfe43637de360b20b0212523f49ba0c16eb1ed"
++    },
++    "gt_study.py": {
++      "bytes": 8879,
++      "sha256": "a9e1ff892a87238b24aba8f0c6569584a3c35748a6134693552f1907edc5bd67"
++    },
++    "gt_training.py": {
++      "bytes": 3716,
++      "sha256": "029a949683ae700f24cb0982a4842c1422765922e9bff3645d655541e4c64fdb"
++    },
++    "gt_v3_gate.py": {
++      "bytes": 3324,
++      "sha256": "0e342df8759348e6eb64f3ff43890cf90115718e4e43afe70d17d71b58c3f615"
++    },
++    "head_source/PROTOCOL.json": {
++      "bytes": 8171,
++      "sha256": "566c709be51d23ad4e936280a295282632b9fb80cbbe600814bcb70f612d560e"
++    },
++    "head_source/REPRODUCE.md": {
++      "bytes": 4933,
++      "sha256": "b72f307e1f5478fc8497d6a3aafe30c603fb5c50bdbf04e697308f566a78bbbc"
++    },
++    "head_source/SOURCE_MANIFEST.json": {
++      "bytes": 11280,
++      "sha256": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb"
++    },
++    "head_source/SOURCE_PROVENANCE.json": {
++      "bytes": 2972,
++      "sha256": "f930a7fc6345ec029ba1c4e4fe802b7bee9e889607de2e77c99c5fbaad6af0ef"
++    },
++    "head_source/THEORY_ZH.md": {
++      "bytes": 13195,
++      "sha256": "f12ebfc6e07b4adf2a89f92da0f185937317c26f6ab4e6809ea2d7f1864a52f5"
++    },
++    "head_source/checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "head_source/hq_anchor_io.py": {
++      "bytes": 3431,
++      "sha256": "5d40b3a14e1397d4a65ee302b4c06fb09a00fcd5c9cab214e0ded5203d4cbbf4"
++    },
++    "head_source/hq_contracts.py": {
++      "bytes": 3818,
++      "sha256": "02d85a64078c498f35012c47ab19d0c7ada1fc7013b7a61bde3cd998a9165f27"
++    },
++    "head_source/hq_dependencies.py": {
++      "bytes": 1384,
++      "sha256": "156b59401b3b50eea9065cf803797cbfa789f694035bab80ec0fa1755685e36e"
++    },
++    "head_source/hq_identity.py": {
++      "bytes": 3480,
++      "sha256": "3108280dc99cbddc036bc141b6b79af84f2befd7854493fd0e18c0da518082b5"
++    },
++    "head_source/hq_objective.py": {
++      "bytes": 5113,
++      "sha256": "49cf5b6420a157cf8eb66f4e8f03ef21777e5d9aeaab7e01e518e92d4eb283ba"
++    },
++    "head_source/hq_physics.py": {
++      "bytes": 6769,
++      "sha256": "197fed38fb9b3133280cf76d53383e3bac5c27904a4ae5f26e8b009ede1e11d7"
++    },
++    "head_source/hq_qualification.py": {
++      "bytes": 3969,
++      "sha256": "7a9dadb48a521c974c0721a9a00b5fbf1834277cf18a8696046bff4ce010e3b9"
++    },
++    "head_source/hq_qualification_contracts.py": {
++      "bytes": 4514,
++      "sha256": "37c9a2bf1d7c5dc9f4535484ce5fab0e929ddf537d9a3a9a5d238cca3af71344"
++    },
++    "head_source/hq_qualification_math.py": {
++      "bytes": 6655,
++      "sha256": "d701ac0a3441d708f58c5bd29049082477685d28fd17d6d43bc6122874fd6b92"
++    },
++    "head_source/hq_qualification_semantics.py": {
++      "bytes": 5830,
++      "sha256": "7ba34a7994d6ba1c9b01de2db065f5aa4822d585e8bfe874cb0566a9c14eb5f1"
++    },
++    "head_source/hq_reference.py": {
++      "bytes": 5865,
++      "sha256": "d20a24f0aa2e267b612b256759b7a5e76453c6599a5dd573392de564947eb40c"
++    },
++    "head_source/hq_reverse.py": {
++      "bytes": 3849,
++      "sha256": "e383ee59e1b31b74d49df78c333ffe0250d3f2980e27886d68c43e5be4ce2a09"
++    },
++    "head_source/hq_study.py": {
++      "bytes": 3868,
++      "sha256": "2888c30b0aa3c58c48ca4c6aeb46791771d34580ea984f33cd887c20e4f5a18c"
++    },
++    "head_source/hq_training.py": {
++      "bytes": 5227,
++      "sha256": "c1eaa3d9db592ca9237ee77e279bce2f6793e61956299d71ba186a4959b5c5dd"
++    },
++    "head_source/qualified_optional/PROTOCOL.json": {
++      "bytes": 5923,
++      "sha256": "a24d06da4708b7c3049c551a8b383d5617ed2870499a59ab97043acd7a099f98"
++    },
++    "head_source/qualified_optional/REPRODUCE.md": {
++      "bytes": 3837,
++      "sha256": "a8192635046b55491afcd28dc90088470983f3a5704e97d71e2b696800c51236"
++    },
++    "head_source/qualified_optional/SOURCE_MANIFEST.json": {
++      "bytes": 7738,
++      "sha256": "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba"
++    },
++    "head_source/qualified_optional/SOURCE_PROVENANCE.json": {
++      "bytes": 1896,
++      "sha256": "6d286f69ecb920a8d15eff7b1535dfe06474b2c0c04adcddf975f86acad133f2"
++    },
++    "head_source/qualified_optional/THEORY_ZH.md": {
++      "bytes": 9149,
++      "sha256": "8ff0ab154c4147ed51a931d25baf9793d6fe28dd984ef7afcc60c2191133bd97"
++    },
++    "head_source/qualified_optional/optional_adjoint.py": {
++      "bytes": 5860,
++      "sha256": "3a6b915fa81c28630b2dd5fc7b321151560fe9a8b591a91b876cfdaa1bf702be"
++    },
++    "head_source/qualified_optional/optional_dependencies.py": {
++      "bytes": 1478,
++      "sha256": "2d3e703af8b04cc32d5de1ce9dae01fdadcbc884f0f450d4cbf54be8dc6e86ca"
++    },
++    "head_source/qualified_optional/optional_fixture.py": {
++      "bytes": 1608,
++      "sha256": "69bcbde89a70570ddfce02a12500ab083f1b0769d9989da21840078580622e85"
++    },
++    "head_source/qualified_optional/optional_graph.py": {
++      "bytes": 5409,
++      "sha256": "9049f5fb182fc1c2a522cb936481955a5d1d7e8c7c8ade1d9ee25239bafa6677"
++    },
++    "head_source/qualified_optional/optional_identity.py": {
++      "bytes": 2136,
++      "sha256": "65bd2a31ddab90b0ebf5f659de3e72edd627a92b905b946a34564240d7e8d5a1"
++    },
++    "head_source/qualified_optional/optional_objective.py": {
++      "bytes": 5818,
++      "sha256": "cc455f8ea4fc21a2789a8334164b10e0214b2417344c952cdbb2477fa3302075"
++    },
++    "head_source/qualified_optional/optional_parent.py": {
++      "bytes": 4806,
++      "sha256": "444e4d306141fb757007791218c604c36cbb3f7f3bf65e4768184d04b3e0aa9e"
++    },
++    "head_source/qualified_optional/optional_qualification_cancellation.py": {
++      "bytes": 3253,
++      "sha256": "93e4154834c114a019172c6cb3d4c1e7ae00c4af1626f8683b6ba6d81f91f519"
++    },
++    "head_source/qualified_optional/optional_qualification_contracts.py": {
++      "bytes": 3483,
++      "sha256": "95bfe66cda61e0f5258976e75b79a95ea1c02b4f3b47c8b8f0e8a51503a82ed0"
++    },
++    "head_source/qualified_optional/optional_qualification_math.py": {
++      "bytes": 5092,
++      "sha256": "eff2a1700d432ff5e333f662d088f27727eff7251b9bce5c8e5ad2124e6eac12"
++    },
++    "head_source/qualified_optional/optional_qualification_semantics.py": {
++      "bytes": 5770,
++      "sha256": "c8f4fc5e8257aae9b1afc7c085b5e1064be1818370edfdfd4cbeb7ecedb10a97"
++    },
++    "head_source/qualified_optional/optional_reverse_common.py": {
++      "bytes": 3133,
++      "sha256": "c47f5a05d221cc623e39cbd9481528f634e0300484ff05799b0eb1e248b245f1"
++    },
++    "head_source/qualified_optional/optional_static.py": {
++      "bytes": 2728,
++      "sha256": "1a79f055e104c9975046ebca87ed3df8425519cc30c416c86b60e26c6e2a7dfc"
++    },
++    "head_source/qualified_optional/qualified_observation/PROTOCOL.json": {
++      "bytes": 5913,
++      "sha256": "179e25ef856f0c75f699acde5783ea5af8bf5b20afdb7322c2e8f5d35c5027d8"
++    },
++    "head_source/qualified_optional/qualified_observation/REPRODUCE.md": {
++      "bytes": 5810,
++      "sha256": "5ed4727725507dec2479c1cfcea18f8caf1a0e802e529a54baa380cae493884b"
++    },
++    "head_source/qualified_optional/qualified_observation/SOURCE_MANIFEST.json": {
++      "bytes": 3567,
++      "sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
++    },
++    "head_source/qualified_optional/qualified_observation/SOURCE_PROVENANCE.json": {
++      "bytes": 2218,
++      "sha256": "2215a10f0e6c21fd62a097b7ae8b3c4dbdad5d5430ef1e92c2ad4bcd983acb64"
++    },
++    "head_source/qualified_optional/qualified_observation/THEORY_ZH.md": {
++      "bytes": 10231,
++      "sha256": "53c158aca45c6ac3418e79d9db7da8f3fb3cd58ec3d5a26856155b5dd799ddaa"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_adjoint.py": {
++      "bytes": 7311,
++      "sha256": "1631b5c9b6d4e4d7901414b2186d226644495cdfe3c56cb1c5c9e276b5857494"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_bayes.py": {
++      "bytes": 5359,
++      "sha256": "39cd6684514301d31384e56888f8bb058badfb4c5cf4f0f1b5909929c5280f7b"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_contracts.py": {
++      "bytes": 4188,
++      "sha256": "5f91847f7433aedab644d3bb636aa3e5c341dc63ec22134e88657c34db003581"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_dependencies.py": {
++      "bytes": 1544,
++      "sha256": "7ac92db6b128696bb3000e95f5e39bdb67167430a69c382a7b124b0b4ad587cd"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_graph.py": {
++      "bytes": 7490,
++      "sha256": "6838ca42c5269cc7026eae8fbe4ab2fa92f3a126218c2f8d584cafdda4761326"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_identity.py": {
++      "bytes": 2183,
++      "sha256": "98e44265fa0aef71ea0535289bf19c357043b0be66bb3b02114f809a8c55e096"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_ledger.py": {
++      "bytes": 2075,
++      "sha256": "88b6a3ec18dba385e3e8022bdde936131e4281974d54dc5bd585882cf68f2ef6"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_objective.py": {
++      "bytes": 5147,
++      "sha256": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_qualification_contracts.py": {
++      "bytes": 4644,
++      "sha256": "88a0ac215ef4d7b5c96ae64143083d2a75a22f01ba19774f9183d6ead67a8976"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_qualification_math.py": {
++      "bytes": 4825,
++      "sha256": "a151efe40dd53b7f5cb038b3cdf0e816e9e29bb91ebff7a04537c9182ac2eee9"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_qualification_semantics.py": {
++      "bytes": 6024,
++      "sha256": "9f75b692a656db23ebb65f10035bb568d53549f539fb2be99a18fc718c8e229f"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_retention_qualification.py": {
++      "bytes": 3829,
++      "sha256": "3b5bcc1c99b66f023e4d65233f323eadcd7244c6e126fb0f4422ef0d11611b16"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_store.py": {
++      "bytes": 7283,
++      "sha256": "8684f5de9f19b18cc0e35e6c9d877ba792456567efe6cb74a1b5c71758599659"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_terminal.py": {
++      "bytes": 4150,
++      "sha256": "c263865ef76061040b46b5c23853119b545d0eb7c221391e8c80a1a5e0180702"
++    },
++    "head_source/qualified_optional/qualified_observation/qualification_fixture.py": {
++      "bytes": 2587,
++      "sha256": "b1bb5b8d764797322f4fc2f1c9eaa8550372fabce64b04f77762914b49ea0ab0"
++    },
++    "head_source/qualified_optional/qualified_observation/run_observation_qualification.py": {
++      "bytes": 5429,
++      "sha256": "565237fa752283c319369b67953959a0af3f94bac94b5fe19f902d612c278be3"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/joint_numerics.py": {
++      "bytes": 2555,
++      "sha256": "f8b8dcf71d8284e4d591fbbb58b1d2ab39143da2fb783e0e327592a99c4dc209"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/joint_types.py": {
++      "bytes": 5180,
++      "sha256": "bc00613ed1fee93d9131ef974be986bd3473ea346f734a803b932b70b80928cb"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/qvi_batch.py": {
++      "bytes": 15187,
++      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py": {
++      "bytes": 16665,
++      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
++    },
++    "head_source/qualified_optional/run_optional_qualification.py": {
++      "bytes": 5643,
++      "sha256": "75d611350406f2c8b27d9c3a904b3f13e7bb51be1aeb462247d97aa8b16e0e60"
++    },
++    "head_source/qualified_optional/theory_reference/INTERFACE_PLAN.json": {
++      "bytes": 4731,
++      "sha256": "71b46e454b979893e45e96757e7bd3dfce7ba4f1acbfb6a8046c82aae3b58ca9"
++    },
++    "head_source/qualified_optional/theory_reference/MINIMAL_V2.patch": {
++      "bytes": 2733,
++      "sha256": "12b781258557d40367ee8c3ed7b90437b41a6ee86e9348df79645f3e8c0d70fb"
++    },
++    "head_source/qualified_optional/theory_reference/SOURCE_MANIFEST.json": {
++      "bytes": 976,
++      "sha256": "e9dcf5b9e146080eefc8b559b237c918051bd7473b5f06be3c90e27a0f1fd450"
++    },
++    "head_source/qualified_optional/theory_reference/THEORY_ZH.md": {
++      "bytes": 16473,
++      "sha256": "a44b9b604e974fcfe51f0b62de25d83a0a4087936214372bc0db278ff98524f0"
++    },
++    "head_source/run_head_only.py": {
++      "bytes": 7426,
++      "sha256": "7b4bd798b098b28c8735acbd491d16ea57f13ce71aadbb272ae6d0141f5aba48"
++    }
++  },
++  "old_source_file_map": {
++    "EXECUTION_COMMANDS.md": {
++      "bytes": 2737,
++      "sha256": "d1617851332e88801edf90f1a5520f041930aeebaf158d9cdbd1046caddc66a0"
++    },
++    "INHERITED_IO.json": {
++      "bytes": 3933,
++      "sha256": "90296e3d8acf81b88fe874fbf71bb45385da182c4ba50c5cdb6e3ddf72d75644"
++    },
++    "LOG_REVISION_ZH.md": {
++      "bytes": 2389,
++      "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
++    },
++    "PRIOR_V2_FAILURE.json": {
++      "bytes": 1187,
++      "sha256": "07ff55ce1c33a0ff0ac2cf87e53ab36f08e3931c8fa642b38cc1071673d840b5"
++    },
++    "PROTOCOL.json": {
++      "bytes": 10986,
++      "sha256": "e8668d087e423aa27ed2ae9b88aa349f7a55d2eede25c7daa2ba78b6ce98ac16"
++    },
++    "PUBLICATION_CONTRACT.json": {
++      "bytes": 724,
++      "sha256": "5025fc57293d5a014f9532b8d13861066ef22446e4e6264dd2d4cc854b3ada75"
++    },
++    "REPRODUCE.md": {
++      "bytes": 2049,
++      "sha256": "23aa64c040c82435ab72f6a3e6f9c4bc671c2847342ccc0812e80e2b97b2edff"
++    },
++    "SERIALIZATION_REVISION_ZH.md": {
++      "bytes": 3445,
++      "sha256": "14661a47d47f2b5a1e1eb8b44608e2ba11e77306e65c9b17d6370a45438b4960"
++    },
++    "SOURCE_PROVENANCE.json": {
++      "bytes": 2825,
++      "sha256": "b380f5853f135e4ecbe4015893ca279b19f26443c9ae1c8b5a2e74093bc352a3"
++    },
++    "THEORY_ZH.md": {
++      "bytes": 5063,
++      "sha256": "a04595bc964a59b52736779db723cac57cd42cc9a8fbc59df862fd0d081be21f"
++    },
++    "archive_support.py": {
++      "bytes": 4017,
++      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
++    },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "gram_source/PROTOCOL.json": {
++      "bytes": 8035,
++      "sha256": "567cdd813067d6d97bd54cf14609ef3ee44d11d29bd1b1b6c8505a374553cd0a"
++    },
++    "gram_source/REPRODUCE.md": {
++      "bytes": 3356,
++      "sha256": "da685912ceae5ec37d91874707e0be63900e9ff05fdc836447fe0f3f94d52a50"
++    },
++    "gram_source/SOURCE_MANIFEST.json": {
++      "bytes": 2278,
++      "sha256": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c"
++    },
++    "gram_source/SOURCE_PROVENANCE.json": {
++      "bytes": 3010,
++      "sha256": "50d508436cbfebf950a672e4e593fbd158ce33a42e45a3dd14beb56a3ddc9fb2"
++    },
++    "gram_source/THEORY_ZH.md": {
++      "bytes": 12152,
++      "sha256": "bcc323426e1f584a1adfe05b593fc85d0f2355e938ffe14a08b4a2304fba24ab"
++    },
++    "gram_source/checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "gram_source/head_qp_bridge.py": {
++      "bytes": 12746,
++      "sha256": "e8a25995bd3afccd9747f2337cfd23f23f9a98ede44c0d4207e65b1f7163d7a0"
++    },
++    "gram_source/outer_support.py": {
++      "bytes": 4017,
++      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
++    },
++    "gram_source/qp_active_set.py": {
++      "bytes": 5288,
++      "sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be"
++    },
++    "gram_source/qp_arithmetic.py": {
++      "bytes": 6112,
++      "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
++    },
++    "gram_source/qp_face_reference.py": {
++      "bytes": 3307,
++      "sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3"
++    },
++    "gram_source/qp_fixtures.py": {
++      "bytes": 4182,
++      "sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345"
++    },
++    "gram_source/qp_linear.py": {
++      "bytes": 2915,
++      "sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd"
++    },
++    "gram_source/qp_problem.py": {
++      "bytes": 3150,
++      "sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc"
++    },
++    "gram_source/qp_store.py": {
++      "bytes": 2130,
++      "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
++    },
++    "gram_source/qualify_qp.py": {
++      "bytes": 13053,
++      "sha256": "b689515081bf19fbd5a967c761a1d749ba711a73bb3e62363377741546deaf8c"
++    },
++    "gram_source/run_qp.py": {
++      "bytes": 4962,
++      "sha256": "3ca6d3e8fb4f0451586615247df92bb6834d537802b1269a64bb9cda95ae239f"
++    },
++    "gt_bridge.py": {
++      "bytes": 4392,
++      "sha256": "40db3b0118d58f0a625375da5cf4142da1fc69ce91e06b9fe8543ffe84ade96b"
++    },
++    "gt_identity.py": {
++      "bytes": 4854,
++      "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
++    },
++    "gt_log_faults.py": {
++      "bytes": 10303,
++      "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
++    },
++    "gt_pins.py": {
++      "bytes": 1535,
++      "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
++    },
++    "gt_qp_log.py": {
++      "bytes": 5675,
++      "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
++    },
++    "gt_retained.py": {
++      "bytes": 7991,
++      "sha256": "27dc12cce8bca11bfc0dad06392ca0230f2744fa2a974786c99d62ff6f545d08"
++    },
++    "gt_serialization_cases.py": {
++      "bytes": 12757,
++      "sha256": "fc54bb5474cacaccb0da630707cfe43637de360b20b0212523f49ba0c16eb1ed"
++    },
++    "gt_study.py": {
++      "bytes": 8879,
++      "sha256": "a9e1ff892a87238b24aba8f0c6569584a3c35748a6134693552f1907edc5bd67"
++    },
++    "gt_training.py": {
++      "bytes": 3716,
++      "sha256": "029a949683ae700f24cb0982a4842c1422765922e9bff3645d655541e4c64fdb"
++    },
++    "gt_v3_gate.py": {
++      "bytes": 3324,
++      "sha256": "0e342df8759348e6eb64f3ff43890cf90115718e4e43afe70d17d71b58c3f615"
++    },
++    "head_source/PROTOCOL.json": {
++      "bytes": 8171,
++      "sha256": "566c709be51d23ad4e936280a295282632b9fb80cbbe600814bcb70f612d560e"
++    },
++    "head_source/REPRODUCE.md": {
++      "bytes": 4933,
++      "sha256": "b72f307e1f5478fc8497d6a3aafe30c603fb5c50bdbf04e697308f566a78bbbc"
++    },
++    "head_source/SOURCE_MANIFEST.json": {
++      "bytes": 11280,
++      "sha256": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb"
++    },
++    "head_source/SOURCE_PROVENANCE.json": {
++      "bytes": 2972,
++      "sha256": "f930a7fc6345ec029ba1c4e4fe802b7bee9e889607de2e77c99c5fbaad6af0ef"
++    },
++    "head_source/THEORY_ZH.md": {
++      "bytes": 13195,
++      "sha256": "f12ebfc6e07b4adf2a89f92da0f185937317c26f6ab4e6809ea2d7f1864a52f5"
++    },
++    "head_source/checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "head_source/hq_anchor_io.py": {
++      "bytes": 3431,
++      "sha256": "5d40b3a14e1397d4a65ee302b4c06fb09a00fcd5c9cab214e0ded5203d4cbbf4"
++    },
++    "head_source/hq_contracts.py": {
++      "bytes": 3818,
++      "sha256": "02d85a64078c498f35012c47ab19d0c7ada1fc7013b7a61bde3cd998a9165f27"
++    },
++    "head_source/hq_dependencies.py": {
++      "bytes": 1384,
++      "sha256": "156b59401b3b50eea9065cf803797cbfa789f694035bab80ec0fa1755685e36e"
++    },
++    "head_source/hq_identity.py": {
++      "bytes": 3480,
++      "sha256": "3108280dc99cbddc036bc141b6b79af84f2befd7854493fd0e18c0da518082b5"
++    },
++    "head_source/hq_objective.py": {
++      "bytes": 5113,
++      "sha256": "49cf5b6420a157cf8eb66f4e8f03ef21777e5d9aeaab7e01e518e92d4eb283ba"
++    },
++    "head_source/hq_physics.py": {
++      "bytes": 6769,
++      "sha256": "197fed38fb9b3133280cf76d53383e3bac5c27904a4ae5f26e8b009ede1e11d7"
++    },
++    "head_source/hq_qualification.py": {
++      "bytes": 3969,
++      "sha256": "7a9dadb48a521c974c0721a9a00b5fbf1834277cf18a8696046bff4ce010e3b9"
++    },
++    "head_source/hq_qualification_contracts.py": {
++      "bytes": 4514,
++      "sha256": "37c9a2bf1d7c5dc9f4535484ce5fab0e929ddf537d9a3a9a5d238cca3af71344"
++    },
++    "head_source/hq_qualification_math.py": {
++      "bytes": 6655,
++      "sha256": "d701ac0a3441d708f58c5bd29049082477685d28fd17d6d43bc6122874fd6b92"
++    },
++    "head_source/hq_qualification_semantics.py": {
++      "bytes": 5830,
++      "sha256": "7ba34a7994d6ba1c9b01de2db065f5aa4822d585e8bfe874cb0566a9c14eb5f1"
++    },
++    "head_source/hq_reference.py": {
++      "bytes": 5865,
++      "sha256": "d20a24f0aa2e267b612b256759b7a5e76453c6599a5dd573392de564947eb40c"
++    },
++    "head_source/hq_reverse.py": {
++      "bytes": 3849,
++      "sha256": "e383ee59e1b31b74d49df78c333ffe0250d3f2980e27886d68c43e5be4ce2a09"
++    },
++    "head_source/hq_study.py": {
++      "bytes": 3868,
++      "sha256": "2888c30b0aa3c58c48ca4c6aeb46791771d34580ea984f33cd887c20e4f5a18c"
++    },
++    "head_source/hq_training.py": {
++      "bytes": 5227,
++      "sha256": "c1eaa3d9db592ca9237ee77e279bce2f6793e61956299d71ba186a4959b5c5dd"
++    },
++    "head_source/qualified_optional/PROTOCOL.json": {
++      "bytes": 5923,
++      "sha256": "a24d06da4708b7c3049c551a8b383d5617ed2870499a59ab97043acd7a099f98"
++    },
++    "head_source/qualified_optional/REPRODUCE.md": {
++      "bytes": 3837,
++      "sha256": "a8192635046b55491afcd28dc90088470983f3a5704e97d71e2b696800c51236"
++    },
++    "head_source/qualified_optional/SOURCE_MANIFEST.json": {
++      "bytes": 7738,
++      "sha256": "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba"
++    },
++    "head_source/qualified_optional/SOURCE_PROVENANCE.json": {
++      "bytes": 1896,
++      "sha256": "6d286f69ecb920a8d15eff7b1535dfe06474b2c0c04adcddf975f86acad133f2"
++    },
++    "head_source/qualified_optional/THEORY_ZH.md": {
++      "bytes": 9149,
++      "sha256": "8ff0ab154c4147ed51a931d25baf9793d6fe28dd984ef7afcc60c2191133bd97"
++    },
++    "head_source/qualified_optional/optional_adjoint.py": {
++      "bytes": 5860,
++      "sha256": "3a6b915fa81c28630b2dd5fc7b321151560fe9a8b591a91b876cfdaa1bf702be"
++    },
++    "head_source/qualified_optional/optional_dependencies.py": {
++      "bytes": 1478,
++      "sha256": "2d3e703af8b04cc32d5de1ce9dae01fdadcbc884f0f450d4cbf54be8dc6e86ca"
++    },
++    "head_source/qualified_optional/optional_fixture.py": {
++      "bytes": 1608,
++      "sha256": "69bcbde89a70570ddfce02a12500ab083f1b0769d9989da21840078580622e85"
++    },
++    "head_source/qualified_optional/optional_graph.py": {
++      "bytes": 5409,
++      "sha256": "9049f5fb182fc1c2a522cb936481955a5d1d7e8c7c8ade1d9ee25239bafa6677"
++    },
++    "head_source/qualified_optional/optional_identity.py": {
++      "bytes": 2136,
++      "sha256": "65bd2a31ddab90b0ebf5f659de3e72edd627a92b905b946a34564240d7e8d5a1"
++    },
++    "head_source/qualified_optional/optional_objective.py": {
++      "bytes": 5818,
++      "sha256": "cc455f8ea4fc21a2789a8334164b10e0214b2417344c952cdbb2477fa3302075"
++    },
++    "head_source/qualified_optional/optional_parent.py": {
++      "bytes": 4806,
++      "sha256": "444e4d306141fb757007791218c604c36cbb3f7f3bf65e4768184d04b3e0aa9e"
++    },
++    "head_source/qualified_optional/optional_qualification_cancellation.py": {
++      "bytes": 3253,
++      "sha256": "93e4154834c114a019172c6cb3d4c1e7ae00c4af1626f8683b6ba6d81f91f519"
++    },
++    "head_source/qualified_optional/optional_qualification_contracts.py": {
++      "bytes": 3483,
++      "sha256": "95bfe66cda61e0f5258976e75b79a95ea1c02b4f3b47c8b8f0e8a51503a82ed0"
++    },
++    "head_source/qualified_optional/optional_qualification_math.py": {
++      "bytes": 5092,
++      "sha256": "eff2a1700d432ff5e333f662d088f27727eff7251b9bce5c8e5ad2124e6eac12"
++    },
++    "head_source/qualified_optional/optional_qualification_semantics.py": {
++      "bytes": 5770,
++      "sha256": "c8f4fc5e8257aae9b1afc7c085b5e1064be1818370edfdfd4cbeb7ecedb10a97"
++    },
++    "head_source/qualified_optional/optional_reverse_common.py": {
++      "bytes": 3133,
++      "sha256": "c47f5a05d221cc623e39cbd9481528f634e0300484ff05799b0eb1e248b245f1"
++    },
++    "head_source/qualified_optional/optional_static.py": {
++      "bytes": 2728,
++      "sha256": "1a79f055e104c9975046ebca87ed3df8425519cc30c416c86b60e26c6e2a7dfc"
++    },
++    "head_source/qualified_optional/qualified_observation/PROTOCOL.json": {
++      "bytes": 5913,
++      "sha256": "179e25ef856f0c75f699acde5783ea5af8bf5b20afdb7322c2e8f5d35c5027d8"
++    },
++    "head_source/qualified_optional/qualified_observation/REPRODUCE.md": {
++      "bytes": 5810,
++      "sha256": "5ed4727725507dec2479c1cfcea18f8caf1a0e802e529a54baa380cae493884b"
++    },
++    "head_source/qualified_optional/qualified_observation/SOURCE_MANIFEST.json": {
++      "bytes": 3567,
++      "sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
++    },
++    "head_source/qualified_optional/qualified_observation/SOURCE_PROVENANCE.json": {
++      "bytes": 2218,
++      "sha256": "2215a10f0e6c21fd62a097b7ae8b3c4dbdad5d5430ef1e92c2ad4bcd983acb64"
++    },
++    "head_source/qualified_optional/qualified_observation/THEORY_ZH.md": {
++      "bytes": 10231,
++      "sha256": "53c158aca45c6ac3418e79d9db7da8f3fb3cd58ec3d5a26856155b5dd799ddaa"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_adjoint.py": {
++      "bytes": 7311,
++      "sha256": "1631b5c9b6d4e4d7901414b2186d226644495cdfe3c56cb1c5c9e276b5857494"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_bayes.py": {
++      "bytes": 5359,
++      "sha256": "39cd6684514301d31384e56888f8bb058badfb4c5cf4f0f1b5909929c5280f7b"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_contracts.py": {
++      "bytes": 4188,
++      "sha256": "5f91847f7433aedab644d3bb636aa3e5c341dc63ec22134e88657c34db003581"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_dependencies.py": {
++      "bytes": 1544,
++      "sha256": "7ac92db6b128696bb3000e95f5e39bdb67167430a69c382a7b124b0b4ad587cd"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_graph.py": {
++      "bytes": 7490,
++      "sha256": "6838ca42c5269cc7026eae8fbe4ab2fa92f3a126218c2f8d584cafdda4761326"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_identity.py": {
++      "bytes": 2183,
++      "sha256": "98e44265fa0aef71ea0535289bf19c357043b0be66bb3b02114f809a8c55e096"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_ledger.py": {
++      "bytes": 2075,
++      "sha256": "88b6a3ec18dba385e3e8022bdde936131e4281974d54dc5bd585882cf68f2ef6"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_objective.py": {
++      "bytes": 5147,
++      "sha256": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_qualification_contracts.py": {
++      "bytes": 4644,
++      "sha256": "88a0ac215ef4d7b5c96ae64143083d2a75a22f01ba19774f9183d6ead67a8976"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_qualification_math.py": {
++      "bytes": 4825,
++      "sha256": "a151efe40dd53b7f5cb038b3cdf0e816e9e29bb91ebff7a04537c9182ac2eee9"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_qualification_semantics.py": {
++      "bytes": 6024,
++      "sha256": "9f75b692a656db23ebb65f10035bb568d53549f539fb2be99a18fc718c8e229f"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_retention_qualification.py": {
++      "bytes": 3829,
++      "sha256": "3b5bcc1c99b66f023e4d65233f323eadcd7244c6e126fb0f4422ef0d11611b16"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_store.py": {
++      "bytes": 7283,
++      "sha256": "8684f5de9f19b18cc0e35e6c9d877ba792456567efe6cb74a1b5c71758599659"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_terminal.py": {
++      "bytes": 4150,
++      "sha256": "c263865ef76061040b46b5c23853119b545d0eb7c221391e8c80a1a5e0180702"
++    },
++    "head_source/qualified_optional/qualified_observation/qualification_fixture.py": {
++      "bytes": 2587,
++      "sha256": "b1bb5b8d764797322f4fc2f1c9eaa8550372fabce64b04f77762914b49ea0ab0"
++    },
++    "head_source/qualified_optional/qualified_observation/run_observation_qualification.py": {
++      "bytes": 5429,
++      "sha256": "565237fa752283c319369b67953959a0af3f94bac94b5fe19f902d612c278be3"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/joint_numerics.py": {
++      "bytes": 2555,
++      "sha256": "f8b8dcf71d8284e4d591fbbb58b1d2ab39143da2fb783e0e327592a99c4dc209"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/joint_types.py": {
++      "bytes": 5180,
++      "sha256": "bc00613ed1fee93d9131ef974be986bd3473ea346f734a803b932b70b80928cb"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/qvi_batch.py": {
++      "bytes": 15187,
++      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py": {
++      "bytes": 16665,
++      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
++    },
++    "head_source/qualified_optional/run_optional_qualification.py": {
++      "bytes": 5643,
++      "sha256": "75d611350406f2c8b27d9c3a904b3f13e7bb51be1aeb462247d97aa8b16e0e60"
++    },
++    "head_source/qualified_optional/theory_reference/INTERFACE_PLAN.json": {
++      "bytes": 4731,
++      "sha256": "71b46e454b979893e45e96757e7bd3dfce7ba4f1acbfb6a8046c82aae3b58ca9"
++    },
++    "head_source/qualified_optional/theory_reference/MINIMAL_V2.patch": {
++      "bytes": 2733,
++      "sha256": "12b781258557d40367ee8c3ed7b90437b41a6ee86e9348df79645f3e8c0d70fb"
++    },
++    "head_source/qualified_optional/theory_reference/SOURCE_MANIFEST.json": {
++      "bytes": 976,
++      "sha256": "e9dcf5b9e146080eefc8b559b237c918051bd7473b5f06be3c90e27a0f1fd450"
++    },
++    "head_source/qualified_optional/theory_reference/THEORY_ZH.md": {
++      "bytes": 16473,
++      "sha256": "a44b9b604e974fcfe51f0b62de25d83a0a4087936214372bc0db278ff98524f0"
++    },
++    "head_source/run_head_only.py": {
++      "bytes": 7426,
++      "sha256": "7b4bd798b098b28c8735acbd491d16ea57f13ce71aadbb272ae6d0141f5aba48"
++    },
++    "run_gram_log_faults.py": {
++      "bytes": 4965,
++      "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
++    },
++    "run_gram_serialization.py": {
++      "bytes": 4785,
++      "sha256": "9f7d0cc148d47a0f24e62685dee71959edaa9b60c049c786d29c2edacc968dad"
++    },
++    "run_gram_training.py": {
++      "bytes": 7817,
++      "sha256": "4d9613874a1189892a2c51956ff997d2327c191a3b8d60968c8d0b296dec5123"
++    }
++  },
++  "old_roles": {
++    "io": {
++      "fixed_cases": 10,
++      "case_names": [
++        "outside_deadline",
++        "after_end_deadline",
++        "inside_deadline",
++        "outside_arithmetic_cap",
++        "channels_and_aggregate_cap",
++        "request_close_failure",
++        "role_close_failure",
++        "both_close_failures",
++        "outside_partial_write",
++        "immutable_refusal_snapshot"
++      ],
++      "new_QP_solves": 0,
++      "new_model_calls": 0,
++      "old_input_reads": 0,
++      "transcendental_calls": 0,
++      "new_parameter_updates": 0,
++      "child_limits": {
++        "CPU": [
++          10,
++          12
++        ],
++        "AS": [
++          536870912,
++          536870912
++        ],
++        "FSIZE": [
++          4194304,
++          4194304
++        ],
++        "NOFILE": [
++          64,
++          64
++        ],
++        "CORE": [
++          0,
++          0
++        ]
++      },
++      "cooperative_seconds": 15,
++      "child_wait_seconds": 18,
++      "outer_deadline_seconds": 20,
++      "operator_timeout_seconds": 60,
++      "archive_cap_bytes": 16777216
++    },
++    "assembly": {
++      "fixed_matrix": [
++        {
++          "mode": "static",
++          "rows": 2,
++          "objective": "external_ce",
++          "columns": 42
++        },
++        {
++          "mode": "query",
++          "rows": 4,
++          "objective": "ndu",
++          "columns": 42
++        }
++      ],
++      "producer_qps": 84,
++      "consumer_columns": 84,
++      "new_updates": 0,
++      "candidate_model_forwards": 0,
++      "old_actual_initial_scores_must_match_words": true,
++      "child_limits": {
++        "CPU": [
++          120,
++          125
++        ],
++        "AS": [
++          2147483648,
++          2147483648
++        ],
++        "FSIZE": [
++          67108864,
++          67108864
++        ],
++        "NOFILE": [
++          64,
++          64
++        ],
++        "CORE": [
++          0,
++          0
++        ]
++      },
++      "cooperative_seconds": 160,
++      "child_wait_seconds": 170,
++      "outer_deadline_seconds": 180,
++      "operator_timeout_seconds": 300,
++      "archive_cap_bytes": 536870912
++    },
++    "train": {
++      "schedule": [
++        "query16",
++        "static16"
++      ],
++      "gradient_calls": 32,
++      "qp_columns_per_step": 42,
++      "total_qps": 1344,
++      "total_consumer_columns": 1344,
++      "initial_heads": "separate restored anchor copies, no optimizer state inherited",
++      "alpha_exact": [
++        "1/2",
++        "1/4",
++        "1/8"
++      ],
++      "candidate_evaluations": 96,
++      "all_alpha_forward_attempts_charged": true,
++      "complete_gradients": true,
++      "gradient_normalization": "none",
++      "gain_threshold": 1e-12,
++      "selection_union": "old retained five plus new Gram query/static final = seven",
++      "gate": "unchanged original F64 external CE >= 0.5069809708285984; while infeasible maximize CE, after feasible maximize NDU among feasible candidates",
++      "child_limits": {
++        "CPU": [
++          540,
++          550
++        ],
++        "AS": [
++          2147483648,
++          2147483648
++        ],
++        "FSIZE": [
++          67108864,
++          67108864
++        ],
++        "NOFILE": [
++          64,
++          64
++        ],
++        "CORE": [
++          0,
++          0
++        ]
++      },
++      "cooperative_seconds": 560,
++      "child_wait_seconds": 570,
++      "outer_deadline_seconds": 600,
++      "operator_timeout_seconds": 900,
++      "archive_cap_bytes": 536870912
++    },
++    "serialization": {
++      "fixed_cases": 6,
++      "case_names": [
++        "static_two_rows",
++        "query_four_rows",
++        "nested_exact_values",
++        "unsupported_value",
++        "raw_event_refused",
++        "raw_finish_prefix"
++      ],
++      "new_QP_solves": 0,
++      "new_model_calls": 0,
++      "old_scientific_input_reads": 0,
++      "transcendental_calls": 0,
++      "new_parameter_updates": 0,
++      "original_observation_store_import": true,
++      "numpy_import_for_original_store": true,
++      "child_limits": {
++        "CPU": [
++          10,
++          12
++        ],
++        "AS": [
++          536870912,
++          536870912
++        ],
++        "FSIZE": [
++          4194304,
++          4194304
++        ],
++        "NOFILE": [
++          64,
++          64
++        ],
++        "CORE": [
++          0,
++          0
++        ]
++      },
++      "cooperative_seconds": 15,
++      "child_wait_seconds": 18,
++      "outer_deadline_seconds": 20,
++      "operator_timeout_seconds": 60,
++      "archive_cap_bytes": 16777216
++    }
++  },
++  "scope": "Pinned prior-version numerical/report evidence, not current frame logger qualification or a v4 replay. All outer bytes are hashed; no old model or optimizer is executed by admission.",
++  "mandatory_new_gate": "v4 codec/IO qualification and authoritative outer actual exit0",
++  "new_old_qualification_replays": 0
++}
+--- v3/PRIOR_V3_FAILURE.json
++++ v4/PRIOR_V3_FAILURE.json
+@@ -0,0 +1,217 @@
++{
++  "schema": "hepta.gram-v4.prior-v3-failure.v1",
++  "source_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
++  "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
++  "executor_manifest": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49",
++  "job_id": "1a2b078cdf5-d253-2be01",
++  "actual_exit": 1,
++  "timed_out": false,
++  "failed_archive": {
++    "bytes": 48018793,
++    "sha256": "39d70d4acd73e161616a8b1a670a998a410a8b09e196b6ff9ca5c8e11e80ac53"
++  },
++  "failure_original": {
++    "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/science/FAILURE.json",
++    "bytes": 8602,
++    "sha256": "2ac15bc253c42b16fb4a535db5c69d39b2fbcec1678fb7300c5f6b50761ec9e7"
++  },
++  "qp_final_counters_original": {
++    "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1/science/QP_FINAL_COUNTERS.json",
++    "bytes": 4292,
++    "sha256": "3dbd062f862d0c962e9f28a9dd65eed291f627d36c46a9418e8d29226aff133f"
++  },
++  "observed_costs": {
++    "active_column": null,
++    "active_head": null,
++    "actual_qp_log_bytes_attempted": 268432223,
++    "all_producer_and_consumer_calls_share_one_Work": true,
++    "close_errors": [],
++    "completed_head_consumers": 24,
++    "completed_head_solves": 25,
++    "last_work_refusal_attempt": null,
++    "log_cap": 268435456,
++    "request_logs": [
++      {
++        "bytes": 11665955,
++        "close_succeeded": true,
++        "directory": "train_query_00",
++        "records": 2285
++      },
++      {
++        "bytes": 11670730,
++        "close_succeeded": true,
++        "directory": "train_query_01",
++        "records": 2285
++      },
++      {
++        "bytes": 11668878,
++        "close_succeeded": true,
++        "directory": "train_query_02",
++        "records": 2285
++      },
++      {
++        "bytes": 11672847,
++        "close_succeeded": true,
++        "directory": "train_query_03",
++        "records": 2285
++      },
++      {
++        "bytes": 11675124,
++        "close_succeeded": true,
++        "directory": "train_query_04",
++        "records": 2285
++      },
++      {
++        "bytes": 11675038,
++        "close_succeeded": true,
++        "directory": "train_query_05",
++        "records": 2285
++      },
++      {
++        "bytes": 11674465,
++        "close_succeeded": true,
++        "directory": "train_query_06",
++        "records": 2285
++      },
++      {
++        "bytes": 11670831,
++        "close_succeeded": true,
++        "directory": "train_query_07",
++        "records": 2285
++      },
++      {
++        "bytes": 11673249,
++        "close_succeeded": true,
++        "directory": "train_query_08",
++        "records": 2285
++      },
++      {
++        "bytes": 11671553,
++        "close_succeeded": true,
++        "directory": "train_query_09",
++        "records": 2285
++      },
++      {
++        "bytes": 11673338,
++        "close_succeeded": true,
++        "directory": "train_query_10",
++        "records": 2285
++      },
++      {
++        "bytes": 11674477,
++        "close_succeeded": true,
++        "directory": "train_query_11",
++        "records": 2285
++      },
++      {
++        "bytes": 11671604,
++        "close_succeeded": true,
++        "directory": "train_query_12",
++        "records": 2285
++      },
++      {
++        "bytes": 11675459,
++        "close_succeeded": true,
++        "directory": "train_query_13",
++        "records": 2285
++      },
++      {
++        "bytes": 11675357,
++        "close_succeeded": true,
++        "directory": "train_query_14",
++        "records": 2285
++      },
++      {
++        "bytes": 11674031,
++        "close_succeeded": true,
++        "directory": "train_query_15",
++        "records": 2285
++      },
++      {
++        "bytes": 9158654,
++        "close_succeeded": true,
++        "directory": "train_static_00",
++        "records": 2285
++      },
++      {
++        "bytes": 9158502,
++        "close_succeeded": true,
++        "directory": "train_static_01",
++        "records": 2285
++      },
++      {
++        "bytes": 9157896,
++        "close_succeeded": true,
++        "directory": "train_static_02",
++        "records": 2285
++      },
++      {
++        "bytes": 9156752,
++        "close_succeeded": true,
++        "directory": "train_static_03",
++        "records": 2285
++      },
++      {
++        "bytes": 9160629,
++        "close_succeeded": true,
++        "directory": "train_static_04",
++        "records": 2285
++      },
++      {
++        "bytes": 9157694,
++        "close_succeeded": true,
++        "directory": "train_static_05",
++        "records": 2285
++      },
++      {
++        "bytes": 9158360,
++        "close_succeeded": true,
++        "directory": "train_static_06",
++        "records": 2285
++      },
++      {
++        "bytes": 9161177,
++        "close_succeeded": true,
++        "directory": "train_static_07",
++        "records": 2285
++      },
++      {
++        "bytes": 8399623,
++        "close_succeeded": true,
++        "directory": "train_static_08",
++        "records": 2249
++      }
++    ],
++    "role_log": {
++      "bytes": 0,
++      "close_attempted": true,
++      "close_succeeded": true,
++      "directory": "role_events",
++      "records": 0
++    },
++    "work_counts": {
++      "arithmetic_attempts": 7367264,
++      "candidate_coordinates": 27216,
++      "candidate_trust_rows": 10080,
++      "columns_completed": 1050,
++      "columns_failed": 0,
++      "columns_started": 1050,
++      "direction_float_conversions": 9072,
++      "dot_products": 180921,
++      "float_parses": 93708,
++      "iterations": 2100,
++      "kkt_checks": 2097,
++      "ldl_factorizations": 2098,
++      "linear_solves": 2100,
++      "max_integer_bits_seen": 890,
++      "pivots": 18900,
++      "rank_tests": 0,
++      "rational_checks": 22947918
++    },
++    "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
++  },
++  "completion": "query16 and static8 completed; static request index08 consumer interrupted; not complete32, no final menu/selection claim",
++  "original_result_unchanged": true,
++  "source_revision_does_not_relabel_failed_execution": true,
++  "manifest_layer_correction": "An earlier handoff called 361c55/cf5234 outer; read-only actual EXECUTION and file_info confirmed they are science manifests. Correct outer7271b6/8c1e97 are explicitly pinned."
++}
+--- v3/PROTOCOL.json
++++ v4/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.head-gram-training.v3",
+-  "scientific_status": "New source-only serialization revision. v2 I/O passed; v2 assembly failed after the static42 prefix. No v3 qualification, QP or training has run.",
++  "schema": "hepta.head-gram-training.v4",
++  "scientific_status": "Source-only lossless QP frame storage revision. v3 six serialization cases and 84 numerical assembly columns passed; v3 training stopped at the fixed raw256MiB gate. No v4 codec, QP, or training run has occurred.",
+   "upstream": {
+     "head_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+     "head_source": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb",
+@@ -234,6 +234,67 @@
+       "outer_deadline_seconds": 20,
+       "operator_timeout_seconds": 60,
+       "archive_cap_bytes": 16777216
++    },
++    "codec": {
++      "fixed_cases": 22,
++      "case_names": [
++        "roundtrip_events_artifacts",
++        "independent_repeated_records",
++        "raw_fallback",
++        "global_channel_order",
++        "truncated_header",
++        "truncated_payload",
++        "corrupted_payload",
++        "oversized_declaration",
++        "bounded_decompression",
++        "logical_role_refusal",
++        "logical_channel_refusal",
++        "physical_role_refusal",
++        "physical_channel_refusal",
++        "partial_write_completion",
++        "zero_write_tail",
++        "raised_write_tail",
++        "independent_close_failures",
++        "outside_work_refusal",
++        "duplicate_artifact",
++        "immutable_original",
++        "raw_record_refusal",
++        "frame_count_refusal"
++      ],
++      "new_QP_solves": 0,
++      "new_model_calls": 0,
++      "old_input_reads": 0,
++      "new_parameter_updates": 0,
++      "old_qualification_replays": 0,
++      "synthetic_Work_refusal_attempts": 1,
++      "completed_QP_arithmetic_operations": 0,
++      "child_limits": {
++        "CPU": [
++          20,
++          25
++        ],
++        "AS": [
++          536870912,
++          536870912
++        ],
++        "FSIZE": [
++          8388608,
++          8388608
++        ],
++        "NOFILE": [
++          64,
++          64
++        ],
++        "CORE": [
++          0,
++          0
++        ]
++      },
++      "cooperative_seconds": 35,
++      "child_wait_seconds": 40,
++      "outer_deadline_seconds": 45,
++      "operator_timeout_seconds": 90,
++      "archive_cap_bytes": 67108864
+     }
+   },
+   "qp": {
+@@ -285,7 +346,13 @@
+     "physical_prefix_cap_bytes": 67108864,
+     "qp_per_request_cap_bytes": 67108864,
+     "qp_role_prefix_cap_bytes": 268435456,
+-    "archive_cap_is_new_ROG_contract_not_old_cloud_profile": true
++    "archive_cap_is_new_ROG_contract_not_old_cloud_profile": true,
++    "qp_role_prefix_cap_unit": "New v4 stored/reserved physical frames, including every header and payload",
++    "qp_role_logical_bytes_cap": 1073741824,
++    "qp_role_logical_cap_is_new_storage_contract": true,
++    "qp_per_request_logical_cap_bytes": 67108864,
++    "qp_per_record_logical_cap_bytes": 67108864,
++    "codec_CPU_IO_and_memory_not_QP_arithmetic": true
+   },
+   "failure": {
+     "first_only": true,
+@@ -297,7 +364,10 @@
+     "no_training_after_failed_assembly": true,
+     "no_execution_claim_from_plan": true,
+     "no_assembly_or_training_after_failed_pure_IO_gate": true,
+-    "no_assembly_or_training_after_failed_serialization_gate": true
++    "no_assembly_or_training_after_failed_serialization_gate": true,
++    "no_training_after_failed_new_codec_IO": true,
++    "inherited_gates_do_not_qualify_new_codec": true,
++    "v3_failed_training_not_reclassified": true
+   },
+   "scope": {
+     "confirmation517_reads": 0,
+@@ -318,11 +388,13 @@
+     "original_scientific_execution": 0,
+     "actual_finding": "Static only: outside-request Work refusal attempted a closed request-only channel",
+     "fixed_role_channel": true,
+-    "both_channels_share_original_aggregate_cap": true,
++    "both_channels_share_original_aggregate_cap": false,
+     "independent_final_close": true,
+     "immutable_refusal_snapshot_before_logging": true,
+     "partial_I_O_failure": "Record actual I/O exception and raw prefix plus attempted Work refusal; never pretend a failed write was complete or that an unraised Limited was raised.",
+-    "pure_IO_gate_required_before_both_scientific_roles": true
++    "pure_IO_gate_required_before_both_scientific_roles": true,
++    "historical_v2_and_v3_contract_not_current_frame_contract": true,
++    "current_shared_caps": "The same role Budget covers request and outside-request channels; original raw256MiB contract replaced by explicit logical1GiB / physical256MiB v4 contract."
+   },
+   "serialization": {
+     "revision": "GT-SERIAL-1",
+@@ -334,11 +406,86 @@
+     "inherited_IO_contract": "INHERITED_IO.json",
+     "inherited_IO_reexecution": false,
+     "active_executor_roles": [
+-      "serialization",
+-      "assembly",
++      "codec",
+       "train"
+     ],
+     "io_role_table": "Retained unchanged solely to check the inherited v2 execution; no v3 io launch route exists.",
+-    "new_serialization_required_before_science": true
+-  }
++    "new_serialization_required_before_science": false,
++    "new_serialization_required_before_science_explanation": "Inherited pinned actual v3 six-case evidence plus unchanged reporting converter/dependencies; new codec qualification is mandatory instead of replay."
++  },
++  "active_executor_roles": [
++    "codec",
++    "train"
++  ],
++  "inherited_roles": {
++    "io": "Historical v2 only, not a v4 entry point",
++    "serialization": "Pinned successful v3 six-case result, not replayed",
++    "assembly": "Pinned successful v3 static2/query4 84-column result, not replayed"
++  },
++  "storage": {
++    "revision": "GT-FRAME-1",
++    "prior_failed_source": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
++    "prior_failure": "PRIOR_V3_FAILURE.json",
++    "wire_schema": "hepta.qp-record-frame.v4",
++    "frame_magic_ascii": "GTQPF4\\r\\n",
++    "header_format": "<8sB3xIQQQ32s32s",
++    "header_bytes": 104,
++    "metadata_cap": 2048,
++    "raw_record_cap": 67108864,
++    "physical_role_cap": 268435456,
++    "physical_channel_cap": 67108864,
++    "logical_role_cap": 1073741824,
++    "logical_channel_cap": 67108864,
++    "frame_count_cap": 1048576,
++    "compression": {
++      "codec": "independent zlib",
++      "level": 1,
++      "wbits": 15,
++      "raw_if_not_smaller": true,
++      "shared_dictionary": false,
++      "new_compression_or_plain_fallback_does_not_change_logical_bytes": true
++    },
++    "decoder": {
++      "declared_lengths_checked_before_payload_read_and_decompression": true,
++      "max_length": "raw_len+1 detection bound, raw_len<=64MiB",
++      "unbounded_flush": false,
++      "multiple_zlib_streams": false,
++      "exact_raw_length_sha_and_metadata_required": true,
++      "completed_prefix_and_incomplete_tail_separate": true,
++      "global_and_channel_order_checked": true,
++      "empty_role_channel_retained": true,
++      "read_only_scan_never_claims_execution_success": true
++    },
++    "accounting": {
++      "generated_logical_bytes": "all complete encoded record inputs before quota",
++      "admitted_logical_bytes": "new logical quota reservation, no refund",
++      "completed_logical_bytes": "write-all + fsync + exact physical readback completed",
++      "physical_generated_bytes": "whole encoded frame before physical admission",
++      "physical_reserved_bytes": "entire frame reserved before first write; no refund",
++      "write_bytes_returned": "sum of successful os.write return counts",
++      "actual_file_bytes": "independent fstat observations; observation failures explicit",
++      "physical_verified_bytes": "whole frames with exact readback",
++      "rejected_attempt": "original hash/length/stage and counters; no claim unwritten raw bytes are durable",
++      "partial_IO": "Keep actual frame tail and first error; no append after poison; independent close attempts"
++    },
++    "input_byte_semantics": "Exact unchanged qp_store.encoded bytes including newline; compression never changes Fraction/plain representation",
++    "output_reconstruction": "Independent gt_frame_decode reconstructs each logical artifact and journal; a malformed/incomplete record stops decoding with verified prefix and explicit failure.",
++    "success_requires": "actual child/outer exit0, complete originals, no storage poison/close errors, all32/1344/96 original counts; no best-effort truncation",
++    "logical_cap_change_disclosure": "v3 had one raw256MiB aggregate gate. v4 intentionally admits up to1GiB logical raw original bytes but retains physical256MiB; this is a new storage contract, not evidence v3 passed.",
++    "channel_count_cap": 33
++  },
++  "inherited_evidence": {
++    "contract": "INHERITED_V3.json",
++    "source_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
++    "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
++    "serialization_outer": "7271b6a2bdb0cbe5abf1913a93106b9079bc5f7929389b1a1e7cbd6b67fa745f",
++    "serialization_science": "361c55a5c4592f0f5ef9fd54122cdb374fc8cfea9686806b8d45be6060658b1e",
++    "assembly_outer": "8c1e9764b0e09be5d2852a13ad606595bb7656875c0afc5adbb752b17c8eaae7",
++    "assembly_science": "cf5234029b3c7bf0bfd9d22d7a0ef7bacf31cc275cf79e94cce4c86ff9f8ab4b",
++    "unchanged_numerical_or_report_modules": 95,
++    "new_replays": 0,
++    "all_old_outer_bytes_checked": "All named original bytes are hashed/copied; numerical arrays are not recomputed by inheritance.",
++    "authority": "Pinned original inner/outer records checked in source; independent root actual h exit0/archive authorization remains required."
++  },
++  "restart_scope": "If separately authorized after the new codec gate, v4 is a new full32-step run from the same original anchor, not checkpoint-resumption of v3 static08. Old query16/static8, every rejected proposal and all v3 costs remain distinct; no completed32 claim from the failed run."
+ }
+--- v3/REPRODUCE.md
++++ v4/REPRODUCE.md
+@@ -1,13 +1,14 @@
+-# Explicit v3 sequence
++# v4 source-only sequence
+ 
+-1. Preserve v1 source/static originals, v2 ten-case actual I/O success and v2 static42 assembly failure. No previous source is overwritten.
+-2. Publish all current source and executor files and provide the actual full Git readback receipt.
+-3. Supply the exact already-successful v2 I/O science directory. INHERITED_IO.json verifies its complete manifest, old source/commit, eleven unchanged executable modules, environment and io resource projection. This is explicit inheritance, not same-source reexecution.
+-4. Execute exactly one new serialization role: six fixed metadata cases through the actual unmodified physical Store. Both original raw-Fraction failure modes retain actual errors/partial bytes. There is no QP, model, old scientific-data load, transcendental evaluation or parameter update.
+-5. Complete actual serialization PASS and real durable host exit0 precede the new complete two/four-row84-column assembly gate. That gate must match current source/env and the same serialization result.
+-6. Only the full new assembly PASS and real exit0 admit original32-step/96-trial training. Shared Work, all KKT consumption, alpha, objective, gate, data and tariffs remain unchanged.
+-7. Preserve each first failure and all original costs; do not rename/retry an output or treat a partial RESULT as a successful role. Actual counter/close/PROCESS/manifest/outer archives must agree.
+-8. ROG is an explicit local CPU profile, not a cloud execution claim. The two exposed development contexts and no-confirmation517 boundary remain.
+-9. Source hash/materialization/AST may run before qualification; importing or executing candidate functions remains prohibited until publication and parent authorization.
++1. Preserve the complete v3 source and failed training ZIP; never relabel its query16/static8 prefix as a completed32 study.
++2. Review and publish all current source/executor members and exact two manifests. Provide the actual full Git readback receipt.
++3. Execute only the new, separately authorized codec role first. Its22 fixed pure I/O cases read no old model/QP originals and execute no solve/model. All raw inputs, frames, returned data and failures precede assertions.
++4. Root must check actual outer exit0, complete source/result/original archive and the new codec identity before authorizing training.
++5. Training admission reads the exact old v3 serialization and assembly outer directories. It checks both outer and science manifest layers, original full v3 source/executor, process controls, environment, original six/84 results and95 unchanged dependencies. This explicitly inherits old evidence, not current-source reexecution.
++6. New training is a full original32-gradient/1344-QP/1344-consumer/96-trial attempt from the original anchor. It does not resume the partial v3 run or erase its costs. Original numerical code, CPU/AS/20M Work and acceptance gates remain unchanged.
++7. QP logging uses new logical1GiB and unchanged physical256MiB aggregate caps, with64MiB logical/physical request and raw-record bounds. The new storage contract is not the old raw256MiB contract.
++8. On any first failure, preserve full source, original bytes, actual partial frames, return/failure/ledger/process/ZIP. There is no automatic retry, fallback to sampled logging, record deletion or unbounded decompression.
++9. Independent gt_frame_decode APIs provide lossless bounded readback of stored prefixes. A decoder-complete prefix is not an actual successful execution.
++10. ROG is an explicit local profile. No held-out517 input, new context or cloud-execution claim is introduced.
+ 
+-See SERIALIZATION_REVISION_ZH.md for the exact boundary audit and EXECUTION_COMMANDS.md for the three separate role CLIs. The historical LOG_REVISION_ZH.md describes the prior v2 source-only state at its creation and is preserved unchanged; current historical outcomes are in PRIOR_V2_FAILURE.json and INHERITED_IO.json.
++Current commands are in EXECUTION_COMMANDS.md. FRAME_STORAGE_REVISION_ZH.md is the current storage contract; original LOG_REVISION_ZH.md, SERIALIZATION_REVISION_ZH.md and old unlaunched entry points remain historical bytes, not active v4 qualification routes.
+--- v3/SOURCE_MANIFEST.json
++++ v4/SOURCE_MANIFEST.json
+@@ -1,14 +1,22 @@
+ {
+-  "schema": "hepta.head-gram-training.source.v3",
++  "schema": "hepta.head-gram-training.source.v4",
+   "files": {
+     "EXECUTION_COMMANDS.md": {
+-      "bytes": 2737,
+-      "sha256": "d1617851332e88801edf90f1a5520f041930aeebaf158d9cdbd1046caddc66a0"
++      "bytes": 2139,
++      "sha256": "7e1ff791a7a6e5b306611a74101ac395427ea2291833d763f2b333aaa2b11c94"
++    },
++    "FRAME_STORAGE_REVISION_ZH.md": {
++      "bytes": 8113,
++      "sha256": "6302ab5f10bb3ce54d815fd30a82f4c42ab7028819c2ef91c78cf80bcf0d342c"
+     },
+     "INHERITED_IO.json": {
+       "bytes": 3933,
+       "sha256": "90296e3d8acf81b88fe874fbf71bb45385da182c4ba50c5cdb6e3ddf72d75644"
+     },
++    "INHERITED_V3.json": {
++      "bytes": 40336,
++      "sha256": "efdcf20a62752dfc92abbb7e9f499a67e0037f9d6ab096ec8a63c27123306415"
++    },
+     "LOG_REVISION_ZH.md": {
+       "bytes": 2389,
+       "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
+@@ -17,30 +25,42 @@
+       "bytes": 1187,
+       "sha256": "07ff55ce1c33a0ff0ac2cf87e53ab36f08e3931c8fa642b38cc1071673d840b5"
+     },
++    "PRIOR_V3_FAILURE.json": {
++      "bytes": 6158,
++      "sha256": "a6d5413511f40542bd9341c5c5081036e1620207a703f9a07202aaf1a40f19ac"
++    },
+     "PROTOCOL.json": {
+-      "bytes": 10986,
+-      "sha256": "e8668d087e423aa27ed2ae9b88aa349f7a55d2eede25c7daa2ba78b6ce98ac16"
++      "bytes": 18095,
++      "sha256": "e9042204cf5b0774ad359ecb1b5a6e6944136415b06c0cd015003d8167b5799d"
+     },
+     "PUBLICATION_CONTRACT.json": {
+       "bytes": 724,
+       "sha256": "5025fc57293d5a014f9532b8d13861066ef22446e4e6264dd2d4cc854b3ada75"
+     },
+     "REPRODUCE.md": {
+-      "bytes": 2049,
+-      "sha256": "23aa64c040c82435ab72f6a3e6f9c4bc671c2847342ccc0812e80e2b97b2edff"
++      "bytes": 2167,
++      "sha256": "bf16926d6fbaeb1cef9d8b4eba86af8dbad7d0c934a200d44b41614a405f1dc4"
+     },
+     "SERIALIZATION_REVISION_ZH.md": {
+       "bytes": 3445,
+       "sha256": "14661a47d47f2b5a1e1eb8b44608e2ba11e77306e65c9b17d6370a45438b4960"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 2825,
+-      "sha256": "b380f5853f135e4ecbe4015893ca279b19f26443c9ae1c8b5a2e74093bc352a3"
++      "bytes": 3864,
++      "sha256": "f93549224db2259a20ac919180238d14edff12f1760c6f1d2ee6ba2f48169fc9"
+     },
+     "THEORY_ZH.md": {
+       "bytes": 5063,
+       "sha256": "a04595bc964a59b52736779db723cac57cd42cc9a8fbc59df862fd0d081be21f"
+     },
++    "V3_EXECUTOR_MANIFEST.original.json": {
++      "bytes": 616,
++      "sha256": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49"
++    },
++    "V3_SOURCE_MANIFEST.original.json": {
++      "bytes": 18211,
++      "sha256": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636"
++    },
+     "archive_support.py": {
+       "bytes": 4017,
+       "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+@@ -121,6 +141,26 @@
+       "bytes": 4392,
+       "sha256": "40db3b0118d58f0a625375da5cf4142da1fc69ce91e06b9fe8543ffe84ade96b"
+     },
++    "gt_codec_cases.py": {
++      "bytes": 15418,
++      "sha256": "d94832a16024260487df7002aade3459b9bea0186589f9b1dec9956f3c62ff67"
++    },
++    "gt_frame_decode.py": {
++      "bytes": 10036,
++      "sha256": "c4f1afa472a8d89d062dc8746a67c01c67dd7d34472dadcadb448963a1740352"
++    },
++    "gt_frame_encode.py": {
++      "bytes": 1526,
++      "sha256": "21077a825901ececeb966587aa18d2b12a5257589ef36d5eec03e7d3a05b5886"
++    },
++    "gt_frame_format.py": {
++      "bytes": 2801,
++      "sha256": "60f4af02edd9484af70933b8bee4e2ba82e89d547b9fca268cd45ae834554fd8"
++    },
++    "gt_frame_store.py": {
++      "bytes": 11719,
++      "sha256": "48b790adb1645813b65410f6bb9094f16d830c9991e1a37dfe05f66bf4e995fe"
++    },
+     "gt_identity.py": {
+       "bytes": 4854,
+       "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
+@@ -134,8 +174,8 @@
+       "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
+     },
+     "gt_qp_log.py": {
+-      "bytes": 5675,
+-      "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
++      "bytes": 6221,
++      "sha256": "50d24a1bb52de6b6af75fcfafb3cc276400acbf91215b74064fb3f5d3df4ac41"
+     },
+     "gt_retained.py": {
+       "bytes": 7991,
+@@ -157,6 +197,10 @@
+       "bytes": 3324,
+       "sha256": "0e342df8759348e6eb64f3ff43890cf90115718e4e43afe70d17d71b58c3f615"
+     },
++    "gt_v4_gate.py": {
++      "bytes": 7641,
++      "sha256": "f46d2ac8f0d12097e3cc2d6c0ae679d5db44aa7d94df4c24497568694b79c236"
++    },
+     "head_source/PROTOCOL.json": {
+       "bytes": 8171,
+       "sha256": "566c709be51d23ad4e936280a295282632b9fb80cbbe600814bcb70f612d560e"
+@@ -433,6 +477,10 @@
+       "bytes": 7426,
+       "sha256": "7b4bd798b098b28c8735acbd491d16ea57f13ce71aadbb272ae6d0141f5aba48"
+     },
++    "run_gram_codec.py": {
++      "bytes": 4437,
++      "sha256": "3c6443b54f73debe45f410df3d20fc0c9d93786b86f974cae540deac11ca6656"
++    },
+     "run_gram_log_faults.py": {
+       "bytes": 4965,
+       "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
+@@ -442,8 +490,8 @@
+       "sha256": "9f7d0cc148d47a0f24e62685dee71959edaa9b60c049c786d29c2edacc968dad"
+     },
+     "run_gram_training.py": {
+-      "bytes": 7817,
+-      "sha256": "4d9613874a1189892a2c51956ff997d2327c191a3b8d60968c8d0b296dec5123"
++      "bytes": 6976,
++      "sha256": "1421db6bfa4923db2eea6a364a3d35fa5999ed1328d46fa7cb7878f2ea5b5324"
+     }
+   }
+ }
+--- v3/SOURCE_PROVENANCE.json
++++ v4/SOURCE_PROVENANCE.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.head-gram-training.provenance.v3",
+-  "new_source": "Explicit real 2-row/4-row assembly and fixed two-arm Gram head training, unexecuted candidate",
++  "schema": "hepta.head-gram-training.provenance.v4",
++  "new_source": "GT-FRAME-1 lossless per-record storage, bounded independent decoder, new pure codec gate and explicit v3 evidence inheritance. Source only; no v4 qualification/QP/model run.",
+   "head_source": {
+     "repository": "TrillionniumFoundation/hepta-private-ci",
+     "commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+@@ -28,9 +28,11 @@
+     "robust_CE": "No use of its mutable LAST alias as a training source; original CE gate and original head bytes remain authoritative"
+   },
+   "non_claims": [
+-    "No new assembly, optimizer step, model/codec or qualification has executed",
+-    "Old 49 whole-head fixtures do not cover actual static 2-row wiring",
+-    "Same-context exploratory comparison, no generalization or all-modal closure"
++    "No v4 qualification, QP, model or training executed at source preparation",
++    "v3 incomplete24-step prefix remains a failed first run, not a completed32 result",
++    "New logical1GiB storage contract does not imply old raw256MiB gate passed",
++    "New logger must pass new codec/IO cases; inherited old6/84 are not current-source reexecution",
++    "Same exposed development contexts; no out-of-sample or all-modal closure"
+   ],
+   "logging_revision": {
+     "original_packet": "cbada8492f288db1aedaee27ffe6d46257e997fd",
+@@ -46,5 +48,20 @@
+     "v2_packet": "7a20905a3631d13bb864d25984bdab203982658c",
+     "v2_originals_unchanged": true,
+     "new_science_performed": false
++  },
++  "frame_revision": {
++    "base_packet": "d2d252aa67a0ff58ccbfa4127de8ef8aa0b71a5e",
++    "base_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
++    "base_source": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
++    "base_executor": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49",
++    "actual_failure": "PRIOR_V3_FAILURE.json",
++    "inheritance": "INHERITED_V3.json",
++    "logical_cap_change": {
++      "old_raw_bytes": 268435456,
++      "new_logical_bytes": 1073741824,
++      "unchanged_physical_bytes": 268435456
++    },
++    "manifest_layers": "Actual read-only controls corrected early handoff terminology; old361c55/cf5234 are inner science, outer7271b6/8c1e97 separately pinned.",
++    "static_preparation_only": true
+   }
+ }
+--- v3/V3_EXECUTOR_MANIFEST.original.json
++++ v4/V3_EXECUTOR_MANIFEST.original.json
+@@ -0,0 +1,21 @@
++{
++  "schema": "hepta.head-gram-training.executor.v3",
++  "files": {
++    "PLAN_FIXED.json": {
++      "bytes": 4749,
++      "sha256": "e5f5218042dc32f39a3e0590621a84aec1d6aa83656b9f321b3c6ea312725d1b"
++    },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "execute_once.py": {
++      "bytes": 15209,
++      "sha256": "cd21506f00367e7aef13db6db358fb9dc17470ac16e881763313a7bf4bc55b4a"
++    },
++    "outer_support.py": {
++      "bytes": 4017,
++      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
++    }
++  }
++}
+--- v3/V3_SOURCE_MANIFEST.original.json
++++ v4/V3_SOURCE_MANIFEST.original.json
+@@ -0,0 +1,449 @@
++{
++  "schema": "hepta.head-gram-training.source.v3",
++  "files": {
++    "EXECUTION_COMMANDS.md": {
++      "bytes": 2737,
++      "sha256": "d1617851332e88801edf90f1a5520f041930aeebaf158d9cdbd1046caddc66a0"
++    },
++    "INHERITED_IO.json": {
++      "bytes": 3933,
++      "sha256": "90296e3d8acf81b88fe874fbf71bb45385da182c4ba50c5cdb6e3ddf72d75644"
++    },
++    "LOG_REVISION_ZH.md": {
++      "bytes": 2389,
++      "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
++    },
++    "PRIOR_V2_FAILURE.json": {
++      "bytes": 1187,
++      "sha256": "07ff55ce1c33a0ff0ac2cf87e53ab36f08e3931c8fa642b38cc1071673d840b5"
++    },
++    "PROTOCOL.json": {
++      "bytes": 10986,
++      "sha256": "e8668d087e423aa27ed2ae9b88aa349f7a55d2eede25c7daa2ba78b6ce98ac16"
++    },
++    "PUBLICATION_CONTRACT.json": {
++      "bytes": 724,
++      "sha256": "5025fc57293d5a014f9532b8d13861066ef22446e4e6264dd2d4cc854b3ada75"
++    },
++    "REPRODUCE.md": {
++      "bytes": 2049,
++      "sha256": "23aa64c040c82435ab72f6a3e6f9c4bc671c2847342ccc0812e80e2b97b2edff"
++    },
++    "SERIALIZATION_REVISION_ZH.md": {
++      "bytes": 3445,
++      "sha256": "14661a47d47f2b5a1e1eb8b44608e2ba11e77306e65c9b17d6370a45438b4960"
++    },
++    "SOURCE_PROVENANCE.json": {
++      "bytes": 2825,
++      "sha256": "b380f5853f135e4ecbe4015893ca279b19f26443c9ae1c8b5a2e74093bc352a3"
++    },
++    "THEORY_ZH.md": {
++      "bytes": 5063,
++      "sha256": "a04595bc964a59b52736779db723cac57cd42cc9a8fbc59df862fd0d081be21f"
++    },
++    "archive_support.py": {
++      "bytes": 4017,
++      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
++    },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "gram_source/PROTOCOL.json": {
++      "bytes": 8035,
++      "sha256": "567cdd813067d6d97bd54cf14609ef3ee44d11d29bd1b1b6c8505a374553cd0a"
++    },
++    "gram_source/REPRODUCE.md": {
++      "bytes": 3356,
++      "sha256": "da685912ceae5ec37d91874707e0be63900e9ff05fdc836447fe0f3f94d52a50"
++    },
++    "gram_source/SOURCE_MANIFEST.json": {
++      "bytes": 2278,
++      "sha256": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c"
++    },
++    "gram_source/SOURCE_PROVENANCE.json": {
++      "bytes": 3010,
++      "sha256": "50d508436cbfebf950a672e4e593fbd158ce33a42e45a3dd14beb56a3ddc9fb2"
++    },
++    "gram_source/THEORY_ZH.md": {
++      "bytes": 12152,
++      "sha256": "bcc323426e1f584a1adfe05b593fc85d0f2355e938ffe14a08b4a2304fba24ab"
++    },
++    "gram_source/checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "gram_source/head_qp_bridge.py": {
++      "bytes": 12746,
++      "sha256": "e8a25995bd3afccd9747f2337cfd23f23f9a98ede44c0d4207e65b1f7163d7a0"
++    },
++    "gram_source/outer_support.py": {
++      "bytes": 4017,
++      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
++    },
++    "gram_source/qp_active_set.py": {
++      "bytes": 5288,
++      "sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be"
++    },
++    "gram_source/qp_arithmetic.py": {
++      "bytes": 6112,
++      "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
++    },
++    "gram_source/qp_face_reference.py": {
++      "bytes": 3307,
++      "sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3"
++    },
++    "gram_source/qp_fixtures.py": {
++      "bytes": 4182,
++      "sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345"
++    },
++    "gram_source/qp_linear.py": {
++      "bytes": 2915,
++      "sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd"
++    },
++    "gram_source/qp_problem.py": {
++      "bytes": 3150,
++      "sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc"
++    },
++    "gram_source/qp_store.py": {
++      "bytes": 2130,
++      "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
++    },
++    "gram_source/qualify_qp.py": {
++      "bytes": 13053,
++      "sha256": "b689515081bf19fbd5a967c761a1d749ba711a73bb3e62363377741546deaf8c"
++    },
++    "gram_source/run_qp.py": {
++      "bytes": 4962,
++      "sha256": "3ca6d3e8fb4f0451586615247df92bb6834d537802b1269a64bb9cda95ae239f"
++    },
++    "gt_bridge.py": {
++      "bytes": 4392,
++      "sha256": "40db3b0118d58f0a625375da5cf4142da1fc69ce91e06b9fe8543ffe84ade96b"
++    },
++    "gt_identity.py": {
++      "bytes": 4854,
++      "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
++    },
++    "gt_log_faults.py": {
++      "bytes": 10303,
++      "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
++    },
++    "gt_pins.py": {
++      "bytes": 1535,
++      "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
++    },
++    "gt_qp_log.py": {
++      "bytes": 5675,
++      "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
++    },
++    "gt_retained.py": {
++      "bytes": 7991,
++      "sha256": "27dc12cce8bca11bfc0dad06392ca0230f2744fa2a974786c99d62ff6f545d08"
++    },
++    "gt_serialization_cases.py": {
++      "bytes": 12757,
++      "sha256": "fc54bb5474cacaccb0da630707cfe43637de360b20b0212523f49ba0c16eb1ed"
++    },
++    "gt_study.py": {
++      "bytes": 8879,
++      "sha256": "a9e1ff892a87238b24aba8f0c6569584a3c35748a6134693552f1907edc5bd67"
++    },
++    "gt_training.py": {
++      "bytes": 3716,
++      "sha256": "029a949683ae700f24cb0982a4842c1422765922e9bff3645d655541e4c64fdb"
++    },
++    "gt_v3_gate.py": {
++      "bytes": 3324,
++      "sha256": "0e342df8759348e6eb64f3ff43890cf90115718e4e43afe70d17d71b58c3f615"
++    },
++    "head_source/PROTOCOL.json": {
++      "bytes": 8171,
++      "sha256": "566c709be51d23ad4e936280a295282632b9fb80cbbe600814bcb70f612d560e"
++    },
++    "head_source/REPRODUCE.md": {
++      "bytes": 4933,
++      "sha256": "b72f307e1f5478fc8497d6a3aafe30c603fb5c50bdbf04e697308f566a78bbbc"
++    },
++    "head_source/SOURCE_MANIFEST.json": {
++      "bytes": 11280,
++      "sha256": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb"
++    },
++    "head_source/SOURCE_PROVENANCE.json": {
++      "bytes": 2972,
++      "sha256": "f930a7fc6345ec029ba1c4e4fe802b7bee9e889607de2e77c99c5fbaad6af0ef"
++    },
++    "head_source/THEORY_ZH.md": {
++      "bytes": 13195,
++      "sha256": "f12ebfc6e07b4adf2a89f92da0f185937317c26f6ab4e6809ea2d7f1864a52f5"
++    },
++    "head_source/checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "head_source/hq_anchor_io.py": {
++      "bytes": 3431,
++      "sha256": "5d40b3a14e1397d4a65ee302b4c06fb09a00fcd5c9cab214e0ded5203d4cbbf4"
++    },
++    "head_source/hq_contracts.py": {
++      "bytes": 3818,
++      "sha256": "02d85a64078c498f35012c47ab19d0c7ada1fc7013b7a61bde3cd998a9165f27"
++    },
++    "head_source/hq_dependencies.py": {
++      "bytes": 1384,
++      "sha256": "156b59401b3b50eea9065cf803797cbfa789f694035bab80ec0fa1755685e36e"
++    },
++    "head_source/hq_identity.py": {
++      "bytes": 3480,
++      "sha256": "3108280dc99cbddc036bc141b6b79af84f2befd7854493fd0e18c0da518082b5"
++    },
++    "head_source/hq_objective.py": {
++      "bytes": 5113,
++      "sha256": "49cf5b6420a157cf8eb66f4e8f03ef21777e5d9aeaab7e01e518e92d4eb283ba"
++    },
++    "head_source/hq_physics.py": {
++      "bytes": 6769,
++      "sha256": "197fed38fb9b3133280cf76d53383e3bac5c27904a4ae5f26e8b009ede1e11d7"
++    },
++    "head_source/hq_qualification.py": {
++      "bytes": 3969,
++      "sha256": "7a9dadb48a521c974c0721a9a00b5fbf1834277cf18a8696046bff4ce010e3b9"
++    },
++    "head_source/hq_qualification_contracts.py": {
++      "bytes": 4514,
++      "sha256": "37c9a2bf1d7c5dc9f4535484ce5fab0e929ddf537d9a3a9a5d238cca3af71344"
++    },
++    "head_source/hq_qualification_math.py": {
++      "bytes": 6655,
++      "sha256": "d701ac0a3441d708f58c5bd29049082477685d28fd17d6d43bc6122874fd6b92"
++    },
++    "head_source/hq_qualification_semantics.py": {
++      "bytes": 5830,
++      "sha256": "7ba34a7994d6ba1c9b01de2db065f5aa4822d585e8bfe874cb0566a9c14eb5f1"
++    },
++    "head_source/hq_reference.py": {
++      "bytes": 5865,
++      "sha256": "d20a24f0aa2e267b612b256759b7a5e76453c6599a5dd573392de564947eb40c"
++    },
++    "head_source/hq_reverse.py": {
++      "bytes": 3849,
++      "sha256": "e383ee59e1b31b74d49df78c333ffe0250d3f2980e27886d68c43e5be4ce2a09"
++    },
++    "head_source/hq_study.py": {
++      "bytes": 3868,
++      "sha256": "2888c30b0aa3c58c48ca4c6aeb46791771d34580ea984f33cd887c20e4f5a18c"
++    },
++    "head_source/hq_training.py": {
++      "bytes": 5227,
++      "sha256": "c1eaa3d9db592ca9237ee77e279bce2f6793e61956299d71ba186a4959b5c5dd"
++    },
++    "head_source/qualified_optional/PROTOCOL.json": {
++      "bytes": 5923,
++      "sha256": "a24d06da4708b7c3049c551a8b383d5617ed2870499a59ab97043acd7a099f98"
++    },
++    "head_source/qualified_optional/REPRODUCE.md": {
++      "bytes": 3837,
++      "sha256": "a8192635046b55491afcd28dc90088470983f3a5704e97d71e2b696800c51236"
++    },
++    "head_source/qualified_optional/SOURCE_MANIFEST.json": {
++      "bytes": 7738,
++      "sha256": "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba"
++    },
++    "head_source/qualified_optional/SOURCE_PROVENANCE.json": {
++      "bytes": 1896,
++      "sha256": "6d286f69ecb920a8d15eff7b1535dfe06474b2c0c04adcddf975f86acad133f2"
++    },
++    "head_source/qualified_optional/THEORY_ZH.md": {
++      "bytes": 9149,
++      "sha256": "8ff0ab154c4147ed51a931d25baf9793d6fe28dd984ef7afcc60c2191133bd97"
++    },
++    "head_source/qualified_optional/optional_adjoint.py": {
++      "bytes": 5860,
++      "sha256": "3a6b915fa81c28630b2dd5fc7b321151560fe9a8b591a91b876cfdaa1bf702be"
++    },
++    "head_source/qualified_optional/optional_dependencies.py": {
++      "bytes": 1478,
++      "sha256": "2d3e703af8b04cc32d5de1ce9dae01fdadcbc884f0f450d4cbf54be8dc6e86ca"
++    },
++    "head_source/qualified_optional/optional_fixture.py": {
++      "bytes": 1608,
++      "sha256": "69bcbde89a70570ddfce02a12500ab083f1b0769d9989da21840078580622e85"
++    },
++    "head_source/qualified_optional/optional_graph.py": {
++      "bytes": 5409,
++      "sha256": "9049f5fb182fc1c2a522cb936481955a5d1d7e8c7c8ade1d9ee25239bafa6677"
++    },
++    "head_source/qualified_optional/optional_identity.py": {
++      "bytes": 2136,
++      "sha256": "65bd2a31ddab90b0ebf5f659de3e72edd627a92b905b946a34564240d7e8d5a1"
++    },
++    "head_source/qualified_optional/optional_objective.py": {
++      "bytes": 5818,
++      "sha256": "cc455f8ea4fc21a2789a8334164b10e0214b2417344c952cdbb2477fa3302075"
++    },
++    "head_source/qualified_optional/optional_parent.py": {
++      "bytes": 4806,
++      "sha256": "444e4d306141fb757007791218c604c36cbb3f7f3bf65e4768184d04b3e0aa9e"
++    },
++    "head_source/qualified_optional/optional_qualification_cancellation.py": {
++      "bytes": 3253,
++      "sha256": "93e4154834c114a019172c6cb3d4c1e7ae00c4af1626f8683b6ba6d81f91f519"
++    },
++    "head_source/qualified_optional/optional_qualification_contracts.py": {
++      "bytes": 3483,
++      "sha256": "95bfe66cda61e0f5258976e75b79a95ea1c02b4f3b47c8b8f0e8a51503a82ed0"
++    },
++    "head_source/qualified_optional/optional_qualification_math.py": {
++      "bytes": 5092,
++      "sha256": "eff2a1700d432ff5e333f662d088f27727eff7251b9bce5c8e5ad2124e6eac12"
++    },
++    "head_source/qualified_optional/optional_qualification_semantics.py": {
++      "bytes": 5770,
++      "sha256": "c8f4fc5e8257aae9b1afc7c085b5e1064be1818370edfdfd4cbeb7ecedb10a97"
++    },
++    "head_source/qualified_optional/optional_reverse_common.py": {
++      "bytes": 3133,
++      "sha256": "c47f5a05d221cc623e39cbd9481528f634e0300484ff05799b0eb1e248b245f1"
++    },
++    "head_source/qualified_optional/optional_static.py": {
++      "bytes": 2728,
++      "sha256": "1a79f055e104c9975046ebca87ed3df8425519cc30c416c86b60e26c6e2a7dfc"
++    },
++    "head_source/qualified_optional/qualified_observation/PROTOCOL.json": {
++      "bytes": 5913,
++      "sha256": "179e25ef856f0c75f699acde5783ea5af8bf5b20afdb7322c2e8f5d35c5027d8"
++    },
++    "head_source/qualified_optional/qualified_observation/REPRODUCE.md": {
++      "bytes": 5810,
++      "sha256": "5ed4727725507dec2479c1cfcea18f8caf1a0e802e529a54baa380cae493884b"
++    },
++    "head_source/qualified_optional/qualified_observation/SOURCE_MANIFEST.json": {
++      "bytes": 3567,
++      "sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
++    },
++    "head_source/qualified_optional/qualified_observation/SOURCE_PROVENANCE.json": {
++      "bytes": 2218,
++      "sha256": "2215a10f0e6c21fd62a097b7ae8b3c4dbdad5d5430ef1e92c2ad4bcd983acb64"
++    },
++    "head_source/qualified_optional/qualified_observation/THEORY_ZH.md": {
++      "bytes": 10231,
++      "sha256": "53c158aca45c6ac3418e79d9db7da8f3fb3cd58ec3d5a26856155b5dd799ddaa"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_adjoint.py": {
++      "bytes": 7311,
++      "sha256": "1631b5c9b6d4e4d7901414b2186d226644495cdfe3c56cb1c5c9e276b5857494"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_bayes.py": {
++      "bytes": 5359,
++      "sha256": "39cd6684514301d31384e56888f8bb058badfb4c5cf4f0f1b5909929c5280f7b"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_contracts.py": {
++      "bytes": 4188,
++      "sha256": "5f91847f7433aedab644d3bb636aa3e5c341dc63ec22134e88657c34db003581"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_dependencies.py": {
++      "bytes": 1544,
++      "sha256": "7ac92db6b128696bb3000e95f5e39bdb67167430a69c382a7b124b0b4ad587cd"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_graph.py": {
++      "bytes": 7490,
++      "sha256": "6838ca42c5269cc7026eae8fbe4ab2fa92f3a126218c2f8d584cafdda4761326"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_identity.py": {
++      "bytes": 2183,
++      "sha256": "98e44265fa0aef71ea0535289bf19c357043b0be66bb3b02114f809a8c55e096"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_ledger.py": {
++      "bytes": 2075,
++      "sha256": "88b6a3ec18dba385e3e8022bdde936131e4281974d54dc5bd585882cf68f2ef6"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_objective.py": {
++      "bytes": 5147,
++      "sha256": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_qualification_contracts.py": {
++      "bytes": 4644,
++      "sha256": "88a0ac215ef4d7b5c96ae64143083d2a75a22f01ba19774f9183d6ead67a8976"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_qualification_math.py": {
++      "bytes": 4825,
++      "sha256": "a151efe40dd53b7f5cb038b3cdf0e816e9e29bb91ebff7a04537c9182ac2eee9"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_qualification_semantics.py": {
++      "bytes": 6024,
++      "sha256": "9f75b692a656db23ebb65f10035bb568d53549f539fb2be99a18fc718c8e229f"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_retention_qualification.py": {
++      "bytes": 3829,
++      "sha256": "3b5bcc1c99b66f023e4d65233f323eadcd7244c6e126fb0f4422ef0d11611b16"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_store.py": {
++      "bytes": 7283,
++      "sha256": "8684f5de9f19b18cc0e35e6c9d877ba792456567efe6cb74a1b5c71758599659"
++    },
++    "head_source/qualified_optional/qualified_observation/observation_terminal.py": {
++      "bytes": 4150,
++      "sha256": "c263865ef76061040b46b5c23853119b545d0eb7c221391e8c80a1a5e0180702"
++    },
++    "head_source/qualified_optional/qualified_observation/qualification_fixture.py": {
++      "bytes": 2587,
++      "sha256": "b1bb5b8d764797322f4fc2f1c9eaa8550372fabce64b04f77762914b49ea0ab0"
++    },
++    "head_source/qualified_optional/qualified_observation/run_observation_qualification.py": {
++      "bytes": 5429,
++      "sha256": "565237fa752283c319369b67953959a0af3f94bac94b5fe19f902d612c278be3"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/joint_numerics.py": {
++      "bytes": 2555,
++      "sha256": "f8b8dcf71d8284e4d591fbbb58b1d2ab39143da2fb783e0e327592a99c4dc209"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/joint_types.py": {
++      "bytes": 5180,
++      "sha256": "bc00613ed1fee93d9131ef974be986bd3473ea346f734a803b932b70b80928cb"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/qvi_batch.py": {
++      "bytes": 15187,
++      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
++    },
++    "head_source/qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py": {
++      "bytes": 16665,
++      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
++    },
++    "head_source/qualified_optional/run_optional_qualification.py": {
++      "bytes": 5643,
++      "sha256": "75d611350406f2c8b27d9c3a904b3f13e7bb51be1aeb462247d97aa8b16e0e60"
++    },
++    "head_source/qualified_optional/theory_reference/INTERFACE_PLAN.json": {
++      "bytes": 4731,
++      "sha256": "71b46e454b979893e45e96757e7bd3dfce7ba4f1acbfb6a8046c82aae3b58ca9"
++    },
++    "head_source/qualified_optional/theory_reference/MINIMAL_V2.patch": {
++      "bytes": 2733,
++      "sha256": "12b781258557d40367ee8c3ed7b90437b41a6ee86e9348df79645f3e8c0d70fb"
++    },
++    "head_source/qualified_optional/theory_reference/SOURCE_MANIFEST.json": {
++      "bytes": 976,
++      "sha256": "e9dcf5b9e146080eefc8b559b237c918051bd7473b5f06be3c90e27a0f1fd450"
++    },
++    "head_source/qualified_optional/theory_reference/THEORY_ZH.md": {
++      "bytes": 16473,
++      "sha256": "a44b9b604e974fcfe51f0b62de25d83a0a4087936214372bc0db278ff98524f0"
++    },
++    "head_source/run_head_only.py": {
++      "bytes": 7426,
++      "sha256": "7b4bd798b098b28c8735acbd491d16ea57f13ce71aadbb272ae6d0141f5aba48"
++    },
++    "run_gram_log_faults.py": {
++      "bytes": 4965,
++      "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
++    },
++    "run_gram_serialization.py": {
++      "bytes": 4785,
++      "sha256": "9f7d0cc148d47a0f24e62685dee71959edaa9b60c049c786d29c2edacc968dad"
++    },
++    "run_gram_training.py": {
++      "bytes": 7817,
++      "sha256": "4d9613874a1189892a2c51956ff997d2327c191a3b8d60968c8d0b296dec5123"
++    }
++  }
++}
+--- v3/execution/EXECUTOR_MANIFEST.json
++++ v4/execution/EXECUTOR_MANIFEST.json
+@@ -1,17 +1,17 @@
+ {
+-  "schema": "hepta.head-gram-training.executor.v3",
++  "schema": "hepta.head-gram-training.executor.v4",
+   "files": {
+     "PLAN_FIXED.json": {
+-      "bytes": 4749,
+-      "sha256": "e5f5218042dc32f39a3e0590621a84aec1d6aa83656b9f321b3c6ea312725d1b"
++      "bytes": 5038,
++      "sha256": "e6f6ffb4cd6be488138af0ecba24a8a93d8acbcbd85e58c9b4fec4e75c84e561"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+     "execute_once.py": {
+-      "bytes": 15209,
+-      "sha256": "cd21506f00367e7aef13db6db358fb9dc17470ac16e881763313a7bf4bc55b4a"
++      "bytes": 15587,
++      "sha256": "1c1a45cf9f8be920d493d5b96b52a06475403ecfe33f8384cbf6f97ed4f9bf42"
+     },
+     "outer_support.py": {
+       "bytes": 4017,
+--- v3/execution/PLAN_FIXED.json
++++ v4/execution/PLAN_FIXED.json
+@@ -1,38 +1,54 @@
+ {
+-  "schema": "hepta.head-gram-training.execution.v3",
+-  "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
++  "schema": "hepta.head-gram-training.executor.v4",
++  "source_manifest": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417",
+   "python": "/usr/bin/python3.14",
+   "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+   "roles": {
+-    "serialization": {
+-      "fixed_cases": 6,
++    "codec": {
++      "fixed_cases": 22,
+       "case_names": [
+-        "static_two_rows",
+-        "query_four_rows",
+-        "nested_exact_values",
+-        "unsupported_value",
+-        "raw_event_refused",
+-        "raw_finish_prefix"
++        "roundtrip_events_artifacts",
++        "independent_repeated_records",
++        "raw_fallback",
++        "global_channel_order",
++        "truncated_header",
++        "truncated_payload",
++        "corrupted_payload",
++        "oversized_declaration",
++        "bounded_decompression",
++        "logical_role_refusal",
++        "logical_channel_refusal",
++        "physical_role_refusal",
++        "physical_channel_refusal",
++        "partial_write_completion",
++        "zero_write_tail",
++        "raised_write_tail",
++        "independent_close_failures",
++        "outside_work_refusal",
++        "duplicate_artifact",
++        "immutable_original",
++        "raw_record_refusal",
++        "frame_count_refusal"
+       ],
+       "new_QP_solves": 0,
+       "new_model_calls": 0,
+-      "old_scientific_input_reads": 0,
+-      "transcendental_calls": 0,
++      "old_input_reads": 0,
+       "new_parameter_updates": 0,
+-      "original_observation_store_import": true,
+-      "numpy_import_for_original_store": true,
++      "old_qualification_replays": 0,
++      "synthetic_Work_refusal_attempts": 1,
++      "completed_QP_arithmetic_operations": 0,
+       "child_limits": {
+         "CPU": [
+-          10,
+-          12
++          20,
++          25
+         ],
+         "AS": [
+           536870912,
+           536870912
+         ],
+         "FSIZE": [
+-          4194304,
+-          4194304
++          8388608,
++          8388608
+         ],
+         "NOFILE": [
+           64,
+@@ -43,59 +59,11 @@
+           0
+         ]
+       },
+-      "cooperative_seconds": 15,
+-      "child_wait_seconds": 18,
+-      "outer_deadline_seconds": 20,
+-      "operator_timeout_seconds": 60,
+-      "archive_cap_bytes": 16777216
+-    },
+-    "assembly": {
+-      "fixed_matrix": [
+-        {
+-          "mode": "static",
+-          "rows": 2,
+-          "objective": "external_ce",
+-          "columns": 42
+-        },
+-        {
+-          "mode": "query",
+-          "rows": 4,
+-          "objective": "ndu",
+-          "columns": 42
+-        }
+-      ],
+-      "producer_qps": 84,
+-      "consumer_columns": 84,
+-      "new_updates": 0,
+-      "candidate_model_forwards": 0,
+-      "old_actual_initial_scores_must_match_words": true,
+-      "child_limits": {
+-        "CPU": [
+-          120,
+-          125
+-        ],
+-        "AS": [
+-          2147483648,
+-          2147483648
+-        ],
+-        "FSIZE": [
+-          67108864,
+-          67108864
+-        ],
+-        "NOFILE": [
+-          64,
+-          64
+-        ],
+-        "CORE": [
+-          0,
+-          0
+-        ]
+-      },
+-      "cooperative_seconds": 160,
+-      "child_wait_seconds": 170,
+-      "outer_deadline_seconds": 180,
+-      "operator_timeout_seconds": 300,
+-      "archive_cap_bytes": 536870912
++      "cooperative_seconds": 35,
++      "child_wait_seconds": 40,
++      "outer_deadline_seconds": 45,
++      "operator_timeout_seconds": 90,
++      "archive_cap_bytes": 67108864
+     },
+     "train": {
+       "schedule": [
+@@ -162,11 +130,26 @@
+   "source_only_at_freeze": true,
+   "no_automatic_retry": true,
+   "actual_publication_receipt_required": true,
+-  "conditional_progression": "Admit the exact inherited v2 I/O original with unchanged executable modules. New complete serialization PASS and actual host exit0 precede new complete assembly; new assembly PASS and actual exit0 precede first training. Each launch remains separately authorized. Old static42 assembly costs stay retained; no hidden retry.",
+-  "inherited_io": {
+-    "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
+-    "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+-    "science_file_manifest": "67c75c6e61c2a3e541f39b0177f0c15fc51f97503fe8d8e0d4e0d0c701bd1cdb",
+-    "new_replays": 0
++  "conditional_progression": "Unique current-source22-case codec/IO gate, authoritative actual outer exit0 and complete archive, then explicit old-v3 six/84 evidence admission. Only after separate root authorization run a new full32/96 training attempt; no silent replay/resumption.",
++  "qp_frame_limits": {
++    "physical_role": 268435456,
++    "physical_channel": 67108864,
++    "logical_role": 1073741824,
++    "logical_channel": 67108864,
++    "raw_record": 67108864,
++    "frames": 1048576
++  },
++  "inherited_v3": {
++    "contract": "INHERITED_V3.json",
++    "source_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
++    "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
++    "serialization_outer": "7271b6a2bdb0cbe5abf1913a93106b9079bc5f7929389b1a1e7cbd6b67fa745f",
++    "serialization_science": "361c55a5c4592f0f5ef9fd54122cdb374fc8cfea9686806b8d45be6060658b1e",
++    "assembly_outer": "8c1e9764b0e09be5d2852a13ad606595bb7656875c0afc5adbb752b17c8eaae7",
++    "assembly_science": "cf5234029b3c7bf0bfd9d22d7a0ef7bacf31cc275cf79e94cce4c86ff9f8ab4b",
++    "unchanged_numerical_or_report_modules": 95,
++    "new_replays": 0,
++    "all_old_outer_bytes_checked": "All named original bytes are hashed/copied; numerical arrays are not recomputed by inheritance.",
++    "authority": "Pinned original inner/outer records checked in source; independent root actual h exit0/archive authorization remains required."
+   }
+ }
+--- v3/execution/execute_once.py
++++ v4/execution/execute_once.py
+@@ -35,18 +35,16 @@
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+-    parser.add_argument("--role",choices=("serialization","assembly","train"),required=True)
++    parser.add_argument("--role",choices=("codec","train"),required=True)
+     parser.add_argument("--commit",required=True)
+     parser.add_argument("--executor-manifest",required=True)
+     parser.add_argument("--publication",type=Path,required=True)
+     parser.add_argument("--head-archive",type=Path)
+     parser.add_argument("--gram-archive",type=Path)
+-    parser.add_argument("--io-qualification-root",type=Path)
+-    parser.add_argument("--io-qualification-manifest")
+-    parser.add_argument("--serialization-root",type=Path)
+-    parser.add_argument("--serialization-manifest")
+-    parser.add_argument("--qualification-root",type=Path)
+-    parser.add_argument("--qualification-manifest")
++    parser.add_argument("--prior-serialization-outer",type=Path)
++    parser.add_argument("--prior-assembly-outer",type=Path)
++    parser.add_argument("--codec-root",type=Path)
++    parser.add_argument("--codec-manifest")
+     parser.add_argument("--output",type=Path,required=True)
+     args=parser.parse_args()
+     os.umask(0o077)
+@@ -61,57 +59,48 @@
+         plan=json.loads((here/"PLAN_FIXED.json").read_bytes())
+         sf=checked_manifest(source,"SOURCE_MANIFEST.json",plan["source_manifest"])
+         policy=plan["roles"][args.role]
+-        if args.io_qualification_root is None or args.io_qualification_manifest is None:
+-            raise ValueError("All roles require the exact inherited v2 I/O original")
+-        if args.role=="serialization":
+-            if any(x is not None for x in (args.head_archive,args.gram_archive,
+-                    args.serialization_root,args.serialization_manifest,
+-                    args.qualification_root,args.qualification_manifest)):
+-                raise ValueError("Serialization reads no old scientific data or model qualification")
+-        else:
+-            if any(x is None for x in (args.head_archive,args.gram_archive,
+-                    args.serialization_root,args.serialization_manifest)):
+-                raise ValueError("Science requires retained data and this version's serialization originals")
+-            if args.role=="assembly":
+-                if args.qualification_root is not None or args.qualification_manifest is not None:
+-                    raise ValueError("Assembly consumes no earlier assembly gate")
+-            elif args.qualification_root is None or args.qualification_manifest is None:
+-                raise ValueError("Training consumes this exact new successful assembly result")
++        inherited=json.loads((source/"INHERITED_V3.json").read_bytes())
++        if args.role=="codec":
++            if any(v is not None for v in (args.head_archive,args.gram_archive,
++                    args.prior_serialization_outer,args.prior_assembly_outer,
++                    args.codec_root,args.codec_manifest)):
++                raise ValueError("Codec qualification reads no previous originals or scientific inputs")
++        elif any(v is None for v in (args.head_archive,args.gram_archive,
++                args.prior_serialization_outer,args.prior_assembly_outer,
++                args.codec_root,args.codec_manifest)):
++            raise ValueError("Training requires new codec gate and both pinned v3 originals")
+         proof=publication(args.publication,args.commit,plan["source_manifest"],
+                           args.executor_manifest,sf,ef,source,here)
+         write_bytes(root/"PUBLICATION.original.json",args.publication.read_bytes())
+         snapshot=copy_members(source,root/"source",sf,"SOURCE_MANIFEST.json")
+         copy_members(here,root/"executor",ef,"EXECUTOR_MANIFEST.json")
+-        entry="run_gram_serialization.py" if args.role=="serialization" else "run_gram_training.py"
++        entry="run_gram_codec.py" if args.role=="codec" else "run_gram_training.py"
+         flags=["-I","-B"]
+         command=[plan["python"],*flags,str(snapshot/entry),
+             "--role",args.role,"--output",str(root/"science"),
+             "--source-manifest",plan["source_manifest"],"--source-commit",args.commit]
+-        exact_hex(args.io_qualification_manifest,64)
+-        io_root=args.io_qualification_root.resolve()
+-        io_files=checked_manifest(io_root,"FILE_MANIFEST.json",args.io_qualification_manifest)
+-        io_copy=copy_members(io_root,root/"inherited_io_input",io_files,"FILE_MANIFEST.json")
+-        command+=["--io-qualification-root",str(io_copy),
+-                  "--io-qualification-manifest",args.io_qualification_manifest]
+-        if args.role!="serialization":
++        inherited_readbacks={}
++        if args.role=="train":
+             inputs=root/"inputs";inputs.mkdir()
+             for key,path in (("head_archive",args.head_archive),("gram_archive",args.gram_archive)):
+                 if record(path)!=plan["inputs"][key]:
+-                    raise ValueError("The entire retained original archive differs: "+key)
++                    raise ValueError("The complete retained original archive differs: "+key)
+                 write_bytes(inputs/(key+".original.zip"),path.read_bytes())
+-            exact_hex(args.serialization_manifest,64)
+-            serial_root=args.serialization_root.resolve()
+-            serial_files=checked_manifest(serial_root,"FILE_MANIFEST.json",args.serialization_manifest)
+-            serial_copy=copy_members(serial_root,root/"serialization_input",serial_files,"FILE_MANIFEST.json")
+             command+=["--head-archive",str(inputs/"head_archive.original.zip"),
+-                "--gram-archive",str(inputs/"gram_archive.original.zip"),
+-                "--serialization-root",str(serial_copy),"--serialization-manifest",args.serialization_manifest]
+-        if args.role=="train":
+-            exact_hex(args.qualification_manifest,64)
+-            original=args.qualification_root.resolve()
+-            qf=checked_manifest(original,"FILE_MANIFEST.json",args.qualification_manifest)
+-            copied=copy_members(original,root/"new_assembly_input",qf,"FILE_MANIFEST.json")
+-            command+=["--qualification-root",str(copied),"--qualification-manifest",args.qualification_manifest]
++                      "--gram-archive",str(inputs/"gram_archive.original.zip")]
++            for role,path,flag in (("serialization",args.prior_serialization_outer,"--prior-serialization-outer"),
++                                   ("assembly",args.prior_assembly_outer,"--prior-assembly-outer")):
++                previous=path.resolve();wanted=inherited[role]
++                old_files=checked_manifest(previous,"FILE_MANIFEST.json",wanted["outer_manifest"])
++                copied=copy_members(previous,root/("inherited_v3_"+role),old_files,"FILE_MANIFEST.json")
++                inherited_readbacks[role]={"outer_manifest":wanted["outer_manifest"],
++                    "science_manifest":wanted["science_manifest"],"payloads":len(old_files)}
++                command+=[flag,str(copied)]
++            exact_hex(args.codec_manifest,64)
++            previous=args.codec_root.resolve()
++            qc=checked_manifest(previous,"FILE_MANIFEST.json",args.codec_manifest)
++            copied=copy_members(previous,root/"codec_input",qc,"FILE_MANIFEST.json")
++            command+=["--codec-root",str(copied),"--codec-manifest",args.codec_manifest]
+         environment=dict(os.environ)
+         for key in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):
+             environment[key]="1"
+@@ -120,10 +109,10 @@
+         write_json(root/"OUTER_ADMISSION.json",{"source_commit":args.commit,
+             "source_manifest":plan["source_manifest"],"executor_manifest":args.executor_manifest,
+             "role":args.role,"publication":proof,"command":command,
+-            "source_snapshot_checked":True,"original_inputs":{} if args.role=="serialization" else plan["inputs"],
+-            "io_qualification_manifest":args.io_qualification_manifest,
+-            "serialization_qualification_manifest":args.serialization_manifest,
+-            "new_assembly_manifest":args.qualification_manifest,
++            "source_snapshot_checked":True,"original_inputs":{} if args.role=="codec" else plan["inputs"],
++            "codec_qualification_manifest":args.codec_manifest,
++            "inherited_v3_inputs":inherited_readbacks,
++            "no_old_qualification_replays":True,
+             "entry_monotonic":ENTERED,"deadline_monotonic":deadline,"policy":policy,
+             "automatic_retry":False,"deployment":"explicit local ROG CPU, not cloud"})
+         with (root/"stdout.raw").open("xb",buffering=0) as stdout,(root/"stderr.raw").open("xb",buffering=0) as stderr:
+@@ -164,32 +153,48 @@
+                 or admission.get("requested_limits")!=policy["child_limits"]
+                 or len(admission.get("affinity",[]))!=1 or (root/"science/FAILURE.json").exists()):
+             raise ValueError("The complete successful source/resources/result binding differs")
+-        if args.role=="serialization":
+-            if (result.get("fixed_cases")!=6 or result.get("passed_names")!=policy["case_names"]
+-                    or result.get("inherited_IO_manifest")!=args.io_qualification_manifest
+-                    or result.get("new_previous_IO_replays")!=0
++        if args.role=="codec":
++            if (result.get("fixed_cases")!=policy["fixed_cases"]
++                    or result.get("passed_names")!=policy["case_names"]
++                    or result.get("synthetic_Work_refusal_attempts")!=1
++                    or result.get("completed_QP_arithmetic_operations")!=0
++                    or result.get("codec_environment")!=admission.get("codec_environment")
+                     or any(result.get(k)!=0 for k in ("new_QP_solves","new_model_calls",
+-                            "old_scientific_input_reads","transcendental_calls","new_parameter_updates"))):
+-                raise ValueError("Actual six-case serialization outcome differs")
+-            execution["scientific_counts_when_not_returned"]={"serialization_cases":6,
+-                "new_QP_solves":0,"new_model_calls":0,"old_scientific_input_reads":0,
+-                "new_previous_IO_replays":0}
++                            "old_input_reads","new_parameter_updates","old_qualification_replays"))):
++                raise ValueError("Actual fixed codec/IO outcome differs")
++            execution["scientific_counts_when_not_returned"]={"codec_cases":policy["fixed_cases"],
++                "new_QP_solves":0,"new_model_calls":0,"old_input_reads":0,"old_qualification_replays":0}
+         else:
+-            wanted=84 if args.role=="assembly" else 1344
+-            heads=2 if args.role=="assembly" else 32
+             final_qp=json.loads((root/"science/QP_FINAL_COUNTERS.json").read_bytes())
+             write_json(root/"QP_FINAL_READBACK.json",final_qp)
+-            if (result["qp"]["work_counts"]["columns_completed"]!=wanted
++            storage=final_qp.get("qp_frame_storage",{})
++            sc=storage.get("counts",{});channels=storage.get("channels",{})
++            if (result["qp"]["work_counts"]["columns_completed"]!=1344
+                     or result["qp"]["work_counts"]["columns_failed"]!=0
+-                    or result["qp"]["completed_head_consumers"]!=heads
+-                    or result["qp"]["completed_head_solves"]!=heads
+-                    or result.get("io_qualification_manifest")!=args.io_qualification_manifest
+-                    or result.get("serialization_qualification_manifest")!=args.serialization_manifest
++                    or result["qp"]["completed_head_consumers"]!=32
++                    or result["qp"]["completed_head_solves"]!=32
++                    or result.get("codec_qualification_manifest")!=args.codec_manifest
++                    or result.get("previous_qualification_replays")!=0
+                     or final_qp.get("work_counts")!=result["qp"]["work_counts"]
+                     or final_qp.get("role_log",{}).get("close_succeeded") is not True
+-                    or final_qp.get("close_errors")!=[]
+-                    or (args.role=="train" and result["candidate_forward_evaluations"]!=96)):
+-                raise ValueError("Actual fixed role counts or final close differ")
++                    or final_qp.get("close_errors")!=[] or final_qp.get("storage_integrity_success") is not True
++                    or storage.get("poisoned") is not False or storage.get("first_failure") is not None
++                    or storage.get("limits")!=plan["qp_frame_limits"]
++                    or any(type(sc.get(k)) is not int or sc[k]<0 for k in (
++                        "records_attempted","records_completed","logical_bytes_generated",
++                        "logical_bytes_completed","physical_bytes_reserved","physical_bytes_verified",
++                        "write_bytes_returned"))
++                    or sc.get("records_attempted")!=sc.get("records_completed")
++                    or sc.get("logical_bytes_generated")!=sc.get("logical_bytes_completed")
++                    or sc.get("physical_bytes_reserved")!=sc.get("physical_bytes_verified")
++                    or sc.get("write_bytes_returned")!=sc.get("physical_bytes_verified")
++                    or len(channels)!=33
++                    or any(c.get("close_succeeded") is not True or c.get("close_errors")!=[]
++                           or c.get("size_observation_error") is not None
++                           or c.get("actual_file_bytes_observed")!=c.get("physical_bytes_verified")
++                           for c in channels.values())
++                    or result["candidate_forward_evaluations"]!=96):
++                raise ValueError("Actual fixed training counts/frame completeness differ")
+             execution["scientific_counts_when_not_returned"]={"physics":result["counts"],"qp":final_qp}
+         execution["science_manifest"]=manifest_identity
+         passed=True
+--- v3/gt_codec_cases.py
++++ v4/gt_codec_cases.py
+@@ -0,0 +1,293 @@
++"""Fixed pure codec/I/O cases. Save inputs and complete returns before assertions."""
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import time
++import zlib
++from checked_io import write_bytes,write_json
++from qp_store import encoded
++from qp_arithmetic import Limited
++from gt_frame_format import MAGIC,HEADER,RAW_RECORD_CAP,metadata_bytes,digest
++from gt_frame_encode import encode_record
++from gt_frame_decode import read_frame,scan_channel,scan_role,restore_role
++from gt_frame_store import Budget,FrameStore,SystemIO,StorageLimited
++from gt_v4_gate import CODEC_CASES
++
++
++def _retained(value):
++    if isinstance(value,bytes):
++        return {"bytes_hex":value.hex(),"bytes":len(value),"sha256":hashlib.sha256(value).hexdigest()}
++    if isinstance(value,dict):return {k:_retained(v) for k,v in value.items()}
++    if isinstance(value,(list,tuple)):return [_retained(x) for x in value]
++    return value
++
++
++def _error(error):
++    return {"type":type(error).__name__,"message":str(error)}
++
++
++def _invoke(operation):
++    try:return {"returned":operation(),"error":None}
++    except BaseException as error:return {"returned":None,"error":_error(error)}
++
++
++def _meta(channel="request",index=0,event=0,kind="artifact",name="A.json"):
++    return {"channel":channel,"record_index":index,"event_sequence":event,"kind":kind,"name":name}
++
++
++def _close(store):
++    return _invoke(store.close)
++
++
++def _one_channel(path,raws,*,limits=None,io_adapter=None,names=None):
++    budget=Budget(**(limits or {}));s=FrameStore(path/"request",budget,io=io_adapter)
++    returned=[]
++    try:
++        for i,raw in enumerate(raws):
++            item=_invoke(lambda i=i,raw=raw:s.append_raw("artifact",
++                names[i] if names else "A"+str(i)+".json",raw))
++            returned.append(item)
++            if item["error"] is not None:break
++    finally:closed=_close(s)
++    return {"operations":returned,"close":closed,"budget":budget.snapshot(),
++            "scan":scan_channel(s.root/"records.hqf")}
++
++
++class FaultIO(SystemIO):
++    def __init__(self,mode):
++        self.mode=mode;self.write_count=0;self.sync_count=0;self.close_count=0
++    def write(self,fd,raw):
++        self.write_count+=1
++        if self.mode=="short":return os.write(fd,raw[:17])
++        if self.mode in ("zero","raise"):
++            if self.write_count==1:return os.write(fd,raw[:17])
++            if self.mode=="zero":return 0
++            raise OSError("fixed raised-write fixture after 17 physical bytes")
++        return os.write(fd,raw)
++    def fsync(self,fd):
++        self.sync_count+=1
++        if self.mode=="close_failure" and self.sync_count>=2:
++            raise OSError("fixed close fsync fixture")
++        return os.fsync(fd)
++    def close(self,fd):
++        self.close_count+=1
++        os.close(fd)
++        if self.mode=="close_failure":raise OSError("fixed close return fixture")
++    def counters(self):
++        return {"write_calls":self.write_count,"fsync_calls":self.sync_count,"close_calls":self.close_count}
++
++
++def run(root,deadline):
++    root=Path(root);root.mkdir(parents=True,exist_ok=False)
++    outcomes=[];passed=[]
++    def case(name,inputs,operation,predicate):
++        if time.monotonic()>deadline:raise TimeoutError("Fixed codec cooperative deadline before case")
++        if name!=CODEC_CASES[len(outcomes)]:raise ValueError("Fixed case order")
++        folder=root/name;folder.mkdir()
++        for i,raw in enumerate(inputs):
++            write_bytes(folder/("INPUT_"+str(i)+".raw"),raw)
++        write_json(folder/"INTENT.json",{"case":name,"input_bytes":[len(x) for x in inputs],
++            "new_QP_solves":0,"new_model_calls":0,"no_previous_qualification_replay":True})
++        actual=_invoke(lambda:operation(folder))
++        row={"case":name,"actual":_retained(actual),"returned_before_assert":True}
++        write_json(folder/"RETURN_BEFORE_ASSERT.json",row)
++        outcomes.append(row)
++        if time.monotonic()>deadline:raise TimeoutError("Fixed deadline after return preservation")
++        if actual["error"] is not None or not predicate(actual["returned"]):
++            raise AssertionError("Fixed codec case failed; original prefix retained: "+name)
++        write_json(folder/"ASSERTION.json",{"passed":True,"case":name})
++        passed.append(name)
++
++    event=encoded({"sequence":0,"event":"fixed_return","fields":{"word":"0x1.0000000000001p+0"}})
++    artifact=encoded({"numerator_hex":"-123","denominator_hex":"1000","array":[1,2,3]})
++    def roundtrip(folder):
++        budget=Budget();s=FrameStore(folder/"qp/request",budget)
++        try:
++            s.append_raw("event","journal.jsonl",event)
++            s.append_raw("artifact","A.json",artifact)
++        finally:closed=_close(s)
++        restored=restore_role(folder/"qp",folder/"restored")
++        return {"budget":budget.snapshot(),"close":closed,"restored":restored,
++            "event_equal":(folder/"restored/request/journal.jsonl").read_bytes()==event,
++            "artifact_equal":(folder/"restored/request/A.json").read_bytes()==artifact}
++    case("roundtrip_events_artifacts",[event,artifact],roundtrip,
++         lambda r:r["event_equal"] and r["artifact_equal"] and r["restored"]["reconstruction_complete"])
++
++    repeated=b"fixed independent original\n"*(40000)
++    def repeated_frames(folder):
++        budget=Budget();s=FrameStore(folder/"qp/request",budget)
++        try:
++            s.append_raw("artifact","A.json",repeated)
++            s.append_raw("artifact","B.json",repeated)
++        finally:closed=_close(s)
++        all_bytes=(s.root/"records.hqf").read_bytes();stream=io.BytesIO(all_bytes)
++        first=read_frame(stream);offset=stream.tell();second_raw=all_bytes[offset:]
++        write_bytes(folder/"SECOND_FRAME.raw",second_raw)
++        second=read_frame(io.BytesIO(second_raw))
++        write_bytes(folder/"SECOND_DECODED.raw",second["raw"])
++        return {"budget":budget.snapshot(),"close":closed,"first_codec":first["codec"],
++            "second_codec":second["codec"],"second_equal":second["raw"]==repeated,
++            "second_sequence":second["global_sequence"]}
++    case("independent_repeated_records",[repeated],repeated_frames,
++         lambda r:r["first_codec"]==1 and r["second_codec"]==1 and r["second_equal"]
++                  and r["second_sequence"]==1)
++
++    def raw_fallback(folder):
++        frame,info=encode_record(b"x",_meta(),0)
++        write_bytes(folder/"FRAME.raw",frame)
++        decoded=read_frame(io.BytesIO(frame))
++        write_bytes(folder/"DECODED.raw",decoded["raw"])
++        return {"info":info,"equal":decoded["raw"]==b"x"}
++    case("raw_fallback",[b"x"],raw_fallback,lambda r:r["info"]["codec"]==0 and r["equal"])
++
++    def global_order(folder):
++        budget=Budget();a=FrameStore(folder/"qp/request_a",budget);b=FrameStore(folder/"qp/request_b",budget)
++        try:
++            a.append_raw("artifact","A.json",artifact);b.append_raw("artifact","A.json",artifact)
++            a.append_raw("artifact","B.json",artifact)
++        finally:closures=[_close(a),_close(b)]
++        observed=[]
++        summary=scan_role(folder/"qp",visitor=lambda rec:observed.append(
++            [rec["global_sequence"],rec["metadata"]["channel"]]))
++        return {"budget":budget.snapshot(),"closures":closures,"summary":summary,
++                "observed_in_channel_scan_order":observed}
++    case("global_channel_order",[artifact],global_order,
++         lambda r:r["summary"]["complete"] and r["summary"]["verified_frames"]==3
++         and sorted(r["observed_in_channel_scan_order"])==[[0,"request_a"],[1,"request_b"],[2,"request_a"]])
++
++    def malformed(folder,kind):
++        frame,info=encode_record(artifact,_meta(),0)
++        if kind=="header":bad=frame[:17]
++        elif kind=="payload":bad=frame[:-1]
++        else:bad=frame[:-1]+bytes([frame[-1]^1])
++        write_bytes(folder/"COMPLETE_REFERENCE_FRAME.raw",frame)
++        path=folder/"request";path.mkdir();write_bytes(path/"records.hqf",bad)
++        result=scan_channel(path/"records.hqf")
++        return {"scan":result,"complete_reference_info":info,"stored_bad_bytes":len(bad)}
++    for name,kind in (("truncated_header","header"),("truncated_payload","payload"),
++                      ("corrupted_payload","corruption")):
++        case(name,[artifact],lambda folder,kind=kind:malformed(folder,kind),
++             lambda r:not r["scan"]["complete"] and r["scan"]["verified_frames"]==0
++             and r["scan"]["error"] is not None)
++
++    def oversized(folder):
++        meta=metadata_bytes(_meta())
++        frame=HEADER.pack(MAGIC,0,len(meta),0,RAW_RECORD_CAP+1,RAW_RECORD_CAP+1,b"0"*32,digest(meta))
++        write_bytes(folder/"DECLARATION_ONLY.raw",frame)
++        class Counting(io.BytesIO):
++            def __init__(self,raw):super().__init__(raw);self.requests=[]
++            def read(self,n=-1):self.requests.append(n);return super().read(n)
++        stream=Counting(frame);actual=_invoke(lambda:read_frame(stream))
++        return {"actual":actual,"read_requests":stream.requests,"available_bytes":len(frame)}
++    case("oversized_declaration",[],oversized,
++         lambda r:r["actual"]["error"] is not None and r["read_requests"]==[HEADER.size])
++
++    bomb=b"Z"*(1<<20)
++    def decompression_bound(folder):
++        meta=metadata_bytes(_meta());payload=zlib.compress(bomb,level=1)
++        # A valid compressed stream with a falsely short uncompressed declaration.
++        declared=len(payload)+1
++        frame=HEADER.pack(MAGIC,1,len(meta),0,declared,len(payload),digest(bomb),digest(meta))+meta+payload
++        write_bytes(folder/"BAD_FRAME.raw",frame)
++        returned=_invoke(lambda:read_frame(io.BytesIO(frame)))
++        return {"actual":returned,"declared_raw_limit":declared,"true_raw_bytes":len(bomb),
++                "bounded_api_max_length":declared+1}
++    case("bounded_decompression",[bomb],decompression_bound,
++         lambda r:r["actual"]["error"] is not None and r["bounded_api_max_length"]<r["true_raw_bytes"])
++
++    for name,limits in (("logical_role_refusal",{"logical_role":len(artifact)-1}),
++                        ("logical_channel_refusal",{"logical_channel":len(artifact)-1}),
++                        ("physical_role_refusal",{"physical_role":1}),
++                        ("physical_channel_refusal",{"physical_channel":1})):
++        case(name,[artifact],lambda folder,limits=limits:_one_channel(folder,[artifact],limits=limits),
++             lambda r:r["operations"][0]["error"] is not None
++             and r["budget"]["counts"]["records_completed"]==0
++             and r["budget"]["counts"]["write_bytes_returned"]==0 and r["budget"]["poisoned"])
++
++    def writing(folder,mode):
++        fault=FaultIO(mode);out=_one_channel(folder,[artifact],io_adapter=fault)
++        out["fault_calls"]=fault.counters();return out
++    case("partial_write_completion",[artifact],lambda folder:writing(folder,"short"),
++         lambda r:r["operations"][0]["error"] is None and r["fault_calls"]["write_calls"]>1
++         and r["scan"]["complete"] and r["budget"]["counts"]["records_completed"]==1)
++    for name,mode in (("zero_write_tail","zero"),("raised_write_tail","raise")):
++        case(name,[artifact],lambda folder,mode=mode:writing(folder,mode),
++             lambda r:r["operations"][0]["error"] is not None
++             and r["budget"]["counts"]["records_completed"]==0
++             and r["budget"]["counts"]["write_bytes_returned"]==17
++             and r["scan"]["actual_file_bytes"]==17 and not r["scan"]["complete"])
++
++    def closes(folder):
++        import gt_qp_log as module
++        original=module.FrameStore;faults={}
++        def factory(path,budget):
++            fault=FaultIO("close_failure");faults[Path(path).name]=fault
++            return FrameStore(path,budget,io=fault)
++        module.FrameStore=factory
++        q=None
++        try:
++            q=module.QPLog(folder/"qp",deadline)
++            q.emit("role_return")
++            q.begin("request")
++            first=_invoke(q.end)
++            final=_invoke(q.close)
++            return {"request_close":first,"role_close":final,"final":q.result(),
++                    "faults":{k:v.counters() for k,v in faults.items()}}
++        finally:
++            module.FrameStore=original
++            # Both close() implementations physically closed before raising.
++    case("independent_close_failures",[],closes,
++         lambda r:r["request_close"]["error"] is not None and r["role_close"]["error"] is not None
++         and r["final"]["role_log"]["close_attempted"]
++         and all(x["close_calls"]==1 for x in r["faults"].values())
++         and len(r["final"]["close_errors"])>=2)
++
++    def work_refusal(folder):
++        from gt_qp_log import QPLog
++        q=QPLog(folder/"qp",deadline);q.work.total_cap=0
++        caught=None;is_limited=False
++        try:q.work.tick("arithmetic_attempts")
++        except BaseException as error:caught=_error(error);is_limited=type(error) is Limited
++        finally:closed=_invoke(q.close)
++        result=q.result()
++        stored=[]
++        scan=scan_role(folder/"qp",visitor=lambda rec:stored.append(json.loads(rec["raw"])))
++        return {"error":caught,"is_original_Limited":is_limited,"close":closed,
++                "result":result,"decoded":stored,"scan":scan}
++    case("outside_work_refusal",[],work_refusal,
++         lambda r:r["is_original_Limited"] and r["close"]["error"] is None and r["scan"]["complete"]
++         and r["result"]["work_counts"]["arithmetic_attempts"]==1
++         and r["decoded"]==[r["result"]["last_work_refusal_attempt"]])
++
++    case("duplicate_artifact",[artifact],
++         lambda folder:_one_channel(folder,[artifact,artifact],names=["A.json","A.json"]),
++         lambda r:r["operations"][0]["error"] is None and r["operations"][1]["error"] is not None
++         and r["budget"]["counts"]["records_completed"]==1 and r["scan"]["verified_frames"]==1)
++
++    def immutable(folder):
++        value={"sequence":0,"event":"return","fields":{"words":["0x1p+0"]}}
++        raw=encoded(value);write_bytes(folder/"ORIGINAL_GENERATED.raw",raw)
++        budget=Budget();s=FrameStore(folder/"qp/request",budget)
++        try:s.append_raw("event","journal.jsonl",raw)
++        finally:closed=_close(s)
++        value["fields"]["words"][0]="changed_after_return"
++        restored=restore_role(folder/"qp",folder/"restored")
++        return {"same_original":(folder/"restored/request/journal.jsonl").read_bytes()==raw,
++                "mutated_value":value,"budget":budget.snapshot(),"close":closed,"restored":restored}
++    case("immutable_original",[],immutable,
++         lambda r:r["same_original"] and r["restored"]["reconstruction_complete"])
++
++    for name,limits in (("raw_record_refusal",{"raw_record":len(artifact)-1}),
++                        ("frame_count_refusal",{"frames":0})):
++        case(name,[artifact],lambda folder,limits=limits:_one_channel(folder,[artifact],limits=limits),
++             lambda r:r["operations"][0]["error"] is not None
++             and r["budget"]["counts"]["frames_encoded"]==0
++             and r["budget"]["counts"]["write_bytes_returned"]==0)
++    if tuple(passed)!=CODEC_CASES:raise AssertionError("All fixed codec outcomes are required")
++    return {"passed":True,"role":"codec","fixed_cases":len(CODEC_CASES),"passed_names":passed,
++        "cases":outcomes,"new_QP_solves":0,"new_model_calls":0,"old_input_reads":0,
++        "new_parameter_updates":0,"old_qualification_replays":0,
++        "synthetic_Work_refusal_attempts":1,"completed_QP_arithmetic_operations":0,
++        "codec_and_IO_costs_are_not_zero_work":True}
+--- v3/gt_frame_decode.py
++++ v4/gt_frame_decode.py
+@@ -0,0 +1,195 @@
++"""Bounded independent decoder. It never imports/calls the encoder, QP, or model."""
++import hashlib
++import json
++import zlib
++from gt_frame_format import (MAGIC,HEADER,METADATA_CAP,RAW_RECORD_CAP,FRAME_CAP,
++    FRAME_COUNT_CAP,CHANNEL_COUNT_CAP,PHYSICAL_CHANNEL_CAP,LOGICAL_CHANNEL_CAP,LOGICAL_ROLE_CAP,
++    PHYSICAL_ROLE_CAP,metadata_bytes,positive_limit)
++
++
++class FrameError(ValueError):
++    pass
++
++
++class IncompleteFrame(FrameError):
++    pass
++
++
++def _read_exact(handle,size):
++    if type(size) is not int or not 0<=size<=FRAME_CAP:
++        raise FrameError("Bounded read length required before allocation")
++    parts=[];remaining=size
++    while remaining:
++        item=handle.read(min(remaining,1<<20))
++        if not isinstance(item,bytes):
++            raise FrameError("Binary input stream required")
++        if not item:
++            raise IncompleteFrame("The stored tail ends before its declared frame length")
++        if len(item)>remaining:
++            raise FrameError("Input stream exceeded its requested bound")
++        parts.append(item);remaining-=len(item)
++    return b"".join(parts)
++
++
++def _header(raw,raw_cap,physical_remaining):
++    if len(raw)!=HEADER.size:
++        raise IncompleteFrame("Incomplete fixed frame header")
++    magic,codec,meta_len,ordinal,raw_len,payload_len,raw_sha,meta_sha=HEADER.unpack(raw)
++    if (HEADER.pack(magic,codec,meta_len,ordinal,raw_len,payload_len,raw_sha,meta_sha)!=raw
++            or magic!=MAGIC or codec not in (0,1) or not 0<meta_len<=METADATA_CAP
++            or not 0<raw_len<=raw_cap or not 0<payload_len<=raw_len
++            or ordinal>=FRAME_COUNT_CAP
++            or (codec==0 and payload_len!=raw_len)
++            or (codec==1 and payload_len>=raw_len)):
++        raise FrameError("Invalid bounded frame declaration")
++    total=HEADER.size+meta_len+payload_len
++    if total>physical_remaining or total>FRAME_CAP:
++        raise FrameError("Declared frame exceeds the admitted physical prefix")
++    return codec,meta_len,ordinal,raw_len,payload_len,raw_sha,meta_sha,total
++
++
++def read_frame(handle,*,raw_cap=RAW_RECORD_CAP,physical_remaining=PHYSICAL_CHANNEL_CAP):
++    """None only at exact EOF. Declaration checks precede payload read/decompression."""
++    positive_limit(raw_cap,RAW_RECORD_CAP)
++    positive_limit(physical_remaining,PHYSICAL_ROLE_CAP,allow_zero=True)
++    start=handle.tell()
++    first=handle.read(HEADER.size)
++    if first==b"":
++        return None
++    if not isinstance(first,bytes):
++        raise FrameError("Binary input stream required")
++    if len(first)<HEADER.size:
++        first+=_read_exact(handle,HEADER.size-len(first))
++    codec,ml,ordinal,rl,pl,rsha,msha,total=_header(first,raw_cap,physical_remaining)
++    meta_raw=_read_exact(handle,ml)
++    if hashlib.sha256(meta_raw).digest()!=msha:
++        raise FrameError("Metadata digest differs")
++    try:
++        meta=json.loads(meta_raw)
++        if metadata_bytes(meta)!=meta_raw:
++            raise FrameError("Metadata is not the exact canonical format")
++    except (UnicodeError,ValueError,TypeError) as error:
++        raise FrameError("Invalid frame metadata") from error
++    payload=_read_exact(handle,pl)
++    if codec==0:
++        raw=payload
++    else:
++        decoder=zlib.decompressobj(15)
++        # At most the admitted record length plus one detection byte is returned.
++        # No unbounded flush, second stream, or dictionary is admitted.
++        try:raw=decoder.decompress(payload,rl+1)
++        except zlib.error as error:raise FrameError("Invalid independent zlib stream") from error
++        if (len(raw)!=rl or not decoder.eof or decoder.unused_data
++                or decoder.unconsumed_tail):
++            raise FrameError("Compressed stream exceeds/does not equal its declared record")
++    if len(raw)!=rl or hashlib.sha256(raw).digest()!=rsha:
++        raise FrameError("Logical record length or digest differs")
++    return {"metadata":meta,"global_sequence":ordinal,"raw":raw,"raw_sha256":rsha.hex(),
++            "codec":codec,"offset":start,"physical_bytes":total,"logical_bytes":rl}
++
++
++def scan_channel(path,*,raw_cap=RAW_RECORD_CAP,physical_cap=PHYSICAL_CHANNEL_CAP,
++                 logical_cap=LOGICAL_CHANNEL_CAP,visitor=None):
++    """Read only; returns a verified complete prefix and an explicit invalid tail."""
++    from pathlib import Path
++    positive_limit(physical_cap,PHYSICAL_CHANNEL_CAP,allow_zero=True)
++    positive_limit(logical_cap,LOGICAL_CHANNEL_CAP,allow_zero=True)
++    positive_limit(raw_cap,RAW_RECORD_CAP)
++    p=Path(path)
++    result={"path":str(p),"complete":False,"verified_frames":0,"verified_events":0,
++        "logical_bytes":0,"verified_physical_bytes":0,"actual_file_bytes":p.stat().st_size,
++        "last_global_sequence":None,"channel":p.parent.name,"error":None}
++    names=set();last=-1
++    try:
++        if result["actual_file_bytes"]>physical_cap:
++            raise FrameError("Actual channel exceeds the physical cap")
++        with p.open("rb") as stream:
++            while True:
++                rec=read_frame(stream,raw_cap=raw_cap,
++                    physical_remaining=physical_cap-result["verified_physical_bytes"])
++                if rec is None:break
++                m=rec["metadata"]
++                if (m["channel"]!=p.parent.name or m["record_index"]!=result["verified_frames"]
++                        or m["event_sequence"]!=result["verified_events"]
++                        or rec["global_sequence"]<=last
++                        or result["verified_frames"]>=FRAME_COUNT_CAP
++                        or result["logical_bytes"]+rec["logical_bytes"]>logical_cap):
++                    raise FrameError("Channel identity/order/logical quota differs")
++                if m["kind"]=="artifact":
++                    if any(m["name"]==old or m["name"].startswith(old+"/")
++                           or old.startswith(m["name"]+"/") for old in names|{"journal.jsonl"}):
++                        raise FrameError("Duplicate/conflicting logical artifact")
++                    names.add(m["name"])
++                else:
++                    event=json.loads(rec["raw"])
++                    if (type(event) is not dict or set(event)!={"sequence","event","fields"}
++                            or type(event["sequence"]) is not int
++                            or event["sequence"]!=result["verified_events"]
++                            or type(event["event"]) is not str or type(event["fields"]) is not dict):
++                        raise FrameError("Logical journal sequence/shape differs")
++                if visitor is not None:visitor(rec)
++                result["verified_frames"]+=1
++                result["verified_events"]+=m["kind"]=="event"
++                result["logical_bytes"]+=rec["logical_bytes"]
++                result["verified_physical_bytes"]+=rec["physical_bytes"]
++                last=rec["global_sequence"];result["last_global_sequence"]=last
++        result["complete"]=result["verified_physical_bytes"]==result["actual_file_bytes"]
++    except (FrameError,OSError,ValueError,UnicodeError) as error:
++        result["error"]={"type":type(error).__name__,"message":str(error)}
++    return result
++
++
++def scan_role(root,visitor=None):
++    """Global order is checked across channels without reconstructing model arrays."""
++    from pathlib import Path
++    root=Path(root);summaries=[];ordinals={};total_raw=0;total_physical=0
++    def checked(rec):
++        nonlocal total_raw,total_physical
++        index=rec["global_sequence"]
++        if index in ordinals:raise FrameError("Repeated global sequence")
++        total_raw+=rec["logical_bytes"];total_physical+=rec["physical_bytes"]
++        if total_raw>LOGICAL_ROLE_CAP or total_physical>PHYSICAL_ROLE_CAP:
++            raise FrameError("Role cap differs")
++        ordinals[index]=(rec["metadata"]["channel"],rec["metadata"]["record_index"])
++        if visitor is not None:visitor(rec)
++    paths=sorted(root.glob("*/records.hqf"))
++    if len(paths)>CHANNEL_COUNT_CAP:raise FrameError("Fixed32 requests plus role channel cap")
++    for path in paths:summaries.append(scan_channel(path,visitor=checked))
++    contiguous=sorted(ordinals)==list(range(len(ordinals)))
++    complete=all(s["complete"] for s in summaries) and contiguous
++    return {"complete":complete,"channels":summaries,"global_sequence_contiguous":contiguous,
++        "verified_frames":len(ordinals),"logical_bytes":total_raw,
++        "verified_physical_bytes":total_physical,"scope":"stored prefix only, not an execution-success claim"}
++
++
++def restore_role(root,output):
++    """Create-only lossless reconstruction. A returned prefix is not a successful run."""
++    import os
++    from pathlib import Path
++    from checked_io import write_bytes,write_all
++    root=Path(root);output=Path(output);output.mkdir(parents=True,exist_ok=False)
++    journals={};errors=[];summary=None
++    try:
++        paths=sorted(root.glob("*/records.hqf"))
++        if len(paths)>CHANNEL_COUNT_CAP:raise FrameError("Fixed channel cap")
++        for path in paths:
++            target=output/path.parent.name;target.mkdir()
++            journals[path.parent.name]=os.open(target/"journal.jsonl",os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
++        def retain(rec):
++            m=rec["metadata"];target=output/m["channel"]
++            if m["kind"]=="event":
++                write_all(journals[m["channel"]],rec["raw"])
++            else:
++                destination=target/m["name"];destination.parent.mkdir(parents=True,exist_ok=True)
++                write_bytes(destination,rec["raw"])
++        summary=scan_role(root,visitor=retain)
++    finally:
++        for channel,fd in journals.items():
++            try:os.fsync(fd)
++            except BaseException as error:errors.append({"channel":channel,"stage":"fsync","error":repr(error)})
++            try:os.close(fd)
++            except BaseException as error:errors.append({"channel":channel,"stage":"close","error":repr(error)})
++    if summary is None:raise FrameError("No complete decoder summary")
++    summary["restore_errors"]=errors
++    summary["reconstruction_complete"]=summary["complete"] and not errors
++    return summary
+--- v3/gt_frame_encode.py
++++ v4/gt_frame_encode.py
+@@ -0,0 +1,26 @@
++"""Independent zlib/raw frame encoder; exact input is the legacy qp_store byte string."""
++import io
++import zlib
++from gt_frame_format import (MAGIC,HEADER,RAW_RECORD_CAP,FRAME_COUNT_CAP,
++                             metadata_bytes,digest,positive_limit)
++from gt_frame_decode import read_frame
++
++
++def encode_record(raw,metadata,ordinal,*,raw_cap=RAW_RECORD_CAP):
++    positive_limit(raw_cap,RAW_RECORD_CAP)
++    if type(raw) is not bytes or not 0<len(raw)<=raw_cap:
++        raise ValueError("A complete bounded original byte record is required")
++    if type(ordinal) is not int or not 0<=ordinal<FRAME_COUNT_CAP:
++        raise ValueError("Global record sequence cap")
++    meta=metadata_bytes(metadata)
++    compressor=zlib.compressobj(level=1,wbits=15)
++    compressed=compressor.compress(raw)+compressor.flush(zlib.Z_FINISH)
++    codec=1 if len(compressed)<len(raw) else 0
++    payload=compressed if codec else raw
++    frame=HEADER.pack(MAGIC,codec,len(meta),ordinal,len(raw),len(payload),digest(raw),digest(meta))+meta+payload
++    # Validate before durable write. This is a codec cost, not a QP call.
++    recovered=read_frame(io.BytesIO(frame),raw_cap=raw_cap,physical_remaining=len(frame))
++    if recovered is None or recovered["raw"]!=raw or recovered["metadata"]!=metadata:
++        raise ValueError("Independent frame self-read differs from the complete original")
++    return frame,{"codec":codec,"logical_bytes":len(raw),"payload_bytes":len(payload),
++                  "physical_bytes":len(frame),"raw_sha256":digest(raw).hex()}
+--- v3/gt_frame_format.py
++++ v4/gt_frame_format.py
+@@ -0,0 +1,76 @@
++"""Fixed v4 independent-record wire format. No model or QP implementation."""
++import hashlib
++import json
++import re
++import struct
++
++MAGIC=b"GTQPF4\r\n"
++HEADER=struct.Struct("<8sB3xIQQQ32s32s")
++METADATA_CAP=2048
++RAW_RECORD_CAP=64<<20
++PHYSICAL_ROLE_CAP=256<<20
++PHYSICAL_CHANNEL_CAP=64<<20
++LOGICAL_ROLE_CAP=1<<30
++LOGICAL_CHANNEL_CAP=64<<20
++FRAME_COUNT_CAP=1<<20
++CHANNEL_COUNT_CAP=33
++FRAME_CAP=HEADER.size+METADATA_CAP+RAW_RECORD_CAP
++WIRE_SCHEMA="hepta.qp-record-frame.v4"
++
++
++def positive_limit(value,maximum,allow_zero=False):
++    if type(value) is not int or value<0 or (value==0 and not allow_zero) or value>maximum:
++        raise ValueError("A fixed bounded integer limit is required")
++    return value
++
++
++def channel_name(value):
++    if type(value) is not str or re.fullmatch("[a-z0-9_-]{1,128}",value) is None:
++        raise ValueError("Fixed safe channel name required")
++    return value
++
++
++def artifact_name(value):
++    if (type(value) is not str or not value or len(value)>256 or "\\" in value
++            or value.startswith("/") or any(ord(c)<32 for c in value)
++            or any(p in ("",".","..") for p in value.split("/"))
++            or value in ("journal.jsonl","records.hqf")):
++        raise ValueError("Safe distinct logical artifact name required")
++    return value
++
++
++def metadata_bytes(value):
++    if type(value) is not dict or set(value)!={"channel","kind","name","record_index","event_sequence"}:
++        raise ValueError("Exact frame metadata fields required")
++    channel_name(value["channel"])
++    for key in ("record_index","event_sequence"):
++        if type(value[key]) is not int or not 0<=value[key]<FRAME_COUNT_CAP:
++            raise ValueError("Bounded local record/event sequence required")
++    if value["kind"]=="event":
++        if value["name"]!="journal.jsonl":
++            raise ValueError("An event belongs to the logical journal")
++    elif value["kind"]=="artifact":
++        artifact_name(value["name"])
++    else:
++        raise ValueError("Unknown frame kind")
++    raw=(json.dumps(value,sort_keys=True,ensure_ascii=False,allow_nan=False,
++                    separators=(",",":"))+"\n").encode("utf-8")
++    if len(raw)>METADATA_CAP:
++        raise ValueError("Frame metadata cap")
++    return raw
++
++
++def digest(raw):
++    return hashlib.sha256(raw).digest()
++
++
++def environment_identity():
++    import sys
++    import zlib
++    from pathlib import Path
++    path=Path(zlib.__file__).resolve()
++    return {"wire_schema":WIRE_SCHEMA,"python":sys.version,
++        "zlib_version":zlib.ZLIB_VERSION,"zlib_runtime_version":zlib.ZLIB_RUNTIME_VERSION,
++        "zlib_extension_path":str(path),"zlib_extension_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
++        "zlib_level":1,"zlib_wbits":15,"cross_record_dictionary":False,
++        "raw_fallback_if_compressed_not_smaller":True}
+--- v3/gt_frame_store.py
++++ v4/gt_frame_store.py
+@@ -0,0 +1,210 @@
++"""Durable bounded frame channels. Logical generated bytes and physical I/O are distinct."""
++import hashlib
++import os
++from pathlib import Path
++from gt_frame_format import (RAW_RECORD_CAP,PHYSICAL_ROLE_CAP,PHYSICAL_CHANNEL_CAP,
++    LOGICAL_ROLE_CAP,LOGICAL_CHANNEL_CAP,FRAME_COUNT_CAP,CHANNEL_COUNT_CAP,channel_name,artifact_name,positive_limit)
++from gt_frame_encode import encode_record
++
++
++class StorageLimited(RuntimeError):
++    pass
++
++
++class FrameCloseError(OSError):
++    def __init__(self,errors):
++        self.errors=[dict(x) for x in errors]
++        super().__init__(repr(self.errors))
++
++
++class SystemIO:
++    write=staticmethod(os.write)
++    pread=staticmethod(os.pread)
++    fsync=staticmethod(os.fsync)
++    close=staticmethod(os.close)
++    fstat=staticmethod(os.fstat)
++
++
++def write_all_counted(fd,raw,on_progress,writer=os.write):
++    view=memoryview(raw);offset=0
++    while offset<len(view):
++        count=writer(fd,view[offset:])
++        if type(count) is not int or not 0<count<=len(view)-offset:
++            raise OSError("Zero/None/invalid progress on a frame write")
++        offset+=count;on_progress(count)
++    return offset
++
++
++class Budget:
++    """Production uses defaults. Tests may only tighten; no quota is refunded."""
++    def __init__(self,*,physical_role=PHYSICAL_ROLE_CAP,physical_channel=PHYSICAL_CHANNEL_CAP,
++                 logical_role=LOGICAL_ROLE_CAP,logical_channel=LOGICAL_CHANNEL_CAP,
++                 raw_record=RAW_RECORD_CAP,frames=FRAME_COUNT_CAP):
++        self.limits={"physical_role":positive_limit(physical_role,PHYSICAL_ROLE_CAP,True),
++            "physical_channel":positive_limit(physical_channel,PHYSICAL_CHANNEL_CAP,True),
++            "logical_role":positive_limit(logical_role,LOGICAL_ROLE_CAP,True),
++            "logical_channel":positive_limit(logical_channel,LOGICAL_CHANNEL_CAP,True),
++            "raw_record":positive_limit(raw_record,RAW_RECORD_CAP),
++            "frames":positive_limit(frames,FRAME_COUNT_CAP,True)}
++        self.counts={k:0 for k in ("records_attempted","records_completed","logical_bytes_generated",
++            "logical_bytes_admitted","logical_bytes_completed","encode_attempts","frames_encoded","codec_roundtrip_checks",
++            "physical_bytes_generated","physical_bytes_reserved","write_bytes_returned",
++            "physical_bytes_verified","write_calls","pread_calls","fsync_calls","close_calls")}
++        self.channels={};self.poisoned=False;self.first_failure=None;self.last_attempt=None
++
++    def fail(self,stage,error,channel):
++        self.poisoned=True
++        item={"stage":stage,"channel":channel,"type":type(error).__name__,"message":str(error)}
++        if self.first_failure is None:self.first_failure=item
++        if self.last_attempt is not None:
++            self.last_attempt["failed_stage"]=stage
++            self.last_attempt["error"]=item
++        return item
++
++    def snapshot(self):
++        return {"limits":dict(self.limits),"counts":dict(self.counts),
++            "poisoned":self.poisoned,"first_failure":self.first_failure,
++            "last_attempt":None if self.last_attempt is None else dict(self.last_attempt),
++            "channels":{k:v.snapshot() for k,v in self.channels.items()},
++            "actual_physical_bytes_observed":None if any(v.size_observation_error is not None
++                for v in self.channels.values()) else sum(v.actual_file_bytes_observed for v in self.channels.values()),
++            "logical_generated_is_not_a_durable_bytes_claim":True,
++            "reserved_physical_bytes_are_never_refunded":True}
++
++
++class FrameStore:
++    def __init__(self,root,budget,*,io=None):
++        self.root=Path(root);self.name=channel_name(self.root.name)
++        if (not isinstance(budget,Budget) or self.name in budget.channels or budget.poisoned
++                or len(budget.channels)>=CHANNEL_COUNT_CAP):
++            raise ValueError("A new channel under the same live budget is required")
++        self.budget=budget;self.io=SystemIO() if io is None else io
++        self.root.mkdir(parents=True,exist_ok=False)
++        self.fd=os.open(self.root/"records.hqf",os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
++        self.sequence=0;self.frames=0;self.bytes=0;self.logical_generated=0
++        self.logical_admitted=0;self.physical_reserved=0;self.physical_generated=0
++        self.write_bytes_returned=0;self.physical_verified=0
++        self.actual_file_bytes_observed=0;self.size_observation_error=None;self.size_observation_errors=[]
++        self.close_attempted=False;self.close_succeeded=False;self.close_errors=[]
++        self.names=set();budget.channels[self.name]=self
++
++    def _observe_size(self):
++        try:
++            self.actual_file_bytes_observed=self.io.fstat(self.fd).st_size
++            return None
++        except BaseException as error:
++            item={"type":type(error).__name__,"message":str(error)}
++            self.size_observation_errors.append(item)
++            if self.size_observation_error is None:self.size_observation_error=item
++            return error
++
++    def _written(self,count):
++        self.write_bytes_returned+=count
++        self.budget.counts["write_bytes_returned"]+=count
++
++    def _write(self,fd,view):
++        self.budget.counts["write_calls"]+=1
++        return self.io.write(fd,view)
++
++    def append_raw(self,kind,name,raw):
++        if self.close_attempted or self.budget.poisoned:
++            raise StorageLimited("No append after finalization or a failed frame attempt")
++        stage="record_validation";b=self.budget;c=b.counts
++        b.last_attempt={"channel":self.name,"completed":False,"raw_bytes_durably_verified":False}
++        try:
++            if type(raw) is not bytes or not raw:
++                raise ValueError("Complete nonempty legacy encoded bytes required")
++            ordinal=c["records_attempted"];c["records_attempted"]+=1
++            c["logical_bytes_generated"]+=len(raw);self.logical_generated+=len(raw)
++            meta={"channel":self.name,"kind":kind,"name":name,
++                  "record_index":self.frames,"event_sequence":self.sequence}
++            b.last_attempt={"global_sequence":ordinal,"channel":self.name,"metadata":meta,
++                "logical_bytes":len(raw),"raw_sha256":hashlib.sha256(raw).hexdigest(),
++                "logical_admitted":False,"frame_encoded":False,"physical_reserved":False,
++                "write_complete":False,"fsync_returned":False,"readback_equal":False,
++                "completed":False,"raw_bytes_durably_verified":False}
++            if kind=="artifact":
++                artifact_name(name)
++                if any(name==old or name.startswith(old+"/") or old.startswith(name+"/")
++                       for old in self.names|{"journal.jsonl"}):
++                    raise FileExistsError("Logical artifact namespace already exists: "+name)
++            elif kind!="event" or name!="journal.jsonl":
++                raise ValueError("Exact event/artifact kind required")
++            stage="raw_admission"
++            if (ordinal>=b.limits["frames"] or len(raw)>b.limits["raw_record"]
++                    or c["logical_bytes_admitted"]+len(raw)>b.limits["logical_role"]
++                    or self.logical_admitted+len(raw)>b.limits["logical_channel"]):
++                raise StorageLimited("New logical/raw/frame-count cap; no sampling or refund")
++            c["logical_bytes_admitted"]+=len(raw);self.logical_admitted+=len(raw)
++            b.last_attempt["logical_admitted"]=True
++            stage="encode";c["encode_attempts"]+=1
++            frame,info=encode_record(raw,meta,ordinal,raw_cap=b.limits["raw_record"])
++            c["frames_encoded"]+=1;c["codec_roundtrip_checks"]+=1
++            c["physical_bytes_generated"]+=len(frame);self.physical_generated+=len(frame)
++            b.last_attempt.update(frame_encoded=True,frame_sha256=hashlib.sha256(frame).hexdigest(),
++                                  physical_bytes=len(frame),codec=info["codec"])
++            stage="physical_admission"
++            if (c["physical_bytes_reserved"]+len(frame)>b.limits["physical_role"]
++                    or self.physical_reserved+len(frame)>b.limits["physical_channel"]):
++                raise StorageLimited("Unchanged physical role/request cap; no partial admission")
++            c["physical_bytes_reserved"]+=len(frame);self.physical_reserved+=len(frame)
++            b.last_attempt["physical_reserved"]=True
++            stage="write"
++            start=self.write_bytes_returned
++            write_all_counted(self.fd,frame,self._written,self._write)
++            b.last_attempt["write_complete"]=True
++            stage="fsync";c["fsync_calls"]+=1;self.io.fsync(self.fd)
++            b.last_attempt["fsync_returned"]=True
++            stage="readback";offset=0
++            while offset<len(frame):
++                c["pread_calls"]+=1
++                got=self.io.pread(self.fd,min(1<<20,len(frame)-offset),start+offset)
++                if (not isinstance(got,bytes) or not got or len(got)>min(1<<20,len(frame)-offset)
++                        or got!=frame[offset:offset+len(got)]):
++                    raise OSError("Durable frame readback differs/has no progress")
++                offset+=len(got)
++            b.last_attempt["readback_equal"]=True
++            stage="size_readback"
++            size_error=self._observe_size()
++            if size_error is not None:raise size_error
++            c["records_completed"]+=1;c["logical_bytes_completed"]+=len(raw)
++            c["physical_bytes_verified"]+=len(frame)
++            self.frames+=1;self.bytes+=len(raw);self.physical_verified+=len(frame)
++            if kind=="event":self.sequence+=1
++            else:self.names.add(name)
++            b.last_attempt.update(completed=True,raw_bytes_durably_verified=True)
++            return info
++        except BaseException as error:
++            self._observe_size();b.fail(stage,error,self.name)
++            raise
++
++    def close(self):
++        if self.close_attempted:
++            raise FrameCloseError([{"stage":"duplicate_close","type":"RuntimeError","message":"No retry"}])
++        self.close_attempted=True
++        size_error=self._observe_size()
++        if size_error is not None:
++            self.close_errors.append({"stage":"fstat","type":type(size_error).__name__,"message":str(size_error)})
++        try:
++            self.budget.counts["fsync_calls"]+=1;self.io.fsync(self.fd)
++        except BaseException as error:
++            self.close_errors.append({"stage":"fsync","type":type(error).__name__,"message":str(error)})
++        try:
++            self.budget.counts["close_calls"]+=1;self.io.close(self.fd)
++        except BaseException as error:
++            self.close_errors.append({"stage":"close","type":type(error).__name__,"message":str(error)})
++        self.close_succeeded=not self.close_errors
++        if self.close_errors:
++            error=FrameCloseError(self.close_errors);self.budget.fail("close",error,self.name);raise error
++
++    def snapshot(self):
++        return {"directory":self.name,"records":self.sequence,"frames":self.frames,
++            "logical_bytes_generated":self.logical_generated,"logical_bytes_admitted":self.logical_admitted,
++            "logical_bytes_completed":self.bytes,"physical_bytes_generated":self.physical_generated,
++            "physical_bytes_reserved":self.physical_reserved,"write_bytes_returned":self.write_bytes_returned,
++            "physical_bytes_verified":self.physical_verified,
++            "actual_file_bytes_observed":self.actual_file_bytes_observed,
++            "size_observation_error":self.size_observation_error,
++            "size_observation_errors":[dict(x) for x in self.size_observation_errors],
++            "close_attempted":self.close_attempted,"close_succeeded":self.close_succeeded,
++            "close_errors":[dict(x) for x in self.close_errors]}
+--- v3/gt_qp_log.py
++++ v4/gt_qp_log.py
+@@ -1,10 +1,13 @@
+-"""One charged Work and durable request/role channels under one original-prefix cap."""
++"""One unchanged charged Work; new lossless frame storage under distinct byte caps."""
+ import json
+ from pathlib import Path
+ from qp_arithmetic import Work
+-from qp_store import Store, encoded
++from qp_store import encoded
++from gt_frame_store import Budget, FrameStore
++from gt_frame_format import PHYSICAL_ROLE_CAP, LOGICAL_ROLE_CAP
+ 
+-TOTAL_LOG_CAP=256<<20
++TOTAL_LOG_CAP=PHYSICAL_ROLE_CAP
++TOTAL_LOGICAL_CAP=LOGICAL_ROLE_CAP
+ 
+ 
+ class LogFinalizationError(RuntimeError):
+@@ -16,17 +19,13 @@
+ class QPLog:
+     def __init__(self,root,deadline):
+         self.root=Path(root);self.root.mkdir(parents=True,exist_ok=False)
+-        self.role_events=Store(self.root/"role_events")
+-        self.current=None;self.used=0;self.requests=0;self.consumers=0
++        self.storage=Budget()
++        self.role_events=FrameStore(self.root/"role_events",self.storage)
++        self.current=None;self.requests=0;self.consumers=0
+         self.work=Work(deadline=deadline,emit=self.emit)
+         self.finished=[];self.close_errors=[]
+         self.role_close_attempted=False;self.role_close_succeeded=False
+         self.last_work_refusal_bytes=None
+-
+-    def _charge(self,raw):
+-        if self.used+len(raw)>TOTAL_LOG_CAP:
+-            raise RuntimeError("Aggregate QP original-prefix cap; no reset or refund")
+-        self.used+=len(raw)
+ 
+     def begin(self,name):
+         if (self.current is not None or self.work.head_start is not None or self.work.column is not None
+@@ -34,7 +33,7 @@
+             raise ValueError("An earlier request is active or the role has ended")
+         if not name or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789_-" for c in name):
+             raise ValueError("Fixed QP request directory")
+-        self.current=Store(self.root/name)
++        self.current=FrameStore(self.root/name,self.storage)
+         self.emit("request_opened",name=name,global_before=dict(self.work.counts))
+ 
+     def emit(self,event_name,**fields):
+@@ -47,14 +46,12 @@
+             # If logging itself fails, the final counter receipt retains this
+             # attempted rejection without claiming the journal write completed.
+             self.last_work_refusal_bytes=raw
+-        self._charge(raw)
+-        destination.event(event_name,**fields)
++        destination.append_raw("event","journal.jsonl",raw)
+ 
+     def save(self,name,value):
+         if self.current is None or self.role_close_attempted:
+             raise RuntimeError("A request is required for its complete saved artifact")
+-        self._charge(encoded(value))
+-        self.current.save(name,value)
++        self.current.append_raw("artifact",name,encoded(value))
+ 
+     def end(self):
+         if self.current is None:
+@@ -73,8 +70,9 @@
+                     "directory":current.root.name,"type":type(retained).__name__,"message":str(retained)})
+             raise
+         finally:
+-            self.finished.append({"directory":current.root.name,"records":current.sequence,
+-                                  "bytes":current.bytes,"close_succeeded":closed})
++            self.finished.append({**current.snapshot(),"bytes":current.bytes,
++                                  "bytes_unit":"logical completed original bytes",
++                                  "close_succeeded":closed})
+ 
+     def close(self):
+         if self.role_close_attempted:
+@@ -101,10 +99,16 @@
+ 
+     def result(self):
+         return {"work_counts":dict(self.work.counts),"completed_head_solves":self.requests,
+-            "completed_head_consumers":self.consumers,"actual_qp_log_bytes_attempted":self.used,
+-            "log_cap":TOTAL_LOG_CAP,"request_logs":list(self.finished),
++            "completed_head_consumers":self.consumers,
++            "actual_qp_log_bytes_attempted":self.storage.counts["logical_bytes_generated"],
++            "actual_qp_log_bytes_attempted_unit":"logical generated bytes; not physical storage",
++            "log_cap":TOTAL_LOG_CAP,"log_cap_unit":"reserved physical frame bytes",
++            "logical_log_cap":TOTAL_LOGICAL_CAP,"request_logs":list(self.finished),
++            "qp_frame_storage":self.storage.snapshot(),
++            "storage_integrity_success":not self.storage.poisoned and not self.close_errors,
+             "role_log":{"directory":"role_events","records":self.role_events.sequence,
+-                "bytes":self.role_events.bytes,"close_attempted":self.role_close_attempted,
++                "bytes":self.role_events.bytes,"bytes_unit":"logical completed original bytes",
++                "physical_bytes":self.role_events.physical_verified,"close_attempted":self.role_close_attempted,
+                 "close_succeeded":self.role_close_succeeded},
+             "close_errors":[dict(x) for x in self.close_errors],
+             "last_work_refusal_attempt":None if self.last_work_refusal_bytes is None
+--- v3/gt_v4_gate.py
++++ v4/gt_v4_gate.py
+@@ -0,0 +1,112 @@
++"""Pinned old evidence is inherited explicitly; the new frame logger has its own gate."""
++import json
++from pathlib import Path
++from gt_identity import manifest
++from gt_retained import identity
++from gt_v3_gate import serialization_qualified,new_assembly
++from gt_frame_format import environment_identity
++
++CODEC_CASES=("roundtrip_events_artifacts","independent_repeated_records","raw_fallback",
++    "global_channel_order","truncated_header","truncated_payload","corrupted_payload",
++    "oversized_declaration","bounded_decompression","logical_role_refusal",
++    "logical_channel_refusal","physical_role_refusal","physical_channel_refusal",
++    "partial_write_completion","zero_write_tail","raised_write_tail",
++    "independent_close_failures","outside_work_refusal","duplicate_artifact","immutable_original",
++    "raw_record_refusal","frame_count_refusal")
++
++
++def _json(path):
++    return json.loads(Path(path).read_bytes())
++
++
++def _prior_outer(root,role,pin,source_root,runtime):
++    root=Path(root).resolve();wanted=pin[role]
++    files=manifest(root,"FILE_MANIFEST.json",wanted["outer_manifest"],exact=True)
++    fm=_json(root/"FILE_MANIFEST.json")
++    execution=_json(root/"EXECUTION.json")
++    outer=_json(root/"OUTER_ADMISSION.json")
++    child=_json(root/"science/ADMISSION.json")
++    process=_json(root/"science/PROCESS.json")
++    inner=_json(root/"science/FILE_MANIFEST.json")
++    manifest(root/"science","FILE_MANIFEST.json",wanted["science_manifest"],exact=True)
++    sf=manifest(root/"source","SOURCE_MANIFEST.json",pin["source_manifest"],exact=True)
++    ef=manifest(root/"executor","EXECUTOR_MANIFEST.json",pin["executor_manifest"],exact=True)
++    if ((root/"source/SOURCE_MANIFEST.json").read_bytes()
++            !=(source_root/pin["source_manifest_original"]).read_bytes()
++            or (root/"executor/EXECUTOR_MANIFEST.json").read_bytes()
++            !=(source_root/pin["executor_manifest_original"]).read_bytes()
++            or sf!=pin["old_source_file_map"]):
++        raise ValueError("Pinned original complete v3 source/executor manifest differs")
++    if (fm.get("inventory_errors")!=[] or inner.get("finalization_errors")!=[]
++            or identity((root/"EXECUTION.json").read_bytes())["sha256"]!=wanted["execution_sha256"]
++            or execution.get("role")!=role or execution.get("child_started") is not True
++            or execution.get("child_terminal") is not True or execution.get("child_returncode")!=0
++            or execution.get("science_passed") is not True or execution.get("error") is not None
++            or execution.get("timed_out") is not False or execution.get("automatic_retry") is not False
++            or execution.get("science_manifest",{}).get("sha256")!=wanted["science_manifest"]
++            or outer.get("source_commit")!=pin["source_commit"]
++            or outer.get("source_manifest")!=pin["source_manifest"]
++            or outer.get("executor_manifest")!=pin["executor_manifest"]
++            or outer.get("role")!=role or outer.get("source_snapshot_checked") is not True
++            or child.get("role")!=role or child.get("source_commit")!=pin["source_commit"]
++            or child.get("source_manifest")!=pin["source_manifest"] or child.get("source_files")!=sf
++            or child.get("environment")!=runtime
++            or child.get("actual_limits")!=pin["old_roles"][role]["child_limits"]
++            or child.get("requested_limits")!=pin["old_roles"][role]["child_limits"]
++            or len(child.get("affinity",[]))!=1
++            or process.get("status")!="PASSED" or process.get("failure_type") is not None
++            or process.get("finalization_errors")!=[]
++            or any((root/n).exists() for n in ("OUTER_FAILURE.json","science/FAILURE.json",
++                                             "science/FINALIZATION_ERRORS.json"))):
++        raise ValueError("Complete pinned old gate execution/control differs")
++    return {"outer_manifest":wanted["outer_manifest"],"science_manifest":wanted["science_manifest"],
++        "outer_payloads":len(files),"source_members":len(sf),"executor_members":len(ef),
++        "checked_inner_and_outer_control_records":True,
++        "authoritative_h_job_exit_remains_separately_reviewed":True}
++
++
++def inherited_v3(serialization_root,assembly_root,source_root,runtime):
++    source_root=Path(source_root).resolve();pin=_json(source_root/"INHERITED_V3.json")
++    for name,wanted in pin["unchanged_members"].items():
++        if identity((source_root/name).read_bytes())!=wanted:
++            raise ValueError("An inherited numerical/report module changed: "+name)
++    serial=_prior_outer(serialization_root,"serialization",pin,source_root,runtime)
++    assembly=_prior_outer(assembly_root,"assembly",pin,source_root,runtime)
++    sq=serialization_qualified(Path(serialization_root)/"science",pin["serialization"]["science_manifest"],
++        pin["source_manifest"],pin["source_commit"],runtime,pin["io_manifest"])
++    aq=new_assembly(Path(assembly_root)/"science",pin["assembly"]["science_manifest"],
++        pin["source_manifest"],pin["source_commit"],runtime,pin["io_manifest"],
++        pin["serialization"]["science_manifest"])
++    return {"prior_source_commit":pin["source_commit"],"prior_source_manifest":pin["source_manifest"],
++        "serialization":serial,"assembly":assembly,"unchanged_members":pin["unchanged_members"],
++        "prior_cases":sq["result"]["fixed_cases"],
++        "prior_columns":aq["result"]["qp"]["work_counts"]["columns_completed"],
++        "new_previous_qualification_replays":0,"new_previous_QP_solves":0,
++        "old_logger_evidence_is_not_current_codec_qualification":True}
++
++
++def codec_qualified(root,expected,source_sha,commit,runtime,source_root):
++    root=Path(root).resolve();manifest(root,"FILE_MANIFEST.json",expected,exact=True)
++    value=_json(root/"data/RESULT.json");process=_json(root/"PROCESS.json")
++    admission=_json(root/"ADMISSION.json");fm=_json(root/"FILE_MANIFEST.json")
++    current=_json(Path(source_root)/"SOURCE_MANIFEST.json")["files"]
++    policy=_json(Path(source_root)/"PROTOCOL.json")["roles"]["codec"]
++    if (value.get("passed") is not True or value.get("role")!="codec"
++            or value.get("source_manifest")!=source_sha or value.get("source_commit")!=commit
++            or value.get("fixed_cases")!=len(CODEC_CASES) or value.get("passed_names")!=list(CODEC_CASES)
++            or value.get("environment")!=runtime or admission.get("environment")!=runtime
++            or admission.get("source_manifest")!=source_sha or admission.get("source_commit")!=commit
++            or admission.get("source_files")!=current or admission.get("role")!="codec"
++            or admission.get("actual_limits")!=policy["child_limits"]
++            or admission.get("requested_limits")!=policy["child_limits"]
++            or len(admission.get("affinity",[]))!=1
++            or value.get("codec_environment")!=environment_identity()
++            or admission.get("codec_environment")!=value.get("codec_environment")
++            or any(value.get(k)!=0 for k in ("new_QP_solves","new_model_calls","old_input_reads",
++                                             "new_parameter_updates","old_qualification_replays"))
++            or process.get("status")!="PASSED" or process.get("failure_type") is not None
++            or process.get("finalization_errors")!=[] or fm.get("finalization_errors")!=[]
++            or (root/"FAILURE.json").exists() or (root/"FINALIZATION_ERRORS.json").exists()):
++        raise ValueError("Current-source successful complete codec/IO qualification is required")
++    return {"science_manifest":expected,"result":value,
++        "authoritative_outer_actual_exit_zero_remains_required":True}
+--- v3/run_gram_codec.py
++++ v4/run_gram_codec.py
+@@ -0,0 +1,88 @@
++"""One new fixed frame/IO qualification. No solver/model or old input replay."""
++import time
++ENTERED=time.monotonic()
++import argparse
++import json
++import os
++from pathlib import Path
++import platform
++import resource
++import sys
++import traceback
++sys.dont_write_bytecode=True
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from checked_io import report_error,write_all,write_json
++from gt_identity import hex_id,install
++from gt_retained import identity
++
++
++def main():
++    p=argparse.ArgumentParser()
++    p.add_argument("--role",choices=("codec",),required=True)
++    p.add_argument("--output",type=Path,required=True)
++    p.add_argument("--source-manifest",required=True)
++    p.add_argument("--source-commit",required=True)
++    a=p.parse_args()
++    os.umask(0o077)
++    out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
++    errors=[];failure=None;status="FAILED"
++    try:
++        hex_id(a.source_commit,40)
++        root=Path(__file__).resolve().parent
++        source=install(root,a.source_manifest)
++        protocol=json.loads((root/"PROTOCOL.json").read_bytes())
++        limits=protocol["roles"]["codec"]["child_limits"]
++        for name,pair in limits.items():
++            resource.setrlimit(getattr(resource,"RLIMIT_"+name),tuple(pair))
++        affinity=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{affinity[0]})
++        actual={k:list(resource.getrlimit(getattr(resource,"RLIMIT_"+k))) for k in limits}
++        from hq_identity import environment
++        from gt_frame_format import environment_identity
++        env=environment();codec_env=environment_identity()
++        write_json(out/"ADMISSION.json",{"role":"codec","source_commit":a.source_commit,
++            "source_manifest":a.source_manifest,"source_files":source,"environment":env,
++            "requested_limits":limits,"actual_limits":actual,"affinity":sorted(os.sched_getaffinity(0)),
++            "codec_environment":codec_env,
++            "qualified_old_data_reads":0,"QP_solves":0,"model_calls":0})
++        if actual!=limits:
++            raise ValueError("Actual new codec limits differ")
++        from gt_codec_cases import run
++        result=run(out/"data",ENTERED+protocol["roles"]["codec"]["cooperative_seconds"])
++        result.update(source_manifest=a.source_manifest,source_commit=a.source_commit,environment=env,
++                      codec_environment=codec_env,
++                      wall_seconds=time.monotonic()-ENTERED)
++        write_json(out/"data/RESULT.json",result)
++        status="PASSED"
++    except BaseException as error:
++        failure={"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()}
++        try:write_json(out/"FAILURE.json",failure)
++        except BaseException as e:report_error(errors,"failure_record",e)
++        try:traceback.print_exc()
++        except BaseException as e:report_error(errors,"failure_stderr",e)
++    finally:
++        if errors:status="FAILED"
++        try:write_json(out/"PROCESS.json",{"status":status,"role":"codec",
++            "failure_type":None if failure is None else failure["type"],"finalization_errors":list(errors),
++            "usage":list(resource.getrusage(resource.RUSAGE_SELF)),"wall_seconds":time.monotonic()-ENTERED,
++            "actual_authoritative_exit_zero_required":True})
++        except BaseException as e:report_error(errors,"process_record",e)
++        members={}
++        try:paths=[p for p in sorted(out.rglob("*")) if p.is_file()]
++        except BaseException as e:report_error(errors,"inventory",e);paths=[]
++        for path in paths:
++            try:members[str(path.relative_to(out))]=identity(path.read_bytes())
++            except BaseException as e:report_error(errors,"hash:"+str(path.relative_to(out)),e)
++        try:write_json(out/"FILE_MANIFEST.json",{"files":members,"finalization_errors":list(errors)})
++        except BaseException as e:report_error(errors,"manifest",e)
++        if errors:
++            status="FAILED"
++            try:write_json(out/"FINALIZATION_ERRORS.json",{"errors":list(errors)})
++            except BaseException as e:report_error(errors,"final_errors",e)
++    try:write_all(1,(json.dumps({"status":status,"role":"codec","errors":errors,
++        "wall_seconds":time.monotonic()-ENTERED},sort_keys=True)+"\n").encode())
++    except BaseException as e:report_error(errors,"completion_stdout",e);status="FAILED"
++    return 0 if status=="PASSED" and not errors else 1
++
++
++if __name__=="__main__":
++    sys.exit(main())
+--- v3/run_gram_training.py
++++ v4/run_gram_training.py
+@@ -12,24 +12,23 @@
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from checked_io import report_error, write_all, write_json
+ from gt_identity import hex_id, install
+-from gt_v3_gate import inherited_io, serialization_qualified, new_assembly
++from gt_v4_gate import inherited_v3,codec_qualified
++from gt_frame_format import environment_identity
+ from gt_retained import capture, identity
+ 
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+-    parser.add_argument("--role",choices=("assembly","train"),required=True)
++    parser.add_argument("--role",choices=("train",),required=True)
+     parser.add_argument("--output",type=Path,required=True)
+     parser.add_argument("--source-manifest",required=True)
+     parser.add_argument("--source-commit",required=True)
+-    parser.add_argument("--io-qualification-root",type=Path,required=True)
+-    parser.add_argument("--io-qualification-manifest",required=True)
+-    parser.add_argument("--serialization-root",type=Path,required=True)
+-    parser.add_argument("--serialization-manifest",required=True)
++    parser.add_argument("--prior-serialization-outer",type=Path,required=True)
++    parser.add_argument("--prior-assembly-outer",type=Path,required=True)
++    parser.add_argument("--codec-root",type=Path,required=True)
++    parser.add_argument("--codec-manifest",required=True)
+     parser.add_argument("--head-archive",type=Path,required=True)
+     parser.add_argument("--gram-archive",type=Path,required=True)
+-    parser.add_argument("--qualification-root",type=Path)
+-    parser.add_argument("--qualification-manifest")
+     args=parser.parse_args()
+     os.umask(0o077)
+     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+@@ -39,11 +38,6 @@
+         root=Path(__file__).resolve().parent
+         source_files=install(root,args.source_manifest)
+         protocol=json.loads((root/"PROTOCOL.json").read_bytes())
+-        if args.role=="assembly":
+-            if args.qualification_root is not None or args.qualification_manifest is not None:
+-                raise ValueError("The first new assembly gate has no previous gate input")
+-        elif args.qualification_root is None or args.qualification_manifest is None:
+-            raise ValueError("Training requires this version's successful assembly originals")
+         limits=protocol["roles"][args.role]["child_limits"]
+         for key,pair in limits.items():
+             resource.setrlimit(getattr(resource,"RLIMIT_"+key),tuple(pair))
+@@ -56,38 +50,35 @@
+             "source_manifest":args.source_manifest,"source_files":source_files,"environment":runtime,
+             "requested_limits":limits,"actual_limits":actual,"affinity":sorted(os.sched_getaffinity(0)),
+             "no_cloud_claim":True,"confirmation517_access":False,
+-            "io_qualification_manifest":args.io_qualification_manifest,
+-            "serialization_qualification_manifest":args.serialization_manifest})
++            "codec_qualification_manifest":args.codec_manifest,
++            "codec_environment":environment_identity(),
++            "prior_gate_contract":json.loads((root/"INHERITED_V3.json").read_bytes())})
+         if actual!=limits:
+             raise ValueError("Actual child resources differ")
+-        io_gate=inherited_io(args.io_qualification_root,args.io_qualification_manifest,runtime,root)
+-        write_json(out/"IO_ADMISSION.json",io_gate)
+-        serialization=serialization_qualified(args.serialization_root,args.serialization_manifest,
+-            args.source_manifest,args.source_commit,runtime,args.io_qualification_manifest)
+-        write_json(out/"SERIALIZATION_ADMISSION.json",serialization)
+-        new_gate=None
+-        if args.role=="train":
+-            new_gate=new_assembly(args.qualification_root,args.qualification_manifest,
+-                args.source_manifest,args.source_commit,runtime,args.io_qualification_manifest,
+-                args.serialization_manifest)
+-            write_json(out/"NEW_ASSEMBLY_ADMISSION.json",new_gate)
++        codec=codec_qualified(args.codec_root,args.codec_manifest,args.source_manifest,
++            args.source_commit,runtime,root)
++        write_json(out/"CODEC_ADMISSION.json",codec)
++        inherited=inherited_v3(args.prior_serialization_outer,args.prior_assembly_outer,root,runtime)
++        write_json(out/"INHERITED_V3_ADMISSION.json",inherited)
+         admitted=capture(args.head_archive,args.gram_archive,out/"retained",root,runtime)
+         from hq_dependencies import Store
+         from gt_qp_log import QPLog
+-        from gt_study import qualify,run,counts
++        from gt_study import run,counts
+         store=Store(out/"data")
+         deadline=ENTERED+protocol["roles"][args.role]["cooperative_seconds"]
+         qp=QPLog(out/"qp",deadline)
+         store.event("before_new_science",role=args.role,old_graph_replays=0,
+             old49_replays=0,anchor_derivations=0,same_two_exposed_contexts=True)
+         started=time.monotonic()
+-        result=(qualify if args.role=="assembly" else run)(store,admitted,ledgers,qp)
++        result=run(store,admitted,ledgers,qp)
+         result.update(source_commit=args.source_commit,source_manifest=args.source_manifest,
+             environment=runtime,scientific_wall_seconds=time.monotonic()-started,
+             entry_to_result_seconds=time.monotonic()-ENTERED,
+-            new_assembly_manifest=None if new_gate is None else args.qualification_manifest,
+-            io_qualification_manifest=args.io_qualification_manifest,
+-            serialization_qualification_manifest=args.serialization_manifest)
++            inherited_v3_evidence=inherited,
++            codec_qualification_manifest=args.codec_manifest,
++            codec_environment=environment_identity(),
++            previous_qualification_replays=0,
++            logical_storage_contract="new v4 logical1GiB, physical256MiB, record/request64MiB")
+         store.finish("RESULT.json",result)
+         status="PASSED"
+     except BaseException as exc:

@@ -1,0 +1,13 @@
+#!/bin/sh
+case "$1:$2:$3" in
+ qiqian:batch:input-diagnose) exec "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python" -I -B "/home/qian-qi/.hepta-kaggle-adoption-releases/batch-private-inputs-diagnose-46c1-20261204-v3/bootstrap_account.py" "$@" ;;
+esac
+case "$1:$2" in
+ sunfo:batch) exec "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python" -I -B "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-private-inputs-nbm-20261204-create-ref-v1/account_launcher.py" "$@" ;;
+esac
+case "$2" in
+ batch) exec "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python" -I -B "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-private-inputs-196d-20261203-v3/account_launcher.py" "$@" ;;
+ interactive) py="/home/qian-qi/.local/share/hepta-kaggle/interactive-venv/bin/python" ;;
+ *) py="/home/qian-qi/.local/share/hepta-kaggle/venv/bin/python" ;;
+esac
+exec "$py" -B "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-private-inputs-196d-20261203-v3/account_launcher.py" "$@"

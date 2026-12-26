@@ -1,0 +1,56 @@
+{
+  "source_ref": "2531ad1589a69720d3383c1db568cb4ba6c966e7",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/29c21622cfa1/tree_artifacts/qualification_preparation/source/experiments/multimodal_output_portfolio/hepta_fee_aware_tree_20261225/run_fee_aware_tree.py",
+    "--runtime-profile",
+    "local_cpu_fallback_v1",
+    "--seed",
+    "71",
+    "--prior-study",
+    "/workspace/scratch/29c21622cfa1/tree_artifacts/real_preparation/priors/seed71/science",
+    "--inputs",
+    "/workspace/scratch/29c21622cfa1/tree_artifacts/real_preparation/inputs/digits_inputs.npz",
+    "--generator",
+    "/workspace/scratch/29c21622cfa1/tree_artifacts/real_preparation/inputs/warm_joint_seed71.npz",
+    "--qualification",
+    "/workspace/scratch/29c21622cfa1/tree_artifacts/real_preparation/inputs/tree_qualification.json",
+    "--qualification-sha256",
+    "7d77dd6df7cc21d1cbb4ed81710dff8ec10c4b4c2615d778b7eb8a18bcdea462",
+    "--out",
+    "/workspace/scratch/29c21622cfa1/tree_artifacts/real_seed71_first_v1/science"
+  ],
+  "started_utc": "2026-12-25T14:40:30.284213+00:00",
+  "automatic_retry": false,
+  "timeout_seconds": 180,
+  "input_snapshots": {
+    "COMPLETE_SOURCE_SNAPSHOT.zip": {
+      "bytes": 150366,
+      "sha256": "a71bad8d72fe28dd9c12797da4adc52199f832721cca5fc505ecd664ab892316"
+    },
+    "tree_qualification.json": {
+      "bytes": 11087,
+      "sha256": "7d77dd6df7cc21d1cbb4ed81710dff8ec10c4b4c2615d778b7eb8a18bcdea462"
+    },
+    "digits_inputs.npz": {
+      "bytes": 49640,
+      "sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f"
+    },
+    "warm_joint_seed71.npz": {
+      "bytes": 65689,
+      "sha256": "ceadbf65e924e1a169020b959b784ee79e3c7ce52309631e22b4b1acc88ce35a"
+    },
+    "prior_risk_seed71_originals.zip": {
+      "bytes": 12012104,
+      "sha256": "c4dc7a700194b24d0367ac17c6194c277215e1c33b16ba3e9c305019b8976980"
+    },
+    "PREPARATION.json": {
+      "bytes": 6719,
+      "sha256": "3ce90c7fb8cc169e950b19cf1f269d322d827b4aba0dde0cb7beca7f9d3df287"
+    }
+  },
+  "exit_code": 0,
+  "status": "completed",
+  "wall_seconds": 16.23723027899996,
+  "finished_utc": "2026-12-25T14:40:46.560528+00:00"
+}

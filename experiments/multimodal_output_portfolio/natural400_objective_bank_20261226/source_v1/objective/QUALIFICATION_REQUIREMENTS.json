@@ -1,0 +1,46 @@
+{
+  "schema": "natural400-objective-source-only-qualification-requirements-v1",
+  "execution_state": "not_run",
+  "existing_25_and_28_matrices": "unchanged",
+  "fixed_semantics": {
+    "eta": 4,
+    "static_units": 15,
+    "dynamic_units": [
+      16,
+      34,
+      52
+    ],
+    "root_init_units": {
+      "static": 6,
+      "dynamic": 7
+    },
+    "emit_units": 9,
+    "refine_units": 18,
+    "continuation_box": [
+      -0.35,
+      1
+    ],
+    "c0_current_fee": "outside implicit root",
+    "root_setup_copy": "once per context"
+  },
+  "required_new_checks": [
+    "Exact path fee decomposition; static/copy separation.",
+    "Forced Emit zero unsupported bars, no 0/0/NaN.",
+    "Static NDU/external equality under declared F64 tolerance, not a bitwise claim.",
+    "Independent continuous G/M FD plus actor/kernel/preference-state terms.",
+    "Full400/head VJP with supplied continuous cotangents.",
+    "Gaussian score against independent bounded expectation/density reference or sample algebra; no fixed-epsilon hard FD.",
+    "Immediate retention of every returned adapter/terminal result before assertions.",
+    "Wrong tree/owner/input/core identity, fee, actual/proposal kind, means, target law, scales/counts and mutated objective negatives.",
+    "Identical complete-state siblings with unequal continuation are rejected.",
+    "Bias/IEEE/true-hard-gradient boundaries remain explicit.",
+    "Explicit C0 retention callback receives request and complete returned values before subsequent assertions; callback failure propagates without a retry."
+  ],
+  "root_owned_before_first_execution": [
+    "finite cases/directions/tolerances",
+    "sigma/K/seed if sampling",
+    "actual executor/environment/source closure",
+    "work/archive/deadline limits"
+  ],
+  "no_new_model_or_data_execution": true
+}

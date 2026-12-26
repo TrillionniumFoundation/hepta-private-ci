@@ -1,0 +1,54 @@
+{
+  "schema": "hia.isolated-shr.metadata-revision.v2",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "original": {
+    "packet_blob": "e91802606920df1aee5c9b16aeff4f0367765db2",
+    "packet_bytes": 193518,
+    "packet_sha256": "31ac2e315faf5cfe6168f2d693457e3d72cb8f1f3a2612a9970bee4c9dab268d",
+    "source_manifest_sha256": "616f394b4f432b99a995b1a213ae7208b6cb0d605024279ac2ddcf257ed15e81",
+    "publication_commit": "c2bf1203038394d70afa1b2cdbef83114a62dc55",
+    "first_metadata_job": "1a2b0463290-d253-2b7e0",
+    "observed_exit_code": 1,
+    "observed_stdout_bytes": 830,
+    "observed_stderr_bytes": 0,
+    "complete_durable": true,
+    "root_reported_inner_failure": "blanket HEPTA_* guard before Git/Z3",
+    "never_relabelled_success": true
+  },
+  "names_only_observation": {
+    "job_id": "1a2b04790ad-d253-2b811",
+    "names": [
+      "HEPTA_RUNTIME_JOB_ID"
+    ],
+    "values_read": false,
+    "variables_modified": false
+  },
+  "runtime_authority": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "4e0225bf4d426743ee800189d326e4d68fed0a59",
+    "files": {
+      "src/mcp/runtime/jobs.rs": {
+        "git_blob": "ea8699e69bb654988a78eb70e4a04bd4e2ac4aaa",
+        "bytes": 211339,
+        "sha256": "88efa86c5edb7a96f3c57fb40944a0ac43157a71a4bd624a711fc53669d1fdf0"
+      },
+      "src/bin/jobctl.rs": {
+        "git_blob": "66324152ecc631c9502724629337b4abcb189d6e",
+        "bytes": 51649,
+        "sha256": "575e7b74f26f7ddada5f19ffafd6b9597307b565ac69de3c8091346fa516dc81"
+      }
+    }
+  },
+  "allowed_runtime_name": "HEPTA_RUNTIME_JOB_ID",
+  "all_other_hepta_names_rejected": true,
+  "environment_mutations": 0,
+  "production_runtime_changes": 0,
+  "auth_changes": 0,
+  "source_overlay_math_changed": false,
+  "counts_and_resources_changed": false,
+  "actual_environment_lock": null,
+  "base_checkout_verified": null,
+  "z3_python_verified": null,
+  "mapping_qualification_executed": false,
+  "scientific_execution": false
+}

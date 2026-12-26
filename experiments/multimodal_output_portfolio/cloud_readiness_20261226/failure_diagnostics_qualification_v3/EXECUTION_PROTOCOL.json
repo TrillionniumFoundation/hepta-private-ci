@@ -1,0 +1,109 @@
+{
+  "schema": "cloud-readiness-offline26.execution.v3",
+  "state": "SOURCE_ONLY_NOT_RUN",
+  "root": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3",
+  "predecessor": {
+    "commit": "02e1adbbdb0b0412923f41d4354aebc4dc89f829",
+    "packet_blob": "0b0a2aa11d0ceb5d4becd5bb7447b66659eb3ddc",
+    "manifest_sha256": "bc0ae266899e4fc0620577a4d0a5bc9e9b651a2a409eb36218e94393f96f9f27",
+    "retained_all_files": true,
+    "retained_under": "prior_v2",
+    "executed": true,
+    "normal_job_id": "1a2b22e97e2-d253-2f2dc",
+    "result": "FAILED",
+    "actual_cases": 11,
+    "passed_cases": 10,
+    "failed_case": "K03_os",
+    "raw_records": 31,
+    "original_zip_sha256": "b3a14a3c4aa26e2b26ee39f6b4bfd65a82847075f60618cb6e897d046e2d1dac",
+    "original_zip_bytes": 259082
+  },
+  "semantic_scope": {
+    "overlays_unchanged": false,
+    "cases": 26,
+    "groups": {
+      "colab_main": 8,
+      "kaggle_request": 6,
+      "projection": 6,
+      "launcher_router": 6
+    },
+    "success_raw_records": 64,
+    "case_assertion_rows": 26,
+    "raw_schema": "sequence/case/role/value",
+    "all_raw_returns_before_derived_field_access": true,
+    "first_failure_stops": true,
+    "no_auto_retry": true,
+    "production_installs_edited": 0,
+    "provider_calls": 0,
+    "credential_reads": 0,
+    "credential_writes": 0,
+    "resources_allocated": 0,
+    "new_evaluate": 0,
+    "models": 0,
+    "identical_colab_and_compute_overlays": true,
+    "kaggle_change": "For root exceptions with no existing name-specific category, use os_error iff isinstance(root, OSError); preserve all specific categories and every existing failure field.",
+    "fixed_assertions_unchanged": true,
+    "preserved_raw_first_boundary": true
+  },
+  "execution": {
+    "normal_host": "rog",
+    "python": "/usr/bin/python3.14",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "version": "3.14.4",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "normal_key": "ndu-cloud-readiness-offline26-29c21622-20261226-v3",
+    "normal_wall_seconds": 90,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "child_wall_seconds": 30,
+    "child_cpu_soft_hard_seconds": [
+      20,
+      25
+    ],
+    "child_address_space_bytes": 201326592,
+    "child_file_size_bytes": 1048576,
+    "child_cpu_affinity": "minimum inherited allowed CPU",
+    "actual_child_processes": 1,
+    "stdout_stderr": "exclusive raw files, fully flushed/fsynced after wait; exact lengths/SHA/EOF",
+    "source_bytes_cap": 2097152,
+    "source_files_cap": 128,
+    "output_bytes_cap": 1048576,
+    "zip_bytes_cap": 4194304,
+    "archive": "complete source snapshot, original publication, input request, all raw/case/error/guard/process bytes; SHA/CRC each member"
+  },
+  "isolation": {
+    "candidate_imports": "AST subsets of fixed copied source, no full provider imports",
+    "source_root": "owned exact snapshot",
+    "home": "fresh empty private runtime/home",
+    "environment_keys": [
+      "PATH",
+      "HOME",
+      "LANG",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "python_audit_hook": "reject real network/process/ctypes activity; file opens restricted to own roots and stdlib",
+    "claim_limit": "closed fixed code plus Python audit boundary, not an OS sandbox against malicious code",
+    "real_subprocess_inside_child": 0
+  },
+  "success_gate": [
+    "root actual publication v3 exact source bytes and Git blob SHA1",
+    "normal outer terminal exit0 and full durable log EOF",
+    "child exit0 and not timed out",
+    "26 unique fixed cases all true",
+    "64 exact ordered raw records and required raw roles",
+    "guard passed and no blocked activity",
+    "result failure null and all prohibited actual counters known zero",
+    "complete file manifest plus ZIP member bytes/SHA/CRC verification"
+  ],
+  "failure_scope": {
+    "any_known_failure": "preserve fixed first output and prefix; stop version; no alternate key/name",
+    "unknown_job": "observe only original normal h job identity",
+    "missing_raw_row": "not proof corresponding function did not execute",
+    "original_six_pair_failure": "unchanged and separate; no new cloud observation"
+  }
+}

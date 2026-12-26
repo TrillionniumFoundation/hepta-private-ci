@@ -1,0 +1,221 @@
+--- v1/science/assembly_coefficients.py
++++ v2/science/assembly_coefficients.py
+@@ -1,6 +1,7 @@
+ """Exactly two new scalar preference calls; no historical-word recovery claim."""
+ from fractions import Fraction as Q
+ import hashlib
++import importlib.machinery
+ import math
+ from pathlib import Path
+ import platform
+@@ -20,6 +21,36 @@
+     return {"path":str(p),"bytes":size,"sha256":digest.hexdigest()}
+ 
+ 
++def math_module_identity(executable):
++    """Admit only the normal built-in or CPython extension loader identities."""
++    spec=getattr(math,"__spec__",None)
++    if (math.__name__!="math" or type(spec) is not importlib.machinery.ModuleSpec
++            or spec.name!="math" or spec.submodule_search_locations is not None
++            or getattr(math,"__loader__",None) is not spec.loader):
++        raise Invalid("The actual math module/spec/loader identity differs")
++    builtin="math" in sys.builtin_module_names
++    if spec.origin=="built-in":
++        if (spec.loader is not importlib.machinery.BuiltinImporter or not builtin
++                or spec.has_location is not False or hasattr(math,"__file__")):
++            raise Invalid("The actual built-in math identity is inconsistent")
++        identity={"kind":"built-in","module":"math","origin":"built-in",
++            "loader_module":spec.loader.__module__,"loader_name":spec.loader.__qualname__,
++            "in_builtin_module_names":True,"has_location":False,
++            "executable":dict(executable)}
++        return identity,None
++    filename=getattr(math,"__file__",None)
++    if (type(spec.loader) is not importlib.machinery.ExtensionFileLoader or builtin
++            or spec.has_location is not True or type(filename) is not str
++            or type(spec.origin) is not str
++            or Path(filename).resolve(strict=True)!=Path(spec.origin).resolve(strict=True)):
++        raise Invalid("The actual math extension identity is inconsistent")
++    extension=file_record(filename)
++    identity={"kind":"extension","module":"math","origin":str(Path(spec.origin).resolve()),
++        "loader_module":type(spec.loader).__module__,"loader_name":type(spec.loader).__qualname__,
++        "in_builtin_module_names":False,"has_location":True,"file":dict(extension)}
++    return identity,extension
++
++
+ def runtime_identity():
+     if sys.platform!="linux":raise Invalid("This first scalar snapshot requires the declared Linux host")
+     paths=set()
+@@ -28,8 +59,10 @@
+         if len(parts)==6 and parts[5].startswith("/") and Path(parts[5]).name.startswith("libm.so"):
+             paths.add(parts[5])
+     if not paths:raise Invalid("The actually mapped normal libm identity is unavailable")
++    executable=file_record(sys.executable)
++    math_identity,extension=math_module_identity(executable)
+     return {"python":platform.python_version(),"implementation":platform.python_implementation(),
+-        "executable":file_record(sys.executable),"math_extension":file_record(math.__file__),
++        "executable":executable,"math_module":math_identity,"math_extension":extension,
+         "mapped_libm":[file_record(p) for p in sorted(paths)],
+         "libm_accuracy_theorem_claimed":False,"historical_libm_identity_available":False}
+ 
+--- v1/science/PROTOCOL.json
++++ v2/science/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.query-free-ndu-interval-assembly.v1",
+-  "status": "Source-only candidate. No qualification, coefficient map, h1 interval or retained-input diagnostic has executed.",
++  "schema": "hepta.query-free-ndu-interval-assembly.v2",
++  "status": "V2 source-only runtime-identity correction after the retained v1 pre-work AttributeError. No v2 qualification, coefficient map, h1 interval or retained-input diagnostic has executed.",
+   "fixed_scope": {
+     "contexts": 2,
+     "saved_histories": 6,
+@@ -208,7 +208,7 @@
+       "MKL_NUM_THREADS",
+       "NUMEXPR_NUM_THREADS"
+     ],
+-    "runtime_identity": "Record actual executable, math extension, mapped normal libm hashes. Require qualification and diagnostic exact runtime record equality.",
++    "runtime_identity": "Record actual executable and a tagged built-in or extension math identity. Built-in requires exact built-in origin, BuiltinImporter, membership in sys.builtin_module_names, no file/location and the same actual executable. Extension requires the normal ExtensionFileLoader and matching resolved origin/file plus SHA. Mapped normal libm hashes remain mandatory. Qualification and diagnostic require exact runtime record equality.",
+     "libm_accuracy_assumed_for_rigorous_enclosure": false,
+     "host": "ROG authorized independent CPU; not Colab or Kaggle"
+   },
+@@ -290,5 +290,14 @@
+     "actual_exit_and_archive_required": true,
+     "parent_IO_not_hard_realtime": true,
+     "qualification_input_raw_cap": 134217728
++  },
++  "runtime_identity_revision": {
++    "prior_source_commit": "52fe29af418e7de216c2f5b2234ba998ff48aa49",
++    "prior_science_manifest": "86886a3cb5137908a1f4cd37432572e6d37c0e47f49d5ae9c6a99a91e27489ac",
++    "original_failure": "AttributeError: module math has no __file__, before Work construction",
++    "numerical_sources_and_cases_unchanged": true,
++    "v1_originals_unchanged": true,
++    "v2_new_create_only_attempt_after_publication": true,
++    "no_fallback_for_unrecognized_loaders": true
+   }
+ }
+--- v1/science/REPRODUCE.md
++++ v2/science/REPRODUCE.md
+@@ -1,6 +1,6 @@
+ # Frozen-source execution interface
+ 
+-This is a source-only candidate, not a qualification or diagnostic receipt.
++This is the source-only v2 runtime-identity correction, not a qualification or diagnostic receipt. The v1 first qualification failed before Work creation because built-in math has no __file__; preserve that original failure.
+ 
+ 1. Root reviews and publishes every science and execution member. Supply the actual full commit and exact publication receipt matching both complete inventories.
+ 2. Use a fresh create-only output with role qualify. It has no head/oracle/qualification input paths. The first fixed36 matrix retains every result before assertion. Actual exit0, full original archive and independent root readback are necessary.
+@@ -9,7 +9,7 @@
+ 5. Unknown durable jobs retain the original stable key. Do not restart with a new output/key. Every source, limit, numerical, timeout or retention failure stops this version.
+ 6. The operator grants one actual ROG CPU,1GiB,nice15 and180s. Child CPU100/105s, AS768MiB, cooperative110s and120s Popen wait are applied and read back. Parent admission deadline150s does not turn filesystem I/O into hard realtime.
+ 7. Archive transport caps are checked after construction:64MiB qualify,128MiB diagnose. No truncation or deleting originals to pass the cap.
+-8. Full returned coefficient inputs/outputs and normal runtime library identities are new observed snapshots, not historical recovered words or certified libm accuracy.
++8. Full returned coefficient inputs/outputs and normal runtime library identities are new observed snapshots, not historical recovered words or certified libm accuracy. Math is admitted only as a strict built-in identity bound to the actual executable, or as a normal extension with its resolved file SHA. The mapped libm hashes remain mandatory; unknown/inconsistent loaders are refused.
+ 9. Git is published by root. Large original ZIPs stay intact under their exact durable paths and project storage exception. Do not create altered copies of old originals.
+ 
+ Commands after publication:
+--- v1/science/SOURCE_PROVENANCE.json
++++ v2/science/SOURCE_PROVENANCE.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.query-free-ndu-interval-source-provenance.v1",
++  "schema": "hepta.query-free-ndu-interval-source-provenance.v2",
+   "status": "Source-only, no new numeric execution",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "upstream": {
+@@ -53,5 +53,29 @@
+     "Current result applies to this declared real tree, not automatically the old NumPy IEEE graph.",
+     "Nominal success/inner result never substitutes actual outer exit0 and complete archive.",
+     "Fixed36 cases are a plan, not results."
+-  ]
++  ],
++  "runtime_identity_revision": {
++    "base_commit": "52fe29af418e7de216c2f5b2234ba998ff48aa49",
++    "base_science_manifest": "86886a3cb5137908a1f4cd37432572e6d37c0e47f49d5ae9c6a99a91e27489ac",
++    "base_executor_manifest": "595c887e1d3a5e9a5ab13d08053e871d4d2728bae900f1d16134e339921a1749",
++    "original_packet": "f26d668d4559e4b6738a40c93090cfbaf40aa98b",
++    "change": "Only the actual math-module identity boundary admits strict built-in math as well as the retained normal extension branch. Same executable/version/SHA and mapped libm checks remain.",
++    "numeric_python_modified": false,
++    "qualification_matrix_changed": false,
++    "resource_caps_changed": false,
++    "original_failure": {
++      "type": "AttributeError",
++      "message": "module 'math' has no attribute '__file__'",
++      "science_failure_sha256": "c4aebb8b2703c058d8c0d80b258bed0081f988e64d95ab8c533f285780912ef4",
++      "science_process_sha256": "e7fdfe7947f56e3a0b75cba48c1047632c2cefe91f9c13a5e74eef9c833ea488",
++      "archive_bytes": 63690,
++      "archive_sha256": "c5f606b11ffaf8f56eab5874eae21462c638f38920cbac4722ecda1eee5df8a3",
++      "archive_identity_source": "Root retained and reported original archive; this revision did not recreate or rehash it.",
++      "saved_work_counts": null,
++      "source_order_establishes_cases_and_coefficient_calls_not_entered": true,
++      "original_science_not_retried": true
++    },
++    "prior_review_limitation": "The first static review did not identify the extension-only math.__file__ assumption; the actual first failure remains authoritative.",
++    "v2_science_execution": false
++  }
+ }
+--- v1/science/SOURCE_MANIFEST.json
++++ v2/science/SOURCE_MANIFEST.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.query-free-ndu-interval-source.v1",
++  "schema": "hepta.query-free-ndu-interval-source.v2",
+   "scientific_execution": 0,
+   "files": {
+     "INPUT_PINS.json": {
+@@ -7,16 +7,16 @@
+       "sha256": "261e74d1f1fe89668daca8014df3af551d966ab934cf3995bb9b76822da929a5"
+     },
+     "PROTOCOL.json": {
+-      "bytes": 10371,
+-      "sha256": "b17c7c11f6e873869f4e140d13b4c9c19bbcff23de72dc48a15a037a00f5cd82"
++      "bytes": 11230,
++      "sha256": "cc51ec43dbbe4304b1140cca93b2a2716e3c7239b77e1a8618f35fbfc1d6908c"
+     },
+     "REPRODUCE.md": {
+-      "bytes": 2674,
+-      "sha256": "fd040435a17931c9803d1f73d5b13450059129e980bae61e5ee5fa629c7fc93e"
++      "bytes": 3043,
++      "sha256": "8ce3e18c491c40faae86067454be5a9cce94f6383aa1286b8599cc0e7de5e2c2"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 2480,
+-      "sha256": "b89b98e1011d0a09729c0c1c22002508ada7e57c8ada31bda1d055e607914b12"
++      "bytes": 4092,
++      "sha256": "feee65d6ce827d8e2ca7fe375b2ebb3c1ee74de1f8a68175a2c0142d4eb65990"
+     },
+     "THEORY_ZH.md": {
+       "bytes": 8636,
+@@ -31,8 +31,8 @@
+       "sha256": "445c3c7a58b75a005ed79bcde58f60cee463710a13216d8f58706e38257e3f65"
+     },
+     "assembly_coefficients.py": {
+-      "bytes": 4365,
+-      "sha256": "9775e84d8c68d287e655db8cf928bb33fd7274dd7e81dada37c1fc61d60a0387"
++      "bytes": 6333,
++      "sha256": "52e07e9e0217dde68d92b4ebedaad7d7b7aee2f3d9c996366edeb8be500e72db"
+     },
+     "assembly_identity.py": {
+       "bytes": 4818,
+--- v1/execution/PLAN_FIXED.json
++++ v2/execution/PLAN_FIXED.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.query-free-ndu-interval-executor.v1",
+-  "source_manifest": "86886a3cb5137908a1f4cd37432572e6d37c0e47f49d5ae9c6a99a91e27489ac",
++  "schema": "hepta.query-free-ndu-interval-executor.v2",
++  "source_manifest": "7c0469fc2f8360cdd69c48742f8bea53045a11b97f35824cdabc1477ac814efb",
+   "python": "/usr/bin/python3.14",
+   "roles": {
+     "qualify": {
+--- v1/execution/EXECUTOR_MANIFEST.json
++++ v2/execution/EXECUTOR_MANIFEST.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "hepta.query-free-ndu-interval-executor-manifest.v1",
++  "schema": "hepta.query-free-ndu-interval-executor-manifest.v2",
+   "files": {
+     "PLAN_FIXED.json": {
+       "bytes": 3189,
+-      "sha256": "f9207d88f6cdc2f49d63077bda10f651b7695b00959cf80d229bcc5bbb7f2491"
++      "sha256": "41fc4621df051bc55c8f37bc21473803ae53fbe513e3908b58ac5dc6549c18d2"
+     },
+     "checked_io.py": {
+       "bytes": 1306,

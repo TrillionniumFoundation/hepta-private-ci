@@ -1,0 +1,263 @@
+{
+  "schema": "hepta.natural400.head-codec-protocol.v1",
+  "root_packet_blob": "d2769c55c84f8e894bbb2e45e9188d8932271b5b",
+  "original_modules_unchanged": {
+    "natural400_heads.py": {
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    "natural400_media.py": {
+      "bytes": 4464,
+      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+    },
+    "natural400_common.py": {
+      "bytes": 1156,
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+    },
+    "neural_media_codecs.py": {
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    "memory_codec.py": {
+      "bytes": 5971,
+      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+    }
+  },
+  "case_names": [
+    "head_weight_0",
+    "head_bias_0",
+    "head_weight_1",
+    "head_bias_1",
+    "head_weight_2",
+    "head_bias_2",
+    "head_weight_3",
+    "head_bias_3",
+    "head_features",
+    "codec_visible_text",
+    "codec_visible_image",
+    "codec_visible_audio",
+    "codec_visible_video",
+    "feature_f32",
+    "feature_shape",
+    "feature_nonfinite",
+    "feature_range",
+    "head_box",
+    "different_owner",
+    "changed_tape",
+    "head_target_keyword",
+    "packet_type",
+    "changed_memory",
+    "head_row_f32",
+    "compose_target_keyword"
+  ],
+  "head_parameter_words": 812736,
+  "dimensions": [
+    16448,
+    3072,
+    16000,
+    12288
+  ],
+  "features": 16,
+  "batch": 2,
+  "directional_checks": 9,
+  "h": 0.0001220703125,
+  "h_exact": "2^-13",
+  "atol": 1e-8,
+  "rtol": 0.00002,
+  "tolerance": "atol + rtol * max(abs(analytic), abs(central_difference))",
+  "head_checks": "Eight complete weight/bias block directions and one feature direction. Each scalar includes all four outputs; all nineteen normal forward calls compute every head.",
+  "codec_checks": 4,
+  "codec_packet_count": 1,
+  "codec_baseline_head_row": 0,
+  "codec_semantics": "One actual compose reuses baseline row0. Preserve complete UTF8/PNG/WAV/AVI bytes, actual decoder returns, all visible and generated missing words. PCM indices0/1 stay -32768/32767.",
+  "target_scope": "No supervised target or original data. The two target=None calls only test unexpected keyword rejection. exact_reward and codec.quality are never called.",
+  "fixed_observations": "Synthetic observed text A_é_中_ _; RGB32x32 centre rectangle128; PCM16000 central8000 zeros; AVI4frames middle2 filler128. No complete hidden target is generated.",
+  "expected_actual_counts_on_complete_success": {
+    "calls": {
+      "positive:head_owner": {
+        "requested": 17,
+        "attempted": 17,
+        "returned": 17,
+        "failed": 0
+      },
+      "positive:head_forward": {
+        "requested": 19,
+        "attempted": 19,
+        "returned": 19,
+        "failed": 0
+      },
+      "positive:head_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "codec_input:codec_serialize": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "codec_admission:media_admit": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "codec_admission:memory_admit": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "codec_admission:codec_decode": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "codec_composition:media_compose": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "codec_composition:codec_serialize": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "codec_composition:codec_decode": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "codec_composition:visible_assert": {
+        "requested": 4,
+        "attempted": 4,
+        "returned": 4,
+        "failed": 0
+      },
+      "rejection_setup:head_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "rejection:head_forward": {
+        "requested": 5,
+        "attempted": 5,
+        "returned": 0,
+        "failed": 5
+      },
+      "rejection:head_owner": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 0,
+        "failed": 1
+      },
+      "rejection:head_pullback": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 0,
+        "failed": 2
+      },
+      "rejection:media_admit": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 0,
+        "failed": 1
+      },
+      "rejection:media_compose": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 0,
+        "failed": 3
+      }
+    },
+    "arithmetic": {
+      "objective_dot_attempted": 72,
+      "objective_dot_completed": 72,
+      "analytic_dot_attempted": 9,
+      "analytic_dot_completed": 9
+    },
+    "logging_errors": []
+  },
+  "resources": {
+    "work_seconds": 105,
+    "child_wait_seconds": 120,
+    "outer_deadline_seconds": 150,
+    "operator_timeout_seconds": 180,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 1073741824,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        100,
+        105
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        100663296,
+        100663296
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "recorder_raw_cap_bytes": 100663296,
+    "recorder_file_cap": 4096,
+    "one_array_cap_bytes": 16777216,
+    "science_zip_cap_bytes": 100663296,
+    "outer_zip_cap_bytes": 201326592,
+    "one_source_member_cap_bytes": 262144,
+    "complete_science_source_cap_bytes": 1048576
+  },
+  "environment": {
+    "lock": "ENVIRONMENT_LOCK.json",
+    "python": "/usr/bin/python3.14",
+    "outer_flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "child_flags": [
+      "-I",
+      "-B"
+    ],
+    "thread_variables": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS"
+    ],
+    "thread_values": "1",
+    "bytecode_environment": "PYTHONDONTWRITEBYTECODE=1",
+    "affinity": "lowest currently permitted CPU, one",
+    "installs": 0
+  },
+  "retention": "Each distinct complete array byte string is retained once as NPZ uint8 words. Every original dtype/shape/strides/flags, request and return structure is retained. Content reuse requires complete actual byte readback. Original media bytes are separate binary blobs. No array or actual invocation is discarded.",
+  "counting": "Normal19 forward/1 reverse plus failed attempts are separate. Captured original serializer, decode, memory admission and visible assertion functions are individually observed. 72 objective/9 analytic reductions are not FLOP counts. Fixture/import phases and IO CPU/wall are separately retained.",
+  "identity_scope": "Content seals, not object uniqueness or secret authentication.",
+  "derivative_scope": "Finite real-chain/F64 central differences, not codec derivatives or whole-network convergence.",
+  "forbidden": [
+    "natural bank",
+    "foundation encoder",
+    "target reward",
+    "training update",
+    "QVI rollout",
+    "Rust",
+    "HIA",
+    "cloud allocation",
+    "old scientific replay"
+  ],
+  "timing_scope": "Instrumented CPU/wall includes complete originals and codec work; not latency or throughput.",
+  "prerequisite": "Actual immutable root publication and explicit first-run authorization.",
+  "retry_policy": "First failure stops this version. Preserve partial originals and original job/key, unknown counts null. No auto retry, alternate output, cases or tolerances."
+}

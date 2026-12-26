@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.rn64.source-review.v1",
+  "reviewer": "/root/repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "855ebf3181ba939eaaaecc7ef2339570c647a05d",
+  "directory": "research/wsp_continuation_20261225_3b67/rn64_primitives",
+  "decision": "NO_BLOCKER_FOUND_WITHIN_DECLARED_RESTRICTED_PRIMITIVE_SCOPE",
+  "execution": {
+    "source_imports": 0,
+    "code_generator_runs": 0,
+    "oracle_calls": 0,
+    "core_calls": 0,
+    "solver_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "rog_calls": 0,
+    "git_tree_commit_ref_mutations": 0
+  },
+  "source_scope": {
+    "full_five": [
+      "BUILD_HIA.py",
+      "PRIMITIVES.hia",
+      "QUALIFY.py",
+      "reference_prepare_v1/REFERENCE.py",
+      "reference_prepare_v1/CASES.py"
+    ],
+    "full_supporting": [
+      "DESIGN.zh.md",
+      "README.md",
+      "PUBLIC_RESULT.json",
+      "ROOT_REVIEW.json",
+      "reference_prepare_v1/PROOF.zh.md",
+      "reference_prepare_v1/INDEPENDENT_HIA_STATIC_REVIEW.zh.md"
+    ],
+    "selected_contract_fields": [
+      "PROTOCOL.public.json"
+    ],
+    "not_reopened": [
+      "private archive",
+      "original oracle",
+      "original raw measurements",
+      "trusted job terminal",
+      "full platform/dependency closure"
+    ]
+  },
+  "identities": [
+    {
+      "path": "BUILD_HIA.py",
+      "bytes": 16108,
+      "sha256": "5cc8fa85cc17da8da8d2fc459f600e6376d1df13b970bf063c6d4c8165e251b5",
+      "lines": 339
+    },
+    {
+      "path": "PRIMITIVES.hia",
+      "bytes": 25241,
+      "sha256": "1f860d095d12e050df001ce578345fd3e7c092b59a58dde47a283c4f559831b2",
+      "lines": 688
+    },
+    {
+      "path": "QUALIFY.py",
+      "bytes": 20071,
+      "sha256": "4e706eddec19e3e5912f97a9025aa4e66528de80b761a96a8bc5beb62033a3f1",
+      "lines": 337
+    },
+    {
+      "path": "reference_prepare_v1/REFERENCE.py",
+      "bytes": 5761,
+      "sha256": "8c8da0c1fac31c952adc2b2b52902e55dfbc2a728a15f1103826db5485ed890a",
+      "lines": 156
+    },
+    {
+      "path": "reference_prepare_v1/CASES.py",
+      "bytes": 9894,
+      "sha256": "c56faa8105baaa23e276e30dfad9d3a0569afbc850ab5a33e86938c4c7c3fcb8",
+      "lines": 244
+    },
+    {
+      "path": "DESIGN.zh.md",
+      "bytes": 3713,
+      "sha256": "048dfa715bc8902460a4354d741bd229842a93cd72f095f8997f2c8740a96855",
+      "lines": 32
+    },
+    {
+      "path": "README.md",
+      "bytes": 2587,
+      "sha256": "0d2f73cbc52b50ea921e16f12b88e6a65b0026e82e3a20d7c163ca41733d053f",
+      "lines": 24
+    },
+    {
+      "path": "PUBLIC_RESULT.json",
+      "bytes": 2859,
+      "sha256": "7ceaacdb44fe4bacb7603bcfe7eec7c7fbc378c1873120a7cf5ec442482c961d",
+      "lines": 88
+    },
+    {
+      "path": "ROOT_REVIEW.json",
+      "bytes": 742,
+      "sha256": "0f1e7e8ceba34da3ad9ee38307fdb6f6c2c4713f6d2efc1a6dcfe67459709b4e",
+      "lines": 22
+    },
+    {
+      "path": "PROTOCOL.public.json",
+      "bytes": 49332,
+      "sha256": "c96e2336524b21336a19a7273f2e3e41c691ebe0b1fb624cbc3335f0a376a89c",
+      "lines": 1184
+    },
+    {
+      "path": "reference_prepare_v1/PROOF.zh.md",
+      "bytes": 11121,
+      "sha256": "877455eec53623365657403e62faf00449ce560febdfb4aa4bb74e7525e42dcd",
+      "lines": 105
+    },
+    {
+      "path": "reference_prepare_v1/INDEPENDENT_HIA_STATIC_REVIEW.zh.md",
+      "bytes": 1825,
+      "sha256": "ff6a31e657f0215418b8ec37c7e5a25d11da830000c2a83b2579066f1daafcca",
+      "lines": 16
+    }
+  ],
+  "findings": [
+    {
+      "id": "RN64-FINITE-SCOPE",
+      "severity": "scope",
+      "status": "EXPLICIT",
+      "text": "Finite RN add/mul/ordered dot53 only; no NaN propagation/FMA/framework/full-model claim."
+    },
+    {
+      "id": "RN64-INDEPENDENT-REFINEMENT",
+      "severity": "integration_blocker_for_expanded_claim",
+      "status": "OPEN_OUTSIDE_ORIGINAL_SCOPE",
+      "text": "Same-implementation encoding rederivation is not independent supplied-machine refinement; current RN64 graph exceeds the new narrow SafeCore SHR profile."
+    },
+    {
+      "id": "RN64-RETURN-PREFIX",
+      "severity": "maintenance_boundary",
+      "status": "NOT_CHANGED",
+      "text": "Oracle memory aggregation and bulk evaluation return do not establish per-return persistence; finally storage failure can preempt later status preservation. Existing successful finite results remain preserved."
+    },
+    {
+      "id": "RN64-PUBLIC-PROJECTION",
+      "severity": "identity_scope",
+      "status": "EXPLICIT",
+      "text": "Public protocol/result are disclosed projections/delivery extensions; do not substitute for the original executed byte identities."
+    }
+  ],
+  "original_reported_counts": {
+    "reference": 480,
+    "add": 203,
+    "multiply": 202,
+    "dot53": 75,
+    "core": 960,
+    "native": 960,
+    "reference_dot_multiplications": 3608,
+    "reference_dot_additions": 3600,
+    "model_forwards": 0,
+    "backward": 0
+  },
+  "original_public_result_sha256": "7ceaacdb44fe4bacb7603bcfe7eec7c7fbc378c1873120a7cf5ec442482c961d",
+  "new_numeric_claim": false,
+  "rerun_authorized": false
+}

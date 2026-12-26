@@ -1,0 +1,65 @@
+{
+  "status": "SOURCE_ADMITTED_FOR_SEPARATE_IO_FIRST",
+  "packet": "b600a129750bdc0dcda5bc150b78222f3677f8a9",
+  "root_reviewed": [
+    "qualified_io.py",
+    "qualify_io.py",
+    "run_qualification.py",
+    "execution/execute_once.py",
+    "execution/PLAN.json",
+    "RETENTION_REVISION_ZH.md"
+  ],
+  "independent_full_delta_review_blob": "ca56d88a6ed2bd8adb7c6793c48691275b1263ea",
+  "static_normal_status": {
+    "at_unix_ms": 1798270785803,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b14a9335-d253-2d7f2",
+    "launch_nonce": "46d97f16f7bb65f791f68983e23486a0",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 750,
+        "stored": 750
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "unchanged_matrix": {
+    "cases": 21,
+    "finite_differences": 12,
+    "named_math_returns": 2926
+  },
+  "unchanged_limits": {
+    "work_seconds": 50,
+    "child_wait_seconds": 60,
+    "operator_seconds": 90,
+    "physical_store_bytes": 16777216
+  },
+  "six_io_cases_actual": 0,
+  "scientific_matrix_actual": 0,
+  "first_v1_original_status": "FAILED",
+  "new_role_sequence": "Run explicit io, independently admit actual terminal and archive, then separate qualify. No automatic retry."
+}

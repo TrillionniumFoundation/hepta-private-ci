@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.root.executor-v2.source-review.v1",
+  "source_manifest_sha256": "9782d2eeddab68a56cf1dc306c998fd5432689feeffcf03531b686f0a484abc6",
+  "members_verified": 8,
+  "full_read": [
+    "execute_once.py",
+    "qualify_launch_gate.py",
+    "execute_launch_gate_qualification.py",
+    "PLAN_FIXED.json",
+    "LAUNCH_GATE_PLAN.json",
+    "V1_TO_V2.patch",
+    "REPRODUCE.md",
+    "REVISION_SCOPE.zh.md"
+  ],
+  "diff_exactly_reconstructed": true,
+  "decision": "admit only one three-case fake-clock qualification after complete Git publication",
+  "scope": [
+    "Fresh observed-time check follows intent and log I/O, immediately before supplied launcher",
+    "No asynchronous hard-real-time or atomic OS creation guarantee",
+    "Three outcomes retained before assertions; zero legacy 10+4 repeats",
+    "Single isolated CPython 3.12.16 child, 5-second admission/wait accounting, CPU 2/3 seconds, no retry",
+    "Failed execution prefixes and original complete archive retained"
+  ],
+  "old_first_result_unchanged": true,
+  "science_execution_for_this_review": 0
+}

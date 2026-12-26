@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.ndu.native-sensitivity.review-handoff.v1",
+  "status": "source_only_ready_for_review_no_new_numeric_execution",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1",
+  "source_manifest_sha256": "bf4f6ea97b1251afa5084196bd13a24d9e40783f900723cac1e67498aacf3f3f",
+  "base_native_commit": "7325316fbbe76bead42668dbfd06b98a3d5706a9",
+  "theory_and_exact_reference_commit": "dd9983ece9bd90e32a903e532f48ae8a33f015de",
+  "source_packet": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1/NATIVE_SENSITIVITY_SOURCE_PACKET_V1.json",
+    "bytes": 562351,
+    "sha256": "2028c4c2c684be7e6138195c9c2001e025b3de2503fb952ec9bd83e871b8a10f"
+  },
+  "review_packet": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1/NATIVE_SENSITIVITY_REVIEW_PACKET_V1.json",
+    "bytes": 131805,
+    "sha256": "c30aaf4d6bd20f09fc3f386df0d98cdb9711543fbef9145a8ecc8298d4af8927"
+  },
+  "native_files": {
+    "native_patch/codex-rs/hepta-ndu/src/covariance.rs": {
+      "bytes": 12605,
+      "sha256": "4c6e5ceb398af46fcc68d07b87de235a9f265bdd3f2109536f60153000c0913d",
+      "git_blob_sha1": "cc0d15cff839ce28b62900fbd86682b733fbac02"
+    },
+    "native_patch/codex-rs/hepta-ndu/src/finite_law_sensitivity.rs": {
+      "bytes": 21964,
+      "sha256": "8dff1f87cf4a317cbc0c85c23ea19669bc77228890c4be83216626f63fc22588",
+      "git_blob_sha1": "336161e3d41616de5719b0f1d73cc227008ce2b0"
+    },
+    "native_patch/codex-rs/hepta-ndu/src/finite_law_sensitivity_tests.rs": {
+      "bytes": 16862,
+      "sha256": "6a09b7b2ab6485e7b167deb2552c40d8c39f06ec8d34a6892d6473853a79cc71",
+      "git_blob_sha1": "acfcd7b425f9d1389a7e1a97a738cd2a23ac27fb"
+    },
+    "native_patch/codex-rs/hepta-ndu/src/lib.rs": {
+      "bytes": 10494,
+      "sha256": "68cc9a0c6254e7e0d69faa5d12887d5fd67232cbd41d81af706a9c84012d7ce2",
+      "git_blob_sha1": "907b66c8bea6154b6e778d92f8ab4d7124eb3841"
+    }
+  },
+  "exact_diff": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1/MINIMAL_NATIVE.patch",
+    "bytes": 46458,
+    "sha256": "345cd33afee47eb287ab1495ed02806ada17a313b087ff801104e43000936728"
+  },
+  "normal_static": {
+    "job_id": "1a2b33b93e0-d253-316b4",
+    "status": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 2586,
+    "stderr_bytes": 0,
+    "formatted_sources": 5,
+    "cargo_compiles": 0,
+    "new_tests_executed": 0,
+    "old_tests_executed": 0,
+    "scope": "source materialization, rustfmt, hashing and archive only"
+  },
+  "static_report": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1/preparation/STATIC_REPORT.json",
+  "static_handoff": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1/STATIC_HANDOFF.json",
+  "control": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1/PREPARATION_CONTROL.original.json",
+    "bytes": 599572,
+    "sha256": "aacabae2756659da38c5dc93fed144f72af9c1d89edb7caab467c69a2b0ee3bc"
+  },
+  "archive": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1/NATIVE_SENSITIVITY_STATIC.original.zip",
+    "bytes": 413272,
+    "sha256": "d93ad3d86827457f2a7d3ffe59845887f1bd4286b13a1b536c0417a93d80871b"
+  },
+  "preserved_primal": "weighted law/ConditionalMoments/profile/Q24/consumer unchanged; covariance original arithmetic/digest preserved, internal private factor extracted",
+  "new_interface": "linearize_finite_conditional_law_v1 -> immutable .jvp / .vjp. Mean/stored covariance/raw B/Z seeds are combined once.",
+  "raw_B_rate_semantics": "cross_moment is raw increment B, never B/h. Caller with RHS seed must convert it and add explicit RHS h cotangent.",
+  "canonical_test_command_after_root_review": {
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1/candidate/validation",
+    "argv": [
+      "just",
+      "test",
+      "--offline",
+      "-p",
+      "codex-hepta-ndu-finite-law-sensitivity-check",
+      "-E",
+      "test(finite_law_sensitivity::tests::)"
+    ],
+    "note": "The existing run-nextest.py wrapper already adds --no-fail-fast. Do not duplicate that flag from the descriptive command in VALIDATION_PLAN; this canonical argv is the execution form. No tests started."
+  },
+  "planned_new_tests": 10,
+  "old_25_not_repeated": true,
+  "all_returns_deny_all": true,
+  "production_or_refs_changed": false
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.ndu-cloud-readiness.observation.v1",
+  "observed_at": "2026-12-26T02:00:11.968712+00:00",
+  "original_job": "1a2b0137693-d253-2b2db",
+  "actual_exit_code": 0,
+  "complete_durable_logs": {
+    "stdout_bytes": 2264,
+    "stderr_bytes": 0
+  },
+  "candidates": [
+    {
+      "provider": "kaggle",
+      "authenticated": false,
+      "ready": false,
+      "resource": {
+        "accelerator": "T4"
+      },
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "kaggle",
+      "authenticated": false,
+      "ready": false,
+      "resource": {
+        "accelerator": "T4"
+      },
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "kaggle",
+      "authenticated": false,
+      "ready": false,
+      "resource": {
+        "accelerator": "T4"
+      },
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "colab",
+      "authenticated": true,
+      "ready": false,
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "blockers": [
+        "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+      ],
+      "active_runtime_count": 0
+    },
+    {
+      "provider": "colab",
+      "authenticated": true,
+      "ready": false,
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "blockers": [
+        "AUTH_KEYRING_UNAVAILABLE"
+      ],
+      "active_runtime_count": 0
+    },
+    {
+      "provider": "colab",
+      "authenticated": true,
+      "ready": false,
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "blockers": [
+        "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+      ],
+      "active_runtime_count": 0
+    }
+  ],
+  "interpretation": "Colab inventory and readiness are independent authorized-helper invocations. authenticated=true records the earlier successful persistence gate; later readiness failed. None is ready. The observation does not establish a source defect or the underlying SecretService failure.",
+  "cloud_allocations": 0,
+  "cloud_science_runs": 0,
+  "fallback": "ROG capped immutable-source experiments",
+  "account_identifiers_omitted": true
+}

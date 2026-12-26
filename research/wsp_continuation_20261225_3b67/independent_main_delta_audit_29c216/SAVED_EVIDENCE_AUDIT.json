@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.wsp.main-delta.independent-saved-evidence-audit.v1",
+  "status": "passed",
+  "source_head": "ccc1d00d19d3edfd3f722c28decc024612b4d7cf",
+  "source_base": "2700b04b4dc93c32f2b9f32e1840a60ce7b58fe3",
+  "source_files_verified": 40,
+  "source_bytes": 490390,
+  "python_ast_parsed": [
+    "research/wsp_continuation_20261225_3b67/act_rank1_machine_bound/bound.py",
+    "research/wsp_continuation_20261225_3b67/act_rank1_machine_bound/qualify.py",
+    "research/wsp_continuation_20261225_3b67/base170_numeric_audit/SOURCE.py",
+    "research/wsp_continuation_20261225_3b67/base170_numeric_audit/audit_public_derivation.py",
+    "research/wsp_continuation_20261225_3b67/base170_numeric_audit/audit_saved_result.py",
+    "research/wsp_continuation_20261225_3b67/f32_norm_gate_bound/gate_bound.py",
+    "research/wsp_continuation_20261225_3b67/f32_norm_gate_bound/qualify.py",
+    "research/wsp_continuation_20261225_3b67/pythia_saved_diagnosis/derive.py"
+  ],
+  "scientific_module_imports": 0,
+  "checkpoint_reads": 0,
+  "model_forward_backward_calls": 0,
+  "native_or_hia_calls": 0,
+  "original_files_modified": false,
+  "act_rank_one": {
+    "stored_cases": 68,
+    "stored_variants": 272,
+    "all_saved_inequalities_rechecked": true,
+    "merged_zero_actual_margin_delta": "1/33554432",
+    "actual_backend_qualified": false,
+    "raw_input_bytes_not_retained_in_result": "Only input hashes are in result. No fixture generator or RN oracle rerun."
+  },
+  "f64_norm_gate": {
+    "saved_rows": 48,
+    "fixed_fixtures": 16,
+    "declared_enclosure_checks": 1488,
+    "saved_conditional_acceptances": 1030,
+    "saved_n_d_q_sqrt_relations_rechecked": true,
+    "actual_pow_or_torch_contract_established": false,
+    "coverage_limit": "Individual 1488 radii are not retained. Counts are summed from 48 saved rows; no fixture or bound program rerun."
+  },
+  "base170": {
+    "original_collection": {
+      "bytes": 51595,
+      "sha256": "e27d8c3a4b0042e85b8e51bcf1ebf65298a98f2da2cfee41abdf9bdff9b5e56a"
+    },
+    "original_result": {
+      "bytes": 360481,
+      "sha256": "d387d573daf806d66c5c85671542095d50208f7991bbf1ca8afb99e4543f87d3"
+    },
+    "original_protocol": {
+      "bytes": 2271,
+      "sha256": "18ee5cc59a4aed381e0d32e6e08acbd50307142d8ada3a1d23b703c162d65f5f"
+    },
+    "prior_header": {
+      "bytes": 2248,
+      "sha256": "7247f75ac2d750f61a048b90858c35350052c698607337d5117e6afa2a47ada8"
+    },
+    "descriptor_moment_and_csv_rows": 170,
+    "earlier_selected_tensor_hash_matches": 11,
+    "totals": {
+      "elements": 321908998,
+      "finite": 321908998,
+      "NaN": 0,
+      "positive_infinity": 0,
+      "negative_infinity": 0,
+      "zero": 161,
+      "positive_zero": 74,
+      "negative_zero": 87
+    },
+    "subnormal_nonzero": 339106,
+    "temperature": [
+      1,
+      1,
+      1
+    ],
+    "public_protocol_exact_declared_transform_verified": true,
+    "public_result_exact_executable_only_environment_omission": true,
+    "first_public_review_failure_retained": true,
+    "running_cgroup_snapshot_retained": false,
+    "coverage_limit": "No checkpoint scan; full per-word histograms were not retained, so arbitrary histogram counts cannot be reconstructed."
+  },
+  "pythia": {
+    "tasks": 6,
+    "methods_per_task": 6,
+    "all_saved_task_method_fields_rechecked": true,
+    "totals": {
+      "same_support_bp": {
+        "maximum_L2": 4.7249126317645755,
+        "mean_margin_change": {
+          "denominator": "25165824",
+          "display": 2.0785526831944785,
+          "numerator": "52308491"
+        },
+        "minimum_L2": 3.9512807026335555,
+        "strict_margin_improvements": 6,
+        "strictly_positive_margins": 1,
+        "target_top1": 1,
+        "tasks": 6
+      },
+      "tp0_tau_0.5": {
+        "maximum_L2": 26.09636567868406,
+        "mean_margin_change": {
+          "denominator": "6291456",
+          "display": 2.75588051478068,
+          "numerator": "17338501"
+        },
+        "minimum_L2": 24.526678274889036,
+        "strict_margin_improvements": 6,
+        "strictly_positive_margins": 0,
+        "target_top1": 0,
+        "tasks": 6
+      },
+      "tp0_tau_0.9": {
+        "maximum_L2": 47.00865669397901,
+        "mean_margin_change": {
+          "denominator": "25165824",
+          "display": 4.3588500420252485,
+          "numerator": "109694053"
+        },
+        "minimum_L2": 44.17823231088052,
+        "strict_margin_improvements": 6,
+        "strictly_positive_margins": 0,
+        "target_top1": 0,
+        "tasks": 6
+      },
+      "tp0plus": {
+        "maximum_L2": 1.1173595889081993,
+        "mean_margin_change": {
+          "denominator": "6291456",
+          "display": 0.5931817690531412,
+          "numerator": "3731977"
+        },
+        "minimum_L2": 0.972906193517587,
+        "strict_margin_improvements": 6,
+        "strictly_positive_margins": 0,
+        "target_top1": 0,
+        "tasks": 6
+      },
+      "tp0plus_random": {
+        "maximum_L2": 1.1173595886028271,
+        "mean_margin_change": {
+          "denominator": "25165824",
+          "display": -0.23474379380544028,
+          "numerator": "-5907521"
+        },
+        "minimum_L2": 0.9729061948577568,
+        "strict_margin_improvements": 2,
+        "strictly_positive_margins": 0,
+        "target_top1": 0,
+        "tasks": 6
+      },
+      "tp0plus_reverse": {
+        "maximum_L2": 1.1173595858457055,
+        "mean_margin_change": {
+          "denominator": "25165824",
+          "display": -1.5722051064173381,
+          "numerator": "-39565837"
+        },
+        "minimum_L2": 0.9729061921117308,
+        "strict_margin_improvements": 1,
+        "strictly_positive_margins": 0,
+        "target_top1": 0,
+        "tasks": 6
+      }
+    },
+    "source_result": {
+      "bytes": 88387,
+      "sha256": "2a00eb1251482135351e671ed418447beaa1fdc5047ae294a719d72a14be3b5d"
+    },
+    "new_holdout": false,
+    "equal_parameter_support_implies_equal_edit_norm": false,
+    "continuous_class_impossibility_proved": false
+  },
+  "primary_source_observation": {
+    "cpython_git_blob": "1b04696752993465e5c83a1798dbda67ab377ad3",
+    "glibc_git_blob": "3d6933137c3558fd2f55972d76c8dd09003764f3",
+    "ordinary_float_pow_calls_c_pow": true,
+    "loaded_runtime_libm_identity_bound": false
+  },
+  "wall_seconds": 0.0552281310010585
+}

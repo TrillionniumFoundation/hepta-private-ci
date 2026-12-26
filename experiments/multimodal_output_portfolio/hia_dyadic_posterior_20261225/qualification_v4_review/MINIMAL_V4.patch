@@ -1,0 +1,356 @@
+--- qualification_v3/CONTEXT_PROFILE.json
++++ qualification_v4/CONTEXT_PROFILE.json
+@@ -13,7 +13,7 @@
+     "max_memory_bytes": "268435456",
+     "max_model_tokens": 0,
+     "max_native_wall_ms": 30000,
+-    "max_total_wall_ms": 600000
++    "max_total_wall_ms": 1200000
+   },
+   "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+   "compiler_profile": {
+--- qualification_v3/CONTROL_WALL_REVISION_V4.json
++++ qualification_v4/CONTROL_WALL_REVISION_V4.json
+@@ -0,0 +1,28 @@
++{
++  "adapter_binding_requires_actual_new_science_commit": true,
++  "new_io_and_fresh_prepare_required": true,
++  "new_precheck_prepare_hia_native_vm_proof_executions": 0,
++  "normal_declared_max_total_wall_ms": 86400000,
++  "normal_limit_source": "unchanged CONTEXT_TOOL_SCHEMA_OBSERVATION.json",
++  "normal_policy_mutation": false,
++  "parent_commit": "1cf2598d4d1d075938250a25dab40d488a8ad955",
++  "parent_manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
++  "prior_archive_sha256": "802a46ba71a5a9462a60bfbd876c2df5f2d93d83cef9bcb8cb2938589862dac5",
++  "prior_public_failure_sha256": "6e827e9c625f82519a5dd4842036451bb7cd0ff46ed82a171bc3414f423a6499",
++  "requested_new_total_wall_ms": 1200000,
++  "requested_old_total_wall_ms": 600000,
++  "schema": "hepta-hia-control-wall-amendment-v4",
++  "source_only_precheck_changes": "old_v3 rejection and version-independent fixture naming; actual executor and runtime guard unchanged",
++  "unchanged_budget_and_matrix": {
++    "candidates": 1,
++    "host_checks": 14,
++    "memory_bytes": "268435456",
++    "model_tokens": 0,
++    "native_wall_ms": 30000,
++    "planned_native": 690,
++    "planned_vm": 690,
++    "repetitions": 1,
++    "unique_cases": 345,
++    "warmup": 0
++  }
++}
+--- qualification_v3/CONTROL_WALL_REVISION_V4_ZH.md
++++ qualification_v4/CONTROL_WALL_REVISION_V4_ZH.md
+@@ -0,0 +1,11 @@
++# v4 的控制窗口修订
++
++旧v3源码、228de adapter、旧context及首次失败不改。母档SHA802a46ba71a5a9462a60bfbd876c2df5f2d93d83cef9bcb8cb2938589862dac5，257 payload加manifest。旧证明只属于旧candidate，不移为本轮资格。
++
++资源唯一改动是max_total_wall_ms由600000到1200000，低于已观察正常工具上限86400000。其余科学合同原样；1200s约为原600s窗口两倍，不是精确两倍600.195828s、没有人为等待、也非完成保证。正常admission仍可拒绝。
++
++原科学核、oracle、345 WORKLOAD、builder和8277B executor逐字不变。纯预检增加old_v3拒绝并消除固定-v3字符串替换，计划66+66/20/11。源阶段只AST/compile-without-import；没有预检或科学执行。
++
++待实际科学Git pin产生后，远端adapter必须单独发布最小严格绑定修订，保留原228de逻辑、56状态机测试及一次新I/O。旧I/O和旧proof不能被重标。新fresh345/14计入实际工作；失败/unknown守卫不变。
++
++公开收据不含宿主、账户和私有路径；完整母档在已授权宿主保全，Library当前不可用不会被写成已保存。
+--- qualification_v3/PRIOR_V3_BUDGET_TERMINAL.json
++++ qualification_v4/PRIOR_V3_BUDGET_TERMINAL.json
+@@ -0,0 +1,77 @@
++{
++  "actual_evaluation_native_calls": null,
++  "actual_evaluation_rows": null,
++  "actual_evaluation_vm_calls": null,
++  "adapter_commit": "5e892feb1eac2e436e0116bce1cba1d2dca6e71e",
++  "adapter_gate": {
++    "pure_cases_passed": 56,
++    "science_calls_by_io_probe": 0,
++    "unique_actual_io_passed": true
++  },
++  "adapter_manifest_sha256": "228de145195a8a0edcc19f668f4f148767fa42894b3099e928b15a38d37a8172",
++  "adopted": false,
++  "automatic_scientific_retries": 0,
++  "clock_scope": "Diagnostic differences between saved controller UTC and server sampled timestamp; not independent synchronized monotonic measurement.",
++  "completed_claims": [
++    "core_admission",
++    "behavior_equivalence_by_same_core_identity",
++    "encoding_check",
++    "independent_lowering_refinement"
++  ],
++  "context_replaced": false,
++  "context_sampled_utc": "2026-12-25T22:33:19.167172+00:00",
++  "diagnostic_utc_elapsed_seconds": 600.195827960968,
++  "evaluate_submit_utc": "2026-12-25T22:43:19.363Z",
++  "external_costs": null,
++  "first_submit_status": "accepted",
++  "fixed_request_count": 11,
++  "full_cost_ledger_returned": false,
++  "independent_lowering": {
++    "core_sha256": "94538f8f884fbeb075c14bedfacc64027f97d81bc2f239be5014e785c3b26cbe",
++    "deadline_met": true,
++    "elapsed_seconds": 1.6249506350141019,
++    "method": "independent_safe_core_machine_validation",
++    "native_sha256": "a10834dea5fee7ebc34e2fa7ef99e2e9939c6a18fe1969a948cc8ca57676a117",
++    "obligations": [
++      "sat",
++      "unsat",
++      "unsat",
++      "unsat",
++      "unsat"
++    ],
++    "profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1"
++  },
++  "measurement_artifact_returned": false,
++  "original_worker_terminal": {
++    "code": "E_HIA_BUDGET",
++    "complete": true,
++    "exit_code": 0,
++    "internal_status": "rejected",
++    "phase": "context",
++    "state": "succeeded",
++    "stderr_bytes": 0,
++    "stdout_bytes": 814,
++    "stdout_sha256": "13a61971a957fdfb24bb16cd2be74d9a28aead2b89181ac85bd18930358092ed"
++  },
++  "planned_evaluation_native_calls": 690,
++  "planned_evaluation_vm_calls": 690,
++  "preparation": {
++    "defined": 287,
++    "domain_rejected": 56,
++    "fresh_under_v3": true,
++    "host_rejection_checks": 14,
++    "impossible": 2,
++    "unique_cases": 345
++  },
++  "proposed_next_revision": "Separate source/context1200000 and new keys, same native30s/memory/candidate/matrix; not executed in this record.",
++  "public_derivation": "Summary selects anonymous identities and results from unchanged private originals; host/account/path/operation identifiers omitted. No original renamed as redacted bytes.",
++  "requested_context_wall_ms": 600000,
++  "requested_native_wall_ms": 30000,
++  "retained_artifact_count": 26,
++  "schema": "hepta-hia-posterior16-v3-first-terminal-public-v1",
++  "science_commit": "1cf2598d4d1d075938250a25dab40d488a8ad955",
++  "science_manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
++  "scope": "Integer rational binary-symmetric Bayes primitive; no HIA float/vector, model, learning or performance claim.",
++  "status": "evaluation_context_budget_rejected",
++  "store_loss": "Functions runtime replaced after scientific terminal; full remote calls/journals and retained artifact-read bundle survived. Terminal status/log were read again under the same original job, no new science."
++}
+--- qualification_v3/PROTOCOL.json
++++ qualification_v4/PROTOCOL.json
+@@ -45,7 +45,7 @@
+     "max_memory_bytes": "268435456",
+     "max_model_tokens": 0,
+     "max_native_wall_ms": 30000,
+-    "max_total_wall_ms": 600000
++    "max_total_wall_ms": 1200000
+   },
+   "failure_policy": {
+     "automatic_retry": false,
+@@ -57,11 +57,16 @@
+   "identity_precheck": {
+     "fixture_refs_are_synthetic_never_submitted": true,
+     "full_builder_stages": 11,
++    "planned_namespace_checks": 20,
++    "planned_protocol_format_rejections": 11,
++    "planned_python_request_checks": 66,
++    "planned_same_executor_js_checks": 66,
+     "remote_calls": 0,
+     "request_cases_per_stage": [
+       "valid",
+       "old_v1_key",
+       "old_v2_key",
++      "old_v3_key",
+       "catalog_mismatch",
+       "tool_mismatch"
+     ],
+@@ -109,7 +114,19 @@
+     "outcome": "source-stage local executor prefix guard rejected before any source upload/context",
+     "source_manifest_sha256": "92d22803bcf5bab612f54472bedfa2f08bade8fbc4241bd3172ba68613779824"
+   },
+-  "preparation_strategy": "After new publication and explicit execution authorization, one fresh preparation is allowed and charged; previous v1/v2 preparation originals remain retained. No silent evidence rebind.",
++  "predecessor_v3": {
++    "adapter_commit": "5e892feb1eac2e436e0116bce1cba1d2dca6e71e",
++    "adapter_manifest_sha256": "228de145195a8a0edcc19f668f4f148767fa42894b3099e928b15a38d37a8172",
++    "archive_bytes": 1482749,
++    "archive_sha256": "802a46ba71a5a9462a60bfbd876c2df5f2d93d83cef9bcb8cb2938589862dac5",
++    "commit": "1cf2598d4d1d075938250a25dab40d488a8ad955",
++    "context_sampled_utc": "2026-12-25T22:33:19.167172+00:00",
++    "diagnostic_utc_difference_seconds": 600.195828,
++    "evaluate_submit_utc": "2026-12-25T22:43:19.363Z",
++    "outcome": "original accepted evaluation worker completed with context E_HIA_BUDGET; evaluation counts/cost remain null",
++    "source_manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6"
++  },
++  "preparation_strategy": "After publication/authorization, one fresh345 oracle+14host preparation is counted; retain v1/v2/v3 originals without reuse or silent rebinding.",
+   "profile": "hepta.hia.binary-symmetric-posterior16.v1",
+   "proof": {
+     "bayes_specification": "separate written algebra plus independent direct-product/Fraction finite oracle",
+@@ -140,11 +157,11 @@
+     "required_native_method": "independent_safe_core_machine_validation",
+     "semantic_claim": "conditional all-input Core-to-native refinement in the independent model only if the actual proof passes"
+   },
+-  "qualification_revision": "single identity-source and namespaced executor v3; wall600 unchanged",
++  "qualification_revision": "versioned control-wall1200 v4; native30 and all345 scientific cases unchanged",
+   "request_identity": {
+     "all_stages_new": true,
+     "old_context_or_receipts_reused": false,
+-    "prefix": "ndu-hia-posterior16-29c21622-20261225-v3",
++    "prefix": "ndu-hia-posterior16-29c21622-20261225-v4",
+     "references_initial_state": "empty object in a fresh directory",
+     "single_version_source": "this PROTOCOL.request_identity.prefix; both builder and executor consume the verified snapshot",
+     "store_namespace": "prefix/source_manifest_sha256/stage/observation_index"
+@@ -153,10 +170,13 @@
+     "automatic_retry": false,
+     "before_evaluate": "Read each returned admission/claim and the exact lowering evidence; keep identity/proof checks. Defer supplementary archive/diagnostic collection until after evaluate termination.",
+     "budget_is_request_not_execution_authority": true,
++    "context_limit_ms": 1200000,
+     "context_wall_includes_interaction_and_observation_gaps": true,
+-    "service_limits_or_policy_changed": false
+-  },
+-  "schema": "hepta-hia-binary-symmetric-posterior16-qualification-v3",
++    "limit_not_wait_target": true,
++    "service_limits_or_policy_changed": false,
++    "timing_basis": "Approximately two times the prior600s window; observed600.195828s is diagnostic cross-end UTC, not native execution time or completion guarantee."
++  },
++  "schema": "hepta-hia-binary-symmetric-posterior16-qualification-v4",
+   "scope": "One exact integer/rational Bayes primitive for binary symmetric likelihoods. No model, training, controller fee, production adoption, or floating arithmetic.",
+   "source": {
+     "actual_admission_and_native_proof_pending": true,
+--- qualification_v3/RUN_FIRST_QUALIFICATION.md
++++ qualification_v4/RUN_FIRST_QUALIFICATION.md
+@@ -1,37 +1,23 @@
+-# 单一身份源 v3 的唯一资格执行合同
++# 控制墙钟1200秒 v4 的唯一资格执行合同
+ 
+ 本文件是执行计划，不是执行结果。先由 root 完整审读、发布并回读核对
+ `SOURCE_MANIFEST.json`，然后才允许 prepare、MCP source import、证明、emit 与 evaluate。
+ 当前源码只做过文档/JSON/AST 静态检查时，不得写成已经通过数学或原生资格。
+ 
+ 
+-## 0. 两次原失败与 v3 的边界
++## 0. 保留 v1/v2/v3 首次失败；本 v4 只扩大控制窗口
+ 
+-v1 的唯一评价因 context 总墙钟180000ms到期而拒绝；完整原件、已完成证明与
+-未知费用均保留。v2只把总墙钟改为600000ms并声明新keys，已经完成一次
+-345组精确oracle和14个host类型检查，却在source阶段调用工具前被executor拒绝：
+-builder用v2，executor遗留v1常量。v2没有上传source，没有创建context，
+-没有import/emit/proof/evaluate；只读manifest discovery不属于数值执行。
++v1 的180000ms context在评价准入拒绝。v2改600000ms，已付345 oracle+14 host检查，却因旧executor prefix组合错误在工具前拒绝。v3修正单一身份源，在已发布adapter上56纯预检与一次真实I/O通过，又完成fresh345/14、import/Core/emit/encoding及独立lowering。v3唯一evaluate先获worker accepted；原worker终态complete报告明确E_HIA_BUDGET、phase=context。没有返回实际native/VM评价数及完整费用，保持null，不把计划690+690填成实际。
+ 
+-本v3不改旧版本。总墙钟600000/native30000ms、1candidate、345固定矩阵和全部
+-数学核保持。唯一版本值来自已发布`PROTOCOL.request_identity.prefix`，
+-`identity_contract.py`为builder和executor产生期望身份。catalog来自同一
+-已验证source snapshot内的CONTEXT_PROFILE。实际工具名单仍固定11stage。
+-executor还显式核source manifest的原SHA与所有成员，不能只信一个可改的本地路径。
++v3 context sampled为22:33:19.167172Z，实际evaluate工具提交22:43:19.363Z，UTC诊断差600.195828s。跨端差值不是独立同步monotonic计时证明；其中包含控制往返、持久化、必要claim读取及观察间隙。独立native validator实际1.6249506350141019s，不能把600.2s称为算术性能。原worker已确定终止，不存在待重发的未知科学任务。
+ 
+-全stage使用v3 keys，prepare/calls/references/retained目录均新建。
+-functions store原件键为prefix/source_manifest/stage/index；旧证据不会因stage同名被覆盖。
+-本轮实际返回的response_store_key才是读取该响应的键，不能读取以前的stage快捷键。
++本v4将context max_total_wall_ms从600000改为1200000，正常schema上限86400000。native30000、256MiB、1candidate、345固定矩阵、warmup0/repeat1、计划690native+690VM不变。1200s是控制上限，不是等待目标、硬件预留、服务policy变更或完成保证。全stage新v4 keys、新目录及空references；旧context不修改。
+ 
+-发布前可以只执行明确不含远端调用的`identity_precheck.py`：真实request builder的
+-11stage分别检查正确身份、旧v1/v2 key、错误tool/catalog；运行实际executor内同一纯JS
+-守卫片段，并核namespace隔离和非法身份。其artifact refs明确是永不提交的合成数据，
+-不冒充真实服务返回，不运行prepare/oracle/native/VM/solver。
++posterior16.hia、posterior_contract、WORKLOAD、make_request、identity_contract及8277B mcp_execute.mjs均原字。唯一Python小改在纯identity_precheck：旧-v3 fixture替换改为版本无关，并新增11stage的old_v3_key拒绝。计划66 Python+66同executor JS请求检查、20namespace、11格式拒绝；源码阶段未运行预检，不执行oracle/HIA，合成references永不提交。
+ 
+-完整发布与新授权后才明确做一次fresh prepare。这次再算345/14是新源闭包准入，
+-记录实际计数和费用，绝不写成复用旧结果或零成本；旧v2 prepare原件保持不变。
+-后续各claim及lowering原证据仍先核验，补充诊断与完整批量归档放到唯一评价终态后。
+-未知沿原请求观察；拒绝保留并停止，不自动换参或再建context。
++原228de adapter硬绑定旧科学commit/manifest，不能冒充新闭包。实际新科学Git pin生成后，仅新建严格commit/manifest/fixture-prefix绑定修订，单独冻结；状态机、unknown恢复、永久logical failure、tool/catalog及INTENT逻辑原字保留。不可使用占位commit，原I/O不重标为新I/O。两份实际publication回读、新纯预检及唯一实际I/O PASS后才允许fresh345/14和MCP。
++
++新prepare是新源闭包的实际工作，345/14再次计费，旧v1/v2/v3证据不覆盖。阶段claim及lowering仍先核原件，补充归档留唯一评价终态后；未知沿原job/key观察，已知拒绝不自动扩预算或重评价。完整发布授权前新prepare/HIA为0。
+ 
+ ## 1. 发布与资源前置
+ 
+@@ -39,7 +25,7 @@
+ 40 位完整 `commit`、`source_manifest_sha256`、`publication_verified: true`。
+ 它必须来自实际 Git 回读，不是本源码自造的授权。
+ 仓库为 `TrillionniumFoundation/hepta-private-ci`，目录为
+-`experiments/multimodal_output_portfolio/hia_dyadic_posterior_20261225/qualification_v3`。
++`experiments/multimodal_output_portfolio/hia_dyadic_posterior_20261225/qualification_v4`。
+ 
+ 执行前通过正常只读 discovery 确认 catalog 与所有 profile SHA 仍与
+ [CONTEXT_PROFILE.json](CONTEXT_PROFILE.json) 相同；保留实际响应。
+@@ -49,7 +35,7 @@
+ 实际准入拒绝、未知状态或资源不足必须保留；不能通过另一新 key 绕过去。
+ 
+ 预算固定：1 candidate、0 新模型 tokens、256 MiB、native wall 30000 ms、
+-总 wall 600000 ms。external costs 中尚未知的量保持 null。
++总 wall 1200000 ms。external costs 中尚未知的量保持 null。
+ `expected_invocations=0` 指没有承诺生产调用；本次资格真实成本另由服务全量记账。
+ 
+ ## 2. 第一次准备（发布后才运行）
+@@ -116,7 +102,7 @@
+ 所有 queries、solver/checker 身份、假设、未证明项和 deadline 状态保留。
+ unsupported、unknown、timeout、refuted 或缺失证据均停止，不替换为有限测试通过。
+ 
+-request key 前缀固定为 `ndu-hia-posterior16-29c21622-20261225-v3`，
++request key 前缀固定为 `ndu-hia-posterior16-29c21622-20261225-v4`，
+ 后接 stage。accepted/unknown 时只跟随原返回 job/operation 或相同请求身份观察；
+ 不把另一个 key 当作恢复。明确 rejected 后也不自行修改参数重发，本轮保留首次失败交审。
+ 
+--- qualification_v3/identity_precheck.py
++++ qualification_v4/identity_precheck.py
+@@ -71,10 +71,10 @@
+         for stage in STAGES:
+             expected = expected_identity(stage, source)
+             request = build_payload(stage, source, source / "WORKLOAD.json", references)
+-            for variant in ("valid", "old_v1_key", "old_v2_key", "catalog_mismatch", "tool_mismatch"):
++            for variant in ("valid", "old_v1_key", "old_v2_key", "old_v3_key", "catalog_mismatch", "tool_mismatch"):
+                 current = copy.deepcopy(request)
+                 if variant.startswith("old_"):
+-                    version = "v1" if variant == "old_v1_key" else "v2"
++                    version = variant.removeprefix("old_").removesuffix("_key")
+                     current["arguments"]["request_key"] = "ndu-hia-posterior16-29c21622-20261225-" + version + "/" + stage
+                 elif variant == "catalog_mismatch":
+                     current["arguments"]["catalog_sha256"] = "0" * 64
+@@ -88,7 +88,7 @@
+         for stage in STAGES:
+             namespace_cases.append({"id": stage, "arguments": [prefix, manifest, stage, 0],
+                                     "accept": True, "expected": "hia_posterior_original/" + prefix + "/" + manifest + "/" + stage + "/0"})
+-        variants = ((prefix.replace("-v3", "-v2"), manifest, "source", 0),
++        variants = ((prefix.rsplit("-v", 1)[0] + "-v2", manifest, "source", 0),
+                     (prefix, "c" * 64, "source", 0), (prefix, manifest, "source", 1))
+         for index, values in enumerate(variants):
+             namespace_cases.append({"id": "distinct/" + str(index), "arguments": list(values), "accept": True,
+@@ -98,7 +98,7 @@
+                    (prefix, manifest, "source", 100), (prefix, manifest, "source", "0"))
+         for index, values in enumerate(invalid):
+             namespace_cases.append({"id": "reject/" + str(index), "arguments": list(values), "accept": False})
+-        assert len(cases) == 55 and len(namespace_cases) == 20
++        assert len(cases) == 66 and len(namespace_cases) == 20
+         assert len({x["expected"] for x in namespace_cases if x["accept"]}) == 14
+         fixtures = {"scope": "synthetic request-construction and identity checks; references never submitted",
+                     "cases": cases, "namespace_cases": namespace_cases}
+@@ -118,7 +118,7 @@
+                 raise RuntimeError("Python identity mismatch: " + case["id"])
+         phase = "protocol_format_guard"
+         invalid_docs = []
+-        bad_prefixes = ["", "../v3", prefix + "\n", prefix.replace("-v3", "-v03"),
++        bad_prefixes = ["", "../v3", prefix + "\n", prefix.rsplit("-v", 1)[0] + "-v03",
+                         "ndu-hia-posterior16-29c21622-20261225-v" + "9" * 200, 3]
+         for bad in bad_prefixes:
+             document = copy.deepcopy(protocol)
+@@ -161,16 +161,16 @@
+         if result.returncode != 0:
+             raise RuntimeError("same executor JavaScript guard failed")
+         rows = [json.loads(line) for line in result.stdout.splitlines()]
+-        assert len(rows) == 75
+-        for case, row in zip(cases, rows[:55], strict=True):
++        assert len(rows) == 86
++        for case, row in zip(cases, rows[:66], strict=True):
+             assert case["id"] == row["id"] and row["accepted"] == case["accept"]
+-        assert all(row["pass"] for row in rows[55:])
++        assert all(row["pass"] for row in rows[66:])
+         identities = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                       for path in (source / "make_request.py", source / "identity_contract.py",
+                                    source / "mcp_execute.mjs", source / "PROTOCOL.json", source / "CONTEXT_PROFILE.json")}
+         create_json(args.output / "RESULT.json", {"status": "passed", "source_identities": identities,
+-                    "full_builder_stages": 11, "python_request_checks": 55,
+-                    "same_executor_js_request_checks": 55, "namespace_checks": 20,
++                    "full_builder_stages": 11, "python_request_checks": 66,
++                    "same_executor_js_request_checks": 66, "namespace_checks": 20,
+                     "protocol_format_rejections": 11, "remote_tools_called": 0,
+                     "prepare_or_scientific_matrix_runs": 0, "model_native_vm_solver_calls": 0,
+                     "guard_text_sha256": hashlib.sha256(guard.encode()).hexdigest(),

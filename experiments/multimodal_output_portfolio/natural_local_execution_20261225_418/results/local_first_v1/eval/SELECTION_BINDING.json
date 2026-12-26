@@ -1,0 +1,198 @@
+{
+  "before_any_development_eval_observation": true,
+  "selection": {
+    "all_candidates_complete": true,
+    "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+    "candidate_parameters": {
+      "conditional_step_1_128": {
+        "bytes": 3309076,
+        "sha256": "bf035098e7c72130a41fa6d7b0af03913e2b52e423363261593809f66539862e"
+      },
+      "conditional_step_1_32": {
+        "bytes": 3309076,
+        "sha256": "80b57b204b6522bf1e61e993a4da1eb254feb72923a758d94f33c7aa5c8fc84e"
+      },
+      "conditional_step_1_8": {
+        "bytes": 3309076,
+        "sha256": "77be760fa02e5fba449c021f1f53f06fd5f521a07d5b723d370332e959625a65"
+      },
+      "legacy_anchor": {
+        "bytes": 3309076,
+        "sha256": "adf4fb14a59682863da9f2c594b85972fbc59e0ebea61eca83fbfa66b5325afe"
+      },
+      "memory_anchor": {
+        "bytes": 3309076,
+        "sha256": "adf4fb14a59682863da9f2c594b85972fbc59e0ebea61eca83fbfa66b5325afe"
+      },
+      "pooled_step_1_128": {
+        "bytes": 3309076,
+        "sha256": "ce064e5825fdfdb32ac9a345db1cc53f9118fd2600684b365a29558d8ee6223c"
+      },
+      "pooled_step_1_32": {
+        "bytes": 3309076,
+        "sha256": "acd0a2ac373c2061230d8f14434769f64448752a4099d0272d0913609e8861c2"
+      },
+      "pooled_step_1_8": {
+        "bytes": 3309076,
+        "sha256": "2eafa573fc2d1832361ce73982aa874d64bd61e83564b24bd67bbd838736646d"
+      }
+    },
+    "context_order": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "decision": {
+      "candidates": [
+        {
+          "checks": [],
+          "eligible": true,
+          "index": 0,
+          "name": "legacy_anchor"
+        },
+        {
+          "checks": [
+            {
+              "all_modal_means_nondecreasing": true,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            }
+          ],
+          "eligible": true,
+          "index": 1,
+          "name": "memory_anchor"
+        },
+        {
+          "checks": [
+            {
+              "all_modal_means_nondecreasing": true,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            },
+            {
+              "all_modal_means_nondecreasing": false,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            }
+          ],
+          "eligible": false,
+          "index": 2,
+          "name": "pooled_step_1_8"
+        },
+        {
+          "checks": [
+            {
+              "all_modal_means_nondecreasing": true,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            },
+            {
+              "all_modal_means_nondecreasing": false,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            }
+          ],
+          "eligible": false,
+          "index": 3,
+          "name": "pooled_step_1_32"
+        },
+        {
+          "checks": [
+            {
+              "all_modal_means_nondecreasing": true,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            },
+            {
+              "all_modal_means_nondecreasing": false,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            }
+          ],
+          "eligible": false,
+          "index": 4,
+          "name": "pooled_step_1_128"
+        },
+        {
+          "checks": [
+            {
+              "all_modal_means_nondecreasing": true,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            },
+            {
+              "all_modal_means_nondecreasing": false,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            }
+          ],
+          "eligible": false,
+          "index": 5,
+          "name": "conditional_step_1_8"
+        },
+        {
+          "checks": [
+            {
+              "all_modal_means_nondecreasing": true,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            },
+            {
+              "all_modal_means_nondecreasing": false,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            }
+          ],
+          "eligible": false,
+          "index": 6,
+          "name": "conditional_step_1_32"
+        },
+        {
+          "checks": [
+            {
+              "all_modal_means_nondecreasing": true,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            },
+            {
+              "all_modal_means_nondecreasing": false,
+              "nonempty_text_nondecreasing": true,
+              "root_ce_increased": true,
+              "valid_four_output_nondecreasing": true
+            }
+          ],
+          "eligible": false,
+          "index": 7,
+          "name": "conditional_step_1_128"
+        }
+      ],
+      "evaluation_used": false,
+      "finite_training_gate_is_not_a_generalization_guarantee": true,
+      "rejected_parameters_never_overwrite_anchor": true,
+      "selected_index": 1,
+      "selected_name": "memory_anchor",
+      "selection_data": "eight development train contexts only"
+    },
+    "eval_access": 0,
+    "preparation_manifest_sha256": "364f447e3163b0b9aa36856f77067af8e7b01e7fbdf7c2d217d8184ce622514b"
+  },
+  "selection_sha256": "30bc9512734537b87e898c759e877f0d614f7983847d2ee929d0737f089869e3",
+  "training_manifest_sha256": "61db9bf962faafb793d244f785e2cd31b359fd57a2d53bc4e425d61cc1db4db4"
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.projected.validation-resource-only.v1",
+  "status": "completed",
+  "science_source_commit": "3a04ace24b5454bb671b511b638f5969fd0c62ab",
+  "science_manifest_sha256": "86878c3f2da1f7623f0df8b8822b1ac32a9e482f7c795d5d9ae304a286f8d511",
+  "protocol_sha256": "f586a0d97fd071d020b7e05b5b7df8e6b491a1b8f29c4475d007ccb00ffcbf46",
+  "scientific_protocol_has_no_exclusive_provider_requirement": true,
+  "resource_choice_basis": "User prioritizes Colab/Kaggle; both registered training queues continue on owned Colab. Parent authorized separately recorded local validation fallback if full public source/input transport exceeds existing profile.",
+  "training_provider": "colab",
+  "validation_provider": "local_cpu",
+  "observed_transfer": {
+    "files": 47,
+    "raw_bytes": 1498565,
+    "xz_bytes": 278900,
+    "base64_bytes": 371868,
+    "public_code_limit_bytes": 262144,
+    "excludes_executable_wrapper_overhead": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpu_count": 9,
+    "available_affinity_cpu_count": 9,
+    "science_affinity_cpu_count": 1,
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "execution": {
+    "entrypoint": "evaluate_allocation.py",
+    "seeds": [
+      17,
+      71
+    ],
+    "models_per_seed": 6,
+    "candidates_per_seed": 37,
+    "physical_pngs_per_seed": 9472,
+    "max_concurrent_science_jobs": 1,
+    "wall_limit_seconds_per_seed": 570,
+    "full_candidate_union_and_selection_rule_unchanged": true,
+    "source_data_qualification_prices_unchanged": true,
+    "new_training_updates": 0,
+    "cross_host_optimizer_resume": false,
+    "confirmation_forward_examples": 0,
+    "confirmation_metrics_computed": false,
+    "first_attempt_only_preserve_all_originals": true,
+    "cloud_training_and_all_proposal_costs_preserved": true,
+    "local_validation_cost_reported_separately": true
+  },
+  "ready_seed17_manifest_sha256": "b052e941576eb7248f2276a93b029221fed07cb49f3af9f538e89a579c17da74",
+  "seed71_requires_all_original_terminal_models": true,
+  "seed": 17,
+  "resource_publication_commit": "db3e48a336ab0df29c9babd4e4a56c57bd33df85",
+  "started_utc": "2026-12-25T12:40:15.369935+00:00",
+  "actual_affinity_count": 1,
+  "entrypoint_sha256": "342781061b259745b66510a25b707a5261389ed196473bc864a20d250da12e91",
+  "inputs": {
+    "checkpoints": "b052e941576eb7248f2276a93b029221fed07cb49f3af9f538e89a579c17da74",
+    "inputs": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+    "qualification": "c2c4cd8bbd7767ede1ab11a67ca63d497b299c793d7e979a469e3b266fd7d8e0",
+    "mapped": "bf5636ef2b85ee3509c8dfa8956a94005d4a425cd0a5335a843160466efc01cc",
+    "direct-summary": "329832e42e14811cf104972b036458a6be4587303e769ff722d6114bd839c81c"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 4.483133320001798,
+  "process_stopped": true,
+  "logs": {
+    "stdout.original.txt": {
+      "sha256": "720eddc25033efd8aa295dcf55a2ef79b6b7a7024d9376b8376e3c436264d9b1",
+      "bytes": 500
+    },
+    "stderr.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "selection_sha256": "0298241f5c7e4380bfd5f968a26b2b16cb1e39d6c9b4d5ac727543b0db804cc5",
+  "selected_candidate_id": "mapped_no_update"
+}

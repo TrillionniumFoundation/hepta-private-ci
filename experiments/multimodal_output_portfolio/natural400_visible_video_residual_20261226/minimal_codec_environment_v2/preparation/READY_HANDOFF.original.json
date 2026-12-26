@@ -1,0 +1,146 @@
+{
+  "schema": "natural400.minimal-codec-ready-handoff.v2",
+  "host": "desktop",
+  "owned_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2",
+  "source_manifest_sha256": "7f39a700fc166bdb2a295eea2fbcfe12c042297cdb1ab6696c5395c46936c05a",
+  "source_directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/frozen_source",
+  "source_files": {
+    "CODEC_INSTALL_PLAN.json": {
+      "bytes": 2651,
+      "sha256": "f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"
+    },
+    "RUN_FIRST_BUILD.md": {
+      "bytes": 3792,
+      "sha256": "6b211fbe62a9d5186c6dc60666acc3c1e691977a7584faa55c040b3291adbcda"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 1109,
+      "sha256": "7f39a700fc166bdb2a295eea2fbcfe12c042297cdb1ab6696c5395c46936c05a"
+    },
+    "build_codec_environment.py": {
+      "bytes": 15492,
+      "sha256": "8dae4d748b7bbb2e76a4460300b915c8eadf4a2528246c47c296e2b989927907"
+    },
+    "codec_probe.py": {
+      "bytes": 7917,
+      "sha256": "974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"
+    },
+    "fresh_io.py": {
+      "bytes": 5790,
+      "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+    }
+  },
+  "source_packet": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2.SOURCE_PACKET.json",
+    "bytes": 66608,
+    "sha256": "2adff39a0a3a01fd5d7798fd35cb23698b7d4da309daffd264be43888af7d483"
+  },
+  "minimal_change": {
+    "predecessor_commit": "d075f0af53fd6b7041d476c3fad3d8a620adb5e5",
+    "predecessor_manifest": "bb86a166619671dead48a4d591941b30269b057605eca4ea7330895410082b8d",
+    "operational_change": "builder child env adds \"PIP_CONFIG_FILE\":\"/dev/null\"",
+    "unchanged": [
+      "codec_probe.py",
+      "fresh_io.py",
+      "CODEC_INSTALL_PLAN.json",
+      "all package versions and wheel hashes",
+      "all resource limits"
+    ],
+    "v1_preserved": true
+  },
+  "actual_pip_evidence": {
+    "job_id": "1a2b2f60f42-d253-309c9",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "stdout_bytes": 2779,
+    "source_sha256": "5e4022052d21a73b0cf8b17442ee61bcf58efc1b3aefea1029160506e31b112b",
+    "fact": "iter_config_files reads PIP_CONFIG_FILE even isolated; _load_config_files returns for os.devnull before parsing any configuration file",
+    "actual_config_reads": 0,
+    "installs": 0
+  },
+  "static": {
+    "job_id": "1a2b2f7b8b7-d253-30a04",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "stdout_bytes": 463,
+    "stderr_bytes": 0,
+    "AST_compile_only": 3,
+    "candidate_imports": 0,
+    "installations": 0,
+    "result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/STATIC_RESULT.json",
+      "bytes": 1497,
+      "sha256": "e7841c49ce127357a318095e81d3ea310f86cb49fc55e0ee796f7b8447d9e830"
+    },
+    "archive": {
+      "all_member_SHA_CRC_EOF": true,
+      "bytes": 42081,
+      "members": 14,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2.static.original.zip",
+      "sha256": "d19110b51fe24cba4b5ad3f5f79a67779cec366505b953f4e1267d0abd90eae3"
+    },
+    "controls": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/STATIC_CONTROL_ORIGINALS.json",
+      "bytes": 9700,
+      "sha256": "5e0fc5840d95f9a497d55de3589a344a52d6ec83fc890e68fd3191f03d3b1b93"
+    }
+  },
+  "publication_groups": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/PUBLICATION_GROUP_1.json",
+      "bytes": 51860,
+      "sha256": "b3a900d7d83b5a596d59edf147d40c0c8e395d60d74a176c134f1091485034e1",
+      "entries": 12
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/PUBLICATION_GROUP_2.json",
+      "bytes": 29221,
+      "sha256": "4c57d0539f427b09c0d3ea056f895857e90d5bb055853dc3986ee222cda80db9",
+      "entries": 2
+    }
+  ],
+  "git_prefix": "experiments/multimodal_output_portfolio/natural400_visible_video_residual_20261226/minimal_codec_environment_v2",
+  "normal_install_request_template": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/frozen_source/build_codec_environment.py",
+      "--source",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/frozen_source",
+      "--source-manifest-sha256",
+      "7f39a700fc166bdb2a295eea2fbcfe12c042297cdb1ab6696c5395c46936c05a",
+      "--publication",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json",
+      "--publication-sha256",
+      "ACTUAL_ROOT_PUBLICATION_SHA256",
+      "--published-commit",
+      "ACTUAL_PUBLISHED_COMMIT",
+      "--output",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/first_build_v2"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2",
+    "idempotency_key": "ndu-minimal-offline-codec-build-29c21622-20261226-v2",
+    "timeout_seconds": 420,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "root_publication_template_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v2/ROOT_PUBLICATION_template.json",
+  "new_package_downloads": 0,
+  "actual_codec_installs": 0,
+  "actual_media_GETs": 0,
+  "actual_model_calls": 0,
+  "next": "Root actual source review/publication and receipt, then explicit sole normal installation. No Range or media is started by this build."
+}

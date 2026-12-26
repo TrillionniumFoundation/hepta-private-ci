@@ -1,0 +1,239 @@
+{
+  "schema": "hepta.natural400.margin-robustness-real8.protocol.v1",
+  "status": "Frozen candidate; no LP/model run during source preparation.",
+  "profile": "natural400.shared-text.real8.margin-robustness.v1",
+  "input": {
+    "bank_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+    "train_indices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "new_eval_bank_reads": 0,
+    "new_confirmation_reads": 0,
+    "original17_parameter_words": 825327,
+    "initializer_reconstruction": false,
+    "old_tree_reseal": false,
+    "successful47_and_root_frozen_binding_required": true,
+    "recovery": "Original C five train captures plus authenticated selected text owner/old emission and score captures. New static-only opening rule; no old Tree.",
+    "historical_B": "Original C train static CE word remains separate and immutable.",
+    "binding_filename": "FROZEN_C_BINDING_original.json",
+    "binding_file": {
+      "bytes": 2637,
+      "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+    },
+    "binding_canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+    "binding_scope": "Exact root-frozen binding. Shared loader checks complete selected original files and successful source/control evidence. Original outer ZIP verification is a frozen root prerequisite; the loader does not claim to repeat the full ZIP check.",
+    "bank_root": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1"
+  },
+  "selected_input": {
+    "binding_file": {
+      "bytes": 20816,
+      "sha256": "966051187ce2872b4259878b6ac50e94f487b74d42180a5eeed0a3acadc97414"
+    },
+    "binding_canonical_sha256": "44570748af6cd8337bfc4d5ac691712d3369ca1938579124849c847295ce00af",
+    "owner": "8b9cfa4476bea723c77ee18f8aed2ed2f61e951c2b4ae0073eedc3a339705842",
+    "source_commit": "cf0d27632b75dac4bd31b7f0f85fa2c0ce13f1a5",
+    "source_manifest": "d0bda490f45aed5f0bc38c5ef0c75a45e7d8a78c7b7dbcfd0e0f0f448e25f0a8",
+    "executor_manifest": "c5f0d67b56af0de64b8302df25cccb18a9fa05a0203dbcadfce570ff009286f2",
+    "selected_owner_capture": "snapshot_001178_shared_selected_complete_owner",
+    "root_handoff": {
+      "path": "/home/qian-qi/work/ndu-natural400-shared-text-real8-29c21622-20261226-v1/ROOT_ACCEPTED_HANDOFF_FOR_MARGIN.json",
+      "bytes": 108920,
+      "sha256": "02894e90d8149786f562003377aad75830d3ed54880eb83e6523808172269668"
+    }
+  },
+  "resources": {
+    "work_seconds": 300,
+    "child_wait_seconds": 420,
+    "outer_deadline_seconds": 480,
+    "normal_operator_seconds": 510,
+    "cpu_percent": 100,
+    "memory_bytes": 4294967296,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        360,
+        390
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        2147483648,
+        2147483648
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 1073741824,
+    "one_frame_cap": 67108863,
+    "archive_cap": 2147483648,
+    "outer_archive_cap": 4294967296,
+    "min_new_free_disk": 8589934592,
+    "four_thread_vars_one": true,
+    "original_five_C_scan_and_selected_archive_hash_scope_separate": true,
+    "parent_io_deadline_scope": "Admission/wait deadline accounting with late launch check; synchronous parent I/O and scheduling are not hard-real-time bounded.",
+    "resource_claim": "Engineering admission/termination limits, not a proof of universal completion. Raw cap permits one completed bounded frame beyond cap; no subsequent science, exact failure prefix retained.",
+    "archive_policy": "Complete prefix, never truncate to fit a cap; oversize is retained and process remains failed."
+  },
+  "solver": {
+    "method": "highs-ds",
+    "options": {
+      "presolve": true,
+      "time_limit": 20,
+      "maxiter": 10000,
+      "primal_feasibility_tolerance": 1e-9,
+      "dual_feasibility_tolerance": 1e-9,
+      "threads": 1,
+      "parallel": false,
+      "disp": false
+    },
+    "calls": 1,
+    "weights": 119,
+    "variables": 120,
+    "inequalities": 48,
+    "manual_scaling": false,
+    "no_resolve_or_postsolve_clipping": true,
+    "status_not_proof": true,
+    "full_return_mapping_not_vars": true,
+    "full_native_stdout_stderr": true,
+    "critical_lock": {
+      "bytes": 2797,
+      "sha256": "06c2fcbbb32d3d51fc10dc1a001e678c7ff40efcc3e01989437350a9e41a0203"
+    },
+    "internal_solver_tolerances_are_not_margin_acceptance_thresholds": true
+  },
+  "labels": [
+    97,
+    105,
+    105,
+    101,
+    116,
+    97,
+    110,
+    112
+  ],
+  "position": 1,
+  "train_indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "parameter_words": 825327,
+  "allowed_head_words": 1598,
+  "counts": {
+    "maximum_static_batches": 2,
+    "minimum_completed_static_batches": 1,
+    "LP_calls": 1,
+    "exact_certificates": [
+      1,
+      2
+    ],
+    "exact_logits_each": 752,
+    "exact_margins_each": 744,
+    "certificate_named_operation_cap": 100000,
+    "certificate_static_max_named_operations": 98295,
+    "dual_consumer_calls": [
+      0,
+      1
+    ],
+    "dual_named_operations_max": 3007,
+    "dual_zero_total_operations": 96,
+    "full_symbolic_reference_not_reexecuted": true,
+    "new_rank_inverse_label_DP_calls": 0,
+    "new_C0": 0,
+    "new_ticks": 0,
+    "new_VJP": 0,
+    "new_eval": 0,
+    "new_foundation": 0
+  },
+  "acceptance": {
+    "profile": "Independent robustness, not the predecessor strict-quality-improvement profile.",
+    "solver": "Only a proposed vector. Original-coordinate F64 words must satisfy exact finite box. No status is a proof.",
+    "certificate": "Current and candidate full94 vectors: exact logits, gamma17 with absolute gradual-underflow allowance; strict common lower margin and closed half-radius improvement.",
+    "hard": "All8x4 payloads identical, all exact qualities/fees/net rewards and target/observation identities equal; actual CE/NDU words identical and fixed B floor.",
+    "true_CE": "Equality of all eight exact net rewards transfers the already accepted original real-CE gate; do not rerun or replace it with a float point.",
+    "adoption": "Only after actual child0, terminal/archive/readback and original operator complete logs; every ordinary refusal keeps current8b9c.",
+    "fatal": "Identity, I/O, unsupported serialization, source, deadlines or envelope inconsistency failure rejects the entire new attempt."
+  },
+  "dual": {
+    "suggestion": "max(0,-raw inequality marginal), exact F64 rational normalization; all48 rows in original119 coordinates.",
+    "all_zero": "No upper-bound proposal; no alternate LP or invented lambda.",
+    "upper": "4*L1(sum lambda_j a_j)",
+    "no_stationarity_or_optimality_assumption": true
+  },
+  "numerical_imports": [
+    "hcsn_weighted_adapter",
+    "memory_codec",
+    "n4_fraction",
+    "n4_meter",
+    "n4_retention",
+    "n4_return_pack",
+    "n4_return_reader",
+    "natural400_adjoint",
+    "natural400_bank",
+    "natural400_common",
+    "natural400_composed",
+    "natural400_core",
+    "natural400_frozen_c",
+    "natural400_heads",
+    "natural400_input",
+    "natural400_kernel",
+    "natural400_media",
+    "natural400_objective",
+    "natural400_readout",
+    "natural400_retained_words",
+    "natural400_runtime",
+    "natural400_terminal",
+    "ndu_weighted_driver",
+    "neural_media_codecs",
+    "nhp_contract",
+    "nhp_evaluate",
+    "nhp_owner",
+    "nhp_result_base",
+    "nlm_counts",
+    "nlm_evaluate",
+    "nlm_exact",
+    "nlm_problem",
+    "nlm_restore",
+    "nlm_result",
+    "nlm_selected_gate",
+    "nlm_solver",
+    "nlm_solver_environment",
+    "nlm_study",
+    "nobj_matrix",
+    "nobj_support",
+    "npe_evaluate",
+    "npe_restore",
+    "nst_owner",
+    "ntrain_baseline_gate",
+    "ntrain_parameters",
+    "ntx_recovery_adapter",
+    "qvi_batch"
+  ],
+  "readback": "One complete frame scan for all new major physical, solver, certificate-prefix and selected-owner captures. The entire file is hashed/CRC-archived. No repeated LP/model/dot.",
+  "scopes": {
+    "fixed_labels_old_success": true,
+    "current8b9c_not_earlier_d891": true,
+    "historical_C_B_separate": true,
+    "quality_gain_claim": false,
+    "F32_guarantee": false,
+    "physical400_reachability_claim": false,
+    "full_HIA_claim": false,
+    "source_only_preparation": true
+  }
+}

@@ -1,0 +1,610 @@
+--- v1/source/DEPENDENCIES.json
++++ v2/source/DEPENDENCIES.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.natural400.direct-head-pilot.exact-dependencies.v1",
++  "schema": "hepta.natural400.direct-head-pilot.exact-dependencies.v2",
+   "source_only": true,
+   "files": {
+     "natural400_common.py": {
+@@ -163,9 +163,11 @@
+       "sha256": "d7398010ce824b9c6f6a468aea8f1ef72b28d46d1b4f9c5c5a84073ea2b5f8fe"
+     },
+     "natural400_frozen_c.py": {
+-      "upstream": "shared_C_recovery_v2",
+-      "bytes": 11554,
+-      "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
++      "upstream": "shared_C_recovery_selector_revision_v3",
++      "bytes": 11558,
++      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
++      "prior_sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5",
++      "upstream_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9"
+     },
+     "ntrain_baseline_gate.py": {
+       "upstream": "shared_C_recovery_v2",
+@@ -197,5 +199,6 @@
+       "bytes": 2837,
+       "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+     }
+-  }
++  },
++  "inheritance_statement": "38 of 39 inherited files are byte-identical to pilot v1. The sole exception is the exact upstream Recovery snapshot selector repair; all other recovery, numerical and retention files are unchanged."
+ }
+--- /dev/null
++++ v2/source/PREFREEZE_METADATA_REPAIR.json
+@@ -0,0 +1,13 @@
++{
++  "schema": "natural400.pilot-v2.prefreeze-metadata-repair.r2",
++  "status": "SOURCE_ONLY_NOT_EXECUTED",
++  "original_unexecuted_packet": "58b6b23fedf95e531155756b88fbf78943347a49",
++  "original_unexecuted_science": "153e54bd5f3c8ee786c077ebfcbb908fd4d9021e1ce92581ea209d1c0bd8400d",
++  "original_unexecuted_executor": "556025880487253131fb3c0bb31762e33ebb99a38df48331f1ea4dce59f62f79",
++  "observed_by": "Independent static source review after AST-only materialization; no candidate import or scientific execution",
++  "finding": "Unchanged run_pilot.py admits only the original PROTOCOL schema v1. Metadata version had been advanced to v2, which would reject before scientific calls.",
++  "repair": "Keep the existing parser schema v1; the independent RECOVERY_REVISION.json remains the v2 revision identifier. No Python or scientific fields change relative to the unexecuted v2.",
++  "original_static_candidate_preserved": true,
++  "new_owned_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2",
++  "new_scientific_calls": 0
++}
+--- v1/source/PROTOCOL.json
++++ v2/source/PROTOCOL.json
+@@ -2,7 +2,7 @@
+   "schema": "hepta.natural400.direct-head-real8.pilot-protocol.v1",
+   "source_only": true,
+   "profile": "natural400.static8.single-image792.direct-head.v1",
+-  "status": "Unexecuted complete source and fixed first-pilot executor candidate; requires root publication and separate run authorization.",
++  "status": "Unexecuted recovery-selector-only v2. Original v1 failed before pilot/model/bank calls and is preserved; root publication and separate one-shot authorization remain required.",
+   "sources": {
+     "natural47_packet": "987f1dccd86d9f7c2b358da915047f4ee52c4960",
+     "natural47_source": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+@@ -15,7 +15,11 @@
+     "original_numerical_files_changed": 0,
+     "recovery_packet": "7c9ee5b7de22dffef5413a74e57018759772e15b",
+     "recovery_manifest": "11672238f759cd5c443443d92ead6bcf1b66005a7a368e18ce63f5811fd1319a",
+-    "recovery_commit": "d65466c308c0ac6b51b25a77b68bda334c6ff2b7"
++    "recovery_commit": "d65466c308c0ac6b51b25a77b68bda334c6ff2b7",
++    "recovery_selector_revision_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
++    "recovery_selector_sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
++    "inherited_unchanged_files": 38,
++    "inherited_selector_exceptions": 1
+   },
+   "input": {
+     "bank_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+@@ -92,7 +96,7 @@
+   },
+   "no_scientific_execution_by_preparation": true,
+   "sequence": [
+-    "Admit successful C/root binding and original owner/kernel.",
++    "Admit successful original C/root binding and the exact repaired unique snapshot selector; restore original owner/kernel without initializer replay.",
+     "Read only complete train8 observations.",
+     "Pay original-owner static8 tree and32 actual hard emissions before first new target read.",
+     "Open32 train targets with the original Bank matching actual Tree gate.",
+@@ -245,5 +249,6 @@
+     "nhp_study",
+     "nhp_recovery_adapter",
+     "nhp_result"
+-  ]
++  ],
++  "recovery_revision": "RECOVERY_REVISION.json"
+ }
+--- v1/source/README_ZH.md
++++ v2/source/README_ZH.md
+@@ -1,10 +1,10 @@
+ # Natural400 单坐标头编辑 pilot
+ 
+-本候选尚未运行。它将已资格的精确单行编辑器接到实际 C owner 和完整 train8。
++本 v2 候选尚未运行。v1 的首次实际恢复在任何 pilot、模型、银行调用之前失败，原 exit1 和完整归档保留；本版只修复共享恢复器的唯一快照名称选择。它将已资格的精确单行编辑器接到实际 C owner 和完整 train8。
+ 
+ ## 唯一执行
+ 
+-根工作目录固定 /home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1，源在 source，执行器在 source/execution，唯一输出为 first_pilot_v1。execution/OPERATOR_REQUEST_TEMPLATE.json 给固定正常操作器请求；发布后只填实际 commit、executor SHA 和全文回读的 publication receipt。未发布时不得提交该请求。已有输出或作业状态未知时不换名、不换 key 重跑。
++根工作目录固定 /home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2，源在 source，执行器在 source/execution，唯一输出为 first_pilot_v2。execution/OPERATOR_REQUEST_TEMPLATE.json 给固定正常操作器请求；发布后只填实际 commit、executor SHA 和全文回读的 publication receipt。未发布时不得提交该请求。已有输出或作业状态未知时不换名、不换 key 重跑。
+ 
+ 外层 /usr/bin/python3.14 -I -S -B，child -I -B；四线程变量为1，原正常 HEPTA job 身份保留。完整实际 supervisor/成功门在包内，不再仅有 callable。父同步I/O及调度不是硬实时，晚 Popen 准入与 child wait 使用同一绝对期限。
+ 
+@@ -12,7 +12,7 @@
+ 
+ ## 固定科学顺序
+ 
+-1. 复用 stage343 已发布恢复器，严格准入原47源/实际成功控制/原档身份，恢复原17块825327词、kernel和原C静态B；不重做初始化，不重新密封旧Tree。
++1. 复用 stage343 恢复器的其余原字，并精确采用 3da2a274 中单行 snapshot 全名匹配修补，严格准入原47源/实际成功控制/原档身份，恢复原17块825327词、kernel和原C静态B；不重做初始化，不重新密封旧Tree。
+ 2. 第一批新 static8 真实生成32产物后，才通过原 Bank 的活Tree门读取32训练目标。原readout、payload、exact gross须一致；CE/NDU原字相等单列，同时采用预定1e-12绝对门。原B不被新值替换。
+ 3. 只取 row0/index8/image792（y8,x8,c0）原目标，17维实特征含bias，盒±4、单位度量、inner guard1/1024。一次精确QP，无坐标/步长/超参搜索。
+ 4. 若closed-inner不可行则完整记录并拒绝；不推全头或原open-cell不可行。否则合法新owner仅17词可变。
+@@ -32,3 +32,9 @@
+ 正常路径为16实际样本、64模态head、64产物、抽象static工作240。每行费15/2000+1/1024+visible_samples/2^24。QP、恢复、hash、codec、记录和原档费用另有真实计数或wall/CPU/bytes，没有免费训练主张。
+ 
+ 仅旧已暴露train8；无eval语义读取，无确认集，无foundation、dynamic、QVI tick、C0、VJP或旧资格重放。这里只试一个静态头编辑，不声称query/动态收益、全头最优或泛化。后续owner使用需外层全成功门和根实际验收。
++
++## 继承身份例外
++
++39 个继承文件中 38 个仍逐字相同；只有 natural400_frozen_c.py 采用明确的上游选择器修订。全部 pilot Python、两批 static8、固定单 QP、原 C binding、阈值、预算和成功门不变。RECOVERY_REVISION.json 保存原 source/actual failure 身份。6 组/11 次纯名称资格由根独立首跑及验收，本文不把待验记录写成已通过。
++
++本次冻结前另保留未执行的 v2 元数据稿：其协议 schema 曾与原 runner 的固定 v1 准入不符。现仅恢复原 schema，并以独立修订记录标识 v2；没有修改任何 Python 或科学字段。参见 PREFREEZE_METADATA_REPAIR.json。
+--- /dev/null
++++ v2/source/RECOVERY_REVISION.json
+@@ -0,0 +1,66 @@
++{
++  "schema": "hepta.natural400.direct-head-pilot.recovery-only-revision.v2",
++  "prior": {
++    "commit": "f62df3da71230bd282be2f41ce93fcc949f46780",
++    "packet": "ea27660636d7db813552964a576ab35dc90e088f",
++    "science_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
++    "executor_manifest": "ef880ee60e50c7371b6a9a829003896535706f51a4d445a98f2aaecc09e74f43",
++    "actual_job": "1a2b169a695-d253-2dbd1",
++    "actual_exit_code": 1,
++    "error": "Unique original C snapshot required: _train_observations",
++    "archive": {
++      "bytes": 1485914,
++      "sha256": "518df2ca351d40199369ed7436f81bdd83e4076e0a1ac8efb3c6374ada2b6219"
++    },
++    "recovery_attempted": 1,
++    "recovery_returned": 0,
++    "pilot_calls": 0,
++    "model_calls": 0,
++    "bank_calls": 0,
++    "originals_unchanged": true
++  },
++  "sole_python_change": {
++    "file": "natural400_frozen_c.py",
++    "before": {
++      "bytes": 11554,
++      "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
++    },
++    "after": {
++      "bytes": 11558,
++      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
++    },
++    "upstream_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
++    "upstream_manifest": {
++      "bytes": 925,
++      "sha256": "40f8d213272dd1fe4de0b2e88c1fee6a2bcb430b153cd97036f6ddac3b1d1804"
++    },
++    "patch": {
++      "bytes": 672,
++      "sha256": "3bdd442bd1674bcd4fa317aeb40f09262ca6382179a5e28ec4934c71a7d2460f"
++    },
++    "meaning": "Select full factory snapshot name snapshot_[0-9]{6,}<escaped suffix>; keep exactly-one admission. Do not choose the first suffix match."
++  },
++  "inherited": {
++    "total": 39,
++    "unchanged": 38,
++    "one_explicit_selector_exception": true,
++    "pilot_python_unchanged": true,
++    "other_three_recovery_modules_unchanged": true
++  },
++  "science_unchanged": [
++    "two paid static8 cohorts when candidate exists",
++    "one fixed row0/index8/image792 17-word QP",
++    "same original C binding/owner/baseline",
++    "all numerical thresholds/call counts/iteration order",
++    "all resource budgets and failure/retention gates"
++  ],
++  "root_prelaunch_prerequisite": {
++    "selector_qualification_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
++    "groups": 6,
++    "lookup_attempts": 11,
++    "status": "Separate root-owned first qualification; this source revision does not execute it or assert it passed."
++  },
++  "new_scientific_calls": 0,
++  "no_retry_of_prior_job": true,
++  "new_owned_v2_attempt_requires_new_publication_and_root_authorization": true
++}
+--- v1/source/SOURCE_MANIFEST.json
++++ v2/source/SOURCE_MANIFEST.json
+@@ -1,9 +1,13 @@
+ {
+-  "schema": "hepta.natural400.direct-head-real8.source.v1",
++  "schema": "hepta.natural400.direct-head-real8.source.v2",
+   "files": {
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
+     "DEPENDENCIES.json": {
+-      "bytes": 6896,
+-      "sha256": "7a02b395298529cb911dcc4e7f285ef97b19fad2d93bae0c6c0ebc5deceb69cd"
++      "bytes": 7301,
++      "sha256": "23ec34de5028e215035f8d14fefbfdb98ad5d39c7497f62470d2fced78c1157f"
+     },
+     "DESIGN_ZH.md": {
+       "bytes": 8641,
+@@ -17,58 +21,42 @@
+       "bytes": 2637,
+       "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+     },
++    "hcsn_weighted_adapter.py": {
++      "bytes": 6659,
++      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
++    },
++    "head_atanh_enclosure.py": {
++      "bytes": 2290,
++      "sha256": "24205a3522ea8feefa1e026fd9f33d46c5c4de7051f4e52e66a489a766d1d6de"
++    },
++    "head_constraint_builder.py": {
++      "bytes": 5799,
++      "sha256": "03ab2b0a273354ff048c9c174efffef3484f03559fb4e0657eb255132bff4999"
++    },
++    "head_edit_certificates.py": {
++      "bytes": 6399,
++      "sha256": "a14629575fdaba9787719d70149ba4ed609062e23b25925184780be970c7ed8e"
++    },
++    "head_edit_contracts.py": {
++      "bytes": 6062,
++      "sha256": "9fbd55a8619b412b58e2e7059e2604ef5071421b51d49ec4768d3d2219f18e1b"
++    },
++    "head_edit_materialize.py": {
++      "bytes": 5855,
++      "sha256": "120f2595affd6c4b20b9af53f687e6d48c3a57403da2a29dbf1b0532865db67a"
++    },
++    "head_quantization.py": {
++      "bytes": 3229,
++      "sha256": "eed80b2c8854ddfaa2a7870dfe762eb35f539513ba29894bbe93a76f851be27f"
++    },
++    "head_single_projection.py": {
++      "bytes": 6630,
++      "sha256": "cc545ab11c12913879bd0683be9798fee42ef6e518ebab9d1ce12fb1967de42a"
++    },
+     "INPUT_BINDING_REQUIREMENTS.json": {
+       "bytes": 1590,
+       "sha256": "fa870db005f281cd88e362b2bff0f76e7fa544ffdb0d6c9b1753014d682bdc84"
+     },
+-    "PROTOCOL.json": {
+-      "bytes": 9848,
+-      "sha256": "c758967d43ca3f31586929a1e9841f689c38c955e53c44e3e3248e079a307a7d"
+-    },
+-    "README_ZH.md": {
+-      "bytes": 3657,
+-      "sha256": "41294b35438a23fb43e0c2c935c190f78bd8cb4b14663277301b2cff920f4816"
+-    },
+-    "SOURCE_PROVENANCE.json": {
+-      "bytes": 2065,
+-      "sha256": "b55b58b2601315a1e2a93af48cdb3253fc64bb4fbc647ad2de2a8bb208241b93"
+-    },
+-    "checked_io.py": {
+-      "bytes": 1306,
+-      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+-    },
+-    "hcsn_weighted_adapter.py": {
+-      "bytes": 6659,
+-      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+-    },
+-    "head_atanh_enclosure.py": {
+-      "bytes": 2290,
+-      "sha256": "24205a3522ea8feefa1e026fd9f33d46c5c4de7051f4e52e66a489a766d1d6de"
+-    },
+-    "head_constraint_builder.py": {
+-      "bytes": 5799,
+-      "sha256": "03ab2b0a273354ff048c9c174efffef3484f03559fb4e0657eb255132bff4999"
+-    },
+-    "head_edit_certificates.py": {
+-      "bytes": 6399,
+-      "sha256": "a14629575fdaba9787719d70149ba4ed609062e23b25925184780be970c7ed8e"
+-    },
+-    "head_edit_contracts.py": {
+-      "bytes": 6062,
+-      "sha256": "9fbd55a8619b412b58e2e7059e2604ef5071421b51d49ec4768d3d2219f18e1b"
+-    },
+-    "head_edit_materialize.py": {
+-      "bytes": 5855,
+-      "sha256": "120f2595affd6c4b20b9af53f687e6d48c3a57403da2a29dbf1b0532865db67a"
+-    },
+-    "head_quantization.py": {
+-      "bytes": 3229,
+-      "sha256": "eed80b2c8854ddfaa2a7870dfe762eb35f539513ba29894bbe93a76f851be27f"
+-    },
+-    "head_single_projection.py": {
+-      "bytes": 6630,
+-      "sha256": "cc545ab11c12913879bd0683be9798fee42ef6e518ebab9d1ce12fb1967de42a"
+-    },
+     "memory_codec.py": {
+       "bytes": 5971,
+       "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+@@ -114,8 +102,8 @@
+       "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
+     },
+     "natural400_frozen_c.py": {
+-      "bytes": 11554,
+-      "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
++      "bytes": 11558,
++      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
+     },
+     "natural400_heads.py": {
+       "bytes": 4196,
+@@ -221,13 +209,33 @@
+       "bytes": 4986,
+       "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+     },
++    "PREFREEZE_METADATA_REPAIR.json": {
++      "bytes": 1054,
++      "sha256": "d8483ebffc76c4bb27184666f2b54468e47f4de15362a7434d3c4957f2eeabb8"
++    },
++    "PROTOCOL.json": {
++      "bytes": 10296,
++      "sha256": "a603d54730d8d07b737766e55823b262480bf39d0dc20a35c2db57ad8dc84ee2"
++    },
+     "qvi_batch.py": {
+       "bytes": 15187,
+       "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+     },
++    "README_ZH.md": {
++      "bytes": 4579,
++      "sha256": "54025128bc3e3fa359afc50c642c22707ccad52c04bb5e213e14bbe3c3b17e6d"
++    },
++    "RECOVERY_REVISION.json": {
++      "bytes": 2545,
++      "sha256": "24e81c052567005a11fd48e4b4129d974f65c2b40f957eb7077733567185b1b9"
++    },
+     "run_pilot.py": {
+       "bytes": 12026,
+       "sha256": "8d0a8c6281b2279dcc773b4066e838058d555f9177a35957b71b7ef6dc2357d7"
++    },
++    "SOURCE_PROVENANCE.json": {
++      "bytes": 5142,
++      "sha256": "75e641e76dc3a36caf55a7376df021f5d46db1547cd8712ab8ce5b8198ec408d"
+     }
+   }
+ }
+--- v1/source/SOURCE_PROVENANCE.json
++++ v2/source/SOURCE_PROVENANCE.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.natural400.direct-head-pilot.provenance.v1",
++  "schema": "hepta.natural400.direct-head-pilot.provenance.v2",
+   "preparation": {
+     "new_model_calls": 0,
+     "new_bank_reads": 0,
+@@ -34,8 +34,66 @@
+     "original_numerical_files_changed": 0,
+     "recovery_packet": "7c9ee5b7de22dffef5413a74e57018759772e15b",
+     "recovery_manifest": "11672238f759cd5c443443d92ead6bcf1b66005a7a368e18ce63f5811fd1319a",
+-    "recovery_commit": "d65466c308c0ac6b51b25a77b68bda334c6ff2b7"
++    "recovery_commit": "d65466c308c0ac6b51b25a77b68bda334c6ff2b7",
++    "recovery_selector_revision_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
++    "recovery_selector_sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
++    "inherited_unchanged_files": 38,
++    "inherited_selector_exceptions": 1
+   },
+-  "complete_dependencies_unchanged": true,
+-  "scope": "New pilot requires root freeze and run authorization. Earlier 37/47 records do not qualify this integration."
++  "complete_dependencies_unchanged": false,
++  "scope": "Recovery-selector-only v2; no pilot numerical code changed. Original v1 exit1 and paid restoration prefix remain failures. This revision is unexecuted and requires new root publication/authorization.",
++  "inherited_files_unchanged": 38,
++  "inherited_selector_exception": {
++    "file": "natural400_frozen_c.py",
++    "before": {
++      "bytes": 11554,
++      "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
++    },
++    "after": {
++      "bytes": 11558,
++      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
++    },
++    "upstream_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
++    "upstream_manifest": {
++      "bytes": 925,
++      "sha256": "40f8d213272dd1fe4de0b2e88c1fee6a2bcb430b153cd97036f6ddac3b1d1804"
++    },
++    "patch": {
++      "bytes": 672,
++      "sha256": "3bdd442bd1674bcd4fa317aeb40f09262ca6382179a5e28ec4934c71a7d2460f"
++    },
++    "meaning": "Select full factory snapshot name snapshot_[0-9]{6,}<escaped suffix>; keep exactly-one admission. Do not choose the first suffix match."
++  },
++  "prior_first_failure": {
++    "commit": "f62df3da71230bd282be2f41ce93fcc949f46780",
++    "packet": "ea27660636d7db813552964a576ab35dc90e088f",
++    "science_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
++    "executor_manifest": "ef880ee60e50c7371b6a9a829003896535706f51a4d445a98f2aaecc09e74f43",
++    "actual_job": "1a2b169a695-d253-2dbd1",
++    "actual_exit_code": 1,
++    "error": "Unique original C snapshot required: _train_observations",
++    "archive": {
++      "bytes": 1485914,
++      "sha256": "518df2ca351d40199369ed7436f81bdd83e4076e0a1ac8efb3c6374ada2b6219"
++    },
++    "recovery_attempted": 1,
++    "recovery_returned": 0,
++    "pilot_calls": 0,
++    "model_calls": 0,
++    "bank_calls": 0,
++    "originals_unchanged": true
++  },
++  "prefreeze_metadata_repair": {
++    "schema": "natural400.pilot-v2.prefreeze-metadata-repair.r2",
++    "status": "SOURCE_ONLY_NOT_EXECUTED",
++    "original_unexecuted_packet": "58b6b23fedf95e531155756b88fbf78943347a49",
++    "original_unexecuted_science": "153e54bd5f3c8ee786c077ebfcbb908fd4d9021e1ce92581ea209d1c0bd8400d",
++    "original_unexecuted_executor": "556025880487253131fb3c0bb31762e33ebb99a38df48331f1ea4dce59f62f79",
++    "observed_by": "Independent static source review after AST-only materialization; no candidate import or scientific execution",
++    "finding": "Unchanged run_pilot.py admits only the original PROTOCOL schema v1. Metadata version had been advanced to v2, which would reject before scientific calls.",
++    "repair": "Keep the existing parser schema v1; the independent RECOVERY_REVISION.json remains the v2 revision identifier. No Python or scientific fields change relative to the unexecuted v2.",
++    "original_static_candidate_preserved": true,
++    "new_owned_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2",
++    "new_scientific_calls": 0
++  }
+ }
+--- v1/source/execution/EXECUTOR_MANIFEST.json
++++ v2/source/execution/EXECUTOR_MANIFEST.json
+@@ -1,18 +1,6 @@
+ {
+-  "schema": "hepta.natural400.direct-head-real8.executor.v1",
++  "schema": "hepta.natural400.direct-head-real8.executor.v2",
+   "files": {
+-    "OPERATOR_REQUEST_TEMPLATE.json": {
+-      "bytes": 1142,
+-      "sha256": "cdbc2d9934dbc4ff589bb7275b3b43fb8f03e432d5954e212158c5c6337ac482"
+-    },
+-    "PLAN_FIXED.json": {
+-      "bytes": 15097,
+-      "sha256": "bfab21e6680aed1900b62c26dacb500b426954b7d5a19b267cd66d58d09405a7"
+-    },
+-    "README.md": {
+-      "bytes": 1138,
+-      "sha256": "664282647e219f9461c9bcd182c228a270650ece51e091c12f89465a9dc87c6a"
+-    },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+@@ -25,9 +13,21 @@
+       "bytes": 9938,
+       "sha256": "7630d8766c79560481435186409ab00cdf4f87344ea5beadf740be0ee96a45ba"
+     },
++    "OPERATOR_REQUEST_TEMPLATE.json": {
++      "bytes": 1152,
++      "sha256": "1d7cc6700e2c6dfe2eb8e92f4e4ffbeb4deaf055a3e9e515a279bb1eb90683f0"
++    },
+     "outer_support.py": {
+       "bytes": 4986,
+       "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
++    },
++    "PLAN_FIXED.json": {
++      "bytes": 18090,
++      "sha256": "d65e8e3942f7ac3d85c49be1eced271e3f17af8a644f04a26b3ab3c4d758897e"
++    },
++    "README.md": {
++      "bytes": 1464,
++      "sha256": "222caf27f4fb75525fc3dc2a0516a37f6559a497c28ef4ae490bb3afb1c2ef7a"
+     },
+     "supervise.py": {
+       "bytes": 8211,
+--- v1/source/execution/OPERATOR_REQUEST_TEMPLATE.json
++++ v2/source/execution/OPERATOR_REQUEST_TEMPLATE.json
+@@ -5,19 +5,19 @@
+     "-I",
+     "-S",
+     "-B",
+-    "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1/source/execution/supervise.py",
++    "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2/source/execution/supervise.py",
+     "--commit",
+     "ROOT_ACTUAL_COMMIT_REQUIRED",
+     "--executor-manifest",
+     "ROOT_ACTUAL_EXECUTOR_MANIFEST_REQUIRED",
+     "--publication",
+-    "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
++    "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2/ROOT_ACTUAL_PUBLICATION.json",
+     "--output",
+-    "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1/first_pilot_v1",
++    "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2/first_pilot_v2",
+     "--bank-root",
+     "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1"
+   ],
+-  "cwd": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1",
++  "cwd": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2",
+   "env": {
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "OMP_NUM_THREADS": "1",
+@@ -25,7 +25,7 @@
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+   },
+-  "idempotency_key": "ndu-natural400-static8-direct-head-pilot-first-29c21622-20261226-v1",
++  "idempotency_key": "ndu-natural400-static8-direct-head-pilot-first-29c21622-20261226-v2r2",
+   "timeout_seconds": 330,
+   "cpu_quota_percent": 100,
+   "memory_max_bytes": 4294967296,
+--- v1/source/execution/PLAN_FIXED.json
++++ v2/source/execution/PLAN_FIXED.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.natural400.direct-head-real8.executor-plan.v1",
+-  "source_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
++  "schema": "hepta.natural400.direct-head-real8.executor-plan.v2",
++  "source_manifest": "05ed093699ed02a2dcc404089d753d46f89eb27f85d9303f32c0428fae4ed415",
+   "python": "/usr/bin/python3.14",
+   "result_schema": "natural400.static8.single-image792.direct-head.v1.result",
+   "resources": {
+@@ -516,11 +516,70 @@
+     "old_qualification_replays",
+     "new_eval_bank_reads"
+   ],
+-  "owned_work_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1",
+-  "output_name": "first_pilot_v1",
+-  "operator_key": "ndu-natural400-static8-direct-head-pilot-first-29c21622-20261226-v1",
++  "owned_work_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2",
++  "output_name": "first_pilot_v2",
++  "operator_key": "ndu-natural400-static8-direct-head-pilot-first-29c21622-20261226-v2r2",
+   "automatic_retry": false,
+   "first_actual_use_requires_root_publication": true,
+   "acceptance": "Complete process may return accepted=false; no other owner use before actual normal terminal + complete outer archive gate.",
+-  "retained_input_scope": "Shared original C gate and five train snapshots; no new eval semantics or confirmation."
++  "retained_input_scope": "Shared original C gate and five train snapshots; no new eval semantics or confirmation.",
++  "recovery_selector_revision": {
++    "file": "natural400_frozen_c.py",
++    "before": {
++      "bytes": 11554,
++      "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
++    },
++    "after": {
++      "bytes": 11558,
++      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
++    },
++    "upstream_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
++    "upstream_manifest": {
++      "bytes": 925,
++      "sha256": "40f8d213272dd1fe4de0b2e88c1fee6a2bcb430b153cd97036f6ddac3b1d1804"
++    },
++    "patch": {
++      "bytes": 672,
++      "sha256": "3bdd442bd1674bcd4fa317aeb40f09262ca6382179a5e28ec4934c71a7d2460f"
++    },
++    "meaning": "Select full factory snapshot name snapshot_[0-9]{6,}<escaped suffix>; keep exactly-one admission. Do not choose the first suffix match."
++  },
++  "prior_failed_attempt": {
++    "commit": "f62df3da71230bd282be2f41ce93fcc949f46780",
++    "packet": "ea27660636d7db813552964a576ab35dc90e088f",
++    "science_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
++    "executor_manifest": "ef880ee60e50c7371b6a9a829003896535706f51a4d445a98f2aaecc09e74f43",
++    "actual_job": "1a2b169a695-d253-2dbd1",
++    "actual_exit_code": 1,
++    "error": "Unique original C snapshot required: _train_observations",
++    "archive": {
++      "bytes": 1485914,
++      "sha256": "518df2ca351d40199369ed7436f81bdd83e4076e0a1ac8efb3c6374ada2b6219"
++    },
++    "recovery_attempted": 1,
++    "recovery_returned": 0,
++    "pilot_calls": 0,
++    "model_calls": 0,
++    "bank_calls": 0,
++    "originals_unchanged": true
++  },
++  "selector_qualification_is_root_prelaunch_gate": {
++    "selector_qualification_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
++    "groups": 6,
++    "lookup_attempts": 11,
++    "status": "Separate root-owned first qualification; this source revision does not execute it or assert it passed."
++  },
++  "prefreeze_metadata_repair": {
++    "schema": "natural400.pilot-v2.prefreeze-metadata-repair.r2",
++    "status": "SOURCE_ONLY_NOT_EXECUTED",
++    "original_unexecuted_packet": "58b6b23fedf95e531155756b88fbf78943347a49",
++    "original_unexecuted_science": "153e54bd5f3c8ee786c077ebfcbb908fd4d9021e1ce92581ea209d1c0bd8400d",
++    "original_unexecuted_executor": "556025880487253131fb3c0bb31762e33ebb99a38df48331f1ea4dce59f62f79",
++    "observed_by": "Independent static source review after AST-only materialization; no candidate import or scientific execution",
++    "finding": "Unchanged run_pilot.py admits only the original PROTOCOL schema v1. Metadata version had been advanced to v2, which would reject before scientific calls.",
++    "repair": "Keep the existing parser schema v1; the independent RECOVERY_REVISION.json remains the v2 revision identifier. No Python or scientific fields change relative to the unexecuted v2.",
++    "original_static_candidate_preserved": true,
++    "new_owned_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2",
++    "new_scientific_calls": 0
++  }
+ }
+--- v1/source/execution/README.md
++++ v2/source/execution/README.md
+@@ -5,3 +5,5 @@
+ Do not launch before publication and separate root authorization. One normal h key/output only. Read the same original job if delivery is unknown. No bank, model or solver is executed by source preparation. Actual child -I -B, outer -I -S -B. Environment job identity is inherited unchanged. Source and executor snapshots are byte verified before import. Shared original C restoration checks the fixed binding; private source bank is not copied into this project source packet.
+ 
+ A negative accepted=false result is a completed scientific attempt, while any operation/finalization/archive failure keeps the original owner and all paid prefixes. The actual normal operator terminal and complete stdout/stderr remain mandatory after the inner result and full archive gate.
++
++This v2 changes only the inherited Recovery snapshot selector and fixed source/output identities. Root must separately observe the 6-group/11-lookup selector qualification success before authorizing this new v2 pilot. The v1 first job/exit1/archive remain unchanged. All pilot and supervisor Python are byte-identical to v1.
+--- v1/source/natural400_frozen_c.py
++++ v2/source/natural400_frozen_c.py
+@@ -181,7 +181,7 @@
+         values={};captures={}
+         for label in labels:
+             suffix="_"+split+"_"+label
+-            matches=[name for name in self.index["captures"] if name.endswith(suffix) and name.startswith("snapshot_")]
++            matches=[name for name in self.index["captures"] if re.fullmatch(r"snapshot_[0-9]{6,}"+re.escape(suffix),name)]
+             if len(matches)!=1:raise ValueError("Unique original C snapshot required: "+suffix)
+             name=matches[0];target=self.index["captures"][name]
+             returned=_expand_capture(target,self.index,self.reader)

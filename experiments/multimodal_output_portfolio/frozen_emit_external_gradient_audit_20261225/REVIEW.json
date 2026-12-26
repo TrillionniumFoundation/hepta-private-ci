@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.frozen-emit.external-constraint-vjp-source-audit.v1",
+  "reviewer": "repo_audit",
+  "status": "a_new_external_objective_vjp_is_required_for_feasibility_restoration",
+  "reference_commit": "c857bd006a0382c6ea1e16f495ad7d8a2733c91a",
+  "reference_manifest_sha256": "94708180c32015a1358dcf739fcb205d631cb43662d8f0608813dc1eb97ae0a8",
+  "parent_physical_manifest": {
+    "bytes": 3356,
+    "sha256": "e2d5475c24fe6f99f9b4ebb7374c0fd5d94ca06c5b83c88477c682d47476ca0e"
+  },
+  "continuation_manifest": {
+    "bytes": 2847,
+    "sha256": "b982415d462f5658166626e761977789d53ba45504086c93a4b6cd8fc56ac402"
+  },
+  "report": {
+    "filename": "EXTERNAL_GRADIENT_AUDIT_ZH.md",
+    "bytes": 12491,
+    "sha256": "6bbe671b3008a9869a3438dfe0e9f3b654568c84dae32aee6595b7bf99be5632"
+  },
+  "primary_findings": [
+    "The existing gradient is for the original non-entropic NDU, while external CE is only an acceptance filter. This is an additional objective-gradient gap, not a claim that the original NDU VJP is wrong.",
+    "Actual external CE is the pooled complete context/path joint moment with21 paths per context and work4/22/40. It is not a mean of per-context CEs.",
+    "External terminal loss credits sum to1. Old implicit contraction credits and direct preference-state derivatives cannot be reused for this objective.",
+    "The path derivative requires both floor-softmax actor score and state-dependent visible-kernel probability score, including all possible descendant paths and their existing fees.",
+    "Complete QVI carry, per-tick held input, signed driver, sole initial deposition, encoder and frozen-law input derivatives precede restriction to78 parameters.",
+    "Emit3 and root actor/kernel are invariant to the78 trainable parameters, but depend on visible input. A constraint difference input VJP requires the matching baseline derivative.",
+    "Restored Emit cache is not a full VJP trace; verified current root/terminal/encoder data can provide the baseline input chain without repeating physical initialization.",
+    "Emit3 bypass in the candidate pool does not prove the dynamic floor-actor parameter class is feasible. The report gives an unevaluated analytic necessary moment lower bound.",
+    "A feasibility-first algorithm requires a new frozen protocol and independent derivative qualification. No success, convergence, real-data effect or population guarantee is inferred."
+  ],
+  "execution": {
+    "scientific_imports": 0,
+    "new_model_forward": 0,
+    "new_gradient": 0,
+    "qualification_runs": 0,
+    "training_runs": 0,
+    "result_arrays_loaded": 0,
+    "old_science_repeated": 0,
+    "source_changes_to_parent_or_reference": 0
+  },
+  "reviewed_files": {
+    "frozen_emit_dynamics/anchor.py": {
+      "coverage": "full source read",
+      "bytes": 5757,
+      "sha256": "a994b5d230c1dfd730eca25bf8654e9b8b555cd89685402195ae7154bd65b365"
+    },
+    "frozen_emit_dynamics/assessment.py": {
+      "coverage": "full source read",
+      "bytes": 6689,
+      "sha256": "a58303cf439c324d6117a3fc7ba54c0cad54d06dd7e2cda01fac4711605642d8"
+    },
+    "frozen_emit_dynamics/projected_search.py": {
+      "coverage": "full source read",
+      "bytes": 3884,
+      "sha256": "2704c2bce65c221f4d14eb650c4700d0c43a1c089866ecb748692a40bfb34eb4"
+    },
+    "frozen_emit_dynamics/training.py": {
+      "coverage": "full source read",
+      "bytes": 6257,
+      "sha256": "fe8c89555417fe66fd0e16567437aa3e83003465b6aceee03ac370d704833f21"
+    },
+    "frozen_emit_dynamics/selection.py": {
+      "coverage": "full source read",
+      "bytes": 5918,
+      "sha256": "d7345b8c9d5f308fa97d0d254b52c3465f08a6d3fcdef05d25e6a4eb7d7ac641"
+    },
+    "frozen_emit_dynamics/deployment.py": {
+      "coverage": "full source read",
+      "bytes": 1920,
+      "sha256": "973e34a5bbf86c3d776a3a08ec82736918e290674864655f4a221db8cfd5b54f"
+    },
+    "frozen_emit_dynamics/diagnostics.py": {
+      "coverage": "full source read",
+      "bytes": 2368,
+      "sha256": "817eb452ef3f61107ca3117a853b99f55c1aecc61ef4dd92c92acf1cb12ecf2f"
+    },
+    "frozen_emit_dynamics/SOURCE_PROVENANCE.json": {
+      "coverage": "full source read",
+      "bytes": 3380,
+      "sha256": "8f650059ad3801fdf65a4bdad7f7482800868d34d103cbb06f56c714ab0c2673"
+    },
+    "weighted_root_control/weighted_control_qualification_support.py": {
+      "coverage": "full source read",
+      "bytes": 3979,
+      "sha256": "cf0cd789b70c2d245084bd7ae266447b53e61606c742e5125c3dc6dfe0ffa314"
+    },
+    "weighted_root_control/weighted_control_objective.py": {
+      "coverage": "full source read",
+      "bytes": 5023,
+      "sha256": "68fea328f8956fe0e46bb4135fe13b2110e9621c719996cc634d23b540dd6450"
+    },
+    "weighted_root_control/weighted_control_adjoint.py": {
+      "coverage": "full source read",
+      "bytes": 7557,
+      "sha256": "0c1a0962ef357f8b52ca108eed20176a7f86b1f542bddd5cb1b41ad5396fcc50"
+    },
+    "weighted_root_control/weighted_control_core.py": {
+      "coverage": "full source read",
+      "bytes": 5494,
+      "sha256": "4de9c8180cd84c11ac1509e5f70ec6e316f8c357e745aa5444702c7c632efeaf"
+    },
+    "weighted_root_control/weighted_visible_kernel.py": {
+      "coverage": "full source read",
+      "bytes": 3016,
+      "sha256": "2356584a756814e46b5b6f36dfc29ddc7046847e1e780b43a1ad655a06216359"
+    },
+    "weighted_root_control/weighted_control_dependencies.py": {
+      "coverage": "full source read",
+      "bytes": 2620,
+      "sha256": "53c55cf05de8f4460112d91d1a5b29439d5a4b9114d45f36017720e35867b8ee"
+    },
+    "weighted_root_control/weighted_control_runtime.py": {
+      "coverage": "full source read",
+      "bytes": 6311,
+      "sha256": "0e9fd7d1bc7f268e4055e1507ff86df26e3548ac0295329267447cc09806807f"
+    },
+    "upstream/hepta_conditional_target_law_20261225/conditional_terminal.py": {
+      "coverage": "full source read",
+      "bytes": 3734,
+      "sha256": "d65f8be7248ce1ca3acda34d6c9349670e267ddf6767e94a56a1bfaec53ac185"
+    },
+    "upstream/hepta_conditional_target_law_20261225/target_law.py": {
+      "coverage": "full source read",
+      "bytes": 7126,
+      "sha256": "47dabce34edb47b05869d7f8e59d8eebe9dfc3a7730c642dd1631d282f420c9d"
+    },
+    "upstream/hepta_conditional_target_law_20261225/conditional_dependencies.py": {
+      "coverage": "full source read",
+      "bytes": 3224,
+      "sha256": "26e7cc67407c5cd296cc8856101cf4ca2d4c597be6117a90387e5d5b4463a51d"
+    },
+    "upstream/hepta_recursive_control_20261225/recursive_kernel.py": {
+      "coverage": "full source read",
+      "bytes": 2608,
+      "sha256": "b11a6627a62e6fcd2f10f70f4cb2eec4337b28185d8ddfb2fc9f2b094380839d"
+    },
+    "upstream/hepta_innovation_ndu_20261225/innovation_dependencies.py": {
+      "coverage": "full source read",
+      "bytes": 3053,
+      "sha256": "7810fb54c58d222850147527b90afbe01893e68a1870d5ddf49c5f3d0919fb49"
+    },
+    "upstream/hepta_controlled_training_20261225/controlled_objective.py": {
+      "coverage": "full source read",
+      "bytes": 4900,
+      "sha256": "acaafa3ed111df820f25f35366ea4d32c63bd618fee12825ed5a7695ef0fbf97"
+    },
+    "upstream/hepta_initial_state_20261225/qvi_batch.py": {
+      "coverage": "initial_state and initial_pullback, including sole body68:76 and B3 chain; this review did not repeat full step/reverse audit",
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    "upstream/hepta_innovation_ndu_20261225/innovation_objective.py": {
+      "coverage": "actor_pullback and objective credit setup through terminal credit accumulation",
+      "bytes": 7819,
+      "sha256": "f4c506331643cc0ca13c2402488b32c3a61c46898dcf9d73f9e9d303e13afb96"
+    },
+    "continuation/continuation_state.py": {
+      "coverage": "restored Emit cache fields and provenance contract; also covered by previous full r3 source review",
+      "bytes": 7023,
+      "sha256": "29df8e2a4b22ed57627c668988db488a282829151c40d3ac4599e7b43d9dded7"
+    }
+  },
+  "numerical_results_scope": "The reported32 updates and Emit3 choice came from root/author messages. This audit does not independently verify those newly archived numerical results."
+}

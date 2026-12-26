@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.initial-law.root-first-fulltree-failure-review.v2",
+  "normal": {
+    "job_id": "1a2b4073028-d253-33d18",
+    "state": "failed",
+    "exit_code": 1,
+    "stdout": 1269,
+    "stderr": 427,
+    "complete_durable": true,
+    "timed_out": false,
+    "automatic_retry": false
+  },
+  "source_commit": "ba50691881dc12785c7ab76cb916ca414fd5f864",
+  "source_manifest_sha256": "c46c2ad748cf47a83fdfe8f13b5e2c0dae5593bad0cdee338784be0cf847f58b",
+  "executor_manifest_sha256": "7132846db0b2c5446042820d32804a531c5e4e1107602919beea9ad09db3ce2c",
+  "all39science6executor_after_payloads_match": true,
+  "inner_outer_manifest_and13original_texts_verified": true,
+  "actual_counts": {
+    "requested": 1794,
+    "attempted": 1793,
+    "returned": 1792,
+    "failed": 1,
+    "refused_before_call": 1
+  },
+  "partial_science": {
+    "dynamic_trees_returned": 4,
+    "dynamic_trees_attempted": 5,
+    "static_trees": 0,
+    "full_tree_VJP": 1,
+    "finite_difference_checks": 1,
+    "q_steps": 1296,
+    "q_rollouts": 81
+  },
+  "reason": "Cooperative or failed-storage boundary before next operation",
+  "work_wall_before_archive": 605.277545873003,
+  "child_wall_seconds": 614.1710506529998,
+  "outer_total_wall_seconds": 839.4345086350004,
+  "cpu_user": 66.33562,
+  "cpu_system": 2.716961,
+  "both_archives_full_SHA_independently_verified": true,
+  "archives": {
+    "science": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/first_qualification_v2/science.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 443485552,
+        "sha256": "28759a0766e580a7ecc418c9852efb630488b81021005f87ad495c46893ee0bb"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 23,
+      "partial_files_are_retained": true,
+      "payload_files": 22,
+      "preservation_passed": true,
+      "within_fixed_cap": true
+    },
+    "outer": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/first_qualification_v2.original.zip",
+      "archive_compression": "ZIP_STORED",
+      "archive_record": {
+        "bytes": 887335060,
+        "sha256": "0425f5320a2e153c628f9f79a89e7a518407d7be094bab17d53537af495f31d6"
+      },
+      "archive_verification_does_not_read_entire_large_members_into_memory": true,
+      "errors": [],
+      "full_member_sha_and_eof_crc_checked": true,
+      "manifest_members": 83,
+      "partial_files_are_retained": true,
+      "payload_files": 82,
+      "preservation_passed": true,
+      "within_fixed_cap": true
+    }
+  },
+  "planned_matrix_qualified": false,
+  "source_or_deadline_modified": false,
+  "new_run_started": false,
+  "wall_minus_CPU_not_attributed_to_fsync": true
+}

@@ -1,0 +1,92 @@
+{
+  "all_member_identities_verified": 32,
+  "candidate_imports": 0,
+  "compiler_calls": 0,
+  "conclusion": "No blocking algebra, ABI, identity-chain or original-retention defect was found in the stated source scope. This is not compiler, SMT, VM, ELF or workload execution evidence.",
+  "findings": [
+    "The domain guard precedes all count-dependent arithmetic. Five selected doubled terms form p*l exactly for 0<=p,l<=16; complement=(256+n)-(16p+16l) is nonnegative and <=256. The intermediate operands fit u32 and no admitted wrap operation actually wraps.",
+    "The bound 0<=n<=d<=256 makes n+512*d injective in the two 9-bit coordinates, below 2^18. Bit31 rejects out-of-domain u8 inputs; only (0,16) and (16,0) give d=0 and no posterior. Legitimate posterior zero/one are retained.",
+    "Host admission checks exact Python int type before u8 range conversion and rejects booleans/floats/containers. The host decoder checks original arguments, reserved bits and exact numerator/denominator before fractions.Fraction normalization.",
+    "The authored workload covers 289 valid count pairs plus 56 distinct domain-refusal byte pairs, with 14 separate host-only refusal fixtures. Same-artifact baseline/candidate roles imply 690 planned native and 690 planned VM calls, not 690 independent inputs. No statement here treats these planned counts as observed.",
+    "Frozen preparation/source/inline-artifact hashes feed the import request. Retained readback checks actual import response, canonical signature/inventory, context/workload/objective/budget/cost links, build/core/native identities, all required receipt claims, raw SMT query identities and actual per-role child rows.",
+    "Each actual row is durably written before validation. MCP stage requests and intent are persisted before calling the tool; returned tool payload is first stored in functions store and then fsynced to a create-only response. Failure remains unknown if file persistence fails, and explicit observation reuses the identical request key/arguments rather than inventing a new candidate.",
+    "Native refinement, if subsequently proved, only connects the exact retained Core/object/ELF under the independent installed model and caller assumptions. It does not prove the written Bayes specification, Python checker, arbitrary likelihood kernels, HIA floats/full400 or production authority.",
+    "The declared task/service budgets and source bookkeeping do not turn parent filesystem/network scheduling into a hard-real-time guarantee. Request receipts and normal service admission remain necessary; no live capability or account probe was performed in this review."
+  ],
+  "limitations": [
+    "No independent replay of numerical/host fixtures.",
+    "The complete discovery text and historical F32 records were identity-checked, not semantically re-audited here.",
+    "The local publication/response chain is not malicious-host authentication.",
+    "No model, private dataset or selected/evaluated output was read."
+  ],
+  "other_members_identity_only": [
+    "CAPABILITY_BOUNDARY_ZH.md",
+    "CONTEXT_PROFILE.json",
+    "COST_POLICY.json",
+    "DISCOVERY_BINDING.json",
+    "HISTORICAL_F32_SCOPE.json",
+    "OBJECTIVE.json",
+    "RUN_FIRST_QUALIFICATION.md",
+    "WORKLOAD.json",
+    "discovery_exact/artifact.txt",
+    "discovery_exact/assembly_grammar.txt",
+    "discovery_exact/backend.txt",
+    "discovery_exact/compiler.txt",
+    "discovery_exact/core_language.txt",
+    "discovery_exact/cost_policy_schema.txt",
+    "discovery_exact/examples.txt",
+    "discovery_exact/lowering.txt",
+    "discovery_exact/machine_validation.txt",
+    "discovery_exact/manifest_read.txt",
+    "discovery_exact/objective_schema.txt",
+    "discovery_exact/proof_contract.txt",
+    "discovery_exact/target.txt",
+    "discovery_exact/validation.txt",
+    "discovery_exact/workload_schema.txt"
+  ],
+  "prepare_calls": 0,
+  "proof_calls": 0,
+  "read_scope": {
+    "PROTOCOL.json": {
+      "bytes": 5179,
+      "sha256": "7b57b938b5e2062a19815f800abe4d3c7512de2932d166a14791c824fc8b11fa"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 5395,
+      "sha256": "c527b13ec8c18ff810c62b7622f74083170dd42b468a988158feeaf295577a7f"
+    },
+    "make_request.py": {
+      "bytes": 4902,
+      "sha256": "2d81a3bae219a10d428f62217f3a527c8abd68f8cd166b2a00cf6420d6338e36"
+    },
+    "mcp_execute.mjs": {
+      "bytes": 5930,
+      "sha256": "9efe564ad21bb0290d5d88c3e055be790fbd6e8c822b4081ae45fffa385e8599"
+    },
+    "posterior16.hia": {
+      "bytes": 2425,
+      "sha256": "55c6c66954ab47fafebdda7405ff8ecf267155c89ff0d69c9ee18206a4e3b55d"
+    },
+    "posterior_contract.py": {
+      "bytes": 3729,
+      "sha256": "de8adc673b0b3ee4b94a826d198779a24c07ae9b51f7cc6c0bfe9270ed615665"
+    },
+    "prepare_qualification.py": {
+      "bytes": 4754,
+      "sha256": "1a958f6a0bedc5d043c1e78873a90da9278cea4c9e16e609b25915785f1e52e6"
+    },
+    "qualification_io.py": {
+      "bytes": 3848,
+      "sha256": "13f23b54b65d3150dabd18c8d259ca997bd1f4ae17eb153fcba617a8564bc8e3"
+    },
+    "verify_retained_results.py": {
+      "bytes": 14453,
+      "sha256": "7dd5ede3c18b60278b4652a91e43bb491212ed05e7fe4a7e8d79ec91826ac556"
+    }
+  },
+  "reviewer": "repo_audit",
+  "schema": "hepta.independent-source-review.hia-dyadic-posterior.v1",
+  "source_edits": 0,
+  "source_manifest_sha256": "e16ac49c846a204cdef3b5d6fed5c29cc33af382eeeffb68c187f64dfd06c970",
+  "vm_or_native_calls": 0
+}

@@ -1,0 +1,281 @@
+{
+  "schema": "hepta.head-gram-training.v2",
+  "scientific_status": "source-only revision; v1 static preparation retained, no QP/model/training has run",
+  "upstream": {
+    "head_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+    "head_source": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb",
+    "gram_commit": "9853c919861cb223abc1ef2dffc80f935bb1002a",
+    "gram_source": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c",
+    "unchanged_vendored_members": 86
+  },
+  "originals": {
+    "head_archive": {
+      "bytes": 5186264,
+      "sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+    },
+    "gram_archive": {
+      "bytes": 512138,
+      "sha256": "abf6b8af99e4217aec1f612be55d887d52992a1403d946140a5a95b1f076a547"
+    },
+    "anchor": {
+      "bytes": 12522,
+      "sha256": "8169961ce711d28faf0ea9f4d6ae992e095d4257b7836f7eed4a74e1e565f7fc"
+    },
+    "head_original_exit": 1,
+    "head_numerical_iterations_completed": 32,
+    "head_logger_failure_preserved": true,
+    "qualification_restore_only": true,
+    "derive_once_calls": 0,
+    "old_graph_replays": 0,
+    "old_gram49_replays": 0
+  },
+  "environment": {
+    "python": "3.14.4",
+    "executable": "/usr/bin/python3.14",
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "numpy": "2.3.5",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "affinity": "one inherited CPU, selected before scientific imports",
+    "bytecode": false,
+    "host_scope": "existing authorized ROG CPU; explicit independent local profile, not Colab or Kaggle"
+  },
+  "roles": {
+    "io": {
+      "fixed_cases": 10,
+      "case_names": [
+        "outside_deadline",
+        "after_end_deadline",
+        "inside_deadline",
+        "outside_arithmetic_cap",
+        "channels_and_aggregate_cap",
+        "request_close_failure",
+        "role_close_failure",
+        "both_close_failures",
+        "outside_partial_write",
+        "immutable_refusal_snapshot"
+      ],
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "transcendental_calls": 0,
+      "new_parameter_updates": 0,
+      "child_limits": {
+        "CPU": [
+          10,
+          12
+        ],
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "FSIZE": [
+          4194304,
+          4194304
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 15,
+      "child_wait_seconds": 18,
+      "outer_deadline_seconds": 20,
+      "operator_timeout_seconds": 60,
+      "archive_cap_bytes": 16777216
+    },
+    "assembly": {
+      "fixed_matrix": [
+        {
+          "mode": "static",
+          "rows": 2,
+          "objective": "external_ce",
+          "columns": 42
+        },
+        {
+          "mode": "query",
+          "rows": 4,
+          "objective": "ndu",
+          "columns": 42
+        }
+      ],
+      "producer_qps": 84,
+      "consumer_columns": 84,
+      "new_updates": 0,
+      "candidate_model_forwards": 0,
+      "old_actual_initial_scores_must_match_words": true,
+      "child_limits": {
+        "CPU": [
+          120,
+          125
+        ],
+        "AS": [
+          2147483648,
+          2147483648
+        ],
+        "FSIZE": [
+          67108864,
+          67108864
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 160,
+      "child_wait_seconds": 170,
+      "outer_deadline_seconds": 180,
+      "operator_timeout_seconds": 300,
+      "archive_cap_bytes": 536870912
+    },
+    "train": {
+      "schedule": [
+        "query16",
+        "static16"
+      ],
+      "gradient_calls": 32,
+      "qp_columns_per_step": 42,
+      "total_qps": 1344,
+      "total_consumer_columns": 1344,
+      "initial_heads": "separate restored anchor copies, no optimizer state inherited",
+      "alpha_exact": [
+        "1/2",
+        "1/4",
+        "1/8"
+      ],
+      "candidate_evaluations": 96,
+      "all_alpha_forward_attempts_charged": true,
+      "complete_gradients": true,
+      "gradient_normalization": "none",
+      "gain_threshold": 1e-12,
+      "selection_union": "old retained five plus new Gram query/static final = seven",
+      "gate": "unchanged original F64 external CE >= 0.5069809708285984; while infeasible maximize CE, after feasible maximize NDU among feasible candidates",
+      "child_limits": {
+        "CPU": [
+          540,
+          550
+        ],
+        "AS": [
+          2147483648,
+          2147483648
+        ],
+        "FSIZE": [
+          67108864,
+          67108864
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 560,
+      "child_wait_seconds": 570,
+      "outer_deadline_seconds": 600,
+      "operator_timeout_seconds": 900,
+      "archive_cap_bytes": 536870912
+    }
+  },
+  "qp": {
+    "metric": "exact saved binary64 X transpose R X + I/64",
+    "static_metric_weights": [
+      "1/2",
+      "1/2"
+    ],
+    "query_metric_weights": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "metric_not_physical_event_probability": true,
+    "rows": "event then context; eight current boundary features plus literal bias one",
+    "theta_and_gradient": "nine rows by forty-two columns, bias last",
+    "weight_box": [
+      -1,
+      1
+    ],
+    "bias_box": [
+      -2,
+      2
+    ],
+    "trust_exact": "|X d| <= 1/2",
+    "caps": {
+      "integer_bits": 16384,
+      "column_arithmetic": 2000000,
+      "head_arithmetic": 16000000,
+      "role_arithmetic": 20000000,
+      "active_set_iterations": 128
+    },
+    "shared_work": "one instance for whole role, including every solve and consumer; no reset between heads or arms",
+    "scope": "exact local constrained quadratic only; candidate acceptance uses actual original objective",
+    "underflow": "explicit terminal nonrepresentable direction, never zero/stationarity",
+    "collapsed_words": "still retained/scored, never a stationarity claim",
+    "representation_infeasible": "within physical box still scored and charged but excluded from acceptance",
+    "physical_materialization_float_parses": "All 378 words per trial also tick the same Work.float_parses; ndarray formatting/construction remains separately unwrapped CPU/wall."
+  },
+  "costs": {
+    "inference_static_units": 19,
+    "inference_query_units": 37,
+    "unit_price": 0.0005,
+    "training_cache_reuse_does_not_lower_inference_tariff": true,
+    "all_qp_consumer_arithmetic_charged": true,
+    "work_counters_exclude_unwrapped_model_array_IO_bookkeeping": true,
+    "original49_resource_costs_and_failed_head_study_retained": true,
+    "physical_prefix_cap_bytes": 67108864,
+    "qp_per_request_cap_bytes": 67108864,
+    "qp_role_prefix_cap_bytes": 268435456,
+    "archive_cap_is_new_ROG_contract_not_old_cloud_profile": true
+  },
+  "failure": {
+    "first_only": true,
+    "no_automatic_retry": true,
+    "any_source_environment_qp_resource_numeric_return_retention_failure_stops_role": true,
+    "failed_prefix_preserved": true,
+    "artifact_cap_does_not_allow_truncation": true,
+    "child_deadline_has_no_hard_realtime_claim_for_parent_IO": true,
+    "no_training_after_failed_assembly": true,
+    "no_execution_claim_from_plan": true,
+    "no_assembly_or_training_after_failed_pure_IO_gate": true
+  },
+  "scope": {
+    "confirmation517_reads": 0,
+    "body_encoder_prior_channel_frozen": true,
+    "source_of_labels": "offline loss and gradient only",
+    "contexts": "two previously exposed original development contexts",
+    "heldout_or_generalization_claim": false,
+    "full_neuron_or_all_modal_training_claim": false,
+    "HIA_dispatches": 0,
+    "already_executed_at_source_freeze": false
+  },
+  "logging": {
+    "revision": "GT-LOG-1",
+    "original_packet": "cbada8492f288db1aedaee27ffe6d46257e997fd",
+    "original_source_manifest": "9413296fc902cc37c774ee00783114554f4a348ecb22989f0190e1815244070d",
+    "original_executor_manifest": "88e4ca9949af7a1dc263b092a02b34729e4f5945876d3ac773f8370d2581bafc",
+    "original_published_commit": "6b38fe7be9bba092396e97a25fc0b05dc3f0f4e6",
+    "original_scientific_execution": 0,
+    "actual_finding": "Static only: outside-request Work refusal attempted a closed request-only channel",
+    "fixed_role_channel": true,
+    "both_channels_share_original_aggregate_cap": true,
+    "independent_final_close": true,
+    "immutable_refusal_snapshot_before_logging": true,
+    "partial_I_O_failure": "Record actual I/O exception and raw prefix plus attempted Work refusal; never pretend a failed write was complete or that an unraised Limited was raised.",
+    "pure_IO_gate_required_before_both_scientific_roles": true
+  }
+}

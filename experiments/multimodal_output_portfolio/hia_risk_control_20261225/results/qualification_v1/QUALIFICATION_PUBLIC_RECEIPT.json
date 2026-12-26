@@ -1,0 +1,134 @@
+{
+  "schema": "hepta-hia-two-kernel-retained-qualification-v1",
+  "source_commit": "bb54ecc552673217187653f366c7cb8f9cb4c265",
+  "source_manifest_sha256": "933b7905de3582a98561f8e57f3df1c9ce1e63f555f21ed8b7f68ef45813b5b8",
+  "source_files_verified": 26,
+  "retained_artifacts_verified": 54,
+  "retained_child_stdout_streams_verified": 8,
+  "installed_catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "model_execution_calls": 0,
+  "repeated_evaluations": 0,
+  "adoption_calls": 0,
+  "kernels": {
+    "quote39": {
+      "status": "passed",
+      "unique_workload_cases": 256,
+      "candidate_native_calls": 256,
+      "baseline_native_calls_same_artifact": 256,
+      "candidate_vm_calls": 256,
+      "baseline_vm_calls_same_core": 256,
+      "expected_return_counts": {
+        "39": 4,
+        "1059": 4,
+        "4119": 2,
+        "5139": 2,
+        "8199": 1,
+        "9219": 1,
+        "4294967295": 242
+      },
+      "native_artifact": {
+        "id": "a-8b6218518afd4d2db9001537a7db56f0",
+        "sha256": "9aabeeca8bb4e1efb6af1476ea54d8034329b9992abdac9f84704d0fa4689d2b",
+        "uri": "hia://artifacts/0079c45cf1824db5b6174d9e51124dc2"
+      },
+      "object_artifact": {
+        "id": "a-679cb92924e946db8a64020f7409690c",
+        "sha256": "bf73de76ece98836cd27a0da37d2515c46b4e3eea8e1b84267938c05a6531f0f",
+        "uri": "hia://artifacts/89ab26fd7af449b5a79305dd815f55a3"
+      },
+      "core_sha256": "2795434525a0f54539868873238f7d0a67aa0cfa588c6650b5f365ba13210494",
+      "measurements_sha256": "1f71f674ee128a786ed866fff5d976c179801bdb53d7b30b1945b5c5099c0f22",
+      "native_call_ns": {
+        "baseline": "366053",
+        "candidate": "353124"
+      },
+      "native_child_wall_ns": "232284343",
+      "context_tool_wall_ns_before_evaluation": "1479210982",
+      "evaluation_wall_ns_through_report": "3445852504",
+      "reference_wall_ns": "2396297118",
+      "all_five_lowering_obligations_passed": true,
+      "adopted": false,
+      "full_search_cost_complete": false,
+      "external_costs_complete": false,
+      "optimization_benefit_proved": false,
+      "artifact_bytes": 13720,
+      "machine_text_bytes": 909,
+      "target_observation": {
+        "cpu_count": 4,
+        "machine": "x86_64",
+        "observation_only": true,
+        "system": "Linux"
+      },
+      "context_sampled_at_utc": "2026-12-25T14:31:19.674219+00:00"
+    },
+    "predicate": {
+      "status": "passed",
+      "unique_workload_cases": 256,
+      "candidate_native_calls": 256,
+      "baseline_native_calls_same_artifact": 256,
+      "candidate_vm_calls": 256,
+      "baseline_vm_calls_same_core": 256,
+      "expected_return_counts": {
+        "0": 65,
+        "1": 79,
+        "2": 112
+      },
+      "native_artifact": {
+        "id": "a-f7f504693b14481da4249d6ac5a73c04",
+        "sha256": "72114c9f346f3ed6b45dac0aec1a0133bc7bfcf2db35f8d6e35787be6e03ce68",
+        "uri": "hia://artifacts/8e6eefbff52e44398abf491ff4d62ce0"
+      },
+      "object_artifact": {
+        "id": "a-827e7d4ade2f4c83b66d414f42cb1033",
+        "sha256": "980aafe8301efa954a1b99195d67d2dbe9fec15f55883d09ef1202d63cd84593",
+        "uri": "hia://artifacts/545b921e682f40a38071f541e3057e56"
+      },
+      "core_sha256": "87269dec9f78061247ac8f30c12c2d8c797ea50dcfb56883ed60aae4d4c46ad0",
+      "measurements_sha256": "e9fdcd5d85c96a5c2317fd7f9507f1d8446daa6c3319c5f12ba6e3c0a57daffa",
+      "native_call_ns": {
+        "baseline": "433040",
+        "candidate": "564989"
+      },
+      "native_child_wall_ns": "231682058",
+      "context_tool_wall_ns_before_evaluation": "1685700228",
+      "evaluation_wall_ns_through_report": "3871741842",
+      "reference_wall_ns": "2832744025",
+      "all_five_lowering_obligations_passed": true,
+      "adopted": false,
+      "full_search_cost_complete": false,
+      "external_costs_complete": false,
+      "optimization_benefit_proved": false,
+      "artifact_bytes": 13720,
+      "machine_text_bytes": 1045,
+      "target_observation": {
+        "cpu_count": 4,
+        "machine": "x86_64",
+        "observation_only": true,
+        "system": "Linux"
+      },
+      "context_sampled_at_utc": "2026-12-25T14:33:40.625409+00:00"
+    }
+  },
+  "limits": [
+    "Each workload contains 256 unique cases, with baseline and candidate executing the same immutable artifact: 512 actual native calls per kernel.",
+    "Quote39 exhausts its u8 argument domain. The binary64 predicate tests 16 by 16 boundary bit patterns; this is not exhaustive functional testing of all u64 pairs.",
+    "Core identity is reflexive. Lowering refinement uses the identified independent Core/x86/ELF models and Z3 under explicit assumptions; it is not a kernel-checked theorem for arbitrary hardware or all HIA.",
+    "The predicate uses integer ordering of finite binary64 bit patterns and rejects nonfinite operands. There is no HIA F64 matrix, critic model, full tree, or 400-state Hepta execution in this qualification.",
+    "FFI call times are raw observations without warmup or repeated statistical estimation; no speedup or cost calibration is claimed.",
+    "Original ledgers include an unrelated unscoped historical prefix. Public cost summaries isolate the current context and preserve unknown external costs as null."
+  ],
+  "original_archive": {
+    "filename": "hia_risk_control_qualification_originals_20261225.zip",
+    "bytes": 1812238,
+    "sha256": "6f921a44f07d01ba0c0cba4e66b232c8e0cd9494a76e7da7fc344270774ec2ad",
+    "payload_files": 582,
+    "zip_entries_including_manifest": 583,
+    "all_entry_hashes_verified": true,
+    "library": {
+      "file_id": "file_00000000330891f58ca08447756e6774",
+      "library_file_id": "libfile_fde3_f-6bc33e8ac1f48191aca474b80e6ec674_8da960a3c0b48191a74898256d846263",
+      "file_name": "hia_risk_control_qualification_originals_20261225.zip",
+      "current_version_number": 0
+    }
+  }
+}

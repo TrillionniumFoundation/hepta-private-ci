@@ -1,0 +1,29 @@
+{
+  "admission": "preimport expected full manifest and all member SHA; exact same Python path, original environment checks, numerical threads 1",
+  "child_internal_limits_seconds": {
+    "others": 570,
+    "qualification": 110
+  },
+  "enforcement": "start_new_session; process.wait timeout; SIGKILL entire process group at deadline; no scientific retry",
+  "executor_source": {
+    "bytes": 5927,
+    "sha256": "b8f3b25c9a14cca8ca11c961ed0359cc6568fd030d3d52cb6faf7c928b10d33e"
+  },
+  "phase_wall_limits_seconds": {
+    "assemble": 600,
+    "evaluation": 600,
+    "qualification": 120,
+    "segment": 600,
+    "selection": 600
+  },
+  "preservation": "direct stdout/stderr files and every existing phase file; complete prefix SHA manifest; on any failure separate FAILED_PREFIX.original.zip. Original successful science ZIP unchanged. File preservation after process termination has no model calls.",
+  "schema": "hepta.frozen-emit.external-executor-plan.v1",
+  "scientific_executions": 0,
+  "scope": "deadline includes scientific run_once staging, child and archive; prelaunch admission and posttermination filesystem preservation separately reported",
+  "source_manifest_sha256": "b982415d462f5658166626e761977789d53ba45504086c93a4b6cd8fc56ac402",
+  "static_checks": [
+    "AST/compile-only; no imports",
+    "codespell 2.4.3 continuation18 sources exit0"
+  ],
+  "transport": "32 MiB is checked after inner original ZIP construction, not promised as a prior size bound"
+}

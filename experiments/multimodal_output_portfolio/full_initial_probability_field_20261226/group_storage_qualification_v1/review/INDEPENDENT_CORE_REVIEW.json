@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.research.independent-group-recorder-source-review.v1",
+  "reviewer": "repo_audit",
+  "scope": "Read-only source review of the immutable four-core and ten-case packet. No candidate import, storage fixture, encoder, model, target, or scientific execution.",
+  "packet": {
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_dense_group_v4/CORE_AND_TEN_CASES_REVIEW_PACKET.json",
+    "bytes": 112735,
+    "sha256": "0005236fb02e93e194ceca24df4ed677e43f33d5495d28c2fdf46da9d812e72b"
+  },
+  "members": [
+    {
+      "name": "n4_meter.py",
+      "bytes": 12073,
+      "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
+    },
+    {
+      "name": "n4_retention.py",
+      "bytes": 27898,
+      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+    },
+    {
+      "name": "n4_return_pack.py",
+      "bytes": 32272,
+      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+    },
+    {
+      "name": "n4_return_reader.py",
+      "bytes": 11361,
+      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+    },
+    {
+      "name": "qualify_group_commit.py",
+      "bytes": 23138,
+      "sha256": "d8925d0b4cbba27a918d3ae3a41eeca74d20fdc245ef300c68b1ff7c28031d18"
+    }
+  ],
+  "disposition": "NO_BLOCKER_FOUND_IN_REVIEWED_SOURCE_SCOPE",
+  "observations": [
+    "Frame completion, pending publication, successful grouped fsync/readback, and caller-observed durability are separately represented. Failed or open tails are not promoted.",
+    "Content and F64 NPY cache reuse depends on freshly read immutable words and matching content identity. Current pending-group references are allowed but cannot be presented as durable before their group is acknowledged.",
+    "The 32-frame/8-MiB grouping rule and bounded oversized singleton preserve frame order. A flush during an open streamed frame acknowledges only earlier complete frames.",
+    "The reader requires an exact whole-file GROUP_CLOSE or one-time READBACK_CHECKPOINT with matching group acknowledgements. Later appended tails invalidate an earlier checkpoint. STORAGE_FAILURE rejects successful readback.",
+    "Checkpoint publication writes a create-only staging file completely, fsyncs and rereads it, links without replacement, removes the staging link, fsyncs the directory, and verifies the final bytes and single-link identity.",
+    "A metadata partial write or post-publication directory-fsync failure does not roll back acknowledged data. The storage failure remains fatal, the pending/final original is retained, and a second close attempt cannot retry a polluted close.",
+    "Meter actual returned, structurally recorded, and durable return IDs and roles are distinct. The pure_operations declaration is a bounded profile contract, not a proof of arbitrary callback purity.",
+    "The independent Originals channel saves literal returns and observed errors before inspecting assertions. Ten fixed cases cover pending reuse, stale checkpoints, short partial tails, fsync/readback faults, both group boundaries, oversized singleton, post-deadline finalization, and both metadata publication faults."
+  ],
+  "qualification_scope": {
+    "expected_case_names": [
+      "G01_pending_reuse_and_tick",
+      "F01_partial_tail",
+      "F02_sync_failure",
+      "F03_readback_failure",
+      "B01_frame_count",
+      "B02_byte_boundary",
+      "B03_oversized_singleton",
+      "B04_deadline_finalize",
+      "F04_close_metadata_write",
+      "F05_close_directory_sync"
+    ],
+    "planned_cases": 10,
+    "observed_executed_cases": 0,
+    "expected_failure_cases": 5,
+    "qualification_success_requires": "All ten per-case expectations, complete original evidence, exact core identities, successful child/outer controls, finalization without errors, complete archives and normal process exit 0. Expected failed test stores are evidence, not successful production stores.",
+    "literal_count_table_review": "Hand-checked source tables and corresponding branches; no runtime counts are asserted."
+  },
+  "limits": [
+    "The full qualification child/outer runner and eventual normal execution are outside this receipt.",
+    "Durability acknowledges successful filesystem fsync/readback calls under the operating system contract; this is not a hardware crash or filesystem fault proof.",
+    "If failure-marker preservation also fails, the independently retained process/outer errors remain required. A standalone close file is not sufficient producer-success evidence.",
+    "No group recorder is authorized for external irreversible actions by this pure research profile.",
+    "Encoder recovery must keep the old-format reader closure separate and require the eventual successful ten-case binding with exactly these four core bytes."
+  ],
+  "nonblocking_documentation_delta": {
+    "file": "qualify_group_commit.py",
+    "immutable_packet_first_line": "Eight fixed pure storage cases",
+    "current_candidate_first_line": "Ten fixed pure storage cases",
+    "other_bytes_equal": true,
+    "statement": "The immutable packet already declares and implements ten cases. This receipt binds its original bytes; the one-line correction does not change the reviewed algorithm."
+  },
+  "source_modified_by_reviewer": false,
+  "git_ref_modified": false
+}

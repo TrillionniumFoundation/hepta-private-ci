@@ -1,0 +1,69 @@
+hia-asm.v1 hepta.hia.program.v8 qvi_budget_v1
+exports(qvi_budget_transition)
+fn qvi_budget_transition(budget:u32,stage:u32,remaining:u32,action:u32) -> (u32) effects() entry(entry)
+block entry(budget:u32,stage:u32,remaining:u32,action:u32)
+  minimum_budget:u32 = const() {"value":4}
+  maximum_budget:u32 = const() {"value":71}
+  maximum_stage:u32 = const() {"value":3}
+  maximum_action:u32 = const() {"value":1}
+  budget_low_ok:bool = compare.ge(budget,minimum_budget)
+  budget_high_ok:bool = compare.le(budget,maximum_budget)
+  stage_ok:bool = compare.le(stage,maximum_stage)
+  action_ok:bool = compare.le(action,maximum_action)
+  budget_ok:bool = bool.and(budget_low_ok,budget_high_ok)
+  indices_ok:bool = bool.and(stage_ok,action_ok)
+  input_ok:bool = bool.and(budget_ok,indices_ok)
+  branch input_ok accounting(budget,stage,remaining,action) rejected()
+block accounting(b1:u32,s1:u32,r1:u32,a1:u32)
+  index_one:u32 = const() {"value":1}
+  index_two:u32 = const() {"value":2}
+  index_three:u32 = const() {"value":3}
+  spent_one:u32 = const() {"value":18}
+  spent_two:u32 = const() {"value":35}
+  spent_three:u32 = const() {"value":68}
+  at_one:bool = compare.eq(s1,index_one)
+  at_two:bool = compare.eq(s1,index_two)
+  at_three:bool = compare.eq(s1,index_three)
+  spent_lower:u32 = select(at_one,spent_one,index_one)
+  spent_middle:u32 = select(at_two,spent_two,spent_lower)
+  spent:u32 = select(at_three,spent_three,spent_middle)
+  prefix_fits:bool = compare.ge(b1,spent)
+  branch prefix_fits ledger(b1,s1,r1,a1,spent) rejected()
+block ledger(b2:u32,s2:u32,r2:u32,a2:u32,p2:u32)
+  expected_remaining:u32 = int.sub.wrap(b2,p2)
+  ledger_matches:bool = compare.eq(r2,expected_remaining)
+  completion_reserve:u32 = const() {"value":3}
+  can_complete:bool = compare.ge(r2,completion_reserve)
+  ledger_ok:bool = bool.and(ledger_matches,can_complete)
+  branch ledger_ok choose(s2,r2,a2) rejected()
+block choose(s3:u32,r3:u32,a3:u32)
+  emit_action:u32 = const() {"value":0}
+  choose_emit:bool = compare.eq(a3,emit_action)
+  branch choose_emit emit(r3) continue(s3,r3)
+block emit(r4:u32)
+  emit_charge:u32 = const() {"value":3}
+  terminal_flag:u32 = const() {"value":128}
+  emit_remaining:u32 = int.sub.wrap(r4,emit_charge)
+  emitted_result:u32 = int.add.wrap(terminal_flag,emit_remaining)
+  ret(emitted_result)
+block continue(s5:u32,r5:u32)
+  last_stage:u32 = const() {"value":3}
+  long_stage:u32 = const() {"value":2}
+  long_ticks:u32 = const() {"value":32}
+  short_ticks:u32 = const() {"value":16}
+  controller_charge:u32 = const() {"value":1}
+  can_advance:bool = compare.lt(s5,last_stage)
+  long_step:bool = compare.eq(s5,long_stage)
+  ticks:u32 = select(long_step,long_ticks,short_ticks)
+  advance_charge:u32 = int.add.wrap(ticks,controller_charge)
+  advance_and_reserve:u32 = int.add.wrap(advance_charge,last_stage)
+  can_afford:bool = compare.ge(r5,advance_and_reserve)
+  continue_ok:bool = bool.and(can_advance,can_afford)
+  branch continue_ok advanced(r5,advance_charge) rejected()
+block advanced(r6:u32,c6:u32)
+  continued_remaining:u32 = int.sub.wrap(r6,c6)
+  ret(continued_remaining)
+block rejected()
+  unavailable:u32 = const() {"value":4294967295}
+  ret(unavailable)
+end

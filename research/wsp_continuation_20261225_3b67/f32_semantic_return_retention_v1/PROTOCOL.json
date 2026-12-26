@@ -1,0 +1,53 @@
+{
+  "allowed_counts": {
+    "HIA_calls": 0,
+    "NumPy_imports": 0,
+    "Torch_imports": 0,
+    "actual_model_calls": 0,
+    "automatic_retries": 0,
+    "old144_head_replays": 0,
+    "old_private_input_reads": 0
+  },
+  "cases": [
+    "normal",
+    "nonfinite",
+    "shape",
+    "dtype",
+    "hook",
+    "semantic",
+    "v2",
+    "head",
+    "capture",
+    "storage",
+    "aggregate",
+    "admission"
+  ],
+  "expected_totals": {
+    "admission_refusals": 2,
+    "cases": 12,
+    "complete_retained_returns": 22,
+    "virtual_operation_calls": 25,
+    "virtual_returns": 24
+  },
+  "original_result_policy": "Preserve every first failure, all returned fixture bytes and full source identities before derived reporting.",
+  "parent_source_sha256": "1db7e90aea88e017e53724a28b84c0046bb508f2108cf85c26711924761d61a9",
+  "retention": {
+    "capture_scope": "Dense CPU logical contiguous element words; unsupported/capture/storage failure leaves current incomplete.",
+    "complete_means": "retained_before_semantic_validation",
+    "max_calls_per_real_prefix": 72,
+    "max_input_or_metadata_bytes": 16384,
+    "max_return_bytes": 65536
+  },
+  "runtime": {
+    "executable": "/usr/bin/python3",
+    "implementation": "cpython",
+    "isolated": true,
+    "no_site": true,
+    "python_version": "3.14.4"
+  },
+  "schema": "hepta.f32-semantic-return-retention-qualification.v1",
+  "scientific_scope": "Existing 144 successes remain unchanged; a passed pure fixture is not new Torch/head/rollback performance evidence.",
+  "scope": "Pure stdlib storage/fault qualification and source wiring inspection; no model replay.",
+  "source_parent_commit": "11d2197b359893bd3294b83feee5c4ff7626490e",
+  "status": "source_only_not_run"
+}

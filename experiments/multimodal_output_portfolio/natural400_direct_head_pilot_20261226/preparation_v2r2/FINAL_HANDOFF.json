@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.natural400.direct-head-real8.static-handoff.v2r2",
+  "status": "SOURCE_ONLY_STATIC_PASS",
+  "packet": {
+    "blob": "7cce9c455f63bc64e4e7bd708c510a749b66722d",
+    "bytes": 500808,
+    "sha256": "b036eb8513b71eb82a242f899cb5ab827136f681e8e9ff0a8dc397f3423388e5",
+    "complete_git_readback_equal": true
+  },
+  "science_manifest": "05ed093699ed02a2dcc404089d753d46f89eb27f85d9303f32c0428fae4ed415",
+  "executor_manifest": "d056fa71e55a2c07f20c58b06ee100b3a573a6bcd558301393334ac214c02e28",
+  "source_directory": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2/source",
+  "source_payloads": 60,
+  "executor_payloads": 9,
+  "python_ast_compile": 54,
+  "inherited_files": {
+    "total": 39,
+    "unchanged": 38,
+    "sole_exception": {
+      "file": "natural400_frozen_c.py",
+      "before": {
+        "bytes": 11554,
+        "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
+      },
+      "after": {
+        "bytes": 11558,
+        "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
+      },
+      "upstream_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+      "upstream_manifest": {
+        "bytes": 925,
+        "sha256": "40f8d213272dd1fe4de0b2e88c1fee6a2bcb430b153cd97036f6ddac3b1d1804"
+      },
+      "patch": {
+        "bytes": 672,
+        "sha256": "3bdd442bd1674bcd4fa317aeb40f09262ca6382179a5e28ec4934c71a7d2460f"
+      },
+      "meaning": "Select full factory snapshot name snapshot_[0-9]{6,}<escaped suffix>; keep exactly-one admission. Do not choose the first suffix match."
+    }
+  },
+  "static_process": {
+    "host": "rog",
+    "job_id": "1a2b175cb71-d253-2dd49",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 458,
+    "stderr_bytes": 0,
+    "automatic_retry": false
+  },
+  "static_receipt": {
+    "bytes": 492,
+    "sha256": "15cd9040e2328efa118021d5af3f0d7b5c270d6903d7cbf559b2a7be9516c68a"
+  },
+  "static_preparation": {
+    "bytes": 27825,
+    "sha256": "f36067a0e04f1f2c6024cef65bbe74bf8d890a842dd329e26f9180214007f2d1"
+  },
+  "exact_delta": {
+    "bytes": 30766,
+    "sha256": "943d2b2b8c853a41a032c8aeb8a1afe92a32d5b39d85c68023686de41207336d"
+  },
+  "static_source_archive": {
+    "path": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2/Source_Only_Natural400_Direct_Head_Pilot_v2r2.zip",
+    "bytes": 1043477,
+    "sha256": "c1b70dc4eeafbd0d59f18e6d872d99cb0be647f1b5cabec7169975fc8f25eb01"
+  },
+  "original_failure": {
+    "commit": "f62df3da71230bd282be2f41ce93fcc949f46780",
+    "packet": "ea27660636d7db813552964a576ab35dc90e088f",
+    "science_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
+    "executor_manifest": "ef880ee60e50c7371b6a9a829003896535706f51a4d445a98f2aaecc09e74f43",
+    "actual_job": "1a2b169a695-d253-2dbd1",
+    "actual_exit_code": 1,
+    "error": "Unique original C snapshot required: _train_observations",
+    "archive": {
+      "bytes": 1485914,
+      "sha256": "518df2ca351d40199369ed7436f81bdd83e4076e0a1ac8efb3c6374ada2b6219"
+    },
+    "recovery_attempted": 1,
+    "recovery_returned": 0,
+    "pilot_calls": 0,
+    "model_calls": 0,
+    "bank_calls": 0,
+    "originals_unchanged": true
+  },
+  "root_selector_gate": {
+    "selector_qualification_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+    "groups": 6,
+    "lookup_attempts": 11,
+    "status": "Separate root-owned first qualification; this source revision does not execute it or assert it passed."
+  },
+  "fixed_pilot": {
+    "two_paid_static8": true,
+    "row": 0,
+    "bank_index": 8,
+    "image_offset": 792,
+    "editable_words": 17,
+    "owner_words": 825327,
+    "single_QP": true,
+    "original_C_binding_unchanged": true,
+    "scientific_thresholds_counts_resources_unchanged": true
+  },
+  "execution": {
+    "expected_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2",
+    "output_name": "first_pilot_v2",
+    "operator_request": "source_v2/execution/OPERATOR_REQUEST_TEMPLATE.json",
+    "requires_actual_publication_and_separate_root_authorization": true,
+    "new_science_executed": false
+  },
+  "git_mutation": {
+    "unattached_blobs_only": true,
+    "tree_commit_ref_changed": false
+  },
+  "library_storage_exception": "Project source/review material stored as immutable Git blobs under the root-authorized project-storage exception; complete original static ZIP remains at the declared normal ROG path.",
+  "admission_contract_static_review": {
+    "bytes": 280,
+    "sha256": "fb7c815ca8b2c582a9bb55cadbc16ad96cdd113ecc9b8d5c4ca4b3b7c518f05b"
+  },
+  "unexecuted_metadata_candidate_preserved": {
+    "schema": "natural400.pilot-v2.prefreeze-metadata-repair.r2",
+    "status": "SOURCE_ONLY_NOT_EXECUTED",
+    "original_unexecuted_packet": "58b6b23fedf95e531155756b88fbf78943347a49",
+    "original_unexecuted_science": "153e54bd5f3c8ee786c077ebfcbb908fd4d9021e1ce92581ea209d1c0bd8400d",
+    "original_unexecuted_executor": "556025880487253131fb3c0bb31762e33ebb99a38df48331f1ea4dce59f62f79",
+    "observed_by": "Independent static source review after AST-only materialization; no candidate import or scientific execution",
+    "finding": "Unchanged run_pilot.py admits only the original PROTOCOL schema v1. Metadata version had been advanced to v2, which would reject before scientific calls.",
+    "repair": "Keep the existing parser schema v1; the independent RECOVERY_REVISION.json remains the v2 revision identifier. No Python or scientific fields change relative to the unexecuted v2.",
+    "original_static_candidate_preserved": true,
+    "new_owned_root": "/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v2r2",
+    "new_scientific_calls": 0
+  },
+  "selector_qualification_status": "Separate root-owned operation. This handoff does not assert its result."
+}

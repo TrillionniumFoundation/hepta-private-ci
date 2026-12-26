@@ -1,0 +1,809 @@
+{
+  "AST_compile_only_python_files": [
+    "science/head_source/checked_io.py",
+    "science/head_source/hq_anchor_io.py",
+    "science/head_source/hq_contracts.py",
+    "science/head_source/hq_dependencies.py",
+    "science/head_source/hq_identity.py",
+    "science/head_source/hq_objective.py",
+    "science/head_source/hq_physics.py",
+    "science/head_source/hq_qualification.py",
+    "science/head_source/hq_qualification_contracts.py",
+    "science/head_source/hq_qualification_math.py",
+    "science/head_source/hq_qualification_semantics.py",
+    "science/head_source/hq_reference.py",
+    "science/head_source/hq_reverse.py",
+    "science/head_source/hq_study.py",
+    "science/head_source/hq_training.py",
+    "science/head_source/qualified_optional/optional_adjoint.py",
+    "science/head_source/qualified_optional/optional_dependencies.py",
+    "science/head_source/qualified_optional/optional_fixture.py",
+    "science/head_source/qualified_optional/optional_graph.py",
+    "science/head_source/qualified_optional/optional_identity.py",
+    "science/head_source/qualified_optional/optional_objective.py",
+    "science/head_source/qualified_optional/optional_parent.py",
+    "science/head_source/qualified_optional/optional_qualification_cancellation.py",
+    "science/head_source/qualified_optional/optional_qualification_contracts.py",
+    "science/head_source/qualified_optional/optional_qualification_math.py",
+    "science/head_source/qualified_optional/optional_qualification_semantics.py",
+    "science/head_source/qualified_optional/optional_reverse_common.py",
+    "science/head_source/qualified_optional/optional_static.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_adjoint.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_bayes.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_contracts.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_dependencies.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_graph.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_identity.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_ledger.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_objective.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_qualification_contracts.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_qualification_math.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_qualification_semantics.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_retention_qualification.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_store.py",
+    "science/head_source/qualified_optional/qualified_observation/observation_terminal.py",
+    "science/head_source/qualified_optional/qualified_observation/qualification_fixture.py",
+    "science/head_source/qualified_optional/qualified_observation/run_observation_qualification.py",
+    "science/head_source/qualified_optional/qualified_observation/upstream/joint_numerics.py",
+    "science/head_source/qualified_optional/qualified_observation/upstream/joint_types.py",
+    "science/head_source/qualified_optional/qualified_observation/upstream/qvi_batch.py",
+    "science/head_source/qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py",
+    "science/head_source/qualified_optional/run_optional_qualification.py",
+    "science/head_source/run_head_only.py",
+    "science/gram_source/checked_io.py",
+    "science/gram_source/head_qp_bridge.py",
+    "science/gram_source/outer_support.py",
+    "science/gram_source/qp_active_set.py",
+    "science/gram_source/qp_arithmetic.py",
+    "science/gram_source/qp_face_reference.py",
+    "science/gram_source/qp_fixtures.py",
+    "science/gram_source/qp_linear.py",
+    "science/gram_source/qp_problem.py",
+    "science/gram_source/qp_store.py",
+    "science/gram_source/qualify_qp.py",
+    "science/gram_source/run_qp.py",
+    "science/checked_io.py",
+    "science/archive_support.py",
+    "science/gt_pins.py",
+    "science/gt_retained.py",
+    "science/gt_qp_log.py",
+    "science/gt_bridge.py",
+    "science/gt_training.py",
+    "science/gt_study.py",
+    "science/gt_identity.py",
+    "science/run_gram_training.py",
+    "science/gt_log_faults.py",
+    "science/run_gram_log_faults.py",
+    "science/gt_v3_gate.py",
+    "science/gt_serialization_cases.py",
+    "science/run_gram_serialization.py",
+    "executor/checked_io.py",
+    "executor/outer_support.py",
+    "executor/execute_once.py"
+  ],
+  "QP_solves": 0,
+  "actual_files_written": 117,
+  "assembly_qualification_runs": 0,
+  "candidate_imports": 0,
+  "checked_files": [
+    {
+      "bytes": 8171,
+      "path": "head_source/PROTOCOL.json",
+      "section": "science",
+      "sha256": "566c709be51d23ad4e936280a295282632b9fb80cbbe600814bcb70f612d560e"
+    },
+    {
+      "bytes": 4933,
+      "path": "head_source/REPRODUCE.md",
+      "section": "science",
+      "sha256": "b72f307e1f5478fc8497d6a3aafe30c603fb5c50bdbf04e697308f566a78bbbc"
+    },
+    {
+      "bytes": 2972,
+      "path": "head_source/SOURCE_PROVENANCE.json",
+      "section": "science",
+      "sha256": "f930a7fc6345ec029ba1c4e4fe802b7bee9e889607de2e77c99c5fbaad6af0ef"
+    },
+    {
+      "bytes": 13195,
+      "path": "head_source/THEORY_ZH.md",
+      "section": "science",
+      "sha256": "f12ebfc6e07b4adf2a89f92da0f185937317c26f6ab4e6809ea2d7f1864a52f5"
+    },
+    {
+      "bytes": 1306,
+      "path": "head_source/checked_io.py",
+      "section": "science",
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "bytes": 3431,
+      "path": "head_source/hq_anchor_io.py",
+      "section": "science",
+      "sha256": "5d40b3a14e1397d4a65ee302b4c06fb09a00fcd5c9cab214e0ded5203d4cbbf4"
+    },
+    {
+      "bytes": 3818,
+      "path": "head_source/hq_contracts.py",
+      "section": "science",
+      "sha256": "02d85a64078c498f35012c47ab19d0c7ada1fc7013b7a61bde3cd998a9165f27"
+    },
+    {
+      "bytes": 1384,
+      "path": "head_source/hq_dependencies.py",
+      "section": "science",
+      "sha256": "156b59401b3b50eea9065cf803797cbfa789f694035bab80ec0fa1755685e36e"
+    },
+    {
+      "bytes": 3480,
+      "path": "head_source/hq_identity.py",
+      "section": "science",
+      "sha256": "3108280dc99cbddc036bc141b6b79af84f2befd7854493fd0e18c0da518082b5"
+    },
+    {
+      "bytes": 5113,
+      "path": "head_source/hq_objective.py",
+      "section": "science",
+      "sha256": "49cf5b6420a157cf8eb66f4e8f03ef21777e5d9aeaab7e01e518e92d4eb283ba"
+    },
+    {
+      "bytes": 6769,
+      "path": "head_source/hq_physics.py",
+      "section": "science",
+      "sha256": "197fed38fb9b3133280cf76d53383e3bac5c27904a4ae5f26e8b009ede1e11d7"
+    },
+    {
+      "bytes": 3969,
+      "path": "head_source/hq_qualification.py",
+      "section": "science",
+      "sha256": "7a9dadb48a521c974c0721a9a00b5fbf1834277cf18a8696046bff4ce010e3b9"
+    },
+    {
+      "bytes": 4514,
+      "path": "head_source/hq_qualification_contracts.py",
+      "section": "science",
+      "sha256": "37c9a2bf1d7c5dc9f4535484ce5fab0e929ddf537d9a3a9a5d238cca3af71344"
+    },
+    {
+      "bytes": 6655,
+      "path": "head_source/hq_qualification_math.py",
+      "section": "science",
+      "sha256": "d701ac0a3441d708f58c5bd29049082477685d28fd17d6d43bc6122874fd6b92"
+    },
+    {
+      "bytes": 5830,
+      "path": "head_source/hq_qualification_semantics.py",
+      "section": "science",
+      "sha256": "7ba34a7994d6ba1c9b01de2db065f5aa4822d585e8bfe874cb0566a9c14eb5f1"
+    },
+    {
+      "bytes": 5865,
+      "path": "head_source/hq_reference.py",
+      "section": "science",
+      "sha256": "d20a24f0aa2e267b612b256759b7a5e76453c6599a5dd573392de564947eb40c"
+    },
+    {
+      "bytes": 3849,
+      "path": "head_source/hq_reverse.py",
+      "section": "science",
+      "sha256": "e383ee59e1b31b74d49df78c333ffe0250d3f2980e27886d68c43e5be4ce2a09"
+    },
+    {
+      "bytes": 3868,
+      "path": "head_source/hq_study.py",
+      "section": "science",
+      "sha256": "2888c30b0aa3c58c48ca4c6aeb46791771d34580ea984f33cd887c20e4f5a18c"
+    },
+    {
+      "bytes": 5227,
+      "path": "head_source/hq_training.py",
+      "section": "science",
+      "sha256": "c1eaa3d9db592ca9237ee77e279bce2f6793e61956299d71ba186a4959b5c5dd"
+    },
+    {
+      "bytes": 5923,
+      "path": "head_source/qualified_optional/PROTOCOL.json",
+      "section": "science",
+      "sha256": "a24d06da4708b7c3049c551a8b383d5617ed2870499a59ab97043acd7a099f98"
+    },
+    {
+      "bytes": 3837,
+      "path": "head_source/qualified_optional/REPRODUCE.md",
+      "section": "science",
+      "sha256": "a8192635046b55491afcd28dc90088470983f3a5704e97d71e2b696800c51236"
+    },
+    {
+      "bytes": 7738,
+      "path": "head_source/qualified_optional/SOURCE_MANIFEST.json",
+      "section": "science",
+      "sha256": "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba"
+    },
+    {
+      "bytes": 1896,
+      "path": "head_source/qualified_optional/SOURCE_PROVENANCE.json",
+      "section": "science",
+      "sha256": "6d286f69ecb920a8d15eff7b1535dfe06474b2c0c04adcddf975f86acad133f2"
+    },
+    {
+      "bytes": 9149,
+      "path": "head_source/qualified_optional/THEORY_ZH.md",
+      "section": "science",
+      "sha256": "8ff0ab154c4147ed51a931d25baf9793d6fe28dd984ef7afcc60c2191133bd97"
+    },
+    {
+      "bytes": 5860,
+      "path": "head_source/qualified_optional/optional_adjoint.py",
+      "section": "science",
+      "sha256": "3a6b915fa81c28630b2dd5fc7b321151560fe9a8b591a91b876cfdaa1bf702be"
+    },
+    {
+      "bytes": 1478,
+      "path": "head_source/qualified_optional/optional_dependencies.py",
+      "section": "science",
+      "sha256": "2d3e703af8b04cc32d5de1ce9dae01fdadcbc884f0f450d4cbf54be8dc6e86ca"
+    },
+    {
+      "bytes": 1608,
+      "path": "head_source/qualified_optional/optional_fixture.py",
+      "section": "science",
+      "sha256": "69bcbde89a70570ddfce02a12500ab083f1b0769d9989da21840078580622e85"
+    },
+    {
+      "bytes": 5409,
+      "path": "head_source/qualified_optional/optional_graph.py",
+      "section": "science",
+      "sha256": "9049f5fb182fc1c2a522cb936481955a5d1d7e8c7c8ade1d9ee25239bafa6677"
+    },
+    {
+      "bytes": 2136,
+      "path": "head_source/qualified_optional/optional_identity.py",
+      "section": "science",
+      "sha256": "65bd2a31ddab90b0ebf5f659de3e72edd627a92b905b946a34564240d7e8d5a1"
+    },
+    {
+      "bytes": 5818,
+      "path": "head_source/qualified_optional/optional_objective.py",
+      "section": "science",
+      "sha256": "cc455f8ea4fc21a2789a8334164b10e0214b2417344c952cdbb2477fa3302075"
+    },
+    {
+      "bytes": 4806,
+      "path": "head_source/qualified_optional/optional_parent.py",
+      "section": "science",
+      "sha256": "444e4d306141fb757007791218c604c36cbb3f7f3bf65e4768184d04b3e0aa9e"
+    },
+    {
+      "bytes": 3253,
+      "path": "head_source/qualified_optional/optional_qualification_cancellation.py",
+      "section": "science",
+      "sha256": "93e4154834c114a019172c6cb3d4c1e7ae00c4af1626f8683b6ba6d81f91f519"
+    },
+    {
+      "bytes": 3483,
+      "path": "head_source/qualified_optional/optional_qualification_contracts.py",
+      "section": "science",
+      "sha256": "95bfe66cda61e0f5258976e75b79a95ea1c02b4f3b47c8b8f0e8a51503a82ed0"
+    },
+    {
+      "bytes": 5092,
+      "path": "head_source/qualified_optional/optional_qualification_math.py",
+      "section": "science",
+      "sha256": "eff2a1700d432ff5e333f662d088f27727eff7251b9bce5c8e5ad2124e6eac12"
+    },
+    {
+      "bytes": 5770,
+      "path": "head_source/qualified_optional/optional_qualification_semantics.py",
+      "section": "science",
+      "sha256": "c8f4fc5e8257aae9b1afc7c085b5e1064be1818370edfdfd4cbeb7ecedb10a97"
+    },
+    {
+      "bytes": 3133,
+      "path": "head_source/qualified_optional/optional_reverse_common.py",
+      "section": "science",
+      "sha256": "c47f5a05d221cc623e39cbd9481528f634e0300484ff05799b0eb1e248b245f1"
+    },
+    {
+      "bytes": 2728,
+      "path": "head_source/qualified_optional/optional_static.py",
+      "section": "science",
+      "sha256": "1a79f055e104c9975046ebca87ed3df8425519cc30c416c86b60e26c6e2a7dfc"
+    },
+    {
+      "bytes": 5913,
+      "path": "head_source/qualified_optional/qualified_observation/PROTOCOL.json",
+      "section": "science",
+      "sha256": "179e25ef856f0c75f699acde5783ea5af8bf5b20afdb7322c2e8f5d35c5027d8"
+    },
+    {
+      "bytes": 5810,
+      "path": "head_source/qualified_optional/qualified_observation/REPRODUCE.md",
+      "section": "science",
+      "sha256": "5ed4727725507dec2479c1cfcea18f8caf1a0e802e529a54baa380cae493884b"
+    },
+    {
+      "bytes": 3567,
+      "path": "head_source/qualified_optional/qualified_observation/SOURCE_MANIFEST.json",
+      "section": "science",
+      "sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
+    },
+    {
+      "bytes": 2218,
+      "path": "head_source/qualified_optional/qualified_observation/SOURCE_PROVENANCE.json",
+      "section": "science",
+      "sha256": "2215a10f0e6c21fd62a097b7ae8b3c4dbdad5d5430ef1e92c2ad4bcd983acb64"
+    },
+    {
+      "bytes": 10231,
+      "path": "head_source/qualified_optional/qualified_observation/THEORY_ZH.md",
+      "section": "science",
+      "sha256": "53c158aca45c6ac3418e79d9db7da8f3fb3cd58ec3d5a26856155b5dd799ddaa"
+    },
+    {
+      "bytes": 7311,
+      "path": "head_source/qualified_optional/qualified_observation/observation_adjoint.py",
+      "section": "science",
+      "sha256": "1631b5c9b6d4e4d7901414b2186d226644495cdfe3c56cb1c5c9e276b5857494"
+    },
+    {
+      "bytes": 5359,
+      "path": "head_source/qualified_optional/qualified_observation/observation_bayes.py",
+      "section": "science",
+      "sha256": "39cd6684514301d31384e56888f8bb058badfb4c5cf4f0f1b5909929c5280f7b"
+    },
+    {
+      "bytes": 4188,
+      "path": "head_source/qualified_optional/qualified_observation/observation_contracts.py",
+      "section": "science",
+      "sha256": "5f91847f7433aedab644d3bb636aa3e5c341dc63ec22134e88657c34db003581"
+    },
+    {
+      "bytes": 1544,
+      "path": "head_source/qualified_optional/qualified_observation/observation_dependencies.py",
+      "section": "science",
+      "sha256": "7ac92db6b128696bb3000e95f5e39bdb67167430a69c382a7b124b0b4ad587cd"
+    },
+    {
+      "bytes": 7490,
+      "path": "head_source/qualified_optional/qualified_observation/observation_graph.py",
+      "section": "science",
+      "sha256": "6838ca42c5269cc7026eae8fbe4ab2fa92f3a126218c2f8d584cafdda4761326"
+    },
+    {
+      "bytes": 2183,
+      "path": "head_source/qualified_optional/qualified_observation/observation_identity.py",
+      "section": "science",
+      "sha256": "98e44265fa0aef71ea0535289bf19c357043b0be66bb3b02114f809a8c55e096"
+    },
+    {
+      "bytes": 2075,
+      "path": "head_source/qualified_optional/qualified_observation/observation_ledger.py",
+      "section": "science",
+      "sha256": "88b6a3ec18dba385e3e8022bdde936131e4281974d54dc5bd585882cf68f2ef6"
+    },
+    {
+      "bytes": 5147,
+      "path": "head_source/qualified_optional/qualified_observation/observation_objective.py",
+      "section": "science",
+      "sha256": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118"
+    },
+    {
+      "bytes": 4644,
+      "path": "head_source/qualified_optional/qualified_observation/observation_qualification_contracts.py",
+      "section": "science",
+      "sha256": "88a0ac215ef4d7b5c96ae64143083d2a75a22f01ba19774f9183d6ead67a8976"
+    },
+    {
+      "bytes": 4825,
+      "path": "head_source/qualified_optional/qualified_observation/observation_qualification_math.py",
+      "section": "science",
+      "sha256": "a151efe40dd53b7f5cb038b3cdf0e816e9e29bb91ebff7a04537c9182ac2eee9"
+    },
+    {
+      "bytes": 6024,
+      "path": "head_source/qualified_optional/qualified_observation/observation_qualification_semantics.py",
+      "section": "science",
+      "sha256": "9f75b692a656db23ebb65f10035bb568d53549f539fb2be99a18fc718c8e229f"
+    },
+    {
+      "bytes": 3829,
+      "path": "head_source/qualified_optional/qualified_observation/observation_retention_qualification.py",
+      "section": "science",
+      "sha256": "3b5bcc1c99b66f023e4d65233f323eadcd7244c6e126fb0f4422ef0d11611b16"
+    },
+    {
+      "bytes": 7283,
+      "path": "head_source/qualified_optional/qualified_observation/observation_store.py",
+      "section": "science",
+      "sha256": "8684f5de9f19b18cc0e35e6c9d877ba792456567efe6cb74a1b5c71758599659"
+    },
+    {
+      "bytes": 4150,
+      "path": "head_source/qualified_optional/qualified_observation/observation_terminal.py",
+      "section": "science",
+      "sha256": "c263865ef76061040b46b5c23853119b545d0eb7c221391e8c80a1a5e0180702"
+    },
+    {
+      "bytes": 2587,
+      "path": "head_source/qualified_optional/qualified_observation/qualification_fixture.py",
+      "section": "science",
+      "sha256": "b1bb5b8d764797322f4fc2f1c9eaa8550372fabce64b04f77762914b49ea0ab0"
+    },
+    {
+      "bytes": 5429,
+      "path": "head_source/qualified_optional/qualified_observation/run_observation_qualification.py",
+      "section": "science",
+      "sha256": "565237fa752283c319369b67953959a0af3f94bac94b5fe19f902d612c278be3"
+    },
+    {
+      "bytes": 2555,
+      "path": "head_source/qualified_optional/qualified_observation/upstream/joint_numerics.py",
+      "section": "science",
+      "sha256": "f8b8dcf71d8284e4d591fbbb58b1d2ab39143da2fb783e0e327592a99c4dc209"
+    },
+    {
+      "bytes": 5180,
+      "path": "head_source/qualified_optional/qualified_observation/upstream/joint_types.py",
+      "section": "science",
+      "sha256": "bc00613ed1fee93d9131ef974be986bd3473ea346f734a803b932b70b80928cb"
+    },
+    {
+      "bytes": 15187,
+      "path": "head_source/qualified_optional/qualified_observation/upstream/qvi_batch.py",
+      "section": "science",
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    {
+      "bytes": 16665,
+      "path": "head_source/qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py",
+      "section": "science",
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    {
+      "bytes": 5643,
+      "path": "head_source/qualified_optional/run_optional_qualification.py",
+      "section": "science",
+      "sha256": "75d611350406f2c8b27d9c3a904b3f13e7bb51be1aeb462247d97aa8b16e0e60"
+    },
+    {
+      "bytes": 4731,
+      "path": "head_source/qualified_optional/theory_reference/INTERFACE_PLAN.json",
+      "section": "science",
+      "sha256": "71b46e454b979893e45e96757e7bd3dfce7ba4f1acbfb6a8046c82aae3b58ca9"
+    },
+    {
+      "bytes": 2733,
+      "path": "head_source/qualified_optional/theory_reference/MINIMAL_V2.patch",
+      "section": "science",
+      "sha256": "12b781258557d40367ee8c3ed7b90437b41a6ee86e9348df79645f3e8c0d70fb"
+    },
+    {
+      "bytes": 976,
+      "path": "head_source/qualified_optional/theory_reference/SOURCE_MANIFEST.json",
+      "section": "science",
+      "sha256": "e9dcf5b9e146080eefc8b559b237c918051bd7473b5f06be3c90e27a0f1fd450"
+    },
+    {
+      "bytes": 16473,
+      "path": "head_source/qualified_optional/theory_reference/THEORY_ZH.md",
+      "section": "science",
+      "sha256": "a44b9b604e974fcfe51f0b62de25d83a0a4087936214372bc0db278ff98524f0"
+    },
+    {
+      "bytes": 7426,
+      "path": "head_source/run_head_only.py",
+      "section": "science",
+      "sha256": "7b4bd798b098b28c8735acbd491d16ea57f13ce71aadbb272ae6d0141f5aba48"
+    },
+    {
+      "bytes": 11280,
+      "path": "head_source/SOURCE_MANIFEST.json",
+      "section": "science",
+      "sha256": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb"
+    },
+    {
+      "bytes": 8035,
+      "path": "gram_source/PROTOCOL.json",
+      "section": "science",
+      "sha256": "567cdd813067d6d97bd54cf14609ef3ee44d11d29bd1b1b6c8505a374553cd0a"
+    },
+    {
+      "bytes": 3356,
+      "path": "gram_source/REPRODUCE.md",
+      "section": "science",
+      "sha256": "da685912ceae5ec37d91874707e0be63900e9ff05fdc836447fe0f3f94d52a50"
+    },
+    {
+      "bytes": 3010,
+      "path": "gram_source/SOURCE_PROVENANCE.json",
+      "section": "science",
+      "sha256": "50d508436cbfebf950a672e4e593fbd158ce33a42e45a3dd14beb56a3ddc9fb2"
+    },
+    {
+      "bytes": 12152,
+      "path": "gram_source/THEORY_ZH.md",
+      "section": "science",
+      "sha256": "bcc323426e1f584a1adfe05b593fc85d0f2355e938ffe14a08b4a2304fba24ab"
+    },
+    {
+      "bytes": 1306,
+      "path": "gram_source/checked_io.py",
+      "section": "science",
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "bytes": 12746,
+      "path": "gram_source/head_qp_bridge.py",
+      "section": "science",
+      "sha256": "e8a25995bd3afccd9747f2337cfd23f23f9a98ede44c0d4207e65b1f7163d7a0"
+    },
+    {
+      "bytes": 4017,
+      "path": "gram_source/outer_support.py",
+      "section": "science",
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "bytes": 5288,
+      "path": "gram_source/qp_active_set.py",
+      "section": "science",
+      "sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be"
+    },
+    {
+      "bytes": 6112,
+      "path": "gram_source/qp_arithmetic.py",
+      "section": "science",
+      "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
+    },
+    {
+      "bytes": 3307,
+      "path": "gram_source/qp_face_reference.py",
+      "section": "science",
+      "sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3"
+    },
+    {
+      "bytes": 4182,
+      "path": "gram_source/qp_fixtures.py",
+      "section": "science",
+      "sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345"
+    },
+    {
+      "bytes": 2915,
+      "path": "gram_source/qp_linear.py",
+      "section": "science",
+      "sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd"
+    },
+    {
+      "bytes": 3150,
+      "path": "gram_source/qp_problem.py",
+      "section": "science",
+      "sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc"
+    },
+    {
+      "bytes": 2130,
+      "path": "gram_source/qp_store.py",
+      "section": "science",
+      "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
+    },
+    {
+      "bytes": 13053,
+      "path": "gram_source/qualify_qp.py",
+      "section": "science",
+      "sha256": "b689515081bf19fbd5a967c761a1d749ba711a73bb3e62363377741546deaf8c"
+    },
+    {
+      "bytes": 4962,
+      "path": "gram_source/run_qp.py",
+      "section": "science",
+      "sha256": "3ca6d3e8fb4f0451586615247df92bb6834d537802b1269a64bb9cda95ae239f"
+    },
+    {
+      "bytes": 2278,
+      "path": "gram_source/SOURCE_MANIFEST.json",
+      "section": "science",
+      "sha256": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c"
+    },
+    {
+      "bytes": 1306,
+      "path": "checked_io.py",
+      "section": "science",
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "bytes": 4017,
+      "path": "archive_support.py",
+      "section": "science",
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "bytes": 1535,
+      "path": "gt_pins.py",
+      "section": "science",
+      "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
+    },
+    {
+      "bytes": 7991,
+      "path": "gt_retained.py",
+      "section": "science",
+      "sha256": "27dc12cce8bca11bfc0dad06392ca0230f2744fa2a974786c99d62ff6f545d08"
+    },
+    {
+      "bytes": 5675,
+      "path": "gt_qp_log.py",
+      "section": "science",
+      "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
+    },
+    {
+      "bytes": 4392,
+      "path": "gt_bridge.py",
+      "section": "science",
+      "sha256": "40db3b0118d58f0a625375da5cf4142da1fc69ce91e06b9fe8543ffe84ade96b"
+    },
+    {
+      "bytes": 3716,
+      "path": "gt_training.py",
+      "section": "science",
+      "sha256": "029a949683ae700f24cb0982a4842c1422765922e9bff3645d655541e4c64fdb"
+    },
+    {
+      "bytes": 8879,
+      "path": "gt_study.py",
+      "section": "science",
+      "sha256": "a9e1ff892a87238b24aba8f0c6569584a3c35748a6134693552f1907edc5bd67"
+    },
+    {
+      "bytes": 4854,
+      "path": "gt_identity.py",
+      "section": "science",
+      "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
+    },
+    {
+      "bytes": 7817,
+      "path": "run_gram_training.py",
+      "section": "science",
+      "sha256": "4d9613874a1189892a2c51956ff997d2327c191a3b8d60968c8d0b296dec5123"
+    },
+    {
+      "bytes": 10986,
+      "path": "PROTOCOL.json",
+      "section": "science",
+      "sha256": "e8668d087e423aa27ed2ae9b88aa349f7a55d2eede25c7daa2ba78b6ce98ac16"
+    },
+    {
+      "bytes": 5063,
+      "path": "THEORY_ZH.md",
+      "section": "science",
+      "sha256": "a04595bc964a59b52736779db723cac57cd42cc9a8fbc59df862fd0d081be21f"
+    },
+    {
+      "bytes": 2049,
+      "path": "REPRODUCE.md",
+      "section": "science",
+      "sha256": "23aa64c040c82435ab72f6a3e6f9c4bc671c2847342ccc0812e80e2b97b2edff"
+    },
+    {
+      "bytes": 724,
+      "path": "PUBLICATION_CONTRACT.json",
+      "section": "science",
+      "sha256": "5025fc57293d5a014f9532b8d13861066ef22446e4e6264dd2d4cc854b3ada75"
+    },
+    {
+      "bytes": 2825,
+      "path": "SOURCE_PROVENANCE.json",
+      "section": "science",
+      "sha256": "b380f5853f135e4ecbe4015893ca279b19f26443c9ae1c8b5a2e74093bc352a3"
+    },
+    {
+      "bytes": 10303,
+      "path": "gt_log_faults.py",
+      "section": "science",
+      "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
+    },
+    {
+      "bytes": 4965,
+      "path": "run_gram_log_faults.py",
+      "section": "science",
+      "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
+    },
+    {
+      "bytes": 2737,
+      "path": "EXECUTION_COMMANDS.md",
+      "section": "science",
+      "sha256": "d1617851332e88801edf90f1a5520f041930aeebaf158d9cdbd1046caddc66a0"
+    },
+    {
+      "bytes": 2389,
+      "path": "LOG_REVISION_ZH.md",
+      "section": "science",
+      "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
+    },
+    {
+      "bytes": 3933,
+      "path": "INHERITED_IO.json",
+      "section": "science",
+      "sha256": "90296e3d8acf81b88fe874fbf71bb45385da182c4ba50c5cdb6e3ddf72d75644"
+    },
+    {
+      "bytes": 3324,
+      "path": "gt_v3_gate.py",
+      "section": "science",
+      "sha256": "0e342df8759348e6eb64f3ff43890cf90115718e4e43afe70d17d71b58c3f615"
+    },
+    {
+      "bytes": 12757,
+      "path": "gt_serialization_cases.py",
+      "section": "science",
+      "sha256": "fc54bb5474cacaccb0da630707cfe43637de360b20b0212523f49ba0c16eb1ed"
+    },
+    {
+      "bytes": 4785,
+      "path": "run_gram_serialization.py",
+      "section": "science",
+      "sha256": "9f7d0cc148d47a0f24e62685dee71959edaa9b60c049c786d29c2edacc968dad"
+    },
+    {
+      "bytes": 1187,
+      "path": "PRIOR_V2_FAILURE.json",
+      "section": "science",
+      "sha256": "07ff55ce1c33a0ff0ac2cf87e53ab36f08e3931c8fa642b38cc1071673d840b5"
+    },
+    {
+      "bytes": 3445,
+      "path": "SERIALIZATION_REVISION_ZH.md",
+      "section": "science",
+      "sha256": "14661a47d47f2b5a1e1eb8b44608e2ba11e77306e65c9b17d6370a45438b4960"
+    },
+    {
+      "bytes": 18211,
+      "path": "SOURCE_MANIFEST.json",
+      "section": "science",
+      "sha256": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636"
+    },
+    {
+      "bytes": 1306,
+      "path": "checked_io.py",
+      "section": "executor",
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "bytes": 4017,
+      "path": "outer_support.py",
+      "section": "executor",
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "bytes": 15209,
+      "path": "execute_once.py",
+      "section": "executor",
+      "sha256": "cd21506f00367e7aef13db6db358fb9dc17470ac16e881763313a7bf4bc55b4a"
+    },
+    {
+      "bytes": 4749,
+      "path": "PLAN_FIXED.json",
+      "section": "executor",
+      "sha256": "e5f5218042dc32f39a3e0590621a84aec1d6aa83656b9f321b3c6ea312725d1b"
+    },
+    {
+      "bytes": 616,
+      "path": "EXECUTOR_MANIFEST.json",
+      "section": "executor",
+      "sha256": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49"
+    }
+  ],
+  "executor_manifest": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49",
+  "model_calls": 0,
+  "no_scientific_execution": true,
+  "packet": {
+    "bytes": 656757,
+    "sha256": "7a503527a71081ec3a53d9137bbefb641410f213f41c7ff156089f45c6e0dedd"
+  },
+  "passed": true,
+  "prior_IO_replays": 0,
+  "pure_IO_qualification_runs": 0,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "qualified_data_reads": 0,
+  "role": "static_source_preparation",
+  "serialization_qualification_runs": 0,
+  "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+  "training_updates": 0,
+  "wall_seconds": 0.4608887380454689
+}

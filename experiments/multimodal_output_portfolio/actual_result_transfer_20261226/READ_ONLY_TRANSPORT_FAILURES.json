@@ -1,0 +1,37 @@
+{
+  "first_constant_pair_first_error_original": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/h.binary_read`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+        }
+      ],
+      "isError": true
+    }
+  },
+  "first_controller_parse_failure": {
+    "failure": "Controller JSON parse rejected a non-JSON tool error after both read promises settled",
+    "first_saved_raw_key": "actual_result_transfer_20261226/raw_0_0",
+    "second_original_not_recovered": true,
+    "requested_offsets": [
+      0,
+      65536
+    ],
+    "new_science": 0,
+    "new_writes": 0
+  },
+  "online_transition": {
+    "reason": "Parent requested single-block online transfer",
+    "action": "Terminated only local read-only controller g10:1231, no remote process or science",
+    "previously_notified_verified_bytes": 1835008,
+    "persisted_bytes_after_termination": 0,
+    "store_writes_of_terminated_exec_not_available": true,
+    "original_file_unchanged": true,
+    "rereads_are_same_version_read_only": true
+  },
+  "remaining_statement": "Unobserved read responses are not reconstructed. Subsequent successful fixed-version reads verify the complete retained originals.",
+  "scientific_retries": 0,
+  "remote_processes_terminated": 0
+}

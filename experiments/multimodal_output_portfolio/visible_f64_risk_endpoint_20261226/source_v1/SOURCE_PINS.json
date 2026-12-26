@@ -1,0 +1,52 @@
+{
+  "schema": "risk.visible-f64-conservative-endpoint.source-pins.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "old_bridge_v1": {
+    "packet": "2058370a7d9030721af097b1528b33890309a006",
+    "manifest": "cb0874d8a61c3f5e23d6f1dec8d0ad0b586d5dbddddd1e2103c40f75f0c01a9c",
+    "status": "original HOLD retained; not modified"
+  },
+  "current_bridge_v2": {
+    "packet": "805836f0c98530787b079f96e2b2f6d9f974b764",
+    "source_manifest": "f4d85195b748fefb3e4f322fe9c57e67832966dfccb6e2fe6ab24f0248489bc9",
+    "executor_manifest": "afb67b36a0e14d0c237d71d9bb9d2dd4dd02194167b18b0ab45c09ee7fa24742",
+    "peer_review": "c03dbdb9c716ad95c5818180ece5e6b5df828dc5",
+    "relation": "Background only; unchanged50/28; no runtime imports from bridge"
+  },
+  "inherited_record_codec": {
+    "source_file": "bridge_exact_records.py",
+    "source_sha256": "9f424686e995b5e64db9c33cabe9233fd6a9b685ac5fd8ebb27a3c573e03a048",
+    "destination_file": "risk_exact_records.py",
+    "explicit_changes": [
+      "module docstring",
+      "MAX_BITS512->4096",
+      "MAX_NODES20000->40000",
+      "decimal text limit156->1235",
+      "512-bit error messages->4096"
+    ]
+  },
+  "original_abi": {
+    "source_commit": "6b223bc3257f31cdfbd5a94c29ea2d3e53337ea8",
+    "prefix": "experiments/multimodal_output_portfolio/hia_general_gate_isolated_20261225/metadata_job_revision_r2",
+    "program": "risk_budget_general.hia",
+    "source_sha256": "91713e5682eff82718ce9b49af450eb49eceeef0148831fab64fa23a86d59611",
+    "result_commit": "8349f7d63cb65f3b2fe828917b3babbc9d126909",
+    "reuse": "Only five-word mathematical ABI; fresh proof/load/native authority not inherited"
+  },
+  "exp_producer": {
+    "source_commit": "47c6778583eb3f51172bb53310767fd907d0eda4",
+    "result_commit": "b1f958f019e708e1a496b050b2cc567783bfac0c",
+    "file": "image_coordinate_exact_gate.py",
+    "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e",
+    "reuse": "No import or new call; future actual retained L/U must be independently authenticated"
+  },
+  "actual_probability_source": {
+    "provided_in_this_packet": false,
+    "reason": "This is a generic pure producer. Concrete target-free model source/owner/history/field/actual-return binding must be frozen before a real application."
+  },
+  "hand_math_peer": {
+    "reviewer": "repo_audit",
+    "scope": "Algebra only, not candidate source review",
+    "result": "Confirmed C>=0,C<1/S, direction of D, identity F(C+D)+(F-E)A+eP and EL upper loss with A>=0; no numerical execution."
+  }
+}

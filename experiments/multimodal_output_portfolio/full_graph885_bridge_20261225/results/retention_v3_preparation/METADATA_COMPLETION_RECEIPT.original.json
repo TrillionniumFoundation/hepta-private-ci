@@ -1,0 +1,38 @@
+{
+  "ast_compile_count_from_original_completed_prefix": 80,
+  "ast_compile_rerun": 0,
+  "candidate_imports": 0,
+  "closure_members_verified": 78,
+  "current_runtime_job": "1a2b0ca038b-d253-2c873",
+  "environment": {
+    "implementation": "CPython",
+    "numpy": "2.3.5",
+    "python_executable": "/usr/bin/python3.14",
+    "python_executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "executor_manifest_sha256": "841dfb2abe63e1ebcfdc3f337582e0e75c84085b984c85729dba60a8be72a558",
+  "metadata_wall_seconds": 0.028685396071523428,
+  "model_calls": 0,
+  "original_archive": {
+    "bytes": 452765,
+    "path": "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3.static.original.zip",
+    "sha256": "a10f83c1360a5adec7cdb1fa133da832dc2d4eeb1ead109cd4ed62f7fc40eed9"
+  },
+  "original_environment_lock_sha256": "b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354",
+  "original_exit": 1,
+  "original_failure": [
+    {
+      "error": "PackageNotFoundError('numpy')",
+      "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\n    return next(iter(cls.discover(name=name)))\nStopIteration\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<string>\", line 108, in <module>\n    \"python_executable_sha256\":sha(Path(sys.executable).read_bytes()),\"numpy\":importlib.metadata.version(\"numpy\"),\n                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\n    return distribution(distribution_name).version\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\n    return Distribution.from_name(distribution_name)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\n    raise PackageNotFoundError(name)\nimportlib.metadata.PackageNotFoundError: No package metadata was found for numpy\n"
+    }
+  ],
+  "original_output_manifest_sha256": "0e12860e5240d9a8c2d3268d292180d2b3126d97dd3f29ffe0044938ed7c4d53",
+  "original_source_manifest_sha256": "8ce46c060c7be0b053b8b3d2fd88993b930eb6e9a715219b33dc0de08f05ba84",
+  "original_static_job": "1a2b0c8fd18-d253-2c848",
+  "passed": true,
+  "schema": "full885.v3.static-metadata-completion.v1",
+  "scope": "Original job remains failed. Its80 AST/compile and exact-delta checks preceded the metadata error; this separate job verifies retained bytes and only completes environment metadata.",
+  "source_members_verified": 32,
+  "storage_cases": 0
+}

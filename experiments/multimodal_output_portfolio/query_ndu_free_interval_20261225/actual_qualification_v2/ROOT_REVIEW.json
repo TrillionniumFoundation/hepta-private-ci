@@ -1,0 +1,105 @@
+{
+  "schema": "root-free-ndu-v2-qualification-readback-v1",
+  "passed": true,
+  "failures": [],
+  "case_count": 36,
+  "positives": 21,
+  "refusals": [
+    {
+      "name": "reject_negative_sqrt",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_float_sqrt",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_tanh_domain",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_negative_cubic_rho",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_negative_probability",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_bool_probability",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_missing_possible_child",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_present_impossible_child",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_child_box",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_coefficient_box",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_coefficient_type",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_reversed_interval",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_log_zero",
+      "type": "Invalid",
+      "expected": "Invalid"
+    },
+    {
+      "name": "reject_zero_work_cap",
+      "type": "ResourceLimit",
+      "expected": "ResourceLimit"
+    },
+    {
+      "name": "reject_elapsed_deadline",
+      "type": "ResourceLimit",
+      "expected": "ResourceLimit"
+    }
+  ],
+  "intervals_checked": 23,
+  "point_widths_checked": 20,
+  "independent_rational_overlap_checks": 25,
+  "checks": [
+    "BigInt rational interval order and width <= 2^-60",
+    "separate reference overlap",
+    "zero/one probability applies same cubic contraction",
+    "omitted tanh risk separated",
+    "future/current fee placement separated",
+    "all 21 positive and 15 expected refusal records",
+    "zero old archive/model/terminal solver reads or updates"
+  ],
+  "source_commit": "5a1c5b7a06ad04d9c72b21b3e141bb8d30155c39",
+  "source_manifest": "7c0469fc2f8360cdd69c48742f8bea53045a11b97f35824cdabc1477ac814efb",
+  "science_manifest": "baf5740463b8ee6f3e240e66cd4aec79bf72ad03b92a6214ac5a76efac392f81",
+  "outer_manifest": "cc0f142bdc7b5e04fb4f5edb71f284985547d9b85d06f25ae766b2e8726066be",
+  "result_sha256": "b6eb6b32cde7cd5a0bfb9bde1eaf28cbd3dec0d0d82b71d56e8db0860ce7388a",
+  "actual_job": "1a2b0901029-d253-2c106",
+  "actual_exit": 0,
+  "archive_sha256": "c3307f1a088a1589dc5ad654e00431b5c0e8f6aa9f9512dc9e12fffd124f1849",
+  "scope": "Finite qualification of declared real interval assembly. Not an entire old NumPy IEEE execution enclosure."
+}

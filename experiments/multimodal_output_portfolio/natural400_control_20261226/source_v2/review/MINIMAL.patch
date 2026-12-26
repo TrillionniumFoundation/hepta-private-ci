@@ -1,0 +1,225 @@
+--- v1/natural400_kernel.py
++++ v2/natural400_kernel.py
+@@ -40,6 +40,11 @@
+             self.weight.tobytes()+self.bias.tobytes()).hexdigest()
+ 
+     def check(self):
++        if (type(self.weight) is not np.ndarray or type(self.bias) is not np.ndarray
++                or self.weight.dtype != np.dtype(np.float64) or self.bias.dtype != np.dtype(np.float64)
++                or self.weight.shape != (15, 2) or self.bias.shape != (2,)
++                or not np.isfinite(self.weight).all() or not np.isfinite(self.bias).all()):
++            raise ValueError("the frozen visible kernel layout changed")
+         if self.identity() != self.source_id:
+             raise ValueError("the frozen visible kernel changed")
+ 
+
+--- v1/natural400_core.py
++++ v2/natural400_core.py
+@@ -11,7 +11,7 @@
+ import natural400_heads as heads
+ import natural400_media as media
+ from natural400_common import checked,owned,seal,finite_all
+-from natural400_kernel import FrozenInnovationKernel
++from natural400_kernel import FrozenInnovationKernel,SignalStep
+ 
+ PROFILE="hepta.natural400.internal-innovation.cap52.v1"
+ ETA,PRICE,CAP,TICKS,OFFSET=4.,1/2000,52,16,.25
+@@ -92,6 +92,45 @@
+                        for name in ("observations","drive","target","velocity","events"))
+     return seal("natural400.core.trace.v1",entries)
+ 
++def _same_words(actual,expected,label):
++    """Exact retained F64 contents, including signed zero; no model replay."""
++    if (type(actual) is not np.ndarray or type(expected) is not np.ndarray
++            or actual.dtype!=expected.dtype or actual.shape!=expected.shape
++            or actual.tobytes(order="C")!=expected.tobytes(order="C")):
++        raise ValueError(label+" words differ")
++
++def _same_state(actual,expected,label):
++    if type(actual) is not q.State or type(expected) is not q.State:
++        raise TypeError("Exact retained QVI state")
++    for name,a,b in zip(("boundary","active","age","escape"),
++                        actual.arrays(),expected.arrays()):
++        _same_words(a,b,label+" "+name)
++
++def _validate_head_tape(tape,owner,features,n):
++    if type(tape) is not heads.HeadTape or tape.owner_identity!=owner.identity:
++        raise ValueError("Head tape belongs to a different owner")
++    checked(tape.features,(n,16),"retained head features")
++    _same_words(tape.features,features,"Head/readout feature binding")
++    if (type(tape.raws) is not tuple or type(tape.outputs) is not tuple
++            or len(tape.raws)!=4 or len(tape.outputs)!=4):
++        raise ValueError("Four complete retained head blocks required")
++    for m,d in enumerate(heads.DIMENSIONS):
++        checked(tape.raws[m],(n,d),"retained head raw")
++        shape=(n,64,257) if m==0 else (n,d)
++        checked(tape.outputs[m],shape,"retained head output")
++    if heads._tape_seal(owner.identity,tape.features,tape.raws,tape.outputs)!=tape.identity:
++        raise ValueError("Retained head tape words changed")
++
++def tree_id(tree):
++    """Bind factory-produced operands and metadata without recomputing them."""
++    metadata=(tree.profile,tree.static,tree.owner.identity,
++              tree.input_tape.identity,tree.kernel.source_id,
++              tuple(packet.identity for packet in tree.packets),
++              tuple((path,node.identity) for path,node in sorted(tree.nodes.items())),
++              tuple(sorted(tree.ledger.items())))
++    arrays=[("offset_"+repr(key),value) for key,value in sorted(tree.offsets.items())]
++    return seal("natural400.core.tree.v1:"+repr(metadata),arrays)
++
+ @dataclass
+ class Node:
+     path:tuple
+@@ -108,6 +147,7 @@
+     signals:dict=field(default_factory=dict)
+     segments:dict=field(default_factory=dict)
+     segment_identities:dict=field(default_factory=dict)
++    segment_inputs:dict=field(default_factory=dict)
+     identity:str=""
+ 
+ def node_id(node,owner):
+@@ -117,9 +157,12 @@
+     for action,step in sorted(node.signals.items()):
+         arrays.extend((("signal_raw_"+str(action),step.raw),
+                        ("signal_plus_"+str(action),step.probability_plus)))
+-    return seal("natural400.core.node.v1:"+owner.identity+":"+repr(node.path)
++    arrays.extend(("segment_input_"+repr(key),value)
++                  for key,value in sorted(node.segment_inputs.items()))
++    edges=tuple(sorted(node.segment_identities.items()))
++    return seal("natural400.core.node.v2:"+owner.identity+":"+repr(node.path)
+                 +":"+node.state_identity+":"+node.readout_tape.identity
+-                +":"+node.head_tape.identity,arrays)
++                +":"+node.head_tape.identity+":"+repr(edges),arrays)
+ 
+ @dataclass
+ class Tree:
+@@ -129,29 +172,80 @@
+     kernel:object
+     static:bool
+     nodes:dict
+-    ledger:dict
++    ledger:dict  # Immutable-by-seal forward-only counts; excludes later emit calls.
+     profile:str=PROFILE
++    offsets:dict=field(default_factory=dict)
++    identity:str=""
+     def validate(self):
++        if type(self.owner) is not Owner or type(self.static) is not bool or self.profile!=PROFILE:
++            raise ValueError("Exact core owner and unchanged cap52 profile")
++        if type(self.input_tape) is not inp.Tape or type(self.kernel) is not FrozenInnovationKernel:
++            raise TypeError("Exact retained input tape and innovation kernel")
+         self.owner.validate();self.input_tape.validate();self.kernel.check()
++        if self.input_tape.owner.identity!=self.owner.input_weights.identity:
++            raise ValueError("Input tape belongs to a different input owner")
++        if type(self.packets) is not tuple or not self.packets:
++            raise ValueError("Complete retained observed packet batch")
++        n=len(self.packets)
++        checked(self.input_tape.output,(n,5),"retained encoded input")
+         for packet in self.packets:media.validate_packet(packet)
++        all_edges={(a,s) for a in (1,2) for s in (-1,1)}
++        if type(self.offsets) is not dict or set(self.offsets)!=all_edges:
++            raise ValueError("All four factory-produced driver offsets required")
++        for offset in self.offsets.values():checked(offset,(5,),"retained driver offset")
+         expected={()}
+         if not self.static:
+             for action in (1,2):
+                 for sign in (-1,1):
+                     path=((action,sign),);expected.add(path)
+                     expected.update(path+((b,s),) for b in (1,2) for s in (-1,1))
+-        if set(self.nodes)!=expected:raise ValueError("Complete declared tree membership")
++        if type(self.nodes) is not dict or set(self.nodes)!=expected:
++            raise ValueError("Complete declared tree membership")
+         for path,node in self.nodes.items():
++            if type(node) is not Node or type(node.state) is not q.State:
++                raise TypeError("Exact retained node and physical state")
+             if node.path!=path or state_id(node.state)!=node.state_identity:
+                 raise ValueError("Retained physical state changed")
++            if (type(node.readout_tape) is not readout.Tape
++                    or type(node.readout_tape.state) is not readout.StateWords):
++                raise TypeError("Exact retained readout tape")
+             node.readout_tape.validate()
+-            if node_id(node,self.owner)!=node.identity:raise ValueError("Node words changed")
+-            edges=set() if self.static or len(path)==2 else {(a,s) for a in (1,2) for s in (-1,1)}
+-            if set(node.segments)!=edges or set(node.segment_identities)!=edges:
+-                raise ValueError("Complete retained physical edges")
++            for name,a in zip(("boundary","active","age","escape"),node.state.arrays()):
++                _same_words(a,getattr(node.readout_tape.state,name),"State/readout "+name)
++            _validate_head_tape(node.head_tape,self.owner.head_owner,
++                                node.readout_tape.output,n)
++            edges=set() if self.static or len(path)==2 else all_edges
++            actions=set() if not edges else {1,2}
++            if type(node.signals) is not dict or set(node.signals)!=actions:
++                raise ValueError("Exact retained innovation actions")
++            for action,step in node.signals.items():
++                if (type(step) is not SignalStep or step.owner is not self.kernel
++                        or type(step.action) is not int or step.action!=action):
++                    raise ValueError("Innovation step owner/action differs")
++                checked(step.raw,(n,),"retained innovation raw")
++                checked(step.probability_plus,(n,),"retained innovation probability")
++                if np.any(step.probability_plus<1/16) or np.any(step.probability_plus>15/16):
++                    raise ValueError("Retained innovation support differs")
++            if (type(node.segments) is not dict or type(node.segment_identities) is not dict
++                    or type(node.segment_inputs) is not dict or set(node.segments)!=edges
++                    or set(node.segment_identities)!=edges or set(node.segment_inputs)!=edges):
++                raise ValueError("Complete retained physical edges and input snapshots")
++            if node_id(node,self.owner)!=node.identity:
++                raise ValueError("Node words or edge identities changed")
+             for key,trace in node.segments.items():
++                if type(trace) is not q.Rollout or len(trace.steps)!=TICKS:
++                    raise ValueError("Original complete sixteen-tick trace required")
++                driven=checked(node.segment_inputs[key],(n,5),"retained driven input")
++                _same_words(trace.parameters,self.owner.body,"Trace/body binding")
++                _same_state(trace.initial,node.state,"Trace/parent binding")
++                _same_words(trace.inputs,np.broadcast_to(driven,(TICKS,n,5)),
++                            "Trace/factory encoded-plus-offset binding")
++                _same_state(trace.state(TICKS),self.nodes[path+(key,)].state,
++                            "Trace/child binding")
+                 if trace_id(trace)!=node.segment_identities[key]:
+                     raise ValueError("Physical trace words changed")
++        if tree_id(self)!=self.identity:
++            raise ValueError("Tree owner/input/kernel/packet/operand binding changed")
+         return self
+ 
+ def forward(owner,embedding,packets,innovation_kernel,*,static=False):
+@@ -171,8 +265,9 @@
+             "qvi_tick_examples":0,"physical_edges":0,"codec_calls":0,
+             "foundation_encoder_calls_in_this_module":0}
+     tree=Tree(owner,input_tape,packets,innovation_kernel,static,{},ledger)
+-    offsets={(a,s):OFFSET*np.tanh(owner.driver_raw[a-1]+s*DELTA)
++    offsets={(a,s):owned(OFFSET*np.tanh(owner.driver_raw[a-1]+s*DELTA))
+              for a in (1,2) for s in (-1,1)}
++    tree.offsets=offsets
+     def visit(path,state,reach):
+         depth=len(path)
+         state_words=readout.state_words(*state.arrays())
+@@ -194,7 +289,9 @@
+                 signal=innovation_kernel.evaluate(af,action);node.signals[action]=signal
+                 ledger["innovation_kernel_examples"]+=n
+                 for sign in (-1,1):
+-                    trace=q.rollout(owner.body,x+offsets[action,sign],TICKS,state=state)
++                    driven=owned(x+offsets[action,sign])
++                    node.segment_inputs[action,sign]=driven
++                    trace=q.rollout(owner.body,driven,TICKS,state=state)
+                     node.segments[action,sign]=trace
+                     node.segment_identities[action,sign]=trace_id(trace)
+                     ledger["qvi_tick_examples"]+=TICKS*n;ledger["physical_edges"]+=n
+@@ -206,9 +303,11 @@
+     mass=sum(np.exp(node.log_reach+node.log_policy[:,0]) for node in tree.nodes.values())
+     if not np.allclose(mass,1.,rtol=0,atol=3e-14):
+         raise FloatingPointError("Terminal physical path law is not normalized")
++    tree.identity=tree_id(tree)
+     return tree.validate()
+ 
+ def emit(tree,path):
++    """Emit media; callers retain actual codec counts separately from forward ledger."""
+     tree.validate()
+     if path not in tree.nodes:raise ValueError("Node outside the frozen physical tree")
+     outputs=tree.nodes[path].head_tape.outputs
+@@ -216,7 +315,7 @@
+                  for i,packet in enumerate(tree.packets))
+ 
+ def emit_all(tree):
+-    """One complete offline emission pass; no target enters this function."""
++    """Offline emission; no targets; forward ledger does not count these codec calls."""
+     tree.validate()
+     return {path:tuple(media.compose(packet,tuple(output[i] for output in node.head_tape.outputs))
+                        for i,packet in enumerate(tree.packets))

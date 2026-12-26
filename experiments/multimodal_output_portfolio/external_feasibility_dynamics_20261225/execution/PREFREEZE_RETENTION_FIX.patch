@@ -1,0 +1,95 @@
+--- old/feasible_qualification_math.py
++++ new/feasible_qualification_math.py
+@@ -82,13 +82,15 @@
+     with trace_calls(reference,len(x)) as trace:
+         baseline_loss,bp,bx,bd=input_pullback(reference,anchor,base.tree,base.external_objective)
+     baseline_counts=public_counts(trace)
++    np.savez_compressed(store.root/"BASELINE_INPUT_PULLBACK.npz",input_bar=bx,
++                        **{"anchor_"+k:v for k,v in bp.items()})
++    write_json(store.root/"BASELINE_INPUT_PULLBACK.json",{
++        "loss":baseline_loss,"counts":baseline_counts,"diagnostics":bd})
+     for name in ("encoder_prepare","initial_state","qvi_step","actor","innovation_kernel"):
+         if baseline_counts["counts"][name]["attempted"]:
+             raise AssertionError("Baseline input reverse performed a physical forward")
+     if baseline_counts["counts"]["initial_reverse"]["completed"]!=1:
+         raise AssertionError("The independent baseline initial reverse was not counted")
+-    np.savez_compressed(store.root/"BASELINE_INPUT_PULLBACK.npz",input_bar=bx,
+-                        **{"anchor_"+k:v for k,v in bp.items()})
+     rows=[];timings=[];arrays={};baseline_rows=[]
+     declared=directions(p,x,reference)
+     for index,(name,pd,xd) in enumerate(declared):
+@@ -120,11 +122,23 @@
+         with trace_calls(reference,len(x)) as trace:
+             bad,bi,details=gradients(reference,base.tree,base.external_objective,anchor.provider,
+                                      ablation=omission)
++        directory=store.root/(omission+"_reverse");directory.mkdir()
++        np.savez_compressed(directory/"returned_gradient.npz",input_bar=bi,
++                            **{"parameter_"+k:v for k,v in bad.items()})
++        write_json(directory/"returned_reverse.json",{
++            "counts":public_counts(trace),"diagnostics":details})
+         pd={k:full[k]-bad[k] for k in full};xd=xb-bi
+-        norm=math.sqrt(math.fsum(float(np.sum(v*v)) for v in (*pd.values(),xd)))
++        try:
++            norm=math.sqrt(math.fsum(float(np.sum(v*v)) for v in (*pd.values(),xd)))
++        except Exception as error:
++            write_json(directory/"norm.json",{"status":"calculation_failed","error":repr(error)})
++            raise
++        write_json(directory/"norm.json",{"status":"computed","finite":math.isfinite(norm),
++            "norm":norm if math.isfinite(norm) else repr(norm)})
+         if not math.isfinite(norm) or norm<=1e-12:
+             raise AssertionError("The fixed fixture does not expose "+omission)
+         pd={k:v/norm for k,v in pd.items()};xd=xd/norm
++        np.savez_compressed(store.root/(omission+"_direction.npz"),observed=xd,**pd)
+         good=dot(full,xb,pd,xd);wrong=dot(bad,bi,pd,xd);checks=[]
+         for h in STEPS:
+             f,_,seconds=finite(store,reference,anchor,p,x,pd,xd,omission,h);timings.extend(seconds)
+@@ -133,7 +147,6 @@
+             checks.append(row);store.journal("external_omission_result",omission=omission,**row)
+             if row["complete_error"]>TOLERANCE or row["omitted_error"]<=max(1e-12,20*row["complete_error"]):
+                 raise AssertionError("The omitted-chain control was not discriminating")
+-        np.savez_compressed(store.root/(omission+"_direction.npz"),observed=xd,**pd)
+         controls.append({"omission":omission,"gradient_difference_norm":norm,"checks":checks,
+                          "diagnostics":details,"calls":public_counts(trace)})
+     result={"status":"passed","declared_directions":15,"comparisons":30,"step_sizes":STEPS,
+--- old/feasible_qualification_search.py
++++ new/feasible_qualification_search.py
+@@ -12,9 +12,15 @@
+             calls.append(index)
+             return SimpleNamespace(metrics={"external_root_ce":candidate_ce,
+                                             "root_recursive_utility":candidate_u})
+-        result=search(np.array([0.]),np.array([.001]),current_ce,current_u,threshold,phase,
+-            evaluate,lambda event,*args:events.append(event))
++        try:
++            result=search(np.array([0.]),np.array([.001]),current_ce,current_u,threshold,phase,
++                evaluate,lambda event,*args:events.append(event))
++        except Exception as error:
++            write_json(store.root/(name+".json"),{"name":name,"status":"raised",
++                "error":repr(error),"paid_calls":len(calls),"events":events})
++            raise
+         row={"name":name,"status":result["status"],"paid_calls":len(calls),"events":events}
++        write_json(store.root/(name+".json"),row)
+         rows.append(row);store.journal("fixed_search_semantics",name=name,status=result["status"])
+         if result["status"]!=expected:raise AssertionError("The declared stage gate changed")
+         return row
+@@ -32,11 +38,18 @@
+         calls=[];events=[]
+         def forbidden(*args):
+             calls.append(True);raise AssertionError("A pre-evaluation refusal attempted a model")
++        outcome="returned";message=None
+         try:search(v,g,ce,u,t,phase,forbidden,lambda event,*args:events.append(event))
+-        except kind as error:message=str(error)
+-        else:raise AssertionError("An invalid phase/numeric boundary was accepted")
++        except kind as error:message=str(error);outcome="expected_refusal"
++        except Exception as error:
++            write_json(store.root/(name+".json"),{"name":name,"status":"unexpected_exception",
++                "error":repr(error),"events":events,"model_calls":len(calls)})
++            raise
++        row={"name":name,"status":outcome,"error":message,"events":events,"model_calls":len(calls)}
++        write_json(store.root/(name+".json"),row)
++        if outcome!="expected_refusal":raise AssertionError("An invalid phase/numeric boundary was accepted")
+         if calls:raise AssertionError("The pre-evaluation contract was violated")
+-        failures.append({"name":name,"error":message,"events":events,"model_calls":0})
++        failures.append(row)
+     result={"status":"passed","gate_cases":3,"pre_evaluation_failures":4,
+             "rows":rows,"failures":failures,"physical_model_calls":0}
+     write_json(store.root/"TWO_PHASE_GATE_CASES.json",result)

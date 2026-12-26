@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "clock_reads": [
+        29.0,
+        31.0
+      ],
+      "error": {
+        "message": "Outer deadline reached immediately before child launch",
+        "type": "TimeoutError"
+      },
+      "initial_remaining": 1.0,
+      "launcher_calls": [],
+      "name": "positive_before_io_then_expired",
+      "returned": null
+    },
+    {
+      "clock_reads": [
+        29.0,
+        29.75
+      ],
+      "error": null,
+      "initial_remaining": 1.0,
+      "launcher_calls": [
+        {
+          "observed_now": 29.75
+        }
+      ],
+      "name": "remaining_positive",
+      "returned": "fake_child_only"
+    },
+    {
+      "clock_reads": [
+        29.0,
+        30.0
+      ],
+      "error": {
+        "message": "Outer deadline reached immediately before child launch",
+        "type": "TimeoutError"
+      },
+      "initial_remaining": 1.0,
+      "launcher_calls": [],
+      "name": "exact_deadline_boundary",
+      "returned": null
+    }
+  ],
+  "legacy_10_plus_4_repeated": 0,
+  "passed": true,
+  "real_Popen_calls": 0,
+  "schema": "hepta.launch-gate.synthetic-result.v1"
+}

@@ -1,0 +1,129 @@
+--- a/PLAN_FIXED.json
++++ b/PLAN_FIXED.json
+@@ -1,10 +1,10 @@
+ {
+   "schema": "hepta.model-official-head.plan.v1",
+   "host": "desktop",
+-  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v1",
+-  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v1/source",
+-  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v1/first_head_v1",
+-  "authorization": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
++  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v2",
++  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v2/source",
++  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v2/first_head_v2",
++  "authorization": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v2/ROOT_ACTUAL_PUBLICATION.json",
+   "base_python": "/usr/bin/python3.12",
+   "base_python_bytes": 8014048,
+   "base_python_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+--- a/PRIOR_FAILURE_BINDING.json
++++ b/PRIOR_FAILURE_BINDING.json
+@@ -74,5 +74,54 @@
+     "bytes": 864842,
+     "sha256": "eb3af1c588b6e75ce82f08025e95afc2ab7b2ad7354621d47cd74c6c55ae236a"
+   },
+-  "admission_stage_does_not_reopen_old_prefix": true
++  "admission_stage_does_not_reopen_old_prefix": true,
++  "previous_official_head_attempt": {
++    "source_commit": "1ac251d50a278a1ae10df40a95e1f77a715d830a",
++    "source_manifest": "215d0c0f22c8eaa7545b96d74a351fe04f92b2954c40894f9cc54a12ef74a2a4",
++    "job": "1a2b342dfbb-d253-3180a",
++    "normal_state": "failed",
++    "exit_code": 1,
++    "timed_out": false,
++    "actual_official_HEAD_responses": 1,
++    "response_status": 302,
++    "redirect_requests_sent": 0,
++    "GET_requests": 0,
++    "automatic_retries": 0,
++    "primary_error": "normal HEAD redirect only",
++    "source_failure_location": "origin_http.py:112",
++    "failure": {
++      "bytes": 1426,
++      "sha256": "0c3af55246eec987ad1d9484e73b3dbec3732c045c991f9342880d02d8ae7b0b"
++    },
++    "process": {
++      "bytes": 1877,
++      "sha256": "dbece67c23ef80910f8a3520f81ee450d96badf70e9a23dc17ac14ef69083cf1"
++    },
++    "receipt": {
++      "bytes": 2077,
++      "sha256": "0b609728538af50cb867b753b561af0df5f6491e3cab17297bb40e99b2b5ef2a"
++    },
++    "public_archive": {
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v1/first_head_v1/PUBLIC_CONTROL_ARCHIVE.original.zip",
++      "bytes": 57286,
++      "sha256": "a6b8e6776fb311bc6898d3515c0d8db2937f142f6a760ff46375410c43f6d200",
++      "version": "2050:17351605:57286:1798303853182468598:1798303853473459582"
++    },
++    "complete_public_handoff": {
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v1/HEAD_V1_LOCAL_METHOD_FAILURE_HANDOFF.original.json",
++      "bytes": 75890,
++      "sha256": "f68abf926b46c2ba70aa8001baf5fcb7b89087038e00ec4b8dfa38db80c5af87"
++    },
++    "actual_stdlib_source_prefix": {
++      "path": "/usr/lib/python3.12/urllib/request.py",
++      "bytes": 65536,
++      "full_size": 103559,
++      "sha256": "d36913d0974c89573716a38c793d4f4e1cc3874d576491de32908279b785e2a1",
++      "version": "2050:36458268:103559:1797359319000000000:1797510355186828120",
++      "offset": 0,
++      "eof": false
++    },
++    "diagnosis": "Actual urllib normal redirect constructor omits method; a data-free Request defaults to GET. The local HEAD-only guard refused it before any second request. This is not HTTP403 and not HEAD200 admission.",
++    "minimal_revision": "Set method='HEAD' on the normal returned Request before the unchanged HEAD guard; no endpoint, authorization, or retry relaxation."
++  }
+ }
+--- a/origin_http.py
++++ b/origin_http.py
+@@ -109,6 +109,8 @@
+         require(request.get_method() == "HEAD", "redirect preserves HEAD")
+         request.timeout = min(g.plan["network"]["socket_seconds"], g.remaining())
+         redirected = super().redirect_request(request, response, code, message, headers, newurl)
++        if redirected is not None:
++            redirected.method = "HEAD"
+         require(redirected is not None and redirected.get_method() == "HEAD",
+                 "normal HEAD redirect only")
+         g.counts["redirects_authorized"] += 1
+--- a/SOURCE_MANIFEST.json
++++ b/SOURCE_MANIFEST.json
+@@ -8,23 +8,23 @@
+     },
+     {
+       "path": "origin_http.py",
+-      "bytes": 8940,
+-      "sha256": "b08b601a57f8265367fa9ddc4d72f84e9d33d405784c1e77c740db2b3295325f"
+-    },
+-    {
+-      "path": "origin_io.py",
+-      "bytes": 3771,
+-      "sha256": "cee4f626b1a6a8c715a31708b17fa7ac1a31135f6424682e5062b10e136393bc"
+-    },
+-    {
+-      "path": "PLAN_FIXED.json",
+-      "bytes": 3044,
+-      "sha256": "716703dd8ef54ead2fe34f7c62b6e966bc0371356ffce0d1d074e0dc9ca7e085"
+-    },
+-    {
+-      "path": "PRIOR_FAILURE_BINDING.json",
+-      "bytes": 2845,
+-      "sha256": "49d5a1e2e24ad1d4624d29a140d8304de92dc9ed67b680aff2230a6c3753c0bb"
++      "bytes": 9014,
++      "sha256": "85debb22a6d0348a4c876d2201f0e935414c02c2401793b306fdc23c9a33af24"
++    },
++    {
++      "path": "origin_io.py",
++      "bytes": 3771,
++      "sha256": "cee4f626b1a6a8c715a31708b17fa7ac1a31135f6424682e5062b10e136393bc"
++    },
++    {
++      "path": "PLAN_FIXED.json",
++      "bytes": 3044,
++      "sha256": "a9183ab331726d64010096d152e4d1035f96c79435cccd31989b1870984e86f9"
++    },
++    {
++      "path": "PRIOR_FAILURE_BINDING.json",
++      "bytes": 5197,
++      "sha256": "4cb63b9bd9d74604826c76608c878bff0c7567623c15fc903bd31d14d1119b01"
+     },
+     {
+       "path": "README_ZH.md",

@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.promised-risk.public-qualification-receipt.v1",
+  "source_freeze_commit": "9733331d821574d7f718f61cf384b88b87ac04c9",
+  "source_manifest_sha256": "34e13ff35149d3e77fa3441e2f0ecd5422cb54faabb9529e9d33aaed63900093",
+  "first_scientific_attempt": true,
+  "scientific_retries": 0,
+  "source_edits_during_execution": false,
+  "qualification_sha256": "1d945682a3391d5bd4fda92f295f528851228ee2686a8af13f9407367bce97db",
+  "qualification": {
+    "schema": "hepta.promised-risk.qualification.v1",
+    "passed": true,
+    "source_manifest_sha256": "34e13ff35149d3e77fa3441e2f0ecd5422cb54faabb9529e9d33aaed63900093",
+    "case_cap_pairs": 30,
+    "policy_comparisons": 372,
+    "threshold_comparisons": 598,
+    "promise_nodes_checked": 1676,
+    "maximum_ndu_value_error": 0.0,
+    "contract_refusals": 33,
+    "before_kernel_refusals": 28,
+    "additional_resource_refusals": 4,
+    "production_branch_cost_fixtures": 2,
+    "wall_seconds": 0.2679799190000267,
+    "external_moment_arithmetic": "exact Fraction",
+    "ndu_arithmetic": "unchanged binary64 weighted implicit driver",
+    "learned_law_claim": false,
+    "real_media_or_hcsn_execution": false
+  },
+  "primary_production_compilation_counts": {
+    "records_considered": 572,
+    "implicit_backup_calls": 376,
+    "terminal_records": 196
+  },
+  "compilation_counter_scope": "30 primary case/cap compilations only; independent oracle calls and supplemental fixture setup are not included",
+  "prefix_rows": 1106,
+  "archive": {
+    "archive": "/workspace/scratch/29c21622cfa1/theory_artifacts/promise_first_qualification_20261225/promised_risk_qualification_first_v1.original.zip",
+    "bytes": 123841,
+    "sha256": "800e0e403082c17f408145694cfbbff43dfe22d950e170a83bacda39f2280e14",
+    "status": "completed",
+    "exit_code": 0,
+    "outer_wall_seconds": 0.5193238060001022
+  },
+  "outer_wall_definition": "wrapper start through child completion, before final ZIP packing and Library upload",
+  "archive_total_files": 29,
+  "archive_manifested_files_verified": 28,
+  "library": {
+    "status": "succeeded",
+    "library_file_id": "libfile_fde3_f-a96144145da48191a650a0738bf71364_8da960a3c0b48191a74898256d846263",
+    "file_id": "file_000000005fbc91f5adbc243ec86cdb60",
+    "filename": "promised_risk_qualification_first_v1.original.zip",
+    "version": 0,
+    "xattrs_verified": true
+  },
+  "scope": "Known finite same-target law, complete deterministic visible-policy enumeration, exact rational external moment and integer maximum path work; no learned law, benchmark rows, real HCSN/media or parameter updates."
+}

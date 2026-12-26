@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.full885.actual-stage-supervisor.v2",
+  "status": "source-only;separate root authorization for each scientific role",
+  "source_manifest": "CLI identity must equal complete actually published source",
+  "executor_manifest": "CLI identity must equal actual executor manifest",
+  "entry": "execution/execute_stage.py",
+  "child": "run_bridge_stage.py",
+  "flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "child_flags": [
+    "-I",
+    "-B"
+  ],
+  "environment_lock_file": "ENVIRONMENT_LOCK.observed.json",
+  "environment_lock_sha256": "b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354",
+  "observed_environment_job": "1a2b09cffc8-d253-2c2c1",
+  "resources": {
+    "qualification": {
+      "cpu": [
+        85,
+        90
+      ],
+      "child_wait_seconds": 90,
+      "entry_accounting_seconds": 120,
+      "cooperative_seconds_from_store_creation": 90,
+      "raw_cap": 1073741824,
+      "archive_cap": 1073741824,
+      "free_before_child": 3221225472,
+      "normal_h_timeout": 150
+    },
+    "train": {
+      "cpu": [
+        550,
+        560
+      ],
+      "child_wait_seconds": 600,
+      "entry_accounting_seconds": 660,
+      "cooperative_seconds_from_store_creation": 570,
+      "raw_cap": 2147483648,
+      "archive_cap": 4294967296,
+      "complete_qualification_copy_cap": 1090519040,
+      "free_before_child": 8589934592,
+      "normal_h_timeout": 720
+    },
+    "shared": {
+      "address_space": 3221225472,
+      "max_single_file": 67108864,
+      "nofile": 64,
+      "affinity": 1,
+      "thread_variables": 1,
+      "normal_h_cpu_quota_percent": 100,
+      "normal_h_memory_max_bytes": 4294967296,
+      "nice": 15
+    },
+    "parent_IO_hard_realtime": false,
+    "budgets_are_not_measured_training_timings": true
+  },
+  "qualification": {
+    "full_graphs": 43,
+    "fd_comparisons": 36,
+    "full_reverse": 3,
+    "baseline_static_passes": 1,
+    "directions": "one fixed direction in each of nine blocks; both objectives;h=2e-5 and7e-6, shared plus/minus graphs",
+    "fd_scaled_tolerance": 2e-7,
+    "block_omission_witnesses": [
+      "encoder_w",
+      "body",
+      "driver_raw",
+      "actor_w"
+    ],
+    "omission_rule": "at least one existing FD residual exceeds max(10*good_error,1e-10); no extra physical graph",
+    "parameter_refusals": 6,
+    "synthetic_optimizer_steps": 1,
+    "scientific_stage_iterations": 0,
+    "portable_input_arrays": 17,
+    "portable_input_values_bytes": 11224,
+    "pure_control_cases": 3,
+    "pure_mock_assessments": 90,
+    "pure_cases": [
+      "first no-accept stop with zero-projected proposals:1iteration/3trials/5mock assessments",
+      "restoration then feasible NDU:16iterations/48trials/80mock assessments",
+      "high NDU with failed absolute CE:1iteration/3trials/5mock assessments"
+    ],
+    "pure_physical_calls": 0,
+    "expected_original_operator_calls": {
+      "encoder_prepare": 44,
+      "initial_state": 44,
+      "qvi_step": 13760,
+      "qvi_reverse_segment": 60,
+      "initial_reverse": 3,
+      "actor": 903
+    }
+  },
+  "scientific_stage": {
+    "role": "train",
+    "separate_root_authorization_after_actual_qualification_success": true,
+    "maximum_iterations": 16,
+    "proposals_per_entered_iteration": 3,
+    "proposal_steps": [
+      0.5,
+      0.25,
+      0.125
+    ],
+    "stop": "Stop after the first completed iteration with no accepted proposal; otherwise stop at16. No post-hoc retry or changed schedule.",
+    "projected_zero": "Still run all three full candidate assessments, record cost, then reject no strict improvement; v1 API could skip equal words.",
+    "gradient_direction": "negative active loss gradient divided by max(1,full885 L2 norm), then project every coordinate to[-16,16]",
+    "phase1": "Measured current external CE<B_emit3: differentiate negative external CE; accept CE>current+1e-10; maximize CE/lower fixed proposal index.",
+    "phase2": "Measured current external CE>=B_emit3: differentiate negative true nonlinear NDU; accept CE>=B_emit3 and NDU>current+1e-10; maximize NDU/lower fixed proposal index.",
+    "each_iteration": "One current metric tree, one current tree plus complete reverse, and three actual candidate tree attempts; complete returns precede decisions.",
+    "maximum_full_forward_attempts": 80,
+    "maximum_complete_reverses": 16,
+    "maximum_trials": 48,
+    "failure": "Current/gradient failure is fatal. Candidate physical rejection retains exact observed attempt/completion counts. Retention/resource failure is fatal, not a model rejection.",
+    "checkpoint": "All885 selected words, full history and fixed baseline identity after each entered iteration; no automatic resume protocol.",
+    "development_menu": [
+      "fixed_emit3",
+      "initial_dynamic",
+      "final_dynamic"
+    ],
+    "selection": "Same two exposed contexts. Reuse same-run retained complete values; CE eligibility then NDU/index. No extra forward or held-out selection claim.",
+    "true_phase2_updates_reported": true,
+    "result": "Baseline may be selected with zero accepted updates. Report actual stop, accepted updates and both objectives.",
+    "repeat_old_training_or_qualification": false
+  },
+  "source_identity_no_ref_mutation": true,
+  "automatic_retry": false,
+  "preserve_HEPTA_RUNTIME_JOB_ID": true,
+  "cloud_execution_claim": false,
+  "parent_IO_hard_realtime": false
+}

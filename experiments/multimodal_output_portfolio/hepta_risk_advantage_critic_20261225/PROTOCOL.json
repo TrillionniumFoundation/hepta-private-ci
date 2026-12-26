@@ -1,0 +1,256 @@
+{
+  "schema": "hepta.qvi.risk-advantage.root-selector.study-protocol.v1",
+  "profile": "hepta.qvi.risk-advantage.root-selector.v1.eta4.cap39",
+  "source_qualification_complete": false,
+  "status_at_protocol_creation": "no new scientific execution",
+  "scope": "fixed real all8 QVI generator; one visible root choice of a complete route; matched linear risk and mean-loss critics",
+  "source_generators": {
+    "seeds": [
+      17,
+      71
+    ],
+    "arm": "warm_joint",
+    "required_final_step": 240,
+    "original_direct_warm_start_updates": 240,
+    "original_warm_joint_updates": 240,
+    "source_generator_update_history_per_seed": 480,
+    "new_generator_optimizer_updates": 0,
+    "required_admission": "exact original checkpoint bytes, complete 120+120 Adam continuation chain, source/data/teacher identities, and direct warm-start lineage",
+    "do_not_substitute_new_direct_restart_or_best_validation_weights": true,
+    "all8_source_commit": "47f47a91152ccacad4de113a776370326c1e2c13",
+    "all8_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+    "qualified_all8_receipt_sha256": "e3d61dd693b48f9d0e265c6c19815e465f89d0339ad7933f3f2fd66d1bab491a"
+  },
+  "data": {
+    "dataset": "previously used public sklearn digits, 1797 examples, fixed original archive and permutation",
+    "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+    "permutation_seed": 202612254,
+    "index_convention": "zero-based half-open positions in the archived original permutation; never resample",
+    "original_generator_fit_positions": [
+      0,
+      512
+    ],
+    "critic_fit_positions": [
+      512,
+      896
+    ],
+    "critic_fit_rows": 384,
+    "candidate_selection_positions": [
+      896,
+      1024
+    ],
+    "candidate_selection_rows": 128,
+    "development_validation_positions": [
+      1024,
+      1280
+    ],
+    "development_validation_rows": 256,
+    "excluded_confirmation_positions": [
+      1280,
+      1797
+    ],
+    "confirmation_rows_scored_or_used_for_targets_or_selection": 0,
+    "historically_unseen_data_claim": false,
+    "public_benchmark_and_development_validation_have_prior_use": true,
+    "archive_access_disclosure": "full NPZ members may be decompressed, including the excluded 517; those 517 rows do not enter model forward, target construction, scoring, or selection",
+    "visible_input": "same fixed checkerboard mask; 32 visible pixels, other 32 zero",
+    "input_mean": "unchanged source generator model-fit mean; never recalculate from critic fit, calibration, or validation"
+  },
+  "physical_output": {
+    "eta": 4,
+    "token_classes": 10,
+    "reward": "0.5*indicator(token equals offline target label)+0.5*(1-MSE over all 64 physical image pixels)-actual work cost",
+    "image": "frozen decoder; hard copy visible coordinates, predict 32 missing coordinates; existing RNE uint8 PNG encoding and decoding",
+    "law": "exact complete ten-token categorical law, with token and image reward combined before exponentiation",
+    "token_samples": "artifact/secondary diagnostic only; exact moment governs fit and selection; preserve common uniforms and their identity",
+    "target_labels_and_complete_images": "offline fit, selection, or evaluation only; never predictor or inference inputs"
+  },
+  "critic": {
+    "kinds": [
+      "risk",
+      "mean_loss"
+    ],
+    "features": "root all8 normalized boundary, encoded input5, literal legacy constants [0,37/38]",
+    "feature_width": 15,
+    "feature_width_is_not_intrinsic_information_dimension": true,
+    "legacy_context_constants_are_not_new_budget_values": true,
+    "fitted_target_count": 6,
+    "baseline_advantage": 0,
+    "coefficient_words": 96,
+    "normalization_words": 30,
+    "normalizer_fit_only": true,
+    "constant_feature_columns": "center exactly to zero; store their constant mean and unit scale",
+    "ridge": 0.01,
+    "objective": "mean over fit rows of sum over six squared target residuals, plus ridge times squared coefficient Frobenius norm; intercept unpenalized",
+    "solve": "one 15 by 15 linear system with six right-hand sides per critic",
+    "new_backpropagation_updates": 0,
+    "risk_target": "M_j-M_Emit, M_j=sum_k p_jk*exp(-4*(G_jk-c_j))",
+    "mean_loss_target": "-sum_k p_jk*(G_jk-c_j)+sum_k p_Emit_k*(G_Emit_k-c_Emit)",
+    "prediction_clip": "fixed physical target-range interval for the respective critic kind; no target-dependent inference clipping",
+    "route_choice": "argmin among zero Emit advantage and six clipped predictions; exact ties lower fixed route index",
+    "population_calibration_claim_from_empirical_fit": false
+  },
+  "routes_and_cost": {
+    "route_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "route_names": [
+      "static_Emit",
+      "static_A",
+      "static_B",
+      "static_AA",
+      "static_AB",
+      "static_BA",
+      "static_BB"
+    ],
+    "routes": [
+      [],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ticks_per_A_or_B": 16,
+    "static_units_by_depth": [
+      3,
+      19,
+      35
+    ],
+    "root_critic_units": 4,
+    "critic_units_by_depth": [
+      7,
+      23,
+      39
+    ],
+    "hard_cap": 39,
+    "price_per_unit": 0.0005,
+    "common_critic_fee": 0.002,
+    "old_actor_evaluations": 0,
+    "critic_calls_per_selected_critic_inference": 1,
+    "static_bypass_calls_critic": false,
+    "actual_execution": "advance only selected route and active cohorts; preserve complete original QVI state and decode each row once",
+    "unit_claim": "predeclared abstract operation tariff; no measured FLOPs, MAC, or latency equivalence",
+    "old_cap38_results_are_not_requalified_as_cap39": true
+  },
+  "candidate_selection": {
+    "candidate_count_per_seed": 9,
+    "fixed_candidate_order": [
+      "static_Emit",
+      "static_A",
+      "static_B",
+      "static_AA",
+      "static_AB",
+      "static_BA",
+      "static_BB",
+      "risk_advantage_critic",
+      "mean_loss_advantage_critic"
+    ],
+    "selected_on": "the fixed 128 calibration rows, once per seed",
+    "primary_metric": "physical PNG and complete ten-token global root CE with each candidate actual work cost",
+    "tie_rule": "higher root CE, lower fixed candidate index; work cost is already inside CE and is not an additional tie level",
+    "freeze_selection_before_validation": true,
+    "validation_reselection": false,
+    "report_all_nine_validation_candidates": true,
+    "cross_generator_old_strong_baselines": "read-only external references with original provenance; do not alter this calibration choice",
+    "no_oracle_per_example_mode_gate": true,
+    "no_population_improvement_claim_from_baseline_inclusion": true
+  },
+  "required_qualification_contracts": {
+    "execution_state": "unexecuted; exact fixtures, thresholds and environments fixed before the first run",
+    "checks": [
+      "complete ten-token paired moments and mean losses against independent finite sums",
+      "valid synthetic example where mean reward and root CE prefer different routes",
+      "coefficient normal-equation and intercept gradient residuals for both critic kinds",
+      "constant legacy feature columns normalize to exact zero; no fit on calibration or validation",
+      "fixed physical clipping intervals and deterministic tie order",
+      "full-state, outputs, token law, uint8 payload, routes, and fees match frozen reference static execution",
+      "zero-, one-, and two-refinement routes and a mixed cohort with actual tick accounting",
+      "invalid critic, hidden input, uniform, or requested role fails before prohibited state evolution",
+      "target changes cannot enter the inference API or change target-free forward behavior",
+      "root common fee changes CE by exactly its mathematical shift and remains charged against static bypass",
+      "checkpoint identity, frozen source lineage, and selected-candidate seal are validated before evaluation"
+    ],
+    "real_data_gate": "published complete source plus retained successful first qualification before the new fit/calibration/validation execution"
+  },
+  "reporting": {
+    "per_candidate": [
+      "root_ce_eta4",
+      "mean_conditional_ce_eta4",
+      "mean_net_reward",
+      "expected_token_accuracy",
+      "actual_image_mse",
+      "mean_work",
+      "route_counts"
+    ],
+    "fit": [
+      "both critics full coefficients and normalizers",
+      "384-row identities",
+      "all paired targets or their exact retained bank",
+      "linear solve diagnostics",
+      "fit time"
+    ],
+    "actual_inference": [
+      "source and checkpoint identities",
+      "qvi_tick_examples",
+      "qvi_step_calls",
+      "controller_calls",
+      "legacy_actor_evaluations",
+      "terminal_state",
+      "token law",
+      "uint8 PNG",
+      "actual wall time"
+    ],
+    "cost": "include source generator history and all offline seven-route materialization, fit, selection, and validation; shared work is disclosed and counted once, never hidden",
+    "raw_preservation": "complete source, inputs identities, checkpoints, candidate tables, selected seal, stdout/stderr and failures",
+    "failure_preservation": "outer wrapper unconditionally retains stdout, stderr, exception or exit status and manifest of the whole produced directory on success or failure; never overwrite first failed prefixes with retries",
+    "negative_results": "retain static selection, risk-versus-mean losses, and failures to beat existing strong baselines",
+    "external_policy_moment_calibration_module_reimplemented": false
+  },
+  "resource_admission": {
+    "priority": "hepta-runtime Colab, then authenticated Kaggle; explicit independent local CPU fallback after observed cloud admission failure",
+    "default_runtime_profile": "colab_cpu_v1",
+    "environments": {
+      "colab_cpu_v1": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0"
+      },
+      "local_cpu_fallback_v1": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "pillow": "13.0.0"
+      }
+    },
+    "threads": 1,
+    "cloud_unavailability_receipt_sha256": "27622d1b3bf90a7fe4fa253e5f2974efe58c1a09f668c76f9c11aef43dc9dc27",
+    "local_fallback_requires_explicit_cli_profile": true,
+    "same_science_hyperparameters_inputs_and_candidates": true,
+    "automatic_scientific_retry_or_later_cloud_duplicate": false,
+    "runtime_wall_times_are_reported_per_actual_environment": true,
+    "cross_environment_speedup_claim": false
+  }
+}

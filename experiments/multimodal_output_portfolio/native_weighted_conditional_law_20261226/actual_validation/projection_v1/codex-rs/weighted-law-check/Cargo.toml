@@ -1,0 +1,19 @@
+[package]
+name = "codex-hepta-ndu-weighted-law-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-hepta-types.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true

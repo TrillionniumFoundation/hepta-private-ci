@@ -1,0 +1,15 @@
+--- a/natural400_terminal.py
++++ b/natural400_terminal.py
+@@ -177,1 +177,2 @@
+-    binding = {"owner_identity": tree.owner.identity,
++    binding = {"core_tree_identity": tree.identity,
++               "owner_identity": tree.owner.identity,
+@@ -314,2 +315,6 @@
+-    return {"proposal_identity": pair["identity"], "proposal_only": True,
+-            "gross_quality_output_bars": tuple(quality_bars),
++    return {"proposal_identity": pair["identity"], "proposal_only": True,
++            "observation_identity": packet.identity,
++            "fees": dict(plus_scores[0]["fees"]),
++            "probabilities_exact": probabilities,
++            "target_identities": tuple(item["target_identity"] for item in plus_scores),
++            "gross_quality_output_bars": tuple(quality_bars),

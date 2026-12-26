@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.codec-risk-transfer.independent-review.v1",
+  "status": "passed_read_only",
+  "source_commit": "e36f3e4603d4623f12e5636434eb48c32daa85a8",
+  "source_sha256": {
+    "THEORY_ZH.md": "97f28303bc64f1b1b737dfed80b0658bdbfd21916c9b06c66076febcff3472f7",
+    "PROTOCOL.json": "ac73580663a31dc2c0fd83a3becf1730c692a358b2360528822ea3170843e3b2",
+    "verify_codec_transfer.py": "20d88dde184b84636c54565745ba8544955b90c3df6b647f9c0260e074c25841",
+    "SOURCE_MANIFEST.json": "f649fe6a18a69c6c874c38d7ce2d38dd9d1d7fded7e458747a4b4bacb8e4f4aa"
+  },
+  "mathematics": [
+    "Squared-error difference bound d(2-d) is valid for a,b,y in[0,1].",
+    "Half missing plus half exact visible copy and image weight1/2 gives reward bound1/1020.",
+    "Fixed-kernel CE is monotone and translation equivariant; finite nesting with continuation factor1 is nonexpansive.",
+    "Different candidates need not share one law; each candidate must share its own continuous/PNG law.",
+    "The two-candidate sufficient threshold is1/510 on the same evaluated contexts, not a population guarantee.",
+    "F64 conversion bound delta+2u gives epsilon+u for real reward arithmetic on converted values; later floating arithmetic is expressly excluded."
+  ],
+  "checker": [
+    "Target endpoint checks suffice since the squared-error difference is affine in target y.",
+    "Cell endpoints and clamped stationary x cover the quadratic extrema.",
+    "Closed cells include both sides of half-ties conservatively; not every recorded closed-cell extremum is attained by a particular exact ties-to-even assignment.",
+    "The rational ranking reversal is valid.",
+    "Paired model checks use original synthetic inputs and frozen four-update weights, assert unchanged token law, retain physical atoms, and perform no update."
+  ],
+  "limits": [
+    "No extension to quantized feedback that changes subsequent states/probabilities without another propagation argument.",
+    "No silent extension to general audio/video/text or another reward profile.",
+    "Read-only formula/source review only; no rerun or independent remeasurement of reported gains."
+  ],
+  "blocking_findings": [],
+  "scientific_execution": false
+}

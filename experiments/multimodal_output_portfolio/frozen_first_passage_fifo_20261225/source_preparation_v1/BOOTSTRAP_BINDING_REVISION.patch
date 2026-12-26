@@ -1,0 +1,131 @@
+--- first_metadata_attempt/check_source_static.py
++++ bootstrap_bound/check_source_static.py
+@@ -1,4 +1,4 @@
+-"""Metadata-only AST/compile and standard-library inventory. Never import local science."""
++"""Metadata-only source compile and actual stdlib/startup inventory. No local science import."""
+ import argparse
+ import ast
+ import hashlib
+@@ -12,6 +12,11 @@
+     data=(json.dumps(value,sort_keys=True,indent=2)+"\n").encode()
+     with Path(path).open("xb") as stream:
+         stream.write(data);stream.flush();os.fsync(stream.fileno())
++    descriptor=os.open(Path(path).parent,os.O_RDONLY)
++    try:
++        os.fsync(descriptor)
++    finally:
++        os.close(descriptor)
+     return {"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
+ 
+ def main():
+@@ -38,6 +43,25 @@
+                     if top not in sys.stdlib_module_names:
+                         raise ValueError("undeclared nonstandard import: "+name)
+                     imported.add(name)
++    prefix=publish(str(args.report)+".AST_PREFIX.json",{
++        "status":"source_ast_compile_completed_before_dependency_inventory",
++        "source_files":rows,"local_scientific_modules_imported":0,
++        "new_numerical_qualification_runs":0})
++    environment_lock=json.loads((root/"ENVIRONMENT_LOCK.json").read_bytes())
++    startup={row["module"]:row for row in environment_lock["startup_modules"]}
++    if len(startup)!=len(environment_lock["startup_modules"]):
++        raise ValueError("duplicate startup module identity")
++    for name,row in startup.items():
++        module=sys.modules.get(name)
++        path=getattr(module,"__file__",None)
++        if not path:
++            raise ValueError("expected normal startup module was not loaded: "+name)
++        path=Path(path).resolve()
++        data=path.read_bytes()
++        actual={"module":name,"path":str(path),"bytes":len(data),
++                "sha256":hashlib.sha256(data).hexdigest()}
++        if actual!=row:
++            raise ValueError("normal startup module identity mismatch: "+name)
+     for name in sorted(imported):
+         importlib.import_module(name)
+     dependencies={}
+@@ -51,7 +75,8 @@
+         if name=="__main__" and path==Path(__file__).resolve():
+             continue
+         if not path.is_relative_to(Path(sys.base_prefix).resolve()):
+-            raise ValueError("loaded dependency outside stdlib prefix: "+name)
++            if name not in startup or str(path)!=startup[name]["path"]:
++                raise ValueError("loaded dependency outside stdlib prefix without exact startup binding: "+name)
+         if path.is_file():
+             key=str(path)
+             if key not in dependencies:
+@@ -60,13 +85,14 @@
+                                    "module_names":[]}
+             dependencies[key]["module_names"].append(name)
+     dependency_lock={"schema":"hepta-frozen-first-passage-dependency-lock-v1",
+-                     "scope":"Actually imported standard-library Python/native-extension files; no local scientific module imported",
++                     "scope":"Actually imported standard-library and normal distribution-startup Python/native-extension files; no local scientific module imported",
++                     "startup_modules":list(startup.values()),
+                      "python_executable_sha256":hashlib.sha256(Path(sys.executable).resolve().read_bytes()).hexdigest(),
+                      "files":list(dependencies.values()),"builtins_bound_to_python_executable":builtins,
+                      "all_transitive_native_dynamic_libraries_hashed":False}
+     lock=publish(root/"DEPENDENCY_LOCK.json",dependency_lock)
+     result={"status":"source_ast_compile_passed","source_files":rows,"standard_library_imports":sorted(imported),
+-            "dependency_lock":lock,"local_scientific_modules_imported":0,
++            "dependency_lock":lock,"ast_prefix_receipt":prefix,"local_scientific_modules_imported":0,
+             "new_scientific_matrix_or_model_or_HIA_calls":0,"new_numerical_qualification_runs":0}
+     receipt=publish(args.report,result)
+     print(json.dumps({"status":result["status"],"python_files":len(rows),"dependency_files":len(dependencies),
+--- first_metadata_attempt/ENVIRONMENT_LOCK.json
++++ bootstrap_bound/ENVIRONMENT_LOCK.json
+@@ -69,5 +69,14 @@
+   "run_affinity": [
+     0
+   ],
+-  "scope": "Actual metadata-only observation; it did not execute a qualification module or numerical matrix."
++  "scope": "Actual metadata-only observation; it did not execute a qualification module or numerical matrix.",
++  "startup_modules": [
++    {
++      "module": "sitecustomize",
++      "path": "/etc/python3.14/sitecustomize.py",
++      "bytes": 155,
++      "sha256": "43d81125d92376b1a69d53a71126a041cc9a18d8080e92dea0a2ae23be138b1e"
++    }
++  ],
++  "startup_scope": "Normal existing distribution startup retained unchanged; this exact sitecustomize file is pinned, not skipped or replaced."
+ }
+--- first_metadata_attempt/source_admission.py
++++ bootstrap_bound/source_admission.py
+@@ -86,15 +86,26 @@
+     for key in ("python_version","executable","platform","cpu_count","libmpdec_version","stdlib"):
+         if observed[key]!=lock["observed"][key]:
+             raise ValueError("environment identity mismatch: "+key)
++    for row in lock["startup_modules"]:
++        module=sys.modules.get(row["module"])
++        filename=getattr(module,"__file__",None)
++        if not filename:
++            raise ValueError("normal startup module not loaded")
++        path=Path(filename).resolve()
++        data=read_file(path)
++        if {"module":row["module"],"path":str(path),"bytes":len(data),"sha256":digest(data)}!=row:
++            raise ValueError("normal startup module identity mismatch")
+     dependency_lock=json.loads(read_file(root/"DEPENDENCY_LOCK.json"))
+     if dependency_lock.get("schema")!="hepta-frozen-first-passage-dependency-lock-v1":
+         raise ValueError("dependency lock schema")
++    if dependency_lock["startup_modules"]!=lock["startup_modules"]:
++        raise ValueError("startup/dependency identity mismatch")
+     if dependency_lock["python_executable_sha256"]!=observed["executable"]["sha256"]:
+         raise ValueError("dependency interpreter mismatch")
+     for row in dependency_lock["files"]:
+         data=read_file(row["path"])
+         if len(data)!=row["bytes"] or digest(data)!=row["sha256"]:
+-            raise ValueError("standard-library dependency mismatch")
++            raise ValueError("retained dependency file mismatch")
+     if not sys.dont_write_bytecode:
+         raise ValueError("bytecode generation must be disabled")
+     if require_affinity and observed["affinity"]!=protocol["resources"]["affinity"]:
+--- first_metadata_attempt/README.md
++++ bootstrap_bound/README.md
+@@ -21,3 +21,7 @@
+ Every case and comparison saves the actual data before its assertion. An exception retains the current numerical work arrays, completed original rows, counts and logs. The complete ZIP includes the frozen source, actual publication, environment, stdout/stderr and original science manifest; every member is reread for bytes/SHA/CRC. Private command paths stay in that original ZIP. A 32 MiB cap is checked without truncating or deleting an oversized archive. Library archival follows the normal official workflow after execution; this source itself belongs in the Git project.
+ 
+ No natural media, benchmark, model weights, old native matrix, HIA tool, training or optimization is used. This is a new fixed-coefficient reference qualification, not a reproduction of the old full400 tests.
++
++## Pre-freeze metadata check
++
++The first metadata-only AST/dependency pass stopped with `loaded dependency outside stdlib prefix: sitecustomize`. It did not import local numerical modules or run a qualification. The original failed checker, process request, terminal status and stderr are retained separately. The existing `/etc/python3.14/sitecustomize.py` installs the distribution exception hook when present. Its exact 155-byte identity is now pinned in ENVIRONMENT_LOCK and the dependency inventory; normal startup is preserved. Other out-of-prefix loaded modules remain rejected. The revised checker also writes the completed AST prefix before checking dependencies. This is a declared pre-freeze environment-identity correction, with no change to the proof, numerical source, matrix or thresholds.

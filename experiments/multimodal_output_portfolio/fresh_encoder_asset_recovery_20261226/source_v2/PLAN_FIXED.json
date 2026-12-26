@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.fresh.encoder-recovery-plan.v2",
+  "host": "desktop",
+  "base_python": "/usr/bin/python3.12",
+  "base_python_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+  "python": "3.12.3",
+  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2",
+  "original_model_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/model",
+  "original_wheel_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/wheelhouse",
+  "model": {
+    "id": "google/embeddinggemma-2",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "api_sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b",
+    "members": 15,
+    "expected_total_bytes": 1525810627,
+    "whole_model_instances_to_create": 1,
+    "model_imports": 0,
+    "automatic_retries": 0,
+    "range_requests": "Bounded contiguous offsets; no repeated completed bytes",
+    "credential_reads": 0,
+    "forward_calls": 0
+  },
+  "roles": {
+    "model": {
+      "work_seconds": 3600,
+      "operator_seconds": 3780,
+      "cpu_seconds": 300,
+      "memory_bytes": 1073741824,
+      "file_size_bytes": 2147483648,
+      "output_cap_bytes": 2214592512,
+      "free_bytes": 8589934592
+    },
+    "resolve": {
+      "work_seconds": 180,
+      "operator_seconds": 270,
+      "cpu_seconds": 60,
+      "memory_bytes": 536870912,
+      "file_size_bytes": 33554432,
+      "output_cap_bytes": 67108864,
+      "free_bytes": 1073741824
+    },
+    "environment": {
+      "work_seconds": 1200,
+      "operator_seconds": 1380,
+      "cpu_seconds": 900,
+      "memory_bytes": 2147483648,
+      "file_size_bytes": 2147483648,
+      "output_cap_bytes": 8589934592,
+      "free_bytes": 17179869184
+    }
+  },
+  "source_only": true,
+  "roles_separately_authorized": true,
+  "implicit_chaining": false,
+  "critical_scope": {
+    "model_state_and_tokens_not_read_during_source_preparation": true,
+    "existing_originals_never_modified": true,
+    "old_v2_lock_not_weakened": true,
+    "new_profile_requires_separate_root_review": true,
+    "asset_preparation_is_not_encoder_qualification": true,
+    "all_arms_share_one_encoder_environment": true,
+    "private_targets_stay_on_rog": true,
+    "transport_public_observed_and_return_arrays_only": true
+  },
+  "network": {
+    "initial_hosts": [
+      "huggingface.co",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "download.pytorch.org",
+      "download-r2.pytorch.org"
+    ],
+    "normal_redirect_hosts": [
+      "huggingface.co",
+      "us.aws.cdn.hf.co",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "download.pytorch.org",
+      "download-r2.pytorch.org"
+    ],
+    "max_redirects": 4,
+    "no_explicit_authorization_header": true,
+    "no_cookie_handler": true,
+    "no_proxy_handler": true,
+    "new_host_provenance": "Exact CPU wheel links in the retained official download.pytorch.org index; versions and SHA fragments remain pinned."
+  },
+  "wheel_gate": {
+    "fixed_old_direct_wheels": 24,
+    "missing_reused_packages": 14,
+    "bootstrap_pip": "24.0",
+    "total_distributions": 39,
+    "per_wheel_max_bytes": 536870912,
+    "total_download_max_bytes": 2147483648,
+    "no_sdist": true,
+    "no_resolver_version_substitution": true,
+    "metadata_then_root_freeze_before_install": true,
+    "reuse_completed_metadata": 13,
+    "new_metadata_requests": 4
+  },
+  "control_archive_max_bytes": 268435456,
+  "large_asset_storage": "one original desktop directory; no second weights archive/ROG copy",
+  "range": {
+    "threshold_bytes": 1048576,
+    "span_bytes": 8388608,
+    "max_get_requests": 512,
+    "max_head_requests": 3,
+    "socket_seconds": 30,
+    "require_status": 206,
+    "require_strong_etag": true,
+    "require_if_range": true,
+    "zero_progress_terminal": true,
+    "short_positive_eof_advances_only_to_actual_retained_offset": true,
+    "raised_exception_terminal": true,
+    "http_error_terminal": true,
+    "automatic_same_offset_retries": 0,
+    "old_prefix_final_sha_required": true
+  },
+  "prior_failed_source_commit": "a26bac57f0822424e863d06bff1b45e304ba56e2",
+  "prior_failed_source_manifest": "4b6de679e96ec74ac9e2133fac5ba0cd631c2e69854e9a886b2e462ae6092ed6",
+  "old_outputs_unchanged": true,
+  "compatibility_profile_changed": false
+}

@@ -1,0 +1,30 @@
+{
+  "child_seconds": 90,
+  "command_template": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/tmp/hepta_bounded_tree400_29c21622cfa1/exact_reuse_handoff_v1/executor/execute_once.py",
+    "ACTUAL_FULL_PUBLICATION_PIN",
+    "056820b7d2a3681f0f802efdf88360688ec093d6ba8cfd676ebfeef555fdb5ee"
+  ],
+  "executor_manifest": {
+    "bytes": 385,
+    "sha256": "056820b7d2a3681f0f802efdf88360688ec093d6ba8cfd676ebfeef555fdb5ee"
+  },
+  "executor_source": {
+    "bytes": 5036,
+    "sha256": "1961284cb6238a635d163cce9c068a794712f3b1b76bccd211ab0d826392e609"
+  },
+  "fixed_plan": {
+    "bytes": 1273,
+    "sha256": "00c51824b3723f9e03711cf7d4e26b651eb0d7002b13497b7cb91def79eacedb"
+  },
+  "outer_seconds": 120,
+  "prior_supervisor": {
+    "bytes": 3591,
+    "sha256": "4f89ef4193bc45b007fcc142544e277f5799e9175095221c50a7f9101e9828c2"
+  },
+  "scientific_19_files_unchanged": true,
+  "scientific_executions": 0,
+  "source_only_ast_compile": true,
+  "supervisor_changes": "Exact executor/plan/Python hash admission, isolated create-only destinations, new child script name, absolute start+120 wait, SIGKILL whole process group also on unexpected supervisor exception. Collection remains outside execution limit."
+}

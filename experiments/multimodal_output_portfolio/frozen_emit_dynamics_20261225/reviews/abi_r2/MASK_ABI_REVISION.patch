@@ -1,0 +1,35 @@
+--- original/qualification_contracts.py
++++ revision/qualification_contracts.py
+@@ -47,10 +47,10 @@
+         cases.append((name,anchor,p,raw))
+     p={k:v.copy() for k,v in anchor.parameters.items()};p["driver_raw"]=p["driver_raw"].astype(np.float32)
+     cases.append(("non_f64_block",anchor,p,raw))
+-    for name,index,value in (("hidden_pixel",int(reference.core.MISSING[0]),.3),("nonfinite_input",int(reference.core.VISIBLE[0]),float("nan"))):
++    for name,index,value in (("hidden_pixel",int(np.flatnonzero(reference.core.MISSING)[0]),.3),("nonfinite_input",int(np.flatnonzero(reference.core.VISIBLE)[0]),float("nan"))):
+         observed=raw.copy();observed[0,index]=value
+         cases.append((name,anchor,anchor.parameters,observed))
+-    mean=anchor.mean.copy();mean[reference.core.VISIBLE[0]]+=.01
++    mean=anchor.mean.copy();mean[int(np.flatnonzero(reference.core.VISIBLE)[0])]+=.01
+     cases.append(("changed_frozen_mean",replace(anchor,mean=mean),anchor.parameters,raw))
+     changed_signal=reference.signal.FrozenVisibleKernel(anchor.signal.weight,anchor.signal.bias+.01)
+     cases.append(("changed_visible_kernel",replace(anchor,signal=changed_signal),anchor.parameters,raw))
+--- original/synthetic_contexts.py
++++ revision/synthetic_contexts.py
+@@ -8,11 +8,12 @@
+         raise ValueError("Unknown predeclared split")
+     seed, count = SPLITS[name]
+     visible, missing = np.asarray(visible), np.asarray(missing)
+-    if (visible.shape != (32,) or missing.shape != (32,)
+-            or visible.dtype.kind not in "iu" or missing.dtype.kind not in "iu"
+-            or set(map(int,visible)) & set(map(int,missing))
+-            or set(map(int,visible)) | set(map(int,missing)) != set(range(64))):
+-        raise ValueError("The original 32/32 mask is required")
++    expected_visible = ((np.indices((8, 8)).sum(axis=0) % 2) == 0).ravel()
++    if (visible.shape != (64,) or missing.shape != (64,)
++            or visible.dtype.kind != "b" or missing.dtype.kind != "b"
++            or not np.array_equal(visible,expected_visible)
++            or not np.array_equal(missing,~expected_visible)):
++        raise ValueError("The original 64-element boolean checkerboard masks are required")
+     rng = np.random.Generator(np.random.PCG64(seed))
+     observed = np.zeros((count,64),dtype=np.float64)
+     observed[:,visible] = .2+.6*rng.random((count,32))

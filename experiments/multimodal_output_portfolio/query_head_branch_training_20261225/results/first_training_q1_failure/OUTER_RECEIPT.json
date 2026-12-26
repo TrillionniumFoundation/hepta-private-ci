@@ -1,0 +1,36 @@
+{
+  "archive": {
+    "archive": "/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/first_training_q1.original.zip",
+    "archive_record": {
+      "bytes": 5186264,
+      "sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+    },
+    "errors": [],
+    "manifest_members": 1457,
+    "partial_files_are_retained": true,
+    "payload_files": 1456,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "claim_requires_authoritative_exit_code_zero": true,
+  "execution": {
+    "automatic_retry": false,
+    "child_returncode": 1,
+    "child_started": true,
+    "child_terminal": true,
+    "error": {
+      "message": "The unique child failed; retained return code 1",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-only-query-29c21622-20261225-v2/source/experiments/multimodal_output_portfolio/query_head_branch_training_20261225/execution/execute_once.py\", line 90, in main\n    raise RuntimeError(\"The unique child failed; retained return code \"+str(process.returncode))\nRuntimeError: The unique child failed; retained return code 1\n",
+      "type": "RuntimeError"
+    },
+    "finalization_errors_at_execution_record": [],
+    "parent_io_and_scheduler_not_hard_realtime": true,
+    "role": "train",
+    "science_passed": false,
+    "source_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+    "wall_before_archive_seconds": 4.276007428998128
+  },
+  "finalization_errors": [],
+  "passed": false,
+  "total_wall_seconds": 4.4756400438491255
+}

@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/run_initial_fulltree.py", line 186, in main
+    result=modules["qualify_initial_fulltree"].run(meter,fixture,fixture_capture,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/qualify_initial_fulltree.py", line 72, in run
+    base=tree(owner,fixture["embedding"],"dynamic_base")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/qualify_initial_fulltree.py", line 31, in tree
+    actual=core.forward(owner,embedding,fixture["packets"],fixture["kernel"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/ift_patch.py", line 12, in wrapped
+    value=self.meter.call(label,original,*args,**kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/n4_meter.py", line 65, in call
+    try:value=function(*args,**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/initial_field_core.py", line 329, in forward
+    visit((),initial_state,np.zeros(n,dtype="<f8"))
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/initial_field_core.py", line 326, in visit
+    visit(path+((action,sign),),trace.state(TICKS),
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/initial_field_core.py", line 321, in visit
+    trace=q.rollout(owner.body,driven,TICKS,state=state)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/ift_patch.py", line 12, in wrapped
+    value=self.meter.call(label,original,*args,**kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/n4_meter.py", line 36, in call
+    try:self.store.gate()
+        ^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v3/first_qualification_v3/source/n4_retention.py", line 110, in gate
+    raise RuntimeError("Cooperative or failed-storage boundary before next operation")
+RuntimeError: Cooperative or failed-storage boundary before next operation
+

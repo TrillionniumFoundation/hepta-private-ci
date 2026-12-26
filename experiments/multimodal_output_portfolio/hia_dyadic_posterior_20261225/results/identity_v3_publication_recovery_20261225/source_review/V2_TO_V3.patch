@@ -1,0 +1,944 @@
+--- qualification_v2/EXECUTOR_IDENTITY_REVISION.json
++++ qualification_v3/EXECUTOR_IDENTITY_REVISION.json
+@@ -0,0 +1,53 @@
++{
++  "new_scientific_execution": false,
++  "original_failure_sha256": "75f9e3908dd377703f28b0b5a8ea5b92b538bc2a6adbb4b9a3f71b7c8c45ac1a",
++  "precheck": {
++    "full_builder_stages": 11,
++    "namespace_checks": 20,
++    "oracle_native_vm_solver_runs": 0,
++    "protocol_format_rejections": 11,
++    "python_request_checks": 55,
++    "remote_calls": 0,
++    "same_actual_js_request_checks": 55,
++    "synthetic_refs_never_submitted": true
++  },
++  "predecessor_commit": "288ea7c4300c188fe3ce6ea927a352d70eb66b76",
++  "predecessor_source_manifest_sha256": "92d22803bcf5bab612f54472bedfa2f08bade8fbc4241bd3172ba68613779824",
++  "preparation": "one explicitly fresh345/14 preparation only after new source publication and authorization; previous paid preparations preserved, no implicit reuse",
++  "request_key_grammar": "ASCII ndu-hia-posterior16-29c21622-20261225-v[1-9][0-9]* with longest stage appended <=192 bytes",
++  "root_cause": "builder used v2 prefix while unchanged executor hard-coded v1; pretool guard correctly rejected",
++  "schema": "hepta-hia-posterior-executor-identity-revision-v3",
++  "service_policy_changes": 0,
++  "single_identity_source": "PROTOCOL.request_identity.prefix and frozen CONTEXT_PROFILE.catalog_sha256",
++  "source_admission": "verified publication plus exact source manifest SHA and every source/prepared member before importing identity helper",
++  "status": "source_only_pending_publication_and_scientific_authorization",
++  "store_identity": "prefix/source_manifest_sha256/stage/index; all originals separate across versions and source changes",
++  "unchanged_guards": [
++    "11-stage exact tool allowlist",
++    "catalog identity equality",
++    "request byte SHA",
++    "publication commit and source SHA",
++    "durable create-only intent",
++    "same-key observe only",
++    "stop on terminal rejection",
++    "no adoption"
++  ],
++  "unchanged_resources": {
++    "max_candidates": 1,
++    "max_memory_bytes": "268435456",
++    "max_model_tokens": 0,
++    "max_native_wall_ms": 30000,
++    "max_total_wall_ms": 600000
++  },
++  "unchanged_science": {
++    "baseline_native": 345,
++    "baseline_vm": 345,
++    "candidate_native": 345,
++    "candidate_vm": 345,
++    "host_rejection_fixtures": 14,
++    "mathematical_profile": "hepta.hia.binary-symmetric-posterior16.v1",
++    "repetitions": 1,
++    "unique_cases": 345,
++    "warmup": 0
++  }
++}
+--- qualification_v2/EXECUTOR_IDENTITY_REVISION_ZH.md
++++ qualification_v3/EXECUTOR_IDENTITY_REVISION_ZH.md
+@@ -0,0 +1,59 @@
++# v3：单一请求身份与证据存储隔离
++
++## 真实前置失败与修补范围
++
++v1 的 Core、emit、encoding 与 independent lowering 已完成，但唯一 evaluate 返回
++E_HIA_BUDGET；总 context 预算 180 秒未覆盖实际 MCP 多阶段往返。原件、未知费用和
++未完成评价的状态不改。v2 请求总预算改为 600 秒，native 仍 30 秒，执行了新的
++345 组 oracle 与 14 项 host 类型检查。它随后在 source 的本地工具前 guard 失败：
++make_request 使用 v2，保持原字的 mcp_execute 却要求 v1。只读 discovery 完成一次，
++没有 source 上传、context、candidate、emit、proof 或 evaluate 调用。
++
++这不是 Bayes 算术失败，也不是服务资源拒绝。旧 guard 正确阻止了不一致身份。
++先前 v2 静态检查分别核了新请求键和继承执行器，却漏了二者的实际组合；旧审查收据
++保留，不能把现在的增补测试追溯写成当时已完成。PRIOR_V2_PRETOOL_FAILURE.json 是
++原失败原字副本；RESOURCE_ONLY_AMENDMENT 两文件是 v1→v2 的历史预算说明，
++其中 v2 前缀不是本轮运行指令。本轮以 PROTOCOL 和本修订合同为准。
++
++## 一个版本值，两端同一来源
++
++发布的 PROTOCOL.request_identity.prefix 是唯一活动版本值。builder 通过
++identity_contract.expected_identity 读取它及同快照 CONTEXT_PROFILE 的 catalog。
++executor 在验证 publication、source manifest 原 SHA、每个 source/prepared 成员后，
++才从这个已验证快照读取同一函数的期望身份。实际 JavaScript guard 继续固定 11 个
++stage/tool 映射，并逐项核 request key、catalog 与 tool；它没有通配工具入口。
++
++prefix 必须是固定 ASCII grammar 且最长 stage 拼接后不超 192 字节。
++对尾换行、非法 stage、错误 tool/catalog、旧版本 keys 的拒绝没有放宽。
++调用前仍先 create-only 保存 intent/request/started 并 fsync；accepted/unknown 仅观察
++原 key，发现 completed/rejected 后不可再调用；没有自动重试或 adoption。
++
++原 functions store 只用 stage/index 会在不同资格中覆盖同名快捷键。本轮原件键明确为
++prefix/source_manifest_sha256/stage/index。每个真实结果回传它的 response_store_key，
++读取只用该键；旧 v1 stage 快捷键不是 v2 或 v3 的结果。每次入口先清空活动键指针，
++若 guard 失败，不能把前次活动键误认为本次调用。
++
++## 实际离线成对检查
++
++identity_precheck 只构造合成 artifact references，绝不提交它们，也不伪造发布回执。
++它调用真实 builder 的全部 11 个 stage，分别产生正确身份、旧 v1、旧 v2、错误 catalog、
++错误 tool 五种输入，Python 检查 55 项；又抽取实际 executor 正在调用的纯 JS guard，
++检查相同 55 项、20 个 namespace 项、11 个非法 protocol 身份。
++原输入、逐项结果、JavaScript 原 stdout/stderr 和第一异常前缀先保存；timeout 前缀也保留。
++这不是 mock HIA 执行，不运行 oracle/prepare/ELF/VM/solver，也不证明服务必会准入。
++
++首次离线预检 2026-12-25T20:10:02Z 实际 exit 0、wall 0.402998288 秒。
++完整结果在外置 identity_precheck_first_v1；原证据绑定实际被测源的 SHA。
++此后只有本文与 source manifest 的元数据完成，不改变被测构造器/guard/协议/资源。
++
++## 新 prepare 和后续实际执行
++
++完整 Git 发布与新授权后，才做新源闭包下的一次 fresh prepare，实际再计 345/14。
++它不是复用 v2，不是零成本，也不覆盖 v2 的付费准备。原数学/HIA/workload/oracle、
++objective/cost、600 秒 context、30 秒 native、单 candidate、warmup 0、repetition 1
++都未变化。所有阶段 keys 为 v3，新建空 references/calls/retained 目录。
++正常 discovery/admission 仍必需；先看每项真实 claim 和 lowering 原证据，再提交评价。
++额外诊断与完整批量归档在终态后进行。未知只观察原操作，首次拒绝保留，不自行换参重发。
++
++本轮仍只声称整数有理 Bayes 原语的待执行资格；没有 HIA 浮点、全 400 物理、学习策略、
++硬件加速或生产采用结论。服务实际 ledger 未给出的费用仍为未知。
+--- qualification_v2/PRIOR_V2_PRETOOL_FAILURE.json
++++ qualification_v3/PRIOR_V2_PRETOOL_FAILURE.json
+@@ -0,0 +1,17 @@
++{
++  "schema": "hepta-hia-posterior-v2-executor-pretool-refusal-v1",
++  "source_commit": "288ea7c4300c188fe3ce6ea927a352d70eb66b76",
++  "source_manifest_sha256": "92d22803bcf5bab612f54472bedfa2f08bade8fbc4241bd3172ba68613779824",
++  "stage": "source",
++  "observed_error": "Error: request differs from frozen tool/key/catalog",
++  "stack": "at eval (eval at <anonymous> (exec_main.mjs:10:7), <anonymous>:53:9)\n    at async exec_main.mjs:10:1",
++  "failure_location": "frozen mcp_execute.mjs pretool request identity check",
++  "source_uploaded": false,
++  "context_created": false,
++  "candidate_imported": false,
++  "emit_proof_evaluate_calls": 0,
++  "prepare_completed": true,
++  "first_failure_preserved": true,
++  "retry_or_guard_bypass": false,
++  "recorded_utc": "2026-12-25T20:01:15.607Z"
++}
+--- qualification_v2/PROTOCOL.json
++++ qualification_v3/PROTOCOL.json
+@@ -54,6 +54,20 @@
+     "source_change": "requires a new reviewed immutable source freeze",
+     "unknown": "retain original request/key and observe the original operation"
+   },
++  "identity_precheck": {
++    "fixture_refs_are_synthetic_never_submitted": true,
++    "full_builder_stages": 11,
++    "remote_calls": 0,
++    "request_cases_per_stage": [
++      "valid",
++      "old_v1_key",
++      "old_v2_key",
++      "catalog_mismatch",
++      "tool_mismatch"
++    ],
++    "same_js_guard_as_executor": true,
++    "scientific_matrix_or_oracle_run": false
++  },
+   "mathematics": {
+     "d": "n+other",
+     "event_mass": "d/256",
+@@ -90,6 +104,12 @@
+     "outcome": "E_HIA_BUDGET at context before completed evaluation",
+     "source_manifest_sha256": "e16ac49c846a204cdef3b5d6fed5c29cc33af382eeeffb68c187f64dfd06c970"
+   },
++  "predecessor_v2": {
++    "commit": "288ea7c4300c188fe3ce6ea927a352d70eb66b76",
++    "outcome": "source-stage local executor prefix guard rejected before any source upload/context",
++    "source_manifest_sha256": "92d22803bcf5bab612f54472bedfa2f08bade8fbc4241bd3172ba68613779824"
++  },
++  "preparation_strategy": "After new publication and explicit execution authorization, one fresh preparation is allowed and charged; previous v1/v2 preparation originals remain retained. No silent evidence rebind.",
+   "profile": "hepta.hia.binary-symmetric-posterior16.v1",
+   "proof": {
+     "bayes_specification": "separate written algebra plus independent direct-product/Fraction finite oracle",
+@@ -120,12 +140,14 @@
+     "required_native_method": "independent_safe_core_machine_validation",
+     "semantic_claim": "conditional all-input Core-to-native refinement in the independent model only if the actual proof passes"
+   },
+-  "qualification_revision": "resource-only wall600-v2; prior wall180-v1 remains terminal budget refusal",
++  "qualification_revision": "single identity-source and namespaced executor v3; wall600 unchanged",
+   "request_identity": {
+     "all_stages_new": true,
+     "old_context_or_receipts_reused": false,
+-    "prefix": "ndu-hia-posterior16-29c21622-20261225-v2",
+-    "references_initial_state": "empty object in a fresh directory"
++    "prefix": "ndu-hia-posterior16-29c21622-20261225-v3",
++    "references_initial_state": "empty object in a fresh directory",
++    "single_version_source": "this PROTOCOL.request_identity.prefix; both builder and executor consume the verified snapshot",
++    "store_namespace": "prefix/source_manifest_sha256/stage/observation_index"
+   },
+   "scheduling": {
+     "automatic_retry": false,
+@@ -134,7 +156,7 @@
+     "context_wall_includes_interaction_and_observation_gaps": true,
+     "service_limits_or_policy_changed": false
+   },
+-  "schema": "hepta-hia-binary-symmetric-posterior16-qualification-v2",
++  "schema": "hepta-hia-binary-symmetric-posterior16-qualification-v3",
+   "scope": "One exact integer/rational Bayes primitive for binary symmetric likelihoods. No model, training, controller fee, production adoption, or floating arithmetic.",
+   "source": {
+     "actual_admission_and_native_proof_pending": true,
+--- qualification_v2/RUN_FIRST_QUALIFICATION.md
++++ qualification_v3/RUN_FIRST_QUALIFICATION.md
+@@ -1,26 +1,37 @@
+-# 资源修订 v2 的唯一资格执行合同
++# 单一身份源 v3 的唯一资格执行合同
+ 
+ 本文件是执行计划，不是执行结果。先由 root 完整审读、发布并回读核对
+ `SOURCE_MANIFEST.json`，然后才允许 prepare、MCP source import、证明、emit 与 evaluate。
+ 当前源码只做过文档/JSON/AST 静态检查时，不得写成已经通过数学或原生资格。
+ 
+ 
+-## 0. 与已终止 v1 的关系
++## 0. 两次原失败与 v3 的边界
+ 
+-v1 在发布后完成了 Core、emit、encoding 和独立 lowering，随后唯一 evaluate 返回
+-`E_HIA_BUDGET`；原完整拒绝母档与实际时间差见 `PRIOR_REFUSAL_PUBLIC_RECEIPT.json`
+-及 `RESOURCE_ONLY_AMENDMENT.json`。本目录是经过新发布和新授权后才执行的 v2，
+-不是对原 key 的自动重试，不覆盖 v1，也不把旧证明或旧上下文当作 v2 的返回。
++v1 的唯一评价因 context 总墙钟180000ms到期而拒绝；完整原件、已完成证明与
++未知费用均保留。v2只把总墙钟改为600000ms并声明新keys，已经完成一次
++345组精确oracle和14个host类型检查，却在source阶段调用工具前被executor拒绝：
++builder用v2，executor遗留v1常量。v2没有上传source，没有创建context，
++没有import/emit/proof/evaluate；只读manifest discovery不属于数值执行。
+ 
+-唯一数值资源变更是总 context wall 从 180000 到 600000 ms；native wall
+-仍为 30000 ms，1 candidate、345 cases、warmup 0、repetitions 1 和全部数学源码保持。
+-所有 stage 的 key 均为 v2，新 prepare、calls、retained、references 目录必须独立。
+-首次 references 为 `{}`，只能逐步接收本 v2 实际返回，不能装入 v1 artifact receipts。
++本v3不改旧版本。总墙钟600000/native30000ms、1candidate、345固定矩阵和全部
++数学核保持。唯一版本值来自已发布`PROTOCOL.request_identity.prefix`，
++`identity_contract.py`为builder和executor产生期望身份。catalog来自同一
++已验证source snapshot内的CONTEXT_PROFILE。实际工具名单仍固定11stage。
++executor还显式核source manifest的原SHA与所有成员，不能只信一个可改的本地路径。
+ 
+-总 wall 从服务创建 context 开始计入交互、观察和编排，不能视为纯核执行时间。
+-依旧先核每个 claim 和原 lowering evidence，再提交评价；不删减这些检查。
+-补充归档、额外诊断与完整原件批量回读安排在唯一评价结束后，避免主动消耗其预算。
+-正常准入拒绝、未知状态、部分输出和终止处理仍使用下述原规则。
++全stage使用v3 keys，prepare/calls/references/retained目录均新建。
++functions store原件键为prefix/source_manifest/stage/index；旧证据不会因stage同名被覆盖。
++本轮实际返回的response_store_key才是读取该响应的键，不能读取以前的stage快捷键。
++
++发布前可以只执行明确不含远端调用的`identity_precheck.py`：真实request builder的
++11stage分别检查正确身份、旧v1/v2 key、错误tool/catalog；运行实际executor内同一纯JS
++守卫片段，并核namespace隔离和非法身份。其artifact refs明确是永不提交的合成数据，
++不冒充真实服务返回，不运行prepare/oracle/native/VM/solver。
++
++完整发布与新授权后才明确做一次fresh prepare。这次再算345/14是新源闭包准入，
++记录实际计数和费用，绝不写成复用旧结果或零成本；旧v2 prepare原件保持不变。
++后续各claim及lowering原证据仍先核验，补充诊断与完整批量归档放到唯一评价终态后。
++未知沿原请求观察；拒绝保留并停止，不自动换参或再建context。
+ 
+ ## 1. 发布与资源前置
+ 
+@@ -28,7 +39,7 @@
+ 40 位完整 `commit`、`source_manifest_sha256`、`publication_verified: true`。
+ 它必须来自实际 Git 回读，不是本源码自造的授权。
+ 仓库为 `TrillionniumFoundation/hepta-private-ci`，目录为
+-`experiments/multimodal_output_portfolio/hia_dyadic_posterior_20261225/qualification_v2`。
++`experiments/multimodal_output_portfolio/hia_dyadic_posterior_20261225/qualification_v3`。
+ 
+ 执行前通过正常只读 discovery 确认 catalog 与所有 profile SHA 仍与
+ [CONTEXT_PROFILE.json](CONTEXT_PROFILE.json) 相同；保留实际响应。
+@@ -105,7 +116,7 @@
+ 所有 queries、solver/checker 身份、假设、未证明项和 deadline 状态保留。
+ unsupported、unknown、timeout、refuted 或缺失证据均停止，不替换为有限测试通过。
+ 
+-request key 前缀固定为 `ndu-hia-posterior16-29c21622-20261225-v2`，
++request key 前缀固定为 `ndu-hia-posterior16-29c21622-20261225-v3`，
+ 后接 stage。accepted/unknown 时只跟随原返回 job/operation 或相同请求身份观察；
+ 不把另一个 key 当作恢复。明确 rejected 后也不自行修改参数重发，本轮保留首次失败交审。
+ 
+--- qualification_v2/SOURCE_MANIFEST.json
++++ qualification_v3/SOURCE_MANIFEST.json
+@@ -1,225 +1,214 @@
+ {
+-  "execution_status_at_authoring": "not_executed",
++  "execution_status_at_authoring": "offline_identity_precheck_passed; scientific_prepare_import_emit_proof_evaluate_not_executed",
+   "files": [
+     {
+       "bytes": 4948,
+-      "git_blob_sha1": "c5fb5645d3c41ab848df8ba697a63543233474b0",
+       "path": "CAPABILITY_BOUNDARY_ZH.md",
+       "sha256": "838d14d578d1debc6526701ec628983061382f9d7f9ad0b3d14d21d0e981b37c"
+     },
+     {
+       "bytes": 1276,
+-      "git_blob_sha1": "f66d3bf59fa801d70dddbc985d7fbafa9a1e1018",
+       "path": "CONTEXT_PROFILE.json",
+       "sha256": "7790443ed5dbb9c95477badce290fd9269c83db0e893d10b61ab3ab7bf196576"
+     },
+     {
+       "bytes": 2530,
+-      "git_blob_sha1": "27a80a6dfd4a85d34b5b948bf7e352d2eb3bb2f1",
+       "path": "CONTEXT_TOOL_SCHEMA_OBSERVATION.json",
+       "sha256": "a29752265bb9815fab69b4ef0573959a3c596a45c743061c76d3172c857838ae"
+     },
+     {
+       "bytes": 226,
+-      "git_blob_sha1": "5c4a15c581ea7c1d5b9353bd9763fb38927f2729",
+       "path": "COST_POLICY.json",
+       "sha256": "b8e892129fd0d411fe3c3db04d5726cdf2f315b4c4cc27201bd5f4967c6a92ec"
+     },
+     {
+       "bytes": 2858,
+-      "git_blob_sha1": "a0892dfcaa9f13757644855e9ad7b0c7ee5cd6a4",
+       "path": "DISCOVERY_BINDING.json",
+       "sha256": "2fe96ecb097a50c0ba6e29a7e910980aabfc9a0bb202e0784153ff44dff078db"
+     },
+     {
++      "bytes": 2335,
++      "path": "EXECUTOR_IDENTITY_REVISION.json",
++      "sha256": "52ec1a781eaf1189159702614070327aee9718d5a90e9ba82d59fa1175387321"
++    },
++    {
++      "bytes": 4246,
++      "path": "EXECUTOR_IDENTITY_REVISION_ZH.md",
++      "sha256": "db5d3723cddac3373e4d795bcfa1062af56e423c39035f5a24b32d8f0b660e51"
++    },
++    {
+       "bytes": 1304,
+-      "git_blob_sha1": "053270583dd4972da5b402253dcd89bf2fb0cab9",
+       "path": "HISTORICAL_F32_SCOPE.json",
+       "sha256": "45fec684cd00e2f6470c2e9f2e0fded50af01f12bb91835279ed34dfa15972df"
+     },
+     {
+       "bytes": 292,
+-      "git_blob_sha1": "7768dc109bb496413219516e45ec5e0b398fe6c6",
+       "path": "OBJECTIVE.json",
+       "sha256": "1a26a5721aab1ee698eab8e5b43663354489553adc58f455da32b7d651d023c8"
+     },
+     {
+       "bytes": 3940,
+-      "git_blob_sha1": "8d5302322eb28bb40d22c9343546ba65fdf4c78a",
+       "path": "PRIOR_REFUSAL_PUBLIC_RECEIPT.json",
+       "sha256": "c298216f75ae6fef3cf4af12dab7b976060c7c7ae4d2b55e04eae7f0026d8f05"
+     },
+     {
+-      "bytes": 6282,
+-      "git_blob_sha1": "ddbf4e1e3009a9cf579aeed3c951c75f1a05e5ac",
++      "bytes": 784,
++      "path": "PRIOR_V2_PRETOOL_FAILURE.json",
++      "sha256": "75f9e3908dd377703f28b0b5a8ea5b92b538bc2a6adbb4b9a3f71b7c8c45ac1a"
++    },
++    {
++      "bytes": 7349,
+       "path": "PROTOCOL.json",
+-      "sha256": "385ad2283b9a75897b8c65e695d63bcb57dfd3335c6589b54c3cf8717cac1157"
++      "sha256": "c01819b4e327d222766950e616845687214046aa897b110646d283d3a82785bb"
+     },
+     {
+       "bytes": 2513,
+-      "git_blob_sha1": "d3a456c5e11a21e81bc515091334d7d27323f71e",
+       "path": "RESOURCE_ONLY_AMENDMENT.json",
+       "sha256": "67b29f2c8d408d4b61148fc39707aeafda94996199ae26313791d8d629fad047"
+     },
+     {
+       "bytes": 2535,
+-      "git_blob_sha1": "554db06683bd4ee61ba8942b678a0d51b2ae50a2",
+       "path": "RESOURCE_ONLY_AMENDMENT_ZH.md",
+       "sha256": "ad4b8797742027d8d922b58996296431098e232a954371d04809b569b0d0b9e0"
+     },
+     {
+-      "bytes": 11459,
+-      "git_blob_sha1": "df182bbe3e1431795aef25a99cd353250ce01199",
++      "bytes": 12279,
+       "path": "RUN_FIRST_QUALIFICATION.md",
+-      "sha256": "88735bc7d2dbb193de5769d90188585d6442aa5b9053905a695b775c74eee24f"
++      "sha256": "3f5606c9a69d7b92d24c2dfb4ec4ce4d05224e6747dacbbb6627f3ac687876da"
+     },
+     {
+       "bytes": 5395,
+-      "git_blob_sha1": "78a7d1d2cae1d5960d94cf4b5ae5a3bbb4f78d15",
+       "path": "THEORY_ZH.md",
+       "sha256": "c527b13ec8c18ff810c62b7622f74083170dd42b468a988158feeaf295577a7f"
+     },
+     {
+       "bytes": 33520,
+-      "git_blob_sha1": "b8810484a3da369484bd9ae00ae4b7aee9ad4a73",
+       "path": "WORKLOAD.json",
+       "sha256": "6651b2493506822b48d2bcd9723d456ae4f1df9d9145beb477e176bc61597157"
+     },
+     {
+       "bytes": 290,
+-      "git_blob_sha1": "e443ebd8a501d7d3840072221e9613010b0cc0b6",
+       "path": "discovery_exact/artifact.txt",
+       "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+     },
+     {
+       "bytes": 9236,
+-      "git_blob_sha1": "343bb1586547965232f85fa3ba57141aead69cf5",
+       "path": "discovery_exact/assembly_grammar.txt",
+       "sha256": "412afc4f48318cc3a8ec5c9c5aeeaa2f4d2a66cc654849a0f14ce6a083ff2732"
+     },
+     {
+       "bytes": 1843,
+-      "git_blob_sha1": "18a4af739b79f0b30cc0fb1a58bedcda7563df02",
+       "path": "discovery_exact/backend.txt",
+       "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+     },
+     {
+       "bytes": 514,
+-      "git_blob_sha1": "16842f1ebabf3ea796800f4d8dbbcc70d248f6fe",
+       "path": "discovery_exact/compiler.txt",
+       "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+     },
+     {
+       "bytes": 56879,
+-      "git_blob_sha1": "057c4874d37f9a42ae0bf749680987f18ae1dd97",
+       "path": "discovery_exact/core_language.txt",
+       "sha256": "3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65"
+     },
+     {
+       "bytes": 757,
+-      "git_blob_sha1": "345cc73d5d1afd932a54f696a98766fa8efb2af0",
+       "path": "discovery_exact/cost_policy_schema.txt",
+       "sha256": "ee3a4252feca5e550148db8cf5310c3e3b0b29ef872394ec45d5ae3ad8839972"
+     },
+     {
+       "bytes": 1162,
+-      "git_blob_sha1": "c8708bbfd1b03e98c867f255a1d829269f00e183",
+       "path": "discovery_exact/examples.txt",
+       "sha256": "0e473d21aecff3eebb9760cd10debff8d3894014db379e2d85281d53a5ea33e9"
+     },
+     {
+       "bytes": 582,
+-      "git_blob_sha1": "ad44769af9d62e47aa3ad18298241f9530057426",
+       "path": "discovery_exact/lowering.txt",
+       "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+     },
+     {
+       "bytes": 15132,
+-      "git_blob_sha1": "d761675a5004d402b81ce520200f5e41fdcfe3b3",
+       "path": "discovery_exact/machine_validation.txt",
+       "sha256": "4c679d0e198c3b0b3b8f81c02b03626d4179405955f3f474aa7f67e2b1f9381e"
+     },
+     {
+       "bytes": 7048,
+-      "git_blob_sha1": "066bd46ae5f32fb0cdca2e13d824b18d9f1a03f3",
+       "path": "discovery_exact/manifest_read.txt",
+       "sha256": "d05cf5c78bed8da1cb9486f307097e4a2303780dd76da1c7ee44bafbee08969c"
+     },
+     {
+       "bytes": 612,
+-      "git_blob_sha1": "1117626dc99125cc7c9d0876bb10674e322d0a65",
+       "path": "discovery_exact/objective_schema.txt",
+       "sha256": "d4a9b4f4db91f673c6ea7456600c7e326f9a9e9f6b76d084917d94d260a72894"
+     },
+     {
+       "bytes": 1355,
+-      "git_blob_sha1": "1db47ddfd54148af8c0b921d45084e65a5d3c103",
+       "path": "discovery_exact/proof_contract.txt",
+       "sha256": "ac47613dcc4700dbef3ad1fd42a5e4c42efe953ff0c38f73891b52189376883c"
+     },
+     {
+       "bytes": 256,
+-      "git_blob_sha1": "efa6014767a783360f1fc02ef87ee988f776d3a7",
+       "path": "discovery_exact/target.txt",
+       "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+     },
+     {
+       "bytes": 2329,
+-      "git_blob_sha1": "ae6feb715eee6bf8333a90a2f7dbbd5bd39e37c4",
+       "path": "discovery_exact/validation.txt",
+       "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+     },
+     {
+       "bytes": 1008,
+-      "git_blob_sha1": "a831a35c677ec286e42c3d2e01ee2147c1c6d348",
+       "path": "discovery_exact/workload_schema.txt",
+       "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4"
+     },
+     {
+-      "bytes": 4902,
+-      "git_blob_sha1": "716e6d181b94b6211b44a9bae0e4b41c90dd707d",
++      "bytes": 1994,
++      "path": "identity_contract.py",
++      "sha256": "b097e465fe655ce8ae7218e823398ddd7af57e78ba62a71150d110a58d040ad0"
++    },
++    {
++      "bytes": 10345,
++      "path": "identity_precheck.py",
++      "sha256": "e59a131e32c1837d241abb4b8a1013c77e9e15f2967ad61171068a52bdd5fa00"
++    },
++    {
++      "bytes": 5145,
+       "path": "make_request.py",
+-      "sha256": "93666942a137a891258a399cf625cc0b1bbfd571e84f9b3f0650585074ebd0a3"
+-    },
+-    {
+-      "bytes": 5930,
+-      "git_blob_sha1": "d59c6095c0f0a478cb2086536e54df7ac3ce3747",
++      "sha256": "88e7186b98fabec68e0fdd0105e32d429f9e63e19f8ed4c77db625c96774d215"
++    },
++    {
++      "bytes": 8277,
+       "path": "mcp_execute.mjs",
+-      "sha256": "9efe564ad21bb0290d5d88c3e055be790fbd6e8c822b4081ae45fffa385e8599"
++      "sha256": "8cac32d6c8a597e442841719a7d9eef04ec9ac23344cb3ec935ed4bd6817ecf8"
+     },
+     {
+       "bytes": 2425,
+-      "git_blob_sha1": "2a65dcd8231e4173edbfe2467e8685b645c6a0cb",
+       "path": "posterior16.hia",
+       "sha256": "55c6c66954ab47fafebdda7405ff8ecf267155c89ff0d69c9ee18206a4e3b55d"
+     },
+     {
+       "bytes": 3729,
+-      "git_blob_sha1": "21c78d01144eac058c407dc716252831559dd5b4",
+       "path": "posterior_contract.py",
+       "sha256": "de8adc673b0b3ee4b94a826d198779a24c07ae9b51f7cc6c0bfe9270ed615665"
+     },
+     {
+       "bytes": 4754,
+-      "git_blob_sha1": "2ba4e2de3e1ecddfc9c411a3cc9f545ba8bb3c2f",
+       "path": "prepare_qualification.py",
+       "sha256": "1a958f6a0bedc5d043c1e78873a90da9278cea4c9e16e609b25915785f1e52e6"
+     },
+     {
+       "bytes": 3848,
+-      "git_blob_sha1": "4ae786c83741b9b32ed0b5eb989436b0852abc70",
+       "path": "qualification_io.py",
+       "sha256": "13f23b54b65d3150dabd18c8d259ca997bd1f4ae17eb153fcba617a8564bc8e3"
+     },
+     {
+       "bytes": 14453,
+-      "git_blob_sha1": "86690414c9e9819387ede741803b03e7b0faddd9",
+       "path": "verify_retained_results.py",
+       "sha256": "7dd5ede3c18b60278b4652a91e43bb491212ed05e7fe4a7e8d79ec91826ac556"
+     }
+   ],
+-  "predecessor_source_manifest_sha256": "e16ac49c846a204cdef3b5d6fed5c29cc33af382eeeffb68c187f64dfd06c970",
++  "predecessor_source_manifest_sha256": "92d22803bcf5bab612f54472bedfa2f08bade8fbc4241bd3172ba68613779824",
+   "profile": "hepta.hia.binary-symmetric-posterior16.v1",
+-  "qualification_revision": "resource-only wall600-v2",
++  "qualification_revision": "single request identity and isolated store v3, wall600 unchanged",
+   "schema": "hepta-hia-posterior-source-manifest-v1"
+ }
+--- qualification_v2/identity_contract.py
++++ qualification_v3/identity_contract.py
+@@ -0,0 +1,44 @@
++"""Pure request identity from the one published protocol; no tool capability."""
++import re
++from pathlib import Path
++
++from qualification_io import read_json
++
++TOOLS = {
++    "source": "hia_artifact", "workload": "hia_artifact",
++    "objective": "hia_artifact", "cost": "hia_artifact",
++    "context": "hia_context", "candidate": "hia_candidate",
++    "core_verify": "hia_verify", "emit": "hia_emit",
++    "encoding": "hia_verify", "lowering": "hia_verify",
++    "evaluate": "hia_evaluate",
++}
++STAGES = tuple(TOOLS)
++PREFIX_PATTERN = r"ndu-hia-posterior16-29c21622-20261225-v[1-9][0-9]*"
++
++
++def identity_from_documents(stage, protocol, profile):
++    if stage not in TOOLS:
++        raise ValueError("unsupported frozen identity stage")
++    prefix = protocol["request_identity"]["prefix"]
++    if type(prefix) is not str or re.fullmatch(PREFIX_PATTERN, prefix) is None:
++        raise ValueError("invalid protocol request identity prefix")
++    if len(prefix.encode("ascii")) + 1 + max(map(len, STAGES)) > 192:
++        raise ValueError("protocol request identity exceeds tool key bound")
++    catalog = profile["catalog_sha256"]
++    if type(catalog) is not str or re.fullmatch("[0-9a-f]{64}", catalog) is None:
++        raise ValueError("invalid published catalog identity")
++    return {"prefix": prefix, "request_key": prefix + "/" + stage,
++            "catalog_sha256": catalog, "tool": "mcp__codex_apps__h_" + TOOLS[stage]}
++
++
++def expected_identity(stage, source):
++    source = Path(source)
++    return identity_from_documents(stage, read_json(source / "PROTOCOL.json"),
++                                   read_json(source / "CONTEXT_PROFILE.json"))
++
++
++def validate_request_identity(request, expected):
++    if (request.get("tool") != expected["tool"]
++            or request.get("arguments", {}).get("request_key") != expected["request_key"]
++            or request.get("arguments", {}).get("catalog_sha256") != expected["catalog_sha256"]):
++        raise ValueError("request differs from frozen tool/key/catalog")
+--- qualification_v2/identity_precheck.py
++++ qualification_v3/identity_precheck.py
+@@ -0,0 +1,185 @@
++"""Exercise real request construction and the executor's pure identity guard.
++
++Synthetic artifact references are data fixtures only. No MCP, oracle, prepare,
++ELF, VM, proof, model, or remote process is invoked by this local precheck.
++"""
++import argparse
++import copy
++import hashlib
++import json
++from pathlib import Path
++import shutil
++import subprocess
++
++from identity_contract import STAGES, expected_identity, identity_from_documents
++from identity_contract import validate_request_identity
++from make_request import build_payload
++from qualification_io import create_bytes, create_json, read_json
++
++
++NODE_DRIVER = r"""
++import fs from 'node:fs';
++const input = JSON.parse(fs.readFileSync(0, 'utf8'));
++let failed = false;
++for (const item of input.cases) {
++  let accepted = false, error = null;
++  try { checkedRequestIdentity(item.stage, item.request, item.expected); accepted = true; }
++  catch (exc) { error = String(exc); }
++  const row = {kind:'request', id:item.id, accepted, expected_accept:item.accept, error};
++  process.stdout.write(JSON.stringify(row) + '\n');
++  if (accepted !== item.accept) { failed = true; break; }
++}
++if (!failed) {
++  for (const item of input.namespace_cases) {
++    let accepted = false, actual = null, error = null;
++    try { actual = requestStoreKey(...item.arguments); accepted = true; }
++    catch (exc) { error = String(exc); }
++    const pass = accepted === item.accept && (!accepted || actual === item.expected);
++    process.stdout.write(JSON.stringify({kind:'namespace', id:item.id, accepted, actual,
++      expected_accept:item.accept, pass, error}) + '\n');
++    if (!pass) { failed = true; break; }
++  }
++}
++process.exitCode = failed ? 1 : 0;
++"""
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent)
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    args.output.mkdir(parents=True, exist_ok=False)
++    phase = "fixture_construction"
++    try:
++        source = args.source
++        protocol = read_json(source / "PROTOCOL.json")
++        profile = read_json(source / "CONTEXT_PROFILE.json")
++        names = ("source", "workload", "objective", "cost", "candidate",
++                 "native_artifact", "core_receipt", "build_receipt",
++                 "encoding_receipt", "lowering_receipt")
++        inputs = {"source": "posterior16.hia", "workload": "WORKLOAD.json",
++                  "objective": "OBJECTIVE.json", "cost": "COST_POLICY.json"}
++        references = {}
++        for name in names:
++            identity = hashlib.sha256(("synthetic-identity-only/" + name).encode()).hexdigest()
++            digest = hashlib.sha256((source / inputs[name]).read_bytes()).hexdigest() if name in inputs else identity
++            references[name] = {"id": "a-" + identity[:32], "sha256": digest,
++                                "uri": "hia://synthetic-identity-only/" + identity}
++        references["context"] = {"id": "ctx-synthetic-identity-only", "sha256": "a" * 64}
++        cases = []
++        for stage in STAGES:
++            expected = expected_identity(stage, source)
++            request = build_payload(stage, source, source / "WORKLOAD.json", references)
++            for variant in ("valid", "old_v1_key", "old_v2_key", "catalog_mismatch", "tool_mismatch"):
++                current = copy.deepcopy(request)
++                if variant.startswith("old_"):
++                    version = "v1" if variant == "old_v1_key" else "v2"
++                    current["arguments"]["request_key"] = "ndu-hia-posterior16-29c21622-20261225-" + version + "/" + stage
++                elif variant == "catalog_mismatch":
++                    current["arguments"]["catalog_sha256"] = "0" * 64
++                elif variant == "tool_mismatch":
++                    current["tool"] = "mcp__codex_apps__h_hia_adopt"
++                cases.append({"id": stage + "/" + variant, "stage": stage,
++                              "request": current, "expected": expected, "accept": variant == "valid"})
++        prefix = protocol["request_identity"]["prefix"]
++        manifest = "b" * 64
++        namespace_cases = []
++        for stage in STAGES:
++            namespace_cases.append({"id": stage, "arguments": [prefix, manifest, stage, 0],
++                                    "accept": True, "expected": "hia_posterior_original/" + prefix + "/" + manifest + "/" + stage + "/0"})
++        variants = ((prefix.replace("-v3", "-v2"), manifest, "source", 0),
++                    (prefix, "c" * 64, "source", 0), (prefix, manifest, "source", 1))
++        for index, values in enumerate(variants):
++            namespace_cases.append({"id": "distinct/" + str(index), "arguments": list(values), "accept": True,
++                                    "expected": "hia_posterior_original/" + values[0] + "/" + values[1] + "/" + values[2] + "/" + str(values[3])})
++        invalid = ((prefix + "\n", manifest, "source", 0), (prefix, manifest + "\n", "source", 0),
++                   (prefix, manifest, "constructor", 0), (prefix, manifest, "source", -1),
++                   (prefix, manifest, "source", 100), (prefix, manifest, "source", "0"))
++        for index, values in enumerate(invalid):
++            namespace_cases.append({"id": "reject/" + str(index), "arguments": list(values), "accept": False})
++        assert len(cases) == 55 and len(namespace_cases) == 20
++        assert len({x["expected"] for x in namespace_cases if x["accept"]}) == 14
++        fixtures = {"scope": "synthetic request-construction and identity checks; references never submitted",
++                    "cases": cases, "namespace_cases": namespace_cases}
++        create_json(args.output / "INPUTS.original.json", fixtures)
++        phase = "python_identity_guard"
++        python_rows = []
++        for case in cases:
++            try:
++                validate_request_identity(case["request"], case["expected"])
++                accepted = True
++            except ValueError:
++                accepted = False
++            row = {"id": case["id"], "accepted": accepted, "expected_accept": case["accept"]}
++            python_rows.append(row)
++            create_json(args.output / "python_rows" / (str(len(python_rows)).zfill(3) + ".json"), row)
++            if accepted != case["accept"]:
++                raise RuntimeError("Python identity mismatch: " + case["id"])
++        phase = "protocol_format_guard"
++        invalid_docs = []
++        bad_prefixes = ["", "../v3", prefix + "\n", prefix.replace("-v3", "-v03"),
++                        "ndu-hia-posterior16-29c21622-20261225-v" + "9" * 200, 3]
++        for bad in bad_prefixes:
++            document = copy.deepcopy(protocol)
++            document["request_identity"]["prefix"] = bad
++            invalid_docs.append(("source", document, profile))
++        for bad in ("g" * 64, "a" * 63, None):
++            document = copy.deepcopy(profile)
++            document["catalog_sha256"] = bad
++            invalid_docs.append(("source", protocol, document))
++        for stage in ("adopt", "constructor"):
++            invalid_docs.append((stage, protocol, profile))
++        create_json(args.output / "INVALID_IDENTITY_DOCUMENTS.original.json", invalid_docs)
++        for values in invalid_docs:
++            try:
++                identity_from_documents(*values)
++            except ValueError:
++                continue
++            raise RuntimeError("malformed protocol identity accepted")
++        phase = "same_executor_javascript_guard"
++        executor = (source / "mcp_execute.mjs").read_text()
++        begin, end = "// BEGIN_PAIRED_IDENTITY_GUARD", "// END_PAIRED_IDENTITY_GUARD"
++        assert executor.count(begin) == executor.count(end) == 1
++        guard = executor.split(begin, 1)[1].split(end, 1)[0]
++        assert executor.count("checkedRequestIdentity(config.stage, request, expected)") == 1
++        assert executor.count("requestStoreKey(expected.prefix, config.source_manifest_sha256, config.stage, record.index)") == 1
++        code = guard + NODE_DRIVER
++        create_bytes(args.output / "SAME_EXECUTOR_GUARD.mjs", code.encode())
++        node = shutil.which("node")
++        if node is None:
++            raise RuntimeError("Node is required for the real JavaScript guard precheck")
++        try:
++            result = subprocess.run([node, "--input-type=module", "-e", code],
++                                    input=json.dumps(fixtures).encode(), capture_output=True, timeout=20)
++        except subprocess.TimeoutExpired as exc:
++            create_bytes(args.output / "node.stdout.original.jsonl", exc.stdout or b"")
++            create_bytes(args.output / "node.stderr.original.txt", exc.stderr or b"")
++            raise
++        create_bytes(args.output / "node.stdout.original.jsonl", result.stdout)
++        create_bytes(args.output / "node.stderr.original.txt", result.stderr)
++        if result.returncode != 0:
++            raise RuntimeError("same executor JavaScript guard failed")
++        rows = [json.loads(line) for line in result.stdout.splitlines()]
++        assert len(rows) == 75
++        for case, row in zip(cases, rows[:55], strict=True):
++            assert case["id"] == row["id"] and row["accepted"] == case["accept"]
++        assert all(row["pass"] for row in rows[55:])
++        identities = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
++                      for path in (source / "make_request.py", source / "identity_contract.py",
++                                   source / "mcp_execute.mjs", source / "PROTOCOL.json", source / "CONTEXT_PROFILE.json")}
++        create_json(args.output / "RESULT.json", {"status": "passed", "source_identities": identities,
++                    "full_builder_stages": 11, "python_request_checks": 55,
++                    "same_executor_js_request_checks": 55, "namespace_checks": 20,
++                    "protocol_format_rejections": 11, "remote_tools_called": 0,
++                    "prepare_or_scientific_matrix_runs": 0, "model_native_vm_solver_calls": 0,
++                    "guard_text_sha256": hashlib.sha256(guard.encode()).hexdigest(),
++                    "synthetic_references_never_submitted": True})
++    except Exception as exc:
++        create_json(args.output / "FAILURE.json", {"phase": phase, "error": str(exc),
++                    "remote_tools_called": 0, "source_identity_precheck_only": True})
++        raise
++
++
++if __name__ == "__main__":
++    main()
+--- qualification_v2/make_request.py
++++ qualification_v3/make_request.py
+@@ -5,19 +5,23 @@
+ 
+ from qualification_io import admit_prepared, artifact_ref, create_json, read_json, sha256
+ 
+-STAGES = ("source", "workload", "objective", "cost", "context", "candidate",
+-          "core_verify", "emit", "encoding", "lowering", "evaluate")
+-PREFIX = "ndu-hia-posterior16-29c21622-20261225-v2"
++from identity_contract import STAGES, expected_identity, validate_request_identity
+ 
+ 
+ def build_request(stage, prepared, references):
+     prepared = Path(prepared)
+     admit_prepared(prepared)
+-    source = prepared / "source_snapshot"
++    return build_payload(stage, prepared / "source_snapshot", prepared / "WORKLOAD.json", references)
++
++
++def build_payload(stage, source, workload, references):
++    """Pure request construction; synthetic identity precheck never submits it."""
++    source, workload = Path(source), Path(workload)
+     profile = read_json(source / "CONTEXT_PROFILE.json")
+-    common = {"catalog_sha256": profile["catalog_sha256"],
+-              "request_key": PREFIX + "/" + stage}
+-    paths = {"source": source / "posterior16.hia", "workload": prepared / "WORKLOAD.json",
++    identity = expected_identity(stage, source)
++    common = {"catalog_sha256": identity["catalog_sha256"],
++              "request_key": identity["request_key"]}
++    paths = {"source": source / "posterior16.hia", "workload": workload,
+              "objective": source / "OBJECTIVE.json", "cost": source / "COST_POLICY.json"}
+ 
+     def ref(name):
+@@ -76,7 +80,9 @@
+                                       ("core_receipt", "encoding_receipt", "lowering_receipt")]}
+     else:
+         raise ValueError("unknown frozen request stage")
+-    return {"tool": "mcp__codex_apps__h_" + tool, "arguments": dict(common, **extra)}
++    request = {"tool": "mcp__codex_apps__h_" + tool, "arguments": dict(common, **extra)}
++    validate_request_identity(request, identity)
++    return request
+ 
+ 
+ def main():
+--- qualification_v2/mcp_execute.mjs
++++ qualification_v3/mcp_execute.mjs
+@@ -3,18 +3,49 @@
+ if (!config || config.authorized_first_qualification !== true) {
+   throw new Error("missing explicit first-qualification configuration");
+ }
++store("hia_posterior_active_store_key", null);
++// BEGIN_PAIRED_IDENTITY_GUARD
+ const stages = {
+   source: "hia_artifact", workload: "hia_artifact", objective: "hia_artifact",
+   cost: "hia_artifact", context: "hia_context", candidate: "hia_candidate",
+   core_verify: "hia_verify", emit: "hia_emit", encoding: "hia_verify",
+   lowering: "hia_verify", evaluate: "hia_evaluate"
+ };
+-if (!(config.stage in stages) || !["submit", "observe"].includes(config.mode)) {
++function validIdentityPrefix(prefix) {
++  return typeof prefix === "string" &&
++    /^ndu-hia-posterior16-29c21622-20261225-v[1-9][0-9]*(?![\s\S])/.test(prefix) &&
++    prefix.length + 1 + Math.max(...Object.keys(stages).map(s => s.length)) <= 192;
++}
++function checkedRequestIdentity(stage, request, expected) {
++  if (!Object.hasOwn(stages, stage) || !expected || !validIdentityPrefix(expected.prefix) ||
++      typeof expected.catalog_sha256 !== "string" || !/^[0-9a-f]{64}(?![\s\S])/.test(expected.catalog_sha256)) {
++    throw new Error("invalid frozen stage or expected identity");
++  }
++  const toolName = "mcp__codex_apps__h_" + stages[stage];
++  if (expected.tool !== toolName || expected.request_key !== expected.prefix + "/" + stage ||
++      !request || request.tool !== toolName || !request.arguments ||
++      request.arguments.request_key !== expected.request_key ||
++      request.arguments.catalog_sha256 !== expected.catalog_sha256) {
++    throw new Error("request differs from frozen tool/key/catalog");
++  }
++  return toolName;
++}
++function requestStoreKey(prefix, manifest, stage, index) {
++  if (!validIdentityPrefix(prefix) || typeof manifest !== "string" ||
++      !/^[0-9a-f]{64}(?![\s\S])/.test(manifest) || !Object.hasOwn(stages, stage) ||
++      !Number.isInteger(index) || index < 0 || index >= 100) {
++    throw new Error("invalid qualification store namespace");
++  }
++  return "hia_posterior_original/" + prefix + "/" + manifest + "/" + stage + "/" + index;
++}
++// END_PAIRED_IDENTITY_GUARD
++if (!Object.hasOwn(stages, config.stage) || !["submit", "observe"].includes(config.mode)) {
+   throw new Error("unsupported frozen stage/mode");
+ }
+ const shellQuote = value => "'" + String(value).replaceAll("'", "'\\''") + "'";
+ const admission = String.raw`
+ import hashlib,json,pathlib,sys
++sys.dont_write_bytecode=True
+ c=json.loads(sys.argv[1])
+ p=pathlib.Path(c["request_path"]); raw=p.read_bytes()
+ assert hashlib.sha256(raw).hexdigest()==c["request_sha256"]
+@@ -36,20 +67,31 @@
+ prep=json.loads((prepared/"PREPARATION.json").read_bytes())
+ assert prep["status"]=="passed"
+ assert not (prepared/"PREPARATION_FAILED.json").exists()
+-print(json.dumps(request,separators=(",",":")))
++source=prepared/"source_snapshot"
++source_manifest_raw=(source/"SOURCE_MANIFEST.json").read_bytes()
++assert hashlib.sha256(source_manifest_raw).hexdigest()==c["source_manifest_sha256"]
++assert publication["repository"]=="TrillionniumFoundation/hepta-private-ci"
++for row in json.loads(source_manifest_raw)["files"]:
++    name=row["path"]
++    assert not pathlib.Path(name).is_absolute() and ".." not in pathlib.Path(name).parts
++    q=source/name
++    assert q.is_file() and not q.is_symlink()
++    value=q.read_bytes()
++    assert len(value)==row["bytes"] and hashlib.sha256(value).hexdigest()==row["sha256"]
++sys.path.insert(0,str(source.resolve()))
++from identity_contract import expected_identity
++expected=expected_identity(c["stage"],source)
++print(json.dumps({"request":request,"expected_identity":expected},separators=(",",":")))
+ `;
+ const loaded = await tools.exec_command({
+   cmd: "python3 -I -c " + shellQuote(admission) + " " + shellQuote(JSON.stringify(config)),
+   max_output_tokens: 30000
+ });
+ if (loaded.exit_code !== 0) throw new Error("local request/source admission failed");
+-const request = JSON.parse(loaded.output);
+-const toolName = "mcp__codex_apps__h_" + stages[config.stage];
+-if (request.tool !== toolName ||
+-    request.arguments.request_key !== "ndu-hia-posterior16-29c21622-20261225-v1/" + config.stage ||
+-    request.arguments.catalog_sha256 !== "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8") {
+-  throw new Error("request differs from frozen tool/key/catalog");
+-}
++const admitted = JSON.parse(loaded.output);
++const request = admitted.request;
++const expected = admitted.expected_identity;
++const toolName = checkedRequestIdentity(config.stage, request, expected);
+ const bookkeeping = String.raw`
+ import hashlib,json,os,pathlib,sys
+ c=json.loads(sys.argv[1])
+@@ -67,7 +109,7 @@
+     assert (root/"INTENT.json").is_file()
+     assert (root/"REQUEST.original.json").read_bytes()==raw
+     prior=json.loads((root/"INTENT.json").read_bytes())
+-    for key in ("published_commit","source_manifest_sha256","request_sha256","stage"):
++    for key in ("published_commit","source_manifest_sha256","request_sha256","stage","request_identity_prefix"):
+         assert prior[key]==c[key]
+     for path in root.glob("*.response.json"):
+         response=json.loads(path.read_bytes()).get("structuredContent",{})
+@@ -80,14 +122,15 @@
+                           "started_utc":c["started_utc"]},sort_keys=True)+"\n").encode())
+ print(json.dumps({"index":index,"root":str(root)}))
+ `;
+-const clocked = {...config, started_utc: new Date().toISOString()};
++const clocked = {...config, request_identity_prefix: expected.prefix, started_utc: new Date().toISOString()};
+ const started = await tools.exec_command({
+   cmd: "python3 -I -c " + shellQuote(bookkeeping) + " " + shellQuote(JSON.stringify(clocked)),
+   max_output_tokens: 2000
+ });
+ if (started.exit_code !== 0) throw new Error("durable intent/recovery admission failed");
+ const record = JSON.parse(started.output);
+-const key = "hia_posterior_original/" + config.stage + "/" + record.index;
++const key = requestStoreKey(expected.prefix, config.source_manifest_sha256, config.stage, record.index);
++store("hia_posterior_active_store_key", key);
+ store(key + "/request", request);
+ store(key + "/started", clocked);
+ let response;
+@@ -119,4 +162,4 @@
+ }
+ const status = response.structuredContent?.status || "unknown";
+ text({stage:config.stage,mode:config.mode,status,original_request_key:request.arguments.request_key,
+-      original_response_saved:true,automatic_retry:false,adoption_requested:false});
++      original_response_saved:true,response_store_key:key+"/response",automatic_retry:false,adoption_requested:false});

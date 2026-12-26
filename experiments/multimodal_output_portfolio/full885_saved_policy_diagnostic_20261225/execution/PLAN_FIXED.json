@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.full885.saved-policy-execution-plan.v1",
+  "source_manifest_sha256": "d7922d7eb1b303d99ff255a1474a6d04ae0c80102c094b8968232b1653f11fa2",
+  "work": "/home/qian-qi/work/ndu-saved-generator-policy-29c21622-20261225-v1",
+  "source": "/home/qian-qi/work/ndu-saved-generator-policy-29c21622-20261225-v1/source",
+  "outputs": {
+    "qualify": "/home/qian-qi/work/ndu-saved-generator-policy-29c21622-20261225-v1/first_qualification_v1",
+    "diagnose": "/home/qian-qi/work/ndu-saved-generator-policy-29c21622-20261225-v1/first_diagnosis_v1"
+  },
+  "roles": {
+    "qualify": {
+      "child_seconds": 30,
+      "outer_seconds": 60,
+      "archive_bytes": 16777216
+    },
+    "diagnose": {
+      "child_seconds": 180,
+      "outer_seconds": 240,
+      "archive_bytes": 134217728
+    }
+  },
+  "normal_h": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1610612736,
+    "nice": 15,
+    "timeouts": {
+      "qualify": 90,
+      "diagnose": 300
+    },
+    "idempotency_keys": {
+      "qualify": "saved-generator-policy-29c21622-20261225-v1-pure-q1",
+      "diagnose": "saved-generator-policy-29c21622-20261225-v1-diagnose-q1"
+    },
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "automatic_retry": false,
+  "actual_publication_commit_required": true,
+  "root_actual_qualification_exit0_required": true,
+  "source_only": true
+}

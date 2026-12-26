@@ -1,0 +1,2258 @@
+--- v1/ENVIRONMENT_LOCK.observed.json
++++ v2/ENVIRONMENT_LOCK.observed.json
+@@ -0,0 +1,49 @@
++{
++  "HEPTA_RUNTIME_JOB_ID": "1a2b09cffc8-d253-2c2c1",
++  "affinity_observed": [
++    0,
++    1,
++    2,
++    3,
++    4,
++    5,
++    6,
++    7,
++    8,
++    9,
++    10,
++    11,
++    12,
++    13,
++    14,
++    15,
++    16,
++    17,
++    18,
++    19,
++    20,
++    21,
++    22,
++    23,
++    24,
++    25,
++    26,
++    27,
++    28,
++    29,
++    30,
++    31
++  ],
++  "executor_manifest_sha256": "f2fb87f3492260056ef851275eb3f1d7872642e3e051652686ec32fc2022f220",
++  "implementation": "CPython",
++  "numerical_environment_verification": "metadata only; NumPy and scientific modules were not imported",
++  "numpy": "2.3.5",
++  "numpy_distribution_metadata_sha256": "416e2240648c8132dd718a415fd97c0964038b85deec8f618a58ad13ebcce615",
++  "numpy_imported": false,
++  "python_executable": "/usr/bin/python3.14",
++  "python_executable_resolved": "/usr/bin/python3.14",
++  "python_executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
++  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
++  "schema": "hepta.full885.environment-lock.v1",
++  "source_manifest_sha256": "916d11714855aeef65cd60291af54c122ace067f6e12955263a715ac2a50e354"
++}
+--- v1/METHODS_ZH.md
++++ v2/METHODS_ZH.md
+@@ -2,7 +2,7 @@
+ 
+ ## 1. 对象与已有结果
+ 
+-参数 θ 按 fg_parameters.SHAPES 的固定顺序有九块、885 个 F64 标量。它不是 Optional 图的847字派生 anchor，也不是旧78坐标的另一别名。原weighted-root已经实现并执行过完整九块NDU反向和一次三提案；此片只建立独立的多次机会 API、绝对基线门与可审保全入口。
++参数 θ 按 fg_parameters.SHAPES 的固定顺序有九块、885 个 F64 标量。它不是 Optional 图的847字派生 anchor，也不是旧78坐标的另一别名。原weighted-root已经实现并执行过完整九块NDU反向和一次三提案；v2建立独立的最多16轮科学入口、绝对基线门与同源成功资格准入。原v1及原件不覆盖。
+ 
+ 输入 x 是可见 masked64。固定目标映射产生供离线打分的条件联合 law；它不是送给 forward 的 realized target。冻结可见核 K 仍依赖当前公开状态，其 dK/dstate 不为零。拟合固定核参数和学习目标映射不在本合同。
+ 
+@@ -29,7 +29,7 @@
+ - C<B：采用 loss=-C 的完整VJP，称可行性恢复阶段。
+ - C>=B：采用 loss=-J 的完整VJP，称NDU改善阶段。
+ 
+-方向除以 max(1,全885梯度L2范数)。三个固定候选分别为 clip(θ-α g/scale,-16,16)，α=1/2,1/4,1/8。所有非零投影候选均实际执行；零步、物理拒绝、已付失败和正常返回逐项记录。
++方向除以 max(1,全885梯度L2范数)。三个固定候选分别为 clip(θ-α g/scale,-16,16)，α=1/2,1/4,1/8。本v2科学stage的三个投影候选全部实际执行，包括字节相同的零步；物理拒绝、已付失败和正常返回逐项记录。v1 callable API的零步跳过仅保留为默认兼容行为，stage显式关闭跳过。
+ 
+ 恢复阶段只接受 C_trial>C_current+1e-10；改善阶段只接受 C_trial>=B 且 J_trial>J_current+1e-10。按当前阶段目标最大值、再按原候选index选取。若没有合格改善即终止；最多16次机会，不调步长、不延长、不换数据。恢复阶段改善不等于已满足原约束；只有实际跨过B才进入第二阶段。
+ 
+@@ -39,7 +39,7 @@
+ 
+ 反向保留head直接项、actor score及输入、可见核概率状态项、implicit NDU偏好状态项、所有child carry的四数组、held drive、唯一initial deposition、adapter、encoder与目标law输入项。九块结果不经过旧 restricted_gradient。
+ 
+-每个完整反事实树实际算21个状态/head节点和20条16-tick边，即每context320 ticks。一次训练机会通常有当前metric、当前gradient及三个trial共5个完整树；三次trial失败也不退款。训练树的计算不能按一条4/22/40部署路径标价。原counting仅观察已列的Python算子边界，不计成逐机器指令或硬件时间证明；本片另存总wall/bytes。
++每个完整反事实树实际算21个状态/head节点和20条16-tick边，即每context320 ticks。一次进入的训练机会固定有当前metric、当前gradient及三个trial共5个完整树尝试；三次trial失败也不退款。训练树的计算不能按一条4/22/40部署路径标价。原counting仅观察已列的Python算子边界，不计成逐机器指令或硬件时间证明；本片另存总wall/bytes。
+ 
+ ## 6. 首次桥资格的预先固定范围
+ 
+@@ -50,10 +50,12 @@
+ - 合计43图、3次完整反向，6个参数准入拒绝。
+ 四个删块反例只与已保存的同方向FD比较，不为负对照另算forward。实际计数还须匹配44个prepare/initial、13760个q.step、60个q.pullback、3个initial_pullback及903个actor调用。失败只保留原前缀，不能改fixture或阈值补跑。
+ 
+-这不是旧128-forward资格的重复，也不是16机会真实训练或held-out实验。完整原件规模与实际耗时尚未测得；资源和环境准入是执行前独立门。
++这不是旧128-forward资格的重复，也不是科学训练或held-out实验。另加3个纯控制夹具，共90次mock assessment，0真实图/反向；检查首次无接受即停、Phase I→II和CE拒绝。真实43/36/3矩阵不变。原件规模和科学耗时未测得；正常环境/资源准入仍是执行前门。
+ 
+-## 7. 数据API与尚未提供的科学runner
++## 7. 完整开发阶段与仍缺失的自然闭环
+ 
+-fg_cohorts读取固定role自己的NPY，manifest及exposure registry只含指定metadata键。新evaluation需要selection seal先通过；不能先解压含1797个样本的完整母NPZ再声称未读517。来源注册表的真实性仍需外部来源证明，程序只核给定哈希和声明。
++run_bridge_stage.py 与 execution/execute_stage.py 明确区分 qualify/train。资格导出的17数组包括全部885原始参数、观测、mean、固定可见kernel和离线目标映射。train从同版本成功资格快照恢复；不再次调用fixture或使用资格step的赢家作为新初始化。新训练实际重算Emit3并要求其CE字与资格值一致，随后最多16轮/48提案/80图/16反向。首次无合格提案即止，所有早停和拒绝成本照实报告。
+ 
+-目前提交的是 callable fit/choose/load_stage API 与专门的桥资格supervisor。真实多cohort训练/selection/evaluation的完整运行器、成功资格准入链、同版本checkpoint续接、输入封存、参数/law/mean来源及资源计划须另行冻结。没有这些就不启动研究。自然4×768→5、400→16及47808维四codec终端另属新profile，本片不冒称已经接通。
++最终固定菜单为静态基线、初始动态、最终动态，使用同一次开发运行已经保存的完整值，不追加forward。不声称这两个已暴露context是selection独立样本；没有evaluation重选择或新泛化结论。整个原资格目录及source/env/PROCESS/RESULT/manifest都在外层完整核验和复制，内层复验，再准入数组。实际h外层终态仍由root独立观察，文件本身不是外部进程真实性证明。
++
++fg_cohorts仍只读取固定role自己的NPY与声明来源metadata，未在本科学stage使用；其独立来源真实性须外部证据。自然4×768→5、400→16、47808维codec终端、未来独立新来源组以及端到端自然训练/评价runner没有被此合成阶段替代。
+--- v1/PROTOCOL.json
++++ v2/PROTOCOL.json
+@@ -1,11 +1,23 @@
+ {
+-  "schema": "hepta.full-graph885.bridge-protocol.v1",
+-  "state": "source_candidate_only_not_imported_or_executed",
+-  "base_audit_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
+-  "physical_profile": "hepta.qvi.weighted-visible-control.v1.h1.eta4.floor1_16.cap40",
+-  "new_training_profile": "hepta.full-graph885.absolute-ce-gated-ndu.v1",
+-  "parameters": {
+-    "ordered_blocks": {
++  "schema": "hepta.full-graph885.bridge-and-development-stage.v2",
++  "status": "source-only v2; no bridge qualification or scientific stage executed",
++  "preserved_v1": {
++    "handoff_blob": "a7ee581a823ab21ad3b94d9e814253d5396877f5",
++    "source_manifest": "916d11714855aeef65cd60291af54c122ace067f6e12955263a715ac2a50e354",
++    "metadata_blob": "1ee99bb6a98f99778a30c5c14b740f68f0a35ca8",
++    "metadata_actual_job": "1a2b09cffc8-d253-2c2c1",
++    "metadata_scope": "99 files,72 AST/compile-only;0 model imports/graphs; complete original bytes preserved"
++  },
++  "upstream": {
++    "commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
++    "weighted_reference_manifest": "94708180c32015a1358dcf739fcb205d631cb43662d8f0608813dc1eb97ae0a8",
++    "immutable_closure_members": 78,
++    "unchanged_vendor_modules": 3
++  },
++  "science": {
++    "graph": "Original 21-node depth-two weighted visible-result tree;20 true sixteen-tick full400 carries, complete all-boundary readout and nonlinear weighted H backups",
++    "coordinates": 885,
++    "blocks": {
+       "encoder_w": [
+         64,
+         5
+@@ -39,91 +51,51 @@
+         42
+       ]
+     },
+-    "words": 885,
+-    "dtype": "little-endian float64",
+     "box": [
+       -16,
+       16
+     ],
+-    "coordinate_mask": "none; all original gradients retained",
+-    "not_optional847": true
+-  },
+-  "unchanged": [
+-    "all 78 original weighted-root closure members",
+-    "external_objective.py original bytes",
+-    "external_adjoint.py original bytes",
+-    "counting.py original bytes",
+-    "real 400-state model",
+-    "21 nodes and 20 edges x 16 ticks",
+-    "h1 nonentropic implicit continuation",
+-    "eta4",
+-    "price0.0005",
+-    "action floor1/16",
+-    "state-dependent frozen visible kernel and all its state derivatives",
+-    "fixed synthetic target law with complete target/token integration"
+-  ],
+-  "changed_from_restricted_training": [
+-    "78 dynamics-only coordinates become all 885 coordinates",
+-    "baseline is a separate immutable parameter snapshot; current root state/output may change",
+-    "16 opportunities, three projected normalized-gradient candidates per opportunity",
+-    "phaseI restores external CE, phaseII improves real recursive NDU subject to absolute frozen-baseline CE",
+-    "stage-local observation files and explicit exposure/group manifests"
+-  ],
+-  "cost": {
+-    "baseline": "actual separate Emit3, no actor/kernel/ticks",
+-    "dynamic_path": "4+18*depth, depth0/1/2; max40",
+-    "training": "each complete tree has 21 state/head nodes and 320 sample-ticks per context; every current/trial/reverse counted; whole-tree work never priced as one deployment path",
+-    "repeated_current": "step() explicitly pays a metric assessment and a gradient assessment; no hidden cache",
+-    "failed_attempts": "original call-level attempted/completed counters retained; no refund",
+-    "hardware_claim": false
+-  },
+-  "optimization": {
+-    "maximum_iterations": 16,
+-    "steps": [
+-      0.5,
+-      0.25,
+-      0.125
+-    ],
+-    "gradient_scaling": "divide full loss gradient by max(1,L2 norm)",
+-    "projection": "clip all 885 coordinates to [-16,16]",
+-    "phase": "external if current CE < fixed baseline CE; otherwise ndu",
+-    "restoration_accept": "trial CE > current CE + 1e-10",
+-    "ndu_accept": "trial CE >= fixed baseline CE AND trial NDU > current NDU + 1e-10",
+-    "winner": "maximum active objective then lowest fixed index",
+-    "all_three_evaluated": true,
+-    "early_stop": "no eligible improvement; no new step size or retry",
+-    "baseline_updates": 0,
+-    "finite_search_claim": "no global optimum, feasibility, or population guarantee"
++    "gradient": "all nine original blocks, no78/378 mask; both complete NDU and complete external-CE reverse",
++    "reverse_contract": "20 child-to-parent segment sweeps and exactly one initial-state reverse per complete gradient",
++    "visible_kernel": "Frozen weights, but state/input derivatives remain in both complete reverse paths",
++    "target_boundary": "forward has no target provider argument; fixed public synthetic conditional target-law binding and terminal scoring occur after the complete target-free tree return",
++    "signal_support": "Original synthetic bounded result kernel; not an observed natural sensor or hidden-target oracle",
++    "baseline": "Independent immutable initial885 model under actor/kernel/child-free Emit3; baseline CE recomputed from exact qualified input words in the stage",
++    "baseline_changes": 0,
++    "model_initialization": "Original already public deterministic weighted-root fixture;17 portable arrays exported once during qualification and restored byte-for-byte in training",
++    "data_scope": "two previously exposed public synthetic development contexts; no held-out or generalization evidence",
++    "data_arrays_from_old_datasets": 0,
++    "confirmation517_reads": 0,
++    "natural_input_reads": 0
+   },
+   "qualification": {
+-    "input": "same public deterministic weighted-root fixture solely for the new API; no prior experiment NPZ or input arrays loaded. Inherited source/manifests/report bytes are read for identity.",
+-    "contexts": 2,
+     "full_graphs": 43,
+-    "complete_reverse_sweeps": 3,
+-    "finite_difference_comparisons": 36,
+-    "steps": [
+-      0.00002,
+-      0.000007
+-    ],
+-    "tolerance": 2e-7,
+-    "omission_checks": [
++    "fd_comparisons": 36,
++    "full_reverse": 3,
++    "baseline_static_passes": 1,
++    "directions": "one fixed direction in each of nine blocks; both objectives;h=2e-5 and7e-6, shared plus/minus graphs",
++    "fd_scaled_tolerance": 2e-7,
++    "block_omission_witnesses": [
+       "encoder_w",
+       "body",
+       "driver_raw",
+       "actor_w"
+     ],
+-    "omission_accept": "at least one saved same-direction FD residual > max(10*good residual,1e-10)",
++    "omission_rule": "at least one existing FD residual exceeds max(10*good_error,1e-10); no extra physical graph",
+     "parameter_refusals": 6,
+-    "scientific_training_runs": 0,
+-    "one_synthetic_step": 1,
+-    "old_qualification_reruns": 0,
+-    "baseline_snapshots": 1,
+-    "qvi_step_call_upper_count": 13760,
+-    "qvi_tick_examples": 27520,
+-    "qvi_pullback_calls": 60,
+-    "qvi_initial_reverse_calls": 3,
+-    "counts_note": "Exact43 is accepted only if all 3 synthetic proposals evaluated. Counts are planned, not observed. A failure retains prefixes and stops; no retuning.",
+-    "actual_counter_assertions": {
++    "synthetic_optimizer_steps": 1,
++    "scientific_stage_iterations": 0,
++    "portable_input_arrays": 17,
++    "portable_input_values_bytes": 11224,
++    "pure_control_cases": 3,
++    "pure_mock_assessments": 90,
++    "pure_cases": [
++      "first no-accept stop with zero-projected proposals:1iteration/3trials/5mock assessments",
++      "restoration then feasible NDU:16iterations/48trials/80mock assessments",
++      "high NDU with failed absolute CE:1iteration/3trials/5mock assessments"
++    ],
++    "pure_physical_calls": 0,
++    "expected_original_operator_calls": {
+       "encoder_prepare": 44,
+       "initial_state": 44,
+       "qvi_step": 13760,
+@@ -132,59 +104,115 @@
+       "actor": 903
+     }
+   },
+-  "input_boundary": {
+-    "forward": "parameters + observed masked64 + mean + frozen visible kernel only",
+-    "targets": "FrozenAffineLawMap bound only after retained forward; offline scoring and input-gradient law path",
+-    "natural_media": false,
+-    "realized_hidden_target_generator_input": false,
+-    "learned_posterior": false,
+-    "old_digits_confirmation517_access": false
+-  },
+-  "split_api": {
+-    "fit": 8,
+-    "selection": 8,
+-    "evaluation": "manifest/exposure registry and model-selection seal before observation load",
+-    "files": "one role-specific F64 .npy, not a full dataset NPZ",
+-    "attestation_scope": "supplied source-group registry checks; no proof that an external registry is complete",
+-    "current_available_new_cohorts": 0,
+-    "missing_data_is_error": true
++  "scientific_stage": {
++    "role": "train",
++    "separate_root_authorization_after_actual_qualification_success": true,
++    "maximum_iterations": 16,
++    "proposals_per_entered_iteration": 3,
++    "proposal_steps": [
++      0.5,
++      0.25,
++      0.125
++    ],
++    "stop": "Stop after the first completed iteration with no accepted proposal; otherwise stop at16. No post-hoc retry or changed schedule.",
++    "projected_zero": "Still run all three full candidate assessments, record cost, then reject no strict improvement; v1 API could skip equal words.",
++    "gradient_direction": "negative active loss gradient divided by max(1,full885 L2 norm), then project every coordinate to[-16,16]",
++    "phase1": "Measured current external CE<B_emit3: differentiate negative external CE; accept CE>current+1e-10; maximize CE/lower fixed proposal index.",
++    "phase2": "Measured current external CE>=B_emit3: differentiate negative true nonlinear NDU; accept CE>=B_emit3 and NDU>current+1e-10; maximize NDU/lower fixed proposal index.",
++    "each_iteration": "One current metric tree, one current tree plus complete reverse, and three actual candidate tree attempts; complete returns precede decisions.",
++    "maximum_full_forward_attempts": 80,
++    "maximum_complete_reverses": 16,
++    "maximum_trials": 48,
++    "failure": "Current/gradient failure is fatal. Candidate physical rejection retains exact observed attempt/completion counts. Retention/resource failure is fatal, not a model rejection.",
++    "checkpoint": "All885 selected words, full history and fixed baseline identity after each entered iteration; no automatic resume protocol.",
++    "development_menu": [
++      "fixed_emit3",
++      "initial_dynamic",
++      "final_dynamic"
++    ],
++    "selection": "Same two exposed contexts. Reuse same-run retained complete values; CE eligibility then NDU/index. No extra forward or held-out selection claim.",
++    "true_phase2_updates_reported": true,
++    "result": "Baseline may be selected with zero accepted updates. Report actual stop, accepted updates and both objectives.",
++    "repeat_old_training_or_qualification": false
++  },
++  "fees": {
++    "deployment_static_units": 3,
++    "dynamic_units": "4+18*depth;depth0,1,2",
++    "dynamic_cap": 40,
++    "price": 0.0005,
++    "eta": 4,
++    "full_counterfactual_forward_per_context": 394,
++    "derivation": "1 encoder/initial +21 controller +10 shared visible-kernel evaluations +320 QVI ticks +42 head units. Enumeration work differs from one deployed path.",
++    "maximum_complete_training_forward_units_including_two_context_static": 63046,
++    "actual_forward_cost": "Exact completed-graph quote only if all graph returns complete; otherwise quote=null and actual exposed operator attempts/completions remain charged.",
++    "reverse_cost": "Actual named Python reverse operator counts/examples separately reported; no invented hardware or backward tariff.",
++    "nonoperator_work": "Actual process wall/user/system/maxrss and stored/transport bytes; copy/hash/I/O/pure controls are not described as free runtime.",
++    "hardware_fairness_claim": false,
++    "training_work_is_free_inference": false
++  },
++  "success_admission": {
++    "child": "Source/environment before numerical imports; actual RLIMIT/affinity recorded; actual exit0 plus RESULT/PROCESS/science manifest/no errors required.",
++    "prior": "Pinned qualification outer manifest/receipt, full source/executor/env/commit, every member, complete journal,43/36/3/6/3 gate and actual counts; complete archive names/CRC/SHA.",
++    "stage_input": "Outer copies the entire qualified prefix after verification; inner re-verifies before decoding17 portable arrays.",
++    "actual_process_authority": "Root must directly observe normal h outer exit0 and complete archive before train. Inner files cannot authenticate an external process.",
++    "fixed_baseline_comparison": "Stage recomputes frozen Emit3; its CE must equal qualified baseline bitwise. Difference fails without changing thresholds."
++  },
++  "resources": {
++    "qualification": {
++      "cpu": [
++        85,
++        90
++      ],
++      "child_wait_seconds": 90,
++      "entry_accounting_seconds": 120,
++      "cooperative_seconds_from_store_creation": 90,
++      "raw_cap": 1073741824,
++      "archive_cap": 1073741824,
++      "free_before_child": 3221225472,
++      "normal_h_timeout": 150
++    },
++    "train": {
++      "cpu": [
++        550,
++        560
++      ],
++      "child_wait_seconds": 600,
++      "entry_accounting_seconds": 660,
++      "cooperative_seconds_from_store_creation": 570,
++      "raw_cap": 2147483648,
++      "archive_cap": 4294967296,
++      "complete_qualification_copy_cap": 1090519040,
++      "free_before_child": 8589934592,
++      "normal_h_timeout": 720
++    },
++    "shared": {
++      "address_space": 3221225472,
++      "max_single_file": 67108864,
++      "nofile": 64,
++      "affinity": 1,
++      "thread_variables": 1,
++      "normal_h_cpu_quota_percent": 100,
++      "normal_h_memory_max_bytes": 4294967296,
++      "nice": 15
++    },
++    "parent_IO_hard_realtime": false,
++    "budgets_are_not_measured_training_timings": true
+   },
+   "retention": {
+-    "raw_returns": "complete typed object graph, full arrays and float hex; module owners represented by source identity",
+-    "deduplication": "byte-identical NPY content-addressing only; no scientific-result reuse",
+-    "order": "intent -> compute -> complete return capture -> numeric/selection assertions",
+-    "failure_scope": "prefix and last completed QVI state for an exception inside an upstream function; no claim that every unreturned internal temporary exists",
+-    "soft_raw_cap_bytes": 1073741824,
+-    "cap_scope": "boundary between calls; completed returns saved before quota rejection, not capture peak memory bound",
+-    "hardware_or_storage_failure": "all available prefixes retained; not a promise against disk loss or hard kill"
+-  },
+-  "execution": {
+-    "child_cpu_soft": 85,
+-    "child_cpu_hard": 90,
+-    "child_wait_seconds": 90,
+-    "parent_entry_deadline_seconds": 120,
+-    "parent_deadline_scope": "admission and wait accounting, not hard-real-time parent I/O/finalization",
+-    "address_space_bytes": 3221225472,
+-    "file_limit_bytes": 67108864,
+-    "fd_limit": 64,
+-    "cpu_affinity_count": 1,
+-    "thread_variables": 4,
+-    "raw_archive_ceiling": 1073741824,
+-    "automatic_retry": false,
+-    "environment_lock": "must be a real separately reviewed exact executable/version/NumPy metadata artifact; not yet supplied",
+-    "supervisor": "execution/execute_once.py",
+-    "execution_not_authorized_by_this_artifact": true,
+-    "executor_identity": "execution/EXECUTOR_MANIFEST.json externally pinned; actual __file__ and bytes checked"
+-  },
+-  "outstanding_execution_gates": [
+-    "root full-source review and immutable publication",
+-    "metadata-only Python AST/compile checks (not yet run here)",
+-    "exact actual environment lock",
+-    "complete upstream materialization and source checks before import",
+-    "independent capacity/time admission including returned-object structural layouts and archive finalization",
+-    "one new qualification only after explicit root authorization",
+-    "stage-input admission and full study-runner qualification are additional gates before any real fit/selection/evaluation"
+-  ],
+-  "training_or_heldout_authorization": "not granted by a future synthetic qualification alone",
+-  "training_entry_scope": "callable fit/selection APIs only. No unattended cohort training CLI is included or authorized; staged trainer/resources require a separate complete plan."
++    "intent_before_original_call": true,
++    "completed_api_return_before_assertion": true,
++    "full_source_and78closure_snapshots": true,
++    "all_candidate_results_gradients_states_paths": true,
++    "complete_bytes_write_fsync_readback": true,
++    "independent_finalization_attempts": true,
++    "hard_kill": "Retain available originals/logs/prefix; unwritten bytes cannot be guaranteed. No retry or archive shrinking.",
++    "boundary": "Completed exposed API returns are captured in full when persistence succeeds. Unfinished internal forwards retain last completed QVI state and actual traced counts, not every internal temporary.",
++    "storage_failure": "Fatal with original prefix and actual process state; never relabel as model rejection.",
++    "qualification_and_train_costs_separate": true
++  },
++  "natural_cohort": {
++    "status": "blocked: no new source-disjoint natural cohort or complete natural scientific runner supplied in this profile",
++    "old16_and517_not_relabelled": true,
++    "natural400_scope": "Input/readout/terminal/codec and natural stage integration remain separate; this synthetic stage does not close them."
++  }
+ }
+--- v1/README_ZH.md
++++ v2/README_ZH.md
+@@ -1,39 +1,39 @@
+-# 全参数 recursive NDU / 外部 CE 最小接线候选
++# 全 885 坐标：独立基线、完整 NDU 与外部 CE 两阶段入口 v2
+ 
+-状态：仅源代码。没有 import、模型运行、数据数组读取、训练、差分或原生执行。Python AST/compile 与实际环境/资源准入仍待正常静态阶段。此候选不修改任何旧源。
++本版是待审源码。没有执行 43 图资格或科学训练。v1 的 21 个文件和 78 个继承文件已在正常 ROG 独立目录逐字物化，72 个 Python AST/compile-only 通过；这是静态准备，不是模型通过。原 v1 与该次完整原件保留，v2 不覆盖它们。
+ 
+-## 它新增什么
++## 已有能力与本次增量
+ 
+-原 weighted-root 已经有真实 400 状态、21 节点、885 个参数的完整 recursive NDU 反向，且已有一次三提案全参数 SGD 成功结果。新代码不将其重新命名为首次数学接通。本片补的是独立训练入口：全部九块坐标进入迭代，而不是旧 Frozen Emit 的 78 坐标限制；使用外部 CE 的完整反向做 Phase I，并在可行后使用原 h1 非熵 NDU 的完整反向做 Phase II。
++全仓早已有真实 400 状态、21 节点、885 参数的完整递归 NDU VJP，也有一次三提案全参数 SGD 的真实结果。本片新增可审核的多迭代运行合同，不冒称首次数学接通，不将旧 head-only 或 78 坐标研究当作全仓上限。
+ 
+-同一 immutable baseline 参数独立执行 Emit3。更新模型的根状态、encoder、输出头允许变化；没有把旧 Anchor.validate 的“与旧 Emit 逐字相同”错误地留在新全参数训练里。基线从不更新，CE 门不是随当前模型漂移的数。新模型只有试探、没有合格改善时允许失败并保留基线，不宣称有限步找到可行解。
++九块 encoder_w、encoder_b、body、adapter、driver_raw、actor_w、actor_b、head_w、head_b 全部进入实际方向和投影。完整可见核状态导数、actor score/input、weighted H 偏好导数、20 条 carry 反向和唯一 initial 反向都沿原字模块保留。它不是把 Optional847 改一个名字，也不是保留 Frozen Emit 的 78 维 mask。
+ 
+-本片不是 Optional847 的字节扩展。其权重是原 weighted-root 九块、885 个 F64 标量；其信息律、tariff、参数身份均明确另列。没有新增外部观测信息，没有把模拟目标传给生成器，也没有把固定可见核权重误当成状态导数为零。
++固定基线是初始 885 参数下独立的 Emit3。当前模型的 encoder、初态、body 和 head 可以变，但基线参数与风险门不变。生成 forward 不接收目标 law；条件联合目标映射只在完整生成树返回并保存后进入离线评分。
+ 
+-## 接口
++## 两个明确分离的角色
+ 
+-- fg_dependencies.load(closure_parent)：先核78个原闭包成员以及三个本地原字 vendor，再导入原模块；拒绝错源和模块污染。closure_parent 下按 UPSTREAM_BINDING.json 物化两个原目录即可，不能以最新 HEAD 替换继承字节。
+-- Engine(reference, external, store, baseline, observed, mean, signal, provider)：一次固定实际 Emit3 基线，输入为1–16个 masked64 观测。返回法则只在 forward 返回持久化之后进入离线评分。
+-- Engine.assess(parameters, gradient_kind="external"|"ndu"|None)：真实 full400 forward、原递归值、完整平坦路径 CE、独立 stdlib CE；梯度为全部九块。每条反向须20个 carry pullback及一次 initial pullback。
+-- fg_step.step：实际付费的当前评估、当前梯度评估和三个固定提案。全885投影与统一范数缩放，记录每个失败/拒绝/成功。没有“优化器免费”或“反事实树按一条路径收费”。
+-- fg_step.fit：最多16次机会；首次没有合格改善则终止。不自动加步长、延长迭代、重试或改目标。
+-- choose_on_selection：固定 baseline 为candidate0；其余通过绝对 CE 门后按 NDU/index选取。不能在 evaluation 调用它。
+-- fg_cohorts.load_stage：分角色的独立观测文件、来源组和旧曝光注册表；evaluation需已封存 selection。它只核声明和哈希，不自证第三方提供的独立性。
++qualify 是唯一新桥资格：原 43 个真实图、36 项差分比较、3 次完整反向、4 项删块见证、6 项参数拒绝保持不变。增加的三个纯控制夹具调用的是显式 PureEngine，没有模型/QVI/旧原件；分别检查首次不接受即停、恢复后进入 NDU、以及高 NDU 但不满足 CE 时拒绝，共 90 次 mock assessment。资格生成并保存 17 个便携原始数组，训练只恢复这些字节。
+ 
+-## 首次数值前还缺什么
++train 必须等资格真实外层 exit0、完整 RESULT/PROCESS/manifest、source/environment、archive 与实际 h 终态均通过后，由 root 单独授权。程序外层先校验完整原资格目录及原档，再复制整个前缀；内层再验同源成功门，最后才解码 17 个数组。训练不重新调用 fixture，不重建初始权重，不重跑资格。
+ 
+-此包已经提供真实 supervisor 源，但没有伪造新的环境锁。需根代理审读并发布；在正常获准位置物化源并做AST/compile；核实际 Python/NumPy/executable；核1GiB原件上限和归档/内存余量。监督器90秒child、85/90 CPU、3GiB AS、120秒入口期限仅用于admission/wait accounting；父I/O和归档不是硬实时。不能把“源码完整”写成“已准入执行”。
++训练最多 16 轮，首次没有接受提案的完整轮次立即停止。每轮付费执行当前指标树、当前完整梯度树、三个固定提案树。即使投影后参数字与当前相同，三个提案仍实际评估并保留费用。所有进入的轮次都保留完整 3 项候选；不追加步长、迭代或重试。
+ 
+-新的 qualification 用旧公开 fixture 只检查此桥的接线，43完整树、36项双目标差分、4项删块见证、6拒绝和一个合成训练step；它不重跑旧128-forward资格、不读取旧实验NPZ，也不是新自然样本。所有数值门在 PROTOCOL 固定，失败不得换fixture或调门。
++若实际当前外部 CE 低于独立基线，完整负 CE 梯度只用于可行性恢复。达到绝对基线后才使用完整负递归 NDU 梯度。恢复阶段要求 CE 严格改善超过 1e-10；NDU 阶段要求 CE 不低于固定基线且 NDU 严格改善超过 1e-10。步长固定为 1/2、1/4、1/8，全 885 范数缩放与 [-16,16] 投影。若三个都不合格，就停止并保留当前值。
+ 
+-本包只有 callable fit/selection/role-reader API，尚无完整多cohort训练CLI，也未执行stage-input准入资格。训练/selection/evaluation需要另行完整封存：真实初始参数/mean/law字节、同source资格成功原件、输入manifest、环境、费用和实际资源计划。没有这些，不能调用训练去“探索数据”。库API本身不能代替执行授权。
++## 数据和部署范围
+ 
+-## 保全范围
++这两条 role 都只涉及已经公开、已暴露的两个合成开发上下文。最终菜单固定为 Emit3、初始动态模型、最后动态模型，用同次已保存完整评估值做 CE eligibility + NDU/index 选择。这不是新的 calibration、held-out 或总体泛化结果。
+ 
+-每个顶层原函数返回（完整Tree、Objective、gradient等）先按类型结构/所有数组保存，再做数值检查。相同NPY原字可共享内容地址；这只是原件容器去重。上游函数内抛异常时，保存其实际call attempted/completed计数与最后完成状态；没有声称保存了从未返回的内部临时值。物理异常会保留成本；存储异常使整个运行失败，不能把它当低分候选继续。
++没有读取 517、旧 16 个自然样本、旧训练 NPZ、私有媒体或 foundation 模型。fg_cohorts 的新来源分割接口仍单独存在，但当前 stage 不调用它。真正新自然来源组仍未提供，不能将旧样本重标为样本外。自然 4×768→5、400→16 与四 codec 终端、真实自然 runner 继续属于另一合同。
+ 
+-SOURCE_MANIFEST不自包含自身，外层由根给定其SHA。成功需要真实外层exit0、完整archive和无finalization错误；只有残留的passed JSON不足以准入后续阶段。
++部署的静态费用是 3，动态实际路径是 4+18d（cap40）。训练枚举真实 21 节点/20 条边，不能按一条部署路径收费。每 context 完整前向的合同计算量是 1+21+10+320+42=394；最多 80 个双 context 前向及一次静态两 context 费用报价为 63046。实际反向算子另记；没有虚构一个机器级或硬件公平价格。失败前缀保留实际可观察算子的 attempted/completed 数，不把未知部分写成零。
+ 
+-## 明确不覆盖
++## 执行与保全
+ 
+-该候选仍为 masked64 输入、10类token及32个缺失像素的连续评分图，未执行PNG或自然codec。它没有把4×768自然特征接入该encoder，也没有把47808维四模态输出接到42头。自然迁移所需的新fusion/readout/terminal/codec VJP和真实新来源组，见配套审计与首次held-out协议。不能从此桥的结果宣称自然四模态收益、共享foundation encoder训练、查询优势、HIA full400或总体最优。
++实际 child 使用同一锁定解释器 -I -B；先核自己的 source manifest 与 stdlib helper，再显式加入精确源码路径。supervisor 使用 -I -S -B，核新/继承源码、实际环境、资格来源、完整返回、PROCESS 和 manifest，而非只看 exit0。
++
++每个已完成的外层 API 返回先保存完整结构/NPY 原字，再作断言。内部未完成 forward 保存最后完成的 QVI 状态与真实算子计数；不声称所有尚未返回的内部临时值已落盘。存储失败是整体失败，不是模型低分。每一保全步骤独立尝试，所有成功/失败原档都保持，绝不删日志缩包后称完整。
++
++v1 环境记录的 CPython 3.14.4、NumPy 2.3.5、实际 executable SHA 已原字放入 ENVIRONMENT_LOCK.observed.json；该记录仍注明原 metadata job/source 身份，未伪装成 v2 数值运行。新的科学角色仍要通过实际 limits/affinity 和正常 ROG admission。具体预算、超时、原件上限、原资格准入在 PROTOCOL 和 execution/PLAN_FIXED 中固定。父文件 I/O 与调度没有硬实时上界。
++
++成功资格只是接线与数值一致性证据。一个完成的训练可以仍选择 Emit3，甚至零更新；有限搜索不保证可行性、最优性、自然模态收益或 HIA 全图完成。
+--- v1/REPRODUCE.md
++++ v2/REPRODUCE.md
+@@ -1,26 +1,33 @@
+-# Reproduction contract — source candidate only
++# v2 — separately authorized qualification and development stage
+ 
+-No command below has been run. Do not insert an invented environment lock or substitute latest HEAD for the immutable closure.
++No scientific command below has been run. Preserve the v1 handoff and metadata originals. The actual v1 metadata job succeeded without importing NumPy/models; its exact environment observation is retained, not retrospectively relabelled v2 science.
+ 
+-1. Review and publish all new files. Materialize all 78 `UPSTREAM_BINDING.json` entries below a separate `closure/` directory using their exact Git blobs. Preserve the old files.
+-2. A separate metadata-only operation must parse/compile the Python text without importing it, verify both manifests, and record the actual Python executable bytes, exact `sys.version`, implementation, and installed NumPy metadata. Retain this new environment lock and its SHA. None is supplied by this source packet.
+-3. Independently admit the declared 3 GiB child address limit, 1 GiB retained-output/transport ceiling, peak structural serialization/archive memory, disk free space, and 120-second parent accounting/90-second child wait. This source contains no measured timing claim.
+-4. With an explicit root authorization and a fresh output path, invoke the actual locked interpreter as:
+-```text
+-<locked-python> -I -S -B <source>/execution/execute_once.py
+-  --source <source>
+-  --source-manifest <published SOURCE_MANIFEST SHA256>
+-  --executor-manifest <published execution/EXECUTOR_MANIFEST SHA256>
+-  --environment-lock <actual lock path>
+-  --environment-sha256 <actual lock SHA256>
+-  --closure-parent <exact closure parent>
+-  --commit <actual complete-source publication commit>
+-  --output <new first_qualification_v1 path>
+-```
+-The child uses the same executable with normal installed package discovery for NumPy; it is not a sandbox against malicious package installations. Source/closure imports are explicitly path/hash checked. Four numerical thread variables are set to 1; the existing HEPTA_RUNTIME_JOB_ID is preserved and recorded.
++## Static preparation and publication
+ 
+-The supervisor writes the child intent before launch, checks the deadline again immediately before Popen, and uses a new process group. Its entry deadline accounts for admission/wait; parent filesystem I/O, scheduling and finalization are not hard-real-time operations. It kills only its own child group on timeout. There is one attempt and no fallback or retry.
++Materialize all current members and the78 UPSTREAM_BINDING members in a new owned directory. Parse/compile Python without importing it. Root reviews the complete source/actual executor, then publishes all files and checks remote bytes. Source publication is not execution authorization.
+ 
+-Successful scientific admission requires the actual outer job exit0, child exit0, complete typed return artifacts and all assertions, full archive CRC/SHA and no finalization error. A stale passed inner JSON is insufficient. Every failure remains a failed first attempt with all available prefixes.
++Use the original ENVIRONMENT_LOCK.observed.json byte identity b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354. It records the actual /usr/bin/python3.14 CPython3.14.4 and NumPy2.3.5 metadata. A changed environment requires a separately frozen plan, not an overwritten lock.
+ 
+-This executor supports only the fixed 43-graph synthetic bridge qualification. It does not authorize the 16-opportunity fit API, a new cohort, natural media, model downloads, foundation calls or the old qualification matrix. A separate complete scientific stage runner and real cohort provenance must be reviewed before such work.
++## First qualification
++
++After root explicitly authorizes one attempt, invoke:
++
++/usr/bin/python3.14 -I -S -B SOURCE/execution/execute_stage.py --role qualify --source SOURCE --source-manifest ACTUAL_SOURCE_SHA --executor-manifest ACTUAL_EXECUTOR_SHA --environment-lock SOURCE/ENVIRONMENT_LOCK.observed.json --environment-sha256 b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354 --closure-parent CLOSURE --commit ACTUAL_SOURCE_COMMIT --output FRESH_QUALIFICATION_OUTPUT
++
++Normal ROG envelope:150s,one CPU,4GiB,nice15. Child:85/90CPU,3GiBAS,64MiB file,nofile64,one affinity,90s wait. Parent admission/wait accounting120s is not a hard real-time bound on filesystem operations. Qualification requires3GiB free for originals. Full archive ceiling1GiB; no shrinking. Existing output is a rejection, never a request to choose another name.
++
++The child uses -I -B, verifies source before explicitly importing its own modules, and inherits the four one-thread settings. HEPTA_RUNTIME_JOB_ID is retained. The fixed scientific matrix remains43 graphs/36 FD/3 complete reverse. Three additional pure controller cases use90 mock assessments, no physical calls.
++
++Root must read actual h terminal and raw logs, RESULT/PROCESS/JOURNAL_CLOSE/inner+outer manifests, all numerical assertions and the full original archive. A passed JSON alone is insufficient.
++
++## Separately authorized training
++
++Only after that actual gate passes, use a new output:
++
++/usr/bin/python3.14 -I -S -B SOURCE/execution/execute_stage.py --role train --source SOURCE --source-manifest ACTUAL_SOURCE_SHA --executor-manifest ACTUAL_EXECUTOR_SHA --environment-lock SOURCE/ENVIRONMENT_LOCK.observed.json --environment-sha256 b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354 --closure-parent CLOSURE --commit SAME_ACTUAL_SOURCE_COMMIT --qualification-root QUALIFICATION_OUTPUT --qualification-manifest ACTUAL_QUALIFICATION_OUTER_MANIFEST_SHA --qualification-receipt QUALIFICATION_OUTPUT.RECEIPT.json --qualification-receipt-sha256 ACTUAL_ROOT_CHECKED_RECEIPT_SHA --qualification-archive QUALIFICATION_OUTPUT.original.zip --output FRESH_TRAIN_OUTPUT
++
++Normal ROG envelope:720s,one CPU,4GiB,nice15. Child:550/560CPU,3GiBAS,64MiB file,nofile64,one affinity;600s wait,570s cooperative checks from Store construction. Parent entry/wait accounting660s; parent I/O is not hard real time. Require8GiB free, retain all originals under2GiB scientific boundary cap, copy full qualification under1GiB+16MiB, retain full archive up to4GiB. These are prospective resource gates, not measured timing promises.
++
++At most16 iterations, three actual proposals in each entered iteration; stop at the first no-accept iteration. Baseline remains the original independent Emit3. No change to steps, gradient mask, data, thresholds or schedule after results. The fixed final menu is descriptive reuse of the same two exposed contexts, not held-out selection. Root must retain qualification cost, all training attempts and any failed prefix independently.
++
++Neither role runs old128/16/32-model studies, natural media/foundation/codec calls, old NPZ, confirmation517, or HIA. New natural-source experiments remain separately blocked and require their own complete source and input provenance.
+--- v1/SOURCE_MANIFEST.json
++++ v2/SOURCE_MANIFEST.json
+@@ -1,86 +1,113 @@
+ {
+-  "schema": "hepta.full-graph885.source-manifest.v1",
+-  "source_scope": "new bridge, three byte-identical vendors, and actual qualification supervisor; inherited78 are separately bound",
++  "schema": "hepta.full885.source-manifest.v2",
+   "files": {
+-    "fg_parameters.py": {
+-      "bytes": 2886,
+-      "sha256": "b67436ca594ef104740ab4c5bbe8d368bb99fc2ff62feefabd11be526d5fb6e1"
++    "ENVIRONMENT_LOCK.observed.json": {
++      "bytes": 1136,
++      "sha256": "b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354"
++    },
++    "METHODS_ZH.md": {
++      "bytes": 6650,
++      "sha256": "0a414a31b27fd93e44551398a67b4ffb7293adc70d2c12de282a4992bd692b91"
++    },
++    "PROTOCOL.json": {
++      "bytes": 10278,
++      "sha256": "1b0ef109c747ddfba8a0fce3355484494382f883c12fab8f3a5c59bc41c52450"
++    },
++    "README_ZH.md": {
++      "bytes": 5392,
++      "sha256": "5f1cfcfdfc2c217524a422b21725da9f6134e983e1d10356c36542b18144297b"
++    },
++    "REPRODUCE.md": {
++      "bytes": 4184,
++      "sha256": "b35ac3a79c5ddc5397f94315b754e18fa198fd0fc07020d1eab9b52813098520"
++    },
++    "SOURCE_PROVENANCE.json": {
++      "bytes": 2643,
++      "sha256": "9687fe85f25ddea98dfce3ddb6a1ca73a2b47a8328a6450bcc4bc55e016d35b7"
++    },
++    "UPSTREAM_BINDING.json": {
++      "bytes": 35642,
++      "sha256": "0f636f189ea15ece2375ecf993c6c7ce6baa9aca269bdd0523155eba941371d4"
++    },
++    "V2_REVISION_ZH.md": {
++      "bytes": 3456,
++      "sha256": "7a9751b6eaad4787b998493c5f7b008059dd67e0414960cccde9a57cbe737ba1"
++    },
++    "execution/EXECUTOR_MANIFEST.json": {
++      "bytes": 638,
++      "sha256": "c2bcb9d7d4c208aa45f8795df4b6d9f45f44a9d2c3fe397ebecdb16208c9f848"
++    },
++    "execution/PLAN_FIXED.json": {
++      "bytes": 5353,
++      "sha256": "0b492af54ecc305150b864e00a64f4f0ea6ec356d9c9608cef557d16e39827f2"
++    },
++    "execution/execute_stage.py": {
++      "bytes": 14399,
++      "sha256": "26eb69cc518aeae086c4d10199c0a162203f34c14efd52c74837e504c013ff16"
++    },
++    "fg_cohorts.py": {
++      "bytes": 5376,
++      "sha256": "0c0f595420b3e18a9f7111612ef130786f9e613af36497fe53c699d1c6732267"
++    },
++    "fg_control_cases.py": {
++      "bytes": 3467,
++      "sha256": "1a1ee66e2ef084f3381aef551c5e61f2fb12969cc9f707233077f9e6f59a8491"
+     },
+     "fg_dependencies.py": {
+       "bytes": 2802,
+       "sha256": "6cc9b429bfb91f0e2ddb5d9102f8588364b0d51b064793e7a5545d86b4f1820a"
+     },
++    "fg_engine.py": {
++      "bytes": 8036,
++      "sha256": "599f57198e5fb101bab0c97d666ad23760b713b3c781e6b71f861230f6ec3467"
++    },
++    "fg_inputs.py": {
++      "bytes": 4690,
++      "sha256": "c34f266488327b4bacd3537f5fe281829ae804224b91d284913e46cfbbdd9737"
++    },
++    "fg_parameters.py": {
++      "bytes": 2886,
++      "sha256": "b67436ca594ef104740ab4c5bbe8d368bb99fc2ff62feefabd11be526d5fb6e1"
++    },
++    "fg_qualification.py": {
++      "bytes": 6331,
++      "sha256": "45a191161ee97c1adafd248186b15862c2e3dca9d69b2f0feec92170bd84842b"
++    },
+     "fg_retention.py": {
+       "bytes": 5210,
+       "sha256": "3f5859a5cb1ebeb21343fc0cf03deea8d4ee5980830ec7ba9c22516f6ee313a9"
+     },
+-    "fg_engine.py": {
+-      "bytes": 8036,
+-      "sha256": "599f57198e5fb101bab0c97d666ad23760b713b3c781e6b71f861230f6ec3467"
++    "fg_scientific_stage.py": {
++      "bytes": 8228,
++      "sha256": "0e81483f13557070d4fa8b28f1b59e73ac053552ffefcf337f7feb40fb0163f9"
++    },
++    "fg_stage_io.py": {
++      "bytes": 3185,
++      "sha256": "799633d346a685b96601bde52320a04c912bf766ee03f54318a35076536cf148"
+     },
+     "fg_step.py": {
+-      "bytes": 4739,
+-      "sha256": "732305c52932ac94bd010d3d2328435cddaf7fea0feb01231b021da14f92fe8c"
++      "bytes": 4805,
++      "sha256": "b17453c6b9b50b855478efcd370d20b5ba23fc846ebd76853cc2116e9fdd47e3"
+     },
+-    "fg_cohorts.py": {
+-      "bytes": 5376,
+-      "sha256": "0c0f595420b3e18a9f7111612ef130786f9e613af36497fe53c699d1c6732267"
++    "fg_success_gate.py": {
++      "bytes": 7051,
++      "sha256": "9b47c02318d9b4f3b9a0de7fea8996792be316c0ac770d1b8646f14f69b0ca24"
+     },
+-    "fg_qualification.py": {
+-      "bytes": 6017,
+-      "sha256": "90e86e25b1926afbdf6d3206027443a7816866d07535e18ca6bf7de04c511fbc"
++    "run_bridge_stage.py": {
++      "bytes": 8768,
++      "sha256": "002ba7d590c8af97bf302b24b72ea64ddc44547abdb62c1274bfee39b0314c48"
+     },
+-    "run_bridge_qualification.py": {
+-      "bytes": 3162,
+-      "sha256": "cba4f31d54511316ae6c28132fa4ab5dbdc5349b57c8801c6b424bf38798ff95"
+-    },
+-    "execution/execute_once.py": {
+-      "bytes": 10565,
+-      "sha256": "10d921b9108e7aadbc8067874b38f8e138797bec8d5224fcc402c405cc32745f"
+-    },
+-    "vendor/external_objective.py": {
+-      "bytes": 3111,
+-      "sha256": "44ea61501a183b266348b3fdee3dafd209a8df9ab5711d57925cd99cf7d7afdd"
++    "vendor/counting.py": {
++      "bytes": 2170,
++      "sha256": "e306fd8ae1381aadf1bcd8ecd0ea873eeeac252ecbd0017edbcca675ef7bf5f9"
+     },
+     "vendor/external_adjoint.py": {
+       "bytes": 5895,
+       "sha256": "33939f530c180a8c5b3a058cabd2151c6303a333f0047fca00d236d77e84117f"
+     },
+-    "vendor/counting.py": {
+-      "bytes": 2170,
+-      "sha256": "e306fd8ae1381aadf1bcd8ecd0ea873eeeac252ecbd0017edbcca675ef7bf5f9"
+-    },
+-    "UPSTREAM_BINDING.json": {
+-      "bytes": 35642,
+-      "sha256": "0f636f189ea15ece2375ecf993c6c7ce6baa9aca269bdd0523155eba941371d4"
+-    },
+-    "PROTOCOL.json": {
+-      "bytes": 7806,
+-      "sha256": "946652c62679d1c39020a44a66190182eab5eb14eeb186d3b0069efe4b93b1c6"
+-    },
+-    "README_ZH.md": {
+-      "bytes": 5194,
+-      "sha256": "be503db355ffe9003b415e48e0bf632a6f582d0673133a32e34115fa7296c871"
+-    },
+-    "METHODS_ZH.md": {
+-      "bytes": 5789,
+-      "sha256": "82532f9eb1eab02f51030ea19f6f9b88bd2a64104fdd23dcfae54d99b1fd0e00"
+-    },
+-    "SOURCE_PROVENANCE.json": {
+-      "bytes": 1559,
+-      "sha256": "f2347dd4eed12f0c460a19ed92c7878b02f53aa54cfddd1c5e1e29e80d2b6506"
+-    },
+-    "REPRODUCE.md": {
+-      "bytes": 2799,
+-      "sha256": "b7287322d1d921b5368ec57dd3fe8a309d8b50f8fe5378cccf50f93882f44a13"
+-    },
+-    "execution/PLAN_FIXED.json": {
+-      "bytes": 2193,
+-      "sha256": "4cdf6fc8e5b5beb6f2b433351459c734e3927a9ac54ab3a14637f053691762d5"
+-    },
+-    "execution/EXECUTOR_MANIFEST.json": {
+-      "bytes": 396,
+-      "sha256": "f2fb87f3492260056ef851275eb3f1d7872642e3e051652686ec32fc2022f220"
++    "vendor/external_objective.py": {
++      "bytes": 3111,
++      "sha256": "44ea61501a183b266348b3fdee3dafd209a8df9ab5711d57925cd99cf7d7afdd"
+     }
+   }
+ }
+--- v1/SOURCE_PROVENANCE.json
++++ v2/SOURCE_PROVENANCE.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.full-graph885.source-provenance.v1",
++  "schema": "hepta.full-graph885.source-provenance.v2",
+   "audit_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
+   "upstream_weighted_root_source_commit": "c857bd006a0382c6ea1e16f495ad7d8a2733c91a",
+   "upstream_source_manifest_sha256": "94708180c32015a1358dcf739fcb205d631cb43662d8f0608813dc1eb97ae0a8",
+@@ -23,22 +23,39 @@
+     }
+   ],
+   "original_full885_vjp_and_three_candidate_trial_already_executed": true,
+-  "novelty": "all-coordinate iterative API with separate immutable baseline; no new physical or implicit kernel",
++  "novelty": "Callable full885 bridge plus an actual separately gated development-stage runner; no new physical/implicit kernel or held-out data.",
+   "audit_storage": "immutable Git project artifacts, no ref mutation by author",
+   "preparation": {
+-    "python_imports": 0,
+-    "python_ast_compile": 0,
++    "candidate_model_imports": 0,
+     "model_calls": 0,
+-    "data_array_reads": 0,
++    "old_data_array_reads": 0,
+     "training": 0,
+     "codec": 0,
+-    "native_hia": 0
++    "native_hia": 0,
++    "static_materialization_receipts": "separate immutable metadata artifacts; source declaration is not an execution result"
+   },
+   "outstanding": [
+-    "root source review/publication",
+-    "metadata-only AST/compile",
+-    "exact real environment lock",
+-    "time/storage/memory admission",
+-    "explicit one-shot qualification authorization"
+-  ]
++    "root complete v2 review/publication",
++    "actual v2 static AST/manifest record",
++    "root separately authorize unique43-graph qualification",
++    "root observe complete actual qualification and archive",
++    "root separately authorize at-most16 development stage",
++    "new natural cohort and complete natural runner remain blocked"
++  ],
++  "preserved_v1": {
++    "source_manifest": "916d11714855aeef65cd60291af54c122ace067f6e12955263a715ac2a50e354",
++    "executor_manifest": "f2fb87f3492260056ef851275eb3f1d7872642e3e051652686ec32fc2022f220",
++    "full_handoff_git_blob": "a7ee581a823ab21ad3b94d9e814253d5396877f5",
++    "static_receipt_blob": "1ee99bb6a98f99778a30c5c14b740f68f0a35ca8",
++    "actual_static_job": "1a2b09cffc8-d253-2c2c1",
++    "actual_exit": 0,
++    "materialized_files": 99,
++    "ast_compile_without_execution": 72,
++    "scientific_execution": 0
++  },
++  "environment_reference": {
++    "file": "ENVIRONMENT_LOCK.observed.json",
++    "sha256": "b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354",
++    "meaning": "original v1 metadata observation retained byte-for-byte, numerical modules not imported"
++  }
+ }
+--- v1/V2_REVISION_ZH.md
++++ v2/V2_REVISION_ZH.md
+@@ -0,0 +1,27 @@
++# v2 的源级修订边界
++
++原 v1 source916d1171 / executor f2fb87f3 和四个原出版载荷均保留。实际 metadata job1a2b09cffc8 已一次成功物化99文件并做72AST/compile-only，完全没有模型导入、43图资格或训练；原环境/终态/streams在 blob1ee99bb6，完整原档21eb89c4。
++
++## 科学范围
++
++旧 43 graph /36 FD /3 reverse 的真实资格调用矩阵不变，参数框、方向、步长、数值阈值和四个遗漏见证不变。v2 加入纯控制回归：首次无接受即停（含零步仍评估）、恢复到NDU、NDU高但绝对CE失败，共3例90 mock assessments，0真实物理调用。它不重新验证数学核，不读取新数据。
++
++独立科学role以同一次资格保存的17数组为起点，恢复原完整885字参数、两可见context、mean、visible kernel和offline law。不是 Optional847，也不是保存的资格试探赢家。当前参数全885可更新，独立静态Emit3从不更新。
++
++按 root 最后确认的合同，最多16轮，首次无接受即停止；每个已进入的轮次固定三个提案。最早未发布的“强制完成16轮”草稿未执行、未作为本版协议；当前源码和计划以有界早停为准。三个零步仍实际评估，所有已付费失败照实保留。没有不经审阅的新超参数或自然数据。
++
++## 文件变化
++
++原 fg_parameters、fg_dependencies、fg_retention、fg_engine、fg_cohorts 和三个 vendor 模块原字不变。fg_step只新增显式evaluate_projected_zero参数，默认保留v1行为，stage传True。fg_qualification只增17数组导出、3个纯控制case和可机器读取baseline CE/纯case字段；原43图/36FD/3reverse源段原样保留。
++
++新增 fg_inputs（纯字节导出/恢复）、fg_scientific_stage（最多16轮与固定开发菜单）、fg_control_cases（纯控制夹具）、fg_stage_io（完整I/O）、fg_success_gate（原资格成功链）和run_bridge_stage（role入口）。新的 execution/execute_stage 绑定source/executor/env并监督两个不同授权角色。旧v1 run_bridge_qualification和execute_once保留在原v1，不作为v2入口复制；不让“另一个旧CLI”绕开新的训练门。
++
++child明确-I -B，先在stdlib范围核source/helper原字，再把自己的明确source路径加入sys.path。outer为-I -S -B；同一个已观察的解释器原字、四个thread变量、实际limits/affinity在内外层记录。正常HEPTA job ID保留；没有profile、认证或服务变更。
++
++## 资格成功门与原件
++
++训练前root必须直接读实际h终态及完整archive；代码不把文件材料冒称外部进程认证。outer校验原资格source、executor、env、commit、完整manifest/CRC/SHA、无error、43/36/3及纯控制数，复制原目录；inner复验之后才解码NPY。新 stage 仍实际重算基线并要求与资格值逐字一致，失败不改门。
++
++所有completed API返回、试探、梯度、checkpoint、全路径律先保全再assert/选择。成功需要RESULT、PROCESS、完整manifest、child/outer真实exit0与所有finalization无误，不能只凭一个passed字段。硬杀、磁盘和传输故障只承诺保存已经获得的前缀，不能补写从未落盘的数值。
++
++当前仍是两个已经暴露的合成开发context。原有自然四模态能力不被否认，但自然新fusion/readout/codec/terminal与全套新来源科学runner仍属独立未完成工作；旧16和517没有重新标为hold-out。
+--- v1/execution/EXECUTOR_MANIFEST.json
++++ v2/execution/EXECUTOR_MANIFEST.json
+@@ -1,14 +1,21 @@
+ {
+-  "schema": "hepta.full-graph885.executor-manifest.v1",
+-  "status": "source_only",
++  "schema": "hepta.full885.executor-manifest.v2",
+   "files": {
+-    "execution/execute_once.py": {
+-      "bytes": 10565,
+-      "sha256": "10d921b9108e7aadbc8067874b38f8e138797bec8d5224fcc402c405cc32745f"
++    "execution/execute_stage.py": {
++      "bytes": 14399,
++      "sha256": "26eb69cc518aeae086c4d10199c0a162203f34c14efd52c74837e504c013ff16"
+     },
+     "execution/PLAN_FIXED.json": {
+-      "bytes": 2193,
+-      "sha256": "4cdf6fc8e5b5beb6f2b433351459c734e3927a9ac54ab3a14637f053691762d5"
++      "bytes": 5353,
++      "sha256": "0b492af54ecc305150b864e00a64f4f0ea6ec356d9c9608cef557d16e39827f2"
++    },
++    "fg_stage_io.py": {
++      "bytes": 3185,
++      "sha256": "799633d346a685b96601bde52320a04c912bf766ee03f54318a35076536cf148"
++    },
++    "fg_success_gate.py": {
++      "bytes": 7051,
++      "sha256": "9b47c02318d9b4f3b9a0de7fea8996792be316c0ac770d1b8646f14f69b0ca24"
+     }
+   }
+ }
+--- v1/execution/PLAN_FIXED.json
++++ v2/execution/PLAN_FIXED.json
+@@ -1,71 +1,133 @@
+ {
+-  "schema": "hepta.full-graph885.qualification-execution-plan.v1",
+-  "state": "not_executed_not_environment_locked",
+-  "role": "new_bridge_qualification_only",
+-  "input": "original public deterministic weighted-root fixture; no external arrays",
+-  "scientific_matrix": {
+-    "full_graphs": 43,
+-    "contexts": 2,
+-    "complete_reverse": 3,
+-    "finite_difference_comparisons": 36,
+-    "block_omission_witnesses": 4,
+-    "parameter_refusals": 6,
+-    "synthetic_step": 1
+-  },
+-  "argv": [
+-    "<actual-locked-python>",
++  "schema": "hepta.full885.actual-stage-supervisor.v2",
++  "status": "source-only;separate root authorization for each scientific role",
++  "source_manifest": "CLI identity must equal complete actually published source",
++  "executor_manifest": "CLI identity must equal actual executor manifest",
++  "entry": "execution/execute_stage.py",
++  "child": "run_bridge_stage.py",
++  "flags": [
+     "-I",
+     "-S",
+-    "-B",
+-    "<source>/execution/execute_once.py",
+-    "--source",
+-    "<source>",
+-    "--source-manifest",
+-    "<actual-published-sha>",
+-    "--executor-manifest",
+-    "<actual-published-executor-sha>",
+-    "--environment-lock",
+-    "<actual-lock>",
+-    "--environment-sha256",
+-    "<actual-lock-sha>",
+-    "--closure-parent",
+-    "<exact-78-member-parent>",
+-    "--commit",
+-    "<actual-source-commit>",
+-    "--output",
+-    "<fresh-first_qualification_v1>"
++    "-B"
+   ],
+-  "actual_environment_lock": null,
+-  "root_authorization_required": true,
+-  "timing": {
+-    "child_wait_seconds": 90,
+-    "parent_main_entry_accounting_seconds": 120,
+-    "cpu_soft_hard": [
+-      85,
+-      90
++  "child_flags": [
++    "-I",
++    "-B"
++  ],
++  "environment_lock_file": "ENVIRONMENT_LOCK.observed.json",
++  "environment_lock_sha256": "b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354",
++  "observed_environment_job": "1a2b09cffc8-d253-2c2c1",
++  "resources": {
++    "qualification": {
++      "cpu": [
++        85,
++        90
++      ],
++      "child_wait_seconds": 90,
++      "entry_accounting_seconds": 120,
++      "cooperative_seconds_from_store_creation": 90,
++      "raw_cap": 1073741824,
++      "archive_cap": 1073741824,
++      "free_before_child": 3221225472,
++      "normal_h_timeout": 150
++    },
++    "train": {
++      "cpu": [
++        550,
++        560
++      ],
++      "child_wait_seconds": 600,
++      "entry_accounting_seconds": 660,
++      "cooperative_seconds_from_store_creation": 570,
++      "raw_cap": 2147483648,
++      "archive_cap": 4294967296,
++      "complete_qualification_copy_cap": 1090519040,
++      "free_before_child": 8589934592,
++      "normal_h_timeout": 720
++    },
++    "shared": {
++      "address_space": 3221225472,
++      "max_single_file": 67108864,
++      "nofile": 64,
++      "affinity": 1,
++      "thread_variables": 1,
++      "normal_h_cpu_quota_percent": 100,
++      "normal_h_memory_max_bytes": 4294967296,
++      "nice": 15
++    },
++    "parent_IO_hard_realtime": false,
++    "budgets_are_not_measured_training_timings": true
++  },
++  "qualification": {
++    "full_graphs": 43,
++    "fd_comparisons": 36,
++    "full_reverse": 3,
++    "baseline_static_passes": 1,
++    "directions": "one fixed direction in each of nine blocks; both objectives;h=2e-5 and7e-6, shared plus/minus graphs",
++    "fd_scaled_tolerance": 2e-7,
++    "block_omission_witnesses": [
++      "encoder_w",
++      "body",
++      "driver_raw",
++      "actor_w"
+     ],
+-    "parent_io_hard_realtime": false
++    "omission_rule": "at least one existing FD residual exceeds max(10*good_error,1e-10); no extra physical graph",
++    "parameter_refusals": 6,
++    "synthetic_optimizer_steps": 1,
++    "scientific_stage_iterations": 0,
++    "portable_input_arrays": 17,
++    "portable_input_values_bytes": 11224,
++    "pure_control_cases": 3,
++    "pure_mock_assessments": 90,
++    "pure_cases": [
++      "first no-accept stop with zero-projected proposals:1iteration/3trials/5mock assessments",
++      "restoration then feasible NDU:16iterations/48trials/80mock assessments",
++      "high NDU with failed absolute CE:1iteration/3trials/5mock assessments"
++    ],
++    "pure_physical_calls": 0,
++    "expected_original_operator_calls": {
++      "encoder_prepare": 44,
++      "initial_state": 44,
++      "qvi_step": 13760,
++      "qvi_reverse_segment": 60,
++      "initial_reverse": 3,
++      "actor": 903
++    }
+   },
+-  "resource": {
+-    "child_address_space": 3221225472,
+-    "child_file_limit": 67108864,
+-    "nofile": 64,
+-    "affinity": 1,
+-    "numerical_thread_variables": 1,
+-    "retained_boundary_cap": 1073741824,
+-    "archive_ceiling": 1073741824,
+-    "parent_envelope": "must be independently admitted before execution; not inferred from child AS"
++  "scientific_stage": {
++    "role": "train",
++    "separate_root_authorization_after_actual_qualification_success": true,
++    "maximum_iterations": 16,
++    "proposals_per_entered_iteration": 3,
++    "proposal_steps": [
++      0.5,
++      0.25,
++      0.125
++    ],
++    "stop": "Stop after the first completed iteration with no accepted proposal; otherwise stop at16. No post-hoc retry or changed schedule.",
++    "projected_zero": "Still run all three full candidate assessments, record cost, then reject no strict improvement; v1 API could skip equal words.",
++    "gradient_direction": "negative active loss gradient divided by max(1,full885 L2 norm), then project every coordinate to[-16,16]",
++    "phase1": "Measured current external CE<B_emit3: differentiate negative external CE; accept CE>current+1e-10; maximize CE/lower fixed proposal index.",
++    "phase2": "Measured current external CE>=B_emit3: differentiate negative true nonlinear NDU; accept CE>=B_emit3 and NDU>current+1e-10; maximize NDU/lower fixed proposal index.",
++    "each_iteration": "One current metric tree, one current tree plus complete reverse, and three actual candidate tree attempts; complete returns precede decisions.",
++    "maximum_full_forward_attempts": 80,
++    "maximum_complete_reverses": 16,
++    "maximum_trials": 48,
++    "failure": "Current/gradient failure is fatal. Candidate physical rejection retains exact observed attempt/completion counts. Retention/resource failure is fatal, not a model rejection.",
++    "checkpoint": "All885 selected words, full history and fixed baseline identity after each entered iteration; no automatic resume protocol.",
++    "development_menu": [
++      "fixed_emit3",
++      "initial_dynamic",
++      "final_dynamic"
++    ],
++    "selection": "Same two exposed contexts. Reuse same-run retained complete values; CE eligibility then NDU/index. No extra forward or held-out selection claim.",
++    "true_phase2_updates_reported": true,
++    "result": "Baseline may be selected with zero accepted updates. Report actual stop, accepted updates and both objectives.",
++    "repeat_old_training_or_qualification": false
+   },
+-  "preserve_runtime_job": true,
+-  "old_science_reruns": 0,
++  "source_identity_no_ref_mutation": true,
+   "automatic_retry": false,
+-  "failure": "original streams, partial typed records, operator counts, source/closure snapshot, manifest and full archive attempted independently",
+-  "success": "actual root-checked outer exit0 + child exit0 + complete returns/assertions + CRC/SHA archive + no finalization errors",
+-  "disallowed": [
+-    "training or cohort evaluation",
+-    "old model/array replay",
+-    "natural codecs/foundation/targets",
+-    "HIA/native execution",
+-    "changing source or thresholds after first attempt"
+-  ]
++  "preserve_HEPTA_RUNTIME_JOB_ID": true,
++  "cloud_execution_claim": false,
++  "parent_IO_hard_realtime": false
+ }
+--- v1/execution/execute_once.py
++++ v2/execution/execute_once.py
+@@ -1,204 +0,0 @@
+-"""Actual new process-group supervisor; no model import in this process."""
+-import argparse
+-import hashlib
+-import json
+-import os
+-from pathlib import Path
+-import resource
+-import signal
+-import subprocess
+-import sys
+-import time
+-import traceback
+-import zipfile
+-
+-def write(path, raw):
+-    path.parent.mkdir(parents=True, exist_ok=True)
+-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+-    try:
+-        view = memoryview(raw)
+-        while view:
+-            n = os.write(fd, view)
+-            if n <= 0:
+-                raise OSError("Non-progressing write")
+-            view = view[n:]
+-        os.fsync(fd)
+-    finally:
+-        os.close(fd)
+-    if path.read_bytes() != raw:
+-        raise OSError("Readback mismatch")
+-
+-def encode(value):
+-    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+-
+-def sha(raw):
+-    return hashlib.sha256(raw).hexdigest()
+-
+-def limits():
+-    resource.setrlimit(resource.RLIMIT_CPU, (85, 90))
+-    resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
+-    resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))
+-    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+-    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+-
+-def main():
+-    start = time.monotonic()
+-    parser = argparse.ArgumentParser()
+-    for name in ("source", "source-manifest", "environment-lock", "environment-sha256",
+-                 "closure-parent", "commit", "output", "executor-manifest"):
+-        parser.add_argument("--" + name, required=True)
+-    args = parser.parse_args()
+-    root = Path(args.output)
+-    root.mkdir(parents=True, exist_ok=False)
+-    errors, process, status = [], None, "not_started"
+-    code = None
+-    captured_job = os.environ.get("HEPTA_RUNTIME_JOB_ID")
+-    try:
+-        source = Path(args.source).resolve(strict=True)
+-        manifest_raw = (source / "SOURCE_MANIFEST.json").read_bytes()
+-        if sha(manifest_raw) != args.source_manifest:
+-            raise ValueError("Source manifest mismatch")
+-        manifest = json.loads(manifest_raw)
+-        executor_raw = (source / "execution" / "EXECUTOR_MANIFEST.json").read_bytes()
+-        if sha(executor_raw) != args.executor_manifest:
+-            raise ValueError("Actual executor manifest differs")
+-        executor = json.loads(executor_raw)
+-        for name, row in executor["files"].items():
+-            rel = Path(name)
+-            if rel.is_absolute() or ".." in rel.parts:
+-                raise ValueError("Unsafe executor member")
+-            raw = (source / rel).read_bytes()
+-            if len(raw) != row["bytes"] or sha(raw) != row["sha256"]:
+-                raise ValueError("Executor member differs")
+-        if (Path(__file__).resolve() != source / "execution" / "execute_once.py"
+-                or sha(Path(__file__).read_bytes()) != executor["files"]["execution/execute_once.py"]["sha256"]):
+-            raise ValueError("Running executor does not match the admitted source")
+-        for name, row in manifest["files"].items():
+-            rel = Path(name)
+-            if rel.is_absolute() or ".." in rel.parts:
+-                raise ValueError("Unsafe source member")
+-            p = source / rel
+-            if p.is_symlink() or not p.resolve().is_relative_to(source):
+-                raise ValueError("Unsafe source resolution")
+-            raw = p.read_bytes()
+-            if sha(raw) != row["sha256"] or len(raw) != row["bytes"]:
+-                raise ValueError("Source member differs")
+-            write(root / "source_snapshot" / rel, raw)
+-        write(root / "source_snapshot" / "SOURCE_MANIFEST.json", manifest_raw)
+-        closure = Path(args.closure_parent).resolve(strict=True)
+-        binding = json.loads((source / "UPSTREAM_BINDING.json").read_bytes())
+-        for item in binding["closure_members"]:
+-            rel = Path(item["closure_path"])
+-            p = closure / rel
+-            if (rel.is_absolute() or ".." in rel.parts or p.is_symlink()
+-                    or not p.resolve(strict=True).is_relative_to(closure)):
+-                raise ValueError("Unsafe inherited source path")
+-            raw = p.read_bytes()
+-            if len(raw) != item["bytes"] or sha(raw) != item["sha256"]:
+-                raise ValueError("Inherited source bytes differ")
+-            write(root / "source_snapshot" / "closure" / rel, raw)
+-        lock_raw = Path(args.environment_lock).read_bytes()
+-        if sha(lock_raw) != args.environment_sha256:
+-            raise ValueError("Environment lock differs")
+-        lock = json.loads(lock_raw)
+-        if (lock["python_executable"] != sys.executable
+-                or lock["python_executable_sha256"] != sha(Path(sys.executable).read_bytes())
+-                or lock["python_version"] != sys.version):
+-            raise ValueError("Actual interpreter differs")
+-        write(root / "ENVIRONMENT_LOCK.json", lock_raw)
+-        write(root / "ADMISSION.json", encode({"commit": args.commit,
+-            "source_manifest_sha256": args.source_manifest,
+-            "environment_sha256": args.environment_sha256,
+-            "executor_manifest_sha256": args.executor_manifest,
+-            "captured_runtime_job": captured_job,
+-            "scope": "new bridge only; no old qualification or datasets",
+-            "deadline_accounting": "120 seconds from entry; parent I/O is not hard real time"}))
+-        environment = dict(os.environ)
+-        environment.update({k: "1" for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS",
+-                                           "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")})
+-        environment["PYTHONDONTWRITEBYTECODE"] = "1"
+-        with (root / "stdout.original").open("xb") as stdout, (root / "stderr.original").open("xb") as stderr:
+-            remaining = 120 - (time.monotonic() - start)
+-            if remaining <= 0:
+-                raise TimeoutError("Entry deadline expired before Popen")
+-            argv = [sys.executable, "-B", str(root / "source_snapshot" / "run_bridge_qualification.py"),
+-                    "--closure-parent", str(root / "source_snapshot" / "closure"), "--output", str(root / "science"),
+-                    "--environment-lock", str(root / "ENVIRONMENT_LOCK.json")]
+-            write(root / "CHILD_INTENT.json", encode({"argv": argv,
+-                "entry_deadline_seconds": 120, "child_wait_seconds": 90,
+-                "requested_limits": {"cpu": [85, 90], "as": [3 << 30, 3 << 30],
+-                    "fsize": [64 << 20, 64 << 20], "nofile": [64, 64]},
+-                "captured_runtime_job": captured_job}))
+-            if 120 - (time.monotonic() - start) <= 0:
+-                raise TimeoutError("Entry deadline expired after intent I/O; no child started")
+-            process = subprocess.Popen(argv, stdout=stdout, stderr=stderr, env=environment,
+-                                       start_new_session=True, preexec_fn=limits)
+-            status = "running"
+-            try:
+-                code = process.wait(timeout=min(90, max(.001, 120 - (time.monotonic() - start))))
+-                status = "exited"
+-            except subprocess.TimeoutExpired:
+-                status = "timeout"
+-                os.killpg(process.pid, signal.SIGKILL)
+-                code = process.wait()
+-            stdout.flush(); os.fsync(stdout.fileno())
+-            stderr.flush(); os.fsync(stderr.fileno())
+-        if os.environ.get("HEPTA_RUNTIME_JOB_ID") != captured_job:
+-            raise ValueError("Runtime job identity changed")
+-        if status != "exited" or code != 0:
+-            raise RuntimeError("Child did not complete successfully")
+-    except Exception as error:
+-        errors.append({"phase": "execution", "error": repr(error), "traceback": traceback.format_exc()})
+-    finally:
+-        if process is not None and process.poll() is None:
+-            try:
+-                os.killpg(process.pid, signal.SIGKILL); code = process.wait()
+-            except Exception as error:
+-                errors.append({"phase": "terminate", "error": repr(error)})
+-        try:
+-            write(root / "EXECUTION.json", encode({"child_status": status, "child_exit_code": code,
+-                "errors_before_finalization": list(errors), "wall_seconds": time.monotonic() - start,
+-                "captured_runtime_job": captured_job,
+-                "current_runtime_job": os.environ.get("HEPTA_RUNTIME_JOB_ID")}))
+-        except Exception as error:
+-            errors.append({"phase": "execution_receipt", "error": repr(error)})
+-        try:
+-            members = {}
+-            for path in sorted(root.rglob("*")):
+-                if path.is_symlink():
+-                    raise ValueError("Symlink in original prefix")
+-                if path.is_file():
+-                    raw = path.read_bytes()
+-                    members[str(path.relative_to(root))] = {"bytes": len(raw), "sha256": sha(raw)}
+-            write(root / "FILE_MANIFEST.json", encode({"files": members, "errors": list(errors)}))
+-        except Exception as error:
+-            errors.append({"phase": "manifest", "error": repr(error)})
+-        archive = root.with_name(root.name + ".original.zip")
+-        try:
+-            with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED) as bundle:
+-                for path in sorted(root.rglob("*")):
+-                    if path.is_file() and not path.is_symlink():
+-                        bundle.write(path, str(path.relative_to(root)))
+-            raw = archive.read_bytes()
+-            if len(raw) > (1 << 30):
+-                raise ValueError("Full archive exceeds prospective 1GiB transport ceiling; do not shrink it")
+-            with zipfile.ZipFile(archive) as bundle:
+-                if bundle.testzip() is not None:
+-                    raise ValueError("Archive CRC failed")
+-            archive_info = {"path": str(archive), "bytes": len(raw), "sha256": sha(raw)}
+-        except Exception as error:
+-            archive_info = None
+-            errors.append({"phase": "archive", "error": repr(error)})
+-        try:
+-            write(root.with_name(root.name + ".RECEIPT.json"),
+-                  encode({"passed": not errors and status == "exited" and code == 0,
+-                          "errors": errors, "archive": archive_info,
+-                          "child_status": status, "child_exit_code": code}))
+-        except Exception as error:
+-            errors.append({"phase": "receipt", "error": repr(error)})
+-        if errors:
+-            print(json.dumps({"errors": errors}, allow_nan=False), file=sys.stderr, flush=True)
+-    return 0 if not errors and status == "exited" and code == 0 else 1
+-
+-if __name__ == "__main__":
+-    raise SystemExit(main())
+--- v1/execution/execute_stage.py
++++ v2/execution/execute_stage.py
+@@ -0,0 +1,245 @@
++"""Actual one-shot role supervisor; retained qualification precedes training."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import resource
++import shutil
++import signal
++import subprocess
++import sys
++import time
++import traceback
++import zipfile
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++def bootstrap_write(path, raw):
++    path.parent.mkdir(parents=True, exist_ok=True)
++    with path.open("xb", buffering=0) as stream:
++        view = memoryview(raw)
++        while view:
++            n = stream.write(view)
++            if not n:
++                raise OSError("Non-progressing bootstrap write")
++            view = view[n:]
++        os.fsync(stream.fileno())
++    if path.read_bytes() != raw:
++        raise OSError("Bootstrap readback differs")
++
++def encoded(value):
++    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
++
++def limits(cpu):
++    resource.setrlimit(resource.RLIMIT_CPU, tuple(cpu))
++    resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
++    resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))
++    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
++    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
++
++def main():
++    start = time.monotonic()
++    parser = argparse.ArgumentParser()
++    for name in ("role", "source", "source-manifest", "executor-manifest", "environment-lock",
++                 "environment-sha256", "closure-parent", "commit", "output"):
++        parser.add_argument("--" + name, required=True)
++    for name in ("qualification-root", "qualification-manifest", "qualification-receipt",
++                 "qualification-receipt-sha256", "qualification-archive"):
++        parser.add_argument("--" + name)
++    args = parser.parse_args()
++    if args.role not in ("qualify", "train"):
++        raise ValueError("Unknown role")
++    role = {"qualify": {"cpu": (85, 90), "wait": 90, "entry": 120,
++                       "archive_cap": 1 << 30, "free": 3 << 30},
++            "train": {"cpu": (550, 560), "wait": 600, "entry": 660,
++                      "archive_cap": 4 << 30, "free": 8 << 30}}[args.role]
++    root = Path(args.output).absolute()
++    source = Path(args.source).resolve(strict=True)
++    closure = Path(args.closure_parent).resolve(strict=True)
++    proposed = root.parent.resolve(strict=True) / root.name
++    for existing in (source, closure, *([Path(args.qualification_root).resolve(strict=True)]
++                                        if args.qualification_root else [])):
++        if proposed == existing or proposed.is_relative_to(existing) or existing.is_relative_to(proposed):
++            raise ValueError("Fresh output must not mutate or contain an input tree")
++    root.mkdir(exist_ok=False)
++    errors, process, status, code = [], None, "not_started", None
++    captured = os.environ.get("HEPTA_RUNTIME_JOB_ID")
++    write, encode, manifest, file_sha = bootstrap_write, encoded, None, None
++    try:
++        # Bind all executor helpers before importing any candidate module.
++        ex_raw = (source / "execution" / "EXECUTOR_MANIFEST.json").read_bytes()
++        if sha(ex_raw) != args.executor_manifest:
++            raise ValueError("Executor manifest differs")
++        ex = json.loads(ex_raw)
++        for name, item in ex["files"].items():
++            relative = Path(name)
++            if relative.is_absolute() or ".." in relative.parts:
++                raise ValueError("Unsafe executor member")
++            path = source / relative
++            raw = path.read_bytes()
++            if (path.is_symlink() or not path.resolve().is_relative_to(source)
++                    or sha(raw) != item["sha256"] or len(raw) != item["bytes"]):
++                raise ValueError("Executor helper identity differs")
++        if (Path(__file__).resolve() != source / "execution/execute_stage.py"
++                or sha(Path(__file__).read_bytes()) != ex["files"]["execution/execute_stage.py"]["sha256"]):
++            raise ValueError("Actual running supervisor differs")
++        sys.path.insert(0, str(source))
++        from fg_stage_io import write, encode, manifest, file_sha, check_members, copy_file
++        from fg_success_gate import verify_inner, verify_outer
++        source_raw = (source / "SOURCE_MANIFEST.json").read_bytes()
++        if sha(source_raw) != args.source_manifest:
++            raise ValueError("Science manifest differs")
++        sm = json.loads(source_raw)
++        check_members(source, sm["files"])
++        if shutil.disk_usage(root).free < role["free"]:
++            raise ValueError("Fixed complete-original storage admission failed")
++        for name, item in sm["files"].items():
++            copy_file(source / name, root / "source_snapshot" / name, item)
++        write(root / "source_snapshot" / "SOURCE_MANIFEST.json", source_raw)
++        binding = json.loads((source / "UPSTREAM_BINDING.json").read_bytes())
++        for item in binding["closure_members"]:
++            name = item["closure_path"]
++            check_members(closure, {name: item})
++            copy_file(closure / name, root / "source_snapshot" / "closure" / name, item)
++        lock_raw = Path(args.environment_lock).read_bytes()
++        if sha(lock_raw) != args.environment_sha256:
++            raise ValueError("Environment lock differs")
++        plan = json.loads((source / "execution" / "PLAN_FIXED.json").read_bytes())
++        if args.environment_sha256 != plan["environment_lock_sha256"]:
++            raise ValueError("A different observed environment requires a new source plan")
++        lock = json.loads(lock_raw)
++        if (lock["python_executable"] != sys.executable
++                or file_sha(sys.executable) != lock["python_executable_sha256"]
++                or lock["python_version"] != sys.version):
++            raise ValueError("Actual interpreter differs")
++        write(root / "ENVIRONMENT_LOCK.json", lock_raw)
++        prior_args = (args.qualification_root, args.qualification_manifest,
++                      args.qualification_receipt, args.qualification_receipt_sha256, args.qualification_archive)
++        expected = None
++        if args.role == "train":
++            if any(value is None for value in prior_args):
++                raise ValueError("Complete root-authorized qualification references required")
++            expected = {"qualification_manifest_sha256": args.qualification_manifest,
++                "source_manifest_sha256": args.source_manifest, "executor_manifest_sha256": args.executor_manifest,
++                "environment_sha256": args.environment_sha256, "commit": args.commit}
++            prior = Path(args.qualification_root).resolve(strict=True)
++            prior_mf, prior_summary = verify_outer(prior, expected, args.qualification_receipt,
++                args.qualification_receipt_sha256, args.qualification_archive)
++            if sum(item["bytes"] for item in prior_mf["files"].values()) > (1 << 30) + (16 << 20):
++                raise ValueError("Qualification snapshot bound exceeded")
++            for name, item in prior_mf["files"].items():
++                copy_file(prior / name, root / "qualification_snapshot" / name, item)
++            copy_file(prior / "FILE_MANIFEST.json", root / "qualification_snapshot" / "FILE_MANIFEST.json",
++                {"bytes": (prior / "FILE_MANIFEST.json").stat().st_size,
++                 "sha256": args.qualification_manifest})
++            verify_inner(root / "qualification_snapshot", expected)
++            write(root / "QUALIFICATION_AUTHORIZED_RECEIPT.json", Path(args.qualification_receipt).read_bytes())
++            write(root / "QUALIFICATION_BINDING.json", encode(expected))
++        elif any(value is not None for value in prior_args):
++            raise ValueError("Qualification cannot consume old result inputs")
++        write(root / "ADMISSION.json", encode({"role": args.role, "commit": args.commit,
++            "source_manifest_sha256": args.source_manifest, "executor_manifest_sha256": args.executor_manifest,
++            "environment_sha256": args.environment_sha256, "captured_runtime_job": captured,
++            "actual_outer_status_authority": "root must directly observe the original normal h job",
++            "prior_qualification": expected, "resources": role}))
++        environment = dict(os.environ)
++        environment.update({name: "1" for name in
++            ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")})
++        environment["PYTHONDONTWRITEBYTECODE"] = "1"
++        argv = [sys.executable, "-I", "-B", str(root / "source_snapshot" / "run_bridge_stage.py"),
++            "--role", args.role, "--closure-parent", str(root / "source_snapshot" / "closure"),
++            "--output", str(root / "science"), "--environment-lock", str(root / "ENVIRONMENT_LOCK.json"),
++            "--source-manifest", args.source_manifest, "--environment-sha256", args.environment_sha256,
++            "--executor-manifest", args.executor_manifest, "--commit", args.commit]
++        if args.role == "train":
++            argv += ["--qualification-root", str(root / "qualification_snapshot"),
++                     "--qualification-manifest", args.qualification_manifest]
++        with (root / "stdout.original").open("xb") as stdout, (root / "stderr.original").open("xb") as stderr:
++            write(root / "CHILD_INTENT.json", encode({"argv": argv, "role": args.role,
++                "requested_cpu_limits": list(role["cpu"]), "child_wait_seconds": role["wait"],
++                "entry_accounting_seconds": role["entry"], "parent_io_not_hard_realtime": True,
++                "captured_runtime_job": captured}))
++            if role["entry"] - (time.monotonic() - start) <= 0:
++                raise TimeoutError("Entry deadline expired after I/O; no new child")
++            process = subprocess.Popen(argv, stdout=stdout, stderr=stderr, env=environment,
++                start_new_session=True, preexec_fn=lambda: limits(role["cpu"]))
++            status = "running"
++            try:
++                code = process.wait(timeout=min(role["wait"],
++                    max(.001, role["entry"] - (time.monotonic() - start))))
++                status = "exited"
++            except subprocess.TimeoutExpired:
++                status = "timeout"
++                os.killpg(process.pid, signal.SIGKILL)
++                code = process.wait()
++            stdout.flush(); os.fsync(stdout.fileno())
++            stderr.flush(); os.fsync(stderr.fileno())
++        if status != "exited" or code != 0:
++            raise RuntimeError("The unique child failed or timed out")
++        child_process = json.loads((root / "science" / "PROCESS.json").read_bytes())
++        inner_mf = json.loads((root / "science" / "FILE_MANIFEST.json").read_bytes())
++        summary = json.loads((root / "science" / "RESULT.json").read_bytes())
++        if (child_process["status"] != "PASSED" or child_process["error"] is not None
++                or child_process["finalization_errors"] or inner_mf["finalization_errors"]
++                or summary["passed"] is not True):
++            raise ValueError("Child terminal material did not pass")
++        check_members(root / "science", inner_mf["files"])
++    except BaseException as error:
++        errors.append({"phase": "execution", "error": repr(error), "traceback": traceback.format_exc()})
++    finally:
++        if process is not None and process.poll() is None:
++            try:
++                os.killpg(process.pid, signal.SIGKILL)
++                code = process.wait()
++            except BaseException as error:
++                errors.append({"phase": "terminate", "error": repr(error)})
++        if os.environ.get("HEPTA_RUNTIME_JOB_ID") != captured:
++            errors.append({"phase": "owner", "error": "Runtime job identity changed"})
++        try:
++            write(root / "EXECUTION.json", encode({"child_status": status, "child_exit_code": code,
++                "errors_before_finalization": list(errors), "role": args.role,
++                "wall_seconds": time.monotonic() - start, "captured_runtime_job": captured,
++                "current_runtime_job": os.environ.get("HEPTA_RUNTIME_JOB_ID")}))
++        except BaseException as error:
++            errors.append({"phase": "execution_receipt", "error": repr(error)})
++        try:
++            if manifest is None:
++                members = {p.relative_to(root).as_posix(): {"bytes": p.stat().st_size,
++                    "sha256": sha(p.read_bytes())} for p in root.rglob("*") if p.is_file() and not p.is_symlink()}
++            else:
++                members = manifest(root)
++            write(root / "FILE_MANIFEST.json", encode({"files": members, "errors": list(errors)}))
++        except BaseException as error:
++            errors.append({"phase": "outer_manifest", "error": repr(error)})
++        archive = root.with_name(root.name + ".original.zip")
++        archive_info = None
++        try:
++            with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED) as bundle:
++                for path in sorted(root.rglob("*")):
++                    if path.is_symlink():
++                        raise ValueError("Symlink in archive input")
++                    if path.is_file():
++                        bundle.write(path, path.relative_to(root).as_posix())
++            if archive.stat().st_size > role["archive_cap"]:
++                raise ValueError("Full archive cap exceeded; retain the original without shrinking")
++            with zipfile.ZipFile(archive) as bundle:
++                if bundle.testzip() is not None:
++                    raise ValueError("Archive CRC failure")
++            archive_info = {"path": str(archive), "bytes": archive.stat().st_size,
++                "sha256": file_sha(archive) if file_sha else sha(archive.read_bytes())}
++        except BaseException as error:
++            errors.append({"phase": "archive", "error": repr(error)})
++        try:
++            write(root.with_name(root.name + ".RECEIPT.json"), encode({
++                "passed": not errors and status == "exited" and code == 0, "role": args.role,
++                "errors": errors, "archive": archive_info, "child_status": status, "child_exit_code": code}))
++        except BaseException as error:
++            errors.append({"phase": "final_receipt", "error": repr(error)})
++        if errors:
++            print(json.dumps({"errors": errors}), file=sys.stderr, flush=True)
++    return 0 if not errors and status == "exited" and code == 0 else 1
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- v1/fg_control_cases.py
++++ v2/fg_control_cases.py
+@@ -0,0 +1,67 @@
++"""Three fixed pure controller fixtures; no physical or original model calls."""
++import numpy as np
++from fg_engine import Value
++from fg_parameters import SHAPES, identity, snapshot
++from fg_scientific_stage import train_steps
++
++class PrefixedStore:
++    def __init__(self, store, prefix):
++        self.base, self.prefix = store, prefix
++    def capture(self, name, value):
++        self.base.capture(self.prefix + "_" + name, value)
++    def event(self, tag, value):
++        self.base.event(self.prefix + "_" + tag, value)
++
++class PureEngine:
++    def __init__(self, case, store, parameters):
++        self.case, self.store = case, store
++        self.baseline_ce, self.baseline_id = 0.0, identity(parameters)
++        self.sequence, self.calls = 0, []
++    def check(self):
++        return None
++    def assess(self, parameters, *, gradient_kind=None):
++        index = self.sequence
++        self.sequence += 1
++        p = snapshot(parameters)
++        h, e = float(p["head_b"][0]), float(p["encoder_b"][0])
++        if self.case == "all_rejected":
++            ce, ndu = -1.0, -1.0
++        elif self.case == "restoration_then_ndu":
++            ce, ndu = h - .2, e
++        else:
++            ce, ndu = (1.0 if h == 0.0 else -1.0), h
++        gradient = None
++        if gradient_kind is not None:
++            gradient = {key: np.zeros(shape, dtype=np.float64) for key, shape in SHAPES.items()}
++            if self.case == "restoration_then_ndu":
++                gradient["head_b" if gradient_kind == "external" else "encoder_b"][0] = -1.0
++            elif self.case == "ndu_reject_broken_ce":
++                gradient["head_b"][0] = -1.0
++        self.calls.append({"kind": gradient_kind, "parameter_id": identity(p)})
++        return Value(self, identity(p), p, ndu, ce, gradient, gradient_kind, (index,))
++
++def run_controls(store):
++    rows = []
++    for case in ("all_rejected", "restoration_then_ndu", "ndu_reject_broken_ce"):
++        p = {key: np.zeros(shape, dtype=np.float64) for key, shape in SHAPES.items()}
++        engine = PureEngine(case, PrefixedStore(store, "CONTROL_" + case), p)
++        initial, final, history = train_steps(engine, p)
++        row = {"case": case, "iterations": len(history), "mock_assessments": len(engine.calls),
++            "trial_count": sum(len(item["trials"]) for item in history),
++            "accepted": sum(item["accepted"] for item in history),
++            "restoration": sum(item["phase"] == "restoration" for item in history),
++            "ndu": sum(item["phase"] == "ndu" for item in history),
++            "gradient_requests": sum(call["kind"] is not None for call in engine.calls),
++            "initial_id": initial.parameter_id, "final_id": final.parameter_id,
++            "real_graphs": 0, "real_operator_calls": 0}
++        store.capture("CONTROL_RESULT_" + case, row)
++        expected = {"all_rejected": (0, 1, 0), "restoration_then_ndu": (16, 1, 15),
++                    "ndu_reject_broken_ce": (0, 0, 1)}[case]
++        expected_iterations = 16 if case == "restoration_then_ndu" else 1
++        if ((row["accepted"], row["restoration"], row["ndu"]) != expected
++                or row["iterations"] != expected_iterations or row["trial_count"] != 3 * expected_iterations
++                or row["mock_assessments"] != 5 * expected_iterations
++                or row["gradient_requests"] != expected_iterations):
++            raise AssertionError("Fixed schedule, zero proposal, or phase/CE gate failed")
++        rows.append(row)
++    return rows
+--- v1/fg_inputs.py
++++ v2/fg_inputs.py
+@@ -0,0 +1,87 @@
++"""Portable qualification input words; training never regenerates the fixture."""
++import hashlib
++import io
++import json
++from pathlib import Path
++import numpy as np
++from fg_parameters import SHAPES, admit, identity
++from fg_retention import encoded, write_complete
++
++EXTRA = {"observed": ((2, 64), "<f8"), "mean": ((64,), "<f8"),
++         "signal_weight": ((15, 2), "<f8"), "signal_bias": ((2,), "<f8"),
++         "law_weight": ((64, 3), "<f8"), "law_bias": ((3,), "<f8"),
++         "law_labels": ((3,), "<i8"), "law_templates": ((3, 32), "<f8")}
++
++def source_sha():
++    return hashlib.sha256((Path(__file__).parent / "SOURCE_MANIFEST.json").read_bytes()).hexdigest()
++
++def save_inputs(store, parameters, observed, mean, signal, provider):
++    admit(parameters)
++    arrays = {"parameter_" + name: parameters[name] for name in SHAPES}
++    arrays.update(observed=observed, mean=mean, signal_weight=signal.weight,
++        signal_bias=signal.bias, law_weight=provider.weight, law_bias=provider.bias,
++        law_labels=provider.labels, law_templates=provider.missing_templates)
++    entries = {}
++    for name, value in arrays.items():
++        buffer = io.BytesIO()
++        np.save(buffer, value, allow_pickle=False)
++        raw = buffer.getvalue()
++        if len(raw) > 65536:
++            raise ValueError("Portable input file bound exceeded")
++        write_complete(store.root / "COHORT" / (name + ".npy"), raw)
++        store.bytes += len(raw)
++        entries[name] = {"path": name + ".npy", "sha256": hashlib.sha256(raw).hexdigest(),
++            "bytes": len(raw), "shape": list(value.shape), "dtype": value.dtype.str}
++    index = {"schema": "hepta.full885.fixed-development-inputs.v2",
++        "source_manifest_sha256": source_sha(), "parameter_id": identity(parameters),
++        "signal_id": signal.identity(), "provider_id": provider.identity(),
++        "context_count": 2, "scope": "previously exposed public synthetic development fixture",
++        "new_contexts": False, "confirmation517_reads": 0, "files": entries}
++    raw = encoded(index)
++    write_complete(store.root / "COHORT" / "INDEX.json", raw)
++    store.bytes += len(raw)
++    store.event("portable_inputs_retained", {"files": len(entries),
++        "index_sha256": hashlib.sha256(raw).hexdigest()})
++    return index
++
++def restore_inputs(root, reference):
++    root = Path(root)
++    raw = (root / "INDEX.json").read_bytes()
++    index = json.loads(raw)
++    if (index["schema"] != "hepta.full885.fixed-development-inputs.v2"
++            or index["source_manifest_sha256"] != source_sha()
++            or index["context_count"] != 2 or index["new_contexts"] is not False
++            or index["confirmation517_reads"] != 0):
++        raise ValueError("Different fixed development input contract")
++    expected = {"parameter_" + name: (shape, "<f8") for name, shape in SHAPES.items()}
++    expected.update(EXTRA)
++    if set(index["files"]) != set(expected):
++        raise ValueError("Exactly seventeen portable arrays are required")
++    arrays = {}
++    for name, (shape, dtype) in expected.items():
++        item = index["files"][name]
++        if item["path"] != name + ".npy":
++            raise ValueError("Wrong portable member path")
++        path = root / item["path"]
++        if path.is_symlink() or not path.resolve(strict=True).is_relative_to(root.resolve()):
++            raise ValueError("Unsafe portable input")
++        data = path.read_bytes()
++        if (len(data) > 65536 or len(data) != item["bytes"]
++                or hashlib.sha256(data).hexdigest() != item["sha256"]):
++            raise ValueError("Portable input words changed before decode")
++        array = np.load(io.BytesIO(data), allow_pickle=False)
++        if (type(array) is not np.ndarray or array.shape != shape
++                or array.dtype.str != dtype or list(shape) != item["shape"]
++                or dtype != item["dtype"] or not np.isfinite(array).all()
++                or not array.flags.c_contiguous):
++            raise ValueError("Portable array type or shape differs")
++        arrays[name] = array
++    parameters = {name: arrays["parameter_" + name] for name in SHAPES}
++    admit(parameters)
++    signal = reference.signal.FrozenVisibleKernel(arrays["signal_weight"], arrays["signal_bias"])
++    provider = reference.dep.target_law.FrozenAffineLawMap(arrays["law_weight"],
++        arrays["law_bias"], arrays["law_labels"], arrays["law_templates"])
++    if (identity(parameters) != index["parameter_id"] or signal.identity() != index["signal_id"]
++            or provider.identity() != index["provider_id"]):
++        raise ValueError("Restored parameter or immutable-law identity differs")
++    return parameters, arrays["observed"], arrays["mean"], signal, provider
+--- v1/fg_qualification.py
++++ v2/fg_qualification.py
+@@ -5,10 +5,14 @@
+ from fg_parameters import SHAPES, admit, flatten, identity, unpack
+ from fg_retention import Store
+ from fg_step import step
++from fg_inputs import save_inputs
++from fg_control_cases import run_controls
+ 
+ def qualify(reference, external, output):
+     store = Store(output, seconds=90.0, raw_cap=1 << 30)
++    control_cases = run_controls(store)
+     parameters, observed, mean, signal, provider = reference.support.fixture()
++    save_inputs(store, parameters, observed, mean, signal, provider)
+     store.capture("FIXTURE", {"parameters": parameters, "observed": observed,
+                   "mean": mean, "signal": signal, "provider": provider})
+     engine = Engine(reference, external, store, parameters, observed, mean, signal, provider)
+@@ -87,8 +91,10 @@
+                       "initial_reverse": 3, "actor": 903}
+     result = {"schema": "hepta.full-graph885.bridge-qualification.v1", "passed": None,
+               "full_graphs": full_forwards, "fd_comparisons": len(rows),
++              "pure_control_cases": control_cases, "pure_mock_assessments": 90,
+               "block_omission_witnesses": omissions, "parameter_refusals": len(bads),
+-              "baseline_id": first_id, "selected_id": outcome.selected.parameter_id,
++              "baseline_id": first_id, "baseline_ce": engine.baseline_ce,
++              "selected_id": outcome.selected.parameter_id,
+               "observed_operator_counts": totals, "expected_operator_calls": expected_calls,
+               "new_contexts_claimed": False, "data_arrays_read": 0,
+               "scientific_fit_iterations": 0, "qualification_training_steps": 1,
+--- v1/fg_scientific_stage.py
++++ v2/fg_scientific_stage.py
+@@ -0,0 +1,127 @@
++"""At most sixteen fixed development iterations; first no-accept iteration stops."""
++import math
++from fg_engine import Engine
++from fg_inputs import restore_inputs
++from fg_parameters import SHAPES, identity, snapshot
++from fg_retention import Store
++from fg_step import step
++
++ITERATIONS = 16
++TRIALS = 3
++
++def train_steps(engine, initial):
++    current, history, first, last = snapshot(initial), [], None, None
++    for iteration in range(1, ITERATIONS + 1):
++        # All three projected proposals are evaluated, including equal/zero proposals.
++        result = step(engine, current, evaluate_projected_zero=True)
++        if first is None:
++            first = result.current
++        last = result.selected
++        record = {"iteration": iteration, "phase": result.phase,
++            "accepted": last.parameter_id != result.current.parameter_id,
++            "before": result.current.parameter_id, "after": last.parameter_id,
++            "ce": last.ce, "ndu": last.ndu, "trials": list(result.trials)}
++        engine.store.capture(f"ITERATION_{iteration:02d}", record)
++        if (len(result.trials) != TRIALS or any(row["index"] != i for i, row in enumerate(result.trials))
++                or any(row["status"] not in ("evaluated", "model_rejected") for row in result.trials)):
++            raise AssertionError("Complete fixed proposal matrix required")
++        history.append(record)
++        current = snapshot(last.parameters)
++        engine.store.capture(f"CHECKPOINT_{iteration:02d}", {"parameters": current,
++            "parameter_id": identity(current), "iteration": iteration,
++            "baseline_parameter_id": engine.baseline_id, "baseline_ce": engine.baseline_ce,
++            "history": list(history), "optimizer": "full885 projected normalized loss gradient"})
++        if not record["accepted"]:
++            break
++    engine.check()
++    return first, last, tuple(history)
++
++def select_development(engine, initial, final):
++    if (initial.owner is not engine or final.owner is not engine
++            or initial.parameter_id != engine.baseline_id):
++        raise ValueError("Same-run retained initial and final assessments required")
++    menu = [{"index": 0, "kind": "fixed_emit3", "parameter_id": engine.baseline_id,
++             "ce": engine.baseline_ce, "ndu": engine.baseline_ce, "eligible": True},
++            {"index": 1, "kind": "initial_dynamic", "parameter_id": initial.parameter_id,
++             "ce": initial.ce, "ndu": initial.ndu, "eligible": initial.ce >= engine.baseline_ce},
++            {"index": 2, "kind": "final_dynamic", "parameter_id": final.parameter_id,
++             "ce": final.ce, "ndu": final.ndu, "eligible": final.ce >= engine.baseline_ce}]
++    engine.store.capture("DEVELOPMENT_MENU_BEFORE_SELECTION", menu)
++    chosen = max((row for row in menu if row["eligible"]), key=lambda row: (row["ndu"], -row["index"]))
++    engine.store.capture("DEVELOPMENT_SELECTION", {"selected": chosen, "menu": menu,
++        "rule": "CE eligibility + NDU/index", "heldout_claim": False,
++        "new_model_calls_for_selection": 0, "selection_values": "same-run retained complete assessments"})
++    return chosen, tuple(menu)
++
++def run(reference, external, output, qualification_science, expected_baseline):
++    store = Store(output, seconds=570.0, raw_cap=2 << 30)
++    parameters, observed, mean, signal, provider = restore_inputs(
++        qualification_science / "COHORT", reference)
++    store.capture("RESTORED_INPUTS", {"parameters": parameters, "observed": observed,
++        "mean": mean, "signal": signal, "offline_target_provider": provider})
++    engine = Engine(reference, external, store, parameters, observed, mean, signal, provider)
++    store.event("baseline_recomputed", {"actual": engine.baseline_ce, "qualified": expected_baseline,
++        "baseline_parameter_id": engine.baseline_id})
++    if engine.baseline_ce.hex() != float(expected_baseline).hex():
++        raise AssertionError("Identical frozen Emit3 baseline words required")
++    first, last, history = train_steps(engine, parameters)
++    selected, menu = select_development(engine, first, last)
++    store.capture("ALL_OPERATION_RECORDS", engine.calls)
++    totals = {}
++    for row in engine.calls:
++        for name, counts in row["counts"]["counts"].items():
++            result = totals.setdefault(name, {key: 0 for key in counts})
++            for key, value in counts.items():
++                result[key] += value
++    forwards = [row for row in engine.calls if row["name"] == "forward"]
++    reverses = [row for row in engine.calls if row["name"] in ("ndu_reverse", "external_reverse")]
++    trial_rows = [row for item in history for row in item["trials"]]
++    result = {"schema": "hepta.full885.fixed-development-training.v2", "passed": None,
++        "coordinates": 885, "parameter_blocks": list(SHAPES), "contexts": 2,
++        "iterations": len(history), "trials": len(trial_rows),
++        "accepted_updates": sum(item["accepted"] for item in history),
++        "restoration_iterations": sum(item["phase"] == "restoration" for item in history),
++        "ndu_iterations": sum(item["phase"] == "ndu" for item in history),
++        "evaluated_trials": sum(row["status"] == "evaluated" for row in trial_rows),
++        "physical_rejected_trials": sum(row["status"] == "model_rejected" for row in trial_rows),
++        "full_forward_attempts": len(forwards),
++        "full_forward_returns": sum(row["status"] == "returned_and_retained" for row in forwards),
++        "complete_reverse_returns": sum(row["status"] == "returned_and_retained" for row in reverses),
++        "baseline_ce": engine.baseline_ce, "baseline_parameter_id": engine.baseline_id,
++        "initial_dynamic_ce": first.ce, "initial_dynamic_ndu": first.ndu,
++        "final_dynamic_ce": last.ce, "final_dynamic_ndu": last.ndu,
++        "final_parameter_id": last.parameter_id, "selection": selected, "menu": menu,
++        "observed_operator_counts": totals,
++        "planned_complete_forward_units_per_context_per_graph": 394,
++        "planned_maximum_forward_units_including_static": 63046,
++        "completed_schedule_forward_unit_quote": 394 * 2 * len(forwards) + 6
++            if all(row["status"] == "returned_and_retained" for row in forwards) else None,
++        "stop_reason": "first_no_accepted_proposal" if not history[-1]["accepted"] else "sixteen_iteration_limit",
++        "count_scope": "actual attempted/completed named Python operators; full returns precede validation",
++        "reverse_cost": "actual operator counts separately reported; no invented reverse tariff",
++        "deployment_work": "fixed Emit3=3; dynamic path=4+18*depth, cap40",
++        "data_scope": "two previously exposed public synthetic development contexts",
++        "heldout_or_generalization_claim": False, "confirmation517_reads": 0,
++        "natural_codec_calls": 0, "native_hia_calls": 0,
++        "old_16_or_32_model_replays": 0, "training_cost_is_deployment_cost": False}
++    store.capture("TRAINING_RESULT_BEFORE_ASSERT", result)
++    if (not 1 <= len(history) <= 16 or len(trial_rows) != 3 * len(history)
++            or len(forwards) != 5 * len(history) or len(reverses) != len(history)
++            or any(not item["accepted"] for item in history[:-1])
++            or (len(history) < 16 and history[-1]["accepted"])
++            or any(row["status"] != "returned_and_retained" for row in reverses)
++            or identity(parameters) != engine.baseline_id
++            or any(not math.isfinite(row[key]) for row in menu for key in ("ce", "ndu"))):
++        raise AssertionError("Full fixed development schedule or independent baseline failed")
++    if result["full_forward_returns"] == len(forwards):
++        n = len(history)
++        complete = {"encoder_prepare": 5*n + 1, "initial_state": 5*n + 1,
++                    "qvi_step": 1600*n, "actor": 105*n, "innovation_kernel": 50*n,
++                    "qvi_reverse_segment": 20*n, "initial_reverse": n}
++        for name, count in complete.items():
++            if totals[name]["attempted"] != count or totals[name]["completed"] != count:
++                raise AssertionError("All-complete actual operator matrix differs")
++    result["passed"] = True
++    store.capture("RESULT", result)
++    store.event("scientific_stage_passed", result)
++    return result
+--- v1/fg_stage_io.py
++++ v2/fg_stage_io.py
+@@ -0,0 +1,83 @@
++"""Standard-library complete writes and immutable file identity helpers."""
++import hashlib
++import json
++import os
++from pathlib import Path
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++def file_sha(path):
++    result = hashlib.sha256()
++    with Path(path).open("rb") as stream:
++        while chunk := stream.read(1 << 20):
++            result.update(chunk)
++    return result.hexdigest()
++
++def encode(value):
++    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2,
++                       allow_nan=False) + "\n").encode()
++
++def write(path, raw):
++    path = Path(path)
++    path.parent.mkdir(parents=True, exist_ok=True)
++    with path.open("xb", buffering=0) as stream:
++        view = memoryview(raw)
++        while view:
++            count = stream.write(view)
++            if not count:
++                raise OSError("Non-progressing complete write")
++            view = view[count:]
++        os.fsync(stream.fileno())
++    if path.read_bytes() != raw:
++        raise OSError("Readback differs: " + str(path))
++
++def copy_file(source, destination, expected):
++    source, destination = Path(source), Path(destination)
++    if source.is_symlink():
++        raise ValueError("Symlink in immutable input")
++    destination.parent.mkdir(parents=True, exist_ok=True)
++    result, size = hashlib.sha256(), 0
++    with source.open("rb") as inp, destination.open("xb", buffering=0) as out:
++        while chunk := inp.read(1 << 20):
++            result.update(chunk)
++            size += len(chunk)
++            if size > expected["bytes"]:
++                raise ValueError("Source grew during copy")
++            view = memoryview(chunk)
++            while view:
++                count = out.write(view)
++                if not count:
++                    raise OSError("Non-progressing source copy")
++                view = view[count:]
++        os.fsync(out.fileno())
++    if (size != expected["bytes"] or result.hexdigest() != expected["sha256"]
++            or file_sha(destination) != expected["sha256"]):
++        raise ValueError("Immutable source copy differs")
++
++def safe_path(root, name):
++    relative = Path(name)
++    if (type(name) is not str or not name or relative.is_absolute()
++            or ".." in relative.parts or relative.as_posix() != name):
++        raise ValueError("Unsafe relative member")
++    path = root / relative
++    if path.is_symlink() or not path.resolve(strict=True).is_relative_to(root.resolve(strict=True)):
++        raise ValueError("Unsafe member resolution")
++    return path
++
++def check_members(root, members):
++    for name, item in members.items():
++        path = safe_path(root, name)
++        if (type(item["bytes"]) is not int or item["bytes"] < 0
++                or path.stat().st_size != item["bytes"] or file_sha(path) != item["sha256"]):
++            raise ValueError("Immutable member differs: " + name)
++
++def manifest(root):
++    result = {}
++    for path in sorted(Path(root).rglob("*")):
++        if path.is_symlink():
++            raise ValueError("Symlink in original output")
++        if path.is_file():
++            result[path.relative_to(root).as_posix()] = {
++                "bytes": path.stat().st_size, "sha256": file_sha(path)}
++    return result
+--- v1/fg_step.py
++++ v2/fg_step.py
+@@ -12,7 +12,7 @@
+     selected: object
+     trials: tuple
+ 
+-def step(engine, parameters):
++def step(engine, parameters, *, evaluate_projected_zero=False):
+     # The phase is inferred from an actually evaluated current model.
+     current = engine.assess(parameters)
+     phase = "ndu" if current.ce >= engine.baseline_ce else "restoration"
+@@ -27,7 +27,7 @@
+         engine.store.capture(f"trial_parameters{engine.sequence:05d}_{i}", candidate)
+         row = {"index": i, "step": STEPS[i], "parameter_id": ident,
+                "eligible": False, "phase": phase}
+-        if ident == current.parameter_id:
++        if ident == current.parameter_id and not evaluate_projected_zero:
+             row.update(status="projected_zero_step", new_physical_evaluations=0)
+         else:
+             try:
+--- v1/fg_success_gate.py
++++ v2/fg_success_gate.py
+@@ -0,0 +1,104 @@
++"""Same-source success admission; actual outer process authority remains with root."""
++import json
++import resource
++from pathlib import Path
++import zipfile
++from fg_stage_io import check_members, file_sha, sha
++
++def verify_inner(root, expected):
++    root = Path(root).resolve(strict=True)
++    mf_raw = (root / "FILE_MANIFEST.json").read_bytes()
++    if sha(mf_raw) != expected["qualification_manifest_sha256"]:
++        raise ValueError("Qualification prefix manifest differs")
++    mf = json.loads(mf_raw)
++    if mf["errors"] or (root / "science" / "FAILURE.json").exists():
++        raise ValueError("Qualification has failure or finalization errors")
++    check_members(root, mf["files"])
++    actual_files = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
++    if actual_files != set(mf["files"]) | {"FILE_MANIFEST.json"}:
++        raise ValueError("Qualification member set is not complete")
++    admission = json.loads((root / "ADMISSION.json").read_bytes())
++    execution = json.loads((root / "EXECUTION.json").read_bytes())
++    child = json.loads((root / "CHILD_ADMISSION.json").read_bytes())
++    process = json.loads((root / "science" / "PROCESS.json").read_bytes())
++    summary = json.loads((root / "science" / "RESULT.json").read_bytes())
++    close = json.loads((root / "science" / "JOURNAL_CLOSE.json").read_bytes())
++    science_manifest = json.loads((root / "science" / "FILE_MANIFEST.json").read_bytes())
++    if science_manifest["finalization_errors"]:
++        raise ValueError("Qualification science manifest records finalization failure")
++    check_members(root / "science", science_manifest["files"])
++    original_source = root / "source_snapshot"
++    check_members(original_source, json.loads((original_source / "SOURCE_MANIFEST.json").read_bytes())["files"])
++    binding = json.loads((original_source / "UPSTREAM_BINDING.json").read_bytes())
++    check_members(original_source / "closure", {item["closure_path"]: item for item in binding["closure_members"]})
++    wanted_limits = {str(resource.RLIMIT_CPU): [85, 90], str(resource.RLIMIT_AS): [3 << 30, 3 << 30],
++        str(resource.RLIMIT_FSIZE): [64 << 20, 64 << 20], str(resource.RLIMIT_NOFILE): [64, 64]}
++    if child["actual_limits"] != wanted_limits or child["requested_limits"] != wanted_limits or len(child["affinity"]) != 1:
++        raise ValueError("Qualification actual resource profile differs")
++    for row in (admission, child, process):
++        if (row["role"] != "qualify"
++                or row["source_manifest_sha256"] != expected["source_manifest_sha256"]
++                or row["environment_sha256"] != expected["environment_sha256"]):
++            raise ValueError("Qualification role/source/environment differs")
++    if (admission["executor_manifest_sha256"] != expected["executor_manifest_sha256"]
++            or admission["commit"] != expected["commit"]
++            or execution["child_status"] != "exited" or execution["child_exit_code"] != 0
++            or execution["errors_before_finalization"]
++            or execution["captured_runtime_job"] != execution["current_runtime_job"]
++            or child["runtime_job"] != admission["captured_runtime_job"]
++            or process["status"] != "PASSED" or process["error"] is not None
++            or process["finalization_errors"]
++            or summary["passed"] is not True or summary["full_graphs"] != 43
++            or summary["fd_comparisons"] != 36 or summary["parameter_refusals"] != 6
++            or summary["pure_mock_assessments"] != 90 or len(summary["pure_control_cases"]) != 3
++            or summary["scientific_fit_iterations"] != 0):
++        raise ValueError("Qualification did not finish the complete fixed gate")
++    expected_counts = {"encoder_prepare": 44, "initial_state": 44,
++        "qvi_step": 13760, "qvi_reverse_segment": 60, "initial_reverse": 3, "actor": 903}
++    if summary["expected_operator_calls"] != expected_counts:
++        raise ValueError("Qualification expected matrix differs")
++    for name, count in expected_counts.items():
++        observed = summary["observed_operator_counts"][name]
++        if (observed["attempted"] != count or observed["completed"] != count
++                or observed["attempted_examples"] != 2 * count or observed["completed_examples"] != 2 * count):
++            raise ValueError("Qualification operator count incomplete")
++    if (close["complete"] is not True or close["last_tag"] != "qualification_passed"
++            or close["source_manifest_sha256"] != expected["source_manifest_sha256"]):
++        raise ValueError("Qualification journal was not successfully closed")
++    event_paths = sorted((root / "science" / "events").glob("*.json"))
++    if (close["event_files"] != len(event_paths) or not event_paths
++            or close["last_event"] != event_paths[-1].name
++            or [p.name for p in event_paths] != [f"{i:07d}.json" for i in range(1, len(event_paths) + 1)]):
++        raise ValueError("Qualification event prefix is incomplete")
++    last_path = root / "science" / "events" / close["last_event"]
++    last_raw = last_path.read_bytes()
++    if sha(last_raw) != close["last_event_sha256"] or json.loads(last_raw)["tag"] != close["last_tag"]:
++        raise ValueError("Qualification terminal journal identity differs")
++    if (file_sha(root / "source_snapshot" / "SOURCE_MANIFEST.json") != expected["source_manifest_sha256"]
++            or file_sha(root / "ENVIRONMENT_LOCK.json") != expected["environment_sha256"]):
++        raise ValueError("Qualification full source/environment snapshot differs")
++    return mf, summary
++
++def verify_outer(root, expected, receipt_path, receipt_sha, archive_path):
++    root, receipt_path, archive_path = Path(root), Path(receipt_path), Path(archive_path)
++    raw = receipt_path.read_bytes()
++    if sha(raw) != receipt_sha:
++        raise ValueError("Root-authorized outer receipt identity differs")
++    receipt = json.loads(raw)
++    if (receipt["passed"] is not True or receipt["errors"]
++            or receipt["child_status"] != "exited" or receipt["child_exit_code"] != 0
++            or receipt["role"] != "qualify" or receipt["archive"] is None):
++        raise ValueError("Qualification outer finalization did not pass")
++    archive = receipt["archive"]
++    if (archive_path.is_symlink() or archive_path.stat().st_size != archive["bytes"]
++            or archive["bytes"] > (1 << 30) or file_sha(archive_path) != archive["sha256"]):
++        raise ValueError("Complete qualification archive differs")
++    mf, summary = verify_inner(root, expected)
++    expected_members = set(mf["files"]) | {"FILE_MANIFEST.json"}
++    with zipfile.ZipFile(archive_path) as bundle:
++        if (len(bundle.infolist()) != len(expected_members) or set(bundle.namelist()) != expected_members
++                or bundle.testzip() is not None):
++            raise ValueError("Qualification archive member/CRC gate failed")
++    # Consistency of retained material is not authenticity of an h-process terminal.
++    # Root must observe the original actual outer exit0 before authorizing training.
++    return mf, summary
+--- v1/run_bridge_qualification.py
++++ v2/run_bridge_qualification.py
+@@ -1,67 +0,0 @@
+-"""Candidate entry; external one-shot supervisor is a separate execution gate."""
+-import argparse
+-import json
+-import os
+-from pathlib import Path
+-import sys
+-import traceback
+-
+-def main():
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument("--closure-parent", required=True)
+-    parser.add_argument("--output", required=True)
+-    parser.add_argument("--environment-lock", required=True)
+-    args = parser.parse_args()
+-    output = Path(args.output)
+-    if output.exists():
+-        raise ValueError("No retry or reuse of a prior output directory")
+-    if any(os.environ.get(k) != "1" for k in
+-           ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")):
+-        raise ValueError("Four one-thread variables required before numerical import")
+-    import importlib.metadata
+-    import platform
+-    import resource
+-    lock = json.loads(Path(args.environment_lock).read_bytes())
+-    actual = {"python_version": sys.version, "implementation": platform.python_implementation(),
+-              "numpy": importlib.metadata.version("numpy")}
+-    if any(lock[k] != v for k, v in actual.items()):
+-        raise ValueError("Exact numerical environment differs before import")
+-    requested = {resource.RLIMIT_CPU: (85, 90), resource.RLIMIT_AS: (3 << 30, 3 << 30),
+-                 resource.RLIMIT_FSIZE: (64 << 20, 64 << 20), resource.RLIMIT_NOFILE: (64, 64)}
+-    actual_limits = {str(k): list(resource.getrlimit(k)) for k in requested}
+-    print(json.dumps({"admission_limits": actual_limits, "environment": actual,
+-                      "runtime_job": os.environ.get("HEPTA_RUNTIME_JOB_ID")}), flush=True)
+-    if any(resource.getrlimit(k) != v for k, v in requested.items()) or len(os.sched_getaffinity(0)) != 1:
+-        raise ValueError("Actual child resource limits differ")
+-    admission_path = output.parent / "CHILD_ADMISSION.json"
+-    admission_raw = (json.dumps({"environment": actual, "limits": actual_limits,
+-        "affinity": sorted(os.sched_getaffinity(0)),
+-        "runtime_job": os.environ.get("HEPTA_RUNTIME_JOB_ID")},
+-        sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+-    fd = os.open(admission_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+-    try:
+-        view = memoryview(admission_raw)
+-        while view:
+-            written = os.write(fd, view)
+-            if written <= 0:
+-                raise OSError("Non-progressing admission write")
+-            view = view[written:]
+-        os.fsync(fd)
+-    finally:
+-        os.close(fd)
+-    if admission_path.read_bytes() != admission_raw:
+-        raise OSError("Child admission readback differs")
+-    from fg_dependencies import load
+-    # load() verifies the complete original closure and local vendors before import.
+-    reference, external = load(args.closure_parent)
+-    from fg_qualification import qualify
+-    try:
+-        result = qualify(reference, external, output)
+-        print(json.dumps(result, allow_nan=False), flush=True)
+-    except Exception:
+-        traceback.print_exc()
+-        # Raw streams and the exact existing output prefix must be retained by the supervisor.
+-        raise
+-
+-if __name__ == "__main__":
+-    main()
+--- v1/run_bridge_stage.py
++++ v2/run_bridge_stage.py
+@@ -0,0 +1,155 @@
++"""Two separately authorized roles; this child preserves its own terminal prefix."""
++import argparse
++import hashlib
++import importlib.metadata
++import json
++import os
++from pathlib import Path
++import platform
++import resource
++import sys
++import time
++import traceback
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++def bootstrap_encode(value):
++    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
++
++def bootstrap_write(path, raw):
++    path.parent.mkdir(parents=True, exist_ok=True)
++    with path.open("xb", buffering=0) as stream:
++        view = memoryview(raw)
++        while view:
++            count = stream.write(view)
++            if not count:
++                raise OSError("Non-progressing child bootstrap write")
++            view = view[count:]
++        os.fsync(stream.fileno())
++    if path.read_bytes() != raw:
++        raise OSError("Child bootstrap readback differs")
++
++def main():
++    entered = time.monotonic()
++    p = argparse.ArgumentParser()
++    for name in ("role", "closure-parent", "output", "environment-lock", "source-manifest",
++                 "environment-sha256", "executor-manifest", "commit"):
++        p.add_argument("--" + name, required=True)
++    p.add_argument("--qualification-root")
++    p.add_argument("--qualification-manifest")
++    args = p.parse_args()
++    if args.role not in ("qualify", "train"):
++        raise ValueError("Explicit separately authorized role required")
++    output = Path(args.output)
++    if output.exists():
++        raise ValueError("Create-only scientific output; no automatic retry")
++    source = Path(__file__).resolve().parent
++    errors, result, failure = [], None, None
++    captured = os.environ.get("HEPTA_RUNTIME_JOB_ID")
++    write, encode, manifest = bootstrap_write, bootstrap_encode, None
++    try:
++        source_raw = (source / "SOURCE_MANIFEST.json").read_bytes()
++        if sha(source_raw) != args.source_manifest:
++            raise ValueError("Actual child source differs")
++        members = json.loads(source_raw)["files"]
++        helper = source / "fg_stage_io.py"
++        helper_raw = helper.read_bytes()
++        if (helper.is_symlink() or helper.resolve().parent != source
++                or sha(helper_raw) != members["fg_stage_io.py"]["sha256"]
++                or len(helper_raw) != members["fg_stage_io.py"]["bytes"]):
++            raise ValueError("Child standard-library helper differs before import")
++        sys.path.insert(0, str(source))
++        from fg_stage_io import check_members, encode, file_sha, manifest, write
++        check_members(source, members)
++        raw_lock = Path(args.environment_lock).read_bytes()
++        if sha(raw_lock) != args.environment_sha256:
++            raise ValueError("Environment lock differs")
++        lock = json.loads(raw_lock)
++        actual = {"python_version": sys.version, "implementation": platform.python_implementation(),
++                  "numpy": importlib.metadata.version("numpy")}
++        if (any(actual[k] != lock[k] for k in actual) or lock["python_executable"] != sys.executable
++                or file_sha(sys.executable) != lock["python_executable_sha256"]):
++            raise ValueError("Actual environment metadata differs before numerical import")
++        names = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")
++        if any(os.environ.get(name) != "1" for name in names):
++            raise ValueError("Four one-thread variables required before numerical import")
++        cpu = (85, 90) if args.role == "qualify" else (550, 560)
++        requested = {resource.RLIMIT_CPU: cpu, resource.RLIMIT_AS: (3 << 30, 3 << 30),
++                     resource.RLIMIT_FSIZE: (64 << 20, 64 << 20), resource.RLIMIT_NOFILE: (64, 64)}
++        limits = {str(k): list(resource.getrlimit(k)) for k in requested}
++        admission = {"role": args.role, "source_manifest_sha256": args.source_manifest,
++            "environment_sha256": args.environment_sha256, "environment": actual,
++            "requested_limits": {str(k): list(v) for k, v in requested.items()},
++            "actual_limits": limits, "affinity": sorted(os.sched_getaffinity(0)),
++            "runtime_job": captured, "entry_to_admission_seconds": time.monotonic() - entered}
++        write(output.parent / "CHILD_ADMISSION.json", encode(admission))
++        if (any(resource.getrlimit(k) != value for k, value in requested.items())
++                or len(os.sched_getaffinity(0)) != 1):
++            raise ValueError("Actual child limits differ")
++        prior_summary = None
++        if args.role == "train":
++            from fg_success_gate import verify_inner
++            expected = {"qualification_manifest_sha256": args.qualification_manifest,
++                "source_manifest_sha256": args.source_manifest, "environment_sha256": args.environment_sha256,
++                "executor_manifest_sha256": args.executor_manifest, "commit": args.commit}
++            _, prior_summary = verify_inner(Path(args.qualification_root), expected)
++        elif args.qualification_root is not None or args.qualification_manifest is not None:
++            raise ValueError("Qualification cannot consume old scientific outputs")
++        from fg_dependencies import load
++        reference, external = load(args.closure_parent)
++        if args.role == "qualify":
++            from fg_qualification import qualify
++            result = qualify(reference, external, output)
++        else:
++            from fg_scientific_stage import run
++            result = run(reference, external, output,
++                         Path(args.qualification_root) / "science", prior_summary["baseline_ce"])
++        write(output / "RESULT.json", encode(result))
++    except BaseException as error:
++        failure = {"type": type(error).__name__, "message": str(error), "traceback": traceback.format_exc()}
++        print(failure["traceback"], file=sys.stderr, flush=True)
++        try:
++            write(output / "FAILURE.json", encode(failure))
++        except BaseException as nested:
++            errors.append({"stage": "failure_retention", "error": repr(nested)})
++    finally:
++        if os.environ.get("HEPTA_RUNTIME_JOB_ID") != captured:
++            errors.append({"stage": "job_identity", "error": "Runtime job identity changed"})
++        try:
++            paths = sorted((output / "events").glob("*.json"))
++            last_raw = paths[-1].read_bytes() if paths else b""
++            last = json.loads(last_raw) if paths else None
++            expected_tag = "qualification_passed" if args.role == "qualify" else "scientific_stage_passed"
++            complete = failure is None and result is not None and result.get("passed") is True
++            if complete and (last is None or last["tag"] != expected_tag):
++                raise ValueError("Successful science requires its terminal journal event")
++            write(output / "JOURNAL_CLOSE.json", encode({"complete": complete,
++                "source_manifest_sha256": args.source_manifest, "role": args.role,
++                "event_files": len(paths), "last_event": paths[-1].name if paths else None,
++                "last_event_sha256": sha(last_raw) if paths else None,
++                "last_tag": last["tag"] if last else None}))
++        except BaseException as nested:
++            errors.append({"stage": "journal_close", "error": repr(nested)})
++        try:
++            write(output / "PROCESS.json", encode({"role": args.role,
++                "source_manifest_sha256": args.source_manifest, "environment_sha256": args.environment_sha256,
++                "status": "PASSED" if failure is None and result is not None and not errors else "FAILED",
++                "error": failure, "finalization_errors": list(errors),
++                "runtime_job": captured, "usage": list(resource.getrusage(resource.RUSAGE_SELF)),
++                "wall_before_manifest_seconds": time.monotonic() - entered}))
++        except BaseException as nested:
++            errors.append({"stage": "process_receipt", "error": repr(nested)})
++        try:
++            members = manifest(output) if manifest is not None else {
++                p.relative_to(output).as_posix(): {"bytes": p.stat().st_size, "sha256": sha(p.read_bytes())}
++                for p in output.rglob("*") if p.is_file() and not p.is_symlink()}
++            write(output / "FILE_MANIFEST.json", encode({"files": members, "finalization_errors": list(errors)}))
++        except BaseException as nested:
++            errors.append({"stage": "science_manifest", "error": repr(nested)})
++        if errors:
++            print(json.dumps({"finalization_errors": errors}), file=sys.stderr, flush=True)
++    return 0 if failure is None and result is not None and result.get("passed") is True and not errors else 1
++
++if __name__ == "__main__":
++    raise SystemExit(main())

@@ -1,0 +1,93 @@
+{
+  "schema": "natural400.remaining-range-v2.independent-source-review.v1",
+  "reviewer": "repo_audit",
+  "verdict": "No blocking defect found within this explicitly limited static review",
+  "source_manifest_sha256": "5602a183c2480a4b0d1fcf18150d2e8b5327d78a696ce69ab5918a37299c76b1",
+  "reviewed_originals": {
+    "range_prior_failures.py": {
+      "bytes": 13869,
+      "sha256": "ec7af7038bf517c1e6dc8b43f4dba100436d1c93928de2b0ba3bd9bf888e62c4",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/range_prior_failures.py"
+    },
+    "range_resumable.py": {
+      "bytes": 18596,
+      "sha256": "1e458d3e20ced76d1b9e381726742a2e0f238f7c2c9312ee6d749e479b8c37d6",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/range_resumable.py"
+    },
+    "range_cohort_validate.py": {
+      "bytes": 17399,
+      "sha256": "8b51d08ca62d0ac212267c915b308548085935647286dd2cc8424973a8279db2",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/range_cohort_validate.py"
+    },
+    "range_cohort_window.py": {
+      "bytes": 6602,
+      "sha256": "073f622d6e0d2eeea29365e78355424695bd77f68c21cb871e38f25f352826b5",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/range_cohort_window.py"
+    },
+    "run_cohort_window.py": {
+      "bytes": 16184,
+      "sha256": "f8a7baa421a2e811ace1f6c1e54ed307d9a42cefc269527b94c491aecd142a02",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/run_cohort_window.py"
+    },
+    "EXECUTION_PLAN.json": {
+      "bytes": 6125,
+      "sha256": "0e42ed04fab83a3b3479972e3d7eff451a1f5ff90e5280fe12040ff26ae36f50",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/EXECUTION_PLAN.json"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 3346,
+      "sha256": "5602a183c2480a4b0d1fcf18150d2e8b5327d78a696ce69ab5918a37299c76b1",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-remaining-range-windows-29c21622-20261226-v2/frozen_source/SOURCE_MANIFEST.json"
+    }
+  },
+  "scope": [
+    "Full static reading of the new failed-prefix admission module, bounded resume module and successful byte-conservation validator.",
+    "Related complete window producer, outer source/admission/finalization wiring and fixed execution plan.",
+    "Direct UTF-8 byte/SHA comparison of the seven read originals to the actual source manifest; no candidate imports, AST, transport requests, codec or scientific execution by this reviewer."
+  ],
+  "findings": [
+    {
+      "id": "OLD_FAILURE_IDENTITY",
+      "conclusion": "Only indices 1 and 2 admit pinned old FAILED operations. The raw normal request/start/terminal/streams, all original ZIP members and current files, old source members, no completed extraction and exact paid old prefix are checked. Indices 3 through 15 have an explicit no-prior-job branch. Old FAILED is retained, not relabelled."
+    },
+    {
+      "id": "CONTIGUOUS_SEED",
+      "conclusion": "Each imported segment binds the same source URL/length/strong ETag/index, a unique aligned block, exact original byte hash, and either its complete admitted length or a strict leading partial. New parts advance from the sum of already retained bytes. Completed original blocks are reread and copied, not requested again."
+    },
+    {
+      "id": "RETURN_BEFORE_CHECK",
+      "conclusion": "A normal response read and exception-owned partial bytes are written fully and fsynced before length/deadline assertions or a reconnect decision. Prefix readback and a terminal event precede any eligible continuation. Local persistence/close errors and mismatched HTTP identity cannot enter retry."
+    },
+    {
+      "id": "BOUNDED_TRANSPORT",
+      "conclusion": "No redirects; HTTP errors are fatal. Only explicitly classified open/body/short-EOF transport failures may reconnect. Per block 4 attempts, globally 6 reconnects, at most 65 new GETs and 64 distinct blocks; 60 s socket and retained backoff 2/5/10 s. Returned waits are retained before the next deadline gate. Full EOF is required for an admitted successful suffix."
+    },
+    {
+      "id": "BYTE_CONSERVATION",
+      "conclusion": "Successful validation rereads each seeded/returned part, checks offsets without overlap or gaps and exact completed-block concatenation, consumes each actual response prefix once and every seed once. It independently requires complete_bytes = imported_complete + imported_partial + new_normal + new_exception. Imported and newly paid bytes remain separate in the result."
+    },
+    {
+      "id": "WINDOW_SCOPE",
+      "conclusion": "The new producer is natural400.remaining-range-window-source.v2 and result v2, while its observed-only format remains natural400.single-ranged-observation.v3. It preserves the selected index and codec/PTS path, retains 29 complete captures and checks two containers/eight codec returns. This format identity is not permission to treat the old producer as successful."
+    },
+    {
+      "id": "OUTER_ACCEPTANCE",
+      "conclusion": "The outer requires original child exit 0 without timeout, complete source-after/current-window readback, then complete archive membership/SHA/CRC/EOF; the normal operator complete/durable exit 0 remains a separate root requirement. Exceptions and finalization failures retain available prefixes and do not authorize a fresh launch."
+    }
+  ],
+  "blocking_findings": [],
+  "limitations": [
+    "This is source review, not evidence of an actual successful V2 window or authorization to launch it.",
+    "The whole publisher video MD5/complete-source SHA remains unverified; the declared guarantee is exact fixed-URL/length/strong-ETag range consistency and retained bytes.",
+    "Finite caps bound attempts and accepted storage; they are not a proof that a network operation will complete under the deadline.",
+    "The fixed actual predecessor pins and archives are validated at execution by the reviewed admission function; this review did not reread their private bodies.",
+    "The public encoder must not import/call this private-window validator; its separate profile needs explicit V2 producer/source/root bindings and actual successful public controls.",
+    "Unmodified codec, media timestamp and unrelated environment code were not rereviewed in full here."
+  ],
+  "candidate_imports": 0,
+  "new_network_requests": 0,
+  "new_targets_read": 0,
+  "model_calls": 0,
+  "changed_source_files": 0,
+  "git_ref_mutations": 0
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "hia.exp-fee-bridge.static-count-capacity-audit.v2",
+  "method": "Source control-flow and integer/record shape analysis only; no candidate code executed",
+  "successful_named_store_calls": 63,
+  "successful_exact_records": 344,
+  "record_stage_counts": [
+    {
+      "stage": "case_intent",
+      "count": 50,
+      "structural_allowance_bytes": 4096
+    },
+    {
+      "stage": "bridge_intent",
+      "count": 30,
+      "structural_allowance_bytes": 4096
+    },
+    {
+      "stage": "exp_prefix",
+      "count": 29,
+      "structural_allowance_bytes": 131072
+    },
+    {
+      "stage": "bridge_return",
+      "count": 29,
+      "structural_allowance_bytes": 24576
+    },
+    {
+      "stage": "bridge_final",
+      "count": 42,
+      "structural_allowance_bytes": 32768
+    },
+    {
+      "stage": "comparison_intent",
+      "count": 56,
+      "structural_allowance_bytes": 32768
+    },
+    {
+      "stage": "comparison_returned_before_assert",
+      "count": 56,
+      "structural_allowance_bytes": 8192
+    },
+    {
+      "stage": "case_returned_before_assert",
+      "count": 50,
+      "structural_allowance_bytes": 32768
+    },
+    {
+      "stage": "host_result_before_assert",
+      "count": 1,
+      "structural_allowance_bytes": 1048576
+    },
+    {
+      "stage": "host_final",
+      "count": 1,
+      "structural_allowance_bytes": 1048576
+    }
+  ],
+  "coarse_fixed_success_record_allowance_bytes": 12247040,
+  "actual_record_total_cap": 16777216,
+  "actual_record_count_cap": 1024,
+  "count_derivation": {
+    "positives": "28*(case_intent + bridge_intent + exp_prefix + bridge_return + bridge_final + two host comparison records + case_return)=224",
+    "input_refusals": "12*(case_intent + bridge_final + case_return)=36",
+    "fee_cases": "4*(case_intent + case_return)=8",
+    "wire_cases": "4*(case_intent + case_return)=8",
+    "callback_fault_before_exp": 4,
+    "callback_fault_after_complete_answer": 6,
+    "host_summary_and_final": 2,
+    "native_comparison_records": 56,
+    "total": 344
+  },
+  "arithmetic": {
+    "host_exp_complete": 29,
+    "positive_exp_divisions": 1972,
+    "positive_exp_stages": 928,
+    "producer_quantization_rows": 119,
+    "host_comparison_reconstruction_divisions": 112,
+    "native_comparison_reconstruction_divisions": 112,
+    "total_named_divisions_if_complete": 2315,
+    "integer_reference_invocations": 84,
+    "fraction_reference_invocations": 56,
+    "division_count_scope": "Named source operations; excludes all other Fraction normalization/gcd/encoding/reference internals",
+    "fee_intermediate_bits_strictly_below": 144,
+    "budget_intermediate_bits_strictly_below": 148,
+    "exp_coarse_intermediate_bits_strictly_below": 272,
+    "division_input_bit_cap": 512
+  },
+  "shape_reasoning": [
+    "Positive exp prefix has68 division records with7 scalar fields each,32 stages with5 scalar fields each and one compact answer; admitted scientific integers below2^272 have at most82 decimal digits.",
+    "Bridge answer has one compact exp answer, one six-field exact input, four7-field quantization records and fixed scalar metadata; it does not duplicate full exp divisions/stages.",
+    "Host summary/final has50 compact case rows, with full exp prefixes retained separately; exact node guard20,000 and per-record1MiB remain enforced.",
+    "The structural per-stage allowances intentionally exceed these fixed layouts; they are not measured sizes or permissions to add rows.",
+    "Unexpected exception-message or I/O failures can make retention incomplete; actual caps fail closed and never promise all failures fit. Original successful nominal plan remains far below1024 records.",
+    "Full source materialization and query/ELF evidence are separate from16MiB exact records but counted within inherited science/outer caps."
+  ],
+  "preservation": {
+    "save_checks_deadline_before_completed_value": false,
+    "computation_admission_deadlines_kept": true,
+    "native_raw_saved_before_comparison": true,
+    "exact_index_finalizer_independent": true,
+    "actual_attempted_returned_retained_distinct": true,
+    "no_record_at_zero_cost_after_completed_work": true,
+    "failed_or_unknown_runs_do_not_get_planned_counts": true
+  },
+  "resources_inherited_unchanged": true,
+  "new_science_executed": false
+}

@@ -1,0 +1,996 @@
+--- a/DESIGN_ZH.md
++++ b/DESIGN_ZH.md
+@@ -11,7 +11,8 @@
+ 48 d3 e8 (SHR RAX,CL)，最后归一化源类型。旧decoder的C1立即数支持不覆盖D3。
+ 新profile名为 hia.safe-core.scalar-u32-constant-lshr.x86_64.v1；
+ 不是当前MCP/service/worker的注册项。旧catalog61325…与posterior16结果绑定旧发布闭包，
+-不能授权本候选。这里尚无编译/import/SMT/native/VM/旧科学重跑，也没有实际环境锁。
++不能授权本候选。这里尚无 Hepta import/编译/SMT/native/VM/旧科学重跑，也没有成功的实际环境锁。
++旧源码首个 metadata attempt 已失败并原样保留；本 r2 新源尚未执行。
+ 
+ ## 准入与语义
+ 
+@@ -77,8 +78,9 @@
+ 
+ execute_once.py是实际候选监督器：新输出先完整复制候选；固定Hepta checkout按git
+ ls-tree逐tracked文件Git blob验证，再复制到隔离目录，仅应用两overlay。
+-不改原checkout、共享安装、native-default、profile或auth。遇到HEPTA_*选择变量或
+-packaged native-default就拒绝，不解除活跃owner。使用仓库portable source producer，
++不改原checkout、共享安装、native-default、profile或auth。仅保留官方运行器注入的
++HEPTA_RUNTIME_JOB_ID，其他任何 HEPTA_* 名称和 packaged native-default 均拒绝，
++不读取被拒名称的值，不清变量、不解除活跃owner。使用仓库portable source producer，
+ 不声称选用了已安装selfhost HIA producer。完整继承闭包没有在本片逐行重审。
+ 
+ 拟定门：nice15、单CPU、child300秒、AS4GiB、CPU280/290秒、FSIZE32MiB。
+@@ -110,5 +112,13 @@
+ 
+ 已做正常Git原字读取/哈希、15处准确文本替换重建、patch与两文件overlay比对。
+ 第一次纯文本构造因一个空格锚不匹配被拒，保留于BASE_SOURCE_AUDIT，不涉及科学。
+-未做Python AST/compile、运行时import、checkout物化、环境探测、SMT、link或native。
++本 r2 未做Python AST/compile、运行时import、checkout物化、环境capture、SMT、link或native。
++旧v1 metadata失败、names-only观察及r2正常只读路径发现另行保留，不改写成成功锁。
+ 所有资格数字都保留为计划数。该版本是供root/peer审读的candidate，不是“已测版本”。
++
++## r2 仅元数据修订
++
++`RUNTIME_JOB_ID_ZH.md` 与 `METADATA_REVISION.json` 绑定官方 runtime 原字、旧失败和新准入。
++`MAPPING_QUALIFICATION_PLAN.json` 固定16个纯mapping案例；其结果尚未运行。
++两数学overlay、原HIA/参考、1152原生矩阵、35正义务、3负证明及全部科学限额逐字/逐字段保持。
++环境锁v2必须由新的正常metadata job实际取得并独立发布；旧失败不提供可用锁。
+--- /dev/null
++++ b/MAPPING_QUALIFICATION_PLAN.json
+@@ -0,0 +1,51 @@
++{
++  "schema": "hia.isolated-shr.runtime-job-mapping-plan.v1",
++  "status": "SOURCE_ONLY_NOT_EXECUTED",
++  "source_profile": "same unchanged isolated SHR mathematical profile",
++  "separate_from_scientific_qualification": true,
++  "cases": 16,
++  "accepted": 4,
++  "refused": 12,
++  "approved_job_value_reads": 16,
++  "fixture_values": "Two fixed synthetic native-format IDs; neither authorizes a job.",
++  "execution": {
++    "executable": "Separately observed exact CPython; no implicit environment choice",
++    "argv": [
++      "-I",
++      "-B",
++      "qualify_runtime_job_mapping.py",
++      "--source-manifest",
++      "PUBLISHED_R2_MANIFEST_SHA256",
++      "--output",
++      "ONE_FRESH_MAPPING_DIRECTORY"
++    ],
++    "normal_host_timeout_seconds": 10,
++    "normal_host_memory_bytes": 268435456,
++    "cpu_quota_percent": 100,
++    "nice": 15,
++    "retry_count": 0,
++    "starts_child_processes": false
++  },
++  "admission": "Root must first review/publish this source and explicitly authorize one mapping-only call.",
++  "observations": [
++    "Missing/foreign HEPTA names reject before any environment value read",
++    "Only HEPTA_RUNTIME_JOB_ID may be accessed",
++    "Mapping values are never assigned or deleted",
++    "Each job keeps its own before/after identity",
++    "Historical capture and new qualification may have different IDs",
++    "Changed/deleted/forged current identity and a newly added selector reject"
++  ],
++  "retained": "Per-case intent then returned/error row before assertions; process/manifest independently attempted. Root checks actual host exit and complete originals.",
++  "scientific_counts_unchanged": {
++    "native": 1152,
++    "positive_artifacts": 7,
++    "positive_obligations": 35,
++    "negative_proofs": 3
++  },
++  "no_hepta_imports": true,
++  "no_z3_imports": true,
++  "no_smt": true,
++  "no_native": true,
++  "no_models": true,
++  "no_real_environment_values": true
++}
+--- /dev/null
++++ b/METADATA_REVISION.json
+@@ -0,0 +1,54 @@
++{
++  "schema": "hia.isolated-shr.metadata-revision.v2",
++  "status": "SOURCE_ONLY_NOT_EXECUTED",
++  "original": {
++    "packet_blob": "e91802606920df1aee5c9b16aeff4f0367765db2",
++    "packet_bytes": 193518,
++    "packet_sha256": "31ac2e315faf5cfe6168f2d693457e3d72cb8f1f3a2612a9970bee4c9dab268d",
++    "source_manifest_sha256": "616f394b4f432b99a995b1a213ae7208b6cb0d605024279ac2ddcf257ed15e81",
++    "publication_commit": "c2bf1203038394d70afa1b2cdbef83114a62dc55",
++    "first_metadata_job": "1a2b0463290-d253-2b7e0",
++    "observed_exit_code": 1,
++    "observed_stdout_bytes": 830,
++    "observed_stderr_bytes": 0,
++    "complete_durable": true,
++    "root_reported_inner_failure": "blanket HEPTA_* guard before Git/Z3",
++    "never_relabelled_success": true
++  },
++  "names_only_observation": {
++    "job_id": "1a2b04790ad-d253-2b811",
++    "names": [
++      "HEPTA_RUNTIME_JOB_ID"
++    ],
++    "values_read": false,
++    "variables_modified": false
++  },
++  "runtime_authority": {
++    "repository": "TrillionniumFoundation/hepta-runtime",
++    "commit": "4e0225bf4d426743ee800189d326e4d68fed0a59",
++    "files": {
++      "src/mcp/runtime/jobs.rs": {
++        "git_blob": "ea8699e69bb654988a78eb70e4a04bd4e2ac4aaa",
++        "bytes": 211339,
++        "sha256": "88efa86c5edb7a96f3c57fb40944a0ac43157a71a4bd624a711fc53669d1fdf0"
++      },
++      "src/bin/jobctl.rs": {
++        "git_blob": "66324152ecc631c9502724629337b4abcb189d6e",
++        "bytes": 51649,
++        "sha256": "575e7b74f26f7ddada5f19ffafd6b9597307b565ac69de3c8091346fa516dc81"
++      }
++    }
++  },
++  "allowed_runtime_name": "HEPTA_RUNTIME_JOB_ID",
++  "all_other_hepta_names_rejected": true,
++  "environment_mutations": 0,
++  "production_runtime_changes": 0,
++  "auth_changes": 0,
++  "source_overlay_math_changed": false,
++  "counts_and_resources_changed": false,
++  "actual_environment_lock": null,
++  "base_checkout_verified": null,
++  "z3_python_verified": null,
++  "mapping_qualification_executed": false,
++  "scientific_execution": false
++}
+--- a/PROTOCOL.json
++++ b/PROTOCOL.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.hia.isolated-u32-constant-shr.qualification-plan.v1",
++  "schema": "hepta.hia.isolated-u32-constant-shr.qualification-plan.v2",
+   "status": "SOURCE_ONLY_NOT_EXECUTED",
+   "base_repository": "TrillionniumFoundation/Hepta",
+   "base_commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+@@ -15,10 +15,13 @@
+     "z3_library_version": "4.15.4",
+     "linker": "actual GNU ld path/SHA/version output must be fixed",
+     "platform": "Linux x86_64 LP64; memfd sealing and own /proc mapping reads",
+-    "selectors": "Reject HEPTA_* variables and packaged native-default images; never unset a live owner",
+-    "host_auth": "No shared authentication or persistence guard changed"
++    "selectors": "Require the original HEPTA_RUNTIME_JOB_ID; preserve and record it; reject every other HEPTA_* name before reading its value. Never unset a live owner.",
++    "host_auth": "No shared authentication or persistence guard changed",
++    "runtime_job_binding": "Metadata capture keeps its own before/after ID. Each later outer job and its child retain one identical current ID. The historical capture ID may differ; neither ID grants execution authority.",
++    "environment_lock_schema": "hia.isolated-shr.environment.v2"
+   },
+   "order": [
++    "separate source-only planned 16-case pure mapping check; root authorization required before execution",
+     "separate metadata-only environment capture and approval",
+     "complete upstream Git tracked-byte materialization plus two-file overlay",
+     "15 structural and 24 host refusals",
+@@ -104,16 +107,25 @@
+   "static_checks_done": [
+     "Exact patch anchor uniqueness",
+     "Exact 2-file overlay reconstruction in JavaScript",
+-    "Immutable upstream Git text reads and hashes"
++    "Immutable upstream Git text reads and hashes",
++    "Official runtime 4e0225 job ID injection and native ID format read; no environment mutation in the revision"
+   ],
+   "not_done": [
+     "Python AST/compile",
+     "runtime imports",
+     "dependency materialization",
+-    "environment capture",
++    "successful environment capture (v1 first attempt failed before Git/Z3)",
+     "SMT",
+     "link",
+     "native"
+   ],
+-  "failure_policy": "First failure and all available prefixes retained; proof unknown/refuted never permits a native call; no alternate output name or retry. Parent I/O and hard kill may leave an incomplete final record, never a claimed complete archive."
++  "failure_policy": "First failure and all available prefixes retained; proof unknown/refuted never permits a native call; no alternate output name or retry. Parent I/O and hard kill may leave an incomplete final record, never a claimed complete archive.",
++  "metadata_revision": {
++    "predecessor_source_manifest_sha256": "616f394b4f432b99a995b1a213ae7208b6cb0d605024279ac2ddcf257ed15e81",
++    "predecessor_publication_commit": "c2bf1203038394d70afa1b2cdbef83114a62dc55",
++    "first_metadata_job": "1a2b0463290-d253-2b7e0",
++    "first_metadata_exit_code": 1,
++    "mathematical_profile_overlay_counts_resources_changed": false,
++    "real_environment_lock_available": false
++  }
+ }
+--- a/REPRODUCE.md
++++ b/REPRODUCE.md
+@@ -4,7 +4,10 @@
+    The unified patch is zero-context, for review; materialization uses the complete overlay bytes.
+ 2. Choose an owned isolated Linux x86_64 CPython environment and a clean checkout of
+    TrillionniumFoundation/Hepta@efc25976cddc127aca6ec763aea404a723adc7e1.
+-   Do not change a shared installation or unset its active HEPTA_* selectors.
++   Do not change a shared installation or unset any HEPTA_* variable.
++   The normal runtime supplies HEPTA_RUNTIME_JOB_ID. Preserve it; all other HEPTA_* names refuse.
++   A metadata capture and a later qualification have different job IDs; each keeps its own
++   before/after binding. The qualification child inherits exactly its outer job's ID.
+ 3. Separately authorize metadata-only capture:
+    EXACT_PYTHON -I -B capture_environment.py --source-manifest PUBLISHED_SOURCE_SHA
+      --git EXACT_GIT --linker EXACT_GNU_LD --output FRESH_ENVIRONMENT_DIRECTORY
+@@ -27,3 +30,19 @@
+ The source package intentionally contains no fabricated environment lock, result or executable.
+ Environment data and source commit are late-bound only through a separately reviewed immutable lock
+ and actual publication receipt. The matrix, algorithms and resource limits are already fixed.
++
++## Metadata revision r2
++
++The original first metadata attempt under c2bf1203038394d70afa1b2cdbef83114a62dc55 exited 1.
++Keep that attempt, the original packet e91802606920df1aee5c9b16aeff4f0367765db2 and its manifest.
++Do not reuse its output directory or call it an environment lock. Review and publish this new source first.
++
++The separately authorized mapping-only command and host limits are fixed in
++MAPPING_QUALIFICATION_PLAN.json. It reads synthetic mappings only; no actual environment values,
++Z3/Hepta imports, solver/native/model calls or child processes. Its 16-case plan is not a passed result.
++Normal runtime status and complete originals must be checked before any next stage is authorized.
++
++A missing pinned source checkout or Python/Z3 binding remains an explicit blocker.
++Read-only discovery is not permission to install dependencies, clear selectors, switch a live owner,
++allocate cloud resources or modify a shared runtime. New metadata capture still needs an actual
++observed executable path and separate root authorization; it is not launched by either fixture or runner.
+--- /dev/null
++++ b/RUNTIME_JOB_ID_ZH.md
+@@ -0,0 +1,74 @@
++# r2：保留官方任务身份，继续拒绝所有 HIA 选择变量
++
++## 已确认的旧失败
++
++原完整候选 packet 为 e91802606920df1aee5c9b16aeff4f0367765db2，
++源清单 SHA256 为 616f394b4f432b99a995b1a213ae7208b6cb0d605024279ac2ddcf257ed15e81。
++其实际出版 commit c2bf1203038394d70afa1b2cdbef83114a62dc55 和首个 metadata job
++1a2b0463290-d253-2b7e0 不被改写。正常 h 直接观察到该 job exit 1、stdout830 B、
++stderr0 B，持久完整且未截断。外层报告 capture failed；根已核的内层失败位于
++全 HEPTA_* 拒绝处、任何 Git/Z3 之前。独立 names-only job 1a2b04790ad-d253-2b811
++只报告一个名称 HEPTA_RUNTIME_JOB_ID，不读取变量值，未修改环境。
++
++这是元数据选择条件过宽，不是 profile/证明失败。旧源、失败及首尝试身份均须保留。
++本修订不重跑旧科学，没有新环境锁或通过结果。
++
++## 官方来源和被保留的边界
++
++固定 hepta-runtime@4e0225bf4d426743ee800189d326e4d68fed0a59：
++
++- src/mcp/runtime/jobs.rs，Git blob ea8699e69bb654988a78eb70e4a04bd4e2ac4aaa：
++  launcher 复制自身环境，合入允许的请求环境后，强制赋值 HEPTA_RUNTIME_JOB_ID=req.job_id。
++  它随后单独处理 HEPTA_RUNTIME_ENGINE_SCRATCH；本片不取得或改变该所有权。
++- src/bin/jobctl.rs，Git blob 66324152ecc631c9502724629337b4abcb189d6e：
++  Command 构造同样在请求环境之后强制赋予该 job ID，并独立处理 scratch binding。
++- next_job_id 使用 u128 毫秒、u32 PID、AtomicU64 序号的三个小写十六进制段。
++  本片接受的格式上界因此为32/8/16位，不推测 UUID 或允许任意控制字符。
++
++runtime_job_identity.observe_job 首先只读名称列表。任何其他 HEPTA_* 名称均拒绝，
++包括空值的 selector、HEPTA_RUNTIME_ENGINE_SCRATCH 和将来新增的未知名称。
++拒绝发生在读取任何 HEPTA_* 值之前。只有该名称唯一合法时，才读取 job ID，
++验证固定格式并保存。非 HEPTA 名称的值完全不由此 helper 读取。
++
++这里不 unset、delete、env_clear、替换 HEPTA 值，也不创建新的 runtime owner。
++outer 对子进程原样继承当前环境，只维持旧有线程数和 PYTHONDONTWRITEBYTECODE 设置。
++真实启动权、host绑定和最终状态仍由正常 h 及根独立核验。
++公开 job ID 是关联数据，不是认证令牌；相等关系不对恶意环境所有者提供认证证明。
++
++## 两种不同的身份，不能错误合一
++
++环境 capture 与科学 qualification 是两次独立正常作业，通常有不同的 job ID：
++
++1. capture 先保存 RUNTIME_JOB_BEFORE，收集原有 Python/Git/GNU ld/Z3 metadata，
++   在 finally 保存 RUNTIME_JOB_AFTER 并要求相同。仅成功后写 environment.v2 锁。
++   锁中的 capture_runtime_job 保存这一历史 before/after 对。
++2. 每个后来启动的 outer 在进入依赖准入前保存自己的 current job。
++   runtime_identity 检查当前 allowlist、固定Python/Z3/tool身份及自身入口/出口不变，
++   但不要求 current ID 等于锁里的历史 capture ID。
++3. Popen 前同时核对当前 os.environ 与拟继承 env 的 job ID。子进程收到明确的
++   expected ID，实际读取自身环境比对；不能用参数覆盖真实变量。
++4. child 的 ADMISSION、科学结束记录、RESULT 和最终 PROCESS 保留同一 current ID。
++   outer 对实际 child exit、所有原件和这些身份逐项核对后，才能认定 inner_passed。
++   outer finally 还独立尝试保存自身 AFTER；任何身份/保全错误使最终 passed 为 false。
++
++若依赖读取或 metadata version 命令失败，capture finally 仍尝试写 AFTER。
++若 AFTER 的环境本身不再合法，helper 不读取被拒变量值，异常由调用方原 streams 保留；
++不能据此声称取得成功锁。硬杀、磁盘失败或进程外恶意修改不被此字面关联合同消除。
++
++## 纯 mapping 固定资格
++
++独立计划16例、4接受/12拒绝，已允许 job 值读取预期16次：
++单一合法ID、无关 opaque 值不读取、同次 before/after、历史capture与current分开；
++缺失、live scratch、其他selector、空值、非字符串、大小写/长度/段数错误、
++中途更换/删除/新增selector、伪造保留记录。每例返回或错误先保存再断言。
++所有 Mapping 对象均只读，未访问真实 os.environ，不调用Hepta、Z3、SMT、ELF或模型。
++这只是预先写定的计划，尚未执行。正式 host 限额10秒/256MiB/nice15/100%CPU，
++无自动重试；根需先发布新源并给单独授权。
++
++## 数学与资源未变
++
++两overlay与原HIA/整数参考/矩阵保持原字。7工件、35正义务、3负证明、1152原生、
++15结构拒绝、24host拒绝，以及child/outer/CPU/内存/原件上限都不变。
++原源码的 source manifest 和当前 r2 source manifest 必须分开。
++新的锁还必须绑定 r2 SHA；不得拿旧 source lock 或仅替换环境字段冒充新的metadata执行。
++当前仍未定位并验收 efc259 checkout 与所需实际 Z3 4.15.4.0 Python。
+--- a/SOURCE_MANIFEST.json
++++ b/SOURCE_MANIFEST.json
+@@ -1,40 +1,70 @@
+ {
+-  "schema": "hepta.hia.isolated-shr.source-manifest.v1",
++  "schema": "hepta.hia.isolated-shr.source-manifest.v2",
+   "base_commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+   "status": "source-only-unexecuted",
++  "revision": "runtime-job-metadata-binding-only",
++  "predecessor_manifest_sha256": "616f394b4f432b99a995b1a213ae7208b6cb0d605024279ac2ddcf257ed15e81",
+   "files": {
++    "BASE_SOURCE_AUDIT.json": {
++      "bytes": 5565,
++      "sha256": "f93670af60643a223194ec667028479ff233d844dbe46f0d1b9ecdf51f1d5dc6"
++    },
++    "DESIGN_ZH.md": {
++      "bytes": 8215,
++      "sha256": "1ddf1682846914d48a41b3621717daafefebeff1b45b5a2edb9a3f59fd00c959"
++    },
++    "MAPPING_QUALIFICATION_PLAN.json": {
++      "bytes": 1877,
++      "sha256": "81d963ee8f9c233c1d5ccb0747eddef3d7e15fb23edf35cb203fa6e8f68ca0b2"
++    },
++    "METADATA_REVISION.json": {
++      "bytes": 1966,
++      "sha256": "6f2a7243b98e192672ceb49166b4fb2358e3a6bf5c4aeee909f880de1e09605b"
++    },
++    "MINIMAL.patch": {
++      "bytes": 7508,
++      "sha256": "a4304f369d05771e062ccd6141252acee0be2325af0cc61c58428b878597b375"
++    },
++    "PREFREEZE_AUTHOR_REVIEW.json": {
++      "bytes": 827,
++      "sha256": "49a5c493d91b34e01001c9884a805e9dceec5e994d7d23c67379417896205b4b"
++    },
++    "PROTOCOL.json": {
++      "bytes": 5621,
++      "sha256": "119e7e2dfd1f03f57407cf7d675eb77d953c52833c96d6e2950f56cb19e65cf1"
++    },
++    "REFERENCE_PROVENANCE.json": {
++      "bytes": 775,
++      "sha256": "2e555ec0ba1a60faa144d56eddd2000a2cb71c22047d6e03689cec00e1e10d70"
++    },
++    "REPRODUCE.md": {
++      "bytes": 3661,
++      "sha256": "eb6aa649bc21a2de22ba8b5ee6f1cea61057ba041fd0ab79ec82986644383126"
++    },
++    "RUNTIME_JOB_ID_ZH.md": {
++      "bytes": 5066,
++      "sha256": "221a3b47744e8e6614f2be62962891d1145ee694ac3aa7f14397bac73b577ac8"
++    },
+     "admission.py": {
+-      "bytes": 7869,
+-      "sha256": "46925572ca1a95189b277f62412079cd4543d4d58c9c05192567b7553a00ce93"
++      "bytes": 8290,
++      "sha256": "0bf06a5be6d7a78fd8399518449e418d60e5dbccb14857843c99184dab985491"
+     },
+     "artifact_checks.py": {
+       "bytes": 7676,
+       "sha256": "f4f8f93408d31447303cc536f8904a8072127785962814e6c7592bb7b7a35919"
+     },
+-    "BASE_SOURCE_AUDIT.json": {
+-      "bytes": 5565,
+-      "sha256": "f93670af60643a223194ec667028479ff233d844dbe46f0d1b9ecdf51f1d5dc6"
+-    },
+     "capture_environment.py": {
+-      "bytes": 3789,
+-      "sha256": "1627f49e97e403f497bd6d0581be87290ad82e5f49afc13abb287a7f24186ca9"
+-    },
+-    "DESIGN_ZH.md": {
+-      "bytes": 7435,
+-      "sha256": "6ef34865d72533c7ac5937cc5bad94c00094691353a56085d0d1b84df71e60aa"
++      "bytes": 4251,
++      "sha256": "59afd855b2e0a002b35bb66ef699990c78172e75d0bfcc2db76874b1e85e1f43"
+     },
+     "execute_once.py": {
+-      "bytes": 10789,
+-      "sha256": "816cc4039cefa8150394ca21a8b7d26c797c916acd62f6cb11f9d884e8e82e61"
++      "bytes": 12147,
++      "sha256": "3d8374079a3e2e2a1c4cc2d6bfb6fbc4fd783dc720e29e73c958dbd34f6eedbd"
+     },
+     "gate_reference.py": {
+       "bytes": 5280,
+       "sha256": "2ba3ff74812c9091c7f194947e58811729301ca9e8d25945e4122dd671071c0a"
+     },
+-    "MINIMAL.patch": {
+-      "bytes": 7508,
+-      "sha256": "a4304f369d05771e062ccd6141252acee0be2325af0cc61c58428b878597b375"
+-    },
+     "mutations.py": {
+       "bytes": 2835,
+       "sha256": "9a2f4eb98613c63aa07a2e3bf7d0f884dc588c4ba8ce31d2947ca598624c9565"
+@@ -43,37 +73,25 @@
+       "bytes": 5724,
+       "sha256": "798ded8a3f1b59be249f8668a2869ced5647605ecf382a0d873fde131cd7dccc"
+     },
+-    "overlay/hepta/hia_safe_core_x64.py": {
+-      "bytes": 28809,
+-      "sha256": "7daf8c6f29ee80719b90c21dad6ecb02e0a915e18db9b95dce5629b0124c2303"
+-    },
+     "overlay/hepta/hia_safe_core.py": {
+       "bytes": 60220,
+       "sha256": "ed51279c3a894ab8d426fa33a36966770f696652358df2f10a8f0caa59b1e17c"
+     },
+-    "PREFREEZE_AUTHOR_REVIEW.json": {
+-      "bytes": 827,
+-      "sha256": "49a5c493d91b34e01001c9884a805e9dceec5e994d7d23c67379417896205b4b"
++    "overlay/hepta/hia_safe_core_x64.py": {
++      "bytes": 28809,
++      "sha256": "7daf8c6f29ee80719b90c21dad6ecb02e0a915e18db9b95dce5629b0124c2303"
+     },
+     "probe_sources.py": {
+       "bytes": 2858,
+       "sha256": "0afa18d8b6a88b48b3e4e2f18f306aa301d3997e911bcb20f4f216441f36ac54"
+     },
+-    "PROTOCOL.json": {
+-      "bytes": 4570,
+-      "sha256": "3d16a44ad8389c3d547fb9f2dd2cad340bb6420d75227e0c3e7427246b57def3"
+-    },
+     "qualification_cases.py": {
+       "bytes": 3915,
+       "sha256": "3063f0c9b29959ad12e7fbe596c26a1e82107b257d5af79d99fb536b37ea42b5"
+     },
+-    "REFERENCE_PROVENANCE.json": {
+-      "bytes": 775,
+-      "sha256": "2e555ec0ba1a60faa144d56eddd2000a2cb71c22047d6e03689cec00e1e10d70"
+-    },
+-    "REPRODUCE.md": {
+-      "bytes": 2305,
+-      "sha256": "85717c58f4385a780ec6082d2f926d1b5d643cdf0cb43e43ab9dc8d8dd802dae"
++    "qualify_runtime_job_mapping.py": {
++      "bytes": 7956,
++      "sha256": "91ccbe1d7673ad78c049953036dde368bd6d061a417f05e41cec50521289c743"
+     },
+     "retention.py": {
+       "bytes": 3529,
+@@ -84,8 +102,12 @@
+       "sha256": "91713e5682eff82718ce9b49af450eb49eceeef0148831fab64fa23a86d59611"
+     },
+     "run_qualification.py": {
+-      "bytes": 6561,
+-      "sha256": "009f8e3b08ef5b7b55d6afcd3bd75a7f66a0414d33bc97f538e5a6aaba5631a2"
++      "bytes": 7550,
++      "sha256": "9e128db02b9fe9260dae09e5d336d2e5399e1d0269ee000b7b3d7ed04f9b1fa9"
++    },
++    "runtime_job_identity.py": {
++      "bytes": 2016,
++      "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689"
+     }
+   }
+ }
+--- a/admission.py
++++ b/admission.py
+@@ -10,6 +10,7 @@
+ import subprocess
+ import sys
+ from retention import raw_write, json_write
++from runtime_job_identity import observe_job, require_same_job
+ 
+ BASE_COMMIT = "efc25976cddc127aca6ec763aea404a723adc7e1"
+ BASE_REPOSITORY = "TrillionniumFoundation/Hepta"
+@@ -37,15 +38,23 @@
+         raise ValueError("executable bytes differ")
+     return str(path)
+ 
+-def runtime_identity(lock_path, expected, source_manifest):
++def runtime_identity(lock_path, expected, source_manifest, expected_job=None):
++    before = observe_job(os.environ)
++    if expected_job is not None:
++        require_same_job(expected_job, before)
+     raw = Path(lock_path).read_bytes()
+     if sha256(raw).hexdigest() != expected:
+         raise ValueError("environment lock SHA differs")
+     lock = json.loads(raw)
+-    if (lock["schema"] != "hia.isolated-shr.environment.v1"
++    if (lock["schema"] != "hia.isolated-shr.environment.v2"
+             or lock["source_manifest_sha256"] != source_manifest
+             or lock["base_commit"] != BASE_COMMIT):
+         raise ValueError("environment lock scope differs")
++    captured = lock["capture_runtime_job"]
++    if type(captured) is not dict or set(captured) != {"before", "after"}:
++        raise ValueError("environment capture job scope differs")
++    require_same_job(captured["before"], captured["after"])
++    # Capture and qualification are different authorized jobs; never equate their IDs.
+     current = {"implementation": platform.python_implementation(),
+                "version": platform.python_version(),
+                "executable": str(Path(sys.executable).resolve()),
+@@ -54,8 +63,6 @@
+         raise ValueError("actual exact Python identity differs")
+     if platform.system() != "Linux" or platform.machine() not in ("x86_64", "amd64") or struct.calcsize("P") != 8:
+         raise ValueError("Linux x86-64 LP64 is required")
+-    if any(k.startswith("HEPTA_") for k in os.environ):
+-        raise ValueError("use an independently approved selector-free process; do not unset a live owner")
+     if importlib.metadata.version("z3-solver") != "4.15.4.0":
+         raise ValueError("pinned Z3 distribution unavailable")
+     import z3
+@@ -73,6 +80,7 @@
+         raise ValueError("loaded solver identity differs")
+     for key in ("git", "linker"):
+         plain_executable(lock[key]["path"], lock[key]["sha256"])
++    require_same_job(before, observe_job(os.environ))
+     return lock
+ 
+ def git_call(git, base, argv, retain):
+--- a/capture_environment.py
++++ b/capture_environment.py
+@@ -13,53 +13,61 @@
+ sys.path.insert(0, str(HERE))
+ from admission import BASE_COMMIT, load_source
+ from retention import json_write, raw_write
++from runtime_job_identity import observe_job, require_same_job
+ 
+ def capture(args):
+     load_source(HERE, args.source_manifest)
+     root = Path(args.output)
+     root.mkdir(exist_ok=False)
+-    if any(k.startswith("HEPTA_") for k in os.environ):
+-        raise ValueError("a separately approved selector-free process is required")
+-    if platform.python_implementation() != "CPython" or platform.system() != "Linux":
+-        raise ValueError("CPython on Linux is required")
+-    tools = {}
+-    for name, given in (("git", args.git), ("linker", args.linker)):
+-        path = Path(given).resolve(strict=True)
+-        json_write(root / (name + ".intent.json"), {"argv": [str(path), "--version"]})
+-        returned = subprocess.run([str(path), "--version"], capture_output=True, timeout=10)
+-        raw_write(root / (name + ".stdout.bin"), returned.stdout)
+-        raw_write(root / (name + ".stderr.bin"), returned.stderr)
+-        json_write(root / (name + ".status.json"), {"returncode": returned.returncode})
+-        if returned.returncode:
+-            raise ValueError("tool version command failed")
+-        tools[name] = {"path": str(path), "sha256": sha256(path.read_bytes()).hexdigest(),
+-                       "version_stdout_sha256": sha256(returned.stdout).hexdigest()}
+-        if name == "linker" and b"GNU ld" not in returned.stdout:
+-            raise ValueError("this ELF plan requires GNU ld")
+-    version = importlib.metadata.version("z3-solver")
+-    if version != "4.15.4.0":
+-        raise ValueError("no approved pinned Z3 distribution; do not install implicitly")
+-    import z3
+-    function = z3.z3core.Z3_get_version.__defaults__[0].f
+-    libraries = [item for item in function._objects.values() if hasattr(item, "_name")]
+-    if len(libraries) != 1 or z3.get_version_string() != "4.15.4":
+-        raise ValueError("the pinned loaded Z3 identity is unavailable")
+-    digest = sha256()
+-    for path in sorted(Path(z3.__file__).parent.glob("*.py")):
+-        digest.update(path.name.encode() + b"\0" + path.read_bytes() + b"\0")
+-    solver = {"name": "Z3", "version": z3.get_version_string(),
+-              "binding_sha256": digest.hexdigest(),
+-              "library_sha256": sha256(Path(libraries[0]._name).resolve().read_bytes()).hexdigest()}
+-    python = Path(sys.executable).resolve()
+-    lock = {"schema": "hia.isolated-shr.environment.v1", "base_commit": BASE_COMMIT,
+-            "source_manifest_sha256": args.source_manifest,
+-            "python": {"implementation": platform.python_implementation(),
+-                       "version": platform.python_version(), "executable": str(python),
+-                       "executable_sha256": sha256(python.read_bytes()).hexdigest()},
+-            "z3": solver, **tools}
++    before = observe_job(os.environ)
++    json_write(root / "RUNTIME_JOB_BEFORE.json", before)
++    try:
++        if platform.python_implementation() != "CPython" or platform.system() != "Linux":
++            raise ValueError("CPython on Linux is required")
++        tools = {}
++        for name, given in (("git", args.git), ("linker", args.linker)):
++            path = Path(given).resolve(strict=True)
++            json_write(root / (name + ".intent.json"), {"argv": [str(path), "--version"]})
++            returned = subprocess.run([str(path), "--version"], capture_output=True, timeout=10)
++            raw_write(root / (name + ".stdout.bin"), returned.stdout)
++            raw_write(root / (name + ".stderr.bin"), returned.stderr)
++            json_write(root / (name + ".status.json"), {"returncode": returned.returncode})
++            if returned.returncode:
++                raise ValueError("tool version command failed")
++            tools[name] = {"path": str(path), "sha256": sha256(path.read_bytes()).hexdigest(),
++                           "version_stdout_sha256": sha256(returned.stdout).hexdigest()}
++            if name == "linker" and b"GNU ld" not in returned.stdout:
++                raise ValueError("this ELF plan requires GNU ld")
++        version = importlib.metadata.version("z3-solver")
++        if version != "4.15.4.0":
++            raise ValueError("no approved pinned Z3 distribution; do not install implicitly")
++        import z3
++        function = z3.z3core.Z3_get_version.__defaults__[0].f
++        libraries = [item for item in function._objects.values() if hasattr(item, "_name")]
++        if len(libraries) != 1 or z3.get_version_string() != "4.15.4":
++            raise ValueError("the pinned loaded Z3 identity is unavailable")
++        digest = sha256()
++        for path in sorted(Path(z3.__file__).parent.glob("*.py")):
++            digest.update(path.name.encode() + b"\0" + path.read_bytes() + b"\0")
++        solver = {"name": "Z3", "version": z3.get_version_string(),
++                  "binding_sha256": digest.hexdigest(),
++                  "library_sha256": sha256(Path(libraries[0]._name).resolve().read_bytes()).hexdigest()}
++        python = Path(sys.executable).resolve()
++        lock = {"schema": "hia.isolated-shr.environment.v2", "base_commit": BASE_COMMIT,
++                "source_manifest_sha256": args.source_manifest,
++                "python": {"implementation": platform.python_implementation(),
++                           "version": platform.python_version(), "executable": str(python),
++                           "executable_sha256": sha256(python.read_bytes()).hexdigest()},
++                "z3": solver, **tools}
++    finally:
++        after = observe_job(os.environ)
++        json_write(root / "RUNTIME_JOB_AFTER.json", after)
++        require_same_job(before, after)
++    lock["capture_runtime_job"] = {"before": before, "after": after}
+     json_write(root / "ENVIRONMENT_LOCK.json", lock)
+     json_write(root / "PREPARATION_ONLY.json", {
+         "source_manifest_sha256": args.source_manifest, "metadata_only": True,
++        "capture_runtime_job": {"before": before, "after": after},
+         "lock_sha256": sha256((root / "ENVIRONMENT_LOCK.json").read_bytes()).hexdigest(),
+         "requires_independent_readback_and_publication_before_science": True,
+         "hepta_imports": 0, "model_calls": 0, "solver_checks": 0,
+--- a/execute_once.py
++++ b/execute_once.py
+@@ -62,6 +62,7 @@
+     sys.path.insert(0, str(HERE))
+     from retention import raw_write, json_write, manifest, failure
+     from admission import runtime_identity, materialize
++    from runtime_job_identity import observe_job, require_same_job
+     output = Path(args.output).absolute()
+     output.mkdir(parents=False, exist_ok=False)
+     errors, original_error = [], None
+@@ -72,12 +73,17 @@
+              "deadline_seconds_from_entry": 360, "child_timeout_seconds": 300,
+              "retry_count": 0}
+     retained_archive = None
++    job_before = None
+     try:
++        job_before = observe_job(os.environ)
++        state["runtime_job_before"] = job_before
++        json_write(output / "RUNTIME_JOB_BEFORE.json", job_before)
+         if len(args.commit) != 40 or any(x not in "0123456789abcdef" for x in args.commit):
+             raise ValueError("actual publication commit must be supplied")
+         if os.getpriority(os.PRIO_PROCESS, 0) != 15:
+             raise ValueError("caller must select nice 15 before this one-shot invocation")
+-        lock = runtime_identity(args.environment_lock, args.environment_sha256, args.source_manifest)
++        lock = runtime_identity(args.environment_lock, args.environment_sha256,
++                                args.source_manifest, expected_job=job_before)
+         free_bytes = shutil.disk_usage(output).free
+         state["disk_free_before_materialization"] = free_bytes
+         json_write(output / "INTENT.json", state)
+@@ -95,14 +101,19 @@
+             "--environment-lock", str(output / "environment.lock.json"),
+             "--environment-sha256", args.environment_sha256,
+             "--materialization", str(output / "materialization" / "MATERIALIZATION.json"),
+-            "--hepta-root", str(output / "hepta"), "--output", str(output / "science")]
++            "--hepta-root", str(output / "hepta"), "--output", str(output / "science"),
++            "--runtime-job-id", job_before["job_id"]]
+         env = dict(os.environ)
+         env.update(PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1",
+                    OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
+         json_write(output / "CHILD_INTENT.json", {"argv": command, "new_process_group": True,
+-                   "deadline_accounting_not_parent_io_preemption": True})
++                   "deadline_accounting_not_parent_io_preemption": True,
++                   "runtime_job_before": job_before, "job_id_not_an_authorization_token": True})
+         stdout = (output / "stdout.bin").open("xb", buffering=0)
+         stderr = (output / "stderr.bin").open("xb", buffering=0)
++        # Preserve the actual supervisor identity; never clear or rewrite HEPTA_*.
++        require_same_job(job_before, observe_job(os.environ))
++        require_same_job(job_before, observe_job(env))
+         # Last gate is after snapshot/log/file I/O. Scheduling is not hard real time.
+         remaining = DEADLINE - time.monotonic()
+         if remaining <= 0:
+@@ -135,6 +146,10 @@
+                or value.get("environment_sha256") != args.environment_sha256
+                for value in (result, admission)):
+             raise ValueError("inner source, environment or actual publication scope differs")
++        for item in (admission.get("runtime_job_before"), result.get("runtime_job_before"),
++                     result.get("runtime_job_after"), terminal.get("runtime_job_before"),
++                     terminal.get("runtime_job_after")):
++            require_same_job(job_before, item)
+         if (result.get("passed") is not True or terminal.get("status") != "PASSED"
+                 or terminal.get("error") is not None or terminal.get("finalization_errors")
+                 or recorded.get("finalization_errors") or (science / "FAILURE.json").exists()):
+@@ -162,6 +177,14 @@
+                     stream.close()
+                 except BaseException as exc:
+                     errors.append({"phase": "stream_" + label, **failure(exc)})
++        try:
++            job_after = observe_job(os.environ)
++            state["runtime_job_after"] = job_after
++            json_write(output / "RUNTIME_JOB_AFTER.json", job_after)
++            require_same_job(job_before, job_after)
++        except BaseException as exc:
++            errors.append({"phase": "runtime_job_after", **failure(exc)})
++            print(json.dumps(errors[-1]), file=sys.stderr, flush=True)
+         state["wall_seconds_before_finalization"] = time.monotonic() - ENTERED
+         state["finalization_errors"] = list(errors)
+         for label, action in (
+--- /dev/null
++++ b/qualify_runtime_job_mapping.py
+@@ -0,0 +1,166 @@
++"""Fixed pure mapping checks; no real environment values or native/SMT calls."""
++import argparse
++from collections.abc import Mapping
++from hashlib import sha256
++import json
++from pathlib import Path
++import sys
++import time
++
++HERE = Path(__file__).resolve().parent
++CASES = (
++    "job_only", "unrelated_values_unread", "same_before_after", "separate_capture_current",
++    "missing_job", "engine_scratch", "other_hepta", "empty_id", "non_string_id",
++    "uppercase_id", "oversized_component", "wrong_component_count", "changed_job",
++    "removed_after", "forbidden_added_after", "retained_field_forged")
++JOB_A = "1a2b04790ad-d253-2b811"
++JOB_B = "1a2b04790ae-d253-2b812"
++
++class NamesOnly(Mapping):
++    def __init__(self, values):
++        self.values = dict(values)
++        self.original = dict(values)
++        self.reads = []
++    def __iter__(self):
++        return iter(self.values)
++    def __len__(self):
++        return len(self.values)
++    def __getitem__(self, key):
++        self.reads.append(key)
++        if key != "HEPTA_RUNTIME_JOB_ID":
++            raise AssertionError("a non-job environment value was accessed")
++        return self.values[key]
++
++def source_identity(expected):
++    raw = (HERE / "SOURCE_MANIFEST.json").read_bytes()
++    if sha256(raw).hexdigest() != expected:
++        raise ValueError("mapping source manifest differs")
++    value = json.loads(raw)
++    for name, item in value["files"].items():
++        p = HERE / name
++        if p.is_symlink() or not p.resolve().is_relative_to(HERE):
++            raise ValueError("unsafe mapping source member")
++        data = p.read_bytes()
++        if len(data) != item["bytes"] or sha256(data).hexdigest() != item["sha256"]:
++            raise ValueError("mapping source member differs")
++
++def perform(name, observe_job, require_same_job):
++    key = "HEPTA_RUNTIME_JOB_ID"
++    spies = []
++    def read(values):
++        spy = NamesOnly(values)
++        spies.append(spy)
++        return observe_job(spy)
++    returned, error = None, None
++    try:
++        if name == "job_only":
++            returned = read({key: JOB_A})
++        elif name == "unrelated_values_unread":
++            returned = read({key: JOB_A, "PATH": object(), "OMP_NUM_THREADS": object()})
++        elif name == "same_before_after":
++            returned = require_same_job(read({key: JOB_A}), read({key: JOB_A}))
++        elif name == "separate_capture_current":
++            captured, current = read({key: JOB_A}), read({key: JOB_B})
++            require_same_job(captured, captured)
++            require_same_job(current, current)
++            returned = {"capture": captured, "current": current,
++                        "different_job_ids": captured["job_id"] != current["job_id"]}
++        elif name == "missing_job":
++            returned = read({"PATH": object()})
++        elif name == "engine_scratch":
++            returned = read({key: JOB_A, "HEPTA_RUNTIME_ENGINE_SCRATCH": object()})
++        elif name == "other_hepta":
++            returned = read({key: JOB_A, "HEPTA_PROFILE": object()})
++        elif name == "empty_id":
++            returned = read({key: ""})
++        elif name == "non_string_id":
++            returned = read({key: 7})
++        elif name == "uppercase_id":
++            returned = read({key: "1A-d253-2b811"})
++        elif name == "oversized_component":
++            returned = read({key: "a" * 33 + "-1-1"})
++        elif name == "wrong_component_count":
++            returned = read({key: "1-2"})
++        elif name == "changed_job":
++            returned = require_same_job(read({key: JOB_A}), read({key: JOB_B}))
++        elif name == "removed_after":
++            returned = require_same_job(read({key: JOB_A}), read({"PATH": object()}))
++        elif name == "forbidden_added_after":
++            returned = require_same_job(read({key: JOB_A}),
++                                        read({key: JOB_A, "HEPTA_PROFILE": object()}))
++        elif name == "retained_field_forged":
++            before = read({key: JOB_A})
++            forged = {**before, "admitted_hepta_names": []}
++            returned = require_same_job(before, forged)
++        else:
++            raise AssertionError("unplanned case")
++    except BaseException as exc:
++        error = {"type": type(exc).__name__, "message": str(exc)}
++    return {"name": name, "returned": returned, "error": error,
++            "value_reads": [key for spy in spies for key in spy.reads],
++            "mapping_unchanged": all(spy.values == spy.original for spy in spies)}
++
++def run(args):
++    source_identity(args.source_manifest)
++    sys.path.insert(0, str(HERE))
++    from retention import json_write, manifest, failure
++    from runtime_job_identity import observe_job, require_same_job
++    root = Path(args.output)
++    root.mkdir(exist_ok=False)
++    started = time.monotonic()
++    caught, errors, results = None, [], []
++    try:
++        json_write(root / "ADMISSION.json", {
++            "source_manifest_sha256": args.source_manifest, "role": "pure_mapping",
++            "cases": list(CASES), "real_environment_values_read": False,
++            "imports_hepta_z3_or_model": False, "processes_started": 0,
++            "environment_mutations": 0})
++        for index, name in enumerate(CASES):
++            json_write(root / ("%02d.before.json" % index), {"name": name, "index": index})
++            row = perform(name, observe_job, require_same_job)
++            json_write(root / ("%02d.returned.json" % index), row)
++            results.append(row)
++            expected_success = index < 4
++            if expected_success != (row["error"] is None):
++                raise AssertionError("unexpected mapping outcome")
++            if row["error"] is not None and row["error"]["type"] not in ("TypeError", "ValueError"):
++                raise AssertionError("mapping failed through an unintended path")
++            if not row["mapping_unchanged"] or any(k != "HEPTA_RUNTIME_JOB_ID" for k in row["value_reads"]):
++                raise AssertionError("environment mapping preservation differs")
++            if name == "separate_capture_current" and not row["returned"]["different_job_ids"]:
++                raise AssertionError("historical capture was confused with the current job")
++        reads = sum(len(row["value_reads"]) for row in results)
++        if reads != 16:
++            raise AssertionError("fixed approved-value access count differs")
++        json_write(root / "RESULT.json", {
++            "passed": True, "source_manifest_sha256": args.source_manifest,
++            "role": "pure_mapping", "cases": 16, "accepted": 4, "refused": 12,
++            "approved_job_value_reads": reads, "real_environment_values_read": False,
++            "model_calls": 0, "solver_checks": 0, "native_calls": 0,
++            "processes_started": 0, "environment_mutations": 0,
++            "wall_seconds": time.monotonic() - started})
++    except BaseException as exc:
++        caught = failure(exc)
++        try:
++            json_write(root / "FAILURE.json", caught)
++        except BaseException as secondary:
++            errors.append({"phase": "failure_write", **failure(secondary)})
++    finally:
++        for label, action in (
++            ("process", lambda: json_write(root / "PROCESS.json", {
++                "status": "PASSED" if caught is None and not errors else "FAILED",
++                "error": caught, "finalization_errors": list(errors),
++                "completed_case_count": len(results)})),
++            ("manifest", lambda: json_write(root / "FILE_MANIFEST.json", manifest(root, errors)))):
++            try:
++                action()
++            except BaseException as exc:
++                errors.append({"phase": label, **failure(exc)})
++                print(json.dumps(errors[-1]), file=sys.stderr, flush=True)
++    return 0 if caught is None and not errors else 1
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--source-manifest", required=True)
++    parser.add_argument("--output", required=True)
++    raise SystemExit(run(parser.parse_args()))
+--- a/run_qualification.py
++++ b/run_qualification.py
+@@ -13,10 +13,15 @@
+ sys.path.insert(0, str(HERE))
+ from admission import load_source, runtime_identity, recheck_materialization
+ from retention import Store, json_write, raw_write, manifest, failure
++from runtime_job_identity import observe_job, require_same_job
+ 
+ def run(args):
++    job_before = observe_job(os.environ)
++    if job_before["job_id"] != args.runtime_job_id:
++        raise ValueError("child did not inherit the original outer runtime job")
+     source = load_source(HERE, args.source_manifest)
+-    lock = runtime_identity(args.environment_lock, args.environment_sha256, args.source_manifest)
++    lock = runtime_identity(args.environment_lock, args.environment_sha256,
++                            args.source_manifest, expected_job=job_before)
+     record = json.loads(Path(args.materialization).read_bytes())
+     if record["source_manifest_sha256"] != args.source_manifest:
+         raise ValueError("materialization candidate identity differs")
+@@ -37,11 +42,18 @@
+     errors = []
+     caught = None
+     outcome = None
++    job_after = None
++    def retain_final_job():
++        nonlocal job_after
++        job_after = observe_job(os.environ)
++        json_write(store.root / "RUNTIME_JOB_AFTER.json", job_after)
++        require_same_job(job_before, job_after)
+     try:
+         json_write(store.root / "ADMISSION.json", {
+             "schema": "hia.isolated-shr.admission.v1", "commit": args.commit,
+             "source_manifest_sha256": args.source_manifest,
+             "environment_sha256": args.environment_sha256, "environment": lock,
++            "runtime_job_before": job_before,
+             "requested_limits": requested, "actual_limits": actual,
+             "affinity": sorted(os.sched_getaffinity(0)), "nice": os.getpriority(os.PRIO_PROCESS, 0),
+             "materialization_sha256": sha256(Path(args.materialization).read_bytes()).hexdigest(),
+@@ -64,6 +76,9 @@
+         recheck_materialization(args.hepta_root, record)
+         if before != after:
+             raise ValueError("independent checker source changed")
++        job_science_end = observe_job(os.environ)
++        json_write(store.root / "RUNTIME_JOB_SCIENCE_END.json", job_science_end)
++        require_same_job(job_before, job_science_end)
+         expected_counts = {"assemble": 7, "assemble_for_refusal": 8,
+                            "profile_refusal": 8, "decoder_refusal": 7, "host_refusal": 24,
+                            "integer_reference": 504, "fraction_reference": 504,
+@@ -75,6 +90,7 @@
+         outcome = {"schema": "hia.isolated-shr.qualification.v1", "passed": True,
+             "commit": args.commit, "source_manifest_sha256": args.source_manifest,
+             "environment_sha256": args.environment_sha256,
++            "runtime_job_before": job_before, "runtime_job_after": job_science_end,
+             "positive_artifacts": len(artifacts), "positive_obligations": 35,
+             "semantic_refutations": len(negatives), "structural_refusals": len(structural),
+             "host_refusals": len(host), "native_return_count": len(native),
+@@ -97,10 +113,12 @@
+             errors.append({"phase": "failure_write", **failure(secondary)})
+     finally:
+         for label, action in (
++            ("runtime_job", retain_final_job),
+             ("close", lambda: store.event("journal_close", error=caught, counts=store.counts)),
+             ("process", lambda: json_write(store.root / "PROCESS.json", {
+                 "status": "PASSED" if caught is None and outcome is not None and not errors else "FAILED",
+                 "error": caught, "finalization_errors": list(errors),
++                "runtime_job_before": job_before, "runtime_job_after": job_after,
+                 "counts": store.counts, "wall_seconds": time.monotonic() - ENTERED})),
+             ("manifest", lambda: json_write(store.root / "FILE_MANIFEST.json", manifest(store.root, errors)))):
+             try:
+@@ -113,6 +131,6 @@
+ if __name__ == "__main__":
+     p = argparse.ArgumentParser()
+     for name in ("commit", "source-manifest", "environment-lock", "environment-sha256",
+-                 "materialization", "hepta-root", "output"):
++                 "materialization", "hepta-root", "output", "runtime-job-id"):
+         p.add_argument("--" + name, required=True)
+     raise SystemExit(run(p.parse_args()))
+--- /dev/null
++++ b/runtime_job_identity.py
+@@ -0,0 +1,48 @@
++"""Read-only runtime correlation; never an authorization or live-owner override."""
++from collections.abc import Mapping
++
++KEY = "HEPTA_RUNTIME_JOB_ID"
++SCHEMA = "hia.isolated-shr.runtime-job.v1"
++
++def _record(job_id):
++    if type(job_id) is not str:
++        raise TypeError("runtime job identity must be a string")
++    parts = job_id.split("-")
++    limits = (32, 8, 16)
++    if (len(parts) != 3
++            or any(not 1 <= len(part) <= bound
++                   for part, bound in zip(parts, limits))
++            or any(c not in "0123456789abcdef" for part in parts for c in part)):
++        raise ValueError("runtime job identity does not match the pinned native ID format")
++    return {"schema": SCHEMA, "environment_key": KEY, "job_id": job_id,
++            "admitted_hepta_names": [KEY]}
++
++def observe_job(environment):
++    """Inspect names first; only the approved job ID value may be read."""
++    if not isinstance(environment, Mapping):
++        raise TypeError("an environment mapping is required")
++    names = tuple(environment)
++    if any(type(name) is not str for name in names):
++        raise TypeError("environment names must be strings")
++    forbidden = sorted(name for name in names
++                       if name.startswith("HEPTA_") and name != KEY)
++    if forbidden:
++        raise ValueError("unapproved HEPTA environment names: " + repr(forbidden))
++    if KEY not in names:
++        raise ValueError("the original runtime job identity is required")
++    return _record(environment[KEY])
++
++def validate_record(record):
++    if type(record) is not dict:
++        raise TypeError("a retained runtime identity record is required")
++    canonical = _record(record.get("job_id"))
++    if record != canonical:
++        raise ValueError("retained runtime identity fields differ")
++    return canonical
++
++def require_same_job(before, after):
++    before = validate_record(before)
++    after = validate_record(after)
++    if before != after:
++        raise ValueError("the original runtime job identity changed")
++    return after

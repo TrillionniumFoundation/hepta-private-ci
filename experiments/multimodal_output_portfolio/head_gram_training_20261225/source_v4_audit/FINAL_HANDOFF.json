@@ -1,0 +1,985 @@
+{
+  "schema": "hepta.gram-v4.final-source-handoff.v1",
+  "status": "Complete source-only candidate; static preparation passed; no codec/QP/model execution",
+  "source_identity": {
+    "source_manifest": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417",
+    "executor_manifest": "7e8cf98dc6fd1ba9019057ea42d81ac77b0f42135123c61eff085de1c49b3bc7",
+    "science_payloads": 123,
+    "total_files": 129,
+    "packet_bytes": 802908,
+    "packet_sha256": "d81cde568ed286f16928b7cabd9b7273130c17a348d3948649c0f4a0754e5aab",
+    "new_case_plan": 22,
+    "unchanged_vendor": 86,
+    "unchanged_mathematics": 95,
+    "scientific_execution": false
+  },
+  "source_packet": {
+    "blob_sha": "a73910d5af98efff15513d3eb71207151967fb0c",
+    "full_remote_text_equal": true
+  },
+  "targeted_review": {
+    "blob_sha": "c3ef4aa73c9bd8f85a7eb50b943552a4f8bac109",
+    "bytes": 322025,
+    "sha256": "e7f6c9173e070ce1967e061d1a26708e5f0bdb64023714c165f9f7f591472269",
+    "contains": "Seven new Python modules, changed logger/training/executor, protocol, storage contract,22-case entry, exact diff, static handoff",
+    "full_remote_text_equal": true
+  },
+  "exact_diff": {
+    "blob_sha": "8eb596e5b1914e8433ceeb92549bb616a3202e0a",
+    "bytes": 190147,
+    "sha256": "4ce500db70454f0a1d525e04ca9f38b8ef52c2f9e7d4c2e1fe95ae374a417ac5",
+    "expected_version": "66306:33085152:190147:1798258776489335296:1798258776489335296",
+    "complete": true,
+    "full_remote_text_equal": true
+  },
+  "static_preparation": {
+    "job_id": "1a2b0935669-d253-2c164",
+    "exit_code": 0,
+    "stdout_bytes": 720,
+    "stderr_bytes": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "python_AST_compile_only": 87,
+    "source_imports": 0,
+    "original_process_blob": "418ca7935c5a5f9d55279d9c992504894e71fd90"
+  },
+  "rog": {
+    "AST_compile_only_python_count": 87,
+    "archive": {
+      "bytes": 388123,
+      "members": 134,
+      "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/Source_Candidate_v4.zip",
+      "sha256": "ee108968d61c5db6c3cedd5d1606c3990748e0c74c20140b6d6f079bc4398a92"
+    },
+    "candidate_identity": {
+      "executor_manifest": "7e8cf98dc6fd1ba9019057ea42d81ac77b0f42135123c61eff085de1c49b3bc7",
+      "new_case_plan": 22,
+      "packet_bytes": 802908,
+      "packet_sha256": "d81cde568ed286f16928b7cabd9b7273130c17a348d3948649c0f4a0754e5aab",
+      "science_payloads": 123,
+      "scientific_execution": false,
+      "source_manifest": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417",
+      "total_files": 129,
+      "unchanged_mathematics": 95,
+      "unchanged_vendor": 86
+    },
+    "executor_member_count": 5,
+    "expected_publication": {
+      "bytes": 41282,
+      "sha256": "c5ac63681d60e2c75dee4e643ab64a43611e30d7527de126809984ce20c962c9"
+    },
+    "groups": [
+      {
+        "bytes": 162429,
+        "content_bytes": 148640,
+        "members": 21,
+        "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/PUBLICATION_GROUP_01.json",
+        "sha256": "e42d7fc2550932e381f9a0388dc9a3e8da0ce2ae2ebf1e12fb20983326fddb28"
+      },
+      {
+        "bytes": 157165,
+        "content_bytes": 145776,
+        "members": 24,
+        "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/PUBLICATION_GROUP_02.json",
+        "sha256": "91ccac0434e560f1095aa2c43c0b8013210d5d713b660a189221244366a4d57a"
+      },
+      {
+        "bytes": 161077,
+        "content_bytes": 148761,
+        "members": 24,
+        "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/PUBLICATION_GROUP_03.json",
+        "sha256": "c330b79d5a05f745eb651e28c9d2d038cb0c19cbbeb10ff2c993e9a235563238"
+      },
+      {
+        "bytes": 163756,
+        "content_bytes": 149975,
+        "members": 31,
+        "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/PUBLICATION_GROUP_04.json",
+        "sha256": "b21314eb8f9d792c0e20b17a86d3c9b93a9cd491ee65c3069c9755cc142aaba3"
+      },
+      {
+        "bytes": 160910,
+        "content_bytes": 148763,
+        "members": 26,
+        "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/PUBLICATION_GROUP_05.json",
+        "sha256": "0e189cd6b0b23be7e7b344079d259d50e5243eee72e2925d54fad638207c5891"
+      },
+      {
+        "bytes": 18197,
+        "content_bytes": 16726,
+        "members": 3,
+        "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/PUBLICATION_GROUP_06.json",
+        "sha256": "ec1a1bf79d3e2c84130ef890fcb71f32341bd74c0f51482920208b2ab45db68f"
+      }
+    ],
+    "minimal_diff": {
+      "bytes": 190147,
+      "sha256": "4ce500db70454f0a1d525e04ca9f38b8ef52c2f9e7d4c2e1fe95ae374a417ac5"
+    },
+    "no_ref_or_commit_mutation": true,
+    "packet": {
+      "bytes": 802908,
+      "sha256": "d81cde568ed286f16928b7cabd9b7273130c17a348d3948649c0f4a0754e5aab"
+    },
+    "scientific_execution": false,
+    "source_member_count": 124,
+    "source_root": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/source",
+    "static_checks": {
+      "bytes": 22345,
+      "sha256": "12715ae8913c3a3d929ccea96ed7b0f31f26d170593db993c79dabec28f2f2df"
+    }
+  },
+  "publication_groups": [
+    {
+      "group": 1,
+      "sha256": "e42d7fc2550932e381f9a0388dc9a3e8da0ce2ae2ebf1e12fb20983326fddb28",
+      "bytes": 162429,
+      "members": 21,
+      "blob_sha": "46ad9c903f3838975d19e891604c657d33602d95"
+    },
+    {
+      "group": 2,
+      "sha256": "91ccac0434e560f1095aa2c43c0b8013210d5d713b660a189221244366a4d57a",
+      "bytes": 157165,
+      "members": 24,
+      "blob_sha": "3f6c252b87f577ea8a9fd569b006151e5d04aa9f"
+    },
+    {
+      "group": 3,
+      "sha256": "c330b79d5a05f745eb651e28c9d2d038cb0c19cbbeb10ff2c993e9a235563238",
+      "bytes": 161077,
+      "members": 24,
+      "blob_sha": "7bbddfea2908537f7495986d44b1e828f2f83566"
+    },
+    {
+      "group": 4,
+      "sha256": "b21314eb8f9d792c0e20b17a86d3c9b93a9cd491ee65c3069c9755cc142aaba3",
+      "bytes": 163756,
+      "members": 31,
+      "blob_sha": "bb8406b3b9d9b3934eac5e77b175a4167f20361f"
+    },
+    {
+      "group": 5,
+      "sha256": "0e189cd6b0b23be7e7b344079d259d50e5243eee72e2925d54fad638207c5891",
+      "bytes": 160910,
+      "members": 26,
+      "blob_sha": "29509cf87f532d5aec34191327040f5222431723"
+    },
+    {
+      "group": 6,
+      "sha256": "ec1a1bf79d3e2c84130ef890fcb71f32341bd74c0f51482920208b2ab45db68f",
+      "bytes": 18197,
+      "members": 3,
+      "blob_sha": "3bb652554ecc116341793448e1b225e5db564e04"
+    }
+  ],
+  "expected_publication": {
+    "files": [
+      {
+        "bytes": 2139,
+        "git_blob_sha1": "7de5feec6d47916e7e8dd015f0a792f3a31eeed5",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/EXECUTION_COMMANDS.md",
+        "sha256": "7e1ff791a7a6e5b306611a74101ac395427ea2291833d763f2b333aaa2b11c94"
+      },
+      {
+        "bytes": 8113,
+        "git_blob_sha1": "0187661bbbaf2cfccb084c50f4ed1d4924c0b4b0",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/FRAME_STORAGE_REVISION_ZH.md",
+        "sha256": "6302ab5f10bb3ce54d815fd30a82f4c42ab7028819c2ef91c78cf80bcf0d342c"
+      },
+      {
+        "bytes": 3933,
+        "git_blob_sha1": "60957d4f9a61944c9d74accdb79e3c7b89650bd7",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/INHERITED_IO.json",
+        "sha256": "90296e3d8acf81b88fe874fbf71bb45385da182c4ba50c5cdb6e3ddf72d75644"
+      },
+      {
+        "bytes": 40336,
+        "git_blob_sha1": "ecbae37337f13f5ad3a1b23668fcc09d9e13b39f",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/INHERITED_V3.json",
+        "sha256": "efdcf20a62752dfc92abbb7e9f499a67e0037f9d6ab096ec8a63c27123306415"
+      },
+      {
+        "bytes": 2389,
+        "git_blob_sha1": "2d42ad7f0cafd5d82baa651a07410f7ac3fd1144",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/LOG_REVISION_ZH.md",
+        "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
+      },
+      {
+        "bytes": 1187,
+        "git_blob_sha1": "6b991b4f158f4ed70d3d713ffc40f49f66c5c348",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/PRIOR_V2_FAILURE.json",
+        "sha256": "07ff55ce1c33a0ff0ac2cf87e53ab36f08e3931c8fa642b38cc1071673d840b5"
+      },
+      {
+        "bytes": 6158,
+        "git_blob_sha1": "093ca35f211fe5f4d89a81b9718745c921984e1b",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/PRIOR_V3_FAILURE.json",
+        "sha256": "a6d5413511f40542bd9341c5c5081036e1620207a703f9a07202aaf1a40f19ac"
+      },
+      {
+        "bytes": 18095,
+        "git_blob_sha1": "5a763c8861aeae03882f3db573cb9be3eed72bdc",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/PROTOCOL.json",
+        "sha256": "e9042204cf5b0774ad359ecb1b5a6e6944136415b06c0cd015003d8167b5799d"
+      },
+      {
+        "bytes": 724,
+        "git_blob_sha1": "08d1d9187327ac2fbe20218b869b668ea729c11d",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/PUBLICATION_CONTRACT.json",
+        "sha256": "5025fc57293d5a014f9532b8d13861066ef22446e4e6264dd2d4cc854b3ada75"
+      },
+      {
+        "bytes": 2167,
+        "git_blob_sha1": "d44aca43db5ab8427287b23497ddc307d98276aa",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/REPRODUCE.md",
+        "sha256": "bf16926d6fbaeb1cef9d8b4eba86af8dbad7d0c934a200d44b41614a405f1dc4"
+      },
+      {
+        "bytes": 3445,
+        "git_blob_sha1": "9da83aa99992fdbbc1808393f6d62a7f554a13e9",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/SERIALIZATION_REVISION_ZH.md",
+        "sha256": "14661a47d47f2b5a1e1eb8b44608e2ba11e77306e65c9b17d6370a45438b4960"
+      },
+      {
+        "bytes": 19917,
+        "git_blob_sha1": "a78caf6ed6a034e9a53f5ae2a02ca77881839519",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/SOURCE_MANIFEST.json",
+        "sha256": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417"
+      },
+      {
+        "bytes": 3864,
+        "git_blob_sha1": "68a75d6a78e1f76c7396b31266407ed5d9559596",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/SOURCE_PROVENANCE.json",
+        "sha256": "f93549224db2259a20ac919180238d14edff12f1760c6f1d2ee6ba2f48169fc9"
+      },
+      {
+        "bytes": 5063,
+        "git_blob_sha1": "c7217f7d50f731e027df4db3ca72e0976d2941f3",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/THEORY_ZH.md",
+        "sha256": "a04595bc964a59b52736779db723cac57cd42cc9a8fbc59df862fd0d081be21f"
+      },
+      {
+        "bytes": 616,
+        "git_blob_sha1": "e5ab3e0ffbf8c05e753297712d623b45bbc65b58",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/V3_EXECUTOR_MANIFEST.original.json",
+        "sha256": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49"
+      },
+      {
+        "bytes": 18211,
+        "git_blob_sha1": "109a2e4ccc128573128d51c69ddd08653a0d679e",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/V3_SOURCE_MANIFEST.original.json",
+        "sha256": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636"
+      },
+      {
+        "bytes": 4017,
+        "git_blob_sha1": "d9f4b4a6a65e93402cdb9e20eb78d3693885ac48",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/archive_support.py",
+        "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+      },
+      {
+        "bytes": 1306,
+        "git_blob_sha1": "2ecc8a99574c203e4be04dd246a9c46b0d5a0479",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/checked_io.py",
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      {
+        "bytes": 616,
+        "git_blob_sha1": "00077ca79579e07d65825e07a1751b18914ca636",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/execution/EXECUTOR_MANIFEST.json",
+        "sha256": "7e8cf98dc6fd1ba9019057ea42d81ac77b0f42135123c61eff085de1c49b3bc7"
+      },
+      {
+        "bytes": 5038,
+        "git_blob_sha1": "8b7c8c4a54e871eabc0e4f4a2d490e883135105b",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/execution/PLAN_FIXED.json",
+        "sha256": "e6f6ffb4cd6be488138af0ecba24a8a93d8acbcbd85e58c9b4fec4e75c84e561"
+      },
+      {
+        "bytes": 1306,
+        "git_blob_sha1": "2ecc8a99574c203e4be04dd246a9c46b0d5a0479",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/execution/checked_io.py",
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      {
+        "bytes": 15587,
+        "git_blob_sha1": "3aff31e112f9b14f7d25bdb2e7838d37d13ad000",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/execution/execute_once.py",
+        "sha256": "1c1a45cf9f8be920d493d5b96b52a06475403ecfe33f8384cbf6f97ed4f9bf42"
+      },
+      {
+        "bytes": 4017,
+        "git_blob_sha1": "d9f4b4a6a65e93402cdb9e20eb78d3693885ac48",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/execution/outer_support.py",
+        "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+      },
+      {
+        "bytes": 8035,
+        "git_blob_sha1": "c6d88b9ec3d3a09aca2d17ae581971a83bdd0731",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/PROTOCOL.json",
+        "sha256": "567cdd813067d6d97bd54cf14609ef3ee44d11d29bd1b1b6c8505a374553cd0a"
+      },
+      {
+        "bytes": 3356,
+        "git_blob_sha1": "addf0c4e7ad6a40eb3291cc97b5cd7a3b35cb6bc",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/REPRODUCE.md",
+        "sha256": "da685912ceae5ec37d91874707e0be63900e9ff05fdc836447fe0f3f94d52a50"
+      },
+      {
+        "bytes": 2278,
+        "git_blob_sha1": "f00b94fec7a02835a07af0045d556a36d582ce32",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/SOURCE_MANIFEST.json",
+        "sha256": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c"
+      },
+      {
+        "bytes": 3010,
+        "git_blob_sha1": "5d6fc769bfa8fc601fc528058cf1771d33f009af",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/SOURCE_PROVENANCE.json",
+        "sha256": "50d508436cbfebf950a672e4e593fbd158ce33a42e45a3dd14beb56a3ddc9fb2"
+      },
+      {
+        "bytes": 12152,
+        "git_blob_sha1": "2610ce44a28551ffe859c83aedbab1a688e0d46b",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/THEORY_ZH.md",
+        "sha256": "bcc323426e1f584a1adfe05b593fc85d0f2355e938ffe14a08b4a2304fba24ab"
+      },
+      {
+        "bytes": 1306,
+        "git_blob_sha1": "2ecc8a99574c203e4be04dd246a9c46b0d5a0479",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/checked_io.py",
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      {
+        "bytes": 12746,
+        "git_blob_sha1": "8aa7688f57eb9fe1cf25b06f32a9b14506aec673",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/head_qp_bridge.py",
+        "sha256": "e8a25995bd3afccd9747f2337cfd23f23f9a98ede44c0d4207e65b1f7163d7a0"
+      },
+      {
+        "bytes": 4017,
+        "git_blob_sha1": "d9f4b4a6a65e93402cdb9e20eb78d3693885ac48",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/outer_support.py",
+        "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+      },
+      {
+        "bytes": 5288,
+        "git_blob_sha1": "9ab5b80a780116a818513849b296d6da9b5d55f1",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/qp_active_set.py",
+        "sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be"
+      },
+      {
+        "bytes": 6112,
+        "git_blob_sha1": "2d08943d614fa4618a5123212e328652c35d71fb",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/qp_arithmetic.py",
+        "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
+      },
+      {
+        "bytes": 3307,
+        "git_blob_sha1": "760f903129703e14362c973ce0ebe225bf1e4121",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/qp_face_reference.py",
+        "sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3"
+      },
+      {
+        "bytes": 4182,
+        "git_blob_sha1": "5f6bb19742a1e528712185f3ea3ac37fc3736a01",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/qp_fixtures.py",
+        "sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345"
+      },
+      {
+        "bytes": 2915,
+        "git_blob_sha1": "de2903c36c956f2a85d2f42212fc0cb62b82de81",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/qp_linear.py",
+        "sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd"
+      },
+      {
+        "bytes": 3150,
+        "git_blob_sha1": "2249d9ec550a7d52b0373aa959171a6a3559e2d7",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/qp_problem.py",
+        "sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc"
+      },
+      {
+        "bytes": 2130,
+        "git_blob_sha1": "d691d135ecd508b125c8edbea65949be70c418f1",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/qp_store.py",
+        "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
+      },
+      {
+        "bytes": 13053,
+        "git_blob_sha1": "95d5d69651d33ba28d329b3db286613a382d8ae9",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/qualify_qp.py",
+        "sha256": "b689515081bf19fbd5a967c761a1d749ba711a73bb3e62363377741546deaf8c"
+      },
+      {
+        "bytes": 4962,
+        "git_blob_sha1": "e6a4916bba76b737e0b376bfb3a4eb1c1244e5a3",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gram_source/run_qp.py",
+        "sha256": "3ca6d3e8fb4f0451586615247df92bb6834d537802b1269a64bb9cda95ae239f"
+      },
+      {
+        "bytes": 4392,
+        "git_blob_sha1": "a64333901f76d95b97969a62ccbb8d1f81ad7aba",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_bridge.py",
+        "sha256": "40db3b0118d58f0a625375da5cf4142da1fc69ce91e06b9fe8543ffe84ade96b"
+      },
+      {
+        "bytes": 15418,
+        "git_blob_sha1": "ce46f293434939fe32baaa2bd52b6783ba8f0b76",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_codec_cases.py",
+        "sha256": "d94832a16024260487df7002aade3459b9bea0186589f9b1dec9956f3c62ff67"
+      },
+      {
+        "bytes": 10036,
+        "git_blob_sha1": "19c914ebae28a736ce5f44fef25631353e5dd9df",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_frame_decode.py",
+        "sha256": "c4f1afa472a8d89d062dc8746a67c01c67dd7d34472dadcadb448963a1740352"
+      },
+      {
+        "bytes": 1526,
+        "git_blob_sha1": "93004cf653453be180b4e517e39d7371dc80d87c",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_frame_encode.py",
+        "sha256": "21077a825901ececeb966587aa18d2b12a5257589ef36d5eec03e7d3a05b5886"
+      },
+      {
+        "bytes": 2801,
+        "git_blob_sha1": "c9d078a45076bf6a28a47e85573a0f1c7be47be3",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_frame_format.py",
+        "sha256": "60f4af02edd9484af70933b8bee4e2ba82e89d547b9fca268cd45ae834554fd8"
+      },
+      {
+        "bytes": 11719,
+        "git_blob_sha1": "e10980638f2e483a63d4da33ff407db5350650da",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_frame_store.py",
+        "sha256": "48b790adb1645813b65410f6bb9094f16d830c9991e1a37dfe05f66bf4e995fe"
+      },
+      {
+        "bytes": 4854,
+        "git_blob_sha1": "4eb539f88d7bd5aaa106cec300c98cd8062351cd",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_identity.py",
+        "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
+      },
+      {
+        "bytes": 10303,
+        "git_blob_sha1": "75ff438bf1d2153899ed17c92489a886c004e980",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_log_faults.py",
+        "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
+      },
+      {
+        "bytes": 1535,
+        "git_blob_sha1": "f60abdcdf04bec1e2ecae5a643999f0e0c592902",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_pins.py",
+        "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
+      },
+      {
+        "bytes": 6221,
+        "git_blob_sha1": "c8a8ccaeaa4501a3caaeac374ba34dd7208a2a87",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_qp_log.py",
+        "sha256": "50d24a1bb52de6b6af75fcfafb3cc276400acbf91215b74064fb3f5d3df4ac41"
+      },
+      {
+        "bytes": 7991,
+        "git_blob_sha1": "0b95860f0560d9a8ea47e5bfc7c8a73d2d74ce7f",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_retained.py",
+        "sha256": "27dc12cce8bca11bfc0dad06392ca0230f2744fa2a974786c99d62ff6f545d08"
+      },
+      {
+        "bytes": 12757,
+        "git_blob_sha1": "9c14d802d599d9d56e75aa74503db7abfb288919",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_serialization_cases.py",
+        "sha256": "fc54bb5474cacaccb0da630707cfe43637de360b20b0212523f49ba0c16eb1ed"
+      },
+      {
+        "bytes": 8879,
+        "git_blob_sha1": "93bf7e4e991e3abb31a0f1b747bc649f7360fa38",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_study.py",
+        "sha256": "a9e1ff892a87238b24aba8f0c6569584a3c35748a6134693552f1907edc5bd67"
+      },
+      {
+        "bytes": 3716,
+        "git_blob_sha1": "4662cf16593c1bae0f84a47663a168bba38bcf99",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_training.py",
+        "sha256": "029a949683ae700f24cb0982a4842c1422765922e9bff3645d655541e4c64fdb"
+      },
+      {
+        "bytes": 3324,
+        "git_blob_sha1": "fb9493c69b8cf6b2eb57576e54475f11869f5b78",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_v3_gate.py",
+        "sha256": "0e342df8759348e6eb64f3ff43890cf90115718e4e43afe70d17d71b58c3f615"
+      },
+      {
+        "bytes": 7641,
+        "git_blob_sha1": "6078a76cca6c3810306cfd0e36a3c095cfc1a8eb",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/gt_v4_gate.py",
+        "sha256": "f46d2ac8f0d12097e3cc2d6c0ae679d5db44aa7d94df4c24497568694b79c236"
+      },
+      {
+        "bytes": 8171,
+        "git_blob_sha1": "1884ca835bfa27d34f41928144195db4576b5bf0",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/PROTOCOL.json",
+        "sha256": "566c709be51d23ad4e936280a295282632b9fb80cbbe600814bcb70f612d560e"
+      },
+      {
+        "bytes": 4933,
+        "git_blob_sha1": "ae81f0a201a505988dc43e76049d6830fd8761db",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/REPRODUCE.md",
+        "sha256": "b72f307e1f5478fc8497d6a3aafe30c603fb5c50bdbf04e697308f566a78bbbc"
+      },
+      {
+        "bytes": 11280,
+        "git_blob_sha1": "9a1f4dc3b1da19632509ff67b3e318211874b7d4",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/SOURCE_MANIFEST.json",
+        "sha256": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb"
+      },
+      {
+        "bytes": 2972,
+        "git_blob_sha1": "63492e192f6e85e7801ea04c68196bacddc708ee",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/SOURCE_PROVENANCE.json",
+        "sha256": "f930a7fc6345ec029ba1c4e4fe802b7bee9e889607de2e77c99c5fbaad6af0ef"
+      },
+      {
+        "bytes": 13195,
+        "git_blob_sha1": "f85ff22dea015d5a50dbf1319ecc9a90a790d947",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/THEORY_ZH.md",
+        "sha256": "f12ebfc6e07b4adf2a89f92da0f185937317c26f6ab4e6809ea2d7f1864a52f5"
+      },
+      {
+        "bytes": 1306,
+        "git_blob_sha1": "2ecc8a99574c203e4be04dd246a9c46b0d5a0479",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/checked_io.py",
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      {
+        "bytes": 3431,
+        "git_blob_sha1": "4ea70bc53c586c093a41e987542c00ab3c37f2c9",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_anchor_io.py",
+        "sha256": "5d40b3a14e1397d4a65ee302b4c06fb09a00fcd5c9cab214e0ded5203d4cbbf4"
+      },
+      {
+        "bytes": 3818,
+        "git_blob_sha1": "d9295d999a65a7231f1f1c8ad24f71ad5eb1097c",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_contracts.py",
+        "sha256": "02d85a64078c498f35012c47ab19d0c7ada1fc7013b7a61bde3cd998a9165f27"
+      },
+      {
+        "bytes": 1384,
+        "git_blob_sha1": "49e4f90f911efe3b94b94659bbe6699d95d3fc70",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_dependencies.py",
+        "sha256": "156b59401b3b50eea9065cf803797cbfa789f694035bab80ec0fa1755685e36e"
+      },
+      {
+        "bytes": 3480,
+        "git_blob_sha1": "599dc8e5b8b7a7f1cd39c21e5b48f986b04733b6",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_identity.py",
+        "sha256": "3108280dc99cbddc036bc141b6b79af84f2befd7854493fd0e18c0da518082b5"
+      },
+      {
+        "bytes": 5113,
+        "git_blob_sha1": "98f0e1be44388d8a646edec9036d485ec5f0977e",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_objective.py",
+        "sha256": "49cf5b6420a157cf8eb66f4e8f03ef21777e5d9aeaab7e01e518e92d4eb283ba"
+      },
+      {
+        "bytes": 6769,
+        "git_blob_sha1": "71db604835094b4bbfd90df4e5b44038747647d4",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_physics.py",
+        "sha256": "197fed38fb9b3133280cf76d53383e3bac5c27904a4ae5f26e8b009ede1e11d7"
+      },
+      {
+        "bytes": 3969,
+        "git_blob_sha1": "e68ba557c9faa16caf064829751d0ffe55f0d3f6",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_qualification.py",
+        "sha256": "7a9dadb48a521c974c0721a9a00b5fbf1834277cf18a8696046bff4ce010e3b9"
+      },
+      {
+        "bytes": 4514,
+        "git_blob_sha1": "6a413e561aadcaf62b67a972a937ab16c8e7641d",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_qualification_contracts.py",
+        "sha256": "37c9a2bf1d7c5dc9f4535484ce5fab0e929ddf537d9a3a9a5d238cca3af71344"
+      },
+      {
+        "bytes": 6655,
+        "git_blob_sha1": "6abadc23975b19f5a9be3db9289fd2457b22059d",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_qualification_math.py",
+        "sha256": "d701ac0a3441d708f58c5bd29049082477685d28fd17d6d43bc6122874fd6b92"
+      },
+      {
+        "bytes": 5830,
+        "git_blob_sha1": "9e89639c9aae182712bd6c234027e8b5e05d9c1a",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_qualification_semantics.py",
+        "sha256": "7ba34a7994d6ba1c9b01de2db065f5aa4822d585e8bfe874cb0566a9c14eb5f1"
+      },
+      {
+        "bytes": 5865,
+        "git_blob_sha1": "3a1bf975afb0941a235176bf04784cbf2f3906b7",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_reference.py",
+        "sha256": "d20a24f0aa2e267b612b256759b7a5e76453c6599a5dd573392de564947eb40c"
+      },
+      {
+        "bytes": 3849,
+        "git_blob_sha1": "2ce7090df1af8233d704263b99b5f819f0dd4a8e",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_reverse.py",
+        "sha256": "e383ee59e1b31b74d49df78c333ffe0250d3f2980e27886d68c43e5be4ce2a09"
+      },
+      {
+        "bytes": 3868,
+        "git_blob_sha1": "074b532b129b90fd0855a00feb280bcbade82f12",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_study.py",
+        "sha256": "2888c30b0aa3c58c48ca4c6aeb46791771d34580ea984f33cd887c20e4f5a18c"
+      },
+      {
+        "bytes": 5227,
+        "git_blob_sha1": "73c1ac175d3fd3e951d86dbda4db3859e176a745",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/hq_training.py",
+        "sha256": "c1eaa3d9db592ca9237ee77e279bce2f6793e61956299d71ba186a4959b5c5dd"
+      },
+      {
+        "bytes": 5923,
+        "git_blob_sha1": "d53b64da751cbcd74a52301f3256c78ee538e239",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/PROTOCOL.json",
+        "sha256": "a24d06da4708b7c3049c551a8b383d5617ed2870499a59ab97043acd7a099f98"
+      },
+      {
+        "bytes": 3837,
+        "git_blob_sha1": "28f373e0e58ef1944b1a710264a089f371702feb",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/REPRODUCE.md",
+        "sha256": "a8192635046b55491afcd28dc90088470983f3a5704e97d71e2b696800c51236"
+      },
+      {
+        "bytes": 7738,
+        "git_blob_sha1": "7a482ccc43a5922da6e9307ec9e366328835908b",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/SOURCE_MANIFEST.json",
+        "sha256": "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba"
+      },
+      {
+        "bytes": 1896,
+        "git_blob_sha1": "99bff4192fb483f36a42091bd61f0ee889fae851",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/SOURCE_PROVENANCE.json",
+        "sha256": "6d286f69ecb920a8d15eff7b1535dfe06474b2c0c04adcddf975f86acad133f2"
+      },
+      {
+        "bytes": 9149,
+        "git_blob_sha1": "6b4a7daa394ae0f345ed350c5568a3ea98a37d77",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/THEORY_ZH.md",
+        "sha256": "8ff0ab154c4147ed51a931d25baf9793d6fe28dd984ef7afcc60c2191133bd97"
+      },
+      {
+        "bytes": 5860,
+        "git_blob_sha1": "b61cf85eddb1d7111f5b04ae21b12cbb08004681",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_adjoint.py",
+        "sha256": "3a6b915fa81c28630b2dd5fc7b321151560fe9a8b591a91b876cfdaa1bf702be"
+      },
+      {
+        "bytes": 1478,
+        "git_blob_sha1": "d03a5e10928c1889d24dc18b805d9f929f41b0b5",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_dependencies.py",
+        "sha256": "2d3e703af8b04cc32d5de1ce9dae01fdadcbc884f0f450d4cbf54be8dc6e86ca"
+      },
+      {
+        "bytes": 1608,
+        "git_blob_sha1": "6e19f2c5ad215f1f0ab79dbc0a3751bc5a06a818",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_fixture.py",
+        "sha256": "69bcbde89a70570ddfce02a12500ab083f1b0769d9989da21840078580622e85"
+      },
+      {
+        "bytes": 5409,
+        "git_blob_sha1": "9111cbf107e35ae134395bacff05523a3244b3ae",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_graph.py",
+        "sha256": "9049f5fb182fc1c2a522cb936481955a5d1d7e8c7c8ade1d9ee25239bafa6677"
+      },
+      {
+        "bytes": 2136,
+        "git_blob_sha1": "84588668b0f3e52a21e0f392df239c7dc4aa94fa",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_identity.py",
+        "sha256": "65bd2a31ddab90b0ebf5f659de3e72edd627a92b905b946a34564240d7e8d5a1"
+      },
+      {
+        "bytes": 5818,
+        "git_blob_sha1": "c8aa93640617f8e53bf62909c6d29cef9463dc6b",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_objective.py",
+        "sha256": "cc455f8ea4fc21a2789a8334164b10e0214b2417344c952cdbb2477fa3302075"
+      },
+      {
+        "bytes": 4806,
+        "git_blob_sha1": "e05e14b22328c4923333acf5fcc7f905a4455870",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_parent.py",
+        "sha256": "444e4d306141fb757007791218c604c36cbb3f7f3bf65e4768184d04b3e0aa9e"
+      },
+      {
+        "bytes": 3253,
+        "git_blob_sha1": "291c3ea469a322c62722e66890d9b4fca04a6681",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_qualification_cancellation.py",
+        "sha256": "93e4154834c114a019172c6cb3d4c1e7ae00c4af1626f8683b6ba6d81f91f519"
+      },
+      {
+        "bytes": 3483,
+        "git_blob_sha1": "0970be3899820606b67cd934072042ef7a5bd51a",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_qualification_contracts.py",
+        "sha256": "95bfe66cda61e0f5258976e75b79a95ea1c02b4f3b47c8b8f0e8a51503a82ed0"
+      },
+      {
+        "bytes": 5092,
+        "git_blob_sha1": "461a0832f6ca8caac8b4f26552ab221dc40e3069",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_qualification_math.py",
+        "sha256": "eff2a1700d432ff5e333f662d088f27727eff7251b9bce5c8e5ad2124e6eac12"
+      },
+      {
+        "bytes": 5770,
+        "git_blob_sha1": "6ecec5e842f47d87abf08644d5a4a101b782aabf",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_qualification_semantics.py",
+        "sha256": "c8f4fc5e8257aae9b1afc7c085b5e1064be1818370edfdfd4cbeb7ecedb10a97"
+      },
+      {
+        "bytes": 3133,
+        "git_blob_sha1": "6d2612529a75e51432230907aa6f385a311eff96",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_reverse_common.py",
+        "sha256": "c47f5a05d221cc623e39cbd9481528f634e0300484ff05799b0eb1e248b245f1"
+      },
+      {
+        "bytes": 2728,
+        "git_blob_sha1": "7fcca55782712d2006585cfe140f53e4fda847b9",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/optional_static.py",
+        "sha256": "1a79f055e104c9975046ebca87ed3df8425519cc30c416c86b60e26c6e2a7dfc"
+      },
+      {
+        "bytes": 5913,
+        "git_blob_sha1": "7db20a6568798b7389cacf108ef39281ebecf254",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/PROTOCOL.json",
+        "sha256": "179e25ef856f0c75f699acde5783ea5af8bf5b20afdb7322c2e8f5d35c5027d8"
+      },
+      {
+        "bytes": 5810,
+        "git_blob_sha1": "f9ae0e3d79d17d7538ead0b82b9b2e84ca6ccda7",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/REPRODUCE.md",
+        "sha256": "5ed4727725507dec2479c1cfcea18f8caf1a0e802e529a54baa380cae493884b"
+      },
+      {
+        "bytes": 3567,
+        "git_blob_sha1": "32057b87cf2b870f699a7f3fdf08a9fba7b13043",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/SOURCE_MANIFEST.json",
+        "sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
+      },
+      {
+        "bytes": 2218,
+        "git_blob_sha1": "2a38ab8554f92e97dce6c7555167337717c46a31",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/SOURCE_PROVENANCE.json",
+        "sha256": "2215a10f0e6c21fd62a097b7ae8b3c4dbdad5d5430ef1e92c2ad4bcd983acb64"
+      },
+      {
+        "bytes": 10231,
+        "git_blob_sha1": "6a92372d4c996d1cc311ac8c6e83c76f8f3406e4",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/THEORY_ZH.md",
+        "sha256": "53c158aca45c6ac3418e79d9db7da8f3fb3cd58ec3d5a26856155b5dd799ddaa"
+      },
+      {
+        "bytes": 7311,
+        "git_blob_sha1": "b78f48798d91120e819e07d11d4b92d5edc19577",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_adjoint.py",
+        "sha256": "1631b5c9b6d4e4d7901414b2186d226644495cdfe3c56cb1c5c9e276b5857494"
+      },
+      {
+        "bytes": 5359,
+        "git_blob_sha1": "2ff3f4cfcc187a8fb71e3d0616b43a9351cbbe83",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_bayes.py",
+        "sha256": "39cd6684514301d31384e56888f8bb058badfb4c5cf4f0f1b5909929c5280f7b"
+      },
+      {
+        "bytes": 4188,
+        "git_blob_sha1": "6dbe8b77588bb8b98b61d6d9b596bade6c876c85",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_contracts.py",
+        "sha256": "5f91847f7433aedab644d3bb636aa3e5c341dc63ec22134e88657c34db003581"
+      },
+      {
+        "bytes": 1544,
+        "git_blob_sha1": "e7a8fe2a0868d87bb7fda6eec1cc7bf99753d9f1",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_dependencies.py",
+        "sha256": "7ac92db6b128696bb3000e95f5e39bdb67167430a69c382a7b124b0b4ad587cd"
+      },
+      {
+        "bytes": 7490,
+        "git_blob_sha1": "65741e1174e4b6b7e94dd3e712f4061e8321e51f",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_graph.py",
+        "sha256": "6838ca42c5269cc7026eae8fbe4ab2fa92f3a126218c2f8d584cafdda4761326"
+      },
+      {
+        "bytes": 2183,
+        "git_blob_sha1": "2c1661d03a954c823fab11af58cccd8a1f7a68b4",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_identity.py",
+        "sha256": "98e44265fa0aef71ea0535289bf19c357043b0be66bb3b02114f809a8c55e096"
+      },
+      {
+        "bytes": 2075,
+        "git_blob_sha1": "24b04ed5b8dd0614054494ba6fe93403c2618f1d",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_ledger.py",
+        "sha256": "88b6a3ec18dba385e3e8022bdde936131e4281974d54dc5bd585882cf68f2ef6"
+      },
+      {
+        "bytes": 5147,
+        "git_blob_sha1": "e095ff426851c60d22b09340495a25c6fcb8af15",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_objective.py",
+        "sha256": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118"
+      },
+      {
+        "bytes": 4644,
+        "git_blob_sha1": "abfe625e9005650408ef6c20edfd3c27f8d285bf",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_qualification_contracts.py",
+        "sha256": "88a0ac215ef4d7b5c96ae64143083d2a75a22f01ba19774f9183d6ead67a8976"
+      },
+      {
+        "bytes": 4825,
+        "git_blob_sha1": "4b31f3821316f47e6e572917fe8389efcea9d476",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_qualification_math.py",
+        "sha256": "a151efe40dd53b7f5cb038b3cdf0e816e9e29bb91ebff7a04537c9182ac2eee9"
+      },
+      {
+        "bytes": 6024,
+        "git_blob_sha1": "854a041e81b9490ab3f3ca2fac8499eca8dfb8c7",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_qualification_semantics.py",
+        "sha256": "9f75b692a656db23ebb65f10035bb568d53549f539fb2be99a18fc718c8e229f"
+      },
+      {
+        "bytes": 3829,
+        "git_blob_sha1": "bc13661cef7d329c6a96590763c32b2db6f28d5d",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_retention_qualification.py",
+        "sha256": "3b5bcc1c99b66f023e4d65233f323eadcd7244c6e126fb0f4422ef0d11611b16"
+      },
+      {
+        "bytes": 7283,
+        "git_blob_sha1": "3b695d37ae6130860abf8f6a0223227ee965c88e",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_store.py",
+        "sha256": "8684f5de9f19b18cc0e35e6c9d877ba792456567efe6cb74a1b5c71758599659"
+      },
+      {
+        "bytes": 4150,
+        "git_blob_sha1": "ee35f73c2267ebe2be07c991ac578c4292dc7951",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/observation_terminal.py",
+        "sha256": "c263865ef76061040b46b5c23853119b545d0eb7c221391e8c80a1a5e0180702"
+      },
+      {
+        "bytes": 2587,
+        "git_blob_sha1": "98b73610cb9f08f16b5214b5c59b02e5da413fae",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/qualification_fixture.py",
+        "sha256": "b1bb5b8d764797322f4fc2f1c9eaa8550372fabce64b04f77762914b49ea0ab0"
+      },
+      {
+        "bytes": 5429,
+        "git_blob_sha1": "36444f550a957e95f5ba21cf6278ff1d980ef281",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/run_observation_qualification.py",
+        "sha256": "565237fa752283c319369b67953959a0af3f94bac94b5fe19f902d612c278be3"
+      },
+      {
+        "bytes": 2555,
+        "git_blob_sha1": "4155349f816f8ddab9a5e6cd45d9742244bf41a4",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/upstream/joint_numerics.py",
+        "sha256": "f8b8dcf71d8284e4d591fbbb58b1d2ab39143da2fb783e0e327592a99c4dc209"
+      },
+      {
+        "bytes": 5180,
+        "git_blob_sha1": "f31f06051b7683f8f0e39878e455451cae549f07",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/upstream/joint_types.py",
+        "sha256": "bc00613ed1fee93d9131ef974be986bd3473ea346f734a803b932b70b80928cb"
+      },
+      {
+        "bytes": 15187,
+        "git_blob_sha1": "740f0f1cb1ce7e3231e62ab99c062a9fcda50e8a",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/upstream/qvi_batch.py",
+        "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+      },
+      {
+        "bytes": 16665,
+        "git_blob_sha1": "20076b640b1f7aacb68f6b67580d5655d2917573",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py",
+        "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+      },
+      {
+        "bytes": 5643,
+        "git_blob_sha1": "4935ee2928edc935e1ebb483c42d3d8cb7b10d9a",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/run_optional_qualification.py",
+        "sha256": "75d611350406f2c8b27d9c3a904b3f13e7bb51be1aeb462247d97aa8b16e0e60"
+      },
+      {
+        "bytes": 4731,
+        "git_blob_sha1": "ea945b8e19a2c3449bb04942822c81b82d0cfa1a",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/theory_reference/INTERFACE_PLAN.json",
+        "sha256": "71b46e454b979893e45e96757e7bd3dfce7ba4f1acbfb6a8046c82aae3b58ca9"
+      },
+      {
+        "bytes": 2733,
+        "git_blob_sha1": "f9abf6a3dc18206800135f325d3c4794d1f14823",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/theory_reference/MINIMAL_V2.patch",
+        "sha256": "12b781258557d40367ee8c3ed7b90437b41a6ee86e9348df79645f3e8c0d70fb"
+      },
+      {
+        "bytes": 976,
+        "git_blob_sha1": "f9d75505729eca9eb19669be4a3fe4404a50610e",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/theory_reference/SOURCE_MANIFEST.json",
+        "sha256": "e9dcf5b9e146080eefc8b559b237c918051bd7473b5f06be3c90e27a0f1fd450"
+      },
+      {
+        "bytes": 16473,
+        "git_blob_sha1": "2ec4d91ff1c96aa773f4455af98290773370e0b5",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/qualified_optional/theory_reference/THEORY_ZH.md",
+        "sha256": "a44b9b604e974fcfe51f0b62de25d83a0a4087936214372bc0db278ff98524f0"
+      },
+      {
+        "bytes": 7426,
+        "git_blob_sha1": "51520112de38337f072a57dd40761df0b388741f",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/head_source/run_head_only.py",
+        "sha256": "7b4bd798b098b28c8735acbd491d16ea57f13ce71aadbb272ae6d0141f5aba48"
+      },
+      {
+        "bytes": 4437,
+        "git_blob_sha1": "d6abbc1af3f0f04b17671abf5cc1effe83e4d4fe",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/run_gram_codec.py",
+        "sha256": "3c6443b54f73debe45f410df3d20fc0c9d93786b86f974cae540deac11ca6656"
+      },
+      {
+        "bytes": 4965,
+        "git_blob_sha1": "063b59280610615a794491916e9562f30ad8bd94",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/run_gram_log_faults.py",
+        "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
+      },
+      {
+        "bytes": 4785,
+        "git_blob_sha1": "d1e60bd7cb8dafb939b8d79affcde4f39745bf07",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/run_gram_serialization.py",
+        "sha256": "9f7d0cc148d47a0f24e62685dee71959edaa9b60c049c786d29c2edacc968dad"
+      },
+      {
+        "bytes": 6976,
+        "git_blob_sha1": "b395fc5869585fcd133bb191ddcafbdece128dbd",
+        "path": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v4/run_gram_training.py",
+        "sha256": "1421db6bfa4923db2eea6a364a3d35fa5999ed1328d46fa7cb7878f2ea5b5324"
+      }
+    ],
+    "payload_members": 129
+  },
+  "inherited_originals": {
+    "serialization_outer": "7271b6a2bdb0cbe5abf1913a93106b9079bc5f7929389b1a1e7cbd6b67fa745f",
+    "serialization_science": "361c55a5c4592f0f5ef9fd54122cdb374fc8cfea9686806b8d45be6060658b1e",
+    "assembly_outer": "8c1e9764b0e09be5d2852a13ad606595bb7656875c0afc5adbb752b17c8eaae7",
+    "assembly_science": "cf5234029b3c7bf0bfd9d22d7a0ef7bacf31cc275cf79e94cce4c86ff9f8ab4b",
+    "previous_source": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+    "previous_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
+    "old_replays": 0
+  },
+  "storage_contract": {
+    "new_logical_role_cap": 1073741824,
+    "unchanged_physical_QP_frame_role_cap": 268435456,
+    "request_logical_and_physical_cap": 67108864,
+    "raw_record_cap": 67108864,
+    "complete_record_and_order_preserved": true,
+    "bounded_decompress_before_data_read": true,
+    "no_sampling_or_dropped_records": true,
+    "unchanged_mathematics_modules": 95,
+    "unchanged_vendor_members": 86,
+    "unchanged_original_training_role_JSON": true
+  },
+  "scope": {
+    "new_codec_qualifications": 0,
+    "new_QP_solves": 0,
+    "new_model_calls": 0,
+    "new_training_updates": 0,
+    "git_ref_mutations": 0,
+    "old_failed_training_reclassified": false
+  },
+  "next": "Root/peer source review then actual publication; only separately authorized unique22 codec case gate. Subsequent full32/96 from original anchor is a new attempt and retains all failed v3 costs."
+}

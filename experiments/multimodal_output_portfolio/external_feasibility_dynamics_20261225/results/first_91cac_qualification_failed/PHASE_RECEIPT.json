@@ -1,0 +1,35 @@
+{
+  "binding": {
+    "anchor_npz_sha256": "f895b11e9c9915d82e3bc5ea9a835fa9a971152d61e1b19bc0058130975f4d0f",
+    "anchor_parameter_id": "482e5ce5736481342cc5ede1b2bb0b4f530a02d9e921aab9efd4674fd1beb733",
+    "continuation_source_commit": "2552ae17837f4bed220e63d180e86c56d2c9bd08",
+    "continuation_source_manifest_sha256": "b982415d462f5658166626e761977789d53ba45504086c93a4b6cd8fc56ac402",
+    "environment": {
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "host": "e531bac72a8d",
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16"
+    },
+    "execution_source_commit": "c0afe2398e59488c031d43d484314286f2c2b581",
+    "execution_source_manifest_sha256": "91cac0d099feea0b99aa1ef617ae759c17f9508fd7e5a2d092903d884191aa8f",
+    "method_profile": "hepta.qvi.external-feasibility-first.v1.cap40",
+    "original_fit_npy_sha256": "8b61f7f6f138f94208bd46a078650a84b66376c40ae14be2fba5ddd22d3ffc5a",
+    "original_qualification_input_npy_sha256": "75e59f9c0c4442db99f3706aa9eb02a2727d83efdf838aeef9a83d25e351b7b5",
+    "parent_qualification_manifest_sha256": "33d99c7451829a046631fead9da163f17f971337939bed3b8613838377b7c32f",
+    "parent_source_commit": "c718d1cb9052cc2c08ff9c3a0ac72dfecd32dd80",
+    "parent_source_manifest_sha256": "e2d5475c24fe6f99f9b4ebb7374c0fd5d94ca06c5b83c88477c682d47476ca0e"
+  },
+  "error": "TypeError(\"Store.journal() got multiple values for argument 'phase'\")",
+  "mode": "qualification",
+  "resource_admission": {
+    "mode": "qualification",
+    "scope": "actual process deadline applies; no worst-case runtime claim",
+    "source_bounded_role": true
+  },
+  "schema": "hepta.external-feasibility.phase.v1",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/hepta_theory_29c21622cfa1/external_feasibility_first_91cac0d0_20261225/qualification_attempt1/staged/feasibility/feasible_entry.py\", line 45, in main\n    result=run(store,anchor,reference,bound,parent,plan[\"qualification_input\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/hepta_theory_29c21622cfa1/external_feasibility_first_91cac0d0_20261225/qualification_attempt1/staged/feasibility/feasible_qualification.py\", line 38, in run\n    parity,first_fixture,_=algorithm(store,anchor,reference,binding,qualification,observed,split)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/hepta_theory_29c21622cfa1/external_feasibility_first_91cac0d0_20261225/qualification_attempt1/staged/feasibility/feasible_qualification_resume.py\", line 26, in algorithm\n    advance(continuous,anchor,ref,cs,ce,1,None)\n  File \"/tmp/hepta_theory_29c21622cfa1/external_feasibility_first_91cac0d0_20261225/qualification_attempt1/staged/feasibility/feasible_training.py\", line 80, in advance\n    result=search(vector,ascent,current.metrics[\"external_root_ce\"],\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/hepta_theory_29c21622cfa1/external_feasibility_first_91cac0d0_20261225/qualification_attempt1/staged/feasibility/feasible_search.py\", line 51, in search\n    record(event,candidate,value)\n  File \"/tmp/hepta_theory_29c21622cfa1/external_feasibility_first_91cac0d0_20261225/qualification_attempt1/staged/feasibility/feasible_training.py\", line 79, in record\n    store.journal(\"after_trial\",iteration=iteration,**event)\nTypeError: Store.journal() got multiple values for argument 'phase'\n",
+  "wall_seconds": 28.46729312500247
+}

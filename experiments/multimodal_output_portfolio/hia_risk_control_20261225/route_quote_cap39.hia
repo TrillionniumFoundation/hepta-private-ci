@@ -1,0 +1,32 @@
+hia-asm.v1 hepta.hia.program.v6 risk_critic_route_quote_cap39
+exports(route_quote)
+fn route_quote(code:u8) -> (u32) effects() entry(entry)
+block entry(code:u8)
+  zero:u8 = const() {"value":0}
+  two:u8 = const() {"value":2}
+  six:u8 = const() {"value":6}
+  seven:u8 = const() {"value":7}
+  eight:u8 = const() {"value":8}
+  sixteen:u8 = const() {"value":16}
+  static_emit:u32 = const() {"value":9219}
+  static_one:u32 = const() {"value":5139}
+  static_two:u32 = const() {"value":1059}
+  critic_emit:u32 = const() {"value":8199}
+  critic_one:u32 = const() {"value":4119}
+  critic_two:u32 = const() {"value":39}
+  invalid:u32 = const() {"value":4294967295}
+  route:u8 = bit.and(code,seven)
+  low_code:bool = compare.lt(code,sixteen)
+  valid_route:bool = compare.le(route,six)
+  valid:bool = bool.and(low_code,valid_route)
+  critic:bool = compare.ge(code,eight)
+  emit:bool = compare.eq(route,zero)
+  one_or_emit:bool = compare.le(route,two)
+  emit_quote:u32 = select(critic,critic_emit,static_emit)
+  one_quote:u32 = select(critic,critic_one,static_one)
+  two_quote:u32 = select(critic,critic_two,static_two)
+  nonemit_quote:u32 = select(one_or_emit,one_quote,two_quote)
+  quote:u32 = select(emit,emit_quote,nonemit_quote)
+  answer:u32 = select(valid,quote,invalid)
+  ret(answer)
+end

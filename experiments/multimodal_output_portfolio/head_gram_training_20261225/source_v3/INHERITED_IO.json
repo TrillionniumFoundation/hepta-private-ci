@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.head-gram-training.inherited-io.v1",
+  "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
+  "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+  "science_file_manifest": "67c75c6e61c2a3e541f39b0177f0c15fc51f97503fe8d8e0d4e0d0c701bd1cdb",
+  "original_zip": {
+    "bytes": 307882,
+    "sha256": "a3c611c2029010d67f06e22e027aeed7b5d1d8a6c64ce748e6f1f8f8825958d8"
+  },
+  "published_results_ref": "766b1157e69ca92878e6d930f7526868282b935f",
+  "published_result_directory": "experiments/multimodal_output_portfolio/head_gram_training_20261225/actual_v2/io/",
+  "scope": "Actual previous-source I/O result, explicitly inherited, not relabeled as a v3 execution.",
+  "fixed_cases": 10,
+  "unchanged_executable_modules": {
+    "checked_io.py": {
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    "gt_identity.py": {
+      "bytes": 4854,
+      "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
+    },
+    "gt_retained.py": {
+      "bytes": 7991,
+      "sha256": "27dc12cce8bca11bfc0dad06392ca0230f2744fa2a974786c99d62ff6f545d08"
+    },
+    "gt_pins.py": {
+      "bytes": 1535,
+      "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
+    },
+    "gt_qp_log.py": {
+      "bytes": 5675,
+      "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
+    },
+    "gt_log_faults.py": {
+      "bytes": 10303,
+      "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
+    },
+    "run_gram_log_faults.py": {
+      "bytes": 4965,
+      "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
+    },
+    "gram_source/qp_arithmetic.py": {
+      "bytes": 6112,
+      "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
+    },
+    "gram_source/qp_store.py": {
+      "bytes": 2130,
+      "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
+    },
+    "gram_source/checked_io.py": {
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    "head_source/checked_io.py": {
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    }
+  },
+  "unchanged_io_profile": {
+    "fixed_cases": 10,
+    "case_names": [
+      "outside_deadline",
+      "after_end_deadline",
+      "inside_deadline",
+      "outside_arithmetic_cap",
+      "channels_and_aggregate_cap",
+      "request_close_failure",
+      "role_close_failure",
+      "both_close_failures",
+      "outside_partial_write",
+      "immutable_refusal_snapshot"
+    ],
+    "new_QP_solves": 0,
+    "new_model_calls": 0,
+    "old_input_reads": 0,
+    "transcendental_calls": 0,
+    "new_parameter_updates": 0,
+    "child_limits": {
+      "CPU": [
+        10,
+        12
+      ],
+      "AS": [
+        536870912,
+        536870912
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ],
+      "CORE": [
+        0,
+        0
+      ]
+    },
+    "cooperative_seconds": 15,
+    "child_wait_seconds": 18,
+    "outer_deadline_seconds": 20,
+    "operator_timeout_seconds": 60,
+    "archive_cap_bytes": 16777216
+  },
+  "unchanged_environment": {
+    "python": "3.14.4",
+    "executable": "/usr/bin/python3.14",
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "numpy": "2.3.5",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "affinity": "one inherited CPU, selected before scientific imports",
+    "bytecode": false,
+    "host_scope": "existing authorized ROG CPU; explicit independent local profile, not Colab or Kaggle"
+  },
+  "new_v3_io_replays": 0,
+  "require_new_serialization_gate": true
+}

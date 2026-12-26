@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.exact-risk-budget-wording-fix.v1",
+  "source_commit": "66c444b053b10aacdb79e3ad444b78071cf644cf",
+  "source_blob": "258f221110034808ef7ca0f79a94ea9b69995dd6",
+  "path": "research/wsp_continuation_20261225_3b67/Hepta_WSP_Research_20261225_ZH.md",
+  "unique_replacement": true,
+  "numerator": "75660473739824333",
+  "denominator": "72057594037927936",
+  "denominator_is_2_power_56": true,
+  "numerator_is_odd": true,
+  "value_in_1_2": true,
+  "satisfies_single_binary64_grid_at_denominator_2_power_56": false,
+  "source_basis": "root_coin_math/SOURCE.py explicitly requires equal saved Q64 lower and upper endpoints, decodes cap from that exact endpoint and checks the frozen budget. Root read the corresponding original source block.",
+  "numeric_results_changed": false,
+  "old": "原预算是保存 F64 的精确值 `75660473739824333/72057594037927936`，不能用显示数字 1.05 对应的有理数 21/20 替换。原策略恰触 primary 风险边界；secondary 保留约 1.4815×10⁻¹⁷ 正余量。",
+  "new": "原预算由已保存风险记录中相同的 Q64 上下端点恢复为精确有理数 `75660473739824333/72057594037927936`；该值并非单个 F64 字的精确值，也不能用显示数字 1.05 对应的有理数 21/20 替换。原策略恰触 primary 风险边界；secondary 保留约 1.4815×10⁻¹⁷ 正余量。"
+}

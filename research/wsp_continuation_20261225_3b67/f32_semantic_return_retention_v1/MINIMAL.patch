@@ -1,0 +1,60 @@
+--- original/SEMANTIC_HEAD.py
++++ SEMANTIC_HEAD.py
+@@ -129,6 +129,9 @@
+ 
+ 
+ def evaluate(p, here, adapter_path, phase, output, result):
++    retention_path = here / "RETURN_RETENTION.py"
++    read(retention_path, p["new_sources"]["RETURN_RETENTION.py"])
++    retention = module("frozen_semantic_return_retention", retention_path)
+     inputs = p["semantic_inputs"]
+     raw = {name: read(Path(item["path"]), {k: item[k] for k in ("bytes", "sha256")})
+            for name, item in inputs.items()}
+@@ -227,6 +230,20 @@
+     def hook(_module, _args, value):
+         result["counts"]["base_hook_returns"] += 1
+         base_captures.append(words(value))
++    def capture_return(value):
++        metadata = {"shape": list(value.shape), "dtype": str(value.dtype),
++                    "device": str(value.device), "layout": str(value.layout),
++                    "strides": list(value.stride()), "byteorder": sys.byteorder,
++                    "element_order": "logical_contiguous",
++                    "base_hook_count": len(base_captures)}
++        raw_words = value.detach().contiguous().reshape(-1).view(torch.uint8).numpy().tobytes()
++        return {"raw": raw_words, "metadata": metadata}
++    prefix = retention.ReturnPrefix(output / "head_return_prefix",
++        {"phase": phase, "semantic_source": pin(Path(__file__).read_bytes()),
++         "retention_source": pin(retention_path.read_bytes()), "adapter": pin(adapter),
++         "feature_corpus": pin(raw["features"]), "numeric_profile": pin(raw["numeric_profile"]),
++         "parameter_words": before})
++    result["head_return_prefix"] = prefix.summary()
+     handle = base.register_forward_hook(hook)
+     returned, observations, rows = [], [], []
+     forward_start = time.perf_counter()
+@@ -235,10 +252,15 @@
+             x = tensor(raw["features"][index * 1024:(index + 1) * 1024], (1, 256))
+             need(bool(torch.isfinite(x).all()), "finite original feature")
+             base_captures.clear()
+-            result["counts"]["head_intents"] += 1
++            input_identity = {"index": index, "byte_offset": index * 1024, "byte_length": 1024,
++                              "feature_slice": pin(raw["features"][index * 1024:(index + 1) * 1024])}
++            def call_head():
++                result["counts"]["head_intents"] += 1
++                value = head(x)
++                result["counts"]["head_returned"] += 1
++                return value
+             with torch.no_grad():
+-                logits = head(x)
+-            result["counts"]["head_returned"] += 1
++                logits = prefix.call(index, input_identity, call_head, capture_return)
+             need(len(base_captures) == 1 and list(logits.shape) == [1, 2] and
+                  bool(torch.isfinite(logits).all()), "single finite actual head result")
+             actual = words(logits)
+@@ -262,6 +284,7 @@
+                 item.update(parent_correct=correct, target=int(not correct), raw_correct=item["raw_action"] == int(not correct))
+             observations.append(item)
+     finally:
++        result["head_return_prefix"] = prefix.summary()
+         handle.remove()
+     result["forward_and_inference_wall_seconds"] = time.perf_counter() - forward_start
+     need({n: pin(words(v)) for n, v in head.named_parameters()} == before, "head parameters changed during evaluation")

@@ -1,0 +1,58 @@
+[
+  {
+    "step": "native_tests",
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-neuron"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-12-25T10:46:06.821531+00:00",
+    "finished_at_utc": "2026-12-25T10:46:19.737063+00:00",
+    "wall_seconds": 12.915529782883823
+  },
+  {
+    "step": "probe_build",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "-p",
+      "codex-hepta-neuron",
+      "--example",
+      "hcsn_qvi_boundary_output_probe"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-12-25T10:46:19.737188+00:00",
+    "finished_at_utc": "2026-12-25T10:46:20.068137+00:00",
+    "wall_seconds": 0.33096996997483075
+  },
+  {
+    "step": "scoped_fix",
+    "command": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-neuron"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-12-25T10:48:14.141240+00:00",
+    "finished_at_utc": "2026-12-25T10:48:23.170238+00:00",
+    "wall_seconds": 9.029001778922975
+  },
+  {
+    "step": "scoped_fmt",
+    "command": [
+      "just",
+      "fmt",
+      "--base",
+      "9950816b2ef1347def2a6a9fb2987d7fdca7dc3a"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-12-25T10:48:23.172393+00:00",
+    "finished_at_utc": "2026-12-25T10:48:26.936646+00:00",
+    "wall_seconds": 3.7642617549281567
+  }
+]

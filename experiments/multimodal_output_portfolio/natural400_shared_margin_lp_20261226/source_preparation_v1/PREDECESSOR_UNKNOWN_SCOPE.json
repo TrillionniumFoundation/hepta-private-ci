@@ -1,0 +1,42 @@
+{
+  "original_job": "1a2b29ee54c-d253-2fdb0",
+  "original_key": "ndu-natural400-shared-margin-lp-source-only-29c21622-20261226-v1",
+  "original_status": "launch_unknown; historical execution not relabelled",
+  "normal_same_key_reconciliation_reused_original": true,
+  "unit_observation": {
+    "passed": true,
+    "job": "1a2b2a62e71-d253-2fe77",
+    "evidence": {
+      "command": [
+        "/usr/bin/systemctl",
+        "--user",
+        "show",
+        "hepta-runtime-job-1a2b29ee54c-d253-2fdb0.service",
+        "--no-pager",
+        "--property=Id,LoadState,ActiveState,SubState,MainPID,FragmentPath"
+      ],
+      "no_process_signalled_or_stopped": true,
+      "owned_root": {
+        "exists": false
+      },
+      "read_only": true,
+      "returncode": 0,
+      "runtime_job_id": "1a2b2a62e71-d253-2fe77",
+      "stderr": "",
+      "stderr_hex": "",
+      "stdout": "Id=hepta-runtime-job-1a2b29ee54c-d253-2fdb0.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nFragmentPath=\nMainPID=0\n",
+      "stdout_hex": "49643d68657074612d72756e74696d652d6a6f622d31613262323965653534632d643235332d32666462302e736572766963650a4c6f616453746174653d6e6f742d666f756e640a41637469766553746174653d696e6163746976650a53756253746174653d646561640a467261676d656e74506174683d0a4d61696e5049443d300a"
+    },
+    "scope": "Current original unit/root observation; historical launch_unknown remains unknown."
+  },
+  "new_metadata_job": "1a2b2a6af4c-d253-2fe8b",
+  "new_fixed_key": "ndu-natural400-shared-margin-lp-source-only-29c21622-20261226-v2",
+  "science_manifest_unchanged": "6a98114714e4e48a61af6757b1a8d64de7f6f6fe729872f8ff754fa9966f7ee8",
+  "executor_manifest_unchanged": "af46791bbe17b3a7ecf1de804faa16c155740859cda187d2616475670ad5ea9e",
+  "full_original_controls": {
+    "path": "/home/qian-qi/work/ndu-shared-text-margin-audit-29c21622-20261226-v1/LP_STATIC_FIRST_CONTROLS.original.json",
+    "bytes": 814827,
+    "sha256": "211e219df8ac490656c38e97b44001d4f792989dc75e463648dd651335be0964"
+  },
+  "zero_LP_model_target_qualification": true
+}

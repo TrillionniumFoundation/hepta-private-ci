@@ -1,0 +1,66 @@
+{
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "automatic_retries": 0,
+  "child_alarm_seconds": 20,
+  "child_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "child_limits": {
+    "AS_bytes": 268435456,
+    "CORE_bytes": 0,
+    "CPU_soft_hard_seconds": [
+      10,
+      12
+    ],
+    "FSIZE_bytes": 4194304,
+    "NOFILE": 64
+  },
+  "cleanup_and_archive_outside_work_deadline": true,
+  "command_template": [
+    "<exact executable>",
+    "execute_once.py",
+    "--source",
+    "<immutable source directory>",
+    "--source-commit",
+    "<full actual publication commit>",
+    "--executor-manifest-sha256",
+    "<exact executor manifest SHA256>",
+    "--output",
+    "<absent output directory>"
+  ],
+  "complete_archive_postcheck_cap_bytes": 33554432,
+  "deadline_contract": "Admission and wait deadline accounting; parent I/O and OS scheduling are not asynchronously interrupted or hard real time. There is no atomic guarantee between the last observed clock and OS process creation.",
+  "deadline_origin": "ENTERED after stdlib imports; admission and materialization consume the same monotonic deadline, with a new observed-time gate immediately before Popen",
+  "expected_cases": {
+    "controlled_process": 4,
+    "failed_exec_attempts": 1,
+    "returned_Popen_handles": 3,
+    "virtual_head": 10
+  },
+  "outer_absolute_seconds": 30,
+  "publication_commit": "Required as full runtime CLI value; no placeholder accepted",
+  "python": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "executable_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "implementation": "CPython",
+    "version": "3.12.16"
+  },
+  "schema": "hepta.evidence-retention-maintenance.executor.v2",
+  "science": {
+    "ACT_head_calls": 0,
+    "WSP_record_replays": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "private_input_reads": 0
+  },
+  "source_manifest_sha256": "91d25a2273adb3b32f7fc8ca3e89866413b92359559343daa335863c0a3da34e",
+  "this_revision_authorizes_legacy_10_plus_4_rerun": false,
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

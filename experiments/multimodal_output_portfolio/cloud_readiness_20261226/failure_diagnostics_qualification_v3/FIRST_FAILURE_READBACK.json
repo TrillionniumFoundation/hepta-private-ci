@@ -1,0 +1,73 @@
+{
+  "schema": "cloud-readiness-diagnostics.first-failure-readback.v1",
+  "source_commit": "02e1adbbdb0b0412923f41d4354aebc4dc89f829",
+  "source_manifest_sha256": "bc0ae266899e4fc0620577a4d0a5bc9e9b651a2a409eb36218e94393f96f9f27",
+  "root_bundle_blob": "d002e610a2696b2d3f46fd1d6f9a6715a50ae486",
+  "root_stderr_blob": "9b68f4ed1d15162cdec68ef7c0fe4d6873ea8a6a",
+  "normal_log_blob": "875acee3b6b629b4575ec10ab886c47f3eb94d9e",
+  "files": [
+    {
+      "path": "child/RESULT.json",
+      "bytes": 1885,
+      "sha256": "dfb08c3018696c63357671ba2f01b543c3f9cd692c949001982fb51ec1706520"
+    },
+    {
+      "path": "child/CASES.jsonl",
+      "bytes": 3568,
+      "sha256": "bd2cc519623723a407f2a893c1a26849081c1a050d920ea78d79521e96f0e0c9"
+    },
+    {
+      "path": "child/RAW_RETURNS.jsonl",
+      "bytes": 12779,
+      "sha256": "d0f6526ef09f4a84612da60e61cce0511f568641d103cc7d020702e6be0b749d"
+    },
+    {
+      "path": "runtime/GUARD_RESULT.json",
+      "bytes": 2196,
+      "sha256": "e91faa0c51a4949ffa5985760cabda71c1c8531008ee0e637a01de18286a3e73"
+    },
+    {
+      "path": "runtime/ERROR.original.json",
+      "bytes": 1784,
+      "sha256": "1ba5d2f00ae4ff8ad6ca86a2ffd27afff90b858ff9c2ba2996a913c812aded2a"
+    },
+    {
+      "path": "stderr.original",
+      "bytes": 1687,
+      "sha256": "266ca90fb836faa351bec1028e20bb92123126196edade9b928374ff63516ec8"
+    }
+  ],
+  "actual": {
+    "assertion_rows": 11,
+    "assertions_passed": 10,
+    "assertions_failed": 1,
+    "failed_case": "K03_os",
+    "raw_records": 31,
+    "raw_sequences_exact": true,
+    "raw_refusal_sequence": 30,
+    "raw_error_sequence": 31,
+    "expected_kind": "os_error",
+    "actual_kind": "unclassified",
+    "errno": 13,
+    "error_code": "TRANSPORT_ERROR",
+    "remote_effect_unknown": false,
+    "guard_network_events": 0,
+    "guard_process_events": 0,
+    "guard_blocked_events": [],
+    "ordinary_request_attempts": 3,
+    "sunfo_runtime_request_attempts": 0,
+    "kaggle_branches_ast_checked": 2,
+    "unreached_case_count": 15
+  },
+  "diagnosis": "The frozen OSError(13, SECRET) fixture yields a PermissionError subclass. Name-only fallback did not classify an unlisted OSError subclass. The retained complete RemoteError differs from K03 only at kind. The original 26 expectations remain unchanged.",
+  "normal_status_scope": "The independent normal log read recovered complete 512/470 B streams and EOF. Normal process status had timed out; this review does not invent its terminal response.",
+  "correction_of_earlier_static_note": "The qualified_driver ends by calling main(), without raising SystemExit(0). The earlier proposed post-exit issue was withdrawn and produces no source change.",
+  "scope": {
+    "science_reexecutions": 0,
+    "qualification_executions": 0,
+    "provider_calls": 0,
+    "credential_reads": 0,
+    "production_installs": 0,
+    "stdlib_or_model_imports": 0
+  }
+}

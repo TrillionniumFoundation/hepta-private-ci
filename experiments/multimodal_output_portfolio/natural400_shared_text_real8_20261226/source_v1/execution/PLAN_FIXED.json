@@ -1,0 +1,278 @@
+{
+  "schema": "hepta.natural400.shared-text-real8.plan.v1",
+  "source_manifest": "d0bda490f45aed5f0bc38c5ef0c75a45e7d8a78c7b7dbcfd0e0f0f448e25f0a8",
+  "python": "/usr/bin/python3.14",
+  "result_schema": "natural400.shared-text.real8.interpolation.static.v1.result",
+  "resources": {
+    "work_seconds": 300,
+    "child_wait_seconds": 420,
+    "outer_deadline_seconds": 480,
+    "normal_operator_seconds": 510,
+    "cpu_percent": 100,
+    "memory_bytes": 4294967296,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        360,
+        390
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        2147483648,
+        2147483648
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 1073741824,
+    "one_frame_cap": 67108863,
+    "archive_cap": 2147483648,
+    "outer_archive_cap": 4294967296,
+    "min_new_free_disk": 8589934592,
+    "four_thread_vars_one": true,
+    "original_five_C_scan_and_selected_archive_hash_scope_separate": true,
+    "parent_io_deadline_scope": "Admission/wait deadline accounting with late launch check; synchronous parent I/O and scheduling are not hard-real-time bounded.",
+    "resource_claim": "Engineering admission/termination limits, not a proof of universal completion. Raw cap permits one completed bounded frame beyond cap; no subsequent science, exact failure prefix retained.",
+    "archive_policy": "Complete prefix, never truncate to fit a cap; oversize is retained and process remains failed."
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "bank_root": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1",
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "binding_file": {
+    "bytes": 2637,
+    "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+  },
+  "binding_canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+  "C_source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "expected_setup": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "source_import_attempted": true,
+    "source_import_returned": true,
+    "original_C_recovery_attempted": 1,
+    "original_C_recovery_returned": 1,
+    "selected_input_attempted": 1,
+    "selected_input_returned": 1,
+    "selected_owner_attempted": 1,
+    "selected_owner_returned": 1,
+    "shared_evaluation_attempted": 1,
+    "shared_evaluation_returned": 1,
+    "transport_attempted": 1,
+    "transport_returned": 1
+  },
+  "selected_binding_file": {
+    "bytes": 16066,
+    "sha256": "28b7ef8619e2237eb6fd2df53f9714cc8b5c790b9c1dbc56847340c958c41860"
+  },
+  "selected_binding_canonical_sha256": "2a79cef030093c61ad739001162cc4900cbd67504affd5cf09015b8cdd8a6ca2",
+  "selected_source_commit": "184531b5a00f9a0ccb4a7728b02d5ebf8ecac618",
+  "selected_source_manifest": "9f8411508c6b860741c5d8f47742760fa4ba5e983beee168159118c365a3eac0",
+  "selected_owner": "d891bc232a5294c4893e0bc287456efb90b9fe3f1de5fb9c35e45ffdff82f9d3",
+  "original_C_owner": "d42403d389888aef91de0b668c1c473d72422103c9963d544191d2fa3b0010f9",
+  "historical_B_word": {
+    "bytes": 8,
+    "hex": "8536fcfa887fe73f",
+    "sha256": "f20f54c73d1d0533179b845a168ebbf7430d73f748742e1fb8569f0eb07d56f8"
+  },
+  "accepted_static_CE_word": {
+    "bytes": 8,
+    "hex": "ba05758141dae73f",
+    "sha256": "4193a60ad179fcff8e698d736111508ee8972fba1dc52535d8398bea2b7cf355"
+  },
+  "accepted_static_NDU_word": {
+    "bytes": 8,
+    "hex": "ba05758141dae73f",
+    "sha256": "4193a60ad179fcff8e698d736111508ee8972fba1dc52535d8398bea2b7cf355"
+  },
+  "pure8_source_manifest": "5d51d12de1cea8e5b6b2d4135ca0529b570d6a5da964cdec4f4795c72cfde23c",
+  "pure8_evidence": {
+    "PRIOR_PURE8_ROOT_READBACK.json": {
+      "bytes": 6590,
+      "sha256": "f2aa23232d883e7306f640c28ccaea3bcfb867a9f084a07d6fbae0c28bbedbca"
+    },
+    "PRIOR_PURE8_OPERATOR_STATUS.json": {
+      "bytes": 955,
+      "sha256": "1663df5e689f5715acd51acc0b8cca81692a4cccef7270e2b40eae2d228d4b2d"
+    },
+    "PRIOR_PURE8_OUTER_RECEIPT.json": {
+      "bytes": 1117,
+      "sha256": "4beb70bac149e6287bc27df9dc3a9f4f16f98bf93f87ba7ba838cd1aefaebf68"
+    },
+    "PRIOR_PURE8_SCIENCE_RECEIPT.json": {
+      "bytes": 21549,
+      "sha256": "e97da290f3e9f2f676352c413bd59fffc98761a52ede72c1991b17a473905ec5"
+    },
+    "PRIOR_PURE8_RESULT.json": {
+      "bytes": 70843,
+      "sha256": "7497d2facba56f1b1de81ef4197c317723c3fed07fa6cea3eb23ebf95fbf9644"
+    },
+    "PRIOR_PURE8_SOURCE_MANIFEST.json": {
+      "bytes": 1772,
+      "sha256": "5d51d12de1cea8e5b6b2d4135ca0529b570d6a5da964cdec4f4795c72cfde23c"
+    }
+  },
+  "zero_result_fields": [
+    "old_qualification_replays",
+    "new_eval_bank_reads",
+    "new_dynamic_forwards",
+    "new_VJP_calls",
+    "new_C0_calls",
+    "new_QVI_ticks",
+    "new_foundation_forwards"
+  ],
+  "owned_work_root": "/home/qian-qi/work/ndu-natural400-shared-text-real8-29c21622-20261226-v1",
+  "output_name": "first_shared_v1",
+  "automatic_retry": false,
+  "single_attempt_branches": [
+    "exact_bounded_refusal",
+    "rank_deficient",
+    "rounded_bounded_refusal",
+    "rounded_margin_failure",
+    "no_strict_label_improvement",
+    "candidate"
+  ],
+  "statement": "Source only; actual publication commit/complete source readback and root authorization required before one normal job.",
+  "operator_matrix": {
+    "fallback_without_round": {
+      "science_phase": {
+        "shared_preflight": 1,
+        "shared_observations": 1,
+        "shared_geometry": 1,
+        "shared_current_reference": 1,
+        "shared_current_check": 1,
+        "shared_features": 1,
+        "shared_labels": 1,
+        "shared_text_distance_table": 8,
+        "shared_exact_plan": 1,
+        "bank_construct": 1,
+        "bank_observations": 1,
+        "bank_targets": 1,
+        "bank_postcheck": 1,
+        "tree_forward": 1,
+        "input_forward": 1,
+        "q_initial": 1,
+        "composed_forward": 1,
+        "readout_forward": 1,
+        "actor": 1,
+        "emit_all": 1,
+        "compose": 8,
+        "serialize": 32,
+        "decode": 128,
+        "memory_admit": 32,
+        "score_tree": 1,
+        "score_leaf": 8,
+        "conditional_actual": 8,
+        "objective_actual": 1
+      },
+      "total_measured_science_calls": 245,
+      "restoration_calls": 7,
+      "new_transport_return_calls": 4,
+      "complete_terminal_rows": 8,
+      "actual_actor_batches": 1,
+      "additional_new_static_batches": 1,
+      "conditional_exp_terms": 8,
+      "objective_exp_terms": 8
+    },
+    "fallback_after_round": {
+      "science_phase": {
+        "shared_preflight": 1,
+        "shared_observations": 1,
+        "shared_geometry": 1,
+        "shared_current_reference": 1,
+        "shared_current_check": 1,
+        "shared_features": 1,
+        "shared_labels": 1,
+        "shared_text_distance_table": 8,
+        "shared_exact_plan": 1,
+        "bank_construct": 1,
+        "bank_observations": 1,
+        "bank_targets": 1,
+        "bank_postcheck": 1,
+        "tree_forward": 1,
+        "input_forward": 1,
+        "q_initial": 1,
+        "composed_forward": 1,
+        "readout_forward": 1,
+        "actor": 1,
+        "emit_all": 1,
+        "compose": 8,
+        "serialize": 32,
+        "decode": 128,
+        "memory_admit": 32,
+        "score_tree": 1,
+        "score_leaf": 8,
+        "conditional_actual": 8,
+        "objective_actual": 1,
+        "shared_rounded_plan": 1
+      },
+      "total_measured_science_calls": 246,
+      "restoration_calls": 7,
+      "new_transport_return_calls": 4,
+      "complete_terminal_rows": 8,
+      "actual_actor_batches": 1,
+      "additional_new_static_batches": 1,
+      "conditional_exp_terms": 8,
+      "objective_exp_terms": 8
+    },
+    "candidate": {
+      "science_phase": {
+        "shared_preflight": 1,
+        "shared_observations": 1,
+        "shared_geometry": 1,
+        "shared_current_reference": 1,
+        "shared_current_check": 1,
+        "shared_features": 1,
+        "shared_labels": 1,
+        "shared_text_distance_table": 8,
+        "shared_exact_plan": 1,
+        "bank_construct": 1,
+        "bank_observations": 1,
+        "bank_targets": 1,
+        "bank_postcheck": 1,
+        "tree_forward": 2,
+        "input_forward": 2,
+        "q_initial": 2,
+        "composed_forward": 2,
+        "readout_forward": 2,
+        "actor": 2,
+        "emit_all": 2,
+        "compose": 16,
+        "serialize": 64,
+        "decode": 192,
+        "memory_admit": 32,
+        "score_tree": 2,
+        "score_leaf": 16,
+        "conditional_actual": 16,
+        "objective_actual": 2,
+        "shared_rounded_plan": 1,
+        "shared_materialize": 1,
+        "head_owner": 1,
+        "core_owner": 1,
+        "shared_strict_interval": 1,
+        "shared_candidate_checks": 1
+      },
+      "total_measured_science_calls": 380,
+      "restoration_calls": 7,
+      "new_transport_return_calls": 4,
+      "complete_terminal_rows": 16,
+      "actual_actor_batches": 2,
+      "additional_new_static_batches": 2,
+      "conditional_exp_terms": 16,
+      "objective_exp_terms": 16
+    }
+  }
+}

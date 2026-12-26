@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.hcsn.qvi.boundary-native-qualification-protocol.v2",
+  "profile": "hepta.hcsn.qvi.readout.v2.all-boundary-last8.f64.research",
+  "envelope": {"magic": "HCSNO002", "version": 2, "readout_tag": 1, "bytes": 7208, "header_bytes": 80, "f64le_words": 891},
+  "retained_transfers": [
+    {
+      "seed": 17,
+      "checkpoint_sha256": "bf5636ef2b85ee3509c8dfa8956a94005d4a425cd0a5335a843160466efc01cc",
+      "source_checkpoint_sha256": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64"
+    },
+    {
+      "seed": 71,
+      "checkpoint_sha256": "a02b79681014b75ea7fdbe8a7a52a150a02c994f7e5eb13ab0ce6e1bccef4ce7",
+      "source_checkpoint_sha256": "b2f5db2f804fa6c26d901cefc586b88acfe9eecfae93c7e9946a14c1e38c03f6"
+    }
+  ],
+  "observations": "unchanged four synthetic_observations from export_qvi_output_model.py; no dataset rows or targets",
+  "registered_exits": [0, 16, 32, 64],
+  "requests_per_model": 16,
+  "total_native_requests": 32,
+  "unit_uniform": 0.37,
+  "scaled_error": "abs(native-reference)/(1+abs(reference))",
+  "float_tolerance": 2e-11,
+  "exact_requirements": ["checkpoint F64 words", "binary input F64 words", "source digests", "version rejection", "all 64 quantized pixels", "sampled token", "actual ticks", "abstract charge"],
+  "floating_fields": ["encoded", "400 stored state coordinates", "eight current normalized boundaries", "42 logits", "ten categorical probabilities", "64 continuous pixels", "eight cumulative event counts"],
+  "depth_zero_extra": "compare native all-eight-boundary output to original direct model without changing cost or parameters",
+  "tariff": {"static_units": "3+depth", "price": 0.0005, "unit": "abstract_encoder_tick_head", "controller_calls": 0},
+  "gates": ["publish source and protocol freeze", "just test --locked -p codex-hepta-neuron", "build hcsn_qvi_boundary_output_probe", "execute all 32 frozen requests", "scoped just fix", "just fmt with a base covering all changed sources", "independent comparison and final-byte review"],
+  "failure_rule": "retain first failed logs and receipt; diagnose actual cause; do not loosen numerical tolerance or rewrite prior source/receipt",
+  "scope": "finite forward/interface qualification; no training, derivative, utility improvement, holdout, native dynamic controller or production authority claim"
+}

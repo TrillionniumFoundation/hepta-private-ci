@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hardware-cost.root-source-review.v1",
+  "source_manifest_sha256": "e27baf82367230b80bdb3d4a24027bb45919c7d360539eb1c3d0bae513742d4d",
+  "source_members_verified": 18,
+  "input_members_verified": 1357,
+  "native_snapshot_members_verified": 160,
+  "dependency_members_verified": 74,
+  "full_new_logic_read": [
+    "9 Python execution/helpers",
+    "4 Rust example/support/test files",
+    "PROTOCOL_V2_ZH.md",
+    "ENVIRONMENT_LOCK.json"
+  ],
+  "mechanical_manifests": "all bytes/hashes checked; dependency files not all line-reviewed again",
+  "archives": [
+    {
+      "file": "hardware_cost_source_freeze_v2.zip",
+      "bytes": 144762,
+      "sha256": "311800933ccef7d77405d656e8fa95232ac9c72c4bfbd32a091af08a698bfca4",
+      "payload_members": 23,
+      "library_file_id": "libfile_fde3_f-317edb5b44588191aa6ff278a46ba174_8da960a3c0b48191a74898256d846263",
+      "all_members_verified": true,
+      "library_attributes_verified": true
+    },
+    {
+      "file": "hardware_cost_portable_inputs_and_sources_v2.original.zip",
+      "bytes": 4541447,
+      "sha256": "2d3d46db3a6b9ccc7835fa55c697b81913df6d5b44081187a28bda400f531317",
+      "payload_members": 1617,
+      "library_file_id": "libfile_fde3_f-47fc0a83d6808191bc86aada90a5a479_8da960a3c0b48191a74898256d846263",
+      "all_members_verified": true,
+      "library_attributes_verified": true
+    }
+  ],
+  "compiles": 0,
+  "new_tests": 0,
+  "model_calls": 0,
+  "codec_calls": 0,
+  "hardware_measurements": 0,
+  "blocking_findings": [],
+  "retained_limitations": [
+    "No isolated native encoder/carry/actor/head timing; whole API only.",
+    "Same-host same-stack measurements; no language-independent architecture speedup claim.",
+    "565s loop clock begins after loading; child wait cap is 570s, not guaranteed cleanup reserve.",
+    "Pinned CPU affinity does not imply exclusive machine access.",
+    "No old qualification, training or confirmation data re-execution."
+  ]
+}

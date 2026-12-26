@@ -1,0 +1,157 @@
+{
+  "schema": "ndu.image_video_allocation.first_case_definition.v1",
+  "status": "definition_only_not_executed_no_bank_or_eval_access",
+  "purpose": "Two real output-changing work blocks compete for one hard resource budget. This is distinct from the existing single-video0/1 profile.",
+  "active_operators": {
+    "image": {
+      "source": "image_horizontal_repair.py",
+      "input_shape": 3072,
+      "missing_writes": 768,
+      "visible_boundary": "x7 and x24, y8..23",
+      "integer_rounding": "((24-x)*left+(x-7)*right+8)//17"
+    },
+    "video": {
+      "source": "reuse video_residual.py original sixteen repair_block calls",
+      "input_shape": 12288,
+      "missing_writes": 6144,
+      "partial_execution": "not admitted here; complete16 or0 only"
+    }
+  },
+  "pricing": {
+    "new_profile": true,
+    "does_not_modify_existing_video_v2": true,
+    "unit": "nu=1/16000=P/8",
+    "startup_units_per_active_modality": 1,
+    "image_write_units": 1,
+    "video_write_units": 8,
+    "image_total": 2,
+    "video_total": 9,
+    "paid_visible_allocator_units": 1,
+    "repair_budget": 9,
+    "both_modules_total": 11,
+    "base_static15_units": 120,
+    "scope": "declared logical tariffs, not measured CPU equivalence; actual full operation counts/time/retention reported separately"
+  },
+  "compile_example": {
+    "module_order": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "image": "Module(new_image_source_sha256, frozen_abi, Fraction(1),1,1,1)",
+    "video": "Module(original_video_source_sha256, full16_abi, Fraction(1),1,8,1)",
+    "text_and_audio": null,
+    "legal_alpha_vectors": [
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    ],
+    "illegal_alpha_vector": [
+      "0",
+      "1",
+      "0",
+      "1"
+    ],
+    "controller_units": 1,
+    "physical_units": 0,
+    "base_paid_before_compile": 48,
+    "emit_reserve": 72,
+    "remaining_after_base": 82,
+    "note": "fixed-mode controls have separate constant flag admission and do not call paid allocator with a fabricated zero price"
+  },
+  "synthetic_declared_joint_law": {
+    "context_weights": [
+      "1/2",
+      "1/2"
+    ],
+    "mask": "original image center16x16 RGB and video two middle32x32 RGB frames; observed missing filler128",
+    "initial_generated_missing_codes": 0,
+    "context_A": {
+      "visible_image_boundary": 255,
+      "image_missing_target": 255,
+      "video_visible_endpoints": 0,
+      "video_missing_target": 0,
+      "text_audio_quality": "1"
+    },
+    "context_B": {
+      "visible_image_boundary": 0,
+      "image_missing_target": 0,
+      "video_visible_endpoints": 255,
+      "video_missing_target": 255,
+      "text_audio_quality": "1"
+    },
+    "target_visibility": "never inputs to allocator or blocks; target materials released only after all generated bundles are sealed",
+    "control": "A is identified solely by visible image/video boundary values, chooseI; B chooseV; unsupported visible patterns use the predeclared paid stop or fail admission",
+    "scope": "manufactured finite conditional law, not a calibrated natural data relation"
+  },
+  "hand_derived_expected_values": {
+    "old_gross": [
+      "27/32",
+      "11/16"
+    ],
+    "fixed_none_net": [
+      "27/32-120/16000",
+      "11/16-120/16000"
+    ],
+    "fixed_image_net": [
+      "1-122/16000",
+      "11/16-122/16000"
+    ],
+    "fixed_video_net": [
+      "27/32-129/16000",
+      "1-129/16000"
+    ],
+    "paid_allocator_net": [
+      "1-123/16000",
+      "1-130/16000"
+    ],
+    "allocator_CE_lower": "31740/32000",
+    "largest_fixed_mode_CE_upper": "29242/32000",
+    "strict_gain_lower": "1249/16000",
+    "proof": "min<=CE<=mean for eta>0, same law/score/fee; no exp/log was evaluated",
+    "NDU_scope": "single-leaf special case only; no claim to qualify nontrivial C0/Hepta improvement"
+  },
+  "strong_control": {
+    "same_information_direct_allocator": "same decisions/work/costs => equal outputs and objectives; no Hepta-specific gain",
+    "extra_Hepta_same_payload": "only an analytical dominated counterfactual, not an executed arm",
+    "global_optimality": "only this frozen two-state three-action paid class; no model-weight or natural generalization claim"
+  },
+  "future_actual_run": {
+    "before_execution": [
+      "bind video member fullSHA and V2 actual operator ABI",
+      "freeze image source and original codec closure",
+      "bind owner/cohort/input mask/split without inspecting new targets",
+      "freeze actual retention/CPU/AS/time/count plan",
+      "freeze same-law fixedpsi objective, hard acceptance and baseline"
+    ],
+    "candidate_menu": [
+      "S15",
+      "fixedI",
+      "fixedV",
+      "one preregistered visible allocator"
+    ],
+    "not_permitted": [
+      "target-wise oracle routed as deployment",
+      "undeclared floor changes",
+      "fractional billing after full repair",
+      "new joint consistency coefficient without new baseline",
+      "evaluating or selecting on heldout data"
+    ]
+  }
+}

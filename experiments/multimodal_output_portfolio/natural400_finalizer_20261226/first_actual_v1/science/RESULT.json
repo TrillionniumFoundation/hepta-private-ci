@@ -1,0 +1,1241 @@
+{
+  "actual": {
+    "fixed_finish_attempted": 3,
+    "fixed_finish_returned": 2,
+    "fixture_call_attempted": 6,
+    "fixture_call_returned": 6,
+    "injected_sync_attempted": 2,
+    "injected_sync_returned": 1,
+    "model_calls": 0,
+    "numerical_kernel_calls": 0,
+    "old_finish_attempted": 1,
+    "old_finish_returned": 0,
+    "old_result_reads": 0,
+    "store_close_attempted": 4,
+    "store_close_returned": 3
+  },
+  "case_groups": 4,
+  "case_names": [
+    "original_integer_key_failure",
+    "fixed_empty_index",
+    "fixed_nested_sparse_large_ids",
+    "fixed_index_sync_failure"
+  ],
+  "cases": [
+    {
+      "actual_so_far": {
+        "fixed_finish_attempted": 0,
+        "fixed_finish_returned": 0,
+        "fixture_call_attempted": 1,
+        "fixture_call_returned": 1,
+        "injected_sync_attempted": 0,
+        "injected_sync_returned": 0,
+        "model_calls": 0,
+        "numerical_kernel_calls": 0,
+        "old_finish_attempted": 1,
+        "old_finish_returned": 0,
+        "old_result_reads": 0,
+        "store_close_attempted": 1,
+        "store_close_returned": 1
+      },
+      "case": "original_integer_key_failure",
+      "detail": {
+        "captures": [
+          {
+            "manifest": {
+              "array_objects": 0,
+              "begin_locator": {
+                "bytes": 602,
+                "offset": 2577,
+                "sha256": "3d8a18348e0a6e9224ce5e08ff774a1050e04a6fdd40df79ba0277e3e8da1390"
+              },
+              "begin_sha256": "3d8a18348e0a6e9224ce5e08ff774a1050e04a6fdd40df79ba0277e3e8da1390",
+              "capture_before_commit_process_cpu_seconds": 0.0,
+              "capture_before_commit_wall_seconds": 0.00013729603961110115,
+              "capture_sequence": 2,
+              "computation_returned": {
+                "case": "setup",
+                "counts": {
+                  "arithmetic": {},
+                  "calls": {
+                    "setup:literal": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    }
+                  },
+                  "last_call_id": 1,
+                  "logging_errors": [],
+                  "open_call_ids": [
+                    1
+                  ],
+                  "retained_by_role": {},
+                  "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+                },
+                "elapsed_seconds": 8.19494016468525e-06,
+                "id": 1,
+                "operation": "literal",
+                "parent": null,
+                "phase": "setup",
+                "role": "actual_return_before_any_assert"
+              },
+              "frame": {
+                "bytes": 1864,
+                "manifest_sha256": "1d9c27d946c07150fc88583788eef496189a87fedb826d664ecf8968de1b6b8d",
+                "offset": 2488,
+                "path": "RETURNS.frames",
+                "sha256": "60a059e78d29d23e606dc2bd2d9dd7e98d053465ec1d7c24a7334801646842a0"
+              },
+              "frame_prefix_bytes": 1122,
+              "frame_prefix_sha256": "de8ae7ccbc4b523ccbddf2c54ef40ab27fe690d8802f71ed33b82d59f8b125a5",
+              "frame_sequence": 3,
+              "graph": "graph:1d9958903711b02550d59250a230eb7175f3a7a1a813d56e7c43781324c113ef",
+              "name": "call_000001_return",
+              "new_content_records": 3,
+              "previous_return_sha256": "df9aa4c8ec0bc5099badfd4f7fe72c2870bf33bd8091fe0640bdf6fbc567f273",
+              "reused_content_records": 0,
+              "schema": "hepta.natural400.return.v2",
+              "status": "complete",
+              "unique_array_contents": 0
+            },
+            "name": "call_000001_return",
+            "value": {
+              "dict_items": [
+                [
+                  "bytes",
+                  {
+                    "length": 18,
+                    "python_bytes": "bytes:8f5048394b0b748b478f0cdff89fc215e4dca4781388c0d61b5ea94120e97a1f"
+                  }
+                ],
+                [
+                  "integer",
+                  17
+                ],
+                [
+                  "text",
+                  "finalizer fixture"
+                ]
+              ],
+              "object_id": 0
+            }
+          }
+        ],
+        "close_error": null,
+        "counts": {
+          "arithmetic": {},
+          "calls": {
+            "setup:literal": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "last_call_id": 1,
+          "logging_errors": [],
+          "open_call_ids": [],
+          "retained_by_role": {
+            "setup:literal": 1
+          },
+          "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+        },
+        "error": {
+          "message": "Unsupported frame metadata type",
+          "type": "TypeError"
+        },
+        "events": [
+          {
+            "data": {
+              "case": "setup",
+              "counts": {
+                "arithmetic": {},
+                "calls": {
+                  "setup:literal": {
+                    "attempted": 0,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 0
+                  }
+                },
+                "last_call_id": 1,
+                "logging_errors": [],
+                "open_call_ids": [],
+                "retained_by_role": {},
+                "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+              },
+              "id": 1,
+              "operation": "literal",
+              "parent": null,
+              "phase": "setup",
+              "request": "call_000001_request"
+            },
+            "event_sequence": 1,
+            "tag": "call_intent"
+          },
+          {
+            "data": {
+              "arithmetic": {},
+              "calls": {
+                "setup:literal": {
+                  "attempted": 1,
+                  "failed": 0,
+                  "refused_before_call": 0,
+                  "requested": 1,
+                  "returned": 1
+                }
+              },
+              "last_call_id": 1,
+              "logging_errors": [],
+              "open_call_ids": [],
+              "retained_by_role": {
+                "setup:literal": 1
+              },
+              "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+            },
+            "event_sequence": 2,
+            "tag": "final_actual_counts"
+          }
+        ],
+        "marker_exists": false
+      },
+      "passed": true
+    },
+    {
+      "actual_so_far": {
+        "fixed_finish_attempted": 1,
+        "fixed_finish_returned": 1,
+        "fixture_call_attempted": 1,
+        "fixture_call_returned": 1,
+        "injected_sync_attempted": 0,
+        "injected_sync_returned": 0,
+        "model_calls": 0,
+        "numerical_kernel_calls": 0,
+        "old_finish_attempted": 1,
+        "old_finish_returned": 0,
+        "old_result_reads": 0,
+        "store_close_attempted": 2,
+        "store_close_returned": 2
+      },
+      "case": "fixed_empty_index",
+      "detail": {
+        "close_error": null,
+        "counts": {
+          "arithmetic": {},
+          "calls": {},
+          "last_call_id": 0,
+          "logging_errors": [],
+          "open_call_ids": [],
+          "retained_by_role": {},
+          "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+        },
+        "events": [
+          {
+            "data": {
+              "arithmetic": {},
+              "calls": {},
+              "last_call_id": 0,
+              "logging_errors": [],
+              "open_call_ids": [],
+              "retained_by_role": {},
+              "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+            },
+            "event_sequence": 1,
+            "tag": "final_actual_counts"
+          },
+          {
+            "data": {
+              "calls": {},
+              "captures_attempted": 0,
+              "last_return_sha256": null,
+              "total_raw_bytes": 739
+            },
+            "event_sequence": 2,
+            "tag": "complete_return_index"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "actual_so_far": {
+        "fixed_finish_attempted": 2,
+        "fixed_finish_returned": 2,
+        "fixture_call_attempted": 5,
+        "fixture_call_returned": 5,
+        "injected_sync_attempted": 0,
+        "injected_sync_returned": 0,
+        "model_calls": 0,
+        "numerical_kernel_calls": 0,
+        "old_finish_attempted": 1,
+        "old_finish_returned": 0,
+        "old_result_reads": 0,
+        "store_close_attempted": 3,
+        "store_close_returned": 3
+      },
+      "case": "fixed_nested_sparse_large_ids",
+      "detail": {
+        "canonical_key_refusals": [
+          {
+            "key": "00",
+            "message": "Canonical nonnegative decimal call ID required",
+            "type": "ValueError"
+          },
+          {
+            "key": "-1",
+            "message": "Canonical nonnegative decimal call ID required",
+            "type": "ValueError"
+          },
+          {
+            "key": "+1",
+            "message": "Canonical nonnegative decimal call ID required",
+            "type": "ValueError"
+          },
+          {
+            "key": "01",
+            "message": "Canonical nonnegative decimal call ID required",
+            "type": "ValueError"
+          },
+          {
+            "key": "1.0",
+            "message": "Canonical nonnegative decimal call ID required",
+            "type": "ValueError"
+          },
+          {
+            "key": " 1",
+            "message": "Canonical nonnegative decimal call ID required",
+            "type": "ValueError"
+          }
+        ],
+        "captures": [
+          {
+            "manifest": {
+              "array_objects": 0,
+              "begin_locator": {
+                "bytes": 708,
+                "offset": 7833,
+                "sha256": "cc595361aa7f3152843048a814ba0c535a321a24929db735ba5b180262b1723d"
+              },
+              "begin_sha256": "cc595361aa7f3152843048a814ba0c535a321a24929db735ba5b180262b1723d",
+              "capture_before_commit_process_cpu_seconds": 0.0,
+              "capture_before_commit_wall_seconds": 5.8008823543787e-05,
+              "capture_sequence": 5,
+              "computation_returned": {
+                "case": "setup",
+                "counts": {
+                  "arithmetic": {},
+                  "calls": {
+                    "setup:child": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    },
+                    "setup:parent": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    }
+                  },
+                  "last_call_id": 3,
+                  "logging_errors": [],
+                  "open_call_ids": [
+                    2
+                  ],
+                  "retained_by_role": {
+                    "setup:child": 1
+                  },
+                  "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+                },
+                "elapsed_seconds": 0.0022774608805775642,
+                "id": 2,
+                "operation": "parent",
+                "parent": null,
+                "phase": "setup",
+                "role": "actual_return_before_any_assert"
+              },
+              "frame": {
+                "bytes": 1890,
+                "manifest_sha256": "d1aee1f7ca4e456ab6eac83e9dad3787f31fb71ea892f712cce63cc0769ba30a",
+                "offset": 7744,
+                "path": "RETURNS.frames",
+                "sha256": "915f64c12359f0e41d0db2ad2f4ba43e72fb264d24309b0343ba8771a325cbcd"
+              },
+              "frame_prefix_bytes": 1151,
+              "frame_prefix_sha256": "7e2cd4fc0a2694235c7721dba72696ec6449b5f72d950ab30a142006212e64e0",
+              "frame_sequence": 7,
+              "graph": "graph:d3fbb1735c097b80f488a644a09127012d4daf7f355f7c8304168bf3a48463a7",
+              "name": "call_000002_return",
+              "new_content_records": 2,
+              "previous_return_sha256": "310e1b4b398f9b91cda628fdad0d331e7912405878b5eb2f6b7efd9d25c50b38",
+              "reused_content_records": 2,
+              "schema": "hepta.natural400.return.v2",
+              "status": "complete",
+              "unique_array_contents": 0
+            },
+            "name": "call_000002_return",
+            "value": {
+              "dict_items": [
+                [
+                  "child",
+                  {
+                    "dict_items": [
+                      [
+                        "bytes",
+                        {
+                          "length": 18,
+                          "python_bytes": "bytes:8f5048394b0b748b478f0cdff89fc215e4dca4781388c0d61b5ea94120e97a1f"
+                        }
+                      ],
+                      [
+                        "integer",
+                        17
+                      ],
+                      [
+                        "text",
+                        "finalizer fixture"
+                      ]
+                    ],
+                    "object_id": 1
+                  }
+                ],
+                [
+                  "kind",
+                  "actual nested Python return"
+                ]
+              ],
+              "object_id": 0
+            }
+          },
+          {
+            "manifest": {
+              "array_objects": 0,
+              "begin_locator": {
+                "bytes": 692,
+                "offset": 5880,
+                "sha256": "2cf5a39d5e412506a8dbf141610255bf085b963d4d176572d6e00432f5ec821f"
+              },
+              "begin_sha256": "2cf5a39d5e412506a8dbf141610255bf085b963d4d176572d6e00432f5ec821f",
+              "capture_before_commit_process_cpu_seconds": 0.0,
+              "capture_before_commit_wall_seconds": 6.832717917859554e-05,
+              "capture_sequence": 4,
+              "computation_returned": {
+                "case": "setup",
+                "counts": {
+                  "arithmetic": {},
+                  "calls": {
+                    "setup:child": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    },
+                    "setup:parent": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 0
+                    }
+                  },
+                  "last_call_id": 3,
+                  "logging_errors": [],
+                  "open_call_ids": [
+                    2,
+                    3
+                  ],
+                  "retained_by_role": {},
+                  "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+                },
+                "elapsed_seconds": 2.9159709811210632e-06,
+                "id": 3,
+                "operation": "child",
+                "parent": 2,
+                "phase": "setup",
+                "role": "actual_return_before_any_assert"
+              },
+              "frame": {
+                "bytes": 1953,
+                "manifest_sha256": "310e1b4b398f9b91cda628fdad0d331e7912405878b5eb2f6b7efd9d25c50b38",
+                "offset": 5791,
+                "path": "RETURNS.frames",
+                "sha256": "8fcf33ec7f884389b5b8f7b721de5eb2cf2c26c18c53396ade590a55c1ab9d18"
+              },
+              "frame_prefix_bytes": 1212,
+              "frame_prefix_sha256": "75da88a757bace2c6dee06e307f1da744ae3f1922ca8513a3c8d07447ac37b02",
+              "frame_sequence": 6,
+              "graph": "graph:1d9958903711b02550d59250a230eb7175f3a7a1a813d56e7c43781324c113ef",
+              "name": "call_000003_return",
+              "new_content_records": 3,
+              "previous_return_sha256": "5e03b1248af8e11952cc1a8fb73922e35736529c908f1062a8b8fcba5cdb7b02",
+              "reused_content_records": 0,
+              "schema": "hepta.natural400.return.v2",
+              "status": "complete",
+              "unique_array_contents": 0
+            },
+            "name": "call_000003_return",
+            "value": {
+              "dict_items": [
+                [
+                  "bytes",
+                  {
+                    "length": 18,
+                    "python_bytes": "bytes:8f5048394b0b748b478f0cdff89fc215e4dca4781388c0d61b5ea94120e97a1f"
+                  }
+                ],
+                [
+                  "integer",
+                  17
+                ],
+                [
+                  "text",
+                  "finalizer fixture"
+                ]
+              ],
+              "object_id": 0
+            }
+          },
+          {
+            "manifest": {
+              "array_objects": 0,
+              "begin_locator": {
+                "bytes": 820,
+                "offset": 11931,
+                "sha256": "f328858aac84380da50ba081c59a090801eea5dcfc33fd394917fe4c5caa40cf"
+              },
+              "begin_sha256": "f328858aac84380da50ba081c59a090801eea5dcfc33fd394917fe4c5caa40cf",
+              "capture_before_commit_process_cpu_seconds": 0.0,
+              "capture_before_commit_wall_seconds": 4.298985004425049e-05,
+              "capture_sequence": 7,
+              "computation_returned": {
+                "case": "setup",
+                "counts": {
+                  "arithmetic": {},
+                  "calls": {
+                    "setup:child": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    },
+                    "setup:middle": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    },
+                    "setup:parent": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    }
+                  },
+                  "last_call_id": 10,
+                  "logging_errors": [],
+                  "open_call_ids": [
+                    10
+                  ],
+                  "retained_by_role": {
+                    "setup:child": 1,
+                    "setup:parent": 1
+                  },
+                  "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+                },
+                "elapsed_seconds": 1.79302878677845e-06,
+                "id": 10,
+                "operation": "middle",
+                "parent": null,
+                "phase": "setup",
+                "role": "actual_return_before_any_assert"
+              },
+              "frame": {
+                "bytes": 1650,
+                "manifest_sha256": "b289ad6c7d210868ce7117ad53454c1fa43dc9c14bd7654164a2d07e84341efc",
+                "offset": 11842,
+                "path": "RETURNS.frames",
+                "sha256": "e7170ecbb70fa7e53093a7dd147d7afb9a66b04279b2d7a4dc9db4a0ec46a884"
+              },
+              "frame_prefix_bytes": 909,
+              "frame_prefix_sha256": "32435339e1c12dc56e669cfc4e6f6934021c96a11e1c8639e0f7825c6241f0cd",
+              "frame_sequence": 10,
+              "graph": "graph:1d9958903711b02550d59250a230eb7175f3a7a1a813d56e7c43781324c113ef",
+              "name": "call_000010_return",
+              "new_content_records": 0,
+              "previous_return_sha256": "414ef56fadaaedc91e053041a31f4b53c492230fb51d201f66772ec4b9ddbe8a",
+              "reused_content_records": 3,
+              "schema": "hepta.natural400.return.v2",
+              "status": "complete",
+              "unique_array_contents": 0
+            },
+            "name": "call_000010_return",
+            "value": {
+              "dict_items": [
+                [
+                  "bytes",
+                  {
+                    "length": 18,
+                    "python_bytes": "bytes:8f5048394b0b748b478f0cdff89fc215e4dca4781388c0d61b5ea94120e97a1f"
+                  }
+                ],
+                [
+                  "integer",
+                  17
+                ],
+                [
+                  "text",
+                  "finalizer fixture"
+                ]
+              ],
+              "object_id": 0
+            }
+          },
+          {
+            "manifest": {
+              "array_objects": 0,
+              "begin_locator": {
+                "bytes": 978,
+                "offset": 15966,
+                "sha256": "38a215bf752d18dbfc795e2f11ca13627d86d5407d00fb694334aa9728903837"
+              },
+              "begin_sha256": "38a215bf752d18dbfc795e2f11ca13627d86d5407d00fb694334aa9728903837",
+              "capture_before_commit_process_cpu_seconds": 0.0,
+              "capture_before_commit_wall_seconds": 4.4111860916018486e-05,
+              "capture_sequence": 9,
+              "computation_returned": {
+                "case": "setup",
+                "counts": {
+                  "arithmetic": {},
+                  "calls": {
+                    "setup:child": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    },
+                    "setup:middle": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    },
+                    "setup:parent": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    },
+                    "setup:tail": {
+                      "attempted": 1,
+                      "failed": 0,
+                      "refused_before_call": 0,
+                      "requested": 1,
+                      "returned": 1
+                    }
+                  },
+                  "last_call_id": 9007199254741001,
+                  "logging_errors": [],
+                  "open_call_ids": [
+                    9007199254741001
+                  ],
+                  "retained_by_role": {
+                    "setup:child": 1,
+                    "setup:middle": 1,
+                    "setup:parent": 1
+                  },
+                  "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+                },
+                "elapsed_seconds": 1.44285149872303e-06,
+                "id": 9007199254741001,
+                "operation": "tail",
+                "parent": null,
+                "phase": "setup",
+                "role": "actual_return_before_any_assert"
+              },
+              "frame": {
+                "bytes": 1820,
+                "manifest_sha256": "45f2996a9e5cb59eca872f1c88a9c9a540efec46b705ab9397aa4ece97d5c6ba",
+                "offset": 15877,
+                "path": "RETURNS.frames",
+                "sha256": "2fa82adf8ea8c9167be68be2fb629022da42f053fb8f189d6d1b69b87ef7adaa"
+              },
+              "frame_prefix_bytes": 1067,
+              "frame_prefix_sha256": "177f941bf861ba11d682242123176c984d4d93ae38f9458e8126776a790026c1",
+              "frame_sequence": 13,
+              "graph": "graph:1d9958903711b02550d59250a230eb7175f3a7a1a813d56e7c43781324c113ef",
+              "name": "call_9007199254741001_return",
+              "new_content_records": 0,
+              "previous_return_sha256": "15555718b64e53f784183f09505e3b8797a4cff9a73daf673c819d5e4c6829cc",
+              "reused_content_records": 3,
+              "schema": "hepta.natural400.return.v2",
+              "status": "complete",
+              "unique_array_contents": 0
+            },
+            "name": "call_9007199254741001_return",
+            "value": {
+              "dict_items": [
+                [
+                  "bytes",
+                  {
+                    "length": 18,
+                    "python_bytes": "bytes:8f5048394b0b748b478f0cdff89fc215e4dca4781388c0d61b5ea94120e97a1f"
+                  }
+                ],
+                [
+                  "integer",
+                  17
+                ],
+                [
+                  "text",
+                  "finalizer fixture"
+                ]
+              ],
+              "object_id": 0
+            }
+          }
+        ],
+        "close_error": null,
+        "counts_after_finish": {
+          "arithmetic": {},
+          "calls": {
+            "setup:child": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:middle": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:parent": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:tail": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "last_call_id": 9007199254741001,
+          "logging_errors": [],
+          "open_call_ids": [],
+          "retained_by_role": {
+            "setup:child": 1,
+            "setup:middle": 1,
+            "setup:parent": 1,
+            "setup:tail": 1
+          },
+          "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+        },
+        "counts_before_finish": {
+          "arithmetic": {},
+          "calls": {
+            "setup:child": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:middle": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:parent": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            },
+            "setup:tail": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "last_call_id": 9007199254741001,
+          "logging_errors": [],
+          "open_call_ids": [],
+          "retained_by_role": {
+            "setup:child": 1,
+            "setup:middle": 1,
+            "setup:parent": 1,
+            "setup:tail": 1
+          },
+          "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+        },
+        "events": [
+          {
+            "data": {
+              "case": "setup",
+              "counts": {
+                "arithmetic": {},
+                "calls": {
+                  "setup:parent": {
+                    "attempted": 0,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 0
+                  }
+                },
+                "last_call_id": 2,
+                "logging_errors": [],
+                "open_call_ids": [],
+                "retained_by_role": {},
+                "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+              },
+              "id": 2,
+              "operation": "parent",
+              "parent": null,
+              "phase": "setup",
+              "request": "call_000002_request"
+            },
+            "event_sequence": 1,
+            "tag": "call_intent"
+          },
+          {
+            "data": {
+              "case": "setup",
+              "counts": {
+                "arithmetic": {},
+                "calls": {
+                  "setup:child": {
+                    "attempted": 0,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 0
+                  },
+                  "setup:parent": {
+                    "attempted": 1,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 0
+                  }
+                },
+                "last_call_id": 3,
+                "logging_errors": [],
+                "open_call_ids": [
+                  2
+                ],
+                "retained_by_role": {},
+                "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+              },
+              "id": 3,
+              "operation": "child",
+              "parent": 2,
+              "phase": "setup",
+              "request": "call_000003_request"
+            },
+            "event_sequence": 2,
+            "tag": "call_intent"
+          },
+          {
+            "data": {
+              "case": "setup",
+              "counts": {
+                "arithmetic": {},
+                "calls": {
+                  "setup:child": {
+                    "attempted": 1,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 1
+                  },
+                  "setup:middle": {
+                    "attempted": 0,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 0
+                  },
+                  "setup:parent": {
+                    "attempted": 1,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 1
+                  }
+                },
+                "last_call_id": 10,
+                "logging_errors": [],
+                "open_call_ids": [],
+                "retained_by_role": {
+                  "setup:child": 1,
+                  "setup:parent": 1
+                },
+                "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+              },
+              "id": 10,
+              "operation": "middle",
+              "parent": null,
+              "phase": "setup",
+              "request": "call_000010_request"
+            },
+            "event_sequence": 3,
+            "tag": "call_intent"
+          },
+          {
+            "data": {
+              "case": "setup",
+              "counts": {
+                "arithmetic": {},
+                "calls": {
+                  "setup:child": {
+                    "attempted": 1,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 1
+                  },
+                  "setup:middle": {
+                    "attempted": 1,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 1
+                  },
+                  "setup:parent": {
+                    "attempted": 1,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 1
+                  },
+                  "setup:tail": {
+                    "attempted": 0,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 0
+                  }
+                },
+                "last_call_id": 9007199254741001,
+                "logging_errors": [],
+                "open_call_ids": [],
+                "retained_by_role": {
+                  "setup:child": 1,
+                  "setup:middle": 1,
+                  "setup:parent": 1
+                },
+                "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+              },
+              "id": 9007199254741001,
+              "operation": "tail",
+              "parent": null,
+              "phase": "setup",
+              "request": "call_9007199254741001_request"
+            },
+            "event_sequence": 4,
+            "tag": "call_intent"
+          },
+          {
+            "data": {
+              "arithmetic": {},
+              "calls": {
+                "setup:child": {
+                  "attempted": 1,
+                  "failed": 0,
+                  "refused_before_call": 0,
+                  "requested": 1,
+                  "returned": 1
+                },
+                "setup:middle": {
+                  "attempted": 1,
+                  "failed": 0,
+                  "refused_before_call": 0,
+                  "requested": 1,
+                  "returned": 1
+                },
+                "setup:parent": {
+                  "attempted": 1,
+                  "failed": 0,
+                  "refused_before_call": 0,
+                  "requested": 1,
+                  "returned": 1
+                },
+                "setup:tail": {
+                  "attempted": 1,
+                  "failed": 0,
+                  "refused_before_call": 0,
+                  "requested": 1,
+                  "returned": 1
+                }
+              },
+              "last_call_id": 9007199254741001,
+              "logging_errors": [],
+              "open_call_ids": [],
+              "retained_by_role": {
+                "setup:child": 1,
+                "setup:middle": 1,
+                "setup:parent": 1,
+                "setup:tail": 1
+              },
+              "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+            },
+            "event_sequence": 5,
+            "tag": "final_actual_counts"
+          },
+          {
+            "data": {
+              "calls": {
+                "10": {
+                  "capture": "call_000010_return",
+                  "case": "setup",
+                  "operation": "middle",
+                  "phase": "setup"
+                },
+                "2": {
+                  "capture": "call_000002_return",
+                  "case": "setup",
+                  "operation": "parent",
+                  "phase": "setup"
+                },
+                "3": {
+                  "capture": "call_000003_return",
+                  "case": "setup",
+                  "operation": "child",
+                  "phase": "setup"
+                },
+                "9007199254741001": {
+                  "capture": "call_9007199254741001_return",
+                  "case": "setup",
+                  "operation": "tail",
+                  "phase": "setup"
+                }
+              },
+              "captures_attempted": 9,
+              "last_return_sha256": "45f2996a9e5cb59eca872f1c88a9c9a540efec46b705ab9397aa4ece97d5c6ba",
+              "total_raw_bytes": 18876
+            },
+            "event_sequence": 6,
+            "tag": "complete_return_index"
+          }
+        ],
+        "index": {
+          "calls": {
+            "10": {
+              "capture": "call_000010_return",
+              "case": "setup",
+              "operation": "middle",
+              "phase": "setup"
+            },
+            "2": {
+              "capture": "call_000002_return",
+              "case": "setup",
+              "operation": "parent",
+              "phase": "setup"
+            },
+            "3": {
+              "capture": "call_000003_return",
+              "case": "setup",
+              "operation": "child",
+              "phase": "setup"
+            },
+            "9007199254741001": {
+              "capture": "call_9007199254741001_return",
+              "case": "setup",
+              "operation": "tail",
+              "phase": "setup"
+            }
+          },
+          "captures_attempted": 9,
+          "last_return_sha256": "45f2996a9e5cb59eca872f1c88a9c9a540efec46b705ab9397aa4ece97d5c6ba",
+          "total_raw_bytes": 18876
+        },
+        "numeric_ids": [
+          2,
+          3,
+          10,
+          9007199254741001
+        ],
+        "return_completion_order": [
+          3,
+          2,
+          10,
+          9007199254741001
+        ]
+      },
+      "passed": true
+    },
+    {
+      "actual_so_far": {
+        "fixed_finish_attempted": 3,
+        "fixed_finish_returned": 2,
+        "fixture_call_attempted": 6,
+        "fixture_call_returned": 6,
+        "injected_sync_attempted": 2,
+        "injected_sync_returned": 1,
+        "model_calls": 0,
+        "numerical_kernel_calls": 0,
+        "old_finish_attempted": 1,
+        "old_finish_returned": 0,
+        "old_result_reads": 0,
+        "store_close_attempted": 4,
+        "store_close_returned": 3
+      },
+      "case": "fixed_index_sync_failure",
+      "detail": {
+        "close_error": {
+          "message": "Aggregate close retains an unfinished or failed frame",
+          "type": "OSError"
+        },
+        "counts": {
+          "arithmetic": {},
+          "calls": {
+            "setup:literal": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "last_call_id": 1,
+          "logging_errors": [],
+          "open_call_ids": [],
+          "retained_by_role": {
+            "setup:literal": 1
+          },
+          "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+        },
+        "error": {
+          "message": "Fixed complete-return-index fsync failure",
+          "type": "OSError"
+        },
+        "failure_marker_hex": "7b2261636b6e6f776c65646765645f6672616d6573223a342c22636170747572655f72657461696e65645f61636b6e6f776c6564676564223a322c22636170747572655f73657175656e6365223a322c22636f6d7075746174696f6e5f72657475726e6564223a6e756c6c2c226572726f72223a7b226d657373616765223a22466978656420636f6d706c6574652d72657475726e2d696e646578206673796e63206661696c757265222c2274797065223a224f534572726f72227d2c226672616d655f6673796e635f617474656d70746564223a352c226672616d655f6673796e635f72657475726e6564223a342c226672616d655f706f69736f6e6564223a747275652c226c6173745f72657475726e5f736861323536223a2237653332666239626635306263626664613362663338363766303831356137306464343166313966316331306437326430613161623538653737346265626539222c226e616d65223a22636f6d706c6574655f72657475726e5f696e646578222c22706879736963616c5f62797465735f6f62736572766564223a353934322c22736368656d61223a2268657074612e6e61747572616c3430302e6167677265676174652d73746f726167652d6661696c7572652e7632222c227374616765223a226576656e74227d0a",
+        "frame_bytes": 5942,
+        "frame_sha256": "89a8ac8a9769858bae3a5f00c90053aefd74582436cf7bb6c111e7f2dbfc7168",
+        "ordinary_reader_error": {
+          "message": "Storage failure marker forbids a successful readback claim",
+          "type": "ValueError"
+        },
+        "structural_complete_is_not_acknowledged_or_successful": true,
+        "structural_events": [
+          {
+            "data": {
+              "case": "setup",
+              "counts": {
+                "arithmetic": {},
+                "calls": {
+                  "setup:literal": {
+                    "attempted": 0,
+                    "failed": 0,
+                    "refused_before_call": 0,
+                    "requested": 1,
+                    "returned": 0
+                  }
+                },
+                "last_call_id": 1,
+                "logging_errors": [],
+                "open_call_ids": [],
+                "retained_by_role": {},
+                "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+              },
+              "id": 1,
+              "operation": "literal",
+              "parent": null,
+              "phase": "setup",
+              "request": "call_000001_request"
+            },
+            "event_sequence": 1,
+            "tag": "call_intent"
+          },
+          {
+            "data": {
+              "arithmetic": {},
+              "calls": {
+                "setup:literal": {
+                  "attempted": 1,
+                  "failed": 0,
+                  "refused_before_call": 0,
+                  "requested": 1,
+                  "returned": 1
+                }
+              },
+              "last_call_id": 1,
+              "logging_errors": [],
+              "open_call_ids": [],
+              "retained_by_role": {
+                "setup:literal": 1
+              },
+              "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+            },
+            "event_sequence": 2,
+            "tag": "final_actual_counts"
+          },
+          {
+            "data": {
+              "calls": {
+                "1": {
+                  "capture": "call_000001_return",
+                  "case": "setup",
+                  "operation": "literal",
+                  "phase": "setup"
+                }
+              },
+              "captures_attempted": 2,
+              "last_return_sha256": "7e32fb9bf50bcbfda3bf3867f0815a70dd41f19f1c10d72d0a1ab58e774bebe9",
+              "total_raw_bytes": 5194
+            },
+            "event_sequence": 3,
+            "tag": "complete_return_index"
+          }
+        ],
+        "sync_attempts": 2,
+        "sync_returns": 1
+      },
+      "passed": true
+    }
+  ],
+  "literal_returns_are_storage_fixtures_not_scientific_calls": true,
+  "old_numerical_or_storage_qualifications_replayed": 0,
+  "original_fullchain_status_remains": "FAILED",
+  "passed": true,
+  "published_commit": "2b19580b690a29638448ddb9e43c3cbc1845f522",
+  "schema": "hepta.natural400.finalizer-only-qualification.v1",
+  "setup_actual": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "qualification_attempted": 1,
+    "qualification_returned": 1,
+    "storage_modules_imported": true
+  },
+  "source_manifest": "3700fbc53cae70cdf294121a512a83a7decb84d42b64568c1a98c8eae01bee88",
+  "unanticipated_cleanup_errors": [],
+  "work_wall_seconds": 0.7898334471974522
+}

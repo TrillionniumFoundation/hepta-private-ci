@@ -1,0 +1,102 @@
+{
+  "schema": "natural400.saved-window-root-revision-review.v2",
+  "source_manifest_sha256": "ad479f93d1821ea40e3b88ffdfb532f54f675bd14e35370816c1bb213c69434b",
+  "complete_packet": {
+    "bytes": 118503,
+    "sha256": "e39ee879ca756aec32e21d56ff38631e3e0990d90e9fd3085d62c1a5fcfaaf90"
+  },
+  "source_integrity": {
+    "errors": [],
+    "same": [
+      "fresh_io.py",
+      "window_validation.py",
+      "environment_validation.py",
+      "FROZEN_INPUTS.json",
+      "NATIVE_EXTENSION.json"
+    ],
+    "changed": [
+      "capture_validation.py",
+      "run_saved_window.py",
+      "PROTOCOL.json",
+      "SOURCE_MANIFEST.json"
+    ],
+    "source_manifest_sha256": "ad479f93d1821ea40e3b88ffdfb532f54f675bd14e35370816c1bb213c69434b"
+  },
+  "full_minimal_code_diff_reviewed": true,
+  "original_private_windows_returns_tuple_in_published_387": true,
+  "original_row_video_offsets_are_tuple": true,
+  "typed_internal_comparisons_unchanged": true,
+  "explicit_plain_JSON_boundary_projection": "Same original canonical JSON function, only row/trace/video/audio compared to their saved plain JSON counterparts.",
+  "original_failure": {
+    "job": "1a2b3564925-d253-31beb",
+    "source_commit": "2b214a4c1559891a0e728abf638311585ad1e3db",
+    "normal": {
+      "at_unix_ms": 1798305118639,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2b3564925-d253-31beb",
+      "launch_nonce": "87c9f646d9f4c5414e052244fa208e03",
+      "log_bytes": {
+        "stderr": {
+          "seen": 1420,
+          "stored": 1420
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "controls_verified": 8,
+    "all9_original_source_members_unchanged": true,
+    "archive": {
+      "all_SHA_CRC_EOF": true,
+      "bytes": 95874,
+      "members": 30,
+      "original_V2_failed_unchanged": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-saved-range-window-admission-29c21622-20261226-v1/first_readback_v1.original.zip",
+      "sha256": "ae133799c52938ba4ce852c04b55de16952af708fde0282e31e73bd06df0e18a"
+    },
+    "failed_boundary": {
+      "file": "capture_validation.py",
+      "line": 89,
+      "reason": "Original typed tuple was incorrectly checked as list; nested tuple becomes list in separate JSON projection.",
+      "earlier_typed_graph_read_and_order_completed": true,
+      "later_capture_postconditions_not_executed": true,
+      "environment_extension_validation_not_executed": true,
+      "public_export_not_executed": true
+    },
+    "errors": []
+  },
+  "resource_and_network_decoder_constraints_unchanged": true,
+  "source_only_until_actual_publication_and_new_normal": true,
+  "private_body_not_reproduced": true,
+  "ready_integrity": {
+    "errors": [],
+    "source_members": 9,
+    "static_originals": 3,
+    "source_manifest_member_omitted_by_original_publication_template": false,
+    "root_actual_publication_will_include_all9": true,
+    "original_publication_template_members": 9
+  }
+}

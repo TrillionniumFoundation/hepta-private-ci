@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.ndu.root-dense-storage-source-review.v1",
+  "source_manifest_sha256": "529d0a036c1588e4d4c8614f560ff5d5f5a847b7dcce3ae335643543288beaad",
+  "executor_manifest_sha256": "bfe927c69e21f7320a53d0cdea9f44055ac9df8ab483d946c6c1ac55fefe9e47",
+  "full_science_files": 20,
+  "executor_files": 7,
+  "root_full_packet_sha256": "c8e207d38acb12646a790468a16ca8af9c449b9987eb65be66beba1009f5e753",
+  "root_full_read_new_or_changed_source": true,
+  "delta_predecessor_four_files_verified": true,
+  "unchanged_original_reader_and_fraction": true,
+  "cache": "Every independent eligible F64 snapshot reads all current words and hashes them; within-frame aliases retain original graph references; only completed frame content is published for future reuse; same mutable object changes force new words/hash.",
+  "call_protocol": "Each non-tick durable request includes intent and pre-attempt counter snapshot. q_step retains a separate durable intent. requested/attempted/returned/retained remain distinct; incomplete later state is UNKNOWN.",
+  "fixed_cases": [
+    "same_words_new_object",
+    "mutated_same_object",
+    "shape_and_dtype_separation",
+    "unacknowledged_cache_not_published",
+    "request_and_intent_one_commit",
+    "tick_intent_stays_durable",
+    "request_sync_failure_no_attempt",
+    "return_sync_failure_returned_not_acknowledged"
+  ],
+  "expected_injected_fsync_failures": 3,
+  "math_model_calls": 0,
+  "old_Dense_failed_status_unchanged": true,
+  "new_Dense_scientific_matrix_unexecuted": true,
+  "static_normal": {
+    "job_id": "1a2b42882f5-d253-34413",
+    "stdout": 583,
+    "stderr": 0
+  },
+  "static_all32_originals_exact": true,
+  "python_AST_compile_only": 19,
+  "static_archive": {
+    "all_member_SHA_CRC_EOF": true,
+    "bytes": 338850,
+    "members": 33,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1.static.original.zip",
+    "sha256": "5a70e38343037fb42b9e9998ad5dacd922f36e20b606b31c13a89dbe9326475f"
+  },
+  "agent_independent_archive_file_info": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1.static.original.zip",
+    "sha256": "5a70e38343037fb42b9e9998ad5dacd922f36e20b606b31c13a89dbe9326475f",
+    "size": 338850,
+    "version": "2050:56765877:338850:1798318901764991399:1798318901764991399"
+  },
+  "root_duplicate_archive_file_info_completed": false,
+  "root_duplicate_archive_error": "Read-only SSH helper failed 255: mm_receive_fd recvmsg expected received 1 got 0; proxy dialer did not pass back a connection. Original normal result/source identities and executor whole-archive SHA/CRC/EOF remain available.",
+  "actual_pure_cases_before_publication": 0,
+  "resources": {
+    "work_seconds": 60,
+    "child_timeout_seconds": 120,
+    "normal_timeout_seconds": 180,
+    "normal_cpu_quota_percent": 100,
+    "normal_memory_max_bytes": 1073741824,
+    "nice": 15,
+    "child_address_space_bytes": 536870912,
+    "child_cpu_seconds": 60,
+    "per_case_raw_cap_bytes": 1048576,
+    "science_zip_cap_bytes": 33554432,
+    "outer_zip_cap_bytes": 67108864,
+    "minimum_free_disk_bytes": 134217728
+  },
+  "not_claimed": [
+    "Dense full scientific qualification",
+    "600-second runtime guarantee",
+    "hardware cost calibration",
+    "elimination of all storage overhead"
+  ]
+}

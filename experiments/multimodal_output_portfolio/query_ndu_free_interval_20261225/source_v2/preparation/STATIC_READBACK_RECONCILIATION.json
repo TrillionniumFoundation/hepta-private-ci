@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.free_ndu.v2.static_readback.v1",
+  "passed": true,
+  "source_packet_blob": "489c688b9cf3d3aa238faf8628611bf34ee23b94",
+  "science_manifest": "7c0469fc2f8360cdd69c48742f8bea53045a11b97f35824cdabc1477ac814efb",
+  "executor_manifest": "720348b4b6600f7eceb7328a1ee31f2c73d17f953e93348595185036c895c6fd",
+  "actual_job": "1a2b08d49d5-d253-2c09c",
+  "actual_status": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "actual_logs": {
+    "stdout_bytes": 571,
+    "stdout_sha256": "1da1ff9d533e83a1b7615487357386bed111cc6c079668e5af6503bc5d8d106d",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw_readback": [
+    {
+      "name": "STATIC_CHECKS.json",
+      "bytes": 7275,
+      "sha256": "f55dc94cafeabe36b009e82b88fa572f13bead9a82c376e52fef4a5388faafef",
+      "version": "66306:33076130:7275:1798258379927167318:1798258379927167318"
+    },
+    {
+      "name": "FILE_MANIFEST.json",
+      "bytes": 5324,
+      "sha256": "854e49e3800cc4b8d4d15f49074b7c389dcd13acb08789e1a4d5c20d82dc39bb",
+      "version": "66306:33076131:5324:1798258379932167267:1798258379932167267"
+    }
+  ],
+  "source_members_verified": 25,
+  "metadata_members_verified": 7,
+  "all_written_hashes_equal": true,
+  "AST_compile_count": 17,
+  "wall_seconds": 0.07010453403927386,
+  "actual_python": {
+    "executable": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "actual_runtime_identity_calls": 0,
+  "actual_qualification_cases": 0,
+  "actual_coefficient_calls": 0,
+  "imports_of_candidate": 0,
+  "scientific_execution": 0,
+  "first_v1_failure_unmodified": true,
+  "limits": "AST/compile validates syntax only; it is not a test of runtime_identity or the numerical qualification."
+}

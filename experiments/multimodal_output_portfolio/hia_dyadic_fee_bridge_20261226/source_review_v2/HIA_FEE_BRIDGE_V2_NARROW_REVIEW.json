@@ -1,0 +1,665 @@
+{
+  "schema": "hia.exp-fee-bridge.independent-v2-delta-review.v1",
+  "reviewer": "ndu_theory",
+  "status": "NO_DETERMINATE_BLOCKER_IN_REVIEWED_STATIC_SCOPE",
+  "candidate": {
+    "packet_blob": "805836f0c98530787b079f96e2b2f6d9f974b764",
+    "bytes": 395657,
+    "sha256": "ee14043028817d6fba51ef77484e2af27764aeac83b07740ecfc9cecef3310fc",
+    "source_manifest_sha256": "f4d85195b748fefb3e4f322fe9c57e67832966dfccb6e2fe6ab24f0248489bc9",
+    "executor_manifest_sha256": "afb67b36a0e14d0c237d71d9bb9d2dd4dd02194167b18b0ab45c09ee7fa24742"
+  },
+  "predecessor": {
+    "packet": "2058370a7d9030721af097b1528b33890309a006",
+    "review": "603fe96ca2069ee474b1be9c68f787b454fe1370",
+    "status_preserved": "HOLD_V1_ONE_RETURN_RETENTION_FINDING"
+  },
+  "scope": {
+    "source_members_hashed": 39,
+    "manifest_files": 2,
+    "packet_files": 40,
+    "executor_entries_hashed": 25,
+    "unchanged_v1_members_compared": 13,
+    "original_helpers_overlays_compared": 10,
+    "full_text_read": [
+      "qualify_bridge_host.py",
+      "bridge_execution_contract.py",
+      "bridge_host_records.py",
+      "bridge_fresh_native.py",
+      "run_bridge_qualification.py",
+      "execute_bridge_once.py",
+      "bridge_compare.py",
+      "retention.py",
+      "admission.py",
+      "runtime_job_identity.py",
+      "native_checks.py",
+      "artifact_checks.py",
+      "PROTOCOL.json",
+      "COUNT_AND_CAPACITY_AUDIT.json",
+      "EXECUTOR_MANIFEST.json",
+      "LEGACY_SOURCE_BINDINGS.json"
+    ],
+    "reused_prior_review": "Original fee/exp/reference mathematics and exact codecs read in v1; unchanged bytes rechecked. The full 88KB overlay implementation is bound to the previously published original manifest, not newly independently proven here.",
+    "not_read_or_run": [
+      "actual new ELF/object/proof/live mapping (not yet produced)",
+      "all old 1152 native returns",
+      "the old full 54829771-byte archive",
+      "actual new host50/native28 outcome",
+      "new source AST/import/execution"
+    ]
+  },
+  "findings": [
+    {
+      "id": "HIA-BRIDGE-RET-1",
+      "old_status": "blocking in v1",
+      "new_status": "closed by exact source delta",
+      "evidence": "qualify_bridge_host.save removes only check() before clone/retain, replacing it with a comment; all other qualifier bytes equal v1. start and exp/prepare compute-admission checks remain. New ExactRecords.retain has no deadline check after computation.",
+      "limit": "An I/O failure may still prevent retention; it is recorded as failure rather than complete."
+    }
+  ],
+  "checks": [
+    "All source and executor member byte counts and SHA256 matched.",
+    "Current 13 inherited v1 members are byte-identical; original ten helpers/overlays match ORIGINAL_GATE_SOURCE_MANIFEST.json.",
+    "Actual build_one directly supplies newly assembled Core, emitted object, compiled final ELF and returned fresh proof to original sealed_load; old proof is used only for original checker-source identity, not as the item passed to loading.",
+    "complete_proof checks all five obligation rows and exact subject. Same-run freshness is enforced by call flow, not by trusting arbitrary serialized report fields.",
+    "sealed_load writes a fresh memfd, seals it, performs live image binding and compares actual image_binding to the just-returned proof before any entry call.",
+    "run_28 reuses only the 28 saved host arguments. It does not repeat exp or call old native/mutant/reference matrices.",
+    "Each native return is persisted before passive comparison; actual computation/retention/comparison counters are separate.",
+    "Static control-flow count: host exact records 288 plus native comparison records 56 =344; fixed Store calls total63. 50 cases, one proof/five obligations and28 native are plans, not observed passes.",
+    "Child success requires exact ledgers and independent finalizers. Outer also requires actual child exit0, source/environment/publication/job binding, no failure/finalization errors, complete inventory/member hashes and full archive verification.",
+    "Caller/child limits, same-job observation, source snapshot and original environment reuse are explicit; no cross-environment or cached-proof permission inferred."
+  ],
+  "scope_limits": [
+    "Does not authenticate a real visible successor probability, child moments or an owned carried parent promise. d<=256 remains a mathematical input restriction.",
+    "Return0 means this conservative integer upper gate was not proved, not infeasibility of the original risk problem; return1 is conditional on upstream semantic authentication.",
+    "Named arithmetic counters exclude Fraction/gcd/serialization internals; total CPU/wall remains bounded by the executor contract.",
+    "Static record-size allowances are conservative shape estimates, not measured sizes or guarantees that arbitrary I/O failures can be completely retained.",
+    "Archive/OS I/O are not hard real-time completion guarantees. Unknown/failed actual runs cannot acquire planned counts.",
+    "This review does not authorize execution or change any Git reference."
+  ],
+  "identity_rows": [
+    {
+      "name": "AUTHOR_STATIC_REVIEW.json",
+      "expected": {
+        "bytes": 7012,
+        "sha256": "d6b4b35984d5ebc2e80d4eebd2b3da0ae0ac913681e498bb6c19fc22efe61ce8"
+      },
+      "actual": {
+        "bytes": 7012,
+        "sha256": "d6b4b35984d5ebc2e80d4eebd2b3da0ae0ac913681e498bb6c19fc22efe61ce8"
+      },
+      "ok": true
+    },
+    {
+      "name": "COUNT_AND_CAPACITY_AUDIT.json",
+      "expected": {
+        "bytes": 4290,
+        "sha256": "4607cfffb4e5b8ad4c95a396f39e5839cc78679d9942d5ba5b15097708427cab"
+      },
+      "actual": {
+        "bytes": 4290,
+        "sha256": "4607cfffb4e5b8ad4c95a396f39e5839cc78679d9942d5ba5b15097708427cab"
+      },
+      "ok": true
+    },
+    {
+      "name": "EXECUTOR_MANIFEST.json",
+      "expected": {
+        "bytes": 3965,
+        "sha256": "afb67b36a0e14d0c237d71d9bb9d2dd4dd02194167b18b0ab45c09ee7fa24742"
+      },
+      "actual": {
+        "bytes": 3965,
+        "sha256": "afb67b36a0e14d0c237d71d9bb9d2dd4dd02194167b18b0ab45c09ee7fa24742"
+      },
+      "ok": true
+    },
+    {
+      "name": "LEGACY_SOURCE_BINDINGS.json",
+      "expected": {
+        "bytes": 3908,
+        "sha256": "669edef277f3d80c1b2d0c759292a26b73e2e7d63904b9aef8f0a2541d065a66"
+      },
+      "actual": {
+        "bytes": 3908,
+        "sha256": "669edef277f3d80c1b2d0c759292a26b73e2e7d63904b9aef8f0a2541d065a66"
+      },
+      "ok": true
+    },
+    {
+      "name": "ORIGINAL_ENVIRONMENT_LOCK.json",
+      "expected": {
+        "bytes": 1701,
+        "sha256": "226da12021e4c1fd37bb9191d5530935bb6df0c5bb2390a771f3273fd2b3495f"
+      },
+      "actual": {
+        "bytes": 1701,
+        "sha256": "226da12021e4c1fd37bb9191d5530935bb6df0c5bb2390a771f3273fd2b3495f"
+      },
+      "ok": true
+    },
+    {
+      "name": "ORIGINAL_GATE_PROOF.json",
+      "expected": {
+        "bytes": 19178,
+        "sha256": "6a6ad9d37f30563f573c2ec932100982db69c49b55e57686fd3409d6266d7d1c"
+      },
+      "actual": {
+        "bytes": 19178,
+        "sha256": "6a6ad9d37f30563f573c2ec932100982db69c49b55e57686fd3409d6266d7d1c"
+      },
+      "ok": true
+    },
+    {
+      "name": "ORIGINAL_GATE_RESULT.json",
+      "expected": {
+        "bytes": 1829,
+        "sha256": "fd1222ede2fd1a4bf44077b7c537f9dfa5d209f3bfc26849be2ca150ca560ecf"
+      },
+      "actual": {
+        "bytes": 1829,
+        "sha256": "fd1222ede2fd1a4bf44077b7c537f9dfa5d209f3bfc26849be2ca150ca560ecf"
+      },
+      "ok": true
+    },
+    {
+      "name": "ORIGINAL_GATE_ROOT_READBACK.json",
+      "expected": {
+        "bytes": 3762,
+        "sha256": "eb86b7058a2feb87a0340bc67212baac73b0e2cfd17f1d0067065ff265e218bc"
+      },
+      "actual": {
+        "bytes": 3762,
+        "sha256": "eb86b7058a2feb87a0340bc67212baac73b0e2cfd17f1d0067065ff265e218bc"
+      },
+      "ok": true
+    },
+    {
+      "name": "ORIGINAL_GATE_SOURCE_MANIFEST.json",
+      "expected": {
+        "bytes": 3995,
+        "sha256": "55535f4f1e96978857ab48f4ba37fe5c5da54e9214b84b013ddbc5c1e6c1f188"
+      },
+      "actual": {
+        "bytes": 3995,
+        "sha256": "55535f4f1e96978857ab48f4ba37fe5c5da54e9214b84b013ddbc5c1e6c1f188"
+      },
+      "ok": true
+    },
+    {
+      "name": "PLAN.json",
+      "expected": {
+        "bytes": 5034,
+        "sha256": "362752aebc08c16da0613ca58d6debda1e1786ef12f0c3dec01de626d219bb81"
+      },
+      "actual": {
+        "bytes": 5034,
+        "sha256": "362752aebc08c16da0613ca58d6debda1e1786ef12f0c3dec01de626d219bb81"
+      },
+      "ok": true
+    },
+    {
+      "name": "PROTOCOL.json",
+      "expected": {
+        "bytes": 8345,
+        "sha256": "913e42ad1f0336e3120d84aa13d23fd44343a090ce99ef399826415faff44c2c"
+      },
+      "actual": {
+        "bytes": 8345,
+        "sha256": "913e42ad1f0336e3120d84aa13d23fd44343a090ce99ef399826415faff44c2c"
+      },
+      "ok": true
+    },
+    {
+      "name": "PROVENANCE.json",
+      "expected": {
+        "bytes": 8354,
+        "sha256": "999a4044905debd5af92f74ce9a299a624807868120c179179ab6893cc080e9b"
+      },
+      "actual": {
+        "bytes": 8354,
+        "sha256": "999a4044905debd5af92f74ce9a299a624807868120c179179ab6893cc080e9b"
+      },
+      "ok": true
+    },
+    {
+      "name": "PURE18_SUCCESS_BINDING.json",
+      "expected": {
+        "bytes": 9497,
+        "sha256": "e76f10755052b2da053da5fed63e2e87a749fc7f4fe472699f7663b0eba04ae2"
+      },
+      "actual": {
+        "bytes": 9497,
+        "sha256": "e76f10755052b2da053da5fed63e2e87a749fc7f4fe472699f7663b0eba04ae2"
+      },
+      "ok": true
+    },
+    {
+      "name": "REVISION_V2.json",
+      "expected": {
+        "bytes": 3880,
+        "sha256": "1d70083648f8068ea700e50c8ab79c2bc2c89ee1a65b6d8d3873901f8641b160"
+      },
+      "actual": {
+        "bytes": 3880,
+        "sha256": "1d70083648f8068ea700e50c8ab79c2bc2c89ee1a65b6d8d3873901f8641b160"
+      },
+      "ok": true
+    },
+    {
+      "name": "RUN_AND_NATIVE_PLAN_ZH.md",
+      "expected": {
+        "bytes": 6752,
+        "sha256": "2ff1a4ba96ad971df3bf38666f741ef8c6ec45435fab2b4eca7deca8887036b0"
+      },
+      "actual": {
+        "bytes": 6752,
+        "sha256": "2ff1a4ba96ad971df3bf38666f741ef8c6ec45435fab2b4eca7deca8887036b0"
+      },
+      "ok": true
+    },
+    {
+      "name": "THEORY_ZH.md",
+      "expected": {
+        "bytes": 10158,
+        "sha256": "e7bbf2685458746f126babc1882e1f06eb7e929a90a593091ce253696046cc0b"
+      },
+      "actual": {
+        "bytes": 10158,
+        "sha256": "e7bbf2685458746f126babc1882e1f06eb7e929a90a593091ce253696046cc0b"
+      },
+      "ok": true
+    },
+    {
+      "name": "admission.py",
+      "expected": {
+        "bytes": 8290,
+        "sha256": "0bf06a5be6d7a78fd8399518449e418d60e5dbccb14857843c99184dab985491"
+      },
+      "actual": {
+        "bytes": 8290,
+        "sha256": "0bf06a5be6d7a78fd8399518449e418d60e5dbccb14857843c99184dab985491"
+      },
+      "ok": true
+    },
+    {
+      "name": "artifact_checks.py",
+      "expected": {
+        "bytes": 7676,
+        "sha256": "f4f8f93408d31447303cc536f8904a8072127785962814e6c7592bb7b7a35919"
+      },
+      "actual": {
+        "bytes": 7676,
+        "sha256": "f4f8f93408d31447303cc536f8904a8072127785962814e6c7592bb7b7a35919"
+      },
+      "ok": true
+    },
+    {
+      "name": "bridge_cases.py",
+      "expected": {
+        "bytes": 1993,
+        "sha256": "6ade9e48c66ac3cb8f13f22d54bc91d21747dd8c2f073e85e10610d4c9d88b0d"
+      },
+      "actual": {
+        "bytes": 1993,
+        "sha256": "6ade9e48c66ac3cb8f13f22d54bc91d21747dd8c2f073e85e10610d4c9d88b0d"
+      },
+      "ok": true
+    },
+    {
+      "name": "bridge_compare.py",
+      "expected": {
+        "bytes": 3460,
+        "sha256": "192c037d675cdcbe23a82564960186e59ab037cb304f244b4f1328af66339a17"
+      },
+      "actual": {
+        "bytes": 3460,
+        "sha256": "192c037d675cdcbe23a82564960186e59ab037cb304f244b4f1328af66339a17"
+      },
+      "ok": true
+    },
+    {
+      "name": "bridge_exact_records.py",
+      "expected": {
+        "bytes": 4848,
+        "sha256": "9f424686e995b5e64db9c33cabe9233fd6a9b685ac5fd8ebb27a3c573e03a048"
+      },
+      "actual": {
+        "bytes": 4848,
+        "sha256": "9f424686e995b5e64db9c33cabe9233fd6a9b685ac5fd8ebb27a3c573e03a048"
+      },
+      "ok": true
+    },
+    {
+      "name": "bridge_execution_contract.py",
+      "expected": {
+        "bytes": 2488,
+        "sha256": "ea80756681a239d1d20790fa2529af98a0b15be0ba1e36bb54b39d35c141c87e"
+      },
+      "actual": {
+        "bytes": 2488,
+        "sha256": "ea80756681a239d1d20790fa2529af98a0b15be0ba1e36bb54b39d35c141c87e"
+      },
+      "ok": true
+    },
+    {
+      "name": "bridge_fresh_native.py",
+      "expected": {
+        "bytes": 4324,
+        "sha256": "7e15f2139dc00d6b7ea12d1d9a6fc19d63f89ee50e555cdce62e4b96421039a2"
+      },
+      "actual": {
+        "bytes": 4324,
+        "sha256": "7e15f2139dc00d6b7ea12d1d9a6fc19d63f89ee50e555cdce62e4b96421039a2"
+      },
+      "ok": true
+    },
+    {
+      "name": "bridge_host_records.py",
+      "expected": {
+        "bytes": 1842,
+        "sha256": "f512a359965f22d43fc9b2fade205ccf40bf720201507d5baefe7de479550479"
+      },
+      "actual": {
+        "bytes": 1842,
+        "sha256": "f512a359965f22d43fc9b2fade205ccf40bf720201507d5baefe7de479550479"
+      },
+      "ok": true
+    },
+    {
+      "name": "execute_bridge_once.py",
+      "expected": {
+        "bytes": 16345,
+        "sha256": "176c8c91769b2b2b78518369251a6bd573167725d81d9de44e9560e79ecd036e"
+      },
+      "actual": {
+        "bytes": 16345,
+        "sha256": "176c8c91769b2b2b78518369251a6bd573167725d81d9de44e9560e79ecd036e"
+      },
+      "ok": true
+    },
+    {
+      "name": "fee_budget_bridge.py",
+      "expected": {
+        "bytes": 7302,
+        "sha256": "d07cc28125190b7f2ccbeb560f74ebd74594ad77abb207a630a83878e3f7d1cd"
+      },
+      "actual": {
+        "bytes": 7302,
+        "sha256": "d07cc28125190b7f2ccbeb560f74ebd74594ad77abb207a630a83878e3f7d1cd"
+      },
+      "ok": true
+    },
+    {
+      "name": "gate_reference.py",
+      "expected": {
+        "bytes": 5280,
+        "sha256": "2ba3ff74812c9091c7f194947e58811729301ca9e8d25945e4122dd671071c0a"
+      },
+      "actual": {
+        "bytes": 5280,
+        "sha256": "2ba3ff74812c9091c7f194947e58811729301ca9e8d25945e4122dd671071c0a"
+      },
+      "ok": true
+    },
+    {
+      "name": "image_coordinate_exact_gate.py",
+      "expected": {
+        "bytes": 9022,
+        "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e"
+      },
+      "actual": {
+        "bytes": 9022,
+        "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e"
+      },
+      "ok": true
+    },
+    {
+      "name": "mutations.py",
+      "expected": {
+        "bytes": 2835,
+        "sha256": "9a2f4eb98613c63aa07a2e3bf7d0f884dc588c4ba8ce31d2947ca598624c9565"
+      },
+      "actual": {
+        "bytes": 2835,
+        "sha256": "9a2f4eb98613c63aa07a2e3bf7d0f884dc588c4ba8ce31d2947ca598624c9565"
+      },
+      "ok": true
+    },
+    {
+      "name": "native_checks.py",
+      "expected": {
+        "bytes": 5724,
+        "sha256": "798ded8a3f1b59be249f8668a2869ced5647605ecf382a0d873fde131cd7dccc"
+      },
+      "actual": {
+        "bytes": 5724,
+        "sha256": "798ded8a3f1b59be249f8668a2869ced5647605ecf382a0d873fde131cd7dccc"
+      },
+      "ok": true
+    },
+    {
+      "name": "overlay/hepta/hia_safe_core.py",
+      "expected": {
+        "bytes": 60220,
+        "sha256": "ed51279c3a894ab8d426fa33a36966770f696652358df2f10a8f0caa59b1e17c"
+      },
+      "actual": {
+        "bytes": 60220,
+        "sha256": "ed51279c3a894ab8d426fa33a36966770f696652358df2f10a8f0caa59b1e17c"
+      },
+      "ok": true
+    },
+    {
+      "name": "overlay/hepta/hia_safe_core_x64.py",
+      "expected": {
+        "bytes": 28809,
+        "sha256": "7daf8c6f29ee80719b90c21dad6ecb02e0a915e18db9b95dce5629b0124c2303"
+      },
+      "actual": {
+        "bytes": 28809,
+        "sha256": "7daf8c6f29ee80719b90c21dad6ecb02e0a915e18db9b95dce5629b0124c2303"
+      },
+      "ok": true
+    },
+    {
+      "name": "probe_sources.py",
+      "expected": {
+        "bytes": 2858,
+        "sha256": "0afa18d8b6a88b48b3e4e2f18f306aa301d3997e911bcb20f4f216441f36ac54"
+      },
+      "actual": {
+        "bytes": 2858,
+        "sha256": "0afa18d8b6a88b48b3e4e2f18f306aa301d3997e911bcb20f4f216441f36ac54"
+      },
+      "ok": true
+    },
+    {
+      "name": "qualification_cases.py",
+      "expected": {
+        "bytes": 3915,
+        "sha256": "3063f0c9b29959ad12e7fbe596c26a1e82107b257d5af79d99fb536b37ea42b5"
+      },
+      "actual": {
+        "bytes": 3915,
+        "sha256": "3063f0c9b29959ad12e7fbe596c26a1e82107b257d5af79d99fb536b37ea42b5"
+      },
+      "ok": true
+    },
+    {
+      "name": "qualify_bridge_host.py",
+      "expected": {
+        "bytes": 7765,
+        "sha256": "29a4252ec39d5cdf69210bd90ef66c15218daebc6c0d018701c96e3910b0d2d1"
+      },
+      "actual": {
+        "bytes": 7765,
+        "sha256": "29a4252ec39d5cdf69210bd90ef66c15218daebc6c0d018701c96e3910b0d2d1"
+      },
+      "ok": true
+    },
+    {
+      "name": "retention.py",
+      "expected": {
+        "bytes": 3529,
+        "sha256": "d0a3dfb8cdc77e72381177f54c345343e83826a1c42e0f8c6b419e0f26f77531"
+      },
+      "actual": {
+        "bytes": 3529,
+        "sha256": "d0a3dfb8cdc77e72381177f54c345343e83826a1c42e0f8c6b419e0f26f77531"
+      },
+      "ok": true
+    },
+    {
+      "name": "risk_budget_general.hia",
+      "expected": {
+        "bytes": 2343,
+        "sha256": "91713e5682eff82718ce9b49af450eb49eceeef0148831fab64fa23a86d59611"
+      },
+      "actual": {
+        "bytes": 2343,
+        "sha256": "91713e5682eff82718ce9b49af450eb49eceeef0148831fab64fa23a86d59611"
+      },
+      "ok": true
+    },
+    {
+      "name": "run_bridge_qualification.py",
+      "expected": {
+        "bytes": 11046,
+        "sha256": "9a46ca351014afff26893df1a07b8cea71edbdc2495f467512afd97861962407"
+      },
+      "actual": {
+        "bytes": 11046,
+        "sha256": "9a46ca351014afff26893df1a07b8cea71edbdc2495f467512afd97861962407"
+      },
+      "ok": true
+    },
+    {
+      "name": "runtime_job_identity.py",
+      "expected": {
+        "bytes": 2016,
+        "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689"
+      },
+      "actual": {
+        "bytes": 2016,
+        "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689"
+      },
+      "ok": true
+    }
+  ],
+  "original_helper_rows": [
+    {
+      "name": "admission.py",
+      "bytes": 8290,
+      "sha256": "0bf06a5be6d7a78fd8399518449e418d60e5dbccb14857843c99184dab985491",
+      "original": {
+        "bytes": 8290,
+        "sha256": "0bf06a5be6d7a78fd8399518449e418d60e5dbccb14857843c99184dab985491"
+      },
+      "matches_original": true
+    },
+    {
+      "name": "retention.py",
+      "bytes": 3529,
+      "sha256": "d0a3dfb8cdc77e72381177f54c345343e83826a1c42e0f8c6b419e0f26f77531",
+      "original": {
+        "bytes": 3529,
+        "sha256": "d0a3dfb8cdc77e72381177f54c345343e83826a1c42e0f8c6b419e0f26f77531"
+      },
+      "matches_original": true
+    },
+    {
+      "name": "runtime_job_identity.py",
+      "bytes": 2016,
+      "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689",
+      "original": {
+        "bytes": 2016,
+        "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689"
+      },
+      "matches_original": true
+    },
+    {
+      "name": "artifact_checks.py",
+      "bytes": 7676,
+      "sha256": "f4f8f93408d31447303cc536f8904a8072127785962814e6c7592bb7b7a35919",
+      "original": {
+        "bytes": 7676,
+        "sha256": "f4f8f93408d31447303cc536f8904a8072127785962814e6c7592bb7b7a35919"
+      },
+      "matches_original": true
+    },
+    {
+      "name": "native_checks.py",
+      "bytes": 5724,
+      "sha256": "798ded8a3f1b59be249f8668a2869ced5647605ecf382a0d873fde131cd7dccc",
+      "original": {
+        "bytes": 5724,
+        "sha256": "798ded8a3f1b59be249f8668a2869ced5647605ecf382a0d873fde131cd7dccc"
+      },
+      "matches_original": true
+    },
+    {
+      "name": "probe_sources.py",
+      "bytes": 2858,
+      "sha256": "0afa18d8b6a88b48b3e4e2f18f306aa301d3997e911bcb20f4f216441f36ac54",
+      "original": {
+        "bytes": 2858,
+        "sha256": "0afa18d8b6a88b48b3e4e2f18f306aa301d3997e911bcb20f4f216441f36ac54"
+      },
+      "matches_original": true
+    },
+    {
+      "name": "qualification_cases.py",
+      "bytes": 3915,
+      "sha256": "3063f0c9b29959ad12e7fbe596c26a1e82107b257d5af79d99fb536b37ea42b5",
+      "original": {
+        "bytes": 3915,
+        "sha256": "3063f0c9b29959ad12e7fbe596c26a1e82107b257d5af79d99fb536b37ea42b5"
+      },
+      "matches_original": true
+    },
+    {
+      "name": "mutations.py",
+      "bytes": 2835,
+      "sha256": "9a2f4eb98613c63aa07a2e3bf7d0f884dc588c4ba8ce31d2947ca598624c9565",
+      "original": {
+        "bytes": 2835,
+        "sha256": "9a2f4eb98613c63aa07a2e3bf7d0f884dc588c4ba8ce31d2947ca598624c9565"
+      },
+      "matches_original": true
+    },
+    {
+      "name": "overlay/hepta/hia_safe_core.py",
+      "bytes": 60220,
+      "sha256": "ed51279c3a894ab8d426fa33a36966770f696652358df2f10a8f0caa59b1e17c",
+      "original": {
+        "bytes": 60220,
+        "sha256": "ed51279c3a894ab8d426fa33a36966770f696652358df2f10a8f0caa59b1e17c"
+      },
+      "matches_original": true
+    },
+    {
+      "name": "overlay/hepta/hia_safe_core_x64.py",
+      "bytes": 28809,
+      "sha256": "7daf8c6f29ee80719b90c21dad6ecb02e0a915e18db9b95dce5629b0124c2303",
+      "original": {
+        "bytes": 28809,
+        "sha256": "7daf8c6f29ee80719b90c21dad6ecb02e0a915e18db9b95dce5629b0124c2303"
+      },
+      "matches_original": true
+    }
+  ],
+  "actual_review_actions": {
+    "github_fetch": true,
+    "text_compare": true,
+    "metadata_hash": true,
+    "ast": 0,
+    "imports": 0,
+    "exp": 0,
+    "proof": 0,
+    "native": 0,
+    "models": 0,
+    "rog": 0,
+    "refs_changed": 0
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "ndu.walsh-endpoint.independent-narrow-source-review.v1",
+  "reviewer": "repo_audit",
+  "decision": "NO_CONFIRMED_BLOCKER_IN_THE_THREE_READ_MODULES",
+  "review_timing": "Post-publication source review. Author reports the first outer attempt failed at its disk gate before child/pure/tree/native work; that failure is preserved. This review does not certify or relabel any actual execution.",
+  "source_publication_reported_by_author": "e139aa0f",
+  "source_overlay_reported_by_author": {
+    "bytes": 173238,
+    "sha256": "935f5d2bc6f2bd1cc8887c94ceab86c7aa33149a3c3306e52c5fdd60591f574f",
+    "whole_overlay_not_read_in_this_narrow_review": true
+  },
+  "actual_sources_read": [
+    {
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source/research/endpoint_recovery.py",
+      "bytes": 10487,
+      "sha256": "367e065eef2e4ee72971137247ffdece5a8fad72eb9d6931a729b6294bc6403c"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source/research/endpoint_proposals.py",
+      "bytes": 4958,
+      "sha256": "322f1d89e34d7e95deddb4c5beea24730a62f3a1793eece4c6559d5673d65570"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source/research/endpoint_success.py",
+      "bytes": 4467,
+      "sha256": "9523b237891151d75b7c0d24aeeb43a4e939e9b112d074f6427140f1ced934c4"
+    }
+  ],
+  "method": {
+    "complete_UTF8_source_reads": 3,
+    "complete_file_SHA_verified": true,
+    "imports": 0,
+    "compiles": 0,
+    "model_calls": 0,
+    "native_commands": 0,
+    "old_result_payload_reads": 0,
+    "new_targets_or_eval_reads": 0,
+    "source_mutations": 0,
+    "Git_ref_mutations": 0
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "file": "endpoint_recovery.py",
+      "lines": [
+        29,
+        78
+      ],
+      "status": "CONSISTENT",
+      "statement": "The recovered predecessor is a fixed successful v2 root/commit/job, with exactly six metadata inputs and a separately fixed complete frame identity. Original source-after, inner/outer PASSED and no-finalization-error conditions are required. Complete frame bytes are hashed before projection and again afterward.",
+      "limit": "This is normal file/source identity enforcement. It is not an adversarial-memory security proof, and the literal predecessor pins remain subject to the frozen caller binding."
+    },
+    {
+      "id": "R2",
+      "file": "endpoint_recovery.py",
+      "lines": [
+        80,
+        133
+      ],
+      "status": "CONSISTENT",
+      "statement": "The extension and flattened-gradient returns each require a unique completed operation with the matching numbered capture. The five objective operations are searched by their real operation/phase; the earliest is then required to equal the original saved base_objective and base_tree identities. A changed operation order cannot silently select another tree because these identity checks reject it.",
+      "limit": "No new Tree or old physical forward is reconstructed by this module. Only saved typed captures are projected."
+    },
+    {
+      "id": "R3",
+      "file": "endpoint_recovery.py",
+      "lines": [
+        116,
+        167
+      ],
+      "status": "CONSISTENT",
+      "statement": "Owner identity, N2 embedding/missing words, packet identities, kernel source identity, all 21 paths of saved G/M arrays, complete four-head anchors/coefficients, and the two original initial-fee words are checked against the supplied fixed fixture. The whole saved twenty-block gradient is admitted through the original parameter interface.",
+      "limit": "I read these call sites, not the imported parameter/admission implementation or the actual prior frame payload in this review."
+    },
+    {
+      "id": "P1",
+      "file": "endpoint_proposals.py",
+      "lines": [
+        11,
+        55
+      ],
+      "status": "CONSISTENT",
+      "statement": "There are exactly three fixed steps 2^-7, 2^-8, 2^-9. Per-block gradient scaling avoids direct unbounded squared-norm formation, admits finite results, and then clips to the declared initial-gain/mix and original parameter boxes. This is a finite proposal mechanism, not a claim that a step must improve the objective.",
+      "limit": "F64 rounding and clipping can change the mathematical direction; every resulting candidate still needs its complete new objective evaluation. No production parameter is adopted here."
+    },
+    {
+      "id": "P2",
+      "file": "endpoint_proposals.py",
+      "lines": [
+        57,
+        82
+      ],
+      "status": "CONSISTENT",
+      "statement": "The candidate leaf extension uses the authenticated saved head anchors and original fixed coefficients, with the same arithmetic order noted in source, and rejects values outside [0,1]. Candidate eligibility also requires its fee check and the fixed saved-return margin comparison.",
+      "limit": "The continuous extension and the independently named moment diagnostic are not actual hard-codec quality/CE. The code explicitly sets actual_hard_CE_eligible and production_adopted to false."
+    },
+    {
+      "id": "P3",
+      "file": "endpoint_proposals.py",
+      "lines": [
+        84,
+        97
+      ],
+      "status": "CONSISTENT",
+      "statement": "Selection requires all three ordered reports and all complete/fee flags. It starts from the original baseline, accepts only eligible strict improvements, and uses strict greater-than for deterministic first-in-menu tie retention. Its output is a proposed research checkpoint with zero committed training updates and no automatic adoption.",
+      "limit": "This finite three-step menu is not a global optimum over the parameter box or all neural policies."
+    },
+    {
+      "id": "S1",
+      "file": "endpoint_success.py",
+      "lines": [
+        15,
+        75
+      ],
+      "status": "CONSISTENT",
+      "statement": "The outer validator requires successful child finalization, fixed result/source/steps/margin, all sixteen pure groups, the exact research-only scope, and complete endpoint reports. It recomputes every saved-word comparison and the selected menu result instead of trusting the inner eligibility/selection fields.",
+      "limit": "The second comparison uses the same imported compare_saved_returns predicate. This is an independent consumer recomputation, not a second independent mathematical algorithm. The predicate body and pure fixtures were not reread here."
+    },
+    {
+      "id": "S2",
+      "file": "endpoint_success.py",
+      "lines": [
+        56,
+        75
+      ],
+      "status": "CONSISTENT_WITH_EXPLICIT_SCOPE_LIMIT",
+      "statement": "The validator requires total named calls 1335, 26 role entries, equal requested/attempted/returned and retained counts for every entry, no failures/refusals/open calls/logging errors, and the declared HELLO:1/LINEARIZE:60/QUIT:1 native counts.",
+      "limit": "These are required execution-result gates, not actual completed counts in this source review. The exact per-role expected matrix and the outer native-command evidence must still be checked by the frozen study/runner/executor; those modules were outside this three-file review."
+    }
+  ],
+  "unreviewed_dependencies": [
+    "integration_io.py",
+    "integration_inputs.py",
+    "natural400_retained_words.py",
+    "n4_return_pack.py",
+    "n4_return_reader.py",
+    "walsh_tree_parameters.py",
+    "finite_step_checks.py",
+    "study/runner/executor and the full 110-file closure"
+  ],
+  "execution_scope": {
+    "new_dynamic_trees_planned": 3,
+    "new_native_LINEARIZE_planned": 60,
+    "new_VJP_planned": 0,
+    "new_FD_claimed_by_author": 0,
+    "new_hard_codec_target_eval_planned": 0,
+    "actual_new_scientific_execution_by_reviewer": 0
+  },
+  "preservation_scope": "Source was read through normal configured h only. No old FAILED record, source, fixed matrix, budget or checkpoint was changed. A later fresh output/key authorization is the parent's decision; this receipt authorizes no run.",
+  "required_interpretation": "A positive saved-word NDU result would certify only the fixed completed continuous-leaf research menu under the frozen scorer and fees. It cannot by itself certify hard CE eligibility, natural held-out generalization, a full neural optimum, or deployment adoption."
+}

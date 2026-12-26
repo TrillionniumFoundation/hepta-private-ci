@@ -1,0 +1,11 @@
+--- 8e5947/qualification_semantics.py
++++ revision2/qualification_semantics.py
+@@ -26,7 +26,7 @@
+     fixed = owners['fixed_00_11_support']
+     possible = tuple(sorted(fixed.admitted.histories))
+     retain('FIXED_SUPPORT', {'histories': possible, 'true_maximum_query_path_work': 3,
+-                             'invalid_unconditional_splice_work': 1+1+4})
++                             'excluded_histories': ('h01', 'h10')})
+     if possible != ('h', 'h0', 'h00', 'h1', 'h11'):
+         raise AssertionError('The fixed00/11 laws were switched between histories')
+     deep = next(r for r in fixed.records if r.action_id == 'query'

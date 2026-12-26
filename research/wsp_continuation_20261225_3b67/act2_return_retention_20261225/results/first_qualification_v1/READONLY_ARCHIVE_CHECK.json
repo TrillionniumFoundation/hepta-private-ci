@@ -1,0 +1,843 @@
+{
+  "actual_h_status_exit0_durable": true,
+  "actual_job_id": "1a2afe272cf-d253-2af45",
+  "all_nested_manifests_verified": true,
+  "archive_members": 310,
+  "candidate_imports": 0,
+  "complete_archived_and_disk_bytes_verified": true,
+  "counts": {
+    "A_linear_intents": 15,
+    "A_linear_returns": 14,
+    "B_linear_intents": 9,
+    "B_linear_returns": 9,
+    "base_hook_returns": 16,
+    "head_intents": 16,
+    "head_returns": 7,
+    "tensor_serializations": 70
+  },
+  "executor_manifest": "f9dc8f0ae76c2a0b02829806e161873c82ca4ecd93885e390f65c6f75a2973aa",
+  "executor_payloads": 4,
+  "fixtures": [
+    {
+      "accepted_returns": 4,
+      "complete_return_records": 4,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": null,
+      "fixture": "success",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 4
+    },
+    {
+      "accepted_returns": 0,
+      "complete_return_records": 1,
+      "counts": {
+        "A_linear_intents": 0,
+        "A_linear_returns": 0,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 1
+      },
+      "error": {
+        "message": "single actual base return",
+        "type": "ValueError"
+      },
+      "fixture": "base_shape",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 1
+    },
+    {
+      "accepted_returns": 1,
+      "complete_return_records": 2,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "finite materialized adapter output",
+        "type": "ValueError"
+      },
+      "fixture": "A_shape",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 2
+    },
+    {
+      "accepted_returns": 1,
+      "complete_return_records": 2,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "finite materialized adapter output",
+        "type": "ValueError"
+      },
+      "fixture": "A_nonfinite",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 2
+    },
+    {
+      "accepted_returns": 2,
+      "complete_return_records": 3,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 5
+      },
+      "error": {
+        "message": "finite materialized adapter output",
+        "type": "ValueError"
+      },
+      "fixture": "B_shape",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 3
+    },
+    {
+      "accepted_returns": 2,
+      "complete_return_records": 3,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 5
+      },
+      "error": {
+        "message": "finite materialized adapter output",
+        "type": "ValueError"
+      },
+      "fixture": "B_nonfinite",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 3
+    },
+    {
+      "accepted_returns": 3,
+      "complete_return_records": 4,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "one actual eager base/A/B/head chain",
+        "type": "ValueError"
+      },
+      "fixture": "head_shape",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 4
+    },
+    {
+      "accepted_returns": 3,
+      "complete_return_records": 4,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "one actual eager base/A/B/head chain",
+        "type": "ValueError"
+      },
+      "fixture": "head_nonfinite",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 4
+    },
+    {
+      "accepted_returns": 3,
+      "complete_return_records": 4,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "one actual eager base/A/B/head chain",
+        "type": "ValueError"
+      },
+      "fixture": "head_order",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 4
+    },
+    {
+      "accepted_returns": 3,
+      "complete_return_records": 4,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "actual original/restored logits identity",
+        "type": "ValueError"
+      },
+      "fixture": "head_bytes",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 4
+    },
+    {
+      "accepted_returns": 1,
+      "complete_return_records": 1,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 0,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 2
+      },
+      "error": {
+        "message": "synthetic operator raised before any A return",
+        "type": "OSError"
+      },
+      "fixture": "A_throws",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 1
+    },
+    {
+      "accepted_returns": 1,
+      "complete_return_records": 1,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "synthetic capture failure after returned metadata",
+        "type": "RuntimeError"
+      },
+      "fixture": "A_capture_fails",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 2
+    },
+    {
+      "accepted_returns": 4,
+      "complete_return_records": 4,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": null,
+      "fixture": "short_write_success",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 11
+      },
+      "observed_returns": 4
+    },
+    {
+      "accepted_returns": 1,
+      "complete_return_records": 1,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "synthetic write failure after two retained bytes",
+        "type": "OSError"
+      },
+      "fixture": "A_partial_write_fails",
+      "io_counts": {
+        "partial_write_bytes": 2,
+        "short_write_calls": 0
+      },
+      "observed_returns": 2
+    },
+    {
+      "accepted_returns": 3,
+      "complete_return_records": 4,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 1,
+        "B_linear_returns": 1,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 1,
+        "tensor_serializations": 6
+      },
+      "error": {
+        "message": "F32 CPU materialized return after retention",
+        "type": "ValueError"
+      },
+      "fixture": "head_wrong_dtype",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 4
+    },
+    {
+      "accepted_returns": 1,
+      "complete_return_records": 1,
+      "counts": {
+        "A_linear_intents": 1,
+        "A_linear_returns": 1,
+        "B_linear_intents": 0,
+        "B_linear_returns": 0,
+        "base_hook_returns": 1,
+        "head_intents": 1,
+        "head_returns": 0,
+        "tensor_serializations": 3
+      },
+      "error": {
+        "message": "synthetic unavailable non-CPU byte transfer",
+        "type": "RuntimeError"
+      },
+      "fixture": "A_non_cpu_capture_fails",
+      "io_counts": {
+        "partial_write_bytes": 0,
+        "short_write_calls": 0
+      },
+      "observed_returns": 2
+    }
+  ],
+  "initial_connector_preview_error": {
+    "cause": "First RESULT binary_read chunk was parsed before checking eof; only source/result bytes were read.",
+    "correction": "Read the remaining exact-version chunks before JSON parse; no numerical call repeated.",
+    "message": "Unexpected end of JSON input",
+    "model_or_qualification_calls": 0,
+    "stage": "connector JSON preview",
+    "type": "SyntaxError"
+  },
+  "new_qualification_or_model_invocations": 0,
+  "original_archive": {
+    "bytes": 219564,
+    "sha256": "c4b0b2270036a3942b146fb6a868cdb0a74cd50ebc4e73b68bfd4e8d24963e30"
+  },
+  "outer_payloads": 309,
+  "passed": true,
+  "prefix_totals": {
+    "accepted_returns": 33,
+    "complete_return_records": 43,
+    "observed_returns": 46
+  },
+  "raw_returns": [
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "success",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "success",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "success",
+      "kind": "B",
+      "raw_bytes": 8,
+      "raw_sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c",
+      "serial": 2
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "success",
+      "kind": "head",
+      "raw_bytes": 8,
+      "raw_sha256": "d78b1f2c5879390f1461e3de10ce3c3a48f602ad1b0bfd815b6c3b02ec5fac65",
+      "serial": 3
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "base_shape",
+      "kind": "base",
+      "raw_bytes": 12,
+      "raw_sha256": "8e628779e6a74ee0b36991c10158f63cafec7d340ad4e075592502c8708524dd",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "A_shape",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "A_shape",
+      "kind": "A",
+      "raw_bytes": 12,
+      "raw_sha256": "8e628779e6a74ee0b36991c10158f63cafec7d340ad4e075592502c8708524dd",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "A_nonfinite",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "A_nonfinite",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "9ece71a03003c199545b79db9d62b84dff7220c33263fed33fd2dd98cee15c89",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "B_shape",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "B_shape",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f",
+      "serial": 1
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "B_shape",
+      "kind": "B",
+      "raw_bytes": 12,
+      "raw_sha256": "8e628779e6a74ee0b36991c10158f63cafec7d340ad4e075592502c8708524dd",
+      "serial": 2
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "B_nonfinite",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "B_nonfinite",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f",
+      "serial": 1
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "B_nonfinite",
+      "kind": "B",
+      "raw_bytes": 8,
+      "raw_sha256": "ac1e0c974f753022cc81adddd9ccb6e38ae442f688e604d500f804202e348ba0",
+      "serial": 2
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_shape",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_shape",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_shape",
+      "kind": "B",
+      "raw_bytes": 8,
+      "raw_sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c",
+      "serial": 2
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "head_shape",
+      "kind": "head",
+      "raw_bytes": 12,
+      "raw_sha256": "8e628779e6a74ee0b36991c10158f63cafec7d340ad4e075592502c8708524dd",
+      "serial": 3
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_nonfinite",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_nonfinite",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_nonfinite",
+      "kind": "B",
+      "raw_bytes": 8,
+      "raw_sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c",
+      "serial": 2
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "head_nonfinite",
+      "kind": "head",
+      "raw_bytes": 8,
+      "raw_sha256": "974f0b6ccd4759fac807671d406baae9fc62c676f68849905d73183b73d6993a",
+      "serial": 3
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_order",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_order",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_order",
+      "kind": "B",
+      "raw_bytes": 8,
+      "raw_sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c",
+      "serial": 2
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "head_order",
+      "kind": "head",
+      "raw_bytes": 8,
+      "raw_sha256": "d78b1f2c5879390f1461e3de10ce3c3a48f602ad1b0bfd815b6c3b02ec5fac65",
+      "serial": 3
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_bytes",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_bytes",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_bytes",
+      "kind": "B",
+      "raw_bytes": 8,
+      "raw_sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c",
+      "serial": 2
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "head_bytes",
+      "kind": "head",
+      "raw_bytes": 8,
+      "raw_sha256": "7ee8252a9ec0f5ac59a3dae6f4be09cfee581227e9e13e4f8e54fcc56c336dba",
+      "serial": 3
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "A_throws",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "A_capture_fails",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": false,
+      "complete": false,
+      "fixture": "A_capture_fails",
+      "kind": "A",
+      "raw_bytes": null,
+      "raw_sha256": null,
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "short_write_success",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "short_write_success",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "short_write_success",
+      "kind": "B",
+      "raw_bytes": 8,
+      "raw_sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c",
+      "serial": 2
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "short_write_success",
+      "kind": "head",
+      "raw_bytes": 8,
+      "raw_sha256": "d78b1f2c5879390f1461e3de10ce3c3a48f602ad1b0bfd815b6c3b02ec5fac65",
+      "serial": 3
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "A_partial_write_fails",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": false,
+      "complete": false,
+      "fixture": "A_partial_write_fails",
+      "kind": "A",
+      "raw_bytes": 2,
+      "raw_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_wrong_dtype",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_wrong_dtype",
+      "kind": "A",
+      "raw_bytes": 4,
+      "raw_sha256": "75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f",
+      "serial": 1
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "head_wrong_dtype",
+      "kind": "B",
+      "raw_bytes": 8,
+      "raw_sha256": "b8ab9ed24c8b89b2448997810706a8faf7e3ed6b09f0818a19dad7e8983b387c",
+      "serial": 2
+    },
+    {
+      "accepted": false,
+      "complete": true,
+      "fixture": "head_wrong_dtype",
+      "kind": "head",
+      "raw_bytes": 16,
+      "raw_sha256": "a41858162d2aa704e74183f81192436a588e91c8ed456cd486097aa8934ee2b2",
+      "serial": 3
+    },
+    {
+      "accepted": true,
+      "complete": true,
+      "fixture": "A_non_cpu_capture_fails",
+      "kind": "base",
+      "raw_bytes": 8,
+      "raw_sha256": "2dc6ad64a41cf5fa205222c306fccc1e62685dd486a3923bcff6657587119f4e",
+      "serial": 0
+    },
+    {
+      "accepted": false,
+      "complete": false,
+      "fixture": "A_non_cpu_capture_fails",
+      "kind": "A",
+      "raw_bytes": null,
+      "raw_sha256": null,
+      "serial": 1
+    }
+  ],
+  "readback_scope": "Stdlib read of saved originals and exact words only; no callback, Tensor, model, HIA or qualification replay.",
+  "schema": "hepta.act2-return-prefix.readonly-original-reconciliation.v1",
+  "science_payloads": 284,
+  "source_commit": "e93214e04f687248e248af26abb1f77cfabac672",
+  "source_manifest": "eaa316049b594d469ac1e2bd5d636fd6286b79f6bd78bdc4536f0993c55b8f5c",
+  "source_payloads": 13,
+  "virtual_operator_intents": 56
+}

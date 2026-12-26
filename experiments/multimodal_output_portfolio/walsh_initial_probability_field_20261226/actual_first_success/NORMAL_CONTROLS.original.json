@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.walsh.first-qualification.normal-controls.v1",
+  "request": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/execution/supervise.py",
+      "--source",
+      "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/source",
+      "--source-manifest",
+      "4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277",
+      "--executor-manifest",
+      "e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04",
+      "--commit",
+      "210fa06a542cf999cd12ea9327898397c383599a",
+      "--publication",
+      "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+      "--output",
+      "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/execution",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "ndu-walsh-initial-first-qualification-29c216-20261226",
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "request_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"a53207f8af66a65464f2cbb73da962b08a3419f67db1da78292bd7c91dc7a132\",\"size\":1262,\"version\":\"66306:33089294:1262:1798312754468341886:1798312754475046282\",\"written\":1262}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "request_full_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/FIRST_QUALIFICATION_REQUEST.original.json\",\"sha256\":\"a53207f8af66a65464f2cbb73da962b08a3419f67db1da78292bd7c91dc7a132\",\"size\":1262,\"text\":\"{\\n  \\\"args\\\": [\\n    \\\"-I\\\",\\n    \\\"-S\\\",\\n    \\\"-B\\\",\\n    \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/execution/supervise.py\\\",\\n    \\\"--source\\\",\\n    \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/source\\\",\\n    \\\"--source-manifest\\\",\\n    \\\"4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277\\\",\\n    \\\"--executor-manifest\\\",\\n    \\\"e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04\\\",\\n    \\\"--commit\\\",\\n    \\\"210fa06a542cf999cd12ea9327898397c383599a\\\",\\n    \\\"--publication\\\",\\n    \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json\\\",\\n    \\\"--output\\\",\\n    \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1\\\"\\n  ],\\n  \\\"cpu_quota_percent\\\": 100,\\n  \\\"cwd\\\": \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/execution\\\",\\n  \\\"env\\\": {\\n    \\\"MKL_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"NUMEXPR_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OMP_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OPENBLAS_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"PYTHONDONTWRITEBYTECODE\\\": \\\"1\\\"\\n  },\\n  \\\"executable\\\": \\\"/usr/bin/python3.14\\\",\\n  \\\"host\\\": \\\"rog\\\",\\n  \\\"idempotency_key\\\": \\\"ndu-walsh-initial-first-qualification-29c216-20261226\\\",\\n  \\\"memory_max_bytes\\\": 1073741824,\\n  \\\"nice\\\": 15,\\n  \\\"timeout_seconds\\\": 180\\n}\\n\",\"version\":\"66306:33089294:1262:1798312754468341886:1798312754475046282\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/execution/supervise.py\",\n      \"--source\",\n      \"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/source\",\n      \"--source-manifest\",\n      \"4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277\",\n      \"--executor-manifest\",\n      \"e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04\",\n      \"--commit\",\n      \"210fa06a542cf999cd12ea9327898397c383599a\",\n      \"--publication\",\n      \"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1\"\n    ],\n    \"created_unix_ms\": 1798312764974,\n    \"cwd\": \"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/execution\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b3cb262e-d253-33155\",\n    \"idempotency_key\": \"ndu-walsh-initial-first-qualification-29c216-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b3cb262e-d253-33155\",\n    \"request_digest\": \"64e62e10078da441cb9760b08ca961d237a84f1b23efd252a29b1498e04f3e7b\",\n    \"request_fingerprint\": 7270549294817322049,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b3cb262e-d253-33155\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b3cb262e-d253-33155\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "start_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"87ddb73dd3b4d47b45885d28c90f9f5a840e44494092dbfb4fc01b01e08fce21\",\"size\":2248,\"version\":\"66306:33089298:2248:1798312770969167768:1798312770970104688\",\"written\":2248}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status_history": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2b3cb262e-d253-33155\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2b3cb262e-d253-33155 7a13693dce23320bd770f52092ab2b0e\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2088077\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"ad25de3ebf654ef5b28e9b6864e58295\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798312775478,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b3cb262e-d253-33155\",\n  \"launch_nonce\": \"7a13693dce23320bd770f52092ab2b0e\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 251,\n      \"stored\": 251\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "full_logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b3cb262e-d253-33155\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226f7574707574223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d696e697469616c2d7175616c696669636174696f6e2d32396332313632322d32303236313232362d76312f66697273745f7175616c696669636174696f6e5f7131222c202272656365697074223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d696e697469616c2d7175616c696669636174696f6e2d32396332313632322d32303236313232362d76312f66697273745f7175616c696669636174696f6e5f71312e524543454950542e6a736f6e222c2022737461747573223a2022504153534544227d0a\",\n    \"eof\": true,\n    \"next_offset\": 251,\n    \"offset\": 0,\n    \"size\": 251,\n    \"text\": \"{\\\"output\\\": \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1\\\", \\\"receipt\\\": \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1.RECEIPT.json\\\", \\\"status\\\": \\\"PASSED\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "publication_full_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json\",\"sha256\":\"ecc9f6efb621344e80330d7bbbebffd418268bed5740a3f898b77ecdabf38bcf\",\"size\":445,\"text\":\"{\\n  \\\"schema\\\": \\\"hepta.walsh.publication.v1\\\",\\n  \\\"commit\\\": \\\"210fa06a542cf999cd12ea9327898397c383599a\\\",\\n  \\\"source_manifest_sha256\\\": \\\"4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277\\\",\\n  \\\"executor_manifest_sha256\\\": \\\"e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04\\\",\\n  \\\"source_full_readback_passed\\\": true,\\n  \\\"authorize_once\\\": \\\"walsh_initial_first_qualification\\\",\\n  \\\"tree\\\": \\\"1689db498b4f1ca1bbb1681dae2400a26d056ef4\\\"\\n}\\n\",\"version\":\"66306:33089292:445:1798312729819469155:1798312729827957877\"},{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/preparation/PENDING_SCIENCE_REQUEST.json\",\"sha256\":\"35b3aa1a557b6a7ed15b119308380d9d55f6341889f08d8ae421a46f1df2c729\",\"size\":1245,\"text\":\"{\\n  \\\"args\\\": [\\n    \\\"-I\\\",\\n    \\\"-S\\\",\\n    \\\"-B\\\",\\n    \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/execution/supervise.py\\\",\\n    \\\"--source\\\",\\n    \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/source\\\",\\n    \\\"--source-manifest\\\",\\n    \\\"4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277\\\",\\n    \\\"--executor-manifest\\\",\\n    \\\"e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04\\\",\\n    \\\"--commit\\\",\\n    \\\"ACTUAL_PUBLISHED_COMMIT\\\",\\n    \\\"--publication\\\",\\n    \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json\\\",\\n    \\\"--output\\\",\\n    \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/first_qualification_q1\\\"\\n  ],\\n  \\\"cpu_quota_percent\\\": 100,\\n  \\\"cwd\\\": \\\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/execution\\\",\\n  \\\"env\\\": {\\n    \\\"MKL_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"NUMEXPR_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OMP_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"OPENBLAS_NUM_THREADS\\\": \\\"1\\\",\\n    \\\"PYTHONDONTWRITEBYTECODE\\\": \\\"1\\\"\\n  },\\n  \\\"executable\\\": \\\"/usr/bin/python3.14\\\",\\n  \\\"host\\\": \\\"rog\\\",\\n  \\\"idempotency_key\\\": \\\"ndu-walsh-initial-first-qualification-29c216-20261226\\\",\\n  \\\"memory_max_bytes\\\": 1073741824,\\n  \\\"nice\\\": 15,\\n  \\\"timeout_seconds\\\": 180\\n}\\n\",\"version\":\"66306:33089278:1245:1798312303946132778:1798312303946132778\"},{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/source/SOURCE_MANIFEST.json\",\"sha256\":\"4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277\",\"size\":2589,\"text\":\"{\\n  \\\"schema\\\": \\\"hepta.walsh.source-manifest.v1\\\",\\n  \\\"files\\\": {\\n    \\\"COUNTS_AND_REVIEW_ZH.md\\\": {\\n      \\\"bytes\\\": 5042,\\n      \\\"sha256\\\": \\\"b91dd7463c665d1518eda08d2af4dc8289e9d2788a3019b4cda432bb4c9f3cf2\\\"\\n    },\\n    \\\"ENVIRONMENT_LOCK.json\\\": {\\n      \\\"bytes\\\": 1655,\\n      \\\"sha256\\\": \\\"f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1\\\"\\n    },\\n    \\\"INHERITED_SOURCE_PINS.json\\\": {\\n      \\\"bytes\\\": 1288,\\n      \\\"sha256\\\": \\\"5b8653278e790b8bf505079ea030a7b522402db6e0772f17a367fef574ad58ec\\\"\\n    },\\n    \\\"INTEGER_CONGRUENCE_ZH.md\\\": {\\n      \\\"bytes\\\": 2811,\\n      \\\"sha256\\\": \\\"48157d6ae764c3ca4a2425fc4d2413c2775d489710e8cf97c8c1655878378017\\\"\\n    },\\n    \\\"PROTOCOL.json\\\": {\\n      \\\"bytes\\\": 4876,\\n      \\\"sha256\\\": \\\"0d700de53c06f39e0a107a5d0bff86de365453df7f93bdda8644cffe06fd4fc5\\\"\\n    },\\n    \\\"SOURCE_REVIEW.json\\\": {\\n      \\\"bytes\\\": 3998,\\n      \\\"sha256\\\": \\\"9bf7f128615ce2b2c9736cac0e7e0d324005289d10cedd972f206665d4a8ed1c\\\"\\n    },\\n    \\\"initial_walsh_field.py\\\": {\\n      \\\"bytes\\\": 12659,\\n      \\\"sha256\\\": \\\"0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069\\\"\\n    },\\n    \\\"natural400_common.py\\\": {\\n      \\\"bytes\\\": 1156,\\n      \\\"sha256\\\": \\\"93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97\\\"\\n    },\\n    \\\"natural400_input.py\\\": {\\n      \\\"bytes\\\": 4190,\\n      \\\"sha256\\\": \\\"ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff\\\"\\n    },\\n    \\\"qualify_walsh_initial.py\\\": {\\n      \\\"bytes\\\": 16095,\\n      \\\"sha256\\\": \\\"a884ac2643d66d32048d3604bc73c2019f8f181ded46bed7cc65e8690f040a31\\\"\\n    },\\n    \\\"qvi_batch.py\\\": {\\n      \\\"bytes\\\": 15187,\\n      \\\"sha256\\\": \\\"40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca\\\"\\n    },\\n    \\\"run_walsh.py\\\": {\\n      \\\"bytes\\\": 6427,\\n      \\\"sha256\\\": \\\"4c04ad7b2c137794f67f288e9909c8a5436cba547fadd2660ecf297b44391360\\\"\\n    },\\n    \\\"walsh_environment.py\\\": {\\n      \\\"bytes\\\": 2982,\\n      \\\"sha256\\\": \\\"36074e8f1e5cbbddc285ff31c24b3f52d9b128297148a0555e2e095d19c6784a\\\"\\n    },\\n    \\\"walsh_initial_exact_rank.py\\\": {\\n      \\\"bytes\\\": 6465,\\n      \\\"sha256\\\": \\\"6ee208de667fd94202b347afcf538fcde967ebc8fe9556b190bd1057db6dfb34\\\"\\n    },\\n    \\\"walsh_io.py\\\": {\\n      \\\"bytes\\\": 4005,\\n      \\\"sha256\\\": \\\"f9be9c15453b39aa6a55712502d9f8a929fc2b44310c7bbb8ad33654e5586030\\\"\\n    },\\n    \\\"walsh_reader.py\\\": {\\n      \\\"bytes\\\": 5581,\\n      \\\"sha256\\\": \\\"444a98992368d61db360a09af0c6e925949a0d82e507df98586b1cd906bba957\\\"\\n    },\\n    \\\"walsh_retention.py\\\": {\\n      \\\"bytes\\\": 14262,\\n      \\\"sha256\\\": \\\"4136495267707eaaf98fc80c11ef15a90f6405d8c80d2fc7b45ac33f14f74f7a\\\"\\n    },\\n    \\\"walsh_success.py\\\": {\\n      \\\"bytes\\\": 4717,\\n      \\\"sha256\\\": \\\"d3144ca981fbfceaddd7ef56fb5f19d43d7b577746c3b99c89fb2dd238f17869\\\"\\n    }\\n  }\\n}\\n\",\"version\":\"66306:33298906:2589:1798312303892132499:1798312303892132499\"},{\"eof\":true,\"path\":\"/home/qian-qi/work/ndu-walsh-initial-qualification-29c21622-20261226-v1/execution/EXECUTOR_MANIFEST.json\",\"sha256\":\"e4ac2f863a91c9f869abf626f2c776b0914dbd93985b8f5ce9607ebd77c37d04\",\"size\":463,\"text\":\"{\\n  \\\"schema\\\": \\\"hepta.walsh.executor-manifest.v1\\\",\\n  \\\"files\\\": {\\n    \\\"PLAN.json\\\": {\\n      \\\"bytes\\\": 827,\\n      \\\"sha256\\\": \\\"441c06ad4e6052cc2a4fbbbd705a74891f0a16e7ae8e8d010619884fadf40033\\\"\\n    },\\n    \\\"supervise.py\\\": {\\n      \\\"bytes\\\": 11250,\\n      \\\"sha256\\\": \\\"baa3882331ab72b814202979c8ef73f1a3577ec7c5175d60cc1e2ec0aacee76d\\\"\\n    },\\n    \\\"walsh_io.py\\\": {\\n      \\\"bytes\\\": 4005,\\n      \\\"sha256\\\": \\\"f9be9c15453b39aa6a55712502d9f8a929fc2b44310c7bbb8ad33654e5586030\\\"\\n    }\\n  }\\n}\\n\",\"version\":\"66306:33304630:463:1798312303937499662:1798312303937499662\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "no_retry": true
+}

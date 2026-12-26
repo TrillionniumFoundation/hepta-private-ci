@@ -1,0 +1,577 @@
+{
+  "schema": "natural400.image-coordinate.root-actual-readback.v1",
+  "job": "1a2b1e8885b-d253-2e92d",
+  "source_commit": "0c7d20f437390851fc68753a66d24742e90fbb8b",
+  "source_manifest": "8d7a8caadecf1516c4ef4f95eaabbb484515f7c238061355d7625d832b28a498",
+  "normal_checks": {
+    "normal": true,
+    "process": true,
+    "execution": true,
+    "source": true,
+    "selected": true,
+    "counts": true,
+    "retention": true,
+    "archive": true,
+    "scope": true
+  },
+  "hard_checks": {
+    "rowchecks": [
+      {
+        "round": 0,
+        "all_invariants": true,
+        "all_acceptance": true,
+        "rows": true
+      },
+      {
+        "round": 1,
+        "all_invariants": true,
+        "all_acceptance": true,
+        "rows": true
+      }
+    ],
+    "transition": true
+  },
+  "exact_acceptance": {
+    "gates": [
+      {
+        "index": 0,
+        "checks": {
+          "current_improvement": true,
+          "original_C_floor": true,
+          "B_word_floor": true,
+          "baseline_same": true,
+          "delta_fixed": true
+        },
+        "all_passed": true
+      },
+      {
+        "index": 1,
+        "checks": {
+          "current_improvement": true,
+          "original_C_floor": true,
+          "B_word_floor": true,
+          "baseline_same": true,
+          "delta_fixed": true
+        },
+        "all_passed": true
+      },
+      {
+        "index": 2,
+        "checks": {
+          "current_improvement": true,
+          "original_C_floor": true,
+          "B_word_floor": true,
+          "baseline_same": true,
+          "delta_fixed": true
+        },
+        "all_passed": true
+      }
+    ],
+    "schema": "image-coordinate.root-exact-readback.v1",
+    "method": "Exact BigInt cross products on saved endpoints and F64 words; no exp/model rerun",
+    "steps": [
+      {
+        "round": 0,
+        "gain": {
+          "numerator": "3261092327",
+          "denominator": "4503599627370496"
+        },
+        "gain_exact_report_equal": true,
+        "strict_delta": true,
+        "above_B": true
+      },
+      {
+        "round": 1,
+        "gain": {
+          "numerator": "2636289781",
+          "denominator": "4503599627370496"
+        },
+        "gain_exact_report_equal": true,
+        "strict_delta": true,
+        "above_B": true
+      }
+    ],
+    "gain_from_B": {
+      "numerator": "14625446569",
+      "denominator": "9007199254740992"
+    },
+    "gain_from_start": {
+      "numerator": "1474345527",
+      "denominator": "1125899906842624"
+    }
+  },
+  "saved_proposal_tables": {
+    "tables": [
+      {
+        "round": 0,
+        "rows": 1025,
+        "complete_prefix_linkage": true,
+        "min_selected": true,
+        "index": 361,
+        "coordinate": 795,
+        "code": 104
+      },
+      {
+        "round": 1,
+        "rows": 1025,
+        "complete_prefix_linkage": true,
+        "min_selected": true,
+        "index": 879,
+        "coordinate": 891,
+        "code": 110
+      }
+    ],
+    "prefix_exp_count": true,
+    "prefix_fsum_count": true
+  },
+  "derived": {
+    "B": 0.7343182470373938,
+    "startingCE": 0.7343185613062662,
+    "finalCE": 0.7343198707881464,
+    "finalNDU": 0.7343198707881464,
+    "delta_from_B": 0.0000016237507526328798,
+    "delta_from_start": 0.0000013094818802628083,
+    "steps": [
+      {
+        "round": 0,
+        "coordinate": 795,
+        "code": 104,
+        "accepted": true,
+        "oldCE": 0.7343185613062662,
+        "newCE": 0.7343192854142235,
+        "gain": 7.24107957372766e-7,
+        "gain_exact": {
+          "fraction_denominator_decimal": "4503599627370496",
+          "fraction_numerator_decimal": "3261092327"
+        },
+        "row_regressions": [
+          10,
+          11,
+          14
+        ],
+        "hard": true,
+        "real": true,
+        "selection_keys": [
+          "all_scores_returned",
+          "coordinate",
+          "entry",
+          "exp_returns",
+          "fsum_returns",
+          "hard_owner_generation_or_acceptance_performed",
+          "ideal_real_minimum_claimed",
+          "incumbent_moment",
+          "incumbent_score_index",
+          "next_state_requires_complete_actual_hard_return",
+          "schema",
+          "selected_moment",
+          "selected_score_index",
+          "status",
+          "tie_rule"
+        ],
+        "hard_keys": [
+          "F64_CE_gain",
+          "candidate_CE_word",
+          "candidate_NDU_word",
+          "candidate_actual_net",
+          "code",
+          "coordinate",
+          "current_CE_word",
+          "current_actual_net",
+          "dynamic_or_generalization_claimed",
+          "hard_acceptance_tests",
+          "hard_passed",
+          "historical_B_word",
+          "invariants",
+          "invariants_passed",
+          "per_row",
+          "per_row_Pareto_required",
+          "true_interval_certificate_still_required"
+        ],
+        "per_row": [
+          {
+            "bank_index": 8,
+            "gross_delta": {
+              "numerator": "37",
+              "denominator": "23500800"
+            },
+            "sign": 1,
+            "old_code": 138,
+            "new_code": 104,
+            "target_code": 84
+          },
+          {
+            "bank_index": 9,
+            "gross_delta": {
+              "numerator": "1",
+              "denominator": "313344"
+            },
+            "sign": 1,
+            "old_code": 138,
+            "new_code": 104,
+            "target_code": 46
+          },
+          {
+            "bank_index": 10,
+            "gross_delta": {
+              "numerator": "-19",
+              "denominator": "7833600"
+            },
+            "sign": -1,
+            "old_code": 138,
+            "new_code": 104,
+            "target_code": 178
+          },
+          {
+            "bank_index": 11,
+            "gross_delta": {
+              "numerator": "-19",
+              "denominator": "11750400"
+            },
+            "sign": -1,
+            "old_code": 138,
+            "new_code": 104,
+            "target_code": 159
+          },
+          {
+            "bank_index": 12,
+            "gross_delta": {
+              "numerator": "11",
+              "denominator": "2937600"
+            },
+            "sign": 1,
+            "old_code": 138,
+            "new_code": 104,
+            "target_code": 33
+          },
+          {
+            "bank_index": 13,
+            "gross_delta": {
+              "numerator": "1",
+              "denominator": "2350080"
+            },
+            "sign": 1,
+            "old_code": 138,
+            "new_code": 104,
+            "target_code": 111
+          },
+          {
+            "bank_index": 14,
+            "gross_delta": {
+              "numerator": "-1",
+              "denominator": "2611200"
+            },
+            "sign": -1,
+            "old_code": 138,
+            "new_code": 104,
+            "target_code": 130
+          },
+          {
+            "bank_index": 15,
+            "gross_delta": {
+              "numerator": "11",
+              "denominator": "23500800"
+            },
+            "sign": 1,
+            "old_code": 138,
+            "new_code": 104,
+            "target_code": 110
+          }
+        ],
+        "improved": 5,
+        "tied": 0,
+        "regressed": 3
+      },
+      {
+        "round": 1,
+        "coordinate": 891,
+        "code": 110,
+        "accepted": true,
+        "oldCE": 0.7343192854142235,
+        "newCE": 0.7343198707881464,
+        "gain": 5.853739228900423e-7,
+        "gain_exact": {
+          "fraction_denominator_decimal": "4503599627370496",
+          "fraction_numerator_decimal": "2636289781"
+        },
+        "row_regressions": [
+          10,
+          11,
+          14
+        ],
+        "hard": true,
+        "real": true,
+        "selection_keys": [
+          "all_scores_returned",
+          "coordinate",
+          "entry",
+          "exp_returns",
+          "fsum_returns",
+          "hard_owner_generation_or_acceptance_performed",
+          "ideal_real_minimum_claimed",
+          "incumbent_moment",
+          "incumbent_score_index",
+          "next_state_requires_complete_actual_hard_return",
+          "schema",
+          "selected_moment",
+          "selected_score_index",
+          "status",
+          "tie_rule"
+        ],
+        "hard_keys": [
+          "F64_CE_gain",
+          "candidate_CE_word",
+          "candidate_NDU_word",
+          "candidate_actual_net",
+          "code",
+          "coordinate",
+          "current_CE_word",
+          "current_actual_net",
+          "dynamic_or_generalization_claimed",
+          "hard_acceptance_tests",
+          "hard_passed",
+          "historical_B_word",
+          "invariants",
+          "invariants_passed",
+          "per_row",
+          "per_row_Pareto_required",
+          "true_interval_certificate_still_required"
+        ],
+        "per_row": [
+          {
+            "bank_index": 8,
+            "gross_delta": {
+              "numerator": "2573",
+              "denominator": "1598054400"
+            },
+            "sign": 1,
+            "old_code": 141,
+            "new_code": 110,
+            "target_code": 84
+          },
+          {
+            "bank_index": 9,
+            "gross_delta": {
+              "numerator": "3131",
+              "denominator": "1598054400"
+            },
+            "sign": 1,
+            "old_code": 141,
+            "new_code": 110,
+            "target_code": 75
+          },
+          {
+            "bank_index": 10,
+            "gross_delta": {
+              "numerator": "-155",
+              "denominator": "63922176"
+            },
+            "sign": -1,
+            "old_code": 141,
+            "new_code": 110,
+            "target_code": 188
+          },
+          {
+            "bank_index": 11,
+            "gross_delta": {
+              "numerator": "-2077",
+              "denominator": "1598054400"
+            },
+            "sign": -1,
+            "old_code": 141,
+            "new_code": 110,
+            "target_code": 159
+          },
+          {
+            "bank_index": 12,
+            "gross_delta": {
+              "numerator": "1271",
+              "denominator": "319610880"
+            },
+            "sign": 1,
+            "old_code": 141,
+            "new_code": 110,
+            "target_code": 23
+          },
+          {
+            "bank_index": 13,
+            "gross_delta": {
+              "numerator": "31",
+              "denominator": "59187200"
+            },
+            "sign": 1,
+            "old_code": 141,
+            "new_code": 110,
+            "target_code": 112
+          },
+          {
+            "bank_index": 14,
+            "gross_delta": {
+              "numerator": "-403",
+              "denominator": "532684800"
+            },
+            "sign": -1,
+            "old_code": 141,
+            "new_code": 110,
+            "target_code": 145
+          },
+          {
+            "bank_index": 15,
+            "gross_delta": {
+              "numerator": "217",
+              "denominator": "532684800"
+            },
+            "sign": 1,
+            "old_code": 141,
+            "new_code": 110,
+            "target_code": 115
+          }
+        ],
+        "improved": 5,
+        "tied": 0,
+        "regressed": 3
+      }
+    ],
+    "count_keys": [
+      "actual_roles",
+      "actual_static_path_units",
+      "checks",
+      "conditional_score_exp_terms",
+      "expected_roles",
+      "fixed_rounds",
+      "floating_primitives",
+      "generated_examples",
+      "integer_divisions",
+      "integer_enclosures",
+      "integer_series_stages",
+      "integer_work",
+      "materialized_trials",
+      "measured",
+      "new_c0_calls",
+      "new_eval_reads",
+      "new_qvi_ticks",
+      "new_reverse_calls",
+      "objective_additional_exp_terms",
+      "old_qualification_replays",
+      "passed",
+      "payloads_generated",
+      "primitive_counters_are_not_all_flops_or_libm_calls",
+      "score_returns",
+      "static_batches"
+    ],
+    "floating_keys": [
+      "active_primitive_request",
+      "all_primitive_return_captures_acknowledged",
+      "arithmetic",
+      "arithmetic_prefix",
+      "atanh_return_prefix",
+      "current_score",
+      "exp_return_prefix",
+      "fsum_return_prefix",
+      "prefix_is_not_a_success_claim",
+      "primitive_return_captures"
+    ],
+    "major_readbacks": 28
+  },
+  "selected_owner": "e0de44a72f7032e781ade21b159bf2dc4ae6d847f5f14af76e59e45b21351a4f",
+  "selected_owner_capture": "snapshot_021837_selected_complete_owner_after_two_rounds",
+  "original_result": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-natural400-image-coordinate-pilot-29c21622-20261226-v1/first_pilot_v1/science/RESULT.json",
+    "sha256": "9eb48efaef8607098ccc9f7ad3e5cdf3f99befda57f1583fba999f84db29ca99",
+    "size": 10707813,
+    "version": "66306:32768323:10707813:1798281262905189473:1798281262905189473"
+  },
+  "result_transfer": {
+    "original": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/work/ndu-natural400-image-coordinate-pilot-29c21622-20261226-v1/first_pilot_v1/science/RESULT.json",
+      "sha256": "9eb48efaef8607098ccc9f7ad3e5cdf3f99befda57f1583fba999f84db29ca99",
+      "size": 10707813,
+      "version": "66306:32768323:10707813:1798281262905189473:1798281262905189473"
+    },
+    "packed": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/work/ndu-natural400-image-coordinate-pilot-29c21622-20261226-v1/transport_image_result_v1/RESULT.lzw16",
+      "sha256": "b9ff35b94e43d6a015e42ec097f2b799f22dade0068c1529f51e2f5c255b7fec",
+      "size": 1301168,
+      "version": "66306:32768335:1301168:1798281579935677001:1798281579935677001"
+    },
+    "clear_codes": 10,
+    "codes": 650584,
+    "decoded_sha256": "9eb48efaef8607098ccc9f7ad3e5cdf3f99befda57f1583fba999f84db29ca99",
+    "full_original_bytes_verified": true,
+    "source_unchanged": true,
+    "model_rerun": 0
+  },
+  "actual_counts": {
+    "public_calls": 2561,
+    "static8_batches": 3,
+    "complete_generated_examples": 24,
+    "payloads": 96,
+    "exp_proposal": 16400,
+    "fsum_proposal": 2050,
+    "atanh": 2,
+    "enclosures": 78,
+    "integer_divisions": 5454,
+    "series_steps": 2496,
+    "captures": 24398,
+    "major_readbacks": 28
+  },
+  "archive": {
+    "archive": "/home/qian-qi/work/ndu-natural400-image-coordinate-pilot-29c21622-20261226-v1/first_pilot_v1.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 397939239,
+      "sha256": "f89052a98e7716d20b9dd7d3346af9b489acc0875b11eac03b2ec7e1f9349cec"
+    },
+    "archive_verification_does_not_read_entire_large_members_into_memory": true,
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "manifest_members": 125,
+    "partial_files_are_retained": true,
+    "payload_files": 124,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "work_seconds": 124.94107019505464,
+  "scope": {
+    "training_only": true,
+    "independent_new_eval": false,
+    "whole_model_optimality": false,
+    "exact_real_argmin": false,
+    "new_proposal_math_or_model_replay_in_root": false,
+    "per_row_Pareto": false,
+    "not_combined_with_accepted_text_owner": true
+  },
+  "transport_only_note": "LZW16 transfers and independently reconstructs the complete original UTF8 RESULT. Original length/SHA256 agree; the source and numerical execution are unchanged."
+}

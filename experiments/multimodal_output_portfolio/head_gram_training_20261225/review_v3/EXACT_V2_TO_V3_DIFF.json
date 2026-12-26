@@ -1,0 +1,1136 @@
+--- a/science/EXECUTION_COMMANDS.md
++++ b/science/EXECUTION_COMMANDS.md
+@@ -1,21 +1,21 @@
+-# Operator execution interface, not an execution receipt
++# v3 first attempts after actual publication
+ 
+-Use an actual published full COMMIT, the actual new EXECUTOR_MANIFEST_SHA, and the actual publication JSON. The parent owns source publication and launch authorization. Each OUTPUT below is new and is not changed after any result. One CPU, nice15; the caller process timeout and MemoryMax are those declared for the role in PROTOCOL.json. Four thread variables are set to1 by the outer supervisor. Its internal child selects one inherited affinity CPU.
++The source lives in an independent v3 directory. Parent publication and launch authorization precede every new role. The old v2 I/O result is an explicit immutable prerequisite and is never rerun or relabeled. Its complete science directory and FILE_MANIFEST67c75c6e61c2a3e541f39b0177f0c15fc51f97503fe8d8e0d4e0d0c701bd1cdb are supplied as OLD_IO_ROOT / OLD_IO_MANIFEST. All output directories are create-only.
+ 
+-## First pure I/O gate
++## Six-case serialization
+ 
+-/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role io --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --output IO_OUTPUT
++/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role serialization --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --io-qualification-root OLD_IO_ROOT --io-qualification-manifest OLD_IO_MANIFEST --output SERIALIZATION_OUTPUT
+ 
+-The role accepts no --head-archive, --gram-archive, or prior qualification flags. It has10 fixed cases, a18s child wait,20s launch/wait accounting,10/12s CPU and512MiB AS; caller60s/one CPU. The operator must retain the actual host terminal and full stdout/stderr. These are limits, not a measured result.
++Caller60s, oneCPU,512MiB,nice15. Child uses locked Python3.14.4 with NumPy2.3.5 imported only for original Store. No --head-archive, --gram-archive, prior serialization or assembly input is allowed. Six fixed cases;0 QP/model/old scientific input/exp/log; no old ten-case replay.
+ 
+-## Assembly after actual I/O PASS
++## Complete new assembly after actual serialization PASS
+ 
+-/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role assembly --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --head-archive ORIGINAL_HEAD_ZIP --gram-archive ORIGINAL_GRAM_ZIP --io-qualification-root IO_OUTPUT/science --io-qualification-manifest IO_FILE_MANIFEST_SHA --output ASSEMBLY_OUTPUT
++/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role assembly --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --head-archive ORIGINAL_HEAD_ZIP --gram-archive ORIGINAL_GRAM_ZIP --io-qualification-root OLD_IO_ROOT --io-qualification-manifest OLD_IO_MANIFEST --serialization-root SERIALIZATION_OUTPUT/science --serialization-manifest SERIALIZATION_FILE_MANIFEST_SHA --output ASSEMBLY_OUTPUT
+ 
+-Use the frozen two original ZIP identities from PROTOCOL.json. IO_FILE_MANIFEST_SHA is computed from the complete actual first I/O outcome, not prefilled. All returned artifacts and actual host exit0 must be read before this separate launch.
++Use the original frozen input ZIPs and an actual complete successful serialization manifest. Caller300s/oneCPU/2GiB/nice15; original child caps unchanged. This is a new explicit source revision's84-column gate, not an unknown-effect retry of v2; old static42 work remains charged.
+ 
+-## Training after actual assembly PASS
++## Training only after actual complete assembly PASS
+ 
+-/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role train --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --head-archive ORIGINAL_HEAD_ZIP --gram-archive ORIGINAL_GRAM_ZIP --io-qualification-root IO_OUTPUT/science --io-qualification-manifest IO_FILE_MANIFEST_SHA --qualification-root ASSEMBLY_OUTPUT/science --qualification-manifest ASSEMBLY_FILE_MANIFEST_SHA --output TRAIN_OUTPUT
++/usr/bin/python3 -I -S -B SOURCE/execution/execute_once.py --role train --commit COMMIT --executor-manifest EXECUTOR_MANIFEST_SHA --publication ACTUAL_PUBLICATION.json --head-archive ORIGINAL_HEAD_ZIP --gram-archive ORIGINAL_GRAM_ZIP --io-qualification-root OLD_IO_ROOT --io-qualification-manifest OLD_IO_MANIFEST --serialization-root SERIALIZATION_OUTPUT/science --serialization-manifest SERIALIZATION_FILE_MANIFEST_SHA --qualification-root ASSEMBLY_OUTPUT/science --qualification-manifest ASSEMBLY_FILE_MANIFEST_SHA --output TRAIN_OUTPUT
+ 
+-No phase starts merely because an inner JSON says passed. Actual durable terminal/exit, complete manifest and independent parent authorization are required. Assembly/train keep the exact v1 limits and scientific matrix; a failure retains its prefix and stops this version.
++Caller900s/oneCPU/2GiB/nice15. All old training limits and32/96 matrix remain. Real outer exit0, durable complete originals, final close and exact manifests are required; an inner RESULT alone never admits a successor. Unknown durable operations use their original key, never a new output/key retry.
+--- /dev/null
++++ b/science/INHERITED_IO.json
+@@ -1,1 +1,124 @@
+-
++{
++  "schema": "hepta.head-gram-training.inherited-io.v1",
++  "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
++  "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
++  "science_file_manifest": "67c75c6e61c2a3e541f39b0177f0c15fc51f97503fe8d8e0d4e0d0c701bd1cdb",
++  "original_zip": {
++    "bytes": 307882,
++    "sha256": "a3c611c2029010d67f06e22e027aeed7b5d1d8a6c64ce748e6f1f8f8825958d8"
++  },
++  "published_results_ref": "766b1157e69ca92878e6d930f7526868282b935f",
++  "published_result_directory": "experiments/multimodal_output_portfolio/head_gram_training_20261225/actual_v2/io/",
++  "scope": "Actual previous-source I/O result, explicitly inherited, not relabeled as a v3 execution.",
++  "fixed_cases": 10,
++  "unchanged_executable_modules": {
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "gt_identity.py": {
++      "bytes": 4854,
++      "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
++    },
++    "gt_retained.py": {
++      "bytes": 7991,
++      "sha256": "27dc12cce8bca11bfc0dad06392ca0230f2744fa2a974786c99d62ff6f545d08"
++    },
++    "gt_pins.py": {
++      "bytes": 1535,
++      "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
++    },
++    "gt_qp_log.py": {
++      "bytes": 5675,
++      "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
++    },
++    "gt_log_faults.py": {
++      "bytes": 10303,
++      "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
++    },
++    "run_gram_log_faults.py": {
++      "bytes": 4965,
++      "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
++    },
++    "gram_source/qp_arithmetic.py": {
++      "bytes": 6112,
++      "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
++    },
++    "gram_source/qp_store.py": {
++      "bytes": 2130,
++      "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
++    },
++    "gram_source/checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "head_source/checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    }
++  },
++  "unchanged_io_profile": {
++    "fixed_cases": 10,
++    "case_names": [
++      "outside_deadline",
++      "after_end_deadline",
++      "inside_deadline",
++      "outside_arithmetic_cap",
++      "channels_and_aggregate_cap",
++      "request_close_failure",
++      "role_close_failure",
++      "both_close_failures",
++      "outside_partial_write",
++      "immutable_refusal_snapshot"
++    ],
++    "new_QP_solves": 0,
++    "new_model_calls": 0,
++    "old_input_reads": 0,
++    "transcendental_calls": 0,
++    "new_parameter_updates": 0,
++    "child_limits": {
++      "CPU": [
++        10,
++        12
++      ],
++      "AS": [
++        536870912,
++        536870912
++      ],
++      "FSIZE": [
++        4194304,
++        4194304
++      ],
++      "NOFILE": [
++        64,
++        64
++      ],
++      "CORE": [
++        0,
++        0
++      ]
++    },
++    "cooperative_seconds": 15,
++    "child_wait_seconds": 18,
++    "outer_deadline_seconds": 20,
++    "operator_timeout_seconds": 60,
++    "archive_cap_bytes": 16777216
++  },
++  "unchanged_environment": {
++    "python": "3.14.4",
++    "executable": "/usr/bin/python3.14",
++    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
++    "numpy": "2.3.5",
++    "threads": {
++      "OPENBLAS_NUM_THREADS": "1",
++      "OMP_NUM_THREADS": "1",
++      "MKL_NUM_THREADS": "1",
++      "NUMEXPR_NUM_THREADS": "1"
++    },
++    "affinity": "one inherited CPU, selected before scientific imports",
++    "bytecode": false,
++    "host_scope": "existing authorized ROG CPU; explicit independent local profile, not Colab or Kaggle"
++  },
++  "new_v3_io_replays": 0,
++  "require_new_serialization_gate": true
++}
+--- /dev/null
++++ b/science/PRIOR_V2_FAILURE.json
+@@ -1,1 +1,27 @@
+-
++{
++  "schema": "hepta.head-gram-training.prior-v2-failure.v1",
++  "scope": "Root's actual retained execution report; these originals are not rerun or modified by this revision.",
++  "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
++  "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
++  "role": "assembly",
++  "actual_exit": 1,
++  "outer_wall_seconds_as_reported": 6.329,
++  "original_zip": {
++    "bytes": 8785591,
++    "sha256": "b8bb0049369a0f76e9116d007cdca50b2ab829250b6ab890dae4cde9422edb56"
++  },
++  "error": {
++    "type": "TypeError",
++    "message": "Object of type Fraction is not JSON serializable",
++    "source": "gt_study.qualify / assembly_returned_before_assert",
++    "value_path": "record.request_binding.metric_weights[0]"
++  },
++  "completed_prefix_reported_by_root": {
++    "static_producer_columns": 42,
++    "static_consumer_columns": 42
++  },
++  "additional_exact_work_counts_not_recovered_by_this_source_preparation": null,
++  "new_training_runs": 0,
++  "automatic_retry": false,
++  "future_new_version_assembly": "Explicitly requalifies the original complete84 matrix after this source fix; the old42 prefix remains charged history."
++}
+--- a/science/PROTOCOL.json
++++ b/science/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.head-gram-training.v2",
+-  "scientific_status": "source-only revision; v1 static preparation retained, no QP/model/training has run",
++  "schema": "hepta.head-gram-training.v3",
++  "scientific_status": "New source-only serialization revision. v2 I/O passed; v2 assembly failed after the static42 prefix. No v3 qualification, QP or training has run.",
+   "upstream": {
+     "head_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+     "head_source": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb",
+@@ -189,6 +189,51 @@
+       "outer_deadline_seconds": 600,
+       "operator_timeout_seconds": 900,
+       "archive_cap_bytes": 536870912
++    },
++    "serialization": {
++      "fixed_cases": 6,
++      "case_names": [
++        "static_two_rows",
++        "query_four_rows",
++        "nested_exact_values",
++        "unsupported_value",
++        "raw_event_refused",
++        "raw_finish_prefix"
++      ],
++      "new_QP_solves": 0,
++      "new_model_calls": 0,
++      "old_scientific_input_reads": 0,
++      "transcendental_calls": 0,
++      "new_parameter_updates": 0,
++      "original_observation_store_import": true,
++      "numpy_import_for_original_store": true,
++      "child_limits": {
++        "CPU": [
++          10,
++          12
++        ],
++        "AS": [
++          536870912,
++          536870912
++        ],
++        "FSIZE": [
++          4194304,
++          4194304
++        ],
++        "NOFILE": [
++          64,
++          64
++        ],
++        "CORE": [
++          0,
++          0
++        ]
++      },
++      "cooperative_seconds": 15,
++      "child_wait_seconds": 18,
++      "outer_deadline_seconds": 20,
++      "operator_timeout_seconds": 60,
++      "archive_cap_bytes": 16777216
+     }
+   },
+   "qp": {
+@@ -251,7 +296,8 @@
+     "child_deadline_has_no_hard_realtime_claim_for_parent_IO": true,
+     "no_training_after_failed_assembly": true,
+     "no_execution_claim_from_plan": true,
+-    "no_assembly_or_training_after_failed_pure_IO_gate": true
++    "no_assembly_or_training_after_failed_pure_IO_gate": true,
++    "no_assembly_or_training_after_failed_serialization_gate": true
+   },
+   "scope": {
+     "confirmation517_reads": 0,
+@@ -277,5 +323,22 @@
+     "immutable_refusal_snapshot_before_logging": true,
+     "partial_I_O_failure": "Record actual I/O exception and raw prefix plus attempted Work refusal; never pretend a failed write was complete or that an unraised Limited was raised.",
+     "pure_IO_gate_required_before_both_scientific_roles": true
++  },
++  "serialization": {
++    "revision": "GT-SERIAL-1",
++    "actual_v2_failure_retained": true,
++    "fix": "Only gt_bridge.request reporting return uses the unchanged qp_store.plain. Exact HeadRequest and canonical encoded digest retain original Fraction words.",
++    "rational_json": "Explicit numerator_hex and denominator_hex from the original audited converter; never approximate float or an opaque str(Fraction).",
++    "same_original_Work_caps": true,
++    "unchanged_upstream_members": 86,
++    "inherited_IO_contract": "INHERITED_IO.json",
++    "inherited_IO_reexecution": false,
++    "active_executor_roles": [
++      "serialization",
++      "assembly",
++      "train"
++    ],
++    "io_role_table": "Retained unchanged solely to check the inherited v2 execution; no v3 io launch route exists.",
++    "new_serialization_required_before_science": true
+   }
+ }
+--- a/science/REPRODUCE.md
++++ b/science/REPRODUCE.md
+@@ -1,15 +1,13 @@
+-# Unique first attempts for the isolated logging revision
+-
+-This v2 candidate retains all v1 source and metadata originals. V1 had only static materialization/AST/compile, not a QP, model, assembly or training failure. GT-LOG-1 is a source-review finding. No role below has yet run under v2.
++# Explicit v3 sequence
+ 
+-1. Publish the complete science and executor manifests. Supply an actual full Git publication receipt matching PUBLICATION_CONTRACT.json. Do not substitute a branch name or earlier v1 receipt.
+-2. In an independent v2 source/output directory, run role io first. It loads no NumPy/model/old data and solves no QP. Ten fixed cases retain each RETURN_BEFORE_ASSERT and all raw streams, including 17-byte partial writing and independent request/role close failures. This deliberately tests refusal/counter/I/O machinery only.
+-3. Only complete I/O PASS, exact FILE_MANIFEST and actual host exit0 allow role assembly. Supply that entire science directory and manifest. Assembly restores the original old qualified anchor and builds the actual static2/query4 HeadRequests, 84 producer QPs and 84 consumer checks. It performs no candidate head forwards or parameter updates.
+-4. Only complete same-source/env assembly PASS and actual exit0 allow role train. Supply both the original v2 I/O gate and v2 assembly originals. The same 16 query +16 static, 42 QPs each, three original alphas and old CE/NDU acceptance rules remain.
+-5. All roles are explicit separate first jobs with create-only output directories; unknown jobs are observed under their original durable keys. There is no automatic retry or renamed output after a failure. Parent launches are authorized separately.
+-6. A fixed role_events store receives Work refusals outside an active QP request. It shares the original aggregate 256 MiB quota and old per-store 64 MiB cap. A saved immutable attempted-refusal byte snapshot does not assert that an I/O-failed event was written completely.
+-7. Request and role channels close independently. Original exception type/message, raw failed prefixes and terminal Work counts remain. Any close failure prevents an overall success. RESULT is the scientific result before finalization; PROCESS, QP_FINAL_COUNTERS, actual outer exit and complete archive must also agree.
+-8. Assembly/train CPU, wall, bit, Work, raw-prefix and archive caps are byte-for-byte unchanged from the v1 protocol. The new pure I/O role has smaller independent limits. Full old input ZIPs are admitted only in the scientific roles. No old graph, 49-case qualification or anchor derivation is rerun.
+-9. Use the locked authorized ROG CPU environment; this is not a Colab/Kaggle execution claim. Both independent heads use the same two exposed original development contexts. Inference fees remain19/37, no confirmation517 is accessed, and no HIA is called.
++1. Preserve v1 source/static originals, v2 ten-case actual I/O success and v2 static42 assembly failure. No previous source is overwritten.
++2. Publish all current source and executor files and provide the actual full Git readback receipt.
++3. Supply the exact already-successful v2 I/O science directory. INHERITED_IO.json verifies its complete manifest, old source/commit, eleven unchanged executable modules, environment and io resource projection. This is explicit inheritance, not same-source reexecution.
++4. Execute exactly one new serialization role: six fixed metadata cases through the actual unmodified physical Store. Both original raw-Fraction failure modes retain actual errors/partial bytes. There is no QP, model, old scientific-data load, transcendental evaluation or parameter update.
++5. Complete actual serialization PASS and real durable host exit0 precede the new complete two/four-row84-column assembly gate. That gate must match current source/env and the same serialization result.
++6. Only the full new assembly PASS and real exit0 admit original32-step/96-trial training. Shared Work, all KKT consumption, alpha, objective, gate, data and tariffs remain unchanged.
++7. Preserve each first failure and all original costs; do not rename/retry an output or treat a partial RESULT as a successful role. Actual counter/close/PROCESS/manifest/outer archives must agree.
++8. ROG is an explicit local CPU profile, not a cloud execution claim. The two exposed development contexts and no-confirmation517 boundary remain.
++9. Source hash/materialization/AST may run before qualification; importing or executing candidate functions remains prohibited until publication and parent authorization.
+ 
+-The exact CLI and caller limits are in EXECUTION_COMMANDS.md and execution/PLAN_FIXED.json. Source preparation may hash/materialize/AST-compile text but may not import or run these qualification functions before actual publication and authorization.
++See SERIALIZATION_REVISION_ZH.md for the exact boundary audit and EXECUTION_COMMANDS.md for the three separate role CLIs. The historical LOG_REVISION_ZH.md describes the prior v2 source-only state at its creation and is preserved unchanged; current historical outcomes are in PRIOR_V2_FAILURE.json and INHERITED_IO.json.
+--- /dev/null
++++ b/science/SERIALIZATION_REVISION_ZH.md
+@@ -1,1 +1,25 @@
++# GT-SERIAL-1：精确报告边界，保留 v2 真实失败
+ 
++v2 commit863353a 的10项日志资格已真实通过；随后的 assembly 在完成 static42 个producer列及对应consumer后，于 assembly_returned_before_assert 将 metric_weights 的 Fraction 交给旧物理 Store，真实 TypeError 终止。旧8785591B ZIP及其失败、费用均保留；这不是0计算的准入拒绝，也没有发生训练。PRIOR_V2_FAILURE.json 明确记录根提供的实际前缀与尚未在本次源准备独立回收的其他计数。
++
++## 最小改动
++
++唯一数值接线附近修改是 gt_bridge.request 返回报告副本时调用已经冻结的 qp_store.plain。HeadRequest 的 weights 仍是原 Fraction 元组；原 encoded(bindings) 的digest算法、数值输入、全部42列、consumer完整KKT、真实梯度、接受规则、费用和cap都不改。plain对有理数保存 numerator_hex / denominator_hex，不以float或不透明str替代，零分数也不伪装为整数零。
++
++新增JSON边界已静态逐一追踪：
++
++- gt_study 的 assembly event 与最终 assembly_cases 都由同一已转换报告binding供给，关闭本次真实失败及后续finish中的同型风险。
++- gt_bridge 的 ACTUAL_REQUEST / PRODUCER_RETURN / CONSUMER_RETURN 继续走原 qp_store.encoded，精确运算对象不变。
++- gt_training 的 trial/iteration只保留固定float step、bool/int/string、普通计数和request_identity；不把proposal.alpha或精确direction未经转换送进物理Store。
++- qp_log.result 的最后拒绝来自已序列化字节的JSON副本；计数及关闭错误为普通JSON类型。原11个日志执行模块逐字继承。
++- 新准入、失败、资源、manifest均只消费既有JSON或元数据；没有修改86个vendor、checked_io或原物理Store。
++
++## 继承与新资格
++
++INHERITED_IO.json 绑定 v2 实际science FILE_MANIFEST67c75c6e…、旧source/commit及原10项。新准入逐字核对11模块、旧环境和旧io资源投影；明确这是跨版本的已审日志能力继承，不把旧成功伪称当前source MF。旧io表和文件保留作身份核对，新executor不提供io重跑入口。
++
++新的serialization角色固定6项：static2、query4完整嵌套报告；有符号/零/非二进制/大整数精确有理值；unsupported类型拒绝；未经转换的旧Fraction event失败；未经转换的旧Fraction finish部分文件前缀。每项都用原observation_store.Store的实际event/finish（正例亦经Sink），先保存RETURN_BEFORE_ASSERT及实际文件原字，再断言。仅为加载该原Store导入已锁NumPy，不调用模型、矩阵运算、QP、exp/log或旧科学数据。HeadRequest本身不构造、不solve；gt_bridge实际返回语句另作精确AST接线检查，不冒称运行过它。
++
++两个旧失败负例是明确新固定的序列化夹具，原v2完整科学不会重放。6项须实际同源成功和真实host exit0后，才可新版本完整84列assembly；成功后才可固定32更新训练。新assembly会重复其中旧已计算static42，但属于明确新源码资格，历史费用不退款。
++
++所有角色仍create-only、首次失败终止、未知仅观察原作业。assembly/train的CPU、wall、20M Work、位长、迭代、全部原cap逐字不变；新serialization采用原小I/O规格10/12s CPU、512MiB、15s cooperative/18s child/20s outer/60s caller、16MiB原档。本文和全部新源现在均未执行资格或模型。
+--- a/science/SOURCE_MANIFEST.json
++++ b/science/SOURCE_MANIFEST.json
+@@ -1,29 +1,41 @@
+ {
+-  "schema": "hepta.head-gram-training.source.v2",
++  "schema": "hepta.head-gram-training.source.v3",
+   "files": {
+     "EXECUTION_COMMANDS.md": {
+-      "bytes": 2418,
+-      "sha256": "3d533ae7e718fc3bbb16dc17c32c3da11e856add803064b8ed64f1690bc43f8e"
++      "bytes": 2737,
++      "sha256": "d1617851332e88801edf90f1a5520f041930aeebaf158d9cdbd1046caddc66a0"
+     },
++    "INHERITED_IO.json": {
++      "bytes": 3933,
++      "sha256": "90296e3d8acf81b88fe874fbf71bb45385da182c4ba50c5cdb6e3ddf72d75644"
++    },
+     "LOG_REVISION_ZH.md": {
+       "bytes": 2389,
+       "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
+     },
++    "PRIOR_V2_FAILURE.json": {
++      "bytes": 1187,
++      "sha256": "07ff55ce1c33a0ff0ac2cf87e53ab36f08e3931c8fa642b38cc1071673d840b5"
++    },
+     "PROTOCOL.json": {
+-      "bytes": 8984,
+-      "sha256": "3188fc48719fad5c00a22f899f27b5b08166b151cdbefc9bd1a32a9b7ae9c297"
++      "bytes": 10986,
++      "sha256": "e8668d087e423aa27ed2ae9b88aa349f7a55d2eede25c7daa2ba78b6ce98ac16"
+     },
+     "PUBLICATION_CONTRACT.json": {
+       "bytes": 724,
+       "sha256": "5025fc57293d5a014f9532b8d13861066ef22446e4e6264dd2d4cc854b3ada75"
+     },
+     "REPRODUCE.md": {
+-      "bytes": 3061,
+-      "sha256": "7331a9e6e8a562d58761825ce5c0a01505242d9382f3e86009cd97662bcec919"
++      "bytes": 2049,
++      "sha256": "23aa64c040c82435ab72f6a3e6f9c4bc671c2847342ccc0812e80e2b97b2edff"
+     },
++    "SERIALIZATION_REVISION_ZH.md": {
++      "bytes": 3445,
++      "sha256": "14661a47d47f2b5a1e1eb8b44608e2ba11e77306e65c9b17d6370a45438b4960"
++    },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 2432,
+-      "sha256": "e470a7932228a0c3b3dc142908b822f687a2f4eb5e929b034a1326decac2a904"
++      "bytes": 2825,
++      "sha256": "b380f5853f135e4ecbe4015893ca279b19f26443c9ae1c8b5a2e74093bc352a3"
+     },
+     "THEORY_ZH.md": {
+       "bytes": 5063,
+@@ -106,8 +118,8 @@
+       "sha256": "3ca6d3e8fb4f0451586615247df92bb6834d537802b1269a64bb9cda95ae239f"
+     },
+     "gt_bridge.py": {
+-      "bytes": 4299,
+-      "sha256": "5126ab8d3bc98c2889ab0b47b692751dba3b85e50d8f87556e6700e07d9a8d87"
++      "bytes": 4392,
++      "sha256": "40db3b0118d58f0a625375da5cf4142da1fc69ce91e06b9fe8543ffe84ade96b"
+     },
+     "gt_identity.py": {
+       "bytes": 4854,
+@@ -129,6 +141,10 @@
+       "bytes": 7991,
+       "sha256": "27dc12cce8bca11bfc0dad06392ca0230f2744fa2a974786c99d62ff6f545d08"
+     },
++    "gt_serialization_cases.py": {
++      "bytes": 12757,
++      "sha256": "fc54bb5474cacaccb0da630707cfe43637de360b20b0212523f49ba0c16eb1ed"
++    },
+     "gt_study.py": {
+       "bytes": 8879,
+       "sha256": "a9e1ff892a87238b24aba8f0c6569584a3c35748a6134693552f1907edc5bd67"
+@@ -137,6 +153,10 @@
+       "bytes": 3716,
+       "sha256": "029a949683ae700f24cb0982a4842c1422765922e9bff3645d655541e4c64fdb"
+     },
++    "gt_v3_gate.py": {
++      "bytes": 3324,
++      "sha256": "0e342df8759348e6eb64f3ff43890cf90115718e4e43afe70d17d71b58c3f615"
++    },
+     "head_source/PROTOCOL.json": {
+       "bytes": 8171,
+       "sha256": "566c709be51d23ad4e936280a295282632b9fb80cbbe600814bcb70f612d560e"
+@@ -417,9 +437,13 @@
+       "bytes": 4965,
+       "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
+     },
++    "run_gram_serialization.py": {
++      "bytes": 4785,
++      "sha256": "9f7d0cc148d47a0f24e62685dee71959edaa9b60c049c786d29c2edacc968dad"
++    },
+     "run_gram_training.py": {
+-      "bytes": 7246,
+-      "sha256": "7ba1544346072b795912656a0404225cf945f231bd593df4630f330c5fc03fa4"
++      "bytes": 7817,
++      "sha256": "4d9613874a1189892a2c51956ff997d2327c191a3b8d60968c8d0b296dec5123"
+     }
+   }
+ }
+--- a/science/SOURCE_PROVENANCE.json
++++ b/science/SOURCE_PROVENANCE.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.head-gram-training.source-provenance.v2",
++  "schema": "hepta.head-gram-training.provenance.v3",
+   "new_source": "Explicit real 2-row/4-row assembly and fixed two-arm Gram head training, unexecuted candidate",
+   "head_source": {
+     "repository": "TrillionniumFoundation/hepta-private-ci",
+@@ -38,5 +38,13 @@
+     "original_static_only_receipt": "382464cf1f5125b888a825a1670298a2c83133324230bfbcb62a874efcc77b7b",
+     "finding": "GT-LOG-1 is a static audit finding, not a discarded real training failure",
+     "new_scope": "Role journal, independent close, pure ten-case I/O gate and exact gate consumption. All original numerical source and caps unchanged."
++  },
++  "serialization_revision": {
++    "v2_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
++    "v2_source": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
++    "v2_executor": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626",
++    "v2_packet": "7a20905a3631d13bb864d25984bdab203982658c",
++    "v2_originals_unchanged": true,
++    "new_science_performed": false
+   }
+ }
+--- a/science/gt_bridge.py
++++ b/science/gt_bridge.py
+@@ -3,7 +3,7 @@
+ import hashlib
+ import numpy as np
+ from head_qp_bridge import HeadRequest, ALPHAS, solve_head, proposals
+-from qp_store import encoded
++from qp_store import encoded, plain
+ from hq_contracts import arrays, head
+ from hq_objective import check
+ from hq_physics import check_cache
+@@ -39,7 +39,8 @@
+         "targets_enter_only_offline_objective_gradient":True}
+     digest=hashlib.sha256(encoded(bindings)).hexdigest()
+     req=HeadRequest(label+"/"+digest,xw,weights,tw,gw)
+-    return req,{**bindings,"request_identity":req.identity}
++    # Only the reporting boundary is normalized; HeadRequest retains Fraction.
++    return req,plain({**bindings,"request_identity":req.identity})
+ 
+ 
+ def solve_and_consume(value,gradient,label,log):
+--- /dev/null
++++ b/science/gt_serialization_cases.py
+@@ -1,1 +1,223 @@
++"""Six actual JSON-storage boundary cases; no QP/model/old scientific inputs."""
++import ast
++from fractions import Fraction
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++import sys
++import time
++import traceback
++from checked_io import write_bytes,write_json
++from qp_store import encoded,plain
++from gt_v3_gate import SERIAL_CASES
+ 
++
++def identity(raw):
++    return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
++
++
++def attempt(call):
++    try:return {"value":call(),"error":None}
++    except BaseException as error:
++        return {"value":None,"error":{"type":type(error).__name__,"message":str(error),
++                                     "traceback":traceback.format_exc()}}
++
++
++def actual_store(source):
++    path=source/"head_source/qualified_optional/qualified_observation/observation_store.py"
++    name="_gram_v3_original_physics_store"
++    if name in sys.modules:
++        raise ValueError("The original storage module name is already occupied")
++    spec=importlib.util.spec_from_file_location(name,path)
++    module=importlib.util.module_from_spec(spec)
++    sys.modules[name]=module
++    spec.loader.exec_module(module)
++    return module.Store,{"path":str(path.relative_to(source)),**identity(path.read_bytes()),
++                         "actual_unmodified_source_loaded":True}
++
++
++def check_export_wire(source):
++    raw=(source/"gt_bridge.py").read_bytes()
++    tree=ast.parse(raw,filename="gt_bridge.py")
++    imports=[node for node in tree.body if isinstance(node,ast.ImportFrom) and node.module=="qp_store"]
++    if not any(any(x.name=="plain" and x.asname is None for x in node.names) for node in imports):
++        raise AssertionError("The real bridge does not import the frozen plain converter")
++    functions=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=="request"]
++    if len(functions)!=1:
++        raise AssertionError("The real request function is not unique")
++    returns=[node for node in ast.walk(functions[0]) if isinstance(node,ast.Return)]
++    expected=ast.parse('def f():\n    return req,plain({**bindings,"request_identity":req.identity})\n').body[0].body[0]
++    if len(returns)!=1 or ast.dump(returns[0],include_attributes=False)!=ast.dump(expected,include_attributes=False):
++        raise AssertionError("The actual report export differs from the frozen conversion boundary")
++    return {"bridge":identity(raw),"request_return_AST_matched":True,
++            "candidate_request_function_executions":0,"HeadRequest_not_reconstructed":True}
++
++
++def binding(rows):
++    # Synthetic metadata only, never admitted to or solved by HeadRequest.
++    words=tuple(tuple("0x0.0p+0" for _ in range(42)) for _ in range(9))
++    features=tuple(tuple(["0x0.0p+0"]*8+["0x1.0000000000000p+0"]) for _ in range(rows))
++    value={"label":"serialization_fixture","anchor":"0"*64,"cache":"1"*64,
++        "generation":"2"*64,"evaluation":"3"*64,"head":"4"*64,
++        "mode":"static" if rows==2 else "query",
++        "row_map_event_then_context":tuple((i//2,i%2) for i in range(rows)),
++        "x_words":features,"theta_words":words,"gradient_words":words,
++        "metric_weights":tuple(Fraction(1,rows) for _ in range(rows)),
++        "targets_enter_only_offline_objective_gradient":True}
++    value["request_identity"]="serialization_fixture/"+hashlib.sha256(encoded(value)).hexdigest()
++    return value
++
++
++def files_at(root):
++    return {str(path.relative_to(root)):{"raw_hex":path.read_bytes().hex(),**identity(path.read_bytes())}
++            for path in sorted(root.rglob("*")) if path.is_file()}
++
++
++def one_case(name,root,Store):
++    root.mkdir()
++    store=Store(root/"actual_store")
++    raw=None;converted=None;extra={};original_before=None
++    if name in ("static_two_rows","query_four_rows","raw_event_refused","raw_finish_prefix"):
++        rows=4 if name=="query_four_rows" else 2
++        raw=binding(rows);original_before=encoded(raw)
++        write_bytes(root/"INPUT_QP_ENCODING.json",original_before)
++        if name in ("static_two_rows","query_four_rows"):
++            public=plain(raw)
++            converted={"mode":raw["mode"],"visible_rows":rows,"columns":42,
++                "row_map":public["row_map_event_then_context"],"request_binding":public,
++                "status":"proposed","candidate_statuses":["admissible"]*3,
++                "new_parameter_updates":0,"candidate_model_forwards":0}
++            def call():
++                store.event("assembly_returned_before_assert",record=converted)
++                store.child("synthetic_training").event("iteration_complete",record=converted)
++                store.finish("RESULT.fixture.json",{"assembly_cases":[converted],
++                    "query_history":[converted],"static_history":[converted]})
++                return {"written":True}
++            operation=attempt(call)
++            extra={"metric_expected":[{"numerator_hex":"1","denominator_hex":"2" if rows==2 else "4"}]*rows,
++                "input_unchanged":encoded(raw)==original_before,
++                "raw_weights_remain_Fraction":all(type(x) is Fraction for x in raw["metric_weights"]),
++                "report_encoding_equal":encoded(public)==original_before}
++        elif name=="raw_event_refused":
++            operation=attempt(lambda:store.event("assembly_returned_before_assert",record={"request_binding":raw}))
++        else:
++            operation=attempt(lambda:store.finish("RESULT.fixture.json",{"request_binding":raw}))
++    elif name=="nested_exact_values":
++        raw={"weights":(Fraction(0),Fraction(-7,8),Fraction(1,3),
++                        Fraction(1,(1<<200)+3),Fraction((1<<201)+1)),
++             "nested":[{"alpha":Fraction(1,8),"literal":"1/8","integer":1,"boolean":True,"binary64":-.0}]}
++        original_before=encoded(raw);write_bytes(root/"INPUT_QP_ENCODING.json",original_before)
++        converted=plain(raw)
++        def call():
++            store.event("nested_exact_return",record=converted)
++            store.finish("RESULT.fixture.json",converted)
++            return {"written":True}
++        operation=attempt(call)
++        extra={"expected_weights":[{"numerator_hex":"0","denominator_hex":"1"},
++            {"numerator_hex":"-7","denominator_hex":"8"},{"numerator_hex":"1","denominator_hex":"3"},
++            {"numerator_hex":"1","denominator_hex":format((1<<200)+3,"x")},
++            {"numerator_hex":format((1<<201)+1,"x"),"denominator_hex":"1"}],
++            "input_unchanged":encoded(raw)==original_before,"report_encoding_equal":encoded(converted)==original_before}
++    elif name=="unsupported_value":
++        write_json(root/"INPUT_SPEC.json",{"declared_value_type":"object","expected_error_type":"TypeError"})
++        operation=attempt(lambda:plain({"unsupported":object()}))
++    else:
++        raise ValueError("Unknown fixed serialization case")
++    finalization=attempt(store.close)
++    originals=files_at(root/"actual_store")
++    for path,record in originals.items():
++        if path.endswith("RESULT.fixture.json"):
++            # Copy the actual complete or partial original after the attempted operation.
++            write_bytes(root/"RETURNED_RESULT.original",bytes.fromhex(record["raw_hex"]))
++    result={"case":name,"operation":operation,"finalization":finalization,
++        "actual_store_sequence":store.sequence,"actual_store_counted_bytes":store.bytes_written,
++        "original_files":originals,"extra":extra,
++        "converted_report":converted,"synthetic_metadata_only":True,
++        "new_QP_solves":0,"new_model_calls":0,"old_scientific_input_reads":0,
++        "transcendental_calls":0,"new_parameter_updates":0}
++    write_json(root/"RETURN_BEFORE_ASSERT.json",result)
++    return result
++
++
++def check(record):
++    name=record["case"];error=record["operation"]["error"]
++    if record["finalization"]["error"] is not None:
++        raise AssertionError("Actual original Store close failed")
++    originals=record["original_files"]
++    journal=bytes.fromhex(originals["journal.jsonl"]["raw_hex"])
++    if name in ("static_two_rows","query_four_rows","nested_exact_values"):
++        if error is not None:
++            raise AssertionError("The exact metadata export failed at an actual Store boundary")
++        converted=record["converted_report"];extra=record["extra"]
++        rows=[json.loads(raw) for raw in journal.splitlines()]
++        saved=json.loads(bytes.fromhex(originals["RESULT.fixture.json"]["raw_hex"]))
++        if not extra["input_unchanged"] or not extra["report_encoding_equal"]:
++            raise AssertionError("Serialization changed the actual exact input or canonical encoding")
++        if name=="nested_exact_values":
++            if (len(rows)!=1 or rows[0]["record"]!=converted or saved!=converted
++                    or converted["weights"]!=extra["expected_weights"]
++                    or converted["nested"][0]["alpha"]!={"numerator_hex":"1","denominator_hex":"8"}
++                    or converted["nested"][0]["literal"]!="1/8"
++                    or type(converted["nested"][0]["integer"]) is not int
++                    or type(converted["nested"][0]["boolean"]) is not bool):
++                raise AssertionError("Exact rationals or independent scalar types were conflated")
++        else:
++            if (len(rows)!=2 or any(row["record"]!=converted for row in rows)
++                    or rows[1].get("scope")!="synthetic_training"
++                    or saved!={"assembly_cases":[converted],"query_history":[converted],"static_history":[converted]}
++                    or not extra["raw_weights_remain_Fraction"]
++                    or converted["request_binding"]["metric_weights"]!=extra["metric_expected"]):
++                raise AssertionError("The actual event/sink/finish binding roundtrip differs")
++    elif name=="unsupported_value":
++        if (error is None or error["type"]!="TypeError"
++                or error["message"]!="Unsupported result value: object"
++                or journal!=b"" or record["actual_store_sequence"]!=0
++                or "RESULT.fixture.json" in originals):
++            raise AssertionError("An unsupported type was coerced or written")
++    else:
++        if (error is None or error["type"]!="TypeError"
++                or error["message"]!="Object of type Fraction is not JSON serializable"
++                or journal!=b"" or record["actual_store_sequence"]!=0):
++            raise AssertionError("The original raw-Fraction failure was not preserved exactly")
++        if name=="raw_event_refused":
++            if "RESULT.fixture.json" in originals:
++                raise AssertionError("The rejected event fabricated a result")
++        elif name=="raw_finish_prefix":
++            raw=bytes.fromhex(originals["RESULT.fixture.json"]["raw_hex"])
++            if not raw:
++                raise AssertionError("The original partial result was lost")
++            parsed=attempt(lambda:json.loads(raw))
++            if parsed["error"] is None or parsed["error"]["type"]!="JSONDecodeError":
++                raise AssertionError("The incomplete raw-Fraction finish became valid JSON")
++        else:
++            raise AssertionError("Unrecognized fixed negative case")
++    if any(record[k]!=0 for k in ("new_QP_solves","new_model_calls","old_scientific_input_reads",
++                                  "transcendental_calls","new_parameter_updates")):
++        raise AssertionError("Serialization fixture entered scientific work")
++    return True
++
++
++def run(root,source,deadline):
++    root=Path(root);root.mkdir(parents=True,exist_ok=False)
++    source=Path(source).resolve()
++    wire=check_export_wire(source)
++    Store,loaded=actual_store(source)
++    write_json(root/"SOURCE_CALL_BINDING.json",{"wire":wire,"actual_store":loaded,
++        "imports_numpy_for_original_store":True,"no_ledger_or_model_module_imported":True})
++    result=[]
++    for name in SERIAL_CASES:
++        if time.monotonic()>deadline:
++            raise TimeoutError("Serialization cooperative budget exhausted before next fixed case")
++        returned=one_case(name,root/name,Store)
++        if time.monotonic()>deadline:
++            raise TimeoutError("Serialization cooperative budget exhausted; current originals are retained")
++        check(returned)
++        write_json(root/name/"CASE_RESULT.json",{"passed":True,"case":name})
++        result.append(returned)
++    return {"passed":True,"role":"serialization","fixed_cases":6,"passed_names":list(SERIAL_CASES),
++        "cases":result,"source_call_binding":{"wire":wire,"actual_store":loaded},
++        "new_QP_solves":0,"new_model_calls":0,"old_scientific_input_reads":0,
++        "transcendental_calls":0,"new_parameter_updates":0,
++        "new_previous_IO_replays":0,"fixture_scope":"Data-only exact metadata and actual unmodified Store I/O",
++        "source_defect_addressed":"Report binding Fraction serialization; HeadRequest/math unchanged"}
+--- /dev/null
++++ b/science/gt_v3_gate.py
+@@ -1,1 +1,55 @@
++"""Explicit old-I/O inheritance and new exact-serialization admission."""
++import json
++from pathlib import Path
++from gt_identity import log_qualified,manifest,qualified
++from gt_retained import identity
+ 
++SERIAL_CASES=("static_two_rows","query_four_rows","nested_exact_values",
++              "unsupported_value","raw_event_refused","raw_finish_prefix")
++
++
++def inherited_io(root,expected,runtime,source_root):
++    source_root=Path(source_root).resolve()
++    pin=json.loads((source_root/"INHERITED_IO.json").read_bytes())
++    protocol=json.loads((source_root/"PROTOCOL.json").read_bytes())
++    if (expected!=pin["science_file_manifest"]
++            or protocol["roles"]["io"]!=pin["unchanged_io_profile"]
++            or protocol["environment"]!=pin["unchanged_environment"]):
++        raise ValueError("The actual inherited I/O identity or unchanged contract differs")
++    result=log_qualified(root,expected,pin["source_manifest"],pin["source_commit"],runtime)
++    admission=json.loads((Path(root)/"ADMISSION.json").read_bytes())
++    for name,wanted in pin["unchanged_executable_modules"].items():
++        if (identity((source_root/name).read_bytes())!=wanted
++                or admission.get("source_files",{}).get(name)!=wanted):
++            raise ValueError("An inherited I/O executable module differs: "+name)
++    return {"inheritance":pin,"verified_gate":result,
++            "is_current_source_reexecution":False,"new_IO_replays":0}
++
++
++def serialization_qualified(root,expected,source_sha,commit,runtime,io_manifest):
++    root=Path(root).resolve()
++    files=manifest(root,"FILE_MANIFEST.json",expected,exact=True)
++    value=json.loads((root/"data/RESULT.json").read_bytes())
++    process=json.loads((root/"PROCESS.json").read_bytes())
++    admission=json.loads((root/"ADMISSION.json").read_bytes())
++    fm=json.loads((root/"FILE_MANIFEST.json").read_bytes())
++    if (value.get("passed") is not True or value.get("role")!="serialization"
++            or value.get("source_manifest")!=source_sha or value.get("source_commit")!=commit
++            or value.get("fixed_cases")!=6 or value.get("passed_names")!=list(SERIAL_CASES)
++            or any(value.get(k)!=0 for k in ("new_QP_solves","new_model_calls",
++                    "old_scientific_input_reads","transcendental_calls","new_parameter_updates"))
++            or value.get("inherited_IO_manifest")!=io_manifest
++            or value.get("environment")!=runtime or admission.get("environment")!=runtime
++            or process.get("status")!="PASSED" or process.get("finalization_errors")!=[]
++            or fm.get("finalization_errors")!=[] or (root/"FAILURE.json").exists()):
++        raise ValueError("Complete same-source six-case serialization qualification is required")
++    return {"manifest_sha256":expected,"result":value,"files":files}
++
++
++def new_assembly(root,expected,source_sha,commit,runtime,io_manifest,serialization_manifest):
++    admitted=qualified(root,expected,source_sha,commit,runtime,io_manifest)
++    admission=json.loads((Path(root)/"ADMISSION.json").read_bytes())
++    if (admitted["result"].get("serialization_qualification_manifest")!=serialization_manifest
++            or admission.get("serialization_qualification_manifest")!=serialization_manifest):
++        raise ValueError("The assembly belongs to a different serialization gate")
++    return admitted
+--- /dev/null
++++ b/science/run_gram_serialization.py
+@@ -1,1 +1,92 @@
++"""One exact JSON boundary qualification; no optimizer/model/old scientific data."""
++import time
++ENTERED=time.monotonic()
++import argparse
++import json
++import os
++from pathlib import Path
++import platform
++import resource
++import sys
++import traceback
++sys.dont_write_bytecode=True
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from checked_io import report_error,write_all,write_json
++from gt_identity import hex_id,install
++from gt_retained import identity
+ 
++
++def main():
++    p=argparse.ArgumentParser()
++    p.add_argument("--role",choices=("serialization",),required=True)
++    p.add_argument("--output",type=Path,required=True)
++    p.add_argument("--source-manifest",required=True)
++    p.add_argument("--source-commit",required=True)
++    p.add_argument("--io-qualification-root",type=Path,required=True)
++    p.add_argument("--io-qualification-manifest",required=True)
++    a=p.parse_args()
++    os.umask(0o077)
++    out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
++    errors=[];failure=None;status="FAILED"
++    try:
++        hex_id(a.source_commit,40)
++        root=Path(__file__).resolve().parent
++        source=install(root,a.source_manifest)
++        protocol=json.loads((root/"PROTOCOL.json").read_bytes())
++        limits=protocol["roles"]["serialization"]["child_limits"]
++        for name,pair in limits.items():
++            resource.setrlimit(getattr(resource,"RLIMIT_"+name),tuple(pair))
++        affinity=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{affinity[0]})
++        actual={k:list(resource.getrlimit(getattr(resource,"RLIMIT_"+k))) for k in limits}
++        from hq_identity import environment
++        from gt_v3_gate import inherited_io
++        env=environment()
++        write_json(out/"ADMISSION.json",{"role":"serialization","source_commit":a.source_commit,
++            "source_manifest":a.source_manifest,"source_files":source,"environment":env,
++            "requested_limits":limits,"actual_limits":actual,"affinity":sorted(os.sched_getaffinity(0)),
++            "inherited_IO_manifest":a.io_qualification_manifest,
++            "qualified_old_data_reads":0,"QP_solves":0,"model_calls":0})
++        if actual!=limits:
++            raise ValueError("Actual serialization limits differ")
++        inherited=inherited_io(a.io_qualification_root,a.io_qualification_manifest,env,root)
++        write_json(out/"IO_ADMISSION.json",inherited)
++        from gt_serialization_cases import run
++        result=run(out/"data",root,ENTERED+protocol["roles"]["serialization"]["cooperative_seconds"])
++        result.update(source_manifest=a.source_manifest,source_commit=a.source_commit,environment=env,
++                      inherited_IO_manifest=a.io_qualification_manifest,
++                      wall_seconds=time.monotonic()-ENTERED)
++        write_json(out/"data/RESULT.json",result)
++        status="PASSED"
++    except BaseException as error:
++        failure={"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()}
++        try:write_json(out/"FAILURE.json",failure)
++        except BaseException as e:report_error(errors,"failure_record",e)
++        try:traceback.print_exc()
++        except BaseException as e:report_error(errors,"failure_stderr",e)
++    finally:
++        if errors:status="FAILED"
++        try:write_json(out/"PROCESS.json",{"status":status,"role":"serialization",
++            "failure_type":None if failure is None else failure["type"],"finalization_errors":list(errors),
++            "usage":list(resource.getrusage(resource.RUSAGE_SELF)),"wall_seconds":time.monotonic()-ENTERED,
++            "actual_authoritative_exit_zero_required":True})
++        except BaseException as e:report_error(errors,"process_record",e)
++        members={}
++        try:paths=[p for p in sorted(out.rglob("*")) if p.is_file()]
++        except BaseException as e:report_error(errors,"inventory",e);paths=[]
++        for path in paths:
++            try:members[str(path.relative_to(out))]=identity(path.read_bytes())
++            except BaseException as e:report_error(errors,"hash:"+str(path.relative_to(out)),e)
++        try:write_json(out/"FILE_MANIFEST.json",{"files":members,"finalization_errors":list(errors)})
++        except BaseException as e:report_error(errors,"manifest",e)
++        if errors:
++            status="FAILED"
++            try:write_json(out/"FINALIZATION_ERRORS.json",{"errors":list(errors)})
++            except BaseException as e:report_error(errors,"final_errors",e)
++    try:write_all(1,(json.dumps({"status":status,"role":"serialization","errors":errors,
++        "wall_seconds":time.monotonic()-ENTERED},sort_keys=True)+"\n").encode())
++    except BaseException as e:report_error(errors,"completion_stdout",e);status="FAILED"
++    return 0 if status=="PASSED" and not errors else 1
++
++
++if __name__=="__main__":
++    sys.exit(main())
+--- a/science/run_gram_training.py
++++ b/science/run_gram_training.py
+@@ -11,7 +11,8 @@
+ sys.dont_write_bytecode=True
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from checked_io import report_error, write_all, write_json
+-from gt_identity import hex_id, install, qualified, log_qualified
++from gt_identity import hex_id, install
++from gt_v3_gate import inherited_io, serialization_qualified, new_assembly
+ from gt_retained import capture, identity
+ 
+ 
+@@ -23,6 +24,8 @@
+     parser.add_argument("--source-commit",required=True)
+     parser.add_argument("--io-qualification-root",type=Path,required=True)
+     parser.add_argument("--io-qualification-manifest",required=True)
++    parser.add_argument("--serialization-root",type=Path,required=True)
++    parser.add_argument("--serialization-manifest",required=True)
+     parser.add_argument("--head-archive",type=Path,required=True)
+     parser.add_argument("--gram-archive",type=Path,required=True)
+     parser.add_argument("--qualification-root",type=Path)
+@@ -53,16 +56,20 @@
+             "source_manifest":args.source_manifest,"source_files":source_files,"environment":runtime,
+             "requested_limits":limits,"actual_limits":actual,"affinity":sorted(os.sched_getaffinity(0)),
+             "no_cloud_claim":True,"confirmation517_access":False,
+-            "io_qualification_manifest":args.io_qualification_manifest})
++            "io_qualification_manifest":args.io_qualification_manifest,
++            "serialization_qualification_manifest":args.serialization_manifest})
+         if actual!=limits:
+             raise ValueError("Actual child resources differ")
+-        io_gate=log_qualified(args.io_qualification_root,args.io_qualification_manifest,
+-                              args.source_manifest,args.source_commit,runtime)
++        io_gate=inherited_io(args.io_qualification_root,args.io_qualification_manifest,runtime,root)
+         write_json(out/"IO_ADMISSION.json",io_gate)
++        serialization=serialization_qualified(args.serialization_root,args.serialization_manifest,
++            args.source_manifest,args.source_commit,runtime,args.io_qualification_manifest)
++        write_json(out/"SERIALIZATION_ADMISSION.json",serialization)
+         new_gate=None
+         if args.role=="train":
+-            new_gate=qualified(args.qualification_root,args.qualification_manifest,
+-                               args.source_manifest,args.source_commit,runtime,args.io_qualification_manifest)
++            new_gate=new_assembly(args.qualification_root,args.qualification_manifest,
++                args.source_manifest,args.source_commit,runtime,args.io_qualification_manifest,
++                args.serialization_manifest)
+             write_json(out/"NEW_ASSEMBLY_ADMISSION.json",new_gate)
+         admitted=capture(args.head_archive,args.gram_archive,out/"retained",root,runtime)
+         from hq_dependencies import Store
+@@ -79,7 +86,8 @@
+             environment=runtime,scientific_wall_seconds=time.monotonic()-started,
+             entry_to_result_seconds=time.monotonic()-ENTERED,
+             new_assembly_manifest=None if new_gate is None else args.qualification_manifest,
+-            io_qualification_manifest=args.io_qualification_manifest)
++            io_qualification_manifest=args.io_qualification_manifest,
++            serialization_qualification_manifest=args.serialization_manifest)
+         store.finish("RESULT.json",result)
+         status="PASSED"
+     except BaseException as exc:
+--- a/execution/EXECUTOR_MANIFEST.json
++++ b/execution/EXECUTOR_MANIFEST.json
+@@ -1,17 +1,17 @@
+ {
+-  "schema": "hepta.head-gram-training.executor.v2",
++  "schema": "hepta.head-gram-training.executor.v3",
+   "files": {
+     "PLAN_FIXED.json": {
+-      "bytes": 4425,
+-      "sha256": "45dcb72d36d705cf34ad12dc43b3a611a4f573fff91350f247939aeed89d8f2a"
++      "bytes": 4749,
++      "sha256": "e5f5218042dc32f39a3e0590621a84aec1d6aa83656b9f321b3c6ea312725d1b"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+     "execute_once.py": {
+-      "bytes": 14065,
+-      "sha256": "1934ca8f24f843c871234e0a4c1cb2853b079222639374bcc6547535f4e87d20"
++      "bytes": 15209,
++      "sha256": "cd21506f00367e7aef13db6db358fb9dc17470ac16e881763313a7bf4bc55b4a"
+     },
+     "outer_support.py": {
+       "bytes": 4017,
+--- a/execution/PLAN_FIXED.json
++++ b/execution/PLAN_FIXED.json
+@@ -1,28 +1,26 @@
+ {
+-  "schema": "hepta.head-gram-training.execution.v2",
+-  "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
++  "schema": "hepta.head-gram-training.execution.v3",
++  "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+   "python": "/usr/bin/python3.14",
+   "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+   "roles": {
+-    "io": {
+-      "fixed_cases": 10,
++    "serialization": {
++      "fixed_cases": 6,
+       "case_names": [
+-        "outside_deadline",
+-        "after_end_deadline",
+-        "inside_deadline",
+-        "outside_arithmetic_cap",
+-        "channels_and_aggregate_cap",
+-        "request_close_failure",
+-        "role_close_failure",
+-        "both_close_failures",
+-        "outside_partial_write",
+-        "immutable_refusal_snapshot"
++        "static_two_rows",
++        "query_four_rows",
++        "nested_exact_values",
++        "unsupported_value",
++        "raw_event_refused",
++        "raw_finish_prefix"
+       ],
+       "new_QP_solves": 0,
+       "new_model_calls": 0,
+-      "old_input_reads": 0,
++      "old_scientific_input_reads": 0,
+       "transcendental_calls": 0,
+       "new_parameter_updates": 0,
++      "original_observation_store_import": true,
++      "numpy_import_for_original_store": true,
+       "child_limits": {
+         "CPU": [
+           10,
+@@ -164,5 +162,11 @@
+   "source_only_at_freeze": true,
+   "no_automatic_retry": true,
+   "actual_publication_receipt_required": true,
+-  "conditional_progression": "Each role is a separate create-only first attempt. Complete durable pure I/O PASS and actual host exit0 precede assembly; same-source/env assembly PASS and actual exit0 precede training. Parent separately authorizes launches. Every first failure stops this version."
++  "conditional_progression": "Admit the exact inherited v2 I/O original with unchanged executable modules. New complete serialization PASS and actual host exit0 precede new complete assembly; new assembly PASS and actual exit0 precede first training. Each launch remains separately authorized. Old static42 assembly costs stay retained; no hidden retry.",
++  "inherited_io": {
++    "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
++    "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
++    "science_file_manifest": "67c75c6e61c2a3e541f39b0177f0c15fc51f97503fe8d8e0d4e0d0c701bd1cdb",
++    "new_replays": 0
++  }
+ }
+--- a/execution/execute_once.py
++++ b/execution/execute_once.py
+@@ -35,7 +35,7 @@
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+-    parser.add_argument("--role",choices=("io","assembly","train"),required=True)
++    parser.add_argument("--role",choices=("serialization","assembly","train"),required=True)
+     parser.add_argument("--commit",required=True)
+     parser.add_argument("--executor-manifest",required=True)
+     parser.add_argument("--publication",type=Path,required=True)
+@@ -43,6 +43,8 @@
+     parser.add_argument("--gram-archive",type=Path)
+     parser.add_argument("--io-qualification-root",type=Path)
+     parser.add_argument("--io-qualification-manifest")
++    parser.add_argument("--serialization-root",type=Path)
++    parser.add_argument("--serialization-manifest")
+     parser.add_argument("--qualification-root",type=Path)
+     parser.add_argument("--qualification-manifest")
+     parser.add_argument("--output",type=Path,required=True)
+@@ -59,15 +61,17 @@
+         plan=json.loads((here/"PLAN_FIXED.json").read_bytes())
+         sf=checked_manifest(source,"SOURCE_MANIFEST.json",plan["source_manifest"])
+         policy=plan["roles"][args.role]
+-        if args.role=="io":
++        if args.io_qualification_root is None or args.io_qualification_manifest is None:
++            raise ValueError("All roles require the exact inherited v2 I/O original")
++        if args.role=="serialization":
+             if any(x is not None for x in (args.head_archive,args.gram_archive,
+-                    args.io_qualification_root,args.io_qualification_manifest,
++                    args.serialization_root,args.serialization_manifest,
+                     args.qualification_root,args.qualification_manifest)):
+-                raise ValueError("Pure I/O qualification reads no old data or prior qualification")
++                raise ValueError("Serialization reads no old scientific data or model qualification")
+         else:
+             if any(x is None for x in (args.head_archive,args.gram_archive,
+-                    args.io_qualification_root,args.io_qualification_manifest)):
+-                raise ValueError("Science requires retained data and this version's successful I/O originals")
++                    args.serialization_root,args.serialization_manifest)):
++                raise ValueError("Science requires retained data and this version's serialization originals")
+             if args.role=="assembly":
+                 if args.qualification_root is not None or args.qualification_manifest is not None:
+                     raise ValueError("Assembly consumes no earlier assembly gate")
+@@ -78,25 +82,30 @@
+         write_bytes(root/"PUBLICATION.original.json",args.publication.read_bytes())
+         snapshot=copy_members(source,root/"source",sf,"SOURCE_MANIFEST.json")
+         copy_members(here,root/"executor",ef,"EXECUTOR_MANIFEST.json")
+-        entry="run_gram_log_faults.py" if args.role=="io" else "run_gram_training.py"
+-        flags=["-I","-S","-B"] if args.role=="io" else ["-I","-B"]
++        entry="run_gram_serialization.py" if args.role=="serialization" else "run_gram_training.py"
++        flags=["-I","-B"]
+         command=[plan["python"],*flags,str(snapshot/entry),
+             "--role",args.role,"--output",str(root/"science"),
+             "--source-manifest",plan["source_manifest"],"--source-commit",args.commit]
+-        if args.role!="io":
++        exact_hex(args.io_qualification_manifest,64)
++        io_root=args.io_qualification_root.resolve()
++        io_files=checked_manifest(io_root,"FILE_MANIFEST.json",args.io_qualification_manifest)
++        io_copy=copy_members(io_root,root/"inherited_io_input",io_files,"FILE_MANIFEST.json")
++        command+=["--io-qualification-root",str(io_copy),
++                  "--io-qualification-manifest",args.io_qualification_manifest]
++        if args.role!="serialization":
+             inputs=root/"inputs";inputs.mkdir()
+             for key,path in (("head_archive",args.head_archive),("gram_archive",args.gram_archive)):
+                 if record(path)!=plan["inputs"][key]:
+                     raise ValueError("The entire retained original archive differs: "+key)
+                 write_bytes(inputs/(key+".original.zip"),path.read_bytes())
+-            exact_hex(args.io_qualification_manifest,64)
+-            io_root=args.io_qualification_root.resolve()
+-            io_files=checked_manifest(io_root,"FILE_MANIFEST.json",args.io_qualification_manifest)
+-            io_copy=copy_members(io_root,root/"io_qualification_input",io_files,"FILE_MANIFEST.json")
++            exact_hex(args.serialization_manifest,64)
++            serial_root=args.serialization_root.resolve()
++            serial_files=checked_manifest(serial_root,"FILE_MANIFEST.json",args.serialization_manifest)
++            serial_copy=copy_members(serial_root,root/"serialization_input",serial_files,"FILE_MANIFEST.json")
+             command+=["--head-archive",str(inputs/"head_archive.original.zip"),
+                 "--gram-archive",str(inputs/"gram_archive.original.zip"),
+-                "--io-qualification-root",str(io_copy),
+-                "--io-qualification-manifest",args.io_qualification_manifest]
++                "--serialization-root",str(serial_copy),"--serialization-manifest",args.serialization_manifest]
+         if args.role=="train":
+             exact_hex(args.qualification_manifest,64)
+             original=args.qualification_root.resolve()
+@@ -111,8 +120,9 @@
+         write_json(root/"OUTER_ADMISSION.json",{"source_commit":args.commit,
+             "source_manifest":plan["source_manifest"],"executor_manifest":args.executor_manifest,
+             "role":args.role,"publication":proof,"command":command,
+-            "source_snapshot_checked":True,"original_inputs":{} if args.role=="io" else plan["inputs"],
++            "source_snapshot_checked":True,"original_inputs":{} if args.role=="serialization" else plan["inputs"],
+             "io_qualification_manifest":args.io_qualification_manifest,
++            "serialization_qualification_manifest":args.serialization_manifest,
+             "new_assembly_manifest":args.qualification_manifest,
+             "entry_monotonic":ENTERED,"deadline_monotonic":deadline,"policy":policy,
+             "automatic_retry":False,"deployment":"explicit local ROG CPU, not cloud"})
+@@ -154,13 +164,16 @@
+                 or admission.get("requested_limits")!=policy["child_limits"]
+                 or len(admission.get("affinity",[]))!=1 or (root/"science/FAILURE.json").exists()):
+             raise ValueError("The complete successful source/resources/result binding differs")
+-        if args.role=="io":
+-            if (result.get("fixed_cases")!=10 or result.get("passed_names")!=policy["case_names"]
++        if args.role=="serialization":
++            if (result.get("fixed_cases")!=6 or result.get("passed_names")!=policy["case_names"]
++                    or result.get("inherited_IO_manifest")!=args.io_qualification_manifest
++                    or result.get("new_previous_IO_replays")!=0
+                     or any(result.get(k)!=0 for k in ("new_QP_solves","new_model_calls",
+-                            "old_input_reads","transcendental_calls","new_parameter_updates"))):
+-                raise ValueError("Actual ten-case pure I/O outcome differs")
+-            execution["scientific_counts_when_not_returned"]={"io_cases":10,
+-                "new_QP_solves":0,"new_model_calls":0,"old_input_reads":0}
++                            "old_scientific_input_reads","transcendental_calls","new_parameter_updates"))):
++                raise ValueError("Actual six-case serialization outcome differs")
++            execution["scientific_counts_when_not_returned"]={"serialization_cases":6,
++                "new_QP_solves":0,"new_model_calls":0,"old_scientific_input_reads":0,
++                "new_previous_IO_replays":0}
+         else:
+             wanted=84 if args.role=="assembly" else 1344
+             heads=2 if args.role=="assembly" else 32
+@@ -171,6 +184,7 @@
+                     or result["qp"]["completed_head_consumers"]!=heads
+                     or result["qp"]["completed_head_solves"]!=heads
+                     or result.get("io_qualification_manifest")!=args.io_qualification_manifest
++                    or result.get("serialization_qualification_manifest")!=args.serialization_manifest
+                     or final_qp.get("work_counts")!=result["qp"]["work_counts"]
+                     or final_qp.get("role_log",{}).get("close_succeeded") is not True
+                     or final_qp.get("close_errors")!=[]

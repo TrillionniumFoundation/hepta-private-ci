@@ -1,0 +1,103 @@
+{
+  "schema": "natural400.image-interval.fixed-qualification-plan.v2",
+  "status": "Complete pure qualification source, not executed or resource admitted",
+  "source_old_draft_preserved": "d1da9a529c30b707d936523edec9d95a430d0381",
+  "runtime_entry": "qualify_image_intervals.run_fixed_cases(keep=durable_typed_callback, check=bounded_deadline_callback, state={})",
+  "case_order": [
+    "E01_zero",
+    "E02_plus_four",
+    "E03_minus_four",
+    "E04_plus_third",
+    "E05_minus_third",
+    "G01_three_bounds_certified",
+    "G02_intervals_overlap_keep_incumbent",
+    "G03_original_real_law_is_stronger",
+    "G04_original_word_threshold_is_stronger",
+    "R01_non_fraction",
+    "R02_above_plus_four",
+    "R03_below_minus_four",
+    "R04_original_denominator_257_bits",
+    "R05_formed_argument_overflow",
+    "F01_complete_prefix_unacknowledged",
+    "F02_deadline_partial_prefix",
+    "F03_primary_survives_secondary_retainer",
+    "F04_final_gate_not_acknowledged"
+  ],
+  "reference": "Original independent exact degree64 Fraction helper9940b9c7, five fixed inputs only; no exp/log/F64 reference",
+  "expected": {
+    "cases": 18,
+    "complete_case_returns": 9,
+    "expected_admission_failures": 5,
+    "expected_callback_failures": 4,
+    "direct_exp_invocations": 12,
+    "direct_exp_returns": 5,
+    "gate_invocations": 6,
+    "gate_returns": 4,
+    "reference_calls": 5,
+    "reference_returns": 5,
+    "dyadic_prefixes": 138,
+    "complete_math_answers_in_prefixes": 136,
+    "partial_math_prefixes": 2,
+    "aggregate_prefixes": 6,
+    "directed_divisions_attempted": 9428,
+    "directed_divisions_returned": 9428,
+    "series_stages_returned": 4354,
+    "nested_enclosures_requested": 131,
+    "nested_enclosures_returned": 130,
+    "all_enclosure_entries_derived": 143,
+    "all_enclosure_returns_derived": 135,
+    "keep_calls_before_summary": 199,
+    "keep_calls_after_final_assertion": 201
+  },
+  "explicit_count_scope": "Integer division and loop-prefix counts are not a count of all Python integer/Fraction primitive operations. Nested enclosure entries come from actual retained gate requested/completed fields.",
+  "no_old_replays": true,
+  "math_exp_calls": 0,
+  "math_log_calls": 0,
+  "bank_reads": 0,
+  "codec_calls": 0,
+  "model_calls": 0,
+  "durable_boundary": "Each source prefix and complete returned case record is passed to the original typed durable keeper before qualifier assertions. Expected callback failures are explicitly injected after the outer keeper has saved that prefix. They are not claims about actual filesystem fsync failure.",
+  "first_unexpected_failure": "Stop and preserve original prefix; no parameter change or automatic retry; final process/archive required before passed result use",
+  "future_pure_resource_proposal": {
+    "work_seconds": 60,
+    "child_wait_seconds": 120,
+    "outer_deadline_seconds": 180,
+    "normal_operator_seconds": 210,
+    "cpu_percent": 100,
+    "memory_bytes": 1073741824,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        75,
+        90
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 67108864,
+    "archive_cap": 134217728,
+    "outer_archive_cap": 268435456,
+    "min_new_free_disk": 536870912,
+    "four_thread_vars_one": true,
+    "parent_IO_and_scheduling_not_hard_realtime": true,
+    "status": "Source contract only; not allocated. The1GiB limit includes the unchanged NumPy-dependent typed retention helper. No models or NumPy numerical arrays are created by the qualifier."
+  },
+  "full_natural_runtime_not_covered": [
+    "Selected-owner restoration",
+    "Original C versus selected baseline and target order",
+    "Coordinate-J actual owner factory and codec reachability",
+    "Unselected full state/parameter/payload byte comparisons",
+    "Complete raw-byte capacity",
+    "HIA fixed-point ABI or multi-precision machine execution"
+  ]
+}

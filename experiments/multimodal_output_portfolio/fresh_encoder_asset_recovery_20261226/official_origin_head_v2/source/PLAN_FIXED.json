@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.model-official-head.plan.v1",
+  "host": "desktop",
+  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v2",
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v2/source",
+  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v2/first_head_v2",
+  "authorization": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-model-origin-admission-20261226-v2/ROOT_ACTUAL_PUBLICATION.json",
+  "base_python": "/usr/bin/python3.12",
+  "base_python_bytes": 8014048,
+  "base_python_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+  "python_version": "3.12.3",
+  "role": "official_head",
+  "origin_url": "https://huggingface.co/google/embeddinggemma-2/resolve/f9972ac22e696a105c482202646979e33e4b5a1e/model.safetensors",
+  "expected_model": {
+    "repository": "google/embeddinggemma-2",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "bytes": 1488915288,
+    "sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+    "strong_etag": "\"47a68c5b4bb3b43eb611ba512b8a0830e80ce08dfddedd5ba391a4835cbb9abd\""
+  },
+  "network": {
+    "allowed_hosts": [
+      "huggingface.co",
+      "us.aws.cdn.hf.co"
+    ],
+    "max_normal_redirects": 4,
+    "opener_invocations": 1,
+    "method": "HEAD",
+    "socket_seconds": 25,
+    "body_error_prefix_cap": 65536,
+    "automatic_retry": false,
+    "explicit_auth_headers": false,
+    "cookie_handler": false,
+    "proxy_handler_disabled_as_in_frozen_v3": true,
+    "GET_requests": 0,
+    "allowed_cdn_path": "/xet-bridge-us/6aa80a7682023d2e774f1c9a/47a68c5b4bb3b43eb611ba512b8a0830e80ce08dfddedd5ba391a4835cbb9abd"
+  },
+  "resources": {
+    "work_seconds": 60,
+    "operator_seconds": 90,
+    "cpu_seconds": 30,
+    "memory_bytes": 536870912,
+    "file_size_bytes": 67108864,
+    "output_cap_bytes": 268435456,
+    "public_archive_cap_bytes": 16777216,
+    "free_bytes": 1073741824,
+    "open_files": 64,
+    "cpu_count": 1,
+    "nice": 15
+  },
+  "privacy": {
+    "raw_HTTP_API_metadata_and_error_body": "private local files mode 0600 under private/; never a Git publication payload",
+    "public_headers": [
+      "content-length",
+      "content-range",
+      "accept-ranges",
+      "etag",
+      "content-encoding"
+    ],
+    "public_URL": "scheme/host/path/query-present only; no query values",
+    "raw_wire_capture": false,
+    "public_header_values": "Only canonical numeric extents/bytes/identity/exact expected ETag are public; other values are length+SHA projections."
+  },
+  "scope": {
+    "new_asset_GET": 0,
+    "old_prefix_reads": 0,
+    "model_imports": 0,
+    "science_calls": 0,
+    "installation": 0,
+    "public_HEAD_admission_does_not_authorize_GET": true,
+    "HEAD_does_not_prove_final_model_SHA": true,
+    "execution_requires_root_actual_commit_and_source_bytes": true,
+    "deadline": "admission/socket accounting; parent I/O is not a hard-real-time guarantee"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "both_splits_development": true,
+  "comparison_scope": "0000 actual bytes/quality/fee match original direct copy; 1111 actual bytes/head words/physical state/quality/fee match original root STOP; original full-tree execution is never billed as new static execution",
+  "cost": {
+    "any_generation_reservation": [
+      1,
+      8
+    ],
+    "copy_unit": [
+      1,
+      16777216
+    ],
+    "direct_copy_units": "raw observed payload byte count",
+    "generated_copy_units": "visible sample count",
+    "refund_failed_attempts": false,
+    "reservation_is_not_hardware_cost": true,
+    "setup": [
+      1,
+      1024
+    ],
+    "stop": [
+      1,
+      256
+    ]
+  },
+  "eta": 4,
+  "eval_contexts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "execution": {
+    "actor_calls": 0,
+    "continuation_calls": 0,
+    "deliveries_per_phase": 128,
+    "expected_begin_per_phase": 120,
+    "expected_head_per_mode_per_phase": 64,
+    "expected_head_total_per_phase": 256,
+    "expected_initial_carry_per_phase": 120,
+    "expected_macro_steps_per_phase": 480,
+    "frozen_parameter_updates": 0,
+    "innovation": 0,
+    "no_old_payload_reuse": true,
+    "partial_kernel_failure": "Record unknown partial physical work explicitly; never claim a failed kernel performed zero work.",
+    "payloads_per_phase": 512,
+    "plans_per_phase": 16,
+    "record_all_failures_and_paid_work": true,
+    "work_recording": "Retain returned physical work in every request ledger before any trace or payload write; aggregate successful and failed deliveries alike."
+  },
+  "execution_identity": "ndu418-natural-static-root-local-first-v1",
+  "generation_bit": 1,
+  "limits": {
+    "address_space_bytes": 17179869184,
+    "cooperative_seconds": 570,
+    "cpu_hard_seconds": 560,
+    "cpu_soft_seconds": 550,
+    "file_bytes": 4194304,
+    "file_count": 3000,
+    "raw_bytes": 33554432,
+    "wall_seconds": 600
+  },
+  "local_runner_profile": "local-natural-static-cpu600-as16g-v1",
+  "model_blocks": 22,
+  "model_bytes": 3309076,
+  "model_sha256": "adf4fb14a59682863da9f2c594b85972fbc59e0ebea61eca83fbfa66b5325afe",
+  "original_baseline_manifests": {
+    "eval": "3c990203bb787c470d6f6a2c8f8224ca1581d10fdccecfea022aaa746c1f72aa",
+    "train": "61db9bf962faafb793d244f785e2cd31b359fd57a2d53bc4e425d61cc1db4db4"
+  },
+  "original_core_freeze_commit": "a20f39b0358bfd516f9cd217b08cdde7f583448b",
+  "original_core_manifest_sha256": "23328a5c4d5feb460cc2e21a4bd338cd9dcb16f82033e935092ced817d84e526",
+  "original_environment_lock_sha256": "f76f64b67242e0ccc61ef2cca5bccfe5f7f2213ec38409429ee974a1b2440356",
+  "plan_bits": [
+    "text",
+    "image",
+    "audio",
+    "video"
+  ],
+  "plans": [
+    "0000",
+    "0001",
+    "0010",
+    "0011",
+    "0100",
+    "0101",
+    "0110",
+    "0111",
+    "1000",
+    "1001",
+    "1010",
+    "1011",
+    "1100",
+    "1101",
+    "1110",
+    "1111"
+  ],
+  "profile": "natural-static-root-memory-subsets.legacy-bundle-reserve.v1",
+  "quality": "original sum(q)/8 + min(q)/2",
+  "schema": "natural-static-root-protocol-v1",
+  "selection": {
+    "ce_tolerance_decimal": "0.00000001",
+    "copy_only_explicitly_included": true,
+    "eligible": "all eight actual deliveries completed, all four payloads valid and all text payloads nonempty",
+    "eval_reselects": false,
+    "objective": "global pooled CE over eight training contexts",
+    "old_eight_candidate_modal_non_decrease_gate_used": false,
+    "tie_band": "CE >= maximum eligible CE - tolerance; avoid order-dependent chained epsilon comparisons",
+    "train_selection_sealed_before_eval_observations": true,
+    "within_tie_band": "minimum exact mean fee, then fixed ascending plan string"
+  },
+  "target_boundary": "Generate and seal all 128 deliveries and their four actual payloads before reading this stage's reward targets or old scored baselines",
+  "train_contexts": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ]
+}

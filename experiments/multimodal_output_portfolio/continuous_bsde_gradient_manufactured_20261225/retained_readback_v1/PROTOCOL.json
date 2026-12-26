@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.retained_fourier_tape_reader.v1",
+  "status": "source_only_not_executed",
+  "original": {
+    "scientific_commit": "1449b6fe1fe9b5497fbf9b1e7d96af7dad158486",
+    "source_manifest_sha256": "cc23dda8858cf16e2ab7d1179b49d824d366c19bcd09fea3a6716c9c68167047",
+    "archive_path": "/home/qian-qi/work/ndu-bsde-gradient-manufactured-29c21622-20261225-v2/first_qualification_q1.original.zip",
+    "archive_sha256": "54c76c5e3281db5b28e55901f91ad87737c58bb1df18cabfa810e272f118d8fc",
+    "archive_bytes": 17271878,
+    "archive_entries": 723,
+    "payloads": 722,
+    "original_root": "/home/qian-qi/work/ndu-bsde-gradient-manufactured-29c21622-20261225-v2/first_qualification_q1",
+    "result_sha256": "09b5568a25609d8510a57d9333d54de7ed651a749da151bc0550fc908b3a32c0"
+  },
+  "scope": {
+    "science_replay": false,
+    "upstream_module_imports": 0,
+    "new_forward_calls": 0,
+    "new_reverse_calls": 0,
+    "new_reference_calls": 0,
+    "new_FD": 0,
+    "new_training": 0,
+    "local_algebra": "Each recurrence residual uses independently retained adjacent rows; no newly computed row feeds the next. Transpose reductions use every retained adjoint row; no adjoint trajectory is generated. Fourier verification reduces already retained terms; no eigenvalue powers, trigonometric phase, Brownian path or analytic solution is regenerated.",
+    "scalar_math": "F64 arithmetic, fsum, log, scalar running-factor exp and two local reward-map tanh evaluations per retained reference are used only to recombine recorded values. These are reader operations, not scientific-ledger calls.",
+    "claims": "Source/byte/shape/comparison consistency of the existing first qualification in the same Python environment. No independent real/IEEE enclosure or new model performance."
+  },
+  "fixed_matrix": {
+    "forward_tapes": 56,
+    "tangent_tapes": 8,
+    "adjoint_tapes": 20,
+    "u_words": 399840,
+    "du_words": 1800000,
+    "adjoint_words": 324960,
+    "saved_forward_pair_residuals": 397824,
+    "saved_tangent_pair_residuals": 1797120,
+    "saved_adjoint_pair_residuals": 324096,
+    "references": 11,
+    "retained_complex_terms": 119,
+    "retained_complex_derivative_terms": 714,
+    "grid_comparisons": 8,
+    "gradient_coordinates_per_quantity": 48,
+    "FD_comparisons": 24,
+    "omission_pairs": 12,
+    "omission_FD_witnesses": 144,
+    "original_journal_rows": 357,
+    "refusals": 18,
+    "pure_short_write_rows": 3,
+    "virtual_short_write_attempts": 7,
+    "virtual_accepted_bytes": 10
+  },
+  "acceptance": {
+    "byte_identity": "All archive/local bytes, every manifest member, full source closure, gradients F64 vs JSON, complete tape layouts/status, and exact saved adjacent-row arithmetic must match. Distinct signed zero words are retained.",
+    "scientific_gates_unchanged": {
+      "finite_value_gradient": 8e-11,
+      "tangent_adjoint": 2e-11,
+      "FD": 3e-8,
+      "continuous_value": "4/M^2",
+      "continuous_gradient": "16/M^2",
+      "negative": "designated coordinate > max(10*good_error,1e-7)",
+      "credit_gap": 1e-8
+    },
+    "external_gate": "Keep fixed moment threshold1. Infeasibility is a valid original diagnostic, not a reader failure or reason to change it.",
+    "failure": "Any original mismatch or reader error yields a new retained reader failure only. Original scientific result/archives are immutable; no automatic retry or solver execution."
+  },
+  "resources": {
+    "host": "rog native",
+    "executable": "/usr/bin/python3",
+    "workers": 1,
+    "dependencies": "Python standard library only",
+    "h_request": {
+      "nice": 15,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "timeout_seconds": 90
+    },
+    "actual_reader_cpu_seconds": [
+      30,
+      35
+    ],
+    "actual_reader_AS_bytes": 805306368,
+    "actual_reader_FSIZE_bytes": 8388608,
+    "cooperative_seconds": 50,
+    "reader_output_bytes": 2097152,
+    "original_uncompressed_admission_bytes": 134217728,
+    "no_process_children": true,
+    "time_scope": "h enforces90s around the reader process. Cooperative50 begins after source/rlimit admission; not total entry time. CPU/AS/FSIZE are set/read by the actual reader."
+  },
+  "publication": "Root reviews and publishes the complete reader source before its one readback execution. Existing Git-project storage exception; no Library upload implied."
+}

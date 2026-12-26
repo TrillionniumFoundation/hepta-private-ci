@@ -1,0 +1,349 @@
+{
+  "schema": "independent.source-review.natural400-image-interval-pure18.v1",
+  "reviewer": "repo_audit",
+  "status": "NO_BLOCKING_FINDING_IN_DECLARED_PURE18_SCOPE",
+  "blocking_findings": [],
+  "subject": {
+    "packet_blob": "12fa24b752b3ebd16dc87ecd642d3d28af3dee7a",
+    "bytes": 195586,
+    "sha256": "fc4e0fef152459c757ca2b99dab26367dd0cbb9dce253dabeb79d2b44ec0ec50"
+  },
+  "identity_checks": {
+    "science": {
+      "members": 26,
+      "manifest_sha256": "c774e903ccf817e5e8907e32de2cacc93e462f9b4b86444033af31dc807d08bd",
+      "all_members_verified": true
+    },
+    "executor": {
+      "members": 8,
+      "manifest_sha256": "d3d2b23a77e3e842f0fe411d6be34b5a2c8b6f24818bfbfad08ecaf582050ae4",
+      "all_members_verified": true
+    },
+    "plan_consistency": {
+      "resource_equal": true,
+      "case_order_equal": true,
+      "source_manifest": "c774e903ccf817e5e8907e32de2cacc93e462f9b4b86444033af31dc807d08bd",
+      "environment_lock_equal": true
+    }
+  },
+  "scope": {
+    "static_only": true,
+    "AST": 0,
+    "imports": 0,
+    "scientific_runs": 0,
+    "bank_results_reads": 0,
+    "ROG_jobs": 0,
+    "refs": 0
+  },
+  "coverage": {
+    "science_files_with_manifest": 27,
+    "executor_files_with_manifest": 9,
+    "new_qualifier_runner_executor_docs": "全文只读",
+    "inherited": "三份数值源、九共同helper逐字核同；本轮重读exact gate、coordinate selector、frame/reader/runtime/archive。constant helper在紧邻text任务及原75245审查中全文读过。",
+    "reference_origin": "原blob9940b9c7fa15b14f61f76eff2fdc8dda53a2d5ce全文fetch与998B源一致。",
+    "no_actual_execution_endorsement": true
+  },
+  "closure": {
+    "old_packet": "d1da9a529c30b707d936523edec9d95a430d0381",
+    "old_review": "7524505d3737dde82aaa5c2fed4d53cdeb9dc575",
+    "all3numeric_unchanged": true,
+    "parent_helper_packet": "f4a4d79a9faa2ed5ec63d4e5c243cc42740f49a1",
+    "all9helpers_unchanged": true,
+    "all4executor_duplicates_unchanged": true
+  },
+  "prior_findings": [
+    {
+      "status": "CLOSED",
+      "item": "512bit措辞",
+      "resolution": "动态guard仅divide分子/分母；累加和最终乘积以固定域静态界证明，不再混称逐操作检查。"
+    },
+    {
+      "status": "SCOPE_EXPLICIT",
+      "item": "C/selected/J适配",
+      "resolution": "原C、selected owner、当前实际static三者独立；792专属父函数不能直接冒称通用J，完整自然runner仍未提供。"
+    },
+    {
+      "status": "CLOSED",
+      "item": "回退层级",
+      "resolution": "普通完成测量的拒绝保留incumbent；身份/算术/I/O/unknown/封口失败禁止本次新owner采用。"
+    }
+  ],
+  "mathematics": [
+    "输入为原Fraction x∈[-4,4]、分子/分母≤256bits；形成-4r后再次检查。S=2^128，32正阶递推；floor/ceil各自保留正确方向。",
+    "第33项上界乘1/(1-aU/(34S))覆盖全部正余尾；34S-aU>0。负x用正区间倒数并向外取整，x=0精确[1,1]。",
+    "静态tU_k≤S·5^k给除法输入<512bits：缩放≤384bits，递推分子<2^357，尾分子<2^361，倒数分子257bits。正区间上界<2^231，8项和<2^234，最终矩门乘积<2^465。此证据只在固定域/次数有效。",
+    "三个CE门分别是new_upper·upper(exp4δ)≤old_lower、new_upper≤historical_lower、new_upper≤lower(exp(-4B_word))，公共8和S在源码中精确消去。分别保证真实改善、历史真实law、原F64字阈值；没有混用B_word与真实C_B。",
+    "reference_exp64是直接Fraction64阶部分和及65项/(1-a/66)尾界，负值倒数；不调用被测dyadic、不投影S、不使用exp/log/F64。仅5固定直接exp例调用；不是全部Fraction操作计数、自然codec界或HIA机器证明。"
+  ],
+  "count_derivation": {
+    "direct5": {
+      "nonnegative_cases": 3,
+      "negative_cases": 2,
+      "divisions": "3*68+2*70=344",
+      "stages": "5*32=160"
+    },
+    "complete4gates": {
+      "divisions": "1802+1800+1800+1802=7204",
+      "stages": "4*26*32=3328"
+    },
+    "F01": {
+      "divisions": 68,
+      "stages": 32,
+      "complete_math_answer": 1,
+      "normal_enclosure_return": 0
+    },
+    "F02_F03": {
+      "divisions": "5+5=10",
+      "stages": "1+1=2",
+      "complete_math_answer": 0
+    },
+    "F04": {
+      "divisions": 1802,
+      "stages": 832,
+      "nested_returns": 26,
+      "normal_gate_return": 0
+    },
+    "totals": {
+      "divisions": 9428,
+      "stages": 4354,
+      "dyadic_prefixes": 138,
+      "aggregate_prefixes": 6,
+      "complete_math_answers": 136,
+      "partial_prefixes": 2,
+      "nested_requested": 131,
+      "nested_returned": 130,
+      "derived_enclosure_entries": 143,
+      "derived_enclosure_returns": 135
+    },
+    "keepers": "1fixedplan+18*(request+return-before-assert+assertion)+138dyadic+6aggregate=199; summary→200; finalassertion→201; child complete_return→202typed",
+    "qualification_case_returns": 9,
+    "qualification_expected_error_cases": 9,
+    "counts_are_static_predictions_not_actual_observations": true
+  },
+  "failure_semantics": [
+    "F01完整68division和answer保全后注入retainer异常，函数重抛；136完整答案与135正常返回不可混同。",
+    "F02/F03第7check在第6division前拒绝，5division/1stage；secondary retain不替换primary DeadlineInjected，stderr另保存。",
+    "F04全部26nested返回后最终aggregate已certified，但final retain失败，gate仍无返回/采用。",
+    "R05 formed argument258bits在exp入口拒绝；gate保留requested1/completed0/active_request，0dyadic。",
+    "期望异常只是故障用例通过；未知失败停止，绝不从partial/result孤立字段采用owner。"
+  ],
+  "execution_gate": [
+    "完整publication/source/executor identities和snapshot preimport gate；实际qualified imports逐SHA。只因typed retainer导入NumPy，不导入bank/model/codec/proposal。",
+    "本片limits(policy) setrlimit后getrlimit读回；旧runtime.apply_limits未调用。Python/NumPy/environment/job/affinity/nice和4threads在before/after核验。",
+    "Typed capture完整write→fsync→readback后ack；202返回一次whole-log scan，长度/hash/chain/类型/canonical Fraction逐核，拒绝partial/unknown tail或failure marker，无pickle/class import。",
+    "child exit0仍须RESULT/PROCESS/ADMISSION/env/cases/counts/完整manifest/ZIP SHA+EOF CRC/receipt同时成功。Late close/archive/receipt/stdout失败不会因先前RESULT passed而通过。",
+    "outer唯一Popen新组，launch紧前重算deadline；timeout killpg，完整stdout/stderr/EXECUTION/prefix/archive独立保全。actual h终态/logs由root再核。",
+    "unexpected keeper失败时completed_case_invocations仅len(rec.calls)已保全case记录，缺记录不是未执行；完整总表若未到达为null。作者已确认这一公开解释边界，无需改数学。"
+  ],
+  "resources": {
+    "work_seconds": 60,
+    "child_wait_seconds": 120,
+    "outer_seconds": 180,
+    "operator_seconds": 210,
+    "CPU": [
+      75,
+      90
+    ],
+    "AS": 1073741824,
+    "FSIZE": 268435456,
+    "raw": 67108864,
+    "science_zip": 134217728,
+    "outer_zip": 268435456,
+    "min_free": 536870912,
+    "oneCPU_nice15_threads1": true,
+    "plan_protocol_equal": true,
+    "parent_IO_not_hard_realtime": true,
+    "static_counts_not_runtime_or_completion_proof": true
+  },
+  "boundaries": [
+    "4callback注入在keeper保存后发生，不是新物理fsync/短写故障资格；共同write/frame帮助源未改。",
+    "5个64阶参考calls/returns不是全部Fraction primitive成本。它只给固定输入数值对照，不从小fixture推出通用机器codec证明。",
+    "纯18没有selected-owner恢复、自然目标/历史law、全8模型、动态C0或HIA ABI；不能授权自然权重采用。",
+    "本轮0AST/import/arithmetic运行/ROG/bank/model/ref；根收到的后续作者AST状态不在本审独立执行范围。"
+  ],
+  "science_inventory": {
+    "image_coordinate_proposal.py": {
+      "bytes": 6708,
+      "lines": 129,
+      "sha256": "fd10f0503dfd086ff046cc0ecf881cd5f55282d194b27623b12ec1d79a080d23"
+    },
+    "image_coordinate_exact_gate.py": {
+      "bytes": 9022,
+      "lines": 168,
+      "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e"
+    },
+    "constant_image_proposal.py": {
+      "bytes": 8174,
+      "lines": 158,
+      "sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 11290,
+      "lines": 120,
+      "sha256": "e7b655ebbd2baf8092a9318bf1ff9e4417f5c720c6f5a8bc91db031564344a30"
+    },
+    "PROTOCOL_DRAFT.json": {
+      "bytes": 2667,
+      "lines": 86,
+      "sha256": "0570001cbaeb623ad50fdd8f888a69364270bc8268e0d4c50d8434c8df9c913a"
+    },
+    "QUALIFICATION_PLAN_DRAFT.json": {
+      "bytes": 4035,
+      "lines": 103,
+      "sha256": "b5c60fae58b36b7eca66411c139e21fb2d3583b87ccd185f13225d23f36d75c3"
+    },
+    "README_ZH.md": {
+      "bytes": 3929,
+      "lines": 37,
+      "sha256": "4de0645ac4273c8fc8ec572df1423229438b8604018dbe16a67da138e9f22231"
+    },
+    "reference_exp64.py": {
+      "bytes": 998,
+      "lines": 26,
+      "sha256": "234e1cbd9c82c4b673df5663adf0ca68e55acee410c480e6a7875c0ad00ccf70"
+    },
+    "qualification_support.py": {
+      "bytes": 4402,
+      "lines": 107,
+      "sha256": "1f8d471afcac19f3847e95529662cd8574b949fba8862991e1e462ff469e7347"
+    },
+    "qualification_exp_cases.py": {
+      "bytes": 3674,
+      "lines": 72,
+      "sha256": "a31c1a90018069c3197863fcf8eb44d24220e8e0ed567d8fc51a212253eddcdd"
+    },
+    "qualification_gate_cases.py": {
+      "bytes": 3535,
+      "lines": 59,
+      "sha256": "f045476f16e8017339652f77b331e243ae2ceae7b0989b9706b435cf1ae4c940"
+    },
+    "qualification_failure_cases.py": {
+      "bytes": 4082,
+      "lines": 71,
+      "sha256": "37a28b26dce8619ea8458f0a35119d39fabec6e43028c0877fa3307dec6ce0d5"
+    },
+    "qualify_image_intervals.py": {
+      "bytes": 5574,
+      "lines": 96,
+      "sha256": "c8c1be604229607571298c18135669ff7be5b6fb6bc584860ed8506bc1fb7705"
+    },
+    "run_interval_qualification.py": {
+      "bytes": 10557,
+      "lines": 175,
+      "sha256": "0c903ed8c40911edf358b7c20100a2245f2fb7bfe56f115222ec46394adc4701"
+    },
+    "interval_success.py": {
+      "bytes": 7083,
+      "lines": 105,
+      "sha256": "ff2d65b66a20dbb4ce3c70973aa0edbe16770e75f61715a7d7c17051089d88a4"
+    },
+    "n4_fraction.py": {
+      "bytes": 1613,
+      "lines": 37,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    "n4_return_pack.py": {
+      "bytes": 17404,
+      "lines": 368,
+      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+    },
+    "n4_retention.py": {
+      "bytes": 12140,
+      "lines": 251,
+      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+    },
+    "n4_return_reader.py": {
+      "bytes": 9391,
+      "lines": 198,
+      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+    },
+    "checked_io.py": {
+      "bytes": 1306,
+      "lines": 42,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    "outer_support.py": {
+      "bytes": 4986,
+      "lines": 111,
+      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+    },
+    "natural400_identity.py": {
+      "bytes": 2837,
+      "lines": 56,
+      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+    },
+    "natural400_runtime.py": {
+      "bytes": 7450,
+      "lines": 146,
+      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
+    },
+    "ENVIRONMENT_LOCK.json": {
+      "bytes": 1655,
+      "lines": 37,
+      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+    },
+    "QUALIFICATION_PROTOCOL.json": {
+      "bytes": 2863,
+      "lines": 86,
+      "sha256": "1f49d4d34eb970f8f0590320a982158cbd3e262cf2b49eb532007fd30bd7959b"
+    },
+    "SOURCE_PROVENANCE.json": {
+      "bytes": 3437,
+      "lines": 102,
+      "sha256": "86d1d2f5bf82b6127334c9aca7236374fc30ad1c543061e6d7d5bf36aea02c29"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 3791,
+      "lines": 109,
+      "sha256": "c774e903ccf817e5e8907e32de2cacc93e462f9b4b86444033af31dc807d08bd"
+    }
+  },
+  "executor_inventory": {
+    "checked_io.py": {
+      "bytes": 1306,
+      "lines": 42,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    "outer_support.py": {
+      "bytes": 4986,
+      "lines": 111,
+      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+    },
+    "natural400_identity.py": {
+      "bytes": 2837,
+      "lines": 56,
+      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+    },
+    "interval_success.py": {
+      "bytes": 7083,
+      "lines": 105,
+      "sha256": "ff2d65b66a20dbb4ce3c70973aa0edbe16770e75f61715a7d7c17051089d88a4"
+    },
+    "supervise.py": {
+      "bytes": 7828,
+      "lines": 128,
+      "sha256": "9c81e343f2265323a7acf6c0f682ba99a2a9ac8317b076a0366e81334e29dff7"
+    },
+    "PLAN_FIXED.json": {
+      "bytes": 3100,
+      "lines": 105,
+      "sha256": "903e8eb3c9ce8857c0e8c75fe83abfa6e7cbbd2c16bcd83e40c68cc2b7690c1d"
+    },
+    "OPERATOR_REQUEST_TEMPLATE.json": {
+      "bytes": 1023,
+      "lines": 31,
+      "sha256": "39795dec724da46e25d5c1aaf1b1b418d1ed7c61802dccd45564b0e4f27c9345"
+    },
+    "README.md": {
+      "bytes": 921,
+      "lines": 7,
+      "sha256": "2790962af4732483fbcc6ae4694319f455f48bdfeb1af9e318965f97019636e5"
+    },
+    "EXECUTOR_MANIFEST.json": {
+      "bytes": 1185,
+      "lines": 37,
+      "sha256": "d3d2b23a77e3e842f0fe411d6be34b5a2c8b6f24818bfbfad08ecaf582050ae4"
+    }
+  },
+  "conclusion": "声明的pure18范围内未发现阻断；完整源身份、数学、固定计数、晚失败传播及内外成功门静审一致。未声称实际资格PASS。"
+}

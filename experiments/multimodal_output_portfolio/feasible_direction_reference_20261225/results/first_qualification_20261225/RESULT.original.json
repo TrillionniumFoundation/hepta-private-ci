@@ -1,0 +1,288 @@
+{
+  "schema": "hepta.exact-feasible-direction.first-qualification.v1",
+  "status": "passed",
+  "cases": [
+    {
+      "case": "interior_box",
+      "direction": [
+        "1",
+        "-1"
+      ],
+      "multiplier": "0",
+      "objective": "7/2",
+      "face_candidates": 5,
+      "status": "direction",
+      "strict_direction": [
+        "1",
+        "-1"
+      ],
+      "mixing_fraction": "0",
+      "evaluated_multipliers": [
+        "0"
+      ]
+    },
+    {
+      "case": "curved_boundary",
+      "direction": [
+        "1",
+        "0"
+      ],
+      "multiplier": "0",
+      "objective": "1/2",
+      "face_candidates": 4,
+      "status": "strict_mixed_direction",
+      "strict_direction": [
+        "1/2",
+        "1/2"
+      ],
+      "mixing_fraction": "1/2",
+      "evaluated_multipliers": [
+        "0"
+      ],
+      "fixed_polynomial_backtracking": [
+        {
+          "step": "1",
+          "actual_polynomial_margin": "1/4",
+          "actual_linear_gain": "1/2",
+          "accepted": true
+        }
+      ],
+      "unmodified_tangent_rejects_every_positive_step_proved_by": "C(alpha,0)=-alpha^2"
+    },
+    {
+      "case": "costly_strictifier",
+      "direction": [
+        "1",
+        "0"
+      ],
+      "multiplier": "2",
+      "objective": "1/2",
+      "face_candidates": 4,
+      "status": "strict_mixed_direction",
+      "strict_direction": [
+        "5/6",
+        "1/6"
+      ],
+      "mixing_fraction": "1/6",
+      "evaluated_multipliers": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "fixed_polynomial_backtracking": [
+        {
+          "step": "1",
+          "actual_polynomial_margin": "-19/36",
+          "actual_linear_gain": "1/2",
+          "accepted": false
+        },
+        {
+          "step": "1/2",
+          "actual_polynomial_margin": "-13/144",
+          "actual_linear_gain": "1/4",
+          "accepted": false
+        },
+        {
+          "step": "1/4",
+          "actual_polynomial_margin": "-1/576",
+          "actual_linear_gain": "1/8",
+          "accepted": false
+        },
+        {
+          "step": "1/8",
+          "actual_polynomial_margin": "23/2304",
+          "actual_linear_gain": "1/16",
+          "accepted": true
+        }
+      ],
+      "unmodified_tangent_rejects_every_positive_step_proved_by": "C(alpha,0)=-alpha^2"
+    },
+    {
+      "case": "no_strict_slack",
+      "direction": [
+        "1",
+        "0"
+      ],
+      "multiplier": "2",
+      "objective": "1/2",
+      "face_candidates": 2,
+      "status": "no_strict_first_order_slack",
+      "strict_direction": null,
+      "mixing_fraction": "0",
+      "evaluated_multipliers": [
+        "0",
+        "1",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "case": "stationary_constraint",
+      "direction": [
+        "0",
+        "0"
+      ],
+      "multiplier": "1",
+      "objective": "0",
+      "face_candidates": 6,
+      "status": "linearized_stationary",
+      "strict_direction": null,
+      "mixing_fraction": "0",
+      "evaluated_multipliers": [
+        "0",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "case": "root_plateau",
+      "direction": [
+        "0"
+      ],
+      "multiplier": "1",
+      "objective": "0",
+      "face_candidates": 1,
+      "status": "linearized_stationary",
+      "strict_direction": null,
+      "mixing_fraction": "0",
+      "evaluated_multipliers": [
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "case": "positive_slack_active",
+      "direction": [
+        "-1/3"
+      ],
+      "multiplier": "5/3",
+      "objective": "11/18",
+      "face_candidates": 2,
+      "status": "direction",
+      "strict_direction": [
+        "-1/3"
+      ],
+      "mixing_fraction": "0",
+      "evaluated_multipliers": [
+        "0",
+        "1",
+        "3",
+        "5/3"
+      ]
+    },
+    {
+      "case": "unequal_metric",
+      "direction": [
+        "217/115",
+        "21/115",
+        "282/115"
+      ],
+      "multiplier": "89/115",
+      "objective": "6059/1150",
+      "face_candidates": 16,
+      "status": "direction",
+      "strict_direction": [
+        "217/115",
+        "21/115",
+        "282/115"
+      ],
+      "mixing_fraction": "0",
+      "evaluated_multipliers": [
+        "0",
+        "1/2",
+        "1",
+        "89/115"
+      ]
+    },
+    {
+      "case": "zero_constraint_gradient",
+      "direction": [
+        "1",
+        "-1"
+      ],
+      "multiplier": "0",
+      "objective": "1",
+      "face_candidates": 4,
+      "status": "no_strict_first_order_slack",
+      "strict_direction": null,
+      "mixing_fraction": "0",
+      "evaluated_multipliers": [
+        "0"
+      ]
+    },
+    {
+      "case": "fixed_coordinate",
+      "direction": [
+        "0",
+        "0"
+      ],
+      "multiplier": "2",
+      "objective": "0",
+      "face_candidates": 2,
+      "status": "linearized_stationary",
+      "strict_direction": null,
+      "mixing_fraction": "0",
+      "evaluated_multipliers": [
+        "0",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "case": "zero_gradient",
+      "direction": [
+        "0",
+        "0"
+      ],
+      "multiplier": "0",
+      "objective": "0",
+      "face_candidates": 6,
+      "status": "linearized_stationary",
+      "strict_direction": null,
+      "mixing_fraction": "0",
+      "evaluated_multipliers": [
+        "0"
+      ]
+    },
+    {
+      "case": "dyadic_snapshot",
+      "direction": [
+        "129/1310720",
+        "-129/2621440"
+      ],
+      "multiplier": "511/40960",
+      "objective": "16641/2748779069440",
+      "face_candidates": 7,
+      "status": "strict_mixed_direction",
+      "strict_direction": [
+        "36015369003/292072317255680",
+        "-14203677483/584144634511360"
+      ],
+      "mixing_fraction": "5547/222833494",
+      "evaluated_multipliers": [
+        "0",
+        "4097/64",
+        "511/40960"
+      ]
+    }
+  ],
+  "valid_case_count": 12,
+  "invalid_precomputation_count": 7,
+  "invalid_errors": [
+    "ValueError",
+    "ValueError",
+    "ValueError",
+    "ValueError",
+    "ValueError",
+    "ValueError",
+    "ArithmeticLimit"
+  ],
+  "exact_solver_invocations_for_valid_cases": 24,
+  "source_model_calls": 0,
+  "total_solver_invocations_including_invalid": 31,
+  "exact_multiplier_evaluations": 64,
+  "wall_seconds": 0.024249009999039117,
+  "scope": "Exact finite rational directions and fixed polynomial counterexample only; no F64 model updates or training."
+}

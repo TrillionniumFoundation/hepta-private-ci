@@ -1,0 +1,82 @@
+{
+  "schema": "hepta-neuron-cdf-rust-gate-v1",
+  "base_commit": "887c7e8139cacac1f154e58485311b3a47608164",
+  "test_source_sha256": {
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model.rs": "71ad32ed35497dadc52d299de8a87a4b0da07c4110333c51e30b5d22541292de",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model_tests.rs": "aa8c2ec0e7ea22c22852dd87d2ca40c3d771c355a16b59563e604503d04f1b7b"
+  },
+  "commands": [
+    {
+      "phase": "test",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 23.26780337211676
+    },
+    {
+      "phase": "fix",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 11.214938919059932
+    },
+    {
+      "phase": "fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.4861599891446531
+    },
+    {
+      "phase": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.3475381371099502
+    }
+  ],
+  "tests_rerun_after_fix_or_fmt": false,
+  "rustc": {
+    "exit_code": 0,
+    "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "stderr": ""
+  },
+  "nextest": {
+    "exit_code": 0,
+    "stdout": "cargo-nextest 0.9.154 (9849ad241 2026-12-14)\nrelease: 0.9.154\ncommit-hash: 9849ad24192005e6bea8180681ceb80686fcd5ee\ncommit-date: 2026-12-14\nhost: x86_64-unknown-linux-musl",
+    "stderr": ""
+  },
+  "final_source_sha256": {
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model.rs": "bdd6b1b80a7121bda1d231c1a50577503b60f791a0cd6a4d9f6318add9309d0b",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model_tests.rs": "d17f5ed198a9c3a467e255c56f94d45e16e5a9d8023f4c144e0cb41de8f18b07"
+  },
+  "changed_files": [
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model_tests.rs"
+  ],
+  "only_expected_files_changed": true,
+  "final_diff_sha256": "6724836c3ca51df88bf58620ab5e7accc996364d34bcd86498b9e9fef508a553",
+  "final_diff_bytes": 3820,
+  "completed_at_utc": "2026-12-25T13:45:19.430536+00:00",
+  "completed": true,
+  "test_log_summaries": [
+    "        PASS [   0.006s] (104/352) codex-hepta-neuron hcsn_qvi_output_model::tests::token_sampling_skips_zero_mass_and_uses_half_open_cdf_intervals",
+    "        PASS [   0.010s] (116/352) codex-hepta-neuron hcsn_qvi_output_model::tests::token_sampling_rejects_invalid_public_probability_words",
+    "     Summary [   7.121s] 352 tests run: 352 passed, 0 skipped"
+  ]
+}

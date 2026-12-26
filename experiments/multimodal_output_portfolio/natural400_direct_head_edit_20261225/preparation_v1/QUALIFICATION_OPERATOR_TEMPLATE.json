@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.direct-head.operator-template.v1",
+  "status": "not submitted; replace commit only after actual root publication and explicit authorization",
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/work/ndu-direct-head-edit-29c21622-20261225-v1/source/execution/execute_once.py",
+    "--role",
+    "qualify",
+    "--commit",
+    "REQUIRES_ACTUAL_ROOT_PUBLICATION_COMMIT",
+    "--executor-manifest",
+    "ac6e200d51389dfc6ff233f795462aea4f3629f751689dcdce61a00c85768ed4",
+    "--output",
+    "/home/qian-qi/work/ndu-direct-head-edit-29c21622-20261225-v1/first_qualification_v1"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-direct-head-edit-29c21622-20261225-v1",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "timeout_seconds": 120,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "nice": 15,
+  "idempotency_key": "natural400-direct-head-edit-29c21622-qualification-v1"
+}

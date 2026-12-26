@@ -1,0 +1,25 @@
+{
+  "archive": {
+    "bytes": 1093814,
+    "file_name": "frozen_emit_phase.original.zip",
+    "library_file_id": "libfile_fde3_f-8d7c148860d08191bedfad26566f7f0b_8da960a3c0b48191a74898256d846263",
+    "sha256": "29220cec5086a101d7489a565fbc19a4d78da4fcdc87f3d1e756363d26512f82"
+  },
+  "evidence": "The only journal row is before_phase. Original traceback stops at mask validation before the RNG constructor in synthetic_contexts.generate.",
+  "manifest_sha256": "b7ff197a8c709342db8bef490f08cb63384074564bd1d84fa8f42664eeef5ae9",
+  "next_revision": "A separate source revision corrects only this interface and three scalar mask-to-index uses; it requires its own full publication before execution.",
+  "not_retried": true,
+  "prior_review_limit": "The original read reviews did not establish the upstream boolean-mask ABI at the new generator/scalar-index boundaries.",
+  "schema": "hepta.frozen-emit.first-failure-public-receipt.v1",
+  "scope": {
+    "forward_calls": 0,
+    "gradient_calls": 0,
+    "new_contexts": 0,
+    "new_rng_draws": 0,
+    "original_anchor_loaded": true,
+    "scientific_module_imported": true,
+    "training_updates": 0
+  },
+  "source_commit": "2711c8b49611130cd4ecbf4f1673b26d7075fbba",
+  "status": "failed_before_context_generation"
+}

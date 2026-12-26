@@ -1,0 +1,216 @@
+{
+  "schema": "hepta.shared-head-exact-geometry.v1",
+  "status": "Source-only candidate; zero new qualification, rank, logit, model or diagnostic execution.",
+  "scope": {
+    "static_rows": 2,
+    "query_rows": 4,
+    "affine_columns": 9,
+    "independent_head_parameters": 378,
+    "heads_separate": true,
+    "feature_words": "Retained original ACTUAL_REQUEST binary64 words, interpreted as exact dyadic reals.",
+    "parameter_box": "Eight weights per output in [-1,1]; bias in [-2,2]. Original box unchanged.",
+    "baseline": "B19 is exact retained binary64 .5069809708285984; no lowering, retraining or new evaluation.",
+    "new_model_calls": 0,
+    "new_oracle_solves": 0,
+    "new_parameter_updates": 0,
+    "confirmation517_reads": 0,
+    "diagnostic_input": "Only pinned old assembly selected members plus pinned original oracle ZIP. Whole oracle compressed bytes hashed; only selected numeric originals decoded.",
+    "qualify_input": "Synthetic only; reject all old input paths."
+  },
+  "geometry": {
+    "rank": "Exact rational RREF; no numerical rank threshold.",
+    "zero_width_columns": "Not supported: reject; original widths are all positive.",
+    "facets": "Independent rank-1 column subsets, cofactor normals and both signs; at most168 per geometry.",
+    "span": "Complete original-row annihilator constraints before projected facet tests.",
+    "witness": "Radial move to supporting facet; fix nonzero generators, recurse on zero-normal face, then divide radial factor. Verify against original A,b,t.",
+    "failure": "Algorithm, resource, span-construction or retention failure is not a separating proof.",
+    "outcomes": [
+      "exact_real_witness",
+      "strictly_outside",
+      "midpoint_witness",
+      "whole_interval_excluded",
+      "interval_undetermined"
+    ]
+  },
+  "targets": {
+    "saved_histories": 6,
+    "saved_terminal_returns": 18,
+    "selection": "Minimum saved moment_at_u.upper per history, then fixed token index1/4/7; no terminal solve and no optimum-lower-bound substituted as attained.",
+    "token_margin": "8",
+    "token_gauges": [
+      {
+        "name": "midrange",
+        "offset": "-4"
+      },
+      {
+        "name": "ten_token_mean",
+        "offset": "-4/5"
+      }
+    ],
+    "token_columns": 40,
+    "image_columns": 64,
+    "target_columns": 104,
+    "image_clipping": "epsilon=1/256",
+    "inverse": "96-bit outward log(z)-log(1-z) using pinned original exact engine; 384 calls; midpoint is a rational target with an explicit interval-radius error.",
+    "token_all_gauge_tests": "Necessary span and support-width tests only. Passing is not sufficient. Two failed selected gauges do not exclude all gauges.",
+    "old_utility_claim": "No new CE/NDU or machine forward computed. Desired-target infeasibility does not exclude all CE-feasible heads.",
+    "rounded_head": "Only if all42 columns fit one gauge: retain exact real weights, nearest binary64 words and exact real affine word-conversion error. No NumPy dot/softmax/sigmoid claim."
+  },
+  "law": {
+    "leaf": "Normalize retained target mass F64 words exactly; record raw mass, normalized beta and old scorer difference.",
+    "support": "Require exact equality between oracle support and three retained assembly TerminalTape supports/prior words; visible32 target-dependent errors exact0; missing32/MSE64.",
+    "scope": "Retained binary64 parameters define exact real affine geometry. Not original NumPy whole-graph IEEE exclusion."
+  },
+  "work_limits": {
+    "arithmetic_attempts": 4000000,
+    "rational_checks": 16000000,
+    "geometry_calls": 2048,
+    "facet_candidates": 65536,
+    "rank_calls": 4096,
+    "witness_checks": 4096,
+    "target_columns": 104,
+    "qual_cases": 20,
+    "exp_requests": 0,
+    "exp_points": 0,
+    "series_advances": 0,
+    "log_requests": 384,
+    "log_points": 768,
+    "log_series_advances": 49216,
+    "outward_rounds": 300000
+  },
+  "arithmetic": {
+    "integer_bits": 16384,
+    "log_bits": 96,
+    "log_order": 64,
+    "log_domain": [
+      "1/65536",
+      "65536"
+    ],
+    "attempts": "Wrapped rational add/sub/mul/div are counted before arithmetic; checked result may exceed bit cap after the operation. First rejected attempt retained.",
+    "excluded_from_counts": "Comparisons, signs, input float parsing/formatting, hashing, JSON, builtin reference dot arithmetic and engine internal primitives are not all counted. Actual CPU/AS bound the whole process.",
+    "resource_failure": "Stop invalid; no precision increase, tolerance tuning or retry."
+  },
+  "qualification": {
+    "fixed_cases": 20,
+    "positive_semantic_cases": 15,
+    "refusal_cases": 5,
+    "case_names": [
+      "rank_zero_center",
+      "rank_zero_separation",
+      "near_rank_exact",
+      "duplicate_rows_feasible",
+      "duplicate_rows_span_separation",
+      "interval_interior",
+      "interval_outside",
+      "interval_straddles",
+      "skew_boundary",
+      "rank_three_face",
+      "rank_four_nine_generators",
+      "gauge_width_exclusion",
+      "fixed_gauge_witness",
+      "reject_forged_witness",
+      "reject_bool",
+      "reject_zero_width",
+      "reject_zero_work_cap",
+      "reject_bit_cap",
+      "log_one",
+      "log_two"
+    ],
+    "reference": "Planted small exact geometries plus independent direct matrix/box or strict dual checks. Log1 exact0, analytic2/3<log2<3/4 and interval width<2^-60. No floating solver reference.",
+    "all_returns_before_assert": true
+  },
+  "environment": {
+    "python": "3.14.4",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "executable": "/usr/bin/python3.14",
+    "implementation": "CPython",
+    "stdlib_only": true,
+    "no_numpy_import": true,
+    "thread_variables": [
+      "OPENBLAS_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS"
+    ],
+    "runtime_identity": "Actual executable SHA/Python/platform; qualification and diagnosis require identical records. No imported NumPy/model and no libm transcendental evaluation.",
+    "host": "ROG authorized independent CPU; not Colab or Kaggle"
+  },
+  "roles": {
+    "qualify": {
+      "child_limits": {
+        "CPU": [
+          100,
+          105
+        ],
+        "AS": [
+          805306368,
+          805306368
+        ],
+        "FSIZE": [
+          33554432,
+          33554432
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 110,
+      "child_wait_seconds": 120,
+      "outer_deadline_seconds": 150,
+      "operator_timeout_seconds": 180,
+      "operator_cpu_quota_percent": 100,
+      "operator_memory_max_bytes": 1073741824,
+      "operator_nice": 15,
+      "archive_cap_bytes": 67108864
+    },
+    "diagnose": {
+      "child_limits": {
+        "CPU": [
+          100,
+          105
+        ],
+        "AS": [
+          805306368,
+          805306368
+        ],
+        "FSIZE": [
+          33554432,
+          33554432
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 110,
+      "child_wait_seconds": 120,
+      "outer_deadline_seconds": 150,
+      "operator_timeout_seconds": 180,
+      "operator_cpu_quota_percent": 100,
+      "operator_memory_max_bytes": 1073741824,
+      "operator_nice": 15,
+      "archive_cap_bytes": 134217728
+    }
+  },
+  "preservation": {
+    "create_only": true,
+    "automatic_retry": false,
+    "raw_store_cap_bytes": 67108864,
+    "write_all": true,
+    "all_return_before_assert": true,
+    "partial_file_retained": true,
+    "actual_exit_and_archive_required": true,
+    "archive_cap_is_post_build_transport_gate": true,
+    "qualification_input_raw_cap": 134217728
+  },
+  "stages": "After full source publication: one pure qualification, independent root original readback, then separately authorized one fixed saved-input diagnostic. No training."
+}

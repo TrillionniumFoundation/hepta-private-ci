@@ -1,0 +1,118 @@
+{
+  "schema": "all-nine.runnable-qualification.handoff.v1",
+  "status": "SOURCE_READY_STATIC_AST_PASSED_QUALIFICATION_NOT_EXECUTED",
+  "root": "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "destination": "experiments/multimodal_output_portfolio/natural400_all_nine_qualification_20261226",
+  "source_packet": {
+    "blob": "002dbeacde827ea96e90227f32f39b9767bcd519",
+    "bytes": 93202,
+    "sha256": "7ffbfe6eb47d1591fb0d8ab2a0ea98636afa3dd938635241cdb79cd538b6f503",
+    "full_remote_equal": true
+  },
+  "source_manifest": "98cea9eb9a3a2eb1294ac04cf3354843f9995d1c4eb85ad03f35f0295e368618",
+  "executor_manifest": "9299bf7cd251e94382d57571b018e38a6b7a5ad4d84fffd5ed33b98129843438",
+  "public_index": {
+    "bytes": 9634,
+    "sha256": "7dcf44df62e04ff7638a1a1edd8d05675f5b061383ce14244032e1f9cf287217"
+  },
+  "groups": [
+    {
+      "group": 1,
+      "blob": "bd22e0d525bda159b138a99e0768f6921ce64f2a",
+      "bytes": 109515,
+      "sha256": "fc0d5f3a089b5038eb0366b8c91bd84a805a951db6056703e6bd9c49a8e24b98",
+      "content_bytes": 99733,
+      "files": 21,
+      "full_remote_equal": true
+    },
+    {
+      "group": 2,
+      "blob": "c86da0a1174779c10244c6194e753f76d0e99bc1",
+      "bytes": 140424,
+      "sha256": "0fbd962ab06c3d126fa6741d0117040831f77e79d354e732e053f55db72f02f4",
+      "content_bytes": 121044,
+      "files": 7,
+      "full_remote_equal": true
+    }
+  ],
+  "original_source_members": 8,
+  "original_source_changed": 0,
+  "executor_members": 10,
+  "actual_static": {
+    "normal_job_id": "1a2b19b5ace-d253-2e111",
+    "exit_code": 0,
+    "state": "succeeded",
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 447,
+    "stderr_bytes": 0,
+    "actual_static_result": {
+      "archive": {
+        "bytes": 190019,
+        "sha256": "97db1df92bf4a9a606d1d163d04933ae9dfcb5c773b9de3c9f54fdc7865fb188"
+      },
+      "executor_members": 10,
+      "numerical_or_fixture_execution": false,
+      "python_ast_compile": 11,
+      "report": {
+        "bytes": 6852,
+        "sha256": "75d682c7e01468403d995ed09fd0dd8b0f582fc0b890666479c2e2b2a107fb0f"
+      },
+      "root": "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1",
+      "source_members": 8,
+      "status": "PASSED_STATIC_ONLY"
+    },
+    "all_original_readback_sha_equal": true,
+    "qualification_executed": false
+  },
+  "exact_future_h_request": {
+    "schema": "all-nine.pure-qualification.normal-h-request.v1",
+    "status": "NOT_EXECUTED",
+    "replacement_required": "Only ACTUAL_PUBLISHED_COMMIT, after root writes the full actual publication receipt at the fixed path.",
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1/execution/supervise.py",
+        "--commit",
+        "<ACTUAL_PUBLISHED_COMMIT>",
+        "--executor-manifest",
+        "9299bf7cd251e94382d57571b018e38a6b7a5ad4d84fffd5ed33b98129843438",
+        "--publication",
+        "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+        "--output",
+        "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1/first_qualification_q1"
+      ],
+      "cwd": "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1/execution",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "idempotency_key": "ndu-natural400-all-nine-first-qualification-29c21622-20261226-v1",
+      "timeout_seconds": 60,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15
+    }
+  },
+  "expected_future_counts": {
+    "selector_requests": 8,
+    "selector_returns": 5,
+    "expected_refusals": 3,
+    "typed_originals": 27,
+    "model_calls": 0,
+    "bank_reads": 0,
+    "new_metric_evaluations": 0
+  },
+  "next_step": "Root reviews complete source/executor, publishes all files with actual receipt and launches the one normal h request. No separate approval from the user is needed; the requested qualification has not been run here.",
+  "safety_of_claim": "Static AST/compile and source archives are not numerical qualification PASS. Original pure theorem/selector review does not approve the new supervisor.",
+  "actual_normal_h_terminal_required": true,
+  "no_refs_changed": true
+}

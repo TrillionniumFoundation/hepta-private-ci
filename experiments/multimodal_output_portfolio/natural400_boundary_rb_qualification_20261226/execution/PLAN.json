@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.natural400.rb.execution_plan.v1",
+  "role": "qualify",
+  "source_manifest_sha256": "336eb5177a2e131b0c96709342e69cf1d14ab77a5fff7c10d4ad9dbbdb6b3cac",
+  "actual_publication_commit": "REQUIRED_AT_FIRST_EXECUTION_NO_PLACEHOLDER_ACCEPTED",
+  "science_entry": "run_qualification.py",
+  "executor_entry": "execute_once.py",
+  "intended_output_basename": "first_qualification_q1",
+  "logical_run_count": 1,
+  "retry": 0,
+  "child": {
+    "python_flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "cpu_soft_hard_seconds": [
+      40,
+      45
+    ],
+    "address_space_bytes": 268435456,
+    "file_size_bytes": 33554432,
+    "cooperative_seconds": 50,
+    "popen_wait_seconds": 60,
+    "kill_wait_seconds": 3,
+    "nice": 15,
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "operator": {
+    "timeout_seconds": 90,
+    "cpu_percent": 100,
+    "memory_bytes": 536870912,
+    "nice": 15
+  },
+  "result": {
+    "expected_cases": 21,
+    "expected_fd_comparisons": 12,
+    "expected_named_math_returns": 2926,
+    "old_model_or_codec_replays": 0,
+    "actual_child_exit_zero_and_complete_archive_required": true
+  },
+  "storage": {
+    "science_original_json_bytes": 16777216,
+    "single_json_record_bytes": 2097152,
+    "control_reserve_bytes": 131072,
+    "archive_post_creation_bytes": 33554432,
+    "no_guarantee_that_fixed_resource_limits_suffice": true
+  },
+  "precondition": "Full root source review and actual immutable Git publication plus explicit first-run authorization; source-only candidate is not authorization to execute."
+}

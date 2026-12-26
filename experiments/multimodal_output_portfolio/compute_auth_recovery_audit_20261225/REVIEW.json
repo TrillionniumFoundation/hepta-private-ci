@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.compute-auth-recovery.source-review.v1",
+  "verdict": "SAFE_RECOVERY_ROUTE_IDENTIFIED_NO_SOURCE_DEFECT_ESTABLISHED",
+  "author": "repo_audit",
+  "current_state": "Not repaired or re-probed by this audit; use the parent's retained ready=false observation.",
+  "source_git": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "4e0225bf4d426743ee800189d326e4d68fed0a59",
+    "official_sdk_commit": "d2d97794941723ab806c0f3642416691a951ec7d"
+  },
+  "actual_source_identity": [
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
+      "bytes": 464,
+      "version": "66306:27678169:464:1797987907351719635:1797987907354450747",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/bootstrap_fixed.py",
+      "sha256": "5035bd700e3517a0aade4b3045640e8e232074de0c387051cfdd5f570d8d8d9f",
+      "bytes": 4517,
+      "version": "66306:42101847:4517:1797987907235213519:1797987907235213519",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "sha256": "0046bc9967c8ffa320f22e46bf5627fb139393827dbcfb2b19ffc87285d3175e",
+      "bytes": 1027,
+      "version": "66306:27681065:1027:1797924249945203292:1797924249946528682",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-colab-authorize",
+      "sha256": "7ea2b71bf43cf4e14872212a1a8661c2c58fe81bb62885d11a82adfd67d34c73",
+      "bytes": 444,
+      "version": "66306:27718478:444:1794039994890505396:1794039994890505396",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/trusted/account_launcher.py",
+      "sha256": "4ac7d361f11f7712154f39d23ae924b1e4805238afd084cf477f436e443bb5f4",
+      "bytes": 6426,
+      "version": "66306:42101870:6426:1797976022920093875:1797987868558001032",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/artifact-observation-dispatch-v336r1/release_dispatcher.py",
+      "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+      "bytes": 31582,
+      "version": "66306:36307729:31582:1797924249262196828:1797924249262196828",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1/account_launcher.py",
+      "sha256": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+      "bytes": 10561,
+      "version": "66306:36307150:10561:1797976022841644941:1797976022841644941",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1/authorize_colab.py",
+      "sha256": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9",
+      "bytes": 17919,
+      "version": "66306:36307152:17919:1797976022842765839:1797976022842765839",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py",
+      "sha256": "1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1",
+      "bytes": 66542,
+      "read_scope": "whole_file_hash_and_selected_text_ranges",
+      "ranges": [
+        [
+          210,
+          242
+        ],
+        [
+          292,
+          335
+        ],
+        [
+          690,
+          741
+        ],
+        [
+          1174,
+          1202
+        ]
+      ]
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py",
+      "sha256": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0",
+      "bytes": 131364,
+      "read_scope": "whole_file_hash_and_selected_text_ranges",
+      "ranges": [
+        [
+          1169,
+          1197
+        ]
+      ]
+    }
+  ],
+  "exact_auth_match": {
+    "path": "tools/cloud-compute/colab/authorize_colab.py",
+    "bytes": 17919,
+    "sha256": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9",
+    "registered_and_actual_runtime_equals_fixed_git": true
+  },
+  "conclusions": [
+    "Router authenticated records the earlier inventory outcome; readiness is checked later through a separate command. A later error adds a blocker without erasing the earlier authenticated value.",
+    "The deployed management Backend invokes the same non-interactive authorize helper, including persistence verification. A successful inventory therefore passed that check at its own time; the later failure is not proof that persistence never passed.",
+    "UNAVAILABLE denotes failure of the SecretService metadata preflight, not necessarily LOCKED. PERSISTENCE_UNVERIFIED denotes inability to establish the keyring readback/equality condition, not a uniquely diagnosed low-level cause.",
+    "The fixed official SDK may return in-memory credentials after a failed keyring save. The separate retained helper persistence guard is material and must stay in place.",
+    "The current account launcher binds per-account keyring service, expected identity and browser profile. The older single-account authorize launcher is not a general recovery entry for all three accounts.",
+    "No source evidence establishes a safe automatic code patch or supports relaxing authorization/readiness guards."
+  ],
+  "necessary_operator_path": [
+    "Use the user's existing ROG desktop session and normal SecretService/keyring UI. Resolve availability and, if the system requests it, unlock there.",
+    "Run the normal installed hepta-colab-account <configured_alias> authorize for the intended account, using the unchanged bound identity and loopback/PKCE flow. This audit does not start that flow.",
+    "Require final helper status authorized, os_keyring, refresh_token_persistence_verified=true and the original account/scope/expiry checks. A browser callback or terminal opening is not success.",
+    "Only after the normal recovery action, separately re-observe the normal router evaluate/readiness result. Allocation still requires the original task/resource/ownership gates."
+  ],
+  "excluded_actions": [
+    "No token or credential scanning/printing",
+    "No accounts.json read",
+    "No auth guard or persistence guard change",
+    "No alternate authentication fallback",
+    "No shared runtime restart",
+    "No provider allocation or science"
+  ],
+  "evidence_scope": {
+    "source_hashing_and_text_only": true,
+    "help_executed": true,
+    "readonly_metadata_processes": 6,
+    "all_six_actual_exit0_durable": true,
+    "full_sdk_installation_not_independently_hashed": true,
+    "low_level_secret_or_exception_not_observed": true,
+    "private_account_identity_not_published": true
+  },
+  "report": {
+    "blob": "17c04d76c1381afd973e47f92d5974d3b9ddf88a",
+    "bytes": 10994,
+    "sha256": "552601650ebce4dd43eaf1c1b5dc119fd569884b97f740abd71ca59b10e53b3d"
+  }
+}

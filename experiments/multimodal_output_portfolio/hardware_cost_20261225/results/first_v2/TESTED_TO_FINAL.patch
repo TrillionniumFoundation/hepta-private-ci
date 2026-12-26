@@ -1,0 +1,311 @@
+--- tested/codex-rs/hepta-neuron/examples/cost_api_support/cost_admission_tests.rs
++++ final/codex-rs/hepta-neuron/examples/cost_api_support/cost_admission_tests.rs
+@@ -21,7 +21,12 @@
+     let bytes = std::array::from_fn(|index| index as u8 * 7);
+     let expected = Digest32::from_array(bytes);
+     assert_eq!(digest(&json!(expected.to_string())).unwrap(), expected);
+-    for invalid in ["0".repeat(/*n*/ 63), "0".repeat(/*n*/ 65), "g".repeat(/*n*/ 64), format!(" {expected}")] {
++    for invalid in [
++        "0".repeat(/*n*/ 63),
++        "0".repeat(/*n*/ 65),
++        "g".repeat(/*n*/ 64),
++        format!(" {expected}"),
++    ] {
+         assert!(digest(&json!(invalid)).is_err());
+     }
+     assert!(digest(&json!(42)).is_err());
+--- tested/codex-rs/hepta-neuron/examples/cost_api_support/mod.rs
++++ final/codex-rs/hepta-neuron/examples/cost_api_support/mod.rs
+@@ -55,7 +55,10 @@
+ 
+ pub fn checked_file(root: &Path, manifest: &Value, name: &str) -> Result<Vec<u8>, Error> {
+     let relative = Path::new(name);
+-    if relative.components().any(|part| !matches!(part, Component::Normal(_))) {
++    if relative
++        .components()
++        .any(|part| !matches!(part, Component::Normal(_)))
++    {
+         return Err("expected confined relative file".into());
+     }
+     let path = root.join(relative);
+@@ -67,7 +70,8 @@
+     let expected = &manifest["files"][name];
+     let actual = sha(&bytes);
+     if expected["bytes"].as_u64() != Some(bytes.len() as u64)
+-        || expected["sha256"].as_str() != Some(actual.as_str()) {
++        || expected["sha256"].as_str() != Some(actual.as_str())
++    {
+         return Err(format!("input identity differs: {name}").into());
+     }
+     Ok(bytes)
+@@ -82,11 +86,14 @@
+         let output_bytes = checked_file(root, manifest, &format!("models/{name}/model.hcsno"))?;
+         let control_bytes = checked_file(root, manifest, &format!("models/{name}/control.hcsnc"))?;
+         let binding: Value = serde_json::from_slice(&checked_file(
+-            root, manifest, &format!("models/{name}/expected_binding.json"),
++            root,
++            manifest,
++            &format!("models/{name}/expected_binding.json"),
+         )?)?;
+         if output_bytes.len() != HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2
+             || control_bytes.len() != HCSN_QVI_ALL_BOUNDARY_CONTROL_BYTES_V2
+-            || binding.as_object().map(serde_json::Map::len) != Some(4) {
++            || binding.as_object().map(serde_json::Map::len) != Some(4)
++        {
+             return Err("invalid binary or binding length".into());
+         }
+         let expected = HcsnQviAllBoundaryControlBindingV2 {
+@@ -106,26 +113,38 @@
+     for model in 0..2 {
+         for row in 0..256 {
+             for mode in MODES {
+-                let request = checked_file(root, manifest, &format!("requests/case{row:03}_mode{mode}.hcsni"))?;
+-                if request.len() != 580 || &request[..8] != b"HCSNI002"
+-                    || u32::from_be_bytes(request[8..12].try_into()?) != mode {
++                let request = checked_file(
++                    root,
++                    manifest,
++                    &format!("requests/case{row:03}_mode{mode}.hcsni"),
++                )?;
++                if request.len() != 580
++                    || &request[..8] != b"HCSNI002"
++                    || u32::from_be_bytes(request[8..12].try_into()?) != mode
++                {
+                     return Err("invalid HCSNI002 request".into());
+                 }
+                 let word = |offset: usize| -> Result<f64, Error> {
+                     Ok(f64::from_le_bytes(request[offset..offset + 8].try_into()?))
+                 };
+                 let mut pixels = [0.0; 64];
+-                for (i, value) in pixels.iter_mut().enumerate() { *value = word(44 + 8 * i)?; }
++                for (i, value) in pixels.iter_mut().enumerate() {
++                    *value = word(44 + 8 * i)?;
++                }
+                 let controls = [word(/*offset*/ 564)?, word(/*offset*/ 572)?];
+                 if mode != 0 && controls != [0.0, 0.0] {
+                     return Err("non-sampled mode contains policy draws".into());
+                 }
+                 cases.push(Case {
+-                    model, row, mode,
++                    model,
++                    row,
++                    mode,
+                     observed: HcsnQviObservedImageV1 {
+-                        source_digest: Digest32::from_array(request[12..44].try_into()?), pixels,
++                        source_digest: Digest32::from_array(request[12..44].try_into()?),
++                        pixels,
+                     },
+-                    token: word(/*offset*/ 556)?, controls,
++                    token: word(/*offset*/ 556)?,
++                    controls,
+                     request_digest: Digest32::of_bytes(&request),
+                 });
+             }
+@@ -136,26 +155,60 @@
+ 
+ pub fn invoke(model: &Model, case: &Case) -> Result<HcsnQviAllBoundaryExecutionV2, Error> {
+     let result = match case.mode {
+-        0 => model.owner.infer_controlled(&case.observed,
+-            HcsnQviAllBoundarySelectionV2::Sampled { policy_uniforms: case.controls }, case.token)?,
+-        1 => model.owner.infer_controlled(&case.observed, HcsnQviAllBoundarySelectionV2::Greedy, case.token)?,
+-        2 => model.owner.infer_static(&case.observed, HcsnQviAllBoundaryRouteV2::Emit, case.token)?,
+-        3 => model.owner.infer_static(&case.observed, HcsnQviAllBoundaryRouteV2::A, case.token)?,
+-        5 => model.owner.infer_static(&case.observed, HcsnQviAllBoundaryRouteV2::AA, case.token)?,
++        0 => model.owner.infer_controlled(
++            &case.observed,
++            HcsnQviAllBoundarySelectionV2::Sampled {
++                policy_uniforms: case.controls,
++            },
++            case.token,
++        )?,
++        1 => model.owner.infer_controlled(
++            &case.observed,
++            HcsnQviAllBoundarySelectionV2::Greedy,
++            case.token,
++        )?,
++        2 => {
++            model
++                .owner
++                .infer_static(&case.observed, HcsnQviAllBoundaryRouteV2::Emit, case.token)?
++        }
++        3 => model
++            .owner
++            .infer_static(&case.observed, HcsnQviAllBoundaryRouteV2::A, case.token)?,
++        5 => model
++            .owner
++            .infer_static(&case.observed, HcsnQviAllBoundaryRouteV2::AA, case.token)?,
+         _ => return Err("undeclared cost mode".into()),
+     };
+     Ok(result)
+ }
+ 
+ pub fn schedules(value: &Value) -> Result<Vec<Vec<usize>>, Error> {
+-    let sweeps = value["native_sweeps"].as_array().ok_or("missing sweep schedule")?;
+-    if sweeps.len() != 22 { return Err("expected two warmup and twenty measured sweeps".into()); }
+-    sweeps.iter().map(|sweep| {
+-        let order: Vec<usize> = sweep.as_array().ok_or("invalid sweep")?.iter()
+-            .map(|v| v.as_u64().and_then(|n| usize::try_from(n).ok()).ok_or("invalid case index"))
+-            .collect::<Result<_, _>>()?;
+-        let mut sorted = order.clone(); sorted.sort_unstable();
+-        if sorted != (0..CASES).collect::<Vec<_>>() { return Err("sweep is not a full permutation".into()); }
+-        Ok(order)
+-    }).collect()
+-}
++    let sweeps = value["native_sweeps"]
++        .as_array()
++        .ok_or("missing sweep schedule")?;
++    if sweeps.len() != 22 {
++        return Err("expected two warmup and twenty measured sweeps".into());
++    }
++    sweeps
++        .iter()
++        .map(|sweep| {
++            let order: Vec<usize> = sweep
++                .as_array()
++                .ok_or("invalid sweep")?
++                .iter()
++                .map(|v| {
++                    v.as_u64()
++                        .and_then(|n| usize::try_from(n).ok())
++                        .ok_or("invalid case index")
++                })
++                .collect::<Result<_, _>>()?;
++            let mut sorted = order.clone();
++            sorted.sort_unstable();
++            if sorted != (0..CASES).collect::<Vec<_>>() {
++                return Err("sweep is not a full permutation".into());
++            }
++            Ok(order)
++        })
++        .collect()
++}
+--- tested/codex-rs/hepta-neuron/examples/hcsn_qvi_cost_api.rs
++++ final/codex-rs/hepta-neuron/examples/hcsn_qvi_cost_api.rs
+@@ -12,9 +12,15 @@
+ 
+ fn main() -> Result<(), Error> {
+     let args: Vec<_> = std::env::args_os().skip(/*n*/ 1).collect();
+-    if args.len() != 5 { return Err("expected qualify|measure, package, manifest SHA, output, qualification-or-none".into()); }
++    if args.len() != 5 {
++        return Err(
++            "expected qualify|measure, package, manifest SHA, output, qualification-or-none".into(),
++        );
++    }
+     let phase = args[0].to_str().ok_or("invalid phase")?;
+-    if !["qualify", "measure"].contains(&phase) { return Err("unknown phase".into()); }
++    if !["qualify", "measure"].contains(&phase) {
++        return Err("unknown phase".into());
++    }
+     let root = PathBuf::from(&args[1]);
+     let manifest_bytes = std::fs::read(root.join("MANIFEST.json"))?;
+     if cost_api_support::sha(&manifest_bytes) != args[2].to_str().ok_or("invalid manifest SHA")? {
+@@ -22,7 +28,11 @@
+     }
+     let manifest: Value = serde_json::from_slice(&manifest_bytes)?;
+     let (models, cases) = cost_api_support::load(&root, &manifest)?;
+-    let schedule: Value = serde_json::from_slice(&cost_api_support::checked_file(&root, &manifest, "SCHEDULE.json")?)?;
++    let schedule: Value = serde_json::from_slice(&cost_api_support::checked_file(
++        &root,
++        &manifest,
++        "SCHEDULE.json",
++    )?)?;
+     let sweeps = cost_api_support::schedules(&schedule)?;
+     let mut expected = Vec::new();
+     let mut qualification_sha = None;
+@@ -32,20 +42,40 @@
+         qualification_sha = Some(cost_api_support::sha(&bytes));
+         for line in std::io::BufReader::new(bytes.as_slice()).lines() {
+             let row: Value = serde_json::from_str(&line?)?;
+-            if row["case_id"].as_u64() != Some(expected.len() as u64) { return Err("qualification case order differs".into()); }
+-            expected.push(row["result_sha256"].as_str().ok_or("missing qualification result identity")?.to_string());
++            if row["case_id"].as_u64() != Some(expected.len() as u64) {
++                return Err("qualification case order differs".into());
++            }
++            expected.push(
++                row["result_sha256"]
++                    .as_str()
++                    .ok_or("missing qualification result identity")?
++                    .to_string(),
++            );
+         }
+-        if expected.len() != cases.len() { return Err("incomplete native qualification".into()); }
+-    } else if args[4] != "none" { return Err("qualification does not accept previous results".into()); }
++        if expected.len() != cases.len() {
++            return Err("incomplete native qualification".into());
++        }
++    } else if args[4] != "none" {
++        return Err("qualification does not accept previous results".into());
++    }
+     let destination = PathBuf::from(&args[3]);
+     std::fs::create_dir(&destination)?;
+-    let mut rows = std::fs::OpenOptions::new().write(true).create_new(true).open(destination.join("rows.jsonl"))?;
++    let mut rows = std::fs::OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(destination.join("rows.jsonl"))?;
+     let started = Instant::now();
+-    let orders = if phase == "qualify" { vec![(0..cases.len()).collect()] } else { sweeps };
++    let orders = if phase == "qualify" {
++        vec![(0..cases.len()).collect()]
++    } else {
++        sweeps
++    };
+     let mut completed = 0;
+     for (sweep, order) in orders.iter().enumerate() {
+         for &case_id in order {
+-            if started.elapsed() > Duration::from_secs(/*secs*/ 565) { return Err("bounded panel deadline; retained prefix is incomplete".into()); }
++            if started.elapsed() > Duration::from_secs(/*secs*/ 565) {
++                return Err("bounded panel deadline; retained prefix is incomplete".into());
++            }
+             let case = &cases[case_id];
+             let model = &models[case.model];
+             let interval = Instant::now();
+@@ -61,11 +91,19 @@
+                     "mode": case.mode, "expected_sha256": expected[case_id],
+                     "actual_sha256": fingerprint, "actual_result": record, "call_ns": call_ns,
+                     "completed_rows": completed, "retry": false});
+-                let mut saved = std::fs::OpenOptions::new().write(true).create_new(true)
++                let mut saved = std::fs::OpenOptions::new()
++                    .write(true)
++                    .create_new(true)
+                     .open(destination.join("FAILURE_CURRENT.json"))?;
+                 serde_json::to_writer_pretty(&mut saved, &failure)?;
+-                saved.write_all(b"\n")?; saved.flush()?; saved.sync_all()?; rows.sync_all()?;
+-                return Err("repeated API output differs from first qualification; actual record retained".into());
++                saved.write_all(b"\n")?;
++                saved.flush()?;
++                saved.sync_all()?;
++                rows.sync_all()?;
++                return Err(
++                    "repeated API output differs from first qualification; actual record retained"
++                        .into(),
++                );
+             }
+             let verification_ns = verification.elapsed().as_nanos();
+             let counts = json!({"ticks": result.output.executed_ticks, "controller": result.controller_calls,
+@@ -80,8 +118,12 @@
+                 "call_ns": call_ns, "drop_ns": drop_ns, "call_and_drop_ns": call_ns + drop_ns,
+                 "verification_ns": verification_ns, "iteration_ns": iteration_ns,
+                 "result_sha256": fingerprint, "counts": counts});
+-            if phase == "qualify" { row["result"] = record; }
+-            serde_json::to_writer(&mut rows, &row)?; rows.write_all(b"\n")?; rows.flush()?;
++            if phase == "qualify" {
++                row["result"] = record;
++            }
++            serde_json::to_writer(&mut rows, &row)?;
++            rows.write_all(b"\n")?;
++            rows.flush()?;
+             completed += 1;
+         }
+         rows.sync_all()?;
+@@ -93,6 +135,9 @@
+         "panel_seconds": started.elapsed().as_secs_f64(), "phase_observer": false,
+         "loop_cap_seconds": 565, "loading_in_loop_cap": false, "outer_child_cap_seconds": 570,
+         "f64_physics_modified": false, "old_qualification_repeated": false});
+-    std::fs::write(destination.join("COMPLETE.json"), serde_json::to_vec_pretty(&receipt)?)?;
++    std::fs::write(
++        destination.join("COMPLETE.json"),
++        serde_json::to_vec_pretty(&receipt)?,
++    )?;
+     Ok(())
+ }

@@ -1,0 +1,77 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+     Locking 13 packages to latest Rust 1.95.0 compatible versions
+      Adding generic-array v0.14.7 (available: v0.14.9)
+      Adding sha2 v0.10.9 (available: v0.11.3)
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling yansi v1.0.1
+   Compiling diff v0.1.13
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-native-weighted-law-20261226-v1/projection_v1/codex-rs/hepta-types)
+error[E0583]: file not found for module `metric_kind`
+  --> hepta-types/src/cell_role_gates.rs:14:1
+   |
+14 | mod metric_kind;
+   | ^^^^^^^^^^^^^^^^
+   |
+   = help: to create the module `metric_kind`, create file "hepta-types/src/cell_role_gates/metric_kind.rs" or "hepta-types/src/cell_role_gates/metric_kind/mod.rs"
+   = note: if there is a `mod metric_kind` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `metric_receipts`
+  --> hepta-types/src/cell_role_gates.rs:15:1
+   |
+15 | mod metric_receipts;
+   | ^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: to create the module `metric_receipts`, create file "hepta-types/src/cell_role_gates/metric_receipts.rs" or "hepta-types/src/cell_role_gates/metric_receipts/mod.rs"
+   = note: if there is a `mod metric_receipts` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0432]: unresolved import `crate::CellRoleMetricKindV1`
+  --> hepta-types/src/cell_role_metric_policy.rs:20:5
+   |
+20 | use crate::CellRoleMetricKindV1;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CellRoleMetricKindV1` in the root
+
+error[E0432]: unresolved import `crate::CellRoleMetricProfileV1`
+  --> hepta-types/src/cell_role_metric_policy.rs:21:5
+   |
+21 | use crate::CellRoleMetricProfileV1;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CellRoleMetricProfileV1` in the root
+
+error[E0432]: unresolved import `crate::CellRoleMetricReceiptV1`
+  --> hepta-types/src/cell_role_metric_policy.rs:22:5
+   |
+22 | use crate::CellRoleMetricReceiptV1;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CellRoleMetricReceiptV1` in the root
+
+error[E0432]: unresolved import `crate::CellRoleMetricKindV1`
+  --> hepta-types/src/cell_role_split_metrics.rs:21:5
+   |
+21 | use crate::CellRoleMetricKindV1;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CellRoleMetricKindV1` in the root
+
+error[E0432]: unresolved import `crate::CellRoleMetricProfileV1`
+  --> hepta-types/src/cell_role_split_metrics.rs:22:5
+   |
+22 | use crate::CellRoleMetricProfileV1;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CellRoleMetricProfileV1` in the root
+
+error[E0432]: unresolved import `crate::CellRoleMetricReceiptV1`
+  --> hepta-types/src/cell_role_split_metrics.rs:23:5
+   |
+23 | use crate::CellRoleMetricReceiptV1;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `CellRoleMetricReceiptV1` in the root
+
+Some errors have detailed explanations: E0432, E0583.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `codex-hepta-types` (lib) due to 8 previous errors
+error: command `/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --message-format json-render-diagnostics --package codex-hepta-ndu-weighted-law-check --offline` exited with code 101
+error: recipe `test` failed on line 7 with exit code 101

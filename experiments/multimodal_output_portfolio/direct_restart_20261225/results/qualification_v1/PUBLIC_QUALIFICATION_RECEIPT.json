@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.direct-restart.public-qualification-receipt.v1",
+  "status": "passed",
+  "attempt": 1,
+  "science_freeze": "3f806cefed4423ed85dd6a0d817e269ab9482a7e",
+  "source_manifest_sha256": "b56e64c5ced46f47d1f6bfade008cedb052308fc9f311c454950fe49ebae965f",
+  "qualification_json_sha256": "aa7d5d0f4634dd56fbd5024ee531027a891fe17fd248ec9acafda2f798c52a2e",
+  "execution_json_sha256": "f78a29f64ec558b571fd76282b2ec4092f08557a94de0829316cf320e5c218c0",
+  "finished_utc": "2026-12-25T13:06:54.836607+00:00",
+  "exit_code": 0,
+  "source_before_after_unchanged": true,
+  "science_wall_seconds": 0.5644356459997653,
+  "outer_wall_seconds": 0.7730975900012709,
+  "central_comparisons": 24,
+  "maximum_scaled_error": 2.0622738352099424e-12,
+  "legacy240_parameters_bitwise_equal": true,
+  "legacy13_history_points_equal": true,
+  "full240_vs_120_resume120_all18_arrays_and_history_equal": true,
+  "signed_zero_array_and_canonical_history_difference_detected": true,
+  "reset_moments_negative_control_max_parameter_difference": 0.40408814260719017,
+  "clipping_and_projection_fixture": {
+    "update": 1,
+    "pre_update_loss": -0.4581088001729623,
+    "gradient_norm": 170.37103543773517,
+    "gradient_scale": 0.029347711523578374,
+    "projected_coordinates": 1,
+    "mean_correct_probability": 0.1,
+    "mean_image_mse": 0.125
+  },
+  "refusals": [
+    "wrong_checkpoint_digest",
+    "wrong_profile",
+    "step_241",
+    "negative_second_moment",
+    "wrong_moment_dtype",
+    "nonzero_initial_moment",
+    "missing_update_history",
+    "missing_moment_array"
+  ],
+  "physical_pngs": 6,
+  "physical_tokens": 6,
+  "synthetic_optimizer_updates_including_controls": 841,
+  "real_data_forward_examples": 0,
+  "genuine_original_checkpoints_loaded": 0,
+  "confirmation_forward_examples": 0,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "affinity_count": 1,
+    "thread_variables": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "archive": {
+    "filename": "direct_restart_qualification.original.zip",
+    "bytes": 103829,
+    "sha256": "ff2a4014dd81bdb89b1cf49840bab7bc9059ea4d392ca4353302b28a06562553",
+    "payload_files": 30,
+    "zip_entries": 31,
+    "file_manifest_sha256": "5d48ba3eb51e0c4dfb7ec332b76b2487921a4081f720f7e0a878f4ca4f29640a",
+    "all_payload_bytes_and_sha256_verified": true,
+    "scope": "complete first synthetic qualification attempt, frozen sources, dependencies, raw logs, generated checkpoints and payloads"
+  },
+  "scope": "qualification of a declared fresh Adam restart and exact future segmented continuation; not recovered original Adam moments, measured benchmark gain or a global optimizer guarantee"
+}

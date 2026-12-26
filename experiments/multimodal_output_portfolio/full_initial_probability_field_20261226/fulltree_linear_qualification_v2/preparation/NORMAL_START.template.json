@@ -1,0 +1,43 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/executor/execute_initial_fulltree.py",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/frozen_source",
+    "--source-manifest",
+    "c46c2ad748cf47a83fdfe8f13b5e2c0dae5593bad0cdee338784be0cf847f58b",
+    "--executor",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/executor",
+    "--executor-manifest",
+    "7132846db0b2c5446042820d32804a531c5e4e1107602919beea9ad09db3ce2c",
+    "--published-commit",
+    "ROOT_ACTUAL_PUBLISHED_COMMIT_40",
+    "--publication",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json",
+    "--publication-sha256",
+    "ROOT_ACTUAL_PUBLICATION_SHA256",
+    "--input-binding",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/ROOT_INPUT_BINDING.json",
+    "--input-binding-sha256",
+    "ROOT_ACTUAL_INPUT_BINDING_SHA256",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/first_qualification_v2"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "idempotency_key": "ndu-initial-field-fulltree-first-29c21622-20261226-v2",
+  "timeout_seconds": 900,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 4294967296,
+  "nice": 15
+}

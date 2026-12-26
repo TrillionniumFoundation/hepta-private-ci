@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "source_ref": "8914974c20b8de62cb154c1e2d234901176b429e",
+  "scope": "Linux x86_64 actual native V8 gate only",
+  "test_counts": [
+    6,
+    6,
+    0
+  ],
+  "native_test_summary": [
+    "     Summary [   0.009s] 6 tests run: 6 passed, 0 skipped"
+  ],
+  "commands": [
+    {
+      "phase": "test",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-v8-poc"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 865.5892946280073,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 7028,
+        "sha256": "a5181e217931c1d12001bc9fce32151a66fdd5a61da84c129b4a95d9b3e0d08f"
+      }
+    },
+    {
+      "phase": "fix",
+      "argv": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-v8-poc"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.070554266916588,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1901,
+        "sha256": "af6e3fca0a813741a21dc1c832284abc119271c26654139dd915e149bc1e7ad5"
+      }
+    },
+    {
+      "phase": "fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.1483247319702059,
+      "stdout": {
+        "bytes": 73,
+        "sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "candidate_before": {
+    "bytes": 370,
+    "sha256": "c8fe672a43a8d02afe8ed2822462201bb87d526478c91dc2d2c9fff6dfad7f6a"
+  },
+  "candidate_after": {
+    "bytes": 370,
+    "sha256": "c8fe672a43a8d02afe8ed2822462201bb87d526478c91dc2d2c9fff6dfad7f6a"
+  },
+  "original_native_test_unchanged": true,
+  "original_native_test_sha256": "b3518f397769e4fa5c5dd9e3e1984e8dade8ca3d870eaf703abe34a625720de6",
+  "lock_bytes_unchanged": true,
+  "lock_hashes_after": {
+    "codex-rs/Cargo.lock": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+    "MODULE.bazel": "35c6ff1f5d8cade380a289d44358104a6feeedda75ee4b5eb7c03d0cd55fb421",
+    "MODULE.bazel.lock": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+  },
+  "lock_scope_decision": {
+    "dependency_specifications_unchanged": true,
+    "workspace_dependency_versions_unchanged": true,
+    "manifest_semantic_delta": {
+      "features.default": [
+        "sandbox"
+      ]
+    },
+    "existing_forward": [
+      "v8/v8_enable_sandbox"
+    ],
+    "bazel_sandbox_already_explicit": true,
+    "cargo_locked": true,
+    "dependency_repin_performed": false,
+    "bazel_lock_update_executed": false,
+    "reason": "Only the local wrapper default activates its existing sandbox feature; dependency declarations, workspace versions, and the explicit Bazel sandbox configuration are unchanged. The AGENTS dependency-update condition is not triggered; original lock bytes are retained and checked."
+  },
+  "changed_files": [
+    "codex-rs/v8-poc/Cargo.toml"
+  ],
+  "diff_check_exit_code": 0,
+  "tests_rerun_after_fix_or_fmt": false,
+  "fmt_scope": "owning formatter reported that the sole changed Cargo.toml has no owning formatter; no full-repository fmt claimed",
+  "original_archive": {
+    "filename": "Hepta_V8_Sandbox_Gate_20261225.zip",
+    "library_file_id": "libfile_fde3_f-710eabd7eb288191a56a7381e16bc685_8da960a3c0b48191a74898256d846263",
+    "file_id": "file_00000000cd549212bfb213b7b670b293",
+    "current_version_number": 0,
+    "bytes": 11972,
+    "sha256": "72539c42e874ca7145754e61c7c7da8ed8c05625478e0aba182fa8b2eb185317"
+  },
+  "raw_gate_receipt_sha256": "4c66e6cbd89f130f458ea7e0c695fd1113b5dc9f0d6344ce17e32eab9ebabd4c"
+}

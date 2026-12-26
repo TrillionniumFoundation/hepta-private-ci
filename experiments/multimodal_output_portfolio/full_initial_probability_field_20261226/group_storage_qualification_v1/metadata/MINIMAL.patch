@@ -1,0 +1,1091 @@
+--- dense_v3/n4_meter.py
++++ group_v4/n4_meter.py
+@@ -1,30 +1,75 @@
+-"""Framed actual-call ledger; frozen numerical kernels and their call sequence are unchanged."""
++"""Pure-research calls: actual return, recorded graph and durable ACK differ."""
+ import hashlib
+ import time
+ from contextlib import AbstractContextManager
++from n4_return_pack import PURE_PROFILE
+ 
+ def error_row(error):
+     return {"type":type(error).__name__,"message":str(error)}
+ 
+ class Meter:
+-    def __init__(self,store):
++    def __init__(self,store,*,pure_operations):
++        if store.pure_profile != PURE_PROFILE:
++            raise ValueError("Explicit pure-research store required")
++        if (type(pure_operations) not in (tuple,list,set,frozenset) or not pure_operations
++                or any(type(x) is not str or not x or len(x)>160 for x in pure_operations)):
++            raise ValueError("Frozen names of pure or read-only research operations required")
++        # A source-bound declaration, not a sandbox or purity proof for arbitrary
++        # callbacks. External irreversible actions are outside this new profile.
++        self.pure_operations=frozenset(pure_operations)
+         self.store=store;self.phase="setup";self.case="setup"
+         self.calls={};self.ops={};self.logging_errors=[]
+-        self.serial=0;self.stack=[];self.completed={};self.retained_by_role={}
++        self.serial=0;self.stack=[]
++        self.returned_calls={};self.pending_returns={};self.recorded_returns={}
++        self.returned_snapshots=self.recorded_returns
++        self.completed={};self.recorded_by_role={};self.retained_by_role={}
++
++    def _refresh_retention(self):
++        for call_id,row in list(self.pending_returns.items()):
++            descriptor=self.store.capture_descriptor(row["capture"])
++            if descriptor is None:
++                continue
++            key=row["phase"]+":"+row["operation"]
++            if call_id not in self.recorded_returns:
++                self.recorded_returns[call_id]={**row,"frame_sequence":descriptor["frame_sequence"]}
++                self.recorded_by_role[key]=self.recorded_by_role.get(key,0)+1
++            if descriptor["durable"]:
++                self.completed[call_id]={**self.recorded_returns[call_id],"durable":True}
++                self.retained_by_role[key]=self.retained_by_role.get(key,0)+1
++                del self.pending_returns[call_id]
++
+     def record(self):
++        self._refresh_retention()
++        frontier=self.store.writer.frontier()
+         return {"calls":{k:dict(v) for k,v in sorted(self.calls.items())},
+             "arithmetic":dict(sorted(self.ops.items())),
+             "logging_errors":[dict(x) for x in self.logging_errors],
+             "last_call_id":self.serial,"open_call_ids":list(self.stack),
++            "actual_returned_calls":len(self.returned_calls),
++            "recorded_return_calls":len(self.recorded_returns),
++            "durable_return_calls":len(self.completed),
++            "recorded_by_role":dict(sorted(self.recorded_by_role.items())),
+             "retained_by_role":dict(sorted(self.retained_by_role.items())),
+-            "retained_count_semantics":"Capture returned successfully; a failure may leave an unacknowledged complete frame."}
++            "pending_return_ids":sorted(self.pending_returns),
++            "actual_returned_without_complete_capture_ids":sorted(set(self.returned_calls)-set(self.recorded_returns)),
++            "frontier":{"durable_frames":frontier["durable_frames"],
++                "durable_bytes":frontier["durable_bytes"],"completed_frames":frontier["completed_frames"],
++                "append_bytes":frontier["append_bytes"],
++                "pending_complete_frames":len(frontier["pending_complete_frames"]),
++                "open_frame":frontier["open_frame"],"poisoned":frontier["poisoned"]},
++            "recorded_count_semantics":"Complete graph appended; group synchronization may still be pending.",
++            "retained_count_semantics":"Only returned group fsync plus complete readback advances durable IDs.",
++            "lost_process_semantics":"Missing final counters are UNKNOWN; unACKed intent does not prove no call."}
++
+     def arithmetic(self,name):
+         if name.endswith("_attempted"):self.store.gate()
+         self.ops[name]=self.ops.get(name,0)+1
++
+     def snapshot(self,label,value,completed_call=None):
+         self.serial+=1;name="snapshot_%06d_%s"%(self.serial,label)
+         self.store.capture(name,value,completed_call=completed_call)
+         return name
++
+     def call(self,label,function,*args,**kwargs):
+         key=self.phase+":"+label
+         counter=self.calls.setdefault(key,{"requested":0,"attempted":0,"returned":0,"failed":0,
+@@ -33,33 +78,39 @@
+         self.serial+=1;call_id=self.serial
+         meta={"id":call_id,"parent":self.stack[-1] if self.stack else None,
+               "case":self.case,"phase":self.phase,"operation":label}
+-        try:self.store.gate()
++        try:
++            if label not in self.pure_operations:
++                raise ValueError("Operation not declared in this pure research profile")
++            self.store.gate()
+         except BaseException:
+             counter["refused_before_call"]+=1
+-            self.store.event("work_refused_before_call",{**meta,"counts":self.record()})
++            try:self.store.event("work_refused_before_call",{**meta,"counts":self.record()})
++            except BaseException as logging:
++                self.logging_errors.append({"stage":"before_call_refusal",**error_row(logging)})
+             raise
+         request="call_%06d_request"%call_id
+-        if label=="q_step":
+-            # All request words are already in the complete rollout request and
+-            # prior retained Step. These exact hashes identify this tick's view.
+-            def words(a):
+-                return {"dtype":a.dtype.str,"shape":list(a.shape),
+-                    "c_order_sha256":hashlib.sha256(a.tobytes(order="C")).hexdigest()}
+-            bound={"parameters":words(args[0]),"state":[words(a) for a in args[1].arrays()],
+-                   "inputs":words(args[2]),"parent_rollout_call":meta["parent"]}
+-            request=None
+-        else:
+-            # The complete request and intent/counter snapshot share one durable
+-            # capture. No function may start until capture acknowledgement.
+-            self.store.capture(request,{"args":args,"kwargs":kwargs},
+-                completed_call={**meta,"role":"before_actual_call",
+-                    "call_intent":True,"request":request,"counts":self.record(),
+-                    "counter_snapshot_precedes_attempt":True})
+-        if label=="q_step":
+-            # Tick inputs remain bound to already retained rollout/Step words;
+-            # the independent before-call durable intent is unchanged.
+-            self.store.event("call_intent",{**meta,"request":request,"counts":self.record(),
+-                "tick_request_words":bound})
++        try:
++            if label=="q_step":
++                def words(a):
++                    return {"dtype":a.dtype.str,"shape":list(a.shape),
++                        "c_order_sha256":hashlib.sha256(a.tobytes(order="C")).hexdigest()}
++                bound={"parameters":words(args[0]),"state":[words(a) for a in args[1].arrays()],
++                       "inputs":words(args[2]),"parent_rollout_call":meta["parent"]}
++                request=None
++                # Pure numerical ticks use the same bounded group. This is an
++                # appended intent, not the former per-tick durable ACK.
++                self.store.event("call_intent",{**meta,"request":request,"counts":self.record(),
++                    "tick_request_words":bound,"durable_before_call_required":False,
++                    "pure_profile":PURE_PROFILE})
++            else:
++                self.store.capture(request,{"args":args,"kwargs":kwargs},
++                    completed_call={**meta,"role":"before_actual_call",
++                        "call_intent":True,"request":request,"counts":self.record(),
++                        "counter_snapshot_precedes_attempt":True,
++                        "durable_before_call_required":False,"pure_profile":PURE_PROFILE})
++        except BaseException as logging:
++            self.logging_errors.append({"stage":"request_before_attempt",**error_row(logging)})
++            raise
+         counter["attempted"]+=1;self.stack.append(call_id)
+         start=time.monotonic()
+         try:value=function(*args,**kwargs)
+@@ -73,26 +124,46 @@
+         else:
+             counter["returned"]+=1
+             name="call_%06d_return"%call_id
++            row={"capture":name,"operation":label,"phase":self.phase,"case":self.case,
++                 "parent":meta["parent"]}
++            self.returned_calls[call_id]=row
++            self.pending_returns[call_id]=row
+             returned={**meta,"role":"actual_return_before_any_assert",
+                       "elapsed_seconds":time.monotonic()-start,"counts":self.record()}
+             try:
+                 self.store.capture(name,value,completed_call=returned)
+-                self.completed[call_id]={"capture":name,"operation":label,"phase":self.phase,"case":self.case}
+-                self.retained_by_role[key]=self.retained_by_role.get(key,0)+1
+             except BaseException as logging:
+                 self.logging_errors.append({"stage":"returned_value",**error_row(logging)})
+                 raise
++            finally:
++                self._refresh_retention()
+             return value
+         finally:
+             if not self.stack or self.stack[-1]!=call_id:
+                 raise RuntimeError("Nested actual-call ledger stack changed")
+             self.stack.pop()
+ 
++    def final_index(self):
++        self._refresh_retention()
++        return {"calls":{str(k):{**v,"recorded":k in self.recorded_returns,
++            "durable":k in self.completed,
++            "frame_sequence":self.recorded_returns.get(k,{}).get("frame_sequence")}
++            for k,v in sorted(self.returned_calls.items())},
++            "actual_returned_ids":sorted(self.returned_calls),
++            "recorded_ids":sorted(self.recorded_returns),"durable_ids":sorted(self.completed),
++            "counts":self.record(),"group_frontier":self.store.writer.frontier()}
++
+     def finish(self):
++        # Finalization does not use the before-next-computation deadline. A
++        # poisoned I/O group is not retried; outer final controls remain separate.
++        self.store.flush("before_final_call_ledger")
+         self.store.event("final_actual_counts",self.record())
+-        self.store.event("complete_return_index",{"calls":{str(k):v for k,v in sorted(self.completed.items())},
++        self.store.event("complete_return_index",{**self.final_index(),
+             "captures_attempted":self.store.capture_sequence,
+-            "last_return_sha256":self.store.last_return_sha256,
++            "captures_recorded":self.store.captures_recorded,
++            "captures_durable":self.store.captures_retained,
++            "last_recorded_return_sha256":self.store.last_return_sha256,
++            "last_durable_return_sha256":self.store.last_durable_return_sha256,
+             "total_raw_bytes":self.store.bytes})
+ 
+ class Patch(AbstractContextManager):
+--- dense_v3/n4_retention.py
++++ group_v4/n4_retention.py
+@@ -1,4 +1,4 @@
+-"""Aggregate append retention: complete original words before caller assertions."""
++"""Pure-research grouped retention: written, recorded and durable are distinct."""
+ from dataclasses import fields, is_dataclass
+ from fractions import Fraction
+ import hashlib
+@@ -12,7 +12,7 @@
+ import n4_fraction
+ from n4_return_pack import (
+     CAPTURE, EVENT, FILE, MAX_CAPTURES, MAX_RECORDS, MAX_TOTAL_RECORDS,
+-    FrameLog, admit_name, compact, content_key)
++    MAX_META, PURE_PROFILE, FrameLog, admit_name, compact, content_key)
+ 
+ TAIL_EVENT_RESERVE = 1 << 20
+ 
+@@ -46,24 +46,77 @@
+     return compact(value)
+ 
+ 
++def sync_directory(path, sync=os.fsync):
++    fd=os.open(path,os.O_RDONLY|os.O_DIRECTORY)
++    try:sync(fd)
++    finally:os.close(fd)
++
++
++def publish_checkpoint(path, raw, *, write, sync):
++    """Create-only atomic name publication; partial originals remain on failure."""
++    path=Path(path);temporary=path.with_name("."+path.name+".pending")
++    if path.exists() or path.is_symlink():
++        raise FileExistsError("Checkpoint is create-only and may be published only once")
++    fd=os.open(temporary,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
++    failure=None
++    try:
++        view=memoryview(raw)
++        while view:
++            n=write(fd,view)
++            if type(n) is not int or not 0<n<=len(view):raise OSError("Invalid checkpoint write")
++            view=view[n:]
++        sync(fd)
++    except BaseException as error:failure=error
++    finally:
++        try:os.close(fd)
++        except BaseException as error:
++            if failure is None:failure=error
++    if failure is not None:raise failure
++    if temporary.read_bytes()!=raw:raise OSError("Checkpoint staging readback differs")
++    # Atomic no-replace publication; remove the duplicate so final nlink is one.
++    os.link(temporary,path,follow_symlinks=False)
++    os.unlink(temporary)
++    sync_directory(path.parent,sync)
++    if path.read_bytes()!=raw:raise OSError("Published checkpoint readback differs")
++    if path.stat().st_nlink!=1:raise OSError("Final checkpoint must have one link")
++    return {"name":path.name,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
++
++
+ class Store:
+-    def __init__(self, root, *, seconds=90.0, raw_cap=256 << 20):
++    def __init__(self, root, *, pure_profile, seconds=90.0, raw_cap=256 << 20):
++        if pure_profile != PURE_PROFILE:
++            raise ValueError("Explicit pure-research group-commit profile required")
++        self.pure_profile = pure_profile
+         if type(raw_cap) is not int or not 1 <= raw_cap <= 3 << 30:
+             raise ValueError("Declared raw cap must be between one byte and 3 GiB")
+         if type(seconds) not in (int, float) or not 0 < seconds <= 3600:
+             raise ValueError("Positive bounded cooperative seconds required")
+         self.root = Path(root)
+-        self.root.mkdir(parents=True, exist_ok=False)
++        self.root.mkdir(parents=False, exist_ok=False)
+         self.deadline = time.monotonic() + seconds
+         self.cap = raw_cap
+         self.sequence = self.capture_sequence = self.captures_retained = 0
++        # Only acknowledged contents are published in these two dictionaries.
+         self.records = {}
+         self.array_cache = {}
++        self.pending_records = {}
++        self.pending_array_cache = {}
++        self.pending_frames = {}
++        self.promoted_frame_sequence = 0
++        self.capture_status = {}
++        self.captures_recorded = self.events_recorded = self.events_durable = 0
++        self.failed_frames_recorded = self.failed_frames_durable = 0
++        self.last_durable_return_sha256 = None
++        self.close_attempted = False
++        self.close_error = None
++        self.close_report = None
+         self.storage_timing = {}
++        self._checkpoint_write,self._checkpoint_sync=os.write,os.fsync
+         self.names = set()
+         self.last_return_sha256 = None
+         self.failed = False
+         self.failure_retention_errors = []
++        self._measure("store_parent_directory_fsync",sync_directory,self.root.parent)
+         self.writer = FrameLog(self.root / FILE)
+         self.bytes = self.writer.written
+         self.tail_event_bytes = 0
+@@ -86,20 +139,150 @@
+             row["cpu_seconds"] += time.process_time() - cpu
+ 
+     def timing_report(self):
+-        return {"schema": "hepta.natural400.storage-timing.v3",
++        self._promote_acknowledged()
++        return {"schema": "hepta.natural400.storage-timing.v4",
+             "capture_sequence": self.capture_sequence,
++            "captures_recorded": self.captures_recorded,
+             "captures_retained": self.captures_retained,
++            "events_recorded": self.events_recorded, "events_durable": self.events_durable,
+             "array_cache_entries": len(self.array_cache),
++            "pending_array_cache_entries": len(self.pending_array_cache),
++            "pending_content_records": len(self.pending_records),
++            "group_frontier": self.writer.frontier(),
+             "physical_bytes_observed": self.bytes,
+             "store_failed": self.failed, "writer_poisoned": self.writer.poisoned,
+             "writer_closed": self.writer.closed,
+             "array_operations": {k: dict(v) for k, v in self.storage_timing.items()},
+             "frame_operations": {k: dict(v) for k, v in self.writer.timing.items()},
+-            "frame_fsync_attempted": self.writer.sync_attempts,
+-            "frame_fsync_returned": self.writer.sync_returned,
++            "group_fsync_attempted": self.writer.sync_attempts,
++            "group_fsync_returned": self.writer.sync_returned,
+             "frames_acknowledged": self.writer.frames_acknowledged,
+             "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+             "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers."}
++
++    def _promote_acknowledged(self):
++        acknowledged = self.writer.frames_acknowledged
++        if acknowledged == self.promoted_frame_sequence:
++            return
++        if acknowledged < self.promoted_frame_sequence:
++            raise OSError("Durable frontier cannot move backwards")
++        for key, (length, sequence) in list(self.pending_records.items()):
++            if sequence <= acknowledged:
++                self.records[key] = length
++                del self.pending_records[key]
++        for key, (content, length, sequence) in list(self.pending_array_cache.items()):
++            if sequence <= acknowledged:
++                if self.records.get(content) != length:
++                    raise OSError("Durable array cache lacks acknowledged content")
++                self.array_cache[key] = (content, length)
++                del self.pending_array_cache[key]
++        for sequence in sorted(self.pending_frames):
++            if sequence > acknowledged:
++                break
++            row = self.pending_frames.pop(sequence)
++            if row["kind"] == EVENT:
++                self.events_durable += 1
++            elif row["status"] == "complete":
++                self.captures_retained += 1
++                self.last_durable_return_sha256 = row["manifest_sha256"]
++                self.capture_status[row["name"]]["durable"] = True
++            else:
++                self.failed_frames_durable += 1
++        self.promoted_frame_sequence = acknowledged
++
++    def capture_descriptor(self, name):
++        self._promote_acknowledged()
++        row = self.capture_status.get(name)
++        return None if row is None else dict(row)
++
++    def _record_length(self, key, local):
++        self._promote_acknowledged()
++        if key in local:
++            return local[key]
++        if key in self.records:
++            return self.records[key]
++        row = self.pending_records.get(key)
++        if row is None:
++            return None
++        length, sequence = row
++        if not self.writer.frames_acknowledged < sequence <= self.writer.frames_completed:
++            raise OSError("Pending content is outside the current unacknowledged prefix")
++        return length
++
++    def _cached_array(self, key, local):
++        self._promote_acknowledged()
++        if key in local:
++            return local[key]
++        if key in self.array_cache:
++            return self.array_cache[key]
++        row = self.pending_array_cache.get(key)
++        if row is None:
++            return None
++        content, length, sequence = row
++        if not self.writer.frames_acknowledged < sequence <= self.writer.frames_completed:
++            raise OSError("Pending array cache is outside the unacknowledged prefix")
++        return content, length
++
++    def _after_complete_frame(self):
++        try:
++            self.writer.maybe_flush()
++        finally:
++            self._promote_acknowledged()
++            self._refresh()
++
++    def flush(self, reason="explicit_pure_research_boundary"):
++        try:
++            return self.writer.flush(reason)
++        except BaseException as error:
++            self._failure("group_flush", reason, None, error)
++            raise
++        finally:
++            self._promote_acknowledged()
++            self._refresh()
++
++    def _checkpoint_document(self, schema, error=None):
++        self._promote_acknowledged()
++        frontier = self.writer.frontier()
++        complete = (error is None and not self.failed and not self.writer.poisoned
++            and not self.writer.open_frame and not self.writer.pending
++            and self.writer.frames_acknowledged == self.writer.frames_completed
++            and self.writer.whole_file_sha256 is not None)
++        return {"schema": schema, "pure_profile": self.pure_profile,
++            "status": "ACKNOWLEDGED_COMPLETE" if complete else "FAILED_OR_UNACKNOWLEDGED",
++            "file": {"name": FILE, "bytes": self.writer.written,
++                     "sha256": self.writer.whole_file_sha256},
++            "frontier": frontier, "groups": [dict(x) for x in self.writer.groups],
++            "captures_recorded": self.captures_recorded, "captures_durable": self.captures_retained,
++            "events_recorded": self.events_recorded, "events_durable": self.events_durable,
++            "failed_frames_recorded": self.failed_frames_recorded,
++            "failed_frames_durable": self.failed_frames_durable,
++            "pending_content_records": len(self.pending_records),
++            "pending_array_cache_entries": len(self.pending_array_cache),
++            "pending_capture_names": [name for name, row in self.capture_status.items() if not row["durable"]],
++            "storage_failed": self.failed,
++            "error": None if error is None else {"type": type(error).__name__, "message": str(error)},
++            "attestation_scope": "Actual writer source-bound sync/readback returns; file framing alone is not durability.",
++            "abrupt_process_loss_without_checkpoint": "No durable frontier may be inferred from complete tail frames."}
++
++    def readback_checkpoint(self):
++        """Exactly one create-only checkpoint per Store; further appends stale it."""
++        # No next-computation deadline gate: paid returns must be finalized first.
++        try:
++            self.flush("before_complete_typed_readback")
++            self._measure("checkpoint_full_readback", self.writer.verify_all)
++            row = self._checkpoint_document("hepta.pure-group-readback-checkpoint.v4")
++            if row["status"] != "ACKNOWLEDGED_COMPLETE":
++                raise OSError("A successful readback checkpoint needs the full durable prefix")
++            raw = compact(row)
++            if len(raw) > MAX_META:
++                raise ValueError("Checkpoint metadata bound")
++            self._measure("checkpoint_atomic_publication",lambda:publish_checkpoint(
++                self.root/"READBACK_CHECKPOINT.json",raw,
++                write=self._checkpoint_write,sync=self._checkpoint_sync))
++            return row
++        except BaseException as error:
++            self._failure("readback_checkpoint", "READBACK_CHECKPOINT", None, error)
++            raise
+ 
+     def _refresh(self):
+         self.bytes = max(self.writer.written, (self.root / FILE).stat().st_size)
+@@ -118,6 +301,10 @@
+                "stage": stage, "name": name, "capture_sequence": self.capture_sequence,
+                "computation_returned": completed_call,
+                "capture_retained_acknowledged": self.captures_retained,
++               "captures_recorded": self.captures_recorded,
++               "group_frontier": self.writer.frontier(),
++               "pending_content_records": len(self.pending_records),
++               "pending_array_cache_entries": len(self.pending_array_cache),
+                "error": {"type": type(error).__name__, "message": str(error)},
+                "frame_poisoned": self.writer.poisoned, "physical_bytes_observed": self.bytes,
+                "last_return_sha256": self.last_return_sha256,
+@@ -142,8 +329,11 @@
+         before = self.writer.written
+         try:
+             self.writer.begin(EVENT, begin)
+-            self.writer.finish({"schema": "hepta.natural400.event-commit.v2",
++            manifest, receipt = self.writer.finish({"schema": "hepta.natural400.event-commit.v2",
+                                 "status": "complete", "event_sequence": self.sequence})
++            self.events_recorded += 1
++            self.pending_frames[receipt["frame_sequence"]] = {"kind": EVENT, "status": "complete"}
++            self._after_complete_frame()
+         except BaseException as error:
+             self._failure("event", tag, None, error)
+             raise
+@@ -173,13 +363,13 @@
+         def intern(kind, raw):
+             nonlocal reused
+             key = content_key(kind, raw)
+-            prior = pending.get(key, self.records.get(key))
++            prior = self._record_length(key, pending)
+             if prior is not None:
+                 if prior != len(raw):
+                     raise OSError("Content identity has inconsistent length")
+                 reused += 1
+             else:
+-                if len(self.records) + len(pending) >= MAX_TOTAL_RECORDS:
++                if len(self.records) + len(self.pending_records) + len(pending) >= MAX_TOTAL_RECORDS:
+                     raise ValueError("Total content-index bound exceeded")
+                 self.writer.append(kind, raw)
+                 pending[key] = len(raw)
+@@ -197,11 +387,11 @@
+                     return raw_words, hashlib.sha256(raw_words).hexdigest()
+                 raw_words, word_sha = self._measure("fresh_F64_words_and_hash", read_words)
+                 word_key = (x.dtype.str, tuple(x.shape), word_sha)
+-                prior = pending_arrays.get(word_key, self.array_cache.get(word_key))
++                prior = self._cached_array(word_key, pending_arrays)
+                 if prior is not None:
+                     key, length = prior
+-                    if pending.get(key, self.records.get(key)) != length:
+-                        raise OSError("Array cache must reference committed or current-frame content")
++                    if self._record_length(key, pending) != length:
++                        raise OSError("Array cache must reference durable, current-group or current-frame content")
+                     reused += 1
+                     row = self.storage_timing.setdefault("npy_cache_hit", {"attempted": 0,
+                         "returned": 0, "failed": 0, "wall_seconds": 0.0, "cpu_seconds": 0.0})
+@@ -290,33 +480,79 @@
+                 "previous_return_sha256": self.last_return_sha256,
+                 "capture_before_commit_wall_seconds": time.monotonic() - wall,
+                 "capture_before_commit_process_cpu_seconds": time.process_time() - cpu})
++            sequence = receipt["frame_sequence"]
++            self.pending_records.update({key: (length, sequence) for key, length in pending.items()})
++            self.pending_array_cache.update({key: (*row, sequence) for key, row in pending_arrays.items()})
++            self.pending_frames[sequence] = {"kind": CAPTURE, "status": "complete", "name": name,
++                                            "manifest_sha256": receipt["manifest_sha256"]}
++            self.capture_status[name] = {"name": name, "frame_sequence": sequence,
++                "recorded": True, "durable": False, "receipt": dict(receipt)}
++            self.last_return_sha256 = receipt["manifest_sha256"]
++            self.captures_recorded += 1
++            # Install provisional keys before a size/count boundary can ACK them.
++            self._after_complete_frame()
+         except BaseException as error:
+             # On logical failure retain already written content in a failed frame.
+             # On I/O failure preserve the actual unfinished tail without appending.
+             if self.writer.open_frame and not self.writer.poisoned:
+                 try:
+-                    self.writer.finish({"schema": "hepta.natural400.return.v2",
++                    failed_manifest, failed_receipt = self.writer.finish({"schema": "hepta.natural400.return.v2",
+                         "status": "failed", "name": name, "capture_sequence": self.capture_sequence,
+                         "previous_return_sha256": self.last_return_sha256,
+                         "error": {"type": type(error).__name__, "message": str(error)},
+                         "partial_nodes_seen": len(nodes), "array_objects_seen": array_count,
+                         "partial_raw_contents": len(pending), "complete_graph_available": False})
++                    self.failed_frames_recorded += 1
++                    self.pending_frames[failed_receipt["frame_sequence"]] = {"kind": CAPTURE, "status": "failed"}
+                 except BaseException as secondary:
+                     self.failure_retention_errors.append({"stage": "failed_frame",
+                                                          "error": repr(secondary)})
+             self._failure("capture", name, completed_call, error)
+             raise
+-        self.records.update(pending)
+-        self.array_cache.update(pending_arrays)
+-        self.last_return_sha256 = receipt["manifest_sha256"]
+-        self.captures_retained += 1
+         self._refresh()
+-        # completed_call is already in this synchronized frame; no extra event.
++        # A structurally complete return may still belong to a pending group.
++        # No caller may equate this successful append with durable retention.
+         if self.bytes > self.cap:
+             self.event("cap_crossed_after_retention", {"name": name, "cap": self.cap,
+-                "complete_return_retained": True, "capture_sequence": self.capture_sequence})
++                "complete_return_recorded": True,
++                "durable": self.capture_descriptor(name)["durable"],
++                "capture_sequence": self.capture_sequence})
+             self.failed = True
+-            raise RuntimeError("Completed return retained; next computation prohibited")
++            raise RuntimeError("Completed return recorded; next computation prohibited until finalization")
+ 
+     def close(self):
+-        self.writer.close()
++        if self.close_attempted:
++            if self.close_error is not None:
++                raise OSError("Previous group close failed; no automatic retry")
++            return self.close_report
++        self.close_attempted = True
++        failure = None
++        try:
++            self.writer.close()
++        except BaseException as error:
++            failure = error
++            self._failure("close", "GROUP_CLOSE", None, error)
++        finally:
++            self._promote_acknowledged()
++            self._refresh()
++        if failure is None and self.failed:
++            failure = OSError("Earlier storage failure remains fatal after prefix finalization")
++        row = self._checkpoint_document("hepta.pure-group-close.v4", failure)
++        try:
++            raw = compact(row)
++            if len(raw) > MAX_META:
++                raise ValueError("Close metadata bound")
++            self._measure("close_atomic_publication",lambda:publish_checkpoint(
++                self.root/"GROUP_CLOSE.json",raw,
++                write=self._checkpoint_write,sync=self._checkpoint_sync))
++        except BaseException as error:
++            self._failure("close_metadata_publication", "GROUP_CLOSE", None, error)
++            if failure is None:
++                failure = error
++            else:
++                self.failure_retention_errors.append({"stage": "group_close_marker", "error": repr(error)})
++        self.close_report = row if failure is None else self._checkpoint_document("hepta.pure-group-close.v4",failure)
++        self.close_error = failure
++        if failure is not None:
++            raise failure
++        return row
+--- dense_v3/n4_return_pack.py
++++ group_v4/n4_return_pack.py
+@@ -1,4 +1,4 @@
+-"""Append-only typed frames. A successful frame has one fsync and exact readback."""
++"""Pure-research group commit; structural append is separate from durable ACK."""
+ import hashlib
+ import json
+ import math
+@@ -10,7 +10,10 @@
+ from fractions import Fraction
+ import n4_fraction
+ 
+-MAGIC = b"HN4AF02\n"
++MAGIC = b"HN4GC04\n"
++GROUP_FRAMES = 32
++GROUP_BYTES = 8 << 20
++PURE_PROFILE = "pure_research_group_commit_v4"
+ FRAME_MAGIC = b"N4FRAME2"
+ FRAME = struct.Struct("<8sBQQ32s32s")
+ RECORD = struct.Struct("<BQ32s")
+@@ -101,10 +104,11 @@
+ 
+ 
+ class FrameLog:
++    """Pure-research append frames; only flush() advances the durable frontier."""
+     def __init__(self, path):
+         self.path = Path(path)
+         self.fd = os.open(self.path, os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_EXCL, 0o600)
+-        self._write, self._sync = os.write, os.fsync
++        self._write, self._sync, self._read = os.write, os.fsync, _read_exact
+         self.written = 0
+         self.sequence = 0
+         self.previous = bytes(32)
+@@ -112,12 +116,21 @@
+         self.poisoned = False
+         self.closed = False
+         self.sync_attempts = self.sync_returned = self.frames_acknowledged = 0
++        self.frames_completed = 0
++        self.pending = []
++        self.groups = []
++        self.ack_offset = len(MAGIC)
++        self.ack_sha256 = bytes(32).hex()
++        self.whole_file_sha256 = None
+         self.timing = {}
+         try:
+             self._write_all(MAGIC)
+             self._timed("header_fsync", self._sync, self.fd)
+-            if _read_exact(self.fd, len(MAGIC), 0) != MAGIC:
++            if self._read(self.fd, len(MAGIC), 0) != MAGIC:
+                 raise OSError("Aggregate header readback differs")
++            directory_fd = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY)
++            try:self._timed("log_directory_fsync",self._sync,directory_fd)
++            finally:os.close(directory_fd)
+         except BaseException:
+             self.poisoned = True
+             try: os.close(self.fd)
+@@ -145,6 +158,7 @@
+         return self._timed("write_all", self._write_raw, raw)
+ 
+     def _write_raw(self, raw):
++        self.whole_file_sha256 = None
+         at = 0
+         while at < len(raw):
+             stop = min(len(raw), at + 65536)
+@@ -158,6 +172,11 @@
+         if self.written - self.start + len(raw) > MAX_PACK:
+             raise ValueError("One aggregate frame exceeded its fixed bound")
+         try:
++            # A frame is streamed without knowing its final size in advance.
++            # Flush only earlier complete frames before this append would put
++            # their group over 8 MiB. The open frame is never acknowledged.
++            if self.pending and self.written - self.pending[0]["offset"] + len(raw) > GROUP_BYTES:
++                self.flush("byte_boundary_before_append")
+             self._write_all(raw)
+         except BaseException:
+             self.poisoned = True
+@@ -169,6 +188,7 @@
+             raise RuntimeError("Closed, failed or unfinished aggregate log")
+         if kind not in (EVENT, CAPTURE) or self.sequence >= MAX_FRAMES:
+             raise ValueError("Aggregate kind/count bound")
++        self.maybe_flush()
+         if os.fstat(self.fd).st_size != self.written:
+             raise OSError("Aggregate log extent changed")
+         raw = compact(metadata)
+@@ -209,18 +229,6 @@
+             raise ValueError("Commit metadata exceeds its bound")
+         return manifest, raw
+ 
+-    def _verify_current_frame(self):
+-        length = self.written - self.start
+-        actual = hashlib.sha256()
+-        at = 0
+-        while at < length:
+-            piece = _read_exact(self.fd, min(1 << 20, length - at), self.start + at)
+-            actual.update(piece)
+-            at += len(piece)
+-        if actual.digest() != self.digest.digest() or os.fstat(self.fd).st_size != self.written:
+-            raise OSError("Current aggregate frame readback or extent differs")
+-        return length
+-
+     def finish(self, metadata):
+         if self.closed or self.poisoned or not self.open_frame:
+             raise RuntimeError("Only a complete active frame may be finalized")
+@@ -228,31 +236,169 @@
+         try:
+             self._push(RECORD.pack(COMMIT, len(raw), hashlib.sha256(raw).digest()))
+             self._push(raw)
+-            self.sync_attempts += 1
+-            self._timed("frame_fsync", self._sync, self.fd)
+-            self.sync_returned += 1
+-            length = self._timed("frame_readback_and_hash", self._verify_current_frame)
+         except BaseException:
+             self.poisoned = True
+             raise
+         self.previous = self.digest.digest()
+         self.open_frame = False
+-        self.frames_acknowledged += 1
+-        return manifest, {"path": FILE, "offset": self.start, "bytes": length,
+-            "sha256": self.previous.hex(), "manifest_sha256": hashlib.sha256(raw).hexdigest()}
++        self.frames_completed += 1
++        receipt = {"path": FILE, "offset": self.start, "bytes": self.written - self.start,
++            "sha256": self.previous.hex(), "manifest_sha256": hashlib.sha256(raw).hexdigest(),
++            "frame_sequence": self.sequence}
++        self.pending.append(dict(receipt))
++        if len(self.pending) > GROUP_FRAMES or (len(self.pending) > 1 and
++                self.pending[-1]["offset"] + self.pending[-1]["bytes"] - self.pending[0]["offset"] > GROUP_BYTES):
++            self.poisoned = True
++            raise OSError("The bounded pending-frame group was exceeded")
++        # This return means a structurally complete append, not durable ACK.
++        # The Store installs pending content before asking maybe_flush().
++        return manifest, receipt
++
++    def _verify_ranges(self, ranges, prefix=None):
++        """One contiguous pread stream, checking every expected range digest."""
++        if not ranges:
++            raise ValueError("Nonempty bounded ranges required")
++        begin = ranges[0]["offset"]
++        end = ranges[-1]["offset"] + ranges[-1]["bytes"]
++        before = os.fstat(self.fd)
++        if before.st_size != self.written or not len(MAGIC) <= begin < end <= self.written:
++            raise OSError("Group extent changed before readback")
++        for previous, current in zip(ranges, ranges[1:]):
++            if previous["offset"] + previous["bytes"] != current["offset"]:
++                raise ValueError("Group ranges are not contiguous")
++        combined, current_hash = hashlib.sha256(), hashlib.sha256()
++        whole = None if prefix is None else hashlib.sha256(prefix)
++        at, index = begin, 0
++        while at < end:
++            piece = self._read(self.fd, min(1 << 20, end - at), at)
++            if not piece or len(piece) > end - at:
++                raise OSError("Non-progressing or overlong group readback")
++            combined.update(piece)
++            if whole is not None:
++                whole.update(piece)
++            position = 0
++            while position < len(piece):
++                row = ranges[index]
++                stop = row["offset"] + row["bytes"]
++                count = min(len(piece) - position, stop - (at + position))
++                if count <= 0:
++                    raise OSError("Group readback range ordering differs")
++                current_hash.update(memoryview(piece)[position:position + count])
++                position += count
++                if at + position == stop:
++                    if current_hash.hexdigest() != row["sha256"]:
++                        raise OSError("Group readback digest differs")
++                    index += 1
++                    current_hash = hashlib.sha256()
++            at += len(piece)
++        after = os.fstat(self.fd)
++        token = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
++        if index != len(ranges) or token(before) != token(after):
++            raise OSError("Group readback extent or metadata changed")
++        result = {"offset": begin, "bytes": end - begin, "sha256": combined.hexdigest()}
++        if whole is not None:
++            result["whole_file_sha256"] = whole.hexdigest()
++        return result
++
++    def maybe_flush(self):
++        if self.pending:
++            length = self.pending[-1]["offset"] + self.pending[-1]["bytes"] - self.pending[0]["offset"]
++            if len(self.pending) >= GROUP_FRAMES or length >= GROUP_BYTES:
++                self.flush("count_or_byte_boundary")
++
++    def flush(self, reason="explicit"):
++        if type(reason) is not str or not 1 <= len(reason) <= 256:
++            raise ValueError("Bounded explicit group-commit reason required")
++        if self.closed or self.poisoned:
++            raise OSError("A closed or poisoned log cannot retry a group commit")
++        if not self.pending:
++            return self.frontier()
++        rows = tuple(dict(x) for x in self.pending)
++        length = rows[-1]["offset"] + rows[-1]["bytes"] - rows[0]["offset"]
++        if (not 1 <= len(rows) <= GROUP_FRAMES or length > MAX_PACK
++                or length > GROUP_BYTES and len(rows) != 1
++                or rows[0]["offset"] != self.ack_offset
++                or rows[0]["frame_sequence"] != self.frames_acknowledged + 1):
++            self.poisoned = True
++            raise OSError("Group bound or durable-prefix continuity differs")
++        try:
++            self.sync_attempts += 1
++            self._timed("group_fsync", self._sync, self.fd)
++            self.sync_returned += 1
++            observed = self._timed("group_readback_and_hash", self._verify_ranges, rows)
++        except BaseException:
++            self.poisoned = True
++            raise
++        # No frontier or durable cache can advance before both operations return.
++        self.groups.append({**observed, "group_sequence": len(self.groups) + 1,
++            "first_frame": rows[0]["frame_sequence"], "last_frame": rows[-1]["frame_sequence"],
++            "frame_count": len(rows), "oversized_singleton": length > GROUP_BYTES,
++            "reason": reason})
++        self.frames_acknowledged = rows[-1]["frame_sequence"]
++        self.ack_offset = observed["offset"] + observed["bytes"]
++        self.ack_sha256 = rows[-1]["sha256"]
++        self.pending.clear()
++        return self.frontier()
++
++    def frontier(self):
++        return {"schema": "hepta.pure-group-frontier.v4",
++            "durable_frames": self.frames_acknowledged, "durable_bytes": self.ack_offset,
++            "last_durable_frame_sha256": self.ack_sha256,
++            "completed_frames": self.frames_completed, "append_bytes": self.written,
++            "pending_complete_frames": [dict(x) for x in self.pending],
++            "open_frame": None if not self.open_frame else {
++                "sequence": self.sequence, "offset": self.start,
++                "known_written_end": self.written, "not_a_complete_return": True},
++            "groups_acknowledged": len(self.groups), "poisoned": self.poisoned,
++            "closed": self.closed}
++
++    def verify_all(self):
++        if self.poisoned or self.open_frame or self.pending or self.frames_acknowledged != self.sequence:
++            raise OSError("Full verification requires a wholly acknowledged prefix")
++        before = os.fstat(self.fd)
++        header = self._read(self.fd, len(MAGIC), 0)
++        if header != MAGIC:
++            raise OSError("Header changed before final full readback")
++        # Recheck all acknowledged groups in one contiguous stream, computing
++        # the whole-file digest from those same observed bytes plus the header.
++        if self.groups:
++            observed = self._verify_ranges(tuple(self.groups), prefix=header)
++            whole_sha256 = observed["whole_file_sha256"]
++        else:
++            if self.written != len(MAGIC):
++                raise OSError("Nonempty file lacks acknowledged groups")
++            whole_sha256 = hashlib.sha256(header).hexdigest()
++        after = os.fstat(self.fd)
++        token = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
++        if token(before) != token(after) or after.st_size != self.written:
++            raise OSError("Full-file snapshot changed")
++        self.whole_file_sha256 = whole_sha256
++        return {"bytes": self.written, "sha256": self.whole_file_sha256}
+ 
+     def close(self):
+         if self.closed:
+             return
+-        bad = self.open_frame or self.poisoned
+-        try: os.close(self.fd)
+-        finally: self.closed = True
+-        if bad:
+-            raise OSError("Aggregate close retains an unfinished or failed frame")
+-
+-
+-def scan_log(path, *, allow_failed=False):
+-    """Validate one complete observed file snapshot; partial tails always reject."""
++        failure = None
++        try:
++            if self.poisoned:
++                raise OSError("Poisoned group retained without a commit retry")
++            self.flush("final_complete_prefix")
++            if self.open_frame:
++                raise OSError("Unfinished tail retained outside durable frontier")
++            self._timed("final_full_readback", self.verify_all)
++        except BaseException as error:
++            failure = error
++        finally:
++            try: os.close(self.fd)
++            except BaseException as error:
++                if failure is None: failure = error
++            self.closed = True
++        if failure is not None:
++            raise failure
++
++
++def scan_log(path, *, allow_failed=False, acknowledged_groups=None):
++    """Structural/hash validation only; framing alone never establishes durability."""
+     path = Path(path)
+     if path.is_symlink() or not path.is_file():
+         raise ValueError("Aggregate must be a regular retained file")
+@@ -263,6 +409,13 @@
+     records, captures, events = {}, {}, []
+     previous, offset, sequence, capseq, evseq = bytes(32), len(MAGIC), 0, 0, 0
+     previous_return = None
++    whole = hashlib.sha256(MAGIC)
++    group_digest = hashlib.sha256()
++    group_index, group_start = 0, len(MAGIC)
++    def observed(raw):
++        whole.update(raw)
++        if acknowledged_groups is not None:
++            group_digest.update(raw)
+     try:
+         before = os.fstat(fd)
+         if before.st_size != size:
+@@ -274,6 +427,7 @@
+             if sequence >= MAX_FRAMES or size - offset < FRAME.size:
+                 raise ValueError("Partial or excessive frame header")
+             header = _read_exact(fd, FRAME.size, offset); offset += FRAME.size
++            observed(header)
+             magic, kind, number, begin_len, begin_hash, prior = FRAME.unpack(header)
+             if (magic != FRAME_MAGIC or kind not in (EVENT, CAPTURE) or number != sequence + 1
+                     or begin_len > (MAX_CAPTURE_META if kind == CAPTURE else MAX_META)
+@@ -281,6 +435,7 @@
+                 raise ValueError("Frame header/kind/sequence/chain differs")
+             begin_offset = offset
+             raw = _read_exact(fd, begin_len, offset); offset += begin_len
++            observed(raw)
+             if hashlib.sha256(raw).digest() != begin_hash:
+                 raise ValueError("Begin metadata hash differs")
+             begin = parse_json(raw)
+@@ -292,6 +447,7 @@
+                 if offset - start > MAX_PACK or size - offset < RECORD.size:
+                     raise ValueError("Partial or oversized frame content")
+                 rh = _read_exact(fd, RECORD.size, offset); offset += RECORD.size
++                observed(rh)
+                 code, length, expected = RECORD.unpack(rh)
+                 if (code not in NAMES and code != COMMIT) or (kind == EVENT and code != COMMIT):
+                     raise ValueError("Unknown record kind before payload read")
+@@ -300,6 +456,7 @@
+                     raise ValueError("Record length exceeds frame/file bounds")
+                 record_offset = offset
+                 value = _read_exact(fd, length, offset); offset += length
++                observed(value)
+                 if hashlib.sha256(value).digest() != expected:
+                     raise ValueError("Content record hash differs")
+                 if code == COMMIT:
+@@ -373,15 +530,93 @@
+                     "begin_locator": {"offset": begin_offset, "bytes": begin_len,
+                                       "sha256": begin_hash.hex()}}
+             records.update(pending)
++            if acknowledged_groups is not None:
++                if group_index >= len(acknowledged_groups):
++                    raise ValueError("Complete tail exceeds the acknowledged group plan")
++                group = acknowledged_groups[group_index]
++                if number > group["last_frame"]:
++                    raise ValueError("Acknowledged group boundary was skipped")
++                if number == group["last_frame"]:
++                    if (group_start != group["offset"] or offset - group_start != group["bytes"]
++                            or group_digest.hexdigest() != group["sha256"]):
++                        raise ValueError("Acknowledged group bytes differ")
++                    group_index += 1
++                    group_start, group_digest = offset, hashlib.sha256()
+             sequence += 1; previous = digest.digest()
+         after = os.fstat(fd)
+         if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (
+                 after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
+             raise ValueError("Aggregate changed during complete snapshot scan")
++        if acknowledged_groups is not None and group_index != len(acknowledged_groups):
++            raise ValueError("Acknowledged group plan exceeds complete data")
+         return {"path": path, "records": records, "captures": captures, "events": events,
+-                "bytes": size, "frame_count": sequence, "last_frame_sha256": previous.hex()}
++                "bytes": size, "sha256": whole.hexdigest(), "frame_count": sequence,
++                "last_frame_sha256": previous.hex(), "content_integrity_only": True,
++                "durability_must_be_bound_to_actual_writer_checkpoint": True}
+     finally:
+         os.close(fd)
++
++
++def admit_group_checkpoint(marker):
++    """Validate writer-attestation shape; caller still checks every data byte."""
++    if (type(marker) is not dict or marker.get("schema") not in (
++            "hepta.pure-group-readback-checkpoint.v4", "hepta.pure-group-close.v4")
++            or marker.get("pure_profile") != PURE_PROFILE
++            or marker.get("status") != "ACKNOWLEDGED_COMPLETE"
++            or marker.get("storage_failed") is not False or marker.get("error") is not None):
++        raise ValueError("Successful actual group checkpoint is required")
++    file, frontier, groups = marker.get("file"), marker.get("frontier"), marker.get("groups")
++    if (type(file) is not dict or set(file) != {"name", "bytes", "sha256"}
++            or file["name"] != FILE or type(file["bytes"]) is not int
++            or not len(MAGIC) <= file["bytes"] <= MAX_LOG
++            or type(file["sha256"]) is not str or HEX.fullmatch(file["sha256"]) is None
++            or type(frontier) is not dict or frontier.get("schema") != "hepta.pure-group-frontier.v4"
++            or type(groups) is not list or len(groups) > MAX_FRAMES):
++        raise ValueError("Bounded complete file/frontier/group identities")
++    integer_fields = ("durable_frames", "durable_bytes", "completed_frames", "append_bytes", "groups_acknowledged")
++    if any(type(frontier.get(k)) is not int or frontier[k] < 0 for k in integer_fields):
++        raise ValueError("Exact nonnegative frontier counts required")
++    if (frontier["durable_frames"] != frontier["completed_frames"]
++            or not 0 <= frontier["durable_frames"] <= MAX_FRAMES
++            or frontier["append_bytes"] != file["bytes"]
++            or frontier["durable_bytes"] != file["bytes"]
++            or frontier.get("pending_complete_frames") != [] or frontier.get("open_frame") is not None
++            or frontier.get("poisoned") is not False
++            or frontier["groups_acknowledged"] != len(groups)
++            or type(frontier.get("closed")) is not bool
++            or marker["schema"] == "hepta.pure-group-close.v4" and not frontier["closed"]):
++        raise ValueError("Checkpoint must cover the entire completed data snapshot")
++    for recorded, durable in (("captures_recorded", "captures_durable"), ("events_recorded", "events_durable")):
++        if (type(marker.get(recorded)) is not int or type(marker.get(durable)) is not int
++                or marker[recorded] != marker[durable] or marker[durable] < 0):
++            raise ValueError("Checkpoint recorded/durable counts must converge")
++    if (marker["captures_durable"] + marker["events_durable"] != frontier["durable_frames"]
++            or marker.get("pending_content_records") != 0
++            or marker.get("pending_array_cache_entries") != 0):
++        raise ValueError("Unacknowledged content cannot be published")
++    offset, next_frame = len(MAGIC), 1
++    required = {"offset", "bytes", "sha256", "group_sequence", "first_frame", "last_frame",
++                "frame_count", "oversized_singleton", "reason"}
++    for number, group in enumerate(groups, 1):
++        if type(group) is not dict or set(group) != required:
++            raise ValueError("Exact group receipt fields required")
++        if any(type(group[k]) is not int for k in ("offset", "bytes", "group_sequence", "first_frame", "last_frame", "frame_count")):
++            raise ValueError("Exact group integer fields required")
++        if (group["group_sequence"] != number or group["first_frame"] != next_frame
++                or group["offset"] != offset or not 1 <= group["frame_count"] <= GROUP_FRAMES
++                or group["last_frame"] != next_frame + group["frame_count"] - 1
++                or not 1 <= group["bytes"] <= MAX_PACK
++                or type(group["oversized_singleton"]) is not bool
++                or group["oversized_singleton"] != (group["bytes"] > GROUP_BYTES)
++                or group["bytes"] > GROUP_BYTES and group["frame_count"] != 1
++                or type(group["sha256"]) is not str or HEX.fullmatch(group["sha256"]) is None
++                or type(group["reason"]) is not str or not 1 <= len(group["reason"]) <= 256):
++            raise ValueError("Group bounds or prefix continuity differ")
++        offset += group["bytes"]
++        next_frame = group["last_frame"] + 1
++    if offset != file["bytes"] or next_frame - 1 != frontier["durable_frames"]:
++        raise ValueError("Acknowledged group plan does not cover the exact snapshot")
++    return groups
+ 
+ 
+ class RecordReader:
+--- dense_v3/n4_return_reader.py
++++ group_v4/n4_return_reader.py
+@@ -1,13 +1,16 @@
+ """Bounded aggregate snapshot reader; no class import, pickle or model replay."""
+ import ast
+ import hashlib
++import os
++import stat
+ from pathlib import Path
+ import re
+ import struct
+ import numpy as np
+ import n4_fraction
+ from n4_return_pack import (
+-    FILE, HEX, MAX_CAPTURES, MAX_RECORDS, RecordReader, admit_name, parse_json, scan_log)
++    FILE, HEX, MAX_CAPTURES, MAX_RECORDS, MAX_META, RecordReader, admit_name,
++    admit_group_checkpoint, parse_json, scan_log)
+ 
+ KEY = re.compile(r"(npy|node|graph|bytes):[0-9a-f]{64}\Z")
+ 
+@@ -51,7 +54,36 @@
+     root = root.resolve(strict=True)
+     if (root / "STORAGE_FAILURE.json").exists():
+         raise ValueError("Storage failure marker forbids a successful readback claim")
+-    return scan_log(root / FILE)
++    # Framing alone is insufficient. The actual writer checkpoint must cover
++    # this exact whole file. A complete but unACKed tail is never promoted here.
++    path = root / "GROUP_CLOSE.json"
++    if not path.exists():
++        path = root / "READBACK_CHECKPOINT.json"
++    if path.is_symlink():
++        raise ValueError("Regular original group checkpoint required")
++    with path.open("rb") as handle:
++        before = os.fstat(handle.fileno())
++        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or not 0 < before.st_size <= MAX_META:
++            raise ValueError("Bounded original group checkpoint required")
++        raw = handle.read(MAX_META + 1)
++        after = os.fstat(handle.fileno())
++    token = lambda x: (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
++    if token(before) != token(after) or len(raw) != before.st_size:
++        raise ValueError("Group checkpoint changed during readback")
++    marker = parse_json(raw)
++    groups = admit_group_checkpoint(marker)
++    index = scan_log(root / FILE, acknowledged_groups=groups)
++    frontier = marker["frontier"]
++    if (index["bytes"] != marker["file"]["bytes"]
++            or index["sha256"] != marker["file"]["sha256"]
++            or index["frame_count"] != frontier["durable_frames"]
++            or index["last_frame_sha256"] != frontier["last_durable_frame_sha256"]
++            or len(index["captures"]) != marker["captures_durable"]
++            or len(index["events"]) != marker["events_durable"]):
++        raise ValueError("Acknowledged checkpoint and complete data snapshot differ")
++    index["durability_checkpoint"] = {"name": path.name, "bytes": len(raw),
++        "sha256": hashlib.sha256(raw).hexdigest(), "schema": marker["schema"]}
++    return index
+ 
+ 
+ def _scalar(value):
+@@ -156,7 +188,10 @@
+     if len(seen) != len(graph["nodes"]):
+         raise ValueError("Unreachable object nodes in snapshot")
+     begin = parse_json(reader.raw(target["begin_locator"], target["begin_locator"]["sha256"]))
+-    manifest = {**target, "computation_returned": begin["computation_returned"]}
++    manifest = {**target, "computation_returned": begin["computation_returned"],
++        "durability_checkpoint": index["durability_checkpoint"],
++        "not_a_producer_success_claim": True,
++        "consumer_requires_matching_actual_successful_process_and_archive": True}
+     return {"manifest": manifest, "value": value, "array_bytes": arrays, "byte_values": byte_values}
+ 
+ 

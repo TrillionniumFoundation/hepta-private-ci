@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.main_e063.root_integration_review.v1",
+  "base_main": "66c444b053b10aacdb79e3ad444b78071cf644cf",
+  "integrated_main": "e0631b0eb29d2a8204b97813246a7e563b748226",
+  "root_branch_parent": "20f4db4dc6886d9387c70ee2f66569eec7a740dd",
+  "agent_review_sha256": "3f6b97161bdd413c4c7ef9ef6b2969806c8a78ce2ac9bc94b548ca646255c905",
+  "coverage": {
+    "changed_paths": 111,
+    "added": 109,
+    "modified": 2,
+    "agent_full_public_bytes_read": 2363295,
+    "root_read_report_review_integrity_and_full_delta": true,
+    "root_replayed_original_science": false
+  },
+  "guards": {
+    "all_111_match_compare": true,
+    "current_report_blob": "e2c294c49e6e39752d299229afa1c151371241da",
+    "oldLine": "原预算是保存 F64 的精确值 `75660473739824333/72057594037927936`，不能用显示数字 1.05 对应的有理数 21/20 替换。原策略恰触 primary 风险边界；secondary 保留约 1.4815×10⁻¹⁷ 正余量。",
+    "newLine": "原预算由已保存风险记录中相同的 Q64 上下端点恢复为精确有理数 `75660473739824333/72057594037927936`；该值并非单个 F64 字的精确值，也不能用显示数字 1.05 对应的有理数 21/20 替换。原策略恰触 primary 风险边界；secondary 保留约 1.4815×10⁻¹⁷ 正余量。",
+    "independent_edit_preserved": true,
+    "readme_base_identity": true
+  },
+  "new_paths_absent_or_same_blob": true,
+  "archive": {
+    "bytes": 927406,
+    "path": "/home/qian-qi/work/ndu-main-e063-audit-29c21622-20261225-v1/Hepta_Main_e063_Readonly_Audit_20261225.zip",
+    "sha256": "63cf04ae262d793c4bf1725f989abef652fff05b432391f4f97082653470e314"
+  },
+  "root_actual_audit_exit_code": 0,
+  "conclusions": [
+    "ACT2 proves the fixed cached four-operation RN-F32 suffix on saved profiles; stage remains REJECT and capture failure-prefix durability remains a maintenance blocker.",
+    "Dual necessary bounds and changed-price witnesses do not establish original NDU improvement or a feasible information channel.",
+    "Paired synthetic arithmetic passed; all30 finite-sample inequalities remain false and private D/A/512-world inputs are not recovered.",
+    "Exact derived Q64 rational and branch-local wording repair remain; no numeric value or threshold changed."
+  ],
+  "independent_work_preserved": true
+}

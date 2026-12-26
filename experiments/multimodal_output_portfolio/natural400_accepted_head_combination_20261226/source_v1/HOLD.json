@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.natural400.accepted-head-combination.prefreeze-retention-revision.v2",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "finding_origin": "Root independent pre-execution complete source review",
+  "prior": {
+    "packet": "4503bbb6be682ff1fa4cabdda3e62083eff990f3",
+    "science_manifest": "a567c1fe6eb2566b7451ffb27780774e9c129592d4e3e50d13682748ad322ef5",
+    "executor_manifest": "0b71de2cfdd73e4a50c67c3704427b1df81433342fdb502870c2b267d03390b9",
+    "static_handoff_blob": "79aae3ebd21c1c53351181a51525a0cf235ef53b",
+    "static_job": "1a2b207ecb4-d253-2ed7d",
+    "static_exit": 0,
+    "scientific_execution_count": 0,
+    "disposition": "HOLD preserved; v1 must not execute"
+  },
+  "finding": "nmx_study.retained_interval previously checked deadline after a complete exp prefix returned but before its capture; a boundary timeout could discard its full divisions/stages.",
+  "repair": "Only remove meter.store.gate() inside retained_interval. Keep certify_actual_net_rewards(check=meter.store.gate), all start admission and storage error gates. Snapshot/Store.capture already preserve the returned value before the next computation admission.",
+  "python_delta": {
+    "file": "nmx_study.py",
+    "before": {
+      "bytes": 8723,
+      "sha256": "27c8a70688f73e4c6d94c205c29a4b2dc55b20d1af76db2a22a4d88bff6c5307"
+    },
+    "after": {
+      "bytes": 8696,
+      "sha256": "128d5246bd17502afc7f709f3342dd3daac1a63857247b38fc0d875ce7c32379"
+    },
+    "removed_lines": 1,
+    "other_python_members_unchanged": true
+  },
+  "fixed_science": {
+    "wrapped_calls": 377,
+    "interval_enclosures": 26,
+    "series_steps": 832,
+    "divisions_min": 1768,
+    "divisions_max": 1818,
+    "interval_prefixes": 27,
+    "paid_static8_batches": 2,
+    "original_C_binding_unchanged": true,
+    "text_binding_unchanged": true,
+    "image_binding_unchanged": true,
+    "thresholds_unchanged": true,
+    "resource_budgets_unchanged": true,
+    "case_order_unchanged": true
+  },
+  "version_semantics": "Source/directory/key revision v2; existing v1 semantic/result/protocol/plan schemas deliberately unchanged and still match exact runner checks. No mathematical profile change.",
+  "new_work_root": "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2",
+  "new_output": "first_pilot_v2",
+  "new_key": "ndu-natural400-accepted-head-combination-first-29c21622-20261226-v2",
+  "no_runtime_verification_claim": true,
+  "no_new_fault_or_scientific_qualification": true
+}

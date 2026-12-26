@@ -1,0 +1,334 @@
+{
+  "schema": "hepta.natural400.fullchain-executor-plan.v2",
+  "source_manifest": "d06bed2ed7976776cbe74986e4e739073f826bc5f2897c0a07b3a2da1095f22d",
+  "python": "/usr/bin/python3.14",
+  "resources": {
+    "work_seconds": 1200,
+    "child_wait_seconds": 1560,
+    "outer_deadline_seconds": 1800,
+    "operator_timeout_seconds": 1920,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 4294967296,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        1470,
+        1500
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        4294967296,
+        4294967296
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "recorder_raw_cap_bytes": 3221225472,
+    "recorder_content_record_cap": 2000000,
+    "storage_fixture_raw_cap_bytes": 33554432,
+    "science_zip_cap_bytes": 4294967296,
+    "outer_zip_cap_bytes": 8589934592,
+    "minimum_free_disk_bytes": 21474836480,
+    "one_source_member_cap_bytes": 262144,
+    "complete_science_source_cap_bytes": 1048576,
+    "archive_compression": "ZIP_STORED",
+    "clock_scope": "1200s includes all imports, new storage tests, all numerical calls and retained-return readback; child CPU and outer deadlines additionally bound finalization; never an instruction to wait",
+    "reader_capture_cap": 32768,
+    "one_completed_frame_cooperative_overshoot_bound_bytes": 67108863,
+    "one_frame_cap_bytes": 67108863,
+    "event_metadata_cap_bytes": 8388608,
+    "capture_begin_commit_cap_bytes": 1048576,
+    "post_cap_administrative_event_reserve_bytes": 1048576,
+    "frame_count_cap": 200000,
+    "reader_total_file_cap_bytes": 3289382912
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "storage_case_names": [
+    "typed_words_fraction_alias",
+    "cross_capture_fresh_reuse",
+    "fraction_canonical_refusals",
+    "logical_failure_prefix",
+    "frame_integrity_refusals",
+    "short_writes_single_sync",
+    "partial_write_and_fsync",
+    "acknowledgement_and_cap"
+  ],
+  "fd_case_names": [
+    "stem_w",
+    "stem_b",
+    "fusion_w",
+    "fusion_b",
+    "head_w0",
+    "head_b0",
+    "head_w1",
+    "head_b1",
+    "head_w2",
+    "head_b2",
+    "head_w3",
+    "head_b3",
+    "body",
+    "adapter",
+    "driver_raw",
+    "actor_w",
+    "actor_b",
+    "body_half",
+    "driver_raw_half"
+  ],
+  "static_case_names": [
+    "static_inactive_words",
+    "static_initial_effect",
+    "static_initial_words"
+  ],
+  "refusal_case_names": [
+    "input_owner",
+    "head_words",
+    "edge_identity",
+    "trace_parameters",
+    "trace_initial",
+    "trace_inputs",
+    "trace_terminal",
+    "ledger",
+    "readout_state"
+  ],
+  "expected_actual_call_totals": {
+    "fixture_build": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "input_owner": {
+      "requested": 9,
+      "attempted": 9,
+      "returned": 9,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "head_owner": {
+      "requested": 17,
+      "attempted": 17,
+      "returned": 17,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "core_owner": {
+      "requested": 41,
+      "attempted": 41,
+      "returned": 41,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "tree_forward": {
+      "requested": 42,
+      "attempted": 42,
+      "returned": 42,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "input_forward": {
+      "requested": 42,
+      "attempted": 42,
+      "returned": 42,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_initial": {
+      "requested": 43,
+      "attempted": 43,
+      "returned": 43,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_rollout": {
+      "requested": 780,
+      "attempted": 780,
+      "returned": 780,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_step": {
+      "requested": 12480,
+      "attempted": 12480,
+      "returned": 12480,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "composed_forward": {
+      "requested": 822,
+      "attempted": 822,
+      "returned": 822,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "readout_forward": {
+      "requested": 822,
+      "attempted": 822,
+      "returned": 822,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "actor": {
+      "requested": 822,
+      "attempted": 822,
+      "returned": 822,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "kernel_forward": {
+      "requested": 390,
+      "attempted": 390,
+      "returned": 390,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "tree_pullback": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "head_pullback": {
+      "requested": 21,
+      "attempted": 21,
+      "returned": 21,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "readout_pullback": {
+      "requested": 21,
+      "attempted": 21,
+      "returned": 21,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "kernel_pullback": {
+      "requested": 10,
+      "attempted": 10,
+      "returned": 10,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_pullback": {
+      "requested": 20,
+      "attempted": 20,
+      "returned": 20,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_initial_pullback": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "input_pullback": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "critic_build": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "critic_evaluate": {
+      "requested": 39,
+      "attempted": 39,
+      "returned": 39,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "tree_validate": {
+      "requested": 9,
+      "attempted": 9,
+      "returned": 0,
+      "failed": 9,
+      "refused_before_call": 0
+    }
+  },
+  "expected_arithmetic": {
+    "critic_dot_attempted": 7761,
+    "critic_dot_completed": 7761,
+    "critic_fsum_attempted": 39,
+    "critic_fsum_completed": 39,
+    "analytic_dot_attempted": 17,
+    "analytic_dot_completed": 17,
+    "central_difference_attempted": 19,
+    "central_difference_completed": 19
+  },
+  "prior_execution_scope": {
+    "kind": "retained first v1 failure; this v2 is a fresh complete matrix, not resume",
+    "v1_source_manifest": "73d484c7931ff51096b921386df739057891aee4d78ae22b4d1e875fe4854cd1",
+    "v1_executor_manifest": "c55a00ae6f4e0fd1bc41370b9e3e0255ffa824a2827b23487d3e418c139c1163",
+    "v1_packet_blob": "8d61cde4c105563d39897bcae45199c583d93ed0",
+    "source_of_current_counts": "Root's readback of the original terminal/PROCESS/ACTUAL_COUNTS/FAILURE and complete ZIP; this source preparation does not reexecute or independently reread those large originals.",
+    "original_terminal": "FAILED",
+    "original_process_wall_seconds": 1228.015563,
+    "original_process_cpu_user_seconds": 33.11706,
+    "original_process_cpu_system_seconds": 11.030996,
+    "completed_dynamic_trees": 18,
+    "completed_fd_comparisons": 8,
+    "completed_full_vjps": 1,
+    "returned_forward_batched_ticks": 5905,
+    "partial_dynamic_tree_ordinal": 19,
+    "refused_before_next_call": 1,
+    "logging_errors": 0,
+    "open_call_ids": 0,
+    "old_originals_unchanged": true,
+    "original_source_commit": "a4b754976fa7d8f4276ff056fd8f6892b8532d06",
+    "original_normal_job_id": "1a2b106c0e4-d253-2cf44",
+    "normal_operator_exit_code": 1,
+    "normal_operator_timed_out": false,
+    "child_exit_code": 1,
+    "child_wait_seconds": 1525.3965,
+    "child_killed_by_wait_deadline": false,
+    "original_files": {
+      "PROCESS.json": {
+        "bytes": 14201,
+        "sha256": "2d9cb7e049932549c9342fdab316e414b74cc2e26b246823ad730d7b2a5f2716"
+      },
+      "ACTUAL_COUNTS.json": {
+        "bytes": 5048,
+        "sha256": "8069659d07b51cd371abaa56d51071325fbc15911ac32cfd0dba11a59f0f745d"
+      },
+      "FAILURE.json": {
+        "bytes": 8460,
+        "sha256": "64b9dd3ec230fd369a61411d12fca72db045f9ef29711d5f94e5972610cbedd0"
+      }
+    },
+    "original_science_zip": {
+      "bytes": 735190524,
+      "sha256": "f9324518459e6fc28071651c3d143afa5e1542c4516e808de518ca16c5ffca91"
+    },
+    "original_outer_zip": {
+      "bytes": 1481658293,
+      "sha256": "02320872d774a523b1a7184e6bbffb13fca82a80b435707ca6290a4049180893",
+      "members": 60557,
+      "root_observed_all_SHA_and_CRC": true,
+      "preservation_passed": true
+    },
+    "original_outer_root": "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1"
+  },
+  "operator_key": "natural400-fullchain-39-framed-first-29c21622-v2",
+  "output_name": "first_qualification_v2",
+  "input_paths_accepted": [],
+  "automatic_retry": false,
+  "prerequisite": "Actual complete publication and root authorization; observe original job on unknown"
+}

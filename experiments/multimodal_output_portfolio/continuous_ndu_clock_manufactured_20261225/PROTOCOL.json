@@ -1,0 +1,136 @@
+{
+  "profile": "continuous_ndu_clock_manufactured_20261225_v1",
+  "status_at_source_handoff": "source_only_no_numerical_execution",
+  "equation": {
+    "domain": "periodic R/Z",
+    "T": 1,
+    "rho": 0.2,
+    "kappa": 0.1,
+    "A": 0.25,
+    "b": 0,
+    "sigma": 1,
+    "manufactured": "V=.3+.1*sin(2*pi*x)+.02*t",
+    "forcing": "-V_t-.5*V_xx+rho*V+kappa*V^3+A*V_x^2"
+  },
+  "grid": {
+    "M": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "h": "1/M^2",
+    "N": "M^2",
+    "j": "0..M-1",
+    "backward_n": "N-1..0",
+    "order": "M ascending, then correct/risk_extra_h/reaction_unscaled"
+  },
+  "variants": [
+    {
+      "name": "correct",
+      "a": "1+h*rho",
+      "b": "h*kappa",
+      "risk": "A"
+    },
+    {
+      "name": "risk_extra_h",
+      "a": "1+h*rho",
+      "b": "h*kappa",
+      "risk": "h*A"
+    },
+    {
+      "name": "reaction_unscaled",
+      "a": "1+rho",
+      "b": "kappa",
+      "risk": "A"
+    }
+  ],
+  "update": "solve a*w+b*w^3=(left+right)/2-risk*tanh((right-left)/2)^2; u=w+h*r",
+  "root": {
+    "rhs_abs_max": 8,
+    "children_abs_max": 4,
+    "maximum_updates": 64,
+    "relative_floor_residual_tolerance": "2^-49*max(1,abs(rhs))",
+    "scalar_oracle": {
+      "arithmetic": "Decimal.from_float on retained binary64 coefficients",
+      "precision": 90,
+      "bisections": 320,
+      "root_difference_max": 5e-13,
+      "rigorous_outward": false
+    }
+  },
+  "matrix": {
+    "scalar_roots": 72,
+    "scalar_rhs": [
+      -3,
+      -0.3,
+      -0.000001,
+      0,
+      0.3,
+      3
+    ],
+    "pre_root_refusals": 12,
+    "local_roots": 20,
+    "local_formula_calls": 12,
+    "complete_grids": 12,
+    "grid_roots": 898560,
+    "total_roots": 898652,
+    "grid_reference_formula_calls": 299640,
+    "total_formula_calls": 299652,
+    "decimal_bisections": 23040
+  },
+  "empirical_gates": {
+    "correct_errors_strictly_decrease": true,
+    "correct_M64_sup_error_less_than": 0.01,
+    "last_two_correct_log2_error_ratios_min": 1,
+    "last_two_correct_log2_error_ratios_max": 3,
+    "each_wrong_M64_sup_error_exceeds_correct_times": 4,
+    "all_grids_retained_before_empirical_gate": true
+  },
+  "retention": {
+    "root_record": "little-endian <dddHH: u,w,residual,updates,equation_evaluations",
+    "reference_record": "little-endian <dd: V,r",
+    "complete_layer_before_diagnostics": true,
+    "scalar_return_before_oracle_assert": true,
+    "raw_binary_expected_bytes": 29956800,
+    "raw_cap_bytes": 67108864,
+    "per_file_cap_bytes": 16777216,
+    "zip_transport_cap_bytes": 33554432,
+    "transport_checked_after_archive": true,
+    "retain_first_failure": true,
+    "automatic_retries": 0,
+    "hard_kill_or_io_failure_may_leave_only_previously_persisted_prefix": true
+  },
+  "execution": {
+    "source_admission": "full expected manifest and every member before scientific child import",
+    "actual_host": "rog",
+    "actual_role": "authorized native CPU, not Colab/Kaggle",
+    "native_executable": "/usr/bin/python3",
+    "native_outer_timeout_seconds": 180,
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "child_cooperative_seconds": 100,
+    "child_cpu_soft_hard_seconds": [
+      100,
+      105
+    ],
+    "child_address_space_bytes": 805306368,
+    "process_group_wait_after_Popen_seconds": 120,
+    "requested_threads": 1,
+    "workers": 1,
+    "minimum_runtime": "CPython>=3.10 Linux",
+    "external_python_dependencies": 0,
+    "no_source_import_or_numerical_run_before_root_publication": true
+  },
+  "excluded": {
+    "legacy_H1_changes": true,
+    "legacy_H1_calls": true,
+    "full400_calls": true,
+    "training": true,
+    "private_or_real_data": true,
+    "validation_or_confirmation": true,
+    "libm_rigorous_enclosure_claim": true,
+    "general_PDE_convergence_claim_from_finite_pass": true
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.current-cloud-readiness.root-review.v1",
+  "scope": {
+    "profile": "Two current installed-CLI read-only observations using the exact qiqian commands from the earlier actual normal release. Original one-shot release observation directories are not changed or rerun.",
+    "allocation_commands": 0,
+    "credential_changes": 0,
+    "new_scientific_compute": 0,
+    "reason": "Previous per-provider readiness observations were approximately ten hours old; resource preference remains Colab/Kaggle first."
+  },
+  "rows": [
+    {
+      "provider": "colab",
+      "job_id": "1a2b49b88b3-d253-35d5d",
+      "blockers": [
+        "AUTH_KEYRING_LOCKED"
+      ],
+      "ready": false,
+      "authenticated": false,
+      "elapsed_seconds": 1.792,
+      "observed_at": "2026-12-26T23:07:02.228068+00:00",
+      "completed_at": "2026-12-26T23:07:04.019119+00:00",
+      "normal_complete_durable_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 465,
+          "stored": 465
+        }
+      }
+    },
+    {
+      "provider": "kaggle",
+      "job_id": "1a2b49b9c6f-d253-35d61",
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "ready": false,
+      "authenticated": false,
+      "elapsed_seconds": 2.108,
+      "observed_at": "2026-12-26T23:07:07.348838+00:00",
+      "completed_at": "2026-12-26T23:07:09.455980+00:00",
+      "normal_complete_durable_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 457,
+          "stored": 457
+        }
+      }
+    }
+  ],
+  "no_allocation": true,
+  "normal_exit0_not_compute_ready": true,
+  "HTTP_status_and_root_cause_not_inferred": true,
+  "read_only_queries": 2
+}

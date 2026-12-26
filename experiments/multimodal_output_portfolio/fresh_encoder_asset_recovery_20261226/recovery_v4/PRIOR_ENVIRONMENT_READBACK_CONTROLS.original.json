@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.encoder-recovery.prior-originals-readback-controls.v1",
+  "first_failed": {
+    "source_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/ENVIRONMENT_V3_READBACK.py",
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/ENVIRONMENT_V3_READBACK.py\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/ENVIRONMENT_V3_READBACK_INPUT.original.json\"\n    ],\n    \"created_unix_ms\": 1798299608366,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2b302652e-d253-30b6b\",\n    \"idempotency_key\": \"ndu-fresh-encoder-environment-v3-original-readback-q1-29c21622-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b302652e-d253-30b6b\",\n    \"request_digest\": \"57ad257595a26ee28534a39326fe0b8611435b6c5692211aa2ffc38441a37807\",\n    \"request_fingerprint\": 6317747039222525666,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b302652e-d253-30b6b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b302652e-d253-30b6b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "terminal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798299619899,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2b302652e-d253-30b6b\",\n  \"launch_nonce\": \"033777671292b2064941c8443bffba86\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 600,\n      \"stored\": 600\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "streams": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b302652e-d253-30b6b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226572726f72223a207b226d657373616765223a2022276c69737427206f626a65637420686173206e6f2061747472696275746520276974656d7327222c202274726163656261636b223a202254726163656261636b20286d6f737420726563656e742063616c6c206c617374293a5c6e202046696c65205c222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d656d62656464696e6767656d6d61322d7265636f766572792d32303236313232362d76332f454e5649524f4e4d454e545f56335f524541444241434b2e70795c222c206c696e652038322c20696e203c6d6f64756c653e5c6e20202020666f72206e616d652c726f7720696e20736d665b5c226d656d626572735c225d2e6974656d7328293a5c6e20202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5c6e4174747269627574654572726f723a20276c69737427206f626a65637420686173206e6f2061747472696275746520276974656d73275c6e222c202274797065223a20226275696c74696e732e4174747269627574654572726f72227d2c20226f7574707574223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d656d62656464696e6767656d6d61322d7265636f766572792d32303236313232362d76332f656e7669726f6e6d656e745f76335f726561646261636b5f7131222c2022737461747573223a20224641494c4544222c202277616c6c5f7365636f6e6473223a20372e3136333731373637333030303036357d0a\",\n    \"eof\": true,\n    \"next_offset\": 600,\n    \"offset\": 0,\n    \"size\": 600,\n    \"text\": \"{\\\"error\\\": {\\\"message\\\": \\\"'list' object has no attribute 'items'\\\", \\\"traceback\\\": \\\"Traceback (most recent call last):\\\\n  File \\\\\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/ENVIRONMENT_V3_READBACK.py\\\\\\\", line 82, in <module>\\\\n    for name,row in smf[\\\\\\\"members\\\\\\\"].items():\\\\n                    ^^^^^^^^^^^^^^^^^^^^\\\\nAttributeError: 'list' object has no attribute 'items'\\\\n\\\", \\\"type\\\": \\\"builtins.AttributeError\\\"}, \\\"output\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3_readback_q1\\\", \\\"status\\\": \\\"FAILED\\\", \\\"wall_seconds\\\": 7.163717673000065}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "second_readonly": {
+    "source_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/ENVIRONMENT_V3_READBACK_R2.py",
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/ENVIRONMENT_V3_READBACK_R2.py\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/ENVIRONMENT_V3_READBACK_R2_INPUT.original.json\"\n    ],\n    \"created_unix_ms\": 1798299683586,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2b3038b02-d253-30b9c\",\n    \"idempotency_key\": \"ndu-fresh-encoder-environment-v3-original-readback-r2-29c21622-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b3038b02-d253-30b9c\",\n    \"request_digest\": \"09c4ae4faea271422a7156347b828ffa96bcadcafffec307eb7f1df5337c6c00\",\n    \"request_fingerprint\": 703879099032170818,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b3038b02-d253-30b9c\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b3038b02-d253-30b9c\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "terminal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798299687594,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b3038b02-d253-30b9c\",\n  \"launch_nonce\": \"440c2231d36258d482d6e49b2596daa4\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 185,\n      \"stored\": 185\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "streams": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b3038b02-d253-30b9c\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226572726f72223a206e756c6c2c20226f7574707574223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d656d62656464696e6767656d6d61322d7265636f766572792d32303236313232362d76332f656e7669726f6e6d656e745f76335f726561646261636b5f7232222c2022737461747573223a2022504153534544222c202277616c6c5f7365636f6e6473223a20332e323837303235323730393938313238377d0a\",\n    \"eof\": true,\n    \"next_offset\": 185,\n    \"offset\": 0,\n    \"size\": 185,\n    \"text\": \"{\\\"error\\\": null, \\\"output\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3_readback_r2\\\", \\\"status\\\": \\\"PASSED\\\", \\\"wall_seconds\\\": 3.2870252709981287}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "original_environment_status": "FAILED",
+  "new_recovery_calls": 0
+}

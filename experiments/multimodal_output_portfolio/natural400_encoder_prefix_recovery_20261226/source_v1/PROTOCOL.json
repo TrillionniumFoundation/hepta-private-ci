@@ -1,0 +1,56 @@
+{
+  "schema": "natural400.encoder-prefix-recovery.protocol.v1",
+  "old_producer": {
+    "source_commit": "40cdbb5461736cb8201d1ee5702a1d7a87c4303c",
+    "source_manifest_sha256": "3a3203bf7fc9d42323e110dbbb9c198885aa8f4d6e96ef1a14467383fc6f5593",
+    "status": "FAILED",
+    "job_id": "1a2b43f0eed-d253-34812",
+    "archive": {
+      "all_member_SHA_CRC_EOF": true,
+      "bytes": 87379299,
+      "members": 360,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-ranged-encoder-29c21622-20261226-v3/first_encoder_v3.original.zip",
+      "private_target_payloads_in_archive": false,
+      "sha256": "f34a162ffae3d07460b3ef87d6acf87ec084c58f202105cad93dc4efde4d299e"
+    },
+    "frames": {
+      "bytes": 82089801,
+      "sha256": "4a1a0b9eeb06787966852120fbd9e555641343fb84b9541de176d225dae2b941"
+    }
+  },
+  "unchanged_science": [
+    "original 39-package lock and 10 transformers implementations",
+    "original 15 model assets and fixed revision",
+    "processor_arguments / tokenizer and modality order",
+    "CPU/F32 inference with original deterministic configuration",
+    "original mean pooling and unit normalization operations/gates",
+    "original 16 public rows and four visible payloads per row"
+  ],
+  "new_operations": {
+    "processor": 34,
+    "model_forward": 34,
+    "pooling": 35
+  },
+  "reused_operations": {
+    "processor": 30,
+    "model_forward": 30,
+    "pooling": 29
+  },
+  "fixed_order": "Admit actual pure10 success and fixed failed prefix; independently admit current environment/model; fully expand old frames with the original reader; copy old public inputs and 29 F32 pairs; initialize one identical CPU model session; pool original return 89 once; run indices 30..63 with the unchanged Encoder.one; flush each new pair; close and read all 250 new captures plus 105 events; verify the 257 cross-producer named returns and all 64 exported pairs.",
+  "success_requires": [
+    "actual authorized publication and fixed input binding",
+    "successful exact shared pure10 producer with complete normal/child streams and both archives",
+    "unchanged full old source/ZIP/MF/frame evidence and successful read-only audit",
+    "current complete environment/model authority plus actual model and transformer pre/post bytes",
+    "new attempted/returned/recorded/durable stage counts all match 34/34/35",
+    "29 old F32 pairs unchanged and one pending pooling has exact original hidden/mask bytes",
+    "all new frames within matching successful GROUP_CLOSE",
+    "full source/input post-read, successful PROCESS/RECEIPT and complete new archive",
+    "actual normal exit0 with complete durable streams verified outside the producer"
+  ],
+  "failure_semantics": "A failed new recovery remains failed. Actual stages already invoked are charged even if conversion, append, group flush, export or finalization fails. The published prior first failure, its original archive and its audit failures/success are never overwritten.",
+  "new_storage_fixture_cases": 0,
+  "old_qualification_replays": 0,
+  "new_targets": 0,
+  "consumer_boundary": "A successful recovery has a new producer schema. The existing generation/scoring source must receive an explicit source-reviewed recovered-producer admission before actual use. The old fresh-embeddings schema is not forged."
+}

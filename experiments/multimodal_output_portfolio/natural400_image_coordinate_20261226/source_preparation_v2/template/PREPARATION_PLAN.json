@@ -1,0 +1,49 @@
+{
+  "schema": "natural400.image-interval.static-preparation-plan.v1",
+  "source_packet": "12fa24b752b3ebd16dc87ecd642d3d28af3dee7a",
+  "full_change_packet": "7bf148bb37b6a2ca9704e14aa344d4ecdd69fd8a",
+  "proposed_git_prefix": "experiments/multimodal_output_portfolio/natural400_image_coordinate_20261226/source_v2",
+  "static_git_prefix": "experiments/multimodal_output_portfolio/natural400_image_coordinate_20261226/source_preparation_v2",
+  "root": "/home/qian-qi/work/ndu-natural400-image-interval-29c21622-20261226-v1",
+  "science_manifest": "c774e903ccf817e5e8907e32de2cacc93e462f9b4b86444033af31dc807d08bd",
+  "executor_manifest": "d3d2b23a77e3e842f0fe411d6be34b5a2c8b6f24818bfbfad08ecaf582050ae4",
+  "science_files": 27,
+  "executor_files": 9,
+  "source_bytes": 184872,
+  "expected_AST_count": 24,
+  "task_imports": 0,
+  "qualification_runs": 0,
+  "scientific_execution": false,
+  "create_only_no_overwrite": true,
+  "root_exists_policy": "Fail before writing to the existing directory; report the original job, no alternate directory or key",
+  "archive_payloads": 39,
+  "archive_members": 40,
+  "archive_uses_stored_original_bytes": true,
+  "archive_crc_and_all_sha_checked": true,
+  "static_script": {
+    "bytes": 10829,
+    "sha256": "94d6816bf048603afccfe40d4d0fdfc7f09cbecf170dbe86b501b8c8603acac8"
+  },
+  "stdin": {
+    "bytes": 211164,
+    "sha256": "2c6f1227881ed37dc000879defb0cf1f4b974b6a80ff385ae1ce9c06125a2d5d"
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "<exact prepare_source_only.py in this packet>"
+    ],
+    "cwd": "/home/qian-qi/work",
+    "stdin": "<exact STATIC_INPUT.json in this packet>",
+    "idempotency_key": "ndu-natural400-image-interval-static-29c21622-20261226-v1",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 50,
+    "memory_max_bytes": 536870912,
+    "nice": 19
+  }
+}

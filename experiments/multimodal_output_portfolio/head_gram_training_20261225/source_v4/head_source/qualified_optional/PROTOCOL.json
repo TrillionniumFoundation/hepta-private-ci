@@ -1,0 +1,165 @@
+{
+  "authoring_status": "source_only_no_scientific_execution",
+  "fixed_matrix": {
+    "abstract_enumeration_units_all_contexts": 3344,
+    "complete_atoms": 180,
+    "complete_graphs": 29,
+    "contexts": 2,
+    "directions": 7,
+    "expected_entered_and_completed": {
+      "channel_law": 29,
+      "encoder": 30,
+      "gate": 29,
+      "head": 88,
+      "implicit": 61,
+      "implicit_reverse": 2,
+      "initial_reverse": 10,
+      "initial_state": 30,
+      "prior_law": 30,
+      "qvi_reverse": 28,
+      "qvi_step": 1408,
+      "terminal": 93,
+      "terminal_reverse": 30
+    },
+    "fd_scalar_comparisons": 28,
+    "forward_tick_examples": 2816,
+    "objectives": [
+      "ndu",
+      "external_ce"
+    ],
+    "old_37_graph_replays": 0,
+    "omission_saved_fd_acceptance": "For each of six bad gradients, reuse all seven directions times two saved external CE FD steps. At least one bad residual must exceed max(10*same-direction good scaled error,1e-10), using the same good/central fixed scale. No new graph, step, forward, reverse or FD.",
+    "omission_saved_fd_witnesses_per_bad_gradient": 14,
+    "omissions": [
+      "omit_gate_score",
+      "omit_gate_state",
+      "omit_stop_head",
+      "omit_event",
+      "omit_belief",
+      "omit_belief_drive"
+    ],
+    "pre_physics_refusals": 10,
+    "pre_reverse_refusals": 8,
+    "reverse_tick_examples": 896,
+    "separate_static_parent_prefixes": 1,
+    "steps": [
+      2e-05,
+      1e-05
+    ]
+  },
+  "information_contract": {
+    "actual_target_access": "Realized target and ScoreSupport labels/missing-pixel templates belong only to the declared environment/offline scorer; fixed hypothesis-axis identifiers are public model metadata, not revealed realized targets.",
+    "channel_receives_pre_gate_history": true,
+    "current_gate_after_remaining": 22,
+    "inputs": "Same visible masked inputs, parameters, known prior and fixed K. Fixed ordered hypothesis identifiers define prior/channel axes; no realized target or ScoreSupport values are generator/gate arguments.",
+    "no_fullX_oracle_as_cheap_emit_claim": true,
+    "no_lazy_inference_claim": true,
+    "root15": [
+      "normalized parent boundary8",
+      "encoded5",
+      "clock0.5",
+      "pre-gate remaining23/40"
+    ]
+  },
+  "math_contract": {
+    "bypass_work": 19,
+    "cap": 40,
+    "charged_stop20": "T0-20P",
+    "context_prior": "uniform, exactly two synthetic contexts in qualification",
+    "counterfactual_per_context_work": 57,
+    "eta": 4.0,
+    "extra_stop_head_work": 2,
+    "gate": "one actual sigmoid gate replaces old controller1, no second controller call",
+    "ndu_extension": "root CE over complete stop/query NDU values; explicitly chosen policy lottery",
+    "path_work": [
+      20,
+      37
+    ],
+    "price": 0.0005,
+    "query37": "H(Tminus-18P,Tplus-18P;p)-19P",
+    "random_fees": "paired with actions inside external exponential moment",
+    "static_stop19": "T0-19P",
+    "theory_r2_manifest": "e9dcf5b9e146080eefc8b559b237c918051bd7473b5f06be3c90e27a0f1fd450"
+  },
+  "parameters": {
+    "identifiability_claimed": false,
+    "input_visible_coordinates": 64,
+    "new_gate_blocks": {
+      "gate_b": [
+        1
+      ],
+      "gate_w": [
+        15
+      ]
+    },
+    "qualified_blocks": 8,
+    "qualified_coordinates": 847,
+    "storage_coordinates": 863,
+    "total_blocks": 10
+  },
+  "profile": "hepta.full400.optional-query.g1.v1.eta4.cap40",
+  "prohibited_work": {
+    "fit_selection_evaluation_reads": 0,
+    "native_hia_calls": 0,
+    "old_qualification_replays": 0,
+    "private_input_reads": 0,
+    "training": 0
+  },
+  "resources": {
+    "AS": [
+      2147483648,
+      2147483648
+    ],
+    "CPU": [
+      85,
+      90
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "automatic_retries": 0,
+    "child_wall_seconds": 90,
+    "complete_transport_cap_bytes": 33554432,
+    "host": "fixed local CPython3.12.16 NumPy2.3.5; no new cloud assumption",
+    "minimum_free_bytes": 134217728,
+    "outer_accounting_seconds": 120,
+    "raw_science_cap_bytes": 67108864
+  },
+  "retention": {
+    "codec_return_array_cap_bytes": 32768,
+    "derived_diagnostics": "separate from protected operator return; OS/disk failure may interrupt derived writes",
+    "failure": "preserve first source/intent/stdout/stderr/counts/available full originals; record completed-but-not-retained explicitly",
+    "maximum_inherited_return_array_layout_bytes": 8288,
+    "no_overwrite": true,
+    "original_operator_returns": "unchanged qualified v2 Ledger/Store reserves before call, serializes full typed numeric return before post-return metadata/quota checks",
+    "passed_science_but_oversized_transport": "whole attempt failure; retain original full archive, no rerun or shrinking",
+    "registered_new_gate_return": "tuple of two F64 arrays shape(2,), 32 raw array bytes"
+  },
+  "schema": "hepta.optional-query-full400.qualification.v1",
+  "scope_limits": [
+    "synthetic continuous pre-codec laws, not PNG/token payload inference",
+    "no new performance or generalization claim",
+    "no observation/prior calibration proof",
+    "no global Merton or PDE/BSDE convergence",
+    "complete counterfactual graph is not measured lazy savings",
+    "Python identities are cooperative interface consistency, not hostile host authentication"
+  ],
+  "thresholds": {
+    "central_scaled": 3e-07,
+    "dummy_stop_gap_minimum": 1e-10,
+    "law_value_or_mass_absolute": 3e-14,
+    "omission_fd_good_error_multiplier": 10,
+    "omission_fd_scaled_error_minimum": 1e-10,
+    "omission_max_absolute_minimum": 1e-12,
+    "static_shared_gradient_absolute": 3e-13,
+    "tower_channel_gradient_norm": 3e-13,
+    "tower_event_and_belief_norm_minimum": 1e-10
+  },
+  "upstream_commit": "42d4bcf2d86c7a6f4be0397cadf8d78051297750",
+  "upstream_manifest_sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
+}

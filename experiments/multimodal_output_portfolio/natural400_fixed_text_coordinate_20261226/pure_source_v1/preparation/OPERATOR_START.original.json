@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import ast,hashlib,json,os,platform,sys,time,traceback,zipfile\nfrom pathlib import Path\nt=time.monotonic()\nraw=sys.stdin.buffer.read()\npacket=json.loads(raw)\nroot=Path(\"/home/qian-qi/work/ndu-natural400-fixed-text-29c21622-20261226-v1\")\nif packet[\"owned_work_root\"]!=str(root):raise ValueError(\"Fixed owned root\")\nif hashlib.sha256(raw).hexdigest()!=\"d75b7a78f415d6a67c5fb9fd4ebde1223e1187928a225f264b9cb4325a773f5b\":raise ValueError(\"Fixed packet\")\nos.umask(0o077)\nroot.mkdir(exist_ok=False)\ndef record(p):\n    v=p.read_bytes()\n    return {\"bytes\":len(v),\"sha256\":hashlib.sha256(v).hexdigest()}\ndef write(p,v):\n    p.parent.mkdir(parents=True,exist_ok=True)\n    fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)\n    try:\n        at=0\n        while at<len(v):\n            n=os.write(fd,v[at:])\n            if not 0<n<=len(v)-at:raise OSError(\"Invalid short write\")\n            at+=n\n        os.fsync(fd)\n    finally:os.close(fd)\n    if p.read_bytes()!=v:raise OSError(\"Readback differs\")\ndef jwrite(p,v):write(p,(json.dumps(v,ensure_ascii=False,sort_keys=True,indent=2)+\"\\n\").encode())\nstate={\"schema\":\"natural400.fixed-text.static-preparation.v1\",\"passed\":False,\n       \"runtime_job_id\":os.environ.get(\"HEPTA_RUNTIME_JOB_ID\"),\"python\":sys.executable,\n       \"version\":platform.python_version(),\"implementation\":platform.python_implementation(),\n       \"python_executable\":record(Path(sys.executable)),\"source_manifest\":packet[\"source_manifest\"],\n       \"executor_manifest\":packet[\"executor_manifest\"],\"compiled_without_execution\":[],\n       \"source_imports\":0,\"qualification_calls\":0,\"bank_reads\":0,\"model_calls\":0,\"error\":None}\ntry:\n    if state[\"python_executable\"][\"sha256\"]!=\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\":raise ValueError(\"Observed Python bytes\")\n    write(root/\"SOURCE_PACKET.original.json\",raw)\n    allrows={}\n    for label,key,filename in ((\"science\",\"science_files\",\"SOURCE_MANIFEST.json\"),(\"executor\",\"executor_files\",\"EXECUTOR_MANIFEST.json\")):\n        entries=packet[key]\n        base=root/\"frozen_source\" if label==\"science\" else root/\"frozen_source\"/\"execution\"\n        manifest=json.loads(entries[filename])\n        expected=packet[\"source_manifest\"] if label==\"science\" else packet[\"executor_manifest\"]\n        if hashlib.sha256(entries[filename].encode()).hexdigest()!=expected:raise ValueError(\"Original manifest bytes\")\n        if set(entries)!=set(manifest[\"files\"])|{filename}:raise ValueError(\"Source membership\")\n        for name,text in entries.items():\n            if Path(name).name!=name or type(text)is not str:raise ValueError(\"Flat source\")\n            p=base/name\n            write(p,text.encode())\n            row=record(p)\n            if name!=filename and row!=manifest[\"files\"][name]:raise ValueError(\"Member SHA/bytes\")\n            allrows[str(p.relative_to(root))]=row\n            if name.endswith(\".py\"):\n                tree=ast.parse(text,filename=str(p))\n                compile(tree,str(p),\"exec\",dont_inherit=True)\n                state[\"compiled_without_execution\"].append({\"path\":str(p.relative_to(root)),**row})\n            if name.endswith(\".json\"):json.loads(text)\n    if len(state[\"compiled_without_execution\"])!=21:raise ValueError(\"Fixed AST count\")\n    state[\"files\"]=allrows\n    state[\"passed\"]=True\nexcept BaseException as exc:\n    state[\"error\"]={\"type\":type(exc).__name__,\"message\":str(exc),\"traceback\":traceback.format_exc()}\nfinally:\n    state[\"wall_seconds\"]=time.monotonic()-t\n    state[\"runtime_job_id_after\"]=os.environ.get(\"HEPTA_RUNTIME_JOB_ID\")\n    if state[\"runtime_job_id_after\"]!=state[\"runtime_job_id\"]:state[\"passed\"]=False\n    jwrite(root/\"STATIC_PREPARATION.json\",state)\n    inventory={}\n    for p in sorted(root.rglob(\"*\")):\n        if p.is_file():inventory[str(p.relative_to(root))]=record(p)\n    jwrite(root/\"STATIC_FILE_MANIFEST.json\",{\"schema\":\"pure-source-static-inventory.v1\",\"files\":inventory})\n    archive=root/\"SOURCE_AND_STATIC.original.zip\"\n    with zipfile.ZipFile(archive,\"x\",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n        for n in list(inventory)+[\"STATIC_FILE_MANIFEST.json\"]:z.write(root/n,n)\n    with zipfile.ZipFile(archive) as z:\n        if z.testzip() is not None:raise OSError(\"Static archive CRC\")\n        for n,row in inventory.items():\n            v=z.read(n)\n            if {\"bytes\":len(v),\"sha256\":hashlib.sha256(v).hexdigest()}!=row:raise OSError(\"Archive raw bytes\")\n    handoff={\"schema\":\"natural400.fixed-text.static-handoff.v1\",\"passed\":state[\"passed\"],\n      \"root\":str(root),\"source_manifest\":packet[\"source_manifest\"],\n      \"executor_manifest\":packet[\"executor_manifest\"],\"static_preparation\":record(root/\"STATIC_PREPARATION.json\"),\n      \"static_file_manifest\":record(root/\"STATIC_FILE_MANIFEST.json\"),\"archive\":record(archive),\n      \"payload_files\":len(inventory)+1,\"python_ast_count\":len(state[\"compiled_without_execution\"]),\n      \"qualification_calls\":0,\"bank_reads\":0,\"model_calls\":0}\n    jwrite(root/\"STATIC_HANDOFF.json\",handoff)\n    print(json.dumps(handoff,ensure_ascii=False,sort_keys=True))\nsys.exit(0 if state[\"passed\"] else 1)\n"
+    ],
+    "created_unix_ms": 1798279016372,
+    "cwd": "/home/qian-qi/work",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b1c82fb4-d253-2e523",
+    "idempotency_key": "ndu-natural400-fixed-text-static-29c21622-20261226-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b1c82fb4-d253-2e523",
+    "request_digest": "495c26dde782793bd029081aba41c914c07e7612d7162757fdd6f4bb235d63d5",
+    "request_fingerprint": 5286142797139835195,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b1c82fb4-d253-2e523"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b1c82fb4-d253-2e523"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

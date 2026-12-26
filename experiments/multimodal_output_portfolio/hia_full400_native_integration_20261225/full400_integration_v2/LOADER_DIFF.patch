@@ -1,0 +1,40 @@
+--- v1/native_binding.py
++++ v2/native_binding.py
+@@ -11,6 +11,7 @@
+ import platform
+ import struct
+ import time
++from linux_uapi import checked_seal_constants
+ 
+ ELF_SHA = "d9b37062138dd78386e7f3983b18e1a0b6f4a8992ceea401a18d38dc6512ea68"
+ ELF_BYTES = 13720
+@@ -30,15 +31,16 @@
+             raise ValueError("The previously qualified native artifact differs")
+         if raw[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H", raw, 18)[0] != 62:
+             raise ValueError("Unexpected ELF class, byte order, or architecture")
++        uapi = checked_seal_constants()
+         self._fd = os.memfd_create("hepta-floor-cap40-v2", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
+         try:
+             with os.fdopen(os.dup(self._fd), "wb") as stream:
+                 stream.write(raw)
+                 stream.flush()
+-            seals = (fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW |
+-                     fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL)
+-            fcntl.fcntl(self._fd, fcntl.F_ADD_SEALS, seals)
+-            if fcntl.fcntl(self._fd, fcntl.F_GET_SEALS) != seals:
++            seals = (uapi["F_SEAL_WRITE"] | uapi["F_SEAL_GROW"] |
++                     uapi["F_SEAL_SHRINK"] | uapi["F_SEAL_SEAL"])
++            fcntl.fcntl(self._fd, uapi["F_ADD_SEALS"], seals)
++            if fcntl.fcntl(self._fd, uapi["F_GET_SEALS"]) != seals:
+                 raise ValueError("The immutable ELF copy was not sealed")
+             self._library = ctypes.CDLL(f"/proc/self/fd/{self._fd}",
+                                        mode=os.RTLD_NOW | os.RTLD_LOCAL)
+@@ -55,7 +57,7 @@
+         self.receipt = {"sha256": ELF_SHA, "bytes": ELF_BYTES, "symbol": "floor_actor",
+             "signature": "ctypes.c_uint8 -> ctypes.c_uint32", "sealed_memfd": True,
+             "seals": seals, "fallback_used": False, "native_calls_started": 0,
+-            "native_calls_completed": 0}
++            "native_calls_completed": 0, "linux_uapi_seal_constants": uapi}
+ 
+     def call(self, code):
+         if self.closed or type(code) is not int or not 0 <= code <= 255:

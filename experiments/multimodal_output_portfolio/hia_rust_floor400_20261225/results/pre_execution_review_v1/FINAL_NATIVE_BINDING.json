@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.independent.floor400.final-native-binding.v1",
+  "reviewer": "repo_audit",
+  "prior_review_sha256": "0174de82907c3c290e81597348dd4204068941b97e20a0116e6f106dba37f63c",
+  "manifest_sha256": "e02e89a99278e0b4a48a7dea3dcc88108180f62791adb291222507312ab3f274",
+  "native_files": {
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_floor400_probe.rs": {
+      "bytes": 6804,
+      "sha256": "b8e54100019addc79bffd1d578adf2c61cb7a8fbd79f2f29b985e47d0f6d79ca"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_floor400.rs": {
+      "bytes": 12380,
+      "sha256": "1caea8430cf6de9d7f06ab83f27fd573b8732195cb40fe02275481d9f6c27f40"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_contract.rs": {
+      "bytes": 5327,
+      "sha256": "de19d7566c36bb1f57f90c6918589837705391326a6cc65a0ada6ce6a1e1170d"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_ledger.rs": {
+      "bytes": 1332,
+      "sha256": "e4a88b7578ef141106779b6684b4544ea04b3503b1f63b92b5711564bbe7c080"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_model.rs": {
+      "bytes": 4600,
+      "sha256": "922b682df8a9cacb4d6419355250be0ca5181e09a7bbf2474c38bf23394f6fdd"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_session.rs": {
+      "bytes": 1226,
+      "sha256": "49acd6e5a087afa02662c20c4cf2086eb73244b2a5ecee9d762580eccebec1c4"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_tests.rs": {
+      "bytes": 9567,
+      "sha256": "eb96854bd936559f14b46f671a4d63d735cf387fed2bb7675e790990b1cec440"
+    },
+    "codex-rs/hepta-neuron/src/lib.rs": {
+      "bytes": 23545,
+      "sha256": "ee134ffa0e2b41c4c371e36ca4747e386ec8eab8a202841a878034d247bec513"
+    }
+  },
+  "changes_since_narrow_review": "Six previously reviewed native files exact; session module only two argument-name comments. lib.rs only five module declarations and eighteen exports against retained a8fc baseline.",
+  "status": "No new blocking native issue in this delta; original scope restrictions retained",
+  "scope": [
+    "Original full seven added Rust files and session repair reviewed; this addendum binds final eight native files including lib.rs.",
+    "All eight exact hashes and session comment reversal verified; full Python bridge/original inputs/ELF loading remain outside this independent review.",
+    "Exec-created resident Rust process, no fork after namespace initialization. Session is correlation, not adversarial authentication or evidence of ELF execution.",
+    "Nine tests and172+8 cases are planned, not execution evidence. No compiler, test, prepare, model, native ELF or scientific invocation here."
+  ],
+  "execution": {
+    "scientific_imports": 0,
+    "compiles": 0,
+    "tests": 0,
+    "model_calls": 0,
+    "elf_calls": 0,
+    "source_changes": 0
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.prepared400.qualification-protocol.v1",
+  "source_state": "unexecuted before complete root publication",
+  "profile": "hepta.hcsn.qvi.prepared400.v1.same-carry.root15.AB16.caller-declared-tests.cap39",
+  "owner": {
+    "model": "immutable borrow of exact HCSNC002/HCSNO002 model",
+    "initialization": "once at prepare_observed",
+    "state": "private BoundaryCursor;400 stored coordinates;eight mass constraints",
+    "before_decision_access": ["read-only root15", "binding"],
+    "root15": ["8 normalized initial boundaries", "encoded5", "0", "37/38"],
+    "clone_copy_debug": false,
+    "mutable_state_or_replacement": false,
+    "finish_consumes": true,
+    "initial_state_diagnostic": "snapshot after full request validation;returned after consumption only",
+    "caller_information_sandbox_claim": false
+  },
+  "admission": {
+    "binding": ["control", "checkpoint", "previous-checkpoint", "run-identity", "output-model", "source", "input-words"],
+    "route": "zero to two codes in {1=A,2=B};empty means Emit",
+    "caller_declared_root_tests": [0,4],
+    "token_uniform": "finite [0,1)",
+    "finish_order": "all admission before additional tick/head;preparation already cost one"
+  },
+  "successful_cost": {
+    "cap": 39,
+    "unit_price": 0.0005,
+    "work": "3+16*route_depth+caller_declared_root_tests",
+    "initializations": 1,
+    "qvi_ticks": [0,16,32],
+    "fused_paired_heads": 1,
+    "legacy_actor_calls": 0,
+    "linear_critic_calls": 0,
+    "external_predicate_count_attested": false,
+    "old_cap38_changed": false,
+    "failure_compute_refunded": false,
+    "authority": "DENY_ALL"
+  },
+  "binary_request": {
+    "bytes": 800,
+    "magic": "HCSNP400",
+    "fields": [
+      "0:8 magic", "8:12 BE u32 version1", "12:16 BE u32 declared tests",
+      "16:20 BE u32 route length", "20:22 route bytes;unused zero", "22:24 reserved zero",
+      "24:56 source digest", "56:568 observed64 F64LE", "568:576 uniform F64LE",
+      "576:608 control digest", "608:640 checkpoint digest", "640:672 previous digest",
+      "672:704 run-identity digest", "704:736 output-model digest",
+      "736:768 expected source digest", "768:800 expected input digest"
+    ]
+  },
+  "new_native_tests": {
+    "count": 6,
+    "filter": "test(prepared400_)",
+    "valid_route_by_cost_combinations": 35,
+    "binding_refusals": 7,
+    "invalid_route_refusals": 5,
+    "invalid_test_count_refusals": 2,
+    "invalid_uniform_refusals": 4,
+    "observation_preinitialization_refusals": 5,
+    "other_checks": ["signed-zero content identity", "captured input survives caller change", "old/new tariffs independent", "same full400 output"],
+    "test_only_spies": ["actual initial encode", "actual QVI step", "actual fused head", "actual old actor logits"],
+    "old_350_test_repeat": false
+  },
+  "new_matrix": {
+    "models": ["cold joint seed17 step240", "warm joint seed17 step240"],
+    "model_admission": "original qualified binary artifacts pinned in INPUT_PINS.json;not a new Adam-history audit",
+    "observations": "four original synthetic observed-only requests with exact F64 words",
+    "routes": [[],[1],[2],[1,1],[1,2],[2,1],[2,2]],
+    "declared_tests": "(observation_index+route_index)%5",
+    "uniform": 0.37,
+    "native_requests": 56,
+    "reference_forward_calls": 56,
+    "dataset_rows": 0,
+    "training_updates": 0,
+    "selection": false,
+    "old_72_or_1024_repeat": false
+  },
+  "reference": {
+    "method": "unchanged all_boundary_inference.infer_static and original trace/Checks helpers",
+    "before_import": "26 source identities and three helper identities",
+    "environment": {"python":"3.12.16","numpy":"2.3.5","pillow":"13.0.0"},
+    "threads": {"OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1"},
+    "scaled_tolerance": 1e-10,
+    "continuous": ["initial400", "final400", "root15", "encoded5", "readout8", "logits42", "probabilities10", "pixels64", "events8", "maximum mass error"],
+    "exact": ["identities", "route", "integer accounting", "uint8 pixels64", "sampled token"],
+    "cdf": "both margins and gap retained;no universal boundary equivalence claim",
+    "png": "Python encodes native uint8 as L/8x8 PNG and verifies decoding;Rust returns pixels"
+  },
+  "execution_and_retention": {
+    "first_run_after_complete_publication": true,
+    "native_wall_cap_seconds": 180,
+    "per_native_request_timeout_seconds": 30,
+    "outer_wrapper": "unconditional stdout/stderr/process receipt/all produced files even on failure or timeout",
+    "existing_output_directory": "reject",
+    "retry_or_post_result_change": false,
+    "per_case_originals": ["request", "native stdout/stderr", "process receipt", "reference NPZ", "PNG", "UTF-8 token", "field comparisons", "CDF margins"],
+    "tested_final_source_separate": true,
+    "retest_after_fix_fmt": false
+  },
+  "hia": {
+    "artifacts_loaded_or_executed_here": false,
+    "finite_le_sha256": "72114c9f346f3ed6b45dac0aec1a0133bc7bfcf2db35f8d6e35787be6e03ce68",
+    "future_bridge": "new frozen bounded-tree traversal with private actual predicate-call ledger",
+    "route_quote_sha256": "9aabeeca8bb4e1efb6af1476ea54d8034329b9992abdac9f84704d0fa4689d2b",
+    "compatible_declared_prices": [0,4],
+    "full_hia400_claim": false
+  },
+  "excluded": ["positive fee-tree utility", "external predicate attestation", "production adoption", "population generalization", "natural four-modal generation", "global NDU optimum"]
+}

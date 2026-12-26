@@ -1,0 +1,218 @@
+{
+  "schema": "hepta.head-only-query-static.protocol.v2-retention",
+  "status": "source-only; no new qualification, physical forward, reverse or training executed",
+  "scientific_goal": "Qualify two separate 378-word heads on real frozen full400 features, then run a fixed matched exploratory restoration/NDU study.",
+  "theory_commit": "cb5ff0b1f0117fd63820997cd6770bc10015fd6e",
+  "unchanged_optional": {
+    "commit": "ba1e0b5b843bdb7927d05097bd46d0fd46ab06b7",
+    "manifest_sha256": "a6f58cfcfa6cae7a6663eb0673320ed436f2b0d6927337d4ccb8229fec7859ba",
+    "copied_members_including_manifest": 48
+  },
+  "old_archive": {
+    "bytes": 21326230,
+    "sha256": "82b7d14f56a9a3473bc66c3a13d10df6b6539f05c67478b14b68849b5376d29d",
+    "narrow_original_arrays": 56,
+    "old_model_parameters_recovered": false
+  },
+  "anchor": {
+    "kind": "new derived anchor from the immutable source formula; not recovered original 847 words",
+    "model_words": 847,
+    "blocks": 8,
+    "source_formula_calls": {
+      "qualification": 1,
+      "training": 0
+    },
+    "visible_input": "original stop terminal image on checkerboard visible coordinates; missing coordinates zero",
+    "offline_support": "original ScoreSupport; never passed to generator",
+    "hard_reference": "exact actual original static19 F64 score from retained static_stop_return.npz",
+    "training_admission": "first same-source same-environment successful qualification plus complete original manifest and exact ANCHOR.npz",
+    "bare_initially_feasible": "must actually recompute; no assumption or substitution for the hard reference"
+  },
+  "heads": {
+    "families": [
+      "query",
+      "static"
+    ],
+    "words_each": 378,
+    "weight_shape": [
+      8,
+      42
+    ],
+    "bias_shape": [
+      42
+    ],
+    "weight_box": [
+      -1,
+      1
+    ],
+    "bias_box": [
+      -2,
+      2
+    ],
+    "initialization": "independent byte copies of derived anchor head",
+    "body_encoder_prior_channel_and_baseline_updates": 0
+  },
+  "information": {
+    "contexts": 2,
+    "provenance": "already exposed exploratory development; design used previous results",
+    "unknown_target_hypotheses": 3,
+    "realized_target_generator_arguments": 0,
+    "categorical_classes": 10,
+    "continuous_missing_pixels": 32,
+    "actual_png_claim": false,
+    "confirmation517_reads": 0
+  },
+  "objectives": {
+    "eta": 4,
+    "price": 0.0005,
+    "external_ce": "pooled complete event/target/token net reward moment",
+    "query_ndu": "pooled original H(Tminus-18price,Tplus-18price;p,c)-19price",
+    "static": "absorbing terminal CE minus19price; no dummy H",
+    "global_optimality_claim": false
+  },
+  "prices": {
+    "static_path": 19,
+    "query_path": 37,
+    "static_cache_before_head": 17,
+    "query_cache_before_heads": 51,
+    "complete_query_enumeration": 55,
+    "head_forward_per_context": 2,
+    "frozen_cache_does_not_reduce_inference_fee": true,
+    "scorer_reverse_storage_and_hardware_reported_separately": true
+  },
+  "qualification": {
+    "allowed_attempts": 1,
+    "physical_cache_builds": 2,
+    "contexts_per_batch": 2,
+    "new_batch_qvi_steps": 64,
+    "new_tick_examples": 128,
+    "decoder_evaluations": 37,
+    "head_directions": 4,
+    "fd_steps": [
+      0.00002,
+      0.00001
+    ],
+    "objectives_per_family": 2,
+    "fd_comparisons": 32,
+    "reused_mixture_fd_comparisons": 16,
+    "mixture_g": 0.25,
+    "zero_gate_objectives": 2,
+    "omission_cases": 5,
+    "fd_witnesses_per_omission": 8,
+    "pre_operator_refusals": 18,
+    "pure_phase_selection_cases": 6,
+    "new_optimizer_updates": 0,
+    "old_qualification_replays": 0,
+    "expected_entered_and_completed": {
+      "encoder": 2,
+      "prior_law": 2,
+      "initial_state": 2,
+      "qvi_step": 64,
+      "fixed_controller": 1,
+      "channel_law": 1,
+      "head": 55,
+      "terminal": 57,
+      "implicit": 38,
+      "implicit_reverse": 2,
+      "terminal_reverse": 14,
+      "head_reverse": 9
+    },
+    "actual_abstract_forward_work": 356
+  },
+  "gates": {
+    "fd_scaled_error_max": 3e-7,
+    "omission_min_error": "strictly greater than max(10*same-good-direction-error,1e-10) for at least one saved FD",
+    "complete_law_mass_tolerance": 3e-14,
+    "complete_law_ce_tolerance": 3e-14,
+    "legacy_trace_and_head_scaled_error_max": 3e-13,
+    "legacy_compared_coordinates": 41052,
+    "exact_word_equality_reported_separately": true,
+    "gate_threshold_changes_after_results": false
+  },
+  "training": {
+    "allowed_attempts": 1,
+    "only_after_first_qualification": true,
+    "independent_head_families": 2,
+    "iterations_each": 16,
+    "projected_trials_each_iteration": 3,
+    "steps": [
+      0.5,
+      0.25,
+      0.125
+    ],
+    "direction": "gradient/max(1,L2norm)",
+    "strict_gain": 1e-12,
+    "phase_i": "if actual current CE < fixed original reference: maximize complete external CE",
+    "phase_ii": "otherwise maximize actual query NDU (static NDU=CE); require each accepted trial CE>=fixed original reference",
+    "all_trials_executed": true,
+    "tie": "objective then fixed index",
+    "reject": "preserve head words and charge all attempted work; continue fixed budget",
+    "expected_batch_qvi_steps": 64,
+    "decoder_evaluations": 99,
+    "head_and_terminal_calls": 148,
+    "implicit_calls": 98,
+    "terminal_reverse_calls": 48,
+    "head_reverse_calls": 32,
+    "implicit_reverse_calls": "2 times query ndu_feasible iterations",
+    "actual_abstract_forward_work": 728,
+    "accepted_update_counts": "reported separately from 16 attempted iterations",
+    "matched_budget_not_hardware_time_equivalence": true
+  },
+  "menu": {
+    "ordered": [
+      "derived_bare19",
+      "query_initial37",
+      "query_trained37",
+      "static_initial19",
+      "static_trained19"
+    ],
+    "eligibility": "actual CE>=exact unchanged original hard reference",
+    "selection": "maximum actual NDU, then fixed index, once",
+    "empty_result": "no_feasible_candidate; do not invent a feasible bypass",
+    "all_candidates_reported": true,
+    "independent_generalization_claim": false
+  },
+  "retention": {
+    "registered_operator_return": "reserve before compute; returned complete typed NPZ fsynced/readback before caller checks",
+    "science_prefix_cap": 67108864,
+    "file_cap": 4194304,
+    "complete_archive_cap": 33554432,
+    "attempts": 1,
+    "automatic_retry": false,
+    "os_failures": "may leave computation completed but retention failed; preserve explicit prefix and status",
+    "new_metadata_and_copies": "Serialize complete bytes; loop short writes, reject zero/invalid progress; fsync and exact readback. Registered inherited operator returns retain their unchanged15f4 contract.",
+    "independent_finalization": "Always attempt feasible later metadata/archive stages after earlier finalization errors; final success requires none. Authority requires process exit0 and complete verified originals."
+  },
+  "execution": {
+    "python": "/usr/bin/python3.14",
+    "python_version": "3.14.4",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "numpy_distribution": "2.3.5",
+    "cpu_affinity_count": 1,
+    "thread_variables": 1,
+    "cpu_seconds": [
+      85,
+      90
+    ],
+    "address_space_bytes": 2147483648,
+    "child_wall_seconds": 90,
+    "outer_admission_wait_seconds": 120,
+    "h_outer_seconds": 150,
+    "parent_filesystem_not_hard_realtime": true,
+    "source_manifest_and_executor_manifest": "separate exact frozen identities",
+    "requested_and_actual_limits": "setrlimit followed by getrlimit per kind; both written before equality admission"
+  },
+  "remaining_scope": [
+    "No learned event/state feedback into physics",
+    "No new natural four-modal dataset",
+    "No production owner or HIA",
+    "No lazy single-event deployment implementation",
+    "No guarantee of feasibility or gain"
+  ],
+  "maintenance_revision": {
+    "prior_source_manifest": "5c520b9d04a213c01363027354901433fded7615bedf4a91050f034be9e9653d",
+    "prior_executor_manifest": "1974197bfcc92542b963a39c60603b5b2ec99d29fefccad55666c4154190f628",
+    "prior_source_executed": false,
+    "unchanged_scientific_matrix": true
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.encoder-recovery.static-handoff.v1",
+  "status": "PASSED_STATIC_ONLY",
+  "source_root": "/home/qian-qi/work/ndu-natural400-accepted-text-pair-29c21622-20261226-v1/fresh_encoder_recovery_v1_static/source",
+  "source_packet": {
+    "path": "/home/qian-qi/work/ndu-natural400-accepted-text-pair-29c21622-20261226-v1/FRESH_ENCODER_RECOVERY_SOURCE_V1_PACKET.json",
+    "bytes": 142834,
+    "sha256": "fd1076897e364fe875c29421ee90cc40ef41e3f0f6d14cce022f6e648494da4e"
+  },
+  "source_manifest_sha256": "4b6de679e96ec74ac9e2133fac5ba0cd631c2e69854e9a886b2e462ae6092ed6",
+  "original_controls": {
+    "path": "/home/qian-qi/work/ndu-natural400-accepted-text-pair-29c21622-20261226-v1/FRESH_ENCODER_RECOVERY_STATIC_ORIGINAL_CONTROLS_V1.json",
+    "bytes": 234090,
+    "sha256": "9a5a5828fbf846a04744db6ff3ba3b1bb9115e6a0de0d04a38ce8bbd01ecd6b4"
+  },
+  "original_files": [
+    {
+      "name": "STATIC_OPERATOR_REQUEST.original.json",
+      "bytes": 166774,
+      "sha256": "9fe70aae39d6e90ad041d96d7bce271ec0135d02bfba4a16c1d6a163a722f55f"
+    },
+    {
+      "name": "STATIC_START.original.json",
+      "bytes": 5413,
+      "sha256": "d6ab0e128a5b1094b2d70319f9b051cb51fb35149676d02e06ba6c864b2183b0"
+    },
+    {
+      "name": "STATIC_STATUS.original.json",
+      "bytes": 953,
+      "sha256": "c6b6889b3664ff27653ae0e764479c284729ce09d79326b335469d688058422e"
+    },
+    {
+      "name": "STATIC_LOGS.original.json",
+      "bytes": 3142,
+      "sha256": "0bfc3e30250fa7c027f7d5017bdd3e7f9c50f69729e39c99ce283617ca27ab62"
+    },
+    {
+      "name": "STATIC_REPORT_READ.original.json",
+      "bytes": 8060,
+      "sha256": "1a753564360b3b0404dc52e7027a02bc666ac23d6f7dbad061e1539fba4025ef"
+    },
+    {
+      "name": "STATIC_PREPARATION.json",
+      "bytes": 5366,
+      "sha256": "a3aac0f701c2d0b4ce71d19d64c36aa9bf4e57c6c3eb9dfdde2c8409dfebef91"
+    },
+    {
+      "name": "STATIC_RECEIPT.json",
+      "bytes": 635,
+      "sha256": "764ce41ac2069b8445f75abfe8f532aa4f6d4c23a679c3e2954cf7697e7d02df"
+    }
+  ],
+  "actual_job": {
+    "host": "rog",
+    "job_id": "1a2b2a3d1d7-d253-2fe29",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 832,
+        "stored": 832
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "automatic_retry": false,
+    "timed_out": false
+  },
+  "static_receipt": {
+    "archive": {
+      "bytes": 278273,
+      "path": "/home/qian-qi/work/ndu-natural400-accepted-text-pair-29c21622-20261226-v1/fresh_encoder_recovery_v1_static/SOURCE_STATIC.original.zip",
+      "sha256": "46c2cbe41f9c4f0470f46826aaae7b5e21a5f3f3939ef91c83da75725b8b3d47"
+    },
+    "candidate_calls": 0,
+    "python_AST": 5,
+    "source_members": 15,
+    "static_report": {
+      "bytes": 5366,
+      "path": "/home/qian-qi/work/ndu-natural400-accepted-text-pair-29c21622-20261226-v1/fresh_encoder_recovery_v1_static/STATIC_PREPARATION.json",
+      "sha256": "a3aac0f701c2d0b4ce71d19d64c36aa9bf4e57c6c3eb9dfdde2c8409dfebef91"
+    },
+    "status": "PASSED"
+  },
+  "source_members": 15,
+  "python_ast_compile_only": 5,
+  "candidate_imports": 0,
+  "candidate_calls": 0,
+  "network_calls": 0,
+  "model_imports": 0,
+  "science_calls": 0,
+  "authority_boundary": "Metadata preparation only; model, resolve and environment roles remain unexecuted and require root publication and separate actual authorization.",
+  "environment_boundary": "AST/compile preparation used the recorded ROG interpreter; the future desktop role has its separate pinned CPython 3.12.3 identity.",
+  "validations": {
+    "source_member_bytes_all_equal": true,
+    "static_report_and_receipt_readback_complete": true
+  },
+  "git_ref_mutations": 0
+}

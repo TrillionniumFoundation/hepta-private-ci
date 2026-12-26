@@ -1,0 +1,329 @@
+{
+  "cases": 3,
+  "fixtures": [
+    {
+      "error": {
+        "message": "qualify_log_interface.Collector.event() got multiple values for keyword argument 'scope'",
+        "type": "TypeError"
+      },
+      "name": "original_collision",
+      "returned": null,
+      "store_calls": [
+        {
+          "candidates": [
+            {
+              "external_ce": 0.5,
+              "feasible": true,
+              "head_seal": "fixture0",
+              "index": 0,
+              "name": "derived_bare19",
+              "ndu": 0.5,
+              "path_units": 19
+            },
+            {
+              "external_ce": 0.4,
+              "feasible": false,
+              "head_seal": "fixture1",
+              "index": 1,
+              "name": "query_initial37",
+              "ndu": 0.4,
+              "path_units": 37
+            },
+            {
+              "external_ce": 0.6,
+              "feasible": true,
+              "head_seal": "fixture2",
+              "index": 2,
+              "name": "query_trained37",
+              "ndu": 0.7,
+              "path_units": 37
+            },
+            {
+              "external_ce": 0.5,
+              "feasible": true,
+              "head_seal": "fixture3",
+              "index": 3,
+              "name": "static_initial19",
+              "ndu": 0.5,
+              "path_units": 19
+            },
+            {
+              "external_ce": 0.59,
+              "feasible": true,
+              "head_seal": "fixture4",
+              "index": 4,
+              "name": "static_trained19",
+              "ndu": 0.59,
+              "path_units": 19
+            }
+          ],
+          "hard_reference_ce": 0.5,
+          "phase": "complete_menu_before_selection",
+          "scope": "menu"
+        }
+      ]
+    },
+    {
+      "error": null,
+      "name": "repaired_selection",
+      "returned": {
+        "candidates": [
+          {
+            "external_ce": 0.5,
+            "feasible": true,
+            "head_seal": "fixture0",
+            "index": 0,
+            "name": "derived_bare19",
+            "ndu": 0.5,
+            "path_units": 19
+          },
+          {
+            "external_ce": 0.4,
+            "feasible": false,
+            "head_seal": "fixture1",
+            "index": 1,
+            "name": "query_initial37",
+            "ndu": 0.4,
+            "path_units": 37
+          },
+          {
+            "external_ce": 0.6,
+            "feasible": true,
+            "head_seal": "fixture2",
+            "index": 2,
+            "name": "query_trained37",
+            "ndu": 0.7,
+            "path_units": 37
+          },
+          {
+            "external_ce": 0.5,
+            "feasible": true,
+            "head_seal": "fixture3",
+            "index": 3,
+            "name": "static_initial19",
+            "ndu": 0.5,
+            "path_units": 19
+          },
+          {
+            "external_ce": 0.59,
+            "feasible": true,
+            "head_seal": "fixture4",
+            "index": 4,
+            "name": "static_trained19",
+            "ndu": 0.59,
+            "path_units": 19
+          }
+        ],
+        "hard_reference_ce": 0.5,
+        "original_baseline_replaced": false,
+        "selected": {
+          "external_ce": 0.6,
+          "feasible": true,
+          "head_seal": "fixture2",
+          "index": 2,
+          "name": "query_trained37",
+          "ndu": 0.7,
+          "path_units": 37
+        },
+        "status": "empirically_feasible_selected"
+      },
+      "store_calls": [
+        {
+          "candidates": [
+            {
+              "external_ce": 0.5,
+              "feasible": true,
+              "head_seal": "fixture0",
+              "index": 0,
+              "name": "derived_bare19",
+              "ndu": 0.5,
+              "path_units": 19
+            },
+            {
+              "external_ce": 0.4,
+              "feasible": false,
+              "head_seal": "fixture1",
+              "index": 1,
+              "name": "query_initial37",
+              "ndu": 0.4,
+              "path_units": 37
+            },
+            {
+              "external_ce": 0.6,
+              "feasible": true,
+              "head_seal": "fixture2",
+              "index": 2,
+              "name": "query_trained37",
+              "ndu": 0.7,
+              "path_units": 37
+            },
+            {
+              "external_ce": 0.5,
+              "feasible": true,
+              "head_seal": "fixture3",
+              "index": 3,
+              "name": "static_initial19",
+              "ndu": 0.5,
+              "path_units": 19
+            },
+            {
+              "external_ce": 0.59,
+              "feasible": true,
+              "head_seal": "fixture4",
+              "index": 4,
+              "name": "static_trained19",
+              "ndu": 0.59,
+              "path_units": 19
+            }
+          ],
+          "hard_reference_ce": 0.5,
+          "phase": "complete_menu_before_selection",
+          "scope": "menu"
+        },
+        {
+          "candidate_count": 5,
+          "evaluation_scope": "two reused development contexts; no generalization claim",
+          "phase": "selection_sealed",
+          "scope": "menu",
+          "selected": {
+            "external_ce": 0.6,
+            "feasible": true,
+            "head_seal": "fixture2",
+            "index": 2,
+            "name": "query_trained37",
+            "ndu": 0.7,
+            "path_units": 37
+          }
+        }
+      ]
+    },
+    {
+      "error": null,
+      "name": "repaired_empty",
+      "returned": {
+        "candidates": [
+          {
+            "external_ce": 0.5,
+            "feasible": false,
+            "head_seal": "fixture0",
+            "index": 0,
+            "name": "derived_bare19",
+            "ndu": 0.5,
+            "path_units": 19
+          },
+          {
+            "external_ce": 0.4,
+            "feasible": false,
+            "head_seal": "fixture1",
+            "index": 1,
+            "name": "query_initial37",
+            "ndu": 0.4,
+            "path_units": 37
+          },
+          {
+            "external_ce": 0.6,
+            "feasible": false,
+            "head_seal": "fixture2",
+            "index": 2,
+            "name": "query_trained37",
+            "ndu": 0.7,
+            "path_units": 37
+          },
+          {
+            "external_ce": 0.5,
+            "feasible": false,
+            "head_seal": "fixture3",
+            "index": 3,
+            "name": "static_initial19",
+            "ndu": 0.5,
+            "path_units": 19
+          },
+          {
+            "external_ce": 0.59,
+            "feasible": false,
+            "head_seal": "fixture4",
+            "index": 4,
+            "name": "static_trained19",
+            "ndu": 0.59,
+            "path_units": 19
+          }
+        ],
+        "hard_reference_ce": 0.9,
+        "original_baseline_replaced": false,
+        "selected": null,
+        "status": "no_feasible_candidate"
+      },
+      "store_calls": [
+        {
+          "candidates": [
+            {
+              "external_ce": 0.5,
+              "feasible": false,
+              "head_seal": "fixture0",
+              "index": 0,
+              "name": "derived_bare19",
+              "ndu": 0.5,
+              "path_units": 19
+            },
+            {
+              "external_ce": 0.4,
+              "feasible": false,
+              "head_seal": "fixture1",
+              "index": 1,
+              "name": "query_initial37",
+              "ndu": 0.4,
+              "path_units": 37
+            },
+            {
+              "external_ce": 0.6,
+              "feasible": false,
+              "head_seal": "fixture2",
+              "index": 2,
+              "name": "query_trained37",
+              "ndu": 0.7,
+              "path_units": 37
+            },
+            {
+              "external_ce": 0.5,
+              "feasible": false,
+              "head_seal": "fixture3",
+              "index": 3,
+              "name": "static_initial19",
+              "ndu": 0.5,
+              "path_units": 19
+            },
+            {
+              "external_ce": 0.59,
+              "feasible": false,
+              "head_seal": "fixture4",
+              "index": 4,
+              "name": "static_trained19",
+              "ndu": 0.59,
+              "path_units": 19
+            }
+          ],
+          "hard_reference_ce": 0.9,
+          "phase": "complete_menu_before_selection",
+          "scope": "menu"
+        },
+        {
+          "candidate_count": 5,
+          "evaluation_scope": "two reused development contexts; no generalization claim",
+          "phase": "selection_sealed",
+          "scope": "menu",
+          "selected": null
+        }
+      ]
+    }
+  ],
+  "gradients": 0,
+  "model_calls": 0,
+  "original_144_or_517_reads": 0,
+  "passed": true,
+  "physical_model_imports": 0,
+  "recovery_wall_seconds": 0.06692465697415173,
+  "role": "logger",
+  "scope": "Pure fake records and the extracted exact select function only; not a training rerun.",
+  "source_commit": "20f4db4dc6886d9387c70ee2f66569eec7a740dd",
+  "source_manifest": "61bf61bad372a410534507ba4d9dab47a022e6b433700b27fe29303dc8004913"
+}

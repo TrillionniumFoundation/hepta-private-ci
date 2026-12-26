@@ -1,0 +1,428 @@
+{
+  "completed": true,
+  "expected_formula_calls": 299652,
+  "expected_successful_cubic_roots": 898652,
+  "formula_entered": 299652,
+  "formula_returned": 299652,
+  "grid_summary": {
+    "cases": [
+      {
+        "M": 8,
+        "N": 64,
+        "case": "correct_M8",
+        "dx": 0.125,
+        "final_rms_error": 0.006395608358523291,
+        "final_sup_error": 0.010553329784145693,
+        "h": 0.015625,
+        "layer_records": 512,
+        "maximum_absolute_value": 0.42368818946895903,
+        "maximum_cubic_residual": 1.1102230246251565e-16,
+        "nodes": 512,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.010553329784145693,
+        "terminal_records": 8,
+        "variant": "correct",
+        "wall_seconds": 0.061461276141926646,
+        "work": {
+          "completed": 512,
+          "derivative_evaluations": 1024,
+          "entered": 512,
+          "equation_evaluations": 1536,
+          "newton_or_bisection_updates": 1024
+        },
+        "worst_location": {
+          "j": 2,
+          "n": 0,
+          "t": 0.0,
+          "x": 0.25
+        }
+      },
+      {
+        "M": 8,
+        "N": 64,
+        "case": "risk_extra_h_M8",
+        "dx": 0.125,
+        "final_rms_error": 0.04403173776255207,
+        "final_sup_error": 0.04867844326905019,
+        "h": 0.015625,
+        "layer_records": 512,
+        "maximum_absolute_value": 0.4486784432690502,
+        "maximum_cubic_residual": 1.1102230246251565e-16,
+        "nodes": 512,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.04867844326905019,
+        "terminal_records": 8,
+        "variant": "risk_extra_h",
+        "wall_seconds": 0.06181536894291639,
+        "work": {
+          "completed": 512,
+          "derivative_evaluations": 1024,
+          "entered": 512,
+          "equation_evaluations": 1536,
+          "newton_or_bisection_updates": 1024
+        },
+        "worst_location": {
+          "j": 2,
+          "n": 0,
+          "t": 0.0,
+          "x": 0.25
+        }
+      },
+      {
+        "M": 8,
+        "N": 64,
+        "case": "reaction_unscaled_M8",
+        "dx": 0.125,
+        "final_rms_error": 0.29359412578650307,
+        "final_sup_error": 0.31761672096594085,
+        "h": 0.015625,
+        "layer_records": 512,
+        "maximum_absolute_value": 0.3547465703188288,
+        "maximum_cubic_residual": 1.7763568394002505e-15,
+        "nodes": 512,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.3267812837513913,
+        "terminal_records": 8,
+        "variant": "reaction_unscaled",
+        "wall_seconds": 0.05758582707494497,
+        "work": {
+          "completed": 512,
+          "derivative_evaluations": 909,
+          "entered": 512,
+          "equation_evaluations": 1421,
+          "newton_or_bisection_updates": 909
+        },
+        "worst_location": {
+          "j": 2,
+          "n": 35,
+          "t": 0.546875,
+          "x": 0.25
+        }
+      },
+      {
+        "M": 16,
+        "N": 256,
+        "case": "correct_M16",
+        "dx": 0.0625,
+        "final_rms_error": 0.0016027424945025987,
+        "final_sup_error": 0.0026309791568804863,
+        "h": 0.00390625,
+        "layer_records": 4096,
+        "maximum_absolute_value": 0.4200867525236987,
+        "maximum_cubic_residual": 1.1102230246251565e-16,
+        "nodes": 4096,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.0026309791568804863,
+        "terminal_records": 16,
+        "variant": "correct",
+        "wall_seconds": 0.2724731599446386,
+        "work": {
+          "completed": 4096,
+          "derivative_evaluations": 8192,
+          "entered": 4096,
+          "equation_evaluations": 12288,
+          "newton_or_bisection_updates": 8192
+        },
+        "worst_location": {
+          "j": 4,
+          "n": 0,
+          "t": 0.0,
+          "x": 0.25
+        }
+      },
+      {
+        "M": 16,
+        "N": 256,
+        "case": "risk_extra_h_M16",
+        "dx": 0.0625,
+        "final_rms_error": 0.04399059132147459,
+        "final_sup_error": 0.0449506935669961,
+        "h": 0.00390625,
+        "layer_records": 4096,
+        "maximum_absolute_value": 0.4446568195150273,
+        "maximum_cubic_residual": 1.1102230246251565e-16,
+        "nodes": 4096,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.0449506935669961,
+        "terminal_records": 16,
+        "variant": "risk_extra_h",
+        "wall_seconds": 0.268528652144596,
+        "work": {
+          "completed": 4096,
+          "derivative_evaluations": 8192,
+          "entered": 4096,
+          "equation_evaluations": 12288,
+          "newton_or_bisection_updates": 8192
+        },
+        "worst_location": {
+          "j": 1,
+          "n": 0,
+          "t": 0.0,
+          "x": 0.0625
+        }
+      },
+      {
+        "M": 16,
+        "N": 256,
+        "case": "reaction_unscaled_M16",
+        "dx": 0.0625,
+        "final_rms_error": 0.30158062831452276,
+        "final_sup_error": 0.36446505603322465,
+        "h": 0.00390625,
+        "layer_records": 4096,
+        "maximum_absolute_value": 0.34836006501680195,
+        "maximum_cubic_residual": 1.7139067942650854e-15,
+        "nodes": 4096,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.381113955048095,
+        "terminal_records": 16,
+        "variant": "reaction_unscaled",
+        "wall_seconds": 0.2735500039998442,
+        "work": {
+          "completed": 4096,
+          "derivative_evaluations": 6237,
+          "entered": 4096,
+          "equation_evaluations": 10333,
+          "newton_or_bisection_updates": 6237
+        },
+        "worst_location": {
+          "j": 4,
+          "n": 220,
+          "t": 0.859375,
+          "x": 0.25
+        }
+      },
+      {
+        "M": 32,
+        "N": 1024,
+        "case": "correct_M32",
+        "dx": 0.03125,
+        "final_rms_error": 0.0004009661994701338,
+        "final_sup_error": 0.0006573067439117897,
+        "h": 0.0009765625,
+        "layer_records": 32768,
+        "maximum_absolute_value": 0.41998714509359836,
+        "maximum_cubic_residual": 1.7763568394002505e-15,
+        "nodes": 32768,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.0006573067439117897,
+        "terminal_records": 32,
+        "variant": "correct",
+        "wall_seconds": 1.1203438767697662,
+        "work": {
+          "completed": 32768,
+          "derivative_evaluations": 44804,
+          "entered": 32768,
+          "equation_evaluations": 77572,
+          "newton_or_bisection_updates": 44804
+        },
+        "worst_location": {
+          "j": 8,
+          "n": 0,
+          "t": 0.0,
+          "x": 0.25
+        }
+      },
+      {
+        "M": 32,
+        "N": 1024,
+        "case": "risk_extra_h_M32",
+        "dx": 0.03125,
+        "final_rms_error": 0.044019298373077734,
+        "final_sup_error": 0.04465848360693181,
+        "h": 0.0009765625,
+        "layer_records": 32768,
+        "maximum_absolute_value": 0.443686174360546,
+        "maximum_cubic_residual": 1.7763568394002505e-15,
+        "nodes": 32768,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.04465848360693181,
+        "terminal_records": 32,
+        "variant": "risk_extra_h",
+        "wall_seconds": 1.1385594790335745,
+        "work": {
+          "completed": 32768,
+          "derivative_evaluations": 47350,
+          "entered": 32768,
+          "equation_evaluations": 80118,
+          "newton_or_bisection_updates": 47350
+        },
+        "worst_location": {
+          "j": 1,
+          "n": 0,
+          "t": 0.0,
+          "x": 0.03125
+        }
+      },
+      {
+        "M": 32,
+        "N": 1024,
+        "case": "reaction_unscaled_M32",
+        "dx": 0.03125,
+        "final_rms_error": 0.3060494480305515,
+        "final_sup_error": 0.38899239649796863,
+        "h": 0.0009765625,
+        "layer_records": 32768,
+        "maximum_absolute_value": 0.34697486227935903,
+        "maximum_cubic_residual": 1.6375789613221059e-15,
+        "nodes": 32768,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.4079911947913501,
+        "terminal_records": 32,
+        "variant": "reaction_unscaled",
+        "wall_seconds": 1.8180492529645562,
+        "work": {
+          "completed": 32768,
+          "derivative_evaluations": 33283,
+          "entered": 32768,
+          "equation_evaluations": 66051,
+          "newton_or_bisection_updates": 33283
+        },
+        "worst_location": {
+          "j": 8,
+          "n": 980,
+          "t": 0.95703125,
+          "x": 0.25
+        }
+      },
+      {
+        "M": 64,
+        "N": 4096,
+        "case": "correct_M64",
+        "dx": 0.015625,
+        "final_rms_error": 0.00010025970665861596,
+        "final_sup_error": 0.00016429969459302862,
+        "h": 0.000244140625,
+        "layer_records": 262144,
+        "maximum_absolute_value": 0.4199955349322667,
+        "maximum_cubic_residual": 2.220446049250313e-16,
+        "nodes": 262144,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.00016429969459302862,
+        "terminal_records": 64,
+        "variant": "correct",
+        "wall_seconds": 4.77551497798413,
+        "work": {
+          "completed": 262144,
+          "derivative_evaluations": 262144,
+          "entered": 262144,
+          "equation_evaluations": 524288,
+          "newton_or_bisection_updates": 262144
+        },
+        "worst_location": {
+          "j": 16,
+          "n": 0,
+          "t": 0.0,
+          "x": 0.25
+        }
+      },
+      {
+        "M": 64,
+        "N": 4096,
+        "case": "risk_extra_h_M64",
+        "dx": 0.015625,
+        "final_rms_error": 0.044028797277116685,
+        "final_sup_error": 0.04465234635069848,
+        "h": 0.000244140625,
+        "layer_records": 262144,
+        "maximum_absolute_value": 0.4434456656361706,
+        "maximum_cubic_residual": 2.7755575615628914e-16,
+        "nodes": 262144,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.04465234635069848,
+        "terminal_records": 64,
+        "variant": "risk_extra_h",
+        "wall_seconds": 4.078507176833227,
+        "work": {
+          "completed": 262144,
+          "derivative_evaluations": 262144,
+          "entered": 262144,
+          "equation_evaluations": 524288,
+          "newton_or_bisection_updates": 262144
+        },
+        "worst_location": {
+          "j": 0,
+          "n": 0,
+          "t": 0.0,
+          "x": 0.0
+        }
+      },
+      {
+        "M": 64,
+        "N": 4096,
+        "case": "reaction_unscaled_M64",
+        "dx": 0.015625,
+        "final_rms_error": 0.3076316277906099,
+        "final_sup_error": 0.3970737425056039,
+        "h": 0.000244140625,
+        "layer_records": 262144,
+        "maximum_absolute_value": 0.34664199267450135,
+        "maximum_cubic_residual": 1.7728873924482969e-15,
+        "nodes": 262144,
+        "raw_layout": "<dddHH: returned value, cubic root, signed cubic residual, updates, equation evaluations",
+        "raw_order": "n=N-1..0, j=0..M-1",
+        "space_time_sup_error": 0.416783345951391,
+        "terminal_records": 64,
+        "variant": "reaction_unscaled",
+        "wall_seconds": 3.826542847789824,
+        "work": {
+          "completed": 262144,
+          "derivative_evaluations": 263133,
+          "entered": 262144,
+          "equation_evaluations": 525277,
+          "newton_or_bisection_updates": 263133
+        },
+        "worst_location": {
+          "j": 16,
+          "n": 4043,
+          "t": 0.987060546875,
+          "x": 0.25
+        }
+      }
+    ],
+    "correct_final_sup_orders": [
+      2.0040265452056394,
+      2.000961127075961,
+      2.0002369885046294
+    ],
+    "empirical_checks_passed": true,
+    "interpretation": "Finite host-F64 manufactured study, not a rigorous convergence/error enclosure",
+    "preregistered_empirical_checks": {
+      "correct_final_error_strictly_decreases": true,
+      "correct_fine_final_error_below_0_01": true,
+      "last_two_observed_orders_in_1_to_3": true,
+      "wrong_reaction_fine_error_exceeds_four_times_correct": true,
+      "wrong_risk_fine_error_exceeds_four_times_correct": true
+    }
+  },
+  "legacy_H1_or_full400_or_model_calls": 0,
+  "local_consistency_rows": 20,
+  "new_scientific_profile": "independent continuous-clock manufactured scheme",
+  "passed": true,
+  "scalar": {
+    "maximum_reference_error": 8.881784197001252e-16,
+    "refusals": 12,
+    "roots": 72
+  },
+  "scientific_wall_seconds": 23.871362541103736,
+  "source_commit": "9e31b15344edcd6b02cc0f368c5b25e3c0c81690",
+  "source_manifest": "d6273ca78b0a1b69cb5ee615e9d5f5a5fcd442549cc90f63f95a8ef276af2629",
+  "work": {
+    "completed": 898652,
+    "derivative_evaluations": 938586,
+    "entered": 898652,
+    "equation_evaluations": 1837238,
+    "newton_or_bisection_updates": 938586
+  }
+}

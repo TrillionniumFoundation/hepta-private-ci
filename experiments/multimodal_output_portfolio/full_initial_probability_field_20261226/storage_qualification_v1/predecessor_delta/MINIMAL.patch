@@ -1,0 +1,264 @@
+--- a/n4_meter.py
++++ b/n4_meter.py
+@@ -49,10 +49,17 @@
+                    "inputs":words(args[2]),"parent_rollout_call":meta["parent"]}
+             request=None
+         else:
++            # The complete request and intent/counter snapshot share one durable
++            # capture. No function may start until capture acknowledgement.
+             self.store.capture(request,{"args":args,"kwargs":kwargs},
++                completed_call={**meta,"role":"before_actual_call",
++                    "call_intent":True,"request":request,"counts":self.record(),
++                    "counter_snapshot_precedes_attempt":True})
++        if label=="q_step":
++            # Tick inputs remain bound to already retained rollout/Step words;
++            # the independent before-call durable intent is unchanged.
++            self.store.event("call_intent",{**meta,"request":request,"counts":self.record(),
++                "tick_request_words":bound})
+-                               completed_call={**meta,"role":"before_actual_call"})
+-        self.store.event("call_intent",{**meta,"request":request,"counts":self.record(),
+-            **({"tick_request_words":bound} if label=="q_step" else {})})
+         counter["attempted"]+=1;self.stack.append(call_id)
+         start=time.monotonic()
+         try:value=function(*args,**kwargs)
+--- a/n4_retention.py
++++ b/n4_retention.py
+@@ -58,6 +58,8 @@
+         self.cap = raw_cap
+         self.sequence = self.capture_sequence = self.captures_retained = 0
+         self.records = {}
++        self.array_cache = {}
++        self.storage_timing = {}
+         self.names = set()
+         self.last_return_sha256 = None
+         self.failed = False
+@@ -66,6 +68,39 @@
+         self.bytes = self.writer.written
+         self.tail_event_bytes = 0
+ 
++    def _measure(self, label, function, *args):
++        row = self.storage_timing.setdefault(label, {"attempted": 0, "returned": 0,
++            "failed": 0, "wall_seconds": 0.0, "cpu_seconds": 0.0})
++        row["attempted"] += 1
++        wall, cpu = time.monotonic(), time.process_time()
++        try:
++            value = function(*args)
++        except BaseException:
++            row["failed"] += 1
++            raise
++        else:
++            row["returned"] += 1
++            return value
++        finally:
++            row["wall_seconds"] += time.monotonic() - wall
++            row["cpu_seconds"] += time.process_time() - cpu
++
++    def timing_report(self):
++        return {"schema": "hepta.natural400.storage-timing.v3",
++            "capture_sequence": self.capture_sequence,
++            "captures_retained": self.captures_retained,
++            "array_cache_entries": len(self.array_cache),
++            "physical_bytes_observed": self.bytes,
++            "store_failed": self.failed, "writer_poisoned": self.writer.poisoned,
++            "writer_closed": self.writer.closed,
++            "array_operations": {k: dict(v) for k, v in self.storage_timing.items()},
++            "frame_operations": {k: dict(v) for k, v in self.writer.timing.items()},
++            "frame_fsync_attempted": self.writer.sync_attempts,
++            "frame_fsync_returned": self.writer.sync_returned,
++            "frames_acknowledged": self.writer.frames_acknowledged,
++            "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
++            "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers."}
++
+     def _refresh(self):
+         self.bytes = max(self.writer.written, (self.root / FILE).stat().st_size)
+ 
+@@ -131,6 +166,7 @@
+                  "computation_returned": completed_call,
+                  "role": "actual_capture_begin_not_a_success_ack"}
+         pending, seen, nodes = {}, {}, []
++        pending_arrays = {}
+         array_count = reused = 0
+         array_keys = set()
+ 
+@@ -149,6 +185,43 @@
+                 pending[key] = len(raw)
+             return key
+ 
++        def array_content(x):
++            nonlocal reused
++            # Only exact unstructured metadata-free C-order F64 words use this
++            # cache. No object id, writeable flag, or claimed owner seal is trusted.
++            eligible = (x.dtype == np.dtype("<f8") and x.dtype.metadata is None
++                        and x.dtype.fields is None and x.flags.c_contiguous)
++            if eligible:
++                def read_words():
++                    raw_words = x.tobytes(order="C")
++                    return raw_words, hashlib.sha256(raw_words).hexdigest()
++                raw_words, word_sha = self._measure("fresh_F64_words_and_hash", read_words)
++                word_key = (x.dtype.str, tuple(x.shape), word_sha)
++                prior = pending_arrays.get(word_key, self.array_cache.get(word_key))
++                if prior is not None:
++                    key, length = prior
++                    if pending.get(key, self.records.get(key)) != length:
++                        raise OSError("Array cache must reference committed or current-frame content")
++                    reused += 1
++                    row = self.storage_timing.setdefault("npy_cache_hit", {"attempted": 0,
++                        "returned": 0, "failed": 0, "wall_seconds": 0.0, "cpu_seconds": 0.0})
++                    row["attempted"] += 1; row["returned"] += 1
++                    return key, length
++                # Serialize the very words just hashed, rather than read the
++                # mutable caller array a second time.
++                saved = np.frombuffer(raw_words, dtype="<f8").reshape(x.shape)
++            else:
++                word_key, saved = None, x
++            def serialize():
++                stream = io.BytesIO()
++                np.save(stream, saved, allow_pickle=False)
++                return stream.getvalue()
++            raw = self._measure("numpy_save", serialize)
++            key = intern("npy", raw)
++            if word_key is not None:
++                pending_arrays[word_key] = (key, len(raw))
++            return key, len(raw)
++
+         def walk(x, depth=0):
+             nonlocal array_count
+             if depth > 256:
+@@ -185,13 +258,10 @@
+                 if type(x) is np.ndarray:
+                     if x.dtype.hasobject:
+                         raise TypeError("Object array cannot be retained")
++                    key, raw_length = array_content(x)
+-                    stream = io.BytesIO()
+-                    np.save(stream, x, allow_pickle=False)
+-                    raw = stream.getvalue()
+-                    key = intern("npy", raw)
+                     array_count += 1
+                     array_keys.add(key)
++                    row = {"kind": "array", "content": key, "bytes": raw_length,
+-                    row = {"kind": "array", "content": key, "bytes": len(raw),
+                            "dtype": x.dtype.str, "shape": list(x.shape)}
+                 elif type(x) is dict:
+                     row = {"kind": "dict", "items": [[walk(k, depth + 1), walk(v, depth + 1)]
+@@ -237,6 +307,7 @@
+             self._failure("capture", name, completed_call, error)
+             raise
+         self.records.update(pending)
++        self.array_cache.update(pending_arrays)
+         self.last_return_sha256 = receipt["manifest_sha256"]
+         self.captures_retained += 1
+         self._refresh()
+--- a/n4_return_pack.py
++++ b/n4_return_pack.py
+@@ -6,6 +6,7 @@
+ from pathlib import Path
+ import re
+ import struct
++import time
+ from fractions import Fraction
+ import n4_fraction
+ 
+@@ -111,9 +112,10 @@
+         self.poisoned = False
+         self.closed = False
+         self.sync_attempts = self.sync_returned = self.frames_acknowledged = 0
++        self.timing = {}
+         try:
+             self._write_all(MAGIC)
++            self._timed("header_fsync", self._sync, self.fd)
+-            self._sync(self.fd)
+             if _read_exact(self.fd, len(MAGIC), 0) != MAGIC:
+                 raise OSError("Aggregate header readback differs")
+         except BaseException:
+@@ -122,7 +124,27 @@
+             finally: self.closed = True
+             raise
+ 
++    def _timed(self, label, function, *args):
++        row = self.timing.setdefault(label, {"attempted": 0, "returned": 0,
++            "failed": 0, "wall_seconds": 0.0, "cpu_seconds": 0.0})
++        row["attempted"] += 1
++        wall, cpu = time.monotonic(), time.process_time()
++        try:
++            value = function(*args)
++        except BaseException:
++            row["failed"] += 1
++            raise
++        else:
++            row["returned"] += 1
++            return value
++        finally:
++            row["wall_seconds"] += time.monotonic() - wall
++            row["cpu_seconds"] += time.process_time() - cpu
++
+     def _write_all(self, raw):
++        return self._timed("write_all", self._write_raw, raw)
++
++    def _write_raw(self, raw):
+         at = 0
+         while at < len(raw):
+             stop = min(len(raw), at + 65536)
+@@ -176,9 +198,7 @@
+         self.new_records += 1
+         return key
+ 
++    def _commit_metadata(self, metadata):
+-    def finish(self, metadata):
+-        if self.closed or self.poisoned or not self.open_frame:
+-            raise RuntimeError("Only a complete active frame may be finalized")
+         manifest = dict(metadata)
+         manifest.update(frame_sequence=self.sequence, begin_sha256=self.begin_sha,
+                         frame_prefix_bytes=self.written - self.start,
+@@ -187,21 +207,31 @@
+         raw = compact(manifest)
+         if len(raw) > MAX_CAPTURE_META:
+             raise ValueError("Commit metadata exceeds its bound")
++        return manifest, raw
++
++    def _verify_current_frame(self):
++        length = self.written - self.start
++        actual = hashlib.sha256()
++        at = 0
++        while at < length:
++            piece = _read_exact(self.fd, min(1 << 20, length - at), self.start + at)
++            actual.update(piece)
++            at += len(piece)
++        if actual.digest() != self.digest.digest() or os.fstat(self.fd).st_size != self.written:
++            raise OSError("Current aggregate frame readback or extent differs")
++        return length
++
++    def finish(self, metadata):
++        if self.closed or self.poisoned or not self.open_frame:
++            raise RuntimeError("Only a complete active frame may be finalized")
++        manifest, raw = self._timed("commit_metadata", self._commit_metadata, metadata)
+         try:
+             self._push(RECORD.pack(COMMIT, len(raw), hashlib.sha256(raw).digest()))
+             self._push(raw)
+             self.sync_attempts += 1
++            self._timed("frame_fsync", self._sync, self.fd)
+-            self._sync(self.fd)
+             self.sync_returned += 1
++            length = self._timed("frame_readback_and_hash", self._verify_current_frame)
+-            length = self.written - self.start
+-            actual = hashlib.sha256()
+-            at = 0
+-            while at < length:
+-                piece = _read_exact(self.fd, min(1 << 20, length - at), self.start + at)
+-                actual.update(piece)
+-                at += len(piece)
+-            if actual.digest() != self.digest.digest() or os.fstat(self.fd).st_size != self.written:
+-                raise OSError("Current aggregate frame readback or extent differs")
+         except BaseException:
+             self.poisoned = True
+             raise
+--- a/run_initial_fulltree.py
++++ b/run_initial_fulltree.py
+@@ -141,6 +141,8 @@
+         if store is not None:
+             try:store.close()
+             except BaseException as e:report_error(errors,"store_close",e)
++            try:write_json(out/"STORAGE_TIMING.original.json",store.timing_report())
++            except BaseException as e:report_error(errors,"storage_timing_retention",e)
+         try:write_json(out/"ACTUAL_COUNTS.json",{"setup":dict(setup),"counts":counts,
+             "null_means_not_observed":True,"planned_counts_are_not_actual_counts":True})
+         except BaseException as e:report_error(errors,"counts",e)

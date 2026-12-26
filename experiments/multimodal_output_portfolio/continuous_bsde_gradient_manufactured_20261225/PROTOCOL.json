@@ -1,0 +1,245 @@
+{
+  "profile": "continuous_bsde_gradient_manufactured_20261225_v1",
+  "status": "source_only_not_scientifically_executed",
+  "parent_theory_commit": "aff8358511f06df758b65dcf24e698bd4a74ec2d",
+  "purpose": "Six parameter channels of a bounded periodic rho=kappa=0 BSDE example: continuous Fourier, finite-graph eigenvalue, local tangent/transpose adjoint and two-step central-difference comparisons.",
+  "inputs": {
+    "parameter_order": [
+      "encoder",
+      "drift",
+      "sigma",
+      "reward",
+      "head",
+      "policy"
+    ],
+    "theta": [
+      0.25,
+      -0.35,
+      0.2,
+      0.15,
+      -0.2,
+      0.3
+    ],
+    "context": 0.7,
+    "parameter_box": [
+      -2,
+      2
+    ],
+    "context_box": [
+      -2,
+      2
+    ],
+    "T": 1,
+    "A": 0.25,
+    "beta": 0.5,
+    "external_eta": 1,
+    "rho": 0,
+    "kappa": 0,
+    "grids": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "dx": "2*pi/M",
+    "N": "M*M//16",
+    "h": "T/N",
+    "policy": "a=tanh(theta_policy), constant in state and time",
+    "encoder": "x0=context+0.4*tanh(theta_encoder)",
+    "drift": "0.15*tanh(theta_drift)+0.12*a",
+    "sigma": "0.55+0.08*tanh(theta_sigma)+0.06*a",
+    "reward": "0.05*tanh(theta_reward)-0.02*a*a",
+    "terminal_phi": "1+(0.15+0.04*tanh(theta_head))*cos(x)+(0.07-0.02*tanh(theta_head))*sin(2*x)+0.03*cos(3*x)",
+    "phi_real_bounds": [
+      0.69,
+      1.31
+    ],
+    "terminal_reward": "-log(phi)/beta",
+    "external_moment_threshold": 1,
+    "optimization": "None. Report the fixed moment threshold; do not select parameters or adjust it."
+  },
+  "graph": {
+    "stencil": "factor*(p_minus*u[j-1]+p_zero*u[j]+p_plus*u[j+1]), periodic",
+    "factor": "exp(-alpha*reward*h)",
+    "p_pm": "h*sigma^2/(2*dx^2) +/- h*drift/(2*dx)",
+    "p_zero": "1-h*sigma^2/dx^2",
+    "alpha": {
+      "ndu": 0.5,
+      "external": 1
+    },
+    "terminal": {
+      "ndu": "phi",
+      "external": "phi^2"
+    },
+    "CFL": "Complete admitted box and FD sides: |drift|<=.27, .41<=sigma<=.69, dx<.5, sigma^2-|drift|*dx>.1681-.135>0 and h*sigma^2/dx^2<4*.69^2/9<1. Real proof, not an IEEE enclosure.",
+    "encoder_readout": "Exact real finite-band reconstruction and derivative; K3/K6 with M>=16>2K. Signed weights are not probabilities.",
+    "failure": "Nonfinite coefficients, negative stencil probabilities or nonpositive/nonfinite computed moments fail. No clamping."
+  },
+  "order": [
+    "Three pure fake-writer cases before all numerical references: partial progress, zero progress, exception. Save full fake call/prefix/progress rows before assertions; no scientific ledger calls.",
+    "2 continuous references",
+    "M ascending; ndu then external: forward+tangent, good adjoint, finite reference, retention, comparison",
+    "coordinate0..5; step2e-5 then1e-5; minus thenplus; ndu thenexternal: 48 value-only forwards, 24 saved central comparisons",
+    "omissions encoder/drift/sigma/reward/head/policy; ndu thenexternal: 12 bad reverses of saved M32 traces, 144 saved FD witnesses, no additional forwards",
+    "1 continuous phi^3 credit reference, saved witness then checks",
+    "18 admission/ownership/quota refusals, rows before checks",
+    "pre-work-gate full result, exact entered/completed count assertions, final passed result"
+  ],
+  "references": {
+    "continuous": "Independent finite Fourier convolution and Brownian characteristic function, with independent parameter-map derivatives.",
+    "finite_graph": "Independent complex eigenvalue powers and derivative, no local grid iteration.",
+    "fourier_truncation": "None; finite trigonometric polynomial.",
+    "arithmetic": "Python binary64/math/complex. No directed interval or libm-certified real bounds.",
+    "third_moment": "One continuous phi^3 reference for credit distinction; not a third grid objective."
+  },
+  "matrix": {
+    "base_graphs": 8,
+    "forward_calls": 56,
+    "tangent_calls": 8,
+    "good_adjoint_calls": 8,
+    "omission_adjoint_calls": 12,
+    "total_adjoint_calls": 20,
+    "reference_calls": 11,
+    "finite_gradient_coordinates_per_quantity": 48,
+    "FD_grid": 32,
+    "FD_steps": [
+      2e-05,
+      1e-05
+    ],
+    "FD_parameter_points": 24,
+    "FD_forward_calls": 48,
+    "FD_scalar_comparisons": 24,
+    "omission_pairs": 12,
+    "omission_FD_witnesses": 144,
+    "refusals": 18,
+    "refusal_labels": [
+      "length",
+      "bool_parameter",
+      "nan_parameter",
+      "inf_parameter",
+      "parameter_box",
+      "parameter_string",
+      "nan_context",
+      "context_box",
+      "bool_context",
+      "small_grid",
+      "other_grid",
+      "bool_grid",
+      "kind",
+      "owner",
+      "shape",
+      "omission",
+      "work_quota",
+      "raw_quota"
+    ]
+  },
+  "gates": {
+    "scaled_error": "abs(a-b)/max(1,abs(a),abs(b))",
+    "finite_value_and_gradient": 8e-11,
+    "tangent_adjoint": 2e-11,
+    "FD": 3e-08,
+    "continuous_value_absolute": "<=4/M^2 for moment and utility",
+    "continuous_gradient_absolute": "<=16/M^2 for moment and utility gradients",
+    "reference_imaginary": 8e-11,
+    "omission": "Designated coordinate has a stored FD witness with bad error >max(10*good_error,1e-7).",
+    "credit_expectation_gap": ">1e-8",
+    "ndu_minus_external_ce": ">1e-8",
+    "interpretation": "Fixed numerical acceptance thresholds, not certified universal IEEE error bounds.",
+    "adaptation": false
+  },
+  "work": {
+    "exact_entered_and_completed": {
+      "forward_calls": 56,
+      "tangent_calls": 8,
+      "adjoint_calls": 20,
+      "reference_calls": 11,
+      "coefficient_evaluations": 56,
+      "stencil_cells": 397824,
+      "tangent_cells": 1797120,
+      "adjoint_cells": 324096,
+      "terminal_points": 2016,
+      "readout_points": 2016
+    },
+    "special_math_cap": 200000,
+    "special_math": "actual wrapped sin/cos/tanh/exp/log/fsum/complex_integer_power calls",
+    "scalar_arithmetic": "Ordinary additions/multiplications and serialization are not individually called measured FLOPs; actual wall/CPU and bytes include their cost.",
+    "FD_overhead": "Value-only FD forward still builds local terminal derivatives in the shared routine, but propagates no tangent fields; overhead is in terminal/math counts and actual runtime.",
+    "completion": "Numerical completion is separate from successful disk retention; all returned results are saved before acceptance."
+  },
+  "resources": {
+    "workers": 1,
+    "dependencies": "Python standard library only",
+    "host": "rog native, never labelled Colab/Kaggle",
+    "h_request": {
+      "executable": "/usr/bin/python3",
+      "nice": 15,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "timeout_seconds": 180
+    },
+    "child_cpu": [
+      100,
+      105
+    ],
+    "child_address_space_bytes": 805306368,
+    "child_file_size_bytes": 67108864,
+    "cooperative_seconds": 110,
+    "parent_wait_after_Popen_seconds": 120,
+    "kill_wait_seconds": 5,
+    "raw_science_store_bytes": 67108864,
+    "post_archive_transport_bytes": 33554432,
+    "clock_scope": "Popen wait is not total entry wall. Outer h enforces180s; child actual limits are read back.",
+    "failure": "No automatic retry; preserve first failure, timeout, all bytes/prefix, counts and oversized original ZIP. New source/protocol needs new reviewed publication."
+  },
+  "retention": {
+    "primal": "u [N+1,M], du [N+1,6,M] for tangent calls, little-endian F64; complete saved prefixes only",
+    "adjoint": "all20 returned reverse arrays [N+1,M], final-grid-to-terminal order",
+    "references": "all complex terms/derivative terms, values, gradients and work",
+    "comparisons": "raw arrays first, then derived comparison/refusal/witness row, then assertion",
+    "failure_IO": "Store has bounded raw quota; exception metadata attempts a separate small file. OS failure may leave only a prefix. Never call a failed write durable.",
+    "archive": "all output+source, manifest, CRC and every SHA; preserve original even if32MiB transport gate fails",
+    "raw_short_write": "write_all loops positive partial writes; zero/None/non-integer/oversized progress fails. Accepted prefix bytes are accounted as returned; completed layer advances only after both u and optional du buffers are complete. Fsync/durable retention remains separate."
+  },
+  "exclusions": [
+    "No nonzero rho/kappa credit-mass qualification.",
+    "No state-dependent policy chain, reset/first-passage/jump/discrete gate/full400 physics.",
+    "No models, datasets, natural media, unknown-target learning, old validation/confirmation, training or optimizer/KKT success.",
+    "No old clock experiment repeated.",
+    "No empirical generation or global neural optimality claim."
+  ],
+  "storage": "Existing Git repository project exception. Root publishes; original archive retained on authorized ROG. No Library save implied.",
+  "source_revision": {
+    "candidate": 2,
+    "parent_manifest_sha256": "66cda798c66bdb4c092a7c97258a14efe93369caa5e98202763cc4c139b28005",
+    "kind": "raw-write retention only plus three declared pure fake-writer cases",
+    "scientific_matrix_changed": false
+  },
+  "pure_raw_write_qualification": {
+    "cases": 3,
+    "labels": [
+      "partial",
+      "zero",
+      "exception"
+    ],
+    "input_hex": "616263646566",
+    "plans": [
+      [
+        2,
+        1,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        "exception"
+      ]
+    ],
+    "expected_virtual_attempts": 7,
+    "expected_accepted_bytes": 10,
+    "scientific_kernel_calls": 0,
+    "scope": "Fake writer only; no OS fault injection. None/non-integer/nonpositive/oversized returned progress is also rejected by the helper's explicit type/range guard, but not a separate executed fixture."
+  }
+}

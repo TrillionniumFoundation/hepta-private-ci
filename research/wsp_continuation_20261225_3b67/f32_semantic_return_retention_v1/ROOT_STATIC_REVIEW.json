@@ -1,0 +1,27 @@
+{
+  "schema": "hepta-f32-return-retention-root-review-v1",
+  "source_manifest_sha256": "66cdcf38631e4842358fd32a70662f8074df8b8ef33d417cc7df6db9d52ae00e",
+  "executor_manifest_sha256": "6cfd91e6e11582b18407905b5f934195dcf5b7880b557dc5b5fd22b23c030029",
+  "root_reviewed": [
+    "Complete ReturnPrefix source and minimal patch",
+    "Complete QUALIFY.py, execute_once.py, fixed protocol and plan",
+    "Full new SEMANTIC_HEAD.py reconstructed exactly from original plus minimal patch"
+  ],
+  "patch_reconstruction_match": true,
+  "outcome": "Approved for one fixed stdlib-only qualification after immutable publication and readback",
+  "scope": "Persist actual returned element words before original content/semantic checks. Complete means retained, not accepted.",
+  "expected": {
+    "cases": 12,
+    "virtual_calls": 25,
+    "virtual_returns": 24,
+    "complete_returns": 22,
+    "admission_refusals": 2
+  },
+  "limits": [
+    "Capture-byte limit is checked after capture; not a bound on capture peak memory",
+    "No arbitrary Tensor-storage, SIGKILL, new Torch/model or general rollback guarantee",
+    "Requested child resource limits do not retroactively resolve old eta CPU anomaly"
+  ],
+  "original_scientific_replays": 0,
+  "source_review_executions": 0
+}

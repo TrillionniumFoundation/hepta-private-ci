@@ -1,0 +1,127 @@
+--- a/hepta/hia_safe_core.py
++++ b/hepta/hia_safe_core.py
+@@ -44,1 +44,3 @@
+-ARTIFACT_PROFILE_V3 = "hia.safe-core.unsigned-acyclic-single-borrow-word64.supplied-elf.x86_64.v3"
++ARTIFACT_PROFILE_V3 = "hia.safe-core.unsigned-acyclic-single-borrow-word64.supplied-elf.x86_64.v3"
++PROFILE_V4 = "hia.safe-core.scalar-u32-constant-lshr.x86_64.v1"
++ARTIFACT_PROFILE_V4 = "hia.safe-core.scalar-u32-constant-lshr.supplied-elf.x86_64.v1"
+@@ -74,1 +76,5 @@
+-OPERATIONS_V3 = OPERATIONS | WORD_MEMORY.keys()
++OPERATIONS_V3 = OPERATIONS | WORD_MEMORY.keys()
++# Isolated opt-in candidate: existing unsigned scalar arithmetic plus literal
++# u32 logical right shifts. No memory, calls, signed values or variable counts.
++WIDTHS_V4 = {"u32": 32, "u64": 64, "bool": 1}
++OPERATIONS_V4 = (OPERATIONS - {"buffer.len", "buffer.load", "buffer.store"}) | {"int.shr.checked"}
+@@ -175,5 +181,6 @@
+-    require(type(profile_version) is int and profile_version in (1, 2, 3),
+-            "Safe Core profile_version must be exactly 1, 2 or 3")
+-    return {1: (PROFILE, ARTIFACT_PROFILE, WIDTHS),
+-            2: (PROFILE_V2, ARTIFACT_PROFILE_V2, WIDTHS_V2),
+-            3: (PROFILE_V3, ARTIFACT_PROFILE_V3, WIDTHS_V2)}[profile_version]
++    require(type(profile_version) is int and profile_version in (1, 2, 3, 4),
++            "Safe Core profile_version must be exactly 1, 2, 3 or 4")
++    return {1: (PROFILE, ARTIFACT_PROFILE, WIDTHS),
++            2: (PROFILE_V2, ARTIFACT_PROFILE_V2, WIDTHS_V2),
++            3: (PROFILE_V3, ARTIFACT_PROFILE_V3, WIDTHS_V2),
++            4: (PROFILE_V4, ARTIFACT_PROFILE_V4, WIDTHS_V4)}[profile_version]
+@@ -198,1 +205,5 @@
+-    loan_count = sum(p["type"] in LOANS for p in fn["params"])
++    loan_count = sum(p["type"] in LOANS for p in fn["params"])
++    if profile_version == 4:
++        require(loan_count == 0 and foreign_buffer_exports == () and
++                set(fn["effects"]) <= {"trap"},
++                "constant-shift scalar profile excludes all borrowed/storage effects")
+@@ -213,5 +224,18 @@
+-    for block in blocks.values():
+-        types.extend(p["type"] for p in block["params"])
+-        for op in block["ops"]:
+-            require(op["op"] in (OPERATIONS_V3 if profile_version == 3 else OPERATIONS),
+-                    "operation lies outside Safe Core: " + op["op"])
++    for block in blocks.values():
++        types.extend(p["type"] for p in block["params"])
++        local_constants = {}
++        allowed = (OPERATIONS_V4 if profile_version == 4 else
++                   OPERATIONS_V3 if profile_version == 3 else OPERATIONS)
++        for op in block["ops"]:
++            require(op["op"] in allowed,
++                    "operation lies outside Safe Core: " + op["op"])
++            if profile_version == 4 and op["op"] == "int.shr.checked":
++                require(len(op["args"]) == 2 and len(op["out"]) == 1 and
++                        op["out"][0]["type"] == "u32" and
++                        op["args"][1] in local_constants,
++                        "shift requires a preceding local u32 literal count")
++                count_type, count = local_constants[op["args"][1]]
++                require(count_type == "u32" and type(count) is int and 0 <= count < 32,
++                        "constant u32 shift count must be exactly 0..31")
++            if op["op"] == "const" and len(op["out"]) == 1:
++                local_constants[op["out"][0]["name"]] = (op["out"][0]["type"], op["attrs"]["value"])
+@@ -221,1 +245,2 @@
+-    require(all(t in widths or t in LOANS for t in types), "type lies outside Safe Core")
++    require(all(t in widths or (profile_version != 4 and t in LOANS) for t in types),
++            "type lies outside Safe Core")
+@@ -518,2 +543,7 @@
+-                elif name == "int.mul.wrap":
+-                    value = self.normalized(args[0] * args[1], typ)
++                elif name == "int.mul.wrap":
++                    value = self.normalized(args[0] * args[1], typ)
++                elif name == "int.shr.checked":
++                    # Source semantics use the full unsigned count, not x86
++                    # masked CL. Profile 4 independently admits only u32 literals.
++                    value = self.normalized(z.LShR(args[0], args[1]), typ)
++                    trap = z.UGE(args[1], self.bv(self.widths[typ]))
+@@ -720,1 +750,2 @@
+-                       selfhost_u32_arithmetic_forms=hia_source_u32_calls)
++                       selfhost_u32_arithmetic_forms=hia_source_u32_calls,
++                       constant_shr32_forms=profile_version == 4)
+@@ -774,2 +805,6 @@
+-        if profile_version == 3 and complete:
+-            claims.update(WORD_MEMORY_CLAIMS)
++        if profile_version == 3 and complete:
++            claims.update(WORD_MEMORY_CLAIMS)
++        if profile_version == 4 and complete:
++            claims.update(u32_literal_logical_right_shift_refinement_checked=True,
++                          variable_count_shift_refinement_proved=False,
++                          agent_service_profile_issued=False)
+--- a/hepta/hia_safe_core_x64.py
++++ b/hepta/hia_safe_core_x64.py
+@@ -30,2 +30,2 @@
+-def decode(data, *, selfhost_scalar_forms=False, word_memory_forms=False, selfhost_u32_forms=False,
+-           selfhost_u32_arithmetic_forms=False):
++def decode(data, *, selfhost_scalar_forms=False, word_memory_forms=False, selfhost_u32_forms=False,
++           selfhost_u32_arithmetic_forms=False, constant_shr32_forms=False):
+@@ -41,1 +41,2 @@
+-    result, pc = {}, 0
++    require(type(constant_shr32_forms) is bool, "explicit constant-shift instruction profile required")
++    result, pc = {}, 0
+@@ -186,1 +187,6 @@
+-        elif opcode == 0xf7:
++        elif constant_shr32_forms and rex == 0x48 and opcode == 0xd3:
++            # Exact direct-emitter spelling SHR RAX,CL. Do not admit SAR,
++            # memory operands, other widths, or another destination register.
++            require(take(1) == b"\xe8", "only the reviewed SHR RAX,CL form is admitted")
++            op, args = "shr_rax_cl_literal32", ()
++        elif opcode == 0xf7:
+@@ -226,1 +232,1 @@
+-                 selfhost_u32_arithmetic_forms=False):
++                 selfhost_u32_arithmetic_forms=False, constant_shr32_forms=False):
+@@ -230,1 +236,2 @@
+-                           selfhost_u32_arithmetic_forms=selfhost_u32_arithmetic_forms)
++                           selfhost_u32_arithmetic_forms=selfhost_u32_arithmetic_forms,
++                           constant_shr32_forms=constant_shr32_forms)
+@@ -429,1 +436,15 @@
+-                elif op == "setcc":
++                elif op == "shr_rax_cl_literal32":
++                    # Read the complete pre-instruction RCX word. This candidate
++                    # rejects symbolic or out-of-range counts rather than using
++                    # the ISA modulo mask to justify a source-level checked shift.
++                    literal = z.simplify(regs[1])
++                    require(z.is_bv_value(literal) and 0 <= literal.as_long() < 32,
++                            "SHR count is not an exact 0..31 constant in this machine state")
++                    count = literal.as_long()
++                    if count:
++                        old = regs[0]
++                        regs[0] = z.simplify(z.LShR(old, count))
++                        state.flags = {"zf": regs[0] == 0,
++                                       "cf": z.Extract(count - 1, count - 1, old) == 1}
++                    # A zero hardware shift preserves destination and flags.
++                elif op == "setcc":

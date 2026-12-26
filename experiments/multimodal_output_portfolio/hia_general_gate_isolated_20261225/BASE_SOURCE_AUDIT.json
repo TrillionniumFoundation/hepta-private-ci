@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.hia.isolated-shr.source-audit.v1",
+  "base_repository": "TrillionniumFoundation/Hepta",
+  "base_commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+  "existing_source_identities": [
+    {
+      "path": "hepta/hia_safe_core.py",
+      "bytes": 57903,
+      "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78",
+      "git_blob": "e62d8129074ca80572cb45eb6adcaef41a7e3506",
+      "listed_git_blob": "e62d8129074ca80572cb45eb6adcaef41a7e3506",
+      "listed_match": true
+    },
+    {
+      "path": "hepta/hia_safe_core_x64.py",
+      "bytes": 27292,
+      "sha256": "dc28de7fed8e351147e6d976f93faebb14ac105b585b81ee96094a907a0058d9",
+      "git_blob": "e12e554bc0bec28f6c9e6fdbf2a7b68aa3811f84",
+      "listed_git_blob": "e12e554bc0bec28f6c9e6fdbf2a7b68aa3811f84",
+      "listed_match": true
+    },
+    {
+      "path": "hepta/hia_program_native.py",
+      "bytes": 57791,
+      "sha256": "6af8724c9127b1357ec1d3906f5d5e0a732736fb8f5361b0237c82612dfc592c",
+      "git_blob": "67cb639eb41d309898cbcda7a1db42042cb4f4b2",
+      "listed_git_blob": "67cb639eb41d309898cbcda7a1db42042cb4f4b2",
+      "listed_match": true
+    },
+    {
+      "path": "hepta/hia_machine_x64.py",
+      "bytes": 15167,
+      "sha256": "545b1f8a1a302cb70d30e6432af2b565c9a787454f5286c467fe1a7f0bbaa121",
+      "git_blob": "18c19c5424406c246ce7ca979a83d91581b839e1",
+      "listed_git_blob": "18c19c5424406c246ce7ca979a83d91581b839e1",
+      "listed_match": true
+    },
+    {
+      "path": "hepta/hia_safe_core_elf.py",
+      "bytes": 23510,
+      "sha256": "f3388eb091a0d8bc15caac3eed450d4aa57dc787c04dae6d0119662124b5f257",
+      "git_blob": "fb0357bc2f98fa64328a1712590cf0a139ea0669",
+      "listed_git_blob": "fb0357bc2f98fa64328a1712590cf0a139ea0669",
+      "listed_match": true
+    },
+    {
+      "path": "hepta/hia_safe_core_loaded.py",
+      "bytes": 17158,
+      "sha256": "1e91d6358d3f2d8874fb72d3a310fa55bc4d4f8c6e82d475d19f38eacb0ec6a1",
+      "git_blob": "8a585550d62ac72f293534fc3130e1ec3d74f27f",
+      "listed_git_blob": "8a585550d62ac72f293534fc3130e1ec3d74f27f",
+      "listed_match": true
+    },
+    {
+      "path": "hepta/hia_core_admission_sources.py",
+      "bytes": 2569,
+      "sha256": "0d904f4b9b57de2e958e7c09f767a070e1c155efef8edf4af9d9bf0ff3964ca5",
+      "git_blob": "4ad096382fb4c1e36e5e5fd778fc13276ab97abd",
+      "listed_git_blob": "4ad096382fb4c1e36e5e5fd778fc13276ab97abd",
+      "listed_match": true
+    },
+    {
+      "path": "docs/HIA_SAFE_CORE_MACHINE_VALIDATION.md",
+      "bytes": 17414,
+      "sha256": "a3907ed1290fdea13e9803514d74617a68d7732671406029c4a87b9e81236d7e",
+      "git_blob": "079670aec9ffd59c8bee858797fa5e29b0edead5",
+      "listed_match": null
+    }
+  ],
+  "new_read_identity": [
+    {
+      "path": "hepta/hia_agent_assembly.py",
+      "bytes": 38179,
+      "sha256": "2c7c2a62ec3a118f7118bc586adc6dd53ce38c9a51f7997548a0f887c9b6f2a7"
+    },
+    {
+      "path": "hepta/hia_default_native_pin.py",
+      "bytes": 97,
+      "sha256": "5cc6c54f6f380372159bc19c605c86313ac308a3bb0929dd77484c4f1e6c2448"
+    },
+    {
+      "path": "hepta/native_mapping_identity.py",
+      "bytes": 5583,
+      "sha256": "e85114ea20081dc97ccca299e80a954c3c2165de63d22b776948a1c4001ff010"
+    },
+    {
+      "path": "hepta/hia_core_emitter_selection.py",
+      "bytes": 9835,
+      "sha256": "de87f0103c4d8f462cb1053e3f2fddfca0c65b787b918549f2e692ab46081644"
+    }
+  ],
+  "observation": "MUL/Core/IMUL already exist; immediate C1 decode does not cover producer D3/CL",
+  "previously_loaded_service_unchanged": true,
+  "previous_service_catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "source_review_not_runtime_upgrade": true,
+  "dependencies_not_fully_rereviewed": true,
+  "static_construction_failure": {
+    "stage": "source_text_construction",
+    "error": "nonunique patch anchor explicit_machine_profile",
+    "scientific_calls": 0,
+    "source_files_written": 0,
+    "overlay_store_committed": false
+  },
+  "patch_operations": [
+    {
+      "path": "hepta/hia_safe_core.py",
+      "label": "separate_candidate_profile_identity"
+    },
+    {
+      "path": "hepta/hia_safe_core.py",
+      "label": "scoped_core_inventory"
+    },
+    {
+      "path": "hepta/hia_safe_core.py",
+      "label": "profile_configuration"
+    },
+    {
+      "path": "hepta/hia_safe_core.py",
+      "label": "no_new_memory_authority"
+    },
+    {
+      "path": "hepta/hia_safe_core.py",
+      "label": "literal_shift_admission"
+    },
+    {
+      "path": "hepta/hia_safe_core.py",
+      "label": "no_internal_borrowed_types"
+    },
+    {
+      "path": "hepta/hia_safe_core.py",
+      "label": "independent_core_full_count_semantics"
+    },
+    {
+      "path": "hepta/hia_safe_core.py",
+      "label": "explicit_machine_profile"
+    },
+    {
+      "path": "hepta/hia_safe_core.py",
+      "label": "scope_claims"
+    },
+    {
+      "path": "hepta/hia_safe_core_x64.py",
+      "label": "decoder_opt_in_argument"
+    },
+    {
+      "path": "hepta/hia_safe_core_x64.py",
+      "label": "strict_boolean_selection"
+    },
+    {
+      "path": "hepta/hia_safe_core_x64.py",
+      "label": "exact_d3_form"
+    },
+    {
+      "path": "hepta/hia_safe_core_x64.py",
+      "label": "executor_opt_in_argument"
+    },
+    {
+      "path": "hepta/hia_safe_core_x64.py",
+      "label": "decode_parameter_threading"
+    },
+    {
+      "path": "hepta/hia_safe_core_x64.py",
+      "label": "literal_machine_shift_and_flags"
+    }
+  ],
+  "compiler_calls": 0,
+  "native_calls": 0,
+  "solver_calls": 0,
+  "rog_calls": 0
+}

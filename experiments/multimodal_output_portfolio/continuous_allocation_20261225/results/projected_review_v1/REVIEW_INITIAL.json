@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.continuous-allocation.projected-independent-review.v1",
+  "status": "two_pre_freeze_corrections_requested",
+  "review_type": "read-only source and mathematics; no qualification executed",
+  "reviewed_initial_draft_sha256": {
+    "projected_search.py": "467da4b7d6f5392e58b032963c43333fccfe01c434d0e0687c3d85b054f89e76",
+    "allocation_study.py": "4cb8bfdf1a5ee76002d83bee82ba8fc22b4650257ab2bfe2866f7b3662d8027b",
+    "train_allocation.py": "48f18802532bbfcd1e9b61b789531e449d9af119272539a5942d5cca36e84fbb",
+    "verify_projected_search.py": "52e1a08f5771ec238e7d43d0e562333ee318b04541be524eb65cdb1904933ef5",
+    "evaluate_allocation.py": "342781061b259745b66510a25b707a5261389ed196473bc864a20d250da12e91",
+    "SEARCH_PROTOCOL.json": "f586a0d97fd071d020b7e05b5b7df8e6b491a1b8f29c4475d007ccb00ffcbf46",
+    "PROJECTED_STUDY_ZH.md": "698b47d00db30ad20be69f93ca8cf3b56ce24422b02852047771805e5eb3e96f"
+  },
+  "new_scientific_execution": false,
+  "benchmark_rows_read": 0,
+  "findings": [
+    {
+      "id": "PG1",
+      "location": "projected_step squared_norm==0",
+      "problem": "nonzero F64 displacement can have underflowing squared norm and be misreported as zero representable step",
+      "example": "p=[0],g=[1e-200],a=16 produces nonzero displacement near-1.6e-199 whose square rounds to0",
+      "requested_fix": "test displacement itself for zero; reject unrepresentable norm or inner product separately"
+    },
+    {
+      "id": "PG2",
+      "location": "verify_projected_search resume equality",
+      "problem": "array_equal and Python history equality do not establish byte equality for signed zero",
+      "requested_fix": "dtype/shape/tobytes and canonical serialized history equality, or narrower claim"
+    }
+  ],
+  "otherwise_confirmed": [
+    "actual fixed35 versus feedback37 execution",
+    "full feedback and fixed-coordinate projection",
+    "same-objective Armijo and per-proposal records on completed paths",
+    "source/input/predecessor resume and declared final-or-early-stop admission",
+    "37 actual PNG ten-token rootCE candidates",
+    "original direct cost and static inclusion",
+    "F-domain proof and explicit nonstationary exhaustion"
+  ],
+  "limitations": [
+    "source review only; numerical qualification pending",
+    "no universal floating point or performance/global-optimality guarantee"
+  ]
+}

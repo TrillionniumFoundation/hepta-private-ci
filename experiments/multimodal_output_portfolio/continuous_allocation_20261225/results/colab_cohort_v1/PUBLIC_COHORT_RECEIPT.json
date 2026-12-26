@@ -1,0 +1,293 @@
+{
+  "schema": "hepta.projected.completed-cohort.v1",
+  "training_provider": "hepta-runtime Colab",
+  "validation_provider": "local CPU by published resource-only fallback",
+  "training_environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "logical_cpus": 2,
+    "affinity_cpus": 2,
+    "threads": 1
+  },
+  "validation_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "logical_cpus": 9,
+    "science_affinity_cpus": 1,
+    "threads": 1
+  },
+  "confirmation_forward_examples": 0,
+  "method_selection_is_reused_validation_not_independent_generalization": true,
+  "all_original_costs_retained": true,
+  "abstract_work_units_are_not_hardware_time": true,
+  "science_source_commit": "3a04ace24b5454bb671b511b638f5969fd0c62ab",
+  "completed_models": 12,
+  "completed_segments": 48,
+  "all_models_completed_updates": 240,
+  "registered_seed_values": [
+    17,
+    71
+  ],
+  "owned_runtime_and_kernel_released": true,
+  "release_observed_utc": "2026-12-25T12:45:51.317943+00:00",
+  "seeds": [
+    {
+      "seed": 17,
+      "candidate_count": 37,
+      "selected": {
+        "candidate_id": "mapped_no_update",
+        "trained_arm": "source_direct",
+        "execution_arm": "depth0",
+        "checkpoint_sha256": "bf5636ef2b85ee3509c8dfa8956a94005d4a425cd0a5335a843160466efc01cc",
+        "validation": {
+          "root_ce_eta4": 0.7338116352483004,
+          "root_ce_common_work4": 0.7338116352483004,
+          "mean_correct_probability": 0.7309627297221777,
+          "mean_image_mse": 0.027673543312603674,
+          "work": 4,
+          "contexts": 256,
+          "token_atoms_per_context": 10
+        },
+        "allocation_calls": 0
+      },
+      "validation_execution": {
+        "exit_code": 0,
+        "wall_seconds": 4.483133320001798,
+        "actual_affinity_count": 1,
+        "selection_sha256": "0298241f5c7e4380bfd5f968a26b2b16cb1e39d6c9b4d5ac727543b0db804cc5"
+      },
+      "training_cost": {
+        "optimizer_seconds": 1365.0105227840002
+      },
+      "shared_original_direct_training_seconds_once_per_seed": 1.0009815259995776,
+      "gain_vs_best_static_or_fixed": 0.0
+    },
+    {
+      "seed": 71,
+      "candidate_count": 37,
+      "selected": {
+        "candidate_id": "feedback__AA",
+        "trained_arm": "feedback",
+        "execution_arm": "AA",
+        "checkpoint_sha256": "95b7206bba99da814278834fc0036e0e645393d82c525453af6cc62ceefb1756",
+        "validation": {
+          "root_ce_eta4": 0.753460452540897,
+          "root_ce_common_work4": 0.768960452540897,
+          "mean_correct_probability": 0.7853649366051052,
+          "mean_image_mse": 0.026029179234634863,
+          "work": 35,
+          "contexts": 256,
+          "token_atoms_per_context": 10
+        },
+        "allocation_calls": 0
+      },
+      "validation_execution": {
+        "exit_code": 0,
+        "wall_seconds": 5.569639874000131,
+        "actual_affinity_count": 1,
+        "selection_sha256": "96a3ec2c897378dde1ba87aa1d213a6172946170b6f8a7f11b6393d3ce1f682e"
+      },
+      "training_cost": {
+        "optimizer_seconds": 1598.5015546299978
+      },
+      "shared_original_direct_training_seconds_once_per_seed": 1.0013381620001383,
+      "gain_vs_best_static_or_fixed": 0.0
+    }
+  ],
+  "model_costs": [
+    {
+      "run": "AA_seed17_segment4",
+      "seed": 17,
+      "arm": "AA",
+      "summary_sha256": "43fad9ea5902f66ac67351f6e4bf72ae3be782ab96fd13de793e9c13a79addb8",
+      "checkpoint_sha256": "f1ef318d4effb3b47d78b008578ad5195fd7d2a4f9f5f9b45557285d66ed6a3f",
+      "optimizer_seconds": 225.560308931,
+      "updates": 240,
+      "proposal_forward_passes": 245,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 5,
+      "qvi_forward_tick_examples": 7946240,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "dbccedd6618d6d80d9631b8349d2e250dba49a7bfb98ee59ab88ef360b900af6"
+    },
+    {
+      "run": "AB_seed17_segment4",
+      "seed": 17,
+      "arm": "AB",
+      "summary_sha256": "41805b34d3311bd5cf90646cc4d562aedd016546580d5d0a301213f28644905f",
+      "checkpoint_sha256": "d616f9173ce0a6eb32cd87dc38abe31358d218470527b4998a20ec808bbb2bd5",
+      "optimizer_seconds": 231.32309804099987,
+      "updates": 240,
+      "proposal_forward_passes": 245,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 5,
+      "qvi_forward_tick_examples": 7946240,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "877a30efb95efde651c8ddf49f1e86e7dff36c6e952c451c1cbf16af125cdf9b"
+    },
+    {
+      "run": "BA_seed17_segment4",
+      "seed": 17,
+      "arm": "BA",
+      "summary_sha256": "9dc4509c71eb2b476ed217c7fca24ac61dcb4fa968350593e3054b29e7de66b5",
+      "checkpoint_sha256": "9f6ac6ba62f976a2c5eb442ba35be1ae929f038e9477be5f8df3d59d67d5ce5e",
+      "optimizer_seconds": 229.14476815499984,
+      "updates": 240,
+      "proposal_forward_passes": 245,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 5,
+      "qvi_forward_tick_examples": 7946240,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "6eea481792ae3a43235b69b1235ce6f0219c83e99bc2cf2e2f10b6a0c65891e4"
+    },
+    {
+      "run": "BB_seed17_segment4",
+      "seed": 17,
+      "arm": "BB",
+      "summary_sha256": "aacd386e72ed95530265ca2da1ef3ef64830e6ee2136b3f4940fe54b0b0faf2c",
+      "checkpoint_sha256": "ab7096b6559524b17c444232425372a221b04a6822dbd108421ae02dfd238b25",
+      "optimizer_seconds": 227.1484878600004,
+      "updates": 240,
+      "proposal_forward_passes": 245,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 5,
+      "qvi_forward_tick_examples": 7946240,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "528c777b3a9cf6479c3ffece7051809db774abc66a42ea0eb27d39c3418a0e06"
+    },
+    {
+      "run": "feedback_seed17_segment4",
+      "seed": 17,
+      "arm": "feedback",
+      "summary_sha256": "8b34331e0e4cb95aac35b193701e16419838dfa01e02c59656de0122513c1b29",
+      "checkpoint_sha256": "022ced9fee5ef1fd32c3e73605c9c0490affa556093e02236441c3080ff20f9a",
+      "optimizer_seconds": 225.1769634719999,
+      "updates": 240,
+      "proposal_forward_passes": 245,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 5,
+      "qvi_forward_tick_examples": 7946240,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "2407b41ed29a8bde48261ae0a27c6b291c850c665654415c841fdc2ad2cbc0e0"
+    },
+    {
+      "run": "half_seed17_segment4",
+      "seed": 17,
+      "arm": "half",
+      "summary_sha256": "eac31604d668db63b4fd03845a2d6ede6726441d83b2d2e52a413d0c50c11fe5",
+      "checkpoint_sha256": "447e62032f052a8d0429ef65db827b7b9b46d00fed2543d72f01e7788cf58030",
+      "optimizer_seconds": 226.65689632500016,
+      "updates": 240,
+      "proposal_forward_passes": 245,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 5,
+      "qvi_forward_tick_examples": 7946240,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "b10c5852b1b99b150fff5c1e5c1da3d7c296607681b830a4c0ebd948413df7a9"
+    },
+    {
+      "run": "AA_seed71_segment4",
+      "seed": 71,
+      "arm": "AA",
+      "summary_sha256": "c5e846e93a9ad02133380d28457fabfa4608951e1c58e9735645ea2f14b4bf3d",
+      "checkpoint_sha256": "55c8ee2498106c38fcad78e668f52ad2e3c5d0f90b5324439c54b32b1e08e2db",
+      "optimizer_seconds": 265.6775571440003,
+      "updates": 240,
+      "proposal_forward_passes": 383,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 143,
+      "qvi_forward_tick_examples": 10207232,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "f0334ff4a5ef5aefd79f977170f3472ea3b810e71792d48c9b36707d60aa94ed"
+    },
+    {
+      "run": "AB_seed71_segment4",
+      "seed": 71,
+      "arm": "AB",
+      "summary_sha256": "f0dbf5e5d4d22d7698f7f9a2b44fcd24baa63839f7b7f09cafff765abd60a696",
+      "checkpoint_sha256": "8de65a67a503d1a7d48c8e08edf37de23b5517266479c682b04ecb2079f16feb",
+      "optimizer_seconds": 266.8871361050001,
+      "updates": 240,
+      "proposal_forward_passes": 386,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 146,
+      "qvi_forward_tick_examples": 10256384,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "5bf8fc5853282bfaadf2fa54684d966b215731bd23316ee49d96d95da37ef631"
+    },
+    {
+      "run": "BA_seed71_segment4",
+      "seed": 71,
+      "arm": "BA",
+      "summary_sha256": "1a15ab9a6afe4931215880f6355d28a044c36476e1a16c3161f2ab3ef1646c90",
+      "checkpoint_sha256": "a28a69914168b880fb44206c04fb13941786bb5892e73b5476ec5ee081647741",
+      "optimizer_seconds": 265.8299863919992,
+      "updates": 240,
+      "proposal_forward_passes": 383,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 143,
+      "qvi_forward_tick_examples": 10207232,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "7c288ac1bc28347ec5da29e920bb473b021ba32ab6e88f9d21d15f6a40bd0153"
+    },
+    {
+      "run": "BB_seed71_segment4",
+      "seed": 71,
+      "arm": "BB",
+      "summary_sha256": "d387d962223e49371d1fd23fb00caf985379135bae800d39c6b9efc85b48c32c",
+      "checkpoint_sha256": "43f384232eb27a80369d86e3a17137973968d34c436e70b1ae20719206fa162d",
+      "optimizer_seconds": 269.33018795099906,
+      "updates": 240,
+      "proposal_forward_passes": 388,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 148,
+      "qvi_forward_tick_examples": 10289152,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "e2bc9310a2147bb9f1c938aeb4f23fe5691d93d6ed806ce71385b3388cd475c2"
+    },
+    {
+      "run": "feedback_seed71_segment4",
+      "seed": 71,
+      "arm": "feedback",
+      "summary_sha256": "8128e58f659635612a4da6d1943243d277dce2fca56e3517f6c4899c09cff967",
+      "checkpoint_sha256": "95b7206bba99da814278834fc0036e0e645393d82c525453af6cc62ceefb1756",
+      "optimizer_seconds": 263.659565035,
+      "updates": 240,
+      "proposal_forward_passes": 384,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 144,
+      "qvi_forward_tick_examples": 10223616,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "6c656c1690e8412a6d76bce4c3aaa25066546f1921d406409cf53c8e21aff5ca"
+    },
+    {
+      "run": "half_seed71_segment4",
+      "seed": 71,
+      "arm": "half",
+      "summary_sha256": "24d21b20bc7b22f8eed3031a765cbaf758425b006e9f0e354a3313253935e3cc",
+      "checkpoint_sha256": "90c063ee0b77df4e0290228b1f4ead27e2a2ebd39629004d66510c35c97935ce",
+      "optimizer_seconds": 267.11712200299917,
+      "updates": 240,
+      "proposal_forward_passes": 385,
+      "gradient_forward_passes": 240,
+      "rejected_proposals": 145,
+      "qvi_forward_tick_examples": 10240000,
+      "qvi_reverse_tick_examples": 3932160,
+      "complete_history_sha256": "4912d583e59ce38fe81122978fad1f22c454640feb9f6f66ce5e418bb2212633"
+    }
+  ],
+  "new_optimizer_seconds_total": 2963.5120774139978,
+  "original_direct_pretraining_reused_across_studies_not_newly_repeated": true,
+  "sum_shared_pretraining_only_once_per_actual_original_run": true,
+  "cost_totals": {
+    "proposal_forward_passes": 3779,
+    "gradient_forward_passes": 2880,
+    "rejected_proposals": 899,
+    "qvi_forward_tick_examples": 109101056,
+    "qvi_reverse_tick_examples": 47185920
+  },
+  "rejection_scope_note": "seed17 has 245 proposals and 5 rejections per model; seed71 has 383..388 proposals and 143..148 rejections per model; no rejected proposal is discarded",
+  "orchestration_failure_preserved": "initial controller successor packaging-field mismatch occurred before successor science; corrected orchestration retained same frozen science and all original receipts"
+}

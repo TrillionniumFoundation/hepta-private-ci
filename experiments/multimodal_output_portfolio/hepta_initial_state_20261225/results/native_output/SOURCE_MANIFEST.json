@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.hcsn.output.native-source-freeze.v1",
+  "paths": [
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "7296de7013779a92e64cdfbec1dfcd88f5e776076b719ee76478b378530edb35",
+      "bytes": 18460,
+      "lines": 480
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_output_model.rs",
+      "sha256": "f450f0930f4be759029a244da52679e90c457fe1d14625e8ce291a7995a9d788",
+      "bytes": 12397,
+      "lines": 284
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_output_model_tests.rs",
+      "sha256": "a91ce8edb410dae748a92e747992eecc976cfda36441556c10e2157f20b011bd",
+      "bytes": 7874,
+      "lines": 148
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_qvi_output_probe.rs",
+      "sha256": "766b06b77f1bee0c1e7224bd7dccccc4901593bb67a8a8c3c7fc90af1cbfb79d",
+      "bytes": 3961,
+      "lines": 68
+    }
+  ],
+  "dependencies_changed": false,
+  "tests": "just test --locked -p codex-hepta-neuron",
+  "build": "cargo build --locked -p codex-hepta-neuron --example hcsn_qvi_output_probe",
+  "probe_cases": 32,
+  "fixture_status": "two untrained synthetic F64 checkpoints; no training or confirmation"
+}

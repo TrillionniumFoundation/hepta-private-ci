@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.frozen-optional-gate-ce-bound.protocol.v1",
+  "source_file": "saved_law_bound.py",
+  "input": {
+    "path": "/home/qian-qi/work/ndu-optional-originals-audit-29c21622-20261225/SAVED_NUMERICAL_READBACK_V1.json",
+    "bytes": 104476,
+    "sha256": "f041954a7c1c7e3e91805b76095808194ff618bddc8db6d48d72a42957227e1f"
+  },
+  "hypothesis": "Whether all free visible-context gates fail the CE baseline on the declared normalized saved-atom law.",
+  "law": "saved binary64 exact rationals; normalize each context/action separately; query preserves both events and joint hidden target/token",
+  "eta": 4,
+  "price_binary64_literal": 0.0005,
+  "contexts": 2,
+  "context_weights": [
+    "1/2",
+    "1/2"
+  ],
+  "gate_box": [
+    "0",
+    "1"
+  ],
+  "atoms": 180,
+  "actions": {
+    "stop": {
+      "work": 20,
+      "atoms_per_context": 30
+    },
+    "query": {
+      "work": 37,
+      "atoms_per_context": 60
+    },
+    "baseline": {
+      "work": 19,
+      "reward": "saved stop20 net reward plus exact binary64 PRICE"
+    }
+  },
+  "bound": {
+    "series_order": 64,
+    "dyadic_bits": 96,
+    "exponent_abs_max": 8,
+    "atom_fraction_bit_max": 64,
+    "strict_test": "best_gate_moment.lower > static_bypass_moment.upper"
+  },
+  "execution": {
+    "allowed_invocations": 1,
+    "automatic_retry": false,
+    "python": "/usr/bin/python3.14",
+    "python_version": "3.14.4",
+    "isolation": [
+      "-I",
+      "-S"
+    ],
+    "child_cpu_soft_seconds": 20,
+    "child_cpu_hard_seconds": 25,
+    "child_address_space_bytes": 268435456,
+    "child_fsize_bytes": 1048576,
+    "child_nofile": 64,
+    "child_core_bytes": 0,
+    "child_cpu_affinity_count": 1,
+    "parent_wait_seconds": 35,
+    "outer_timeout_seconds": 60,
+    "outer_memory_bytes": 402653184,
+    "outer_cpu_quota_percent": 100,
+    "nice": 15,
+    "archive_limit_bytes": 2097152
+  },
+  "classification": {
+    "positive_gap": "all_gate_choices_excluded_on_declared_law",
+    "otherwise": "not_excluded_by_fixed_bound",
+    "failure": "failed"
+  },
+  "new_model_forward_reverse_training_calls": 0,
+  "new_data": 0,
+  "confirmation_set_reads": 0,
+  "original_graph_replays": 0,
+  "review_status": "source-only; independent review and immutable Git publication required before first execution"
+}

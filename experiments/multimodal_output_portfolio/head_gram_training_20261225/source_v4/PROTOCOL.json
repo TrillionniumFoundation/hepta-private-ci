@@ -1,0 +1,491 @@
+{
+  "schema": "hepta.head-gram-training.v4",
+  "scientific_status": "Source-only lossless QP frame storage revision. v3 six serialization cases and 84 numerical assembly columns passed; v3 training stopped at the fixed raw256MiB gate. No v4 codec, QP, or training run has occurred.",
+  "upstream": {
+    "head_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+    "head_source": "c6e6e1b91379bf9f6921a5fa72f174bfe275810243911415d358613973a3cedb",
+    "gram_commit": "9853c919861cb223abc1ef2dffc80f935bb1002a",
+    "gram_source": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c",
+    "unchanged_vendored_members": 86
+  },
+  "originals": {
+    "head_archive": {
+      "bytes": 5186264,
+      "sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+    },
+    "gram_archive": {
+      "bytes": 512138,
+      "sha256": "abf6b8af99e4217aec1f612be55d887d52992a1403d946140a5a95b1f076a547"
+    },
+    "anchor": {
+      "bytes": 12522,
+      "sha256": "8169961ce711d28faf0ea9f4d6ae992e095d4257b7836f7eed4a74e1e565f7fc"
+    },
+    "head_original_exit": 1,
+    "head_numerical_iterations_completed": 32,
+    "head_logger_failure_preserved": true,
+    "qualification_restore_only": true,
+    "derive_once_calls": 0,
+    "old_graph_replays": 0,
+    "old_gram49_replays": 0
+  },
+  "environment": {
+    "python": "3.14.4",
+    "executable": "/usr/bin/python3.14",
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "numpy": "2.3.5",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "affinity": "one inherited CPU, selected before scientific imports",
+    "bytecode": false,
+    "host_scope": "existing authorized ROG CPU; explicit independent local profile, not Colab or Kaggle"
+  },
+  "roles": {
+    "io": {
+      "fixed_cases": 10,
+      "case_names": [
+        "outside_deadline",
+        "after_end_deadline",
+        "inside_deadline",
+        "outside_arithmetic_cap",
+        "channels_and_aggregate_cap",
+        "request_close_failure",
+        "role_close_failure",
+        "both_close_failures",
+        "outside_partial_write",
+        "immutable_refusal_snapshot"
+      ],
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "transcendental_calls": 0,
+      "new_parameter_updates": 0,
+      "child_limits": {
+        "CPU": [
+          10,
+          12
+        ],
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "FSIZE": [
+          4194304,
+          4194304
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 15,
+      "child_wait_seconds": 18,
+      "outer_deadline_seconds": 20,
+      "operator_timeout_seconds": 60,
+      "archive_cap_bytes": 16777216
+    },
+    "assembly": {
+      "fixed_matrix": [
+        {
+          "mode": "static",
+          "rows": 2,
+          "objective": "external_ce",
+          "columns": 42
+        },
+        {
+          "mode": "query",
+          "rows": 4,
+          "objective": "ndu",
+          "columns": 42
+        }
+      ],
+      "producer_qps": 84,
+      "consumer_columns": 84,
+      "new_updates": 0,
+      "candidate_model_forwards": 0,
+      "old_actual_initial_scores_must_match_words": true,
+      "child_limits": {
+        "CPU": [
+          120,
+          125
+        ],
+        "AS": [
+          2147483648,
+          2147483648
+        ],
+        "FSIZE": [
+          67108864,
+          67108864
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 160,
+      "child_wait_seconds": 170,
+      "outer_deadline_seconds": 180,
+      "operator_timeout_seconds": 300,
+      "archive_cap_bytes": 536870912
+    },
+    "train": {
+      "schedule": [
+        "query16",
+        "static16"
+      ],
+      "gradient_calls": 32,
+      "qp_columns_per_step": 42,
+      "total_qps": 1344,
+      "total_consumer_columns": 1344,
+      "initial_heads": "separate restored anchor copies, no optimizer state inherited",
+      "alpha_exact": [
+        "1/2",
+        "1/4",
+        "1/8"
+      ],
+      "candidate_evaluations": 96,
+      "all_alpha_forward_attempts_charged": true,
+      "complete_gradients": true,
+      "gradient_normalization": "none",
+      "gain_threshold": 1e-12,
+      "selection_union": "old retained five plus new Gram query/static final = seven",
+      "gate": "unchanged original F64 external CE >= 0.5069809708285984; while infeasible maximize CE, after feasible maximize NDU among feasible candidates",
+      "child_limits": {
+        "CPU": [
+          540,
+          550
+        ],
+        "AS": [
+          2147483648,
+          2147483648
+        ],
+        "FSIZE": [
+          67108864,
+          67108864
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 560,
+      "child_wait_seconds": 570,
+      "outer_deadline_seconds": 600,
+      "operator_timeout_seconds": 900,
+      "archive_cap_bytes": 536870912
+    },
+    "serialization": {
+      "fixed_cases": 6,
+      "case_names": [
+        "static_two_rows",
+        "query_four_rows",
+        "nested_exact_values",
+        "unsupported_value",
+        "raw_event_refused",
+        "raw_finish_prefix"
+      ],
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_scientific_input_reads": 0,
+      "transcendental_calls": 0,
+      "new_parameter_updates": 0,
+      "original_observation_store_import": true,
+      "numpy_import_for_original_store": true,
+      "child_limits": {
+        "CPU": [
+          10,
+          12
+        ],
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "FSIZE": [
+          4194304,
+          4194304
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 15,
+      "child_wait_seconds": 18,
+      "outer_deadline_seconds": 20,
+      "operator_timeout_seconds": 60,
+      "archive_cap_bytes": 16777216
+    },
+    "codec": {
+      "fixed_cases": 22,
+      "case_names": [
+        "roundtrip_events_artifacts",
+        "independent_repeated_records",
+        "raw_fallback",
+        "global_channel_order",
+        "truncated_header",
+        "truncated_payload",
+        "corrupted_payload",
+        "oversized_declaration",
+        "bounded_decompression",
+        "logical_role_refusal",
+        "logical_channel_refusal",
+        "physical_role_refusal",
+        "physical_channel_refusal",
+        "partial_write_completion",
+        "zero_write_tail",
+        "raised_write_tail",
+        "independent_close_failures",
+        "outside_work_refusal",
+        "duplicate_artifact",
+        "immutable_original",
+        "raw_record_refusal",
+        "frame_count_refusal"
+      ],
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "new_parameter_updates": 0,
+      "old_qualification_replays": 0,
+      "synthetic_Work_refusal_attempts": 1,
+      "completed_QP_arithmetic_operations": 0,
+      "child_limits": {
+        "CPU": [
+          20,
+          25
+        ],
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "FSIZE": [
+          8388608,
+          8388608
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 35,
+      "child_wait_seconds": 40,
+      "outer_deadline_seconds": 45,
+      "operator_timeout_seconds": 90,
+      "archive_cap_bytes": 67108864
+    }
+  },
+  "qp": {
+    "metric": "exact saved binary64 X transpose R X + I/64",
+    "static_metric_weights": [
+      "1/2",
+      "1/2"
+    ],
+    "query_metric_weights": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "metric_not_physical_event_probability": true,
+    "rows": "event then context; eight current boundary features plus literal bias one",
+    "theta_and_gradient": "nine rows by forty-two columns, bias last",
+    "weight_box": [
+      -1,
+      1
+    ],
+    "bias_box": [
+      -2,
+      2
+    ],
+    "trust_exact": "|X d| <= 1/2",
+    "caps": {
+      "integer_bits": 16384,
+      "column_arithmetic": 2000000,
+      "head_arithmetic": 16000000,
+      "role_arithmetic": 20000000,
+      "active_set_iterations": 128
+    },
+    "shared_work": "one instance for whole role, including every solve and consumer; no reset between heads or arms",
+    "scope": "exact local constrained quadratic only; candidate acceptance uses actual original objective",
+    "underflow": "explicit terminal nonrepresentable direction, never zero/stationarity",
+    "collapsed_words": "still retained/scored, never a stationarity claim",
+    "representation_infeasible": "within physical box still scored and charged but excluded from acceptance",
+    "physical_materialization_float_parses": "All 378 words per trial also tick the same Work.float_parses; ndarray formatting/construction remains separately unwrapped CPU/wall."
+  },
+  "costs": {
+    "inference_static_units": 19,
+    "inference_query_units": 37,
+    "unit_price": 0.0005,
+    "training_cache_reuse_does_not_lower_inference_tariff": true,
+    "all_qp_consumer_arithmetic_charged": true,
+    "work_counters_exclude_unwrapped_model_array_IO_bookkeeping": true,
+    "original49_resource_costs_and_failed_head_study_retained": true,
+    "physical_prefix_cap_bytes": 67108864,
+    "qp_per_request_cap_bytes": 67108864,
+    "qp_role_prefix_cap_bytes": 268435456,
+    "archive_cap_is_new_ROG_contract_not_old_cloud_profile": true,
+    "qp_role_prefix_cap_unit": "New v4 stored/reserved physical frames, including every header and payload",
+    "qp_role_logical_bytes_cap": 1073741824,
+    "qp_role_logical_cap_is_new_storage_contract": true,
+    "qp_per_request_logical_cap_bytes": 67108864,
+    "qp_per_record_logical_cap_bytes": 67108864,
+    "codec_CPU_IO_and_memory_not_QP_arithmetic": true
+  },
+  "failure": {
+    "first_only": true,
+    "no_automatic_retry": true,
+    "any_source_environment_qp_resource_numeric_return_retention_failure_stops_role": true,
+    "failed_prefix_preserved": true,
+    "artifact_cap_does_not_allow_truncation": true,
+    "child_deadline_has_no_hard_realtime_claim_for_parent_IO": true,
+    "no_training_after_failed_assembly": true,
+    "no_execution_claim_from_plan": true,
+    "no_assembly_or_training_after_failed_pure_IO_gate": true,
+    "no_assembly_or_training_after_failed_serialization_gate": true,
+    "no_training_after_failed_new_codec_IO": true,
+    "inherited_gates_do_not_qualify_new_codec": true,
+    "v3_failed_training_not_reclassified": true
+  },
+  "scope": {
+    "confirmation517_reads": 0,
+    "body_encoder_prior_channel_frozen": true,
+    "source_of_labels": "offline loss and gradient only",
+    "contexts": "two previously exposed original development contexts",
+    "heldout_or_generalization_claim": false,
+    "full_neuron_or_all_modal_training_claim": false,
+    "HIA_dispatches": 0,
+    "already_executed_at_source_freeze": false
+  },
+  "logging": {
+    "revision": "GT-LOG-1",
+    "original_packet": "cbada8492f288db1aedaee27ffe6d46257e997fd",
+    "original_source_manifest": "9413296fc902cc37c774ee00783114554f4a348ecb22989f0190e1815244070d",
+    "original_executor_manifest": "88e4ca9949af7a1dc263b092a02b34729e4f5945876d3ac773f8370d2581bafc",
+    "original_published_commit": "6b38fe7be9bba092396e97a25fc0b05dc3f0f4e6",
+    "original_scientific_execution": 0,
+    "actual_finding": "Static only: outside-request Work refusal attempted a closed request-only channel",
+    "fixed_role_channel": true,
+    "both_channels_share_original_aggregate_cap": false,
+    "independent_final_close": true,
+    "immutable_refusal_snapshot_before_logging": true,
+    "partial_I_O_failure": "Record actual I/O exception and raw prefix plus attempted Work refusal; never pretend a failed write was complete or that an unraised Limited was raised.",
+    "pure_IO_gate_required_before_both_scientific_roles": true,
+    "historical_v2_and_v3_contract_not_current_frame_contract": true,
+    "current_shared_caps": "The same role Budget covers request and outside-request channels; original raw256MiB contract replaced by explicit logical1GiB / physical256MiB v4 contract."
+  },
+  "serialization": {
+    "revision": "GT-SERIAL-1",
+    "actual_v2_failure_retained": true,
+    "fix": "Only gt_bridge.request reporting return uses the unchanged qp_store.plain. Exact HeadRequest and canonical encoded digest retain original Fraction words.",
+    "rational_json": "Explicit numerator_hex and denominator_hex from the original audited converter; never approximate float or an opaque str(Fraction).",
+    "same_original_Work_caps": true,
+    "unchanged_upstream_members": 86,
+    "inherited_IO_contract": "INHERITED_IO.json",
+    "inherited_IO_reexecution": false,
+    "active_executor_roles": [
+      "codec",
+      "train"
+    ],
+    "io_role_table": "Retained unchanged solely to check the inherited v2 execution; no v3 io launch route exists.",
+    "new_serialization_required_before_science": false,
+    "new_serialization_required_before_science_explanation": "Inherited pinned actual v3 six-case evidence plus unchanged reporting converter/dependencies; new codec qualification is mandatory instead of replay."
+  },
+  "active_executor_roles": [
+    "codec",
+    "train"
+  ],
+  "inherited_roles": {
+    "io": "Historical v2 only, not a v4 entry point",
+    "serialization": "Pinned successful v3 six-case result, not replayed",
+    "assembly": "Pinned successful v3 static2/query4 84-column result, not replayed"
+  },
+  "storage": {
+    "revision": "GT-FRAME-1",
+    "prior_failed_source": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+    "prior_failure": "PRIOR_V3_FAILURE.json",
+    "wire_schema": "hepta.qp-record-frame.v4",
+    "frame_magic_ascii": "GTQPF4\\r\\n",
+    "header_format": "<8sB3xIQQQ32s32s",
+    "header_bytes": 104,
+    "metadata_cap": 2048,
+    "raw_record_cap": 67108864,
+    "physical_role_cap": 268435456,
+    "physical_channel_cap": 67108864,
+    "logical_role_cap": 1073741824,
+    "logical_channel_cap": 67108864,
+    "frame_count_cap": 1048576,
+    "compression": {
+      "codec": "independent zlib",
+      "level": 1,
+      "wbits": 15,
+      "raw_if_not_smaller": true,
+      "shared_dictionary": false,
+      "new_compression_or_plain_fallback_does_not_change_logical_bytes": true
+    },
+    "decoder": {
+      "declared_lengths_checked_before_payload_read_and_decompression": true,
+      "max_length": "raw_len+1 detection bound, raw_len<=64MiB",
+      "unbounded_flush": false,
+      "multiple_zlib_streams": false,
+      "exact_raw_length_sha_and_metadata_required": true,
+      "completed_prefix_and_incomplete_tail_separate": true,
+      "global_and_channel_order_checked": true,
+      "empty_role_channel_retained": true,
+      "read_only_scan_never_claims_execution_success": true
+    },
+    "accounting": {
+      "generated_logical_bytes": "all complete encoded record inputs before quota",
+      "admitted_logical_bytes": "new logical quota reservation, no refund",
+      "completed_logical_bytes": "write-all + fsync + exact physical readback completed",
+      "physical_generated_bytes": "whole encoded frame before physical admission",
+      "physical_reserved_bytes": "entire frame reserved before first write; no refund",
+      "write_bytes_returned": "sum of successful os.write return counts",
+      "actual_file_bytes": "independent fstat observations; observation failures explicit",
+      "physical_verified_bytes": "whole frames with exact readback",
+      "rejected_attempt": "original hash/length/stage and counters; no claim unwritten raw bytes are durable",
+      "partial_IO": "Keep actual frame tail and first error; no append after poison; independent close attempts"
+    },
+    "input_byte_semantics": "Exact unchanged qp_store.encoded bytes including newline; compression never changes Fraction/plain representation",
+    "output_reconstruction": "Independent gt_frame_decode reconstructs each logical artifact and journal; a malformed/incomplete record stops decoding with verified prefix and explicit failure.",
+    "success_requires": "actual child/outer exit0, complete originals, no storage poison/close errors, all32/1344/96 original counts; no best-effort truncation",
+    "logical_cap_change_disclosure": "v3 had one raw256MiB aggregate gate. v4 intentionally admits up to1GiB logical raw original bytes but retains physical256MiB; this is a new storage contract, not evidence v3 passed.",
+    "channel_count_cap": 33
+  },
+  "inherited_evidence": {
+    "contract": "INHERITED_V3.json",
+    "source_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
+    "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+    "serialization_outer": "7271b6a2bdb0cbe5abf1913a93106b9079bc5f7929389b1a1e7cbd6b67fa745f",
+    "serialization_science": "361c55a5c4592f0f5ef9fd54122cdb374fc8cfea9686806b8d45be6060658b1e",
+    "assembly_outer": "8c1e9764b0e09be5d2852a13ad606595bb7656875c0afc5adbb752b17c8eaae7",
+    "assembly_science": "cf5234029b3c7bf0bfd9d22d7a0ef7bacf31cc275cf79e94cce4c86ff9f8ab4b",
+    "unchanged_numerical_or_report_modules": 95,
+    "new_replays": 0,
+    "all_old_outer_bytes_checked": "All named original bytes are hashed/copied; numerical arrays are not recomputed by inheritance.",
+    "authority": "Pinned original inner/outer records checked in source; independent root actual h exit0/archive authorization remains required."
+  },
+  "restart_scope": "If separately authorized after the new codec gate, v4 is a new full32-step run from the same original anchor, not checkpoint-resumption of v3 static08. Old query16/static8, every rejected proposal and all v3 costs remain distinct; no completed32 claim from the failed run."
+}

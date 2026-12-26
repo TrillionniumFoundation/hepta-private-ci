@@ -1,0 +1,108 @@
+{
+  "candidate_contracts": {
+    "charged_gate_g1": {
+      "cap": 40,
+      "if_extra_controller": "If only query retains another controller1, charge stop20/query38 and subtract one additional P from query NDU outside H. Common g2 means stop21/query38 only if both branches actually pay two gate units.",
+      "query_path_units": 37,
+      "reuse_condition": "one actual gate invocation replaces existing controller1; must verify actual implementation",
+      "stop_path_units": 20
+    },
+    "frozen_query37": {
+      "child_ticks": 16,
+      "controller_units": 1,
+      "ndu": "H(Tminus-18P,Tplus-18P;p)-19P",
+      "path_units": 37,
+      "query_units": 1
+    },
+    "static_stop19": {
+      "channel_calls": 0,
+      "child_ticks": 0,
+      "gate_calls": 0,
+      "ndu": "T0-19P",
+      "path_units": 19
+    }
+  },
+  "decision_features": {
+    "channel_feature_snapshot": "same pre-gate decision-entry query15 retained for original K; current budget tracked separately",
+    "entries": [
+      "normalized parent boundary8",
+      "encoded input5",
+      "decision-entry clock 0.5",
+      "decision-entry remaining23/cap40"
+    ],
+    "future_event_or_target_access": false,
+    "width": 15
+  },
+  "future_qualification_obligations": [
+    "fixed query37 endpoint identity",
+    "charged stop20 versus bypass19 exact fee shift",
+    "dummy cubic stop counterexample",
+    "common exact beta normalization",
+    "complete gate score and gate-state VJP",
+    "event and posterior cancellation for same output",
+    "child carry summation and one parent/initial reverse",
+    "complete pathwise cost/cap and target-no-leak admission",
+    "external CE and NDU are separate reverse calls",
+    "baseline input gradient when exposing constraint derivative"
+  ],
+  "new_objects": [
+    "parent stop head/terminal on the same normalized prior",
+    "visible-only sigmoid gate and declared policy-coin extension of root CE",
+    "independent stop19 bypass candidate",
+    "shared parent reverse accumulating stop/query/gate/K/preference cotangents",
+    "full external CE gate on random path costs"
+  ],
+  "not_claimed": [
+    "implemented optional gate",
+    "new numerical qualification pass",
+    "calibrated true posterior",
+    "hardware cost fairness from abstract units",
+    "new training or selection result",
+    "general constrained optimum or KKT",
+    "continuous Merton/BSDE equivalence"
+  ],
+  "positive_utility_pullback": {
+    "baseline_input": "subtract independent baseline input derivative when returning CE constraint input VJP",
+    "bayes": "complete event plus posterior pathways; posterior controls terminal and child held input",
+    "external": "separate true joint exponential-moment weights; no cubic/preference derivative",
+    "gate": "(q*Wstop-(1-q)*Wquery)/eta",
+    "physical": "children carry plus stop head plus gate plus channel plus preference -> parent reverse once -> initial reverse once",
+    "query": "existing implicit VJP times Wquery; complete preference-state chain",
+    "root": "pooled weights over context and policy coin, no per-context reweighting",
+    "stop": "parent head/terminal VJP times Wstop on same normalized beta"
+  },
+  "proposed_interfaces": [
+    {
+      "name": "prepare_parent",
+      "returns": "owner-bound shared initial/parent trace, encoded, prior law and entry feature snapshot"
+    },
+    {
+      "name": "evaluate_optional_complete_tree",
+      "requires": "same owner/request/law/parameters and offline ScoreSupport only at scoring stage",
+      "returns": "stop and query tapes, gate tape, complete probability/cost atoms, separate NDU/external objectives"
+    },
+    {
+      "name": "optional_pullback",
+      "requires": "same exact objective/tree identities and requested objective",
+      "returns": "complete shared parameter and input cotangents; separate actual reverse work ledger"
+    },
+    {
+      "name": "infer_optional_lazy",
+      "requires": "law/channel provider and private fixed source for independent policy/measurement randomness",
+      "returns": "only selected branch physical output and actual ledger; no target labels as actor features"
+    }
+  ],
+  "scientific_executions": 0,
+  "status": "pure_theory_and_interface_plan_only",
+  "unchanged_upstream": [
+    "parent16 and two child16 full400 physics",
+    "exact joint prior/event/posterior identity",
+    "fixed positive-floor channel K",
+    "terminal target times token integration",
+    "fixed cubic coefficients map and h=1 preference step",
+    "eta4 and price0.0005",
+    "old 37-graph qualification"
+  ],
+  "upstream_commit": "42d4bcf2d86c7a6f4be0397cadf8d78051297750",
+  "upstream_manifest_sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d"
+}

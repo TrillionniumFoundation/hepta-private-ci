@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.natural400.core-composed-static-review.v3",
+  "base_commit": "c70eaf8d1b795ccf193e55375e78f37223981ebb",
+  "base_members": {
+    "natural400_kernel.py": {
+      "git_blob": "f884cd9caa7d348ef45faf6972409d2b4ec6a98a",
+      "bytes": 3442,
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422",
+      "published_byte_equal": true
+    },
+    "natural400_core.py": {
+      "git_blob": "a9ebda8cde69ef2dee1ee87ef7fa7b8db2bb4c97",
+      "bytes": 17075,
+      "sha256": "43251b0e8818b1d7eb42a7fee2e752d8d2eb7d8fdc65ae4c376b039d49c9f7b1",
+      "published_byte_equal": true
+    },
+    "natural400_adjoint.py": {
+      "git_blob": "e7bfe2f2b73eceb7f456ff89d076bf8f497167bb",
+      "bytes": 4427,
+      "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df",
+      "published_byte_equal": true
+    }
+  },
+  "operations_changed": [
+    "one per-node readout/head pair replaced by composed.forward",
+    "independent composed.v3 profile identity"
+  ],
+  "comments_changed": [
+    "static common dynamic-reference clock; C0 boundary-only scope"
+  ],
+  "unchanged": [
+    "all physical arithmetic and full400 state layout",
+    "all fees/thresholds",
+    "all parameter counts",
+    "kernel source",
+    "full adjoint source",
+    "v2 identity validators",
+    "20 edge/one initial reverse",
+    "old25/28 source"
+  ],
+  "reverse_calls_added": 0,
+  "model_calls": 0,
+  "qualification_runs": 0,
+  "parameter_updates": 0,
+  "new_composed_module": {
+    "bytes": 3816,
+    "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
+  },
+  "same_as_design": true,
+  "patch": {
+    "bytes": 2037,
+    "sha256": "23f909bc6eb9435b876419dde4521550a71eb66df5c95e13d172b21650531306"
+  },
+  "known_scope": "Core full numerical qualification not yet implemented/executed by this packet."
+}

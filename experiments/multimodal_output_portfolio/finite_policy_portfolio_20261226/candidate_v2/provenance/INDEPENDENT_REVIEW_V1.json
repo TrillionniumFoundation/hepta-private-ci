@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.finite-policy-menu.independent-static-review.v1",
+  "candidate_blob": "dbab97bec28cd779a9e2998911631e6a74f203fc",
+  "reviewed_files": {
+    "exact_portfolio.py": {
+      "bytes": 6248,
+      "sha256": "ea3be7c7163cb48705203f1958c941660648229c5c5f92872cfea08f87f206c4"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 11575,
+      "sha256": "c77729c04d4483a42a43ed98be8696ca07491e951890b0e867d560cbc0e11b02"
+    }
+  },
+  "status": "mathematical_scope_pass_with_two_prefreeze_precision_repairs",
+  "scope": "Entire two-file source/theory; no candidate import, solver, catalog, exp, model, ROG, old-result read or ref mutation.",
+  "findings": [
+    {
+      "id": "LP-STATE-1",
+      "severity": "interface_acceptance_gap",
+      "location": "exact_portfolio.py:verify",
+      "evidence": "The infeasible branch checks `is False`; every other value enters the feasible-certificate branch. A valid feasible certificate with feasible changed to None, 0, or a removed field can still return True.",
+      "requested_change": "Require result to be an explicit dict and result.get('feasible') to be exactly True before entering success-certificate verification. Keep the False branch and all arithmetic unchanged.",
+      "scientific_execution": false
+    },
+    {
+      "id": "LP-ETA-1",
+      "severity": "hypothesis_precision",
+      "location": "THEORY_ZH.md",
+      "requested_change": "Declare eta>0 explicitly for all CE/monotonic log statements.",
+      "scientific_execution": false
+    }
+  ],
+  "verified_math": [
+    "Zero-floor depth-two canonical reachable plans: 1+2*3^2=19. Public-state or shared-feature collision conditions remain additional admissibility constraints.",
+    "Positive per-action floor leaves all five internal histories reachable under two-positive-outcome kernels, giving 3^5=243 independent floor-corner tables; this is not a shared finite-logit representation claim.",
+    "Unconstrained independent-policy backward maxima require childwise monotone C0 on one common continuation domain. The global CE gate prevents replacing a budget frontier by a single NDU maximum.",
+    "Continue fees are subtracted after the original nonlinear implicit inverse. External moments use full path-cost factors without adding average fees a second time.",
+    "A new explicitly defined time0 public complete-menu eta-CE aggregator is linear in exponential losses; it is not automatically a behavioral mixture within nonlinear C0.",
+    "Finite-menu feasibility iff min Z<=B; a compact feasible simplex cut has an optimal vertex of support at most two.",
+    "Dual lower bound is nu-lambda*B with lambda>=0 and nu<=A_i+lambda*Z_i. Source two-support price, singleton boundary interval and complementarity signs are consistent.",
+    "The interval-objective error statement is limited to the same conservative feasible set and needs positive a_min; the epsilon and log ratio directions are correct."
+  ],
+  "limitations": [
+    "Quoted full885 menu outcomes were treated as supplied claims from the parent, not independently reread original numeric outputs.",
+    "verify authenticates primal/dual mathematical equalities for declared rational coefficients, not the provenance of exp inputs or empirical population moments.",
+    "enumerated_vertices and route names are explanatory metadata, not quantities independently certified by the KKT equalities.",
+    "Only input route-count and bit caps exist in the original code; an actual bounded executor/qualification protocol must limit CPU, memory, archive and output sizes.",
+    "No numerical PASS or runtime performance is inferred."
+  ],
+  "followup": "A separate preserved-source revision and fixed small exact qualification/actual executor will be prepared without executing the solver."
+}

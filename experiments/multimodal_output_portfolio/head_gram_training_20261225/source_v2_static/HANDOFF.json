@@ -1,0 +1,257 @@
+{
+  "schema": "hepta.head-gram-training.v2.source-handoff",
+  "scope": "Source and static preparation only. No pure I/O qualification, assembly, QP or model call has been run.",
+  "science_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+  "executor_manifest": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626",
+  "source_packet": {
+    "git_blob": "7a20905a3631d13bb864d25984bdab203982658c",
+    "bytes": 620421,
+    "sha256": "bb59a6493a10a653cfd727ccb5f2f8ba87f35e54eb2188dad15a41780c20b53a",
+    "full_Git_readback_equal": true
+  },
+  "exact_v1_to_v2_diff": {
+    "git_blob": "b7e5a42a39d93642c5c2eccd956828943ac09d21",
+    "bytes": 58996,
+    "sha256": "969817f529af968a66cbe5136dde8d541a0de363deadde9bd127d7c57954fbb6",
+    "full_Git_readback_equal": true
+  },
+  "source_inventory": {
+    "science_members_including_manifest": 106,
+    "executor_members_including_manifest": 5,
+    "total": 111,
+    "unchanged_vendors": 86
+  },
+  "git_prefix": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v2/",
+  "original_v1": {
+    "packet": "cbada8492f288db1aedaee27ffe6d46257e997fd",
+    "commit": "6b38fe7be9bba092396e97a25fc0b05dc3f0f4e6",
+    "science": "9413296fc902cc37c774ee00783114554f4a348ecb22989f0190e1815244070d",
+    "executor": "88e4ca9949af7a1dc263b092a02b34729e4f5945876d3ac773f8370d2581bafc",
+    "source_and_static_originals_preserved": true,
+    "numerical_runs": 0
+  },
+  "finding": "GT-LOG-1, static: outside-request Work.tick refusal had no active QP request journal.",
+  "remedy": {
+    "fixed_role_channel": true,
+    "original_aggregate_256MiB_shared": true,
+    "unchanged_Work_and_science": true,
+    "immutable_refusal_snapshot_before_quota_or_write": true,
+    "independent_close": true,
+    "final_counter_and_close_admission": true,
+    "no_false_completed_write_claim": true
+  },
+  "static_preparation": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "actual_files": 111,
+    "AST_compile_only_python": 77,
+    "candidate_imports": 0,
+    "scientific_runs": 0,
+    "complete_durable_logs": true,
+    "stdout_bytes": 307,
+    "stderr_bytes": 0,
+    "stdout_sha256": "5b356d394a7367de13a49af3753e2ca946c308d63b42260f9beeb29928fe2975",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt": {
+      "bytes": 28176,
+      "sha256": "7fc47f5c33757108a719185404ed950b1a7b6fdac70b1d6f49e52a60b0787845"
+    },
+    "helper": {
+      "bytes": 4235,
+      "sha256": "36c8ec0dded3a7da38cb4419a9b1fd95ab06fd3d151f0a2da471c67fcced55ca"
+    }
+  },
+  "proposed_first_IO": {
+    "fixed_cases": [
+      "outside_deadline",
+      "after_end_deadline",
+      "inside_deadline",
+      "outside_arithmetic_cap",
+      "channels_and_aggregate_cap",
+      "request_close_failure",
+      "role_close_failure",
+      "both_close_failures",
+      "outside_partial_write",
+      "immutable_refusal_snapshot"
+    ],
+    "role": "io",
+    "parent_publication_then_separate_authorization": true,
+    "source_cli_document": "EXECUTION_COMMANDS.md",
+    "outer_entry": "execution/execute_once.py",
+    "new_QP_solves": 0,
+    "new_model_calls": 0,
+    "old_data_reads": 0,
+    "transcendental_calls": 0,
+    "automatic_retry": false
+  },
+  "actual_first_IO_performed": false,
+  "actual_assembly_performed": false,
+  "actual_training_performed": false,
+  "unchanged": {
+    "assembly_and_train_roles": true,
+    "qp_caps": true,
+    "physics_and_gradients": true,
+    "old_2_and_4_row_matrix": true,
+    "training_32_updates_96_trials": true,
+    "twenty_million_role_arithmetic_cap": true,
+    "source_and_input_pins": true
+  },
+  "changed_files": [
+    {
+      "section": "science",
+      "path": "EXECUTION_COMMANDS.md",
+      "before": null,
+      "after": {
+        "bytes": 2418,
+        "sha256": "3d533ae7e718fc3bbb16dc17c32c3da11e856add803064b8ed64f1690bc43f8e"
+      }
+    },
+    {
+      "section": "science",
+      "path": "LOG_REVISION_ZH.md",
+      "before": null,
+      "after": {
+        "bytes": 2389,
+        "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
+      }
+    },
+    {
+      "section": "science",
+      "path": "PROTOCOL.json",
+      "before": {
+        "bytes": 6879,
+        "sha256": "db86e70f4c64a9975cf4b073b56039d1d4436e9aa32875f43fac5d46ac2ab9f0"
+      },
+      "after": {
+        "bytes": 8984,
+        "sha256": "3188fc48719fad5c00a22f899f27b5b08166b151cdbefc9bd1a32a9b7ae9c297"
+      }
+    },
+    {
+      "section": "science",
+      "path": "REPRODUCE.md",
+      "before": {
+        "bytes": 2602,
+        "sha256": "5db77c0cfd3172c82ce95ad9af19dccb32417e8620d1752b059d9ac7bd57df23"
+      },
+      "after": {
+        "bytes": 3061,
+        "sha256": "7331a9e6e8a562d58761825ce5c0a01505242d9382f3e86009cd97662bcec919"
+      }
+    },
+    {
+      "section": "science",
+      "path": "SOURCE_MANIFEST.json",
+      "before": {
+        "bytes": 16792,
+        "sha256": "9413296fc902cc37c774ee00783114554f4a348ecb22989f0190e1815244070d"
+      },
+      "after": {
+        "bytes": 17354,
+        "sha256": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e"
+      }
+    },
+    {
+      "section": "science",
+      "path": "SOURCE_PROVENANCE.json",
+      "before": {
+        "bytes": 1910,
+        "sha256": "412d0b01699bef63ce3bd512c482aeae4eaac7402738f26b6fe9e9a347750713"
+      },
+      "after": {
+        "bytes": 2432,
+        "sha256": "e470a7932228a0c3b3dc142908b822f687a2f4eb5e929b034a1326decac2a904"
+      }
+    },
+    {
+      "section": "science",
+      "path": "gt_identity.py",
+      "before": {
+        "bytes": 3027,
+        "sha256": "40a08634bfecbf629059c430d5e32e8ad7f9bce9f34af2bb8e9fb59f0be36fa5"
+      },
+      "after": {
+        "bytes": 4854,
+        "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
+      }
+    },
+    {
+      "section": "science",
+      "path": "gt_log_faults.py",
+      "before": null,
+      "after": {
+        "bytes": 10303,
+        "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
+      }
+    },
+    {
+      "section": "science",
+      "path": "gt_qp_log.py",
+      "before": {
+        "bytes": 2377,
+        "sha256": "b740b7f15dc05cf82b8f54e4596987ff65b588ce3f27dd25c20e27425c7f1daa"
+      },
+      "after": {
+        "bytes": 5675,
+        "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
+      }
+    },
+    {
+      "section": "science",
+      "path": "run_gram_log_faults.py",
+      "before": null,
+      "after": {
+        "bytes": 4965,
+        "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
+      }
+    },
+    {
+      "section": "science",
+      "path": "run_gram_training.py",
+      "before": {
+        "bytes": 6692,
+        "sha256": "7c71ac5b7710a61cd2ca5102b81ac3b41fcdc069ee60b7c7d68f81e5bc5293f9"
+      },
+      "after": {
+        "bytes": 7246,
+        "sha256": "7ba1544346072b795912656a0404225cf945f231bd593df4630f330c5fc03fa4"
+      }
+    },
+    {
+      "section": "execution",
+      "path": "EXECUTOR_MANIFEST.json",
+      "before": {
+        "bytes": 616,
+        "sha256": "88e4ca9949af7a1dc263b092a02b34729e4f5945876d3ac773f8370d2581bafc"
+      },
+      "after": {
+        "bytes": 616,
+        "sha256": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626"
+      }
+    },
+    {
+      "section": "execution",
+      "path": "PLAN_FIXED.json",
+      "before": {
+        "bytes": 3225,
+        "sha256": "8aadddcce627374de13bf51545ad5e5f89aa2db467d2411d0975cec0d596f600"
+      },
+      "after": {
+        "bytes": 4425,
+        "sha256": "45dcb72d36d705cf34ad12dc43b3a611a4f573fff91350f247939aeed89d8f2a"
+      }
+    },
+    {
+      "section": "execution",
+      "path": "execute_once.py",
+      "before": {
+        "bytes": 11495,
+        "sha256": "a7f6dac4dd771d08454279127a492566d6892bd730a26e0448746d7fb02f5eb8"
+      },
+      "after": {
+        "bytes": 14065,
+        "sha256": "1934ca8f24f843c871234e0a4c1cb2853b079222639374bcc6547535f4e87d20"
+      }
+    }
+  ]
+}

@@ -1,0 +1,631 @@
+--- a/PROTOCOL.json
++++ b/PROTOCOL.json
+@@ -1,7 +1,7 @@
+ {
+-  "schema": "hepta-hia-remote-file-controller-protocol-v1",
++  "schema": "hepta-hia-remote-file-controller-protocol-v2",
+   "status": "source_only_not_qualified_not_prepared_not_dispatched",
+-  "frontend_id": "hepta.hia.remote-files.v1",
++  "frontend_id": "hepta.hia.remote-files.v2",
+   "not_a_server_profile_update": true,
+   "reason": "The Codex filesystem executor is offline; the original module uses exec_command for three controller-only programs.",
+   "scientific_source": {
+@@ -55,9 +55,9 @@
+     "receipt": "Actual non-PREPARATION IO gate, bound to host/root/science/adapter/job. No fabricated publication or prepare-success object.",
+     "scientific_prepare_oracle_hia_native_vm_solver_calls": 0,
+     "precheck": {
+-      "planned_cases": 40,
++      "planned_cases": 56,
+       "actual_cases": 0,
+-      "scope": "same extracted pure guards: canonical command 9, stream pages6, terminals9, successor state13, same-request2, deferred exit1",
++      "scope": "same extracted pure guards: canonical command 9, stream pages6, terminals9, successor state13, same-request2, deferred exit1; plus16 actual output-validation/failure-retention/recovery cases",
+       "remote_calls": 0,
+       "scientific_calls": 0
+     },
+@@ -67,7 +67,7 @@
+   "workflow": [
+     "Publish complete adapter source before any IO qualification.",
+     "Normal binary_read obtains the original8277 executor bytes and exact adapter source; retain all identities.",
+-    "Run the40 pure transport checks first, then one authorized IO fixture and actual original-job readback. All new checks have zero mathematical/HIA calls. Preserve first failure; no automatic second fixture.",
++    "Run the56 pure transport checks first, then one authorized IO fixture and actual original-job readback. All new checks have zero mathematical/HIA calls. Preserve first failure; no automatic second fixture.",
+     "After actual IO success and root scientific authorization, run unchanged prepare once on the same host with the original1cf2598/a9 scientific receipt. Count fresh345/14; retain all v1/v2 work.",
+     "Run unchanged make_request per stage with actual issued references, initially empty.",
+     "Run the original executor through the adapter; inspect actual claims/lowering then perform the single fixed evaluate. Extra archival collection follows terminal evaluation.",
+@@ -85,9 +85,11 @@
+     "saved_nonterminal": "Successful original save permits an ordinary original-key observation; after a recovered save explicit continuation is required. Every new observation retains its own original bookkeeping index and controller costs.",
+     "saved_terminal": "Completed or rejected original HIA responses forbid successor dispatch. Recover artifacts and receipts only.",
+     "missing_job": "Reconcile the original durable request using the normal authorized API. Never guess a job, reconstruct lost command bytes, change idempotency key or silently allocate a new process.",
+-    "failure": "Nonzero exit, malformed/over-cap/truncated logs, unresolved publication or guard mismatch do not authorize a successor. Preserve first originals; no automatic retry or source change.",
++    "failure": "Every known synchronous source/command/tool/argument/output-JSON/identity failure is retained permanently as execution_state.known_failure before throwing. A completed controller exit0 does not admit its output. Each phase needs accepted logical validation; pending_io and known_failure both forbid a successor. Unknown operator transport/unfinished publication stays unresolved and can only observe the original job; no key change or new job.",
+     "journal_unknown": "Keep exact JSON and original create-only write request/response in functions store. Same-target readback is a storage action, not scientific redispatch.",
+-    "observation_before_bookkeeping": "If an already-observe invocation stops after admission and before bookkeeping, its explicit successor remains observe; it never falls back to submit or recreates the earlier stage intent."
++    "observation_before_bookkeeping": "If an already-observe invocation stops after admission and before bookkeeping, its explicit successor remains observe; it never falls back to submit or recreates the earlier stage intent.",
++    "logical_validation": "The complete process response is retained before checkedExecOutput. Admission JSON uses the exact original8277 checkedRequestIdentity guard; bookkeeping JSON must bind root/stage and integer index0..99; save JSON must be exactly saved=true. recover_io applies this same postprocess after the original job resolves. Known failure never clears or gets overwritten, including after successful artifact readback. The final original journal also embeds execution_state, including the first failure and pending/validated markers, before its create-only remote publication.",
++    "collector_failure": "Actual read-job/page/cursor/cap and confirmed-complete terminal/UTF8 mismatches are permanently retained in the collector record and propagated to execution_state. An unconfirmed/incomplete publication or a tool transport exception remains unresolved; neither authorizes a new dispatch. Readback preserves an existing known collector failure even if another observation is nonterminal."
+   },
+   "accounting": {
+     "all_frontend_and_prepare_work_retained": true,
+@@ -104,6 +106,8 @@
+   "source_history": {
+     "first_unexecuted_adapter_sha256": "c2a13a3d82dd630cdf10ed2a2e0545931ec26ef6429c032054dd612244b88b57",
+     "first_unexecuted_io_probe_sha256": "04c80c1a0f30c83859d4ffec7bd35b6172e5e66aca7f10931ee8cc3ba498fcff",
+-    "all_drafts_unexecuted": true
++    "all_drafts_unexecuted": true,
++    "previous_complete_unexecuted_manifest_sha256": "94e0ac263c3b0c896660c36b513751ca2659548456817ff241880b641b901f1a",
++    "revision2_reason": "Root found terminal_complete exit0 was incorrectly sufficient for successorPlan after JSON or identity validation failed. This is a source-only revision; the previous40-case plan was never run."
+   }
+ }
+--- a/RUN_REMOTE_QUALIFICATION_ZH.md
++++ b/RUN_REMOTE_QUALIFICATION_ZH.md
+@@ -12,7 +12,7 @@
+ 
+ ## 唯一纯 I/O 资格
+ 
+-完整新源先发布并取得实际 Git receipt。先运行 transport_precheck.mjs 的40个纯接口案例：同一已发布适配器中提取的 parser、page、terminal、successor 和 deferred-exit guard。它只处理明确的接口夹具，0进程、0科学调用；旧55+55不能代替这次资格。第一次结果无论通过或失败都保存，不自动重跑。
++完整新源先发布并取得实际 Git receipt。先运行 transport_precheck.mjs 的56个纯接口案例：同一已发布适配器中提取的 parser、page、terminal、successor 和 deferred-exit guard。它只处理明确的接口夹具，0进程、0科学调用；旧55+55不能代替这次资格。第一次结果无论通过或失败都保存，不自动重跑。
+ 
+ 之后只启动一个正常 operator I/O job，固定请求为：
+ 
+@@ -33,7 +33,7 @@
+ 
+ readback 模块提取实际适配器的同一 guard/collector，只读取这一个实际 job。每个 stream 独立 cursor，使用 bytes_hex 保留原字节，不能依赖可能被分开的 text。要求原 job、成功状态、exit0、未取消/超时、完整 durable/synced、无日志错误和截断；逐字节对照完整 binary_read 原件，并将其 SHA/bytes 与磁盘 manifest 对齐。Python version/platform 来自这个实际 immutable probe 的观测；resolved executable 另外通过正常 file_info 校验全文件 SHA。没有伪造环境锁或额外 Python 版本进程。
+ 
+-纯I/O成功后写真实 IO gate RESULT，绑定 host/root/science/adapter/job、40例预检和原件身份。它仅准许控制面文件适配；科学执行仍遵循下节授权。原输入输出、全部状态/页、额外控制成本和失败前缀保留。第一次 I/O 失败或 unknown 不自动启动第二个 job。
++纯I/O成功后写真实 IO gate RESULT，绑定 host/root/science/adapter/job、56例预检和原件身份。它仅准许控制面文件适配；科学执行仍遵循下节授权。原输入输出、全部状态/页、额外控制成本和失败前缀保留。第一次 I/O 失败或 unknown 不自动启动第二个 job。
+ 
+ ## 配置与来源
+ 
+@@ -77,10 +77,20 @@
+ 
+ ## readback接口与交付
+ 
+-remote_io_readback.mjs 需要 actual start request/response，adapter与validator/body的完整正常 binary_read回执，实际40例预检结果以及完整已发布身份。remote_io_readback_body.mjs 只能从其已绑定SHA的正常读取获取，不能直接注入任意替换body。IO gate validator由独立代理供稿，当前版本的运行时说明收窄为本次真实probe观测与独立可执行文件SHA，不声称额外版本实验。
++remote_io_readback.mjs 需要 actual start request/response，adapter与validator/body的完整正常 binary_read回执，实际56例预检结果以及完整已发布身份。remote_io_readback_body.mjs 只能从其已绑定SHA的正常读取获取，不能直接注入任意替换body。IO gate validator由独立代理供稿，当前版本的运行时说明收窄为本次真实probe观测与独立可执行文件SHA，不声称额外版本实验。
+ 
+ 本目录还记录旧未执行draft的SHA及静态修订原因；新SOURCE_MANIFEST绑定当前完整源。所有执行原件、归档与公开派生JSON都另存，不回写这些冻结源。测试、实际 I/O、科学 prepare、MCP、native/VM、终态只读校验分别计数；未返回的实际成本维持null/unknown。
+ 
+ 当前冻结候选尚未运行40例、I/O probe、fresh prepare或任何新HIA调用。JS只有语法构造检查，Python未在离线本地编译；这不是已通过的执行门。
+ 
+ I/O readback 的 readback_observation 首次为0；只有此前明确的传输unknown或非终态原job，才能明确授权同job的后续只读observation。每次READBACK原件分别create-only保存。已校验gate但发布unknown时，只恢复原存储；实际字节/身份不符的已知失败不重跑。readback还核自身使用的adapter/validator/body SHA属于同一真实adapter manifest。
++
++## 第2版：进程完成与逻辑准入分别保留
++
++原94e0完整候选及40例计划从未执行，原字保留。根代理静态审查发现：远端进程已完整exit0之后，admission的JSON解析或bookkeeping的root/index校验仍可能失败；此前该错误只在journal中，而successorPlan只看进程记录，存在错误放行新controller的路线。本版不给原候选追写通过，也不把源审问题写成远端科学失败。
++
++新的execution_state含known_failure、pending_io与逐phase_validation。同步command/source/tool/arguments和实际完整stdout的JSON/identity失败在抛出前持久化；第一个known_failure永不覆盖、清除或因后来成功读回而恢复。admission再使用从原8277字节提取的同一checkedRequestIdentity，不复制其实现；bookkeeping只接受当前root/calls/stage和0..99整数index，save只接受原脚本的saved=true。非零进程退出也留下已知失败，同时仍把原结果返回原模块，使其既有exit语义保持。实际HIA异常仍由原模块保留unknown响应，不由本修订变成虚假的确定失败。
++
++未知tool传输、未确认终态或未完整发布只保留pending_io；recover_io只能观察原job。原job明确完成后，使用同一checkedExecOutput重新作逻辑准入，并记录这些真实控制面读回。只有所有既有phase均accepted、pending_io为null且known_failure为null，才进入既定successorPlan。已知失败可继续只读取回原件，但没有后继dispatch许可。实际完整log的job/page/cursor/cap、terminal或UTF8不一致也保留为已知collector失败；未完成publication不据此猜测科学效果。
++
++纯预检在旧40定义上增加16个固定案例：3类合法output；6个JSON/tool/bookkeeping/save反例；完整exit0仍受永久失败阻断；3个未逻辑准入phase拒绝；unknown不误标逻辑失败；同一原job已确认并通过同一guard后的合法延续；第一个失败不可覆盖。计划56例仍为0执行。发布后才进行一次新预检和唯一真实I/O门，不隐式重跑任何先前科学。
+--- a/SOURCE_MANIFEST.json
++++ b/SOURCE_MANIFEST.json
+@@ -1,38 +1,24 @@
+ {
+-  "schema": "hepta-hia-remote-file-controller-source-v1",
++  "schema": "hepta-hia-remote-file-controller-source-v2",
+   "status_at_freeze": "source_only_no_qualification_execution",
++  "predecessor_unexecuted_manifest_sha256": "94e0ac263c3b0c896660c36b513751ca2659548456817ff241880b641b901f1a",
+   "scientific_commit": "1cf2598d4d1d075938250a25dab40d488a8ad955",
+   "scientific_source_manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
+   "files": [
+     {
+-      "path": "PROTOCOL.json",
+-      "bytes": 9336,
+-      "sha256": "790dd8facee3793a80adfef551ea1592953c691634e07e161a14452bfc348152"
+-    },
+-    {
+-      "path": "RUN_REMOTE_QUALIFICATION_ZH.md",
+-      "bytes": 10343,
+-      "sha256": "794bc400517ef33a7143c61b015cbbb9711c613d839fba5bb000519c4de7aa30"
+-    },
+-    {
+-      "path": "SCIENTIFIC_SOURCE_BINDING.json",
+-      "bytes": 1299,
+-      "sha256": "4571af0030ffe9b17818dbfa1b3428c96570ff6b6ed830a5254ee095c67add55"
+-    },
+-    {
+-      "path": "SOURCE_REVISION_ZH.md",
+-      "bytes": 2455,
+-      "sha256": "69c019629197ae963fc70de9d9285d1f89f1f7b1861aba37502f93125d58763e"
+-    },
+-    {
+       "path": "io_gate_data_validator.mjs",
+       "bytes": 5917,
+       "sha256": "ac4a947aeac17688ff20f5abefcbb47a5789c252959ae9ad35eeefd8880d0293"
+     },
+     {
++      "path": "PROTOCOL.json",
++      "bytes": 11014,
++      "sha256": "2139560eade334aa52ed22f2dfeb33b45178a402560a5ca016bf07bb8b8ececc"
++    },
++    {
+       "path": "remote_host_adapter.mjs",
+-      "bytes": 22536,
+-      "sha256": "0fb494e76ca49bf97dbbf40070932d4ae5c3ecb3b41972ef134893e86104fed7"
++      "bytes": 26917,
++      "sha256": "3603a18038d9a70cdd76f8e738697d304a676b1966538257398476a934ff618c"
+     },
+     {
+       "path": "remote_io_qualification.py",
+@@ -40,19 +26,34 @@
+       "sha256": "67a6ab8f2088c3bb385dcbac909c1faa5ee791700f6a66b95ca1826a34a3819e"
+     },
+     {
++      "path": "remote_io_readback_body.mjs",
++      "bytes": 5177,
++      "sha256": "7cfb4a2e3aaaa2c6211d4923053e9e13e4ce3c3cca3dabc3bb3d778026ee55c9"
++    },
++    {
+       "path": "remote_io_readback.mjs",
+       "bytes": 6327,
+-      "sha256": "698471fa96da4b860db41dbf90f379fec8322a4925dcbb9a7c5e5c0e768ff4f8"
++      "sha256": "809cd1102f1b319b4847effae6823f36d0295d6c7a692616e69c0c329c7e139f"
+     },
+     {
+-      "path": "remote_io_readback_body.mjs",
+-      "bytes": 5147,
+-      "sha256": "24f024b7ab35f548ecdf826a6a59915f3f3134ec0d547dac3109adb39664ccb0"
++      "path": "RUN_REMOTE_QUALIFICATION_ZH.md",
++      "bytes": 12446,
++      "sha256": "380a2867504261600edf0254d3cdbd44ecf780973c8b5c01197685d5045f3dab"
+     },
+     {
++      "path": "SCIENTIFIC_SOURCE_BINDING.json",
++      "bytes": 1299,
++      "sha256": "4571af0030ffe9b17818dbfa1b3428c96570ff6b6ed830a5254ee095c67add55"
++    },
++    {
++      "path": "SOURCE_REVISION_ZH.md",
++      "bytes": 3353,
++      "sha256": "2577f9d17e9a949131298f4027db8d4e51812a836eb0720ae8e6cbf6b4af9d6d"
++    },
++    {
+       "path": "transport_precheck.mjs",
+-      "bytes": 9946,
+-      "sha256": "1520a0f8b27f7fa96f37db1c20d0717263ad947424f89ddc890d92b9518396c8"
++      "bytes": 14475,
++      "sha256": "f7f509f1e353ef124def7d82976b9da54917c086b4f59b7eec84ee9325296f2c"
+     }
+   ]
+ }
+--- a/SOURCE_REVISION_ZH.md
++++ b/SOURCE_REVISION_ZH.md
+@@ -13,3 +13,9 @@
+ 最终I/O probe还要求实际adapter publication和全部manifest成员一致。readback使用同一已发布guard/collector，逐字对照真实stdout/stderr的磁盘原件，保留所有pages/status与首次异常。它不会启动新job，不会执行prepare、oracle、HIA、native或VM。
+ 
+ 当前全部修改仍是source-only。没有把人工fixture当真实科学回执，没有伪造publication或PREPARATION，没有读取云缓存凭据、绕过限额或重跑旧科学。完整源码需由root发布冻结；先做唯一纯I/O门，再决定既定科学执行。
++
++## 完整94e0候选之后的未执行第2版
++
++94e0ac263c3b0c896660c36b513751ca2659548456817ff241880b641b901f1a保留上述完整候选及其40例未执行计划。根代理随后发现“进程exit0、逻辑失败却可续接”的状态缺口。本版将完整进程记录与逻辑准入分开，持久化第一个known_failure、pending_io与phase_validation；同一共享guard用于正常执行和仅观察原job后的恢复，任何已知失败拒绝successor。正常未知传输仍仅观察原身份，不被一概标成终态。实际HIA调用、原8277执行器、数学、345/14、600/30秒和1candidate均不变。
++
++新增16项纯接口反例/恢复检查，完整计划56项，尚未运行。旧94e0源、先前草稿与实际v1/v2失败原件均不覆盖；本第2版另目录、另manifest、另Git冻结与另I/O身份。发布前仍0预检、0I/O、0prepare、0HIA、0native/VM。
+--- a/remote_host_adapter.mjs
++++ b/remote_host_adapter.mjs
+@@ -97,16 +97,49 @@
+  const b=Object.keys(right||{}).filter(k=>k!=="mode").sort();
+  return JSON.stringify(a)===JSON.stringify(b)&&a.every(k=>JSON.stringify(left[k])===JSON.stringify(right[k]));
+ }
++function logicalGuard(holder,where,operation){
++ try{return operation();}
++ catch(error){
++  if(holder.known_failure===null)holder.known_failure={
++   classification:"known_logical_failure",where,error:String(error)};
++  throw error;
++ }
++}
++function originalIdentityChecker(executor){
++ const begin="// BEGIN_PAIRED_IDENTITY_GUARD",end="// END_PAIRED_IDENTITY_GUARD";
++ requireThat(executor.split(begin).length===2&&executor.split(end).length===2,"original identity guard cardinality");
++ return new Function(executor.split(begin)[1].split(end)[0]+"\nreturn checkedRequestIdentity;")();
++}
++function checkedExecOutput(phase,result,config,root,identityChecker){
++ requireThat(result.exit_code===0&&result.stderr==="","unsuccessful controller output");
++ const value=JSON.parse(result.output);
++ requireThat(value&&typeof value==="object"&&!Array.isArray(value),"controller output must be an object");
++ if(phase==="admission"){
++  requireThat(Object.keys(value).length===2&&Object.hasOwn(value,"request")&&Object.hasOwn(value,"expected_identity"),
++   "admission output shape mismatch");
++  identityChecker(config.stage,value.request,value.expected_identity);
++ }else if(phase==="bookkeeping"){
++  requireThat(Object.keys(value).length===2&&value.root===root+"/calls/"+config.stage&&
++   Number.isInteger(value.index)&&value.index>=0&&value.index<100,"bookkeeping output identity mismatch");
++ }else{
++  requireThat(phase==="save"&&Object.keys(value).length===1&&value.saved===true,"save acknowledgement mismatch");
++ }
++ return value;
++}
+ function successorPlan(prior,records){
+  requireThat(prior&&typeof prior.hia_invoked==="boolean"&&["submit","observe"].includes(prior.config?.mode),"missing retained predecessor state");
++ requireThat(prior.known_failure===null,"known logical/process failure: no successor");
++ requireThat(prior.pending_io===null,"controller IO remains unresolved or unvalidated");
+  const phases=["admission","bookkeeping","save"];
+  for(const phase of phases){
+   const r=records[phase];if(!r)continue;
+   requireThat(r.state==="terminal_complete"&&r.result?.exit_code===0&&r.result?.stderr==="",
+    "predecessor IO unresolved or failed; observe original job only");
+   checkedTerminal(r.terminal,r.job_id);
++  requireThat(prior.phase_validation?.[phase]==="accepted","completed IO has not passed logical validation");
+  }
+- requireThat(records.admission,"no confirmed original admission");
++ requireThat(records.admission&&prior.admitted&&typeof prior.admitted==="object","no confirmed logically admitted original request");
++ if(records.bookkeeping)requireThat(prior.bookkeeping&&typeof prior.bookkeeping==="object","no validated original bookkeeping identity");
+  if(!records.bookkeeping){
+   requireThat(!records.save&&!prior.hia_invoked,"noncontiguous predecessor phases");
+   return prior.config.mode==="submit"?
+@@ -151,7 +184,7 @@
+ requireThat(original.offset===0&&original.eof===true&&original.size===8277&&original.chunk_sha256===EXECUTOR_SHA,"wrong frozen executor bytes");
+ const originalBytes=base64Bytes(original.data_base64);
+ requireThat(originalBytes.length===8277,"executor byte length mismatch");
+-const executor=decodeUtf8(originalBytes),scripts=extractPythonBodies(executor);
++const executor=decodeUtf8(originalBytes),scripts=extractPythonBodies(executor),identityChecker=originalIdentityChecker(executor);
+ const stageBase="hia_remote_io/"+remote.publication.source_manifest_sha256+"/"+SCIENCE_MANIFEST+"/"+config.stage;
+ const base=stageBase+"/"+remote.invocation;
+ const stageLedgerKey=stageBase+"/stage_ledger";
+@@ -162,7 +195,7 @@
+  science_manifest_sha256:SCIENCE_MANIFEST,executor_sha256:EXECUTOR_SHA,adapter_publication:remote.publication,
+  stage:config.stage,mode:config.mode,invocation:remote.invocation,operation:remote.operation,
+  predecessor_invocation:remote.predecessor_invocation??null,started_utc:new Date().toISOString(),events:[]};
+-let thisCallHiaAttempted=false;
++let thisCallHiaAttempted=false,invocationEstablished=false;
+ store(journalKey,journal);
+ function event(kind,args,result){
+  const item={kind,args,result,observed_utc:new Date().toISOString()};journal.events.push(item);
+@@ -176,6 +209,11 @@
+  event("response/"+name,args,result);return unpack(result);
+ }
+ async function collectOriginal(record){
++ if(record.known_failure===undefined)record.known_failure=null;
++ function checkedObservation(where,operation){
++  try{return logicalGuard(record,where,operation);}
++  finally{store(record.store_key,record);}
++ }
+  const job=record.job_id;requireThat(typeof job==="string"&&job.length>0,"unknown launch identity; no new key allowed");
+  let state=await observedTool("mcp__codex_apps__h_process_status",{host:remote.host,job_id:job});
+  for(let i=0;i<8&&state.terminal_publication_confirmed!==true;i++)
+@@ -186,22 +224,30 @@
+  for(let i=0;i<64;i++){
+   const page=await observedTool("mcp__codex_apps__h_process_read",{host:remote.host,job_id:job,
+    stdout_offset:offset.stdout,stderr_offset:offset.stderr,limit:PAGE_BYTES});
+-  requireThat(page.job_id===job,"wrong read job");
++  checkedObservation("process_read_identity",()=>requireThat(page.job_id===job,"wrong read job"));
+   for(const name of ["stdout","stderr"]){
+    const size=page[name]?.size;
+-   requireThat(Number.isInteger(size)&&size>=0,"missing stream size");
+-   const bytes=checkedPage(page[name],offset[name],size);
+-   requireThat(data[name].length+bytes.length<=STREAM_CAP,"controller stream cap; original job retained");
++   const bytes=checkedObservation("process_read_page/"+name,()=>{
++    requireThat(Number.isInteger(size)&&size>=0,"missing stream size");
++    const value=checkedPage(page[name],offset[name],size);
++    requireThat(data[name].length+value.length<=STREAM_CAP,"controller stream cap; original job retained");
++    return value;
++   });
+    data[name].push(...bytes);offset[name]=page[name].next_offset;
+   }
+   record.stream_prefix_hex=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,v.map(x=>x.toString(16).padStart(2,"0")).join("")]));
+   store(record.store_key,record);
+   if(page.stdout.eof&&page.stderr.eof){complete=true;break;}
+  }
+- requireThat(complete,"incomplete stream pagination");checkedTerminal(state,job);
+- for(const name of ["stdout","stderr"])requireThat(data[name].length===state.log_bytes[name].stored,"terminal log size mismatch");
+- const result={exit_code:state.exit_code,output:decodeUtf8(data.stdout),stderr:decodeUtf8(data.stderr),
+-  host_adapter:"hepta.hia.remote-files.v1",original_job_id:job,wall_time_seconds:null};
++ requireThat(complete,"incomplete stream pagination");
++ requireThat(state.terminal_publication_confirmed===true&&state.output_complete===true&&
++  state.output_durable===true&&Number.isInteger(state.exit_code),"terminal publication unresolved; observe original job");
++ const result=checkedObservation("complete_process_output",()=>{
++  checkedTerminal(state,job);
++  for(const name of ["stdout","stderr"])requireThat(data[name].length===state.log_bytes[name].stored,"terminal log size mismatch");
++  return {exit_code:state.exit_code,output:decodeUtf8(data.stdout),stderr:decodeUtf8(data.stderr),
++   host_adapter:"hepta.hia.remote-files.v2",original_job_id:job,wall_time_seconds:null};
++ });
+  record.result=result;record.state="terminal_complete";store(record.store_key,record);return result;
+ }
+ // END_SHARED_PROCESS_COLLECTOR
+@@ -210,24 +256,51 @@
+  requireThat(load(key)===undefined,"existing IO identity: recover original job first");
+  const request={host:remote.host,executable:"/usr/bin/python3",args,cwd:remote.root,
+   env:{PYTHONDONTWRITEBYTECODE:"1"},timeout_seconds:30,
+-  idempotency_key:"ndu-post16-remote1-"+remote.publication.source_manifest_sha256.slice(0,16)+"-"+config.stage+"-"+remote.invocation+"-"+phase};
++  idempotency_key:"ndu-post16-remote2-"+remote.publication.source_manifest_sha256.slice(0,16)+"-"+config.stage+"-"+remote.invocation+"-"+phase};
+  const record={store_key:key,state:"launch_intent",request,started_utc:new Date().toISOString(),job_id:null};
+  store(key,record);
+  try{
+   const start=await observedTool("mcp__codex_apps__h_process_start",request);
+   record.launch=start;record.job_id=start.job?.id||null;store(key,record);
+-  requireThat(start.audit_recorded===true&&start.launch?.ok===true&&start.job?.launch_error===null&&
++  logicalOperation("launch_identity/"+phase,()=>requireThat(start.audit_recorded===true&&start.launch?.ok===true&&start.job?.launch_error===null&&
+    start.job?.launch_state==="launched"&&start.job?.cwd===remote.root&&
+    start.job?.host===remote.host&&start.job?.execution_mode==="operator"&&
+    start.job?.idempotency_key===request.idempotency_key&&start.job?.executable===request.executable&&
+-   JSON.stringify(start.job?.args)===JSON.stringify(args),"launch identity mismatch");
+-  return await collectOriginal(record);
++   JSON.stringify(start.job?.args)===JSON.stringify(args),"launch identity mismatch"));
++  return await collectControllerIo(record);
+  }catch(error){
+   record.state="unknown_or_failed";record.error=String(error);store(key,record);throw error;
+  }
+ }
+ let state=null;
+ function persistState(){store(base+"/execution_state",state);}
++function logicalOperation(where,operation){
++ try{return logicalGuard(state,where,operation);}
++ finally{persistState();}
++}
++async function collectControllerIo(record){
++ try{return await collectOriginal(record);}
++ catch(error){
++  if(record.known_failure!==null&&record.known_failure!==undefined&&state.known_failure===null){
++   state.known_failure={...record.known_failure,record_key:record.store_key};persistState();
++  }
++  throw error;
++ }
++}
++function acceptCompletedIo(phase,result){
++ state.pending_io=null;persistState();
++ if(result.exit_code!==0){
++  if(state.known_failure===null)state.known_failure={
++   classification:"known_process_failure",where:phase,exit_code:result.exit_code};
++  state.phase_validation[phase]="failed";persistState();return result;
++ }
++ return logicalOperation("controller_output/"+phase,()=>{
++  const value=checkedExecOutput(phase,result,config,remote.root,identityChecker);
++  if(phase==="admission")state.admitted=value;
++  if(phase==="bookkeeping")state.bookkeeping=value;
++  state.phase_validation[phase]="accepted";persistState();return result;
++ });
++}
+ function beginInvocation(){
+  const ledger=load(stageLedgerKey);
+  if(remote.operation==="recover_io"){
+@@ -260,42 +333,40 @@
+   predecessor:remote.predecessor_invocation??null,continuation,started_utc:journal.started_utc});
+  store(stageLedgerKey,{schema:"hepta-hia-remote-stage-ledger-v1",active_invocation:remote.invocation,history});
+  state={config,phase_index:0,admitted:null,bookkeeping:null,hia_invoked:false,
+-  hia_return:null,hia_exception:null,module_returned:false,local_exit_requested:false};
++  hia_return:null,hia_exception:null,module_returned:false,local_exit_requested:false,
++  known_failure:null,pending_io:null,phase_validation:{}};
+  persistState();
+  event("invocation_admission",{continuation},null);
+ }
+ 
+ async function adaptedExec(options){
+- const parsed=parseCanonicalCommand(options.cmd,scripts);
+- const order=["admission","bookkeeping","save"],limits=[30000,2000,1000];
+- requireThat(parsed.phase===order[state.phase_index]&&options.max_output_tokens===limits[state.phase_index]&&
+-  Object.keys(options).every(x=>["cmd","max_output_tokens"].includes(x)),"unexpected frozen exec phase/options");
+- const v=parsed.values;
+- if(parsed.phase==="admission"){
+-  requireThat(JSON.stringify(JSON.parse(v[1]))===JSON.stringify(config),"admission config changed");
+- }else if(parsed.phase==="bookkeeping"){
+-  const c=JSON.parse(v[1]);
+-  requireThat(state.admitted&&Object.keys(c).length===Object.keys(config).length+2,"bookkeeping shape changed");
+-  for(const k of Object.keys(config))requireThat(JSON.stringify(c[k])===JSON.stringify(config[k]),"bookkeeping config changed");
+-  requireThat(c.request_identity_prefix===state.admitted.expected_identity.prefix&&
+-   typeof c.started_utc==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(c.started_utc),"bookkeeping identity/time changed");
+- }else{
+-  requireThat(state.hia_invoked&&state.bookkeeping&&v[1]===state.bookkeeping.root&&
+-   v[2]===String(state.bookkeeping.index),"save location changed");
+-  const expected=state.hia_exception===null?state.hia_return:
+-   {transport_exception:state.hia_exception,effect_status:"unknown"};
+-  requireThat(v[3]===JSON.stringify(expected),"save response differs from actual HIA return");
+- }
+- state.phase_index++;persistState();
++ const parsed=logicalOperation("controller_input",()=>{
++  const p=parseCanonicalCommand(options.cmd,scripts);
++  const order=["admission","bookkeeping","save"],limits=[30000,2000,1000];
++  requireThat(p.phase===order[state.phase_index]&&options.max_output_tokens===limits[state.phase_index]&&
++   Object.keys(options).every(x=>["cmd","max_output_tokens"].includes(x)),"unexpected frozen exec phase/options");
++  const v=p.values;
++  if(p.phase==="admission"){
++   requireThat(JSON.stringify(JSON.parse(v[1]))===JSON.stringify(config),"admission config changed");
++  }else if(p.phase==="bookkeeping"){
++   const c=JSON.parse(v[1]);
++   requireThat(state.admitted&&Object.keys(c).length===Object.keys(config).length+2,"bookkeeping shape changed");
++   for(const k of Object.keys(config))requireThat(JSON.stringify(c[k])===JSON.stringify(config[k]),"bookkeeping config changed");
++   requireThat(c.request_identity_prefix===state.admitted.expected_identity.prefix&&
++    typeof c.started_utc==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(c.started_utc),"bookkeeping identity/time changed");
++  }else{
++   requireThat(state.hia_invoked&&state.bookkeeping&&v[1]===state.bookkeeping.root&&
++    v[2]===String(state.bookkeeping.index),"save location changed");
++   const expected=state.hia_exception===null?state.hia_return:
++    {transport_exception:state.hia_exception,effect_status:"unknown"};
++   requireThat(v[3]===JSON.stringify(expected),"save response differs from actual HIA return");
++  }
++  requireThat(load(base+"/"+p.phase)===undefined,"existing IO identity: recover original job first");
++  return p;
++ });
++ state.phase_index++;state.pending_io={phase:parsed.phase,record_key:base+"/"+parsed.phase};persistState();
+  const result=await remoteProcess(parsed.phase,parsed.args);
+- if(result.exit_code===0)requireThat(result.stderr==="","unexpected stderr; originals retained");
+- if(parsed.phase==="admission"&&result.exit_code===0)state.admitted=JSON.parse(result.output);
+- if(parsed.phase==="bookkeeping"&&result.exit_code===0){
+-  state.bookkeeping=JSON.parse(result.output);
+-  requireThat(state.bookkeeping.root===remote.root+"/calls/"+config.stage&&
+-   Number.isInteger(state.bookkeeping.index)&&state.bookkeeping.index>=0&&state.bookkeeping.index<100,"bookkeeping output identity mismatch");
+- }
+- persistState();return result;
++ return acceptCompletedIo(parsed.phase,result);
+ }
+ // BEGIN_DEFERRED_EXIT_BOUNDARY
+ const EXIT_SENTINEL=Object.freeze({kind:"deferred_original_cell_exit"});
+@@ -304,11 +375,11 @@
+ // END_DEFERRED_EXIT_BOUNDARY
+ const proxy=new Proxy(Object.create(null),{get(_target,name){
+  if(name==="exec_command")return adaptedExec;
+- requireThat(typeof name==="string"&&state.admitted&&state.phase_index===2&&
+-  name===state.admitted.request.tool,"only the admitted frozen HIA tool may be forwarded");
++ logicalOperation("hia_tool_identity",()=>requireThat(typeof name==="string"&&state.admitted&&state.phase_index===2&&
++  name===state.admitted.request.tool,"only the admitted frozen HIA tool may be forwarded"));
+  return async function(argumentsValue){
+-  requireThat(!state.hia_invoked&&state.bookkeeping&&
+-   JSON.stringify(argumentsValue)===JSON.stringify(state.admitted.request.arguments),"HIA request changed or repeated");
++  logicalOperation("hia_arguments_identity",()=>requireThat(!state.hia_invoked&&state.bookkeeping&&
++   JSON.stringify(argumentsValue)===JSON.stringify(state.admitted.request.arguments),"HIA request changed or repeated"));
+   state.hia_invoked=true;thisCallHiaAttempted=true;persistState();event("actual_hia_request/"+name,argumentsValue,null);
+   try{
+    const result=await tools[name](argumentsValue);
+@@ -319,12 +390,15 @@
+  };
+ }});
+ try{
+- beginInvocation();
++ beginInvocation();invocationEstablished=true;
+  if(remote.operation==="recover_io"){
+   requireThat(["admission","bookkeeping","save"].includes(remote.recover_phase),"unknown recovery phase");
+   const record=load(base+"/"+remote.recover_phase);
+   requireThat(record&&record.request.host===remote.host,"missing original IO request; do not reconstruct or change key");
+-  const result=await collectOriginal(record);
++  state.pending_io={phase:remote.recover_phase,record_key:record.store_key};persistState();
++  const result=await collectControllerIo(record);
++  if(state.known_failure===null)acceptCompletedIo(remote.recover_phase,result);
++  else{state.pending_io=null;persistState();}
+   state.recovery_observations=state.recovery_observations||[];
+   state.recovery_observations.push({phase:remote.recover_phase,job_id:record.job_id,exit_code:result.exit_code,observed_utc:new Date().toISOString()});persistState();
+   text({operation:"recover_io",original_job_id:record.job_id,exit_code:result.exit_code,
+@@ -336,9 +410,18 @@
+  }
+ }catch(error){
+  if(error===EXIT_SENTINEL){deferredCellExit=true;journal.original_exit_deferred=true;store(journalKey,journal);}
+- else{journal.error=String(error);store(journalKey,journal);throw error;}
++ else{
++  if(invocationEstablished&&state.known_failure===null&&state.pending_io===null){
++   state.known_failure={classification:"known_executor_failure",where:"original_executor",error:String(error)};
++   persistState();
++  }
++  journal.error=String(error);journal.failure_classification=state?.known_failure??{
++   classification:state?.pending_io?"transport_unresolved":"invocation_admission_rejected"};
++  store(journalKey,journal);throw error;
++ }
+ }finally{
+  journal.ended_utc=new Date().toISOString();
++ journal.execution_state=state;
+  journal.actual_hia_call_attempted=thisCallHiaAttempted;store(journalKey,journal);
+  const raw=JSON.stringify(journal,null,2)+"\n";
+  if(utf8Bytes(raw).length<=1048576){
+--- a/remote_io_readback.mjs
++++ b/remote_io_readback.mjs
+@@ -41,7 +41,7 @@
+ const collector=block(source,"// BEGIN_SHARED_PROCESS_COLLECTOR","// END_SHARED_PROCESS_COLLECTOR");
+ const runBody=sourceText(load("hia_remote_io_readback_body_source_read"),c.readback_body_sha256,c.readback_body_bytes);
+ const precheck=load("hia_remote_transport_precheck/"+c.adapter_manifest_sha256);
+-if(precheck?.status!=="passed"||precheck.cases.length!==40||
++if(precheck?.status!=="passed"||precheck.cases.length!==56||
+  precheck.adapter_source_sha256!==c.adapter_source_sha256)throw Error("actual paired transport precheck required");
+ const started=load("hia_remote_io_probe_start_response");
+ const request=load("hia_remote_io_probe_start_request");
+--- a/remote_io_readback_body.mjs
++++ b/remote_io_readback_body.mjs
+@@ -47,7 +47,7 @@
+   expected:{stdout:{bytes_hex:stdout.hex,sha256:stdout.metadata.chunk_sha256,size:stdout.metadata.size},
+    stderr:{bytes_hex:stderr.hex,sha256:stderr.metadata.chunk_sha256,size:stderr.metadata.size}},
+   output_manifest:JSON.parse(manifest.text),environment:env});
+- gateResult={...gate,precheck:{cases:40,source_sha256:c.adapter_source_sha256},
++ gateResult={...gate,precheck:{cases:56,source_sha256:c.adapter_source_sha256},
+   source_count_includes_manifest:false,observed_environment_sha256:environment.metadata.chunk_sha256,
+   fixture_manifest_sha256:manifest.metadata.chunk_sha256,
+   runtime_version_scope:"reported by the actual immutable IO probe; resolved executable independently checked by normal file_info",
+@@ -60,8 +60,8 @@
+   result_store_key:rootKey+"/result",scientific_calls:0});
+ }catch(error){
+  const last=journal.events[journal.events.length-1];
+- const unknown=last?.kind?.startsWith("transport_exception/")||last?.kind?.startsWith("receipt_write_exception/")||
+-  (record.terminal&&record.terminal.terminal_publication_confirmed!==true);
++ const unknown=record.known_failure==null&&(last?.kind?.startsWith("transport_exception/")||last?.kind?.startsWith("receipt_write_exception/")||
++  (record.terminal&&record.terminal.terminal_publication_confirmed!==true));
+  gateResult={status:unknown?"unknown":"failed",error:String(error),adapter_manifest_sha256:c.adapter_manifest_sha256,
+   original_job_id:record.job_id,scientific_calls:0,automatic_retry:false};
+  store(rootKey+"/result",gateResult);throw error;
+--- a/transport_precheck.mjs
++++ b/transport_precheck.mjs
+@@ -33,7 +33,7 @@
+ }
+ const guards=block(source,"// BEGIN_TRANSPORT_PURE_GUARDS","// END_TRANSPORT_PURE_GUARDS");
+ const g=new Function("const STREAM_CAP=131072,PAGE_BYTES=4096;\n"+guards+
+- "\nreturn {parseCanonicalCommand,extractPythonBodies,shellQuote,checkedPage,checkedTerminal,decodeUtf8,successorPlan,sameConfigExceptMode};")();
++ "\nreturn {parseCanonicalCommand,extractPythonBodies,shellQuote,checkedPage,checkedTerminal,decodeUtf8,successorPlan,sameConfigExceptMode,logicalGuard,originalIdentityChecker,checkedExecOutput};")();
+ const report={schema:"hepta-hia-remote-transport-pure-precheck-v1",status:"running",
+  adapter_manifest_sha256:c.adapter_manifest_sha256,adapter_source_sha256:c.adapter_source_sha256,
+  source_manifest_sha256:"a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
+@@ -101,11 +101,20 @@
+  for(const [name,mutate] of negativeTerminals)check(name,false,()=>{const t=copy(terminal);mutate(t);g.checkedTerminal(t,"fixture-job");return true;});
+  const io=()=>({state:"terminal_complete",job_id:"fixture-job",terminal:copy(terminal),
+   result:{exit_code:0,stderr:"",output:"fixture"}});
+- const prior={config:{mode:"submit"},hia_invoked:false,hia_return:null,hia_exception:null,module_returned:false};
++ const identityChecker=g.originalIdentityChecker(executor);
++ const expected={prefix:"ndu-hia-posterior16-29c21622-20261225-v3",
++  catalog_sha256:"61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
++  tool:"mcp__codex_apps__h_hia_artifact",request_key:"ndu-hia-posterior16-29c21622-20261225-v3/source"};
++ const admitted={request:{tool:expected.tool,arguments:{request_key:expected.request_key,catalog_sha256:expected.catalog_sha256}},
++  expected_identity:expected};
++ const fixtureRoot="/fixture";
++ const bookkeeping={root:fixtureRoot+"/calls/source",index:0};
++ const prior={config:{mode:"submit",stage:"source"},hia_invoked:false,hia_return:null,hia_exception:null,module_returned:false,
++  admitted,bookkeeping,known_failure:null,pending_io:null,phase_validation:{admission:"accepted",bookkeeping:"accepted",save:"accepted"}};
+  const done={admission:io(),bookkeeping:io(),save:io()};
+  const successCases=[
+   ["restart_before_intent",prior,{admission:io()},"restart_controller_before_intent"],
+-  ["restart_existing_observation",{...prior,config:{mode:"observe"}},{admission:io()},"restart_observation_before_bookkeeping"],
++  ["restart_existing_observation",{...prior,config:{...prior.config,mode:"observe"}},{admission:io()},"restart_observation_before_bookkeeping"],
+   ["observe_existing_intent",prior,{admission:io(),bookkeeping:io()},"observe_original_intent_before_hia"],
+   ["observe_unknown_hia",{...prior,hia_invoked:true},{admission:io(),bookkeeping:io()},"observe_original_hia_unknown"],
+   ["observe_saved_pending",{...prior,hia_invoked:true,hia_return:{structuredContent:{status:"accepted"}},module_returned:true},done,"observe_pending_original_request"],
+@@ -140,7 +149,57 @@
+   const result=test(state,()=>{persisted++;});
+   if(!result.caught||!result.finalized||!state.local_exit_requested||persisted!==1)throw Error("exit boundary failed");return result;
+  });
+- if(report.cases.length!==40)throw Error("fixed transport precheck count changed");
++ const output=value=>({exit_code:0,stderr:"",output:typeof value==="string"?value:JSON.stringify(value)});
++ for(const [name,phase,value] of [
++  ["admission_original_identity_guard","admission",admitted],
++  ["bookkeeping_original_root_index","bookkeeping",bookkeeping],
++  ["save_original_acknowledgement","save",{saved:true}]
++ ])check(name,true,()=>g.checkedExecOutput(phase,output(value),prior.config,fixtureRoot,identityChecker));
++ function rejectedOutput(name,phase,value){
++  check(name,true,()=>{
++   const s=copy(prior),r=output(value);let validationError=null,successorError=null;
++   try{g.logicalGuard(s,"controller_output/"+phase,()=>g.checkedExecOutput(phase,r,s.config,fixtureRoot,identityChecker));}
++   catch(error){validationError=String(error);}
++   if(validationError===null||s.known_failure?.classification!=="known_logical_failure")throw Error("missing permanent logical failure");
++   const records={admission:io(),bookkeeping:io(),save:io()};records[phase].result=r;
++   try{g.successorPlan(s,records);}catch(error){successorError=String(error);}
++   if(!successorError?.includes("known logical/process failure"))throw Error("logical failure authorized successor");
++   return {original_output:r,known_failure:s.known_failure,successor_rejected:true,successor_error:successorError};
++  });
++ }
++ rejectedOutput("malformed_admission_json_terminal","admission","bad json");
++ const wrongTool=copy(admitted);wrongTool.request.tool="mcp__codex_apps__h_hia_evaluate";
++ rejectedOutput("wrong_admission_tool_terminal","admission",wrongTool);
++ rejectedOutput("malformed_bookkeeping_json_terminal","bookkeeping","{");
++ rejectedOutput("wrong_bookkeeping_root_terminal","bookkeeping",{...bookkeeping,root:"/other/calls/source"});
++ rejectedOutput("fractional_bookkeeping_index_terminal","bookkeeping",{...bookkeeping,index:0.5});
++ rejectedOutput("false_save_acknowledgement_terminal","save",{saved:false});
++ check("permanent_failure_rejects_complete_zero_exit",false,()=>g.successorPlan(
++  {...prior,known_failure:{classification:"known_logical_failure",where:"source_identity",error:"fixture"}},done));
++ for(const phase of ["admission","bookkeeping","save"])check("unvalidated_"+phase+"_has_no_successor",false,()=>{
++  const s=copy(prior);delete s.phase_validation[phase];return g.successorPlan(s,done);
++ });
++ check("unknown_transport_is_not_known_logical_failure",true,()=>{
++  const s=copy(prior);s.pending_io={phase:"admission",record_key:"fixture"};let rejected=false;
++  try{g.successorPlan(s,{admission:unknown});}catch(error){rejected=String(error).includes("IO remains unresolved");}
++  if(!rejected||s.known_failure!==null)throw Error("unknown transport misclassified");
++  return {successor_rejected:true,known_failure:s.known_failure,pending_io:s.pending_io};
++ });
++ check("resolved_original_transport_requires_validated_output",true,()=>{
++  const s=copy(prior);s.phase_validation={};s.admitted=null;s.pending_io={phase:"admission",record_key:"fixture"};
++  const value=g.logicalGuard(s,"controller_output/admission",()=>g.checkedExecOutput("admission",output(admitted),s.config,fixtureRoot,identityChecker));
++  s.admitted=value;s.pending_io=null;s.phase_validation.admission="accepted";
++  const result=g.successorPlan(s,{admission:io()});
++  if(result.kind!=="restart_controller_before_intent"||s.known_failure!==null)throw Error("validated original recovery rejected");
++  return result;
++ });
++ check("first_logical_failure_is_immutable",true,()=>{
++  const s=copy(prior);
++  for(const label of ["first","second"]){try{g.logicalGuard(s,label,()=>{throw Error(label);});}catch(_){}}
++  if(s.known_failure?.where!=="first"||s.known_failure.error!=="Error: first")throw Error("first failure overwritten");
++  return s.known_failure;
++ });
++ if(report.cases.length!==56)throw Error("fixed transport precheck count changed");
+  report.status="passed";
+ }catch(error){report.status="failed";report.error=String(error);throw error;}
+ finally{report.ended_utc=new Date().toISOString();store(key,report);text({status:report.status,cases:report.cases.length,result_store_key:key,scientific_calls:0,remote_calls:0});}

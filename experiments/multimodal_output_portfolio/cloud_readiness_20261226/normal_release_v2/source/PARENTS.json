@@ -1,0 +1,169 @@
+{
+  "schema": "cloud-readiness-release.parents.v1",
+  "host": "rog",
+  "home": "/home/qian-qi",
+  "source_qualification": {
+    "manifest_sha256": "03c0e44789470d493c7fe302f9bb62d76337087ca7139f9ef7a747dfb2062786",
+    "executor_manifest_sha256": "7afc92a9f07b453c3a7e9e42bc5c7d64b2d76d3a0640e94c3cfd0bca79b3415f",
+    "source_path": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/source",
+    "output_path": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/first_offline_qualification_v3",
+    "publication_path": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v3/ROOT_ACTUAL_PUBLICATION.json",
+    "normal_key": "ndu-cloud-readiness-offline26-29c21622-20261226-v3",
+    "actual_commit_required_from_root_controls": true,
+    "actual_pass_required": true,
+    "currently_observed": "Actual v3 normal job succeeded0, 26 cases and 64 raw records; root source commit0353f9214a0a47deb42d509587ecbeafa4a1dd6e",
+    "evidence_snapshot": {
+      "schema": "cloud-readiness-release.private-evidence-snapshot.v1",
+      "source_path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/evidence/source",
+      "output_path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/evidence/first_offline_qualification_v3",
+      "publication_path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/evidence/ROOT_ACTUAL_PUBLICATION.json",
+      "receipt_sha256": "1dd381baad143dc06d1a1780cfeeda0ad6f16999f973efc040942f530dbcc611",
+      "archive_sha256": "5e60e9fe2f48eb30ffacdc7ca8860d1c7f36e5e2ce8dc625c11c890285623c44",
+      "original_normal_job": "1a2b26b6f4b-d253-2f7c3",
+      "copy_only_no_qualification_replay": true
+    }
+  },
+  "fixed_python": {
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "version": "3.14.4"
+  },
+  "compute": {
+    "parent": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372",
+    "target": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2",
+    "sdk": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+    "files": {
+      "adoption_controller.py": "ec9e06f78918eb693baba96ab70054144eab5e028a9bcfc57ecdfb1167cda231",
+      "adoption_security.py": "dda6481d27311a609de03c54860f4111afbcf0d16dbe5c9a0981db3d65e9e295",
+      "colab_private_cpu600.py": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+      "colab_private_owned_encoder.py": "fa49986624c5ebe344a9c3cdfacd53f25f114b78e217dde774221e7cdf171276",
+      "colab_private_protocol.py": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+      "cpu08_registered_target.json": "7ffa1a9190f961b50e7ad95c3c70981eb7298e16a8c490f95ba1c34d044451ea",
+      "hepta_compute_adoption.py": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1",
+      "hepta_compute_base.py": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0",
+      "hepta_compute_batch.py": "8d08f161857ef4e5297a7b83de3e5fba8321421b19812bb73ba1db0cfc0ea050",
+      "hepta_kaggle_adoption.py": "6d7be23d39f7379636ba8e231bae71c1587958d3b2febc7f67580bc3d863ae14",
+      "kaggle_adoption_target.py": "0e9463facb2ec917bf862876a21d4a3f6bc12fb9e1708f600c643750a359773a",
+      "kaggle_bound_target.py": "e108eb4de3f1387f2ebd9d5f058af627be18936640917b08883ec4bb444315ab",
+      "kaggle_jobs.py": "b3611eeef6624952ac0ec6b655e08dcb2ef9b757f12229dc16e060dcd4a14931",
+      "kaggle_transport.py": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c",
+      "mac_sign_adoption.py": "b5ddaa97bafd3250405feca9b635005dfdd42aa7f5dba776165acc956c38b753",
+      "register_mac_authority.py": "28e1288be7ec1157112c13381073465d4485b9ba2b7f12f4f7de980a9e96ef4e",
+      "reservation_retirement.py": "18d13c75f9cc3b99457fec040307bc0b9244408769ee8136964d93edb54b4b67",
+      "resource_profiles.py": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+      "stage_absence_contract.py": "fab7630b6d324d8493488a43250d5152d5bba3b8fdcaccc46b1a0f74923704aa",
+      "stage_absence_router.py": "2a71f3ffabdffd7d17afb20564b37cd66528cec01e9564380d6fba54ec3c38d7",
+      "stage_failure_evidence.py": "93e54c2b8734cf6be0439e2a3dae07b925958ec6913113aaa0fdb4a99362249d",
+      "stage_phase_receipts.py": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4",
+      "trusted/account_launcher.py": "4ac7d361f11f7712154f39d23ae924b1e4805238afd084cf477f436e443bb5f4"
+    },
+    "bootstrap_sha256": "5035bd700e3517a0aade4b3045640e8e232074de0c387051cfdd5f570d8d8d9f",
+    "manifest_sha256": "f3c8e79ad9d05b1b059412acbd77b41ee3644552fa3c69ff2ca841246c934a56"
+  },
+  "colab": {
+    "parent": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1",
+    "target": "/home/qian-qi/.hepta-colab-releases/readiness-diagnostics-control-29c21622-v2",
+    "label": "readiness-diagnostics-control-29c21622-v2",
+    "files": {
+      "account_launcher.py": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+      "authorize_colab.py": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9",
+      "colab_private_protocol.py": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+      "hepta_colab.py": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c",
+      "launch_authorization.py": "67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8",
+      "manage_colab.py": "1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1",
+      "release_dispatcher.py": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+      "remote_runner.py": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
+      "resource_profiles.py": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+      "stage_absence_backend.py": "a5972d1c568a5a23b6e1b08bad7bfd1c8453bef03b727dc32d478862b979ff30",
+      "stage_absence_contract.py": "fab7630b6d324d8493488a43250d5152d5bba3b8fdcaccc46b1a0f74923704aa",
+      "stage_absence_control.py": "ac1c18256cd09408003351b3b89874d26b1f9b708f3634c58275c87de62ca70f",
+      "stage_continuation.py": "a0b1fcc278296b05a7ae1ec508b3109e9973ae27292107adee9d9efa79540084",
+      "stage_control.py": "8b200043d98b94beb6465bec4b1c4ac10bc1384c47746ece100766c775a5d955",
+      "stage_failure_evidence.py": "93ebbb4d7290206e3f3ea7aa813af1c6f2a93e63882a2550e0b5cc52b22379df",
+      "stage_observation.py": "80b74b7220da7dd75a63f033fd695d2eab8bd32787c40f516c009ca69cb44825",
+      "stage_phase_receipts.py": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4",
+      "stage_registered_runner.py": "4d4a488992efe7c00b37d9471d96525452e6afe0a6633d90e11b74bf0d418cc0",
+      "stage_upload_diagnostics.py": "16a44081f282c8ce38eb0a68d7c1c86cc850fea8aab1a668954b4eab5ac4edb5",
+      "stale_bound_contract.py": "bd8a835d662add2459ededdcb68a8abe04390173dd16cdd06f3d142c86654f16",
+      "stale_bound_current.py": "32b83e6386073fd75334dc3f8e4c0ccb6052f1e8b60e62d226fc0889f71566ad",
+      "stale_bound_legacy.py": "56b681862470d62e285a7eeae31083327bd9d05359ca30767f6e5c4951614708",
+      "stale_bound_v5.py": "cc3ae5a4ffee79ace9b0337054860b60216f0509e4a109a463d8506374ca9127",
+      "colab_private_cpu600.py": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+      "colab_private_owned_encoder.py": "fa49986624c5ebe344a9c3cdfacd53f25f114b78e217dde774221e7cdf171276"
+    },
+    "sdk": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+    "sdk_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "dispatcher": "/home/qian-qi/.hepta-colab-releases/artifact-observation-dispatch-v336r1/release_dispatcher.py",
+    "dispatcher_sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+    "route_path": "/home/qian-qi/.config/hepta-colab/release-map.json",
+    "route_sha256": "a827b61cfd05f32e22048748db6ff47412a7376f530cea4e096fd0d8f43e90fd"
+  },
+  "kaggle_ordinary": {
+    "parent": "/home/qian-qi/.hepta-kaggle-adoption-releases/batch-private-inputs-196d-20261203-v3",
+    "target": "/home/qian-qi/.hepta-kaggle-adoption-releases/batch-readiness-diagnostics-29c21622-v2",
+    "launcher_parent": "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-private-inputs-196d-20261203-v3",
+    "launcher_target": "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-readiness-diagnostics-29c21622-v2",
+    "launcher_sha256": "ddcaeaea5f7d52c029962b0824ce6f8a29421af6d0a934964d3e40c620752bf2",
+    "transport_sha256": "28f4183a8c541077c85c3a0e04d7a0a2b84b7e6736ad06ddf79a9226155e710a",
+    "source_inventory_pending": false,
+    "files": {
+      "hepta_kaggle.py": "a7c0f17d16f1f7cde6a8687998f1d471f1b5f20db35a5bb2905ef862e0efc3de",
+      "kaggle_create_only.py": "cf47a57c22447a2b018d9613dc4b52a6b7bfa30eb76a6a0f930a8d5a11f7d5d1",
+      "kaggle_jobs.py": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef",
+      "kaggle_transport.py": "28f4183a8c541077c85c3a0e04d7a0a2b84b7e6736ad06ddf79a9226155e710a",
+      "private_dataset.py": "2ec72cd41e5848d7b90f6ab9227cc7736e6d4d3a8ad1681f029a12808681fea1",
+      "router_input_lease.py": "7fc682ba4a077e14c75055da98fe789951f30538c0754536efeb6e673b0feb60",
+      "tool_contract.py": "5b6a7fe714fdd32506707651ee3a98d9e81846e3eaaab4db83bda13d5895f309"
+    },
+    "inventory_job_id": "1a2b2340037-d253-2f30f"
+  },
+  "kaggle_sunfo_shadow": {
+    "parent": "/home/qian-qi/.hepta-kaggle-adoption-releases/batch-private-inputs-nbm-20261204-create-ref-v1",
+    "target": "/home/qian-qi/.hepta-kaggle-adoption-releases/batch-readiness-diagnostics-sunfo-29c21622-v2",
+    "transport_sha256": "54cf44baba15112b4cc6bc9b31d83bae2cbc1b9c0f7c4df0a5507368f04914e2",
+    "source_inventory_pending": false,
+    "activated": false,
+    "files": {
+      "hepta_kaggle.py": "a7c0f17d16f1f7cde6a8687998f1d471f1b5f20db35a5bb2905ef862e0efc3de",
+      "kaggle_create_only.py": "cf47a57c22447a2b018d9613dc4b52a6b7bfa30eb76a6a0f930a8d5a11f7d5d1",
+      "kaggle_jobs.py": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef",
+      "kaggle_transport.py": "54cf44baba15112b4cc6bc9b31d83bae2cbc1b9c0f7c4df0a5507368f04914e2",
+      "private_dataset.py": "7dfe75431341e257c21d6913d68dfb7ef2267e8a1214a6d24680857087b77227",
+      "router_input_lease.py": "7fc682ba4a077e14c75055da98fe789951f30538c0754536efeb6e673b0feb60",
+      "tool_contract.py": "250a0888a08c90151b5c17495a9f14ba6219db839e26d0bdf2dc658663e92293"
+    },
+    "inventory_job_id": "1a2b2340037-d253-2f30f"
+  },
+  "wrappers": {
+    "compute": {
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926"
+    },
+    "kaggle": {
+      "path": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+      "sha256": "38019d7c7fbdf23d07c22e81e40a8e5ea5a15c7cf90e919888e172ae2410d59b"
+    },
+    "colab_unchanged": {
+      "path": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "sha256": "0046bc9967c8ffa320f22e46bf5627fb139393827dbcfb2b19ffc87285d3175e"
+    }
+  },
+  "overlays": {
+    "colab_manage.py": {
+      "sha256": "fc8976def311ee9a5cbee4b8ba6522ccd3d8a4715fdb40e8c5dcf372ba341053",
+      "bytes": 68749
+    },
+    "kaggle_ordinary_transport.py": {
+      "sha256": "bebf9c3f574749a857fb648d7cf4cb756d3db2ad8fe895f47d9385ee04b0db5f",
+      "bytes": 26382
+    },
+    "kaggle_sunfo_transport.py": {
+      "sha256": "2210948aa27c42c626272ba13e85b43fbc632d96fb3ec44036f52208c216b1ea",
+      "bytes": 26707
+    },
+    "hepta_compute_base.py": {
+      "sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2",
+      "bytes": 134515
+    }
+  }
+}

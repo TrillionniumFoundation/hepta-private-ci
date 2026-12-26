@@ -1,0 +1,11 @@
+--- published-c6e6/hq_training.py
++++ maintenance/hq_training.patched.py
+@@ -85,7 +85,7 @@
+     feasible = [x for x in records if x["feasible"]]
+     selected = min(feasible, key=lambda x: (-x["ndu"], x["index"])) if feasible else None
+     sink.event("selection_sealed", selected=selected, candidate_count=5,
+-               scope="two reused development contexts; no generalization claim")
++               evaluation_scope="two reused development contexts; no generalization claim")
+     return {"selected": selected, "candidates": records, "hard_reference_ce": hard_reference,
+             "status": "empirically_feasible_selected" if selected is not None else "no_feasible_candidate",
+             "original_baseline_replaced": False}

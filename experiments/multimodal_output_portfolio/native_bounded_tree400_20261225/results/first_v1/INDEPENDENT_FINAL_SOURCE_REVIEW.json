@@ -1,0 +1,35 @@
+{
+  "all10_tested_and_final_members_byte_verified": true,
+  "blocking_findings": [],
+  "changed_files": [
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_tree400_probe.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_accounting_tests.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree_codec.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400_test_support.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400_tests.rs"
+  ],
+  "final_source_manifest": {
+    "bytes": 3181,
+    "sha256": "9c255c3f575ada26e209af86db24ca86820950dfb1272b2109b62c17145b502c"
+  },
+  "fix_fmt_receipt": "Both scoped commands exit0. The retained clippy warning concerns the preexisting initial-state range loop; no unrelated changes or dependency/lock modifications are retained.",
+  "regenerated_patch": {
+    "bytes": 49760,
+    "sha256": "3ad9450b47daae80781003c9fcd31223174d7803e7c499feca78591d389f7389"
+  },
+  "review": "Read the complete supplied 49,760-byte diff and independently regenerated identical hunks from all 10 exact tested/final pairs. Seven files change only layout, optional trailing commas, expression-closure block wrappers and splitting/reordering equivalent use declarations. No arithmetic, guards, constants, routes, indexing, error accounting, test assertions, model inputs or predicates change. Boundary execution, ledger and lib.rs remain byte-identical. A text-token reduction was used only to locate residual import/closure changes; this is a source review, not a formal Rust equivalence proof.",
+  "reviewer": "repo_audit",
+  "schema": "hepta.tree400.final-source-independent-review.v1",
+  "scientific_or_compiler_runs_in_this_review": 0,
+  "tested_binary_sha256": "caff67120b4ee0772c3907e0b60c7a7b0823baffa77727b804909abcad84bd57",
+  "tested_commit": "c718d1cb9052cc2c08ff9c3a0ac72dfecd32dd80",
+  "tested_science_manifest_sha256": "c41897d6959a5c3a9867c5102f6af5db6ffaa54cae794c918eee97dfb1f91784",
+  "unchanged_files_exclude_from_source_publication": [
+    "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_execution.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400_ledger.rs",
+    "codex-rs/hepta-neuron/src/lib.rs"
+  ],
+  "verification_scope": "The 9 tests and 16 native plus 16 NumPy calls qualify the pre-format c418 source and caff6712 binary. Final source was not retested or executed. Preserve immutable tested closure for reproduction; do not overwrite its manifest with final bytes or claim final HEAD is the tested source."
+}

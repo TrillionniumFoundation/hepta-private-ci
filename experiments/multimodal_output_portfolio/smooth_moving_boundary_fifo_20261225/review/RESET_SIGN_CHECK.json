@@ -1,0 +1,66 @@
+{
+  "schema": "hepta-moving-reset-interface-sign-selfcheck-v1",
+  "role": "Author self-check requested by root; not independent full-manuscript certification",
+  "source": {
+    "theory_sha256": "22eb62c8ca7392783f21f0a76dcfa0b468d2b041c4aa8d203fa3cecd1cb5a83c",
+    "publication_group_blob": "357b01db541673d610e7625500bf9a4370b4d8d7",
+    "manifest_sha256": "b1d8c6c2f1540f1313dd41ed7267591c1c2b777f17cab99cce0811400c30d538"
+  },
+  "assumptions": [
+    "D fixed and positive",
+    "nu spatially continuous; z stays in a fixed interior compact subset",
+    "[f]=right trace minus left trace",
+    "Classical interface statements only at positive times of sufficient piecewise regularity; otherwise use distributional weak form",
+    "b,r smooth finite variation; no Brownian boundary claim"
+  ],
+  "checks": [
+    {
+      "id": "S1",
+      "equation": "z=r-b; z_t=r_t-b_t; nu=mu-b_t",
+      "result": "z_t-nu=r_t-mu. For constant physical RESET, z_t=-b_t need not vanish, but the jump coefficient simplifies to -mu."
+    },
+    {
+      "id": "S2",
+      "equation": "partial_theta(I delta_z)=gamma delta_z-I zeta delta'_z",
+      "result": "For a test phi, the movement term acts as +I zeta phi'(z), since delta' acts as -phi'(z)."
+    },
+    {
+      "id": "S3",
+      "method": "Differentiate primal interface continuity",
+      "equation": "[u]=0; D[u_y]=-I; [v]+zeta[u_y]=0",
+      "result": "[v]=I zeta/D."
+    },
+    {
+      "id": "S4",
+      "method": "Distribution coefficient comparison",
+      "equation": "singular(v_t)=-z_t[v]delta; singular(Dv_yy-nu v_y)=D[v]delta'+(D[v_y]-nu[v])delta",
+      "result": "The delta' equation gives D[v]=I zeta; the delta equation gives D[v_y]+(z_t-nu)[v]=-gamma. Because [u]=0, -partial_y(nu_1 u) contributes no extra delta."
+    },
+    {
+      "id": "S5",
+      "method": "Differentiate primal flux jump as an independent route",
+      "equation": "[u_t]+z_t[u_y]=0 and u_t=D u_yy-nu u_y imply D[u_yy]+(z_t-nu)[u_y]=0. Differentiate D[u_y]=-I at z_theta: D[v_y]+D zeta[u_yy]=-gamma.",
+      "result": "Substitution again gives D[v_y]+(z_t-nu)[v]=-gamma."
+    },
+    {
+      "id": "S6",
+      "equation": "Fixed-frame tangent endpoint trace v=0; laboratory shape tangent p_1=-beta p_x at both translating endpoints",
+      "result": "These are consistent through v=p_1+beta p_x; they must not be conflated."
+    },
+    {
+      "id": "S7",
+      "equation": "I zeta nonzero implies [v] nonzero",
+      "result": "Global H1/C1 density regularity is generally false; delta' is legitimate in (H_0^s)' for s>3/2, including (H_0^2)'. Boundary flux derivatives need separate endpoint regularity and reset separation."
+    }
+  ],
+  "outcome": "No sign correction required in the retained manuscript. The frame-invariant simplification z_t-nu=r_t-mu is an additional explicit clarification, not a source change.",
+  "no_new_code_or_science": true,
+  "activities": {
+    "numerical_checks": 0,
+    "model_calls": 0,
+    "ROG_connections": 0,
+    "imports": 0,
+    "source_modifications": 0,
+    "git_ref_changes": 0
+  }
+}

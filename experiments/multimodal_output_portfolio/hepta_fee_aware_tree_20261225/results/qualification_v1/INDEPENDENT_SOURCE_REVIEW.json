@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.independent-source-review.v1",
+  "reviewer": "ndu_theory",
+  "status": "no_blocking_issue_found_in_reviewed_frozen_candidate",
+  "authoritative_source_directory": "/workspace/scratch/29c21622cfa1/tree_artifacts/source/experiments/multimodal_output_portfolio/hepta_fee_aware_tree_20261225",
+  "source_manifest": {
+    "path": "/workspace/scratch/29c21622cfa1/tree_artifacts/source/experiments/multimodal_output_portfolio/hepta_fee_aware_tree_20261225/SOURCE_MANIFEST.json",
+    "bytes": 2666,
+    "sha256": "ab5eb5c8e50dd4d6ca5a3f8c2007cfb929469a39d1854c31b9df0b6276f53a8c"
+  },
+  "files": {
+    "PINS.json": {
+      "bytes": 1501,
+      "sha256": "e632d4514e3cecc3cd10b1212a3a63eb6683b90e2682888ee16ffb3862034ddd"
+    },
+    "PROTOCOL.json": {
+      "bytes": 9501,
+      "sha256": "d8b7e88f219bdbac60ba45382db5ffa6a9995fe9d45f7339a5d2e094bec0504b"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 11203,
+      "sha256": "d061da4280a6f68398954a70440a51196af6eb2cd294f5eca19d654b0b70d816"
+    },
+    "fee_dependencies.py": {
+      "bytes": 3037,
+      "sha256": "db0a219f36761300296e9d9cdd561e25165d73cc0fbb1316e295cd4ea3373550"
+    },
+    "fee_evaluation.py": {
+      "bytes": 4399,
+      "sha256": "3f9761c7e828d56323a52a4de4f240071ffe6484ad7fa8ebdce1beda8152f637"
+    },
+    "fee_fit.py": {
+      "bytes": 6324,
+      "sha256": "8352cfecec9578eb73a13c0a0f9a620ea4ceec99f0763622bfa176e903e007ef"
+    },
+    "fee_inference.py": {
+      "bytes": 3280,
+      "sha256": "d79a3cc82dcd094a3763aa3e151bffc0e88b9744beb3d7c7f8ac6af82a352be6"
+    },
+    "fee_model_io.py": {
+      "bytes": 2451,
+      "sha256": "7a43e5f235c7bcce7e45da5736ca3a4b21a5c7b2ccca0c665fa389a317918ae0"
+    },
+    "fee_originals.py": {
+      "bytes": 6072,
+      "sha256": "33b7fd327b2430b2a78d070460c4f77f1757a5da9807651223c907075d574e99"
+    },
+    "fee_qualification_contracts.py": {
+      "bytes": 5534,
+      "sha256": "dc2e03705a476ca5a0700c3e45e1de07721ac6110046831d6b2db24aca887449"
+    },
+    "fee_qualification_execution.py": {
+      "bytes": 6541,
+      "sha256": "551c26087f4128eff0b9d799c8af86e8a99f2370960831aac3da29723f725d49"
+    },
+    "fee_qualification_math.py": {
+      "bytes": 4723,
+      "sha256": "2afc2a6a55347efe80b06d4806ebb9ff7b9f32b9a907cf71ab7470a8a44324f6"
+    },
+    "fee_qualification_pipeline.py": {
+      "bytes": 7286,
+      "sha256": "d5674a0ca87c2d7c99d91a19e77184ab1c155bb2d4a1fcf39f3d6d0da0f398bc"
+    },
+    "fee_study.py": {
+      "bytes": 5868,
+      "sha256": "fbb7ee91e0dd45676c3a67f3ad731e79f140ae30312d827e9ab26a1fb42761c4"
+    },
+    "fee_training.py": {
+      "bytes": 2040,
+      "sha256": "c2d4c39c8a0921d9e0adb33878de8fe9357a17cc2f890c55cc8ba16ec548b8bf"
+    },
+    "fee_tree.py": {
+      "bytes": 3752,
+      "sha256": "5b298f3ccbdd71f970e71d8e19b57b46af7eb1572ce2df2a2ae9b5dca267142f"
+    },
+    "run_fee_aware_tree.py": {
+      "bytes": 2779,
+      "sha256": "5b49338db1f41b7098aa0feab887b9e96d8d0e10c438c33ddfdc24207d57c7fd"
+    },
+    "verify_fee_aware_tree.py": {
+      "bytes": 2494,
+      "sha256": "94be46722e4f2d35e802f48e8db4033ce67f249917c5ddb05923f3fa30ddb062"
+    }
+  },
+  "read_scope": "All 15 Python modules, protocol, theory and pins; previously read core drafts were byte-compared to this authoritative candidate.",
+  "checks": [
+    "Risk split uses exp(eta*price) times the two child route-moment sums; the positive shared ancestor factor proves fixed-training-sample net-CE monotonicity through later child growth.",
+    "Mean-loss split uses price times node row count; it improves its own training objective and is not claimed to improve risk CE.",
+    "All legal representable strict midpoints and all seven route sums are evaluated directly with math.fsum; ties and omitted-midpoint scope match the protocol.",
+    "Only the original first 384 bank rows fit either tree; all complete original source and result identities are bound; no replacement of stored target words.",
+    "All tests read the same target-free root15. Actual route execution retains full physical carry and charges 3+16*routeDepth+treeDepth, never old actor or linear critic work.",
+    "The maximal depth-four, two-refinement route is 39 abstract units; zero-test leaves have their corresponding static route fee.",
+    "Actual per-row charged_work enters token/image net reward before the root CE; cost is not subtracted as an external mean.",
+    "Complete eleven-candidate calibration uses net root CE then fixed index; choice is sealed before this study scores validation; historical data reuse is explicit.",
+    "Prior original generator and physical-bank costs are retained once as existing source, with new search and execution costs separate.",
+    "Qualification design covers fee-negative splits, independent Decimal fee sums, seven physical routes, mixed cohorts, cap39, structural refusals and target perturbations. These tests were read, not executed."
+  ],
+  "limits": [
+    "No new scientific imports, executions, model arrays, benchmark rows, media reads or source mutations by this reviewer.",
+    "No claim of whole-tree optimum, population improvement, previously untouched calibration/validation, or protection of all IEEE arithmetic.",
+    "The baseline panel contains seven routes from the same fixed warm-joint generator; it is not the set of all independently trained static generators.",
+    "Equal complexity limits do not imply equal learned node count or equal realized risk/mean execution cost.",
+    "This root-route tree does not implement feedback during generation, a non-entropic recursive controller, or a new native policy type.",
+    "Full input archives may decompress arrays containing the excluded 517 rows; the contract excludes their forward, scoring and selection rather than claiming byte nonaccess.",
+    "Numeric qualification remains unexecuted at this review; wrapper failure preservation and resource admission must still follow the published protocol."
+  ],
+  "mathematical_note": {
+    "path": "/workspace/scratch/29c21622cfa1/theory_artifacts/fee_tree_review_v1/FEE_TREE_MATH_REVIEW_ZH.md",
+    "bytes": 6156,
+    "sha256": "ee09872973c4c9291fdeb13e6c37003c194573ff8f53b19261ce51d1ecf7f78e"
+  },
+  "scientific_executions": 0,
+  "scientific_imports": 0,
+  "benchmark_rows_read": 0,
+  "source_mutations": 0
+}

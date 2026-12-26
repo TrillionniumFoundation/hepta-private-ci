@@ -92,6 +92,49 @@ class FormatterScopeTests(unittest.TestCase):
             groups[0].commands[0].args[-2:], (".github", "./scripts/first.py")
         )
 
+    def test_json_build_records_are_not_sent_to_buildifier_in_either_scope(self):
+        records = [
+            "tools/hcsn/qualification/BUILD.json",
+            "qualification/WORKSPACE.json",
+            "qualification/BUILD.JSON",
+            "qualification/snapshot.bzl.json",
+            "qualification/snapshot.sky.json",
+        ]
+        for name in records:
+            self.write(name, '{"status": "passed", "optional": null}\n')
+        self.git("add", records[0])
+        sources = [
+            "BUILD",
+            "BUILD.bazel",
+            "fixtures/BUILD.oss",
+            "WORKSPACE",
+            "fixtures/WORKSPACE.oss",
+            "MODULE.bazel",
+            "third_party/lib.BUILD.bazel",
+            "modules/platform.MODULE.bazel",
+            "rules/one.bzl",
+            "rules/two.bzl.oss",
+            "rules/three.sky",
+            "rules/four.sky.oss",
+        ]
+        for name in sources:
+            self.write(name, "# Starlark source\n")
+        full = FMT.buildifier_formatter_group(check=True)
+        (scoped,) = FMT.scoped_formatter_groups(FMT.changed_paths(), check=True)
+        for group in (full, scoped):
+            self.assertEqual(group.commands[0].args[4:], tuple(sorted(sources)))
+        for name in records:
+            self.assertEqual(
+                (self.root / name).read_text(),
+                '{"status": "passed", "optional": null}\n',
+            )
+
+    def test_json_build_record_only_change_does_not_start_starlark_tools(self):
+        self.write("qualification/BUILD.json", '{"status": "passed"}\n')
+        self.assertEqual(
+            FMT.scoped_formatter_groups(FMT.changed_paths(), check=False), ()
+        )
+
     def test_workflow_only_edit_does_not_start_python_tools(self):
         self.assertEqual(
             FMT.scoped_formatter_groups([".github/workflows/manual.yml"], check=True),

@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.native-all8-public-qualification.v1",
+  "tests": {
+    "passed": 350,
+    "failed": 0,
+    "skipped": 0,
+    "actual_summary": "Summary [   6.934s] 350 tests run: 350 passed, 0 skipped",
+    "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw_stderr_sha256": "48d3672685f7dbd84a61110e93c0b9e03070a62f0bef0b015bc5399d8c7b1d06",
+    "total_gate_seconds": 20.585589447058737
+  },
+  "native_probe": {
+    "cases": 72,
+    "exit_zero_cases": 72,
+    "binary_sha256": "223bba3ed83efcaf9517069775e717462feb3e30afa03520507911cc01ff482b",
+    "scope": "two trained cold/warm joint seed17 checkpoints; four pre-fixed synthetic observed-only inputs; sampled, greedy, seven static modes"
+  },
+  "numpy_comparison": {
+    "all_cdf_reference_margins_exceed_observed_difference": true,
+    "attempt": 1,
+    "cases": 72,
+    "charged_units": [
+      3,
+      4,
+      19,
+      35
+    ],
+    "continuous_coordinates": 45472,
+    "controller_cdf_checks": 8,
+    "failures": 0,
+    "file_manifest_sha256": "a6532c81375eb3073d2a3749233010fbc46bd38b9f9cb380aa522efc530efb91",
+    "fixed_scaled_tolerance": 1e-10,
+    "freeze_commit": "ecdbf7196edebdccba2d564264e432b92ec58348",
+    "maximum_control_cdf_difference": 0.0,
+    "maximum_scaled_error": 3.798476924587045e-15,
+    "maximum_token_cdf_difference": 1.1102230246251565e-15,
+    "minimum_reference_control_cdf_margin": 0.37,
+    "minimum_reference_token_cdf_margin": 0.048089105317166425,
+    "qualification_sha256": "4a479de827142356f721c208a21f387138a41daeb1f16193a4872a5fbbfbb5f4",
+    "quantized_pixel_matches": 4608,
+    "schema": "hepta.native-all8.numpy-parity.summary.v1",
+    "science_wall_seconds": 0.742361874999915,
+    "scope": "Two original trained joint seed17 checkpoints (cold/warm), four pre-fixed synthetic visible observations, nine modes; no benchmark evaluation, target reads, selection or optimizer update. Native emits u8, comparator encoded/decoded 72 PNGs. No universal branch-bitwise guarantee near CDF/argmax/quantizer boundaries. Exact request and weight envelopes verified against original checkpoint words.",
+    "status": "passed",
+    "token_matches": 72
+  },
+  "coverage_limit": "For these four fixed observations both trained actors chose Emit at generation0 in sampled and greedy modes. A/B deep carry is exercised by seven static modes and dedicated unit tests, not by a successful learned dynamic continuation in this72-case matrix. No request or uniform was changed to manufacture coverage.",
+  "source_and_format": {
+    "test_publication": "04e50d405438a5a01dfd5446d3c0ced364d8cec8",
+    "probe_publication": "ec98d219df36b6fc52ce1829fca19266ca4bf4e6",
+    "comparator_publication": "ecdbf7196edebdccba2d564264e432b92ec58348",
+    "fix_exit": 0,
+    "fmt_exit": 0,
+    "fix_seconds": 8.27850060700439,
+    "fmt_seconds": 0.17392178904265165,
+    "tests_and_probe_after_fix_fmt": 0,
+    "final_diff_independently_reviewed": true,
+    "final_format_review_sha256": "f4678bad629c964a932c415e259b6ec8752d3999018b0a9d0086d6fde4ded301",
+    "dependencies_and_locks_unchanged": true,
+    "base": "preserved previously343-test-qualified working snapshot plus six exact stage1-to3 overlays; frozen probe then added; full tested source and locks manifest retained"
+  },
+  "no_training_or_confirmation_in_native_qualification": true,
+  "cost_measurement_claimed": false
+}

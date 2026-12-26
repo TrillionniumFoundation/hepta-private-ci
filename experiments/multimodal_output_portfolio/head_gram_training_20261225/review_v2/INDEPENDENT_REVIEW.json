@@ -1,0 +1,170 @@
+{
+  "all86_vendor_unchanged": true,
+  "all95_old_unchanged_science_members_equal": true,
+  "changed_file_bindings": {
+    "executor": {
+      "EXECUTOR_MANIFEST.json": {
+        "bytes": 616,
+        "sha256": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626"
+      },
+      "PLAN_FIXED.json": {
+        "bytes": 4425,
+        "sha256": "45dcb72d36d705cf34ad12dc43b3a611a4f573fff91350f247939aeed89d8f2a"
+      },
+      "execute_once.py": {
+        "bytes": 14065,
+        "sha256": "1934ca8f24f843c871234e0a4c1cb2853b079222639374bcc6547535f4e87d20"
+      }
+    },
+    "science": {
+      "EXECUTION_COMMANDS.md": {
+        "bytes": 2418,
+        "sha256": "3d533ae7e718fc3bbb16dc17c32c3da11e856add803064b8ed64f1690bc43f8e"
+      },
+      "LOG_REVISION_ZH.md": {
+        "bytes": 2389,
+        "sha256": "45fcd602a7613532e8b635ca37aba43ec7e8c169fe693a4cced5f10228a507aa"
+      },
+      "PROTOCOL.json": {
+        "bytes": 8984,
+        "sha256": "3188fc48719fad5c00a22f899f27b5b08166b151cdbefc9bd1a32a9b7ae9c297"
+      },
+      "REPRODUCE.md": {
+        "bytes": 3061,
+        "sha256": "7331a9e6e8a562d58761825ce5c0a01505242d9382f3e86009cd97662bcec919"
+      },
+      "SOURCE_MANIFEST.json": {
+        "bytes": 17354,
+        "sha256": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e"
+      },
+      "SOURCE_PROVENANCE.json": {
+        "bytes": 2432,
+        "sha256": "e470a7932228a0c3b3dc142908b822f687a2f4eb5e929b034a1326decac2a904"
+      },
+      "gt_identity.py": {
+        "bytes": 4854,
+        "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
+      },
+      "gt_log_faults.py": {
+        "bytes": 10303,
+        "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
+      },
+      "gt_qp_log.py": {
+        "bytes": 5675,
+        "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
+      },
+      "run_gram_log_faults.py": {
+        "bytes": 4965,
+        "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
+      },
+      "run_gram_training.py": {
+        "bytes": 7246,
+        "sha256": "7ba1544346072b795912656a0404225cf945f231bd593df4630f330c5fc03fa4"
+      }
+    }
+  },
+  "diff": {
+    "blob": "b7e5a42a39d93642c5c2eccd956828943ac09d21",
+    "bytes": 58996,
+    "changed_paths": 14,
+    "existing_paths_reconstructed_from_matching_hunks": 10,
+    "new_paths_full_contents_read_and_bound": 4,
+    "ordinary_git_apply_not_run": true,
+    "sha256": "969817f529af968a66cbe5136dde8d541a0de363deadde9bd127d7c57954fbb6"
+  },
+  "executor_manifest": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626",
+  "finding_closure": [
+    {
+      "closed_at_source_level": true,
+      "explanation": "Work.emit uses the active request store or a durable role_events fallback; outside-request float_parses deadline now has a valid sink and normally preserves the original Limited. The same Work is retained.",
+      "id": "GT-LOG-1"
+    }
+  ],
+  "fixed_io_cases_only_planned": [
+    "outside_deadline",
+    "after_end_deadline",
+    "inside_deadline",
+    "outside_arithmetic_cap",
+    "channels_and_aggregate_cap",
+    "request_close_failure",
+    "role_close_failure",
+    "both_close_failures",
+    "outside_partial_write",
+    "immutable_refusal_snapshot"
+  ],
+  "packet": {
+    "blob": "7a20905a3631d13bb864d25984bdab203982658c",
+    "bytes": 620421,
+    "sha256": "bb59a6493a10a653cfd727ccb5f2f8ba87f35e54eb2188dad15a41780c20b53a"
+  },
+  "previous_review": {
+    "json_blob": "994dea5295f6dac279de305a483d10cbf6df700b",
+    "markdown_blob": "6aa4a1d42978494015f16a3a3136982c338a28c5",
+    "preserved": true
+  },
+  "remaining_limits": [
+    "Source review is not a numerical or IO qualification PASS.",
+    "No guarantee that1344QPs fit existing Work/bit/CPU budgets.",
+    "No all-IEEE,globaloptimum,heldout,cloud or time-benefit claim.",
+    "Root's published v1 archive/finding and this review remain separate; no actual failure is removed or replayed."
+  ],
+  "reviewed_details": [
+    "Full changed QPLog,10-case fault module,IO entry,science entry,identity consumers,actual outer supervisor and all changed docs/plans were read.",
+    "Request and role stores share the original256MiB charge and original64MiB per-Store limit.",
+    "work_refused bytes are snapshotted before quota/write; result returns a fresh JSON object, not mutable internal state.",
+    "Normal emission lets original Limited propagate; a real quota/write failure is reported as that actual failure with the attempted refusal retained, not falsely as an already-raised Limited.",
+    "end records request-close failures and still permits independent role close; close_errors force failure. A duplicate close is explicitly rejected.",
+    "Scientific RESULT precedes finalization; QP_FINAL_COUNTERS,close success/count agreement,PROCESS/manifest and actual outer exit/archive all remain required.",
+    "Both assembly and train consume same-source pureIO gate; train also requires its same-source/environment assembly linked to that IO manifest.",
+    "PureIO role rejects old-data/previous-qualification CLI flags and uses only stdlib source/counters/storage; no model,transcendental,QP or original-input call path was found.",
+    "10 fixed cases persist complete RETURN_BEFORE_ASSERT before assertions; partial17byte stream and actual errors remain represented as incomplete, not success.",
+    "Faults deliberately tighten counters/deadlines or inject close/write exceptions; fake counter ticks are not described as genuine model parses.",
+    "IO limits are CPU10/12,AS512MiB,cooperative15s,child18s,outer accounting20s,operator60s,archive16MiB. Existing scientific-role limits and matrices are unchanged.",
+    "Parent must still inspect actual outer original terminal/exit/archive before separately launching the next role; inner JSON is not sufficient."
+  ],
+  "reviewer": "/root/ndu_theory",
+  "schema": "hepta.head-gram-training.independent-source-review-addendum.v2",
+  "scientific_status": {
+    "ast_compile": 0,
+    "git_ref_mutations": 0,
+    "io_fixtures_executed": 0,
+    "models": 0,
+    "numpy_imports": 0,
+    "old_data_read": 0,
+    "qp_solves": 0,
+    "rog_calls": 0
+  },
+  "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+  "static_checks": [
+    {
+      "area": "science_files",
+      "bad": [],
+      "expected": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+      "extras": [],
+      "manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+      "members": 105
+    },
+    {
+      "area": "executor_files",
+      "bad": [],
+      "expected": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626",
+      "extras": [],
+      "manifest": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626",
+      "members": 4
+    }
+  ],
+  "status": "NO_BLOCKING_ISSUE_FOUND_IN_STATIC_DELTA_REVIEW",
+  "unchanged_numerical_core": [
+    "gt_bridge.py",
+    "gt_training.py",
+    "gt_study.py",
+    "gt_retained.py",
+    "gt_pins.py",
+    "THEORY_ZH.md",
+    "all86vendor"
+  ],
+  "unchanged_roles": [
+    "assembly",
+    "train"
+  ]
+}

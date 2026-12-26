@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.natural400.aggregate-retention-plan.v2",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "case_groups": 8,
+  "case_names": [
+    "typed_words_fraction_alias",
+    "cross_capture_fresh_reuse",
+    "fraction_canonical_refusals",
+    "logical_failure_prefix",
+    "frame_integrity_refusals",
+    "short_writes_single_sync",
+    "partial_write_and_fsync",
+    "acknowledgement_and_cap"
+  ],
+  "cases": {
+    "typed_words_fraction_alias": "Full immutable bytes/NPY including signed zero, infinity and NaN payload; dataclass, tuple-key-compatible graph, exact large Fraction, alias/cycle; Fraction event",
+    "cross_capture_fresh_reuse": "Same complete value gives zero new content but keeps new full return frame; mutating the same ndarray object produces new content and leaves prior words intact",
+    "fraction_canonical_refusals": "16 fixed encode/decode refusals: spelling/domain/gcd/zero/type/subclass/4096-bit boundary",
+    "logical_failure_prefix": "One written original bytes record then unsupported bytearray; failed frame and returned-call marker survive, normal readback rejects",
+    "frame_integrity_refusals": "8 fixed readback refusals: partial tail, unknown frame kind, begin hash, declared length, previous chain, bytes length, typed kind, future content reference",
+    "short_writes_single_sync": "Actual controlled short write loop; exact readback and exactly one frame fsync after initial header",
+    "partial_write_and_fsync": "Original partial bytes and full unacknowledged fsync-failed frame survive; no successful retained count, regular readback rejects",
+    "acknowledgement_and_cap": "Complete original returned value remains after post-retention cap refusal; next operation forbidden, caller acknowledgement stays distinct"
+  },
+  "scientific_counts_changed": false,
+  "unchanged_fullchain": {
+    "dynamic_trees": 39,
+    "static_trees": 3,
+    "fd_comparisons": 19,
+    "work_seconds": 1200
+  },
+  "actual_executions": {
+    "ast_compile": 0,
+    "storage_qualification": 0,
+    "model": 0,
+    "codec": 0,
+    "qp": 0,
+    "old_arrays": 0
+  },
+  "integration": "Same exact five module bytes for both fullchain v2 and 47-group new profile; root freezes each complete closure before execution",
+  "meter_packet": "d76c5452d368c512bc47371ff945767ab2342ab4",
+  "normal_success_requires": [
+    "actual outer exit0",
+    "complete archive/manifests",
+    "inner PROCESS and no failures/finalization errors",
+    "all fixed storage groups passed",
+    "all profile actual numerical gates and counts passed"
+  ],
+  "automatic_retry": false
+}

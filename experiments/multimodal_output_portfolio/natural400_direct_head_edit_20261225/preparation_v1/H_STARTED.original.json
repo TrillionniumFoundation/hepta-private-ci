@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import ast,hashlib,json,os,sys,time,traceback,zipfile\nfrom pathlib import Path\nraw=sys.stdin.buffer.read()\npacket=json.loads(raw)\nroot=Path(packet[\"work_root\"])\nif root.exists():raise SystemExit(\"Fresh static materialization root required\")\nroot.mkdir(mode=0o700)\nsource=root/\"source\";source.mkdir()\nentered=time.monotonic()\nerrors=[]\ndef sha(data):return hashlib.sha256(data).hexdigest()\ndef write(path,data):\n    path.parent.mkdir(parents=True,exist_ok=True)\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n    try:\n        at=0\n        while at<len(data):\n            n=os.write(fd,memoryview(data)[at:])\n            if type(n)is not int or not 0<n<=len(data)-at:raise OSError(\"short write\")\n            at+=n\n        os.fsync(fd)\n    finally:os.close(fd)\n    if path.read_bytes()!=data:raise OSError(\"write readback differs\")\ndef save(path,value):write(path,(json.dumps(value,sort_keys=True,indent=2,ensure_ascii=False)+\"\\n\").encode())\nwrite(root/\"SOURCE_PACKET.json\",raw)\nall_files=dict(packet[\"science_files\"])\nall_files.update({\"execution/\"+n:s for n,s in packet[\"executor_files\"].items()})\nfor name,text in sorted(all_files.items()):\n    rel=Path(name)\n    if rel.is_absolute() or \"..\" in rel.parts or rel.as_posix()!=name:raise ValueError(\"unsafe name\")\n    write(source/rel,text.encode(\"utf-8\"))\nfor base,key,expected in ((source,\"SOURCE_MANIFEST.json\",packet[\"source_manifest_sha256\"]),\n                         (source/\"execution\",\"EXECUTOR_MANIFEST.json\",packet[\"executor_manifest_sha256\"])):\n    actual=(base/key).read_bytes()\n    if sha(actual)!=expected:raise ValueError(\"manifest identity\")\n    for name,item in json.loads(actual)[\"files\"].items():\n        data=(base/name).read_bytes()\n        if len(data)!=item[\"bytes\"] or sha(data)!=item[\"sha256\"]:raise ValueError(\"member identity\")\nsyntax=[]\nfor name,text in sorted(all_files.items()):\n    if name.endswith(\".py\"):\n        row={\"path\":name,\"bytes\":len(text.encode()),\"sha256\":sha(text.encode()),\n             \"lines\":len(text.splitlines()),\"ast\":False,\"compile_without_execution\":False}\n        try:\n            parsed=ast.parse(text,filename=name)\n            row[\"ast\"]=True\n            compile(parsed,name,\"exec\")\n            row[\"compile_without_execution\"]=True\n        except BaseException as error:\n            row[\"error\"]=repr(error);errors.append({\"path\":name,\"error\":repr(error),\"traceback\":traceback.format_exc()})\n        syntax.append(row)\n    elif name.endswith(\".json\"):\n        json.loads(text)\nreceipt={\"schema\":\"hepta.direct-head.static-preparation.v1\",\"source_only\":True,\n \"candidate_imports\":0,\"qualification\":0,\"solver\":0,\"head\":0,\"codec\":0,\"data_reads\":0,\n \"source_manifest_sha256\":packet[\"source_manifest_sha256\"],\n \"executor_manifest_sha256\":packet[\"executor_manifest_sha256\"],\n \"source_packet\":{\"bytes\":len(raw),\"sha256\":sha(raw)},\"source_members\":len(all_files),\n \"python_ast_compile\":syntax,\"errors\":errors,\"status\":\"STATIC_PASSED\" if not errors else \"STATIC_FAILED\",\n \"python\":sys.version,\"executable\":sys.executable,\"runtime_job\":os.environ.get(\"HEPTA_RUNTIME_JOB_ID\"),\n \"wall_seconds\":time.monotonic()-entered}\nsave(root/\"STATIC_PREPARATION.json\",receipt)\narchive=root/\"direct_head_source_static.original.zip\"\nwith zipfile.ZipFile(archive,\"x\",zipfile.ZIP_DEFLATED) as z:\n    for path in sorted(source.rglob(\"*\")):\n        if path.is_file():z.write(path,\"source/\"+path.relative_to(source).as_posix())\n    z.write(root/\"SOURCE_PACKET.json\",\"SOURCE_PACKET.json\")\n    z.write(root/\"STATIC_PREPARATION.json\",\"STATIC_PREPARATION.json\")\nwith archive.open(\"rb\") as inp:os.fsync(inp.fileno())\nwith zipfile.ZipFile(archive) as z:\n    if z.testzip() is not None:raise ValueError(\"source archive CRC\")\nsummary={\"status\":receipt[\"status\"],\"source_root\":str(source),\"python_files\":len(syntax),\n \"source_members\":len(all_files),\"source_manifest_sha256\":packet[\"source_manifest_sha256\"],\n \"executor_manifest_sha256\":packet[\"executor_manifest_sha256\"],\"errors\":errors,\n \"receipt\":{\"path\":str(root/\"STATIC_PREPARATION.json\"),\"bytes\":(root/\"STATIC_PREPARATION.json\").stat().st_size,\n \"sha256\":sha((root/\"STATIC_PREPARATION.json\").read_bytes())},\n \"archive\":{\"path\":str(archive),\"bytes\":archive.stat().st_size,\"sha256\":sha(archive.read_bytes())}}\nsave(root/\"STATIC_HANDOFF.json\",summary)\nprint(json.dumps(summary,sort_keys=True))\nraise SystemExit(1 if errors else 0)\n"
+    ],
+    "created_unix_ms": 1798270219437,
+    "cwd": "/home/qian-qi/work",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b141f4ac-d253-2d6e0",
+    "idempotency_key": "ndu-direct-head-edit-29c21622-static-source-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b141f4ac-d253-2d6e0",
+    "request_digest": "0fe510295fda61d7042619d2c897fa650f72c05269d84c21818f1b98da5ad5b2",
+    "request_fingerprint": 1145339450123510231,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b141f4ac-d253-2d6e0"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b141f4ac-d253-2d6e0"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

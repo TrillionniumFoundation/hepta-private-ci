@@ -1,0 +1,780 @@
+{
+  "actual_counts": {
+    "C0_cubic_calls": 160,
+    "CE_reductions": 184,
+    "actual": {
+      "action_ce": {
+        "attempted": 168,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 168,
+        "returned": 168
+      },
+      "coefficient_gate": {
+        "attempted": 80,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 80,
+        "returned": 80
+      },
+      "context_ce": {
+        "attempted": 12,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 12,
+        "returned": 12
+      },
+      "input_admission": {
+        "attempted": 1,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "moment_ce": {
+        "attempted": 4,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "original_numeric_comparison": {
+        "attempted": 4,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "paired_diagnostic": {
+        "attempted": 4,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "profile_replay": {
+        "attempted": 8,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 8,
+        "returned": 8
+      },
+      "retained_table": {
+        "attempted": 4,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "scalar_c0": {
+        "attempted": 160,
+        "failed": 0,
+        "refused_before_call": 0,
+        "requested": 160,
+        "returned": 160
+      }
+    },
+    "errors": [],
+    "expected": {
+      "action_ce": 168,
+      "coefficient_gate": 80,
+      "context_ce": 12,
+      "input_admission": 1,
+      "moment_ce": 4,
+      "original_numeric_comparison": 4,
+      "paired_diagnostic": 4,
+      "profile_replay": 8,
+      "retained_table": 4,
+      "scalar_c0": 160
+    },
+    "last_call_id_is_only_identifier": 810,
+    "native_requested": {
+      "HELLO": 1,
+      "LINEARIZE": 160,
+      "QUIT": 1
+    },
+    "native_returned": {
+      "HELLO": 1,
+      "LINEARIZE": 160,
+      "QUIT": 1
+    },
+    "native_terminal": {
+      "binding": {
+        "base_native_commit": "b066437990dae3b4950ac2711bcf3f7ac8f54d08",
+        "binary_path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/ndu-finite-law-numeric",
+        "binary_sha256": "45713b4fdfe2fdb8d786a70ab63fb60b18548be93d9fa88633789fcb79bb9972",
+        "build_source_manifest_sha256": "59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551",
+        "profile": "ndu.native-c0.numeric.v1"
+      },
+      "commands": 162,
+      "contexts": 160,
+      "exit_code": 0,
+      "failed": false,
+      "io_seconds": 0.020863703219220042,
+      "operation": "native_worker_terminal",
+      "phase": "returned",
+      "stderr_hex": "",
+      "stdout_bytes": 81831,
+      "stdout_tail_hex": "",
+      "terminated_on_failure": false
+    },
+    "new_model_VJP_FD_compile": 0,
+    "passed": true,
+    "total_actual_returns": 445,
+    "total_expected": 445
+  },
+  "actual_full_logs": {
+    "audit_recorded": true,
+    "job_id": "1a2b4797fea-d253-355f9",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2261726368697665223a207b22616c6c5f6d656d6265725f7368615f616e645f4352435f726561646261636b223a20747275652c20226279746573223a2031363831323639382c2022636f6d7072657373696f6e223a20225a49505f53544f524544222c20226d656d62657273223a2039322c20227061727469616c5f70726566697865735f7072657365727665645f6f6e5f6661696c757265223a20747275652c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d72657461696e65642d7265666572656e63652d32396332313632322d32303236313232362d76312f66697273745f7265666572656e63655f71312e6f726967696e616c2e7a6970222c2022736861323536223a202266316666373635626535313739303635306439643639323663336339653138393863393130323463613733343838383030343638363832663462623735356164227d2c20226f7574707574223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d72657461696e65642d7265666572656e63652d32396332313632322d32303236313232362d76312f66697273745f7265666572656e63655f7131222c2022737461747573223a2022504153534544227d0a",
+      "eof": true,
+      "next_offset": 476,
+      "offset": 0,
+      "size": 476,
+      "text": "{\"archive\": {\"all_member_sha_and_CRC_readback\": true, \"bytes\": 16812698, \"compression\": \"ZIP_STORED\", \"members\": 92, \"partial_prefixes_preserved_on_failure\": true, \"path\": \"/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1.original.zip\", \"sha256\": \"f1ff765be51790650d9d6926c3c9e1898c91024ca73488800468682f4bb755ad\"}, \"output\": \"/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1\", \"status\": \"PASSED\"}\n"
+    }
+  },
+  "actual_normal_terminal": {
+    "at_unix_ms": 1798324200852,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b4797fea-d253-355f9",
+    "launch_nonce": "d62a3c0c53f49339acc3d60b2ff994da",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 476,
+        "stored": 476
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "archive_from_executed_checked_supervisor": {
+    "all_member_sha_and_CRC_readback": true,
+    "bytes": 16812698,
+    "compression": "ZIP_STORED",
+    "members": 92,
+    "partial_prefixes_preserved_on_failure": true,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1.original.zip",
+    "sha256": "f1ff765be51790650d9d6926c3c9e1898c91024ca73488800468682f4bb755ad"
+  },
+  "archive_independent_full_file_info": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1.original.zip",
+    "sha256": "f1ff765be51790650d9d6926c3c9e1898c91024ca73488800468682f4bb755ad",
+    "size": 16812698,
+    "version": "66306:32030777:16812698:1798324200796548050:1798324200796548050"
+  },
+  "automatic_retry": false,
+  "executor_manifest_sha256": "24eb65851bd89252be98381a31cb6033268f3b713c25e86018d4dc896523c48c",
+  "normal_controls": {
+    "bytes": 8326,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/FIRST_REFERENCE_NORMAL_CONTROLS_V1.json",
+    "sha256": "b649a5d8248ce9d146be1bc69febd309b4f5cdcf0e60aac3c8ada40d69182251"
+  },
+  "original_menu_unchanged": {
+    "all_three_paid_reports": [
+      {
+        "actual_hard_CE_eligible": false,
+        "complete_finite_return": true,
+        "eligible_research_checkpoint": true,
+        "fee_check_passed": true,
+        "independent_moment_diagnostic": 0.7369780409421129,
+        "objective": "bdf72f8ad4983cbb38f0bd51a531eb4122e1a198874e1a0e25d351410f5a19cc",
+        "owner": "7fcc239479c949ccba464a7a653ceff5aa190a83eb8c8974df03978affd53b7e",
+        "production_adopted": false,
+        "recursive_ndu": 0.6514461443470898,
+        "saved_return_comparison": {
+          "automatic_adoption": false,
+          "difference_minus_margin": [
+            166707035437,
+            9007199254740992
+          ],
+          "hard_ce_certified": false,
+          "input_words": [
+            "3fe4d87ea51ef1cb",
+            "3fe4d8a595a26ef8",
+            "3e70000000000000"
+          ],
+          "real_graph_enclosure_generated": false,
+          "returned_value_difference": [
+            167243906349,
+            9007199254740992
+          ],
+          "scope": "completed return words, conditional on caller authentication",
+          "strict_saved_return_improvement": true
+        },
+        "step": 0.0078125,
+        "tree": "b4246a9c2a46c7249839de6f937f173a677a0ad4b03f3d8f08ad0b82cf30a3bd"
+      },
+      {
+        "actual_hard_CE_eligible": false,
+        "complete_finite_return": true,
+        "eligible_research_checkpoint": true,
+        "fee_check_passed": true,
+        "independent_moment_diagnostic": 0.7369769034255246,
+        "objective": "89359e84f83121881dba01f7bfc385ef43e26539070b1d1dae029f1d902258b7",
+        "owner": "cb5ced05dab4747330ed7625f8c4c396908195530f4e8392d09fa9199eab62f8",
+        "production_adopted": false,
+        "recursive_ndu": 0.6514368600304861,
+        "saved_return_comparison": {
+          "automatic_adoption": false,
+          "difference_minus_margin": [
+            83081345843,
+            9007199254740992
+          ],
+          "hard_ce_certified": false,
+          "input_words": [
+            "3fe4d87ea51ef1cb",
+            "3fe4d8921d27acfe",
+            "3e70000000000000"
+          ],
+          "real_graph_enclosure_generated": false,
+          "returned_value_difference": [
+            83618216755,
+            9007199254740992
+          ],
+          "scope": "completed return words, conditional on caller authentication",
+          "strict_saved_return_improvement": true
+        },
+        "step": 0.00390625,
+        "tree": "8fb4b53d349340b567df6dffd78a176747be414faad1f152cce48233923ceb5d"
+      },
+      {
+        "actual_hard_CE_eligible": false,
+        "complete_finite_return": true,
+        "eligible_research_checkpoint": true,
+        "fee_check_passed": true,
+        "independent_moment_diagnostic": 0.7369763346926584,
+        "objective": "706b8945f703ec0337cfd203920c7a21f96e9ddfe2118d77cd9abfc8c0243e99",
+        "owner": "9648d2d7d793afc9d12bd1c6d5a751ae15efb0f9c8e44c2c94243f73b8571f9f",
+        "production_adopted": false,
+        "recursive_ndu": 0.6514322181832832,
+        "saved_return_comparison": {
+          "automatic_adoption": false,
+          "difference_minus_margin": [
+            41271303177,
+            9007199254740992
+          ],
+          "hard_ce_certified": false,
+          "input_words": [
+            "3fe4d87ea51ef1cb",
+            "3fe4d88861150dd4",
+            "3e70000000000000"
+          ],
+          "real_graph_enclosure_generated": false,
+          "returned_value_difference": [
+            41808174089,
+            9007199254740992
+          ],
+          "scope": "completed return words, conditional on caller authentication",
+          "strict_saved_return_improvement": true
+        },
+        "step": 0.001953125,
+        "tree": "df8833f452c5d200adf894b61b1cb934f6ff97ff1b7fd76dde4b2aaec996baf9"
+      }
+    ],
+    "automatic_adoption": false,
+    "baseline_owner": "bc16988d9074f2b1fe176279fa335d91497a1e0479f96439c7cd14bc57b6e0b2",
+    "baseline_recursive_ndu": 0.6514275765435341,
+    "proposed_research_checkpoint_only": true,
+    "scope": "finite completed saved-return menu for one fixed continuous leaf extension",
+    "selected_index": 1,
+    "selected_owner": "7fcc239479c949ccba464a7a653ceff5aa190a83eb8c8974df03978affd53b7e",
+    "selected_recursive_ndu": 0.6514461443470898,
+    "training_updates_committed": 0
+  },
+  "original_reproduction": {
+    "all_word_equal": true,
+    "claim": "Exact equality of retained F64 output words in this reproduction, not a real-function/IEEE-global enclosure",
+    "comparisons": 436,
+    "maximum_absolute_error": 0,
+    "paired_F64_words": 2896
+  },
+  "paired_summary": [
+    {
+      "cross": {
+        "difference_of_gains_return_words": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "index": 0,
+        "not_an_additive_causal_effect_or_fixed_quality_improvement": true,
+        "owner": "bc16988d9074f2b1fe176279fa335d91497a1e0479f96439c7cd14bc57b6e0b2",
+        "reference_gain_return_words": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "replayed_original_gain_return_words": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "source_saved_original_gain_words": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "identities": {
+        "input": "01ea1e8a430098c7b19c9879efb67dd16295e21011b8c950fe34bd070d91440c",
+        "kernel": "6758321b9a15ac2ecfaf9e1c0bb8227bced3e3d62ca103a204b45e7434810666",
+        "objective": "499163043858b944bedece56a0b79aa35671d7325837f01bed2f4fcd17599056",
+        "owner": "bc16988d9074f2b1fe176279fa335d91497a1e0479f96439c7cd14bc57b6e0b2",
+        "tree": "f32e19dfa12ecd63f15951892f9fc86861044fcae2e54a278cd537e6cda5bf02"
+      },
+      "independent_fixed_moment_root": 0.7369757659767522,
+      "index": 0,
+      "original_minus_reference_return_words": {
+        "denominator": "4503599627370496",
+        "numerator": "3332156153151",
+        "scope": "difference of returned binary64 words, not an outward graph bound"
+      },
+      "original_recursive_ndu": 0.6514275765435341,
+      "reference_recursive_ndu": 0.6506876892469592,
+      "whole_box_monotone_original": true,
+      "whole_box_monotone_reference": true
+    },
+    {
+      "cross": {
+        "difference_of_gains_return_words": {
+          "denominator": "2251799813685248",
+          "numerator": "-242418225"
+        },
+        "index": 1,
+        "not_an_additive_causal_effect_or_fixed_quality_improvement": true,
+        "owner": "7fcc239479c949ccba464a7a653ceff5aa190a83eb8c8974df03978affd53b7e",
+        "reference_gain_return_words": {
+          "denominator": "9007199254740992",
+          "numerator": "168213579249"
+        },
+        "replayed_original_gain_return_words": {
+          "denominator": "9007199254740992",
+          "numerator": "167243906349"
+        },
+        "source_saved_original_gain_words": {
+          "denominator": "9007199254740992",
+          "numerator": "167243906349"
+        }
+      },
+      "identities": {
+        "input": "760685e0b0709b185194c85d9e6919e53ffb3a65289775836926efd90b534abe",
+        "kernel": "6758321b9a15ac2ecfaf9e1c0bb8227bced3e3d62ca103a204b45e7434810666",
+        "objective": "bdf72f8ad4983cbb38f0bd51a531eb4122e1a198874e1a0e25d351410f5a19cc",
+        "owner": "7fcc239479c949ccba464a7a653ceff5aa190a83eb8c8974df03978affd53b7e",
+        "tree": "b4246a9c2a46c7249839de6f937f173a677a0ad4b03f3d8f08ad0b82cf30a3bd"
+      },
+      "independent_fixed_moment_root": 0.7369780409421129,
+      "index": 1,
+      "original_minus_reference_return_words": {
+        "denominator": "4503599627370496",
+        "numerator": "3331671316701",
+        "scope": "difference of returned binary64 words, not an outward graph bound"
+      },
+      "original_recursive_ndu": 0.6514461443470898,
+      "reference_recursive_ndu": 0.6507063647058329,
+      "whole_box_monotone_original": true,
+      "whole_box_monotone_reference": true
+    },
+    {
+      "cross": {
+        "difference_of_gains_return_words": {
+          "denominator": "140737488355328",
+          "numerator": "-7574881"
+        },
+        "index": 2,
+        "not_an_additive_causal_effect_or_fixed_quality_improvement": true,
+        "owner": "cb5ced05dab4747330ed7625f8c4c396908195530f4e8392d09fa9199eab62f8",
+        "reference_gain_return_words": {
+          "denominator": "9007199254740992",
+          "numerator": "84103009139"
+        },
+        "replayed_original_gain_return_words": {
+          "denominator": "9007199254740992",
+          "numerator": "83618216755"
+        },
+        "source_saved_original_gain_words": {
+          "denominator": "9007199254740992",
+          "numerator": "83618216755"
+        }
+      },
+      "identities": {
+        "input": "efb73ed8fe794e6d40039b02a4bc580525e29f14994e4d9beb94a456fc71094f",
+        "kernel": "6758321b9a15ac2ecfaf9e1c0bb8227bced3e3d62ca103a204b45e7434810666",
+        "objective": "89359e84f83121881dba01f7bfc385ef43e26539070b1d1dae029f1d902258b7",
+        "owner": "cb5ced05dab4747330ed7625f8c4c396908195530f4e8392d09fa9199eab62f8",
+        "tree": "8fb4b53d349340b567df6dffd78a176747be414faad1f152cce48233923ceb5d"
+      },
+      "independent_fixed_moment_root": 0.7369769034255246,
+      "index": 2,
+      "original_minus_reference_return_words": {
+        "denominator": "4503599627370496",
+        "numerator": "3331913756959",
+        "scope": "difference of returned binary64 words, not an outward graph bound"
+      },
+      "original_recursive_ndu": 0.6514368600304861,
+      "reference_recursive_ndu": 0.6506970265566778,
+      "whole_box_monotone_original": true,
+      "whole_box_monotone_reference": true
+    },
+    {
+      "cross": {
+        "difference_of_gains_return_words": {
+          "denominator": "4503599627370496",
+          "numerator": "-121192587"
+        },
+        "index": 3,
+        "not_an_additive_causal_effect_or_fixed_quality_improvement": true,
+        "owner": "9648d2d7d793afc9d12bd1c6d5a751ae15efb0f9c8e44c2c94243f73b8571f9f",
+        "reference_gain_return_words": {
+          "denominator": "9007199254740992",
+          "numerator": "42050559263"
+        },
+        "replayed_original_gain_return_words": {
+          "denominator": "9007199254740992",
+          "numerator": "41808174089"
+        },
+        "source_saved_original_gain_words": {
+          "denominator": "9007199254740992",
+          "numerator": "41808174089"
+        }
+      },
+      "identities": {
+        "input": "ccca1d4b0d830d77077b20a29ae18ebedb76975ab409927b971cd9bcd6103935",
+        "kernel": "6758321b9a15ac2ecfaf9e1c0bb8227bced3e3d62ca103a204b45e7434810666",
+        "objective": "706b8945f703ec0337cfd203920c7a21f96e9ddfe2118d77cd9abfc8c0243e99",
+        "owner": "9648d2d7d793afc9d12bd1c6d5a751ae15efb0f9c8e44c2c94243f73b8571f9f",
+        "tree": "df8833f452c5d200adf894b61b1cb934f6ff97ff1b7fd76dde4b2aaec996baf9"
+      },
+      "independent_fixed_moment_root": 0.7369763346926584,
+      "index": 3,
+      "original_minus_reference_return_words": {
+        "denominator": "1125899906842624",
+        "numerator": "833008740141",
+        "scope": "difference of returned binary64 words, not an outward graph bound"
+      },
+      "original_recursive_ndu": 0.6514322181832832,
+      "reference_recursive_ndu": 0.6506923577968684,
+      "whole_box_monotone_original": true,
+      "whole_box_monotone_reference": true
+    }
+  ],
+  "preservation_scope": {
+    "additional_archive_member_reexecution_here": false,
+    "all_result_19_chunks_and_whole_SHA_verified_here": true,
+    "all_small_original_UTF8_bytes_SHA_checked_here": true,
+    "complete_archive_members_SHA_CRC_verified_by_frozen_executed_supervisor": true,
+    "full_archive_file_SHA_checked_again_by_normal_file_info": true,
+    "no_new_scientific_computations_in_handoff": true,
+    "normal_start_terminal_and_both_full_streams_saved": true
+  },
+  "publication": {
+    "bytes": 714,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+    "sha256": "93137e3435145243766230cb258d684f02202ea57e7823500db4d716dfcf2eae"
+  },
+  "reference_coefficients": [
+    0.09375,
+    0.03125,
+    0.1875
+  ],
+  "request": {
+    "bytes": 1243,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/FIRST_REFERENCE_REQUEST.original.json",
+    "sha256": "d54134bbd1366afd5bba8e0cd48313f0c86663c3ea439e7b78abb140162584f0"
+  },
+  "result": {
+    "all_chunks_verified": true,
+    "bytes": 1225529,
+    "chunks": [
+      {
+        "bytes": 65536,
+        "next_offset": 65536,
+        "offset": 0,
+        "sha256": "7e6eed5dc6f89b8a9e10963a3fa4991bfd2adbbcd6db7d3adb779d6858a33427",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 131072,
+        "offset": 65536,
+        "sha256": "3e9ce30f45ca1bcd058a793b7ac291ac0fbafdffee70a2e9414a5b971d3b5e13",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 196608,
+        "offset": 131072,
+        "sha256": "20c37e4756cfef51dc19ec55fc95d16e272d41d2e797a3ac0e18c24f7aacf7b8",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 262144,
+        "offset": 196608,
+        "sha256": "d3216eb3fcd7b960cf615ddc8d480b513cafd81c33106ac83ca99e551425917d",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 327680,
+        "offset": 262144,
+        "sha256": "60d13840985483684174b49ade2b9692d65da08350fcb377f3a75e140f94b965",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 393216,
+        "offset": 327680,
+        "sha256": "462c9dcace4d0ef84ba5d6b9d1bf8a93750e47d2b8f7034ac7197de12920ba83",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 458752,
+        "offset": 393216,
+        "sha256": "48833e6767868b459774d04bb965eb5a20570ed34f65897c9af42013f18c0070",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 524288,
+        "offset": 458752,
+        "sha256": "4435652be4ed72851a24aa937ee073513881fe98bb776cd937af3ac8750b143f",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 589824,
+        "offset": 524288,
+        "sha256": "989ad30c2e0a42c9495add0fa0ecbf9bc4ea3274beca8b104735847b6f1f8d2b",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 655360,
+        "offset": 589824,
+        "sha256": "371e1869f9e6b547478dacddef0f7da8f05fed12e019ee36d06b39bd06c1cfae",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 720896,
+        "offset": 655360,
+        "sha256": "2cc3946e5cef85189798fef198436cacd7b71f2d22453dfe34ff1d9042a79cb8",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 786432,
+        "offset": 720896,
+        "sha256": "6bcd7229bc3f27008d871d8abda7a02a705b7fdbc9c7f395044b4ee9017cd4e5",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 851968,
+        "offset": 786432,
+        "sha256": "5a7a75ffcf93b713814cd5a1dbd8f4d3bb9bd5c7f1cb2b1aa5ffa32ca452f6e0",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 917504,
+        "offset": 851968,
+        "sha256": "6d674de734234ab77fb19e7080daa865b1347439aa36d2d00fd2bf3652522a8c",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 983040,
+        "offset": 917504,
+        "sha256": "d46393ded63e0edca0cb645e22095c7a76c45d42673895658328751f461ef66e",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 1048576,
+        "offset": 983040,
+        "sha256": "58aab703c4cfbd9ee1c14a4fa9dec03590e5be8aa0ce8d23eee703b69acac304",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 1114112,
+        "offset": 1048576,
+        "sha256": "61d9b5d65d0b88ecf7b57d0283020c8df6511acbb06877a2f26e3269a7766fb4",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 65536,
+        "next_offset": 1179648,
+        "offset": 1114112,
+        "sha256": "e3d8d441bfaa2aae220a3586b868ccfa85d8154faa85e8454054f2c7d32ecb99",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      },
+      {
+        "bytes": 45881,
+        "next_offset": 1225529,
+        "offset": 1179648,
+        "sha256": "a095408b8312b6f8f2ff6671648060e7a7ad697777820979ea6a25388b0e769a",
+        "version": "66306:32030764:1225529:1798324200386547519:1798324200386547519"
+      }
+    ],
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/science/RESULT.json",
+    "sha256": "99b975018c6e8c9a97a3ff46ca6bebbfe4f0de24cb3ab5b4dc7fa562f44b11ef"
+  },
+  "root": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1",
+  "schema": "ndu.retained-reference.actual-handoff.v1",
+  "science_record_frames": {
+    "bytes": 11655050,
+    "sha256": "44503d3dd8b14e25409c9dec60d78b8e1239aedb6d222d4d900b80b817fcc1c5"
+  },
+  "scientific_run_count": 1,
+  "scope": {
+    "all_original_policy_words_retained": true,
+    "authority": "DENY_ALL",
+    "automatic_adoption": false,
+    "coefficient_map_retraining": false,
+    "common_box_guards_separately_reported": true,
+    "hard_quality_gain_claimed": false,
+    "new_CE_reductions": 184,
+    "new_VJP_FD_compile": 0,
+    "new_coefficient_map_calls": 0,
+    "new_cubic": 160,
+    "new_encoder_QVI_head_codec_target_eval": 0,
+    "new_native_LINEARIZE": 160,
+    "new_owner_or_policy_selection": 0,
+    "numeric_vs_saved_word_reproduction_not_real_or_IEEE_global_proof": true,
+    "reference_is_not_calibrated_preference": true,
+    "source_of_pi": "Each owner's original retained log_policy; never uniform or replaced by baseline"
+  },
+  "small_originals": {
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/FIRST_REFERENCE_NORMAL_CONTROLS_V1.json": {
+      "bytes": 8326,
+      "sha256": "b649a5d8248ce9d146be1bc69febd309b4f5cdcf0e60aac3c8ada40d69182251"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/FIRST_REFERENCE_START.original.json": {
+      "bytes": 2230,
+      "sha256": "e24e67618bca26845371f7889ff19ff5b44fdbced8745642346bbf45adc02ef1"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1.RECEIPT.json": {
+      "bytes": 3147,
+      "sha256": "0bb736cc1fb75c4462ecb0b0e953fe57632b22faa4fb27e4b23edacaca7ef23d"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/EXECUTION.json": {
+      "bytes": 2557,
+      "sha256": "616a8033c793dd22d35fdb2283182302d6455ed06db630fb64208aac2065a6ab"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/EXECUTOR_AFTER.json": {
+      "bytes": 994,
+      "sha256": "e2c81028958cafd1f8dbded7834a98937c3a34ceb04e773c2688a433360f3906"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/FILE_MANIFEST.json": {
+      "bytes": 14333,
+      "sha256": "b1039b83eeada99a91df49e541805685a118ae7106f8a662668e5a2659ae07d2"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/OUTER_ADMISSION.json": {
+      "bytes": 1431,
+      "sha256": "e35e143739d6aac2ad413de479fc0afd867077d696e149214e127a80b5371330"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/SCIENCE.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/SCIENCE.stdout": {
+      "bytes": 258,
+      "sha256": "af5937a0d92f035545875d9dca0bc3d51dacd59aecb3e94cca07326629d3c88b"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/SCIENCE_REQUEST.json": {
+      "bytes": 881,
+      "sha256": "e3d5d75de97a2ca9d9a75262950bbb2bd30745ddadb297799296a526183cfe2e"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/SCIENCE_RETURN.json": {
+      "bytes": 900,
+      "sha256": "5ed86e3d8842ac1656e8bb20b48bb1b4b839dd2b09a6673e8dfd97baef771de2"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/SOURCE_AFTER.json": {
+      "bytes": 4326,
+      "sha256": "1270ee36fe6cd757b0ad6779ae954e582205fc7c34f6cd9eb2a264ea0125769d"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/SUCCESS_RETURN_BEFORE_ASSERT.json": {
+      "bytes": 380,
+      "sha256": "bcc286150ec3d22e44e17ddc380d62c21e88322d2f426ce67d590f178040a00c"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/science/ACTUAL_COUNTS.json": {
+      "bytes": 3333,
+      "sha256": "8069e2f5c6f447fd8b5c3520381f0fd0b7bb96636f08cd92d6a7f4cb1ab9361c"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/science/ENVIRONMENT_AFTER.json": {
+      "bytes": 28831,
+      "sha256": "bb336a2de1ea9214944a52ae974c798815d09332b3c56c34dc350a031b07bc31"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/science/FILE_MANIFEST.json": {
+      "bytes": 4141,
+      "sha256": "d91df7ed3c5a9e90a2aa30554575de247dd1fd0f2f8d861ed58a1d23f46a14b4"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/science/PROCESS.json": {
+      "bytes": 3930,
+      "sha256": "6b53e21681ee536f0b82fd1b419de12f64d3edf3492dbed9ef3abff37aa9f17f"
+    },
+    "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/science/SOURCE_AFTER.json": {
+      "bytes": 4428,
+      "sha256": "ef76570adeecd59197499dc06bc40c02be24a84bd2eaf8c9d736382361a62d37"
+    }
+  },
+  "source_after_independent_comparison": {
+    "executor_matches_frozen": true,
+    "executor_payloads": 7,
+    "new_mutations": 0,
+    "outer_and_executed_source_match_frozen": true,
+    "source_payloads": 29
+  },
+  "source_commit": "997f6ea7807af65dbb3572b1c32f8de6ce533980",
+  "source_manifest_sha256": "2a4f9e5d0b61f186f8f19fa68db4c080377c2f24553d40c3d1c1c457f4a5b7b4",
+  "source_tree": "f421ff793379d30a2b57317118aac3026756aafb",
+  "start": {
+    "bytes": 2230,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/FIRST_REFERENCE_START.original.json",
+    "sha256": "e24e67618bca26845371f7889ff19ff5b44fdbced8745642346bbf45adc02ef1"
+  }
+}

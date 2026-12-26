@@ -1,0 +1,57 @@
+{
+  "schema": "hepta-ndu-calibration-final-delta-review-v1",
+  "reviewer": "runtime_hia",
+  "reviewed_at_utc": "2026-12-25T20:42:26.202Z",
+  "prior_source": {
+    "sha256": "47e4dcdba22fc28567581eeb696e958d38099f6f2115f0c93354de2640284230",
+    "bytes": 22879,
+    "review_sha256": "661f1c7390d2cb3f973ffd0eef203abc0174662066dfb1bbf7cc3cf5e1e4b64f"
+  },
+  "new_source": {
+    "sha256": "3f8772a2ec89ead49c1f93b9338fb6187814d8711ce3a1a58f1f585628c01425",
+    "bytes": 23473,
+    "full_binary_read": true,
+    "eof": true
+  },
+  "observed_deltas": [
+    {
+      "old_start": 257,
+      "new_start": 257,
+      "old": [],
+      "new": [
+        "若只能取 \\(\\lambda=1\\)，固定或至多 \\(D\\) 层的安全界为 \\(e_T+Dd\\)，不能使用分母为零的等比式。严格收缩来自已证明的隐式系数条件，不来自普通 CE 的平移性质。",
+        ""
+      ]
+    },
+    {
+      "old_start": 348,
+      "new_start": 350,
+      "old": [
+        "设共有 \\(M\\geq1\\) 个预先固定候选和一个固定基线，测试集有 \\(n\\geq1\\) 个独立同分布的完整试验。候选集、基线、目标上下文分布、收益定义、费用、\\(\\eta>0\\)、改善阈值 \\(\\delta\\geq0\\) 均在读取测试结果前固定。随机生成失败也必须按事先约定计入收益，不能事后删除。"
+      ],
+      "new": [
+        "设共有 \\(M\\geq1\\) 个预先固定候选和一个固定基线，测试集有 \\(n\\geq1\\) 个独立同分布的完整试验。候选集、基线、目标上下文分布、收益定义及其全域包围 \\([a,b]\\)、费用、\\(\\eta>0\\)、改善阈值 \\(\\delta\\geq0\\)、样本数 \\(n\\) 和错误率 \\(\\alpha\\) 均在读取测试结果前固定；它们可以仅依赖独立的训练信息。随机生成失败也必须按事先约定计入收益，不能事后删除。"
+      ]
+    },
+    {
+      "old_start": 389,
+      "new_start": 391,
+      "old": [
+        "的同时置信结论。"
+      ],
+      "new": [
+        "的同时置信结论。准确的频率学表述是：在这些预先固定的候选中，错误宣告任意候选满足 (24) 的家族错误概率至多为 \\(\\alpha\\)。这不是“条件于观察到通过后，该策略真实可行的概率至少为 \\(1-\\alpha\\)”的后验概率声明。"
+      ]
+    }
+  ],
+  "result": "The lambda=1 and family-wise clarifications are correct. The new training-dependent-constants sentence requires a narrow alpha qualification to state an unconditional fixed-level guarantee without ambiguity.",
+  "alpha_qualification": {
+    "premise": "If alpha=alpha(T) is selected using independent training information, conditional error probability is<=alpha(T).",
+    "unconditional": "After averaging over training, error probability is<=E[alpha(T)], not a bound by the random observed alpha(T).",
+    "minimal_fix": "Keep alpha a predesignated deterministic constant; permit the other listed objects to depend only on independent training information. Alternatively state conditional coverage explicitly or impose a fixed alpha0 upper bound."
+  },
+  "original_eight_theorems_with_fixed_alpha": "No additional defect found.",
+  "source_modified": false,
+  "scientific_execution": 0,
+  "prepare_hia_native_vm_solver_model_calls": 0
+}

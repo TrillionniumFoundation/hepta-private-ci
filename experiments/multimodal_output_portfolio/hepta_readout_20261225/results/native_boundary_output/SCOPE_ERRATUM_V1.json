@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsno002.native-scope-erratum.v1",
+  "kind": "provenance-description correction only",
+  "incorrect_scope": "explicit untrained synthetic boundary-output checkpoints and synthetic observed inputs",
+  "correct_scope": "two unchanged all-eight-boundary mappings of retained trained direct-model checkpoints (seeds 17 and 71), with retained QVI body and four synthetic observed-only inputs per model at each of four exits",
+  "affected_original_receipts": [
+    {
+      "path": "probes/PROBE_EXECUTIONS.json",
+      "sha256": "bfb31c77eb87a69e193e0e2a7569e9a8e5d9e1fd113085cdb6e4ea1f0bd53779"
+    },
+    {
+      "path": "NATIVE_PUBLIC_RECEIPT.json",
+      "sha256": "85906ad0495913b59773550893b191a48213c66f35e6507db429ad391bb37140"
+    }
+  ],
+  "original_archive": {
+    "filename": "native_boundary_execution_20261225.zip",
+    "sha256": "18dd7dd789b9e7a7be8eea837c9d48b7c8119091e462e63fb7c2bb9d2185a2b9",
+    "bytes": 277767,
+    "library_receipt_sha256": "c06fea9257c259ae67f9c153f6dcc4b02ebd8ca45414f7c43d42fba530e49747"
+  },
+  "models": [
+    {
+      "checkpoint_sha256": "bf5636ef2b85ee3509c8dfa8956a94005d4a425cd0a5335a843160466efc01cc",
+      "source_checkpoint_sha256": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64",
+      "model_sha256": "38f1e39bc274e1bf7626fb94fc3bba530e48ee4b77cb5343cbd719762207e06b",
+      "seed": 17,
+      "export_manifest_sha256": "d91adfd6cbd96fb6b5d44eb248cf637c9989d29a42255081f24898bc3127cd65"
+    },
+    {
+      "checkpoint_sha256": "a02b79681014b75ea7fdbe8a7a52a150a02c994f7e5eb13ab0ce6e1bccef4ce7",
+      "source_checkpoint_sha256": "b2f5db2f804fa6c26d901cefc586b88acfe9eecfae93c7e9946a14c1e38c03f6",
+      "model_sha256": "93b27306f247a71d07e6e8266a6bb782bdb8d925c90c9265150c109f6350d1e9",
+      "seed": 71,
+      "export_manifest_sha256": "d987da003f5e1e5788d1249906347b7ef38b802550ba311ed88de353bd399ae3"
+    }
+  ],
+  "clarifications": [
+    "The four Rust unit tests use constructed fixtures; the 32 native probe requests use the two retained mapped trained artifacts.",
+    "The native qualification reads synthetic observations only; it does not read training, validation or confirmation dataset rows.",
+    "The mapping does not fit parameters or establish new HCSN end-to-end training performance.",
+    "The original erroneous metadata, archive and Library version are retained; corrections must be additive and explicitly versioned."
+  ],
+  "scientific_inputs_outputs_or_model_words_changed": false,
+  "native_tests_or_probes_repeated": false,
+  "mathematical_tolerance_changed": false,
+  "authority": "deny_all"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.fixed-checkout.root-source-review.v1",
+  "source_packet": "1e69cd201acf0a430468aad2f3010f77aab9fc68",
+  "source_manifest": "c111632386f3fbad68488c75ee1474c8333728fa76c26728dba3606af7fd96b2",
+  "full_code_read": [
+    "runtime_job_identity.py",
+    "acquisition_io.py",
+    "tracked_bytes.py",
+    "acquire_once.py"
+  ],
+  "target_commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+  "target_tree": "afcb128d7e718332bf4995105c331b1ed75b969c",
+  "scope": "One normal Git HTTPS fixed-commit fetch into a new task-owned repository; normal credential helper is preserved, with no credential inspection or shared-service mutation.",
+  "actual_static": {
+    "job_id": "1a2b0733c2a-d253-2bd5c",
+    "exit_code": 0,
+    "complete_durable": true,
+    "files": 9,
+    "python_AST_compile_only": 4,
+    "git_calls": 0
+  },
+  "actual_parent_preparation": {
+    "job_id": "1a2b076561a-d253-2bdb8",
+    "exit_code": 0,
+    "path": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1"
+  },
+  "identity_validation": "Every tracked regular file must match fixed Git blob and SHA256; raw commit, HEAD/tree, eight base files and empty status also checked.",
+  "fixed_resources": {
+    "host_seconds": 300,
+    "cpu_percent": 100,
+    "memory_bytes": 1073741824,
+    "nice": 15
+  },
+  "limits": "512 MiB monitored admission is not a hard disk quota; parent I/O is not hard realtime. Fetch/authentication success, complete archival, Hepta import, SMT and native calls remain unexecuted at review.",
+  "next_step": "Publish and read back these source files; then run the single fixed attempt under the existing user authorization."
+}

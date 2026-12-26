@@ -1,0 +1,225 @@
+{
+  "original_freeze": {
+    "data_hashes": {
+      "heldout": "6e7a632b96e6dc177577cead1de156db5fb6235f6d0fb1ac001af6947bba8327",
+      "train": "37174e1a98b4e1e5d56dd51c8e249e9254a9d034fb3ac2368c475da1b8436f01",
+      "validation": "e172624b51b1e7669434ae7723b6405599c261ca405aff2fe97483489e7fce62"
+    },
+    "numpy": "2.4.6",
+    "parameter_count": 214,
+    "protocol": {
+      "controller_units": 1,
+      "cost_per_unit": 0.012,
+      "dataset_seed": 202612251,
+      "decoder_units": 2,
+      "eta_evaluation": 4.0,
+      "gradient_norm_cap": 10.0,
+      "hard_budget_units": 15,
+      "heldout": 192,
+      "hidden": 8,
+      "initial_seeds": [
+        17,
+        71
+      ],
+      "initialization_units": 1,
+      "learning_rate": 0.03,
+      "max_refinements": 2,
+      "objectives": [
+        "root_ce",
+        "mean_conditional_ce",
+        "risk_neutral"
+      ],
+      "parameter_bound": 4.0,
+      "path_regularization_temperature": 0.0,
+      "protocol_revision": 2,
+      "refinement_units": 5,
+      "static_schedules": [
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "static_selection": "highest validation root CE; first listed wins exact ties",
+      "steps": 120,
+      "train": 48,
+      "validation": 48
+    },
+    "python": "3.13.18",
+    "sources": {
+      "restricted_actor.py": "6d43e7679ba8315323437151c36f817f92471461f9177b63091038d9e0ead83c",
+      "risk_kernel.py": "ca8bf68bbe87941f6e93cfeb463a2f6a8dbfbaf389bd0baf36e35c65c8113d39",
+      "shared_learning_study.py": "5dae3a68023fff85e89dcf29b6f629cd2316776c9e19402311e48a98526abe0a"
+    }
+  },
+  "original_results_sha256": "f0ffe4d29fdaeae75978267e87eab0375812ff8e05a4f1474f56f435c17fbede",
+  "protocol": {
+    "argmax_action_ties": [
+      "Emit",
+      "A",
+      "B"
+    ],
+    "candidates": [
+      {
+        "class": "static",
+        "index": 0,
+        "name": "Emit",
+        "schedule": []
+      },
+      {
+        "class": "static",
+        "index": 1,
+        "name": "A",
+        "schedule": [
+          0
+        ]
+      },
+      {
+        "class": "static",
+        "index": 2,
+        "name": "B",
+        "schedule": [
+          1
+        ]
+      },
+      {
+        "class": "static",
+        "index": 3,
+        "name": "AA",
+        "schedule": [
+          0,
+          0
+        ]
+      },
+      {
+        "class": "static",
+        "index": 4,
+        "name": "AB",
+        "schedule": [
+          0,
+          1
+        ]
+      },
+      {
+        "class": "static",
+        "index": 5,
+        "name": "BA",
+        "schedule": [
+          1,
+          0
+        ]
+      },
+      {
+        "class": "static",
+        "index": 6,
+        "name": "BB",
+        "schedule": [
+          1,
+          1
+        ]
+      },
+      {
+        "class": "stochastic_actor",
+        "index": 7,
+        "name": "stochastic_actor",
+        "schedule": null
+      },
+      {
+        "class": "argmax_actor",
+        "index": 8,
+        "name": "argmax_actor",
+        "schedule": null
+      }
+    ],
+    "confirm_contexts": 384,
+    "confirm_seed": 202612252,
+    "confirm_selection": "none; validation selection remains frozen",
+    "controller_units": 1,
+    "cost_per_unit": 0.012,
+    "decoder_units": 2,
+    "eta": 4.0,
+    "hard_budget_units": 15,
+    "initialization_units": 1,
+    "max_refinements": 2,
+    "refinement_units": 5,
+    "revision": 1,
+    "selection": "max validation root CE; exact ties min expected units then min fixed index",
+    "statistical_inference": "point estimates only; any confidence diagnostic is separate",
+    "validation_contexts": 48
+  },
+  "publication": {
+    "commit": "96e005e7de52783d4201b8336f14f85e9775bb4f",
+    "files": {
+      "experiments/multimodal_output_portfolio/learning_direction_20261225/CONFIRM_POLICY_CLASS_PROTOCOL_ZH.md": "e5c9e03949c54363a6d1a6770a138e34aa2d72d85a5e7f087844a295519c71af",
+      "experiments/multimodal_output_portfolio/learning_direction_20261225/confirm_policy_class.py": "064b1e8f4c7002c89d1000482240e1920d932a50833cec19d2fce7d6e0ad54d5"
+    },
+    "publication_verified": true,
+    "repository": "TrillionniumFoundation/hepta-private-ci"
+  },
+  "source_identity": {
+    "experiments/multimodal_output_portfolio/learning_direction_20261225/CONFIRM_POLICY_CLASS_PROTOCOL_ZH.md": "e5c9e03949c54363a6d1a6770a138e34aa2d72d85a5e7f087844a295519c71af",
+    "experiments/multimodal_output_portfolio/learning_direction_20261225/confirm_policy_class.py": "064b1e8f4c7002c89d1000482240e1920d932a50833cec19d2fce7d6e0ad54d5"
+  },
+  "weights": [
+    {
+      "objective": "root_ce",
+      "parameter_words_sha256": "3e1ae7107e9c917aecebab5ee99b7f0129d2bd61520367618da912944a729a28",
+      "seed": 17,
+      "weights_file": "weights_seed17_root_ce.npz",
+      "weights_sha256": "a6d7b657340144b470f9276b4b7664c4a8cf5d37f12c36cf03e7dae06b53aa46"
+    },
+    {
+      "objective": "mean_conditional_ce",
+      "parameter_words_sha256": "e2ec7f0af6690fc4f61626ffaed308ef5c8bc5f3f945d8ce68d10ca157ff9bd7",
+      "seed": 17,
+      "weights_file": "weights_seed17_mean_conditional_ce.npz",
+      "weights_sha256": "d47a2fd3046caa90c8a8f6c8fbd53b87236b54fc9e71dcd4e7a61c75dcb07770"
+    },
+    {
+      "objective": "risk_neutral",
+      "parameter_words_sha256": "2cfb6a80a7f6e9490aaea0c97c280038a6f8d8a881e4d1df971360e14e250f1a",
+      "seed": 17,
+      "weights_file": "weights_seed17_risk_neutral.npz",
+      "weights_sha256": "56c0319c820f9a9d3e6f5ad56401a9a7997a87976887099bcf50c7ddfabd25bd"
+    },
+    {
+      "objective": "root_ce",
+      "parameter_words_sha256": "1b4df87662796cef1ac193a55f4d4a8a54635143f186a31d3a125b42b58d2756",
+      "seed": 71,
+      "weights_file": "weights_seed71_root_ce.npz",
+      "weights_sha256": "71e086ce7b604f9d01fd69fd648c0af7f0557cf366b40b8bad2134e24190bf3f"
+    },
+    {
+      "objective": "mean_conditional_ce",
+      "parameter_words_sha256": "743090b59c70c24015740b7d5b04f339d695f972292ae8c30f2d77c826c9c40f",
+      "seed": 71,
+      "weights_file": "weights_seed71_mean_conditional_ce.npz",
+      "weights_sha256": "fdb0557eb4e53228978e605379b8f79dc9ba99e102b3873e4df2223222eb9b92"
+    },
+    {
+      "objective": "risk_neutral",
+      "parameter_words_sha256": "0180b983d43bb62439f5f1bcc0253f795e18447ec9fc15050180e71dbc0400a6",
+      "seed": 71,
+      "weights_file": "weights_seed71_risk_neutral.npz",
+      "weights_sha256": "e751a0a47db34e9af262da7ba1db9ab0a8492b1467c67f27ffb839f6aaa8c8dc"
+    }
+  ]
+}

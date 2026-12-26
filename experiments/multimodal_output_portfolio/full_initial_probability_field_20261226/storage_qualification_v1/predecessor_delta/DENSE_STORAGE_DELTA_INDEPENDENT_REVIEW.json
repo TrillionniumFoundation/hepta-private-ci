@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.initial-law.storage-optimization-independent-review.v1",
+  "review_status": "NO_CONFIRMED_BLOCKER_IN_READ_DELTA",
+  "candidate_packet": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-fulltree-29c21622-20261226-v2/DENSE_RECORDING_OPTIMIZATION_CANDIDATE_V1.json",
+    "bytes": 86173,
+    "sha256": "ca491fc21504215c61b1d94830cb64a6ccad490350c9d29ab24e83f280098604"
+  },
+  "candidate_manifest_sha256": "103fd16d7b7ebec1d2e7c085744c2f9d0e6be76f02aa03ec59587e858fd3f32f",
+  "base_commit": "ba50691881dc12785c7ab76cb916ca414fd5f864",
+  "base_science_manifest": "c46c2ad748cf47a83fdfe8f13b5e2c0dae5593bad0cdee338784be0cf847f58b",
+  "scope": "Read-only source review of the exact 8-file candidate packet, the complete retention/meter/literal fixture, changed frame writer and runner finalization paths, and exact reverse patch identity. No candidate import, AST run, NumPy computation, fixture, model, native, network transfer, ref mutation or old Dense replay.",
+  "identities": [
+    {
+      "name": "n4_meter.py",
+      "bytes": 7948,
+      "sha256": "259c154fc78a597fdddd5f6fcedd07f01fbd6ba88d86443955c746e92f083b26"
+    },
+    {
+      "name": "n4_retention.py",
+      "bytes": 15868,
+      "sha256": "795d9f91caf585087e017a5b475d19a2a9ed2d08f9d92cc2214c7207d6c7721a"
+    },
+    {
+      "name": "n4_return_pack.py",
+      "bytes": 18478,
+      "sha256": "29f66db30b95654bc1647c9ea8db5d62e1cd24dd5aab1fbd6b38ef8de3307625"
+    },
+    {
+      "name": "run_initial_fulltree.py",
+      "bytes": 11166,
+      "sha256": "72caad794222aa1bbc55e32bc528c2f345dffe1492f90862cbe24115bb2bdb45"
+    },
+    {
+      "name": "qualify_storage_optimization.py",
+      "bytes": 9145,
+      "sha256": "e82da6dcf79d875aa9ebe5442e04ac34bde51a3a4b7e4c20b7357de6b4ec826d"
+    },
+    {
+      "name": "SCOPE_AND_FAILURE_CONTRACT.md",
+      "bytes": 4822,
+      "sha256": "7be0fbfc3974b8f289c17bab7cd31a3585244ce0559cdf5158a34418b8df6ca5"
+    },
+    {
+      "name": "MINIMAL.patch",
+      "bytes": 12017,
+      "sha256": "64f2cca890ddd6bbba858f730880193b2719286cc88d57e1e51f3520753881e5"
+    }
+  ],
+  "reverse_patch_checks": [
+    {
+      "name": "n4_meter.py",
+      "hunks": 1,
+      "reconstructed_original": {
+        "bytes": 7510,
+        "sha256": "dee5fa8900dbd652c85f226526d4d577bd03b17dffb251a70ac17612d5cca020"
+      },
+      "cached_original_exact": null
+    },
+    {
+      "name": "n4_retention.py",
+      "hunks": 6,
+      "reconstructed_original": {
+        "bytes": 12140,
+        "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+      },
+      "cached_original_exact": true
+    },
+    {
+      "name": "n4_return_pack.py",
+      "hunks": 5,
+      "reconstructed_original": {
+        "bytes": 17404,
+        "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+      },
+      "cached_original_exact": true
+    },
+    {
+      "name": "run_initial_fulltree.py",
+      "hunks": 1,
+      "reconstructed_original": {
+        "bytes": 10993,
+        "sha256": "667570e9a2017d8ccb55fbc0ee2ad9f36e06291aba4a852634612f38cb763a49"
+      },
+      "cached_original_exact": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "CACHE_KEY_READS_CURRENT_WORDS",
+      "source": "n4_retention.py",
+      "lines": "188–223",
+      "result": "Eligibility is exact metadata-free, unstructured, C-contiguous little-endian F64. Every new graph appearance reads current C-order bytes and hashes them. The key contains dtype, full shape and word SHA. Distinct objects with equal values may reuse NPY bytes; mutation of the same object changes the key. No cross-call object-id or readonly flag is used as content evidence.",
+      "limits": "The existing within-capture object_ref table still preserves alias/cycle identity. This is a synchronous retained snapshot contract, not synchronization against arbitrary concurrent writers to the ndarray."
+    },
+    {
+      "id": "CACHE_PUBLISH_AFTER_DURABLE_FRAME",
+      "source": "n4_retention.py; n4_return_pack.py",
+      "lines": "retention 199–223, 281–310; frame 224–242",
+      "result": "On a miss, np.save reads an immutable byte buffer derived from the words just hashed, avoiding a second mutable-array read. New cache entries stay frame-local; global publication follows successful FrameLog.finish, whose fsync and full current-frame SHA/extent readback both precede acknowledgement. A failed or poisoned finish does not update global cache/content maps.",
+      "limits": "A later Store cap refusal or post-finish error may occur after an already complete durable frame; caller acknowledgement and durable frame completion remain distinct. The existing same-content hash collision assumption and previously committed content references are retained."
+    },
+    {
+      "id": "NON_TICK_REQUEST_ATOMICITY",
+      "source": "n4_meter.py",
+      "lines": "28–89",
+      "result": "Non-tick request args/kwargs, call identity/parent/case/phase, complete intent and pre-attempt counters now occupy one existing capture. The function starts only after that capture returns. q_step keeps its independent durable call_intent with exact parameter/state/input hashes. Thus 992 separate non-tick event commits can be removed without removing before-call durable evidence.",
+      "limits": "A durable pre-attempt counter snapshot alone does not prove a subsequently lost process never entered the function. The new scope text explicitly preserves UNKNOWN for that recovery boundary."
+    },
+    {
+      "id": "RETURN_COUNTER_SEPARATION",
+      "source": "n4_meter.py; qualify_storage_optimization.py",
+      "lines": "meter 63–89; fixtures 99–135",
+      "result": "Returned increments before return retention; retained_by_role/completed index update only after capture returns. The fixed request-fsync failure case expects actual function entries zero. The return-fsync failure case expects one actual return but zero completed-id acknowledgement, while preserving the failed frame and storage marker. Reports are written to an independent fallback before the pass assertion."
+    },
+    {
+      "id": "TIMING_AND_FINALIZATION",
+      "source": "n4_return_pack.py; n4_retention.py; run_initial_fulltree.py",
+      "lines": "frame 127–155, 201–242; retention 71–102; runner 137–168",
+      "result": "Timing wraps attempts, returned/failed counts and finally elapsed wall/CPU, separating writes, header/frame fsync, current-frame readback/hash, commit metadata, current F64 byte hash, and np.save. Runner attempts timing report independently after store.close, records retention errors and retains outer success/exit/archive requirements.",
+      "limits": "Timers overlap and must not be summed as disjoint phases. The header readback and every possible cleanup operation are not individually timed. No filesystem causal attribution or 600-second completion guarantee follows."
+    },
+    {
+      "id": "FIXED_LITERAL_MATRIX",
+      "source": "qualify_storage_optimization.py",
+      "result": "All eight planned cases have concrete expectations for equal-new-object reuse, mutated same-object words, shape/dtype separation, failed-fsync cache publication, merged request/intent, retained tick intent, before-entry failure and returned/unacknowledged failure. The first three read back actual saved NPY bytes using the unchanged reader. This review is source-only; none of the eight were executed here.",
+      "limits": "The packet explicitly lacks a complete executable profile. Its future outer must bind the original reader/fraction identities and actual NumPy environment, and must use the new event/frame count contract without changing the original 9 dynamic + 1 static, 2 VJP, 4 FD mathematics."
+    }
+  ],
+  "static_count_consistency": {
+    "planned_requests": 3872,
+    "tick_requests": 2880,
+    "replaced_non_tick_intents": 992,
+    "captures": 4907,
+    "old_events": 3903,
+    "new_events": 2911,
+    "old_frames": 8810,
+    "new_frames": 7818,
+    "arithmetic_checks": [
+      "3872 - 2880 = 992",
+      "3903 - 992 = 2911",
+      "8810 - 992 = 7818",
+      "4907 + 2911 = 7818"
+    ],
+    "planned_not_actual": true
+  },
+  "confirmed_blocking_findings": [],
+  "changes_requested_to_this_candidate": [],
+  "not_authorized_by_review": [
+    "Any old or new model run",
+    "Eight literal storage fixtures",
+    "Use by the unchanged Encoder V3",
+    "A complete production deployment"
+  ],
+  "new_execution_counts": {
+    "candidate_import": 0,
+    "fixtures": 0,
+    "numerical": 0,
+    "model": 0,
+    "native": 0,
+    "ref_updates": 0
+  },
+  "original_failed_v2_status_preserved": true
+}

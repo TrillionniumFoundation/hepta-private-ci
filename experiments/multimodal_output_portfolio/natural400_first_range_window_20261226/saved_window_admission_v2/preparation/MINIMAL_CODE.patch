@@ -1,0 +1,64 @@
+--- a/capture_validation.py
++++ b/capture_validation.py
+@@ -5,7 +5,7 @@
+ from pathlib import Path
+ import re
+ import struct
++from fresh_io import parse,stable,checked,canonical
+-from fresh_io import parse,stable,checked
+ from window_validation import need
+ 
+ def digest(raw):return sha256(raw).hexdigest()
+@@ -86,7 +86,8 @@
+         need(type(raw) is bytes and len(raw)==original_input["annotations"][split]["bytes"]
+              and digest(raw)==original_input["annotations"][split]["sha256"],"Original CSV bytes, no selector reexecution")
+     selected=saved["original_private_windows_return"]
++    need(type(selected) is tuple and len(selected)==16,"Original tuple of sixteen selector rows")
++    need(canonical(selected[0])==canonical(private["row"]),"Exact original row projected by the JSON writer")
+-    need(type(selected) is list and len(selected)==16 and selected[0]==private["row"],"Same complete selector return and first row")
+     row=selected[0]
+     need(row["id"]=="P25_05" and row["candidate_index"]==0 and row["source_url"]==result["source"]["url"],
+          "No reselection or changed physical source")
+@@ -101,8 +102,10 @@
+     inputs,targets,trace=complete
+     need(type(inputs) is list and type(targets) is list and len(inputs)==len(targets)==4
+          and all(type(v) is bytes for v in inputs+targets),"Eight exact original payloads")
++    need(canonical(trace)==canonical(private["trace"])
++         and canonical(trace["video"])==canonical(result["video_audit"])
++         and canonical(trace["audio"])==canonical(result["audio_audit"])
++         and trace["window"]==[str(start),str(end)],
+-    need(trace==private["trace"] and trace["video"]==result["video_audit"]
+-         and trace["audio"]==result["audio_audit"] and trace["window"]==[str(start),str(end)],
+          "Same saved PTS/audio trace in complete return/private/result")
+     for mode in range(4):
+         need(inputs[mode]==checked(window,public["inputs"][mode],32768)
+
+--- a/run_saved_window.py
++++ b/run_saved_window.py
+@@ -39,7 +39,7 @@
+     root=Path(args.source);need(root.is_absolute() and root.resolve()==root,"Canonical source")
+     mf=read(root/"SOURCE_MANIFEST.json",65536)
+     need(desc(mf)["sha256"]==args.source_manifest_sha256,"Frozen source identity")
++    value=parse(mf);need(value.get("schema")=="natural400.saved-range-window-source.v2","New read-only producer profile")
+-    value=parse(mf);need(value.get("schema")=="natural400.saved-range-window-source.v1","New read-only producer profile")
+     members=value["members"]
+     need(set(x.name for x in root.iterdir())==set(members)|{"SOURCE_MANIFEST.json"} and len(members)<=16,"Complete source closure")
+     originals={}
+@@ -52,7 +52,7 @@
+          "Actual admitted runner and original IO")
+     pub_raw=read(args.publication,262144);need(desc(pub_raw)["sha256"]==args.publication_sha256,"Publication bytes")
+     pub=parse(pub_raw)
++    need(pub.get("schema")=="natural400.saved-range-window-publication.v2"
+-    need(pub.get("schema")=="natural400.saved-range-window-publication.v1"
+          and pub.get("repository")=="TrillionniumFoundation/hepta-private-ci"
+          and pub.get("commit")==args.published_commit and re.fullmatch("[0-9a-f]{40}",args.published_commit)
+          and re.fullmatch("[0-9a-f]{40}",pub.get("tree",""))
+@@ -226,7 +226,7 @@
+         window=validate(root/"science",io,"window");out.json("SAVED_WINDOW_READBACK.json",window)
+         captures=validate_captures(root/"science");out.json("CAPTURE_READBACK.json",captures)
+         environment=verify(root/"science",parse(originals["NATIVE_EXTENSION.json"]),out,out.check)
++        identity={"source_profile":"natural400.saved-range-window-source.v2",
+-        identity={"source_profile":"natural400.saved-range-window-source.v1",
+             "source_manifest_sha256":args.source_manifest_sha256,"source_commit":args.published_commit,
+             "publication_sha256":args.publication_sha256,"input_binding_sha256":args.input_binding_sha256}
+         original_result=parse(read(root/"science"/"window"/"RESULT.json",8*1024*1024))

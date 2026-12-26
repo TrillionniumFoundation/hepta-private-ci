@@ -1,0 +1,31 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/work/ndu-natural400-image-interval-29c21622-20261226-v1/frozen_source/execution/supervise.py",
+    "--commit",
+    "ROOT_ACTUAL_COMMIT_REQUIRED",
+    "--executor-manifest",
+    "ROOT_ACTUAL_EXECUTOR_MANIFEST_REQUIRED",
+    "--publication",
+    "/home/qian-qi/work/ndu-natural400-image-interval-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+    "--output",
+    "/home/qian-qi/work/ndu-natural400-image-interval-29c21622-20261226-v1/first_qualification_v1"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-natural400-image-interval-29c21622-20261226-v1",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "idempotency_key": "ndu-natural400-image-interval-first-29c21622-20261226-v1",
+  "timeout_seconds": 210,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 15
+}

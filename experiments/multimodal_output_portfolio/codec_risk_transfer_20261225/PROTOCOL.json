@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.codec-risk-transfer.qualification-protocol.v1",
+  "status": "source only; first execution pending publication",
+  "mathematical_profile": "64 pixels in[0,1];32 visible exact copies,32 missing predictions; image reward weight1/2; unchanged token law and work; terminal-only nearest uint8",
+  "half_quantization_step": "1/510",
+  "terminal_reward_error_bound": "1/1020",
+  "strict_two_model_gain_sufficient_threshold": "1/510",
+  "qualification": {
+    "scalar": "all256 rational quantization cells; targets0 and1; interval endpoints and clamped critical point",
+    "ranking_counterexample": "missing target0.9delta,A=0.5delta,B=1.01delta;visible0;unchanged token/work",
+    "recursive": "fixed seeded finite tree,stage kappa4/2/1,terminal kappa4; bounded terminal perturbation and common shift; tolerance5e-14",
+    "synthetic_models": "original three-row allocation fixture and original four-update projected final weights; two forwards,six PNG roundtrips",
+    "model_comparison_tolerance": 1e-12,
+    "benchmark_rows": 0,
+    "new_parameter_updates": 0
+  },
+  "dependencies": {
+    "projected_source_commit": "3a04ace24b5454bb671b511b638f5969fd0c62ab",
+    "projected_qualification_commit": "e94afe2ef5cc3cd21f9309b5b084c9597e8ebe6f",
+    "initial_parameters_sha256": "3a0cc6e3d1760a4780f1b6984f21c41aa97722b792267e6a9f6c1c350f558e6d",
+    "synthetic_inputs_sha256": "0ea3904ea695817e20486d360378a9bef31199714ef431f74cfd48254c908e63",
+    "four_update_parameters_sha256": "a2569f5ffa94bfeed69e48dbb3bcb056411d11e33822d3abd15615c0776754d9"
+  },
+  "limits": ["real-arithmetic theorem", "no full IEEE exp/log bound", "no natural-media claim", "no population claim", "no quantized-feedback dynamics"],
+  "failure_handling": "retain first receipt and raw outputs; publish changed source before any rerun"
+}

@@ -1,0 +1,18 @@
+--- 409/sensitivity-check/Cargo.toml
++++ build_seed/sensitivity-check/Cargo.toml
+@@ -6,6 +6,7 @@
+ publish = false
+ 
+ [lib]
++name = "codex_hepta_ndu"
+ path = "src/lib.rs"
+ doctest = false
+ 
+@@ -17,3 +18,7 @@
+ 
+ [dev-dependencies]
+ pretty_assertions.workspace = true
++
++[[bin]]
++name = "ndu-finite-law-numeric"
++path = "src/bin/ndu-finite-law-numeric.rs"

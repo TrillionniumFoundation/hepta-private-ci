@@ -1,0 +1,121 @@
+{
+  "schema": "natural400.remaining-head-protocol.v1",
+  "intent": "Only the fifteen unobserved HEADs of one immutable sixteen-row selection.",
+  "operator_host": "rog",
+  "owned_root": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1",
+  "source_directory": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1/frozen_source",
+  "output_directory": "/home/qian-qi/work/ndu-fresh-head-metadata-completion-29c21622-20261226-v1/first_observation_v1",
+  "normal_idempotency_key": "ndu-fresh-head-metadata-first-29c21622-20261226-v1",
+  "executable": {
+    "path": "/usr/bin/python3.14",
+    "version": "3.14.4",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "selection": {
+    "bytes": 8351,
+    "sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b",
+    "git_commit": "a26bac57f0822424e863d06bff1b45e304ba56e2",
+    "git_path": "experiments/multimodal_output_portfolio/natural400_visible_video_residual_20261226/acquisition_execution_v2/actual_registry_v1/SELECTED_METADATA.json"
+  },
+  "prior": {
+    "bytes": 480,
+    "sha256": "7ca0296666547d196e7bb6d9627394fc17c9205a92bb7e062ed368fb86e4b53a",
+    "job_id": "1a2b2ace418-d253-2ff69",
+    "prior_phase_status": "FAILED",
+    "HEAD_status": 200,
+    "observed_size_bytes": 5614967064,
+    "original_full_GET_file_cap": 536870912,
+    "first_HEAD_not_repeated": true,
+    "Accept_Ranges_not_in_original_capture": "unknown; not reconstructed"
+  },
+  "fixed_matrix": {
+    "inherited_HEAD_observations": 1,
+    "new_HEAD_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "new_HEAD_attempt_cap": 15,
+    "new_GET_cap": 0,
+    "new_Range_request_cap": 0,
+    "new_annotation_reads": 0,
+    "new_media_body_read_calls": 0,
+    "normal_HTTP_errors_are_retained_observations": true,
+    "no_retry": true,
+    "no_redirect": true,
+    "no_reselection": true
+  },
+  "request": {
+    "method": "HEAD",
+    "origin": "https://data.bris.ac.uk",
+    "headers": {
+      "Accept-Encoding": "identity",
+      "User-Agent": "hepta-frozen-fresh-metadata/2"
+    },
+    "socket_timeout_seconds": 15,
+    "Range_header": false
+  },
+  "resources": {
+    "cooperative_before_next_call_seconds": 270,
+    "child_outer_wait_seconds": 300,
+    "normal_timeout_seconds": 360,
+    "normal_cpu_quota_percent": 100,
+    "normal_memory_max_bytes": 805306368,
+    "nice": 15,
+    "child_CPU_soft_seconds": 60,
+    "child_CPU_hard_seconds": 65,
+    "child_address_space_bytes": 536870912,
+    "child_file_size_limit_bytes": 67108864,
+    "raw_output_cap_bytes": 33554432,
+    "archive_cap_bytes": 67108864,
+    "archive_payload_cap_bytes": 50331648,
+    "minimum_free_bytes": 134217728,
+    "concurrency": 1,
+    "final_controls": "Inherited IO final controls are outside the 32 MiB regular-record accounting; actual outer inventory is bounded to 48 MiB and each child file to 64 MiB. No separate enforced 1 MiB limit is claimed."
+  },
+  "return_order": [
+    "retained original inputs",
+    "prior actual HEAD reuse",
+    "durable HEAD intent",
+    "one opener.open(method=HEAD)",
+    "complete parsed return/error retained",
+    "response close; close error retained/fatal",
+    "metadata interpretation",
+    "next operation deadline check",
+    "result/prefix/source-after",
+    "child finish",
+    "outer child0 validation",
+    "full ZIP SHA/CRC/EOF",
+    "normal complete/durable exit0"
+  ],
+  "success_scope": "Observation completion only. HTTP errors, oversize and unsupported/unknown Range remain explicit data; no readiness or complete-object checksum conclusion.",
+  "failure_scope": "Identity, source, unexpected implementation, preservation, close, resource or finalization errors fatal. No replay. Observed/retained counts separate.",
+  "header_evidence": "Parsed urllib header lines with duplicate/order evidence, not TLS/wire octets. Zero body counters mean no application body read; not network-wire byte metering.",
+  "subsequent_window_plan": "Design only, separate freeze and authorization required; no media GET path in this source.",
+  "publication": {
+    "schema": "natural400.remaining-head-publication.v1",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "required_fields": [
+      "commit",
+      "tree",
+      "source_manifest_sha256",
+      "all_source_paths_readback_equal",
+      "source_files"
+    ],
+    "all_source_files_including_manifest": true,
+    "root_actual_Git_provenance_required": true,
+    "not_a_cryptographic_Git_service_attestation": true
+  }
+}

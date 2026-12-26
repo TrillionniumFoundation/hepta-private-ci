@@ -1,0 +1,201 @@
+{
+  "schema": "hepta.gram-v4.codec-independent-source-review.v1",
+  "reviewer": "repo_audit",
+  "state": "STATIC_NO_BLOCKER_IN_DECLARED_SCOPE",
+  "full_packet": {
+    "git_blob": "a73910d5af98efff15513d3eb71207151967fb0c",
+    "sha256": "d81cde568ed286f16928b7cabd9b7273130c17a348d3948649c0f4a0754e5aab",
+    "bytes": 802908
+  },
+  "targeted_packet": {
+    "git_blob": "c3ef4aa73c9bd8f85a7eb50b943552a4f8bac109",
+    "sha256": "e7f6c9173e070ce1967e061d1a26708e5f0bdb64023714c165f9f7f591472269",
+    "bytes": 322025
+  },
+  "source_manifest": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417",
+  "executor_manifest": "7e8cf98dc6fd1ba9019057ea42d81ac77b0f42135123c61eff085de1c49b3bc7",
+  "byte_binding": {
+    "total_files_including_manifests": 129,
+    "nonmanifest_members_checked": 127,
+    "all_match": true,
+    "narrow_ten_python_same_as_full": true,
+    "unchanged_original_members": 95,
+    "all_95_match_original_v3_manifest": true,
+    "original_manifests": [
+      {
+        "original_path": "source_v3/SOURCE_MANIFEST.json",
+        "git_blob": "109a2e4ccc128573128d51c69ddd08653a0d679e",
+        "v4_copy": "V3_SOURCE_MANIFEST.original.json",
+        "bytes_equal": true
+      },
+      {
+        "original_path": "source_v3/execution/EXECUTOR_MANIFEST.json",
+        "git_blob": "e5ab3e0ffbf8c05e753297712d623b45bbc65b58",
+        "v4_copy": "V3_EXECUTOR_MANIFEST.original.json",
+        "bytes_equal": true
+      }
+    ]
+  },
+  "reviewed_members": [
+    {
+      "path": "gt_frame_format.py",
+      "bytes": 2801,
+      "sha256": "60f4af02edd9484af70933b8bee4e2ba82e89d547b9fca268cd45ae834554fd8",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "gt_frame_encode.py",
+      "bytes": 1526,
+      "sha256": "21077a825901ececeb966587aa18d2b12a5257589ef36d5eec03e7d3a05b5886",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "gt_frame_decode.py",
+      "bytes": 10036,
+      "sha256": "c4f1afa472a8d89d062dc8746a67c01c67dd7d34472dadcadb448963a1740352",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "gt_frame_store.py",
+      "bytes": 11719,
+      "sha256": "48b790adb1645813b65410f6bb9094f16d830c9991e1a37dfe05f66bf4e995fe",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "gt_v4_gate.py",
+      "bytes": 7641,
+      "sha256": "f46d2ac8f0d12097e3cc2d6c0ae679d5db44aa7d94df4c24497568694b79c236",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "gt_codec_cases.py",
+      "bytes": 15418,
+      "sha256": "d94832a16024260487df7002aade3459b9bea0186589f9b1dec9956f3c62ff67",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "run_gram_codec.py",
+      "bytes": 4437,
+      "sha256": "3c6443b54f73debe45f410df3d20fc0c9d93786b86f974cae540deac11ca6656",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "gt_qp_log.py",
+      "bytes": 6221,
+      "sha256": "50d24a1bb52de6b6af75fcfafb3cc276400acbf91215b74064fb3f5d3df4ac41",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "run_gram_training.py",
+      "bytes": 6976,
+      "sha256": "1421db6bfa4923db2eea6a364a3d35fa5999ed1328d46fa7cb7878f2ea5b5324",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "gt_bridge.py",
+      "bytes": 4392,
+      "sha256": "40db3b0118d58f0a625375da5cf4142da1fc69ce91e06b9fe8543ffe84ade96b",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "gt_study.py",
+      "bytes": 8879,
+      "sha256": "a9e1ff892a87238b24aba8f0c6569584a3c35748a6134693552f1907edc5bd67",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "gt_training.py",
+      "bytes": 3716,
+      "sha256": "029a949683ae700f24cb0982a4842c1422765922e9bff3645d655541e4c64fdb",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 18095,
+      "sha256": "e9042204cf5b0774ad359ecb1b5a6e6944136415b06c0cd015003d8167b5799d",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "FRAME_STORAGE_REVISION_ZH.md",
+      "bytes": 8113,
+      "sha256": "6302ab5f10bb3ce54d815fd30a82f4c42ab7028819c2ef91c78cf80bcf0d342c",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "EXECUTION_COMMANDS.md",
+      "bytes": 2139,
+      "sha256": "7e1ff791a7a6e5b306611a74101ac395427ea2291833d763f2b333aaa2b11c94",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "INHERITED_V3.json",
+      "bytes": 40336,
+      "sha256": "efdcf20a62752dfc92abbb7e9f499a67e0037f9d6ab096ec8a63c27123306415",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "execution/execute_once.py",
+      "bytes": 15587,
+      "sha256": "1c1a45cf9f8be920d493d5b96b52a06475403ecfe33f8384cbf6f97ed4f9bf42",
+      "scope": "full_text_read"
+    },
+    {
+      "path": "execution/PLAN_FIXED.json",
+      "bytes": 5038,
+      "sha256": "e6f6ffb4cd6be488138af0ecba24a8a93d8acbcbd85e58c9b4fec4e75c84e561",
+      "scope": "full_text_read"
+    }
+  ],
+  "scope": "Complete new frame codec/store/gate and fixed22 pure fixtures; current logger/role runner/actual executor and unchanged training bridge/counter consumers read. Not a repeat mathematical audit of all86 vendors or a new verification of prior raw arrays.",
+  "findings": [],
+  "conclusions": [
+    {
+      "area": "wire and decoder",
+      "conclusion": "104-byte canonical header/padding, exact metadata fields and SHA; bounded raw/payload/metadata lengths and strict ordinal domain. read_frame checks before payload allocation; independent zlib decoding uses max_length=raw_len+1 and rejects incorrect length, missing eof, unused_data, unconsumed_tail or bad digest. Raw fallback preserves complete source bytes."
+    },
+    {
+      "area": "logical and physical quotas",
+      "conclusion": "New logical role1GiB is expressly separate from unchanged physical role256MiB; channel/raw record limits64MiB. Writer reserves logical and whole physical frames before write and never refunds failed reservations. Role/request/record/count refusal preserves counters and poisons all future appends. A raw attempted return rejected before durable write is identified by hash/length, not claimed durable."
+    },
+    {
+      "area": "durable completion",
+      "conclusion": "Only complete write loop, fsync, bounded exact pread and size observation advance records_completed/logical_completed/physical_verified. Returned-write counts and fstat-observed bytes are separate. Short writes loop; zero/None/out-of-range progress fail. Actual write/close errors retain prefix and are not replaced with a successful Limited result."
+    },
+    {
+      "area": "reconstruction",
+      "conclusion": "Each record has its own zlib stream or raw bytes. Decoder imports no encoder/solver/model. Local/global sequences, channel identity and artifact namespace conflicts are checked. Verified prefix/complete-decoding flags never imply successful model execution; actual success additionally needs outer state and final33-channel/counter reconciliation."
+    },
+    {
+      "area": "failure finalization",
+      "conclusion": "Current request and role closes are independently attempted, including poison/fault cases. Runner preserves FAILURE, final QP counters, PROCESS and manifest separately; outer archive/receipt paths are independently guarded. Nonzero actual exit, timeout, storage poison, finalization error or incomplete32/1344/96 prevents success."
+    },
+    {
+      "area": "prior evidence admission",
+      "conclusion": "Pinned v3 original SOURCE/EXECUTOR manifests exactly match immutable Git at4d54. Inner and outer ADMISSION/PROCESS/EXECUTION/manifest, same environment, pinned source bytes, six serialization cases and84 assembly columns are required; no legacy qualifications or numerical columns are recomputed by inheritance. New22 codec gate cannot be substituted by those old passes."
+    },
+    {
+      "area": "fixed pure gate",
+      "conclusion": "All22 case names/order agree across implementation/protocol/plan/consumer gate. Original inputs precede operation; complete returned structure or error and actual frame/tail bytes precede assertions. Cases cover independent records/raw fallback/order/truncation/corruption/decompression bound, six quotas, partial/zero/raised writes, independent close, duplicate/artifact immutability and exactly one zero-arithmetic Work refusal."
+    },
+    {
+      "area": "scientific and fee boundary",
+      "conclusion": "Producer/consumer shared Work and all95 numerical/report members retain original bytes. Codec CPU/memory/IO cost is separate and not claimed free arithmetic/inference. Prior v3 query16/static8 partial training remains exit1; a future full32 version is a separately charged new run, not a resumed or retroactively successful old run."
+    }
+  ],
+  "limits": [
+    "This review executes no Python, AST, codec, QP, model, old data, native/HIA or ROG command. Declared22 cases and32 training are not claimed passed here.",
+    "Hashes bind source/record bytes; they do not certify provenance against arbitrary malicious host memory or external file replacement.",
+    "A complete readable prefix, including an empty role, is not evidence of successful work. Actual outer exit and pinned complete counts remain required.",
+    "Disk/kill/fstat/fsync failures can leave only a partial prefix; the source explicitly distinguishes logical generated bytes from durable bytes.",
+    "Per-record decompression is bounded; this is not a general hard-real-time or peak-memory proof of all caller behavior. Parent admission/wait accounting does not hard-interrupt filesystem I/O.",
+    "The actual zlib extension/version identity is to be observed in the new qualification and matched in training; no new environment availability or benchmark claim is made by this static review."
+  ],
+  "author_actions": {
+    "git_read": true,
+    "immutable_blob_write_for_review": true,
+    "tree_commit_ref_mutation": 0,
+    "ROG": 0,
+    "python_execution": 0,
+    "scientific_calls": 0
+  }
+}

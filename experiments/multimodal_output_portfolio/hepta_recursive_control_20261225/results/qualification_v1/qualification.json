@@ -1,0 +1,536 @@
+{
+  "schema": "hepta.recursive-qvi.synthetic-qualification.v1",
+  "status": "passed",
+  "source_sha256": {
+    "PROTOCOL.json": "d03d35d6da0aeb0d90d6c509ad61bccb3544a972849c6008a6960c23f0ec31de",
+    "THEORY_ZH.md": "ae647fbabc3a4e7748292035a4d3c6550fc22179f2debaf2a1955e00192135b2",
+    "dependencies.py": "a1ac281ee2d166dab19b2e7986b348175f803cee587d3687531be7115207657f",
+    "qualification_gradients.py": "91af337161ae167a1394be2c8bfff4f884ea4f959e066f2ea0cb29dc7dacfbf4",
+    "qualification_math.py": "5add289d53be3dd41dec16c7641b513c552d3181075359b0903472842be75317",
+    "recursive_adjoint.py": "b733e50af14e30bb25cdfed720a83e12c289d93e58b0f5423b7fbce323597be9",
+    "recursive_kernel.py": "b11a6627a62e6fcd2f10f70f4cb2eec4337b28185d8ddfb2fc9f2b094380839d",
+    "recursive_objective.py": "1737d2c9f620275e779bb3cd10e283326d57c5f3770a3dad212fc742545d49a9",
+    "verify_recursive_control.py": "3f29fab8789cff6919f8c9322aef0fba51af3180bb2e3749f4b1345fb6bd4735",
+    "../hepta_all_boundary_control_20261225/base_dependencies.py": "925ebf10b21af473748fe083bf5f854bfd8ab9bf89dfd7375006ae9c798c3644",
+    "../hepta_all_boundary_control_20261225/all_boundary_core.py": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824",
+    "../hepta_all_boundary_control_20261225/all_boundary_adjoint.py": "0a6733d99fc1f5122ae08713d8728f437e2fa742b47816dbf822a60a8f988a03",
+    "../hepta_all_boundary_control_20261225/all_boundary_static.py": "c64f5bede2a0391c122ff22e781a4d4d2e51f14348278005a7922ac2555e79bf",
+    "../hepta_all_boundary_control_20261225/all_boundary_inference.py": "b6f8e5dee858b14f0a4221dc12181cbec907df381c3a415822ab41690fb5db7d",
+    "../hepta_all_boundary_control_20261225/all_boundary_study.py": "37f36895c8fe727402398a165672efedd456956824a5d799494805144665d2cc",
+    "../hepta_all_boundary_control_20261225/train_all_boundary_study.py": "c9e6d8ca215f107b5ebddbc7ec51a4667cd03dfb8fe33b616325a3d5f618178a",
+    "../hepta_all_boundary_control_20261225/all_boundary_validation.py": "074be7314faec0c8995b736ae4bfe1de275cabebf630e0f7b105cc6f0d7fb6e4",
+    "../hepta_all_boundary_control_20261225/evaluate_all_boundary_study.py": "8df3e41368ac74040dd9461d129b0b75c527cc93097eae064ee0103aecc6ec55",
+    "../hepta_all_boundary_control_20261225/qualification_checks.py": "e970d2f1f07fc52cdb148208222d45bf8fa8d1cea4ebca489e0c6f5de77d9033",
+    "../hepta_all_boundary_control_20261225/qualification_execution.py": "f693b6ac373136ff920603311ba1843617c1f7ac01d1f6ae7fc0083111924dff",
+    "../hepta_all_boundary_control_20261225/qualification_training.py": "190e7db8d37551718ac231055574f68b8d4d7a2d6a28201418afdb18e378b713",
+    "../hepta_all_boundary_control_20261225/verify_all_boundary.py": "b093ed648b7969cdb0ac325781bb8500491f4dc83e9502d2343b067acbe6859a",
+    "../hepta_all_boundary_control_20261225/ALL_BOUNDARY_PROTOCOL.json": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+    "../hepta_all_boundary_control_20261225/DESIGN_ZH.md": "0a60ce068c1b8bccfad173de02a86d7b79b60432c099953f270acf840418980c",
+    "../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/physics.py": "f5383bedf26d75b5e4b2848be289c97413d1f5ce157c1af829c83f3bbaba0739",
+    "../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/controlled_qvi.py": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+    "../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/controlled_objective.py": "acaafa3ed111df820f25f35366ea4d32c63bd618fee12825ed5a7695ef0fbf97",
+    "../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/controlled_inference.py": "0e1e987b10d03d1823f03e690054135bb985045e87845dcf9c72f6e0cda74e32",
+    "../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/controlled_validation.py": "d91e2fc4c80fa8b667af89616e69e10b74f8968cd66d36dc8323e2fe0ee01261",
+    "../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/training_checkpoint.py": "5e2765a2f96cc5e2792094cb99d74133a5ef36108bcb2cded92e370dbc48dc64",
+    "../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/study_data.py": "7187d99713b9916a592d39a39a12855d8ce76ad960c7130de2ac3e7dfbbebb36",
+    "../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/static_training.py": "8756db0dce370bf2137ba0784547a7d45703fed5cdf0286ae57b059fffaef959",
+    "../hepta_all_boundary_control_20261225/../hepta_controlled_training_20261225/qualification_support.py": "254c859c60345994c166fd051061ca05c2b003a2e411057c9e671222930cf60c",
+    "../hepta_all_boundary_control_20261225/../hepta_initial_state_20261225/qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+    "../hepta_all_boundary_control_20261225/SOURCE_MANIFEST.json": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+    "../hepta_all_boundary_control_20261225/results/qualification_v1/qualification.json": "e3d61dd693b48f9d0e265c6c19815e465f89d0339ad7933f3f2fd66d1bab491a"
+  },
+  "teacher_sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de",
+  "benchmark_rows_read": 0,
+  "optimizer_updates": 0,
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "finite_recursive_examples": {
+    "terminal_atoms": [
+      0.0,
+      1.0,
+      0.5,
+      0.5
+    ],
+    "equal_atom_probabilities": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "flat_eta4": 0.28310958475848635,
+    "uniform_nested4": 0.28310958475848647,
+    "stage4_2_grouped": 0.36873667935746757,
+    "same_law_regrouped": 0.3314975389001044,
+    "variable_nested_minus_flat": 0.08562709459898121,
+    "same_terminal_law_different_recursive_value": 0.03723914045736315,
+    "costed_recursive_value": 0.3497366793574675,
+    "declared_path_work": 38,
+    "forced_emit_kappa_invariance": [
+      {
+        "kappa": 1.0,
+        "value": 0.314,
+        "score_norm": 0.0
+      },
+      {
+        "kappa": 2.0,
+        "value": 0.314,
+        "score_norm": 0.0
+      },
+      {
+        "kappa": 4.0,
+        "value": 0.314,
+        "score_norm": 0.0
+      }
+    ],
+    "frozen_q_vertex_checks": [
+      {
+        "kappa": 1.0,
+        "pi": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "value": 0.11834261802637513
+      },
+      {
+        "kappa": 1.0,
+        "pi": [
+          0.2,
+          0.3,
+          0.5
+        ],
+        "value": 0.26933980595138696
+      },
+      {
+        "kappa": 1.0,
+        "pi": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "value": 0.7
+      },
+      {
+        "kappa": 2.0,
+        "pi": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "value": 0.0455031621118647
+      },
+      {
+        "kappa": 2.0,
+        "pi": [
+          0.2,
+          0.3,
+          0.5
+        ],
+        "value": 0.186388911179317
+      },
+      {
+        "kappa": 2.0,
+        "pi": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "value": 0.7
+      },
+      {
+        "kappa": 4.0,
+        "pi": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "value": -0.061079834957947464
+      },
+      {
+        "kappa": 4.0,
+        "pi": [
+          0.2,
+          0.3,
+          0.5
+        ],
+        "value": 0.04681530267673762
+      },
+      {
+        "kappa": 4.0,
+        "pi": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "value": 0.7
+      }
+    ],
+    "observed_state_adaptive_value": 0.9984999999999999,
+    "whole_population_fixed_values": [
+      0.16724931316053387,
+      0.16724931316053387
+    ],
+    "numeric_rejections": [
+      "nonpositive_kappa",
+      "empty_support",
+      "underflowed_policy_mass",
+      "underflowed_risk_posterior",
+      "underflowed_credit_product"
+    ],
+    "example_scope": "finite abstract utility examples, not training or media results"
+  },
+  "uniform_recovery_and_directions": {
+    "directions": [
+      {
+        "name": "encoder_w",
+        "step": 2e-05,
+        "analytic": -1.967766265045076e-05,
+        "numeric": -1.9677662277395314e-05,
+        "scaled_error": 3.730407668833113e-13
+      },
+      {
+        "name": "encoder_w",
+        "step": 1e-05,
+        "analytic": -1.967766265045076e-05,
+        "numeric": -1.967765395072263e-05,
+        "scaled_error": 8.699385765631535e-12
+      },
+      {
+        "name": "encoder_b",
+        "step": 2e-05,
+        "analytic": 0.0023481698310445836,
+        "numeric": 0.0023481698308014387,
+        "scaled_error": 2.420083604633329e-13
+      },
+      {
+        "name": "encoder_b",
+        "step": 1e-05,
+        "analytic": 0.0023481698310445836,
+        "numeric": 0.0023481698252503236,
+        "scaled_error": 5.767175422409785e-12
+      },
+      {
+        "name": "body",
+        "step": 2e-05,
+        "analytic": -0.0015221761040823114,
+        "numeric": -0.0015221761018313627,
+        "scaled_error": 2.244116894113663e-12
+      },
+      {
+        "name": "body",
+        "step": 1e-05,
+        "analytic": -0.0015221761040823114,
+        "numeric": -0.0015221761073824778,
+        "scaled_error": 3.2901499714535516e-12
+      },
+      {
+        "name": "adapter",
+        "step": 2e-05,
+        "analytic": -0.0005937807422226859,
+        "numeric": -0.0005937807384670535,
+        "scaled_error": 3.751177661204132e-12
+      },
+      {
+        "name": "adapter",
+        "step": 1e-05,
+        "analytic": -0.0005937807422226859,
+        "numeric": -0.0005937807467937262,
+        "scaled_error": 4.565618316900174e-12
+      },
+      {
+        "name": "driver_raw",
+        "step": 2e-05,
+        "analytic": -2.956647161897443e-05,
+        "numeric": -2.956647149332525e-05,
+        "scaled_error": 1.2564174953739958e-13
+      },
+      {
+        "name": "driver_raw",
+        "step": 1e-05,
+        "analytic": -2.956647161897443e-05,
+        "numeric": -2.956647149332525e-05,
+        "scaled_error": 1.2564174953739958e-13
+      },
+      {
+        "name": "actor_w",
+        "step": 2e-05,
+        "analytic": 0.0013769115017704756,
+        "numeric": 0.0013769114987072226,
+        "scaled_error": 3.0548405032360968e-12
+      },
+      {
+        "name": "actor_w",
+        "step": 1e-05,
+        "analytic": 0.0013769115017704756,
+        "numeric": 0.001376911495931665,
+        "scaled_error": 5.822775661313006e-12
+      },
+      {
+        "name": "actor_b",
+        "step": 2e-05,
+        "analytic": -0.0031626585896043415,
+        "numeric": -0.0031626585905719646,
+        "scaled_error": 9.61541064831741e-13
+      },
+      {
+        "name": "actor_b",
+        "step": 1e-05,
+        "analytic": -0.0031626585896043415,
+        "numeric": -0.0031626585905719646,
+        "scaled_error": 9.61541064831741e-13
+      },
+      {
+        "name": "head_w",
+        "step": 2e-05,
+        "analytic": -4.50566530672516e-05,
+        "numeric": -4.505665562870575e-05,
+        "scaled_error": 2.5612233477062142e-12
+      },
+      {
+        "name": "head_w",
+        "step": 1e-05,
+        "analytic": -4.50566530672516e-05,
+        "numeric": -4.505665840426331e-05,
+        "scaled_error": 5.336530817115576e-12
+      },
+      {
+        "name": "head_b",
+        "step": 2e-05,
+        "analytic": -0.000878798483745742,
+        "numeric": -0.0008787984895342048,
+        "scaled_error": 5.778306873363272e-12
+      },
+      {
+        "name": "head_b",
+        "step": 1e-05,
+        "analytic": -0.000878798483745742,
+        "numeric": -0.0008787984784319746,
+        "scaled_error": 5.304444362918681e-12
+      },
+      {
+        "name": "token_decoder",
+        "step": 2e-05,
+        "analytic": -0.0014907383637162127,
+        "numeric": -0.0014907383633078195,
+        "scaled_error": 4.0717915917676964e-13
+      },
+      {
+        "name": "token_decoder",
+        "step": 1e-05,
+        "analytic": -0.0014907383637162127,
+        "numeric": -0.001490738366083377,
+        "scaled_error": 2.360127741259388e-12
+      },
+      {
+        "name": "image_decoder",
+        "step": 2e-05,
+        "analytic": 2.544479279182652e-05,
+        "numeric": 2.544479349442241e-05,
+        "scaled_error": 7.025601365949267e-13
+      },
+      {
+        "name": "image_decoder",
+        "step": 1e-05,
+        "analytic": 2.544479279182652e-05,
+        "numeric": 2.544479626997997e-05,
+        "scaled_error": 3.4779764583597777e-12
+      },
+      {
+        "name": "shared_joint",
+        "step": 2e-05,
+        "analytic": 0.0010282961566120822,
+        "numeric": 0.0010282961565577509,
+        "scaled_error": 5.4219814373696654e-14
+      },
+      {
+        "name": "shared_joint",
+        "step": 1e-05,
+        "analytic": 0.0010282961566120822,
+        "numeric": 0.0010282961593333084,
+        "scaled_error": 2.7156412721625385e-12
+      },
+      {
+        "name": "visible_encoder_and_copy",
+        "step": 2e-05,
+        "analytic": 0.003325471031963426,
+        "numeric": 0.003325471030490856,
+        "scaled_error": 1.4628406276219293e-12
+      },
+      {
+        "name": "visible_encoder_and_copy",
+        "step": 1e-05,
+        "analytic": 0.003325471031963426,
+        "numeric": 0.003325471029103077,
+        "scaled_error": 2.841450354983898e-12
+      },
+      {
+        "name": "copied_visible_path_only",
+        "step": 2e-05,
+        "analytic": 0.003417965704393273,
+        "numeric": 0.0034179657049104857,
+        "scaled_error": 5.137009503902818e-13
+      },
+      {
+        "name": "copied_visible_path_only",
+        "step": 1e-05,
+        "analytic": 0.003417965704393273,
+        "numeric": 0.0034179657076860433,
+        "scaled_error": 3.2704138119076177e-12
+      }
+    ],
+    "comparisons": 28,
+    "maximum_scaled_error": 8.699385765631535e-12,
+    "uniform_loss_error": 2.220446049250313e-16,
+    "uniform_gradient_errors": {
+      "encoder_w": 7.209944447028604e-18,
+      "encoder_b": 2.883977778811442e-17,
+      "body": 2.0383000842727483e-17,
+      "adapter": 2.0383000842727483e-17,
+      "driver_raw": 4.336808689942018e-19,
+      "actor_w": 3.382710778154774e-17,
+      "actor_b": 3.642919299551295e-17,
+      "head_w": 8.673617379884035e-19,
+      "head_b": 5.204170427930421e-18
+    },
+    "uniform_input_error": 5.041540102057596e-18,
+    "uniform_weight_error": 6.245004513516506e-17,
+    "actual_qvi_recursive_loss": -0.5014613590192345,
+    "actual_qvi_flat_loss": -0.5014503446171068,
+    "actual_qvi_recursive_minus_flat": -1.1014402127695888e-05,
+    "metrics": {
+      "utility_profile": "hepta.qvi.finite-recursive.v1.terminal4.context4.kappa4_2_1.cap38",
+      "node_temperatures": [
+        4.0,
+        2.0,
+        1.0
+      ],
+      "root_recursive_utility": 0.5014613590192345,
+      "mean_context_recursive_utility": 0.5014786558316072,
+      "physical_flat_root_ce_eta4": 0.5014503446171068,
+      "physical_mean_conditional_ce_eta4": 0.5014676533667459,
+      "mean_work": 25.060501996792283,
+      "mean_correct_probability": 0.10372117146073749,
+      "mean_image_mse": 0.018758408185328836,
+      "contexts": 3,
+      "physical_atoms_per_context": 70,
+      "encoder_units_once": 1,
+      "emit_edge_units": 3,
+      "continue_edge_units": 17,
+      "maximum_work": 38,
+      "stage2_temperature_is_inactive_under_forced_emit": true,
+      "tariff": "abstract operation units, not measured MAC/FLOPs/latency"
+    },
+    "reverse_accounting": {
+      "utility_profile": "hepta.qvi.finite-recursive.v1.terminal4.context4.kappa4_2_1.cap38",
+      "edge_reverse_sweeps": 6,
+      "initial_reverse_sweeps": 1,
+      "actor_score_norm": 0.002265506403966185,
+      "actor_input_norm": 0.0023878205809642807,
+      "ablation": "complete"
+    }
+  },
+  "omitted_chains": {
+    "negative_controls": [
+      {
+        "ablation": "omit_score",
+        "incorrect_analytic": 0.0008142533186880082,
+        "minimum_incorrect_absolute_error": 0.00827083509344273,
+        "complete_checks": [
+          {
+            "name": "omit_score",
+            "step": 2e-05,
+            "analytic": 0.0090850884144838,
+            "numeric": 0.009085088412130737,
+            "scaled_error": 2.3110696454257804e-12
+          },
+          {
+            "name": "omit_score",
+            "step": 1e-05,
+            "analytic": 0.0090850884144838,
+            "numeric": 0.009085088414906295,
+            "scaled_error": 4.149555561888147e-13
+          }
+        ]
+      },
+      {
+        "ablation": "omit_actor_state",
+        "incorrect_analytic": 0.0016891372246592208,
+        "minimum_incorrect_absolute_error": 0.00398697916891224,
+        "complete_checks": [
+          {
+            "name": "omit_actor_state",
+            "step": 2e-05,
+            "analytic": 0.005676116391749482,
+            "numeric": 0.005676116393571461,
+            "scaled_error": 1.8015278360921488e-12
+          },
+          {
+            "name": "omit_actor_state",
+            "step": 1e-05,
+            "analytic": 0.005676116391749482,
+            "numeric": 0.005676116393571461,
+            "scaled_error": 1.8015278360921488e-12
+          }
+        ]
+      },
+      {
+        "ablation": "wrong_uniform_score",
+        "incorrect_analytic": 0.007359859713927359,
+        "minimum_incorrect_absolute_error": 0.001091521955566859,
+        "complete_checks": [
+          {
+            "name": "wrong_uniform_score",
+            "step": 2e-05,
+            "analytic": 0.008451381671985638,
+            "numeric": 0.008451381669494218,
+            "scaled_error": 2.4500083531606234e-12
+          },
+          {
+            "name": "wrong_uniform_score",
+            "step": 1e-05,
+            "analytic": 0.008451381671985638,
+            "numeric": 0.008451381672269775,
+            "scaled_error": 2.794144211878351e-13
+          }
+        ]
+      }
+    ],
+    "actor_state_only_gradient_norm": 0.003852791437623038,
+    "actor_state_only_checks": [
+      {
+        "name": "actor_state_only",
+        "step": 2e-05,
+        "analytic": 0.0038527914376230376,
+        "numeric": 0.0038527914331121234,
+        "scaled_error": 4.476420780321383e-12
+      },
+      {
+        "name": "actor_state_only",
+        "step": 1e-05,
+        "analytic": 0.0038527914376230376,
+        "numeric": 0.003852791430336566,
+        "scaled_error": 7.230754594445939e-12
+      }
+    ],
+    "comparisons": 8
+  },
+  "target_separation": {
+    "visible_forward_sha256": "9ef11ef153d757a78c406f1db4f54fc4916446ce146887e656e137c8a63b95ca",
+    "offline_reward_change": 0.043812345891318494,
+    "forward_unmodified_by_target_evaluation": true,
+    "wrong_tree_object_rejected": true,
+    "scope": "same frozen visible input/parameters; targets only enter the offline objective"
+  },
+  "central_comparisons": 36,
+  "global_optimality_claim": false,
+  "continuous_fbsde_equivalence_claim": false,
+  "wall_seconds": 3.3053178879999905,
+  "artifacts": {
+    "recursive_gradients.npz": "b8d86d66edc41d63bb6c8d878bfb084965e11e252b3d603c63a701e7c0ee3915",
+    "synthetic_fixture.npz": "f91b00916490a9b4e5e948858134ca7d660b2619bcfd24f694f74288ae30bc9b",
+    "uniform_regression_gradients.npz": "adff2457e68f5c2f70e955cabdd6d8e2b4d9fd84565f5527539587b6a5e768ef"
+  }
+}

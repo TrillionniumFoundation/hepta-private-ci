@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.natural400.finalizer-source-provenance.v1",
+  "base_source_commit": "9bdd21c5b0e3319468e1641b85715dec9fff21e2",
+  "base_packet_blob": "f39706366a62e684a068a546220e2257bfb2bede",
+  "base_source_manifest_sha256": "d06bed2ed7976776cbe74986e4e739073f826bc5f2897c0a07b3a2da1095f22d",
+  "base_executor_manifest_sha256": "52076576707bd16e5c9484352416817c9e4b55f647cd95fe9f12f4d0624af19b",
+  "same_helpers": [
+    {
+      "path": "n4_fraction.py",
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    {
+      "path": "n4_return_pack.py",
+      "bytes": 17404,
+      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+    },
+    {
+      "path": "n4_retention.py",
+      "bytes": 12140,
+      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+    },
+    {
+      "path": "n4_return_reader.py",
+      "bytes": 9391,
+      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+    },
+    {
+      "path": "n4_retention_cases.py",
+      "bytes": 14033,
+      "sha256": "a18b53603740e3db6956df33b7e881cc570d6b056cd08c87041bd862eca426ad"
+    },
+    {
+      "path": "checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "path": "outer_support.py",
+      "bytes": 4986,
+      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+    },
+    {
+      "path": "natural400_runtime.py",
+      "bytes": 7450,
+      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
+    },
+    {
+      "path": "natural400_identity.py",
+      "bytes": 2837,
+      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+    },
+    {
+      "path": "ENVIRONMENT_LOCK.json",
+      "bytes": 1655,
+      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+    }
+  ],
+  "unchanged_five_shared_modules": true,
+  "patch_peer_review_blob": "10af37b94a4abdf5d4e55ef2417fca8253292af5",
+  "original_failure_source": "Root read actual retained PROCESS/RESULT/MF; this source preparation has not independently read the 1.2 GB frames or run an audit.",
+  "original_status": "FAILED",
+  "root_reported_numerical_subgate": {
+    "analytic": 17,
+    "fd": 19,
+    "dynamic_trees": 39,
+    "static_trees": 3,
+    "q_steps": 12480,
+    "refusals": 9,
+    "typed_readbacks": 45
+  },
+  "root_reported_missing_markers": [
+    "FAILURE.json",
+    "records/STORAGE_FAILURE.json"
+  ],
+  "cause": "complete_return_index contains integer dict keys; compact rejects before writer.begin. Earlier frames are not repaired in place.",
+  "actual_source_preparation_scope": "Only text construction and later AST/compile; qualification remains unexecuted until publication."
+}

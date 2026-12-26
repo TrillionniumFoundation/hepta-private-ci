@@ -1,0 +1,36 @@
+{
+  "schema": "natural400.constant-code-pilot.actual-input-binding-requirements.v1",
+  "required_actual_file_schema": "natural400.successful47.frozen-C-input.v1",
+  "required_fields": [
+    "schema",
+    "root",
+    "source_commit",
+    "source_manifest",
+    "executor_manifest",
+    "files",
+    "outer_receipt",
+    "normal_terminal",
+    "normal_job_id",
+    "baseline_frozen_before_training"
+  ],
+  "source_commit": "2f9a47404ce8076a1ac7924a3a02bbf9fb8a98e7",
+  "source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+  "executor_manifest": "5284b2fd715114c20720469e7ef63d9fd0435313fcb7ca2957800b3ff7d51ed5",
+  "root_plan_freezes": [
+    "Raw input binding file SHA/bytes",
+    "Canonical sort_keys compact-JSON binding SHA",
+    "Exact original C source/science/frames identities",
+    "Original actual normal-terminal and outer-archive receipts"
+  ],
+  "no_future_SHA_placeholders_admitted": true,
+  "no_initializer_fallback": true,
+  "loader": "nhp_recovery_adapter.recover_inputs(binding, expected_canonical_binding_sha256, retain=callback)",
+  "semantic_projection": "Five train snapshots only; no target recovery",
+  "actual_binding_file": {
+    "name": "FROZEN_C_BINDING_original.json",
+    "bytes": 2637,
+    "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+  },
+  "actual_binding_canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+  "execution": "run_pilot.py and execution/supervise.py are included, but root full publication and separate one-shot authorization remain required."
+}

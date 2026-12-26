@@ -1,0 +1,20 @@
+{
+  "schema": "natural400.image-coordinate.source-admission-name-revision.v1",
+  "prior_packet": "28b0377bf3ca0881f56f3f004e202952e9d16239",
+  "new_packet": "92acce5f00354ffaa32cb1a7cb2eaa413cb851e7",
+  "prior_science": "61848c5c9467db70c91cd22a75fc99bb90246792cbfce70ae08fbc5b000af5f4",
+  "new_science": "8d7a8caadecf1516c4ef4f95eaabbb484515f7c238061355d7625d832b28a498",
+  "finding": "Root found inherited runtime sources() admits exactly one dot; old PURE18_PLAN.original.json would be rejected before model import.",
+  "old_source_executions": 0,
+  "rename": {
+    "from": "PURE18_PLAN.original.json",
+    "to": "PURE18_PLAN_original.json",
+    "same_original_bytes": true,
+    "bytes": 3100,
+    "sha256": "903e8eb3c9ce8857c0e8c75fe83abfa6e7cbbd2c16bcd83e40c68cc2b7690c1d"
+  },
+  "caller_patch": "--- before/nci_prior.py\n+++ after/nci_prior.py\n@@ -69,8 +69,8 @@\n                  \"n4_fraction.py\", \"checked_io.py\", \"outer_support.py\"):\n         if record(source / name) != old_files[name]:\n             raise ValueError(\"Current reused pure primitive/helper differs: \" + name)\n-    plan_raw = (source / \"PURE18_PLAN.original.json\").read_bytes()\n-    if (record(source / \"PURE18_PLAN.original.json\") != binding[\"files\"][\"executor/PLAN_FIXED.json\"]\n+    plan_raw = (source / \"PURE18_PLAN_original.json\").read_bytes()\n+    if (record(source / \"PURE18_PLAN_original.json\") != binding[\"files\"][\"executor/PLAN_FIXED.json\"]\n             or plan_raw != (root / \"executor/PLAN_FIXED.json\").read_bytes()):\n         raise ValueError(\"Read-only gate must consume the original frozen plan\")\n     publication = values[\"PUBLICATION.original.json\"]\n",
+  "scientific_modules_and_matrix_changed": false,
+  "all64_source_names_actual_pattern_passed": true,
+  "old_packet_remains_immutable": true
+}

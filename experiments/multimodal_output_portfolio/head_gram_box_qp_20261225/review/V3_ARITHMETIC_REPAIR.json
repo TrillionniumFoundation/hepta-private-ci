@@ -1,0 +1,333 @@
+{
+  "schema": "hepta.head-gram-box-qp.runtime-hia-v3-narrow-source-review.v1",
+  "verdict": "No remaining blocker found within the stated v2-to-v3 weight-normalization and counter-scope delta.",
+  "scientific_executions_by_this_review": 0,
+  "scope": {
+    "complete_v2_to_v3_diff_read": true,
+    "exact_old_to_new_patch_reconstruction": true,
+    "reconstructed_changed_files": 11,
+    "all_26_packet_text_identities_bound": true,
+    "source_manifest_payloads_checked": 16,
+    "executor_manifest_payloads_checked": 4,
+    "original_engine_review_not_reexecuted": true,
+    "new_preparation_files": "Identity-only coverage; no claim to have run their compiler or metadata script.",
+    "no_import_compile_qp_qualification_or_model_run": true
+  },
+  "inputs": {
+    "prior_full_review_git_blob": "7f363f33b58aef85f947c52cc30f2b87799472f3",
+    "v2_packet_git_blob": "48e09c455f779b8159d1ec601e4907faeb5b8c8b",
+    "v3_packet_git_blob": "af8f74ad9407527023bb7c38ab67ea623d046500",
+    "v3_packet_bytes": 183797,
+    "v3_packet_sha256": "8f27cd3202d8ca41ef770de88c568b8f89045b37314ae38aa31afdbaade8d9aa",
+    "diff_git_blob": "17277631c0e25e680f91f54a029a8fd19bb7945b",
+    "diff_bytes": 24329,
+    "diff_sha256": "6e5b75384e2e835454e9f65a35b37c533612d218e1355662cf02ae37388ec4fd",
+    "source_manifest_sha256": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c",
+    "executor_manifest_sha256": "d557e3afdc9c6dba5a19672e4d65a9764a4664b33043e40e3086ca8740ebd241"
+  },
+  "closure_of_prior_findings": [
+    {
+      "id": "F1-uncharged-weight-sum",
+      "status": "closed_in_source",
+      "evidence": [
+        "admit first rejects an inactive head scope and then uses work.total(request.weights), before any binary64 word parsing.",
+        "Work.total performs sequential Work.add calls. Work.binary checks both inputs, increments attempted arithmetic, performs the arithmetic, and checks its result.",
+        "solve_head and proposals enter their own head scope; the five original standalone malformed-head fixture calls now use begin_head/finally end_head.",
+        "The original arithmetic engine, per-column cap, per-head cap and total cap remain byte-identical to v2; there is no refund or counter reset."
+      ],
+      "exact_new_counterexample_proof": [
+        "Let k=16382, p=2^k-1 and q=2^k+1. Both are positive odd integers; gcd(p,q)=1 since any common divisor divides 2.",
+        "The four fixed weights are 1/(2p), 1/(2q), (p-1)/(2p), (q-1)/(2q). They are positive, each reduced input has at most 16384 bits, and their total is exactly one by pairing the first with the third and the second with the fourth.",
+        "The sequential first two nonzero weights sum to 2^k/(pq). The denominator pq=2^(2k)-1 is odd, so the fraction is reduced and its denominator has exactly 32764 bits.",
+        "The second addition is actually performed; the result bit admission rejects it. The new fixture expects two attempted additions, zero started columns, zero parsed binary64 words and observed max_integer_bits_seen=32764.",
+        "The strengthened head_cap=0 fixture has a different boundary: the first arithmetic attempt is counted and refused before the addition. It also requires zero started columns and zero parsed words."
+      ],
+      "preserved_failure_evidence": [
+        "The full large-weight request is saved before the resource attempt; no weight total is computed at fixture construction.",
+        "Work.checked emits the refused result numerator/denominator in hexadecimal before raising Limited.",
+        "The per-resource result saves counts and inactive column/head state before the predicate assertion."
+      ]
+    },
+    {
+      "id": "F2-reference-counter-coverage",
+      "status": "claim_scope_corrected",
+      "evidence": [
+        "Protocol, theory and known_check docstring state that REF_COUNTS covers qp_face_reference wrappers and wrapped dot/total only.",
+        "Direct Fraction expressions in known_check and fixture creation remain outside that counter, while actual CPU and wall limits still include their execution.",
+        "This is a truthful scope correction, not a claim that previously uncounted reference arithmetic has now been fully metered."
+      ]
+    }
+  ],
+  "planned_qualification_not_actual": {
+    "fixed_cases": 49,
+    "v2_cases_retained": 48,
+    "additional_resource_cases": 1,
+    "successful_column_solves": 103,
+    "reference_face_attempts": 213,
+    "no_additional_successful_solve": true,
+    "current_execution_result": "No QP run was performed or observed by this review."
+  },
+  "unchanged_engine_files": [
+    {
+      "path": "checked_io.py",
+      "equal": true,
+      "old_sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+      "new_sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "path": "outer_support.py",
+      "equal": true,
+      "old_sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245",
+      "new_sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "path": "qp_active_set.py",
+      "equal": true,
+      "old_sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be",
+      "new_sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be"
+    },
+    {
+      "path": "qp_arithmetic.py",
+      "equal": true,
+      "old_sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf",
+      "new_sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
+    },
+    {
+      "path": "qp_face_reference.py",
+      "equal": true,
+      "old_sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3",
+      "new_sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3"
+    },
+    {
+      "path": "qp_fixtures.py",
+      "equal": true,
+      "old_sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345",
+      "new_sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345"
+    },
+    {
+      "path": "qp_linear.py",
+      "equal": true,
+      "old_sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd",
+      "new_sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd"
+    },
+    {
+      "path": "qp_problem.py",
+      "equal": true,
+      "old_sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc",
+      "new_sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc"
+    },
+    {
+      "path": "qp_store.py",
+      "equal": true,
+      "old_sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be",
+      "new_sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
+    },
+    {
+      "path": "execution/checked_io.py",
+      "equal": true,
+      "old_sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099",
+      "new_sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "path": "execution/outer_support.py",
+      "equal": true,
+      "old_sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245",
+      "new_sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    }
+  ],
+  "changed_file_patch_checks": [
+    {
+      "path": "PROTOCOL.json",
+      "hunks": 5,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "REPRODUCE.md",
+      "hunks": 1,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "SOURCE_PROVENANCE.json",
+      "hunks": 2,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "THEORY_ZH.md",
+      "hunks": 4,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "head_qp_bridge.py",
+      "hunks": 2,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "qualify_qp.py",
+      "hunks": 6,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "run_qp.py",
+      "hunks": 1,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "execution/PLAN_FIXED.json",
+      "hunks": 2,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "execution/supervise.py",
+      "hunks": 1,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "hunks": 2,
+      "exact_patch_reconstruction": true
+    },
+    {
+      "path": "execution/EXECUTOR_MANIFEST.json",
+      "hunks": 2,
+      "exact_patch_reconstruction": true
+    }
+  ],
+  "limitations": [
+    "This is a narrow source/diff review appended to the prior complete v2 numeric-engine review.",
+    "The active-set method can still return its declared finite failure at a cycle, resource cap or iteration cap; source review does not turn such a future failure into a zero direction or infeasibility certificate.",
+    "Canonical request/KKT consistency concerns the declared exact QP; it does not authenticate that the supplied gradient came from a real neural reverse pass.",
+    "No retained training input, diagnosis, solver, exponential, native model, cloud allocation or qualification was executed by this review."
+  ],
+  "packet_member_identities": [
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 8035,
+      "sha256": "567cdd813067d6d97bd54cf14609ef3ee44d11d29bd1b1b6c8505a374553cd0a"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "bytes": 3356,
+      "sha256": "da685912ceae5ec37d91874707e0be63900e9ff05fdc836447fe0f3f94d52a50"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 2278,
+      "sha256": "6126771d471b13348dfa08a779dc9113f5d1ac195999a30b677547eb13595a5c"
+    },
+    {
+      "path": "SOURCE_PROVENANCE.json",
+      "bytes": 3010,
+      "sha256": "50d508436cbfebf950a672e4e593fbd158ce33a42e45a3dd14beb56a3ddc9fb2"
+    },
+    {
+      "path": "THEORY_ZH.md",
+      "bytes": 12152,
+      "sha256": "bcc323426e1f584a1adfe05b593fc85d0f2355e938ffe14a08b4a2304fba24ab"
+    },
+    {
+      "path": "checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "path": "execution/EXECUTOR_MANIFEST.json",
+      "bytes": 609,
+      "sha256": "d557e3afdc9c6dba5a19672e4d65a9764a4664b33043e40e3086ca8740ebd241"
+    },
+    {
+      "path": "execution/PLAN_FIXED.json",
+      "bytes": 922,
+      "sha256": "a235b3a3461ef05fac716c559bf761de5e7fa86c4069ee83634fcbe36877987a"
+    },
+    {
+      "path": "execution/checked_io.py",
+      "bytes": 1306,
+      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+    },
+    {
+      "path": "execution/outer_support.py",
+      "bytes": 4017,
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "path": "execution/supervise.py",
+      "bytes": 7572,
+      "sha256": "f80882a000b07a2938afc9c07a4784aaa7cca552f0db77da656275dd7b57803d"
+    },
+    {
+      "path": "head_qp_bridge.py",
+      "bytes": 12746,
+      "sha256": "e8a25995bd3afccd9747f2337cfd23f23f9a98ede44c0d4207e65b1f7163d7a0"
+    },
+    {
+      "path": "outer_support.py",
+      "bytes": 4017,
+      "sha256": "421be68fb5b5c11f74f9359893ec7eec01b1ca1867323c3746ecb0b2ee4da245"
+    },
+    {
+      "path": "qp_active_set.py",
+      "bytes": 5288,
+      "sha256": "090399971b32042fe9ef3af2a93d7573595afc37bcaf2a344011a8642e3d80be"
+    },
+    {
+      "path": "qp_arithmetic.py",
+      "bytes": 6112,
+      "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
+    },
+    {
+      "path": "qp_face_reference.py",
+      "bytes": 3307,
+      "sha256": "860f563af1ac843296853a5b14e2b1861bfe6e041b1fc000919f820be7e6d4a3"
+    },
+    {
+      "path": "qp_fixtures.py",
+      "bytes": 4182,
+      "sha256": "de893753e701dd75cdf16ae19a224ff51278ce6c603e5d747832b2aecff36345"
+    },
+    {
+      "path": "qp_linear.py",
+      "bytes": 2915,
+      "sha256": "e409cc76849a9d30286fb729ea62a17217c0e8d01aadcb4bc604e90da146d7bd"
+    },
+    {
+      "path": "qp_problem.py",
+      "bytes": 3150,
+      "sha256": "437cacebe5ffeb3aac55ad99cb30a2a7f6c8199ad16698dd136070e6b1b244dc"
+    },
+    {
+      "path": "qp_store.py",
+      "bytes": 2130,
+      "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
+    },
+    {
+      "path": "qualify_qp.py",
+      "bytes": 13053,
+      "sha256": "b689515081bf19fbd5a967c761a1d749ba711a73bb3e62363377741546deaf8c"
+    },
+    {
+      "path": "run_qp.py",
+      "bytes": 4962,
+      "sha256": "3ca6d3e8fb4f0451586615247df92bb6834d537802b1269a64bb9cda95ae239f"
+    },
+    {
+      "path": "preparation/v3/STATIC_PREPARATION_SOURCE.py",
+      "bytes": 7390,
+      "sha256": "795d903a2bc642ddd7ee4d64590931aa6af25ed9febacd49f5e57407b0f98a11"
+    },
+    {
+      "path": "preparation/v3/STATIC_PREPARATION.json",
+      "bytes": 4469,
+      "sha256": "130d08b0170a91be29d432be276a7f03dda66ea9603b1df52aac5429eb55165e"
+    },
+    {
+      "path": "preparation/v3/V1_TO_V2.patch",
+      "bytes": 28943,
+      "sha256": "f2632a0301cf7c06d8d2fadad70b3cf8ff57370ce0b8535565500fc46828e3e9"
+    },
+    {
+      "path": "preparation/v3/V2_TO_V3.patch",
+      "bytes": 24329,
+      "sha256": "6e5b75384e2e835454e9f65a35b37c533612d218e1355662cf02ae37388ec4fd"
+    }
+  ]
+}

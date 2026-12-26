@@ -1,0 +1,110 @@
+{
+  "schema": "natural400-joint-one-update-contract-prereview-v1",
+  "status": "contract_and_pinned_dependency_review_only_final_training_source_not_received",
+  "new_scientific_execution": 0,
+  "operations": "Read existing immutable source text; derive symbolic chain rules; no candidate import/AST/model/codec/qualification",
+  "parent_task": "Review four N2 batches pooled across all eight train rows, 17-block proposal update, three hard evaluated trials, matching static menu.",
+  "dependency_packet": "a4884beac9f1c74cf251cdc6086d9de1e2fed267",
+  "dependencies": {
+    "natural400_objective.py": {
+      "bytes": 29272,
+      "sha256": "def932b3c7f7a930bb93b3ac66ff910eb513c7a193e943a7ea869399e8f5cf38"
+    },
+    "natural400_terminal.py": {
+      "bytes": 18422,
+      "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
+    },
+    "OBJECTIVE_MATH_ZH.md": {
+      "bytes": 4810,
+      "sha256": "6f4f11b0e4f02670f8a957ce7097370eea207a31e0e1366614dc0d2423a481a9"
+    },
+    "INTEGRATION_ZH.md": {
+      "bytes": 4382,
+      "sha256": "374542a646b7426a9dee23c75b889cad8391cdc563272bc91f53266a165df226"
+    }
+  },
+  "identities": {
+    "batch_ce": "F_b=-(1/eta)log((exp(-eta*u_b0)+exp(-eta*u_b1))/2)",
+    "pooled_ce": "F=-(1/eta)log(sum_b exp(-eta*F_b)/4)",
+    "outer_credit": "omega_b=exp(-eta*F_b)/sum_c exp(-eta*F_c)",
+    "cotangent": "sum_b omega_b*full_local_parameter_bar_b",
+    "constraints": [
+      "Separate outer tilts for external CE and recursive NDU.",
+      "The metric whose outer tilt is used must match local objective/cotangents.",
+      "Local context tilt is already included; no extra division by four.",
+      "Aggregate all batch parameter bars before per-block normalization."
+    ]
+  },
+  "estimator_scope": {
+    "conditional_leaf": "For the explicitly extended hard score F(clip(mu+sigma*epsilon)), the ideal antithetic Gaussian score has the same expectation as the derivative of the Gaussian-smoothed leaf expectation.",
+    "full_plugin": "D Phi(m_hat) times the estimated leaf score is generally biased because both factors depend on sampled outputs; the global CE normalization adds another such dependence.",
+    "not_fixed_sample_gradient": "The score proposal is not the pathwise derivative of the finite fixed-epsilon hard-output sample objective.",
+    "not_expected_tree_value": "Smoothing leaf scalars before nonlinear C0 backups is a specified surrogate; it is generally different from the expected value of the nonlinear whole random hard tree.",
+    "block_norm": "The algebra ghat dot d >=0 after positive per-block normalization refers only to the returned estimate. It is not a guarantee of true hard or ideal-smoothed ascent.",
+    "common_noise": "Same row noise across all 21 nodes is compatible with marginal leaf score expectations and identical-state sibling estimates; cross-node dependence does not remove plug-in bias."
+  },
+  "final_source_checks": [
+    "Exact 17 parameter blocks/layout, original immutable anchor and original boxes.",
+    "All four batches share the intended owner parameters while tapes retain their own valid identities.",
+    "Chosen phase's metric, local cotangent, separate global tilt and signs match.",
+    "C0 local-state/physical state/held input/driver/unique initial/encoder chains all survive assembly.",
+    "No candidate source assumes the estimator is an exact gradient or guarantees ascent.",
+    "All eight hard generations complete and are retained before target scoring for each requested evaluation.",
+    "Phase-I state with CE still below historical B is not mislabeled deployable.",
+    "Final menu retains historical baseline, incumbent static/dynamic and all three same-theta static/dynamic candidates under explicit gates and ties.",
+    "Rejecting a candidate dynamic must not erase its independently evaluated static comparator.",
+    "Initial N8/N2 compatibility is scoped to the observed anchor, not a theorem for every later parameter value.",
+    "All three trial and proposal-noise costs retained, including failures.",
+    "Evaluation outcomes do not feed back into selection.",
+    "Both restoration and improvement comparisons are explicit saved hard-scalar rules; ordinary F64 checks are not outward guarantees of exact-real CE.",
+    "The final hard-feasible menu must not accidentally admit a Phase-I improvement that remains below historical B.",
+    "Evaluation batching must cover the declared complete evaluation split and match the context population of its reported historical baseline."
+  ],
+  "pending": [
+    "Complete immutable training source/protocol/executor packet and exact manifest from runtime_hia."
+  ],
+  "parameter_layout_expected": {
+    "total_words": 825327,
+    "total_blocks": 17,
+    "components": [
+      {
+        "name": "input_stem_and_encoder",
+        "words": 12409,
+        "blocks": 4,
+        "description": "stem W 4x768x4; stem bias 4x4; encoder W 20x5; encoder bias 5"
+      },
+      {
+        "name": "physical_body_and_initial_adapter",
+        "words": 124,
+        "blocks": 2,
+        "description": "body 76; initial adapter 48"
+      },
+      {
+        "name": "four_heads",
+        "words": 812736,
+        "blocks": 8,
+        "description": "four weight matrices and four bias vectors"
+      },
+      {
+        "name": "actor",
+        "words": 48,
+        "blocks": 2,
+        "description": "15x3 weights and 3 biases"
+      },
+      {
+        "name": "driver",
+        "words": 10,
+        "blocks": 1,
+        "description": "both refine branches held-input driver"
+      }
+    ],
+    "scope": "Expected ABI arithmetic for later source comparison, not an observed training or parameter-array read."
+  },
+  "preliminary_conclusion": "No definite mathematical blocker was found in the received pre-freeze training contract. This is not approval of final training source, executor, data admission, retention, cost ledger or a numerical result.",
+  "communicated_resolutions": [
+    "Author accepts that the full finite Gaussian plug-in is biased and is not the exact pathwise derivative of a fixed-epsilon hard sample scalar.",
+    "Author accepts that positive block-normalization alignment is only algebra for the estimate; hard-output acceptance is independent.",
+    "Author states separate mode acceptance and retention of static candidates despite dynamic rejection; exact final feasibility filtering and tie rules remain to be verified in source."
+  ],
+  "dependency_review_scope": "Read existing natural400 objective/terminal implementation and integration requirements. Previously qualified physical-chain implementations are not rerun or requalified in this review."
+}

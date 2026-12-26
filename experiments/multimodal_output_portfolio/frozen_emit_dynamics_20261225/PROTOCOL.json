@@ -1,0 +1,235 @@
+{
+  "schema": "hepta.frozen-emit-dynamics.protocol.v1",
+  "state": "source and static review only; zero new scientific imports, contexts, forwards, gradients, training or evaluation before complete source publication",
+  "profile": "hepta.qvi.frozen-emit-dynamics.v1.cap40",
+  "design_manifest_sha256": "eb0ac42ede004f964146cd804e2ea28e29e89366074fe3bdc97f7c1581b7e4e8",
+  "reference": {
+    "commit": "c857bd006a0382c6ea1e16f495ad7d8a2733c91a",
+    "directory": "weighted_root_control_20261225",
+    "manifest_sha256": "94708180c32015a1358dcf739fcb205d631cb43662d8f0608813dc1eb97ae0a8",
+    "root_execution_files": 13,
+    "upstream_files": 64,
+    "source_changed": false,
+    "original_qualification_repeated": false,
+    "anchor_npz_sha256": "f895b11e9c9915d82e3bc5ea9a835fa9a971152d61e1b19bc0058130975f4d0f",
+    "anchor_npz_bytes": 1063838,
+    "anchor_member_prefix": "baseline_parameter_",
+    "old_observed_arrays_read": false
+  },
+  "free_parameters": {
+    "scalar_count": 78,
+    "body_slice": [
+      0,
+      68
+    ],
+    "driver_shape": [
+      2,
+      5
+    ],
+    "box": [
+      -16,
+      16
+    ],
+    "frozen": [
+      "encoder_w",
+      "encoder_b",
+      "adapter",
+      "body[68:76]",
+      "actor_w",
+      "actor_b",
+      "head_w",
+      "head_b"
+    ],
+    "frozen_external_maps": [
+      "target law map and image support",
+      "innovation kernel weights",
+      "preference weights"
+    ],
+    "complete_original_vjp_then_mask": true,
+    "retained_chains": [
+      "actor score and actor input",
+      "innovation law state input",
+      "preference state input",
+      "full400 child carry",
+      "original initial deposition and held/encoder chains"
+    ],
+    "root_f64_invariants": [
+      "initial400",
+      "encoded5",
+      "outputs42"
+    ],
+    "before_forward_frozen_admission": true,
+    "identity_scope": "complete nine-block parameters plus separate body76 F64 words; driver-only may keep body identity; not native encoded HCSN identity"
+  },
+  "objective": {
+    "training": "unchanged weighted non-entropic recursion; eta4 action and context CE",
+    "external_constraint": "exact physical21-path root CE_eta4, terminal integrates fixed joint target and sampled token once",
+    "image": "32 observed copied,32 missing sigmoid; original continuous image contract",
+    "target": "declared frozen synthetic conditional law; not learned or realized hidden target",
+    "no_codec": true
+  },
+  "costs": {
+    "price": 0.0005,
+    "dynamic_cap": 40,
+    "initial": 1,
+    "selected_refine": 18,
+    "selected_refine_parts": {
+      "actor": 1,
+      "innovation_kernel": 1,
+      "qvi_ticks": 16
+    },
+    "dynamic_emit": 3,
+    "dynamic_paths": [
+      4,
+      22,
+      40
+    ],
+    "static_emit3": "separate actual encoder+initial and paired-head entry, zero actor/kernel/ticks",
+    "emit4_diagnostic": true,
+    "fees_inside_physical_path_moments": true,
+    "units_are_hardware_measurements": false
+  },
+  "splits": [
+    {
+      "name": "qualification",
+      "seed": 20261225030,
+      "count": 2
+    },
+    {
+      "name": "fit",
+      "seed": 20261225031,
+      "count": 16
+    },
+    {
+      "name": "selection",
+      "seed": 20261225032,
+      "count": 32
+    },
+    {
+      "name": "evaluation",
+      "seed": 20261225033,
+      "count": 64
+    }
+  ],
+  "generation": {
+    "rng": "NumPy PCG64",
+    "observed": "32 visible=.2+.6*Uniform;32 missing=0",
+    "mean": "exact original retained anchor mean",
+    "generate_only_explicit_phase": true,
+    "old_digits_or_517": false,
+    "natural_media": false
+  },
+  "training": {
+    "gradient_iterations_max": 32,
+    "full_batch": 16,
+    "step_grid": "100*2**(-k), k=0..11",
+    "gradient_normalization": false,
+    "armijo": 0.0001,
+    "physical_progress": "candidate fit external root CE >= current fit external root CE",
+    "max_trials_per_iteration": 12,
+    "checkpoints": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "early_final": "only if parameter identity is absent from all saved checkpoints",
+    "zero_step_or_search_exhausted_is_stationarity": false,
+    "numerical_or_cfl_failure": "terminate and retain actual prefix; no automatic smaller-step retry after numerical exceptions",
+    "failed_nonzero_products": "explicit FloatingPointError; no stationary reinterpretation",
+    "maximum_full_tree_assessments": 417,
+    "maximum_qvi_forward_tick_examples": 2135040,
+    "maximum_qvi_reverse_tick_examples": 163840,
+    "real_training_resume": "not implemented or claimed in this source; single32-iteration admission required"
+  },
+  "selection": {
+    "candidate_order": [
+      "Emit3",
+      "anchor",
+      "update8",
+      "update16",
+      "update24",
+      "update32",
+      "early_final_nonduplicate"
+    ],
+    "missing_checkpoint": "explicit not_created record",
+    "dynamic_eligibility": "external root CE >= static Emit3 + 1e-10",
+    "ranking": "higher recursive NDU, then lower fixed candidate index",
+    "baseline_always_retained": true,
+    "selection_after_complete_training_seal": true,
+    "evaluation_after_complete_selection_seal": true,
+    "report_all_evaluation_candidates": true,
+    "reselection_or_updates_on_evaluation": false,
+    "population_or_ieee_interval_guarantee": false
+  },
+  "qualification": {
+    "unique_first_after_publication": true,
+    "old_full_matrix_repeated": false,
+    "fixed_free_blocks": [
+      "body0:20",
+      "body28:68",
+      "body20:28",
+      "driver10"
+    ],
+    "directions": 4,
+    "steps": [
+      0.00002,
+      0.000007
+    ],
+    "directional_comparisons": 8,
+    "directional_forward_calls": 16,
+    "scaled_tolerance": 2e-7,
+    "omissions": [
+      "omit_actor_state",
+      "omit_visible_kernel_state"
+    ],
+    "omission_gate": "max absolute directional error > max(1e-12,10*complete max absolute error)",
+    "invariance_full_forwards": 2,
+    "full_tree_forwards_total": 19,
+    "body_vs_driver_identity_cases": 2,
+    "before_physics_frozen_contract_refusals": 16,
+    "paid_vs_bypass_same_words": true,
+    "analytic_search": "4 vs2+serializedstate+2 exact arrays and canonical history;12 vetoed trials;one clipped zero;underflow1e-200 and nonfinite failures",
+    "actual_model_training_updates": 0,
+    "fit_selection_evaluation_generated": false
+  },
+  "retention": {
+    "outer_expected_sha_before_scientific_python": true,
+    "bootstrap_own_and_reference_sha_before_scientific_import": true,
+    "all_proposals": "78 F64 words plus immutable anchor, independent21-path law, quality,J,G,decision and call counts",
+    "complete_state": "anchor/checkpoints/earlyfinal and all selection/evaluation candidates; root state always compared; returned failure tree and last completed state retained",
+    "operation_counts": "actual exposed Python call boundaries, separate attempted/completed; no claim to count all internal NumPy arithmetic",
+    "dedup": "one operation_record per assessment_id; duplicate checkpoint archival is not additional computation",
+    "failure": "outer unconditionally retains raw stdout/stderr, exception/timeout, complete source, last produced prefix and manifest",
+    "first_outcome_preserved": true,
+    "no_automatic_retry": true,
+    "source_closure_restored": true
+  },
+  "resources": {
+    "workers": 1,
+    "thread_variables": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS"
+    ],
+    "thread_values": "1",
+    "bytecode": "PYTHONDONTWRITEBYTECODE=1",
+    "qualification_outer_seconds": 120,
+    "training_admission": "use first qualification measurements and fixed maximum call count before launching; if public600 insufficient, require new frozen resumable wrapper before any training; do not shorten32 updates",
+    "priority": "authorized Colab/Kaggle effective environment; source work makes no allocation",
+    "artifacts": "separate phase archives; retain full originals; do not omit rejected trials to fit a cap",
+    "outer_program": "run_once.py; standard-library pre-import copying and admission; qualification child110/outer120, other child570/outer600; no automatic retry",
+    "transport_bytes_limit": 33554432
+  },
+  "limits": [
+    "finite declared synthetic law",
+    "fixed low-capacity anchor",
+    "ideal-real sine rank bound not exact F64 rank",
+    "no global neural or continuous-control optimum",
+    "no learned posterior claim",
+    "no natural multimodal benchmark",
+    "no actual codec",
+    "no confidence claim from selection"
+  ]
+}

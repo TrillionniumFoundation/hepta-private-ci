@@ -1,0 +1,221 @@
+{
+  "schema": "hepta.natural400.rb-retention.independent-static-review.v2",
+  "reviewer": "repo_audit",
+  "verdict": "NO_BLOCKING_FINDING_WITHIN_REVIEWED_RETENTION_DELTA",
+  "review_kind": "Pure Git source and metadata review; no candidate import, AST or qualification execution by this reviewer",
+  "candidate": {
+    "packet_blob": "b600a129750bdc0dcda5bc150b78222f3677f8a9",
+    "bytes": 235139,
+    "sha256": "f838b53a33182ecf596f9dfd67fab5ee5b1f563875c756f9ee68bb482882cc7b",
+    "source_manifest_sha256": "722bbbce7c53704ac8963104ec6c6a30273e77329fb8fb5f895ee9e20dce4173",
+    "executor_manifest_sha256": "8932641c757e853abdc65cf5063976410762e4ff06ae1bd460cc4a8720880a50",
+    "source_files_including_manifest": 18,
+    "executor_files_including_manifest": 3
+  },
+  "predecessor": {
+    "packet_blob": "16ec09ed6f41152a281f2886eae872880d63b9bd",
+    "source_manifest_sha256": "336eb5177a2e131b0c96709342e69cf1d14ab77a5fff7c10d4ad9dbbdb6b3cac",
+    "executor_manifest_sha256": "c2204f8281edcfbd5f0c967e781dc6a456779d338629b74b2e9085a5c30197e1",
+    "first_failure": "Original exit -9 / outer exit1 remains failed. Original archive/prefix facts are author/root provenance, not independently reopened here."
+  },
+  "identity_checks": {
+    "all_current_source_executor_member_sha256_bytes_verified": true,
+    "exact_patch_reconstruction": [
+      "execution/EXECUTOR_MANIFEST.json",
+      "execution/PLAN.json",
+      "execution/execute_once.py",
+      "source/FIRST_FAILURE_PROVENANCE.json",
+      "source/PROTOCOL.json",
+      "source/PROVENANCE.json",
+      "source/README.md",
+      "source/RETENTION_REVISION_ZH.md",
+      "source/SOURCE_MANIFEST.json",
+      "source/exact_reference.py",
+      "source/gaussian_boundary.py",
+      "source/qualified_io.py",
+      "source/qualify_cases.py",
+      "source/qualify_io.py",
+      "source/run_qualification.py"
+    ],
+    "unchanged": [
+      "source/boundary_counterfactual.py",
+      "source/cdf_reference.py",
+      "source/rb_fixtures.py",
+      "source/backend_identity.py",
+      "source/MATHEMATICS_ZH.md",
+      "source/PCM_WORK_NOTE_ZH.md"
+    ],
+    "changed": [
+      "source/gaussian_boundary.py",
+      "source/exact_reference.py",
+      "source/qualify_cases.py",
+      "source/qualified_io.py",
+      "source/run_qualification.py",
+      "source/README.md",
+      "source/PROTOCOL.json",
+      "source/PROVENANCE.json",
+      "source/SOURCE_MANIFEST.json",
+      "execution/execute_once.py",
+      "execution/PLAN.json",
+      "execution/EXECUTOR_MANIFEST.json"
+    ],
+    "added": [
+      "source/qualify_io.py",
+      "source/RETENTION_REVISION_ZH.md",
+      "source/FIRST_FAILURE_PROVENANCE.json"
+    ],
+    "plain_encode_prefix_unchanged": true,
+    "unchanged_protocol": {
+      "matrix": true,
+      "fixed_numerics": true,
+      "expected_counts": true,
+      "runtime": true,
+      "limits": true
+    }
+  },
+  "findings": [
+    {
+      "topic": "Complete writes",
+      "source": "qualified_io.py:38-48,179-205",
+      "result": "consistent",
+      "detail": "Positive writer returns advance actual prefix and accounting; zero, invalid or oversized progress raises. Exceptions retain prior progress. Event completion increments only after every byte is written. Primitive completion is explicitly not an independent fsync claim."
+    },
+    {
+      "topic": "Return before gate",
+      "source": "gaussian_boundary.py:25-40; exact_reference.py:14-58; qualify_cases.py:23-69",
+      "result": "consistent",
+      "detail": "Math returns are written before finite/deadline gates; SSE/edit returns before caller use. Suite requests, full returns/errors and CHECK details pass the durable boundary before downstream acceptance/assertion. Predicate expressions may already have been evaluated as arguments to Suite.check; the assertion follows retention."
+    },
+    {
+      "topic": "New segment and ACK",
+      "source": "qualified_io.py:207-255",
+      "result": "consistent",
+      "detail": "Boundary fsyncs journal and compares every byte since the prior verified offset, rejects extent/suffix changes and checks cumulative SHA. A separate create-only ACK is then fully written/fsynced/read back. Journal-verified bytes and successful ACK count are separate."
+    },
+    {
+      "topic": "ACK failure and independent close",
+      "source": "qualified_io.py:224-302; qualify_io.py:60-102,172-184",
+      "result": "consistent",
+      "detail": "Short ACK failure leaves its real file and no false successful ACK. Later close may acknowledge a new boundary but does not erase the caller error. Final complete journal readback and FD close are independently attempted; close errors remain fatal. IO05 intentionally records an expected failure before checking later close, not a production recovery success."
+    },
+    {
+      "topic": "Shared resource accounting",
+      "source": "qualified_io.py:91-159,304-331; qualify_io.py:40-233",
+      "result": "consistent",
+      "detail": "Fixture stores share the root physical-byte budget, including ACKs and deliberate overwrite bytes. Logical-generated and physical-written counters remain distinct. The 16MiB admission gate is physical Store output; logical-generated is not an independent additional total cap. Timing includes failed attempts and excludes final control/outer snapshot/archive work as stated."
+    },
+    {
+      "topic": "Six pure storage cases",
+      "source": "qualify_io.py:15-238",
+      "result": "consistent plan; not executed",
+      "detail": "Fixed segmented completion, zero progress, exception, successful real boundary, partial ACK failure and same-length journal corruption preserve returned details before checks. Seven fake writer attempts and two ACK-injected attempts are planned. Science imports are forbidden in this role."
+    },
+    {
+      "topic": "Unchanged scientific work",
+      "source": "PROTOCOL.json and exact V1_TO_V2 diff",
+      "result": "verified byte/delta identity",
+      "detail": "Matrix/fixed_numerics/expected_counts/runtime/limits are exactly unchanged. Original scorer/CDF reference/fixtures/mathematics are byte-identical. Gaussian numeric expressions and full SSE/edit order remain; added work is cooperative probes, storage and readback. Planned 21 cases/12 FD/2926 named math returns are not observed results of this review."
+    },
+    {
+      "topic": "Role and success admission",
+      "source": "run_qualification.py; execution/execute_once.py:68-154; PLAN.json",
+      "result": "consistent",
+      "detail": "io/qualify binds admission/result/process/outer. No automatic science followup exists. Actual child exit0, successful no-error/no-finalization RESULT/PROCESS, exact role/source/commit, every science member and whole archive are required. Root separately authorizes qualify after actual io terminal/archive admission."
+    }
+  ],
+  "resources": {
+    "cooperative_seconds": 50,
+    "child_wait_seconds": 60,
+    "normal_operator_seconds": 90,
+    "cpu_soft_hard": [
+      40,
+      45
+    ],
+    "address_space_bytes": 268435456,
+    "file_size_bytes": 33554432,
+    "store_physical_bytes": 16777216,
+    "single_record_bytes": 2097152,
+    "control_reserve_bytes": 131072,
+    "archive_cap_bytes": 33554432
+  },
+  "limits_of_review": [
+    "Storage/interface delta only; not a new proof of the Gaussian/RB estimator, IEEE unbiasedness, actual hard acceptance or full400 performance.",
+    "Unacknowledged primitive tail is not independently durable. Per-file fsync/readback does not prove survival under every host/storage failure.",
+    "Blocking IO is not preempted by the cooperative clock; actual child wait and host limits remain separate. No guarantee that fixed time/byte limits suffice.",
+    "Encoding, capacity or OS/process failures may leave only actual prefix/counters; no unconditional complete-return promise.",
+    "Suite candidate attempts are recorded at the request boundary before function entry; pre-call resource failure need not mean numeric execution. Returned/work counters are distinct.",
+    "Original failed paid work is neither refunded nor reclassified. New v2 qualification remains separately authorized.",
+    "No pure IO/scientific qualification, model/native kernel, real inputs, ROG or Git tree/commit/ref changes by this reviewer."
+  ],
+  "covered_files": {
+    "source/qualified_io.py": {
+      "bytes": 15385,
+      "sha256": "c07722e288a88b2d2283ebf3e86643d7a3b489dff177da0ca7f11f3322dbc3e5"
+    },
+    "source/qualify_io.py": {
+      "bytes": 11596,
+      "sha256": "fad8e1c94221accd88ba950543a88dd79c28401b4d8a68379f8d50a7be031c02"
+    },
+    "source/qualify_cases.py": {
+      "bytes": 22657,
+      "sha256": "9c4f10920e51a01f87f5cf063244451b152520a83d72f9eea055c2cb91d92e17"
+    },
+    "source/gaussian_boundary.py": {
+      "bytes": 6432,
+      "sha256": "f0051917fbba597ee7c610293fd0c271de322f912f329421e3c323dd9cb4492f"
+    },
+    "source/exact_reference.py": {
+      "bytes": 3535,
+      "sha256": "fdad6396a46e50b68ce46d17d1e4b48341d2a42e4162a34bd0638f334d4413b5"
+    },
+    "source/cdf_reference.py": {
+      "bytes": 3602,
+      "sha256": "a3eec9b5e67857491350a3d62abe7fa7c9cc0eff94bf353e5d1ea351ec721a69"
+    },
+    "source/run_qualification.py": {
+      "bytes": 6008,
+      "sha256": "8a8bd266fcd9e9785ffc8cb4e3b306c47908c314fe15d50991c1cf2c7f7a0274"
+    },
+    "source/RETENTION_REVISION_ZH.md": {
+      "bytes": 6072,
+      "sha256": "2b626a8bb38910533fab95b0f243f6d7a70c1bf16c65ec22196d6ed32c145fd7"
+    },
+    "source/PROTOCOL.json": {
+      "bytes": 19919,
+      "sha256": "c78a1396dd24188fd9d997061ecb3203d6cc849f1b8cc2292162fa7ab614581c"
+    },
+    "source/FIRST_FAILURE_PROVENANCE.json": {
+      "bytes": 1519,
+      "sha256": "198e83c6275c70c45e9431a760cca20c0c6f1834711aa31c0ce5f388fe8e34ea"
+    },
+    "execution/execute_once.py": {
+      "bytes": 11481,
+      "sha256": "2c325ffa5d1d5b96f1d7ee1b9b9e9dc7b5a44de048aee91bd1a6bac3e2ca6d5b"
+    },
+    "execution/PLAN.json": {
+      "bytes": 2144,
+      "sha256": "afe4316f514fae41758983afcd0311edda9e7fdc0fff33d5dc9220e9d73f8b34"
+    },
+    "source/SOURCE_MANIFEST.json": {
+      "bytes": 2489,
+      "sha256": "722bbbce7c53704ac8963104ec6c6a30273e77329fb8fb5f895ee9e20dce4173"
+    },
+    "execution/EXECUTOR_MANIFEST.json": {
+      "bytes": 394,
+      "sha256": "8932641c757e853abdc65cf5063976410762e4ff06ae1bd460cc4a8720880a50"
+    },
+    "preparation/MINIMAL_V1_TO_V2.patch": {
+      "bytes": 59753,
+      "sha256": "effd9b882a8f9b37d9b10968a684f584f2d634437300822fef723e2b387c6022"
+    }
+  },
+  "reviewer_execution_counts": {
+    "candidate_imports": 0,
+    "qualification": 0,
+    "model": 0,
+    "numeric_kernel": 0,
+    "io_fixture": 0,
+    "rog_calls": 0,
+    "git_ref_changes": 0
+  }
+}

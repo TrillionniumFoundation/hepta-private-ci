@@ -1,0 +1,202 @@
+{
+  "schema": "hepta-continuous-pg-owned-cpu-resource-v1",
+  "source_commit": "3a04ace24b5454bb671b511b638f5969fd0c62ab",
+  "discovery": [
+    {
+      "operation": "readiness",
+      "started_at_utc": "2026-12-25T11:20:50.221453+00:00",
+      "finished_at_utc": "2026-12-25T11:20:54.609306+00:00",
+      "elapsed_seconds": 4.3878526370972395,
+      "exit_code": 0,
+      "response": {
+        "allocation_blockers": [],
+        "authorized": true,
+        "can_create": true,
+        "job_profile_supported": true,
+        "resource_profiles": [
+          "legacy-600s-32m-v1",
+          "research-3600s-128m-v1",
+          "public-ml-600s-work1g-art32m-v1",
+          "private-ml-cpu600-as16g-art96m-v1",
+          "private-owned-encoder-cpu1560-as16g-art96m-v1"
+        ],
+        "status": "ready"
+      },
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "inventory",
+      "started_at_utc": "2026-12-25T11:20:54.609419+00:00",
+      "finished_at_utc": "2026-12-25T11:21:08.322815+00:00",
+      "elapsed_seconds": 13.713415750069544,
+      "exit_code": 0,
+      "response": {
+        "account": {
+          "credential_storage": "os_keyring",
+          "refresh_token_persistence_verified": true,
+          "sdk_version": "0.1.dev1+gd2d977949",
+          "status": "authorized"
+        },
+        "assignments": {
+          "status": "available",
+          "runtime_count": 0
+        },
+        "consumption": {
+          "assignments_count": 0,
+          "consumption_rate_hourly": 0,
+          "paid_compute_units_balance": 0,
+          "status": "available"
+        },
+        "eligibility": {
+          "runtime_specs": [
+            {
+              "accelerator": "NONE",
+              "eligible": false,
+              "shape": "HIGH_RAM",
+              "variant": "DEFAULT"
+            },
+            {
+              "accelerator": "NONE",
+              "eligible": true,
+              "shape": "STANDARD",
+              "variant": "DEFAULT"
+            },
+            {
+              "accelerator": "A100",
+              "eligible": false,
+              "shape": "HIGH_RAM",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "T4",
+              "eligible": false,
+              "shape": "HIGH_RAM",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "A100",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "G4",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "H100",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "L4",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "T4",
+              "eligible": true,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "V5E1",
+              "eligible": true,
+              "shape": "STANDARD",
+              "variant": "TPU"
+            },
+            {
+              "accelerator": "V6E1",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "TPU"
+            }
+          ],
+          "status": "available"
+        },
+        "observed_at": "2026-12-25T11:21:04.400499+00:00",
+        "status": "observed",
+        "subscription": {
+          "status": "available",
+          "tier": "SUBSCRIPTION_TIER_FREE"
+        }
+      },
+      "stderr_bytes": 0
+    }
+  ],
+  "provision": [
+    {
+      "operation": "create",
+      "started_at_utc": "2026-12-25T11:21:50.323542+00:00",
+      "finished_at_utc": "2026-12-25T11:22:06.312354+00:00",
+      "elapsed_seconds": 15.988812172785401,
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "response": {
+        "phase": "runtime_ready",
+        "owned_runtime": true,
+        "owned_kernel": false,
+        "runtime_submit_attempts": 1,
+        "kernel_submit_attempts": 0,
+        "actual_spec": {
+          "accelerator": "NONE",
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        "resource_contract": {
+          "limits": {
+            "max_artifact_bytes": 33554432,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 1073741824
+          },
+          "name": "public-ml-600s-work1g-art32m-v1",
+          "schema": "hepta-colab-resource-v2",
+          "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+        }
+      }
+    },
+    {
+      "operation": "bind",
+      "started_at_utc": "2026-12-25T11:22:06.312515+00:00",
+      "finished_at_utc": "2026-12-25T11:22:23.453379+00:00",
+      "elapsed_seconds": 17.140876940917224,
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "response": {
+        "phase": "bound",
+        "owned_runtime": true,
+        "owned_kernel": true,
+        "runtime_submit_attempts": 1,
+        "kernel_submit_attempts": 1,
+        "actual_spec": {
+          "accelerator": "NONE",
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        "resource_contract": {
+          "limits": {
+            "max_artifact_bytes": 33554432,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 1073741824
+          },
+          "name": "public-ml-600s-work1g-art32m-v1",
+          "schema": "hepta-colab-resource-v2",
+          "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+        },
+        "profile_hash": "88c0eaee255d9df207f0b59bb7131381836859992c523c09cdde70e02f3b18c8",
+        "bound_resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+      }
+    }
+  ],
+  "owned_runtime": true,
+  "owned_kernel": true,
+  "independent_from_all8_active_resource": true,
+  "old_unknown_request_replayed": false,
+  "scientific_submissions_at_receipt": 0
+}

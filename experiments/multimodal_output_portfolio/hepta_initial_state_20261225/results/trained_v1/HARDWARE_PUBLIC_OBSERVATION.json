@@ -1,0 +1,203 @@
+{
+  "schema": "hepta-cloud-hardware-observation-v2",
+  "observed_at": "2026-12-25T10:26:57.117297+00:00",
+  "colab": {
+    "authorized": true,
+    "can_create": true,
+    "allocation_blockers": [],
+    "resource_profiles": [
+      "legacy-600s-32m-v1",
+      "research-3600s-128m-v1",
+      "public-ml-600s-work1g-art32m-v1",
+      "private-ml-cpu600-as16g-art96m-v1",
+      "private-owned-encoder-cpu1560-as16g-art96m-v1"
+    ],
+    "consumption": {
+      "assignments_count": 0,
+      "consumption_rate_hourly": 0,
+      "paid_compute_units_balance": 0,
+      "status": "available"
+    },
+    "eligibility": {
+      "runtime_specs": [
+        {
+          "accelerator": "NONE",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "NONE",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "G4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "H100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "L4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "V5E1",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        },
+        {
+          "accelerator": "V6E1",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        }
+      ],
+      "status": "available"
+    },
+    "subscription": {
+      "status": "available",
+      "tier": "SUBSCRIPTION_TIER_FREE"
+    },
+    "eligibility_is_not_reserved_capacity": true,
+    "free_gpu_hours_not_reported_by_provider": true
+  },
+  "kaggle": {
+    "capabilities": {
+      "schema": "hepta-kaggle-capabilities-v1",
+      "provider": "kaggle",
+      "adapter_version": "0.1.14-integrity-reservation-retirement",
+      "sdk_source_snapshot": "46efde203816039e34205bb6cd62ad57d946c25a",
+      "packages": {
+        "kaggle": "2.2.5",
+        "kagglesdk": "0.1.38",
+        "requests": "2.34.2",
+        "certifi": "2026.10.23",
+        "python-dateutil": "2.9.0.post0",
+        "six": "1.17.0"
+      },
+      "implemented_actions": [
+        "capabilities",
+        "account",
+        "readiness",
+        "quota",
+        "notebooks",
+        "submit",
+        "status",
+        "resume",
+        "wait",
+        "logs",
+        "artifacts",
+        "cancel",
+        "inspect"
+      ],
+      "batch_submission": true,
+      "interactive_execution": false,
+      "private_input_cli_actions": [
+        "input-prepare",
+        "input-advance",
+        "input-observe"
+      ],
+      "private_input_requires_router_account_lease": true,
+      "private_input_live_acceptance": "not_established_by_offline_tests",
+      "cancel_requires_proven_session_id": true,
+      "automatic_submission_replay": false,
+      "real_execution_acceptance": "must_be_established_by_external_receipts",
+      "authorization": {
+        "state": "not_checked"
+      }
+    },
+    "quota": {
+      "ok": false,
+      "error": {
+        "code": "HTTP_ERROR",
+        "message": "Kaggle HTTP request failed.",
+        "details": {
+          "rpc_action": "refresh",
+          "api_error_code": 401,
+          "api_error_status": "UNAUTHENTICATED",
+          "http_status": 401,
+          "remote_effect_unknown": true
+        }
+      }
+    },
+    "readiness": {
+      "ok": true,
+      "result": {
+        "schema": "hepta-kaggle-readiness-v1",
+        "provider": "kaggle",
+        "observed_at": "2026-12-25T10:29:43.700835+00:00",
+        "ready": false,
+        "request_id": null,
+        "request_id_is_correlation_only": true,
+        "authorization_verified": false,
+        "readiness_scope": "authentication_and_targetless_creation_protocol",
+        "creation_protocol": "SaveKernel.targetless-new-title.v1",
+        "inventory_verified": false,
+        "quota_checked": false,
+        "cloud_mutation_performed": false,
+        "allocation_guaranteed": false,
+        "submission_must_recheck": true,
+        "new_notebook_only": true,
+        "existing_notebook_update_supported": false,
+        "error": {
+          "code": "HTTP_ERROR",
+          "message": "Kaggle HTTP request failed.",
+          "details": {
+            "rpc_action": "refresh",
+            "api_error_code": 401,
+            "api_error_status": "UNAUTHENTICATED",
+            "http_status": 401,
+            "remote_effect_unknown": true
+          }
+        }
+      }
+    },
+    "allocation_performed": false,
+    "training_performed": false
+  },
+  "original_science": {
+    "cpu_count": 2,
+    "affinity_cpu_count": 2,
+    "accelerator": "NONE",
+    "blas_thread_variables": 1,
+    "source_commit": "170b3a48fc84a7d570e2bb6a00ad967a1efab9f6",
+    "all_eight_completed": true,
+    "owned_runtime_and_kernel_released": true
+  },
+  "new_study_resource_effect": "pending_authoritative_observation_after_control_transport_error"
+}

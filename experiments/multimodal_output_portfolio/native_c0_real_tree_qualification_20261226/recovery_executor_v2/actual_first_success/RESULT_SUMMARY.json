@@ -1,0 +1,165 @@
+{
+  "schema": "ndu.native-c0.recovery.result-summary.v2",
+  "status": "PASSED",
+  "job_id": "1a2b3a79631-d253-32b1a",
+  "source_commit": "6499e7e47052e0f1b1ea3f1eebc6dce7395df592",
+  "source_manifest": "59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551",
+  "executor_manifest": "8bc85697acde7cdcf484e82afc6a4ef2b7716df0ec30fcc03fee0ccec103910d",
+  "science_wall_seconds": 21.410920717054978,
+  "outer_including_archive_seconds": 29.512440741993487,
+  "full_graph_fd": [
+    {
+      "absolute_error": 2.897268362722638e-11,
+      "analytic": -0.0074388216897712505,
+      "bound": 1.5877643379542503e-7,
+      "central": -0.007438821660798567,
+      "h": 0.0001220703125,
+      "minus": 0.6522455852391416,
+      "passed": true,
+      "plus": 0.652243769120572
+    },
+    {
+      "absolute_error": 8.054305486449032e-12,
+      "analytic": -0.0074388216897712505,
+      "bound": 1.5877643379542503e-7,
+      "central": -0.007438821681716945,
+      "h": 0.00006103515625,
+      "minus": 0.6522451311777893,
+      "passed": true,
+      "plus": 0.6522442231185019
+    }
+  ],
+  "local_missing_fd": [
+    {
+      "absolute_error": 1.464985833923675e-17,
+      "analytic": 0.000002910012954584424,
+      "bound": 1.005820025909169e-8,
+      "central": 0.000002910012954569774,
+      "h": 0.0001220703125,
+      "minus": 0.0000013645313501929209,
+      "passed": true,
+      "plus": 0.0000013652418025744077
+    },
+    {
+      "absolute_error": 7.710964435329523e-18,
+      "analytic": 0.000002910012954584424,
+      "bound": 1.005820025909169e-8,
+      "central": 0.000002910012954576713,
+      "h": 0.00006103515625,
+      "minus": 0.000001364708963332049,
+      "passed": true,
+      "plus": 0.0000013650641895227933
+    }
+  ],
+  "exact_reference_max": {
+    "numerator": "4898076297043103",
+    "denominator": "20282409603651670423947251286016"
+  },
+  "exact_reference_max_float": 2.4149380634543773e-16,
+  "independent_JS_BigInt_saved_comparisons": 280,
+  "physical_arrays": 221,
+  "physical_max_error": 0,
+  "old_c0_fields": 80,
+  "old_c0_max_error": 2.220446049250313e-16,
+  "base_recursive_ndu": 0.6522446771375752,
+  "base_external_ce_diagnostic": 0.7377108149527891,
+  "parameter_blocks": [
+    "stem_w",
+    "stem_b",
+    "fusion_w",
+    "fusion_b",
+    "head_w0",
+    "head_b0",
+    "head_w1",
+    "head_b1",
+    "head_w2",
+    "head_b2",
+    "head_w3",
+    "head_b3",
+    "body",
+    "adapter",
+    "driver_raw",
+    "actor_w",
+    "actor_b"
+  ],
+  "parameter_words": 825327,
+  "embedding_bar_shape": [
+    2,
+    4,
+    768
+  ],
+  "missing_bar_shape": [
+    2,
+    4
+  ],
+  "full_direction_pairing": {
+    "analytic": -0.0074388216897712505,
+    "embedding_contribution": -7.49783738722044e-9,
+    "missing_bar_returned_but_no_discrete_mask_direction": true,
+    "parameter_contributions": {
+      "actor_b": -0.0053014311317604815,
+      "actor_w": -0.0025180321190535217,
+      "adapter": 0.000043124271303118876,
+      "body": 0.00015278093590369377,
+      "driver_raw": -3.9502722793043076e-7,
+      "fusion_b": 0.00015545710563552746,
+      "fusion_w": 0.000026574467994673237,
+      "head_b0": 0.000002935937304167798,
+      "head_b1": 3.8390224282222454e-7,
+      "head_b2": -7.426563354515982e-7,
+      "head_b3": -6.581153782708321e-7,
+      "head_w0": 2.7822660445542546e-7,
+      "head_w1": 0.0000015317110725861892,
+      "head_w2": -3.527013860194074e-7,
+      "head_w3": -3.3084394086998216e-7,
+      "stem_b": 4.783282062022615e-7,
+      "stem_w": -4.164831185648129e-7
+    },
+    "parameter_words": 825327
+  },
+  "compact": {
+    "root": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/science",
+    "binding": {
+      "bytes": 1708666,
+      "sha256": "2c7f22109ae534fe1407e57e786e470995fbb4ca643889460927d65ea4fec2e1"
+    },
+    "members": 63,
+    "npz": {
+      "bytes": 6668430,
+      "sha256": "baa9d39123bdfe3616d48a790cefd90408bba1343005a648997f5ec976c68fff"
+    },
+    "original_packet_count": 2,
+    "owner": "d891bc232a5294c4893e0bc287456efb90b9fe3f1de5fb9c35e45ffdff82f9d3",
+    "parameter_words": 825327,
+    "rows": 2,
+    "writer_source": {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/source/validation/integration_compact.py",
+      "bytes": 2086,
+      "sha256": "07cf5d0638089f57653a2120952f344456d63ca9ac93c4f6c124edd1c0c77db9"
+    },
+    "restore_source": {
+      "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/source/validation/integration_inputs.py",
+      "bytes": 10612,
+      "sha256": "9a473f088f408703fe3acf6bfbc0ffcd981e4a1029d66176825369253f0e1064"
+    }
+  },
+  "scope": {
+    "one_real_train_only_N2_profile": true,
+    "continuous_leaf_quality_extension": true,
+    "hardcodec_derivative": false,
+    "external_CE_gradient": false,
+    "full4microbatch_training": false,
+    "foundation_encoder_frozen": true,
+    "adoption": false,
+    "authority": "DENY_ALL"
+  },
+  "archive": {
+    "all_member_sha_and_CRC_readback": true,
+    "bytes": 309689489,
+    "members": 182,
+    "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1.original.zip",
+    "sha256": "53d17058383d1786c4854b5b8acfa0f0bc2535409c3e13bc6bb0be7e73960d72"
+  },
+  "prior_failed_job": "1a2b3966cc1-d253-32811",
+  "prior_compile_cost_seconds": 7.122140692081302
+}

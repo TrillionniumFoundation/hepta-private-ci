@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.shared-text-interpolation.interface-plan.v1",
+  "status": "source-and-proof-only; not an executable qualification protocol",
+  "fixed_dimensions": {
+    "contexts": 8,
+    "features": 16,
+    "augmented_features": 17,
+    "ascii_classes": 94,
+    "position_range_inclusive": [
+      0,
+      62
+    ],
+    "edited_parameter_words": 1598,
+    "head_absolute_box": [
+      -4,
+      4
+    ]
+  },
+  "interfaces": [
+    {
+      "name": "exact_plan",
+      "signature": "exact_plan(feature_words, labels, position, *, retain)",
+      "inputs": {
+        "feature_words": "tuple[8][16] of canonical finite float.hex words, abs <= 2",
+        "labels": "tuple[8] of exact Python int ASCII 33..126, no bool",
+        "position": "exact int 0..62; caller authenticates common missing legality"
+      },
+      "returns": [
+        "EXACT_REAL_PROPOSAL",
+        "NOT_FULL_ROW_RANK_FOR_THIS_CONSTRUCTION"
+      ],
+      "errors": "Malformed input; named arithmetic quota; post-operation rational bit cap; exact algebra mismatch; retainer exception",
+      "owner_adopted": false
+    },
+    {
+      "name": "rounded_plan",
+      "signature": "rounded_plan(plan, *, retain)",
+      "inputs": "Full exact proposal is revalidated against its declared original feature words and labels; public dict is not a source/owner credential.",
+      "returns": [
+        "F64_WORD_PROPOSAL",
+        "ROUNDING_MARGIN_NOT_PRESERVED"
+      ],
+      "outputs": "94 physical edited rows, each with 16 canonical F64 weight words and one canonical bias word; exact margins of converted words.",
+      "owner_adopted": false
+    }
+  ],
+  "data_authentication_external": [
+    "Bind retained current-owner static8 feature words to actual composed readout and head-tape words, with input and row order.",
+    "Bind all 8 current hard text outputs, original targets granted only after generation, exact quality/fee records, and the original C/B.",
+    "Use existing bounded ASCII94 replacement scorer to choose each row's minimum exact byte-Levenshtein distance, including current code. Current-preferred then lowest-ASCII tie is fixed.",
+    "Bind a single input-only fixed byte position missing in every row; reject Unicode/byte-index substitutions.",
+    "Independent source/owner authentication is not provided by a Fraction matrix or public dict.",
+    "No eval, bank, NPZ, old tree, target or model is read by these pure functions."
+  ],
+  "retainer_contract": {
+    "callback": "retain(event_name, payload) must copy exact immutable words/rationals before return and assign a monotone event index; repeated stage names never overwrite.",
+    "retained_scope": "Complete stages, singular prefix and explicit quota/bit-cap trigger inputs/returned value. This is not all primitive Fraction returns.",
+    "failure": "Do not claim durable completion if retainer fails; prior returned acknowledgements remain distinct from the unfinished stage.",
+    "future_runner_required": "Freeze actual CPU/AS/FSIZE, exact serialization, byte/event caps, short-write handling, fsync/readback, abnormal exit, complete archive and source admission before any numerical qualification."
+  },
+  "arithmetic_contract": {
+    "per_public_call_attempt_cap": 65536,
+    "result_rational_numerator_or_denominator_bit_cap": 65536,
+    "exact_plan_named_arithmetic_success_upper_bound": 34599,
+    "rounded_plan_named_arithmetic_success_upper_bound": 51880,
+    "rounded_conversion_returns": 1598,
+    "exact_logit_coordinates_per_pass": 752,
+    "margin_differences": 744,
+    "named_scope": "Only Work add/sub/mul/div calls; comparisons, abs/min, bit inspection, float parsing/conversion, integer internals, logging and actual hardware time are excluded and must not be called free.",
+    "operation_quota_refusal": "Count attempt then refuse before arithmetic when over cap.",
+    "bit_refusal": "Arithmetic result has actually been produced and counted before size refusal; preserve exact returned result.",
+    "singular": "Missing Gram pivot proves the declared feature matrix does not satisfy this full-row-rank construction; it does not prove requested labels or CE infeasible.",
+    "worst_case_completion_claim": false
+  },
+  "mathematics": {
+    "rank_sufficient_only": true,
+    "right_inverse": "Phi^T (Phi Phi^T)^(-1) Y",
+    "scale": "alpha=min(1,4/max(abs(W_star)))",
+    "per_row_exact_margin": "alpha>0",
+    "subclass_optimality": "Fixed one missing byte, current eight features, absolute head box, exact-real affine arithmetic and argmax, fixed other modalities and fees. No relative trust bound.",
+    "finite_f64_check": "Only exact affine logits over converted F64 words; no assertion about actual BLAS/order/underflow error.",
+    "actual_gain_claim": false
+  },
+  "future_actual_path": [
+    "Freeze reader and a small synthetic algebra/identity/rank/rounding/quota/retention qualification; no numerical case is executed by this packet.",
+    "Authenticate retained current static8 inputs; compute an unadopted exact plan and converted-word plan.",
+    "Construct one new owner editing only the 1598 listed words. Preserve all other words and original current/C/B.",
+    "Pay complete new static8 computation under the existing15-unit plus setup/copy fee, including all actual root-actor and serialization work.",
+    "Check actual planned ASCII codes, other bytes/modalities, visibility, source and fee identity before evaluating the existing full-eight hard gates.",
+    "Apply the predeclared actual F64 CE/NDU/margin and any required26 strict enclosures for current exact law, historical C exact law and B_word; overlap/failure retains incumbent.",
+    "Dynamic deployment requires its own full-path objective and CE checks; static8 proof does not cover its other20 nodes."
+  ],
+  "preserved_profiles": [
+    "existing single-j constant head",
+    "all-nine",
+    "conditional-route14",
+    "training checkpoint and historical failures"
+  ],
+  "execution": {
+    "ast": 0,
+    "imports_of_candidate": 0,
+    "linear_solves": 0,
+    "model": 0,
+    "codec": 0,
+    "bank_or_eval_reads": 0
+  },
+  "pending_not_assumed": [
+    "Actual current feature rank and conditioning",
+    "Actual row label tables",
+    "Actual conversion margin",
+    "Hard payload match and gains",
+    "CPU/storage executable protocol and its first qualification"
+  ]
+}

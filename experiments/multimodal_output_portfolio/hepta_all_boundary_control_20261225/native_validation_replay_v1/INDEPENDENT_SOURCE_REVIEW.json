@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.native-validation-replay.independent-narrow-review.v1",
+  "status": "no_blocking_issue_found_in_reviewed_paths",
+  "read_only": true,
+  "scientific_imports_or_executions": 0,
+  "original_validation_archive_opened": false,
+  "image_or_npz_arrays_decoded": false,
+  "reviewed_manifest_sha256": "0be04f96f8f973ac572d539d5b852f654a19412f2c39230472cabcf7334c0280",
+  "all_manifest_source_files_hash_verified": 10,
+  "substantively_read": [
+    "replay_inputs.py",
+    "replay_compare_case.py",
+    "replay_admission.py",
+    "PROTOCOL.json"
+  ],
+  "confirmed": [
+    "Integer ties-even on 255*k/16 is injective for all17 legal levels; k/16 and the pre-rounding product are binary exact, so recovering visible pixels does not guess lost values.",
+    "Recovered missing coordinates are positive F64 zeros; common observed words and saved uniforms are verified across cold/warm and sampled/greedy paths.",
+    "Original complete archive and selected member digests, PNG namespaces, per-context PNG digests and decoded historical pixel words are jointly checked before reference execution.",
+    "Lazy NPZ reads request only generated outputs, route/cost/token/uniform/index fields, never labels, targets or reward members.",
+    "Reference and native compare all400 initial, controller-visited and terminal coordinates; this does not claim native every-tick traces.",
+    "Budget before controller37/20/3 and dynamic4+17*generation accounting agree with actor invocation including forced terminal Emit.",
+    "Complete route/depth/action/token/uint8/history and call counts are exact; numeric logits/law/state tolerances and CDF/argmax margins remain explicitly separate.",
+    "Admission checks1024 complete ordered native receipts, original request words, fixed binary/source/model identities and durable execution journal before comparisons."
+  ],
+  "limits": [
+    "This review did not execute original input preparation, reference inference, native binary or codec.",
+    "The full prepare/runner/comparison orchestration was not independently reviewed in this narrow pass.",
+    "Historical source hashes and frozen producer row-order semantics support the sampled row order; no new ground-truth or confirmation data were read.",
+    "Boundary-sensitive differences remain genuine first-run failures; the protocol must not be retuned to discard them.",
+    "No universal bitwise cross-platform equivalence is established."
+  ],
+  "source_changes_made": false
+}

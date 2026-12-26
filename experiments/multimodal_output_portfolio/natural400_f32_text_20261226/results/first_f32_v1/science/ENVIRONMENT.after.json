@@ -1,0 +1,600 @@
+{
+  "additional_late_imports_are_recorded_not_relabelled_as_initial": true,
+  "all_before_files_unchanged": true,
+  "initial_precision_profile": {
+    "accumulation_implementation": "observed actual point errors only; arbitrary BLAS arithmetic is not certified",
+    "matmul_CPU_path": true,
+    "no_TF32_GPU_or_mixed_precision_request": true,
+    "numpy_config_repr": "{'Compilers': {'c': {'name': 'gcc', 'linker': 'ld.bfd', 'version': '15.2.0', 'commands': 'cc', 'args': '-g, -O2, -Werror=implicit-function-declaration, -fno-omit-frame-pointer, -mno-omit-leaf-frame-pointer, -ffile-prefix-map=$BUILDDIR=., -flto=auto, -ffat-lto-objects, -fstack-protector-strong, -fstack-clash-protection, -Wformat, -Werror=format-security, -fcf-protection, -fdebug-prefix-map=$BUILDDIR=/usr/src/numpy-1:2.3.5+ds-3ubuntu1, -Wdate-time, -D_FORTIFY_SOURCE=3', 'linker args': '-Wl,-Bsymbolic-functions, -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22numpy%22%2C%22version%22:%221:2.3.5+ds-3ubuntu1%22%2C%22architecture%22:%22amd64%22%7D, -flto=auto, -ffat-lto-objects, -Wl,-z,relro, -g, -O2, -Werror=implicit-function-declaration, -fno-omit-frame-pointer, -mno-omit-leaf-frame-pointer, -ffile-prefix-map=$BUILDDIR=., -flto=auto, -ffat-lto-objects, -fstack-protector-strong, -fstack-clash-protection, -Wformat, -Werror=format-security, -fcf-protection, -fdebug-prefix-map=$BUILDDIR=/usr/src/numpy-1:2.3.5+ds-3ubuntu1, -Wdate-time, -D_FORTIFY_SOURCE=3'}, 'cython': {'name': 'cython', 'linker': 'cython', 'version': '3.1.6', 'commands': 'cython'}, 'c++': {'name': 'gcc', 'linker': 'ld.bfd', 'version': '15.2.0', 'commands': 'c++', 'args': '-g, -O2, -fno-omit-frame-pointer, -mno-omit-leaf-frame-pointer, -ffile-prefix-map=$BUILDDIR=., -flto=auto, -ffat-lto-objects, -fstack-protector-strong, -fstack-clash-protection, -Wformat, -Werror=format-security, -fcf-protection, -fdebug-prefix-map=$BUILDDIR=/usr/src/numpy-1:2.3.5+ds-3ubuntu1, -Wdate-time, -D_FORTIFY_SOURCE=3', 'linker args': '-Wl,-Bsymbolic-functions, -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22numpy%22%2C%22version%22:%221:2.3.5+ds-3ubuntu1%22%2C%22architecture%22:%22amd64%22%7D, -flto=auto, -ffat-lto-objects, -Wl,-z,relro, -g, -O2, -fno-omit-frame-pointer, -mno-omit-leaf-frame-pointer, -ffile-prefix-map=$BUILDDIR=., -flto=auto, -ffat-lto-objects, -fstack-protector-strong, -fstack-clash-protection, -Wformat, -Werror=format-security, -fcf-protection, -fdebug-prefix-map=$BUILDDIR=/usr/src/numpy-1:2.3.5+ds-3ubuntu1, -Wdate-time, -D_FORTIFY_SOURCE=3'}}, 'Machine Information': {'host': {'cpu': 'x86_64', 'family': 'x86_64', 'endian': 'little', 'system': 'linux'}, 'build': {'cpu': 'x86_64', 'family': 'x86_64', 'endian': 'little', 'system': 'linux'}}, 'Build Dependencies': {'blas': {'name': 'blas', 'found': True, 'version': '3.12.1', 'detection method': 'pkgconfig', 'include directory': '/usr/include/x86_64-linux-gnu', 'lib directory': '/usr/lib/x86_64-linux-gnu', 'openblas configuration': 'unknown', 'pc file directory': '/usr/lib/x86_64-linux-gnu/pkgconfig'}, 'lapack': {'name': 'lapack', 'found': True, 'version': '3.12.1', 'detection method': 'pkgconfig', 'include directory': '/usr/include/x86_64-linux-gnu', 'lib directory': '/usr/lib/x86_64-linux-gnu', 'openblas configuration': 'unknown', 'pc file directory': '/usr/lib/x86_64-linux-gnu/pkgconfig'}}, 'SIMD Extensions': {'baseline': ['SSE', 'SSE2', 'SSE3'], 'found': ['SSSE3', 'SSE41', 'POPCNT', 'SSE42', 'AVX', 'F16C', 'FMA3', 'AVX2', 'AVX512F', 'AVX512CD', 'AVX512_SKX', 'AVX512_CLX', 'AVX512_CNL', 'AVX512_ICL'], 'not found': ['AVX512_SPR']}}",
+    "numpy_runtime_CPU_features_repr": "{'MMX': True, 'SSE': True, 'SSE2': True, 'SSE3': True, 'SSSE3': True, 'SSE41': True, 'POPCNT': True, 'SSE42': True, 'AVX': True, 'F16C': True, 'XOP': False, 'FMA4': False, 'FMA3': True, 'AVX2': True, 'AVX512F': True, 'AVX512CD': True, 'AVX512ER': False, 'AVX512PF': False, 'AVX5124FMAPS': False, 'AVX5124VNNIW': False, 'AVX512VPOPCNTDQ': True, 'AVX512VL': True, 'AVX512BW': True, 'AVX512DQ': True, 'AVX512VNNI': True, 'AVX512IFMA': True, 'AVX512VBMI': True, 'AVX512VBMI2': True, 'AVX512BITALG': True, 'AVX512FP16': False, 'AVX512_KNL': False, 'AVX512_KNM': False, 'AVX512_SKX': True, 'AVX512_CLX': True, 'AVX512_CNL': True, 'AVX512_ICL': True, 'AVX512_SPR': False, 'VSX': False, 'VSX2': False, 'VSX3': False, 'VSX4': False, 'VX': False, 'VXE': False, 'VXE2': False, 'NEON': False, 'NEON_FP16': False, 'NEON_VFPV4': False, 'ASIMD': False, 'FPHP': False, 'ASIMDHP': False, 'ASIMDDP': False, 'ASIMDFHM': False, 'SVE': False, 'RVV': False, 'LSX': False}",
+    "operation": "np.matmul(F32[8,16],F32[16448,16].T), then np.add with F32 bias and explicit F32 out",
+    "rounding_storage": "every produced storage word independently checked against integer RN-even",
+    "saved_F64_features_are_inputs": true
+  },
+  "mapped_native_libraries": {
+    "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 32192,
+      "path": "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "61ce64aaf008333efb4254ddb389d482254ec79b62cdd7d22ca0f7fb5430f1a3"
+    },
+    "/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 158368,
+      "path": "/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "140e837f2bc9344f3a98dea90e8bdf6f208370e45f3eccbac759c59e59d4d045"
+    },
+    "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 64448,
+      "path": "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "f57bc22cc1b6f3b48c43778634af1a7e79c5ae0632350fa5144d050c7848112c"
+    },
+    "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 45216,
+      "path": "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "fd83f9d0efaa0897e8c50812f59a509cb0c72ed5b2afce9b935e0f36314c2d03"
+    },
+    "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 63136,
+      "path": "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "f7869f631b6435fbd1c62ee3e57a6aab766b4b5b75a065637b4d355bb2aa1147"
+    },
+    "/usr/lib/python3.14/lib-dynload/resource.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 23664,
+      "path": "/usr/lib/python3.14/lib-dynload/resource.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "56bc220a6a1b5fdd4bf652a47f6f137e36746b6eac65233a8d8cc1bd3538b9e4"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 9270336,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "ed49278029e17db9fc349d4181a2ee5a064a86bbb1241141592b8653824fd102"
+    },
+    "/usr/lib/python3/dist-packages/numpy/linalg/_umath_linalg.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 126592,
+      "path": "/usr/lib/python3/dist-packages/numpy/linalg/_umath_linalg.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "31f694e81c9c35a59979e5cf00cf52b5724830564761bcf535f48879e0ea9a98"
+    },
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+      "bytes": 254864,
+      "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "sha256": "762c680e5d2f5c391602b431e5b6c5ee79ee360bf98b86fdc72863da6e98e0dc"
+    },
+    "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4": {
+      "bytes": 83120,
+      "path": "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+      "sha256": "7138aeb748f73c150b1d34d67de69139a441910cd7b269076ba3c8b986dea9a7"
+    },
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "bytes": 2190608,
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+    },
+    "/usr/lib/x86_64-linux-gnu/libcrypto.so.3": {
+      "bytes": 6390624,
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "sha256": "d4e13113857c082b6b514a32e32e88eb160a4cfb654478f3fcb2078db8cc2622"
+    },
+    "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2": {
+      "bytes": 190808,
+      "path": "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+      "sha256": "3f225244a92a283a88c531607a7c58599334bee937f94de1b66c95683d92b908"
+    },
+    "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0": {
+      "bytes": 64184,
+      "path": "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+      "sha256": "1a0dc86f787f73e025a6e521056360afcbe70f2a82cd808132fefc2b4ee95daa"
+    },
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "bytes": 187120,
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+    },
+    "/usr/lib/x86_64-linux-gnu/libgfortran.so.5.0.0": {
+      "bytes": 3669992,
+      "path": "/usr/lib/x86_64-linux-gnu/libgfortran.so.5.0.0",
+      "sha256": "a5d2dfbb8afeac559781d12e708802ece400adf046c201e108270e340ba6ae8f"
+    },
+    "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3": {
+      "bytes": 215448,
+      "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+      "sha256": "515749273a91ca5e3b273b4025dc2c1f8827f90005baea0ab85ffb594e74f72f"
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "bytes": 1198376,
+      "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+    },
+    "/usr/lib/x86_64-linux-gnu/libmvec.so.1": {
+      "bytes": 1022240,
+      "path": "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+      "sha256": "719fe2f250a5311d187616c9695fe3a87ee6d85f418f490e39965155fe58de9f"
+    },
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35": {
+      "bytes": 2735712,
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+      "sha256": "131f4348936e57fe0dbc4aa5ea3cf6299795bee082349be9d5bd5adf595ca768"
+    },
+    "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1": {
+      "bytes": 121272,
+      "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+      "sha256": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de"
+    },
+    "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7": {
+      "bytes": 796824,
+      "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+      "sha256": "c10ce8c1a4417fc10e1b7ac4fa1d6df16da13335f5d613d17a60253b106252a9"
+    },
+    "/usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3": {
+      "bytes": 547480,
+      "path": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3",
+      "sha256": "40d68bbff9a19e5d455285a27de7d611dfb34a92022d31443474b51e52dd3025"
+    },
+    "/usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3": {
+      "bytes": 7023672,
+      "path": "/usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3",
+      "sha256": "77c93ee1be164772c90e344fda6cd756dac846cfa0267a6196cfdeb00be2caab"
+    },
+    "/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so": {
+      "bytes": 38556136,
+      "path": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so",
+      "sha256": "be2e7d119279836105e0361be92c78dbcd8a6e7357e74339bdbb32a5195ee35e"
+    }
+  },
+  "numpy_module_files": {
+    "/usr/lib/python3/dist-packages/numpy/__config__.py": {
+      "bytes": 6684,
+      "path": "/usr/lib/python3/dist-packages/numpy/__config__.py",
+      "sha256": "077fbc598a3ba9a221876e2cd0261ab2be0e8c1eb0d97cc844fb82c11dcb965a"
+    },
+    "/usr/lib/python3/dist-packages/numpy/__init__.py": {
+      "bytes": 25919,
+      "path": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+      "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_array_api_info.py": {
+      "bytes": 10354,
+      "path": "/usr/lib/python3/dist-packages/numpy/_array_api_info.py",
+      "sha256": "373252b9ff2fbad8c64aa8aa6a1ab78d12374b1317e17d5cbdae09e9d16fe045"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/__init__.py": {
+      "bytes": 5542,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/__init__.py",
+      "sha256": "c89d22cb57d793da200859df9425b30412f094a492fb1950582a560a8cda4fa7"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_add_newdocs.py": {
+      "bytes": 208893,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_add_newdocs.py",
+      "sha256": "c922ae3ffe2c54f34b1e9d688e04cc8524568b7775f02701147147903f177fe5"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_add_newdocs_scalars.py": {
+      "bytes": 12600,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_add_newdocs_scalars.py",
+      "sha256": "67959c2005f2d95b3c9162c2ce0cafc56547d02025f8eeb86052b7b6d6d4ef27"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_asarray.py": {
+      "bytes": 3911,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_asarray.py",
+      "sha256": "7c23472da6823fee486be451fdb22b1f1598df1925726be56621a12480e228b3"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_dtype.py": {
+      "bytes": 10547,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_dtype.py",
+      "sha256": "70ce899e3a072d445608780df15990ca37a28838dcc210792ff7cf30e7b5bae3"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_dtype_ctypes.py": {
+      "bytes": 3726,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_dtype_ctypes.py",
+      "sha256": "28f3e56a40ec3e4b938523abe6a1705b48c9f559e36ef5b811684e6c21d81881"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_exceptions.py": {
+      "bytes": 5159,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_exceptions.py",
+      "sha256": "5fc120d61ab5b94f0bf7088ec05a368d1aba4b4be78c27606051e3de1016f42a"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_internal.py": {
+      "bytes": 28981,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_internal.py",
+      "sha256": "619ea730654ebdf4c3d67ce4d97a91773f24d395959d81a29636f54e71ef32af"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_machar.py": {
+      "bytes": 11569,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_machar.py",
+      "sha256": "6145f6e1761bc5727bf4aad66abdbb1650d829f7a876bfd10a413bc346c44eab"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_methods.py": {
+      "bytes": 9430,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_methods.py",
+      "sha256": "e2a8945044b9c273857979cf6afb6aa8c561674f5965e48a970a9d3f0d9e2922"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 9270336,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "ed49278029e17db9fc349d4181a2ee5a064a86bbb1241141592b8653824fd102"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_string_helpers.py": {
+      "bytes": 2845,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_string_helpers.py",
+      "sha256": "e929a0a22ea80f60ae9e3c014abf41676d079029ef5ba9d33db953394de95a78"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_type_aliases.py": {
+      "bytes": 3489,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_type_aliases.py",
+      "sha256": "9ac147064676b35c0a432ba0b8afdc17a3414b4ff700ec30ee3de8876ea6a374"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/_ufunc_config.py": {
+      "bytes": 15130,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/_ufunc_config.py",
+      "sha256": "f63e91d7662635b693e7ecb9ac200e3c16e01f86d81989670e016afaf6799c3b"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/arrayprint.py": {
+      "bytes": 65278,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/arrayprint.py",
+      "sha256": "00002f92b23453a3daff064e9e9b95641a5db020a3a58a5c585f2c03f48f61b8"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/einsumfunc.py": {
+      "bytes": 52820,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/einsumfunc.py",
+      "sha256": "85e15e0a210a8e2faa7d593ccc06756f96ca9be31430bcc2113310ef2c870617"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/fromnumeric.py": {
+      "bytes": 143882,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/fromnumeric.py",
+      "sha256": "b347fa59f908455c0564c943add61bdc48f217dbcc1abd1b9acd0f73e55c3803"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/function_base.py": {
+      "bytes": 19683,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/function_base.py",
+      "sha256": "413d696e597ff2b7ffdd9b06b4b42801e435392a82a9e006b4c4f33c013523fc"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/getlimits.py": {
+      "bytes": 26101,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/getlimits.py",
+      "sha256": "df641eeed94115dca20ef7528c6d5ca766b4349d2b48cc5e0d18a3dda8223eb8"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/memmap.py": {
+      "bytes": 12651,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/memmap.py",
+      "sha256": "c88b10ea7f64a59ba58204492459136e35709c1e257a8ca2cef529736894e27f"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/multiarray.py": {
+      "bytes": 58155,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/multiarray.py",
+      "sha256": "cf01c17723a8c6205170e846d9007fc410189bea7c0114a941bc9ef44cebac1a"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/numeric.py": {
+      "bytes": 82322,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/numeric.py",
+      "sha256": "fc3727bd7bbaa1a1d74a2f50f8157dc86cdfc7bb5cf620b1ebdafd3272439b98"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/numerictypes.py": {
+      "bytes": 15967,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/numerictypes.py",
+      "sha256": "d7924b057d26fcc4206a21ffc81048e6096fd2f5ee794d1aae74b9e915df5319"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/overrides.py": {
+      "bytes": 7241,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/overrides.py",
+      "sha256": "32d8333816af1bbc33418080eceec0add089555ef649321bfdcbe4581b832c91"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/printoptions.py": {
+      "bytes": 1056,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/printoptions.py",
+      "sha256": "345a6fcb96e78dbbea9ca7aa42dd2f784131a400180153688865c7de98255807"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/records.py": {
+      "bytes": 36767,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/records.py",
+      "sha256": "8685c20ecc0cea16f2b6219d6069214484b34239ea2265dc21d1a536e3940d7e"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/shape_base.py": {
+      "bytes": 32738,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/shape_base.py",
+      "sha256": "ef20cfac85d39a606764c512b475ecab58893621a623110071ea7143da3e2554"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_core/umath.py": {
+      "bytes": 2130,
+      "path": "/usr/lib/python3/dist-packages/numpy/_core/umath.py",
+      "sha256": "b7f49020747b764305f95469f1d2b2ae838477dd28a8d9739a01b0687dbca96f"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_distributor_init.py": {
+      "bytes": 421,
+      "path": "/usr/lib/python3/dist-packages/numpy/_distributor_init.py",
+      "sha256": "14148976054795071ae41ad011560fa059ba2924c98481675ad59b1241214d2a"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_expired_attrs_2_0.py": {
+      "bytes": 3826,
+      "path": "/usr/lib/python3/dist-packages/numpy/_expired_attrs_2_0.py",
+      "sha256": "ccfdf511799bc3281c384cf27ad0c4a7e4712fd7147db51486df79eb368e49ff"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_globals.py": {
+      "bytes": 3091,
+      "path": "/usr/lib/python3/dist-packages/numpy/_globals.py",
+      "sha256": "9396559f351b28d48b3e667451163024de42ffbc48cdf30d69a4ac052acf4ee2"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_pytesttester.py": {
+      "bytes": 6328,
+      "path": "/usr/lib/python3/dist-packages/numpy/_pytesttester.py",
+      "sha256": "0e39582fcb8834dd9759ade79e55fa80f1aea0b8dcc750627bf3d0cdba767290"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/__init__.py": {
+      "bytes": 7188,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/__init__.py",
+      "sha256": "306e56bfd75cdd9c8e9837e2747e5c16dca47b234cefb02b0b8477516ed39fe6"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/_array_like.py": {
+      "bytes": 4188,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/_array_like.py",
+      "sha256": "10f6547c94a36a6bec589e91b39670c00ff916106961da227dc555b557163e7d"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/_char_codes.py": {
+      "bytes": 8764,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/_char_codes.py",
+      "sha256": "8f4ee7a64f3635bec8adadb3ed94e553751c38fc2dda033ba992ab3cb7634f8f"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/_dtype_like.py": {
+      "bytes": 3762,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/_dtype_like.py",
+      "sha256": "f0ce517a42ea7617848d63089f84676e4133b12ee309ab42893d03e6183ee777"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/_nbit.py": {
+      "bytes": 632,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/_nbit.py",
+      "sha256": "2926cac0e2adb686fee72b53e6f095907ac3327d181efca9b534f28ffe8061cc"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/_nbit_base.py": {
+      "bytes": 3058,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/_nbit_base.py",
+      "sha256": "9cf669b1096db91e41d22680605f6a0f685efe45e79acb2ffd185a50d16c5beb"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/_nested_sequence.py": {
+      "bytes": 2505,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/_nested_sequence.py",
+      "sha256": "b28d5a818187779803a3f201bef1ea041e65b2a19b1ea37f8a6c82e541d4f872"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/_scalars.py": {
+      "bytes": 944,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/_scalars.py",
+      "sha256": "2e15d8d814c799e60acde2197e98efb8c9fee5e38b8d4da7f73ef3d65e5b29ff"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/_shape.py": {
+      "bytes": 275,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/_shape.py",
+      "sha256": "e9c16ff8b6d2c86f6695f4813861b2ba5f50fc652b95c1d00bd2596be9b6d1c0"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_typing/_ufunc.py": {
+      "bytes": 156,
+      "path": "/usr/lib/python3/dist-packages/numpy/_typing/_ufunc.py",
+      "sha256": "1ce91a13eeb05747dddeb9876460b7f580072087fcb72be5cde903e32e064310"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_utils/__init__.py": {
+      "bytes": 3477,
+      "path": "/usr/lib/python3/dist-packages/numpy/_utils/__init__.py",
+      "sha256": "8559d9ec2d0c09235b330f99caaf8c282612b5a197e91cea14c9e787b79de1d1"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_utils/_convertions.py": {
+      "bytes": 329,
+      "path": "/usr/lib/python3/dist-packages/numpy/_utils/_convertions.py",
+      "sha256": "d3133175e2cece20e61ec44cffc96e121e12fa441d328320e86c4d0c36acebd9"
+    },
+    "/usr/lib/python3/dist-packages/numpy/_utils/_inspect.py": {
+      "bytes": 7436,
+      "path": "/usr/lib/python3/dist-packages/numpy/_utils/_inspect.py",
+      "sha256": "cc5b890011f4f03d4a82afde79c6240f53a0834397a75b78a2a8d9c4cd2474b9"
+    },
+    "/usr/lib/python3/dist-packages/numpy/dtypes.py": {
+      "bytes": 1312,
+      "path": "/usr/lib/python3/dist-packages/numpy/dtypes.py",
+      "sha256": "cee3f0802d228c5da80d100e27a23d24a85a26e857140ca00722d06a856d4f9e"
+    },
+    "/usr/lib/python3/dist-packages/numpy/exceptions.py": {
+      "bytes": 7800,
+      "path": "/usr/lib/python3/dist-packages/numpy/exceptions.py",
+      "sha256": "c75cfb0b6463ac3156f2d2dec1b663c8c890a24d16066e642ae44f23154b5238"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/__init__.py": {
+      "bytes": 3004,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/__init__.py",
+      "sha256": "cd81aea847cfaaaecb0db89da7162cf068023409a8278c50805bc5dd7289e518"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_array_utils_impl.py": {
+      "bytes": 1697,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_array_utils_impl.py",
+      "sha256": "1985a2c8da8b43b0c6512057cf46db47a000a994ad0c8c147bbb6c6d9fffd793"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_arraypad_impl.py": {
+      "bytes": 32296,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_arraypad_impl.py",
+      "sha256": "cf9fbe5d3f344dc9c365ecc756b7716ae252637c82e2f30375dec994efa1df3c"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_arraysetops_impl.py": {
+      "bytes": 41275,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_arraysetops_impl.py",
+      "sha256": "545760a456497322616053dc4e4fcb403fd2aea5faa68cbfb21b0b2af662832d"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_arrayterator_impl.py": {
+      "bytes": 7218,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_arrayterator_impl.py",
+      "sha256": "1ed3800c81ee1bd0036db3138268783ff9ae91ed55fbc13e14d10eddb54e18f0"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_datasource.py": {
+      "bytes": 22731,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_datasource.py",
+      "sha256": "ce4f956e7e099431c455adc37ba0373608e79e2cd2262f8717466fbc0e98228e"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_format_impl.py": {
+      "bytes": 36865,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_format_impl.py",
+      "sha256": "cdc437c57c4f7fb7a992db18adc7416c83ee38287d38f575837801ea085fe2b1"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_function_base_impl.py": {
+      "bytes": 196425,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_function_base_impl.py",
+      "sha256": "0191b2376f44730e0b46e5354cd51c3c2edc5473bdc9ee1b27d15023b9ff1b07"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_histograms_impl.py": {
+      "bytes": 38432,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_histograms_impl.py",
+      "sha256": "52dbbb68041ced9a6c1e7ff4e288149d9ab565c7477e2a5cabd791abcd7ba155"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_index_tricks_impl.py": {
+      "bytes": 32186,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_index_tricks_impl.py",
+      "sha256": "83b369e04f001bdb20ca2f474d482f38cd3ca489408ff72f5f0e1c73b36b5392"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_iotools.py": {
+      "bytes": 30876,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_iotools.py",
+      "sha256": "d23b69be99792feff5383236d45fb58b5f6dd5edcbfbac09c517750922dec0bd"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_nanfunctions_impl.py": {
+      "bytes": 71949,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_nanfunctions_impl.py",
+      "sha256": "71d393edd6308ef52923d8841d3af0cdb6ed2a13fd65980e08c8ab4c17983d49"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_npyio_impl.py": {
+      "bytes": 99277,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_npyio_impl.py",
+      "sha256": "92e71acf00ae7e1e26370102c99c447abc6ca9afc6c50333d6462e65444323cb"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_polynomial_impl.py": {
+      "bytes": 44134,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_polynomial_impl.py",
+      "sha256": "4d68aa946dd60daf7bb5acb1402125b590fd4cd854c85a6bccbfd499decbc6ca"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_scimath_impl.py": {
+      "bytes": 15692,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_scimath_impl.py",
+      "sha256": "400538b8cfc837356a093b3e013132cb526144497fc03267ff2814ef962d7e01"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_shape_base_impl.py": {
+      "bytes": 39479,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_shape_base_impl.py",
+      "sha256": "e6f914f6b3cec0abd273b4f3c5d7d6b4cd3cb95d26d798873d3c5ba9c638ece7"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_stride_tricks_impl.py": {
+      "bytes": 18025,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_stride_tricks_impl.py",
+      "sha256": "cb7531a778c5cc3c26210d77ecddb36a9efebd6fe338d5109979db7eaaeceb40"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_twodim_base_impl.py": {
+      "bytes": 33925,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_twodim_base_impl.py",
+      "sha256": "de738bbc20fa71f33a303de8dfcd45e3c181f29a2ab1418308339094e0505e66"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_type_check_impl.py": {
+      "bytes": 19221,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_type_check_impl.py",
+      "sha256": "59e55f5b3ff42a5bdbd8affa974c789c7c070703d881f7317998a757f769fe6c"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_ufunclike_impl.py": {
+      "bytes": 6309,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_ufunclike_impl.py",
+      "sha256": "d1e7a67ff11894b9926b88a736bde2b89d5ea1332a2f2211d27e9d4329a06b76"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_utils_impl.py": {
+      "bytes": 23853,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_utils_impl.py",
+      "sha256": "5ed678126f110e6b0858e79888daa434203ac6d484e2231a6b60235e54a2083d"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/_version.py": {
+      "bytes": 4851,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/_version.py",
+      "sha256": "e1d52b73d26cd0a3c443969da18291e5d9cfe1f7e3083b4950a3ea70c6aec18e"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/array_utils.py": {
+      "bytes": 144,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/array_utils.py",
+      "sha256": "5db732849f52d0894d9cff4dcbacb280b30400259650f34e53cbdebe3d531292"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/format.py": {
+      "bytes": 477,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/format.py",
+      "sha256": "9e9274789853eee28d2b96b49423067e226ff91e23c8d86220f7996c970d5c1b"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/introspect.py": {
+      "bytes": 2749,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/introspect.py",
+      "sha256": "bbec207ccb98b7c188dc09d135d5ece23e30f5e353b1ace5aab6b34be3fb80a0"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/mixins.py": {
+      "bytes": 7200,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/mixins.py",
+      "sha256": "29f7fbe9272981657772bba2708f40edae337c19c65665edc10cccceee710c4a"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/npyio.py": {
+      "bytes": 68,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/npyio.py",
+      "sha256": "79a3ef7c7192cd413bd132471cb3823c85fd1b98a132e0447b1cbafcf36127d4"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/scimath.py": {
+      "bytes": 169,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/scimath.py",
+      "sha256": "aa315a41eab4cc4225ee02aa3a16a3fef9820bf29a15dc9398774b514912a792"
+    },
+    "/usr/lib/python3/dist-packages/numpy/lib/stride_tricks.py": {
+      "bytes": 88,
+      "path": "/usr/lib/python3/dist-packages/numpy/lib/stride_tricks.py",
+      "sha256": "c74fc17f097270102547706fa714e775e3fde9d1c14ff7c049b9134d3cc16202"
+    },
+    "/usr/lib/python3/dist-packages/numpy/linalg/__init__.py": {
+      "bytes": 2124,
+      "path": "/usr/lib/python3/dist-packages/numpy/linalg/__init__.py",
+      "sha256": "ee956f17038914a380ac6794b3a30d8f730daaab31ef1c74beddbfedabcd020e"
+    },
+    "/usr/lib/python3/dist-packages/numpy/linalg/_linalg.py": {
+      "bytes": 115106,
+      "path": "/usr/lib/python3/dist-packages/numpy/linalg/_linalg.py",
+      "sha256": "eab0bbee9c8758d387934dc32849f01deceb50261d02e22d41f03ad6ff2562cc"
+    },
+    "/usr/lib/python3/dist-packages/numpy/linalg/_umath_linalg.cpython-314-x86_64-linux-gnu.so": {
+      "bytes": 126592,
+      "path": "/usr/lib/python3/dist-packages/numpy/linalg/_umath_linalg.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "31f694e81c9c35a59979e5cf00cf52b5724830564761bcf535f48879e0ea9a98"
+    },
+    "/usr/lib/python3/dist-packages/numpy/linalg/linalg.py": {
+      "bytes": 585,
+      "path": "/usr/lib/python3/dist-packages/numpy/linalg/linalg.py",
+      "sha256": "e8d8a63faf2d61ad2a051825587f3bfed3a1dac72c86d0e97307ef06f99de8fa"
+    },
+    "/usr/lib/python3/dist-packages/numpy/matrixlib/__init__.py": {
+      "bytes": 243,
+      "path": "/usr/lib/python3/dist-packages/numpy/matrixlib/__init__.py",
+      "sha256": "52de88a9f8ee03e930c28e8704e6008058d75c2fe1ed857fdc7c83b0a33bd9d9"
+    },
+    "/usr/lib/python3/dist-packages/numpy/matrixlib/defmatrix.py": {
+      "bytes": 30875,
+      "path": "/usr/lib/python3/dist-packages/numpy/matrixlib/defmatrix.py",
+      "sha256": "c29c3a95953d5faaa9f30009a240d7b76441acbd5e5ea96606dfa88c8c18ce55"
+    },
+    "/usr/lib/python3/dist-packages/numpy/version.py": {
+      "bytes": 293,
+      "path": "/usr/lib/python3/dist-packages/numpy/version.py",
+      "sha256": "e5acbe1a666da629f581c40a2c09d54229c7aa918f3a1d567dbac0829c807472"
+    }
+  },
+  "numpy_version": "2.3.5",
+  "process": {
+    "affinity": [
+      0
+    ],
+    "cpu_count": 32,
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "nice": 15,
+    "pid": 1487677,
+    "process_status": {
+      "Threads": "1",
+      "VmPeak": "464360 kB",
+      "VmRSS": "125856 kB"
+    },
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "python": {
+    "bytes": 7477160,
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "runtime_job_id": "1a2b2ec687b-d253-3087b"
+}

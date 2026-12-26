@@ -1,0 +1,335 @@
+--- v1/DESIGN_ZH.md
++++ v2/DESIGN_ZH.md
+@@ -1,48 +1,35 @@
+-# 固定 Hepta 提交的一次性隔离获取器
+-
+-## 目标与状态
+-
+-本候选只准备获取源码。目标是正常 GitHub connector 已直接确认的 `TrillionniumFoundation/Hepta@efc25976cddc127aca6ec763aea404a723adc7e1`，固定树为 `afcb128d7e718332bf4995105c331b1ed75b969c`。递归树非截断：4,515 blobs、133,077,868 B，无 symlink/submodule。候选尚未执行、AST/compile、fetch、checkout、Hepta/Z3 导入、SMT 或 native 调用。
+-
+-此前两批正常只读 job 仅在 12 个已观察目录内查找，未识别可用 Git 仓，不证明全宿主不存在。本获取器不继续扫描。来源证据为不可变包 `9ee9583bfacf2dd9dd6b690d342fafed6d41dddc`，不是重建旧 checkout。
+-
+-## 独立目录与正常认证
++# 固定 Hepta 提交的隔离获取 v2：仅资源和任务身份修订
+ 
+-固定目标为 `/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1/Hepta`，证据为 `/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1/first_acquisition_v1`。根需先正常物化已发布源码、创建 task parent；repo 和 evidence 两目录必须均不存在。任一存在直接拒绝，禁止删除、换名或重试。脚本只创建新仓对象、FETCH_HEAD 和 detached HEAD，不访问其他仓 remote/ref 或修改既有工作树。
++## 已发生事实与本候选状态
+ 
+-Git executable 来自正常 PATH，实际 realpath/SHA 在准入记录并于结束复核。依次 init、固定完整 SHA 的一次 depth=1 fetch、detach checkout，不获取可变 branch 代替固定 SHA。调用者传入的 source commit 只是来源关联，须由根实际发布/回读，不是程序独立证明 Git 发布成功。
++本候选尚未运行、AST/compile、fetch、checkout、Hepta/Z3 导入、SMT 或 native 调用。它基于已发布 `4bf0efd98e127f967fa19c9b43bbd3c56bedee36` 的九文件获取器，旧 SOURCE_MANIFEST 为 `c111632386f3fbad68488c75ee1474c8333728fa76c26728dba3606af7fd96b2`。旧九文件逐成员 bytes/SHA 已从不可变 Git 原文复核；旧目录和全部原件不改。
+ 
+-URL 固定为 `https://github.com/TrillionniumFoundation/Hepta.git`。不禁止正常系统 credential helper，不读取/输出/搬运 credential 配置或 token；保留正常配置，让 Git 按既有协议使用 helper。设置 GIT_TERMINAL_PROMPT=0 避免终端输入阻塞。不调用 OAuth、登录、keyring 修复或替代端点；正常网络/认证失败立即进入保全。单次 Git 内部 HTTPS/helper 行为包含在实际墙钟内，不声称底层只有一个 socket 请求。
++旧作业 `1a2b0772ae5-d253-2bdcc` 的原 `03_fetch.RETURNED.json` 表明：一次 Git fetch 已启动，在 269.9614200599026 s 因 270 s 内部期限抛 TimeoutError，本任务终止自己创建的 child group，returncode=-9；原 EXECUTION work_completed=false。原 receipt 留存 20,897,240 B/32 成员完整原档，SHA256 `4945e005564c59f9977ea5e7ed10febecaf01c1f291c30e66cd38725c2b866dd`。本次实际只读回三份小原文及其 SHA，没有重读或修复这个原 ZIP。父代理另已核临时 pack 为 20,832,255 B、Git trailer 不匹配：不作为完整仓、不尝试恢复或导入。
+ 
+-对 Git repository 定位到其他目录的环境变量以及 raw tracing 变量做 names-only 拒绝，不读取被拒绝变量的值。保持 HEPTA_RUNTIME_JOB_ID 原值及父进程前后相等，子进程收到同一值；它仅为作业关联，不是认证证明。其他 HEPTA_* 按已审 helper 在读值前拒绝。无 env_clear、unset、owner 替换或服务重启。
++新配置宿主发现只是有界只读证据：两个泛 Hepta 项目名扫描触及自身上限，未核到目标提交；五个宿主的精确 Hepta/hepta 常见目录检查也未核到目标候选。不能据此声明宿主全局不存在。当前正常 HIA describe 返回的是既有历史失败 operation；不将其旧路径错误当作新的当前文件检查。查找没有执行新 fetch/checkout/Hepta/Z3 或科学。
+ 
+-新仓调用明确 git-dir/work-tree；禁用 hooks、fsmonitor、auto gc/maintenance、replace/lazy objects、外部 attributes 文件，避免新获取顺便执行 hook 或后台维护。保留系统 credential helper。正常 HTTPS 是唯一协议，禁用 HTTP redirect；原根 .gitattributes 已读，仅有 text/eol/whitespace 规则。不会更改系统 Git 配置。
++## 唯一执行语义变化
+ 
+-## 实际字节验收
++`acquire_once.py` 只有七处精确替换：内部总工作截止 270→1800 s；新 TASK、OUTPUT、archive、receipt 路径；结果 schema v2；所记录正常 host 硬 timeout 300→1860 s。原 `status --porcelain=v1` 保持原字。全部 Git argv、credential 行为、环境身份拒绝、逐阶段原件保全、每文件实际 Git SHA1/SHA256、固定提交/tree、八个 HIA base identity、完整 clean-worktree 验收及所有非时间 cap 都保持原字。
+ 
+-仅 exit 0 或空 status 不足以通过。原 stdout/stderr 与 return record 都先保存，再验收：
++1800 s 是一个明确上限，不是人为等待；1860 s 由正常 h supervisor 请求为硬外层上限。旧 270 s 只证明本次正常获取在原期限内未完成，没有证明其余时间需求、吞吐稳定性或服务端原因。本候选不声称 1800 s 必定足够；若仍不能完成，保存这一版本首次失败，不再自动换 key/目录重投。父 I/O、调度和归档不是硬实时，60 s 差额不是可保证的收尾时间；外层可能只留下已持久化前缀。
+ 
+-1. 保存 cat-file 的原 commit 对象，以 Git commit header 重算 SHA1，必须等于固定 SHA，tree 行也精确相等。
+-2. HEAD 和 HEAD^{tree} 原回复分别等于固定值。
+-3. 保存完整 NUL 分隔 ls-tree，严格接受 100644/100755 blob 路径，无重复、逃逸或 .git 路径。
+-4. 整个 checkout 排除自身 .git 后恰好具有这些文件。逐一 O_NOFOLLOW 打开单链接 regular file，检查执行位及读取前后 inode/size/mtime；以 Git blob header（后接 NUL）和实际字节重算 SHA1，另存 SHA256。
+-5. 4,515 文件、133,077,868 B 一致；核对八个已审 HIA 源的长度/SHA256/Git blob。
+-6. 最后保存并核空的全 untracked porcelain 状态，检查 Git executable 未变。
++唯一入口是新的 `/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2`，key 为 `hia-efc259-isolated-acquisition-29c21622-20261225-v2`。它是旧已知失败之后的新版本，`retry_count=0` 仅表示本版本 wrapper 不重试，不抹除旧获取尝试。新 repo/evidence 若已存在立即拒绝；不检查、读取、复制、接续或删除旧 repo/partial pack。
+ 
+-SHA1 仅用于 Git 既有对象身份与功能一致性。取得的是浅仓：完整固定 tracked tree，不声称完整历史。后续环境捕获须使用实际新路径并重新验证合同，本次成功不授权 Hepta 导入或运行。
++## 不变的完整身份门
+ 
+-## 资源边界
++目标 `TrillionniumFoundation/Hepta@efc25976cddc127aca6ec763aea404a723adc7e1`，tree `afcb128d7e718332bf4995105c331b1ed75b969c`；非截断 API 树 4,515 blobs、133,077,868 B、无 symlink/submodule。取得的是 shallow history 下完整 tracked tree，不是把八文件 archive 宣称成完整 Git checkout。
+ 
+-正常 h 外层固定 300 s、100% CPU、1 GiB MemoryMax、nice 15。ADMISSION 分开 requested host 配额和实际 getrlimit；根须直接读正常 h 请求/终态，requested 字段不是实际宿主证明。
++正常 PATH Git realpath/SHA 记录前后绑定。固定 HTTPS URL、固定完整 commit SHA、一次 depth=1 fetch，不改 remote/服务 owner/系统配置，不使用 raw SSH、替代端点或缓存凭据。普通系统 credential helper 保留，禁止终端提示；不读取、输出或拷贝 credential 配置/secret。已有 relocate/trace 名称拒绝、HEPTA_RUNTIME_JOB_ID 唯一 job 身份及父子前后检查不变。
+ 
+-入口 270 s 为内部工作准入/等待截止。Popen 紧前再检查；运行中每至多 0.5 s 轮询及累计目录扫描，失败仅终止本次 own child group。父 I/O 和调度非硬实时，硬外层来自正常 h；硬杀可只留此前已存在前缀。
++原九阶段顺序及全部文件核对不变：版本、init、fetch、detach checkout、原 commit 对象 SHA、HEAD、tree、完整 NUL ls-tree、4,515 个实际文件内容/模式/数量/总字节与八源身份、最后全 untracked 空状态。不能用 API 文本 snapshot、修改 HEAD、稀疏文件或损坏 pack 绕过它。Git SHA1 仅用于既有对象身份的一致性检查，不涉及密码分析。
+ 
+-至少 1 GiB free 是开始条件，不是磁盘预留。repository+evidence 的 512 MiB 和 32,768 entry 是监测及返回后准入门，不是磁盘配额：一次读写及扫描之间可能跨门；观察到即终止并保留前缀，不通过。完整原 ZIP 另有 514 MiB 门，不会删原文件以适应门。跨 512 MiB 后完整 archive 验收可能拒绝，此时仅能保存原目录与失败回执，不能声称完整归档。
++## 不变的资源和失败边界
+ 
+-## 首次失败与原件
++100% CPU、1 GiB MemoryMax、nice15、至少 1 GiB 开始 free；repo+evidence 512 MiB、32,768 entries、每 tracked file 16 MiB、完整 ZIP 514 MiB。文件门是监测/返回准入，不是预分配磁盘额度；超门时留失败/前缀，不截断原件。每至多 .5 s 轮询 child 与目录，内部期限只终止本任务 own process group。开始后没有第二次 fetch 或自动重投。
+ 
+-每步保留 INTENT、两原 streams 和 RETURNED；先尝试两 stream 的 fsync/close/哈希及返回记录，再检查 return code，各动作独立尝试。保存 spawn attempt/success/returncode/elapsed，仅计九个选定的顶层 Git 调用，不把 helper 内部子进程说成未发生。
++全部 INTENT、stdout/stderr、RETURNED 在判断 code 前原样保留，finally 独立尝试 job-after、failure、EXECUTION、manifest、完整 original ZIP、receipt。完整 archive 仍需逐成员 SHA/CRC 验证；任何保全失败都使最终不通过。根须再核实际 h exit0、complete/durable streams、无 finalization error；source 内 passed 不能替代外层事实。
+ 
+-外层失败、job-after、EXECUTION、FILE_MANIFEST、完整 archive、receipt 各自尝试。任何错误使最终 passed=false。RESULT 的 work_completed 不是整个作业成功证明；根还须读实际 h exit 0、完整 durable logs、无 finalization 错误及原 ZIP。
++## 执行前与成功后的范围
+ 
+-原 archive 包含新仓 .git/工作树与 evidence 当时可保留的全部 regular files；逐成员重读核 SHA，源 snapshot 一起保留。不保证工具未持久化的瞬时内存、已删除临时文件或硬杀后的未落盘内容。候选不改变既有结果或失败原件。
++此包只交源码和合同。根完整审查、发布不可变源并逐字回读后，才可静态物化到新 source、创建新 task parent 并提交一次正常 h 获取；实际 source commit/MF 由发布填入。当前 0 新 acquisition 执行。获取成功也不自动授权 overlay、环境捕获、Hepta/Z3 导入、SMT 或任何 native 科学资格；后续仍按其独立冻结合同准入。
+--- v1/PLAN_FIXED.json
++++ v2/PLAN_FIXED.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.fixed-commit-acquisition.plan.v1",
++  "schema": "hepta.fixed-commit-acquisition.plan.v2",
+   "status": "SOURCE_ONLY_NOT_EXECUTED",
+   "target": {
+     "repository": "TrillionniumFoundation/Hepta",
+@@ -13,10 +13,10 @@
+   },
+   "paths": {
+     "source": "PUBLISHED_SOURCE_DIRECTORY",
+-    "repository": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1/Hepta",
+-    "evidence": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1/first_acquisition_v1",
+-    "archive": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1/first_acquisition_v1.original.zip",
+-    "receipt": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1/first_acquisition_v1.receipt.json"
++    "repository": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/Hepta",
++    "evidence": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/first_acquisition_v2",
++    "archive": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/first_acquisition_v2.original.zip",
++    "receipt": "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/first_acquisition_v2.receipt.json"
+   },
+   "invocation": {
+     "host": "rog",
+@@ -31,13 +31,13 @@
+       "--source-manifest",
+       "ACTUAL_SOURCE_MANIFEST_SHA256",
+       "--output",
+-      "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1/first_acquisition_v1"
++      "/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2/first_acquisition_v2"
+     ],
+-    "idempotency_key": "hia-efc259-isolated-acquisition-29c21622-20261225-v1",
++    "idempotency_key": "hia-efc259-isolated-acquisition-29c21622-20261225-v2",
+     "env": {}
+   },
+   "resources": {
+-    "normal_host_timeout_seconds": 300,
++    "normal_host_timeout_seconds": 1860,
+     "cpu_quota_percent": 100,
+     "memory_max_bytes": 1073741824,
+     "nice": 15,
+@@ -46,7 +46,7 @@
+     "original_zip_admission_bytes": 538968064,
+     "max_directory_entries": 32768,
+     "individual_tracked_file_bytes": 16777216,
+-    "cooperative_work_deadline_seconds_from_entry": 270,
++    "cooperative_work_deadline_seconds_from_entry": 1800,
+     "child_poll_seconds": 0.5,
+     "own_group_kill_wait_seconds": 5,
+     "parent_io_hard_preemption": false,
+@@ -100,5 +100,32 @@
+   "no_existing_repository_or_ref_mutations": true,
+   "no_shared_runtime_or_auth_guard_changes": true,
+   "success_scope": "An isolated shallow Git checkout and its actual byte identities. No HIA environment capture, patch application, compiler/SMT/native qualification or authority follows automatically.",
+-  "execution_performed": false
++  "execution_performed": false,
++  "previous_attempt": {
++    "source_commit": "4bf0efd98e127f967fa19c9b43bbd3c56bedee36",
++    "source_manifest_sha256": "c111632386f3fbad68488c75ee1474c8333728fa76c26728dba3606af7fd96b2",
++    "job_id": "1a2b0772ae5-d253-2bdcc",
++    "stage": "03_fetch",
++    "child_returncode": -9,
++    "recorded_fetch_wall_seconds": 269.9614200599026,
++    "recorded_work_wall_seconds": 270.01276976405643,
++    "work_completed": false,
++    "partial_pack_bytes_reported_by_parent": 20832255,
++    "pack_trailer_match_reported_by_parent": false,
++    "prior_directory_read_or_reused_by_candidate": false
++  },
++  "resource_revision": {
++    "type": "prospective_new_bounded_acquisition_after_known_failure",
++    "new_task_directory": true,
++    "new_evidence_directory": true,
++    "new_key": true,
++    "wrapper_retry_count": 0,
++    "normal_https_url_and_fixed_sha_unchanged": true,
++    "full_tracked_tree_verification_unchanged": true,
++    "work_budget_is_maximum_not_deliberate_wait": true,
++    "ordinary_hard_host_timeout_required": true,
++    "maximum_inferred_transfer_time_claimed": false,
++    "pack_or_auth_policy_recovery_attempted": false,
++    "scientific_run": false
++  }
+ }
+--- v1/SOURCE_MANIFEST.json
++++ v2/SOURCE_MANIFEST.json
+@@ -1,25 +1,25 @@
+ {
+-  "schema": "hepta.fixed-commit-acquisition.source-manifest.v1",
++  "schema": "hepta.fixed-commit-acquisition.source-manifest.v2",
+   "files": {
+     "BASE_SOURCE_IDENTITIES.json": {
+       "bytes": 1968,
+       "sha256": "c12c0e4e4dfc1c13eb2d05566a82baf96c5059c9472c7a7020b076935704810b"
+     },
+     "DESIGN_ZH.md": {
+-      "bytes": 5766,
+-      "sha256": "13c410418b80b881a3a67d88e736ce8942076db6469e53a49043d032e04796bc"
++      "bytes": 5397,
++      "sha256": "875cbde2fd2fb22f1f3201dadce5fe7160e102e0e53826a72eb3145c3a13dee3"
+     },
+     "PLAN_FIXED.json": {
+-      "bytes": 4560,
+-      "sha256": "c1c79e86820f9d42bb57fc1565646c08753b5a7d83d9e95999c09d2ab37b3d39"
++      "bytes": 5715,
++      "sha256": "ee97de6189048052d096069987f26aee6240b99a5dce0e8b62f842fe7c37b357"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 1219,
+-      "sha256": "ab7ae4b42cc73b6f6ac9e43e372857fb598799bf27bc452eabce8e15ddef4a7c"
++      "bytes": 2538,
++      "sha256": "ca7cffe6f37954ded863f17191070b07e5967323e42036b4529eb7aaac2f01c3"
+     },
+     "acquire_once.py": {
+-      "bytes": 15972,
+-      "sha256": "a3c2d0f45e35f23472d4c7c486b2eb619214806c94cab754be64dadc8c1f0c6d"
++      "bytes": 15974,
++      "sha256": "e299499971b262e7d9f58c2b84f2e2c101912544d2ff478af5bce9b2c91618fd"
+     },
+     "acquisition_io.py": {
+       "bytes": 4654,
+--- v1/SOURCE_PROVENANCE.json
++++ v2/SOURCE_PROVENANCE.json
+@@ -1,25 +1,72 @@
+ {
+-  "schema": "hepta.fixed-commit-acquisition.source-provenance.v1",
+-  "prior_readonly_packet": "9ee9583bfacf2dd9dd6b690d342fafed6d41dddc",
++  "schema": "hepta.fixed-commit-acquisition.source-provenance.v2",
++  "base_source_commit": "4bf0efd98e127f967fa19c9b43bbd3c56bedee36",
++  "base_source_manifest_sha256": "c111632386f3fbad68488c75ee1474c8333728fa76c26728dba3606af7fd96b2",
+   "target_repository": "TrillionniumFoundation/Hepta",
+   "target_commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+   "target_tree": "afcb128d7e718332bf4995105c331b1ed75b969c",
+-  "tree_api": "https://api.github.com/repos/TrillionniumFoundation/Hepta/git/trees/afcb128d7e718332bf4995105c331b1ed75b969c?recursive=1",
+-  "actual_tree_response_sha256": "8c42dea0ac29fed9644035cd62e4cbc36b7105e10a528d1956015e424b1a3c17",
+-  "original_job_helper": {
+-    "source_packet": "4a685a7c3abbade22f44efc8142ec4326ff3d3da",
+-    "file": "runtime_job_identity.py",
+-    "bytes": 2016,
+-    "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689",
+-    "unchanged": true
+-  },
+-  "deployment_precursor": "2f8d23f0affaba57f7d75cfe5a1ea08aec543d16",
+-  "base_sources_origin": "SOURCE_MANIFEST-bound BASE_SOURCE_AUDIT from original e918 and unchanged metadata r2 packet4a685a",
+-  "original_shared_service_changed": false,
++  "target_tree_response_sha256": "8c42dea0ac29fed9644035cd62e4cbc36b7105e10a528d1956015e424b1a3c17",
++  "unchanged_helpers": [
++    {
++      "path": "BASE_SOURCE_IDENTITIES.json",
++      "bytes": 1968,
++      "sha256": "c12c0e4e4dfc1c13eb2d05566a82baf96c5059c9472c7a7020b076935704810b"
++    },
++    {
++      "path": "acquisition_io.py",
++      "bytes": 4654,
++      "sha256": "16eaf06eaa934f80c309413cb461ec09550832178f2519416bc5e3c1e5a6b665"
++    },
++    {
++      "path": "runtime_job_identity.py",
++      "bytes": 2016,
++      "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689"
++    },
++    {
++      "path": "tracked_bytes.py",
++      "bytes": 3996,
++      "sha256": "f75e47976ae545c8523a903ff7c0f34874e996b3fe33ece6376d1f488f84eb3d"
++    }
++  ],
++  "prior_failure_small_files": [
++    {
++      "filename": "03_fetch.RETURNED.json",
++      "bytes": 1674,
++      "sha256": "f973f3c27ffc2963236adcb4027d6921a14b20b12aa1e97fb35ae61fe8c9a98d",
++      "read_method": "normal h_read_multiple_files",
++      "complete": true
++    },
++    {
++      "filename": "EXECUTION.json",
++      "bytes": 2105,
++      "sha256": "2bc5812e7501121309f6071f49dd742b7fb119ed5f4d85b301221a8cd5959f4d",
++      "read_method": "normal h_read_multiple_files",
++      "complete": true
++    },
++    {
++      "filename": "first_acquisition_v1.receipt.json",
++      "bytes": 3840,
++      "sha256": "40bfe2eb007de931de82f6340effa1c1a166484c2cb030855f9939afc9ebce20",
++      "read_method": "normal h_read_multiple_files",
++      "complete": true
++    }
++  ],
++  "bounded_discovery_sources": [
++    {
++      "git_blob": "5767f5c81d45c815b897cb2ac34bcfcb19705c8b",
++      "sha256": "37df032ec361f1fc41331fef2ce415bbeca1ce7d60e6991300bc0f32b3c5f0ec"
++    },
++    {
++      "git_blob": "20d1c91c584bec00b2a72e3c51d11610b4025d4b",
++      "sha256": "b1c9ae8e12e6a725680949102f049bda6912c879716a834378b04748195959ae"
++    }
++  ],
++  "existing_shared_service_changed": false,
++  "prior_failed_source_or_results_changed": false,
+   "source_only": true,
+   "ast_or_compile_run": false,
+-  "git_fetch_run": false,
++  "new_git_fetch_run": false,
+   "solver_calls": 0,
+-  "root_publication_commit": null,
+-  "hia_native_calls": 0
++  "hia_native_calls": 0,
++  "root_publication_commit": null
+ }
+--- v1/acquire_once.py
++++ v2/acquire_once.py
+@@ -15,11 +15,11 @@
+ import traceback
+ 
+ ENTERED = time.monotonic()
+-DEADLINE = ENTERED + 270
++DEADLINE = ENTERED + 1800
+ HERE = Path(__file__).resolve().parent
+-TASK = Path("/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v1")
++TASK = Path("/home/qian-qi/work/ndu-hia-efc259-clean-29c21622-20261225-v2")
+ REPO = TASK / "Hepta"
+-OUTPUT = TASK / "first_acquisition_v1"
++OUTPUT = TASK / "first_acquisition_v2"
+ COMMIT = "efc25976cddc127aca6ec763aea404a723adc7e1"
+ TREE = "afcb128d7e718332bf4995105c331b1ed75b969c"
+ URL = "https://github.com/TrillionniumFoundation/Hepta.git"
+@@ -143,7 +143,7 @@
+         raise ValueError("fixed evidence or repository already exists; no retry")
+     root.mkdir(exist_ok=False)
+     roots = {"evidence": root, "repository": REPO}
+-    state = {"schema": "hepta.isolated-git-acquisition.v1", "source_commit": args.commit,
++    state = {"schema": "hepta.isolated-git-acquisition.v2", "source_commit": args.commit,
+              "source_manifest_sha256": args.source_manifest, "repository": str(REPO),
+              "target_commit": COMMIT, "target_tree": TREE, "url": URL,
+              "work_completed": False, "retry_count": 0,
+@@ -178,7 +178,7 @@
+             **state, "runtime_job": job, "git_executable": str(git),
+             "git_identity": git_identity, "base_python_sha256": BASE_SHA,
+             "actual_free_bytes": shutil.disk_usage(root).free,
+-            "requested_host_limits": {"timeout_seconds": 300, "cpu_quota_percent": 100,
++            "requested_host_limits": {"timeout_seconds": 1860, "cpu_quota_percent": 100,
+                                       "memory_max_bytes": 1 << 30, "nice": 15},
+             "actual_process_rlimits": {name: list(resource.getrlimit(getattr(resource, name)))
+                 for name in ("RLIMIT_AS", "RLIMIT_CPU", "RLIMIT_FSIZE", "RLIMIT_NOFILE", "RLIMIT_CORE")},
+@@ -268,7 +268,7 @@
+                 errors.append(row)
+                 print(json.dumps(row), file=sys.stderr, flush=True)
+         try:
+-            archive = io.archive(roots, TASK / "first_acquisition_v1.original.zip")
++            archive = io.archive(roots, TASK / "first_acquisition_v2.original.zip")
+         except BaseException as exc:
+             row = {"phase": "archive", "type": type(exc).__name__, "message": str(exc)}
+             errors.append(row)
+@@ -279,7 +279,7 @@
+                    "wall_seconds_before_receipt": time.monotonic() - ENTERED,
+                    "scientific_qualification_or_overlay_authorized": False}
+         try:
+-            io.write_json(TASK / "first_acquisition_v1.receipt.json", receipt)
++            io.write_json(TASK / "first_acquisition_v2.receipt.json", receipt)
+         except BaseException as exc:
+             row = {"phase": "receipt", "type": type(exc).__name__, "message": str(exc)}
+             errors.append(row)

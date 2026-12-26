@@ -1,0 +1,43 @@
+{
+  "schema": "natural400.minimal-codec-root-source-review.v1",
+  "source_manifest_sha256": "bb86a166619671dead48a4d591941b30269b057605eca4ea7330895410082b8d",
+  "all_six_source_bytes_verified": true,
+  "full_manual_source_review": [
+    "build_codec_environment.py",
+    "codec_probe.py",
+    "fresh_io.py",
+    "CODEC_INSTALL_PLAN.json",
+    "RUN_FIRST_BUILD.md",
+    "SOURCE_MANIFEST.json"
+  ],
+  "actual_static": {
+    "job_id": "1a2b2f2701f-d253-30935",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "stdout_bytes": 463,
+    "stderr_bytes": 0,
+    "AST_compile": 3,
+    "candidate_imports": 0,
+    "installs": 0
+  },
+  "review": [
+    "Pinned existing OS pip wheel is distinct from the unavailable PyPI wheel.",
+    "Creates only a fresh owned venv, copies exactly three verified local wheels, and invokes offline pip with no index/dependency resolution and exact hashes.",
+    "The installer has a socket audit guard; probe binds copied interpreter, exactly av/NumPy/pip, native modules, mapped libraries and installed file inventory.",
+    "All child raw streams and final archive failures must agree with the authoritative normal terminal status before use.",
+    "No annotation, media GET, decode, encoder or scientific call occurs in this build profile."
+  ],
+  "resource_limits": {
+    "normal_seconds": 420,
+    "child_seconds": [
+      60,
+      180,
+      60
+    ],
+    "cpu_quota_percent": 100,
+    "memory_bytes": 2147483648,
+    "nice": 15
+  },
+  "remaining_scope": "Actual codec installation and separate Range source/first real-media qualification remain open."
+}

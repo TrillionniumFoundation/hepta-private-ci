@@ -1,0 +1,75 @@
+{
+  "execution_identity": "weighted_root_control_418b8fb2f8fc_public_synthetic_v1",
+  "profile": "hepta.qvi.weighted-visible-control.v1.h1.eta4.floor1_16.cap40",
+  "scientific_execution_started_when_frozen": false,
+  "fixture": "weighted_control_qualification_support.fixture",
+  "contexts": 2,
+  "target_components_per_context": 3,
+  "state_coordinates": 400,
+  "parameters": 9,
+  "budget": 40,
+  "initial_units": 1,
+  "refinement_units": 18,
+  "emit_units": 3,
+  "selected_kernel_tariff_units": 1,
+  "original_profile_modified": false,
+  "gradient_seed": 41820261225,
+  "difference_steps": [
+    2e-05,
+    7e-06
+  ],
+  "difference_tolerance": 2e-07,
+  "difference_comparisons": 48,
+  "difference_direction_recipe": "two normalized seeded directions per nine blocks, three body slices, three observed-only directions",
+  "omitted_chain_controls": [
+    "omit_actor_score",
+    "omit_actor_state",
+    "omit_preference_state",
+    "omit_visible_kernel_state",
+    "omit_child_carry",
+    "omit_initial_deposition",
+    "omit_law_input"
+  ],
+  "negative_control_steps": [
+    2e-05,
+    7e-06
+  ],
+  "negative_control_minimum_error": 1e-10,
+  "negative_control_minimum_ratio_to_complete_error": 20,
+  "lazy_complete_executions": 42,
+  "lazy_comparison_tolerance": 1e-12,
+  "admission_rejections": 19,
+  "cdf_boundary_cases": 3,
+  "billed_real_overflow_failures": 2,
+  "decimal_precision": 80,
+  "decimal_cubic_bisections": 260,
+  "decimal_node_root_tolerance": 2e-11,
+  "training": {
+    "method": "raw SGD",
+    "normalize_gradient": false,
+    "anchor_vjp_calls": 1,
+    "independent_steps_from_same_anchor": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "eligibility": "NDU > baseline+1e-10 AND external_net_CE >= baseline+1e-10",
+    "selection": "maximum NDU, lowest fixed index on ties, else baseline",
+    "update_only_original_nine_blocks": true,
+    "all_failures_and_candidates_retained": true
+  },
+  "laws": {
+    "synthetic_innovation_weights_frozen": true,
+    "executed_innovation_matches_kernel": true,
+    "target_map_weights_frozen": true,
+    "target_map_reads_only_raw_observed": true,
+    "external_feedback_prediction_law_claimed": false
+  },
+  "private_inputs": false,
+  "old_benchmark_data": false,
+  "natural_media": false,
+  "rigorous_outward_rounding_claimed": false,
+  "statistical_confidence_claimed": false,
+  "complete_path_laws_exported": true,
+  "actual_original_function_calls_counted": true
+}

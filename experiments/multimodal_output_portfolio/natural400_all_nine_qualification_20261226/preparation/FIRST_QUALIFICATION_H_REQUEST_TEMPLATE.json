@@ -1,0 +1,36 @@
+{
+  "schema": "all-nine.pure-qualification.normal-h-request.v1",
+  "status": "NOT_EXECUTED",
+  "replacement_required": "Only ACTUAL_PUBLISHED_COMMIT, after root writes the full actual publication receipt at the fixed path.",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1/execution/supervise.py",
+      "--commit",
+      "<ACTUAL_PUBLISHED_COMMIT>",
+      "--executor-manifest",
+      "9299bf7cd251e94382d57571b018e38a6b7a5ad4d84fffd5ed33b98129843438",
+      "--publication",
+      "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+      "--output",
+      "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1/first_qualification_q1"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-natural400-all-nine-qualification-29c21622-20261226-v1/execution",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "idempotency_key": "ndu-natural400-all-nine-first-qualification-29c21622-20261226-v1",
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15
+  }
+}

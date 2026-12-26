@@ -1,0 +1,188 @@
+{
+  "schema": "hepta.encoder-recovery.v2-complete-handoff",
+  "status": "SOURCE_AND_STATIC_READY_NO_V2_ROLES_EXECUTED",
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/source",
+  "source_packet": {
+    "host": "desktop",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/SOURCE_PACKET.original.json",
+    "bytes": 319945,
+    "sha256": "fe092c8e3a16a00fbfa4bbd26e98152fd1b1231157a6a5ffe8411996794b15be"
+  },
+  "source_manifest_sha256": "63de0f4eff3b2ae184ba6686589851ece1df76c6af74d3aa845b4e28755320e2",
+  "source_members": 20,
+  "python_ast_compile_only": 7,
+  "static_job": {
+    "host": "desktop",
+    "job_id": "1a2b2c043b1-d253-3022a",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 730,
+        "stored": 730
+      }
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "timed_out": false
+  },
+  "static_originals": {
+    "host": "desktop",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/STATIC_NORMAL_CONTROLS.original.json",
+    "bytes": 549115,
+    "sha256": "e3c1c0fe14d506771b53a7b569eb80edc6893a59df3208b572b4dfc9791feb2e"
+  },
+  "static_receipt": {
+    "archive": {
+      "bytes": 555766,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/SOURCE_STATIC.original.zip",
+      "sha256": "0aa7081040dccd7230594f7915efa8836f3d23e08ecfd6e4612a0f5aa32d0105"
+    },
+    "candidate_calls": 0,
+    "python_AST": 7,
+    "source_members": 20,
+    "static_report": {
+      "bytes": 6305,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/STATIC_PREPARATION.json",
+      "sha256": "4ac137a4b32a43ba88d59c40ad16025cb9e2b29a7fcfe5a6fee69935885ec3d6"
+    },
+    "status": "PASSED"
+  },
+  "static_files": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/STATIC_PREPARATION.json",
+      "bytes": 6305,
+      "sha256": "4ac137a4b32a43ba88d59c40ad16025cb9e2b29a7fcfe5a6fee69935885ec3d6"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/STATIC_RECEIPT.json",
+      "bytes": 567,
+      "sha256": "c2dd9bdd6675bb43db978aadf5ff320ac43a4fa1293fce8139865e1a43c1701b"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/SOURCE_COMPARISON.json",
+      "bytes": 2621,
+      "sha256": "05a51684e4530572bb8ecf140faa8af96a95d18b613423ece0faa328dac9fe6d"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/MINIMAL_V1_TO_V2.patch",
+      "bytes": 64348,
+      "sha256": "906500cb2bea5ebf3a433741d11515d283c84944792df7a7f8f01ca59e7bfce0"
+    }
+  ],
+  "original_failures": {
+    "host": "desktop",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v1/FIRST_FAILURES_HANDOFF.original.json",
+    "bytes": 158794,
+    "sha256": "472819a1394a341fa12e483bc0fa0fd0d7278c7546d8f203ee02844d9ea3806a",
+    "version": "2050:4751915:158794:1798294654834590909:1798294654838018012"
+  },
+  "changes": {
+    "model": "Pinned unchanged old short prefix plus bounded contiguous Range and full fixed digest.",
+    "resolve": "13 original metadata returns reused; exactly4 new metadata requests; exact official-index CPU URLs including observed r2 host.",
+    "diagnostics": "Authored safe messages and traceback locations; external text redacted with hash.",
+    "budget": "model3600/3780seconds only new bounded range profile; no guarantee of network completion.",
+    "unchanged": "15 model identities,39 package versions,10Transformer sources,original videoV2 numerical gate; six source files byte-identical."
+  },
+  "future_operator_request_templates": {
+    "model": {
+      "host": "desktop",
+      "executable": "/usr/bin/python3.12",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/source/restore_once.py",
+        "--role",
+        "model",
+        "--source",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/source",
+        "--source-manifest",
+        "63de0f4eff3b2ae184ba6686589851ece1df76c6af74d3aa845b4e28755320e2",
+        "--authorization",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/MODEL_AUTHORIZATION.root.json"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "nice": 15,
+      "timeout_seconds": 3780,
+      "idempotency_key": "ndu-fresh-encoder-recovery-model-first-29c21622-20261226-v2",
+      "source_only_template": true,
+      "do_not_launch_before_root_publication": true
+    },
+    "resolve": {
+      "host": "desktop",
+      "executable": "/usr/bin/python3.12",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/source/restore_once.py",
+        "--role",
+        "resolve",
+        "--source",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/source",
+        "--source-manifest",
+        "63de0f4eff3b2ae184ba6686589851ece1df76c6af74d3aa845b4e28755320e2",
+        "--authorization",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/RESOLVE_AUTHORIZATION.root.json"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "timeout_seconds": 270,
+      "idempotency_key": "ndu-fresh-encoder-recovery-resolve-first-29c21622-20261226-v2",
+      "source_only_template": true,
+      "do_not_launch_before_root_publication": true
+    },
+    "environment": {
+      "host": "desktop",
+      "executable": "/usr/bin/python3.12",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/source/restore_once.py",
+        "--role",
+        "environment",
+        "--source",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/source",
+        "--source-manifest",
+        "63de0f4eff3b2ae184ba6686589851ece1df76c6af74d3aa845b4e28755320e2",
+        "--authorization",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/ENVIRONMENT_AUTHORIZATION.root.json"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 2147483648,
+      "nice": 15,
+      "timeout_seconds": 1380,
+      "idempotency_key": "ndu-fresh-encoder-recovery-environment-first-29c21622-20261226-v2",
+      "source_only_template": true,
+      "do_not_launch_before_root_publication": true
+    }
+  },
+  "actual_v2_role_executions": 0,
+  "environment_authorized": false,
+  "git_ref_mutations": 0,
+  "prior_rog_handoff_write": "UNKNOWN after Broken pipe; desktop original is authoritative retained copy."
+}

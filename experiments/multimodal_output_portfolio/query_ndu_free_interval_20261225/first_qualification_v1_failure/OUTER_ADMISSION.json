@@ -1,0 +1,64 @@
+{
+  "automatic_retry": false,
+  "command": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/work/ndu-query-free-ndu-assembly-29c21622-20261225-v1/first_qualification_v1/source/run_assembly.py",
+    "--role",
+    "qualify",
+    "--source-manifest",
+    "86886a3cb5137908a1f4cd37432572e6d37c0e47f49d5ae9c6a99a91e27489ac",
+    "--published-commit",
+    "52fe29af418e7de216c2f5b2234ba998ff48aa49",
+    "--output",
+    "/home/qian-qi/work/ndu-query-free-ndu-assembly-29c21622-20261225-v1/first_qualification_v1/science"
+  ],
+  "deadline_monotonic": 1784952.121145984,
+  "entry_monotonic": 1784802.121145984,
+  "execution_profile": "authorized ROG CPU, not a cloud claim",
+  "executor_manifest": "595c887e1d3a5e9a5ab13d08053e871d4d2728bae900f1d16134e339921a1749",
+  "inputs": {},
+  "policy": {
+    "archive_cap_bytes": 67108864,
+    "child_limits": {
+      "AS": [
+        805306368,
+        805306368
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        100,
+        105
+      ],
+      "FSIZE": [
+        33554432,
+        33554432
+      ],
+      "NOFILE": [
+        64,
+        64
+      ]
+    },
+    "child_wait_seconds": 120,
+    "cooperative_seconds": 110,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 1073741824,
+    "operator_nice": 15,
+    "operator_timeout_seconds": 180,
+    "outer_deadline_seconds": 150
+  },
+  "publication": {
+    "bytes": 4093,
+    "sha256": "6907cde3cb327eda6593e90b75839d53d44929bd880a9c7b274b580fd2246d71"
+  },
+  "published_commit": "52fe29af418e7de216c2f5b2234ba998ff48aa49",
+  "qualification_manifest": null,
+  "role": "qualify",
+  "source_manifest": "86886a3cb5137908a1f4cd37432572e6d37c0e47f49d5ae9c6a99a91e27489ac",
+  "source_snapshot_preimport_verified": true
+}

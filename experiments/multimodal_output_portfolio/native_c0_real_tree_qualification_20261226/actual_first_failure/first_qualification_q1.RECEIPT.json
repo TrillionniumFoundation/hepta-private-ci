@@ -1,0 +1,84 @@
+{
+  "archive": {
+    "all_member_sha_and_CRC_readback": true,
+    "bytes": 504496,
+    "members": 192,
+    "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/first_qualification_q1.original.zip",
+    "sha256": "9e4d0e6097c1fda99a5bccd8c2707a4d90c37794717e218ef5c68079a6c8239e"
+  },
+  "commit": "67639379061c8f3ccb9f734e958a76583f17e34a",
+  "elapsed": 7.653237445047125,
+  "error": {
+    "message": "Bounded regular file required",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/execution/supervise.py\", line 178, in main\n    built_record=record(built.resolve(),cap=16<<20)\n  File \"/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v1/execution/integration_io.py\", line 60, in record\n    raise ValueError(\"Bounded regular file required\")\nValueError: Bounded regular file required\n",
+    "type": "ValueError"
+  },
+  "executor_manifest_sha256": "8b234c5b1f032827e5b4eb0c654142e1f61f89c776743e7e416ac433b77a84ee",
+  "finalization_errors": [],
+  "returns": {
+    "COMPILE": {
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--release",
+        "--bin",
+        "ndu-finite-law-numeric"
+      ],
+      "error": null,
+      "pid": 1905171,
+      "stderr": {
+        "bytes": 703,
+        "sha256": "700a22a3df2404a534dca835cf82e101479add4f69ffa648bf7acc89560bbc5f"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 7.122140692081302
+    },
+    "TOOLCHAIN_0": {
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "--version"
+      ],
+      "error": null,
+      "pid": 1905166,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 37,
+        "sha256": "d62bac2223cd9bd1a54c0ccd82d4084b7d1d60044855e2f6a1b49f4f77e6f41c"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.0447754398919642
+    },
+    "TOOLCHAIN_1": {
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "-Vv"
+      ],
+      "error": null,
+      "pid": 1905168,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 198,
+        "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.13125082897022367
+    }
+  },
+  "source_manifest_sha256": "59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551",
+  "status": "FAILED"
+}

@@ -1,0 +1,823 @@
+--- v3/AUTHOR_REVIEW.json
++++ v4/AUTHOR_REVIEW.json
+@@ -1,38 +1,41 @@
+ {
+-  "schema": "hepta.encoder-recovery.author-static-review.v3",
+-  "status": "SOURCE_ONLY_NOT_EXECUTED",
+-  "scope": "Complete seven Python source modules, exact prior-failure binding, fixed resolver reuse, all original locks and two role plans.",
+-  "actual_v3_roles_started": 0,
+-  "model_imports": 0,
+-  "science_calls": 0,
+-  "primary_repairs": [
+-    "2 MiB actual-offset Range continuation for both large model assets and missing large wheels",
+-    "Network-only finite retry classification; HTTP/identity/local persistence/deadline errors terminal",
+-    "21 complete wheels and one Pillow partial reused without re-resolve",
+-    "24,252,690-byte model prefix reused; historical prefixes immutable",
+-    "Same normal HEAD endpoint reuse in memory; signed query excluded from controls",
+-    "Two distinct new outputs, keys and v3 authority schema"
++  "schema": "hepta.encoder-recovery.author-source-review.v4",
++  "source_only": true,
++  "original_failed_source_commit": "f372c65a2dfbc5ae2beceac8374c222c47859753",
++  "changes": [
++    "V3 complete failure/33 whole wheels/one exact torch prefix admission replaces V2 environment prefix binding.",
++    "Environment-only new workspace/auth/version and 3600/3780s budget derived from 61,774,458 remaining locked bytes.",
++    "PIP_CONFIG_FILE=/dev/null and explicit --require-virtualenv for installation/check, retaining job identity.",
++    "No model role entry; historical restore_model.py and model evidence remain byte-identical and unreachable."
+   ],
+-  "inherited_unchanged": [
+-    "MODEL_API.original.json",
++  "unchanged": [
++    "range_assets.py",
++    "range_transport.py",
++    "restore_model.py",
+     "RUNTIME_LOCK.original.json",
+     "WHEEL_LOCK.original.json",
+-    "ASSET_RECEIPT.previous_failed.original.json",
+-    "DESKTOP_ASSET_CHECK.original.json"
++    "MODEL_API.original.json"
+   ],
+-  "prior_success_scope": "V2 resolver passed; exact original 39-row result and full archive/readback/root review are reused. V2 model/environment remain failed.",
+-  "prefix_trust": "Strong current ETag and exact range headers bind continuation; arbitrary prior partial correctness is established only by final fixed whole-file hash.",
+-  "planned_fault_boundaries": [
+-    "Positive EOF with returned prefix advances offset before bounded retry",
+-    "Zero-byte socket timeout can retry same offset only within finite caps",
+-    "IncompleteRead actual partial retained before decision",
+-    "401/403/416/5xx never retry or refresh signed URL",
+-    "ETag/Content-Range/length mismatch never retry",
+-    "Local write/fsync/close/retention failure prevents retry",
+-    "SIGTERM and work deadline prevent retry even when raised inside read",
+-    "Old whole wheel mismatches refuse instead of replace"
+-  ],
+-  "tests_not_run": "No classifier fixtures, imports, network operations, model loading, pip or scientific roles executed during this source preparation. AST/compile-only receipt will be separate.",
+-  "resource_scope": "Predeclared resource limits and observed-prefix-based planning; no universal successful completion guarantee.",
+-  "readonly_cache_scope": "Only two exact standard HF model directories; no matching entry found, not a whole-host absence claim."
++  "prior_originals_independently_readback": {
++    "job": "1a2b3038b02-d253-30b9c",
++    "status": "PASSED",
++    "source_members": 20,
++    "control_members": 131,
++    "archive_members": 132,
++    "whole_wheels": 33,
++    "torch_return_records": 77,
++    "torch_bytes": 148963328
++  },
++  "actual_pypi_pip_source": {
++    "wheel_sha256": "ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc",
++    "configuration_sha256": "5e4022052d21a73b0cf8b17442ee61bcf58efc1b3aefea1029160506e31b112b",
++    "base_command_sha256": "8ae55619ada84eaee00517a8d1eaf7674b57276a2a0480ba4230c77270e12976",
++    "imports": 0
++  },
++  "scope": "Static author review and actual prior-original identity checks; not independent root approval and not a new recovery result.",
++  "open_limits": [
++    "Finite network/time budgets cannot guarantee completion under arbitrary transport conditions.",
++    "Ongoing model V3 is not bound as complete and is outside this environment-only candidate.",
++    "No encoder implementation/import/forward qualification has run in the new environment."
++  ]
+ }
+--- v3/ENVIRONMENT_NORMAL_TERMINAL.original.json
++++ v4/ENVIRONMENT_NORMAL_TERMINAL.original.json
+@@ -2,7 +2,7 @@
+   "content": [
+     {
+       "type": "text",
+-      "text": "{\n  \"at_unix_ms\": 1798296404589,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2b2ceeeaf-d253-30486\",\n  \"launch_nonce\": \"fc5ae9a065b2853df26429d2caec79c6\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 691,\n      \"stored\": 691\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
++      "text": "{\n  \"at_unix_ms\": 1798299291245,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2b2eb2b6c-d253-30846\",\n  \"launch_nonce\": \"2ea774c0dbf8d68296da0a2124db24f0\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 811,\n      \"stored\": 811\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+     }
+   ],
+   "structuredContent": null,
+--- v3/PLAN_FIXED.json
++++ v4/PLAN_FIXED.json
+@@ -1,10 +1,10 @@
+ {
+-  "schema": "hepta.fresh.encoder-recovery-plan.v3",
++  "schema": "hepta.fresh.encoder-recovery-plan.v4",
+   "host": "desktop",
+   "base_python": "/usr/bin/python3.12",
+   "base_python_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+   "python": "3.12.3",
+-  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3",
++  "workspace": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4",
+   "original_model_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/model",
+   "original_wheel_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/wheelhouse",
+   "model": {
+@@ -24,18 +24,9 @@
+     "new_bytes_scope": "Exact fifteen assets minus seven existing small assets and the retained 24252690-byte model prefix; excluding network protocol overhead."
+   },
+   "roles": {
+-    "model": {
+-      "work_seconds": 4200,
+-      "operator_seconds": 4380,
+-      "cpu_seconds": 300,
+-      "memory_bytes": 1073741824,
+-      "file_size_bytes": 2147483648,
+-      "output_cap_bytes": 2214592512,
+-      "free_bytes": 8589934592
+-    },
+     "environment": {
+-      "work_seconds": 1200,
+-      "operator_seconds": 1380,
++      "work_seconds": 3600,
++      "operator_seconds": 3780,
+       "cpu_seconds": 900,
+       "memory_bytes": 2147483648,
+       "file_size_bytes": 2147483648,
+@@ -91,13 +82,13 @@
+     "reuse_completed_metadata": 17,
+     "new_metadata_requests": 0,
+     "resolver_reruns": 0,
+-    "prior_completed_wheels": 21,
++    "prior_completed_wheels": 33,
+     "prior_partial_wheels": 1,
+-    "max_unreused_bytes_after_old_v2_prefix": 227869966,
+     "total_fixed_wheel_bytes": 289775794,
+-    "prior_completed_wheel_bytes": 55320282,
+-    "prior_partial_bytes": 6585546,
+-    "remaining_whole_or_partial_members": 18
++    "prior_completed_wheel_bytes": 79038008,
++    "prior_partial_bytes": 148963328,
++    "remaining_whole_or_partial_members": 6,
++    "max_unreused_bytes_after_old_v3_prefix": 61774458
+   },
+   "control_archive_max_bytes": 268435456,
+   "large_asset_storage": "one original desktop directory; no second weights archive/ROG copy",
+@@ -105,18 +96,15 @@
+     "threshold_bytes": 1048576,
+     "span_bytes": 2097152,
+     "max_get_requests": {
+-      "model": 768,
+-      "environment": 144
++      "environment": 47
+     },
+     "max_head_requests": {
+-      "model": 9,
+-      "environment": 27
++      "environment": 9
+     },
+     "socket_seconds": 30,
+     "max_attempts_per_window": 3,
+     "max_attempts_per_head": 3,
+     "max_transient_retries": {
+-      "model": 32,
+       "environment": 16
+     },
+     "retry_backoff_seconds": [
+@@ -146,17 +134,51 @@
+     "expired_signed_endpoint_not_refreshed_after_http_error": true,
+     "old_prefix_final_sha_required": true,
+     "max_success_path_windows": {
+-      "model": 718,
+-      "environment": 113
++      "environment": 31
+     },
+-    "window_upper_bound_scope": "No retry: model exact 718; environment at most 113 before any additional old-wheel reuse. Per-role retry decisions add at most 32/16 actual open invocations. Redirect HTTP exchanges are separately journaled and not mislabeled as these opener counts.",
++    "window_upper_bound_scope": "At most 31 non-retry Range windows: 23 remaining torch, one torchvision and seven transformers. Three smaller wheels use at most three ordinary full GET calls. The 16 global transient retry decisions bound additional Range/HEAD opens; HEAD cap nine is separate. Old complete-wheel reuse may reduce these bounds. Redirect HTTP exchanges are separately journaled.",
+     "request_counter_semantics": "Count standard-library opener invocations; each normal redirect is independently journaled. Local attempts denied before opener dispatch are not counted."
+   },
+-  "prior_failed_source_commit": "50431a12b13397c2ac3463328905f5511f5b0372",
+-  "prior_failed_source_manifest": "63de0f4eff3b2ae184ba6686589851ece1df76c6af74d3aa845b4e28755320e2",
++  "prior_failed_source_commit": "f372c65a2dfbc5ae2beceac8374c222c47859753",
++  "prior_failed_source_manifest": "e1e982d2cb204867d4704936a4dc1bd535b49d6835b0c7dffd79fafea607c01a",
+   "old_outputs_unchanged": true,
+   "compatibility_profile_changed": false,
+   "resolver_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/resolve_v2",
+   "resolver_source_manifest": "63de0f4eff3b2ae184ba6686589851ece1df76c6af74d3aa845b4e28755320e2",
+-  "resolver_source_commit": "50431a12b13397c2ac3463328905f5511f5b0372"
++  "resolver_source_commit": "50431a12b13397c2ac3463328905f5511f5b0372",
++  "allowed_roles": [
++    "environment"
++  ],
++  "model_role_scope": "No V4 model entry. V3 model continues under its original authority and budget. restore_model.py is retained historical source and unreachable from this entry.",
++  "pip_child_environment": {
++    "PIP_CONFIG_FILE": "/dev/null",
++    "PIP_NO_INDEX": "1",
++    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
++    "PYTHONDONTWRITEBYTECODE": "1",
++    "preserve_runtime_job_identity": true,
++    "install_require_virtualenv": true
++  },
++  "resource_basis": {
++    "original_environment_job": "1a2b2eb2b6c-d253-30846",
++    "original_status": "FAILED",
++    "wall_seconds": 1203.41829469,
++    "retained_whole_wheel_bytes": 79038008,
++    "retained_torch_prefix_bytes": 148963328,
++    "locked_total_bytes": 289775794,
++    "remaining_locked_download_bytes": 61774458,
++    "torch_first_head_elapsed": 91.48616870100159,
++    "torch_prefix_final_elapsed": 1203.3802473260002,
++    "observed_torch_bytes_per_second_lower_display": 133972,
++    "observed_authorized_transient_retries": 5,
++    "planning_rate_bytes_per_second": 65536,
++    "planning_remaining_download_seconds_ceil": 943,
++    "network_safety_allowance_seconds": 1900,
++    "install_and_complete_inventory_allowance_seconds": 1200,
++    "other_copy_source_hash_control_allowance_seconds": 500,
++    "work_seconds": 3600,
++    "outer_extra_finalize_seconds": 180,
++    "not_a_universal_completion_guarantee": true,
++    "original_1200s_budget_not_reused": true,
++    "original_package_versions_hashes_and_ten_transformer_sources_unchanged": true
++  }
+ }
+--- v3/PRIOR_FAILURE_BINDING.json
++++ v4/PRIOR_FAILURE_BINDING.json
+@@ -1,122 +1,81 @@
+ {
+-  "schema": "hepta.encoder-recovery.completed-prefix-binding.v3",
+-  "source_commit": "50431a12b13397c2ac3463328905f5511f5b0372",
+-  "source_manifest_sha256": "63de0f4eff3b2ae184ba6686589851ece1df76c6af74d3aa845b4e28755320e2",
+-  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2",
++  "schema": "hepta.encoder-recovery.completed-prefix-binding.v4",
++  "source_commit": "f372c65a2dfbc5ae2beceac8374c222c47859753",
++  "source_manifest_sha256": "e1e982d2cb204867d4704936a4dc1bd535b49d6835b0c7dffd79fafea607c01a",
++  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3",
+   "roles": {
+-    "model": {
+-      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2",
+-      "normal_terminal_file": "MODEL_NORMAL_TERMINAL.original.json",
+-      "normal_terminal_sha256": "1a2dc75ea2d329d1d804d7ac7960954d9005fa13f7dcacae83764ececb2c5c0e",
+-      "job_id": "1a2b2c7c737-d253-30360",
++    "environment": {
++      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3",
++      "normal_terminal_file": "ENVIRONMENT_NORMAL_TERMINAL.original.json",
++      "normal_terminal_sha256": "786eae4fb47b07457a6edd09d7237fbc7b7c671bdbe902be08a2ae791397fdcc",
++      "job_id": "1a2b2eb2b6c-d253-30846",
+       "controls": {
+         "FAILURE.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2/FAILURE.json",
+-          "bytes": 1187,
+-          "sha256": "cf37ee1d5a3f8770a227f6d118cf7aa2498f154dd7255647ba409b6381b5d765"
++          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/FAILURE.json",
++          "bytes": 905,
++          "sha256": "e04c10ca8992f2b632b8a452f888e7239cc153133f135eb433859ebf4227a3af"
+         },
+         "PROCESS.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2/PROCESS.json",
+-          "bytes": 1408,
+-          "sha256": "2efa5bf7fabbde8309a3f0c5684d5c9630e815d433de811b194e5605aad214ff"
++          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/PROCESS.json",
++          "bytes": 1121,
++          "sha256": "4eb3806d4e7d3d68b18c9fd5a7a4a4c2859cc0ba62e091e7483b210890ff71cd"
+         },
+         "ADMISSION.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2/ADMISSION.json",
+-          "bytes": 856,
+-          "sha256": "87899df675871dc9e827f75e863a3b1ac9295fc0a041f33f92e9aabd93dea2c4"
++          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/ADMISSION.json",
++          "bytes": 863,
++          "sha256": "ae2a729be144515f701331ebb66e392dd7c882cc3f6c2ea33f40b21634ef4a7d"
+         },
+         "JOURNAL.jsonl": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2/JOURNAL.jsonl",
+-          "bytes": 11059,
+-          "sha256": "60becb0521bcbedd856a6dc5abe27d6d408f4f220c60c043479a912639ce0a12"
++          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/JOURNAL.jsonl",
++          "bytes": 174768,
++          "sha256": "445aa044b554addf5e0c6ca3133b263171af848c2f2801e38c13bcca82a3c6ab"
+         },
+         "RECEIPT.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2/RECEIPT.json",
+-          "bytes": 1474,
+-          "sha256": "6fc1b5f79de6afa3f67c48f50535bb6961fae572603fcf0aab833da9c38b3ba7"
++          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/RECEIPT.json",
++          "bytes": 1192,
++          "sha256": "3b409f61b4dfd29c2d7d85606852b53d480063f450da1538245a261f055d0ac9"
+         },
+         "CONTROL_MANIFEST.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2/CONTROL_MANIFEST.json",
+-          "bytes": 5365,
+-          "sha256": "d7deb9ad2f44b12a8a6845e0da9ddeeaf135f00c60b9933d09b8e021751d0897"
++          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/CONTROL_MANIFEST.json",
++          "bytes": 19181,
++          "sha256": "13eb5653dab9cfe7e63ea1a5ca72f04913783349573c464f8d4a8164f8c628c5"
+         }
+       },
+       "archive": {
+-        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2/CONTROL_ARCHIVE.original.zip",
+-        "bytes": 197085,
+-        "sha256": "1930ef3e0d4053550f3f7742dc116fa374108d5c2ba8134425466e1a22ce8bdb"
+-      }
+-    },
+-    "environment": {
+-      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2",
+-      "normal_terminal_file": "ENVIRONMENT_NORMAL_TERMINAL.original.json",
+-      "normal_terminal_sha256": "a572ca25fcdf844ed2704dc81e5b09ec277ea3eec5a72e989ae258d38a2ab4d0",
+-      "job_id": "1a2b2ceeeaf-d253-30486",
+-      "controls": {
+-        "FAILURE.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/FAILURE.json",
+-          "bytes": 709,
+-          "sha256": "d69140129b6a43888d0087c60d2f697a7db0e30d30a48c5fc33fb8a04283e14b"
+-        },
+-        "PROCESS.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/PROCESS.json",
+-          "bytes": 930,
+-          "sha256": "516f997f57315ee0c27451be40b9c9ef6a9b2ccac4787f9d77fcded370224bea"
+-        },
+-        "ADMISSION.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/ADMISSION.json",
+-          "bytes": 863,
+-          "sha256": "0bff494fd797bc59a51ca02a549da020033622e2c19dd37110dad0425c02407c"
+-        },
+-        "JOURNAL.jsonl": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/JOURNAL.jsonl",
+-          "bytes": 18589,
+-          "sha256": "0d4c7218bccb35e7ff66003d6d727df9a6053ebc0a894b2033a4b9465930b07f"
+-        },
+-        "RECEIPT.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/RECEIPT.json",
+-          "bytes": 996,
+-          "sha256": "f3afd6354f4e20fd7004008f999e6a96247546a870e31c9d6d802780e3d1c431"
+-        },
+-        "CONTROL_MANIFEST.json": {
+-          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/CONTROL_MANIFEST.json",
+-          "bytes": 4315,
+-          "sha256": "74c6088408d75045c9481dcf6d156851df0cc919fc03032ff0425cb3cf22d0e1"
+-        }
+-      },
+-      "archive": {
+-        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/CONTROL_ARCHIVE.original.zip",
+-        "bytes": 243473,
+-        "sha256": "75b0af5ac1fa7497569f00490fb5cdb259cd7c21397ee55ae521ab83461b3716"
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/CONTROL_ARCHIVE.original.zip",
++        "bytes": 518070,
++        "sha256": "c47212e1d781724992ead499ac3c33ab9d75793f5ae059462d7bf523ff37a52d"
+       }
+     }
+   },
+   "prefixes": {
+-    "model": {
+-      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2/assets/model.safetensors.partial",
+-      "bytes": 24252690,
+-      "sha256": "96702707930b04ed11bf1438e1747924f29a60a24c8f31b15e4b7891e31d54dd",
+-      "final_full_bytes": 1488915288,
+-      "final_full_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+-      "expected_etag": "\"47a68c5b4bb3b43eb611ba512b8a0830e80ce08dfddedd5ba391a4835cbb9abd\""
+-    },
+     "environment": {
+-      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/wheelhouse/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.partial",
+-      "bytes": 6585546,
+-      "sha256": "61157721c64372c9713a5b294866545a2c0e8728cce3b13fc53beb441a4051d4",
+-      "final_full_bytes": 7144542,
+-      "final_full_sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+-      "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+-      "expected_etag": null,
+-      "old_response_etag_not_recorded": true
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/wheelhouse/torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl.partial",
++      "bytes": 148963328,
++      "sha256": "232ed97830e0998bc526785f7cfbdf27c3f075647c3636f323ed6a12cc50003c",
++      "filename": "torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
++      "final_full_bytes": 196253677,
++      "final_full_sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f",
++      "expected_etag": "\"bdd6f76380be8f7d86fdd482e1e68605-3\"",
++      "head_record": {
++        "bytes": 519,
++        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/range_headers/000018.json",
++        "sha256": "f703d30eb3ed2dc35d04a8633d56ea2447ea91dbb233cc9251ee68810baf362a"
++      }
+     }
+   },
+-  "legacy_model_prefix": {
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v1/model_v1/assets/model.safetensors.partial",
+-    "bytes": 5837074,
+-    "sha256": "f84dd0c45ccdcd2647e040349fd74bd702daed8f6041e153b7b5700495ce8de1"
++  "completed_wheel_count": 33,
++  "completed_wheel_bytes": 79038008,
++  "prefix_content_validity_deferred_to_final_full_hash": true,
++  "independent_readback": {
++    "job": "1a2b3038b02-d253-30b9c",
++    "status": "PASSED",
++    "result": {
++      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3_readback_r2/RESULT.json",
++      "bytes": 41121,
++      "sha256": "a5aafa6796841d6d083202e0b6c9e6c0d785c8b6012f16870574e3bf823f9d29"
++    },
++    "first_failed_reader_preserved": true
+   },
+-  "completed_wheel_count": 21,
+-  "prefix_content_validity_deferred_to_final_full_hash": true,
+-  "scope": "Both prior roles remain FAILED. Reuse only pinned complete wheel bytes and explicit actual prefix extents; no resolver rerun or old-source rewrite."
++  "scope": "V3 original environment remains FAILED. Its 33 completed wheels and one actual torch prefix are reused only after full pinned control/archive/source/bytes admission. No resolver, install, model or scientific re-execution is claimed or inherited."
+ }
+--- v3/README_ZH.md
++++ v4/README_ZH.md
+@@ -1,58 +1,29 @@
+-# 固定编码器资产恢复 V3：从实际失败前缀继续
++# 环境恢复 V4：原 V3 失败后的有限续接
+ 
+-## 状态与唯一目标
++本候选只开放 environment 角色，不启动模型下载、编码器、SMT或科学实验。正在执行的 V3 model 作业保持其原权威身份、4200 秒工作上限和全部原件；它的活动前缀没有进入此候选。旧 V1/V2/V3 源码与失败输出均不修改。保留的 restore_model.py 和 MODEL_NORMAL_TERMINAL.original.json 是历史原文，当前入口不可调用它们。
+ 
+-本候选只修复下载/安装准备，不导入模型、不执行 encoder、Hepta、SMT 或任何科学计算。V1 与 V2 的源码、实际失败、原目录和所有旧 partial 全部不改。V2 resolver 的 39 行已成功并由 root 核准；V3 没有 resolve 入口，不再读取任何新包索引。
++## 固定输入和已有费用
+ 
+-V2 model 的原正常作业 `1a2b2c7c737-d253-30360` 是 exit 1、非外层 timeout：第三个 8 MiB Range 的 socket read 抛 TimeoutError。两段完整返回与第三段已返回字节构成 24,252,690 字节前缀，不能把未交付给 Python 的 socket 内部缓存当成已保存字节。
+-V2 environment 的原作业 `1a2b2ceeeaf-d253-30486` 也是 exit 1、非外层 timeout：Pillow HTTP 200 声明 7,144,542 字节，正 EOF 仅返回 6,585,546 字节。此前 21 个完整 wheel 已保存。未创建 venv、未执行 pip、未导入模型。两次失败都没有 RESULT.json；不能补造成功结果。
++原 V3 environment 作业 1a2b2eb2b6c-d253-30846 在 1203.41829469 秒以 fixed work deadline 失败，未进入 venv、pip安装或检查。原33个完整 wheel共79,038,008字节，以及 torch 已返回148,963,328字节全部保留。固定39包总长289,775,794字节；尚缺61,774,458字节，其中torch47,290,349字节。不得把原失败改称成功。
+ 
+-完整原始控制交接位于：
+-`/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/ACTUAL_EXECUTIONS_COMPLETE_HANDOFF.original.json`
+-240,976 B / SHA256 d30279bc986576d93569bc0961e2470c8349a6fa0783bf0036d48fb357de58dc。
+-其中保留 resolver 首个只读验证器 MemoryError 与后继修订验证器 PASS；不把验证器失败改写为 resolver 失败。
++准入逐字核原正常失败终态、六份控制、全部131控制成员、132成员ZIP/CRC/完整SHA、旧发布source与真实commit，以及33 whole wheel和torch前缀。HEAD原件固定强ETag，原77次torch实际返回须形成连续148,963,328字节，末前缀SHA与固定原字一致。新目录复制原字后从实际末偏移续取，旧文件保持不动。最终必须核完整固定SHA，前缀不冒充完整资产。
+ 
+-## 固定身份和复用
++独立读回 r2 已在正常job1a2b3038b02-d253-30b9c完成；首次reader将source manifest数组误作dict的失败原件另留存。该读回只验证已有资产，不运行下载器或pip。当前源码自身尚未运行任何恢复角色。
+ 
+-- 模型仍为 google/embeddinggemma-2，revision f9972ac22e696a105c482202646979e33e4b5a1e，15 个原资产、总 1,525,810,627 B。
+-- 模型全文件固定 SHA、15 资产原官方 API、原七个小文件、原 Python 3.12.3 字节均不变。
+-- V3 模型从 V2 的 24,252,690 B 精确前缀复制到一个新 partial；原 V1 的 5,837,074 B 和原 V2 partial 均保持不变。
+-- 环境继承 V2 已完整的 21 个 wheel（55,320,282 B）与 Pillow 的 6,585,546 B partial。39 包的版本、精确 URL、总长与 SHA 均来自原成功 RESOLVED_WHEELS；不得再次 resolve 或换版本。
+-- V3 环境入口要求新 root 授权中的 prior_success 与原已归档 V2 environment root 授权逐字段相等，再完整核原 resolver 的结果、来源 commit/MF 与成员。原正常终态/CRC 的 root 实际审查仍是授权事实，不能由 inner RESULT 自证。
+-- 原完整 wheel 或模型前缀都只读；新 role 使用全新 `model_v3` / `environment_v3` 目录。完成后再次核旧字节未变。
++## 不改变的科学与安装合同
+ 
+-## 分段、有限重试与停止
++同一正常官方HTTPS URL、精确39个版本/filename/SHA、24旧wheel原身份、10个transformers源文件和Python3.12.3解释器身份均不变。沿用2MiB逻辑窗、每窗最多3次、全environment最多16次已分类瞬态重试；HTTP错误、认证/协议/ETag变化、磁盘/保全错误、工作deadline立即失败。不重新运行resolver，不重下已完整wheel，不在系统Python安装。
+ 
+-大于 1 MiB 的新资产使用本版统一 Range 下载器。每个逻辑窗口最多 2 MiB；续取从实际写入并 fsync 的 offset 开始。一个逻辑窗口最多 3 次 opener 尝试。HEAD 也最多 3 次。model 全角色最多 32 个 retry decision；environment 最多 16 个。回退等待固定为 1、2 秒，且仍须通过绝对 work deadline。没有角色自动重启。
++新工作根内 venv --copies --without-pip；只用已核PyPI pip24.0原wheel，--isolated、--no-index、--no-deps、--require-hashes、binary-only及完整安装report。新增关闭实际配置缺口：每个安装/检查子进程环境固定 PIP_CONFIG_FILE=/dev/null；pip install及pip check明确 --require-virtualenv。原HEPTA_RUNTIME_JOB_ID保留并前后核验。
+ 
+-只对发生在网络 open/read 内部的封装错误允许重试：TimeoutError、ConnectionResetError、ConnectionAbortedError、BrokenPipeError、IncompleteRead、RemoteDisconnected，以及 URLError 内部恰为这些错误或 ETIMEDOUT/ECONNRESET/ECONNABORTED/EPIPE。HTTPError（包括 401/403/416/5xx）、DNS 失败、证书错误、头部/长度/ETag/Content-Range/SHA 不一致、本地写入或保全失败、SIGTERM、work deadline 均立即终止，不尝试更换端点、凭据或身份。
++这是根据实际 PyPI pip24.0 wheel（SHA ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc）中的configuration.py做的静态修正。其_load_config_files在os.devnull时跳过global/user/site配置，而--isolated本身并不替代该条件。实际源码14,006字节，SHA5e4022052d21a73b0cf8b17442ee61bcf58efc1b3aefea1029160506e31b112b。未把不同字节的系统pip当本wheel证据。
+ 
+-正 EOF 被记录为实际短返回，然后只从实际新 offset 继续。只有零进度才可能再次请求同 offset。IncompleteRead.partial 若由标准库实际返回，先完整写入，再保全异常。任意重试之前必须完成本段前缀的 fsync 与事件保存；失败保全或 close/fsync 出错时不能继续。
++## 有限资源依据
+ 
+-每个资产先向原固定官方 URL 正常 HEAD。只接受 200、固定全长、identity 编码、唯一强 ETag；model 必须与旧实际 ETag 相同。Pillow 旧响应未记录 ETag，明确不伪造历史 ETag：本次 HEAD 建立当前 ETag，继承前缀的内容正确性最终只能由固定全文件 SHA 确认。
++原torch从HEAD入场至终止保全的有效速度约133972字节/秒，含3次socket超时和2次IncompleteRead的已授权重试。新计划使用65,536字节/秒作为更低的预算估计，61,774,458字节需943秒；分配1900秒网络余量、1200秒安装及完整清单核验、500秒复制/源核对/控制开销，共3600秒工作上限，3780秒正常外层。1CPU/nice15，2GiB内存、900CPU秒、单文件2GiB、输出8GiB、准入16GiB可用空间保持原值。
+ 
+-仅可在内存复用这次正常 HEAD 实际返回的、白名单内 HTTPS endpoint。签名 query 不落控制文件；不读取 token、不增加 auth header、不换账号。后续 GET 带 If-Range，逐次要求 206、唯一精确 Content-Range、固定总长/长度和同强 ETag。HTTP 拒绝不会刷新签名 URL或改到替代入口。最后全文件 SHA/Git blob、完整读回和目录 fsync 全通过才把 partial 命名为完成资产。
++无重试的Range窗上界31（torch23、torchvision1、transformers7），最多3个小wheel普通GET，HEAD上界9，Range opener上界47；原目录若有完整固定wheel仅会减少网络工作。该预算来自已见前缀和固定剩余数据，不是任意网络条件下必然完成的证明。若仍失败，原返回与失败前缀照实保留，禁止自动重启角色。
+ 
+-小于等于 1 MiB、没有旧 partial 的剩余小文件沿用原单次完整下载合同；它们没有隐式重试。完整字节已复用的 21 个 wheel 不发 GET。剩余旧 wheel 若仍存在且固定 SHA 相同，则复制，进一步减少请求。
++## 实际调用和成功门
+ 
+-## 可核的请求、容量和时限
+-
+-模型缺失的 Range 字节为 1,501,522,121 B：weights 1,464,662,598 B / 699 窗口，tokenizer.json 32,170,510 B / 16 窗口，tokenizer.model 4,689,013 B / 3 窗口；共 718 个无重试窗口，另最多 32 个重试 decision。原七小文件不联网；五个新小文件共 5,058 B。模型 opener GET 上限 768、HEAD 上限 9。正常 HTTP 重定向逐次另记，不能把 opener 次数冒充全部 HTTP 交换次数。
+-
+-环境在不额外利用旧 wheelhouse 的最坏固定成员范围内，剩余网络字节上限 227,869,966 B；9 个大 wheel 至多 113 个无重试窗口，9 个小 wheel 单次完整 GET。环境 opener Range GET 上限 144、HEAD 上限 27、重试 decision 上限 16。任何额外旧 wheel 复用只减少此上界。39 个完整 wheel 总共 289,775,794 B；安装前 ZIP 声明展开总量门 4 GiB，安装后完整 venv 文件门也为 4 GiB。
+-
+-model：4200 s work / 4380 s normal 外层、1 CPU、nice 15、1 GiB 地址空间、2 GiB 单文件、2 GiB + 64 MiB 输出门、8 GiB free。
+-environment：沿原 1200 / 1380 s、1 CPU、nice 15、2 GiB 地址空间、2 GiB 单文件、8 GiB 输出门、16 GiB free。
+-每次 socket open/read timeout 上限 30 s；剩余 work 更短时用剩余值。父进程 I/O 和调度不是硬实时，最终外层正常 runtime deadline 保留失败前缀。
+-
+-预算根据两次成功 8 MiB 原 Range（各约 15.3 s，网络正文约 9.6/10.4 s）及实际剩余字节预定。2 MiB 窗口与同次 HEAD endpoint 复用减少单次风险及重复官方重定向开销。4200 s 是有限资源选择，不是下载带宽保证、不是普遍完成性证明。原失败 181.187 s / 167.545 s 全部仍计入总成本。
+-
+-## 环境安装与成功门
+-
+-只有 39 固定 wheel 全部返回、SHA/完整字节/展开量合法后才创建全新 venv（--copies、--without-pip）。pip 仅使用已核本地 wheel，--no-index --no-deps --require-hashes；不修改系统 Python，不清理 HEPTA_RUNTIME_JOB_ID。原 39 版本、十个 transformers 源文件、Python bytes 和完整 venv 清单均须再次相符。准备成功仍不等于 encoder 运行资格。
+-
+-每个 role 由 root 单独授权。实际 operator 原请求必须先保存和读回，然后正常 h_process_start 一次。成功需正常 terminal exit 0、完整 durable 两流、RESULT / PROCESS / RECEIPT 均成功且无 finalization_errors、完整 source / manifest / ZIP CRC/SHA。模型成功与环境成功分别报告；不得因一个成功替另一个背书。
+-
+-## 本地资产发现范围
+-
+-正常只读精确 Hugging Face 目录检查：ROG `/home/qian-qi/.cache/huggingface/hub/models--google--embeddinggemma-2` 与 AI395 `/home/qq/.cache/huggingface/hub/models--google--embeddinggemma-2` 均 ENOENT。只查了指定目录，不能推断全主机没有模型，也未测两主机的模型下载吞吐。继续使用已有 desktop 的固定 Python、wheel 与模型前缀；不扩展扫描或下载第二份完整权重。
++仅在根审阅、Git固定并写入schema hepta.encoder-recovery.authorization.v4的真实授权后，才运行唯一environment模板。source_only_template和do_not_launch_before_root_publication只属于模板，不是工具参数。根必须保全真实normal START/STATUS/两流；程序必须完整匹配39包/10源、保留安装原report与全venv文件清单、SOURCE未变、PROCESS/RECEIPT通过且无finalization错误。模型、编码器和科学调用始终0；环境成功不能代替后续编码器资格。
+--- v3/SOURCE_MANIFEST.json
++++ v4/SOURCE_MANIFEST.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.fresh.encoder-recovery.source-manifest.v3",
++  "schema": "hepta.encoder-recovery.source-manifest.v4",
+   "members": [
+     {
+       "path": "ASSET_RECEIPT.previous_failed.original.json",
+@@ -8,8 +8,8 @@
+     },
+     {
+       "path": "AUTHOR_REVIEW.json",
+-      "bytes": 2435,
+-      "sha256": "f3abf7f1f1a931c271b8512d8e9ccf25d933405ebea9916c439d6f740c5aeb06"
++      "bytes": 1907,
++      "sha256": "867c97a98f456e4ea83378bcb00678bceb7d598957bac3f3398dc56dde220128"
+     },
+     {
+       "path": "DESKTOP_ASSET_CHECK.original.json",
+@@ -19,7 +19,7 @@
+     {
+       "path": "ENVIRONMENT_NORMAL_TERMINAL.original.json",
+       "bytes": 950,
+-      "sha256": "a572ca25fcdf844ed2704dc81e5b09ec277ea3eec5a72e989ae258d38a2ab4d0"
++      "sha256": "786eae4fb47b07457a6edd09d7237fbc7b7c671bdbe902be08a2ae791397fdcc"
+     },
+     {
+       "path": "MODEL_API.original.json",
+@@ -33,18 +33,18 @@
+     },
+     {
+       "path": "PLAN_FIXED.json",
+-      "bytes": 6554,
+-      "sha256": "faa4b7ab31e17848f32806fe0dc318eec3643f06a30c9b037111a15f915d88a4"
++      "bytes": 7877,
++      "sha256": "294396588d4c51903ac9faeabdf183e96cbe3e65ad9a2494ae64f0bbacd2b6da"
+     },
+     {
+       "path": "PRIOR_FAILURE_BINDING.json",
+-      "bytes": 6534,
+-      "sha256": "a3b5424e5c8d9663f4a9201a7659692709407f68150f63a586b88a07f97f056b"
++      "bytes": 4298,
++      "sha256": "b4157c6602bc2e40a9f827cda6bc439f762b6c6fd97221677c140f27d61c5736"
+     },
+     {
+       "path": "README_ZH.md",
+-      "bytes": 7787,
+-      "sha256": "c4cb7c00c4bfa21904d02897c7bd74b193d28dc15025004334b553b09fb3a14f"
++      "bytes": 4229,
++      "sha256": "812952e6d7d36a622d3180857f6923b1bb4d2964e06ac79968c2832ffb4e4b0d"
+     },
+     {
+       "path": "RUNTIME_LOCK.original.json",
+@@ -53,8 +53,8 @@
+     },
+     {
+       "path": "SOURCE_ONLY_NOTICE.json",
+-      "bytes": 330,
+-      "sha256": "c1b5af35b07e7d3646434049402d8e1ec1078bd5f6e305119d8c918868465180"
++      "bytes": 357,
++      "sha256": "5d98033445d7d0d5e95a610fcf03de53344115fe5e136589c1779a1f00fd9e4b"
+     },
+     {
+       "path": "WHEEL_LOCK.original.json",
+@@ -63,8 +63,8 @@
+     },
+     {
+       "path": "prior_inputs.py",
+-      "bytes": 7918,
+-      "sha256": "fae27ede711a692ab10727f277938dec0dc8dfe52ddc5023a1a6edd547859ca4"
++      "bytes": 8233,
++      "sha256": "5879eb1f6d866cfcf5d9ce54dd1fafc40c3fb1d85e950827b6435b6c5b0b7c20"
+     },
+     {
+       "path": "range_assets.py",
+@@ -78,13 +78,13 @@
+     },
+     {
+       "path": "recovery_common.py",
+-      "bytes": 20264,
+-      "sha256": "230c3a5ea787d2d15cdb61f4f6e9c00a5d02ccece652ed9b8d0d538560af22f7"
++      "bytes": 20522,
++      "sha256": "ae867a9f16cf358655560ce25a4e4f777b941fc7a24ae7e52c9b28a8c9f9ad8f"
+     },
+     {
+       "path": "restore_environment.py",
+-      "bytes": 13503,
+-      "sha256": "fe721f190656e713595011e1f50ca2b5b7e347a200aefec8e6895685d2627cb4"
++      "bytes": 13621,
++      "sha256": "7a1c6cce4f3efa701f150ea25908c1e9b796b0140de652db6fbdddab4d43160c"
+     },
+     {
+       "path": "restore_model.py",
+@@ -93,12 +93,15 @@
+     },
+     {
+       "path": "restore_once.py",
+-      "bytes": 2330,
+-      "sha256": "dc6267249eb6c04b16107c7ec252e98e6d130f1564251511e04506801ee94492"
++      "bytes": 2232,
++      "sha256": "3a75eb072f9472e22fa3497a435ea0274b6c0072055152aec38b5aaac054c901"
+     }
+   ],
+   "source_only": true,
+   "model_imports": 0,
+   "science_calls": 0,
+-  "old_v1_v2_retained": true
++  "old_v1_v2_v3_retained": true,
++  "allowed_roles": [
++    "environment"
++  ]
+ }
+--- v3/SOURCE_ONLY_NOTICE.json
++++ v4/SOURCE_ONLY_NOTICE.json
+@@ -1,12 +1,14 @@
+ {
+-  "schema": "hepta.encoder-recovery.source-only.v3",
+-  "source_only": true,
+-  "model_v3_calls": 0,
+-  "environment_v3_calls": 0,
+-  "resolver_reruns": 0,
++  "schema": "hepta.encoder-recovery.source-only.v4",
++  "roles": [
++    "environment"
++  ],
++  "actual_role_executions": 0,
+   "model_imports": 0,
+   "science_calls": 0,
+-  "old_v1_v2_outputs_unchanged": true,
+-  "root_publication_and_role_authorization_required": true,
+-  "ast_receipt_separate": true
++  "metadata_ast_compile_only": true,
++  "old_v1_v2_v3_retained": true,
++  "original_environment_status": "FAILED",
++  "model_v3_continues_unchanged": true,
++  "root_publication_required": true
+ }
+--- v3/prior_inputs.py
++++ v4/prior_inputs.py
+@@ -1,4 +1,4 @@
+-"""Reuse only pinned complete originals from the failed V2 model/environment roles."""
++"""Reuse pinned V3 environment controls, thirty-three wheels and one torch prefix."""
+ from pathlib import Path,PurePosixPath
+ import zipfile
+ from recovery_common import stable,parse,sha,full_identity
+@@ -20,11 +20,12 @@
+     return parse(texts[0].encode())
+ 
+ def admit(g,role):
++    if role!="environment":raise ValueError("only frozen environment V4 role")
+     binding=parse(stable(g.source/"PRIOR_FAILURE_BINDING.json",65536))
+-    if binding.get("schema")!="hepta.encoder-recovery.completed-prefix-binding.v3":
++    if binding.get("schema")!="hepta.encoder-recovery.completed-prefix-binding.v4":
+         raise ValueError("prior binding schema")
+     item=binding["roles"][role];root=Path(item["root"])
+-    if root!=Path(binding["root"])/(role+"_v2"):
++    if root!=Path(binding["root"])/(role+"_v3"):
+         raise ValueError("one original failed role root")
+     normal_raw=stable(g.source/item["normal_terminal_file"],65536)
+     if sha(normal_raw)!=item["normal_terminal_sha256"]:
+@@ -77,47 +78,53 @@
+     if full_identity(prefix["path"],prefix["bytes"])!={"bytes":prefix["bytes"],"sha256":prefix["sha256"]}:
+         raise ValueError("exact actual prior partial bytes")
+     complete_wheels={}
+-    if role=="model":
+-        if Path(prefix["path"])!=root/"assets"/"model.safetensors.partial":
+-            raise ValueError("one prior model partial")
+-        returned=[e["data"] for e in events if e["name"]=="range_return_prefix_retained"]
+-        failed=[e["data"] for e in events if e["name"]=="ranged_asset_failure_prefix"]
+-        if len(returned)!=3 or len(failed)!=1 or failed[0]["actual"]!={"bytes":prefix["bytes"],"sha256":prefix["sha256"]}:
+-            raise ValueError("three actual prior range prefixes")
+-        expected=5837074
+-        for i,r in enumerate(returned):
+-            if r["start"]!=expected or r["written_bytes"]!=r["returned_bytes"] or r["last_written_offset"]!=expected+r["written_bytes"]-1:
++    for e in events:
++        if e["name"] in ("prior_complete_wheel_copied","old_wheel_copied","asset_return_retained","ranged_asset_return_retained"):
++            d=e["data"];p=Path(d["path"])
++            if p.parent!=root/"wheelhouse" or p.name in complete_wheels:
++                raise ValueError("unique complete original wheel")
++            identity=full_identity(p,536870912)
++            if identity!={"bytes":d["bytes"],"sha256":d["sha256"]}:
++                raise ValueError("complete original wheel bytes")
++            complete_wheels[p.name]={"path":str(p),**identity}
++    failed=[e["data"] for e in events if e["name"]=="ranged_asset_failure_prefix"]
++    if (len(complete_wheels)!=binding["completed_wheel_count"]
++        or sum(x["bytes"] for x in complete_wheels.values())!=binding["completed_wheel_bytes"]
++        or len(failed)!=1 or failed[0]["path"]!=prefix["path"]
++        or failed[0]["actual"]!={"bytes":prefix["bytes"],"sha256":prefix["sha256"]}
++        or failed[0]["counted_written_bytes"]!=prefix["bytes"]
++        or failed[0]["complete"] is not False):
++        raise ValueError("thirty-three whole wheels and one actual torch partial")
++    if Path(prefix["path"])!=root/"wheelhouse"/(prefix["filename"]+".partial"):
++        raise ValueError("one exact original partial wheel")
++    # The prior HEAD itself is fixed, not just a caller-supplied ETag string.
++    hr=prefix["head_record"]
++    if Path(hr["path"]).parent!=root/"range_headers":
++        raise ValueError("fixed original torch HEAD location")
++    head=parse(pinned(hr,65536))
++    if (head["status"]!=200 or head["headers"]["Content-Length"]!=[str(prefix["final_full_bytes"])]
++        or head["headers"]["ETag"]!=[prefix["expected_etag"]]
++        or head["headers"]["Content-Encoding"] not in ([],["identity"])
++        or head["headers"]["Content-Range"]):
++        raise ValueError("fixed original torch HEAD identity")
++    # Preserve actual paid contiguous returns, including partially read attempts.
++    pending=None;count=0;returns=0;last_hash=None
++    for e in events:
++        d=e["data"]
++        if e["name"]=="range_request_intent" and d["destination"]==prefix["path"]:
++            if pending is not None or d["start"]!=count or d["total"]!=prefix["final_full_bytes"] or d["etag"]!=prefix["expected_etag"]:
+                 raise ValueError("contiguous original retained ranges")
+-            expected+=r["written_bytes"]
+-            if i<2 and (r["requested_span_complete"] is not True or r["written_bytes"]!=8388608 or r["error"] is not None):
+-                raise ValueError("two complete prior ranges")
+-        if expected!=prefix["bytes"] or returned[-1]["error"]["type"]!="builtins.TimeoutError":
+-            raise ValueError("actual terminal transient model prefix")
+-        headers=[e["data"]["record"] for e in events if e["name"]=="range_headers_retained"]
+-        if len(headers)!=4:raise ValueError("actual prior HEAD and three response headers")
+-        for i,d in enumerate(headers):
+-            obj=parse(pinned(d,65536))
+-            if obj["status"]!=(200 if i==0 else 206) or obj["headers"]["ETag"]!=[prefix["expected_etag"]]:
+-                raise ValueError("prior actual ETag source")
+-        old=binding["legacy_model_prefix"]
+-        if full_identity(old["path"],old["bytes"])!={"bytes":old["bytes"],"sha256":old["sha256"]}:
+-            raise ValueError("legacy immutable model prefix")
+-    elif role=="environment":
+-        for e in events:
+-            if e["name"] in ("old_wheel_copied","asset_return_retained"):
+-                d=e["data"];p=Path(d["path"])
+-                if p.parent!=root/"wheelhouse" or p.name in complete_wheels:
+-                    raise ValueError("unique complete original wheel")
+-                identity=full_identity(p,536870912)
+-                if identity!={"bytes":d["bytes"],"sha256":d["sha256"]}:
+-                    raise ValueError("complete original wheel bytes")
+-                complete_wheels[p.name]={"path":str(p),**identity}
+-        failed=[e["data"] for e in events if e["name"]=="asset_failure_prefix"]
+-        if len(complete_wheels)!=21 or len(failed)!=1 or failed[0]["partial"]!=prefix["path"] or failed[0]["returned_bytes"]!=prefix["bytes"] or failed[0]["sha256"]!=prefix["sha256"]:
+-            raise ValueError("twenty-one whole wheels and one actual partial")
+-        if Path(prefix["path"])!=root/"wheelhouse"/(prefix["filename"]+".partial"):
+-            raise ValueError("one exact original partial wheel")
+-    else:raise ValueError("only declared prior failed roles")
++            pending=d
++        elif e["name"]=="range_return_prefix_retained" and pending is not None:
++            if (d["start"]!=count or d["requested_end"]!=pending["end"]
++                or d["attempt"]!=pending["attempt"] or d["window"]!=pending["window"]
++                or d["returned_bytes"]!=d["written_bytes"]
++                or type(d["written_bytes"]) is not int or not 0<=d["written_bytes"]<=pending["end"]-count+1
++                or d["last_written_offset"]!=count+d["written_bytes"]-1):
++                raise ValueError("contiguous original retained ranges")
++            count+=d["written_bytes"];returns+=1;last_hash=d["file_prefix_sha256"];pending=None
++    if pending is not None or count!=prefix["bytes"] or last_hash!=prefix["sha256"] or returns<1:
++        raise ValueError("complete actual retained torch prefix")
+     g.event("prior_failed_prefix_admitted",{"role":role,"original_job":item["job_id"],
+         "archive_sha256":ar["sha256"],"complete_wheels":len(complete_wheels),
+         "original_status":"FAILED","originals_modified":0})
+--- v3/recovery_common.py
++++ v4/recovery_common.py
+@@ -66,6 +66,7 @@
+     if stable(p,len(data))!=data:raise OSError("complete byte readback failed")
+     return {"path":str(p),"bytes":len(data),"sha256":sha(data)}
+ SAFE_ERROR_MESSAGES=frozenset(["actual Python bytes","actual network bytes only","actual prior HEAD and three response headers","actual root publication/role authority required","actual terminal transient model prefix","aggregate declared wheel expansion exceeds four GiB","all fixed distribution versions","all retained wheels match fixed resolver","approved exact HTTPS endpoint","asset changed","asset complete readback","asset length overflow","bounded HEAD attempts exhausted","bounded event","bounded regular asset","bounded regular original","bounded unique wheel members","bounded window attempts exhausted","canonical nonsymlink path","complete admitted window extent","complete byte readback failed","complete declared lock differs","complete fixed asset identity","complete fixed inherited wheel partition","complete fixed ranged asset identity","complete metadata readback","complete metadata response","complete old package set","complete original control closure","complete original failed controls","complete original failed journal","complete original resolver success","complete original wheel bytes","complete prior controls identity","complete retained wheel copy","complete same-source resolver success","completed role output exceeds fixed capacity","contiguous original retained ranges","control archive CRC","control record cap","copied prefix exact identity","copied venv interpreter identity","create-only asset","declared asset length","dependency command failed","duplicate JSON key","exact actual prior partial bytes","exact bound Content-Range and ETag","exact complete fifteen assets","exact fixed CPU wheel absent","exact fixed PyPI wheel absent","exact root-bound public origin","exact thirteen completed prior metadata returns","exact wheel URL selected from official index","existing wheel differs; no replacement","final model identity","fixed 24+14+pip membership","fixed HEAD attempt cap","fixed Linux glibc metadata profile","fixed actual desktop Python","fixed asset acquisition partition","fixed distribution version","fixed four new and thirteen reused metadata returns","fixed free-space admission","fixed index link bound","fixed metadata byte cap","fixed previous original","fixed public origin only","fixed public range origin","fixed range attempt cap","fixed range request attempt cap","fixed total identity HEAD","fixed transformer implementation","fixed wheel extent/name/hash","fixed work deadline","flat source member","frozen public model identity","full identity response only","full original failure archive membership","incomplete range without EOF","installed full tree capacity","job identity changed","known existing project parent","legacy immutable model prefix","new original asset requires fresh binding; do not duplicate","normal process termination","official fixed metadata origin","old wheel partial changed","one complete fixed resolver lock","one exact original partial wheel","one fresh fixed role output","one fresh range target","one frozen prior source publication","one matching completed original metadata request","one original failed role root","one original normal response","one original resolver output","one prior model partial","one strong bounded ETag","only declared prior failed roles","original changed","original complete metadata length","original complete metadata response","original failed normal terminal","original failure archive bytes","original failure archive identity","original failure archive receipt","original model API","original partial and full fixed model binding","original partial changed during new work","original partial identity changed","partial wheel matches exact resolver member","per-wheel byte admission","pinned exact original","positive fixed full extent","prefix write made no progress","prior actual ETag source","prior binding schema","prior exact descriptor","prior normal terminal identity","prior normal tool error","prior original identity","range made no progress","range returned extent overflow","range write made no progress","ranged asset complete readback","retained complete wheel differs","retained prefix strong ETag changed","retained small asset changed","reused metadata cap","root must independently verify original resolver terminal","safe original archive member","safe prior member","source changed during role","source manifest identity","source member identity","strict original prefix extent","three actual prior range prefixes","timed out","total wheel byte admission","total-wheel capacity","transformer file shape","twenty-one whole wheels and one actual partial","two complete prior ranges","unapproved normal redirect","unchanged root-approved resolver pins","unique complete original metadata","unique complete original wheel","wheel copy made no progress","wheel symlink","wheel traversal","write made no progress"])
++SAFE_ERROR_MESSAGES=SAFE_ERROR_MESSAGES|frozenset(["only frozen environment V4 role","thirty-three whole wheels and one actual torch partial","fixed original torch HEAD location","fixed original torch HEAD identity","complete actual retained torch prefix"])
+ def error_record(exc):
+     raw=str(exc)
+     known=raw in SAFE_ERROR_MESSAGES
+@@ -98,7 +99,7 @@
+         self.source=source;self.plan=parse(originals["PLAN_FIXED.json"]);self.role=self.args.role
+         self.limits=self.plan["roles"][self.role];self.deadline=self.started+self.limits["work_seconds"]
+         auth_raw=stable(self.args.authorization,65536);self.auth=parse(auth_raw)
+-        if (self.auth.get("schema")!="hepta.encoder-recovery.authorization.v3"
++        if (self.auth.get("schema")!="hepta.encoder-recovery.authorization.v4"
+             or self.auth.get("role")!=self.role or self.auth.get("host")!="desktop"
+             or self.auth.get("source_manifest_sha256")!=self.args.source_manifest
+             or self.auth.get("execution_authorized") is not True
+@@ -114,7 +115,7 @@
+         work=canonical(self.plan["workspace"])
+         if not work.parent.is_dir():raise ValueError("known existing project parent")
+         work.mkdir(mode=0o700,exist_ok=True)
+-        target=work/(self.role+"_v3")
++        target=work/(self.role+"_v4")
+         if self.auth.get("output")!=str(target) or target.exists():raise ValueError("one fresh fixed role output")
+         if shutil.disk_usage(work).free<self.limits["free_bytes"]:raise ValueError("fixed free-space admission")
+         target.mkdir(mode=0o700);self.root=target
+--- v3/restore_environment.py
++++ v4/restore_environment.py
+@@ -83,7 +83,7 @@
+         try:
+             g.gate() # immediately before spawn, after the preceding durable IO
+             proc=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=so,stderr=se,
+-                 cwd=g.root,start_new_session=True,env=dict(os.environ,PIP_NO_INDEX="1",PIP_DISABLE_PIP_VERSION_CHECK="1",PYTHONDONTWRITEBYTECODE="1"))
++                 cwd=g.root,start_new_session=True,env=dict(os.environ,PIP_CONFIG_FILE="/dev/null",PIP_NO_INDEX="1",PIP_DISABLE_PIP_VERSION_CHECK="1",PYTHONDONTWRITEBYTECODE="1"))
+             try:proc.wait(timeout=max(.001,g.deadline-time.monotonic()))
+             except subprocess.TimeoutExpired:
+                 reason="work_deadline";os.killpg(proc.pid,signal.SIGTERM)
+@@ -173,7 +173,7 @@
+             full_gets+=1;actual[r["name"]]=download(g,r["url"],dest,r["bytes"],expected_sha256=r["sha256"])
+         unpacked+=wheel_extent(dest)
+         if unpacked>4294967296:raise ValueError("aggregate declared wheel expansion exceeds four GiB")
+-    if prior_reused!=21 or prefix_reused!=partial["bytes"] or len(actual)!=39:
++    if prior_reused!=g.plan["wheel_gate"]["prior_completed_wheels"] or prefix_reused!=partial["bytes"] or len(actual)!=39:
+         raise ValueError("complete fixed inherited wheel partition")
+     if full_identity(partial["path"],partial["bytes"])!={"bytes":partial["bytes"],"sha256":partial["sha256"]}:
+         raise ValueError("old wheel partial changed")
+@@ -186,10 +186,10 @@
+     pip=next(r for r in rows if r["name"]=="pip")
+     bootstrap="import sys;sys.path.insert(0,sys.argv[1]);from pip._internal.cli.main import main;raise SystemExit(main(sys.argv[2:]))"
+     command(g,"02_install_all",[str(py),"-I","-B","-c",bootstrap,str(house/pip["filename"]),
+-       "--isolated","--disable-pip-version-check","--no-cache-dir","--retries","0","--timeout","20",
++       "--isolated","--require-virtualenv","--disable-pip-version-check","--no-cache-dir","--retries","0","--timeout","20",
+        "install","--no-index","--no-deps","--only-binary=:all:","--require-hashes","--no-compile",
+        "--report",str(g.root/"INSTALLATION.original.json"),"-r",str(g.root/"requirements.local.lock")])
+-    command(g,"03_check",[str(py),"-I","-B","-m","pip","--isolated","--disable-pip-version-check","--no-cache-dir","check"])
++    command(g,"03_check",[str(py),"-I","-B","-m","pip","--isolated","--require-virtualenv","--disable-pip-version-check","--no-cache-dir","check"])
+     inspector=g.root/"ENVIRONMENT_INSPECTOR.py";exclusive(inspector,INSPECT.encode())
+     site=venv/"lib/python3.12/site-packages"
+     stdout=command(g,"04_inventory",[str(py),"-I","-S","-B",str(inspector),str(site),str(g.source/"RUNTIME_LOCK.original.json")])
+@@ -202,7 +202,7 @@
+             value=full_identity(p,1073741824);tree[rel]=value;total+=value["bytes"]
+             if total>4294967296 or len(tree)>100000:raise ValueError("installed full tree capacity")
+     tree_record=g.put("VENV_FILE_MANIFEST.json",{"members":tree,"bytes":total})
+-    return {"schema":"hepta.restored-encoder-environment.v3","python":str(py),"environment":inventory,
++    return {"schema":"hepta.restored-encoder-environment.v4","python":str(py),"environment":inventory,
+        "complete_declared_old_lock_and_ten_transformer_sources_match":True,
+        "historical_full_filesystem_identity_claim":False,"wheel_members":actual,
+        "new_small_full_get_attempts":full_gets,"ranged_wheels":ranged_assets,
+--- v3/restore_once.py
++++ v4/restore_once.py
+@@ -7,16 +7,13 @@
+ 
+ def main():
+     p=argparse.ArgumentParser()
+-    p.add_argument("--role",choices=("model","environment"),required=True)
++    p.add_argument("--role",choices=("environment",),required=True)
+     p.add_argument("--source",required=True);p.add_argument("--source-manifest",required=True)
+     p.add_argument("--authorization",required=True);args=p.parse_args()
+     g=Guard(args);passed=False;error=None
+     try:
+         g.setup()
+-        if args.role=="model":
+-            from restore_model import run
+-        else:
+-            from restore_environment import run
++        from restore_environment import run
+         answer=run(g)
+         g.put("RETURNED_ROLE_RESULT.json",answer)
+         total=sum(p.lstat().st_size for p in g.root.rglob("*") if p.is_file() and not p.is_symlink())

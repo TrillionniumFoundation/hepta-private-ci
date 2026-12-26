@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.head-gram-training.source-handoff.v1",
+  "status": "complete_source_candidate_ready_for_review_not_science_authorized",
+  "publication_packet": {
+    "git_blob": "cbada8492f288db1aedaee27ffe6d46257e997fd",
+    "bytes": 585400,
+    "sha256": "0eb2965a5c2fbddcec24324761b3b7e56287758fe38bdacea9c30e56ab4e3e78",
+    "immutable_blob_readback_byte_equal": true
+  },
+  "git_prefix": "experiments/multimodal_output_portfolio/head_gram_training_20261225/",
+  "source_manifest": "9413296fc902cc37c774ee00783114554f4a348ecb22989f0190e1815244070d",
+  "executor_manifest": "88e4ca9949af7a1dc263b092a02b34729e4f5945876d3ac773f8370d2581bafc",
+  "source_members": 102,
+  "executor_members": 5,
+  "source_payload_members": 101,
+  "executor_payload_members": 4,
+  "vendor_identity": {
+    "head_original_members": 69,
+    "gram_original_members": 17,
+    "all_bytes_unchanged": true,
+    "old_scientific_failure_not_rewritten": true
+  },
+  "new_assembly": {
+    "actual_runs": 0,
+    "planned_cases": [
+      {
+        "mode": "static",
+        "rows": 2,
+        "objective": "external_ce"
+      },
+      {
+        "mode": "query",
+        "rows": 4,
+        "objective": "ndu"
+      }
+    ],
+    "planned_producer_columns": 84,
+    "planned_consumer_columns": 84,
+    "planned_updates": 0,
+    "planned_candidate_model_forwards": 0,
+    "old49_not_replayed": true
+  },
+  "new_training": {
+    "actual_runs": 0,
+    "planned_iterations_query": 16,
+    "planned_iterations_static": 16,
+    "planned_actual_gradient_calls": 32,
+    "planned_producer_columns": 1344,
+    "planned_consumer_columns": 1344,
+    "planned_three_alpha_candidate_evaluations": 96,
+    "old_five_plus_new_two_menu": 7,
+    "normalization": "none",
+    "same_Work_spans_both_arms_and_consumers": true
+  },
+  "static_preparation": {
+    "authoritative_state": "succeeded",
+    "exit_code": 0,
+    "stdout_bytes": 307,
+    "stderr_bytes": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "source_files_written_and_readback": 107,
+    "AST_compile_only_python_files": 75,
+    "candidate_imports": 0,
+    "model_calls": 0,
+    "QP_solves": 0,
+    "optimizer_updates": 0,
+    "wall_seconds": 1.2685611941851676,
+    "receipt": {
+      "bytes": 27341,
+      "sha256": "382464cf1f5125b888a825a1670298a2c83133324230bfbcb62a874efcc77b7b"
+    },
+    "helper": {
+      "bytes": 4204,
+      "sha256": "8fd379a431ebcbdd2d65c2866e8b3b4628d0517f0350647899d73050a74b1611"
+    }
+  },
+  "remaining_before_first_science": [
+    "Independent source review and actual Git publication of full source+executor",
+    "Actual publication receipt matching PUBLICATION_CONTRACT.json",
+    "Parent authorization of the unique new assembly attempt",
+    "Complete durable same-source/env assembly PASS and actual exit0 before training"
+  ],
+  "scientific_scope": "Exact local Gram direction from complete real NDU/CE VJP; actual old objective/CE controls acceptance. No LS surrogate optimality claim, no heldout or all-modal claim.",
+  "controls": {
+    "original_anchor_restored_not_derived": true,
+    "original_archives_fully_hash_CRC_verified_before_science": true,
+    "all_failures_and_original_data_prefix_preserved": true,
+    "original_19_37_fees_unchanged": true,
+    "role_total_Work_cap": 20000000,
+    "aggregate_QP_prefix_cap_bytes": 268435456,
+    "new_explicit_ROG_archive_cap_bytes": 536870912,
+    "no_cloud_profile_modified": true
+  },
+  "receipt_scope": "This handoff contains actual static materialization only; all scientific counts above are plans, not execution outcomes."
+}

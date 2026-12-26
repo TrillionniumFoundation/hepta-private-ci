@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.accepted-text-pair.independent-terminal-dominance-review.v1",
+  "reviewer": "repo_audit",
+  "status": "PASS_WITH_EXPLICIT_FIXED_TABLE_AND_REAL_NORMALIZED_LAW_SCOPE",
+  "review_timing": "After source publication and actual successful same-owner comparison; not a preregistered scientific rerun.",
+  "requested_claims": [
+    {
+      "name": "fixed_table_arbitrary_normalized_law",
+      "ce_loss_lower_bound": {
+        "numerator": "1",
+        "denominator": "2000"
+      },
+      "proved": true
+    },
+    {
+      "name": "two_refine_floors_each_1_over_16_and_depth2_emit",
+      "per_context_expected_depth_lower_bound": {
+        "numerator": "9",
+        "denominator": "64"
+      },
+      "ce_loss_lower_bound": {
+        "numerator": "113",
+        "denominator": "64000"
+      },
+      "proved": true
+    }
+  ],
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "result_commit": "e685de02db9d23c5176fb324938e65aca83c4a48",
+    "result_prefix": "experiments/multimodal_output_portfolio/natural400_accepted_text_pair_20261226/first_evaluation_v1",
+    "source_commit": "191ae69db872a8301874ce10c363387e852f869c",
+    "source_manifest": "fce8b3bfe11986e0b01cfcceae9e52422cda33ad7e64510939c38eae16a2234f",
+    "executor_manifest": "89c864644566e0b984fb31ef547e14779e703893de3f5629156a2bee4f72537e",
+    "original_result_blob": "3d922f26b2beae09fcbdf35e3f5cea0a6d8f5012",
+    "original_result": {
+      "bytes": 770766,
+      "sha256": "892873d55169a682e50f41df6edcd3d104ee5465570a9cf46b1bf230ab74e609"
+    },
+    "owner": "d891bc232a5294c4893e0bc287456efb90b9fe3f1de5fb9c35e45ffdff82f9d3",
+    "normal_job_reported_by_published_root_control": "1a2b206760b-d253-2ed46"
+  },
+  "actual_independent_coverage": {
+    "full_original_result_utf8_and_sha": true,
+    "hard_rows_exact_quality_and_full_fee_recomputed": 176,
+    "terminal_comparisons_recomputed_and_matched_to_root": 168,
+    "policy_word_blocks_raw_sha_and_exact_decode": 22,
+    "nonterminal_policy_rows_raw_and_exact_normalized_floor": 40,
+    "path_mass_words_raw_sha_and_exact_decode": 168,
+    "context_mass_and_expected_depth_recomputed": 8,
+    "root_depth_gross_equal_same_static": true,
+    "all_depth1_and2_gross_strictly_decreased": true,
+    "same_owner_input_kernel_packet_target_and_nonoperation_fees_checked": true,
+    "first_reader_execution_passed": true,
+    "reader_retries": 0,
+    "reader_identity": {
+      "bytes": 8317,
+      "sha256": "7187e743c4bddffe55fc0f88519ff09e2c1321656789d9494be9975115976e9b"
+    },
+    "retained_readback_identity": {
+      "bytes": 134571,
+      "sha256": "236a3a99061d21d46f243d40fc77fcf0c826910ef25799eb6b8d6091e6c09755"
+    }
+  },
+  "mathematical_assumptions": {
+    "fixed_owner_payoffs_and_full_tariffs": true,
+    "context_weights_identical_and_normalized": true,
+    "arbitrary_law_support": "The fixed 21 legitimate saved stopping histories; event changes only reweight these payoffs.",
+    "per_context_nonnegative_total_mass_one_required": true,
+    "eta": "4 in this profile; proof holds for any positive eta",
+    "common_fees": "Same setup/copy per row; static15 vs dynamic16+18depth, price1/2000.",
+    "floor": "Each Refine action >=1/16 at every reached nonterminal history, with normalized real probabilities.",
+    "no_event_half_probability_or_independence_requirement": true,
+    "jensen_applied_per_context_before_mixing": true
+  },
+  "numerical_scope": {
+    "all8_raw_saved_path_mass_sums_differ_from_one": true,
+    "raw_mass_offsets": [
+      {
+        "row": 0,
+        "bank_index": 8,
+        "offset": {
+          "numerator": "-13",
+          "denominator": "144115188075855872"
+        }
+      },
+      {
+        "row": 1,
+        "bank_index": 9,
+        "offset": {
+          "numerator": "-5",
+          "denominator": "36028797018963968"
+        }
+      },
+      {
+        "row": 2,
+        "bank_index": 10,
+        "offset": {
+          "numerator": "19",
+          "denominator": "288230376151711744"
+        }
+      },
+      {
+        "row": 3,
+        "bank_index": 11,
+        "offset": {
+          "numerator": "-19",
+          "denominator": "144115188075855872"
+        }
+      },
+      {
+        "row": 4,
+        "bank_index": 12,
+        "offset": {
+          "numerator": "-3",
+          "denominator": "36028797018963968"
+        }
+      },
+      {
+        "row": 5,
+        "bank_index": 13,
+        "offset": {
+          "numerator": "17",
+          "denominator": "144115188075855872"
+        }
+      },
+      {
+        "row": 6,
+        "bank_index": 14,
+        "offset": {
+          "numerator": "-31",
+          "denominator": "288230376151711744"
+        }
+      },
+      {
+        "row": 7,
+        "bank_index": 15,
+        "offset": {
+          "numerator": "-1",
+          "denominator": "36028797018963968"
+        }
+      }
+    ],
+    "normalized_saved_terminal_interpretation_passes_expected_depth_gate": true,
+    "normalized_saved_terminal_interpretation_is_not_original_IEEE_CE": true,
+    "normalized_policy_and_normalized_terminal_mass_not_asserted_machine_equivalent": true,
+    "F64_differences_exact": {
+      "dynamic_CE_minus_static": {
+        "numerator": "-96180205748379",
+        "denominator": "9007199254740992"
+      },
+      "dynamic_NDU_minus_static": {
+        "numerator": "-215206434882879",
+        "denominator": "2251799813685248"
+      }
+    },
+    "no_exp_log_recomputed": true,
+    "no_real_CE_roundoff_enclosure_generated": true
+  },
+  "findings": {
+    "blocking": [],
+    "required_scope_retained": [
+      "Root depth0 gross equality is explicit and checked, not inferred from an average.",
+      "Fixed-table actor-only changes cannot beat same-owner static external CE; this is not a theorem about new weights or population.",
+      "Floor depth bound is conditional per visible history and yields a per-context Jensen factor.",
+      "All raw saved mass sums are nonunit; ideal-real normalized-law bounds must not be called a machine-word CE enclosure.",
+      "External CE dominance is not a general recursive C0/NDU dominance theorem.",
+      "Baseline bypass requires a new actual action/fee contract; removing dynamic fees is not free within the old profile."
+    ],
+    "nonblocking": "The published root proof is valid with its stated normalized-law and fixed-table assumptions; this addendum makes the exact saved-mass boundary and per-row conditions explicit."
+  },
+  "exclusions": {
+    "new_model_calls": 0,
+    "new_encoder_QVI_head_codec_calls": 0,
+    "new_C0_calls": 0,
+    "new_exp_log_calls": 0,
+    "new_sampling_calls": 0,
+    "bank_reads": 0,
+    "eval_reads": 0,
+    "new_qualification_runs": 0,
+    "ROG_jobs": 0,
+    "Git_ref_mutations": 0,
+    "original_large_archive_reverified": false,
+    "original_media_decode_reverified": false,
+    "dependence_on_published_root_archive_and_hard_score_validation": true
+  },
+  "artifacts": [
+    "THEORY_REVIEW_ZH.md",
+    "READ_RETAINED.js",
+    "READONLY_RESULT.json",
+    "SOURCE_PROVENANCE.json"
+  ],
+  "completion": "Pure retained-data arithmetic and formal review completed; original source/results remain unchanged."
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.natural400.constant-code-pilot.provenance.v2",
+  "sources": {
+    "prior_static_pilot_packet": "7cce9c455f63bc64e4e7bd708c510a749b66722d",
+    "prior_static_pilot_commit": "bc10ecf14031e4d0fd2524f1abcdef58061f2f58",
+    "prior_science_manifest": "05ed093699ed02a2dcc404089d753d46f89eb27f85d9303f32c0428fae4ed415",
+    "prior_executor_manifest": "d056fa71e55a2c07f20c58b06ee100b3a573a6bcd558301393334ac214c02e28",
+    "natural47_source": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+    "natural47_environment": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1",
+    "constant_code_proof_blob": "44dc35d1eeab1d5f95c3271e1c9f200aaea76f34",
+    "constant_code_proposal_blob": "2e4870671b545b08ea7db721e44248c7dbf5906e",
+    "constant_code_proposal_sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844",
+    "recovery_selector_revision_packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
+    "recovery_selector_sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
+    "original_model_codec_runtime_and_recovery_changes": 0
+  },
+  "input_binding": {
+    "bytes": 2637,
+    "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+  },
+  "input_binding_canonical": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+  "inherited_prior_failed_attempt": {
+    "commit": "f62df3da71230bd282be2f41ce93fcc949f46780",
+    "packet": "ea27660636d7db813552964a576ab35dc90e088f",
+    "science_manifest": "24acab65d2bea15575360fcce0601196378677c25b866e8a55baacdd3c500a79",
+    "executor_manifest": "ef880ee60e50c7371b6a9a829003896535706f51a4d445a98f2aaecc09e74f43",
+    "actual_job": "1a2b169a695-d253-2dbd1",
+    "actual_exit_code": 1,
+    "error": "Unique original C snapshot required: _train_observations",
+    "archive": {
+      "bytes": 1485914,
+      "sha256": "518df2ca351d40199369ed7436f81bdd83e4076e0a1ac8efb3c6374ada2b6219"
+    },
+    "recovery_attempted": 1,
+    "recovery_returned": 0,
+    "pilot_calls": 0,
+    "model_calls": 0,
+    "bank_calls": 0,
+    "originals_unchanged": true
+  },
+  "source_only": true,
+  "old_source_and_negative_results_unchanged": true,
+  "scientific_execution_counts": {
+    "bank": 0,
+    "model": 0,
+    "codec": 0,
+    "QP": 0,
+    "enumeration": 0
+  },
+  "scope": "New finite constant-code proposal. Complete old packets remain immutable; no previous negative result is relabeled.",
+  "pure_qualification": {
+    "cases": 7,
+    "source": "qualify_constant_image_proposal.py",
+    "caller": "nhp_qualification.run(Meter)",
+    "score_requests": 520,
+    "score_returns": 517,
+    "selection_requests": 3,
+    "selection_returns": 2,
+    "expected_refusals": 4,
+    "exp_returns": 4136,
+    "fsum_returns": 517,
+    "atanh_returns": 0,
+    "independent_integer_square_terms": 73728,
+    "bank_reads": 0,
+    "models": 0,
+    "codecs": 0,
+    "original_C_recovery": 0,
+    "timing": "Same isolated child, Store and actual math.exp/fsum wrappers before any C recovery/bank/model. All seven must pass; no gate replay on refusal.",
+    "accounting": "constant_code_qualification call phase and qualification_constant arithmetic namespace, distinct from actual pilot257 scores."
+  },
+  "prior_pilot_only_v1": "PRIOR_SOURCE_ONLY_V1.json"
+}

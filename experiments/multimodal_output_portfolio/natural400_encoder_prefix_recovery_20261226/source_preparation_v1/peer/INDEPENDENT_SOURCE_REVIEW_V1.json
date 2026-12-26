@@ -1,0 +1,576 @@
+{
+  "budget_review": {
+    "archive_bytes": 3221225472,
+    "completion_not_guaranteed": "682.1875 MiB is only the sum of accepted tensor-value return caps. It is not a universal full-log/peak-memory bound. Cooperative deadlines, process resource limits and I/O can still cause a faithfully retained failed prefix.",
+    "cpu_hard_seconds": 1230,
+    "cpu_quota_percent": 100,
+    "cpu_soft_seconds": 1200,
+    "fields": [
+      "work_seconds",
+      "cpu_seconds",
+      "normal_h_timeout_seconds",
+      "memory_bytes",
+      "output_bytes",
+      "return_raw_bytes",
+      "archive_bytes",
+      "free_bytes",
+      "cpu_quota_percent",
+      "nice",
+      "accepted_return_tensor_bytes"
+    ],
+    "free_bytes": 8589934592,
+    "memory_bytes": 8589934592,
+    "nice": 15,
+    "normal_seconds": 1470,
+    "output_bytes": 201326592,
+    "request_plan_resource_alignment": true,
+    "return_raw_bytes": 2147483648,
+    "same_as_original_plan": true,
+    "timing_scope": "The new session/invoke/conversion/storage/readback/process wall and CPU are separately recorded, with nested timing overlap explicit. Old wall time is not retrospectively assigned to model computation.",
+    "work_seconds": 1200
+  },
+  "candidate": {
+    "bytes": 489178,
+    "manifest_payload_members": 51,
+    "packet_path": "/workspace/scratch/29c21622cfa1/repo_audit_encoder_recovery_artifacts_v1/SOURCE_PACKET.json",
+    "sha256": "7eb2074f26d7ec6b2752eecb893665aa3dfcbe66f1831c8cd0f3f741062b3e7a",
+    "source_files_including_manifest": 52,
+    "source_manifest": {
+      "bytes": 8534,
+      "sha256": "5f2cc288ff5c0f789ba83ede218a60538348389513cdb4d6ea387ada8cf1a69a"
+    },
+    "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural400-encoder-prefix-recovery-29c21622-20261226-v1/source"
+  },
+  "conclusion": {
+    "blocking_findings": [],
+    "execution_authorization": false,
+    "status": "NO_DETERMINISTIC_BLOCKER_IDENTIFIED_IN_REVIEWED_SCOPE",
+    "summary_zh": "所审恢复算法、完整前缀身份、共享记录器接线、实际 pure10 准入和最终成功门未发现确定阻断。该结论不是恢复已通过；实际 pure10 成功原件及 root publication/input 绑定仍须在执行时完整准入。"
+  },
+  "counts": {
+    "classification": "Static required success counts, not observations of a new run",
+    "combined": {
+      "f32_pairs": 64,
+      "model_forward": 64,
+      "named_returns": 257,
+      "pooling": 64,
+      "processor": 64
+    },
+    "identities": "118=89+29; 139=103+35+1; 250=139+103+8; 355=250+105; 257=118+139. Old producer counts are never added to the new local attempted/returned counters.",
+    "new": {
+      "auxiliary_captures": 8,
+      "captures": 250,
+      "events": 105,
+      "f32_indices": [
+        29,
+        63
+      ],
+      "f32_pairs": 35,
+      "final_named_return": 1,
+      "frames": 355,
+      "hooks": {
+        "audio": 9,
+        "language": 34,
+        "vision": 17
+      },
+      "model_forward": 34,
+      "named_returns": 139,
+      "pooling": 35,
+      "processor": 34,
+      "request_captures": 103,
+      "stage_ids": [
+        90,
+        192
+      ],
+      "stage_returns": 103
+    },
+    "old": {
+      "captures": 212,
+      "events": 91,
+      "f32_pairs": 29,
+      "frames": 303,
+      "model_forward": 30,
+      "named_returns": 118,
+      "pooling": 29,
+      "processor": 30
+    }
+  },
+  "coverage": {
+    "new_recovery_python_full_text": [
+      "erp_words.py",
+      "erp_prior.py",
+      "erp_calls.py",
+      "erp_encode.py",
+      "erp_success.py",
+      "erp_storage_gate.py",
+      "erp_support.py",
+      "run_encoder_recovery.py"
+    ],
+    "not_claimed": "No new full mathematical re-audit of the encoder model internals or every inherited vendor file, no requalification of the shared recorder, and no actual old/new archive readback beyond the local source packet.",
+    "original_science_and_admission_full_text": [
+      "vendor_encoder_v3/fresh_encode_calls.py",
+      "vendor_encoder_v3/fresh_model_admission.py",
+      "vendor_encoder_v3/fresh_tensor_words.py",
+      "vendor_encoder_v3/fresh_observed.py",
+      "vendor_encoder_v3/fresh_io.py",
+      "vendor_encoder_v3/range_encode_common.py",
+      "vendor_encoder_v3/range_encoder_assets.py"
+    ],
+    "protocol_identity_full_text": [
+      "PLAN_FIXED.json",
+      "PROTOCOL.json",
+      "PRIOR_FIXED.json",
+      "INHERITANCE_MAP.json",
+      "SHARED_STORAGE_CONTRACT.json",
+      "INPUT_BINDING_TEMPLATE.json",
+      "ROOT_PUBLICATION_TEMPLATE.json",
+      "README_ZH.md",
+      "SOURCE_MANIFEST.json",
+      "vendor_encoder_v3/SOURCE_MANIFEST.json",
+      "vendor_encoder_v3/PLAN_FIXED.json",
+      "metadata/OPERATOR_REQUEST_TEMPLATE.json"
+    ],
+    "shared_integration_read": [
+      "n4_retention.py Store capture/ACK promotion/flush/close/checkpoint",
+      "n4_return_pack.py frame receipts/group flush and frame scan metadata",
+      "n4_return_reader.py exact checkpoint/_index/typed graph interface",
+      "n4_meter.py descriptor accounting interface"
+    ]
+  },
+  "final_zh": "本次没有要求作者修改候选。独立结论限定为所审冻结源码与身份/计数/保全合同；实际 pure10 成功绑定、root 授权以及新恢复 normal 完整结果仍各自独立。",
+  "identity_checks": {
+    "all_51_manifest_payloads_exact_and_no_extra_paths": true,
+    "all_52_source_text_identities_checked": true,
+    "old_vendor": {
+      "all_30_match_INHERITANCE_MAP": true,
+      "all_payloads_match_embedded_original_manifest": true,
+      "files_including_manifest": 30,
+      "payloads": 29,
+      "scope": "Local full bytes compared with the frozen manifest and known provenance pin; this review did not fetch the old Git commit or old scientific archive anew.",
+      "source_commit": "40cdbb5461736cb8201d1ee5702a1d7a87c4303c",
+      "source_manifest_sha256": "3a3203bf7fc9d42323e110dbbb9c198885aa8f4d6e96ef1a14467383fc6f5593"
+    },
+    "shared": {
+      "four_cores_plus_fraction_match_both_INHERITANCE_MAP_and_SHARED_STORAGE_CONTRACT": true,
+      "members": {
+        "n4_fraction.py": {
+          "bytes": 1613,
+          "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+        },
+        "n4_meter.py": {
+          "bytes": 12073,
+          "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
+        },
+        "n4_retention.py": {
+          "bytes": 27898,
+          "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+        },
+        "n4_return_pack.py": {
+          "bytes": 32272,
+          "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+        },
+        "n4_return_reader.py": {
+          "bytes": 11361,
+          "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+        }
+      },
+      "qualification_executor_manifest_sha256": "e7cab2eeb0a9fbfd63c8ad16ee6a8e370ab837a762b2bc75156e9b421d9cd8dc",
+      "qualification_source_manifest_sha256": "4721f03bbe4e4f62d18531eaf680651a6992127b30ee281dce098f891c14cf69",
+      "scope": "Byte identity and recovery integration reviewed. This is not a fresh complete re-audit or rerun of the shared pure10 recorder qualification."
+    }
+  },
+  "pure10_success_admission": {
+    "gate_order": "Actual pure10 admission precedes prefix expansion, model loading, new pooling and suffix execution.",
+    "required_evidence": [
+      "Actual root-admitted binding with exact schema and complete non-template fields",
+      "Pinned qualification source/executor manifests and all shared source bytes",
+      "Normal job identity, actual terminal exit 0, complete/durable stdout and stderr with offset/EOF/size/hex/text and status counters joined",
+      "Outer child terminal and original streams, readback return, inner receipt, source/input/process identities",
+      "Exactly ten original cases with expected counts and exact evidence; original return-before-assert payloads",
+      "Successful cases have actual ACKed close and full file identity; expected failed-close cases retain original error/failure markers",
+      "Both complete original archive SHA identities, all member identities and CRC/EOF, exact directory membership",
+      "No unexpected outer/child failure, source-after unchanged and finalization_errors empty"
+    ],
+    "scope": "The actual successful pure10 output itself was not opened in this independent review. The frozen candidate intentionally has no fabricated success pin; root must provide real originals and this gate must pass at runtime.",
+    "sources": [
+      "erp_storage_gate.py:admit/_members/_archive",
+      "erp_prior.py:normal",
+      "run_encoder_recovery.py:main"
+    ],
+    "status": "PASS_SOURCE_REVIEW_OF_GATE_NOT_ACTUAL_QUALIFICATION",
+    "template_is_not_execution_ready": true,
+    "unbound_actual_success_is_rejected": true
+  },
+  "required_source_changes": [],
+  "retention_findings": [
+    {
+      "finding": "Every new numerical call has a complete request capture and intent before invocation. An actual return increments its actual counter before tensor conversion, storage or assertions. Complete values are captured before tensor-size or numerical checks. Recorded and durable are separately derived from actual capture descriptors. Exceptions and retention errors keep their actual prefix and fail the producer.",
+      "id": "R01",
+      "sources": [
+        "erp_calls.py:RecoveryCalls.call/refresh/flush_pair",
+        "n4_retention.py:Store.capture/capture_descriptor/flush"
+      ],
+      "status": "PASS_SOURCE_REVIEW"
+    },
+    {
+      "finding": "Writer receipts match the reader frame path/offset/extent/hash/manifest hash/sequence fields used by _same_frame. Explicit flush after each completed new F32 pair acknowledges all preceding local returned stages; no append is relabelled durable. Complete typed readback requires an acknowledged writer checkpoint covering the exact full file. GROUP_CLOSE and storage-failure checks prevent an unacknowledged or failed close from becoming success.",
+      "id": "R02",
+      "sources": [
+        "n4_return_pack.py:FrameLog.finish/flush",
+        "n4_retention.py:_promote_acknowledged/close",
+        "n4_return_reader.py:_index",
+        "erp_success.py:_same_frame"
+      ],
+      "status": "PASS_SOURCE_REVIEW"
+    },
+    {
+      "finding": "The complete old-format archive and old full frames are handled by the unchanged legacy reader closure loaded under isolated aliases. Flat sys.modules bindings are restored before the new writer is used. The new grouped-format reader is not used to retroactively acknowledge old-format durability.",
+      "id": "R03",
+      "sources": [
+        "erp_prior.py:legacy_modules/expand_prefix"
+      ],
+      "status": "PASS_SOURCE_REVIEW"
+    },
+    {
+      "finding": "Final readback inventories and expands all new 250 captures, reads all 105 events, binds all logical/local requests and returned stage values, checks every new F32 pair against saved pooling words/exported file/frame, and checks every old exported pair unchanged. Final actual ledger, model asset posthash and transformer source postread evidence are independently joined. No model is replayed during readback.",
+      "id": "R04",
+      "sources": [
+        "erp_success.py:read_success"
+      ],
+      "status": "PASS_SOURCE_REVIEW"
+    }
+  ],
+  "review_actions": {
+    "Git_ref_changes": 0,
+    "author_source_modifications": 0,
+    "candidate_AST_or_compile": 0,
+    "candidate_imports": 0,
+    "full_new_python_source_review": [
+      "erp_words.py",
+      "erp_prior.py",
+      "erp_calls.py",
+      "erp_encode.py",
+      "erp_success.py",
+      "erp_storage_gate.py",
+      "erp_support.py",
+      "run_encoder_recovery.py"
+    ],
+    "json_and_manifest_parsing": true,
+    "local_source_packet_read_and_hash": true,
+    "model_calls": 0,
+    "network_requests": 0,
+    "old_science_runs": 0,
+    "original_model_or_public_input_payloads_opened": 0,
+    "original_scientific_archives_opened": 0,
+    "pooling_calls": 0,
+    "qualification_runs": 0,
+    "writes": "This independently authored review only"
+  },
+  "review_kind": "Independent source-only review; no candidate execution and no alteration of author source",
+  "reviewer": "/root/ndu_theory",
+  "schema": "ndu.encoder-prefix-recovery.independent-source-review.v1",
+  "scientific_recovery_findings": [
+    {
+      "finding": "29 old raw/unit pairs are read from their original full typed captures, bound to original exported .f32 bytes and public-input hashes, and copied unchanged. No old processor/model/pooling is invoked for these 29 pairs.",
+      "id": "E01",
+      "sources": [
+        "erp_prior.py:admit_fixed/expand_prefix",
+        "erp_encode.py:run"
+      ],
+      "status": "PASS_SOURCE_REVIEW"
+    },
+    {
+      "finding": "The complete old model return 89 and its matching processor mask are pinned by dtype/shape/stride/raw-word SHA. Restoration is byte interpretation and copying, with exact serialization readback; no reconstructed Python scientific object or replay of the old processor/model is used. New call 90 performs exactly one unchanged mean-pooling/normalization expression.",
+      "hidden": {
+        "bytes": 208896,
+        "dtype": "torch.float32",
+        "sha256": "a780b8963e7dba51949e0101a526e306a5e3fa347c61930a26dd85cd66c1e60e",
+        "shape": [
+          1,
+          68,
+          768
+        ],
+        "stride": [
+          52224,
+          768,
+          1
+        ]
+      },
+      "id": "E02",
+      "mask": {
+        "bytes": 544,
+        "dtype": "torch.int64",
+        "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+        "shape": [
+          1,
+          68
+        ],
+        "stride": [
+          68,
+          1
+        ]
+      },
+      "sources": [
+        "erp_words.py:exact_tensor_words/restore_fixed_tensor",
+        "erp_encode.py:pending_pool"
+      ],
+      "status": "PASS_SOURCE_REVIEW"
+    },
+    {
+      "finding": "SuffixEncoder inherits the original Encoder.one unchanged, initializes one session with the original local-only assets/runtime/eval settings, sets the explicit logical data offset to 30, and uses fresh local counters. The sole suffix loop is indices 30 through 63. This yields 34 new processor/model calls, and with pending call 90 a total of 35 new poolings. Forward_index is a data offset rather than a prepaid execution count.",
+      "id": "E03",
+      "sources": [
+        "erp_encode.py:SuffixEncoder/run",
+        "vendor_encoder_v3/fresh_encode_calls.py:Encoder.one",
+        "vendor_encoder_v3/fresh_model_admission.py"
+      ],
+      "status": "PASS_SOURCE_REVIEW"
+    },
+    {
+      "finding": "The old thirtieth model hook delta is explicitly unknown (None). Only the last saved old hooks and 34 measured new forwards are actual evidence. The source-expected thirtieth delta is labelled as an expectation only. Whole-dataset fully-observed hook evidence remains false; no missing call or hook is fabricated.",
+      "id": "E04",
+      "sources": [
+        "erp_prior.py:expand_prefix",
+        "erp_encode.py:pending_pool/run",
+        "erp_success.py:read_success"
+      ],
+      "status": "PASS_SOURCE_REVIEW"
+    },
+    {
+      "finding": "The same 16 rows and 64 already saved public modality payloads are consumed. No new cohort/window selection, target capability, hidden reward data, decoder generation, training, or network role is introduced. The manifest uses a new explicit recovered-producer schema and does not impersonate the failed old producer or automatically pass a downstream generation gate.",
+      "id": "E05",
+      "sources": [
+        "erp_prior.py:copy_public_inputs",
+        "vendor_encoder_v3/fresh_observed.py",
+        "run_encoder_recovery.py"
+      ],
+      "status": "PASS_SOURCE_REVIEW"
+    }
+  ],
+  "source_identities": {
+    "INHERITANCE_MAP.json": {
+      "bytes": 7264,
+      "sha256": "54498f307dab69fd5ccbe9423db57cb9012ebd6eff6244f81ada1d127604718b"
+    },
+    "INPUT_BINDING_TEMPLATE.json": {
+      "bytes": 1183,
+      "sha256": "c19c0f6d77759091ff8fabd218f9febc0ac228c2404a9aafcbf0edda88cea2ab"
+    },
+    "PLAN_FIXED.json": {
+      "bytes": 4540,
+      "sha256": "bf38da8181ee3c285d719d8fdefd2e78355ae9145166f0b541c421c394213e32"
+    },
+    "PRIOR_FIXED.json": {
+      "bytes": 7637,
+      "sha256": "d5f9825d0a48e066b896302a0f584671c4dea684d12069f70f860dd5a1ecf9ff"
+    },
+    "PROTOCOL.json": {
+      "bytes": 3304,
+      "sha256": "10f4104af23bd855a9b40b4c7ed56f45b481e918e5419f6c83ac9b7a6d6ea805"
+    },
+    "README_ZH.md": {
+      "bytes": 7269,
+      "sha256": "485d0dda83bdc0fa8ea821ca34fde822c8b8a4fc9b803c16ec66f1ead01d3ba3"
+    },
+    "ROOT_PUBLICATION_TEMPLATE.json": {
+      "bytes": 894,
+      "sha256": "09a306ceefac5654cade9c334cef5e7b2530f2b99f88091411db759228fac763"
+    },
+    "SHARED_STORAGE_CONTRACT.json": {
+      "bytes": 6883,
+      "sha256": "de7a64f4e04c6c3f961f58bde05c4f53da82bfcee8c5e3289c9765139e80e91d"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 8534,
+      "sha256": "5f2cc288ff5c0f789ba83ede218a60538348389513cdb4d6ea387ada8cf1a69a"
+    },
+    "erp_calls.py": {
+      "bytes": 7446,
+      "sha256": "b4b37223dcd04cdda032910a26e1ec4ced3c5d254ee556b7cc008334c5d7bea5"
+    },
+    "erp_encode.py": {
+      "bytes": 11974,
+      "sha256": "2a73e4048767712b4844e2e523db236c58598769e2bd9365d775550cd5db6d58"
+    },
+    "erp_prior.py": {
+      "bytes": 21520,
+      "sha256": "6b080a079cbc2af2232390ec3638a2e034d480a63ecbe6d4f9ef80974b6db26e"
+    },
+    "erp_storage_gate.py": {
+      "bytes": 14991,
+      "sha256": "b5baa10f7dfd921fdc7cbda8ff145b0af354743f3a8cd884e88c2e6d23cf1793"
+    },
+    "erp_success.py": {
+      "bytes": 15045,
+      "sha256": "b2833c731557cd7d1859b155afea8b2412983669b24f545fb31a556abaaf0fa7"
+    },
+    "erp_support.py": {
+      "bytes": 6248,
+      "sha256": "bd9033de27c04d4deecdab6954126763fe7e0f37c83461fc14564649526e78a6"
+    },
+    "erp_words.py": {
+      "bytes": 6343,
+      "sha256": "f6d60bd1bea0bff51e5396dee8f7318e5e68dd6327194f1ff659c566d59cda73"
+    },
+    "n4_fraction.py": {
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    "n4_meter.py": {
+      "bytes": 12073,
+      "sha256": "bff0373e5ff8ead3feb953272ab59094256ddffa314a587eac8a59be130060eb"
+    },
+    "n4_retention.py": {
+      "bytes": 27898,
+      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+    },
+    "n4_return_pack.py": {
+      "bytes": 32272,
+      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+    },
+    "n4_return_reader.py": {
+      "bytes": 11361,
+      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+    },
+    "run_encoder_recovery.py": {
+      "bytes": 15598,
+      "sha256": "83133cc82c579d75b8c8b1be9a52de1e21b286eb6b7e04f222f8e9401d70fa96"
+    },
+    "vendor_encoder_v3/INPUT_BINDING_TEMPLATE.json": {
+      "bytes": 7866,
+      "sha256": "ee7c6fd253f4419306a34b4ad5595ce81f401850492fbf39f6f110411fca1de1"
+    },
+    "vendor_encoder_v3/KNOWN_FIRST_OBSERVED_MANIFEST.original.json": {
+      "bytes": 2068,
+      "sha256": "8960d71e084a4af3e6853e3b6dc2fd01ad520c902f28244cd3bc34257d844309"
+    },
+    "vendor_encoder_v3/MODEL_API.original.json": {
+      "bytes": 6684,
+      "sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b"
+    },
+    "vendor_encoder_v3/PLAN_FIXED.json": {
+      "bytes": 5900,
+      "sha256": "1b413af65837ba8c4d283b86fadcb2db358e22a1f241973e5f666a7e660257e3"
+    },
+    "vendor_encoder_v3/PROTOCOL.json": {
+      "bytes": 13461,
+      "sha256": "024a4c8452aac5f9b07e2b569029d975db4542f6b3efcf98703817232dcd6107"
+    },
+    "vendor_encoder_v3/ROOT_PUBLICATION_TEMPLATE.json": {
+      "bytes": 826,
+      "sha256": "7151139d79560024ff8a01013a3a8e90d86b7eef8317b7b197efff11dfdec849"
+    },
+    "vendor_encoder_v3/RUNTIME_LOCK.original.json": {
+      "bytes": 2971,
+      "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+    },
+    "vendor_encoder_v3/SELECTED_METADATA.original.json": {
+      "bytes": 8351,
+      "sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b"
+    },
+    "vendor_encoder_v3/SOURCE_MANIFEST.json": {
+      "bytes": 4631,
+      "sha256": "3a3203bf7fc9d42323e110dbbb9c198885aa8f4d6e96ef1a14467383fc6f5593"
+    },
+    "vendor_encoder_v3/STAGE_ISOLATION_ZH.md": {
+      "bytes": 3842,
+      "sha256": "fd3dedd9ab8f01684bf407494747cf9e2d36310a66c2cecfded439802b2aa706"
+    },
+    "vendor_encoder_v3/UPSTREAM_ENVIRONMENT.json": {
+      "bytes": 1171,
+      "sha256": "354a43017237101e6d54915b424151ab1be8996c0f954d3fee7961e5d9d9c948"
+    },
+    "vendor_encoder_v3/UPSTREAM_PRODUCERS.json": {
+      "bytes": 5447,
+      "sha256": "69313dd6b80549bc2c925d27d550b994041cad17b3503eafcc582d60fee44564"
+    },
+    "vendor_encoder_v3/fresh_encode.py": {
+      "bytes": 1949,
+      "sha256": "5fd82531228ce4546b37fda72c538dab5c20ee09f1d7b8e053566d135a4eef08"
+    },
+    "vendor_encoder_v3/fresh_encode_calls.py": {
+      "bytes": 6706,
+      "sha256": "20252444d3fdcbea677e144cc045f8db53f1d3278c8b0de5c34d1fccf0fc8304"
+    },
+    "vendor_encoder_v3/fresh_io.py": {
+      "bytes": 5790,
+      "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+    },
+    "vendor_encoder_v3/fresh_model_admission.py": {
+      "bytes": 7951,
+      "sha256": "2a46ef1936dc8cf34eadddc67acfc856e4c3ab9ba369f5e55a02562398816576"
+    },
+    "vendor_encoder_v3/fresh_observed.py": {
+      "bytes": 2859,
+      "sha256": "6b89862113be2bca340f60e7aeed7a9a02839d2a28218686492df8b88baa1c98"
+    },
+    "vendor_encoder_v3/fresh_tensor_words.py": {
+      "bytes": 4326,
+      "sha256": "161e4064d0d4a7d09f5081b4c331d3054c3869b3fbc7ad7d7350a03cbbe72c5a"
+    },
+    "vendor_encoder_v3/n4_fraction.py": {
+      "bytes": 1613,
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    "vendor_encoder_v3/n4_retention.py": {
+      "bytes": 12140,
+      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
+    },
+    "vendor_encoder_v3/n4_return_pack.py": {
+      "bytes": 17404,
+      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+    },
+    "vendor_encoder_v3/n4_return_reader.py": {
+      "bytes": 9391,
+      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
+    },
+    "vendor_encoder_v3/neural_media_codecs.py": {
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    "vendor_encoder_v3/prior_encode_epic64.py": {
+      "bytes": 21015,
+      "sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79"
+    },
+    "vendor_encoder_v3/range_encode_common.py": {
+      "bytes": 8931,
+      "sha256": "89b09ce0b92a9702dc4ff518c69cae2fe41ba0255ee5b307172f0df24814563f"
+    },
+    "vendor_encoder_v3/range_encoder_assets.py": {
+      "bytes": 10642,
+      "sha256": "c42737bd470fb6688dfd92a5104501c65ba2e694bf6fd3a346aca19fe4ca5389"
+    },
+    "vendor_encoder_v3/range_encoder_producer_cases.py": {
+      "bytes": 5684,
+      "sha256": "000eb2223e0f0b21aa675304e245b10de856d134db38091175cf9e236934d04b"
+    },
+    "vendor_encoder_v3/range_encoder_success.py": {
+      "bytes": 6299,
+      "sha256": "934ccdeab856858d7bcfbe1f46b982e65e025d036403136a4f9cbbfa2989ce7b"
+    },
+    "vendor_encoder_v3/range_public_cohort.py": {
+      "bytes": 19708,
+      "sha256": "23d4afdfd276b66b2b2f46c8e82e0261df785b5db4e22e412f51b4ff7a92569e"
+    },
+    "vendor_encoder_v3/run_range_encoder.py": {
+      "bytes": 13565,
+      "sha256": "fb3729456759a73e5a24cebdf35670fef46c3ceda980784df933e009e764bcc2"
+    }
+  },
+  "success_and_failure_scope": {
+    "RESULT_alone_is_insufficient": true,
+    "automatic_retry": false,
+    "no_claim_of_runtime_pass": "No scientific, numerical, storage qualification or model execution was performed by this review. Successful receipt generation by the candidate and authoritative normal completion remain future evidence.",
+    "no_claim_of_unobserved_counterfactual_words": "The source preserves the original per-input numerical operations, public inputs, fixed assets and runtime contract. This static review is not an observed word comparison against an uninterrupted 64-forward counterfactual that was never executed.",
+    "old_failed_job": "1a2b43f0eed-d253-34812",
+    "old_failed_job_remains_failed": true,
+    "required": [
+      "New Store close and complete grouped return readback",
+      "All planned actual local counts and full cross-producer identities",
+      "Source/input/job post-checks",
+      "PROCESS and independently attempted finalization",
+      "Complete new archive and receipt",
+      "Actual normal exit 0 with complete durable full streams, checked by root"
+    ]
+  }
+}

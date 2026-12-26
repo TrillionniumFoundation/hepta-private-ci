@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.hcsn.control-final-source-independent-review.v1",
+  "status": "pass",
+  "all_nine_returned_file_hashes_match": true,
+  "changed_files": [
+    "codex-rs/hepta-neuron/src/lib.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_execution.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_moment_policy.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_moment_control.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_moment_policy_tests.rs",
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_control_probe.rs"
+  ],
+  "unchanged_inherited_files": [
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model_tests.rs",
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_output_probe.rs"
+  ],
+  "production_numeric_logic_changed_since_test": false,
+  "reviewed_changes": [
+    "rustfmt whitespace and trailing commas",
+    "alphabetical module/export reordering in lib.rs",
+    "expression closure braces in encoder map",
+    "Clippy removed one redundant clone in a test; original is not subsequently used"
+  ],
+  "dependencies_or_architecture_rules_changed": false,
+  "tests_rerun_after_fix_fmt": false,
+  "test_result_reported_by_runtime": {
+    "passed": 339,
+    "failed": 0,
+    "skipped": 0
+  },
+  "final_manifest_sha256": "afa2d9b0c1c10181224bdef98530a4e465d2a991b2e6560209cc82718b7f2758",
+  "source_sha256": {
+    "codex-rs/hepta-neuron/src/lib.rs": "9e9866252e731b6359a2b9b1d3cbcfa87ae774bb34eb2d30fe01563696941302",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model.rs": "63b7dc125f9966c48bceae8319933639cb46d4dbe2dcc674533ed1e5b521eb2d",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_execution.rs": "1fd7064d7c0a1e6ea8ff6616365353881c9b08cb6b8649d3ef8dbce8128f7f45",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_moment_policy.rs": "ff6f24e7fde8f23c00bbcd44707ef112787b05c595339e3a318430c15f104435",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_moment_control.rs": "088a88bca70e3febfc59bf0e367d93318bf30a26c24d7574e12b1ae3ef7e3175",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_moment_policy_tests.rs": "01a23e1de086b4e7b045ad18bdb737e5894bb9291510c2d83e121403ded0d93e",
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_control_probe.rs": "80633a37137f3d6f138800e93f99dbacc371c574c37113de3c092dad12062b9e",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model_tests.rs": "74cb6c747b4ddd44a8784f56d83945cb75660485b1f0a91e5f9f795b3cf875f3",
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_output_probe.rs": "4cfe4085f1d53c269a55949f34a0cdcfcf7da01f3cb092654e004603c84009b6"
+  }
+}

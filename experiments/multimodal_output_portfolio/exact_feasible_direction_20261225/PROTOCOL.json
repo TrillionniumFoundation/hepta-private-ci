@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.exact-feasible-direction.protocol.v1",
+  "theory_commit": "25913389be0fa05af67526b88418c645d88a56ec",
+  "source_status": "unexecuted_before_git_freeze",
+  "arithmetic": "Python stdlib Fraction; no float inputs or scientific imports",
+  "qualification_cases": 12,
+  "qualification_max_dimension": 3,
+  "admitted_source_dimension": [
+    1,
+    78
+  ],
+  "input_fraction_bit_limit": 2048,
+  "retained_intermediate_fraction_bit_limit": 32768,
+  "independent_reference": "Enumerate all box faces and active/inactive affine boundary; maximize exact quadratic objective",
+  "checks": [
+    "Exact winner, feasibility, complementarity and coordinate KKT",
+    "Interior slack, clipping, metric, dyadic inputs, plateau and fixed coordinates",
+    "Curved y-x^2 rejects every positive unmodified tangent",
+    "Strict mixing passes actual polynomial gate and Armijo",
+    "M=0 is a diagnostic, not infeasibility",
+    "Seven invalid inputs rejected before multiplier evaluation"
+  ],
+  "polynomial_steps": "1,1/2,...,1/2048; stop at first valid candidate",
+  "armijo": "1/10000",
+  "valid_case_solver_calls": 24,
+  "invalid_solver_calls": 7,
+  "model_or_gradient_or_hia_calls": 0,
+  "old_study_reexecution": false,
+  "execution": {
+    "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "environment": "local stdlib-only; latest normal Colab/Kaggle discovery had no ready account",
+    "process_group_wall_limit_seconds": 30,
+    "automatic_retry": false,
+    "retain_source_stdout_stderr_and_failure_prefix": true
+  },
+  "failure_prefix": "Create-only fsynced JSONL: input/call marker, each returned original before assertions, every oracle face and polynomial trial"
+}

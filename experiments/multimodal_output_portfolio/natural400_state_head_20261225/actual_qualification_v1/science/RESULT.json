@@ -1,0 +1,735 @@
+{
+  "actual_complete_head_blocks": 28,
+  "actual_complete_head_calculations": 7,
+  "actual_composed_forward_returns": 4,
+  "actual_composed_pullback_returns": 1,
+  "actual_counts": {
+    "arithmetic": {
+      "analytic_dot_attempted": 0,
+      "analytic_dot_completed": 0,
+      "objective_dot_attempted": 0,
+      "objective_dot_completed": 0
+    },
+    "calls": {
+      "legacy_refusal:legacy_head_forward": {
+        "attempted": 1,
+        "failed": 1,
+        "requested": 1,
+        "returned": 0
+      },
+      "positive:composed_forward": {
+        "attempted": 4,
+        "failed": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "positive:composed_pullback": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "positive:head_pullback": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "positive:legacy_head_forward": {
+        "attempted": 3,
+        "failed": 0,
+        "requested": 3,
+        "returned": 3
+      },
+      "positive:linear_oracle": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "positive:readout_forward": {
+        "attempted": 4,
+        "failed": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "positive:readout_pullback": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "rejection:composed_forward": {
+        "attempted": 2,
+        "failed": 2,
+        "requested": 2,
+        "returned": 0
+      },
+      "rejection:composition_validate": {
+        "attempted": 4,
+        "failed": 4,
+        "requested": 4,
+        "returned": 0
+      },
+      "rejection_setup:head_owner": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "setup:head_owner": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "setup:state_admission": {
+        "attempted": 4,
+        "failed": 0,
+        "requested": 4,
+        "returned": 4
+      }
+    },
+    "logging_errors": []
+  },
+  "actual_head_block_examples": 56,
+  "actual_head_pullback_returns": 1,
+  "actual_legacy_forward_returns": 3,
+  "actual_linear_oracle_returns": 1,
+  "actual_readout_forward_returns": 4,
+  "actual_readout_pullback_returns": 1,
+  "actual_reward_calls": 0,
+  "actual_supervised_target_reads": 0,
+  "case_names": [
+    "interior",
+    "upper",
+    "lower",
+    "boundary",
+    "feature_not_state",
+    "target_keyword",
+    "changed_head_output",
+    "changed_readout_output",
+    "different_head_owner",
+    "reassociated_readout"
+  ],
+  "cases": [
+    {
+      "comparisons": [
+        {
+          "actual_sha256": "f1469bfb3cf03bba69c36d6a7eca04274d8481d4cb9fa4967c69d40965caa7c1",
+          "c_order_bytes_equal": true,
+          "coordinates": 32,
+          "expected_sha256": "f1469bfb3cf03bba69c36d6a7eca04274d8481d4cb9fa4967c69d40965caa7c1",
+          "finite": true,
+          "name": "features",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "22ec7f8392214df74d97293d10bf6003d02044e29ea1469544c94e9d8789b76d",
+          "c_order_bytes_equal": true,
+          "coordinates": 32896,
+          "expected_sha256": "22ec7f8392214df74d97293d10bf6003d02044e29ea1469544c94e9d8789b76d",
+          "finite": true,
+          "name": "raws0",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "c_order_bytes_equal": true,
+          "coordinates": 6144,
+          "expected_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "finite": true,
+          "name": "raws1",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "c_order_bytes_equal": true,
+          "coordinates": 32000,
+          "expected_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "finite": true,
+          "name": "raws2",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "c_order_bytes_equal": true,
+          "coordinates": 24576,
+          "expected_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "finite": true,
+          "name": "raws3",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "22ec7f8392214df74d97293d10bf6003d02044e29ea1469544c94e9d8789b76d",
+          "c_order_bytes_equal": true,
+          "coordinates": 32896,
+          "expected_sha256": "22ec7f8392214df74d97293d10bf6003d02044e29ea1469544c94e9d8789b76d",
+          "finite": true,
+          "name": "outputs0",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "c_order_bytes_equal": true,
+          "coordinates": 6144,
+          "expected_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "finite": true,
+          "name": "outputs1",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "c_order_bytes_equal": true,
+          "coordinates": 32000,
+          "expected_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "finite": true,
+          "name": "outputs2",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "c_order_bytes_equal": true,
+          "coordinates": 24576,
+          "expected_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "finite": true,
+          "name": "outputs3",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        }
+      ],
+      "forward_coordinates": 191264,
+      "kind": "exact_legacy_arithmetic_on_shared_domain",
+      "name": "interior",
+      "passed": true
+    },
+    {
+      "comparisons": [
+        {
+          "actual_sha256": "e7d7fdcd20557882c78634139ea1ec87f125331bb4b2415d1018cbd60ff1b0fc",
+          "c_order_bytes_equal": true,
+          "coordinates": 263168,
+          "expected_sha256": "e7d7fdcd20557882c78634139ea1ec87f125331bb4b2415d1018cbd60ff1b0fc",
+          "finite": true,
+          "name": "weights0",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "a6619f482fee91a315f76cdcd8705d39b6ce11077c435ccc696142e130c27762",
+          "c_order_bytes_equal": true,
+          "coordinates": 49152,
+          "expected_sha256": "a6619f482fee91a315f76cdcd8705d39b6ce11077c435ccc696142e130c27762",
+          "finite": true,
+          "name": "weights1",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "e09534d59390e996d03db62710722cd319f787613231ec0ab6b4d53b0837c94f",
+          "c_order_bytes_equal": true,
+          "coordinates": 256000,
+          "expected_sha256": "e09534d59390e996d03db62710722cd319f787613231ec0ab6b4d53b0837c94f",
+          "finite": true,
+          "name": "weights2",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "106f0647ae10a6516b1ab2968038161e287ef40d1b22ca047531ed768e594ef1",
+          "c_order_bytes_equal": true,
+          "coordinates": 196608,
+          "expected_sha256": "106f0647ae10a6516b1ab2968038161e287ef40d1b22ca047531ed768e594ef1",
+          "finite": true,
+          "name": "weights3",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "09993683ff22c96b080f9760c080af425f946596a68b0d46f4cd04347b401819",
+          "c_order_bytes_equal": true,
+          "coordinates": 16448,
+          "expected_sha256": "09993683ff22c96b080f9760c080af425f946596a68b0d46f4cd04347b401819",
+          "finite": true,
+          "name": "biases0",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3",
+          "c_order_bytes_equal": true,
+          "coordinates": 3072,
+          "expected_sha256": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3",
+          "finite": true,
+          "name": "biases1",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "eec19bc6af0b3b6dfb97a08782c65f4bb3c3203e789a015d2008b0d689ad08be",
+          "c_order_bytes_equal": true,
+          "coordinates": 16000,
+          "expected_sha256": "eec19bc6af0b3b6dfb97a08782c65f4bb3c3203e789a015d2008b0d689ad08be",
+          "finite": true,
+          "name": "biases2",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "3a3ed164e42500a1c5b2d0093f0a813d27dc50d038f330cc100a7e70ece2e6e4",
+          "c_order_bytes_equal": true,
+          "coordinates": 12288,
+          "expected_sha256": "3a3ed164e42500a1c5b2d0093f0a813d27dc50d038f330cc100a7e70ece2e6e4",
+          "finite": true,
+          "name": "biases3",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+          "c_order_bytes_equal": true,
+          "coordinates": 16,
+          "expected_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
+          "finite": true,
+          "name": "boundary",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "7adc6328c2c995a5c1f2d04105a92d8fed8e29bc7d59b2ff877b37babe389f3f",
+          "c_order_bytes_equal": true,
+          "coordinates": 640,
+          "expected_sha256": "7adc6328c2c995a5c1f2d04105a92d8fed8e29bc7d59b2ff877b37babe389f3f",
+          "finite": true,
+          "name": "active",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "32348edac71bbb71931325671ba173665d59ff9d42cbcdeef77d5dcdc09365c0",
+          "c_order_bytes_equal": true,
+          "coordinates": 128,
+          "expected_sha256": "32348edac71bbb71931325671ba173665d59ff9d42cbcdeef77d5dcdc09365c0",
+          "finite": true,
+          "name": "age",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "eb3f33e762529a7b0a815d26f152175a1594deca69a2566fbb9cf92ad35418d6",
+          "c_order_bytes_equal": true,
+          "coordinates": 16,
+          "expected_sha256": "eb3f33e762529a7b0a815d26f152175a1594deca69a2566fbb9cf92ad35418d6",
+          "finite": true,
+          "name": "escape",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        }
+      ],
+      "kind": "new_source_domain_and_independent_linear_vjp",
+      "legacy_refusal": {
+        "actual_error": {
+          "message": "Complete-state readout range exceeded",
+          "type": "ValueError"
+        },
+        "expected_message_substring": "Complete-state readout range exceeded",
+        "expected_type": "ValueError",
+        "passed": true
+      },
+      "name": "upper",
+      "passed": true,
+      "vjp_coordinates": 813536
+    },
+    {
+      "comparisons": [
+        {
+          "actual_sha256": "2099b3eff706c27161590545e9e2a79135961dbf1a9edc0ce799c6290c9e1574",
+          "c_order_bytes_equal": true,
+          "coordinates": 32,
+          "expected_sha256": "2099b3eff706c27161590545e9e2a79135961dbf1a9edc0ce799c6290c9e1574",
+          "finite": true,
+          "name": "features",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "07cfd7d35ed26c8c7811bc16c8ffeefaec4d1ba26732db2a82283b2c60b83521",
+          "c_order_bytes_equal": true,
+          "coordinates": 32896,
+          "expected_sha256": "07cfd7d35ed26c8c7811bc16c8ffeefaec4d1ba26732db2a82283b2c60b83521",
+          "finite": true,
+          "name": "raws0",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "c_order_bytes_equal": true,
+          "coordinates": 6144,
+          "expected_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "finite": true,
+          "name": "raws1",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "c_order_bytes_equal": true,
+          "coordinates": 32000,
+          "expected_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "finite": true,
+          "name": "raws2",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "c_order_bytes_equal": true,
+          "coordinates": 24576,
+          "expected_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "finite": true,
+          "name": "raws3",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "07cfd7d35ed26c8c7811bc16c8ffeefaec4d1ba26732db2a82283b2c60b83521",
+          "c_order_bytes_equal": true,
+          "coordinates": 32896,
+          "expected_sha256": "07cfd7d35ed26c8c7811bc16c8ffeefaec4d1ba26732db2a82283b2c60b83521",
+          "finite": true,
+          "name": "outputs0",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "c_order_bytes_equal": true,
+          "coordinates": 6144,
+          "expected_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "finite": true,
+          "name": "outputs1",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "c_order_bytes_equal": true,
+          "coordinates": 32000,
+          "expected_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "finite": true,
+          "name": "outputs2",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "c_order_bytes_equal": true,
+          "coordinates": 24576,
+          "expected_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "finite": true,
+          "name": "outputs3",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        }
+      ],
+      "forward_coordinates": 191264,
+      "kind": "exact_legacy_arithmetic_on_shared_domain",
+      "name": "lower",
+      "passed": true
+    },
+    {
+      "comparisons": [
+        {
+          "actual_sha256": "2b851312fa5fcbe7d97a158a138d1550be92b0acbc8bda94b8fbcd4c7a7eaca2",
+          "c_order_bytes_equal": true,
+          "coordinates": 32,
+          "expected_sha256": "2b851312fa5fcbe7d97a158a138d1550be92b0acbc8bda94b8fbcd4c7a7eaca2",
+          "finite": true,
+          "name": "features",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "b015f2536053a4ae69685f5bb2bbd44b5f2c935b8b6da66b12e3b71e8b33278b",
+          "c_order_bytes_equal": true,
+          "coordinates": 32896,
+          "expected_sha256": "b015f2536053a4ae69685f5bb2bbd44b5f2c935b8b6da66b12e3b71e8b33278b",
+          "finite": true,
+          "name": "raws0",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "c_order_bytes_equal": true,
+          "coordinates": 6144,
+          "expected_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "finite": true,
+          "name": "raws1",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "c_order_bytes_equal": true,
+          "coordinates": 32000,
+          "expected_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "finite": true,
+          "name": "raws2",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "c_order_bytes_equal": true,
+          "coordinates": 24576,
+          "expected_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "finite": true,
+          "name": "raws3",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "b015f2536053a4ae69685f5bb2bbd44b5f2c935b8b6da66b12e3b71e8b33278b",
+          "c_order_bytes_equal": true,
+          "coordinates": 32896,
+          "expected_sha256": "b015f2536053a4ae69685f5bb2bbd44b5f2c935b8b6da66b12e3b71e8b33278b",
+          "finite": true,
+          "name": "outputs0",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "c_order_bytes_equal": true,
+          "coordinates": 6144,
+          "expected_sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+          "finite": true,
+          "name": "outputs1",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "c_order_bytes_equal": true,
+          "coordinates": 32000,
+          "expected_sha256": "24a046dc04fefdb652e4077b41162490b344a4dd45f918505477f84c592f3070",
+          "finite": true,
+          "name": "outputs2",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        },
+        {
+          "actual_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "c_order_bytes_equal": true,
+          "coordinates": 24576,
+          "expected_sha256": "3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e",
+          "finite": true,
+          "name": "outputs3",
+          "numeric_equal": true,
+          "passed": true,
+          "shape_dtype_equal": true,
+          "zero_sign_scope": "byte equality for forward; numerical equality permits signed zeros in VJP"
+        }
+      ],
+      "forward_coordinates": 191264,
+      "kind": "exact_legacy_arithmetic_on_shared_domain",
+      "name": "boundary",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "An admitted full400 state is required, not feature words",
+        "type": "TypeError"
+      },
+      "expected_message_substring": "An admitted full400 state is required",
+      "expected_type": "TypeError",
+      "kind": "explicit_interface_refusal",
+      "name": "feature_not_state",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "forward() got an unexpected keyword argument 'targets'",
+        "type": "TypeError"
+      },
+      "api_attempts": 1,
+      "expected_message_substring": "unexpected keyword argument 'targets'",
+      "expected_type": "TypeError",
+      "function_body_entered": false,
+      "kind": "python_argument_binding_refusal",
+      "name": "target_keyword",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Retained head words changed",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Retained head words changed",
+      "expected_type": "ValueError",
+      "kind": "explicit_identity_refusal",
+      "name": "changed_head_output",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Readout tape changed",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Readout tape changed",
+      "expected_type": "ValueError",
+      "kind": "explicit_identity_refusal",
+      "name": "changed_readout_output",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Exact composition tape and original head owner required",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Exact composition tape and original head owner required",
+      "expected_type": "ValueError",
+      "kind": "explicit_identity_refusal",
+      "name": "different_head_owner",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Actual readout/head binding words differ",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Actual readout/head binding words differ",
+      "expected_type": "ValueError",
+      "kind": "explicit_identity_refusal",
+      "name": "reassociated_readout",
+      "passed": true
+    }
+  ],
+  "codec_calls": 0,
+  "counting_scope": "Observed API calls and returned complete-head blocks; not FLOPs. Validation/copy/hash/oracle/IO costs included in actual CPU/wall.",
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "explicit_refusals": 6,
+  "finite_difference_runs": 0,
+  "fixed_cases": 10,
+  "forward_coordinates_compared": 573792,
+  "forward_word_scope": "Actual complete F64 C-order bytes, including signed zeros.",
+  "foundation_encoder_calls": 0,
+  "head_batch": 2,
+  "head_parameter_words": 812736,
+  "hia_calls": 0,
+  "identity_scope": "Retained content/provenance, not secret authentication.",
+  "legacy_boundary_refusals": 1,
+  "old_bank_reads": 0,
+  "old_qualification_replays": 0,
+  "parameter_updates": 0,
+  "passed": true,
+  "positive_cases": 4,
+  "published_commit": "24635648e1e0159dff6485902199e8287e46d713",
+  "qvi_rollouts": 0,
+  "rust_executions": 0,
+  "schema": "hepta.natural400.composition-qualification.v1",
+  "scope": "Fixed synthetic provenance-domain boundary composition and one independent sentinel VJP; not natural quality/training or general IEEE convergence.",
+  "setup_actual": {
+    "fixture_build_attempted": 1,
+    "fixture_build_returned": 1,
+    "numerical_module_import_attempted": true,
+    "numerical_module_import_returned": true,
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true
+  },
+  "soft_codec_derivative_claimed": false,
+  "source_manifest": "1f4bc5ac42416f9a9788832cb580d9a721ae8efb5f5be95f837d3c8684fe3bb0",
+  "unknown_scope": "A partial call without a retained complete return does not establish the number of internal blocks completed.",
+  "vjp_coordinates_compared": 813536,
+  "vjp_zero_sign_scope": "Numerical equality admits signed zeros; all original bytes retained.",
+  "work_wall_seconds": 0.9418214110191911
+}

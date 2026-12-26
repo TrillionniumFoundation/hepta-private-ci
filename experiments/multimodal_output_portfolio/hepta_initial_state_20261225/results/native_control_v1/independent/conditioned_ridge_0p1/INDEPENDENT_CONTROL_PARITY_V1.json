@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.hcsn.qvi.control-native-parity.v1",
+  "status": "pass",
+  "arm": "conditioned",
+  "model_sha256": "4daaa5a15309964478be7219b7d64a4621c212960e15076ba585ad1959045474",
+  "policy_sha256": "224b73ae09a5ac6009dbc054c777c1b7104986ea364cbeae075ac43c43f0d1b3",
+  "model_checkpoint_sha256": "cce107c934a3b4155b23526a887cd1ae164547e07b3626d0364b002a6e7abd7d",
+  "policy_checkpoint_sha256": "e2aa61bfbe4197ba38f4859576c9fb56078abeff064b2a09357a7127f0e23014",
+  "numbers_compared": 4008,
+  "maximum_absolute_error": 4.440892098500626e-15,
+  "maximum_scaled_error": 2.3152075700382716e-15,
+  "tolerance": 2e-11,
+  "all_model_policy_f64_words_exact": true,
+  "records": [
+    {
+      "request": "case00.hcsni",
+      "request_sha256": "87972aac9c6df0003296cb64998c8855dca8546f01580f789ab1841078c7f0ac",
+      "native_output_sha256": "66c8b27097398763e29af6e7bc6928a416f20964b79fc7484e8e46c55c178f57",
+      "previous_static_output_sha256": "77d531e1fd648354b08bf3521cf7fe74f3eeeb5ec7bd2b9c9b9316a483f74b42",
+      "exit_depth": 0,
+      "controller_calls": 1,
+      "charged_units": 4,
+      "head_projection_calls": 1,
+      "static_native_prefix_exact": true,
+      "actions_exact": true,
+      "image_u8_exact": true,
+      "reference_execution_spies": {
+        "qvi_step_calls": 0,
+        "qvi_tick_rows": 0,
+        "critic_choose_calls": 1,
+        "head_matmul_invocations": 1,
+        "head_nonempty_calls": 1,
+        "head_rows": 1
+      },
+      "actions": [
+        "Emit"
+      ]
+    },
+    {
+      "request": "case01.hcsni",
+      "request_sha256": "55ffa043b9658fa30d80e3f1a1c947d0c2c15b45b57ae5cf17688f10d3c70efa",
+      "native_output_sha256": "2244fc83aa5808424a0e6a3841f9a3e1c5d76229f23b2bdb96ea8b6219337413",
+      "previous_static_output_sha256": "90af3e2be21f3f65df4c35f8a6a86619026e02e51374ef7e8b9a82da109541f9",
+      "exit_depth": 0,
+      "controller_calls": 1,
+      "charged_units": 4,
+      "head_projection_calls": 1,
+      "static_native_prefix_exact": true,
+      "actions_exact": true,
+      "image_u8_exact": true,
+      "reference_execution_spies": {
+        "qvi_step_calls": 0,
+        "qvi_tick_rows": 0,
+        "critic_choose_calls": 1,
+        "head_matmul_invocations": 1,
+        "head_nonempty_calls": 1,
+        "head_rows": 1
+      },
+      "actions": [
+        "Emit"
+      ]
+    },
+    {
+      "request": "case02.hcsni",
+      "request_sha256": "3469c72ea10902f0f67db4f2ace0c29700411f17bcab5d2d257770391097bf75",
+      "native_output_sha256": "7523050b0d7ec6bff71a75b0227acf90c38c8453c65e5009d19df8f01c416341",
+      "previous_static_output_sha256": "a13c5194f158fa082940aa07ae53e7053ce6aa515135b445306d164f110d7b32",
+      "exit_depth": 0,
+      "controller_calls": 1,
+      "charged_units": 4,
+      "head_projection_calls": 1,
+      "static_native_prefix_exact": true,
+      "actions_exact": true,
+      "image_u8_exact": true,
+      "reference_execution_spies": {
+        "qvi_step_calls": 0,
+        "qvi_tick_rows": 0,
+        "critic_choose_calls": 1,
+        "head_matmul_invocations": 1,
+        "head_nonempty_calls": 1,
+        "head_rows": 1
+      },
+      "actions": [
+        "Emit"
+      ]
+    },
+    {
+      "request": "case03.hcsni",
+      "request_sha256": "2da9f3e5215b3f1e6fdc2bc144ebe38086156468f77200c53b7148cc6db3fcaf",
+      "native_output_sha256": "08fec68a8d1e3134016ae35d23d42aef038b0772b667ea290fe61f370c1b94d2",
+      "previous_static_output_sha256": "5f5c552c235bd055984563e1e0c36b8552fd4edba3cddb45125f6fbad74b2af1",
+      "exit_depth": 0,
+      "controller_calls": 1,
+      "charged_units": 4,
+      "head_projection_calls": 1,
+      "static_native_prefix_exact": true,
+      "actions_exact": true,
+      "image_u8_exact": true,
+      "reference_execution_spies": {
+        "qvi_step_calls": 0,
+        "qvi_tick_rows": 0,
+        "critic_choose_calls": 1,
+        "head_matmul_invocations": 1,
+        "head_nonempty_calls": 1,
+        "head_rows": 1
+      },
+      "actions": [
+        "Emit"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "verify_native_moment_control.py": "4974ac3fb33ddcf7be39ad61d6397d727bb821d0fe9d88890000c38320812273",
+    "infer_qvi_policy.py": "a16e08f292e37e8df534a6cfe8a79846ff3cd24c70b7209c06417efc51de95b8",
+    "visible_state.py": "d74961e7095338467bef4d82d53fd97d501d39724a7782da730b9eecaf2043eb",
+    "visible_moment_critic.py": "22a1b6433def7dd0baf741b7c358aed6fa21ecc0aa10b2ef79b20a6e0640b3e7",
+    "moment_profile.py": "c5f9639ee13e90fcc82270f0c7777b3ecabc72b944937e809bcc83573754fec7",
+    "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+    "qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+  },
+  "qualification_inputs": "synthetic observed-only; no dataset targets",
+  "scientific_effect_claim": null
+}

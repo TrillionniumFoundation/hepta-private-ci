@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.head-gram-training.v3.root-static-review.v1",
+  "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+  "executor_manifest": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49",
+  "reviewed_new_executable_paths": [
+    "gt_bridge.py",
+    "gt_v3_gate.py",
+    "gt_serialization_cases.py",
+    "run_gram_serialization.py",
+    "run_gram_training.py",
+    "execution/execute_once.py"
+  ],
+  "conclusion": "Reporting-only exact Fraction normalization; numerical assembly and training remain unexecuted in this revision.",
+  "protocol_comparison": {
+    "assembly_unchanged": true,
+    "train_unchanged": true,
+    "io_unchanged": true,
+    "QP_unchanged": true,
+    "costs_unchanged": true,
+    "environment_unchanged": true,
+    "upstream_86_members_byte_equal": true
+  },
+  "actual_static": {
+    "job_id": "1a2b06b7eb2-d253-2bc7e",
+    "state": "succeeded",
+    "exit_code": 0,
+    "complete_durable": true,
+    "files": 117,
+    "AST_compile_only": 80,
+    "candidate_imports": 0,
+    "QP_solves": 0,
+    "model_calls": 0
+  },
+  "independent_review_blob": "b3972d75174fd292b6043257680af7dff42ec986",
+  "qualification_sequence": [
+    "Read back all published source/executor bytes",
+    "One six-case serialization attempt, inheriting actual v2 I/O",
+    "One complete new84-column assembly after actual six-case success",
+    "One fixed32/96 training study after actual assembly success"
+  ],
+  "historical_costs": "The v2 static42 assembly failure and all costs remain in actual_v2. No historical run is reclassified or silently replayed.",
+  "scope": "Two exposed development contexts; derived anchor; no all-modal, held-out, production or global-optimum claim."
+}

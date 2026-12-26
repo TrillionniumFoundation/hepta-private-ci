@@ -1,0 +1,161 @@
+{
+  "schema": "conditional-route.fixed-pure-qualification.execution.v1",
+  "source_manifest": "b1c5fe9d49ff8272bf9eef3c64d4820a2ffe6c4eca377c3e14bfaf0e8d0ccd8b",
+  "role": "conditional_route14_synthetic_only",
+  "case_names": [
+    "C01_positive_active",
+    "C02_negative_active",
+    "C03_mixed_signs_and_zero",
+    "C04_same_visible_class",
+    "C05_forced_common_legal_modes",
+    "C06_no_free_classes",
+    "C07_exact_infeasibility",
+    "C08_router_fee_breaks_inclusion",
+    "C09_tied_extreme_witness",
+    "C10_two_sign_risk_safe_rounding",
+    "R01_no_common_legal_mode",
+    "R02_forged_visible_row_mapping",
+    "R03_boolean_random_bit_count",
+    "R04_non_fraction_coefficient"
+  ],
+  "qualification_counts": {
+    "groups": 14,
+    "relaxed_calls": 11,
+    "relaxed_returns": 11,
+    "deterministic_calls": 11,
+    "deterministic_returns": 11,
+    "independent_vertex_calls": 11,
+    "independent_vertex_returns": 11,
+    "independent_dual_checks": 11,
+    "rounding_calls": 3,
+    "rounding_returns": 2,
+    "explicit_verifier_calls": 1,
+    "admission_calls": 2,
+    "expected_refusals": 4,
+    "dual_evaluations": 15,
+    "deterministic_tables": 31,
+    "reference_corners": 31,
+    "reference_edge_attempts": 27,
+    "models": 0,
+    "bank_reads": 0,
+    "original_lp18_calls": 0,
+    "random_draws": 0
+  },
+  "expected_record_count": 117,
+  "expected_record_labels": {
+    "PHASE_REQUEST": 1,
+    "REQUEST": 50,
+    "RETURN_BEFORE_ASSERT": 46,
+    "EXCEPTION_BEFORE_ASSERT": 4,
+    "GROUP_RETURN_BEFORE_ASSERT": 14,
+    "QUALIFICATION_RETURN_BEFORE_ASSERT": 1,
+    "PHASE_RETURN_BEFORE_ASSERT": 1
+  },
+  "expected_public_requests": {
+    "relaxed": 11,
+    "deterministic": 11,
+    "reference": 11,
+    "audit": 11,
+    "rounding": 3,
+    "verifier": 1,
+    "admission": 2
+  },
+  "expected_public_returns": {
+    "relaxed": 11,
+    "deterministic": 11,
+    "reference": 11,
+    "audit": 11,
+    "rounding": 2
+  },
+  "expected_public_refusals": {
+    "admission": 2,
+    "verifier": 1,
+    "rounding": 1
+  },
+  "environment": {
+    "python": {
+      "bytes": 7477160,
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "version": "3.14.4",
+    "implementation": "CPython",
+    "system": "Linux",
+    "machine": "x86_64",
+    "byteorder": "little"
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "resources": {
+    "work_seconds": 15,
+    "child_wait_seconds": 20,
+    "outer_deadline_seconds": 30,
+    "normal_h_timeout_seconds": 60,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        10,
+        12
+      ],
+      "RLIMIT_AS": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_FSIZE": [
+        16777216,
+        16777216
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "outer_limits": {
+      "RLIMIT_CPU": [
+        20,
+        25
+      ],
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_FSIZE": [
+        33554432,
+        33554432
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "record_bytes": 4194304,
+    "record_count": 128,
+    "one_record_bytes": 262144,
+    "child_archive_bytes": 8388608,
+    "outer_archive_bytes": 16777216,
+    "archive_caps": "Post-archive transport gates, with separate actual FSIZE limits",
+    "normal_h_cpu_quota_percent": 100,
+    "normal_h_memory_max_bytes": 536870912,
+    "nice": 15,
+    "child_affinity_count": 1
+  },
+  "normal_h_contract": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "idempotency_key": "ndu-conditional-route-pure14-first-29c21622-20261226-v1",
+    "output_name": "first_qualification_q1",
+    "automatic_retry": false,
+    "unknown_result": "Recover the original stable key/job only; no new logical execution"
+  },
+  "pure_synthetic_only": true,
+  "original_lp18_replayed": false,
+  "no_joint_result_or_eval_or_bank_input": true
+}

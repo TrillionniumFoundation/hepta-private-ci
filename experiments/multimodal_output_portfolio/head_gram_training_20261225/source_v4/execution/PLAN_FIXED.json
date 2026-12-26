@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.head-gram-training.executor.v4",
+  "source_manifest": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417",
+  "python": "/usr/bin/python3.14",
+  "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+  "roles": {
+    "codec": {
+      "fixed_cases": 22,
+      "case_names": [
+        "roundtrip_events_artifacts",
+        "independent_repeated_records",
+        "raw_fallback",
+        "global_channel_order",
+        "truncated_header",
+        "truncated_payload",
+        "corrupted_payload",
+        "oversized_declaration",
+        "bounded_decompression",
+        "logical_role_refusal",
+        "logical_channel_refusal",
+        "physical_role_refusal",
+        "physical_channel_refusal",
+        "partial_write_completion",
+        "zero_write_tail",
+        "raised_write_tail",
+        "independent_close_failures",
+        "outside_work_refusal",
+        "duplicate_artifact",
+        "immutable_original",
+        "raw_record_refusal",
+        "frame_count_refusal"
+      ],
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "new_parameter_updates": 0,
+      "old_qualification_replays": 0,
+      "synthetic_Work_refusal_attempts": 1,
+      "completed_QP_arithmetic_operations": 0,
+      "child_limits": {
+        "CPU": [
+          20,
+          25
+        ],
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "FSIZE": [
+          8388608,
+          8388608
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 35,
+      "child_wait_seconds": 40,
+      "outer_deadline_seconds": 45,
+      "operator_timeout_seconds": 90,
+      "archive_cap_bytes": 67108864
+    },
+    "train": {
+      "schedule": [
+        "query16",
+        "static16"
+      ],
+      "gradient_calls": 32,
+      "qp_columns_per_step": 42,
+      "total_qps": 1344,
+      "total_consumer_columns": 1344,
+      "initial_heads": "separate restored anchor copies, no optimizer state inherited",
+      "alpha_exact": [
+        "1/2",
+        "1/4",
+        "1/8"
+      ],
+      "candidate_evaluations": 96,
+      "all_alpha_forward_attempts_charged": true,
+      "complete_gradients": true,
+      "gradient_normalization": "none",
+      "gain_threshold": 1e-12,
+      "selection_union": "old retained five plus new Gram query/static final = seven",
+      "gate": "unchanged original F64 external CE >= 0.5069809708285984; while infeasible maximize CE, after feasible maximize NDU among feasible candidates",
+      "child_limits": {
+        "CPU": [
+          540,
+          550
+        ],
+        "AS": [
+          2147483648,
+          2147483648
+        ],
+        "FSIZE": [
+          67108864,
+          67108864
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 560,
+      "child_wait_seconds": 570,
+      "outer_deadline_seconds": 600,
+      "operator_timeout_seconds": 900,
+      "archive_cap_bytes": 536870912
+    }
+  },
+  "inputs": {
+    "head_archive": {
+      "bytes": 5186264,
+      "sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+    },
+    "gram_archive": {
+      "bytes": 512138,
+      "sha256": "abf6b8af99e4217aec1f612be55d887d52992a1403d946140a5a95b1f076a547"
+    }
+  },
+  "source_root": "parent of execution directory",
+  "source_only_at_freeze": true,
+  "no_automatic_retry": true,
+  "actual_publication_receipt_required": true,
+  "conditional_progression": "Unique current-source22-case codec/IO gate, authoritative actual outer exit0 and complete archive, then explicit old-v3 six/84 evidence admission. Only after separate root authorization run a new full32/96 training attempt; no silent replay/resumption.",
+  "qp_frame_limits": {
+    "physical_role": 268435456,
+    "physical_channel": 67108864,
+    "logical_role": 1073741824,
+    "logical_channel": 67108864,
+    "raw_record": 67108864,
+    "frames": 1048576
+  },
+  "inherited_v3": {
+    "contract": "INHERITED_V3.json",
+    "source_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
+    "source_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+    "serialization_outer": "7271b6a2bdb0cbe5abf1913a93106b9079bc5f7929389b1a1e7cbd6b67fa745f",
+    "serialization_science": "361c55a5c4592f0f5ef9fd54122cdb374fc8cfea9686806b8d45be6060658b1e",
+    "assembly_outer": "8c1e9764b0e09be5d2852a13ad606595bb7656875c0afc5adbb752b17c8eaae7",
+    "assembly_science": "cf5234029b3c7bf0bfd9d22d7a0ef7bacf31cc275cf79e94cce4c86ff9f8ab4b",
+    "unchanged_numerical_or_report_modules": 95,
+    "new_replays": 0,
+    "all_old_outer_bytes_checked": "All named original bytes are hashed/copied; numerical arrays are not recomputed by inheritance.",
+    "authority": "Pinned original inner/outer records checked in source; independent root actual h exit0/archive authorization remains required."
+  }
+}

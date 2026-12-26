@@ -1,0 +1,185 @@
+{
+  "artifacts": [
+    "publication and source manifests",
+    "prepared source snapshot and 345-case workload",
+    "14 raw host fixtures and admission results",
+    "all original MCP request/response pairs",
+    "canonical Core, object and shared ELF",
+    "all verification receipts, raw lowering evidence and five SMT queries",
+    "full measurements, child stdout/stderr, termination evidence and cost ledger",
+    "durable actual-row readback prefix and terminal receipt"
+  ],
+  "authoring_status": "not_imported_not_proved_not_emitted_not_evaluated",
+  "before_execution": [
+    "full immutable Git source publication verified",
+    "current catalog and profiles match",
+    "normal context admission establishes the permitted requested budget",
+    "no new candidate if quota/resource admission rejects"
+  ],
+  "claims_excluded": [
+    "arbitrary binary likelihoods",
+    "learned policy",
+    "HIA floating or vector support",
+    "a 400-state HIA numerical backend",
+    "speedup or hardware cost advantage",
+    "production adoption",
+    "complete external cost knowledge",
+    "formal proof of the Python checker or full ISA"
+  ],
+  "evaluation": {
+    "baseline": "same emitted immutable artifact as candidate",
+    "candidate_imports": 1,
+    "core_equivalence": "exact Core identity, not a Bayes proof",
+    "native_calls_per_role": 345,
+    "repeats_of_first_evaluation": 0,
+    "roles": [
+      "baseline",
+      "candidate"
+    ],
+    "total_expected_native_calls": 690,
+    "total_expected_vm_calls": 690,
+    "vm_calls_per_role": 345
+  },
+  "execution_budget": {
+    "max_candidates": 1,
+    "max_memory_bytes": "268435456",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 30000,
+    "max_total_wall_ms": 600000
+  },
+  "failure_policy": {
+    "automatic_retry": false,
+    "partial": "retain every available input, output, child stream, cost entry and first failure",
+    "rejected": "retain exact input and response; stop before any changed request",
+    "source_change": "requires a new reviewed immutable source freeze",
+    "unknown": "retain original request/key and observe the original operation"
+  },
+  "mathematics": {
+    "d": "n+other",
+    "event_mass": "d/256",
+    "likelihood_positive_y0": "1-l/16",
+    "likelihood_positive_y1": "l/16",
+    "n": "p*l",
+    "not_a_general_likelihood_kernel": true,
+    "other": "(16-p)*(16-l)",
+    "posterior": "n/d only when d>0",
+    "prior": "P(Y=1)=p/16",
+    "valid_counts": {
+      "maximum": 16,
+      "minimum": 0
+    }
+  },
+  "matrix": {
+    "all_u8_pairs_finitely_executed": false,
+    "all_valid_count_pairs_covered": true,
+    "defined_cases": 287,
+    "domain_cases": 289,
+    "host_abi_rejection_fixtures": 14,
+    "host_fixtures_are_not_mcp_api_tests": true,
+    "impossible_cases": 2,
+    "order": "lexicographic p=0..16,l=0..16; bad in [17,31,127,255], good in [0,1,8,15,16]: (bad,good) then (good,bad); then lexicographic bad,bad",
+    "out_of_domain_byte_cases": 56,
+    "randomness": false,
+    "repetitions": 1,
+    "unique_native_cases": 345,
+    "warmup_iterations": 0
+  },
+  "predecessor": {
+    "commit": "e74d2fe73e964be910208f6a4ae668811f572fe9",
+    "originals_sha256": "f9b2cfae8df19f9f4c388bad8eae7ae5458a77aa78dbcc8a1ec830c6f7d57f58",
+    "outcome": "E_HIA_BUDGET at context before completed evaluation",
+    "source_manifest_sha256": "e16ac49c846a204cdef3b5d6fed5c29cc33af382eeeffb68c187f64dfd06c970"
+  },
+  "profile": "hepta.hia.binary-symmetric-posterior16.v1",
+  "proof": {
+    "bayes_specification": "separate written algebra plus independent direct-product/Fraction finite oracle",
+    "inputs": [
+      "exact canonical Core",
+      "retained original object",
+      "exact final shared ELF"
+    ],
+    "limits": {
+      "abi_words": 6,
+      "blocks": 16,
+      "core_paths": 1024,
+      "machine_paths": 4096,
+      "machine_steps_across_paths": 65536,
+      "machine_text_bytes": 65536,
+      "operations": 64,
+      "stack_bytes": 16384
+    },
+    "no_fallback_from_unknown_or_unsupported_to_pass": true,
+    "obligations": [
+      "sat",
+      "unsat",
+      "unsat",
+      "unsat",
+      "unsat"
+    ],
+    "profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+    "required_native_method": "independent_safe_core_machine_validation",
+    "semantic_claim": "conditional all-input Core-to-native refinement in the independent model only if the actual proof passes"
+  },
+  "qualification_revision": "resource-only wall600-v2; prior wall180-v1 remains terminal budget refusal",
+  "request_identity": {
+    "all_stages_new": true,
+    "old_context_or_receipts_reused": false,
+    "prefix": "ndu-hia-posterior16-29c21622-20261225-v2",
+    "references_initial_state": "empty object in a fresh directory"
+  },
+  "scheduling": {
+    "automatic_retry": false,
+    "before_evaluate": "Read each returned admission/claim and the exact lowering evidence; keep identity/proof checks. Defer supplementary archive/diagnostic collection until after evaluate termination.",
+    "budget_is_request_not_execution_authority": true,
+    "context_wall_includes_interaction_and_observation_gaps": true,
+    "service_limits_or_policy_changed": false
+  },
+  "schema": "hepta-hia-binary-symmetric-posterior16-qualification-v2",
+  "scope": "One exact integer/rational Bayes primitive for binary symmetric likelihoods. No model, training, controller fee, production adoption, or floating arithmetic.",
+  "source": {
+    "actual_admission_and_native_proof_pending": true,
+    "authored_operations": 56,
+    "blocks": 3,
+    "core_schema": "hepta.hia.program.v6",
+    "file": "posterior16.hia",
+    "function": "posterior16",
+    "functions": 1,
+    "import_format": "hia-asm.v1",
+    "parameters": [
+      "u8",
+      "u8"
+    ],
+    "returns": [
+      "u32"
+    ]
+  },
+  "wire": {
+    "d_bits": [
+      9,
+      17
+    ],
+    "host_noninteger_or_outside_u8": "reject original arguments before any native call; no masking/coercion",
+    "impossible_evidence_word": 0,
+    "impossible_pairs": [
+      [
+        0,
+        16
+      ],
+      [
+        16,
+        0
+      ]
+    ],
+    "invalid_domain_word": 2147483648,
+    "maximum_valid_word": 131328,
+    "n_bits": [
+      0,
+      8
+    ],
+    "reserved_zero_bits": [
+      18,
+      31
+    ],
+    "valid_packed": "n+512*d"
+  }
+}

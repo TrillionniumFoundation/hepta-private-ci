@@ -1,0 +1,301 @@
+{
+  "schema": "hepta.promised-risk.protocol.v1",
+  "profile": "hepta.ndu.promised-exponential-moment.finite-visible-tree.v1",
+  "state_at_source_freeze": "unexecuted; complete source publication must precede the unique first scientific qualification",
+  "purpose": "Qualify deterministic finite visible-policy recursion with an exact external exponential-moment promise and a hard path-work cap, retaining the original weighted implicit NDU objective",
+  "scope": {
+    "known_finite_law": true,
+    "one_static_unknown_target_per_request": true,
+    "visible_histories_only": true,
+    "action_randomization": false,
+    "learned_law": false,
+    "physical_hcsn_or_media": false,
+    "benchmark_rows": 0,
+    "training_updates": 0,
+    "old_experiments_changed": false
+  },
+  "upstream": {
+    "commit": "4a0aba521262405c5d91f99ee01d14c84868e449",
+    "path": "experiments/multimodal_output_portfolio/weighted_implicit_feedback_20261225/weighted_implicit_feedback.py",
+    "vendored_path": "upstream/weighted_implicit_feedback.py",
+    "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+    "bytes": 16665,
+    "modified": false,
+    "previous_external_qualifications_reexecuted": false
+  },
+  "objective_contract": {
+    "primary_ndu_terminal": "eta_terminal=4 CE of a fixed binary output being correct under the remaining unknown-target belief",
+    "primary_ndu_query_fee": ".02 binary64, subtracted outside the current implicit driver",
+    "primary_ndu_stop_fee": 0,
+    "external_eta_exact": "50*log(2)",
+    "external_terminal_score": "1 if the fixed terminal bit equals the one static target, otherwise 0",
+    "primary_external_query_fee_exact": "1/50",
+    "primary_external_query_factor_exact": "2",
+    "external_correct_terminal_factor_exact": "1/2**50",
+    "external_wrong_terminal_factor_exact": "1",
+    "external_moment_composition": "sum_e p_e * cost_factor_e * child_moment_e",
+    "same_fee_inside_expectation": true,
+    "mean_cost_substitution": false,
+    "budget_role": "risk m and integer work cap restrict the feasible menu; they do not alter fixed preference features, terminal scores or physical laws",
+    "missing_event": "probability exactly zero requires child=None; no fabricated conditional utility or deployed fallback",
+    "posterior_role": "Bayes update from the same static target and the actually observed signal history; unused potential signals are integrated out and incur no fee"
+  },
+  "finite_runtime_contract": {
+    "max_nodes": 31,
+    "max_depth": 4,
+    "max_actions_per_history": 3,
+    "ordered_results": [
+      "minus",
+      "plus"
+    ],
+    "max_attainable_records_considered": 20000,
+    "arithmetic_input_and_composed_numerator_denominator_bit_limit": 4096,
+    "hard_work_cap_range": [
+      1,
+      16
+    ],
+    "positive_local_work_range": [
+      1,
+      16
+    ],
+    "terminal_utility_range": [
+      0,
+      1
+    ],
+    "current_ndu_fee_range": [
+      0,
+      0.1
+    ],
+    "external_fee_factor_range": [
+      1,
+      4
+    ],
+    "preference_feature_range": [
+      -8,
+      8
+    ],
+    "ndu_child_box": [
+      -0.35,
+      1.0
+    ],
+    "exact_external_arithmetic": "Fraction",
+    "ndu_arithmetic": "unchanged binary64 weighted kernel",
+    "records_retained": "all bounded deterministic policy records, no floating-point dominance pruning",
+    "tie_rule": "first in declared action and ordered-child Cartesian-product enumeration among exactly equal binary64 utilities",
+    "resource_exhaustion": "raise; never return a partial compiled-policy prefix",
+    "inherited_numeric_domain": "The frozen kernel rejects nonrepresentable positive Bernoulli tails and other qualified binary64 failures; the rational bit bound alone is not a guarantee that every otherwise legal declared tree can be numerically evaluated."
+  },
+  "primary_cases": [
+    {
+      "name": "balanced",
+      "prior_one": "1/2",
+      "plus_given_zero": "1/5",
+      "plus_given_one": "4/5",
+      "evolve_visible_features": false
+    },
+    {
+      "name": "asymmetric",
+      "prior_one": "1/3",
+      "plus_given_zero": "1/7",
+      "plus_given_one": "5/6",
+      "evolve_visible_features": true
+    },
+    {
+      "name": "uninformative",
+      "prior_one": "3/5",
+      "plus_given_zero": "2/7",
+      "plus_given_one": "2/7",
+      "evolve_visible_features": true
+    },
+    {
+      "name": "perfect",
+      "prior_one": "1/2",
+      "plus_given_zero": "0",
+      "plus_given_one": "1",
+      "evolve_visible_features": true
+    },
+    {
+      "name": "absent_minus",
+      "prior_one": "1/2",
+      "plus_given_zero": "1",
+      "plus_given_one": "1",
+      "evolve_visible_features": false
+    },
+    {
+      "name": "absent_plus",
+      "prior_one": "1/2",
+      "plus_given_zero": "0",
+      "plus_given_one": "0",
+      "evolve_visible_features": false
+    },
+    {
+      "name": "rare_plus",
+      "prior_one": "1/2",
+      "plus_given_zero": "1/2**80",
+      "plus_given_one": "1/2**79",
+      "evolve_visible_features": true
+    },
+    {
+      "name": "rare_minus",
+      "prior_one": "1/2",
+      "plus_given_zero": "1-1/2**80",
+      "plus_given_one": "1-1/2**79",
+      "evolve_visible_features": true
+    },
+    {
+      "name": "known_zero",
+      "prior_one": "0",
+      "plus_given_zero": "2/5",
+      "plus_given_one": "4/5",
+      "evolve_visible_features": true
+    },
+    {
+      "name": "known_one",
+      "prior_one": "1",
+      "plus_given_zero": "2/5",
+      "plus_given_one": "4/5",
+      "evolve_visible_features": true
+    }
+  ],
+  "primary_qualification": {
+    "case_count": 10,
+    "hard_work_caps": [
+      1,
+      2,
+      3
+    ],
+    "case_cap_pairs": 30,
+    "maximum_queries": 2,
+    "terminal_stop_work": 1,
+    "each_query_work": 1,
+    "signals": "two potential conditionally independent Bernoulli observations given the same static target",
+    "physical_oracle": "all 2*2*2 raw target/signal atoms; zero atoms skipped; only executed queries charged",
+    "policy_oracle": "independent syntax and joint-atom integration, without production Tree or compile_tree recursion",
+    "ndu_oracle": "independent policy recursion and manually rebuilt visible features using the already frozen scalar terminal/cubic kernel; not an independent qualification of that reused kernel",
+    "preference_horizon": "fixed remaining query/stop horizon 3-len(history), even when hard cap 1 or 2 excludes a route; changing a cap does not change a policy utility",
+    "every_policy_checks": [
+      "complete syntax and declared order",
+      "exact rational external moment",
+      "maximum positive-probability path work",
+      "NDU value",
+      "every selected child promise and follow_visible identity"
+    ],
+    "risk_budgets": "all distinct admissible exact moments, all adjacent midpoints, zero, and maximum admissible moment plus one",
+    "selection_checks": [
+      "exact feasible-policy set",
+      "highest NDU with fixed exact-tie order",
+      "selected complete plan matches independent oracle",
+      "baseline inclusion and nondecreasing NDU at baseline moment"
+    ],
+    "ndu_absolute_error_limit": 4e-14,
+    "external_moment_and_work_tolerance": "exact equality"
+  },
+  "supplemental_qualification": {
+    "algebraic_counterexamples": 4,
+    "counterexamples": [
+      "statewise stitching of globally feasible policies can violate the root budget",
+      "root expectation constraint is weaker than every-state baseline constraint",
+      "mean fee outside the expectation is wrong",
+      "randomized control is a different class"
+    ],
+    "production_branch_fee_fixtures": [
+      {
+        "name": "mean_fee_false_admission",
+        "probabilities": [
+          "1/2",
+          "1/2"
+        ],
+        "child_moments": [
+          "1/2",
+          "1/2"
+        ],
+        "cost_factors": [
+          "1",
+          "4"
+        ],
+        "child_work": [
+          1,
+          1
+        ],
+        "expected_moment": "5/4",
+        "moment_budget": "11/10",
+        "expected_selected": "baseline"
+      },
+      {
+        "name": "ordered_cost_and_worst_path",
+        "probabilities": [
+          "1/3",
+          "2/3"
+        ],
+        "child_moments": [
+          "1/4",
+          "3/4"
+        ],
+        "cost_factors": [
+          "4",
+          "1"
+        ],
+        "child_work": [
+          1,
+          2
+        ],
+        "expected_moment": "5/6",
+        "moment_budget": "5/6",
+        "expected_selected": "query"
+      }
+    ],
+    "branch_fee_scope": "two separate supplied-objective contract fixtures with fixed NDU utilities (.4,.6) and deterministic .02 NDU query fee, testing the actual production external-factor order, budget filtering and worst-path cap; not replacements for the ten primary correctness laws or previous tariffs",
+    "original_contract_refusals": 33,
+    "before_implicit_kernel_refusals": 28,
+    "later_contract_refusals": 5,
+    "additional_resource_refusals": 4,
+    "resource_checks": [
+      "4097-bit rational numerator",
+      "4097-bit rational denominator",
+      "32 nodes exceeding declared 31",
+      "actual record counter with temporary mock limit 1 rejects second terminal record and returns no partial compiled tree"
+    ],
+    "record_limit_mock": "only in the qualification context; production limit 20000 restored; no claim that 20001 records were executed",
+    "resource_checks_before_implicit_kernel": true
+  },
+  "execution_and_retention": {
+    "entrypoint": "PYTHONDONTWRITEBYTECODE=1 python verify_promised_risk.py --out <new-output-directory>",
+    "dependencies": [
+      "Python standard library"
+    ],
+    "complete_source_publication_before_execution": true,
+    "first_execution_requires_root_release": true,
+    "outer_wall_cap_seconds": 120,
+    "parallel_workers": 1,
+    "random_cases": false,
+    "automatic_retry": false,
+    "source_or_threshold_edits_during_execution": false,
+    "originals": [
+      "complete source and frozen dependency bytes",
+      "protocol and source manifest",
+      "environment and admission",
+      "streamed comparison/contract/resource prefix before assertions",
+      "complete per-policy oracle comparisons",
+      "all exact budget selections and child promises",
+      "branch-dependent cost fixtures",
+      "all refusals and negative examples",
+      "first failure traceback if any",
+      "stdout and stderr",
+      "exit and timeout status",
+      "actual duration and compilation record counts",
+      "all produced files with SHA256 manifest"
+    ],
+    "wrapper": "save stdout/stderr and all produced files unconditionally, including failure and native timeout; never overwrite or silently retry attempt1",
+    "output_directory": "must not already exist"
+  },
+  "excluded_claims": [
+    "population-calibrated risk guarantee",
+    "learned true posterior",
+    "randomized-policy optimum",
+    "continuous-time existence or convergence",
+    "neural-parameter global optimum",
+    "hardware speed or FLOP benefit",
+    "full Hepta execution or natural-modal improvement",
+    "complete directed-rounding IEEE certificate"
+  ]
+}

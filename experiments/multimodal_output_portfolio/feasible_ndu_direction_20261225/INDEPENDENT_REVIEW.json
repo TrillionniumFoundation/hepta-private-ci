@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "Equation 2 has the correct +lambda*a sign for maximization with s+a*d>=0. F is continuous nondecreasing; each unsaturated slope is a_i^2/w_i.",
+    "Equation 3 uses the upper endpoint for positive a and lower endpoint for negative a. Lambda is finite over real finite inputs, with empty sets omitted; it saturates every nonzero-a coordinate and yields F>=s. No F64 representability claim follows.",
+    "Zero is feasible and D compact; strict concavity gives unique direction. Weak duality and complementarity prove the returned clipped direction optimal even when the scalar root has a plateau. A flat interval has all nonzero-a coordinates saturated.",
+    "The first-order variational inequality gives g*d>=d*W*d, stronger than merely comparing Q(d) with Q(0).",
+    "At d=0 the polyhedral direction problem has multipliers; positive trust radii do not contribute an active normal at zero. Thus g+lambda*a belongs to N_K(theta), lambda*s=0. This is a first-order local stationarity statement, not sufficient global optimality.",
+    "The U=x, C=y-x^2 example has direction (1,0); every positive straight step violates C despite a feasible improving curved path.",
+    "When s=0 and a*d=0, the stated v maximizes a*v in D. With M>0 and r>0, gamma is in (0,1/2], convex mixing preserves the box, a*bar_d=gamma*M>0 and g*bar_d>=r/2.",
+    "Interior s>0 requires only continuity of C; at a boundary strict positive a*d gives small-step feasibility. Differentiability and positive g*d give Armijo acceptance for sufficiently small positive alpha, with alpha<=1 preserving K.",
+    "Infinite-available geometric backtracking terminates after finitely many iterations under the stated assumptions; the proof does not promise success within the fixed twelve-candidate engineering limit or under F64 zero displacement.",
+    "Equation 10 follows from genuine neighborhood Lipschitz gradient bounds; the two stated sufficient boundary step limits and zero-denominator convention are correct.",
+    "Equation 11 follows from Cauchy-Schwarz. Finite directional checks do not provide the required uniform gradient error bounds. Multiple active constraints require vector multipliers/common strict direction and cannot be averaged."
+  ],
+  "coverage": "Full sections 1-8 and equations 1-11; self-contained proof, no numerical verification.",
+  "execution": {
+    "models": 0,
+    "numerical_checks": 0,
+    "scientific_imports": 0,
+    "source_changes": 0
+  },
+  "files": {
+    "/tmp/hepta_feasible_ndu_direction_29c21622cfa1/THEORY_ZH.md": {
+      "bytes": 9561,
+      "sha256": "ae34155f1c65b7042a5444e1b36e510cda175c7bbde1bc42c31d9a02107c45e5"
+    }
+  },
+  "limits": [
+    "Real differentiable local result only; nonsmooth physical branches and actual rounded finite steps still require their own admission and acceptance gates.",
+    "Exact rational QP would optimize the frozen gradient snapshot, not prove that snapshot equals a true gradient.",
+    "M=0, infeasible initial state or exhausted finite search does not establish global infeasibility."
+  ],
+  "reviewer": "repo_audit",
+  "schema": "hepta.independent.mathematical-review.v1",
+  "status": "no_blocking_issue_in_declared_scope"
+}

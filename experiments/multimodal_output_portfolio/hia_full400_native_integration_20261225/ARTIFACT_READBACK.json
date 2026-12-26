@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.hia.full400.artifact-readback.v1",
+  "new_model_or_hia_execution": false,
+  "checks": {
+    "source_and_inputs": {
+      "full400_integration_v1": {
+        "manifest_sha256": "9d41e644e3d59f91777abde050b90276221fc4979f2673f5caa42974a2c12427",
+        "execution_files": 14,
+        "input_files": 138,
+        "all_match": true
+      },
+      "full400_integration_v2": {
+        "manifest_sha256": "8a86fc814bb83cfd71b7989d3a517eb42281aef827a2d23b7b59c748d5c9d56b",
+        "execution_files": 19,
+        "input_files": 138,
+        "all_match": true
+      }
+    },
+    "state_arrays_byte_equal_to_prior_lookup": 348,
+    "output_arrays_byte_equal_to_prior_lookup": 172,
+    "native_input_return_rows_match_frozen_workload": 348,
+    "all172_completed_rows_validated": true,
+    "native_return_histogram": {
+      "1600": 28,
+      "341": 72,
+      "1312": 112,
+      "49": 16,
+      "1024": 32,
+      "50": 16,
+      "342": 72
+    }
+  },
+  "qualification_sha256": "bdb26335234f522cf9204358fdd9e5e425857dd1170028f301dd33da4da11960",
+  "actual_arrays_sha256": "37f74d9a9ea8c7ac3bcbbb62233c6a24bcc421f938935e09330619a0db4328b7"
+}

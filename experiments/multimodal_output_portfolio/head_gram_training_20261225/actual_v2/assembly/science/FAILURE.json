@@ -1,0 +1,76 @@
+{
+  "ledgers": [
+    {
+      "completed": {
+        "encoder": 1,
+        "head": 1,
+        "head_reverse": 1,
+        "initial_state": 1,
+        "prior_law": 1,
+        "qvi_step": 16,
+        "terminal": 1,
+        "terminal_reverse": 1
+      },
+      "entered": {
+        "encoder": 1,
+        "head": 1,
+        "head_reverse": 1,
+        "initial_state": 1,
+        "prior_law": 1,
+        "qvi_step": 16,
+        "terminal": 1,
+        "terminal_reverse": 1
+      },
+      "return_retention_failures": []
+    }
+  ],
+  "message": "Object of type Fraction is not JSON serializable",
+  "qp": {
+    "active_column": null,
+    "active_head": null,
+    "actual_qp_log_bytes_attempted": 9153377,
+    "all_producer_and_consumer_calls_share_one_Work": true,
+    "close_errors": [],
+    "completed_head_consumers": 1,
+    "completed_head_solves": 1,
+    "last_work_refusal_attempt": null,
+    "log_cap": 268435456,
+    "request_logs": [
+      {
+        "bytes": 9153377,
+        "close_succeeded": true,
+        "directory": "assembly_static",
+        "records": 2285
+      }
+    ],
+    "role_log": {
+      "bytes": 0,
+      "close_attempted": false,
+      "close_succeeded": false,
+      "directory": "role_events",
+      "records": 0
+    },
+    "work_counts": {
+      "arithmetic_attempts": 277414,
+      "candidate_coordinates": 1134,
+      "candidate_trust_rows": 252,
+      "columns_completed": 42,
+      "columns_failed": 0,
+      "columns_started": 42,
+      "direction_float_conversions": 378,
+      "dot_products": 6552,
+      "float_parses": 2682,
+      "iterations": 84,
+      "kkt_checks": 84,
+      "ldl_factorizations": 84,
+      "linear_solves": 84,
+      "max_integer_bits_seen": 485,
+      "pivots": 756,
+      "rank_tests": 0,
+      "rational_checks": 863881
+    },
+    "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_assembly_q1/source/run_gram_training.py\", line 77, in main\n    result=(qualify if args.role==\"assembly\" else run)(store,admitted,ledgers,qp)\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_assembly_q1/source/gt_study.py\", line 56, in qualify\n    store.event(\"assembly_returned_before_assert\",record=result)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_assembly_q1/source/head_source/qualified_optional/qualified_observation/observation_store.py\", line 81, in event\n    text = json.dumps(record, sort_keys=True, allow_nan=False)+\"\\n\"\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type Fraction is not JSON serializable\nwhen serializing list item 0\nwhen serializing dict item 'metric_weights'\nwhen serializing dict item 'request_binding'\nwhen serializing dict item 'record'\n",
+  "type": "TypeError"
+}

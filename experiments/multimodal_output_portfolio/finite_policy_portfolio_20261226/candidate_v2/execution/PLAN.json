@@ -1,0 +1,27 @@
+{
+  "schema": "finite-policy-menu-executor-plan-v2",
+  "role": "qualify",
+  "source_manifest_sha256": "1d041be1a29a3e4aafd723577c5a5728ba470bd5a6abe635ca0ce85e8c40bdb6",
+  "fixed_cases": 18,
+  "source_directory": "../source",
+  "entry": "run_qualification.py",
+  "python_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "cpu_seconds": [
+    10,
+    12
+  ],
+  "address_space_bytes": 268435456,
+  "file_size_bytes": 8388608,
+  "cooperative_seconds": 8,
+  "parent_wait_after_popen_seconds": 15,
+  "outer_h_timeout_seconds": 30,
+  "outer_h_cpu_quota_percent": 100,
+  "outer_h_memory_max_bytes": 536870912,
+  "outer_h_nice": 15,
+  "no_automatic_retry": true,
+  "first_run_not_authorized_by_this_file": true
+}

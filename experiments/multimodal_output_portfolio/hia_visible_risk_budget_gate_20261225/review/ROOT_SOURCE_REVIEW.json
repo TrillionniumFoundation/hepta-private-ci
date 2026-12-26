@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.hia-visible-risk-budget.root-source-review.v1",
+  "status": "SOURCE_FROZEN_NATIVE_GENERAL_BLOCKER_OPEN",
+  "source_manifest": {
+    "bytes": 1659,
+    "sha256": "7bf8a248cb3240fd37473b60d01ef1ec05b57341180a4bf7a41dd7307b84f80c"
+  },
+  "root_scope": "Read both complete HIA programs, Python reference and fixed cases, full theory, protocol, extension design, provenance/capability audit, manifest, and independent review.",
+  "math": {
+    "predicate": "Fnum*(n*q1+(d-n)*q0)<=Fden*d*qp",
+    "admitted_bound": "Both products are strictly below 2^56; all inputs widened before multiplication. Invalid n>d exits before the subtraction.",
+    "risk_guarantee": "Requires actual visible branch probability, common scale, conservative child moments, conservative parent allowance and valid exponential fee bound."
+  },
+  "clarifications": [
+    {
+      "location": "THEORY_ZH.md section 6",
+      "text": "The ambiguous 2/2 example refers to the fee ratio Fnum/Fden=2/2 (word 131074), which the narrow fee list rejects. Probability (n,d)=(2,2), word1026, is explicitly accepted."
+    },
+    {
+      "location": "Initial source capability statements",
+      "text": "They refer to the retained deployed 61325... contract. A later source audit is examining Hepta@efc25976cddc127aca6ec763aea404a723adc7e1, reported to contain independent multiplication semantics. This does not establish that the connected service runs those bytes; no current deployment upgrade or new native proof is claimed."
+    }
+  ],
+  "new_python_imports": 0,
+  "new_hia_calls": 0,
+  "new_native_calls": 0,
+  "fixed_cases_still_planned": {
+    "each_profile": 504,
+    "host_refusals": 24
+  },
+  "general_native_refinement_closed": false,
+  "executor_present": false,
+  "continuing_work": "Minimal isolated checked logical-shift semantics and actual native/refinement qualification against identified source, without changing the shared service."
+}

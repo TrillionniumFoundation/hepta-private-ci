@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import ast\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport sys\nimport time\nimport traceback\n\nBASE=Path(\"/home/qian-qi/work/ndu-hia-fixed-checkout-acquisition-29c21622-20261225-v1\")\nSOURCE=BASE/\"source\"\nCONTROL=BASE/\"static_first_v1\"\nEXPECTED_PACKET=\"9e72b45289e57ce137375b6835d777874e801e3f06e0d1ddb07297226cd297a8\"\nEXPECTED_MANIFEST=\"c111632386f3fbad68488c75ee1474c8333728fa76c26728dba3606af7fd96b2\"\nSTART=time.monotonic()\nstate={\"schema\":\"hepta.fixed-checkout.source-static.v1\",\"passed\":False,\n       \"candidate_imports\":0,\"git_calls\":0,\"credential_reads\":0,\n       \"solver_calls\":0,\"hepta_imports\":0,\"source_files\":{},\"python_checks\":[]}\nerror=None\nfinal_errors=[]\ncreated=False\ndef digest(data):\n    return {\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest()}\ndef write(path,data):\n    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n    try:\n        at=0\n        while at<len(data):\n            n=os.write(fd,memoryview(data)[at:])\n            if not 0<n<=len(data)-at:raise OSError(\"short-write progress\")\n            at+=n\n        os.fsync(fd)\n    finally:os.close(fd)\n    result=digest(path.read_bytes())\n    if result!=digest(data):raise OSError(\"readback bytes differ\")\n    return result\ndef write_json(path,value):\n    return write(path,(json.dumps(value,sort_keys=True,indent=2)+\"\\n\").encode())\ntry:\n    if BASE.resolve(strict=False)!=BASE:raise ValueError(\"root symlink refused\")\n    BASE.mkdir(exist_ok=False)\n    SOURCE.mkdir(exist_ok=False)\n    CONTROL.mkdir(exist_ok=False)\n    created=True\n    names=sorted(k for k in os.environ if k.startswith(\"HEPTA_\"))\n    if names!=[\"HEPTA_RUNTIME_JOB_ID\"]:raise ValueError(\"unexpected runtime environment names\")\n    job=os.environ[\"HEPTA_RUNTIME_JOB_ID\"]\n    state.update(runtime_job_id=job,python_executable=sys.executable,\n                 python_version=platform.python_version(),\n                 python_implementation=platform.python_implementation(),\n                 isolated=bool(sys.flags.isolated),no_site=bool(sys.flags.no_site))\n    raw=sys.stdin.buffer.read(65537)\n    write(CONTROL/\"SOURCE_PACKET.original.json\",raw)\n    state[\"packet\"]=digest(raw)\n    if len(raw)!=47668 or state[\"packet\"][\"sha256\"]!=EXPECTED_PACKET:\n        raise ValueError(\"fixed packet identity differs\")\n    package=json.loads(raw)\n    files=package[\"files\"]\n    if len(files)!=9:raise ValueError(\"fixed nine-member count differs\")\n    manifest_raw=files[\"SOURCE_MANIFEST.json\"].encode()\n    if hashlib.sha256(manifest_raw).hexdigest()!=EXPECTED_MANIFEST:\n        raise ValueError(\"source manifest identity differs\")\n    manifest=json.loads(manifest_raw)\n    if set(files)!=set(manifest[\"files\"])|{\"SOURCE_MANIFEST.json\"}:\n        raise ValueError(\"manifest membership differs\")\n    for name,text in sorted(files.items()):\n        if \"/\" in name or \"\\\\\" in name or name in (\"\",\".\",\"..\"):\n            raise ValueError(\"source member path refused\")\n        data=text.encode(\"utf-8\")\n        expected=digest(manifest_raw) if name==\"SOURCE_MANIFEST.json\" else manifest[\"files\"][name]\n        if digest(data)!=expected:raise ValueError(\"payload member identity differs\")\n        state[\"source_files\"][name]=write(SOURCE/name,data)\n    write_json(CONTROL/\"SOURCE_WRITTEN.json\",{\"files\":state[\"source_files\"]})\n    for name in sorted(files):\n        path=SOURCE/name\n        raw_member=path.read_bytes()\n        if digest(raw_member)!=state[\"source_files\"][name]:raise ValueError(\"source changed\")\n        if name.endswith(\".py\"):\n            tree=ast.parse(raw_member,filename=str(path),mode=\"exec\")\n            code=compile(tree,str(path),\"exec\",dont_inherit=True,optimize=0)\n            state[\"python_checks\"].append({\"file\":name,\"ast\":True,\"compile\":True,\n                                           \"code_executed\":False,\"sha256\":hashlib.sha256(raw_member).hexdigest()})\n            del code,tree\n        elif name.endswith(\".json\"):\n            json.loads(raw_member)\n    if len(state[\"python_checks\"])!=4:raise ValueError(\"four Python checks required\")\n    if os.environ[\"HEPTA_RUNTIME_JOB_ID\"]!=job:raise ValueError(\"runtime job changed\")\n    state.update(passed=True,source_manifest_sha256=EXPECTED_MANIFEST,\n                 source_root=str(SOURCE),source_packet_blob=\"1e69cd201acf0a430468aad2f3010f77aab9fc68\")\nexcept BaseException as exc:\n    error={\"type\":type(exc).__name__,\"message\":str(exc),\"traceback\":traceback.format_exc()}\nfinally:\n    if created:\n        for phase,path,value in (\n            (\"failure\",CONTROL/\"FAILURE.json\",error),\n            (\"result\",CONTROL/\"RESULT.json\",{**state,\"error\":error,\n              \"finalization_errors\":list(final_errors),\"wall_seconds\":time.monotonic()-START})):\n            if phase==\"failure\" and error is None:continue\n            try:write_json(path,value)\n            except BaseException as exc:\n                item={\"phase\":phase,\"type\":type(exc).__name__,\"message\":str(exc)}\n                final_errors.append(item)\n                print(json.dumps(item),file=sys.stderr,flush=True)\n    print(json.dumps({**state,\"error\":error,\"finalization_errors\":final_errors,\n                      \"passed\":state[\"passed\"] and error is None and not final_errors,\n                      \"wall_seconds\":time.monotonic()-START},sort_keys=True),flush=True)\nraise SystemExit(0 if state[\"passed\"] and error is None and not final_errors else 1)\n"
+    ],
+    "created_unix_ms": 1798256671786,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b0733c2a-d253-2bd5c",
+    "idempotency_key": "hia-fixed-checkout-source-static-29c21622-20261225-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0733c2a-d253-2bd5c",
+    "request_digest": "fab141ce8aef1e6e614691fe68188e725cc2e2a6e3e7118b3e36ec3438868848",
+    "request_fingerprint": 18064291935709765230,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b0733c2a-d253-2bd5c"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b0733c2a-d253-2bd5c"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

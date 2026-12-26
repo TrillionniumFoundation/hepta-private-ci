@@ -1,0 +1,353 @@
+{
+  "status": "passed",
+  "source_commit": "3f7b3450a43544e44a2bde86a1a76c3eb901e816",
+  "updates": 32,
+  "restoration_iterations": 32,
+  "ndu_iterations": 0,
+  "assessments": 65,
+  "segment_history_prefixes_verified": 8,
+  "selected_candidate_id": 0,
+  "path_rows_reduced": 10080,
+  "fixed_root_f64_words_compared": 212160,
+  "frozen_parameter_words_compared": 6456,
+  "candidate_summaries": [
+    {
+      "phase": "selection",
+      "candidate": "anchor",
+      "external_ce": 0.5040871404367085,
+      "recursive_utility": 0.4505937356762768,
+      "gain_vs_emit3": -0.010988416763037856,
+      "expected_work": 24.483117160886454,
+      "moment_output_term": 0.0,
+      "moment_mass_term": 0.0
+    },
+    {
+      "phase": "selection",
+      "candidate": "restoration8",
+      "external_ce": 0.5043639074046664,
+      "recursive_utility": 0.45082126828479674,
+      "gain_vs_emit3": -0.010711649795079992,
+      "expected_work": 24.48278133410145,
+      "moment_output_term": -0.00014722569911954442,
+      "moment_mass_term": -8.857114798829386e-08
+    },
+    {
+      "phase": "selection",
+      "candidate": "restoration16",
+      "external_ce": 0.5044645515023192,
+      "recursive_utility": 0.4508993416988093,
+      "gain_vs_emit3": -0.010611005697427234,
+      "expected_work": 24.481855058925106,
+      "moment_output_term": -0.0002005081855187469,
+      "moment_mass_term": -3.3532000979457767e-07
+    },
+    {
+      "phase": "selection",
+      "candidate": "restoration24",
+      "external_ce": 0.5045027761476821,
+      "recursive_utility": 0.45092744291855935,
+      "gain_vs_emit3": -0.010572781052064273,
+      "expected_work": 24.48048430898043,
+      "moment_output_term": -0.00022046727068114594,
+      "moment_mass_term": -7.010016297479075e-07
+    },
+    {
+      "phase": "selection",
+      "candidate": "restoration32",
+      "external_ce": 0.5045193411753585,
+      "recursive_utility": 0.4509400746292591,
+      "gain_vs_emit3": -0.010556216024387943,
+      "expected_work": 24.47877076649631,
+      "moment_output_term": -0.00022881607905944734,
+      "moment_mass_term": -1.1591665958593928e-06
+    },
+    {
+      "phase": "evaluation",
+      "candidate": "anchor",
+      "external_ce": 0.5041233149118083,
+      "recursive_utility": 0.45068519267247886,
+      "gain_vs_emit3": -0.010953417855025571,
+      "expected_work": 24.457267395507476,
+      "moment_output_term": 0.0,
+      "moment_mass_term": 0.0
+    },
+    {
+      "phase": "evaluation",
+      "candidate": "restoration8",
+      "external_ce": 0.504392179669846,
+      "recursive_utility": 0.45090545016270567,
+      "gain_vs_emit3": -0.010684553096987903,
+      "expected_work": 24.456975624069397,
+      "moment_output_term": -0.0001430132483627638,
+      "moment_mass_term": -7.648150967562063e-08
+    },
+    {
+      "phase": "evaluation",
+      "candidate": "restoration16",
+      "external_ce": 0.5044878440426597,
+      "recursive_utility": 0.45097894464222255,
+      "gain_vs_emit3": -0.010588888724174184,
+      "expected_work": 24.456086623905072,
+      "moment_output_term": -0.00019365189380825975,
+      "moment_mass_term": -3.1327487720561816e-07
+    },
+    {
+      "phase": "evaluation",
+      "candidate": "restoration24",
+      "external_ce": 0.504523066216919,
+      "recursive_utility": 0.45100429215863613,
+      "gain_vs_emit3": -0.010553666549914853,
+      "expected_work": 24.45474330853684,
+      "moment_output_term": -0.0002120200827471292,
+      "moment_mass_term": -6.717496693945287e-07
+    },
+    {
+      "phase": "evaluation",
+      "candidate": "restoration32",
+      "external_ce": 0.5045378173751406,
+      "recursive_utility": 0.4510152662102118,
+      "gain_vs_emit3": -0.010538915391693271,
+      "expected_work": 24.453050001401763,
+      "moment_output_term": -0.0002194091190185022,
+      "moment_mass_term": -1.1247156989176774e-06
+    }
+  ],
+  "saved_boundary_totals": {
+    "assembly": {
+      "full_tree_assessments": 65,
+      "counts": {
+        "actor": {
+          "attempted": 1365,
+          "attempted_examples": 21840,
+          "completed": 1365,
+          "completed_examples": 21840
+        },
+        "encoder_prepare": {
+          "attempted": 65,
+          "attempted_examples": 1040,
+          "completed": 65,
+          "completed_examples": 1040
+        },
+        "implicit_backup": {
+          "attempted": 650,
+          "attempted_examples": 10400,
+          "completed": 650,
+          "completed_examples": 10400
+        },
+        "implicit_reverse": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "initial_reverse": {
+          "attempted": 32,
+          "attempted_examples": 512,
+          "completed": 32,
+          "completed_examples": 512
+        },
+        "initial_state": {
+          "attempted": 65,
+          "attempted_examples": 1040,
+          "completed": 65,
+          "completed_examples": 1040
+        },
+        "innovation_kernel": {
+          "attempted": 650,
+          "attempted_examples": 10400,
+          "completed": 650,
+          "completed_examples": 10400
+        },
+        "innovation_kernel_reverse": {
+          "attempted": 320,
+          "attempted_examples": 5120,
+          "completed": 320,
+          "completed_examples": 5120
+        },
+        "qvi_reverse_segment": {
+          "attempted": 640,
+          "attempted_examples": 10240,
+          "completed": 640,
+          "completed_examples": 10240
+        },
+        "qvi_step": {
+          "attempted": 20800,
+          "attempted_examples": 332800,
+          "completed": 20800,
+          "completed_examples": 332800
+        },
+        "terminal_reverse": {
+          "attempted": 672,
+          "attempted_examples": 10752,
+          "completed": 672,
+          "completed_examples": 10752
+        },
+        "terminal_score": {
+          "attempted": 1365,
+          "attempted_examples": 21840,
+          "completed": 1365,
+          "completed_examples": 21840
+        }
+      }
+    },
+    "selection": {
+      "full_tree_assessments": 5,
+      "counts": {
+        "actor": {
+          "attempted": 105,
+          "attempted_examples": 3360,
+          "completed": 105,
+          "completed_examples": 3360
+        },
+        "encoder_prepare": {
+          "attempted": 5,
+          "attempted_examples": 160,
+          "completed": 5,
+          "completed_examples": 160
+        },
+        "implicit_backup": {
+          "attempted": 50,
+          "attempted_examples": 1600,
+          "completed": 50,
+          "completed_examples": 1600
+        },
+        "implicit_reverse": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "initial_reverse": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "initial_state": {
+          "attempted": 5,
+          "attempted_examples": 160,
+          "completed": 5,
+          "completed_examples": 160
+        },
+        "innovation_kernel": {
+          "attempted": 50,
+          "attempted_examples": 1600,
+          "completed": 50,
+          "completed_examples": 1600
+        },
+        "innovation_kernel_reverse": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "qvi_reverse_segment": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "qvi_step": {
+          "attempted": 1600,
+          "attempted_examples": 51200,
+          "completed": 1600,
+          "completed_examples": 51200
+        },
+        "terminal_reverse": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "terminal_score": {
+          "attempted": 105,
+          "attempted_examples": 3360,
+          "completed": 105,
+          "completed_examples": 3360
+        }
+      }
+    },
+    "evaluation": {
+      "full_tree_assessments": 5,
+      "counts": {
+        "actor": {
+          "attempted": 105,
+          "attempted_examples": 6720,
+          "completed": 105,
+          "completed_examples": 6720
+        },
+        "encoder_prepare": {
+          "attempted": 5,
+          "attempted_examples": 320,
+          "completed": 5,
+          "completed_examples": 320
+        },
+        "implicit_backup": {
+          "attempted": 50,
+          "attempted_examples": 3200,
+          "completed": 50,
+          "completed_examples": 3200
+        },
+        "implicit_reverse": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "initial_reverse": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "initial_state": {
+          "attempted": 5,
+          "attempted_examples": 320,
+          "completed": 5,
+          "completed_examples": 320
+        },
+        "innovation_kernel": {
+          "attempted": 50,
+          "attempted_examples": 3200,
+          "completed": 50,
+          "completed_examples": 3200
+        },
+        "innovation_kernel_reverse": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "qvi_reverse_segment": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "qvi_step": {
+          "attempted": 1600,
+          "attempted_examples": 102400,
+          "completed": 1600,
+          "completed_examples": 102400
+        },
+        "terminal_reverse": {
+          "attempted": 0,
+          "attempted_examples": 0,
+          "completed": 0,
+          "completed_examples": 0
+        },
+        "terminal_score": {
+          "attempted": 105,
+          "attempted_examples": 6720,
+          "completed": 105,
+          "completed_examples": 6720
+        }
+      }
+    }
+  },
+  "model_or_solver_imports": 0,
+  "forward_reverse_or_training_calls": 0,
+  "floating_reduction_tolerance": 2e-14,
+  "scope": "saved arithmetic consistency; not a new experiment or an outward mathematical bound",
+  "reader_sha256": "9e37a638b8dfa913e317cfd3a8f94e18b81d9d5854b26bcdb2fd954483559522"
+}

@@ -54,6 +54,13 @@ pub struct JointWorldModelV1 {
     estimates: BTreeMap<(StableId, StableId), Estimate>,
 }
 
+impl JointWorldModelV1 {
+    /// Immutable fitted model identity, including the source joint samples.
+    pub fn model_digest(&self) -> Digest32 {
+        self.model_digest
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct JointWorldModelPredictionV1 {
     pub model_id: StableId,

@@ -1,0 +1,90 @@
+{
+  "finalization_errors": [],
+  "members": {
+    "SOURCE_IDENTITIES.before.json": {
+      "bytes": 1716,
+      "sha256": "99dbb91dd7545f6882277ab1a598aa7773b37e53a909e92390d1e056a5ab4cd9"
+    },
+    "SOURCE_PACKET.original.json": {
+      "bytes": 286538,
+      "sha256": "a72155675345b077a97c91244fd6d44f73d20cd262233933cbe7d133d4188c91"
+    },
+    "STATIC_ADMISSION.json": {
+      "bytes": 892,
+      "sha256": "1638cedb5c1aa428f2c7930d5ba8796f6f984066b35cd5626c913d8247065365"
+    },
+    "STATIC_FAILURE.json": {
+      "bytes": 516,
+      "sha256": "b7b3c7d77956501edd153117ac5c93ab02f381b367e683dfd2d530844ec487d9"
+    },
+    "STATIC_MATERIALIZER.original.py": {
+      "bytes": 12567,
+      "sha256": "88b4cfbcff9f44920b3a10713f32b6cc214fc1609d9d1a0906b62e9e17054808"
+    },
+    "STATIC_PROCESS.json": {
+      "bytes": 808,
+      "sha256": "2170d13402e4b039fa022ba59670a73d3ff898219523f3c1b3fedbb514213f98"
+    },
+    "STATIC_REQUEST.original.json": {
+      "bytes": 522,
+      "sha256": "acea6ef262a5fe7dc165171e8d307f78884595e6ddf29fb9f4780739b038c0e9"
+    },
+    "source/MODEL_API.original.json": {
+      "bytes": 6684,
+      "sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b"
+    },
+    "source/PLAN_FIXED.json": {
+      "bytes": 17279,
+      "sha256": "5073a2ae0a1c7e32f6daa8a16aad7e0daccab110c3a5d05f2a10febaa4bfc2fc"
+    },
+    "source/PRIOR_ACTUAL_FAILURE.original.json": {
+      "bytes": 32464,
+      "sha256": "a51de6381889b6321ebe38ae4d8816f448deadcf0691d564f56c58cd6bde7955"
+    },
+    "source/README_ZH.md": {
+      "bytes": 6280,
+      "sha256": "add01a1dc653dac769f28283c040ca8f46da43434832d298930cf97d58299d36"
+    },
+    "source/SOURCE_MANIFEST.json": {
+      "bytes": 1918,
+      "sha256": "33aaa27262e62b103d2034b46c8824c2f401c9e5dd7e8466d2ef54b507206e8c"
+    },
+    "source/SOURCE_ONLY_NOTICE.json": {
+      "bytes": 480,
+      "sha256": "5277dd72333f12245a71666567b925430bd22a5833523fe81916c56ccf35f89c"
+    },
+    "source/origin_io.py": {
+      "bytes": 4227,
+      "sha256": "107d5102679f739b316ff9521154f279ae72443998ce9fa25f2fabe70fd4e782"
+    },
+    "source/qualify_resume.py": {
+      "bytes": 5492,
+      "sha256": "dd739d64684ec9da788b99b505d5d4d00b800b0cfde24c6c73b491a392b2fb0e"
+    },
+    "source/resume_admission.py": {
+      "bytes": 11450,
+      "sha256": "90e0f78afca0b1230a04bc8e219ee87346f96c365d8f7231f63dfc6ae1ebe8c4"
+    },
+    "source/resume_assets.py": {
+      "bytes": 19906,
+      "sha256": "a189d054f3a0edac29c49d2af4ebca6ff7fc6236fef281807eae8a9ddd2c6b01"
+    },
+    "source/resume_http.py": {
+      "bytes": 15658,
+      "sha256": "a4938de8302acb58f361bd315e68d4820b478fe47d9da3503dad2f809a7f5599"
+    },
+    "source/resume_seed.py": {
+      "bytes": 17147,
+      "sha256": "a761e685e9cd50d959ecabacb912dc6aaae0809a6a180ebd4f3fde42097f1cf2"
+    },
+    "source/run_model_resume.py": {
+      "bytes": 23354,
+      "sha256": "839cf248fa993f78e67c0891798efd599fb13eb78f99e6a9b474b8917385e4eb"
+    }
+  },
+  "original_error": {
+    "message": "'dict' object has no attribute 'encode'",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-bounded-model-resume-20261226-v2/MODEL_V3_STATIC_MATERIALIZER.py\", line 127, in <module>\n    write(WORK/\"MINIMAL_V3.patch\",packet[\"source_delta\"][\"patch\"].encode(\"utf8\"))\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'dict' object has no attribute 'encode'\n",
+    "type": "AttributeError"
+  }
+}

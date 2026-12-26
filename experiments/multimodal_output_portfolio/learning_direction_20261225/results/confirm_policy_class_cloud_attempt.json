@@ -1,0 +1,77 @@
+{
+  "schema": "hepta-ndu-confirmation-cloud-attempt-v1",
+  "source_publication": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "96e005e7de52783d4201b8336f14f85e9775bb4f",
+    "publication_verified": true,
+    "confirmation_script_sha256": "064b1e8f4c7002c89d1000482240e1920d932a50833cec19d2fce7d6e0ad54d5",
+    "protocol_sha256": "e5c9e03949c54363a6d1a6770a138e34aa2d72d85a5e7f087844a295519c71af"
+  },
+  "frozen_payload": {
+    "bytes": 222927,
+    "sha256": "8647a3a799fe9d50c4eb79cbb13485a7461a1170f45c1edaa4fef5097ac64df4",
+    "six_original_weights": true,
+    "training_requested": false
+  },
+  "request": {
+    "new_request": true,
+    "prior_released_runtime_reused": false,
+    "kind": "cpu",
+    "shape": "STANDARD",
+    "accelerator": "NONE",
+    "resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+    "scientific_wall_limit_seconds": 120
+  },
+  "create": {
+    "started_at_utc": "2026-12-25T07:27:34.900529+00:00",
+    "finished_at_utc": "2026-12-25T07:27:44.762544+00:00",
+    "elapsed_seconds": 9.862029446056113,
+    "cli_exit_code": 0,
+    "reported_phase": "runtime_ready",
+    "owned_runtime": false,
+    "owned_kernel": false,
+    "runtime_submit_attempts": 0,
+    "kernel_submit_attempts": 0,
+    "actual_spec": {
+      "accelerator": "NONE",
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    }
+  },
+  "result": {
+    "task_owned_cpu_ready": false,
+    "reason": "Existing non-owned runtime selected; requirement for a new task-owned CPU was not met.",
+    "controller_exit_code": 3,
+    "controller_terminal_state": "failed",
+    "resource_allocation_attempts": 0,
+    "kernel_creation_attempts": 0,
+    "bind_attempts": 0,
+    "science_submit_attempts": 0,
+    "science_run_attempts": 0,
+    "scientific_artifact_fetches": 0,
+    "confirmation_data_generated_on_cloud": false,
+    "scientific_code_executed_on_cloud": false,
+    "release_attempts": 0,
+    "owned_cleanup_required": false,
+    "non_owned_resource_modified": false,
+    "additional_allocation_retries": 0,
+    "capacity_status": "not established",
+    "next_execution_route": "Root-local CPU fallback, recorded separately."
+  },
+  "raw_evidence": {
+    "create_stdout": {
+      "bytes": 963,
+      "sha256": "747d81def2e66212c046c5d40a6b0903603b957e1d1cb5959d6733bda59124bb"
+    },
+    "create_stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "create_operation": {
+      "bytes": 999,
+      "sha256": "884803be49e5caf3db80944f140356a8ad2f795ad1f572f6a1ef164decbcf865"
+    }
+  },
+  "scope": "This is a no-allocation, no-kernel, no-science Colab attempt receipt. It is distinct from the earlier completed Colab training and its successful owned-resource release."
+}

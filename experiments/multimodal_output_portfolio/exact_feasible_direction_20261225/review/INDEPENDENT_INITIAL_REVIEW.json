@@ -1,0 +1,41 @@
+{
+  "actual_finding": {
+    "description": "Original qualify.py kept returned rows, face candidates and actual polynomial trial values in memory until final RESULT. An assertion or exception would lose these computed originals; an outer stdout/stderr archive cannot recover values never emitted.",
+    "id": "unretained_first_prefix",
+    "severity": "fix_before_first_qualification"
+  },
+  "executions": 0,
+  "mathematics": "No blocking arithmetic, clipped scalar root, plateau, strictifier, independent face-oracle, KKT or finite polynomial-backtracking issue found within declared finite scope.",
+  "original_archive": {
+    "bytes": 6768,
+    "sha256": "18afc4633acc66fd46872a8392e21f3d271281e5c28beccbdef1a5a5be893081"
+  },
+  "schema": "hepta.independent.exact-direction.source-review.v1",
+  "scope": "Complete direction.py, qualify.py, README and protocol read without imports/execution.",
+  "source_manifest_sha256": "2cc9c4dff0a6c72aa79f2cb98311ce4eaafe5f03776fa071507af9e40b7849ca",
+  "source_members": {
+    "PROTOCOL.json": {
+      "bytes": 1475,
+      "sha256": "ba761a3db09b34a08a2865216b71b5b356f0d851a3cee2906335384479cb0238"
+    },
+    "README_ZH.md": {
+      "bytes": 1129,
+      "sha256": "3cb3ddc6f04287044a47a2191ecca2b77c99cfb10a1a5f48b24193f175f68a87"
+    },
+    "direction.py": {
+      "bytes": 5429,
+      "sha256": "be6e3c1b0335873a2a1135430e749d7a0ca84a4e86a850711e5e16ebb1489b55"
+    },
+    "qualify.py": {
+      "bytes": 6644,
+      "sha256": "2d648625e239dbf0d42301d257d9580a31b1ea8a1a4bb4ad11261354aa362517"
+    }
+  },
+  "specific_checks": [
+    "Exact Fraction breakpoints include finite saturation roots; linear interpolation only inside one piece and returns F=0.",
+    "Face oracle includes the constrained global optimum across all box faces. Extra feasible non-KKT candidates cannot exceed that optimum; strict concavity gives unique direction.",
+    "strictify recomputes the exact solver for binding; successful-case count24 includes both calls and multiplier count doubles the deterministically identical trace.",
+    "Stationarity is linearized/local; M=0 not infeasibility; actual y-x^2 gate and Armijo use fixed twelve-trial maximum only for two known finite examples.",
+    "Seven malformed exact inputs are rejected by validation before evaluate() is entered. No new 78-dimensional or physical-model qualification is implied."
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "schema": "hepta.natural400.all-nine.independent-full-source-review.v1",
+  "reviewer": "repo_audit",
+  "status": "NO_DETERMINATE_BLOCKER_IN_DECLARED_PURE_SOURCE_SCOPE",
+  "scientific_or_fixture_pass_claim": false,
+  "final_package": {
+    "blob": "ac41adb67359ad7953a2bb9f98f547cc211cd8a1",
+    "bytes": 36802,
+    "sha256": "13d59d3bb89ab779c79dc6ba16b15bc2c46aaadccada3b34e6c63641d98fd089",
+    "destination": "experiments/multimodal_output_portfolio/natural400_all_nine_selector_20261226/source_v1",
+    "source_manifest": {
+      "bytes": 1102,
+      "sha256": "98cea9eb9a3a2eb1294ac04cf3354843f9995d1c4eb85ad03f35f0295e368618"
+    },
+    "source_members": {
+      "all_nine_selector.py": {
+        "bytes": 7222,
+        "sha256": "479194e9b820bb30f69633b7500291ce34e5220999899574b60a0eb3ced8e6fa"
+      },
+      "hard_acceptance.py": {
+        "bytes": 5142,
+        "sha256": "922b5a24a5777ca690b2a76aebcc2db21b7e1b7c533028b20e241634c3cbcf12"
+      },
+      "qualify_all_nine_selector.py": {
+        "bytes": 6429,
+        "sha256": "726702e9f5d90f1b12eb64b7ea57d748dc8f22ffbe1448144622e6b4373c32d5"
+      },
+      "THEORY_ZH.md": {
+        "bytes": 4562,
+        "sha256": "bd0644d16123d60e59253b0625c8615aa62a4fe4343cdcbe87fc5576da9f82f6"
+      },
+      "PROTOCOL_DRAFT.json": {
+        "bytes": 1733,
+        "sha256": "438b518b4f4dd39bdb138b03590c71c67cc54f80104abf5063593ae46619a1d4"
+      },
+      "reference_ntrain_menu.py": {
+        "bytes": 7151,
+        "sha256": "0193bf0ec8c9fb62d5945c1d8f91efd1e04f19f2a5ebdedd97e4ae2990094034"
+      },
+      "SOURCE_PROVENANCE.json": {
+        "bytes": 1034,
+        "sha256": "190f09e600445e40b5b82f5c6b2ff0922474ea93c49ca5c2d6e43412e5f1211e"
+      }
+    },
+    "all_seven_members_and_manifest_read": true
+  },
+  "prior_core_review": {
+    "blob": "fda42490abadd824ea411a8c68d306668ae7a0a0",
+    "sha256": "17c063c7308ea05962f8ba4768851b1649a613653146e07412cf5bc424e43ff6",
+    "preserved": true,
+    "core_and_upstream_bytes_unchanged": true
+  },
+  "upstream": {
+    "selector": {
+      "blob": "8291eaaaa263c42af40d29202b1f7998be407e07",
+      "bytes": 7222,
+      "sha256": "479194e9b820bb30f69633b7500291ce34e5220999899574b60a0eb3ced8e6fa"
+    },
+    "ntrain_menu": {
+      "packet": "6cf915bfae1b11905febb8907138763e649f71d9",
+      "path": "science_files/ntrain_menu.py",
+      "bytes": 7151,
+      "sha256": "0193bf0ec8c9fb62d5945c1d8f91efd1e04f19f2a5ebdedd97e4ae2990094034"
+    },
+    "hard_acceptance": {
+      "packet": "6cf915bfae1b11905febb8907138763e649f71d9",
+      "path": "science_files/hard_acceptance.py",
+      "bytes": 5142,
+      "sha256": "922b5a24a5777ca690b2a76aebcc2db21b7e1b7c533028b20e241634c3cbcf12"
+    }
+  },
+  "line_markers": {
+    "all_nine_selector.py": {
+      "def _report": 20,
+      "def select_all_nine": 49,
+      "for index in range(3, 9)": 79,
+      "dynamic =": 86,
+      "ce_feasible =": 98,
+      "old_allowed =": 103
+    },
+    "qualify_all_nine_selector.py": {
+      "def qualify": 33,
+      "P01_nonfinal": 76,
+      "P02_both": 82,
+      "P03_high": 89,
+      "P04_exact": 97,
+      "P05_B": 100,
+      "R01_pair": 106,
+      "R02_eval": 112,
+      "R03_checkpoint": 114,
+      "MATRIX_RETURN_BEFORE_ASSERT": 122
+    },
+    "reference_ntrain_menu.py": {
+      "def menu(": 67,
+      "dynamic=[": 86,
+      "allowed=row": 100,
+      "if allowed and": 102
+    }
+  },
+  "review_method": {
+    "mode": "Read full immutable UTF8 source, definitions and proofs; manually trace fixed fixtures; independently SHA/length-bind all members using metadata-only hashing.",
+    "candidate_imports": 0,
+    "AST_compile_runs": 0,
+    "selector_calls": 0,
+    "fixture_runs": 0,
+    "model_or_codec_or_bank_calls": 0,
+    "actual_joint_result_reads": 0,
+    "eval_reads": 0,
+    "git_ref_tree_commit_mutations": 0
+  },
+  "conclusion_zh": "完整八文件及原菜单/硬门已读；声明的纯九报告选择子类内没有确定阻断。新集合是原逐mode门与历史CE底线共同筛选后的有限集合；不是取消原mode门，不是重新训练或改checkpoint。八项夹具的预定分支和索引可由源码推得，但尚未执行，不能称资格通过。",
+  "checks": [
+    {
+      "name": "exact nine positions",
+      "finding": "The required tuple length9, NAMES/ROLES fixed positions, mode/deployment/batch/emission rows and static/dynamic paired generator identities constrain the pure input schema. Authentic original report membership is expressly delegated to a caller source/payload/owner gate."
+    },
+    {
+      "name": "hard mode gates",
+      "finding": "Six hard.decide calls reuse fixed feasibility0, CE and NDU margin1/2^24, phase from the same-mode incumbent and B, and stage2 CE monotonicity. No margin weakening."
+    },
+    {
+      "name": "restoration versus deployment",
+      "finding": "A Phase-I training acceptance may remain below B; global deployment eligibility independently requires CE>=B. Below-B accepted proposals never enter deployment E."
+    },
+    {
+      "name": "original checkpoint",
+      "finding": "Recomputed training index exactly follows the old menu: accepted dynamic first; restore maximizes CE, otherwise NDU; static fallback maximizes NDU; final fallback incumbent dynamic index2. Every tie uses smaller original index. Supplied checkpoint tuple must equal computed index and supplied owner."
+    },
+    {
+      "name": "F64 values",
+      "finding": "hard.report requires exact Fraction point intervals for reported_binary64_values. _report checks bit cap, finite canonical float.hex words, and exact Q.from_float equality for CE/NDU. This validates returned-word consistency, not ideal-real CE enclosures."
+    },
+    {
+      "name": "B anchor",
+      "finding": "Baseline index0 has accepted=True and its point CE equals itself, so E is nonempty without fabricating a fallback. Selected CE>=B is exact in the reported scalar field."
+    },
+    {
+      "name": "scope separation",
+      "finding": "No evaluator, parameter array, checkpoint write or eval input is accepted by the pure interface. Returned parameters_changed and actual_deployment_executed are false descriptions of this pure function, not proofs of external data authenticity."
+    }
+  ],
+  "theorem": {
+    "assumptions": [
+      "Caller supplies the exact original nine reports in fixed historicalB/incumbent/static-dynamic trial order and authenticates their source, training split, payloads, owners and original checkpoint separately.",
+      "All reports share the fixed comparison contract/kernel. The baseline is the historical static N8 report; other reports declare original four N2 batches covering eight rows.",
+      "Reported_binary64_values are exact Fraction point representations of finite canonical F64 hex fields. No outward-real enclosure is claimed."
+    ],
+    "notation": "B=C_0; a_i is the original same-mode accepted flag, with a_0=1 and incumbent a_i=[C_i>=B]; E={i:a_i and C_i>=B}.",
+    "old_checkpoint": "T is recomputed from the same six mode gates: any accepted dynamic wins training priority, with CE objective during restoration and NDU otherwise; if none, accepted static maximizes NDU; otherwise index2. Earliest original index breaks each tie. Supplied (T,owner_T) must match exactly.",
+    "old_deployment": "J(T)={0,1,2} plus the chosen training trial's two mode indices if T>=3. Original reference_ntrain_menu.py requires allowed AND historical_feasible AND accepted, so E_old=E intersect J(T).",
+    "existence_and_safety": "0 belongs to E_old subset E. Thus both maxima exist, and selected C_i>=B. Baseline is an actual member, not a synthetic empty-set fallback.",
+    "weak_dominance": "new=argmax_E(V_i,-i), old=argmax_Eold(V_i,-i). Set inclusion proves V_new>=V_old and V_new>=V_0. The actual returned delta is an exact Fraction difference of reported F64 points.",
+    "identity_boundary": "Equal NDU values may choose a different deployment owner when an earlier index becomes eligible. This does not change the immutable training_checkpoint tuple. Deployment must explicitly consume the selected owner's saved parameters rather than accidentally use the training checkpoint.",
+    "limits": "No claim of strict improvement, all-CE-feasible-menu optimum when mode gates fail, continuous/model/global optimum, target-law calibration, ideal-real CE enclosure, actual deployment, or independent evaluation/generalization."
+  },
+  "fixture_static_review": {
+    "scope": "Manual source tracing only. These are expected branches, not observed results.",
+    "planned_counts": {
+      "selector_requests": 8,
+      "normal_returns": 5,
+      "expected_refusals": 3,
+      "at_most_mode_gate_calls_per_request": 6,
+      "model_calls": 0,
+      "new_metric_evaluations": 0
+    },
+    "cases": [
+      {
+        "name": "P01_nonfinal_static_wins",
+        "training_index": 4,
+        "old_deployment": 3,
+        "new_deployment": 5,
+        "expected_delta": "3/16",
+        "basis": "Dynamic restoration prioritizes trial0 CE5/8; old pair has NDU9/16, while accepted trial1 static has NDU3/4. Demonstrates deployment owner may differ from unchanged T."
+      },
+      {
+        "name": "P02_both_modes_same_candidate_eligible",
+        "training_index": 4,
+        "old_deployment": 4,
+        "new_deployment": 4,
+        "basis": "Both trial0 modes pass same-mode feasible gates; dynamic NDU5/8 wins the menu."
+      },
+      {
+        "name": "P03_high_NDU_below_B_not_deployable",
+        "training_index": 4,
+        "old_deployment": 0,
+        "new_deployment": 0,
+        "basis": "CE7/16 improves dynamic incumbent1/4 but stays belowB1/2; trial's high synthetic NDU7/8 cannot make it deployable. Explicitly abstract scalar data, not a claim of a realizable natural graph."
+      },
+      {
+        "name": "P04_exact_tie_uses_original_earlier_order",
+        "training_index": 3,
+        "old_deployment": 3,
+        "new_deployment": 3,
+        "basis": "Two accepted static rows share exact CE/NDU5/8; original index3 wins."
+      },
+      {
+        "name": "P05_B_fallback_when_no_trial_passes",
+        "training_index": 2,
+        "old_deployment": 0,
+        "new_deployment": 0,
+        "basis": "Unchanged trials fail strict-margin gates; eligible indices(0,1,2), all NDU1/2, so index0."
+      },
+      {
+        "name": "R01_pair_owner_mismatch",
+        "expected_exception": "ValueError",
+        "basis": "All individual reports are internally owner-consistent, but static/dynamic pair3/4 differs; pair admission rejects before six mode gates."
+      },
+      {
+        "name": "R02_eval_contract_refused",
+        "expected_exception": "ValueError",
+        "basis": "Changed report5 comparison contract is rejected by exact fixed training contract. This tests declared metadata, not independent source authentication."
+      },
+      {
+        "name": "R03_checkpoint_may_not_follow_new_deployment",
+        "expected_exception": "ValueError",
+        "basis": "P01 with supplied T5 instead of recomputed T4 is rejected after the original gates."
+      }
+    ],
+    "retention_order": "REQUEST is retained before selector entry. Normal full return is retained before all expected-index/immutability/dominance assertions. Expected ValueError/TypeError metadata is retained before matching the frozen refusal. Matrix result is retained before final count assertion. retain/check are caller-supplied and must be backed by a separately frozen durable executor.",
+    "immutability_check": "The fixture copies report dictionaries and checks equality after normal return. Current nested fixture values are immutable scalar/tuple fields; source inspection also finds no input/checkpoint/parameter mutation."
+  },
+  "closed_questions": [
+    {
+      "question": "Could original final pair bypass mode gates?",
+      "resolution": "No. Original ntrain_menu has allowed AND historical_feasible AND accepted; verified complete source. The initial concern is closed without source changes."
+    }
+  ],
+  "nonblocking_boundaries": [
+    {
+      "name": "Authentication is external",
+      "detail": "Tuple9 and role/owner/hex checks do not prove that reports came from original files or that a forged train tag is genuine. The source explicitly returns authentic_original_payloads_and_owners_verified_here=False; any real reader still needs original source/manifest/payload/owner/checkpoint gates."
+    },
+    {
+      "name": "Same generator comparisons",
+      "detail": "Each candidate static/dynamic pair shares a supplied entire owner identity; choosing either mode does not itself prove dynamic advantage or matched training-budget superiority."
+    },
+    {
+      "name": "New selected owner evaluation",
+      "detail": "If all-nine chooses an owner other than original training-final, previously reported eval for the training-final is not evidence for that new selected owner. Theory correctly requires a separate fixed follow-up."
+    },
+    {
+      "name": "Execution wrapper remains separate",
+      "detail": "This eight-file packet is a pure library, proof and fixture draft. It does not include a real CLI/supervisor, authoritative process exit or durable callback implementation. Protocol explicitly states those must be separately frozen before execution; this review does not approve an absent executor."
+    },
+    {
+      "name": "Author chronology",
+      "detail": "SOURCE_PROVENANCE records author declarations of no current joint result reads and source-before-outcome choice. Reviewer checked source consistency and made no actual result reads; did not independently audit the author's entire tool history."
+    }
+  ],
+  "source_changes_by_reviewer": 0,
+  "final_status": "Static source/mathematics review complete for this packet. No numerical or qualification execution occurred."
+}

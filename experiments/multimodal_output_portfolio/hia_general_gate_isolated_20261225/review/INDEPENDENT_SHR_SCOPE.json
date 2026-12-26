@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.hia.constant-shr.independent-narrow-review.v1",
+  "status": "NO_BLOCKING_FINDING_IN_READ_SCOPE",
+  "candidate": {
+    "packet_blob": "e91802606920df1aee5c9b16aeff4f0367765db2",
+    "packet_bytes": 193518,
+    "packet_sha256": "31ac2e315faf5cfe6168f2d693457e3d72cb8f1f3a2612a9970bee4c9dab268d",
+    "source_manifest": "616f394b4f432b99a995b1a213ae7208b6cb0d605024279ac2ddcf257ed15e81"
+  },
+  "base": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "efc25976cddc127aca6ec763aea404a723adc7e1",
+    "actual_Git_reads": [
+      {
+        "path": "hepta/hia_safe_core.py",
+        "git_blob": "e62d8129074ca80572cb45eb6adcaef41a7e3506"
+      },
+      {
+        "path": "hepta/hia_safe_core_x64.py",
+        "git_blob": "e12e554bc0bec28f6c9e6fdbf2a7b68aa3811f84"
+      }
+    ]
+  },
+  "identity_verification": {
+    "manifest_sha256": "616f394b4f432b99a995b1a213ae7208b6cb0d605024279ac2ddcf257ed15e81",
+    "payload_members_verified": 21,
+    "patch": [
+      {
+        "path": "hepta/hia_safe_core.py",
+        "hunks": 9,
+        "base": {
+          "bytes": 57903,
+          "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78"
+        },
+        "overlay": {
+          "bytes": 60220,
+          "sha256": "ed51279c3a894ab8d426fa33a36966770f696652358df2f10a8f0caa59b1e17c"
+        },
+        "complete_patch_exact": true
+      },
+      {
+        "path": "hepta/hia_safe_core_x64.py",
+        "hunks": 6,
+        "base": {
+          "bytes": 27292,
+          "sha256": "dc28de7fed8e351147e6d976f93faebb14ac105b585b81ee96094a907a0058d9"
+        },
+        "overlay": {
+          "bytes": 28809,
+          "sha256": "7daf8c6f29ee80719b90c21dad6ecb02e0a915e18db9b95dce5629b0124c2303"
+        },
+        "complete_patch_exact": true
+      }
+    ]
+  },
+  "read_scope": {
+    "complete_texts": [
+      "MINIMAL.patch",
+      "DESIGN_ZH.md",
+      "PROTOCOL.json",
+      "PREFREEZE_AUTHOR_REVIEW.json"
+    ],
+    "full_operand_decoder_and_machine_context": "hia_safe_core_x64.py decode, condition, ALU and run through the changed D3 semantics and relevant flags",
+    "core_context": "profile configuration/admission, normalized argument construction, int.shr.checked reference, Executor switch and complete-claim gating",
+    "unreviewed": "Entire inherited checker/producer/ELF/loader, orchestration and qualification implementation are not a full audit in this narrow review; other packet files were hash-bound only."
+  },
+  "findings": [
+    {
+      "topic": "Opt-in scope",
+      "assessment": "profile4 permits only u32/u64/bool scalars, no borrowed ranges or read/write effects; dynamic/cross-block/large-count shifts do not gain admission. Old profiles1/2/3 and default decoder flag remain separate."
+    },
+    {
+      "topic": "Source count domain",
+      "assessment": "The count must refer to an earlier direct const in the same block, with exact Python int type and u32 value0..31. Guarding bool explicitly matters. Operand/source typing otherwise remains delegated to the existing verified Core contract; this review does not replace it."
+    },
+    {
+      "topic": "D3 exact bytes",
+      "assessment": "New decoder branch requires exact REX48/opcodeD3/ModRM E8. Other widths, registers, SAR/SHL and memory spellings do not enter this branch. Existing C1 support is not misrepresented as the newly admitted spelling."
+    },
+    {
+      "topic": "Full RCX and count zero",
+      "assessment": "Machine state simplification must yield the whole unsigned RCX as literal0..31, a stricter condition than hardware CL masking. This cannot justify an out-of-range checked source shift through modulo masking. Zero count leaves destination and both tracked flags unchanged."
+    },
+    {
+      "topic": "Nonzero logical shift flags",
+      "assessment": "For1..31, the modeled 64-bit result is logical RAX shift; CF is old bit count-1 and ZF tests the entire resulting RAX. Only unsigned/equality condition codes2..7 are admitted, so omitted OF/SF/PF/AF are not silently used by this condition language."
+    },
+    {
+      "topic": "Source versus machine width",
+      "assessment": "Source values are normalized to u32, checked against source width32 and normalized after LShR. Native uses a 64-bit SHR; correctness for arbitrary dirty ABI high bits still requires the proposed fresh artifact-refinement obligation and native binding, not this textual review."
+    },
+    {
+      "topic": "Existing multiply",
+      "assessment": "Low64 IMUL and signed-overflow CF with fresh arbitrary undefined ZF are unchanged. This candidate must not count preexisting int.mul.wrap/IMUL as a newly implemented operator."
+    },
+    {
+      "topic": "Integer risk gate range",
+      "assessment": "Given0<=n<=d<=256 and u32 q values, weighted sum is at most256*(2^32-1); positive u16 fee components give products strictly below2^56. No overflow relies on masking in the admitted domain. Source probability/law/fee provenance remains an upper-layer obligation."
+    },
+    {
+      "topic": "Proof/execution scope",
+      "assessment": "Seven artifacts times five positive obligations is35 planned obligations; three negative artifacts add15. 64+80+504+504=1152 planned native calls. These arithmetic plan checks are not observed solver/native results. Environment lock, first actual proofs, loaded-image binding and service registration remain outstanding."
+    }
+  ],
+  "limitations": [
+    "No claim of general variable-count SHR or full ISA semantics",
+    "No claim that future checked artifacts will pass or that current MCP catalog exposes this profile",
+    "No exp implementation, F32/F64/tensor model, posterior calibration or full NDU closure",
+    "No old posterior16/native replay or new qualification was executed"
+  ],
+  "operations": {
+    "Git_reads": true,
+    "manifest_and_pure_text_patch_checks": true,
+    "ROG_reads": 0,
+    "candidate_imports": 0,
+    "AST_compile": 0,
+    "SMT_calls": 0,
+    "ELF_calls": 0,
+    "native_calls": 0,
+    "VM_calls": 0,
+    "model_calls": 0,
+    "Git_ref_mutations": 0
+  }
+}

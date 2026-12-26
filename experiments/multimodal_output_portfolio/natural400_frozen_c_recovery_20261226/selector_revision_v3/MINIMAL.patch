@@ -1,0 +1,11 @@
+--- source_v2/natural400_frozen_c.py
++++ source_v3/natural400_frozen_c.py
+@@ -181,7 +181,7 @@
+         values={};captures={}
+         for label in labels:
+             suffix="_"+split+"_"+label
+-            matches=[name for name in self.index["captures"] if name.endswith(suffix) and name.startswith("snapshot_")]
++            matches=[name for name in self.index["captures"] if re.fullmatch(r"snapshot_[0-9]{6,}"+re.escape(suffix),name)]
+             if len(matches)!=1:raise ValueError("Unique original C snapshot required: "+suffix)
+             name=matches[0];target=self.index["captures"][name]
+             returned=_expand_capture(target,self.index,self.reader)

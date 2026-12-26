@@ -1,0 +1,423 @@
+{
+  "actual_counts": {
+    "actual_returned_calls": 4,
+    "captures_attempted": 7,
+    "captures_durable": 7,
+    "captures_recorded": 7,
+    "durable_return_calls": 4,
+    "events_recorded": 3,
+    "frame_sequences_attempted": 10,
+    "frames_completed": 10,
+    "frames_durable": 10,
+    "group_fsync_attempted": 3,
+    "group_fsync_returned": 3,
+    "recorded_return_calls": 4
+  },
+  "actual_final_state": {
+    "captures_attempted": 7,
+    "captures_durable": 7,
+    "captures_recorded": 7,
+    "durable_arrays": 2,
+    "durable_content": 11,
+    "events_durable": 3,
+    "events_recorded": 3,
+    "frontier": {
+      "append_bytes": 23002,
+      "closed": true,
+      "completed_frames": 10,
+      "durable_bytes": 23002,
+      "durable_frames": 10,
+      "groups_acknowledged": 3,
+      "last_durable_frame_sha256": "f80a83b2a9315ebcc021958f272324084b606a69995af10c4b72b3a63593e329",
+      "open_frame": null,
+      "pending_complete_frames": [],
+      "poisoned": false,
+      "schema": "hepta.pure-group-frontier.v4"
+    },
+    "groups": [
+      {
+        "bytes": 9233,
+        "first_frame": 1,
+        "frame_count": 4,
+        "group_sequence": 1,
+        "last_frame": 4,
+        "offset": 8,
+        "oversized_singleton": false,
+        "reason": "before_complete_typed_readback",
+        "sha256": "f1fe875a7f5aeef1659003a2e31099750a9e0d9ec89c583132a4e735667d1cf6"
+      },
+      {
+        "bytes": 9177,
+        "first_frame": 5,
+        "frame_count": 4,
+        "group_sequence": 2,
+        "last_frame": 8,
+        "offset": 9241,
+        "oversized_singleton": false,
+        "reason": "before_final_call_ledger",
+        "sha256": "5054ac6a46919f6b9946d3ca72212a75f7810615d79478cd38973c8d407d81af"
+      },
+      {
+        "bytes": 4584,
+        "first_frame": 9,
+        "frame_count": 2,
+        "group_sequence": 3,
+        "last_frame": 10,
+        "offset": 18418,
+        "oversized_singleton": false,
+        "reason": "final_complete_prefix",
+        "sha256": "a057867a59b33f4230ca6ed8329c415fc00350e6aedbaf451e0ddd742db6a8ff"
+      }
+    ],
+    "meter": {
+      "actual_returned_calls": 4,
+      "actual_returned_without_complete_capture_ids": [],
+      "arithmetic": {},
+      "calls": {
+        "setup:literal": {
+          "attempted": 3,
+          "failed": 0,
+          "refused_before_call": 0,
+          "requested": 3,
+          "returned": 3
+        },
+        "setup:q_step": {
+          "attempted": 1,
+          "failed": 0,
+          "refused_before_call": 0,
+          "requested": 1,
+          "returned": 1
+        }
+      },
+      "durable_return_calls": 4,
+      "frontier": {
+        "append_bytes": 23002,
+        "completed_frames": 10,
+        "durable_bytes": 23002,
+        "durable_frames": 10,
+        "open_frame": null,
+        "pending_complete_frames": 0,
+        "poisoned": false
+      },
+      "last_call_id": 4,
+      "logging_errors": [],
+      "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+      "open_call_ids": [],
+      "pending_return_ids": [],
+      "recorded_by_role": {
+        "setup:literal": 3,
+        "setup:q_step": 1
+      },
+      "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+      "recorded_return_calls": 4,
+      "retained_by_role": {
+        "setup:literal": 3,
+        "setup:q_step": 1
+      },
+      "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+    },
+    "pending_arrays": 0,
+    "pending_content": 0,
+    "sync_attempted": 3,
+    "sync_returned": 3,
+    "timing": {
+      "array_cache_entries": 2,
+      "array_operations": {
+        "checkpoint_atomic_publication": {
+          "attempted": 1,
+          "cpu_seconds": 0.0014453549999995374,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.791829253999822
+        },
+        "checkpoint_full_readback": {
+          "attempted": 1,
+          "cpu_seconds": 0.0007040830000004661,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.0002564490005170228
+        },
+        "close_atomic_publication": {
+          "attempted": 1,
+          "cpu_seconds": 0.0008137000000001393,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.10208562499974505
+        },
+        "fresh_F64_words_and_hash": {
+          "attempted": 7,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 7,
+          "wall_seconds": 0.00015003199951024726
+        },
+        "npy_cache_hit": {
+          "attempted": 5,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 5,
+          "wall_seconds": 0.0
+        },
+        "numpy_save": {
+          "attempted": 2,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 2,
+          "wall_seconds": 0.0003751030008061207
+        },
+        "store_parent_directory_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.0006814159999999347,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.44086734400025307
+        }
+      },
+      "capture_sequence": 7,
+      "captures_recorded": 7,
+      "captures_retained": 7,
+      "events_durable": 3,
+      "events_recorded": 3,
+      "frame_operations": {
+        "commit_metadata": {
+          "attempted": 10,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 10,
+          "wall_seconds": 0.0010877990007429617
+        },
+        "final_full_readback": {
+          "attempted": 1,
+          "cpu_seconds": 0.0003250839999999755,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.0006037419998392579
+        },
+        "group_fsync": {
+          "attempted": 3,
+          "cpu_seconds": 0.0017582009999985715,
+          "failed": 0,
+          "returned": 3,
+          "wall_seconds": 1.505023409000387
+        },
+        "group_readback_and_hash": {
+          "attempted": 3,
+          "cpu_seconds": 0.0,
+          "failed": 0,
+          "returned": 3,
+          "wall_seconds": 0.0007606140006828355
+        },
+        "header_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.0002989380000002484,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.1612729259995831
+        },
+        "log_directory_fsync": {
+          "attempted": 1,
+          "cpu_seconds": 0.00013010699999949082,
+          "failed": 0,
+          "returned": 1,
+          "wall_seconds": 0.45635160799974983
+        },
+        "write_all": {
+          "attempted": 63,
+          "cpu_seconds": 0.0036783539999998283,
+          "failed": 0,
+          "returned": 63,
+          "wall_seconds": 1.1138396400001511
+        }
+      },
+      "frames_acknowledged": 10,
+      "group_frontier": {
+        "append_bytes": 23002,
+        "closed": true,
+        "completed_frames": 10,
+        "durable_bytes": 23002,
+        "durable_frames": 10,
+        "groups_acknowledged": 3,
+        "last_durable_frame_sha256": "f80a83b2a9315ebcc021958f272324084b606a69995af10c4b72b3a63593e329",
+        "open_frame": null,
+        "pending_complete_frames": [],
+        "poisoned": false,
+        "schema": "hepta.pure-group-frontier.v4"
+      },
+      "group_fsync_attempted": 3,
+      "group_fsync_returned": 3,
+      "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+      "pending_array_cache_entries": 0,
+      "pending_content_records": 0,
+      "physical_bytes_observed": 23002,
+      "schema": "hepta.natural400.storage-timing.v4",
+      "store_failed": false,
+      "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+      "writer_closed": true,
+      "writer_poisoned": false
+    }
+  },
+  "candidate_pass": true,
+  "case": "G01_pending_reuse_and_tick",
+  "checks": {
+    "all_returns_converge": true,
+    "checkpoint_promotes": true,
+    "current_words_not_object_id": true,
+    "exact_preregistered_counts": true,
+    "expected_close_status": true,
+    "expected_groups": true,
+    "no_checkpoint_reader_rejects": true,
+    "pending_not_durable": true,
+    "stale_checkpoint_rejects_tail": true,
+    "tick_is_grouped_pure_intent": true
+  },
+  "close_error": null,
+  "expected_counts": {
+    "actual_returned_calls": 4,
+    "captures_attempted": 7,
+    "captures_durable": 7,
+    "captures_recorded": 7,
+    "durable_return_calls": 4,
+    "events_recorded": 3,
+    "frame_sequences_attempted": 10,
+    "frames_completed": 10,
+    "frames_durable": 10,
+    "group_fsync_attempted": 3,
+    "group_fsync_returned": 3,
+    "recorded_return_calls": 4
+  },
+  "expected_error": null,
+  "independent_originals": {
+    "bytes": 71262,
+    "files": [
+      {
+        "bytes": 32,
+        "name": "bytes_4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122.raw",
+        "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+      },
+      {
+        "bytes": 334,
+        "name": "return_000001.json",
+        "sha256": "40b63ed2609ad5e2007e7a66c1986a21fab8e3723b78b564f812b07cb00b32d8"
+      },
+      {
+        "bytes": 282,
+        "name": "return_000002.json",
+        "sha256": "88356264d48648e31b4d64be75a94c7bd25e3c7565d21e4ba57c26ce6e4a8415"
+      },
+      {
+        "bytes": 324,
+        "name": "return_000003.json",
+        "sha256": "8a3aaae26f2d771fd9981f8b92cf4be09e5748db4d11df41bf824dffeae93e7c"
+      },
+      {
+        "bytes": 282,
+        "name": "return_000004.json",
+        "sha256": "284057d15942637b812f08091dc9c45e8318f55cddc26f4b181a782f01d50621"
+      },
+      {
+        "bytes": 324,
+        "name": "return_000005.json",
+        "sha256": "12558737dfaba634191287f34f0e91ec37da1d91579785d049719a897851e26b"
+      },
+      {
+        "bytes": 7256,
+        "name": "return_000006.json",
+        "sha256": "a3fd3f067cd96a46eb5b1a713b2c406e296474fd2670993108be89f93f73470d"
+      },
+      {
+        "bytes": 1902,
+        "name": "return_000007.json",
+        "sha256": "220c4039e7684af42023a36ef5e7b8f8fde89c5c6426cc41f9b1fd33bd3beeed"
+      },
+      {
+        "bytes": 1675,
+        "name": "return_000008.json",
+        "sha256": "beda7a91c0ba29364ad786aa27c04e60b03993e65668c937f5726287d679fb2e"
+      },
+      {
+        "bytes": 6451,
+        "name": "return_000009.json",
+        "sha256": "4eca4fc1376c217f9e59f23cdcad0e0aab246a8f0503e10e5df5fcf4b0d9a422"
+      },
+      {
+        "bytes": 32,
+        "name": "bytes_5784e8c02197e8f53fcda632033e288db9f97cc508d8ea96fff94c0ced9c87f2.raw",
+        "sha256": "5784e8c02197e8f53fcda632033e288db9f97cc508d8ea96fff94c0ced9c87f2"
+      },
+      {
+        "bytes": 283,
+        "name": "return_000010.json",
+        "sha256": "9922e8209ca0e713fa576be07eca4280e08636a0dfcb8a7e02f5be41cc54cb28"
+      },
+      {
+        "bytes": 333,
+        "name": "return_000011.json",
+        "sha256": "288fcffc67bc44b64e1db546ff7545719d43f3a8c87ab68424afe638a7e33f9d"
+      },
+      {
+        "bytes": 8200,
+        "name": "return_000012.json",
+        "sha256": "10f5d270ce71dff03bd194c7bd8e44ee62b90dc2035372ad0b07c82760344bbd"
+      },
+      {
+        "bytes": 283,
+        "name": "return_000013.json",
+        "sha256": "80701cf489efc23b9d6eeb224a3b8947ff4d54039fbebc753ff8984b94ee05ef"
+      },
+      {
+        "bytes": 325,
+        "name": "return_000014.json",
+        "sha256": "07d0e22ffd20f5f2619e455ce8e5d939a0e7867e026eadea83df1fd6b9d084d2"
+      },
+      {
+        "bytes": 1648,
+        "name": "return_000015.json",
+        "sha256": "f4d82dba3306ce79d9d2ecca5f9f0cfdf84ee0e3291fef535376ceb5ce8d5107"
+      },
+      {
+        "bytes": 121,
+        "name": "return_000016.json",
+        "sha256": "dda0b4eef7528ef97913849eb6534114d917c5688bc1540e7c86b88f1695f309"
+      },
+      {
+        "bytes": 2220,
+        "name": "return_000017.json",
+        "sha256": "a43cb275b4b37e4fc927ad098bc7504ce2d5a73c5257dd863324ccaea1875e52"
+      },
+      {
+        "bytes": 160,
+        "name": "bytes_75629ddc6320c74f8aa313c4373683c88a2ea9b70170cc883abd5000633399ca.raw",
+        "sha256": "75629ddc6320c74f8aa313c4373683c88a2ea9b70170cc883abd5000633399ca"
+      },
+      {
+        "bytes": 160,
+        "name": "bytes_557f78242a59a5de153033066cacd00c3fa3999824b16f1fcf303e25f889910b.raw",
+        "sha256": "557f78242a59a5de153033066cacd00c3fa3999824b16f1fcf303e25f889910b"
+      },
+      {
+        "bytes": 15186,
+        "name": "return_000018.json",
+        "sha256": "d42cdbc34e5d5cb555308dcfaf0c5e4b20b00ba3115741718bd09d27f8a557f8"
+      },
+      {
+        "bytes": 7290,
+        "name": "return_000019.json",
+        "sha256": "92f02a3d383283824dd0b0adfb6289e1d01363a1b106ed8b8cca4fc59930195a"
+      },
+      {
+        "bytes": 7703,
+        "name": "return_000020.json",
+        "sha256": "c6addf00bfc6ff05a0550c47ad1701991ed31cb3cb2e73ce2cc24f08950c16b1"
+      },
+      {
+        "bytes": 8456,
+        "name": "return_000021.json",
+        "sha256": "fe003c22833775601c2b211e223553e68c0ab3d2bd2f946285d068bdc2c3b7b3"
+      }
+    ],
+    "sequence": 21
+  },
+  "no_model_import_or_call": true,
+  "old_pure8_replayed": false,
+  "unexpected_error": null
+}

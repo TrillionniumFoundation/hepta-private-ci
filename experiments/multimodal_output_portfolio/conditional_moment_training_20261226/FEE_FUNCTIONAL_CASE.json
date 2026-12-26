@@ -1,0 +1,118 @@
+{
+  "scope": "Exact constructed counterexample to omitting the already-paid router fee; no new quality experiment",
+  "input": {
+    "law_id": "constructed-fee-counterexample",
+    "contexts": [
+      {
+        "id": "x",
+        "probability": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "baseline": {
+          "lower": {
+            "numerator": "1",
+            "denominator": "2"
+          },
+          "upper": {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        },
+        "extra_cost_exponential_factor": {
+          "lower": {
+            "numerator": "26",
+            "denominator": "25"
+          },
+          "upper": {
+            "numerator": "26",
+            "denominator": "25"
+          }
+        },
+        "legal_actions": [
+          {
+            "id": "apparently_improved",
+            "moment": {
+              "lower": {
+                "numerator": "49",
+                "denominator": "100"
+              },
+              "upper": {
+                "numerator": "49",
+                "denominator": "100"
+              }
+            }
+          },
+          {
+            "id": "baseline_after_router",
+            "moment": {
+              "lower": {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              "upper": {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "risk_eta": {
+      "numerator": "4",
+      "denominator": "1"
+    }
+  },
+  "output": {
+    "schema": "ndu.conditional-moment-plan.v1",
+    "law_id": "constructed-fee-counterexample",
+    "risk_eta": {
+      "numerator": "4",
+      "denominator": "1"
+    },
+    "selected": [
+      {
+        "context": "x",
+        "action": "apparently_improved",
+        "probability": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      }
+    ],
+    "candidate_moment": {
+      "lower": {
+        "numerator": "637",
+        "denominator": "1250"
+      },
+      "upper": {
+        "numerator": "637",
+        "denominator": "1250"
+      }
+    },
+    "baseline_moment": {
+      "lower": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "upper": {
+        "numerator": "1",
+        "denominator": "2"
+      }
+    },
+    "same_paid_action_class_optimal_moment_lower": {
+      "numerator": "637",
+      "denominator": "1250"
+    },
+    "CE_regret_ratio_upper": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "CE_regret_formula": "log(CE_regret_ratio_upper)/eta; eta is the same positive frozen risk parameter used to construct every moment and cost factor",
+    "moment_noninferiority_under_input_bounds": false,
+    "strict_under_input_bounds": false,
+    "status": "UNCONFIRMED",
+    "scope": "Finite frozen context law with separable per-context feasibility and no additional cross-context constraints, complete legal action menu, valid simultaneous conditional moment bounds and included routing cost. No calibration, new model execution, physical budget admission or general recursive-NDU optimality is established by this arithmetic."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.visible-ce-budget.full-independent-review.v1",
+  "status": "NO_BLOCKING_FINDING_WITH_DECLARED_SCOPE",
+  "source": {
+    "current_group_blob": "4698f395b347ab11bfc47f585ade31433276c63a",
+    "preserved_v1_group_blob": "fc4f3b78ec40471e21a2620032589b11ec14b33d",
+    "payload_files_sha256_verified": 10,
+    "payload_bytes": 80384,
+    "manifest_sha256": "85e2a29f27f59189ef170d47be8cec49e1c71cc50136c3349e5ccc5e970dce50",
+    "theory_sha256": "5cf07d46cce5fbd3ea5ae628b5ce188282733a854bea12837f2734bc116e098d",
+    "two_replacements_exhaustive": true,
+    "scientific_execution": false
+  },
+  "read_scope": {
+    "current_files": "All six current documents, including the complete 24254-byte theory.",
+    "history": "All ten current/history manifest payload identities checked; the theory's two exact replacements independently verified exhaustive.",
+    "additional_upstream_documents": [
+      "main5bb826a DESIGN blob0f1d1dc2e92aded16e7e95e1fda8f481a3d83d0c",
+      "main5bb826a SIGNAL_CONTRACT blobb2f0fc65c8bba80fcf0727fe9697aca77df0a5b7",
+      "main5bb826a CURRENT_STATUS blob9e0d43508e08918128c11a3031b5c93a8113c835"
+    ],
+    "stage247": "Previously fully reviewed at0262bd427adc24710f3d208e6f982a5a85cc568c; not a newly executed theorem or program."
+  },
+  "findings": [
+    {
+      "section": "2-3",
+      "result": "PASS",
+      "detail": "已知可见当前费用可提出指数，真实后继条件矩使用塔式递推，无目标/输出独立性假设。必要性取非根真实矩、根给定B；充分性由停止叶有限向上归纳。隐藏终端标签只在条件exp积分中出现；零概率分支仅对相应law忽略。"
+    },
+    {
+      "section": "3.1-3.2",
+      "result": "PASS",
+      "detail": "随机化公式对实际可见动作币和事件联合求和，保留各自费用。全局根门不等于每个上下文重复根B；初始费必须显式扣除一次。"
+    },
+    {
+      "section": "4",
+      "result": "PASS",
+      "detail": "D_he=D_h exp(eta*c)使归一常数ell准确抵消。原始q域为[ell/D,u/D]而非[0,1]，不是物理资源退款。u=ell、B小于ell或大于u需独立端点合同；停止前/后费用时点一致。"
+    },
+    {
+      "section": "5",
+      "result": "PASS",
+      "detail": "有限确定策略类的子最大值可达；完整历史pasting、同一核/偏好、子标量充分和坐标单调共同支持Bellman两向。随机化扩展仍需声明对应算子/连续性/紧性，不能无条件交换sup；共享神经/压缩状态类一般不对pasting封闭。"
+    },
+    {
+      "section": "6.3",
+      "result": "PASS_AFTER_V2_CLARIFICATION",
+      "detail": "加权条件分解现在显式：E[exp(eta*Cpast)1{e}|h,y,a]=E[exp(eta*Cpast)|h,y]K(e|h,a,y)。据此Bayes分子乘exp当前费再除真实p_e，更新正确；普通K存在本身不足。"
+    },
+    {
+      "section": "7",
+      "result": "PASS",
+      "detail": "逐law向量仍使用共同可见策略，不能实际law选择或每步换law。当前状态报告确实覆盖历史DESIGN的开放措辞；本文CE未替换旧mean/CVaR/calls，不重算或认证四点dual。风险预算不是模态组合权重。"
+    },
+    {
+      "section": "8.1",
+      "result": "PASS_AFTER_V2_CLARIFICATION",
+      "detail": "有界完整净损失给UI真鞅M=E[Z|F_t]，q=M/D，终端仍为可见条件exp矩。平凡F0检查M0<=B；非平凡F0原全局门是E M0<=B，等价可见分配M0<=B0且E B0<=B。条件重启不重新使用全局B。"
+    },
+    {
+      "section": "8.1 converse",
+      "result": "PASS",
+      "detail": "class-D超鞅Dq及终端支配由有界停止可选抽样给充分性。合法归一范围内，以L+c(1-L)、c=(p-m)/(1-m)且m=1单独处理，可构造同根预算的有界真鞅；不能越界常量加slack。"
+    },
+    {
+      "section": "8.1-8.2",
+      "result": "PASS",
+      "detail": "连续费用流dD=eta*c*Ddt产生dq=-eta*c*qdt+D^-1Gamma dI-D^-1dA。预算cross为(sigma*zq)·v_xq，二次项|zq|²v_qq/2，NDU z=sigma^T v_x+zq v_q。鞅表示、充分Markov状态、合法选择器和积分条件仍必要；障碍符号正确，不能向未定义核塞负无穷。"
+    },
+    {
+      "section": "counterexamples1-7",
+      "result": "ANALYTIC_CHECK_PASS",
+      "detail": "隐藏标签、逐分支门、随机费用均值化、隐藏费错误独立化、非单调Psi、共享特征pasting、联合模态独立化七个符号/分数例均手推正确；没有运行七个测试。"
+    }
+  ],
+  "nonblocking_implementation_clarifications": [
+    "6.3末尾sum_y w_h(y)exp(eta*c_s-eta*g)是给定终止历史h的完整累计净损失条件矩；无条件root值仍须对实际终止历史平均。建议用词明确条件矩，避免接口误报。",
+    "真实p_e须由普通后验/完整h计算；不能把费用倾斜w归一化后擅自当作物理后验。",
+    "具有Brownian过程不自动具有可见过滤的MR；局部表示不自动升级全局H2/UI。原文已保留相应假设。"
+  ],
+  "limits": [
+    "No new continuous DPP/HJB existence/comparison/convergence result.",
+    "No reset/full400 limit or trained/shared-neural global optimum.",
+    "No new data/observation authorization.",
+    "No numerical endorsement of main capacity or the separately unknown robust qualification."
+  ],
+  "activity": {
+    "scientific_module_imports": 0,
+    "models": 0,
+    "solvers": 0,
+    "qualification_runs": 0,
+    "observations": 0,
+    "metadata_only": "UTF8 length and standard SHA256 checks of immutable text."
+  },
+  "verified_payloads": [
+    {
+      "path": "THEORY_ZH.md",
+      "bytes": 24254,
+      "sha256": "5cf07d46cce5fbd3ea5ae628b5ce188282733a854bea12837f2734bc116e098d"
+    },
+    {
+      "path": "SOURCE_AUDIT_ZH.md",
+      "bytes": 6958,
+      "sha256": "f8d9006cda69405631c95134445a1f1e24e956e6b0943e2f8b9a67a4915c9506"
+    },
+    {
+      "path": "COUNTEREXAMPLES_ZH.md",
+      "bytes": 2964,
+      "sha256": "f2ac9590ee4ed6c09621cb28f655dcbcca5516fd7cdc59ba0f7714ddaef57aea"
+    },
+    {
+      "path": "SOURCE_BINDINGS.json",
+      "bytes": 4727,
+      "sha256": "61416b1c6fd7f84d146f2ae3bfe13db3b938067a7894ce9d1a221c66b7b06834"
+    },
+    {
+      "path": "REVISION_V2.json",
+      "bytes": 3682,
+      "sha256": "783229d39507cbef3fa746b94ff82e7ec6990e86a5c640ab707507be974e4907"
+    },
+    {
+      "path": "history/v1/THEORY_ZH.md",
+      "bytes": 23244,
+      "sha256": "404865f14cd97aaf54c4308863a8cd2e86a89ac8cdce558d1b47015eda4b4bcf"
+    },
+    {
+      "path": "history/v1/SOURCE_AUDIT_ZH.md",
+      "bytes": 5937,
+      "sha256": "23b94410dec47f8ee699b989b8d30fff7b3c7a1728412ac947085320f2f3f435"
+    },
+    {
+      "path": "history/v1/COUNTEREXAMPLES_ZH.md",
+      "bytes": 2964,
+      "sha256": "f2ac9590ee4ed6c09621cb28f655dcbcca5516fd7cdc59ba0f7714ddaef57aea"
+    },
+    {
+      "path": "history/v1/SOURCE_BINDINGS.json",
+      "bytes": 4020,
+      "sha256": "dd2dff364c8f7de33adecfc934f3776a8783007abedcd9e85173ce471a7ccfaa"
+    },
+    {
+      "path": "history/v1/SOURCE_MANIFEST.json",
+      "bytes": 1634,
+      "sha256": "59217f36906d84d64687b87584f4d2197c4e5b0a703eec751add705cd4250b54"
+    }
+  ]
+}

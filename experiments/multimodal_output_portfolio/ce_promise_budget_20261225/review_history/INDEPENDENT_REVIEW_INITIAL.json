@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.ce-promise-budget.independent-mathematical-review.v1",
+  "source": {
+    "path": "/home/qian-qi/work/ndu-ce-promise-budget-29c21622-20261225/CE_PROMISE_BUDGET_THEORY_ZH.md",
+    "bytes": 27979,
+    "sha256": "a0215f544ab308d6533d2f275f64e556980c05fb8a0b68801ed46fe576f25663"
+  },
+  "coverage": "Full manuscript sections1-8 and references; independent symbolic review; no scientific import or execution",
+  "verdict": "Core formulas/proofs pass within stated assumptions; one localized curvature-equivalence wording correction requested before unqualified final approval",
+  "issues": [
+    {
+      "id": "CURVATURE_WORDING_01",
+      "section": "6.2 after equation6.16",
+      "severity": "localized mathematical wording; no change to6.15 or verification proof",
+      "finding": "Positive second derivative is sufficient, but not necessary, for C2 strict convexity. The text currently states equivalence.",
+      "counterexample": "u(p)=2-p+(p-1/2)^4 is positive, decreasing, strictly convex on[0,1], and u_pp(1/2)=0.",
+      "requested_change": "Use pointwise strictly positive second curvature; global D_v>0 suffices for strict convexity, and the converse does not generally hold."
+    }
+  ],
+  "verified": [
+    "CE normalization and hidden-target conditional projection",
+    "conditional bounded martingale lift with slack avoiding overshoot",
+    "m=1 and p endpoints",
+    "conditional Brownian H2 energy and no pointwise K cap",
+    "same-class projection and essential supremum equality",
+    "finite-history Bellman two-sided proof and legal pasting/support",
+    "joint physical/promise Brownian generator cross term",
+    "L1 epsilon verification using bounded integrating factor and H2 martingale",
+    "A=0 separate proof",
+    "unrestricted local k quadratic optimum and degenerate cases",
+    "nominal/full-law and physical implementation limitations"
+  ],
+  "primary_source_checked": {
+    "url": "https://www.math.columbia.edu/~mnutz/docs/weakDPP.pdf",
+    "scope": "Section2 Lemma2.2 and adjacent Assumptions A,B/B' and concatenation explanation",
+    "citation_ref": "turn361019480view0"
+  },
+  "other_source_access": [
+    {
+      "url": "https://doi.org/10.1137/08073593X",
+      "status": "web tool open inaccessible; no full-text review claim"
+    }
+  ],
+  "original_source_modified": false,
+  "model_calls": 0,
+  "solver_runs": 0,
+  "qualification_runs": 0,
+  "training_updates": 0
+}

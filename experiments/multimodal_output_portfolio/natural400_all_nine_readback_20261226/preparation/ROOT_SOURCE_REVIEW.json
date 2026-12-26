@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.all-nine.actual-readback.root-source-review.v1",
+  "source_packet": "ae77b4bd9bc17708c11e3f96b29b38f95e838b6e",
+  "source_manifest": "6a6937968359e8470d6469b93bbb06dae3ca19891bd316291d612dede7d54d8c",
+  "executor_manifest": "4bb4a12084cab8883011749b0ad1b69a6ef7dda2f0467343c00434793b192ddf",
+  "unchanged_selector": true,
+  "unchanged_mode_gate": true,
+  "original_normal_handoff_exact": true,
+  "reviewed_complete_new_source_and_executor": true,
+  "npz_admission": {
+    "members": 19,
+    "parameter_words": 825327,
+    "kernel_words": 32,
+    "dtype": "<f8",
+    "order": "C",
+    "six_original_checkpoints": true,
+    "no_pickle_or_model_import": true,
+    "independent_owner_and_parameter_seal_layout_matches_original": true,
+    "original_signed_zero_preserved": true
+  },
+  "original_source_and_control_validation": true,
+  "source_or_manifest_read_is_not_model_replay": true,
+  "transitive_original_payload_authentication_not_rehash": true,
+  "RESULT_or_full_frames_or_eval_read_permitted": false,
+  "qualification": {
+    "groups": 4,
+    "parser_calls": 4,
+    "parser_returns": 2,
+    "normal_validator_calls": 1,
+    "refusals": 3,
+    "unexecuted": true
+  },
+  "resources": {
+    "work_seconds": 60,
+    "child_wait_seconds": 90,
+    "outer_deadline_seconds": 120,
+    "normal_h_timeout_seconds": 150,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        45,
+        50
+      ],
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_FSIZE": [
+        134217728,
+        134217728
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "outer_limits": {
+      "RLIMIT_CPU": [
+        90,
+        100
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "child_archive_bytes": 67108864,
+    "outer_archive_bytes": 134217728,
+    "archive_cap_timing": "Post-archive transport gate; actual FSIZE also imposed.",
+    "input_read_bytes": 100663296,
+    "new_evidence_bytes": 50331648,
+    "new_event_cap": 512,
+    "one_npz_bytes": 8388608,
+    "one_metadata_bytes": 2097152,
+    "normal_h_cpu_quota_percent": 100,
+    "normal_h_memory_max_bytes": 1073741824,
+    "nice": 15,
+    "child_affinity_count": 1
+  },
+  "all_nine_selection_not_yet_run": true,
+  "adoption": false
+}

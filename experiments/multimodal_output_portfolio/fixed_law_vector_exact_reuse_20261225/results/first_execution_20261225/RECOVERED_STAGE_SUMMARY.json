@@ -1,0 +1,596 @@
+{
+  "cases": [
+    {
+      "all_records": 15,
+      "classic_ledger": {
+        "implicit_attempted": 9,
+        "implicit_completed": 9,
+        "record_attempts": 15,
+        "records_completed": 15,
+        "risk_terms_completed": 36,
+        "terminal_records": 6
+      },
+      "name": "duplicates",
+      "reuse_ledger": {
+        "actual_backup_attempts": 1,
+        "actual_backup_completed": 1,
+        "actual_coefficient_attempts": 1,
+        "actual_coefficient_completed": 1,
+        "actual_kernel_attempts": 1,
+        "actual_kernel_completed": 1,
+        "cache_entries": 1,
+        "cache_hits": 8,
+        "index_comparisons": 16,
+        "index_records_omitted": 8,
+        "index_records_retained": 7,
+        "logical_backup_completed": 9,
+        "logical_backup_requests": 9,
+        "record_attempts": 15,
+        "records_completed": 15,
+        "risk_terms_completed": 36,
+        "terminal_records": 6
+      },
+      "root_records": 9
+    },
+    {
+      "all_records": 15,
+      "classic_ledger": {
+        "implicit_attempted": 9,
+        "implicit_completed": 9,
+        "record_attempts": 15,
+        "records_completed": 15,
+        "risk_terms_completed": 18,
+        "terminal_records": 6
+      },
+      "name": "nominal_zero",
+      "reuse_ledger": {
+        "actual_backup_attempts": 2,
+        "actual_backup_completed": 2,
+        "actual_coefficient_attempts": 1,
+        "actual_coefficient_completed": 1,
+        "actual_kernel_attempts": 2,
+        "actual_kernel_completed": 2,
+        "cache_entries": 2,
+        "cache_hits": 7,
+        "index_comparisons": 12,
+        "index_records_omitted": 12,
+        "index_records_retained": 3,
+        "logical_backup_completed": 9,
+        "logical_backup_requests": 9,
+        "record_attempts": 15,
+        "records_completed": 15,
+        "risk_terms_completed": 18,
+        "terminal_records": 6
+      },
+      "root_records": 9
+    },
+    {
+      "all_records": 32,
+      "classic_ledger": {
+        "implicit_attempted": 24,
+        "implicit_completed": 24,
+        "record_attempts": 32,
+        "records_completed": 32,
+        "risk_terms_completed": 48,
+        "terminal_records": 8
+      },
+      "name": "two_stage",
+      "reuse_ledger": {
+        "actual_backup_attempts": 3,
+        "actual_backup_completed": 3,
+        "actual_coefficient_attempts": 3,
+        "actual_coefficient_completed": 3,
+        "actual_kernel_attempts": 3,
+        "actual_kernel_completed": 3,
+        "cache_entries": 3,
+        "cache_hits": 21,
+        "index_comparisons": 25,
+        "index_records_omitted": 25,
+        "index_records_retained": 7,
+        "logical_backup_completed": 24,
+        "logical_backup_requests": 24,
+        "record_attempts": 32,
+        "records_completed": 32,
+        "risk_terms_completed": 48,
+        "terminal_records": 8
+      },
+      "root_records": 16
+    },
+    {
+      "all_records": 8,
+      "classic_ledger": {
+        "implicit_attempted": 4,
+        "implicit_completed": 4,
+        "record_attempts": 8,
+        "records_completed": 8,
+        "risk_terms_completed": 16,
+        "terminal_records": 4
+      },
+      "name": "costs",
+      "reuse_ledger": {
+        "actual_backup_attempts": 1,
+        "actual_backup_completed": 1,
+        "actual_coefficient_attempts": 1,
+        "actual_coefficient_completed": 1,
+        "actual_kernel_attempts": 1,
+        "actual_kernel_completed": 1,
+        "cache_entries": 1,
+        "cache_hits": 3,
+        "index_comparisons": 5,
+        "index_records_omitted": 5,
+        "index_records_retained": 3,
+        "logical_backup_completed": 4,
+        "logical_backup_requests": 4,
+        "record_attempts": 8,
+        "records_completed": 8,
+        "risk_terms_completed": 16,
+        "terminal_records": 4
+      },
+      "root_records": 4
+    },
+    {
+      "all_records": 6,
+      "classic_ledger": {
+        "implicit_attempted": 3,
+        "implicit_completed": 3,
+        "record_attempts": 6,
+        "records_completed": 6,
+        "risk_terms_completed": 3,
+        "terminal_records": 3
+      },
+      "name": "endpoint_one",
+      "reuse_ledger": {
+        "actual_backup_attempts": 1,
+        "actual_backup_completed": 1,
+        "actual_coefficient_attempts": 1,
+        "actual_coefficient_completed": 1,
+        "actual_kernel_attempts": 1,
+        "actual_kernel_completed": 1,
+        "cache_entries": 1,
+        "cache_hits": 2,
+        "index_comparisons": 4,
+        "index_records_omitted": 4,
+        "index_records_retained": 2,
+        "logical_backup_completed": 3,
+        "logical_backup_requests": 3,
+        "record_attempts": 6,
+        "records_completed": 6,
+        "risk_terms_completed": 3,
+        "terminal_records": 3
+      },
+      "root_records": 3
+    }
+  ],
+  "checked_index_certificates": 54,
+  "failures_original": [
+    {
+      "name": "logical_quota",
+      "runs": [
+        {
+          "error_type": "ResourceFailure",
+          "ledger": {
+            "implicit_attempted": 8,
+            "implicit_completed": 8,
+            "record_attempts": 15,
+            "records_completed": 14,
+            "risk_terms_completed": 32,
+            "terminal_records": 6
+          },
+          "message": "The complete-frontier record limit was exceeded",
+          "profile": "classic"
+        },
+        {
+          "error_type": "ResourceFailure",
+          "ledger": {
+            "actual_backup_attempts": 1,
+            "actual_backup_completed": 1,
+            "actual_coefficient_attempts": 1,
+            "actual_coefficient_completed": 1,
+            "actual_kernel_attempts": 1,
+            "actual_kernel_completed": 1,
+            "cache_entries": 1,
+            "cache_hits": 7,
+            "index_comparisons": 0,
+            "index_records_omitted": 0,
+            "index_records_retained": 0,
+            "logical_backup_completed": 8,
+            "logical_backup_requests": 8,
+            "record_attempts": 15,
+            "records_completed": 14,
+            "risk_terms_completed": 32,
+            "terminal_records": 6
+          },
+          "message": "The complete-frontier record limit was exceeded",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "name": "fraction_product_bits",
+      "runs": [
+        {
+          "error_type": "ResourceFailure",
+          "ledger": {
+            "implicit_attempted": 0,
+            "implicit_completed": 0,
+            "record_attempts": 2,
+            "records_completed": 1,
+            "risk_terms_completed": 0,
+            "terminal_records": 1
+          },
+          "message": "risk contribution exceeds4096-bit arithmetic admission",
+          "profile": "classic"
+        },
+        {
+          "error_type": "ResourceFailure",
+          "ledger": {
+            "actual_backup_attempts": 0,
+            "actual_backup_completed": 0,
+            "actual_coefficient_attempts": 0,
+            "actual_coefficient_completed": 0,
+            "actual_kernel_attempts": 0,
+            "actual_kernel_completed": 0,
+            "cache_entries": 0,
+            "cache_hits": 0,
+            "index_comparisons": 0,
+            "index_records_omitted": 0,
+            "index_records_retained": 0,
+            "logical_backup_completed": 0,
+            "logical_backup_requests": 0,
+            "record_attempts": 2,
+            "records_completed": 1,
+            "risk_terms_completed": 0,
+            "terminal_records": 1
+          },
+          "message": "risk contribution exceeds4096-bit arithmetic admission",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "name": "post_fee_box",
+      "runs": [
+        {
+          "error_type": "FloatingPointError",
+          "ledger": {
+            "implicit_attempted": 1,
+            "implicit_completed": 1,
+            "record_attempts": 2,
+            "records_completed": 1,
+            "risk_terms_completed": 1,
+            "terminal_records": 1
+          },
+          "message": "A fee-adjusted continuation exits the inherited child box",
+          "profile": "classic"
+        },
+        {
+          "error_type": "FloatingPointError",
+          "ledger": {
+            "actual_backup_attempts": 1,
+            "actual_backup_completed": 1,
+            "actual_coefficient_attempts": 1,
+            "actual_coefficient_completed": 1,
+            "actual_kernel_attempts": 1,
+            "actual_kernel_completed": 1,
+            "cache_entries": 0,
+            "cache_hits": 0,
+            "index_comparisons": 0,
+            "index_records_omitted": 0,
+            "index_records_retained": 0,
+            "logical_backup_completed": 1,
+            "logical_backup_requests": 1,
+            "record_attempts": 2,
+            "records_completed": 1,
+            "risk_terms_completed": 1,
+            "terminal_records": 1
+          },
+          "message": "A fee-adjusted continuation exits the inherited child box",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "name": "whole_model_support",
+      "runs": [
+        {
+          "error_type": "ValueError",
+          "ledger": {
+            "implicit_attempted": 0,
+            "implicit_completed": 0,
+            "record_attempts": 0,
+            "records_completed": 0,
+            "risk_terms_completed": 0,
+            "terminal_records": 0
+          },
+          "message": "Child law order/support differs from its actual parent support",
+          "profile": "classic"
+        },
+        {
+          "error_type": "ValueError",
+          "ledger": {
+            "actual_backup_attempts": 0,
+            "actual_backup_completed": 0,
+            "actual_coefficient_attempts": 0,
+            "actual_coefficient_completed": 0,
+            "actual_kernel_attempts": 0,
+            "actual_kernel_completed": 0,
+            "cache_entries": 0,
+            "cache_hits": 0,
+            "index_comparisons": 0,
+            "index_records_omitted": 0,
+            "index_records_retained": 0,
+            "logical_backup_completed": 0,
+            "logical_backup_requests": 0,
+            "record_attempts": 0,
+            "records_completed": 0,
+            "risk_terms_completed": 0,
+            "terminal_records": 0
+          },
+          "message": "Child law order/support differs from its actual parent support",
+          "profile": "reuse"
+        }
+      ]
+    },
+    {
+      "name": "positive_tail_underflow",
+      "runs": [
+        {
+          "error_type": "FloatingPointError",
+          "ledger": {
+            "implicit_attempted": 0,
+            "implicit_completed": 0,
+            "record_attempts": 0,
+            "records_completed": 0,
+            "risk_terms_completed": 0,
+            "terminal_records": 0
+          },
+          "message": "A positive nominal event underflows binary64",
+          "profile": "classic"
+        },
+        {
+          "error_type": "FloatingPointError",
+          "ledger": {
+            "actual_backup_attempts": 0,
+            "actual_backup_completed": 0,
+            "actual_coefficient_attempts": 0,
+            "actual_coefficient_completed": 0,
+            "actual_kernel_attempts": 0,
+            "actual_kernel_completed": 0,
+            "cache_entries": 0,
+            "cache_hits": 0,
+            "index_comparisons": 0,
+            "index_records_omitted": 0,
+            "index_records_retained": 0,
+            "logical_backup_completed": 0,
+            "logical_backup_requests": 0,
+            "record_attempts": 0,
+            "records_completed": 0,
+            "risk_terms_completed": 0,
+            "terminal_records": 0
+          },
+          "message": "A positive nominal event underflows binary64",
+          "profile": "reuse"
+        }
+      ]
+    }
+  ],
+  "full_first_execution_cost": {
+    "additional_direct_coefficient_map_calls": 1,
+    "additional_direct_implicit_kernel_calls": 0,
+    "classic_all_ten_compilations": {
+      "implicit_attempted": 58,
+      "implicit_completed": 58,
+      "record_attempts": 95,
+      "records_completed": 92,
+      "risk_terms_completed": 154,
+      "terminal_records": 35
+    },
+    "new_qvi_steps": 0,
+    "optimizer_updates": 0,
+    "reuse_all_ten_compilations": {
+      "actual_backup_attempts": 10,
+      "actual_backup_completed": 10,
+      "actual_coefficient_attempts": 9,
+      "actual_coefficient_completed": 9,
+      "actual_kernel_attempts": 10,
+      "actual_kernel_completed": 10,
+      "cache_entries": 9,
+      "cache_hits": 48,
+      "index_comparisons": 62,
+      "index_records_omitted": 54,
+      "index_records_retained": 22,
+      "logical_backup_completed": 58,
+      "logical_backup_requests": 58,
+      "record_attempts": 95,
+      "records_completed": 92,
+      "risk_terms_completed": 154,
+      "terminal_records": 35
+    }
+  },
+  "keys_original": {
+    "direct_coefficient_map_calls": 1,
+    "direct_implicit_kernel_calls": 0,
+    "tests": [
+      [
+        "identical",
+        true
+      ],
+      [
+        "positive_tails_float_collision",
+        true
+      ],
+      [
+        "signed_child_zero",
+        true
+      ],
+      [
+        "signed_feature_zero",
+        true
+      ],
+      [
+        "history",
+        true
+      ],
+      [
+        "action_identity",
+        true
+      ],
+      [
+        "source_binding",
+        true
+      ],
+      [
+        "current_fee",
+        true
+      ],
+      [
+        "box_words",
+        true
+      ],
+      [
+        "coefficient_words",
+        true
+      ]
+    ]
+  },
+  "limitations": [
+    "This is a new readback summary, not a replacement original RESULT or a successful original process exit.",
+    "Python object addresses and is-relations cannot be recreated from JSON. Original runtime assertions returned before final serialization; the reader verifies saved ordinals, children, risks, words and refusal records.",
+    "No numerical backup, coefficient map, fixture constructor, original qualification, model or training call. Query comparisons use retained records only.",
+    "No timing speedup or asymptotic complexity conclusion. Complete enumeration and risk operations remain."
+  ],
+  "missing_unrecoverable_values": {
+    "original_RESULT_json_bytes": null,
+    "original_inner_total_wall_seconds": null,
+    "original_science_FILE_MANIFEST_json_bytes": null
+  },
+  "original_execution_exit_code": 1,
+  "original_final_result_missing": true,
+  "ownership_original": {
+    "nominal_zero_child": {
+      "bounds": [
+        "3/4"
+      ],
+      "law_ids": [
+        "l1"
+      ],
+      "model_id": "5caa9f753bd898c323dd52fd4c2d609b6d5ba0000926216ff8bbc34024a6c3c7",
+      "node": "p",
+      "nominal_utility": 0.07192051811294523,
+      "nominal_zero_extension": true,
+      "record": 5,
+      "remaining_work": 2
+    },
+    "omitted_baseline_ordinal": 31,
+    "reassembled": {
+      "bounds": [
+        "1/2"
+      ],
+      "law_ids": [
+        "l0"
+      ],
+      "model_id": "ae0fcbf998b1edc82a114e635950979d71bec27db93a872bbd40b9afe77d58fa",
+      "node": "r",
+      "nominal_utility": 0.1457729409529435,
+      "nominal_zero_extension": false,
+      "record": 19,
+      "remaining_work": 3
+    },
+    "refusal_count": 14,
+    "refusals": [
+      {
+        "error": "ValueError('A complete root baseline from this exact compilation is required')",
+        "name": "foreign_baseline"
+      },
+      {
+        "error": "ValueError('The baseline must be a complete root witness from this exact compilation')",
+        "name": "copied_record"
+      },
+      {
+        "error": "ValueError('An issued completed exact-reuse owner is required')",
+        "name": "copied_owner"
+      },
+      {
+        "error": "ValueError('An issued selection of this exact compiled model and history is required')",
+        "name": "copied_selection"
+      },
+      {
+        "error": "ValueError('An issued selection of this exact compiled model and history is required')",
+        "name": "foreign_selection"
+      },
+      {
+        "error": "ValueError('A replacement must originate from this exact parent/event promise')",
+        "name": "different_parent"
+      },
+      {
+        "error": "ValueError('A replacement must originate from this exact parent/event promise')",
+        "name": "wrong_event"
+      },
+      {
+        "error": "ValueError('Only the actual public binary event is accepted')",
+        "name": "bool_event"
+      },
+      {
+        "error": "LawViolation('The observation is impossible under every still-active fixed law')",
+        "name": "impossible_event"
+      },
+      {
+        "error": "ValueError('A stopped witness has no continuation')",
+        "name": "event_after_stop"
+      },
+      {
+        "error": "ValueError('Root promises cannot omit or reorder a declared law')",
+        "name": "missing_root_law"
+      },
+      {
+        "error": "ValueError('Root promises cannot omit or reorder a declared law')",
+        "name": "root_law_order"
+      },
+      {
+        "error": "ValueError('A selection cannot expand its compiled hard work class')",
+        "name": "larger_work_class"
+      },
+      {
+        "error": "ValueError('An issued selection of this exact compiled model and history is required')",
+        "name": "reset_child_promise"
+      }
+    ],
+    "replanned": {
+      "bounds": [
+        "1/2"
+      ],
+      "law_ids": [
+        "l0"
+      ],
+      "model_id": "ae0fcbf998b1edc82a114e635950979d71bec27db93a872bbd40b9afe77d58fa",
+      "node": "m",
+      "nominal_utility": 0.15892401997441172,
+      "nominal_zero_extension": false,
+      "record": 4,
+      "remaining_work": 2
+    }
+  },
+  "queries": {
+    "costs": 189,
+    "duplicates": 417,
+    "endpoint_one": 27,
+    "nominal_zero": 322,
+    "two_stage": 99
+  },
+  "readback_kernel_calls": 0,
+  "readback_scientific_module_imports": 0,
+  "schema": "hepta.exact-reuse.readback-recovery.v1",
+  "source_commit": "4e9670f5c128f4fcd4ad3ba5d83ea5a449b85f19",
+  "source_manifest_sha256": "5e061a695f82892e4ded9b1bc133a9562896e646ddcd262e5531deb3ddef3abe",
+  "source_transport_sha256": "370cc290d805aad7089ecc9dc761817b743a7f9af116c088365fe467ad56a1c6",
+  "status": "saved_numeric_stages_verified_original_finalization_failed",
+  "total_saved_and_independently_checked_queries": 1054,
+  "totals": {
+    "all_records": 76,
+    "cache_hits": 41,
+    "classic_kernels": 49,
+    "models": 5,
+    "reused_kernels": 8,
+    "root_records": 41
+  }
+}

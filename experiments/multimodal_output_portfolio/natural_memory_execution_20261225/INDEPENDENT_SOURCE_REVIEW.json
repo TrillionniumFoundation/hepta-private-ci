@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.natural-memory.bounded-execution.independent-read-review.v2",
+  "status": "passed-with-explicit-execution-scope",
+  "initial_review_sha256": "5de720291a298d46524f276fa0190a8549d08d666a22bec6b08910278ba861eb",
+  "initial_manifest_sha256": "164c2a5005724c97eeb5092dfedc8e02b4cf425cebde6f8a5545f90673543d21",
+  "reviewed_manifest_sha256": "3fc416a6162b39c47758374975e02e9f74ef683fc114dd58da8e42878d58e05d",
+  "reviewed_files": {
+    "EXECUTION_PROTOCOL_ZH.md": {
+      "bytes": 13141,
+      "sha256": "57096796ca03833c8c68f606e7914e9ad53ddb17c0bd0e9c569c31bbd6d664d5"
+    },
+    "PRE_FREEZE_REVIEW_ZH.md": {
+      "bytes": 1385,
+      "sha256": "806fed85edc48e2dda2320f881069dddd986bc6bb476c8cbe7e9362d3a8cf68c"
+    },
+    "PROTOCOL.json": {
+      "bytes": 2800,
+      "sha256": "de16a5acfc72e4757fe7ebe1dc8ca38a82ac969045c9adbd4ecaa99c3184eec9"
+    },
+    "STATIC_READINESS.json": {
+      "bytes": 3645,
+      "sha256": "1cc661511947cdff16641f9ba8c6c1074f1fb2ceed026d1ccfb8ed858248e78c"
+    },
+    "build_payload.py": {
+      "bytes": 6240,
+      "sha256": "a191cbf7dc2add426977af3a49dc879055b716aa4f853ff469bb48750774f258"
+    },
+    "build_private_inputs.py": {
+      "bytes": 7255,
+      "sha256": "f9fd945d507872b1d7c11f483a1fe1883be438b1896c33d7bde414092c5b784d"
+    },
+    "candidate_worker.py": {
+      "bytes": 4713,
+      "sha256": "ef5c4066cc0f3bec5b47a9164edb4ce9df71baa3960bbe71ff6aa18de5236c29"
+    },
+    "checkpoint_slice.py": {
+      "bytes": 5354,
+      "sha256": "1b43033fae52b765672cd8aa176a9d76e95c163db7dac2bc7dceec70d9e83cca"
+    },
+    "cohort_seal.py": {
+      "bytes": 12420,
+      "sha256": "dd28b6b0a26a2d0081fa8f84c3688467f18c59492752b2d0e7a7400b24d7ee72"
+    },
+    "execution_binding.py": {
+      "bytes": 4790,
+      "sha256": "e1ce928bcc02fdc0041bfe9597a74dbea4a33b4c041cadc3e50561678e7b41c9"
+    },
+    "native_admission.py": {
+      "bytes": 5932,
+      "sha256": "abe214efb2ca089741a36d961d73c020d643bbb92dd5bffe8f05fbc2122b04b0"
+    },
+    "plan_task_time.py": {
+      "bytes": 3203,
+      "sha256": "476d74a39f8d39282bac6c0719ff45f230141a3f5da448e35f9d9fafb580fdb5"
+    },
+    "restore_archive.py": {
+      "bytes": 3880,
+      "sha256": "6a114a6225c286c0976d4fc69f63365b49c03d805aa9b4196426864947143072"
+    },
+    "run_task.py": {
+      "bytes": 5863,
+      "sha256": "6bb065435b26b20687a7cd00de329a874ef7c3ee6db41782d1b3d8bfa5e5ecc1"
+    },
+    "runtime_entry.py": {
+      "bytes": 8334,
+      "sha256": "d2111a9dd4c2e46a643158544828feb9d3041ce5722f9b598c28445e29836777"
+    },
+    "verify_execution_io.py": {
+      "bytes": 6434,
+      "sha256": "b493d5619e1fb7ccd4b65c8d1698a2e4386e8bb2879f6740e964ca4fb24d926a"
+    }
+  },
+  "changes_from_initial": [
+    "EXECUTION_PROTOCOL_ZH.md",
+    "PRE_FREEZE_REVIEW_ZH.md",
+    "PROTOCOL.json",
+    "STATIC_READINESS.json",
+    "run_task.py"
+  ],
+  "resolved_findings": [
+    {
+      "id": "qualification-cooperative-scope",
+      "resolution": "Qualification admission now has cooperative_work_seconds_from_entry=null and explicitly declares only native CPU 550/560 and wall 600 limits. Prepare/candidate keep the absolute-entry 520-second cooperative window. Protocol and execution documentation match."
+    },
+    {
+      "id": "failure-cap-reserve-double-addition",
+      "resolution": "RAW_CAP_BYTES fixes qualification/prepare=40 MiB and candidate=16 MiB. preserve_failure assigns the role cap instead of adding 2 MiB, including exceptions after the success branch already restored the cap. Role is validated before bootstrap."
+    }
+  ],
+  "confirmed_unchanged": [
+    "All scientific core 27 file hashes and manifest23328a remain unchanged",
+    "Checkpoint/full-parent verification, exact all22 restore, eight-candidate train selection, pre-bank eval seal, complete payload law and original archive paths retain the initial reviewed implementation",
+    "The only modified Python file in this revision is run_task.py; no scientific numerical function was replaced"
+  ],
+  "scope": {
+    "scientific_imports": 0,
+    "model_or_media_execution": 0,
+    "qualification_execution": 0,
+    "native_resource_allocation": 0,
+    "full_payload_or_native_admission_claimed": false
+  },
+  "remaining_runtime_gates": [
+    "Exact real environment lock and complete packaged ENTRY <=256 KiB",
+    "Native genuine inputs <=8 MiB / transport <=9 MiB and actual owned resource receipts",
+    "One original unified qualification; prospective timing estimates and complete archives",
+    "All8 train candidates before one train seal, then all8 eval without reselection"
+  ]
+}

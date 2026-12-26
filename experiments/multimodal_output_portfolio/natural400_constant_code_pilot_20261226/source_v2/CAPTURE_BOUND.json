@@ -1,0 +1,55 @@
+{
+  "schema": "natural400.constant-code.static-capture-bound.v2",
+  "source_only": true,
+  "branch": "Complete7pure+two-static8 actual run; failures retain actual prefixes.",
+  "actual_pilot_meter_calls": {
+    "pilot": 626,
+    "restoration_adapter": 1,
+    "total": 627,
+    "captures": 1254,
+    "q_step": 0
+  },
+  "pure_meter_calls": {
+    "score_requests": 520,
+    "score_returns": 517,
+    "select_requests": 3,
+    "select_returns": 2,
+    "whole_qualification_requests": 1,
+    "whole_qualification_returns": 1,
+    "total_requested": 524,
+    "total_returned": 520,
+    "expected_failed_calls": 4,
+    "captures": 1044
+  },
+  "bank_callbacks": {
+    "formula": "405+2*U",
+    "U_upper": 136,
+    "upper": 677
+  },
+  "restoration_callbacks": 21,
+  "major_snapshots": {
+    "pilot": 18,
+    "pure": 10,
+    "total": 28
+  },
+  "primitive_snapshots": {
+    "pure_exp": 4136,
+    "pure_fsum": 517,
+    "actual_exp": 2056,
+    "actual_fsum": 257,
+    "actual_atanh_max": 1,
+    "total_upper": 6967
+  },
+  "total_capture_upper": 9991,
+  "MAX_CAPTURES": 32768,
+  "spare_at_upper": 22777,
+  "frame_upper": 11176,
+  "frame_formula": "9991 captures+1151 call_intents+4 expected call_failed+28 major readback events+2 Meter.finish",
+  "MAX_FRAMES": 200000,
+  "shared_caps_unchanged": true,
+  "resource_limits_unchanged": true,
+  "qualification_source_bytes_unchanged": true,
+  "basis": "Every Meter.call has one request capture, only actual returned calls add return capture. Each primitive return has one snapshot. Bank same8 static profile U<=104 observation/embedding/encoder descriptors+32 targets. Recovery12 metadata+1gate+5snapshots+1restored+2adapter=21.",
+  "excludes": "Separate metadata/ZIP file members are not frames. No claim of a proved wall-time, memory, or aggregate raw-byte bound.",
+  "science_execution": 0
+}

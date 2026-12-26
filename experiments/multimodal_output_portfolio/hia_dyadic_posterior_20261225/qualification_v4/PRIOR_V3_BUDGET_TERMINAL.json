@@ -1,0 +1,77 @@
+{
+  "actual_evaluation_native_calls": null,
+  "actual_evaluation_rows": null,
+  "actual_evaluation_vm_calls": null,
+  "adapter_commit": "5e892feb1eac2e436e0116bce1cba1d2dca6e71e",
+  "adapter_gate": {
+    "pure_cases_passed": 56,
+    "science_calls_by_io_probe": 0,
+    "unique_actual_io_passed": true
+  },
+  "adapter_manifest_sha256": "228de145195a8a0edcc19f668f4f148767fa42894b3099e928b15a38d37a8172",
+  "adopted": false,
+  "automatic_scientific_retries": 0,
+  "clock_scope": "Diagnostic differences between saved controller UTC and server sampled timestamp; not independent synchronized monotonic measurement.",
+  "completed_claims": [
+    "core_admission",
+    "behavior_equivalence_by_same_core_identity",
+    "encoding_check",
+    "independent_lowering_refinement"
+  ],
+  "context_replaced": false,
+  "context_sampled_utc": "2026-12-25T22:33:19.167172+00:00",
+  "diagnostic_utc_elapsed_seconds": 600.195827960968,
+  "evaluate_submit_utc": "2026-12-25T22:43:19.363Z",
+  "external_costs": null,
+  "first_submit_status": "accepted",
+  "fixed_request_count": 11,
+  "full_cost_ledger_returned": false,
+  "independent_lowering": {
+    "core_sha256": "94538f8f884fbeb075c14bedfacc64027f97d81bc2f239be5014e785c3b26cbe",
+    "deadline_met": true,
+    "elapsed_seconds": 1.6249506350141019,
+    "method": "independent_safe_core_machine_validation",
+    "native_sha256": "a10834dea5fee7ebc34e2fa7ef99e2e9939c6a18fe1969a948cc8ca57676a117",
+    "obligations": [
+      "sat",
+      "unsat",
+      "unsat",
+      "unsat",
+      "unsat"
+    ],
+    "profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1"
+  },
+  "measurement_artifact_returned": false,
+  "original_worker_terminal": {
+    "code": "E_HIA_BUDGET",
+    "complete": true,
+    "exit_code": 0,
+    "internal_status": "rejected",
+    "phase": "context",
+    "state": "succeeded",
+    "stderr_bytes": 0,
+    "stdout_bytes": 814,
+    "stdout_sha256": "13a61971a957fdfb24bb16cd2be74d9a28aead2b89181ac85bd18930358092ed"
+  },
+  "planned_evaluation_native_calls": 690,
+  "planned_evaluation_vm_calls": 690,
+  "preparation": {
+    "defined": 287,
+    "domain_rejected": 56,
+    "fresh_under_v3": true,
+    "host_rejection_checks": 14,
+    "impossible": 2,
+    "unique_cases": 345
+  },
+  "proposed_next_revision": "Separate source/context1200000 and new keys, same native30s/memory/candidate/matrix; not executed in this record.",
+  "public_derivation": "Summary selects anonymous identities and results from unchanged private originals; host/account/path/operation identifiers omitted. No original renamed as redacted bytes.",
+  "requested_context_wall_ms": 600000,
+  "requested_native_wall_ms": 30000,
+  "retained_artifact_count": 26,
+  "schema": "hepta-hia-posterior16-v3-first-terminal-public-v1",
+  "science_commit": "1cf2598d4d1d075938250a25dab40d488a8ad955",
+  "science_manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
+  "scope": "Integer rational binary-symmetric Bayes primitive; no HIA float/vector, model, learning or performance claim.",
+  "status": "evaluation_context_budget_rejected",
+  "store_loss": "Functions runtime replaced after scientific terminal; full remote calls/journals and retained artifact-read bundle survived. Terminal status/log were read again under the same original job, no new science."
+}

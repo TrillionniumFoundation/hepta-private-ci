@@ -1,0 +1,139 @@
+{
+  "schema": "all-nine.actual-train-only-readback.execution.v1",
+  "source_manifest": "6a6937968359e8470d6469b93bbb06dae3ca19891bd316291d612dede7d54d8c",
+  "role": "four_parser_groups_then_original_train_only_all_nine",
+  "case_names": [
+    "P01_original_NPY_words_and_signed_zero",
+    "R01_wrong_shape",
+    "R02_nonfinite_original_word",
+    "R03_nonzero_original_exit"
+  ],
+  "qualification_counts": {
+    "checkpoint_parser_calls": 4,
+    "normal_validator_calls": 1,
+    "checkpoint_parser_returns": 2,
+    "expected_refusals": 3,
+    "groups": 4
+  },
+  "integration": {
+    "original_job": "1a2b1a81fc4-d253-2e1af",
+    "original_commit": "dbb8b5f09485f418a54ef21cbf6ee6f6b41898de",
+    "selector_calls": 1,
+    "real_checkpoints": 6,
+    "complete_parameter_words_per_checkpoint": 825327,
+    "frozen_kernel_words_per_checkpoint": 32,
+    "mode_gate_rechecks": 6,
+    "bank_reads": 0,
+    "model_calls": 0,
+    "new_metric_evaluations": 0,
+    "eval_metric_or_payload_reads": 0
+  },
+  "environment": {
+    "python": {
+      "bytes": 7477160,
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "version": "3.14.4",
+    "implementation": "CPython",
+    "system": "Linux",
+    "machine": "x86_64",
+    "byteorder": "little"
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "resources": {
+    "work_seconds": 60,
+    "child_wait_seconds": 90,
+    "outer_deadline_seconds": 120,
+    "normal_h_timeout_seconds": 150,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        45,
+        50
+      ],
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_FSIZE": [
+        134217728,
+        134217728
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "outer_limits": {
+      "RLIMIT_CPU": [
+        90,
+        100
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "child_archive_bytes": 67108864,
+    "outer_archive_bytes": 134217728,
+    "archive_cap_timing": "Post-archive transport gate; actual FSIZE also imposed.",
+    "input_read_bytes": 100663296,
+    "new_evidence_bytes": 50331648,
+    "new_event_cap": 512,
+    "one_npz_bytes": 8388608,
+    "one_metadata_bytes": 2097152,
+    "normal_h_cpu_quota_percent": 100,
+    "normal_h_memory_max_bytes": 1073741824,
+    "nice": 15,
+    "child_affinity_count": 1
+  },
+  "normal_h_contract": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "required_runtime_job_variable": "HEPTA_RUNTIME_JOB_ID",
+    "idempotency_key": "ndu-natural400-all-nine-original-readback-first-29c21622-20261226-v1",
+    "output_name": "first_readback_q1",
+    "automatic_retry": false,
+    "unknown_result": "Recover the same original durable key/job only; no new logical execution."
+  },
+  "input_binding_path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/ALL_NINE_INPUT_BINDING.root.json",
+  "input_binding_bytes_sha_must_be_supplied_by_root": true,
+  "original_success_handoff_blob": "189e1fb9e537959f82d0cfbe36709ddc93d17f95",
+  "source_imports": [
+    "hard_acceptance",
+    "all_nine_selector",
+    "nine_checkpoint_words",
+    "nine_normal_evidence",
+    "nine_input_admission",
+    "nine_authenticated_selection",
+    "read_authenticated_nine",
+    "qualify_nine_reader"
+  ],
+  "inherited_selector_original_packet": "ac41adb67359ad7953a2bb9f98f547cc211cd8a1",
+  "inherited_eight_pure_qualification_not_replayed": true,
+  "first_original_v1_failure_never_reclassified": true,
+  "normal_h_success_plus_both_original_archives_required": true,
+  "scope": "Root-admitted successful old training, exact saved F64 comparisons, no original frames/RESULT/eval/model replay; not a deployment.",
+  "input_binding_record": {
+    "bytes": 3466,
+    "sha256": "efbe3fd9f913864a16e33cdbcec7c718f402342e9e45e58ed3f21d10b591ab30"
+  }
+}
