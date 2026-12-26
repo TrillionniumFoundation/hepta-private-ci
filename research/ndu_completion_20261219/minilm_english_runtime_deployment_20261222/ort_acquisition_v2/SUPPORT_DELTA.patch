@@ -1,0 +1,48 @@
+--- a/acquire_support.py
++++ b/acquire_support.py
+@@ -1,4 +1,4 @@
+-"""Bounded local deployment observations; existing caches and environments untouched."""
++"""Original local observations narrowed to one fixed ORT acquisition root."""
+ from hashlib import sha256
+ from pathlib import Path
+ import importlib.util
+@@ -13,7 +13,7 @@
+ 
+ ROOT = io.ROOT
+ need = io.require
+-LIMIT = 2 << 30
++LIMIT = 64 << 20
+ RESERVE = 2 << 30
+ 
+ def fresh(path):
+@@ -161,9 +161,7 @@
+             for name in list(dirs):
+                 path = Path(directory) / name
+                 if path.is_symlink():
+-                    need(path == ROOT / "venv_v1" / "lib64" and os.readlink(path) == "lib"
+-                         and path.resolve(strict=True) == ROOT / "venv_v1" / "lib",
+-                         "only_venv_lib64_alias")
++                    need(False, "no_acquisition_symlink")
+                     dirs.remove(name)
+             count += len(dirs)
+             for name in names:
+@@ -178,7 +176,7 @@
+                      and st.st_uid == os.getuid(), "owned_regular_deployment_file")
+                 count += 1
+                 total += st.st_size
+-                need(count <= 30000 and total <= LIMIT, "bounded_owned_deployment_tree")
++                need(count <= 512 and total <= LIMIT, "bounded_owned_deployment_tree")
+         self.check_free(deadline, "full_disk_sample", force=True)
+         completed = time.monotonic_ns()
+         row = {"root": str(ROOT), "bytes": total, "entries": count,
+@@ -211,9 +209,7 @@
+         for name in list(dirs):
+             path = Path(directory) / name
+             if path.is_symlink():
+-                need(path == ROOT / "venv_v1" / "lib64" and os.readlink(path) == "lib"
+-                     and path.resolve(strict=True) == ROOT / "venv_v1" / "lib",
+-                     "only_final_venv_alias")
++                need(False, "no_acquisition_symlink")
+                 dirs.remove(name)
+                 result[path.relative_to(root).as_posix()] = {"kind": "symlink", "target": "lib"}
+         for name in sorted(names):
