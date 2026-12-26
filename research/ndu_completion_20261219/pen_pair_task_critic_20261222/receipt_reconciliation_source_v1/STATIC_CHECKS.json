@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.pen-meter-snapshot.static-checks.v1",
+  "execution": false,
+  "snapshot_patch": {
+    "parent_blob": "e381ad5e9cbc7285b7966c44cd1691e1da14219c",
+    "new_blob": "ef56a28f4b2a841f2f3c2f7ebf5684ea6c490987",
+    "forward_full_text_equal": true,
+    "reverse_full_text_equal": true,
+    "hunks": 1,
+    "added": 3,
+    "removed": 1
+  },
+  "source_closure": {
+    "files": 11,
+    "bytes": 105854,
+    "freeze_files_exact": true,
+    "read_caps_under64KiB": true,
+    "create_only_native_files": 12,
+    "AUTH_separate": true
+  },
+  "request_join": {
+    "source_path": true,
+    "freeze_sha": true,
+    "AUTH_slot_not_filled": true,
+    "approved_false": true
+  },
+  "inputs": {
+    "manifest_members": 29,
+    "original_manifest_extra": 1,
+    "Owner_files": 8,
+    "total_files": 38,
+    "total_bytes": 19559544,
+    "raw_USTAR_bytes": 19599360,
+    "compressed_actual": null
+  },
+  "whole_original_schema_fields_reviewed": true,
+  "source_row_order_matches_original_transport": true,
+  "small_actual_receipt_differences": [
+    {
+      "phase": "teacher",
+      "differences": [
+        {
+          "path": ".disk_measurement.samples.length",
+          "original": 1,
+          "in_RESULT": 2
+        }
+      ],
+      "old_samples": 1,
+      "new_samples": 2,
+      "appended_sample": {
+        "bytes": 19182667,
+        "complete": true,
+        "completed_ns": 1804024281277469,
+        "directories": 2,
+        "files": 36,
+        "first_error": null,
+        "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1",
+        "started_ns": 1804024280995954,
+        "transient_absent": 0
+      },
+      "matches_final_disk": true
+    },
+    {
+      "phase": "test",
+      "differences": [
+        {
+          "path": ".disk_measurement.samples.length",
+          "original": 1,
+          "in_RESULT": 2
+        }
+      ],
+      "old_samples": 1,
+      "new_samples": 2,
+      "appended_sample": {
+        "bytes": 19182667,
+        "complete": true,
+        "completed_ns": 1804024281277469,
+        "directories": 2,
+        "files": 36,
+        "first_error": null,
+        "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1",
+        "started_ns": 1804024280995954,
+        "transient_absent": 0
+      },
+      "matches_final_disk": true
+    }
+  ],
+  "quality_support_preserved": [
+    {
+      "denominator": "65536",
+      "numerator": "-21845"
+    },
+    {
+      "denominator": "131072",
+      "numerator": "40625"
+    }
+  ],
+  "expected_new_cases": 6,
+  "expected_new_report_calls": 8,
+  "actual_new_cases": null,
+  "archive_or_reconciler_executed": false,
+  "old_science_replayed": false,
+  "scope_limits": [
+    "Original 24 shards and native argv/stdin/stderr were not host-read by this author.",
+    "Fixed pins and row/footer source contracts are checked before any new pack output, then original bytes are checked again.",
+    "Root must inspect actual H/EOF/new full output, not treat source checks as execution."
+  ]
+}

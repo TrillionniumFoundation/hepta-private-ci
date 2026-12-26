@@ -1,1 +1,221 @@
 {
+  "schema": "hepta.pen-meter-snapshot.read-scope.v1",
+  "source_scope": "Full relevant producer/report/Owner/transport source functions and complete small original RESULT/MF/receipts/FIT/QUALITY; no host read or execution.",
+  "files": [
+    {
+      "name": "pen_checks.py (parent)",
+      "blob_sha": "e381ad5e9cbc7285b7966c44cd1691e1da14219c",
+      "bytes": 15013,
+      "sha256": "99c265b3bb71463f389e2a0a35b41ca7771488156bca5f44c867da7cddd380db",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "run_pen_pair.py",
+      "blob_sha": "7398a96e846cbde722fdc100db5200960b588258",
+      "bytes": 15853,
+      "sha256": "68d62c20f92b3ebb4eec12629cea243a2a29afacddb507a5f30ce6a7a21c1510",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "pen_pair_science.py",
+      "blob_sha": "e5215e3017c999596c5434eafb35dddf3f849325",
+      "bytes": 12311,
+      "sha256": "d86175e781be896a91eba3fd48daf623ebee64470fc56b39da2ca86813f30953",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "pen_pair_transport.py",
+      "blob_sha": "db53f19ca017f4541b0c113fcaf3de06430b8c57",
+      "bytes": 10110,
+      "sha256": "ad9cadc83964396e2c737737ae1cbc695ba608ddff59b3c710de928399987588",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "worker_checks.py",
+      "blob_sha": "9d41a4ce58ef9a2a7f1a4ee1749ca13f93f93fb2",
+      "bytes": 15909,
+      "sha256": "0cebf7d0c59fdc612c4f9961044eeb140657eb3ba4f1832f64427535589534d1",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "owned_command.py",
+      "blob_sha": "6b52886a069e834bb7a76ec6302da90ab971b423",
+      "bytes": 10535,
+      "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "byte_inputs.py",
+      "blob_sha": "389ef67adcc409a9b530bbafbed9be0b80ee73a5",
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "original RESULT.json",
+      "blob_sha": "6df71836c23d6b26547db0adfb5523dda73b57aa",
+      "bytes": 373560,
+      "sha256": "6e5b807c2c8edde61f6d0026ae561cf5255734f0021eaed3c6bdb27b469a2c1d",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "original MANIFEST.json",
+      "blob_sha": "f56be6c7a752569b1c755cdf71989e47653aed1c",
+      "bytes": 3317,
+      "sha256": "a4d20648befa91dff579fe57795797081c1d79bbf645f17cb8b23c7f98d9e1ce",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "original H_STATUS.json",
+      "blob_sha": "e5ffb574f6c89550bfbba361f18948df8c2b20db",
+      "bytes": 561,
+      "sha256": "338bc0373a2331b5b92027cf6c18fdb6f901864f6391c3d265f6742f1439967f",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "original teacher.receipt.json",
+      "blob_sha": "92f9ef92dd37bc9450b09116e80a46cbe75056f1",
+      "bytes": 2146,
+      "sha256": "889f1898ce463a906c484f79720462da99fb739ccf87460d21a2671ff0047dd0",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "original test.receipt.json",
+      "blob_sha": "f9c54e4f6bc783810727215c1a94ab42896a8cf9",
+      "bytes": 2273,
+      "sha256": "d5d6a1b91c4ac449ed833050669711c586f92ebe6554b31eb62a3de4a5282f2d",
+      "read": "full immutable Git content",
+      "normal_ref": null
+    },
+    {
+      "name": "original FIT.json",
+      "blob_sha": null,
+      "bytes": 13686,
+      "sha256": "1311fd2f1b8810d09f8b7096703b5cd370e895ee4e39ab10ac49ca5747c48bde",
+      "read": "full immutable Git content",
+      "normal_ref": "ecc0fceb7bf7c64b37788bc76e6046df90f62bdd"
+    },
+    {
+      "name": "original QUALITY.json",
+      "blob_sha": null,
+      "bytes": 167052,
+      "sha256": "3b1d32851200d96c71aff14dd0e0c3916497366e791ac156a7826e3b89ccb2eb",
+      "read": "full immutable Git content",
+      "normal_ref": "ecc0fceb7bf7c64b37788bc76e6046df90f62bdd"
+    }
+  ],
+  "total_bytes": 651861,
+  "independent_saved_data_projection": [
+    {
+      "phase": "teacher",
+      "differences": [
+        {
+          "path": ".disk_measurement.samples.length",
+          "original": 1,
+          "in_RESULT": 2
+        }
+      ],
+      "old_samples": 1,
+      "new_samples": 2,
+      "appended_sample": {
+        "bytes": 19182667,
+        "complete": true,
+        "completed_ns": 1804024281277469,
+        "directories": 2,
+        "files": 36,
+        "first_error": null,
+        "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1",
+        "started_ns": 1804024280995954,
+        "transient_absent": 0
+      },
+      "matches_final_disk": true
+    },
+    {
+      "phase": "test",
+      "differences": [
+        {
+          "path": ".disk_measurement.samples.length",
+          "original": 1,
+          "in_RESULT": 2
+        }
+      ],
+      "old_samples": 1,
+      "new_samples": 2,
+      "appended_sample": {
+        "bytes": 19182667,
+        "complete": true,
+        "completed_ns": 1804024281277469,
+        "directories": 2,
+        "files": 36,
+        "first_error": null,
+        "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1",
+        "started_ns": 1804024280995954,
+        "transient_absent": 0
+      },
+      "matches_final_disk": true
+    }
+  ],
+  "quality_projection": {
+    "counts": [
+      [
+        59,
+        232
+      ],
+      [
+        230,
+        232
+      ],
+      [
+        230,
+        41
+      ],
+      [
+        144,
+        120
+      ]
+    ],
+    "choices": [
+      113,
+      2,
+      141
+    ],
+    "error_support": [
+      {
+        "denominator": "65536",
+        "numerator": "-21845"
+      },
+      {
+        "denominator": "131072",
+        "numerator": "40625"
+      }
+    ],
+    "quality_passed": false
+  },
+  "not_read_here": [
+    "24 native raw teacher/test shards; pins and raw-footer contracts taken from original fixed RESULT/MANIFEST; the proposed H must full-read and join them.",
+    "Original native stdin/argv/stderr files; exact expected pins are in ORIGINAL_INPUTS and must be confirmed by the packager."
+  ],
+  "execution": {
+    "H": 0,
+    "host": 0,
+    "model": 0,
+    "Owner": 0,
+    "exp": 0,
+    "fit": 0,
+    "candidate_python": 0,
+    "old_tests": 0,
+    "refs_mutated": 0
+  },
+  "numeric_metadata_note": "Original bytes remain authoritative. No original metadata timestamp is recreated from the JS numeric representation."
+}
