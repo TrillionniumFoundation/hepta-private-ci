@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.head-gram-training.actual-publication.v1",
+  "required": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "actual full immutable 40-hex commit",
+    "publication_verified": "true only after actual Git reads",
+    "science": {
+      "manifest_sha256": "exact SOURCE_MANIFEST SHA256",
+      "files": "exact SOURCE_MANIFEST files mapping plus SOURCE_MANIFEST.json own bytes/SHA"
+    },
+    "executor": {
+      "manifest_sha256": "exact EXECUTOR_MANIFEST SHA256",
+      "files": "exact EXECUTOR_MANIFEST files mapping plus EXECUTOR_MANIFEST.json own bytes/SHA"
+    }
+  },
+  "receipt": "Externally produced after actual publication; this contract is not a publication receipt."
+}
