@@ -215,8 +215,11 @@ impl AnchorWitnessStore for FileAnchorWitnessStore {
                         return Err(WitnessStoreError::Corrupt);
                     }
                     file.seek(SeekFrom::Start(0))?;
+                    // Buffer only this complete physical read. No bytes survive
+                    // across current() calls or replace any record validation.
+                    let mut reader = std::io::BufReader::with_capacity(64 * 1024, &mut **file);
                     let mut header = [0_u8; HEADER];
-                    file.read_exact(&mut header)?;
+                    reader.read_exact(&mut header)?;
                     if header != self.header {
                         return Err(WitnessStoreError::ContextMismatch);
                     }
@@ -224,7 +227,7 @@ impl AnchorWitnessStore for FileAnchorWitnessStore {
                     let mut history_digest = Digest32::of_bytes(&header);
                     let mut buffer = [0_u8; RECORD];
                     for _ in 0..self.records {
-                        file.read_exact(&mut buffer)?;
+                        reader.read_exact(&mut buffer)?;
                         let (expected, next) = decode_record(&buffer)?;
                         if expected != current || !is_successor(expected, next) {
                             return Err(WitnessStoreError::Corrupt);
@@ -232,6 +235,7 @@ impl AnchorWitnessStore for FileAnchorWitnessStore {
                         current = Some(next);
                         history_digest = Digest32::of_parts(&[history_digest.as_array(), &buffer]);
                     }
+                    drop(reader);
                     if file.metadata()?.len() != expected_length
                         || current != self.current
                         || history_digest != self.history_digest

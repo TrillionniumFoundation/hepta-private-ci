@@ -137,3 +137,49 @@ fn witness_current_shared_reads_preserve_original_cursor_and_lock() {
     );
     assert_eq!(original_bytes(&mut store), before);
 }
+
+#[test]
+fn witness_current_rechecks_complete_physical_history_beyond_one_read_buffer() {
+    let fixture = Fixture::new();
+    let mut original = encode_header(scope(), generation()).to_vec();
+    let mut expected = None;
+    for sequence in 1..=1024 {
+        let next = anchor(sequence);
+        original.extend_from_slice(&encode_record(expected, next));
+        expected = Some(next);
+    }
+    checked(std::fs::write(fixture.path(), &original));
+    let mut store = checked(FileAnchorWitnessStore::open(
+        fixture.file(),
+        scope(),
+        generation(),
+        /*max_records*/ 1024,
+    ));
+    checked(checked(store.file.get_mut()).seek(SeekFrom::Start(7)));
+    assert_eq!(checked(store.current()), expected);
+    assert_eq!(original_bytes(&mut store), (original.clone(), 7));
+
+    let mut corrupt = original.clone();
+    let last = corrupt.len() - 1;
+    corrupt[last] ^= 1;
+    replace_original(&mut store, &corrupt, 7);
+    assert_eq!(store.current(), Err(WitnessStoreError::Corrupt));
+    assert_eq!(original_bytes(&mut store), (corrupt, 7));
+
+    replace_original(&mut store, &original, 7);
+    assert_eq!(store.current(), Err(WitnessStoreError::Poisoned));
+    assert_eq!(
+        store.compare_and_swap(expected, anchor(1025)),
+        Err(WitnessStoreError::Poisoned)
+    );
+    assert_eq!(original_bytes(&mut store), (original.clone(), 7));
+    drop(store);
+    let mut reopened = checked(FileAnchorWitnessStore::open(
+        fixture.file(),
+        scope(),
+        generation(),
+        /*max_records*/ 1024,
+    ));
+    assert_eq!(checked(reopened.current()), expected);
+    assert_eq!(original_bytes(&mut reopened).0, original);
+}
