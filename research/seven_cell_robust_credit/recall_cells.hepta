@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v8 recall_rank
+exports(recall_weight)
+fn recall_weight(width:u64,n:u64,k:u64) -> (u64) effects(trap) entry(entry)
+block entry(width:u64,n:u64,k:u64)
+  maximum:u64 = const() {"value":10000}
+  count:u64 = const() {"value":128}
+  top:u64 = const() {"value":7}
+  zero:u64 = const() {"value":0}
+  a:bool = compare.le(width,maximum)
+  b:bool = compare.gt(n,zero)
+  c:bool = compare.le(n,count)
+  d:bool = compare.gt(k,zero)
+  e:bool = compare.le(k,top)
+  f:bool = bool.and(a,b)
+  g:bool = bool.and(c,d)
+  h:bool = bool.and(f,g)
+  good:bool = bool.and(h,e)
+  branch good score(width,n,k) invalid()
+block score(w:u64,m:u64,factor:u64)
+  unit:u64 = const() {"value":16384}
+  raw:u64 = int.mul.checked(w,factor)
+  full:u64 = int.mul.checked(raw,unit)
+  value:u64 = int.div.checked(full,m)
+  ret(value)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
