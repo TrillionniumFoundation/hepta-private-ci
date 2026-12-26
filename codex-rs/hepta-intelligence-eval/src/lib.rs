@@ -617,3 +617,14 @@ pub use product_runner::ProductQualificationPublicationRequestV1;
 pub use product_runner::ProductQualificationSourceV1;
 pub use product_runner::RetainedProductQualificationReceiptV1;
 pub use product_runner::RetainedProductQualificationV1;
+
+pub use product_runner::execution::HistoricalProductEvaluationRequestV1;
+pub use product_runner::execution::HistoricalProductNumericProfileV1;
+pub use product_runner::execution::HistoricalProductTemporalReceiptV1;
+pub use product_runner::execution::HistoricalProductQualificationReceiptV1;
+pub use product_runner::execution::HistoricalProductEvaluationInputsV1;
+pub use product_runner::execution::HistoricalProductEvaluationV2;
+pub use product_runner::execution::HistoricalProductTemporalEvaluationV2;
+pub use product_runner::execution::HistoricalProductQualificationSourceV1;
+pub use product_runner::execution::HistoricalProductQualificationV1;
+pub use product_runner::execution::HistoricalRetainedProductQualificationV1;

@@ -458,3 +458,14 @@ fn authenticate(
 #[path = "product_execution_evidence.rs"]
 mod evidence;
 pub use evidence::OriginalProductEvaluationExecutionEvidenceV1;
+
+pub use super::execution_codec::legacy::HistoricalProductEvaluationRequestV1;
+pub use super::execution_codec::legacy::HistoricalProductNumericProfileV1;
+pub use super::execution_codec::legacy::HistoricalProductTemporalReceiptV1;
+pub use super::execution_codec::legacy::HistoricalProductQualificationReceiptV1;
+pub use super::execution_codec::legacy::HistoricalProductEvaluationInputsV1;
+pub use super::execution_codec::legacy::HistoricalProductEvaluationV2;
+pub use super::execution_codec::legacy::HistoricalProductTemporalEvaluationV2;
+pub use super::execution_codec::legacy::HistoricalProductQualificationSourceV1;
+pub use super::execution_codec::legacy::HistoricalProductQualificationV1;
+pub use super::execution_codec::legacy::HistoricalRetainedProductQualificationV1;

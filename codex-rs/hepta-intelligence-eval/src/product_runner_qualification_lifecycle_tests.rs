@@ -356,3 +356,10 @@ fn definite_publication_cas_false_never_approves_or_truncates_valid_tail() -> Te
 
 #[path = "product_runner_qualification_current_tests.rs"]
 mod current_owner;
+
+#[path = "product_runner_historical_fixture.rs"]
+mod historical;
+#[path = "product_runner_snips_compatibility_tests.rs"]
+mod snips_compatibility;
+#[path = "product_runner_support_compatibility_tests.rs"]
+mod support_compatibility;

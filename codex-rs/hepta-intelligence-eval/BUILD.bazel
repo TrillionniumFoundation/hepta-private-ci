@@ -3,6 +3,10 @@ load("//:defs.bzl", "codex_rust_crate")
 codex_rust_crate(
     name = "hepta-intelligence-eval",
     crate_name = "codex_hepta_intelligence_eval",
+    compile_data = ["src/product_retained_history_api_boundaries.md"] + glob([
+        "tests/fixtures/snips_legacy/**",
+        "tests/fixtures/support_v2_history/**",
+    ]),
     integration_compile_data_extra = glob(["examples/memory_cell_lab/**/*.rs"]),
     unit_test_dependency_replacements = {
         "//codex-rs/hepta-cell-roles": "//codex-rs/hepta-cell-roles:hepta-cell-roles-test-lib",
