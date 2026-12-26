@@ -1,0 +1,49 @@
+--- qualified_distance/FINAL_ARTIFACT_GATE.py
++++ guarded_patch/FINAL_ARTIFACT_GATE.py
+@@ -19,7 +19,7 @@
+ LIMIT = 32 * 1024 * 1024
+ FILE_LIMIT = 8 * 1024 * 1024
+ MAX_ENTRIES = 4096
+-SCHEMA = "hepta.bias3-distance.final-artifact-gate-request.v1"
++SCHEMA = "hepta.bias3-patch.final-artifact-gate-request.v1"
+ 
+ 
+ def need(condition, message):
+@@ -167,8 +167,8 @@
+ 
+ 
+ def result_gate(result, stage, protocol_pin, operation_key):
+-    expected = {"compile": ("hepta.bias3-distance.compile-only-result.v1", "completed"),
+-                "qualification": ("hepta.native-bias3-distance-qualification-result.v1", "complete")}
++    expected = {"compile": ("hepta.bias3-patch.compile-only-result.v1", "completed"),
++                "qualification": ("hepta.native-bias3-patch-qualification-result.v1", "complete")}
+     schema, phase = expected[stage]
+     need(result.get("schema") == schema and result.get("passed") is True and
+          result.get("phase") == phase and result.get("protocol") == protocol_pin,
+@@ -207,7 +207,7 @@
+     need(receipt.is_absolute() and receipt.parent.resolve(strict=True) == receipt.parent
+          and receipt != root and root not in receipt.parents and not receipt.exists(),
+          "create-only receipt must be outside measured output")
+-    expected_key = "wsp25-3b67-native-bias3-distance-" + (
++    expected_key = "wsp25-3b67-native-bias3-patch-" + (
+         "compile-v1-q1" if stage == "compile" else "qualification-v1-q1")
+     start = json.loads(read(request["producer_start_request"]))
+     need(start.get("host") == "rog" and start.get("idempotency_key") == expected_key and
+@@ -235,7 +235,7 @@
+     terminal_gate(terminal, request["producer_identity"])
+     manifest = json.loads(read(request["source_manifest"]))
+     need(request["source_manifest"]["path"] == str(source / "SOURCE_BUNDLE_MANIFEST.json")
+-         and manifest.get("schema") == "hepta.bias3-distance.source-bundle-manifest.v1" and
++         and manifest.get("schema") == "hepta.bias3-patch.source-bundle-manifest.v1" and
+          type(manifest.get("file_count")) is int and
+          len(manifest["files"]) == manifest["file_count"] and
+          1 <= manifest["file_count"] <= 256, "original source bundle manifest")
+@@ -284,7 +284,7 @@
+     measured = Path(request["output_root"])
+     need(receipt.is_absolute() and receipt.parent.resolve(strict=True) == receipt.parent and
+          receipt != measured and measured not in receipt.parents, "external receipt location")
+-    result = {"schema": "hepta.bias3-distance.final-artifact-gate-result.v1", "passed": False,
++    result = {"schema": "hepta.bias3-patch.final-artifact-gate-result.v1", "passed": False,
+               "request": pin(request_raw), "new_HIA_oracle_Core_native_model_calls": 0,
+               "failure_artifacts_deleted": False, "automatic_rerun": False}
+     try:

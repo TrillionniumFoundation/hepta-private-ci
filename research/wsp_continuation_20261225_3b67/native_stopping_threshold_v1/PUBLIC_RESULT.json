@@ -1,0 +1,178 @@
+{
+  "Core_sha256": "e5d83353f891562f86c9b5082037cbdaec2692ebe7135b4a9577de8333e22324",
+  "actual_process_limits": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CPU": [
+      60,
+      65
+    ],
+    "FSIZE": [
+      8388608,
+      8388608
+    ]
+  },
+  "closed_directory": {
+    "receipt": {
+      "bytes": 34520,
+      "sha256": "1123703a1bb35dcb08e67e8f9c820e06cd940eb3450f92350ad2c83a80487d82"
+    },
+    "regular_files": 77,
+    "snapshot_sha256": "418cfbad8dfc213f6999513df8209bc0d08f5101efb3e4fba49400960cea616d",
+    "total_regular_file_bytes": 4056424
+  },
+  "cost": {
+    "coordinator_CPU_seconds": 1.56754112,
+    "coordinator_maxrss_kib": 60660,
+    "finished_child_CPU_seconds": 4.620767,
+    "oracle_wall_seconds": 0.002442537806928158,
+    "wall_seconds": 7.975638462929055
+  },
+  "counts": {
+    "Core": 120,
+    "PMF": 0,
+    "backward": 0,
+    "direct_inverse_successful_calls": 40,
+    "model": 0,
+    "native": 120,
+    "new_policy_or_parameter_candidates": 0,
+    "oracle": 60,
+    "owned": 0
+  },
+  "formal_protocol": {
+    "bytes": 72368,
+    "sha256": "c863e2442aa991194f2ba6fc90ecc78da92a0ebe4abef92b5692ad16d073bcee"
+  },
+  "max_Core_steps": 44951,
+  "native_image": {
+    "bytes": 30488,
+    "sha256": "f01b45e3f0240f05e21572e52b6e16f3f69e08fafcc823963f4f937ac257420c"
+  },
+  "nested_accounting": {
+    "Core_RN64_add_word_calls": 10164,
+    "Core_predicates": 5082,
+    "native_RN64_add_word_calls": 10164,
+    "native_predicates": 5082,
+    "scope": "Each successful observed full output includes the exact count; guards make no predicate call.",
+    "standalone_primitive_invocations": 0
+  },
+  "oracle_accounting": {
+    "case_generator_invocations": 1,
+    "direct_inverse_successful_calls": 40,
+    "expected_invocations": 60,
+    "expected_native_predicate_queries_per_complete_pass": 2541,
+    "floating_point_search_queries": 0,
+    "integer_count_path_is_only_accounting_not_second_threshold_oracle": true,
+    "inverse_fraction_conversions": 70,
+    "inverse_verification_RN_additions": 140,
+    "inverse_verification_predicates": 70,
+    "new_data_model_or_policy_calls": 0
+  },
+  "original_result": {
+    "bytes": 181874,
+    "sha256": "1393a24fe87d8dcdbcc38803dbcb7ce2137206e12c63b99fe2bce2ce3f8b3f86"
+  },
+  "passed": true,
+  "private_full_archive": {
+    "bytes": 1442218,
+    "sha256": "a7e0c7c0f3425598027ecfee92195d4ff7d336ba2f25438abbe2a58c74cb3b21"
+  },
+  "schema": "hepta.stopping-threshold.public-result.v1",
+  "scope": {
+    "actual_model_threshold_or_policy_selected": false,
+    "compiler_universal_equivalence_claim": false,
+    "finite_predeclared_component_workload": true,
+    "native_algorithm": "bounded unsigned-word bisection, not constant-time inverse",
+    "production_adoption": false,
+    "quality_improvement_or_NDU_claim": false,
+    "same_image_baseline_candidate_passes_not_two_optimizers": true
+  },
+  "source_pins": {
+    "BASE_GENERATOR.py": {
+      "bytes": 16108,
+      "sha256": "5cc8fa85cc17da8da8d2fc459f600e6376d1df13b970bf063c6d4c8165e251b5"
+    },
+    "BUILD_THRESHOLD.py": {
+      "bytes": 9119,
+      "sha256": "ceef648738d6a7122868c7ff31515216cc8d786b1e2146b0537bad23b5212d74"
+    },
+    "CASES.preparation_v1_to_v2.diff": {
+      "bytes": 553,
+      "sha256": "573d143ff03303118baaeb46ab7b25c77a194d1d113e526f08bfdb9b520bfc5b"
+    },
+    "CASES.py": {
+      "bytes": 4601,
+      "sha256": "2bf0ef1fbd422b6262e329160fd084061fefa0a523f43709fc87a0eaf37e8633"
+    },
+    "COMPILE.py": {
+      "bytes": 14580,
+      "sha256": "8d533e00ae60a101efa7ee7e19692f42bfd2a081aa2049b0eba1f99911d68dad"
+    },
+    "ENTRY_CONTRACT.zh.md": {
+      "bytes": 5328,
+      "sha256": "a291003ccb66d4abfd36a825ed001bfec54c8d85e5e4cf6c737cbc4ffe0e0bb8"
+    },
+    "FINAL_ARTIFACT_GATE.py": {
+      "bytes": 15046,
+      "sha256": "4c267a12d47da55e86c16fcc769eb017d8baf0c42f29ca44beeb3e74cfb69afe"
+    },
+    "MENU_AND_ENTRY_PLAN.zh.md": {
+      "bytes": 4156,
+      "sha256": "be4aacd72737b6d183d2a10c9d8ec38f5ef71210f5cfc65bd35dbebbab68756a"
+    },
+    "MENU_PLAN.json": {
+      "bytes": 4846,
+      "sha256": "691bd02355e4f58c35ec931f745031f68a352293af8c3538c4584c1e5575716d"
+    },
+    "PROOF_AND_SCOPE.zh.md": {
+      "bytes": 10323,
+      "sha256": "521b0e319bec3b2d0f6ed39f0425021ec2e149bb92578a9b88f2252183134055"
+    },
+    "QUALIFY.py": {
+      "bytes": 37915,
+      "sha256": "0fcd8c57c12ff4c4237e7940aa5566521303ed8478673a15fd610eed47b4373f"
+    },
+    "REFERENCE.py": {
+      "bytes": 5420,
+      "sha256": "930318f80821bb2a2f80241a6dd9d218b3753072de4a89ba0c88191f0006b3d2"
+    },
+    "SOURCE_MENU_REVISION.json": {
+      "bytes": 865,
+      "sha256": "875018f5c28001a2dc6894ee7e2616bc5f2bf99fddc9bf2f44aa3cbfb986ad83"
+    },
+    "STATIC_BOUND.json": {
+      "bytes": 10637,
+      "sha256": "a928d63c0a1bbcc7ad221ebc8c2e2c90efe88895bb614f1ab77726fb77fd7bef"
+    },
+    "STATIC_BOUND.py": {
+      "bytes": 5285,
+      "sha256": "78762fc9f0b5d353ed39c4480bb109816fcf6e618ccdee87a538beeb7b09f579"
+    },
+    "STOPPING_THRESHOLD.hia": {
+      "bytes": 21144,
+      "sha256": "9394c59b48203ba1a8c925dac9fb006d5a95fd523cee90765c911b6b6f422053"
+    },
+    "rn64_reference.py": {
+      "bytes": 17687,
+      "sha256": "34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be"
+    },
+    "threshold_inverse.py": {
+      "bytes": 8251,
+      "sha256": "dcc684daa6b4b9198759cc0eb609fc3d20eca6895600128a32a58a093222ec01"
+    }
+  },
+  "static_Core_upper": 116927,
+  "status_counts": {
+    "0": 40,
+    "1": 6,
+    "3": 4,
+    "4": 10
+  },
+  "successful_queries": {
+    "maximum": 64,
+    "minimum": 63,
+    "sum_per_40_successful_cases": 2541
+  }
+}

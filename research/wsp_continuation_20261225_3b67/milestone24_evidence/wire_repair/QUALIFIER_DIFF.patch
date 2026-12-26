@@ -1,0 +1,89 @@
+--- original/QUALIFY_TINY.py
++++ recovery_v2/QUALIFY.py
+@@ -1,4 +1,4 @@
+-"""One bounded, explicitly approved synthetic entry; never runs actual data."""
++"""One approved legal-wire recovery qualification: fixed tiny and saved-world structure."""
+ import hashlib
+ import json
+ import os
+@@ -11,7 +11,7 @@
+ import traceback
+ import types
+ 
+-OPERATION = "wsp-3b67-e6-event-adapter-tiny-v1-q1"
++OPERATION = "wsp-3b67-e6-event-adapter-legal-wire-recovery-v2-q1"
+ HERE = Path(__file__).resolve().parent
+ 
+ 
+@@ -55,25 +55,27 @@
+     need(len(sys.argv) == 3, "request SHA and approval SHA required")
+     for digest in sys.argv[1:]:
+         need(len(digest) == 64 and all(c in "0123456789abcdef" for c in digest), "SHA format")
+-    request_raw, request_version = read(HERE / "TINY_REQUEST.json")
++    request_raw, request_version = read(HERE / "QUALIFICATION_REQUEST.json")
+     approval_raw, approval_version = read(HERE / "ROOT_EXECUTION_APPROVAL.json")
+     need(pin(request_raw)["sha256"] == sys.argv[1] and pin(approval_raw)["sha256"] == sys.argv[2],
+          "control identities")
+     request, approval = json.loads(request_raw), json.loads(approval_raw)
+-    need(request["schema"] == "hepta.e6.event-adapter.tiny-request.v1"
++    need(request["schema"] == "hepta.e6.event-adapter.legal-wire-request.v2"
+          and request["operation_key"] == OPERATION, "fixed synthetic request")
+-    need(approval["schema"] == "hepta.e6.event-adapter.tiny-root-approval.v1"
++    need(approval["schema"] == "hepta.e6.event-adapter.legal-wire-root-approval.v2"
+          and approval["operation_key"] == OPERATION and approval["request"] == pin(request_raw)
+-         and approval["freeze"] == request["freeze"] and approval["authorized"] is True,
++         and approval["freeze"] == request["freeze"] and approval["authorized"] is True
++         and type(approval["allowed_runs"]) is int and approval["allowed_runs"] == 1,
+          "explicit root source/protocol approval")
+-    out = HERE / "tiny_q1"
++    out = HERE / "qualification_q1"
+     out.mkdir(exist_ok=False, mode=0o700)
+     start, cpu = time.monotonic(), time.process_time()
+-    tracked = {"TINY_REQUEST.json": (pin(request_raw), request_version),
++    tracked = {"QUALIFICATION_REQUEST.json": (pin(request_raw), request_version),
+                "ROOT_EXECUTION_APPROVAL.json": (pin(approval_raw), approval_version)}
+     raw_sources = {}
++    structure_counts, structure_state = None, {}
+     result = {"operation_key": OPERATION, "passed": False, "fixture_started": False,
+-              "phase": "preconditions", "new_real_TRAIN_TEST_model_RN_Core_native": 0,
++              "phase": "preconditions", "new_TEST_model_RN_Core_native": 0, "structural_started": False,
+               "decision": None, "outer_trusted_terminal_required": True}
+     exit_code = 1
+     try:
+@@ -116,8 +118,23 @@
+         exec(compile(raw_sources["TINY_LOADER.py"], loader.__file__, "exec"), loader.__dict__)
+         result["fixture_started"] = True
+         menu = loader.qualify({name: raw_sources[name] for name in loader.EXPECTED})
+-        result.update(menu=menu, passed=menu["passed"], phase="complete_pending_after")
+-        exit_code = 0 if menu["passed"] else 1
++        result.update(menu=menu, passed=False, phase="fixed_saved_world_structure")
++        need(menu["passed"] is True and menu["methods"] == 15
++             and menu["api"] == {"attempts": 72, "returns": 17, "expected_refusals": 55},
++             "fixed 15-method/72-call synthetic menu")
++        structure = types.ModuleType("frozen_event_structure_regression")
++        structure.__file__ = str(HERE / "STRUCTURE_REGRESSION.py")
++        exec(compile(raw_sources["STRUCTURE_REGRESSION.py"], structure.__file__, "exec"), structure.__dict__)
++        from collections import Counter
++        structure_counts = Counter()
++        result["structural_started"] = True
++        record = structure.run({n: raw_sources[n] for n in structure.NAMES},
++            raw_sources["FIRST_WORLD_INPUTS.json"], structure_counts, structure_state)
++        need(record["passed"] is True and record["join_attempts"] == 2
++             and record["join_returns"] == record["expected_refusals"] == 1
++             and not loader.forbidden(), "complete fixed saved-world structural menu")
++        result.update(structure=record, passed=True, phase="complete_pending_after")
++        exit_code = 0
+     except BaseException as error:
+         result.update(passed=False, failure_type=type(error).__name__, failure=str(error)[:2000],
+                       traceback=traceback.format_exc(limit=8)[-12000:])
+@@ -139,7 +156,9 @@
+         if errors:
+             result["passed"] = False
+             exit_code = 1
+-        result.update(source_before={k: v[0] for k, v in tracked.items()}, source_after=after,
++        result.update(structural_counts={} if structure_counts is None else dict(structure_counts),
++            structural_state=structure_state,
++            source_before={k: v[0] for k, v in tracked.items()}, source_after=after,
+             after_errors=errors, source_after_equal=not errors,
+             cpu_seconds=time.process_time() - cpu, wall_seconds=time.monotonic() - start,
+             maxrss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,

@@ -30,9 +30,9 @@ class EvidenceCheckTests(unittest.TestCase):
     def test_reviewed_ledger_exact_digest_and_size(self):
         data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
         files, expected, warnings = gate.load_ledger(data, gate.LEDGER_DIGEST)
-        self.assertEqual(len(files), 45)
+        self.assertEqual(len(files), 50)
         self.assertEqual(len(warnings), 14)
-        self.assertEqual(sum(expected.values()), 127)
+        self.assertEqual(sum(expected.values()), 144)
 
     def test_modified_ledger_fails(self):
         data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()

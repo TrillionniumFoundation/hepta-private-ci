@@ -1,0 +1,73 @@
+{
+  "authorizer_denials": 0,
+  "cloud_calls": 0,
+  "cpu_seconds": 0.023127876,
+  "fixed_row_identity_matches": true,
+  "ledger_mutation_requested": false,
+  "ledger_observed_metadata_equal": true,
+  "limitations": [
+    "Fixed-row observation at its stated time, not a current global-state guarantee.",
+    "Stored worker PID/start ticks were read but are withheld; no worker-liveness check.",
+    "Cloud task remains UNKNOWN. No provider inventory, retirement, cancellation or execution.",
+    "This read is later and separate from the 7/91 offline fixture; it did not rerun or rewrite that result."
+  ],
+  "limits": {
+    "affinity": [
+      0
+    ],
+    "alarm_seconds": 18,
+    "as": [
+      134217728,
+      134217728
+    ],
+    "cpu": [
+      9,
+      10
+    ]
+  },
+  "observed_at_utc": "2026-12-26T08:28:49.203438018Z",
+  "original_request": {
+    "bytes": 460,
+    "sha256": "b3cda51a4a5127dc3a7f699f619fbc5ac600fdea6ab0ff5c4fda0302b56dd0e6"
+  },
+  "original_result": {
+    "bytes": 2122,
+    "sha256": "780f3febc792ceedf427526b149d97f1874d0333d43e877dcf8f2572620fc80d"
+  },
+  "original_source": {
+    "bytes": 6454,
+    "sha256": "29f1386714f8ea9e3b66a2cdd2fd93c1049f757cef1382674830257e7c0057df"
+  },
+  "original_trusted_status": {
+    "bytes": 732,
+    "sha256": "eb533bbf69e8f9b0959abc2a5aa71d830bfbbced306e7f04e6524e421994331b"
+  },
+  "query_only": 1,
+  "read_only_uri": true,
+  "row": {
+    "cancel_requested_at": null,
+    "code_sha256": "90ba71ed29836d6bccb8d4078177f3af9e0158974aa830d42651b2230deb71e8",
+    "has_manifest": 0,
+    "has_receipt": 0,
+    "payload_sha256": "722afa2fc0a5dbbd41277838ea740557ea3e2edf001b97c40f88ad88d2a43e42",
+    "profile_hash": "77f4be4f0e5aea07fe09528f2b83d140ea778cdb904f1e84433c650f4b759e55",
+    "runner_sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
+    "state": "unknown",
+    "submit_attempts": 1,
+    "wall_seconds": 600
+  },
+  "row_canonical_sha256": "9c1986f4e85b5fe5069ea4eaeb913dd1263b7face46cf96950bb63a6144e4c81",
+  "schema": "cpu600-fixed-job-state-public-projection-v1",
+  "scientific_calls": 0,
+  "source_before_after_equal": true,
+  "trusted_terminal": {
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "wall_seconds": 0.07239369302988052,
+  "worker_liveness_observed": false
+}
