@@ -1,0 +1,164 @@
+--- a/isolate_cache.py
++++ b/isolate_cache.py
+@@ -1,4 +1,4 @@
+-"""Fixed six-name cache isolation; Root is the sole dispatcher."""
++"""Fixed four-pair repair; source-only delivery. Root alone authorizes execution."""
+ import hashlib
+ import json
+ import os
+@@ -7,493 +7,760 @@
+ import stat
+ import sys
+ import time
+-ROOT = Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1")
+-SOURCE, OUTPUT = ROOT / "source_v2", ROOT / "repair_v2"
+-AUTH = ROOT / "AUTH_v2.json"
+-PLAN_PIN = {"bytes":3935,"sha256":"df8c44acec4b9802f4a5c87f820fd0cd1f0b3706f17f8917463fabbb48f7cd12"}
+-B = 30241817
+-DIGEST = "e99fa02d528f1a44d1e371af92cd63c149ead8952a7146ab6bd539c6e8cf2dab"
+-CAPS = {"h_seconds":120,"work_seconds":90,"final_seconds":110,"rss_bytes":268435456,"cpu_percent":100,"chunk_bytes":1048576,"read_bytes":402653184,"write_requested_bytes":134217728,"read_calls":512,"write_calls":512,"opens":512,"metadata_calls":4096,"namespace_mutations":64,"fsync_calls":128,"journal_bytes":1048576,"result_bytes":1048576,"manifest_bytes":65536,"new_payload_bytes":90725451,"peak_extra_payload_bytes_by_name":211692719,"work_read_bytes":369098752,"work_write_requested_bytes":100663296,"work_read_calls":448,"work_write_calls":448,"work_opens":448,"work_metadata_calls":3584,"work_namespace_mutations":48,"work_fsync_calls":112}
+-FDS, ERRORS = set(), []
+-OLD = None
+-START = time.monotonic()
+-CLOSING = False
+-WORK = dict(read_requested=0, read_returned=0, write_requested=0, write_returned=0,
+-            read_calls=0, write_calls=0, opens=0, metadata_calls=0,
+-            namespace_mutations=0, fsync_calls=0)
+-STATE = dict(phase="admission", steps=[], old_removed=0, copies=0,
+-             installed_groups=0, groups=[], before=[], after=[], old_before=None,
+-             old_after=None, first_error=None, source_after=None)
+-def need(ok, message):
++ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1")
++SOURCE, OUTPUT, STAGE = ROOT / "source_v1", ROOT / "run_v1", ROOT / "temp_v1"
++AUTH = ROOT / "AUTH.json"
++CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
++PLAN_PIN = {"bytes":9681,"sha256":"048cd46c59e66f11178a559b7bbff6ee4d39bd3ea30ecfc18ed59ec67e57df91"}
++CAPS = {"h_seconds":120,"work_seconds":90,"final_seconds":110,"rss_bytes":268435456,"cpu_percent":100,"chunk_bytes":1048576,"read_bytes":671088640,"write_requested_bytes":134217728,"read_calls":1024,"write_calls":512,"opens":1024,"closes":1024,"metadata_calls":4096,"namespace_mutations":64,"metadata_mutations":8,"fsync_calls":256,"journal_bytes":2097152,"result_bytes":2097152,"manifest_bytes":65536,"trace_bytes":262144,"trace_rows":2048,"terminal_bytes":524288,"terminal_write_calls":1024,"terminal_requested_bytes":4194304,"new_payload_bytes":76248916,"peak_extra_payload_bytes_by_name":194244048,"free_before_bytes":93026132,"work_read_bytes":469762048,"work_write_requested_bytes":100663296,"work_read_calls":768,"work_write_calls":448,"work_opens":896,"work_metadata_calls":3584,"work_namespace_mutations":60,"work_metadata_mutations":8,"work_fsync_calls":224}
++START, CLOSING = time.monotonic(), False
++FDS, WRITABLE, ERRORS, INPUTS, TRACE = {}, set(), [], {}, []
++TRACE_RESERVED = 0
++WORK = dict(read_requested=0,read_returned=0,write_requested=0,write_returned=0,
++    read_calls=0,write_calls=0,opens=0,closes=0,metadata_calls=0,
++    namespace_mutations=0,metadata_mutations=0,fsync_calls=0)
++STATE = dict(phase="admission",first_error=None,steps=[],groups=[],copies=0,
++    installed_pairs=0,already_valid_pairs=0,before=[],after=[],source_after={},
++    source_after_complete=False,stage_created=False,stage_removed=False)
++WORK_CAP = dict(read_requested="work_read_bytes",write_requested="work_write_requested_bytes",
++    read_calls="work_read_calls",write_calls="work_write_calls",opens="work_opens",
++    metadata_calls="work_metadata_calls",namespace_mutations="work_namespace_mutations",
++    metadata_mutations="work_metadata_mutations",fsync_calls="work_fsync_calls")
++TOTAL_CAP = dict(read_requested="read_bytes",write_requested="write_requested_bytes")
++def need(ok,message):
+     if not ok:
+         raise RuntimeError(message)
++def fail(phase,exc):
++    row={"phase":phase,"type":type(exc).__name__,"message":str(exc)[:320]}
++    ERRORS.append(row)
++    if STATE["first_error"] is None:
++        STATE["first_error"]=row
+ def clock():
+-    need(time.monotonic() - START < (110 if CLOSING else 90), "isolation_deadline")
+-def charge(key, amount, cap):
++    need(time.monotonic()-START < CAPS["final_seconds" if CLOSING else "work_seconds"],
++         "repair_deadline")
++def charge(key,n=1):
+     clock()
+-    body = {"read_requested":CAPS["work_read_bytes"], "write_requested":CAPS["work_write_requested_bytes"],
+-            "read_calls":448, "write_calls":448, "opens":448, "metadata_calls":3584,
+-            "namespace_mutations":48, "fsync_calls":112}
+-    if not CLOSING:
+-        cap = min(cap, body.get(key, cap))
+-    need(type(amount) is int and amount >= 0 and WORK[key] + amount <= cap,
+-         "budget:" + key)
+-    WORK[key] += amount
++    cap=CAPS[TOTAL_CAP.get(key,key)]
++    if not CLOSING and key in WORK_CAP:
++        cap=min(cap,CAPS[WORK_CAP[key]])
++    need(type(n) is int and 0<=n<=cap-WORK[key],"budget:"+key)
++    WORK[key]+=n
++def encode(value):
++    return (json.dumps(value,sort_keys=True,ensure_ascii=True,allow_nan=False,
++                       separators=(",",":"))+"\n").encode()
++def parse(raw):
++    def pairs(items):
++        result={}
++        for k,v in items:
++            need(k not in result,"duplicate_json_key")
++            result[k]=v
++        return result
++    def invalid(value):
++        raise RuntimeError("nonfinite_json:"+value)
++    return json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid)
++def traced(kind,label,call,requested=None):
++    global TRACE_RESERVED
++    row=dict(sequence=len(TRACE),kind=kind,label=str(label)[:192],
++             requested=requested,returned=None,error=None)
++    reserve=len(encode(dict(row,error={"type":"X"*96,"message":"X"*320},returned=999999999)))
++    need(len(TRACE)<CAPS["trace_rows"] and TRACE_RESERVED+reserve<=CAPS["trace_bytes"],
++         "bounded_syscall_trace")
++    TRACE_RESERVED+=reserve; TRACE.append(row)
++    try:
++        result=call()
++        row["returned"]=result if type(result) is int else True
++        return result
++    except BaseException as exc:
++        row["error"]={"type":type(exc).__name__[:96],"message":str(exc)[:320]}
++        raise
+ def meta(call):
+-    charge("metadata_calls", 1, 4096)
+-    return call()
++    charge("metadata_calls"); return call()
+ def fst(fd):
+-    return meta(lambda: os.fstat(fd))
+-def lst(parent, name):
+-    return meta(lambda: os.stat(name, dir_fd=parent, follow_symlinks=False))
++    return meta(lambda:os.fstat(fd))
++def lst(parent,name):
++    return meta(lambda:os.stat(name,dir_fd=parent,follow_symlinks=False))
+ def stamp(s):
+-    return [s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_gid,
+-            s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns]
++    return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,
++            s.st_size,s.st_mtime_ns,s.st_ctime_ns]
+ def shown(s):
+     return [str(n) for n in stamp(s)]
+-def opened(path, flags, mode=0o600, parent=None):
+-    charge("opens", 1, 512)
+-    fd = os.open(path, flags | os.O_CLOEXEC | os.O_NOFOLLOW, mode, dir_fd=parent)
+-    FDS.add(fd)
++def opened(path,flags,mode=0o600,parent=None):
++    charge("opens")
++    fd=os.open(path,flags|os.O_CLOEXEC|os.O_NOFOLLOW,mode,dir_fd=parent)
++    FDS[fd]=str(path)
++    if flags & (os.O_WRONLY|os.O_RDWR):
++        WRITABLE.add(fd)
+     return fd
+ def closed(fd):
+     if fd in FDS:
++        FDS.pop(fd); WRITABLE.discard(fd)
++        # Every successful open has at most one close attempt, including timeout cleanup.
++        WORK["closes"]+=1
+         try:
++            need(WORK["closes"]<=CAPS["closes"],"close_cap")
+             os.close(fd)
+         except BaseException as exc:
+-            row = {"phase":"close", "type":type(exc).__name__, "message":str(exc)}
+-            ERRORS.append(row)
+-            STATE["first_error"] = STATE["first_error"] or row
+-        finally:
+-            FDS.remove(fd)
++            fail("close",exc)
+ def directory(path):
+-    path = Path(path)
+-    need(path.is_absolute() and ".." not in path.parts, "fixed_absolute_path")
+-    fd = opened("/", os.O_RDONLY | os.O_DIRECTORY)
++    path=Path(path)
++    need(path.is_absolute() and ".." not in path.parts,"fixed_absolute_path")
++    fd=opened("/",os.O_RDONLY|os.O_DIRECTORY)
+     try:
+         for part in path.parts[1:]:
+-            nxt = opened(part, os.O_RDONLY | os.O_DIRECTORY, parent=fd)
+-            closed(fd)
+-            fd = nxt
++            nxt=opened(part,os.O_RDONLY|os.O_DIRECTORY,parent=fd)
++            closed(fd); fd=nxt
