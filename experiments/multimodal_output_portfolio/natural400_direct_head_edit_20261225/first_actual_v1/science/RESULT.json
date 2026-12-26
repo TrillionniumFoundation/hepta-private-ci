@@ -1,0 +1,473 @@
+{
+  "calls": {
+    "attempted": 164,
+    "raised": 20,
+    "retained": 144,
+    "returned": 144
+  },
+  "cases": [
+    "cell_00",
+    "cell_01",
+    "cell_02",
+    "cell_03",
+    "cell_04",
+    "cell_05",
+    "cell_06",
+    "cell_07",
+    "extra_video_coordinate",
+    "text_positive_margin",
+    "outer_tie_is_only_necessary",
+    "inner_infeasible_does_not_exclude_original_tie",
+    "same_feature_conflicting_targets",
+    "clipped_numeric_projection",
+    "already_feasible_zero_change",
+    "outside_box_exact_farkas",
+    "original_hard_payload_and_same_head_static",
+    "refusal_pcm_minus32768",
+    "refusal_bool_mode",
+    "refusal_float_target",
+    "refusal_inner_zero_guard",
+    "refusal_negative_metric",
+    "refusal_nonfinite_feature",
+    "refusal_short_feature",
+    "refusal_duplicate_row_id",
+    "refusal_ascii32",
+    "refusal_ascii127",
+    "refusal_text_extent",
+    "refusal_visible_text_changed",
+    "refusal_atanh_plus_one",
+    "refusal_atanh_minus_one",
+    "refusal_atanh_endpoint_bits",
+    "refusal_forged_solution",
+    "refusal_negative_dual",
+    "refusal_arithmetic_budget",
+    "refusal_materializer_changed_request",
+    "refusal_materializer_visible_offset"
+  ],
+  "commit": "d18b298bc82db76ccda8ea39f41f9d538eaee702",
+  "executor_manifest_sha256": "ac6e200d51389dfc6ff233f795462aea4f3629f751689dcdce61a00c85768ed4",
+  "final_explicit_arithmetic": {
+    "attempted": 89272,
+    "counts": {
+      "add": 50774,
+      "divide": 2551,
+      "multiply": 35947
+    },
+    "intermediate_bits": 32768,
+    "maximum": 250000,
+    "scope": "explicit certificate/projection Fraction arithmetic only"
+  },
+  "full400_QVI_calls": 0,
+  "full_C0_CE_deployment_acceptance": false,
+  "hard": {
+    "actual_hard_payloads": 16,
+    "all_visible_original_words_preserved": true,
+    "complete_C0_or_policy_CE_acceptance_performed": false,
+    "complete_feature_rows_evaluated": 4,
+    "compose_calls": 4,
+    "edited_owner": "8cd09e031bb0a46142e0d0a2db1b886b11134dd69e31a9b7472cd2f594d24574",
+    "edited_parameter_words": 291,
+    "edited_query_score": {
+      "joint": {
+        "fraction_denominator": "1",
+        "fraction_numerator": "1"
+      },
+      "objective": "mean(quality)/2+min(quality)/2",
+      "per_modality": {
+        "tuple": [
+          {
+            "fraction_denominator": "1",
+            "fraction_numerator": "1"
+          },
+          {
+            "fraction_denominator": "1",
+            "fraction_numerator": "1"
+          },
+          {
+            "fraction_denominator": "1",
+            "fraction_numerator": "1"
+          },
+          {
+            "fraction_denominator": "1",
+            "fraction_numerator": "1"
+          }
+        ]
+      },
+      "quality_is_exact_rational": true,
+      "soft_gradient_claimed": false
+    },
+    "feature_pair_is_a_real_generator_pair": false,
+    "fixed_original_baseline_score": {
+      "joint": {
+        "fraction_denominator": "52774947532800000",
+        "fraction_numerator": "36282243768383279"
+      },
+      "objective": "mean(quality)/2+min(quality)/2",
+      "per_modality": {
+        "tuple": [
+          {
+            "fraction_denominator": "2",
+            "fraction_numerator": "1"
+          },
+          {
+            "fraction_denominator": "199756800",
+            "fraction_numerator": "199740671"
+          },
+          {
+            "fraction_denominator": "68717379600000",
+            "fraction_numerator": "68717379599999"
+          },
+          {
+            "fraction_denominator": "799027200",
+            "fraction_numerator": "799027199"
+          }
+        ]
+      },
+      "quality_is_exact_rational": true,
+      "soft_gradient_claimed": false
+    },
+    "head_forward_calls": 2,
+    "one_atom_fee_illustration": {
+      "new_query": {
+        "fraction_denominator": "1000",
+        "fraction_numerator": "983"
+      },
+      "not_a_floor_policy_evaluation": true,
+      "one_refinement_dynamic_work": 34,
+      "price": {
+        "fraction_denominator": "2000",
+        "fraction_numerator": "1"
+      },
+      "same_new_head_static": {
+        "fraction_denominator": "3298434220800000",
+        "fraction_numerator": "3273695922863369"
+      },
+      "static_work": 15
+    },
+    "original_owner": "8e2a86e81ca1b45898d6c237dbace4393fb757b2f917b30ccaf0728f3db8ed0d",
+    "passed": true,
+    "same_candidate_owner_used_for_both_new_feature_rows": true,
+    "same_edited_head_static_score": {
+      "joint": {
+        "fraction_denominator": "3298434220800000",
+        "fraction_numerator": "3298434179519369"
+      },
+      "objective": "mean(quality)/2+min(quality)/2",
+      "per_modality": {
+        "tuple": [
+          {
+            "fraction_denominator": "1",
+            "fraction_numerator": "1"
+          },
+          {
+            "fraction_denominator": "49939200",
+            "fraction_numerator": "49939199"
+          },
+          {
+            "fraction_denominator": "68717379600000",
+            "fraction_numerator": "68717379599999"
+          },
+          {
+            "fraction_denominator": "1",
+            "fraction_numerator": "1"
+          }
+        ]
+      },
+      "quality_is_exact_rational": true,
+      "soft_gradient_claimed": false
+    },
+    "scope": "synthetic selected-output acceptance only",
+    "score_calls": 4,
+    "static_payload_sha256": {
+      "tuple": [
+        "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+        "dd665d8b9c33a4567a2105be22e38563a585e1a9c84376df5ec93fd814309933",
+        "643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc",
+        "987a0152c553c831a335ebc91b50fe5acdeafaa2565d58edcfd5a1690ca7cb00"
+      ]
+    }
+  },
+  "math": {
+    "arithmetic": {
+      "attempted": 70290,
+      "counts": {
+        "add": 39636,
+        "divide": 2547,
+        "multiply": 28107
+      },
+      "intermediate_bits": 32768,
+      "maximum": 250000,
+      "scope": "explicit certificate/projection Fraction arithmetic only"
+    },
+    "farkas_certificates": 3,
+    "independent_reference": {
+      "exp_evaluations": 49,
+      "exp_requests": 52,
+      "exp_squarings": 140,
+      "exp_taylor_terms": 1536,
+      "log_point_evaluations": 0,
+      "log_requests": 0,
+      "log_series_evaluations": 0,
+      "log_series_terms": 0
+    },
+    "math_groups": 16,
+    "numeric_projection_calls": 12,
+    "solution_certificates": 13,
+    "text_closed_form_calls": 1
+  },
+  "passed": true,
+  "real_data_reads": 0,
+  "refusals": {
+    "explicit_arithmetic_prefixes": [
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 144,
+        "counts": {
+          "add": 72,
+          "divide": 0,
+          "multiply": 72
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 2,
+        "counts": {
+          "add": 1,
+          "divide": 0,
+          "multiply": 1
+        },
+        "intermediate_bits": 32768,
+        "maximum": 1,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      },
+      {
+        "attempted": 0,
+        "counts": {
+          "add": 0,
+          "divide": 0,
+          "multiply": 0
+        },
+        "intermediate_bits": 32768,
+        "maximum": 250000,
+        "scope": "explicit certificate/projection Fraction arithmetic only"
+      }
+    ],
+    "names": {
+      "tuple": [
+        "pcm_minus32768",
+        "bool_mode",
+        "float_target",
+        "inner_zero_guard",
+        "negative_metric",
+        "nonfinite_feature",
+        "short_feature",
+        "duplicate_row_id",
+        "ascii32",
+        "ascii127",
+        "text_extent",
+        "visible_text_changed",
+        "atanh_plus_one",
+        "atanh_minus_one",
+        "atanh_endpoint_bits",
+        "forged_solution",
+        "negative_dual",
+        "arithmetic_budget",
+        "materializer_changed_request",
+        "materializer_visible_offset"
+      ]
+    },
+    "new_head_forward_calls": 0,
+    "passed": 20
+  },
+  "role": "qualify",
+  "source_manifest_sha256": "5bc548a3238a68e143c56f5447f04a3f851fcab91481053e317ac910a05b09bf",
+  "training_updates": 0
+}
