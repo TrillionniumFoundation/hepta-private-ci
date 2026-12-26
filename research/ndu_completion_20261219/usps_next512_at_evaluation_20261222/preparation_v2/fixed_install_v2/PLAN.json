@@ -1,0 +1,198 @@
+{
+  "schema": "hepta.usps-next512.fixed-install.successor-plan.v2",
+  "source_only": true,
+  "actual": null,
+  "Root_review_complete": false,
+  "reason": "Original support H ended at missing EVALUATION_INPUTS.actual.json before any create; preserve that H and move only this exact file from the required-read set into the fixed O_EXCL create set.",
+  "parent_actual": {
+    "job_id": "1a2b003c589-d253-2b106",
+    "request_digest": "5b4b5a7846324f230ea0c5e8db1316a9a0ff31b28493b277e4b689498a4cd944",
+    "manifest_blob": "6888e8b9413fe8e39e914803012cca6bb2a8f085",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": 1533,
+    "stderr_eof": 0,
+    "write_attempts": 0,
+    "written": 0
+  },
+  "fixed_read_only": [
+    {
+      "name": "bootstrap.py",
+      "root": "source",
+      "bytes": 3560,
+      "sha256": "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b",
+      "read_only": true
+    },
+    {
+      "name": "CURRENT_PROFILE_1.json",
+      "root": "source",
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4",
+      "read_only": true
+    },
+    {
+      "name": "CURRENT_RUNTIME_ROOT_REVIEW.json",
+      "root": "source",
+      "bytes": 2670,
+      "sha256": "715fa746bef60930a323a44138293576b7f2dfbf27ec9b7f270750e11465a849",
+      "read_only": true
+    },
+    {
+      "name": "EPOCH_BINDINGS.json",
+      "root": "source",
+      "bytes": 1323,
+      "sha256": "6b9e6b432fe619e3af95884ee3887cc2335d6f2838b5608693d595c407044f89",
+      "read_only": true
+    }
+  ],
+  "fixed_create_only": [
+    {
+      "name": "EVALUATION_INPUTS.actual.json",
+      "root": "source",
+      "bytes": 2670,
+      "sha256": "91f31a2923062c2c1fb836d1dccea2cc18adc8fff5daf888b670f504135d4ca4",
+      "read_only": false
+    },
+    {
+      "name": "EXECUTION_PLAN.json",
+      "root": "source",
+      "bytes": 8771,
+      "sha256": "b7c078a9e2f33adf5c8e84a6dbc538b97fb0ef12d030742ce70562314c0795fc",
+      "read_only": false
+    },
+    {
+      "name": "next512_data.py",
+      "root": "source",
+      "bytes": 6109,
+      "sha256": "c6ba7b55021229691636e1af0ba5c26acd5d0866b82c23e03d90ddb44e4336fe",
+      "read_only": false
+    },
+    {
+      "name": "recovered_runtime.py",
+      "root": "source",
+      "bytes": 11678,
+      "sha256": "93abf140d802ba69e19d37690175f7b171811b0acb3b37582ec8f97004bf4ef6",
+      "read_only": false
+    },
+    {
+      "name": "rescore_arrays.py",
+      "root": "source",
+      "bytes": 7697,
+      "sha256": "571eaa2fb0031dbb345e66c9d36ef90c558278e0c4b6a5d2849bdd002108b16c",
+      "read_only": false
+    },
+    {
+      "name": "rescore_runtime.py",
+      "root": "source",
+      "bytes": 17066,
+      "sha256": "e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab",
+      "read_only": false
+    },
+    {
+      "name": "run_prepare_next512.py",
+      "root": "source",
+      "bytes": 19849,
+      "sha256": "66825059c9707bee66cd400114f2fb276f2bff32f0d9392901297bb28082d1a1",
+      "read_only": false
+    },
+    {
+      "name": "RUNTIME.json",
+      "root": "source",
+      "bytes": 9668,
+      "sha256": "dde3f6042758d77479a2da875f3380564de967b1cac6ee95e2e69c4d204c4dec",
+      "read_only": false
+    },
+    {
+      "name": "usps_next512_cases.py",
+      "root": "source",
+      "bytes": 5286,
+      "sha256": "1b908622395ade4ffe2518d162fde911af408b7f11956fa68a624be001a4aee0",
+      "read_only": false
+    },
+    {
+      "name": "usps_next512.py",
+      "root": "source",
+      "bytes": 8006,
+      "sha256": "aed93289c32687ad21c41ebe581a1713fe7f8eb7ba824262fc34386a822a6ad0",
+      "read_only": false
+    },
+    {
+      "name": "usps_train_inputs.py",
+      "root": "source",
+      "bytes": 6989,
+      "sha256": "ea9f01256a4055c3500fef579d04ce83fdcdcf64ffba929551b920aeae0eab67",
+      "read_only": false
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "root": "source",
+      "bytes": 2510,
+      "sha256": "0193622e42e50c09075a0db55b7a0036d45c1ceadf71f024fedeabed7a66a9a1",
+      "read_only": false
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "root": "source",
+      "bytes": 3116,
+      "sha256": "7ebf122f10d64ec711a69458bf25b416cae5574e1aa34359f3efbd5e51291318",
+      "read_only": false
+    },
+    {
+      "name": "AUTH_prepare_next512_v2.json",
+      "root": "base",
+      "bytes": 2305,
+      "sha256": "4a13e1f32f891e7bfb28c0557efe77d2fd5a3749d7762b6ff41a8da739ec36be",
+      "read_only": false
+    }
+  ],
+  "stdin": {
+    "bytes": 149739,
+    "sha256": "c1fc81520cc577e3401e7d5e8f21a5979fd7d1930ad5b42aa19fed14e4f9fe88"
+  },
+  "limits": {
+    "H_seconds": 120,
+    "work_seconds": 100,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "stdin_cap": 196608,
+    "all_read_requested_cap": 1048576,
+    "normal_requested": 564555,
+    "normal_returned": 517649,
+    "read_call_cap": 128,
+    "normal_read_calls": 37,
+    "open_cap": 64,
+    "normal_opens": 48,
+    "stat_cap": 256,
+    "normal_stats": 162,
+    "file_write_cap": 262144,
+    "file_write_bytes": 111720,
+    "create_attempt_cap": 14,
+    "write_call_cap": 64,
+    "file_fsync": 14,
+    "directory_fsync": 14,
+    "stdout_cap": 65536,
+    "maximum_file_plus_stdout": 177256
+  },
+  "delta": {
+    "hunks": 6,
+    "added": 10,
+    "removed": 10,
+    "forward_full_equal": true,
+    "reverse_full_equal": true
+  },
+  "preserved": {
+    "same_scientific_17_payloads": true,
+    "same_approved_AUTH_bytes": true,
+    "same_scientific_request": true,
+    "same_source_target_root": true,
+    "overwrites": false,
+    "unlink": false,
+    "mkdir": false,
+    "payload_import": false,
+    "model": false,
+    "automatic_retry": false,
+    "original_support_H_replayed": false
+  },
+  "request": "Exact proposed request needs Root approval. New support v2 key identifies this explicit successor, not a replay of the original failed support H. Scientific H remains unattempted until all18 actual pins/terminal/EOF are closed."
