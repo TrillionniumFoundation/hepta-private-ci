@@ -1,0 +1,135 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_bridge_route_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  size:usize = buffer.len(input)
+  n:usize = buffer.len(output)
+  one:usize = const() {"value":1}
+  high:usize = const() {"value":32768}
+  offset:usize = const() {"value":197}
+  stride:usize = const() {"value":4}
+  body:usize = int.mul.wrap(n,stride)
+  expected:usize = int.add.wrap(offset,body)
+  lo:bool = compare.ge(n,one)
+  hi:bool = compare.le(n,high)
+  range_ok:bool = bool.and(lo,hi)
+  shape_ok:bool = compare.eq(size,expected)
+  enough:bool = bool.and(range_ok,shape_ok)
+  branch enough header(input,output,size) bad_length()
+block header(hi0:readbuf,ho:mutbuf,hs:usize)
+  h0:usize = const() {"value":0}
+  h4:usize = const() {"value":4}
+  h5:usize = const() {"value":5}
+  magic:u64 = call(hi0,h0,h4) {"function":"hr_read"}
+  fmt:u64 = const() {"value":826757698}
+  intent:u8 = buffer.load(hi0,h4)
+  max_id:u8 = const() {"value":2}
+  marker:bool = compare.eq(magic,fmt)
+  legal:bool = compare.le(intent,max_id)
+  valid:bool = bool.and(marker,legal)
+  branch valid weights(hi0,ho,hs,h5,intent) bad_header()
+block weights(wi:readbuf,wo:mutbuf,ws:usize,wp:usize,wd:u8)
+  w4:usize = const() {"value":4}
+  raw:u64 = call(wi,wp,w4) {"function":"hr_read"}
+  ceiling:u64 = const() {"value":268435456}
+  bound:bool = compare.le(raw,ceiling)
+  wn:usize = int.add.wrap(wp,w4)
+  branch bound wnext(wi,wo,ws,wn,wd) bad_weight()
+block wnext(vi:readbuf,vo:mutbuf,vs:usize,vp:usize,vd:u8)
+  endw:usize = const() {"value":197}
+  wdone:bool = compare.eq(vp,endw)
+  branch wdone validate(vi,vo,vs,vp,vd) weights(vi,vo,vs,vp,vd)
+block validate(ci:readbuf,co:mutbuf,cs:usize,cp:usize,cd:u8)
+  c4:usize = const() {"value":4}
+  c3:usize = const() {"value":3}
+  last:usize = int.add.wrap(cp,c3)
+  schema:u8 = buffer.load(ci,cp)
+  bits:u8 = buffer.load(ci,last)
+  bit7:u8 = const() {"value":128}
+  schema_max:u8 = const() {"value":2}
+  bias:bool = compare.ge(bits,bit7)
+  allowed:bool = compare.le(schema,schema_max)
+  accepted:bool = bool.and(bias,allowed)
+  cn:usize = int.add.wrap(cp,c4)
+  branch accepted cnext(ci,co,cs,cn,cd) bad_row()
+block cnext(ki:readbuf,ko:mutbuf,ks:usize,kp:usize,kd:u8)
+  start:usize = const() {"value":197}
+  zero:usize = const() {"value":0}
+  complete:bool = compare.eq(kp,ks)
+  branch complete route(ki,ko,ks,start,kd,zero) validate(ki,ko,ks,kp,kd)
+block route(ri:readbuf,ro:mutbuf,rs:usize,rp:usize,rd:u8,rj:usize)
+  current:u8 = buffer.load(ri,rp)
+  edited:bool = compare.eq(current,rd)
+  r1:usize = const() {"value":1}
+  r3:usize = const() {"value":3}
+  r4:usize = const() {"value":4}
+  payload:usize = int.add.wrap(rp,r1)
+  vector:u64 = call(ri,payload,r3) {"function":"hr_read"}
+  rn:usize = int.add.wrap(rp,r4)
+  prior:usize = const() {"value":5}
+  adapted:usize = const() {"value":101}
+  first:u8 = const() {"value":0}
+  second:u8 = const() {"value":2}
+  empty:u64 = const() {"value":0}
+  branch edited dot(ri,ro,rs,rn,rd,rj,vector,adapted,second,empty,empty) dot(ri,ro,rs,rn,rd,rj,vector,prior,first,empty,empty)
+block dot(di:readbuf,do0:mutbuf,ds:usize,dp:usize,dd:u8,dj:usize,dv:u64,dw:usize,dc:u8,du:u64,dt:u64)
+  d4:usize = const() {"value":4}
+  unit:u64 = const() {"value":1}
+  off:u64 = const() {"value":134217728}
+  weight:u64 = call(di,dw,d4) {"function":"hr_read"}
+  bit:u64 = bit.and(dv,unit)
+  term:u64 = int.mul.wrap(weight,bit)
+  shift:u64 = int.mul.wrap(off,bit)
+  sum:u64 = int.add.wrap(du,term)
+  threshold:u64 = int.add.wrap(dt,shift)
+  next_word:u64 = int.shr.checked(dv,unit)
+  dn:usize = int.add.wrap(dw,d4)
+  final:bool = compare.eq(dv,unit)
+  branch final decide(di,do0,ds,dp,dd,dj,dc,sum,threshold) dot(di,do0,ds,dp,dd,dj,next_word,dn,dc,sum,threshold)
+block decide(ai:readbuf,ao:mutbuf,as0:usize,ap:usize,ad:u8,aj:usize,ac:u8,av:u64,at:u64)
+  inc:u8 = const() {"value":1}
+  positive:bool = compare.gt(av,at)
+  tool:u8 = int.add.wrap(ac,inc)
+  branch positive emit(ai,ao,as0,ap,ad,aj,tool) emit(ai,ao,as0,ap,ad,aj,ac)
+block emit(ei:readbuf,eo:mutbuf,es:usize,ep:usize,ed:u8,ej:usize,ec:u8)
+  _ = buffer.store(eo,ej,ec)
+  step:usize = const() {"value":1}
+  en:usize = int.add.wrap(ej,step)
+  done:bool = compare.eq(ep,es)
+  branch done finish() route(ei,eo,es,ep,ed,en)
+block finish()
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad_length()
+  err0:u32 = const() {"value":100}
+  ret(err0)
+block bad_header()
+  err1:u32 = const() {"value":101}
+  ret(err1)
+block bad_weight()
+  err2:u32 = const() {"value":102}
+  ret(err2)
+block bad_row()
+  err3:u32 = const() {"value":103}
+  ret(err3)
+end
+
+fn hr_read(input:readbuf, offset:usize, width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf, offset:usize, width:usize)
+  zero:usize = const() {"value":0}
+  empty:u64 = const() {"value":0}
+  jump loop(input,offset,width,zero,empty,empty)
+block loop(li:readbuf,lp:usize,lw:usize,ln:usize,ls:u64,lv:u64)
+  raw:u8 = buffer.load(li,lp)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  part:u64 = int.shl.checked(byte,ls)
+  value:u64 = bit.or(lv,part)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ln,one)
+  next_at:usize = int.add.wrap(lp,one)
+  eight:u64 = const() {"value":8}
+  next_shift:u64 = int.add.wrap(ls,eight)
+  done:bool = compare.eq(next,lw)
+  branch done finish(value) loop(li,next_at,lw,next,next_shift,value)
+block finish(result:u64)
+  ret(result)
+end
