@@ -106,3 +106,483 @@
      "loader": "Fresh actual whole-file SHA/size for the exact canonical ROG ld-linux path. No old host inference; the three other named libc/libm/libgcc pins remain the accepted current compiler epoch."
    },
    "Root_terminal_exact_keys": [
+@@ -110,30 +110,30 @@
+     {
+       "sequence": 6,
+       "tool": "h_hia_context",
+-      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-context"
++      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-context"
+     },
+     {
+       "sequence": 7,
+       "tool": "h_hia_candidate",
+-      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-candidate"
++      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-candidate"
+     },
+     {
+       "sequence": 8,
+       "tool": "h_hia_verify",
+-      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-verify-core"
++      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-verify-core"
+     },
+     {
+       "sequence": 9,
+       "tool": "h_hia_emit",
+-      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-emit"
++      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-emit"
+     },
+     {
+       "sequence": 10,
+       "tool": "h_hia_verify",
+-      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-verify-native"
++      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-verify-native"
+     }
+   ],
+-  "cycle_rule": "Finish and retain the ten original HIA operations first. Publish original reports/ELF, assemble the read-only accepted input, then fill four AUTH.hia slots and approve this separate Rust stage. Neither AUTH nor a synthetic pre-existing record is required to create HIA's own original context.",
++  "cycle_rule": "Keep the original five completed retentions and expired v1 context/candidate/rejected Core verification. Execute only new v2 operations6–10 under the separately frozen1800000ms orchestration context; no retention or failed identity is repeated. After all five new operations complete, publish one final commit containing all ten raw report files and all original transport; only then assemble HIA_ACCEPTED, fill four AUTH.hia actual slots and authorize this distinct Rust stage.",
+   "semantics": {
+     "HIA_mutations_in_runner": 0,
+     "HIA_evaluate_in_runner": 0,
+@@ -147,5 +147,77 @@
+   },
+   "failure": "Any unknown, nonproved, incomplete, mismatched, missing or oversized member stops before workspace preparation/Cargo. Preserve the original request/key and unknown chain. Never borrow earlier at_q52 references.",
+   "complete_raw_origin_read_by_this_runner": false,
+-  "scope": "This is an explicit provenance projection. Root independently validates and publishes the complete original transport; this runner additionally validates every full worker report, exact request/source/link, and current local ELF/runtime before and after."
++  "scope": "This is an explicit provenance projection. Root independently validates and publishes the complete original transport; this runner additionally validates every full worker report, exact request/source/link, and current local ELF/runtime before and after.",
++  "context_successor": {
++    "epoch": 2,
++    "reused_sequences": [
++      1,
++      2,
++      3,
++      4,
++      5
++    ],
++    "new_call_sequences": [
++      6,
++      7,
++      8,
++      9,
++      10
++    ],
++    "retained_publication": "ab190cee0c95786a977a15b23a99777ebe32984a",
++    "previous_rejection": {
++      "publication": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1",
++      "root_review": {
++        "blob_sha": "3089972a0aab0f6a872073552e650899f7e7de82",
++        "bytes": 2070,
++        "sha256": "eed82effef0ca42a27d07adbd219038ae4d619d8fc26e9926670bdcaafc2db5e",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_rejection_ROOT.json",
++        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
++      },
++      "worker_report": {
++        "blob_sha": "49adfc80b193027a9d8ed106f7fc78968fa02d57",
++        "bytes": 812,
++        "sha256": "6e0ea69ac933deeced4c0ef1074876694ef0c9ce58a78866720ef6b0b5ba155f",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_report.json",
++        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
++      },
++      "response_status": "rejected",
++      "error": {
++        "code": "E_HIA_BUDGET",
++        "details_artifact": null,
++        "message": "context total wall budget has expired",
++        "phase": "context",
++        "retry_action": "correct_input"
++      },
++      "operation": {
++        "host": "x230",
++        "job_id": "1a2b18fab84-d253-2e08b",
++        "report_artifact": null,
++        "request_sha256": "66b9ab594d43faebc0d73dbe42c130155a684939576a9c83a1ad61a7f2703a1a"
++      },
++      "previous_max_total_wall_ms": 300000,
++      "core_equivalence_proved": false,
++      "new_native_evaluations": 0
++    },
++    "previous_context": {
++      "id": "ctx-9c3f63e805c049f283a15c68bf441c0b",
++      "sha256": "7fd2fd4928630763bd3ff3bae87a040770a4bbbb6c12dbec2af148bfd6dfa295"
++    },
++    "previous_candidate": {
++      "id": "a-ddc09dde4b8d4f1ca8a60118d5d2fa71",
++      "sha256": "aad5d5e63ece7479c198e202abbc55208636706dc6d1cd166a32fbcbb41279d8",
++      "uri": "hia://artifacts/35affb95604146e99c77d3432415ec0b"
++    },
++    "budget": {
++      "max_candidates": 1,
++      "max_memory_bytes": "268435456",
++      "max_model_tokens": 0,
++      "max_native_wall_ms": 60000,
++      "max_total_wall_ms": 1800000,
++      "cost_policy": {
++        "$bind": "retained.cost_policy"
++      }
++    },
++    "publication_rule": "AUTH.hia.publication is one final normal commit that contains the exact unchanged five old report paths and all five newly completed operation files. Each origin is read at that final commit. It does not change the original publication or report bytes."
++  }
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -176,8 +176,8 @@
+     "Python_validation": "Up to80 independent unsigned reference comparisons, 87 bounded JSON parses, ordered tuple and 15-vector/log comparisons; complete JSON formatting/hash/read/stat/canonicalization costs remain additional."
+   },
+   "read_accounting": {
+-    "source_bytes": 2272047,
+-    "one_input_sweep_cap": 12716025,
++    "source_bytes": 2286008,
++    "one_input_sweep_cap": 12729986,
+     "profile_per_endpoint": 727040806,
+     "terms": [
+       {
+@@ -186,7 +186,7 @@
+       },
+       {
+         "scope": "all_51_full_input_roles_twice",
+-        "bytes": 25432050
++        "bytes": 25459972
+       },
+       {
+         "scope": "two_full_original_compiler_snapshots",
+@@ -237,11 +237,11 @@
+         "bytes": 1048576
+       }
+     ],
+-    "normal_controlled_read_upper_bytes": 3186828551,
++    "normal_controlled_read_upper_bytes": 3186856473,
+     "cap": 8589934592,
+-    "remaining": 5403106041,
++    "remaining": 5403078119,
+     "calls": {
+-      "regular_complete_block_read_bound": 65218,
++      "regular_complete_block_read_bound": 65224,
+       "explicit_hard_cap": 200000,
+       "short_read_note": "The normal-count calculation assumes ordinary complete block reads. Short reads are not retried beyond the original remaining 200000-call gate; exhaustion remains a failure.",
+       "bootstrap_reserved": 32,
+@@ -261,9 +261,9 @@
+     "dynamic_library_paging": null
+   },
+   "disk": {
+-    "root": "Only new isolated run_v1 workspace/vendor/cargo_home/target/tmp/evidence",
++    "root": "Only new isolated run_v2 workspace/vendor/cargo_home/target/tmp/evidence",
+     "new_bytes_cap": 2147483648,
+-    "source_and_approved_ELF_outside_meter": "Fixed source_v1 and AUTH are separately inventoried; no unmetered generated outputs are allowed.",
++    "source_and_approved_ELF_outside_meter": "Fixed source_v2 and transport_v2 files, plus the one unchanged compiled-in source_v1 ELF pathname, are complete inventoried inputs. The ELF must be newly created from the second-context proved artifact; no existing file is overwritten.",
+     "sampling": "Reuse original bounded full-scan meter and strict before/after, not a continuous no-overshoot guarantee.",
+     "old_tree_or_target_mutation": false
+   },
+@@ -275,7 +275,7 @@
+     "net_bytes": 34755,
+     "full_changed_file_bytes": 60955,
+     "new_native_sources": 10,
+-    "source_input_bytes": 2272047,
++    "source_input_bytes": 2286008,
+     "source_freeze_bytes": 12756,
+     "old_tree_or_cache_writes": false
+   },
+@@ -318,5 +318,24 @@
+     "Old generator618",
+     "Any previous Owner qualification"
+   ],
+-  "reserved_vs_actual": "Reserved bytes/time/calls are upper bounds, not expenditures. Failure prefixes and unknown post-interruption work remain distinct from observed completed ledgers."
++  "reserved_vs_actual": "Reserved bytes/time/calls are upper bounds, not expenditures. Failure prefixes and unknown post-interruption work remain distinct from observed completed ledgers.",
++  "context_epoch_delta": {
++    "source_payload_bytes": 13961,
++    "explicit_endpoint_read_bytes": 27922,
++    "conservative_normal_block_calls": 6,
++    "metadata_cap_changed": false,
++    "Rust_or_Owner_limits_changed": false,
++    "HIA_budget_field": "max_total_wall_ms",
++    "previous_HIA_total_wall_ms": 300000,
++    "new_HIA_total_wall_ms": 1800000,
++    "remaining_HIA_budget": {
++      "max_native_wall_ms": 60000,
++      "max_memory_bytes": "268435456",
++      "max_candidates": 1,
++      "max_model_tokens": 0
++    },
++    "new_HIA_calls": 5,
++    "reused_retentions": 5,
++    "extra_semantics": "Five bounded full-report/operation/origin comparisons, context/candidate identity exclusions and small provenance serialization. No new model, training, FFI, Owner or Rust case. The additional comparison/serialization CPU has no physical-price claim."
++  }
+ }
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,6 +1,6 @@
+-# HIA portfolio Rust80：隔离执行薄外层
++# HIA portfolio Rust80：第二 context 的最小隔离后继
+ 
+-本包只提供待审核源码。它将已冻结的 HIA 五个 u64 参数选择器接到原 safe Rust 两输出 portfolio owner，另起一次构建与四个精确测试。没有执行 Python、Rust、HIA、模型或宿主命令；没有改任何正常 ref。新的 ELF、原 HIA 完成证据、加载器身份和 Rust 实际结果继续为空。
++本包是对 5af4b7b50b503d8eb01ead54d92449a39113e863 的最小源码后继。旧五次 retention 已真实完成，旧 context 的 Core 验证因编排总墙时过期而 rejected，完整原件保留；这里没有将它写成通过。只有新 context/candidate/verify/emit/verify 五步待 Root 实际完成。新的 ELF、加载器身份和 Rust80 结果仍为空。本文与候选未执行 Python、Rust、HIA、模型或宿主命令；没有改正常 ref。
+ 
+ ## 1. 原有成果与本轮范围
+ 
+@@ -16,15 +16,16 @@
+ 
+ | 域 | 合同 |
+ |---|---|
+-| source_v1 | Root 按 map create-only 物化十个固定 UTF-8 payload、freeze 和批准后的新 ELF；runner 仅读。 |
+-| transport_v1 | Root 提供 AUTH.json 与 HIA_ACCEPTED.json；runner 仅读。 |
+-| run_v1 | runner create-only 新建；只在此创建 workspace、vendor、cargo_home、target、tmp 和证据。 |
++| source_v2 | Root 按 map create-only 物化十个固定 UTF-8 payload 与 freeze；runner 仅读。 |
++| source_v1/libpen_portfolio_select_v1.so | 原 Rust loader 编译期固定路径。只允许 Root 在该路径尚不存在时写入第二 context 新生成、完整证明且批准的 ELF；不复用旧 ELF、不覆盖任何文件。 |
++| transport_v2 | Root 提供 AUTH.json 与 HIA_ACCEPTED.json；runner 仅读。 |
++| run_v2 | runner create-only 新建；只在此创建 workspace、vendor、cargo_home、target、tmp 和证据。 |
+ | 原 portfolio / point / trace / Native35 | 不写、不复制旧 target、不重放旧测试。 |
+ | 原 24 个 .crate | 原锁 checksum 完整读取，展开到新的私有 vendor；不下载、不改旧 cache。 |
+ 
+ 183 个父文件、1,987,197 B，变为 186 个文件、2,021,952 B。五个完整目标共 60,955 B，其中两替换、三新增，净增 34,755 B。原候选 map 的 delta_bytes=60955 是五个全文总量；本包不将它叫作净增。loader 使用原 inline 目标和 6cd73156… 全文字节，不依据旧 source_name 中不存在的 _v2 别名去找文件。
+ 
+-四个 source bundle 中 01、02、04 原字复用，只改 03。prepare 的唯一语义变化是 183/1987197 到 186/2021952；必须在任何 workspace 写入前完整核定四个 bundle、唯一路径、mode、SHA、完整目录和原 Cargo.lock。原三个 crate、全部 default features、ci-test、offline、locked、-j1 和原依赖集合不变。
++相对本次父 Rust80 包，四个 source bundle、prepare 与 checks 全部原字复用。父包相对 portfolio 的树变化是 183/1987197 到 186/2021952；必须在任何 workspace 写入前完整核定四个 bundle、唯一路径、mode、SHA、完整目录和原 Cargo.lock。原三个 crate、全部 default features、ci-test、offline、locked、-j1 和原依赖集合不变。
+ 
+ ## 3. 新 HIA 原件准入
+ 
+@@ -32,7 +33,7 @@
+ 
+ 异步协议另见 de1474b656f59eb514c73f19c65b018917cb3d15。accepted 只代表收到 original operation；必须沿该 host/job_id 读取 status 和 stdout/stderr 的独立 cursor，保留完整 bytes_hex、双 EOF 与 terminal/durable/complete 证据。tool report 的 report.response.result.build_receipt 才能投影为本地 build.receipt。Core/native 验证分别投影 result.verification_receipt，不能取整份 response。
+ 
+-Root 完成十条原请求后，将完整 worker report 与精确 typed request 汇成 HIA_ACCEPTED.json。每条同时保存原 operation、Root 明示的 terminal normalization 以及完整原 completion 的 publication/path/pin。原 status/read 运输由 Root 完整核验并出版；runner 消费完整 report 投影与固定原件来源，不把 normalization 说成它自行检查过宿主。模板所有这些实际字段均为 null。
++Root 保留五条已经完成的 retention，再仅调用五条新的 v2 请求，将十份完整 worker report 与精确 typed request 汇成 HIA_ACCEPTED.json。每条同时保存原 operation、Root 明示的 terminal normalization 以及原 report 的 publication/path/pin。AUTH.hia.publication 是包含全部十个文件的最终正常 commit；前五份 report 仍保留原路径、完整字节及 ab190cee0c95786a977a15b23a99777ebe32984a 的首次出处。binding 将它们与固定 plan 中的完整 report、operation、path/pin 逐项相等比较，不能重新 retention 后替换身份。原 status/read 运输由 Root 完整核验并出版；runner 不把 normalization 说成它自行检查过宿主。模板的未来实际字段保持 null。
+ 
+ 准入逐项核：
+ 
+@@ -46,6 +47,14 @@
+ 
+ 完整新 HIA report 文件上限 1 MiB、ELF 上限 262,144 B、ld-linux 上限 1 MiB。任何缺失、unknown、非 proved、字段/身份不符或超帽，在 prepare/Cargo 前失败。原 proof 明示 execution_authority_granted=false/global_safety_proved=false；真正执行许可来自 Root 的本轮 AUTH，有限资格也不会变成一般安全证明。
+ 
++### 3.1 明确的第二 context
++
++旧失败完整出版为 cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1。原 operation8 是 x230/1a2b18fab84-d253-2e08b：进程运输完成而 worker response 为 rejected E_HIA_BUDGET，消息为 context total wall budget has expired。旧 300000 ms context、candidate、请求及失败原件均保留，Core proof/native 尚未完成。
++
++本次唯一 HIA 数值变化是 max_total_wall_ms 从 300000 变为 1800000 ms，明确用于原工具链操作之间的编排等待。max_candidates=1、max_memory_bytes="268435456"、max_model_tokens=0、max_native_wall_ms=60000 均原字。五个新 key 固定为 ndu-pen-portfolio-hia-282018167c22-v2-context / -candidate / -verify-core / -emit / -verify-native。第一至第五请求的原 key 与内容不动且不可重派。第六至第十全部使用实际新 context/candidate/receipts 的别名；新的 context 和 candidate ID 不能等于旧失败链。后续 proof 仍严格绑定同一新 context/candidate/base/ELF/build，不允许混接旧 Core proof。
++
++原十槽是消费顺序，不代表十次新调用。新增五次 HIA 操作由 Root 单独调度；本 Rust runner 的 HIA 调用数始终为零。源级历史只读固定事实与完整 pin，未预填新成功。原 worker profile aggregate 保持 697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d，与具体 component profile 分列。
++
+ ## 4. 唯一六条原 Owner 命令
+ 
+ | 顺序 | 命令 | 子限额 |
+@@ -73,9 +82,9 @@
+ 
+ ## 6. 有限预算与收尾
+ 
+-外层 H 600 s，work 540 s，final 580 s；内存 8 GiB，CPU 200%。单命令上限之和是 550 s，但每次实际 deadline=min(命令上限,共享 work)，没有额外十秒。原采样式 run_v1 2 GiB 磁盘门、每次完整有界扫描以及首末 strict scan 保持；它不是连续无超调保证。source_v1/transport 的固定输入另有全文清单，不允许借此写未声明生成物。
++外层 H 600 s，work 540 s，final 580 s；内存 8 GiB，CPU 200%。单命令上限之和是 550 s，但每次实际 deadline=min(命令上限,共享 work)，没有额外十秒。原采样式 run_v2 2 GiB 磁盘门、每次完整有界扫描以及首末 strict scan 保持；它不是连续无超调保证。source_v2/transport_v2 及固定 source_v1 ELF 的输入另有全文清单，不允许借此写未声明生成物。
+ 
+-完整受控正常读取保守上界为 3,186,828,551 B，小于原 8 GiB。两个 compiler snapshot 各 727,040,806 B，包含 97 个实际对象、12 个 fixed/manifest 的重复完整读取和 TOOL_PLAN。还计入两个完整输入端点、源树/vendor 三次、512 MiB artifact 两端、全部 Owner 流/receipt/直接返回 stdout、最终 inventory/readback 和新 Rust fd。每个 FFI 进程启动前从同一个 read/call 帽预约 3×(ELF_BYTES+1) 与 32 calls；bootstrap 与原 Owner 直接读的 calls 也预约。正常完整块读取的保守计数为 65,218；短读仍由 200,000 硬门截断。
++完整受控正常读取保守上界为 3,186,856,473 B，小于原 8 GiB。两个 compiler snapshot 各 727,040,806 B，包含 97 个实际对象、12 个 fixed/manifest 的重复完整读取和 TOOL_PLAN。还计入两个完整输入端点、源树/vendor 三次、512 MiB artifact 两端、全部 Owner 流/receipt/直接返回 stdout、最终 inventory/readback 和新 Rust fd。每个 FFI 进程启动前从同一个 read/call 帽预约 3×(ELF_BYTES+1) 与 32 calls；bootstrap 与原 Owner 直接读的 calls 也预约。正常完整块读取的保守计数为 65,224；短读仍由 200,000 硬门截断。
+ 
+ 上述上界针对固定输入、普通正常读取；变更/超大文件或短读不会得到扩大的失败预算。剩余额度不足时保留已写前缀与 first error，H 非零。它不是 Cargo、操作系统 page-in 或动态加载的总物理 I/O 认证。
+ 
+@@ -85,6 +94,6 @@
+ 
+ ## 7. Root 的后续步骤
+ 
+-先完成原 HIA 十操作和 ELF 取回，按 ACTUAL_INPUT_CONTRACT 固定四个新实际槽。原科学程序或机器证据有不确定时停下，保留原 key/原件，不制造新的替代记录。然后正常发布源、批准 AUTH.source_publication/approved、create-only 物化十一源文件、AUTH、HIA_ACCEPTED 和 ELF，共十四个新输入文件，全部全文读回。最后只用 REQUEST.root.json 的唯一 key 启动本隔离资格。
++先完成新 context 的五步和 ELF 取回，将旧五份完整 retention 与新五份报告按 ACTUAL_INPUT_CONTRACT 汇合，填四个新 AUTH.hia 实际槽。原科学程序或机器证据不确定时保留原 key/原件；不得重放旧失败 identity。随后正常发布此 v2 源，批准 AUTH.source_publication/approved，按 map create-only 物化十一源文件、AUTH、HIA_ACCEPTED 和指定原路径的 ELF，共十四文件，全部全文读回。最后只用 REQUEST.root.json 的 v2 唯一 key 启动本隔离资格。
+ 
+-本包的新 HIA 实际、Rust 编译、4 case、80 FFI 与物理代价均未填写。新的成功只能来自这一次独立实际链。
++本后继的十个静态 payload 共 2,286,008 B，比父包增加 13,961 B；输入两端额外 27,922 B，正常 read-call 另保守预约 6 次。所有硬帽、51 输入角色、186 文件树、四个测试、80 FFI、六原 Owner、15 维计量不变。新 HIA 五步、Rust 编译、4 case、80 FFI 与物理代价均未填写；新的成功只能来自独立实际链。
+--- a/MATERIALIZATION_MAP.json
++++ b/MATERIALIZATION_MAP.json
+@@ -1,35 +1,35 @@
+ {
+   "schema": "hepta.pen-hia.materialization-map.v1",
+-  "status": "source_only_pending_actual_HIA_and_Root_approval",
++  "status": "source_only_second_context_pending_actual_and_Root_approval",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+-  "proposed_prefix": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/rust_execution_v1",
++  "proposed_prefix": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/rust_execution_v2",
+   "paths": {
+     "root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1",
+-    "output_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v1/AUTH.json",
+-    "workspace": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/workspace",
+-    "vendor": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/vendor",
+-    "cargo_home": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/cargo_home",
+-    "target": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v1/target",
++    "source_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2",
++    "output_root": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2",
++    "authority": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v2/AUTH.json",
++    "workspace": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/workspace",
++    "vendor": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/vendor",
++    "cargo_home": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/cargo_home",
++    "target": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/run_v2/target",
+     "original_runtime_source": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1"
+   },
+   "static_source_files": [
+     {
+       "name": "run_pen_hia.py",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/run_pen_hia.py",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/run_pen_hia.py",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+-        "blob_sha": "88a1893ca1e0af63f4e948b62624dc620aea2033",
++        "blob_sha": "df88567cd182677f75c9f5876ea39787530f1b8b",
+         "bytes": 28596,
+-        "sha256": "3f07c8ab58be9d40ef801c5c5eb9cdebbe6056b395be1bc035957e555dd9d91c"
++        "sha256": "2c5b1f8b0ae8eb5318e106b4442c79bf4eecd5d09a8c5a8bdbf1cdf6fabdcee3"
+       },
+       "reuse_original_bytes": false
+     },
+     {
+       "name": "pen_prepare.py",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/pen_prepare.py",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/pen_prepare.py",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+@@ -37,11 +37,11 @@
+         "bytes": 11856,
+         "sha256": "54452f67512b1a20edcf1e80ead9347ea1a37820c06f28b64596b2f5c5f12eaa"
+       },
+-      "reuse_original_bytes": false
++      "reuse_original_bytes": true
+     },
+     {
+       "name": "pen_checks.py",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/pen_checks.py",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/pen_checks.py",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+@@ -49,47 +49,47 @@
+         "bytes": 24444,
+         "sha256": "12dea02acd1b5a1f95b38accb770df425fa8fb971dae2b2aa466dff643fc850a"
+       },
+-      "reuse_original_bytes": false
++      "reuse_original_bytes": true
+     },
+     {
+       "name": "hia_binding.py",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/hia_binding.py",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/hia_binding.py",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+-        "blob_sha": "3789deb632023da7db89012586d85954e3f0fa2b",
+-        "bytes": 13036,
+-        "sha256": "5344da87de5bbcd60b9acbeece6084c1a75fc80751204a0c03bd8c63df72798c"
++        "blob_sha": "5c6fdc9d0196a28323dc42425e5c6eba474d8bd5",
++        "bytes": 14154,
++        "sha256": "b019623cb29f5f4276bdb9b7362981d2ba1ea1b355b90f5f07f761fa8aeab892"
+       },
+       "reuse_original_bytes": false
+     },
+     {
+       "name": "PEN_PLAN.json",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/PEN_PLAN.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/PEN_PLAN.json",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+-        "blob_sha": "0a5357ef97b830f5450eba83ca18875404f2077a",
+-        "bytes": 72012,
+-        "sha256": "87f20d1a7a0bc05568a93fccf194259488acfab39da166e68db7996f3bd326db"
++        "blob_sha": "73d7c9848567318cfa28c4b14eabfc81fe56dc5e",
++        "bytes": 84854,
++        "sha256": "e7381898d8d53cfe133416b43087d1c38a584e64ffb059c6aeb04e3603994abd"
+       },
+       "reuse_original_bytes": false
+     },
+     {
+       "name": "HIA_REQUEST_TEMPLATES.json",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/HIA_REQUEST_TEMPLATES.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/HIA_REQUEST_TEMPLATES.json",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+-        "blob_sha": "1d047f7d0440c4798ccba3872641aa3a487b9ed6",
+-        "bytes": 9487,
+-        "sha256": "5e83c806bcdb7df1cfad34294323a18e48b26584bfe19243a2332274a56d1b9f"
++        "blob_sha": "c65f7213aa62335accfaecddba381859e9827470",
++        "bytes": 9488,
++        "sha256": "37e37b29042606ae127af2e4687b83ecdcafc555521cf1a5e249da5f9b319dea"
+       },
+-      "reuse_original_bytes": true
++      "reuse_original_bytes": false
+     },
+     {
+       "name": "SOURCE_BUNDLE_01.json",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/SOURCE_BUNDLE_01.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/SOURCE_BUNDLE_01.json",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+@@ -101,7 +101,7 @@
+     },
+     {
+       "name": "SOURCE_BUNDLE_02.json",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/SOURCE_BUNDLE_02.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/SOURCE_BUNDLE_02.json",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+@@ -113,7 +113,7 @@
+     },
+     {
+       "name": "SOURCE_BUNDLE_03.json",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/SOURCE_BUNDLE_03.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/SOURCE_BUNDLE_03.json",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+@@ -121,11 +121,11 @@
+         "bytes": 598653,
+         "sha256": "7098c456bc011d21defa1fc2378e9a8c80bc834192815b3e194ae433825e08c0"
+       },
+-      "reuse_original_bytes": false
++      "reuse_original_bytes": true
+     },
+     {
+       "name": "SOURCE_BUNDLE_04.json",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/SOURCE_BUNDLE_04.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/SOURCE_BUNDLE_04.json",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+@@ -137,13 +137,13 @@
+     },
+     {
+       "name": "SOURCE_FREEZE.json",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/SOURCE_FREEZE.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/SOURCE_FREEZE.json",
+       "mode": "100644",
+       "operation": "create_only",
+       "source": {
+-        "blob_sha": "97c315dc4ce364c4f80a67449b1bb67ccbe89b37",
++        "blob_sha": "cf9ef602fbd51013231f9c78881a74bbc7720c85",
+         "bytes": 12756,
+-        "sha256": "145e2c0fe3b2771d4b74379d90be2c09ee06dafc97965389e33e9b0ec1d227cd"
++        "sha256": "707c8bfa916500f0727f7bd34dabdb91b8724167d346d5e859f3d7b556bce20c"
+       },
+       "reuse_original_bytes": false
+     }
+@@ -151,11 +151,11 @@
+   "dynamic_create_only_files": [
+     {
+       "name": "AUTH.json",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v1/AUTH.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v2/AUTH.json",
+       "source_template": {
+-        "blob_sha": "609d698b9d61d951364e99c9ace5328a3ad313d7",
++        "blob_sha": "03b65452fa394d313fd02cf79e5404f84838ec28",
+         "bytes": 2889,
+-        "sha256": "2cb151f5bd5fa3c78db5ab651a4fb0987fa914fe2a78721d9ff74bf4ffd8427b"
++        "sha256": "47efc58e31fb1d94f63d656c1bd8b9825912094ba8bf3372f7cd9841b891a38a"
+       },
+       "actual_pin": null,
+       "maximum_bytes": 1048576,
+@@ -163,7 +163,7 @@
+     },
+     {
+       "name": "HIA_ACCEPTED.json",
+-      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v1/HIA_ACCEPTED.json",
++      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v2/HIA_ACCEPTED.json",
+       "source_template": {
+         "blob_sha": "d7d25412586c7e0e99bd138496894055053cfc4c",
+         "bytes": 1936,
+@@ -171,21 +171,21 @@
+       },
