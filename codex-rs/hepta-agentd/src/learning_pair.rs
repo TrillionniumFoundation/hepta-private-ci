@@ -190,6 +190,26 @@ impl AgentdTerminalPairV1 {
         capture: &Capture,
         probe: &AgentdTerminalProbeV1,
     ) -> Result<(&'a AuthenticatedOutcomeRecordV2, FixedQ32), Error> {
+        Self::score_for(
+            first,
+            last,
+            capture,
+            probe,
+            &self.agent,
+            self.objective,
+            self.unit,
+        )
+    }
+
+    fn score_for<'a>(
+        first: &LedgerRecord,
+        last: &'a LedgerRecord,
+        capture: &Capture,
+        probe: &AgentdTerminalProbeV1,
+        agent: &StableId,
+        objective: Digest32,
+        unit: Digest32,
+    ) -> Result<(&'a AuthenticatedOutcomeRecordV2, FixedQ32), Error> {
         let LedgerEvent::AuthenticatedDecisionV2(decision) = &first.event else {
             return Err(INVALID);
         };
@@ -203,8 +223,8 @@ impl AgentdTerminalPairV1 {
             || last.event_digest != capture.append.event_digest
             || decision.episode_id != probe.run
             || decision.selected_candidate_id != probe.action
-            || decision.objective_digest != self.objective
-            || run.agent_id.as_str() != self.agent.as_str()
+            || decision.objective_digest != objective
+            || run.agent_id.as_str() != agent.as_str()
             || run.run_id != probe.run
             || run.physical_status != NativeTerminalPhysicalStatusV1::Completed
             || run.boundary != NativeTerminalBoundaryV1::Succeeded
@@ -213,7 +233,7 @@ impl AgentdTerminalPairV1 {
             || outcome.terminality != AuthenticatedOutcomeTerminality::Terminal
             || outcome.observed_at.is_none()
             || outcome.correction_predecessor.is_some()
-            || outcome.unit_profile_digest != self.unit
+            || outcome.unit_profile_digest != unit
         {
             return Err(INVALID);
         }

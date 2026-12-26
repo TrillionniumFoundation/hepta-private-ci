@@ -3,6 +3,7 @@
 use super::*;
 use codex_hepta_agentd::AgentdTerminalComparisonV1 as Item;
 use codex_hepta_agentd::AgentdTerminalPanelV1 as Panel;
+use codex_hepta_agentd::AgentdTerminalUseV1 as PendingUse;
 
 fn assignment(count: usize) -> Vec<Item> {
     (0..count)
@@ -138,6 +139,16 @@ async fn exercise_use(
     assert_eq!(decision.0, expected);
     assert_eq!(window.read_back(&pairs).await?, decision);
     assert_eq!(host.records().await?.len(), 4 + 4 * pairs.len());
+    let run = fixture::id("c-next-use.episode");
+    assert!(
+        window
+            .prepare_next_use(&pairs, plan[0].candidate_run.clone())
+            .await
+            .is_err()
+    );
+    let (ticket, pin) = window.prepare_next_use(&pairs, run.clone()).await?;
+    persist(&directory.join("reservation"), &ticket)?;
+    ports.selection_evidence = Some(pin);
     ports.evaluation = Some(decision);
     assert_eq!(
         lane.drive(&mut ports).await,
@@ -162,7 +173,20 @@ async fn exercise_use(
     };
     assert_eq!(action, if update { "read" } else { "abstain" });
     let next = ports.pending.clone().ok_or("missing use reservation")?;
-    let run = fixture::id("c-next-use.episode");
+    let ticket = std::fs::read(directory.join("reservation"))?;
+    let (reserved, expected_action) = PendingUse::expected_use(&next, &selected, &ticket)?;
+    assert_eq!(reserved, run);
+    assert_eq!(expected_action.as_str(), action);
+    let mut changed_record = ticket.clone();
+    changed_record[0] ^= 1;
+    assert!(PendingUse::expected_use(&next, &selected, &changed_record).is_err());
+    assert!(PendingUse::expected_use(&next, &selected[1..], &ticket).is_err());
+    assert!(PendingUse::expected_use(&next, &selected, &[0; 2049]).is_err());
+    assert!(
+        PendingUse::resume_observed(&ports.handle, &next, &selected, &ticket)
+            .await
+            .is_err()
+    );
     assert!(
         window
             .open_next_use(&next, &pairs, run.clone(), &selected[1..])
@@ -252,7 +276,9 @@ async fn exercise_use(
             .is_err()
     );
     assert_eq!(std::fs::metadata(directory.join("payload"))?.len(), prior);
+    let resumed = PendingUse::resume_observed(&ports.handle, &next, &selected, &ticket).await;
     if mismatch {
+        assert!(resumed.is_err());
         assert!(
             lane.confirm_panel_use(&use_window, &c, &bytes, proof, observed)
                 .await
@@ -268,6 +294,9 @@ async fn exercise_use(
         host.shutdown().await;
         return Ok(());
     }
+    let resumed = resumed?;
+    assert_eq!(resumed.action(), use_window.action());
+    resumed.verify_receipt(&c, &bytes, proof, &observed).await?;
     use_window
         .verify_receipt(&c, &bytes, proof, &observed)
         .await?;

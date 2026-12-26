@@ -1,6 +1,8 @@
 //! Optional qualification with externally assigned cache questions. The local
 //! response server still echoes fixed actions. No answer is used to fit after A.
 use super::*;
+use codex_hepta_agentd::AgentdTerminalUseV1 as PendingUse;
+const PENDING: &str = "HEPTA_TEST_CACHE_PENDING_REVIEW";
 use codex_hepta_agentd::AgentdTerminalComparisonV1 as Item;
 use codex_hepta_agentd::AgentdTerminalPanelV1 as Panel;
 use std::io::BufRead;
@@ -114,6 +116,11 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     }
     let decision = window.read_back(&pairs).await?;
     let update = decision.0 == LearningEvaluationDispositionV1::Qualified;
+    let (reservation, seal) = window
+        .prepare_next_use(&pairs, fixture::id("c-cache-use.episode"))
+        .await?;
+    persist(&dir.join("reservation"), &reservation)?;
+    ports.selection_evidence = Some(seal);
     ports.evaluation = Some(decision);
     assert_eq!(
         lane.drive(&mut ports).await,
@@ -146,6 +153,8 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
         )
         .await?;
     assert_eq!(use_window.action().as_str(), chosen);
+    drop(window);
+    drop(pairs);
     let [next] = peer.ask(&format!("C {slot} {chosen}"))?;
     let used = trial(
         &mut host,
@@ -170,7 +179,39 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     } else {
         None
     };
-    lane.confirm_panel_use(&use_window, &used, &saved, change.as_deref(), receipt)
+    let selected_bundle = if update {
+        let Obs::Training { candidate, .. } = &ports.fitted.as_ref().ok_or("fit")?.observation
+        else {
+            return Err("no candidate".into());
+        };
+        candidate.as_ref().clone()
+    } else {
+        binding.request.selected_bundle.clone()
+    };
+    // The child has a read-only role. It never opens the live terminal or sends a request.
+    let copy = tempfile::tempdir()?;
+    for name in ["payload", "witness", "selection", "reservation"] {
+        persist(&copy.path().join(name), &std::fs::read(dir.join(name))?)?;
+    }
+    let start = restart_input(&ports, &binding, frozen.head_digest, &selected_bundle)?;
+    let cold = std::process::Command::new(std::env::current_exe()?)
+        .current_dir(copy.path())
+        .env(COLD, start)
+        .env(PENDING, "1")
+        .env_remove(PEER)
+        .env_remove(SLOT)
+        .args(["--ignored", "--exact", TEST])
+        .status()?;
+    assert!(cold.success());
+    assert_eq!(
+        std::fs::read(copy.path().join("pending-action"))?,
+        chosen.as_bytes()
+    );
+    let saved_intent = std::fs::read(dir.join("reservation"))?;
+    let resumed =
+        PendingUse::resume_observed(&ports.handle, &frozen, &selected, &saved_intent).await?;
+    assert_eq!(resumed.action().as_str(), chosen);
+    lane.confirm_panel_use(&resumed, &used, &saved, change.as_deref(), receipt)
         .await
         .map_err(|e| format!("panel use {e:?}"))?;
     let Ok(Progress::Complete(done)) = lane.drive(&mut ports).await else {
@@ -179,23 +220,14 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     assert_eq!(done.receipts.len(), if update { 7 } else { 6 });
     assert_eq!(ports.dispatched.len(), done.receipts.len());
     assert_eq!(host.records().await?.len(), 34);
-    drop(window);
     host.shutdown().await;
     drop(lane);
-    let selected_bundle = if update {
-        let Obs::Training { candidate, .. } = &ports.fitted.as_ref().ok_or("fit")?.observation
-        else {
-            return Err("no candidate".into());
-        };
-        candidate.as_ref()
-    } else {
-        &binding.request.selected_bundle
-    };
     let head = done.head_digest;
-    let restart = restart_input(&ports, &binding, head, selected_bundle)?;
+    let restart = restart_input(&ports, &binding, head, &selected_bundle)?;
     let status = std::process::Command::new(std::env::current_exe()?)
         .current_dir(&dir)
         .env(COLD, restart)
+        .env_remove(PENDING)
         .env_remove(PEER)
         .env_remove(SLOT)
         .args(["--ignored", "--exact", TEST])
@@ -285,6 +317,24 @@ fn cold(input: &str) -> TestResult<()> {
             Err(e) => return Err(format!("failed resume {e:?}").into()),
         }
     };
+    if std::env::var_os(PENDING).is_some() {
+        assert_eq!(
+            owner.reserve(u64::MAX),
+            Ok(codex_hepta_agentd::AgentdLearningActionV1::ReadBack(
+                Stage::NextUse
+            ))
+        );
+        let pending = owner
+            .snapshot()
+            .map_err(|e| format!("pending snapshot {e:?}"))?;
+        assert_eq!(pending.head_digest.to_string(), *head);
+        let ticket = std::fs::read("reservation")?;
+        let bytes = std::fs::read("selection")?;
+        let (run, action) = PendingUse::expected_use(pending, &bytes, &ticket)?;
+        assert_eq!(run, fixture::id("c-cache-use.episode"));
+        persist(Path::new("pending-action"), action.as_str().as_bytes())?;
+        return Ok(());
+    }
     assert_eq!(
         owner.reserve(u64::MAX),
         Ok(codex_hepta_agentd::AgentdLearningActionV1::Complete)

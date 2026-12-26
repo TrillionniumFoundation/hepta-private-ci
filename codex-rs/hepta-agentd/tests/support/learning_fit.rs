@@ -131,6 +131,7 @@ struct Fit {
     frozen: Option<AgentdTerminalDatasetV1>,
     fitted: Option<AgentdTerminalFitV1>,
     pending: Option<Snapshot>,
+    selection_evidence: Option<Digest32>,
     evaluation: Option<(LearningEvaluationDispositionV1, Digest32)>,
     used: Option<Capture>,
     storage: tempfile::TempDir,
@@ -435,7 +436,10 @@ impl Fit {
                 .trained
                 .source_use_digest(),
             Stage::Selection => {
-                Digest32::of_bytes(&std::fs::read(self.storage.path().join("selection"))?)
+                self.selection_evidence
+                    .unwrap_or(Digest32::of_bytes(&std::fs::read(
+                        self.storage.path().join("selection"),
+                    )?))
             }
             Stage::NextUse => self.used.as_ref().ok_or("use")?.append.chain_digest,
         };

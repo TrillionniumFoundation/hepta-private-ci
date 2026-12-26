@@ -83,6 +83,7 @@ pub(super) async fn second_round(
         fitted: None,
         pending: None,
         evaluation: None,
+        selection_evidence: None,
         used: None,
         storage: tempfile::Builder::new()
             .prefix("next")

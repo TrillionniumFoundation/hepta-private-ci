@@ -7,6 +7,7 @@ use codex_hepta_learning_artifacts::LearningIterationObservationV1 as Observatio
 use codex_hepta_learning_artifacts::LearningIterationReceiptV1 as Receipt;
 use codex_hepta_learning_artifacts::LearningIterationStageV1 as Stage;
 
+use super::AgentdTerminalPairV1;
 use super::AgentdTerminalPanelV1;
 use super::AgentdTerminalProbeV1;
 use super::Capture;
@@ -18,14 +19,19 @@ use super::INVALID;
 use super::LedgerEvent;
 use super::Reply;
 use super::Request;
+use super::SharedTerminalRuntimeHandleV1;
 use super::Snapshot;
 use super::StableId;
 use crate::learning_terminal::require_stage;
 
+#[path = "learning_use_restart.rs"]
+mod restart;
+
 /// The caller obtains this handle before running the next task. A busy
 /// ledger cannot be reinterpreted as a dedicated use of the selected model.
 pub struct AgentdTerminalUseV1<'a> {
-    panel: &'a AgentdTerminalPanelV1,
+    terminal: &'a SharedTerminalRuntimeHandleV1,
+    unit: Digest32,
     probe: AgentdTerminalProbeV1,
     offset: usize,
     predecessor: Digest32,
@@ -97,7 +103,8 @@ impl AgentdTerminalPanelV1 {
         }
         let (candidate, parent) = self.actions();
         Ok(AgentdTerminalUseV1 {
-            panel: self,
+            terminal: &self.window.terminal,
+            unit: self.window.unit,
             probe: AgentdTerminalProbeV1 {
                 run,
                 action: if retained {
@@ -130,7 +137,6 @@ impl AgentdTerminalUseV1<'_> {
         cutover: Option<&[u8]>,
         receipt: &Receipt,
     ) -> Result<(), Error> {
-        let window = &self.panel.window;
         let request = &self.frozen.request;
         if receipt.operation_id != request.operation_id
             || receipt.predecessor != self.frozen.head_digest
@@ -184,10 +190,10 @@ impl AgentdTerminalUseV1<'_> {
         if receipt.observation != expected {
             return Err(INVALID);
         }
-        crate::learning_runtime::confirm_terminal_history(&window.terminal, capture)
+        crate::learning_runtime::confirm_terminal_history(self.terminal, capture)
             .await
             .map_err(|_| INVALID)?;
-        let Reply::Snapshot(ledger) = window.terminal.call(Request::Snapshot).await? else {
+        let Reply::Snapshot(ledger) = self.terminal.call(Request::Snapshot).await? else {
             return Err(INVALID);
         };
         let [decision, outcome] = ledger.records().get(self.offset..).ok_or(INVALID)? else {
@@ -196,7 +202,15 @@ impl AgentdTerminalUseV1<'_> {
         let LedgerEvent::AuthenticatedDecisionV2(generated) = &decision.event else {
             return Err(INVALID);
         };
-        let (observed, value) = window.score(decision, outcome, capture, &self.probe)?;
+        let (observed, value) = AgentdTerminalPairV1::score_for(
+            decision,
+            outcome,
+            capture,
+            &self.probe,
+            &request.agent_id,
+            request.envelope.objective_digest,
+            self.unit,
+        )?;
         if decision.predecessor_chain_digest != self.predecessor
             || outcome.predecessor_chain_digest != decision.chain_digest
             || outcome.chain_digest != ledger.head_digest
@@ -205,7 +219,8 @@ impl AgentdTerminalUseV1<'_> {
             || observed.observer_controller_id == generated.generator_controller_id
             || observed.observer_id == generated.generator_id
             || observed.observer_signing_key_digest == generated.generator_signing_key_digest
-            || crate::learning_runtime::now_seconds().map_err(|_| INVALID)? >= window.expiry
+            || crate::learning_runtime::now_seconds().map_err(|_| INVALID)?
+                >= request.envelope.expiry_unix_seconds
         {
             return Err(INVALID);
         }

@@ -93,6 +93,7 @@ pub(super) async fn train_questions(
         fitted: None,
         pending: None,
         evaluation: None,
+        selection_evidence: None,
         used: None,
         storage: tempfile::tempdir()?,
         dispatched: Vec::new(),
