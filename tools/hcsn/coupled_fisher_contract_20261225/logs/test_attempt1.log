@@ -1,0 +1,123 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/workspace/scratch/eff61133a936/checkout/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling typenum v1.20.0
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.106
+   Compiling cfg-if v1.0.4
+   Compiling zeroize v1.9.1
+   Compiling unicode-ident v1.0.22
+   Compiling hybrid-array v0.4.15
+   Compiling quote v1.0.45
+   Compiling semver v1.0.27
+   Compiling const-oid v0.10.2
+   Compiling rustc_version v0.4.1
+   Compiling der v0.8.2
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.0
+   Compiling libc v0.2.186
+   Compiling digest v0.11.3
+   Compiling spki v0.8.1
+   Compiling syn v2.0.117
+   Compiling curve25519-dalek v5.1.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling getrandom v0.4.3
+   Compiling cpufeatures v0.3.0
+   Compiling rustix v1.1.6
+   Compiling digest v0.10.7
+   Compiling pkcs8 v0.11.0
+   Compiling cpufeatures v0.2.17
+   Compiling subtle v2.6.1
+   Compiling signature v3.0.0
+   Compiling linux-raw-sys v0.12.1
+   Compiling bitflags v2.13.2
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling ed25519 v3.0.0
+   Compiling sha2 v0.10.9
+   Compiling sha2 v0.11.0
+   Compiling yansi v1.0.1
+   Compiling diff v0.1.13
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling tempfile v3.27.0
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-types v0.0.0 (/workspace/scratch/eff61133a936/checkout/codex-rs/hepta-types)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/workspace/scratch/eff61133a936/checkout/codex-rs/hepta-learning-artifacts)
+error[E0659]: `assert_eq` is ambiguous
+  --> hepta-learning-artifacts/src/hcsn_coupled_consumer_v3_tests.rs:70:5
+   |
+70 |     assert_eq!(block.evaluate(&[1.0, f64::from_bits(3), 0.0, -0.0, -0.0]).fixture("subnormal ties to even").to_bits(), 2);
+   |     ^^^^^^^^^ ambiguous name
+   |
+   = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+  --> hepta-learning-artifacts/src/hcsn_coupled_consumer_v3_tests.rs:1:5
+   |
+ 1 | use super::*;
+   |     ^^^^^^^^
+   = help: consider adding an explicit import of `assert_eq` to disambiguate
+   = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to a macro from prelude
+  --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/prelude/mod.rs:162:12
+
+error[E0659]: `assert_eq` is ambiguous
+  --> hepta-learning-artifacts/src/hcsn_coupled_consumer_v3_tests.rs:71:5
+   |
+71 |     assert_eq!(block.evaluate(&[1.0, 0.0, 0.0, -f64::MAX, -f64::MAX]), Err(HcsnCoupledParameterErrorV3::NumericOverflow));
+   |     ^^^^^^^^^ ambiguous name
+   |
+   = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+  --> hepta-learning-artifacts/src/hcsn_coupled_consumer_v3_tests.rs:1:5
+   |
+ 1 | use super::*;
+   |     ^^^^^^^^
+   = help: consider adding an explicit import of `assert_eq` to disambiguate
+   = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to a macro from prelude
+  --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/prelude/mod.rs:162:12
+
+error[E0659]: `assert_eq` is ambiguous
+  --> hepta-learning-artifacts/src/hcsn_coupled_consumer_v3_tests.rs:72:5
+   |
+72 |     assert_eq!(block.evaluate(&[1.0, 0.0, 0.0, -1.0, -1.5]), Err(HcsnCoupledParameterErrorV3::DriftOutOfRange));
+   |     ^^^^^^^^^ ambiguous name
+   |
+   = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+  --> hepta-learning-artifacts/src/hcsn_coupled_consumer_v3_tests.rs:1:5
+   |
+ 1 | use super::*;
+   |     ^^^^^^^^
+   = help: consider adding an explicit import of `assert_eq` to disambiguate
+   = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to a macro from prelude
+  --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/prelude/mod.rs:162:12
+
+error[E0659]: `assert_eq` is ambiguous
+  --> hepta-learning-artifacts/src/hcsn_coupled_consumer_v3_tests.rs:73:5
+   |
+73 |     assert_eq!(block.evaluate(&[1.0, 0.0, 0.0, -f64::INFINITY, 0.0]), Err(HcsnCoupledParameterErrorV3::InvalidInput));
+   |     ^^^^^^^^^ ambiguous name
+   |
+   = note: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+note: `assert_eq` could refer to the macro imported here
+  --> hepta-learning-artifacts/src/hcsn_coupled_consumer_v3_tests.rs:1:5
+   |
+ 1 | use super::*;
+   |     ^^^^^^^^
+   = help: consider adding an explicit import of `assert_eq` to disambiguate
+   = help: or use `self::assert_eq` to refer to this macro unambiguously
+note: `assert_eq` could also refer to a macro from prelude
+  --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/prelude/mod.rs:162:12
+
+For more information about this error, try `rustc --explain E0659`.
+error: could not compile `codex-hepta-learning-artifacts` (lib test) due to 4 previous errors
+error: command `/workspace/library-files/.scratch-trnm-68392-r2/integration/rust196-toolchain/bin/cargo '--color=auto' test '--manifest-path=/workspace/scratch/eff61133a936/checkout/codex-rs/Cargo.toml' --no-run '--message-format=json-render-diagnostics' '--package=codex-hepta-learning-artifacts' --locked --offline` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101
