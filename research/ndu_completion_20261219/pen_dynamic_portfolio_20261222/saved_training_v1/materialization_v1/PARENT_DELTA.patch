@@ -1,0 +1,50 @@
+--- a/materialize_minilm_staged.py
++++ b/materialize_dynamic_saved.py
+@@ -1,17 +1,23 @@
+-"""Create only the fixed staged MiniLM source and approved acquire authority."""
++"""Create fixed dynamic PEN sources and approved AUTH after compile-only admission."""
+ import sys, os, stat, time, json, hashlib
+ 
+-ROOT = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2"
+-SOURCE_COMMIT = "d53c5c004ca264c8bfbb430912f2db272bf0f404"
+-FREEZE_PIN = {"bytes": 2290, "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"}
+-TEMPLATE_PIN = {"bytes": 6292, "sha256": "457d51886b8d0ed04b11308dc49437748406fc940d88208f1f217b543f66dece"}
+-RECEIPT = "MATERIALIZATION_STAGED_v2.json"
+-OUTPUTS = {"acquire_v2", "install_v2", "wheelhouse_v1", "model_v1", "venv_v1"}
++ROOT = "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1"
++SOURCE_INDEX = "736be524ac0c51b17a0a9cb9b647625c0cffa861"
++SOURCE_PUBLICATION = "a86cd1270670708f8e2bcec50a0f4518cccfa32d"
++SOURCE_NAME = "dynamic_saved_source_v1"
++AUTH_NAME = "AUTH_dynamic_saved_v1.json"
++FREEZE_PIN = {"bytes": 3156, "sha256": "f5587646342d80cc864987c1215b3c22d05041ba8b6e466ea37529964cac2d15"}
++TEMPLATE_PIN = {"bytes": 4539, "sha256": "ffda3ba229072d8d445aba04ba63ddda55778265c13dfac496b5d11cd8052c4c"}
++RECEIPT = "MATERIALIZATION_DYNAMIC_SAVED_v1.json"
++OUTPUTS = {"dynamic_saved_run_v1"}
++PYTHON_NAMES = ["bootstrap.py","byte_inputs.py","pen_backoff_saved_inputs.py","pen_constrained_backoff.py","pen_dynamic_saved.py","pen_dynamic_two_stage.py","pen_dynamic_two_stage_checks.py","pen_numpy_epoch.py","pen_pair_critic.py","pen_pair_data.py","pen_pair_transport.py","pen_pair_verify.py","pen_stop_readout.py","recovered_runtime.py","run_saved_dynamic.py"]
+ START = time.monotonic()
+ DEADLINE = START + 30
+ FD, CLEANUP, WRITES, FINAL, WRITE_PREFIX = {}, [], {}, {}, []
+ INITIAL, AFTER, CFG, CONFIG_PIN, ROOT_CREATED = {}, {}, {}, None, False
+ NEW_DIR_IDENTITIES = {}
++COMPILES = []
++COMPILE_WORK = {"started": 0, "returned": 0, "input_bytes": 0}
+ IO = {"read_requested": 0, "read_bytes": 0, "read_calls": 0,
+       "write_bytes": 0, "write_calls": 0, "opens": 0,
+       "metadata_calls": 0, "directory_entries": 0, "fsync_calls": 0}
+@@ -171,7 +177,7 @@
+ 
+ def verify_old_root(include_receipt=False):
+     global AFTER
+-    additions = {"source_v2", "transport_v2"} | ({RECEIPT} if include_receipt else set())
++    additions = {SOURCE_NAME, AUTH_NAME} | ({RECEIPT} if include_receipt else set())
+     need(names(FD["root"]) == set(INITIAL) | additions, "only_fixed_root_additions")
+     for name, expected in NEW_DIR_IDENTITIES.items():
+         need(stamp(metadata(directory=FD["root"], name=name))[:5] == expected,
+@@ -197,55 +203,73 @@
+     parsed = parse(raw_cfg)
+     need(type(parsed) is dict, "configuration_object")
+     CFG = parsed
+-    need(CFG["schema"] == "hepta.minilm.staged-materialization-config.v1"
++    need(set(CFG) == {"schema", "materialization_approved", "root", "source_index",
++                     "source_publication", "approval_publication", "rows",
++                     "authority_template", "authority"}, "fixed_configuration_keys")
