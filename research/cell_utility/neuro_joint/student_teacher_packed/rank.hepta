@@ -1,0 +1,147 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_research_set_choice_v1
+fn f0(input:readbuf, output:mutbuf, scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf, output:mutbuf, scratch:mutbuf)
+  length:usize = buffer.len(input)
+  capacity:usize = buffer.len(output)
+  bytes:usize = const() {"value":2}
+  room:usize = const() {"value":8}
+  exact:bool = compare.eq(length,bytes)
+  enough:bool = compare.ge(capacity,room)
+  fits:bool = bool.and(exact,enough)
+  branch fits read(input,output) bad_shape()
+block read(ri:readbuf,ro:mutbuf)
+  start:usize = const() {"value":0}
+  next:usize = const() {"value":1}
+  a:u8 = buffer.load(ri,start)
+  b:u8 = buffer.load(ri,next)
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  two:u8 = const() {"value":2}
+  three:u8 = const() {"value":3}
+  four:u8 = const() {"value":4}
+  half:u8 = const() {"value":15}
+  n:u8 = bit.and(a,three)
+  p:u8 = int.shr.checked(a,two)
+  many:u8 = bit.and(p,one)
+  f:u8 = int.shr.checked(a,three)
+  scope:u8 = bit.and(f,one)
+  x:u8 = int.shr.checked(a,four)
+  y:u8 = bit.and(b,half)
+  z:u8 = int.shr.checked(b,four)
+  has_x:bool = compare.ge(n,one)
+  has_y:bool = compare.ge(n,two)
+  has_z:bool = compare.ge(n,three)
+  y_empty:bool = compare.eq(y,zero)
+  z_empty:bool = compare.eq(z,zero)
+  valid_y:bool = bool.or(has_y,y_empty)
+  valid_z:bool = bool.or(has_z,z_empty)
+  padding:bool = bool.and(valid_y,valid_z)
+  valid:bool = bool.and(has_x,padding)
+  branch valid rank(ro,many,scope,x,y,z,has_y,has_z) bad_record()
+block rank(dest:mutbuf,m:u8,q:u8,i:u8,j:u8,k:u8,use_j:bool,use_k:bool)
+  none:u8 = const() {"value":0}
+  shift:u8 = const() {"value":2}
+  low:u8 = const() {"value":1}
+  ib:u8 = int.shr.checked(i,shift)
+  jb:u8 = int.shr.checked(j,shift)
+  kb:u8 = int.shr.checked(k,shift)
+  oi:u8 = bit.and(ib,low)
+  oj:u8 = bit.and(jb,low)
+  ok:u8 = bit.and(kb,low)
+  ij:u8 = bit.and(i,j)
+  ik:u8 = bit.and(i,k)
+  jk:u8 = bit.and(j,k)
+  ijk:u8 = bit.and(ij,k)
+  oij:u8 = int.add.wrap(oi,oj)
+  oik:u8 = int.add.wrap(oi,ok)
+  ojk:u8 = int.add.wrap(oj,ok)
+  oijk:u8 = int.add.wrap(oij,ok)
+  s0:u8 = call(i,none,q,oi) {"function":"grade"}
+  t1:u8 = call(j,none,q,oj) {"function":"grade"}
+  t2:u8 = call(k,none,q,ok) {"function":"grade"}
+  t3:u8 = call(ij,m,q,oij) {"function":"grade"}
+  t4:u8 = call(ik,m,q,oik) {"function":"grade"}
+  t5:u8 = call(jk,m,q,ojk) {"function":"grade"}
+  t6:u8 = call(ijk,m,q,oijk) {"function":"grade"}
+  s1:u8 = call(use_j,t1) {"function":"clip"}
+  s2:u8 = call(use_k,t2) {"function":"clip"}
+  s3:u8 = call(use_j,t3) {"function":"clip"}
+  s4:u8 = call(use_k,t4) {"function":"clip"}
+  s5:u8 = call(use_k,t5) {"function":"clip"}
+  s6:u8 = call(use_k,t6) {"function":"clip"}
+  one_id:u8 = const() {"value":1}
+  two_id:u8 = const() {"value":2}
+  three_id:u8 = const() {"value":3}
+  four_id:u8 = const() {"value":4}
+  five_id:u8 = const() {"value":5}
+  six_id:u8 = const() {"value":6}
+  mask:u8 = const() {"value":7}
+  w0:u8 = int.shl.checked(s0,three_id)
+  w1:u8 = call(w0,s1,one_id) {"function":"choose"}
+  w2:u8 = call(w1,s2,two_id) {"function":"choose"}
+  w3:u8 = call(w2,s3,three_id) {"function":"choose"}
+  w4:u8 = call(w3,s4,four_id) {"function":"choose"}
+  w5:u8 = call(w4,s5,five_id) {"function":"choose"}
+  w6:u8 = call(w5,s6,six_id) {"function":"choose"}
+  winner:u8 = bit.and(w6,mask)
+  p0:usize = const() {"value":0}
+  p1:usize = const() {"value":1}
+  p2:usize = const() {"value":2}
+  p3:usize = const() {"value":3}
+  p4:usize = const() {"value":4}
+  p5:usize = const() {"value":5}
+  p6:usize = const() {"value":6}
+  p7:usize = const() {"value":7}
+  _ = buffer.store(dest,p0,winner)
+  _ = buffer.store(dest,p1,s0)
+  _ = buffer.store(dest,p2,s1)
+  _ = buffer.store(dest,p3,s2)
+  _ = buffer.store(dest,p4,s3)
+  _ = buffer.store(dest,p5,s4)
+  _ = buffer.store(dest,p6,s5)
+  _ = buffer.store(dest,p7,s6)
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad_shape()
+  short:u32 = const() {"value":100}
+  ret(short)
+block bad_record()
+  invalid:u32 = const() {"value":101}
+  ret(invalid)
+end
+
+fn grade(common:u8, multi:u8, direction:u8, options:u8) -> (u8) effects(trap) entry(entry)
+block entry(common:u8, multi:u8, direction:u8, options:u8)
+  unit:u8 = const() {"value":1}
+  third:u8 = const() {"value":3}
+  status:u8 = bit.and(common,unit)
+  title_bit:u8 = int.shr.checked(common,unit)
+  title:u8 = bit.and(title_bit,unit)
+  marked:u8 = int.shr.checked(common,third)
+  enabled:u8 = bit.and(marked,direction)
+  total0:u8 = int.add.wrap(status,title)
+  total1:u8 = int.add.wrap(enabled,multi)
+  total2:u8 = int.add.wrap(total0,total1)
+  total:u8 = int.add.wrap(total2,options)
+  ret(total)
+end
+
+fn clip(valid:bool, score:u8) -> (u8) effects(trap) entry(entry)
+block entry(valid:bool, score:u8)
+  missing:u8 = const() {"value":0}
+  branch valid done(score) done(missing)
+block done(result:u8)
+  ret(result)
+end
+
+fn choose(best:u8, other:u8, slot:u8) -> (u8) effects(trap) entry(entry)
+block entry(best:u8, other:u8, slot:u8)
+  bits:u8 = const() {"value":3}
+  previous:u8 = int.shr.checked(best,bits)
+  better:bool = compare.gt(other,previous)
+  high:u8 = int.shl.checked(other,bits)
+  selected:u8 = bit.or(high,slot)
+  branch better finish(selected) finish(best)
+block finish(value:u8)
+  ret(value)
+end
