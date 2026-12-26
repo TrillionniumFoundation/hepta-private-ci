@@ -1,0 +1,326 @@
+{
+  "schema": "hepta.pen-anchor48.parity-only-plan.v2",
+  "source_root": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/parity_source_v2",
+  "output_root": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/parity_run_v2",
+  "authority": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/AUTH_parity_v2.json",
+  "profiles": {
+    "parity": {
+      "H_seconds": 300,
+      "work_seconds": 240,
+      "final_seconds": 280,
+      "memory_bytes": 2147483648,
+      "cpu_percent": 200
+    }
+  },
+  "source_names": [
+    "byte_inputs.py",
+    "owned_command.py",
+    "worker_checks.py",
+    "pen_checks.py",
+    "pen_prepare.py",
+    "pen_readout_cases.py",
+    "build_profile.py",
+    "pen_anchor48_cases.py",
+    "run_anchor48_parity.py",
+    "SAVED_PARITY_PAIR256.json",
+    "EXECUTION_PLAN.json"
+  ],
+  "source_core": {
+    "byte_inputs.py": {
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757"
+    },
+    "owned_command.py": {
+      "bytes": 10535,
+      "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e"
+    },
+    "worker_checks.py": {
+      "bytes": 16322,
+      "sha256": "9ad1b7287c9fe7549724d2c851669ca2653a142705bc40c7d78a92bdf9e53758"
+    },
+    "pen_checks.py": {
+      "bytes": 15013,
+      "sha256": "99c265b3bb71463f389e2a0a35b41ca7771488156bca5f44c867da7cddd380db"
+    },
+    "pen_prepare.py": {
+      "bytes": 16285,
+      "sha256": "79414f6be8fbaea4b4df20619903dbecab93c9fda8c93631b8803c2578a5b947"
+    },
+    "pen_readout_cases.py": {
+      "bytes": 10786,
+      "sha256": "6902c464921dbfe47fae1c085b2abb337789251b0177bafac677846f0720bb33"
+    },
+    "build_profile.py": {
+      "bytes": 1778,
+      "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e"
+    },
+    "pen_anchor48_cases.py": {
+      "bytes": 18213,
+      "sha256": "4e2efbcaa521923fa20b0910c871204a420d7869dfd2ca83b8eac2e9479d7ea3"
+    },
+    "run_anchor48_parity.py": {
+      "bytes": 20915,
+      "sha256": "795eda502e6e76aed38fbe06b3ba5385d6db13c16af595c025b1d831c68ea86a"
+    },
+    "SAVED_PARITY_PAIR256.json": {
+      "bytes": 6914,
+      "sha256": "d30373ed0e0a000b9b01670d13415b5f6a9fd5ea04845a3792c370edf93367d2"
+    }
+  },
+  "loaded_modules": [
+    "byte_inputs",
+    "owned_command",
+    "worker_checks",
+    "pen_checks",
+    "pen_prepare",
+    "pen_readout_cases",
+    "build_profile",
+    "pen_anchor48_cases"
+  ],
+  "parent_actual": {
+    "publication": "a7e334f447bd28407181782083f82fdbb6dc918e",
+    "prefix": "research/ndu_completion_20261219/pen_stop_readout_native_20261222/anchor48_execution_v1/actual_failure_v1/",
+    "H": {
+      "job_id": "1a2b2a8ac03-d253-2fece",
+      "request_digest": "c70a368f17e1a68d89b5bf806709db0f2bd77629a585a85866089314e3b5372c",
+      "exit_code": 1,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    "files": {
+      "RESULT.json": {
+        "path": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/qualification_v1/RESULT.json",
+        "blob_sha": "a975423a4e554de43dc727bf19838515af60dc4a",
+        "pin": {
+          "bytes": 971910,
+          "sha256": "143610a528186447625bd67ba2e15c06dc95efece6fbd09062ece23185f7d514"
+        }
+      },
+      "MANIFEST.json": {
+        "path": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/qualification_v1/MANIFEST.json",
+        "blob_sha": "9741d5c1b470daab70fc4701227fbe811a1344cc",
+        "pin": {
+          "bytes": 6427,
+          "sha256": "8a6c41b56614e437df402cf0b8de63fa0da6f39784fd935ba82f53faa5aad2ed"
+        }
+      }
+    },
+    "preserved_first_error": {
+      "type": "RuntimeError",
+      "message": "actual_expected_exit"
+    },
+    "preserved_parity_child_exit": 1,
+    "first_seven_expected_exit": 0,
+    "lifecycle_cases_already_returned": 4,
+    "complete_manifest_members": 51,
+    "manifest_payload_bytes": 7483415,
+    "regular_members_including_two_retained_ELFs": 43,
+    "checkpoint_names": 8,
+    "raw_first_last_reads": "All 51 original manifest members plus original MANIFEST. Original checkpoints use the unchanged exact pair/nlink verifier.",
+    "Root_full_previous_outputs_and_artifacts_review_required": true
+  },
+  "retained_artifacts": {
+    "inference": {
+      "path": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/qualification_v1/execution_artifacts/inference",
+      "pin": {
+        "bytes": 2741128,
+        "sha256": "43353ed391d7df2ed0941caeac563cd567cedc39240ab0d438a079685f508585"
+      }
+    },
+    "wire_tests": {
+      "path": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/qualification_v1/execution_artifacts/wire_tests",
+      "pin": {
+        "bytes": 3512824,
+        "sha256": "6bca1e066838a5b6fa1eb2cbd3bbf31f39c8a59b4ba75b734c5edc2135144130"
+      }
+    }
+  },
+  "trained_parity": {
+    "fit_pair_index": 256,
+    "deadline_ms": 60000,
+    "tail_reserve_ms": 1000,
+    "reference_pin": {
+      "bytes": 6914,
+      "sha256": "d30373ed0e0a000b9b01670d13415b5f6a9fd5ea04845a3792c370edf93367d2"
+    },
+    "heads": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_run_v1/HEADS.bin",
+      "pin": {
+        "bytes": 14168,
+        "sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27"
+      }
+    },
+    "expected_classes": [
+      0,
+      6
+    ],
+    "input_bytes": 32,
+    "input_sha256": "1b9e8923bb3109f2d5b10961a5cbc02149519450a513f84516e42eefed4a649c",
+    "provenance_correction_index": {
+      "name": "DELIVERY_INDEX.json",
+      "blob_sha": "7087ef3973b0f5e5d18d0079e31486805e7e452a",
+      "bytes": 3166,
+      "sha256": "05660a803f882528c619cade202705d16c1a554538287d617decb132e112c107"
+    },
+    "new_reference_does_not_use_failed_native_left_words": true
+  },
+  "original_guards": {
+    "Owner_blob": "6b52886a069e834bb7a76ec6302da90ab971b423",
+    "Owner_SHA256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+    "byte_reader_blob": "389ef67adcc409a9b530bbafbed9be0b80ee73a5",
+    "checks_blob": "229e7805b9dfa31068c74f8c5165e7ddeb370e4d",
+    "external_files": 31,
+    "external_payload_bytes": 2326690,
+    "original_workspace_files": 196,
+    "original_workspace_bytes": 2136696,
+    "compiler_profile_objects": 97,
+    "compiler_object_bytes": 637943421,
+    "compiler_snapshot_calls": 2,
+    "compiler_commands": 0,
+    "original_qualification_root_write_requested": false,
+    "nanosecond_metadata": "Read as exact Python integers from the pinned original RESULT, then compare complete fresh stamps. No serialized JS Number metadata is used.",
+    "numeric_scope": "Original declared runtime/compiler files and same-thread native FENV gates. No claim of complete OS hermeticity or all-input numerical equivalence."
+  },
+  "execution": {
+    "executable": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/qualification_v1/execution_artifacts/inference",
+    "argv_tail": [
+      "--stdin-sha256",
+      "SHA256_OF_NEW_CANONICAL_PACKET"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/qualification_v1/workspace/codex-rs",
+    "environment": "Original RESULT.environment with only TMPDIR set to the new parity_run_v2/tmp; no shell, Cargo or test filter.",
+    "commands": 1,
+    "compile_commands": 0,
+    "list_commands": 0,
+    "exact_test_commands": 0,
+    "Owner_seconds": 90,
+    "stdout_cap": 1048576,
+    "stderr_cap": 1048576,
+    "stdin_cap": 262144,
+    "argv_cap": 8192,
+    "receipt_cap": 1048576,
+    "data_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+    "operation_caps15": [
+      24,
+      2,
+      288,
+      576,
+      576,
+      288,
+      288,
+      288,
+      288,
+      960,
+      48,
+      288,
+      288,
+      12,
+      1152
+    ],
+    "extra21": [
+      1,
+      24,
+      48,
+      1,
+      1,
+      48,
+      48,
+      480,
+      480,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "model_load_attempts": 1,
+    "model_bytes": 10664,
+    "original_begin": 2,
+    "points": 12,
+    "original_paid_Emit": 2,
+    "new_F64_stop4_head": 1,
+    "risk_calls": 0,
+    "fit_calls": 0,
+    "original_model_load_softplus_branch_upper": 48,
+    "original_model_load_exp_upper": 48,
+    "original_model_load_ln1p_upper": 48,
+    "HEADS_loading": {
+      "bytes": 14168,
+      "sha256_calls": 1,
+      "f64_decodes": 1758,
+      "finite_checks": 1758,
+      "scale_checks": 144
+    },
+    "FENV_samples": 2,
+    "baseline_before_optional": true,
+    "comparison_counts": {
+      "feature_F32_words": 48,
+      "new_left_F64_words": 10,
+      "old_right_F32_words": 10,
+      "classes": 2
+    },
+    "failure": "Preserve original failure and every new partial output. Never restart, shrink, substitute scores, relax word equality or rerun passed cases."
+  },
+  "budgets": {
+    "reader_read_bytes_cap": 8589934592,
+    "reader_read_calls_cap": 200000,
+    "reader_write_bytes_cap": 16777216,
+    "original_Owner_stdout_reservation_bytes": 1048576,
+    "output_disk_bytes_cap": 33554432,
+    "output_files_success": 9,
+    "file_caps": {
+      "argv_json": 8192,
+      "stdin_bin": 262144,
+      "stdout_bin": 1048576,
+      "stderr_bin": 1048576,
+      "receipt_json": 1048576,
+      "baseline_pending_json": 65536,
+      "baseline_json": 65536,
+      "RESULT_json": 6291456,
+      "MANIFEST_json": 65536
+    },
+    "sum_output_file_caps_bytes": 9904128,
+    "manifest_member_bytes_cap": 10485760,
+    "source_file_cap": 1048576,
+    "source_freeze_cap": 65536,
+    "AUTH_cap": 262144,
+    "original_meter_scan_cap": 96,
+    "original_meter_directories_per_scan_cap": 20000,
+    "original_meter_files_per_scan_cap": 60000,
+    "timer_and_storage_scope": "New finite limits, not observed sufficiency. Scans and source-level counters are not physical I/O or a task utility price.",
+    "actual_wall_seconds": null,
+    "actual_peak_memory": null,
+    "actual_read_bytes": null,
+    "physical_price": null
+  },
+  "acceptance": {
+    "H_exit_code": 0,
+    "H_complete": true,
+    "H_durable": true,
+    "H_terminal_confirmed": true,
+    "both_EOF": true,
+    "source_inputs_workspace_profile_artifact_first_last": true,
+    "only_one_original_closed_Owner": true,
+    "all_reference_words": true,
+    "actual_FENV_same_thread": true,
+    "native_durable_baseline_and_all_15_coordinate_conservation": true,
+    "RESULT_and_MANIFEST_full_readback": true,
+    "late_failure": "Any late error or missing/failed H/manifest rejects acceptance even if an earlier RESULT says passed.",
+    "original_quality_passed": false,
+    "new_quality_gain": null,
+    "delivery_committed": null,
+    "actual": null
+  }
+}
