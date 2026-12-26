@@ -1,0 +1,284 @@
+{
+  "schema": "hepta-hcsn-additive-confinement-bounds-v2",
+  "status": "pass",
+  "source_sha256": {
+    "table": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "field": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "proof_script": "eb648ed6cdf52b86afcf91296b31d301d08c2a703a095575ddfbbdbcb48800a1"
+  },
+  "contract": {
+    "margin": [
+      -1.0,
+      0.3
+    ],
+    "core": [
+      -0.12,
+      0.2
+    ],
+    "recovery": [
+      0.0,
+      1.62
+    ],
+    "adaptation": [
+      -2.0,
+      0.6
+    ],
+    "row_weight_l1_max": 0.5,
+    "external_abs_max": 0.05,
+    "eta": [
+      0.3,
+      1.2
+    ],
+    "amplitude_abs_max": 0.00049,
+    "message_scale": 0.001,
+    "force_strength": 4.0,
+    "ssprk3_step": {
+      "numerator": "1",
+      "denominator": "128",
+      "display_only": 0.0078125
+    },
+    "lower_width": {
+      "numerator": "7926335344172073",
+      "denominator": "9007199254740992",
+      "display_only": 0.88
+    },
+    "upper_width": {
+      "numerator": "900719925474099",
+      "denominator": "9007199254740992",
+      "display_only": 0.09999999999999998
+    },
+    "force": "4*S((core_low-x)/lower_width)-4*S((x-core_high)/upper_width)",
+    "smoothstep": "0 for t<=0; 3t^2-2t^3 for 0<t<1; 1 for t>=1"
+  },
+  "checks": {
+    "domain_and_core_order": true,
+    "actual_table_coordinates_covered": true,
+    "amplitude_stays_inside_liquidity_axis": true,
+    "boundary_derivative_positive": true,
+    "rho_between_zero_and_one": true,
+    "positive_call_factor": true,
+    "call_increases_on_positive_domain": true,
+    "equilibrium_call_increases_with_z_equal_2x": true,
+    "positive_risk_between_zero_and_one": true,
+    "negative_risk_between_zero_and_one": true,
+    "risk_strictly_decreasing": true,
+    "lower_face_strictly_inward": true,
+    "upper_face_strictly_inward": true,
+    "force_opposes_outward_motion": true,
+    "declared_ssprk3_step_admitted": true,
+    "constant_input_equilibrium_map_increasing": true,
+    "previous_cycle_margin_enclosure_inside_core": true
+  },
+  "bounds": {
+    "b_lower": {
+      "numerator": "-700354117778152733189197887613",
+      "denominator": "162259276829213363391578010288128",
+      "display_only": -0.004316265494732318
+    },
+    "b_upper": {
+      "numerator": "698673237702834287133471373437",
+      "denominator": "162259276829213363391578010288128",
+      "display_only": 0.0043059062714683825
+    },
+    "b_ell_lower": {
+      "numerator": "173824663456766248879162366235",
+      "denominator": "20282409603651688438345760768",
+      "display_only": 8.570217585265139
+    },
+    "b_ell_upper": {
+      "numerator": "175511314429774957227137591013",
+      "denominator": "20282409603651688438345760768",
+      "display_only": 8.653375898600112
+    },
+    "rho_lower": {
+      "numerator": "17964474915822431543899619485175",
+      "denominator": "20282409603651670423947251286016",
+      "display_only": 0.8857169964947402
+    },
+    "rho_upper": {
+      "numerator": "17966300627634637552619445918217",
+      "denominator": "20282409603651670423947251286016",
+      "display_only": 0.8858070110367933
+    },
+    "P_lower": {
+      "numerator": "197932511013050855282423846695721",
+      "denominator": "81129638414606681695789005144064",
+      "display_only": 2.4397065595378624
+    },
+    "P_upper": {
+      "numerator": "2256476362886079353290645383051",
+      "denominator": "633825300114114700748351602688",
+      "display_only": 3.5600919724722577
+    },
+    "A_upper": {
+      "numerator": "65904160108339590034765108102292077861553844634571896852990275",
+      "denominator": "205688069665150755269371147819668813122841983204197482918576128",
+      "display_only": 0.32040827752250317
+    },
+    "Ax_factor_lower": {
+      "numerator": "82757873364146541003503697165917",
+      "denominator": "20282409603651670423947251286016",
+      "display_only": 4.080278181012907
+    },
+    "Ax_factor_upper": {
+      "numerator": "2256476362886079353290645383051",
+      "denominator": "316912650057057350374175801344",
+      "display_only": 7.1201839449445155
+    },
+    "Ax_upper": {
+      "numerator": "12194719328476894451323918573713561350449959345",
+      "denominator": "5708990770823839524233143877797980545530986496",
+      "display_only": 2.1360551834833545
+    },
+    "P_ell_abs": {
+      "numerator": "1874428818935696869039994379",
+      "denominator": "79228162514264407962288128",
+      "display_only": 23.658617838047434
+    },
+    "A_ell_abs": {
+      "numerator": "54745823633101680132455437897416846507301724457569366465475",
+      "denominator": "25711008708143867244634476772816698572930759092446867488768",
+      "display_only": 2.1292756054242687
+    },
+    "equilibrium_Ax_factor_lower": {
+      "numerator": "3351335407567065241147527694193102806068259484279163500219237",
+      "denominator": "822752278660603751828303256730134354333784290958299759640576",
+      "display_only": 4.07332254736852
+    },
+    "equilibrium_Ax_total_upper": {
+      "numerator": "31690229072285757188909480439752861983531399688486560297227650582924882369505",
+      "denominator": "14821387422376486178253544650760389444972018496006032058937495821651787382784",
+      "display_only": 2.13814187357667
+    },
+    "positive_R_lower": {
+      "numerator": "24705714963477554515407415610399452479890351859351369987581923150785175463816309",
+      "denominator": "3675704080749365307525837348115788946894202393226094064868541546747194387290128384",
+      "display_only": 0.0067213558057809715
+    },
+    "positive_R_upper": {
+      "numerator": "420072053353093296774745109538190967511259716334801083770165900797505887835624331",
+      "denominator": "3675704080749365307525837348115788946894202393226094064868541546747194387290128384",
+      "display_only": 0.11428342546755103
+    },
+    "negative_R_lower": {
+      "numerator": "2316108976017032871327805367799",
+      "denominator": "20282409603651670423947251286016",
+      "display_only": 0.1141929889632067
+    },
+    "negative_R_upper": {
+      "numerator": "42882753895132579727942134372873",
+      "denominator": "60847228810955011271841753858048",
+      "display_only": 0.7047610011684199
+    },
+    "R_lower": {
+      "numerator": "24705714963477554515407415610399452479890351859351369987581923150785175463816309",
+      "denominator": "3675704080749365307525837348115788946894202393226094064868541546747194387290128384",
+      "display_only": 0.0067213558057809715
+    },
+    "R_upper": {
+      "numerator": "42882753895132579727942134372873",
+      "denominator": "60847228810955011271841753858048",
+      "display_only": 0.7047610011684199
+    },
+    "Rx_lower": {
+      "numerator": "-26580216537200774533339268460499818803961767604191764279716139938462561557",
+      "denominator": "30002109138862705787028914606249787646685501127254600034517768082470993920",
+      "display_only": -0.8859449318771578
+    },
+    "Rx_upper": {
+      "numerator": "-2280063279397758433108529649403117139100106761758872595526556513134709483",
+      "denominator": "30002109138862705787028914606249787646685501127254600034517768082470993920",
+      "display_only": -0.07599676638881092
+    },
+    "boundary_z_abs": {
+      "numerator": "99151876666871759475510831518641471716150615",
+      "denominator": "23384026197294467460446391462771042436480237568",
+      "display_only": 0.004240154190314055
+    },
+    "input_abs": {
+      "numerator": "183444491638034962116312470059187",
+      "denominator": "83076749736557243785870198177792",
+      "display_only": 2.2081327473661587
+    },
+    "transport_abs": {
+      "numerator": "12548883207296252920023969517890293177703298742258905419610072131150024910575",
+      "denominator": "948568795032095115408226857648664924478209183744386051771999732585714392498176",
+      "display_only": 0.01322928107377985
+    },
+    "force_lower_face": {
+      "numerator": "4",
+      "denominator": "1",
+      "display_only": 4.0
+    },
+    "force_upper_face": {
+      "numerator": "-4",
+      "denominator": "1",
+      "display_only": -4.0
+    },
+    "lower_face_xdot_lower": {
+      "numerator": "1844864128132161581720173806874932190792755225044782013404983563202837821943235495433612245359",
+      "denominator": "1093625362391506956286348307193628912204982710774017726893325239140002368033886413121044611072",
+      "display_only": 1.6869251496672208
+    },
+    "upper_face_xdot_upper": {
+      "numerator": "-18029733313581951406287799780521234049667810860504125032973101386011692592397544591634309380357003433717174558487934264830397",
+      "denominator": "42976380258872669388784551582241072719246299034770256698378548826863193760765684398814309250872618285557920644661563445215232",
+      "display_only": -0.4195265679654263
+    },
+    "force_slope_abs": {
+      "numerator": "18014398509481984",
+      "denominator": "300239975158033",
+      "display_only": 60.000000000000014
+    },
+    "K_upper": {
+      "numerator": "1152273079202300971251310131790135641799137155989649415939255887",
+      "denominator": "1086368919093961381216545023687843563937583311355077519086265612",
+      "display_only": 1.0606646222567782
+    },
+    "Kx_upper": {
+      "numerator": "12194719328476894451323918573713561350449959345",
+      "denominator": "22835963083295358096932575511191922182123945984",
+      "display_only": 0.5340137958708386
+    },
+    "margin_diagonal_decay": {
+      "numerator": "73970229532794793472102316007646330677808141617397192373594017150360902091580674156968728771129151694472770508347674403291147296794542286901630762745250049",
+      "denominator": "1208578087193809944586941750644825095201784356689349544447642165741226195996537521704831844108711793676246553537063563822024994399773274747259579495612416",
+      "display_only": 61.20434444128126
+    },
+    "forward_euler_step_max": {
+      "numerator": "1208578087193809944586941750644825095201784356689349544447642165741226195996537521704831844108711793676246553537063563822024994399773274747259579495612416",
+      "denominator": "73970229532794793472102316007646330677808141617397192373594017150360902091580674156968728771129151694472770508347674403291147296794542286901630762745250049",
+      "display_only": 0.016338709435232798
+    },
+    "lower_uniform_barrier": {
+      "numerator": "150435468392400738601052932116280983230276199515222890499012571785043430091756832695488516108900369764362327442271540465607839341407005343508409456589916865528185819397341",
+      "denominator": "5458039573060070559648864399845360462555651512947865658421374600878994810103487932029169678458386911898182872311472812327935568634874939905542735501844145845044508959072192",
+      "display_only": 0.027562179859399318
+    },
+    "upper_uniform_barrier": {
+      "numerator": "1470195736726075521147406778573315322408079916433665506196471472953291529440093329958603921932292220818741439363982347521557094559507742459390361939102543791288551153563386667671595671178166699845193703",
+      "denominator": "214485501366629848968667244266746930989542244553788814156724090430671070123361401803955993801162545448011054116931951526863597119563510004088719151804371046595142574091813503848532410739559067802981629952",
+      "display_only": 0.006854522694347544
+    },
+    "constant_input_equilibrium_slope_lower": {
+      "numerator": "4157797988768838516548177015426486837344572786941452528252186423302547046310909409643974041811",
+      "denominator": "4271974071841823959065223540716195868779445809398670075844940739354441896507393871343356215296",
+      "display_only": 0.9732732265802916
+    }
+  },
+  "proof_arithmetic": "Python integers and Fraction; exact Chebyshev/Bernstein coefficient bounds. No sampling or transcendental function evaluation in inequalities.",
+  "dynamical_conclusions": [
+    "compact forward invariant rectangular state domain",
+    "strict margin face inequalities and time-uniform comparison barriers",
+    "finite-time C1 parameter/initial-state flow for C1 inputs",
+    "forward Euler and SSPRK convex-combination invariance under stated step bound in exact arithmetic",
+    "unchanged trajectories, periods and local return maps for the SAME base field contained strictly in the force-free core"
+  ],
+  "remaining_scope": [
+    "uniform approximation error to the original finance kernel",
+    "floating-point solver enclosure",
+    "all-network convergence or sustained oscillation",
+    "long-time gradient lower bound",
+    "automatic transfer of a cycle proof between different base fields"
+  ]
+}

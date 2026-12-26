@@ -361,7 +361,7 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
         episode_id: id("episode-1"),
         observer,
         observed_at: Some(40),
-        value: Some(FixedQ32::from_raw(100)),
+        value: Some(FixedQ32::from_raw(/*raw*/ 100)),
         unit_profile_digest: digest("utility-unit"),
         support_digest: digest("outcome-support"),
         watermark: OutcomeWatermarkV1 {
@@ -373,7 +373,7 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
             finalized_at: Some(46),
         },
     };
-    let outcome_digest = match validate_authenticated_outcome(&generator, &outcome, 50) {
+    let outcome_digest = match validate_authenticated_outcome(&generator, &outcome, /*now*/ 50) {
         Ok(digest) => digest,
         Err(error) => panic!("authenticated outcome failed: {error}"),
     };
@@ -384,16 +384,16 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
             episode_id: id("episode-1"),
             outcome_id: id("outcome-1"),
             allocator: evaluator.clone(),
-            terminal_outcome: FixedQ32::from_raw(100),
+            terminal_outcome: FixedQ32::from_raw(/*raw*/ 100),
             allocations: vec![CreditAllocationV1 {
                 target_id: id("candidate-1"),
-                credit: FixedQ32::from_raw(100),
+                credit: FixedQ32::from_raw(/*raw*/ 100),
             }],
             conservation_residual: FixedQ32::ZERO,
             support_digest: digest("credit-support"),
             finalized: true,
         },
-        50,
+        /*now*/ 50,
     ) {
         Ok(receipt) => receipt,
         Err(error) => panic!("credit conservation failed: {error}"),
@@ -415,7 +415,7 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
             pending_outcomes: 0,
             censored_outcomes: 0,
         },
-        50,
+        /*now*/ 50,
     ) {
         Ok(snapshot) => snapshot,
         Err(error) => panic!("dataset freeze failed: {error}"),
@@ -430,7 +430,7 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
             state_id: id("state-1"),
             action_id: id("candidate-1"),
             next_state_id: id("state-2"),
-            outcome: FixedQ32::from_raw(100),
+            outcome: FixedQ32::from_raw(/*raw*/ 100),
             evidence_digest: outcome_digest,
         }],
     ) {
@@ -447,10 +447,30 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
         sensor_ids: vec![id("sensor-1"), id("sensor-2")],
         action_ids: vec![id("candidate-1"), id("candidate-2")],
         cells: vec![
-            bellman_cell("sensor-1", "candidate-1", 10, 20),
-            bellman_cell("sensor-1", "candidate-2", 5, 20),
-            bellman_cell("sensor-2", "candidate-1", 20, 20),
-            bellman_cell("sensor-2", "candidate-2", 10, 20),
+            bellman_cell(
+                "sensor-1",
+                "candidate-1",
+                /*reward*/ 10,
+                /*continuation*/ 20,
+            ),
+            bellman_cell(
+                "sensor-1",
+                "candidate-2",
+                /*reward*/ 5,
+                /*continuation*/ 20,
+            ),
+            bellman_cell(
+                "sensor-2",
+                "candidate-1",
+                /*reward*/ 20,
+                /*continuation*/ 20,
+            ),
+            bellman_cell(
+                "sensor-2",
+                "candidate-2",
+                /*reward*/ 10,
+                /*continuation*/ 20,
+            ),
         ],
     }) {
         Ok(receipt) => receipt,
@@ -465,7 +485,7 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
         LearningArtifactManifestV2 {
             artifact_id: artifact_id.clone(),
             kind: ArtifactKind::Model,
-            generation: generation(1),
+            generation: generation(/*value*/ 1),
             provenance_mode: ProvenanceModeV1::DatasetDerived,
             source_dataset_digests: vec![dataset.dataset_digest],
             lineage_digests: vec![
@@ -490,7 +510,7 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
             created_at: 47,
             expires_at: 100,
         },
-        50,
+        /*now*/ 50,
     ) {
         Ok(artifact) => artifact,
         Err(error) => panic!("artifact admission failed: {error}"),
@@ -670,7 +690,7 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
         &evidence,
         ProductTimingEvidenceV1::Qualification,
         &verifier,
-        50,
+        /*now*/ 50,
         &mut sink,
     ) {
         Ok(value) => value,

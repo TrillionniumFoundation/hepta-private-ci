@@ -1,0 +1,178 @@
+{
+  "schema": "hcsn-adaptive-field-colab-readiness-v1",
+  "state": "blocked_before_plan",
+  "intended_science_request_id": "hcsn-adaptive-field-gpu-20261214-v1",
+  "immutable_source": {
+    "path": "adaptive_field_cloud_standalone.py",
+    "sha256": "88371a0030a40b10fcb349d2b9b28e6b00bc0ca7906507a57019e6759d8168fe",
+    "bytes": 80030
+  },
+  "prerequisites": {
+    "liquidity_field_cpu_recovered_v1.json": {
+      "bytes": 17030,
+      "sha256": "e48ef7fea011392e2c421108d58ef7075cf459d4c0c40d54e70689501c09b240"
+    },
+    "adaptive_field_cloud_root_review_v1.json": {
+      "bytes": 2767,
+      "sha256": "7e857888b01a4f9d89a8c45dbd20801a14527f647b0f7c6a47a58c1eb30a9cd4"
+    },
+    "adaptive_field_cloud_protocol_v1.json": {
+      "bytes": 3307,
+      "sha256": "78334932a666418c150ecb2da6f6b0f6ba488cc181c6cc3b5a67e8a7067b658e"
+    },
+    "adaptive_field_cloud_source_manifest_v1.json": {
+      "bytes": 1868,
+      "sha256": "40612068656f93372671cde7b7a2213f1a4c8481cc4bb82d08a074bcf29d8263"
+    }
+  },
+  "controller": {
+    "host": "rog",
+    "job_id": "1a273a9ab24-10ced-1775e",
+    "idempotency_key": "hcsn-adaptive-field-pool-eval-20261214-v1",
+    "request_digest": "46b7052df45d9cb1a3d4b8431eaf3d950cac2fd127171f422ac8bbd85ee9ef52",
+    "launch_state": "launched",
+    "launch_ok": true,
+    "reused": false,
+    "source_reused": "colab_vectorized_readiness_20261214.py"
+  },
+  "terminal": {
+    "at_unix_ms": 1797236833282,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a273a9ab24-10ced-1775e",
+    "launch_nonce": "<omitted>",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1424,
+        "stored": 1424
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "log": {
+    "stdout_utf8": "{\"argv\": [\"hepta-compute\", \"evaluate\", \"--provider\", \"colab\", \"--accelerator\", \"T4\", \"--timeout\", \"300\", \"--json\"], \"at\": \"2026-12-14T08:27:13.264819+00:00\", \"exit_code\": 0, \"result\": {\"ok\": true, \"result\": {\"automatic_account_rotation\": false, \"candidates\": [{\"account\": \"qiqian\", \"authenticated\": false, \"blockers\": [\"AUTH_KEYRING_LOCKED\"], \"completed_at\": \"2026-12-14T08:27:13.251549+00:00\", \"observed_at\": \"2026-12-14T08:27:10.733812+00:00\", \"provider\": \"colab\", \"ready\": false, \"resource\": {\"accelerator\": \"T4\"}}, {\"account\": \"sunfo\", \"authenticated\": false, \"blockers\": [\"AUTH_KEYRING_LOCKED\"], \"completed_at\": \"2026-12-14T08:27:13.238288+00:00\", \"observed_at\": \"2026-12-14T08:27:10.734134+00:00\", \"provider\": \"colab\", \"ready\": false, \"resource\": {\"accelerator\": \"T4\"}}, {\"account\": \"tomas\", \"authenticated\": false, \"blockers\": [\"AUTH_KEYRING_LOCKED\"], \"completed_at\": \"2026-12-14T08:27:13.238415+00:00\", \"observed_at\": \"2026-12-14T08:27:10.734337+00:00\", \"provider\": \"colab\", \"ready\": false, \"resource\": {\"accelerator\": \"T4\"}}], \"elapsed_seconds\": 2.519, \"observed_at\": \"2026-12-14T08:27:13.252072+00:00\", \"quota_is_allocation_guarantee\": false, \"schema\": \"hepta-compute-evaluation-v1\"}}, \"stderr\": \"\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stdout_sha256\": \"5ce4fd075b698e5df3bfe3854f85ca3ff70f83822acd84327802f01dbf57a1f3\", \"step\": \"configured-colab-pool-evaluation\"}\n",
+    "stdout_bytes": 1424,
+    "stdout_eof": true,
+    "stderr_utf8": "",
+    "stderr_bytes": 0,
+    "stderr_eof": true
+  },
+  "configured_pool_evaluation": {
+    "argv": [
+      "hepta-compute",
+      "evaluate",
+      "--provider",
+      "colab",
+      "--accelerator",
+      "T4",
+      "--timeout",
+      "300",
+      "--json"
+    ],
+    "at": "2026-12-14T08:27:13.264819+00:00",
+    "exit_code": 0,
+    "result": {
+      "ok": true,
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "authenticated": false,
+            "blockers": [
+              "AUTH_KEYRING_LOCKED"
+            ],
+            "completed_at": "2026-12-14T08:27:13.251549+00:00",
+            "observed_at": "2026-12-14T08:27:10.733812+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "T4"
+            }
+          },
+          {
+            "account": "sunfo",
+            "authenticated": false,
+            "blockers": [
+              "AUTH_KEYRING_LOCKED"
+            ],
+            "completed_at": "2026-12-14T08:27:13.238288+00:00",
+            "observed_at": "2026-12-14T08:27:10.734134+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "T4"
+            }
+          },
+          {
+            "account": "tomas",
+            "authenticated": false,
+            "blockers": [
+              "AUTH_KEYRING_LOCKED"
+            ],
+            "completed_at": "2026-12-14T08:27:13.238415+00:00",
+            "observed_at": "2026-12-14T08:27:10.734337+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "T4"
+            }
+          }
+        ],
+        "elapsed_seconds": 2.519,
+        "observed_at": "2026-12-14T08:27:13.252072+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    },
+    "stderr": "",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "5ce4fd075b698e5df3bfe3854f85ca3ff70f83822acd84327802f01dbf57a1f3",
+    "step": "configured-colab-pool-evaluation"
+  },
+  "scientific_execution": {
+    "plan_called": false,
+    "execute_called": false,
+    "allocation_attempted": false,
+    "source_executed": false,
+    "result_available": false,
+    "release_required": false,
+    "release_confirmed": null
+  },
+  "blocking_reason": "All configured Colab T4 accounts reported AUTH_KEYRING_LOCKED; no authenticated ready candidate.",
+  "final_acceptance_addendum_before_execution": {
+    "statistic": "minimum over all batch and cells of abs(terminal_b-initial_b)",
+    "minimum": 0.000001,
+    "source": "root review instruction before any science execution; retains original harness max gate and records stricter collection check"
+  },
+  "privacy": {
+    "operator_home_omitted": true,
+    "private_connection_target_omitted": true,
+    "aliases_and_operation_ids_retained": true
+  },
+  "no_authentication_bypass": true,
+  "no_provider_or_account_rotation": true
+}

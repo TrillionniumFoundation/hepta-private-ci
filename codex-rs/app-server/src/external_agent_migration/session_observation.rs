@@ -153,7 +153,7 @@ pub struct ExternalSessionObservationBinding {
 enum CaptureState {
     NotRequested,
     Rejected,
-    Prepared(Option<PendingSessionImport>),
+    Prepared(Option<Box<PendingSessionImport>>),
 }
 
 /// The actual session importer calls this inside its existing blocking preparation
@@ -219,7 +219,7 @@ pub(super) fn prepare_session_import(
                     ));
                 }
                 let (pending, observation) = prepared.into_parts();
-                state = CaptureState::Prepared(pending);
+                state = CaptureState::Prepared(pending.map(Box::new));
                 Ok(observation)
             })
     }))
@@ -244,7 +244,7 @@ pub(super) fn prepare_session_import(
             prepare_validated_session_import_with_metadata_mode(codex_home, session, metadata_mode)
         }
         (CaptureState::Prepared(pending), ExternalSessionObservationDisposition::Captured) => {
-            Ok(pending)
+            Ok(pending.map(|pending| *pending))
         }
         _ => Err(io::Error::new(
             io::ErrorKind::PermissionDenied,

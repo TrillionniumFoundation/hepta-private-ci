@@ -1,0 +1,151 @@
+{
+  "attempt_01_native": {
+    "started_utc": "2026-12-06T14:41:21.465141+00:00",
+    "ended_utc": "2026-12-06T14:49:56.719324+00:00",
+    "stages": [
+      {
+        "label": "metadata",
+        "argv": [
+          "cargo",
+          "metadata",
+          "--offline",
+          "--no-deps",
+          "--format-version",
+          "1"
+        ],
+        "cwd": "/home/qian-qi/hepta-operator-runtime-stage02-dcd208d0bfcd/source/codex-rs",
+        "started_utc": "2026-12-06T14:42:40.516283+00:00",
+        "ended_utc": "2026-12-06T14:42:40.899888+00:00",
+        "elapsed_seconds": 0.3836410909425467,
+        "returncode": 0,
+        "child_user_seconds": 0.162401,
+        "child_system_seconds": 0.039826999999999974
+      },
+      {
+        "label": "bazel_lock_update",
+        "argv": [
+          "just",
+          "bazel-lock-update"
+        ],
+        "cwd": "/home/qian-qi/hepta-operator-runtime-stage02-dcd208d0bfcd/source",
+        "started_utc": "2026-12-06T14:42:40.957257+00:00",
+        "ended_utc": "2026-12-06T14:43:08.520407+00:00",
+        "elapsed_seconds": 27.563190943095833,
+        "returncode": 0,
+        "child_user_seconds": 0.12023299999999998,
+        "child_system_seconds": 0.110629
+      },
+      {
+        "label": "actual_operator_integrations",
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--test",
+          "native_operator_training",
+          "--test",
+          "native_operator_binary",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0"
+        ],
+        "cwd": "/home/qian-qi/hepta-operator-runtime-stage02-dcd208d0bfcd/source",
+        "started_utc": "2026-12-06T14:43:10.179547+00:00",
+        "ended_utc": "2026-12-06T14:49:50.564392+00:00",
+        "elapsed_seconds": 400.3848781120032,
+        "returncode": 101,
+        "child_user_seconds": 645.7220070000001,
+        "child_system_seconds": 53.718989
+      }
+    ],
+    "exit_code": 1,
+    "error": "RuntimeError('actual_operator_integrations failed with exit 101')",
+    "unexpected_changed_paths": [],
+    "source_changes_during_run": [],
+    "tests_repeated_after_fix_fmt": false,
+    "real_user_training": false,
+    "pouw": false
+  },
+  "attempt_02_native": {
+    "started_utc": "2026-12-06T14:57:03.797858+00:00",
+    "ended_utc": "2026-12-06T15:07:19.163316+00:00",
+    "stages": [
+      {
+        "label": "actual_operator_integrations",
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--test",
+          "native_operator_training",
+          "--test",
+          "native_operator_binary",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0"
+        ],
+        "cwd": "/home/qian-qi/hepta-operator-runtime-stage02-dcd208d0bfcd/source",
+        "started_utc": "2026-12-06T14:57:12.796965+00:00",
+        "ended_utc": "2026-12-06T15:07:05.956008+00:00",
+        "elapsed_seconds": 593.1590758571401,
+        "returncode": 100,
+        "child_user_seconds": 941.19148,
+        "child_system_seconds": 98.963575
+      }
+    ],
+    "exit_code": 1,
+    "error": "RuntimeError('actual_operator_integrations failed with exit 100')",
+    "unexpected_changed_paths": [],
+    "source_changes_during_run": [],
+    "tests_repeated_after_fix_fmt": false,
+    "real_user_training": false,
+    "pouw": false
+  },
+  "attempt_03_native": {
+    "started_utc": "2026-12-06T15:19:29.875805+00:00",
+    "ended_utc": "2026-12-06T15:33:29.438522+00:00",
+    "stages": [
+      {
+        "label": "actual_operator_integrations",
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--test",
+          "native_operator_training",
+          "--test",
+          "native_operator_binary",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0"
+        ],
+        "cwd": "/home/qian-qi/hepta-operator-runtime-stage02-dcd208d0bfcd/source",
+        "started_utc": "2026-12-06T15:22:21.334001+00:00",
+        "ended_utc": "2026-12-06T15:29:02.279363+00:00",
+        "elapsed_seconds": 400.94542545080185,
+        "returncode": 100,
+        "child_user_seconds": 34.97755,
+        "child_system_seconds": 11.889288
+      }
+    ],
+    "exit_code": 1,
+    "error": "RuntimeError('actual_operator_integrations failed with exit 100')",
+    "unexpected_changed_paths": [],
+    "source_changes_during_run": [],
+    "tests_repeated_after_fix_fmt": false,
+    "real_user_training": false,
+    "pouw": false
+  }
+}

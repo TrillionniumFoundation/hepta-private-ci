@@ -24,6 +24,7 @@ common --noenable_runfiles
 
 common --enable_platform_specific_config
 common:linux --host_platform=//:local_linux
+common:linux --extra_toolchains=//:linux_x86_64_musl_tests_on_gnu_host_toolchain
 common:windows --host_platform=//:local_windows
 common --@rules_cc//cc/toolchains/args/archiver_flags:use_libtool_on_macos=False
 common --@llvm//config:experimental_stub_libgcc_s
@@ -40,6 +41,19 @@ common:macos --test_env=PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr
 common:windows --test_env=SYSTEMROOT
 common:windows --test_env=COMSPEC
 common:windows --test_env=WINDIR
+# Native Windows child processes need their standard directory environment.
+# Inherit only these OS paths; never forward the full runner environment.
+common:windows --test_env=ProgramFiles
+common:windows --test_env=ProgramFiles(x86)
+common:windows --test_env=USERPROFILE
+common:windows --test_env=APPDATA
+common:windows --test_env=LOCALAPPDATA
+common:windows --test_env=SystemDrive
+# PowerShell appends .CPL during startup. Without the inherited PATHEXT,
+# native .exe hooks are treated as documents and lose their standard streams.
+common:windows --test_env=PATHEXT
+# Win32-OpenSSH initializes its system paths before running any command.
+common:windows --test_env=ProgramData
 # Rust's libtest harness runs test bodies on std-spawned threads. The default
 # 2 MiB stack can be too small for large async test futures on Windows CI; see
 # https://github.com/openai/codex/pull/19067 for the motivating failure.
@@ -108,9 +122,10 @@ common:remote --jobs=800
 common:ci --remote_download_minimal
 common:ci --keep_going
 common:ci --verbose_failures
-common:ci --build_metadata=REPO_URL=https://github.com/openai/codex.git
+common:ci --build_metadata=REPO_URL=https://github.com/TrillionniumFoundation/hepta-private-ci.git
 common:ci --build_metadata=ROLE=CI
-common:ci --build_metadata=VISIBILITY=PUBLIC
+# Keep authenticated BuildBuddy results visible only to the owning organization.
+# Do not override its authenticated default with public-link visibility.
 # rules_rust derives debug level from Bazel toolchain/compilation-mode settings,
 # not Cargo profiles. Keep CI Rust actions explicit and lean.
 common:ci --@rules_rust//rust/settings:extra_rustc_flag=-Cdebuginfo=0
@@ -118,6 +133,8 @@ common:ci --@rules_rust//rust/settings:extra_exec_rustc_flag=-Cdebuginfo=0
 
 # Disable disk cache in CI since we have a remote one and aren't using persistent workers.
 common:ci --disk_cache=
+# Exact zlib mirror; repository-rule SHA-256 remains mandatory.
+common:ci --downloader_config=.bazel_downloader_config
 
 # Shared config for the main Bazel CI workflow.
 common:ci-bazel --config=ci
@@ -231,6 +248,13 @@ common:ci-windows-cross --extra_toolchains=//:windows_gnullvm_tests_on_msvc_host
 common:ci-v8 --config=ci
 common:ci-v8 --build_metadata=TAG_workflow=v8
 common:ci-v8 --build_metadata=TAG_os=linux
+# If the remote artifact proxy is unavailable, retain the pinned checksum locally.
+# This does not change remote execution or cache failure policy.
+common:ci-v8 --experimental_remote_downloader_local_fallback
+
+# Build the same pinned V8 targets on the architecture-matched CI runner.
+# The native alias keeps V8 flags and metadata without selecting an executor.
+common:ci-v8-native --config=ci-v8
 
 # Source-built Bazel V8 artifacts use the in-process sandbox by default. This
 # does not affect Cargo's default prebuilt rusty_v8 path.

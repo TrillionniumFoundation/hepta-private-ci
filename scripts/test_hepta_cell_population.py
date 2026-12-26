@@ -209,6 +209,60 @@ class NativePopulationTests(unittest.TestCase):
         self.call("current", succeeds=False)
         self.assertEqual(self.journal.read_bytes(), broken)
 
+    def test_relative_journal_name_uses_the_process_directory(self):
+        request = dict(
+            schema="hepta.native-population.command.v1",
+            command=dict(
+                operation="install",
+                operation_id="install:source",
+                expected_selection=None,
+                population=self.source,
+            ),
+        )
+        process = subprocess.run(
+            [str(BINARY), "--journal", "relative.journal"],
+            cwd=self.directory.name,
+            input=json.dumps(request),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        reply = json.loads(process.stdout)
+        self.assertEqual(
+            (process.returncode, reply["ok"], reply["grants_authority"]),
+            (0, True, False),
+            process.stderr,
+        )
+        self.assertEqual(reply["result"], self.initial)
+        self.journal = Path(self.directory.name) / "relative.journal"
+        self.assertEqual(self.call("current"), self.initial)
+
+    def test_file_symlink_follows_target_across_parent_directories(self):
+        directory = Path(self.directory.name)
+        links = directory / "links"
+        targets = directory / "targets"
+        links.mkdir()
+        targets.mkdir()
+        target = targets / "population.journal"
+        alias = links / "population.journal"
+        try:
+            alias.symlink_to(target)
+        except OSError as error:
+            if sys.platform == "win32" and getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows file-symlink privilege is unavailable")
+            raise
+        self.journal = alias
+        installed = self.call(
+            "install",
+            operation_id="install:source",
+            expected_selection=None,
+            population=self.source,
+        )
+        self.assertEqual(installed, self.initial)
+        self.assertTrue(alias.is_symlink())
+        self.journal = target
+        self.assertEqual(self.call("current"), self.initial)
+
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

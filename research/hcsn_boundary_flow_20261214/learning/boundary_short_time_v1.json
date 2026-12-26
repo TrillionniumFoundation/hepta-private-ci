@@ -1,0 +1,346 @@
+{
+  "schema": "hcsn-boundary-short-time-formal-analysis-v1",
+  "source_sha256": {
+    "learning/vectorized_torch_smooth.py": "3af8424c335a5629573aef066ce437db1f7d2003ff0d65a85adbbb2ada323831",
+    "learning/speech_boundary_models.py": "b8509b916722ac7b8ef80680e79e5a5538c199aa3a7a1d8124333fbe267a8d12",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "analysis_source_sha256": "0e6b62799e21229dba38642d71e4525e647ba7f4b737e898fd414be9c03cc5c5",
+  "formal_degree": 4,
+  "fixed_step_checks": [
+    {
+      "fixed_step_count": 1,
+      "checks": {
+        "input_T2": true,
+        "nonlinear_difference_T4": true,
+        "row_contrast_T4": true,
+        "nonlinear_lower_orders_zero": true,
+        "row_contrast_lower_orders_zero": true,
+        "rounded_weight_input_formula": true
+      },
+      "pass": true,
+      "exact_two_thirds_coefficients": {
+        "input_T2": {
+          "numerator": 1,
+          "denominator": 1,
+          "decimal_summary": 1.0
+        },
+        "nonlinear_difference_T4": {
+          "numerator": 1,
+          "denominator": 6,
+          "decimal_summary": 0.16666666666666666
+        },
+        "row_contrast_T4": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_summary": 0.0
+        }
+      },
+      "binary64_two_thirds_as_exact_rational": {
+        "input_T2": {
+          "numerator": 18014398509481983,
+          "denominator": 18014398509481984,
+          "decimal_summary": 1.0
+        },
+        "nonlinear_difference_T4": {
+          "numerator": 6004799503160661,
+          "denominator": 36028797018963968,
+          "decimal_summary": 0.16666666666666666
+        },
+        "row_contrast_T4": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_summary": 0.0
+        }
+      },
+      "absolute_coefficient_perturbation": {
+        "input_T2": {
+          "numerator": -1,
+          "denominator": 18014398509481984,
+          "decimal_summary": -5.551115123125783e-17
+        },
+        "nonlinear_difference_T4": {
+          "numerator": -1,
+          "denominator": 108086391056891904,
+          "decimal_summary": -9.25185853854297e-18
+        },
+        "row_contrast_T4": {
+          "numerator": 0,
+          "denominator": 1,
+          "decimal_summary": 0.0
+        }
+      }
+    },
+    {
+      "fixed_step_count": 2,
+      "checks": {
+        "input_T2": true,
+        "nonlinear_difference_T4": true,
+        "row_contrast_T4": true,
+        "nonlinear_lower_orders_zero": true,
+        "row_contrast_lower_orders_zero": true,
+        "rounded_weight_input_formula": true
+      },
+      "pass": true,
+      "exact_two_thirds_coefficients": {
+        "input_T2": {
+          "numerator": 1,
+          "denominator": 1,
+          "decimal_summary": 1.0
+        },
+        "nonlinear_difference_T4": {
+          "numerator": 3,
+          "denominator": 32,
+          "decimal_summary": 0.09375
+        },
+        "row_contrast_T4": {
+          "numerator": 7,
+          "denominator": 48,
+          "decimal_summary": 0.14583333333333334
+        }
+      },
+      "binary64_two_thirds_as_exact_rational": {
+        "input_T2": {
+          "numerator": 649037107316853399523116512706561,
+          "denominator": 649037107316853453566312041152512,
+          "decimal_summary": 0.9999999999999999
+        },
+        "nonlinear_difference_T4": {
+          "numerator": 17538019647970832963160044822559538004943267954687,
+          "denominator": 187072209578355573530071658587684226515959365500928,
+          "decimal_summary": 0.09374999999999999
+        },
+        "row_contrast_T4": {
+          "numerator": 757209958536328945093504337095341,
+          "denominator": 5192296858534827628530496329220096,
+          "decimal_summary": 0.14583333333333331
+        }
+      },
+      "absolute_coefficient_perturbation": {
+        "input_T2": {
+          "numerator": -54043195528445951,
+          "denominator": 649037107316853453566312041152512,
+          "decimal_summary": -8.326672684688674e-17
+        },
+        "nonlinear_difference_T4": {
+          "numerator": -2055284173170035858230927922561025,
+          "denominator": 187072209578355573530071658587684226515959365500928,
+          "decimal_summary": -1.0986582014519778e-17
+        },
+        "row_contrast_T4": {
+          "numerator": -252201579132747769,
+          "denominator": 15576890575604482885591488987660288,
+          "decimal_summary": -1.61907524424502e-17
+        }
+      }
+    },
+    {
+      "fixed_step_count": 16,
+      "checks": {
+        "input_T2": true,
+        "nonlinear_difference_T4": true,
+        "row_contrast_T4": true,
+        "nonlinear_lower_orders_zero": true,
+        "row_contrast_lower_orders_zero": true,
+        "rounded_weight_input_formula": true
+      },
+      "pass": true,
+      "exact_two_thirds_coefficients": {
+        "input_T2": {
+          "numerator": 1,
+          "denominator": 1,
+          "decimal_summary": 1.0
+        },
+        "nonlinear_difference_T4": {
+          "numerator": 4097,
+          "denominator": 49152,
+          "decimal_summary": 0.08335367838541667
+        },
+        "row_contrast_T4": {
+          "numerator": 1365,
+          "denominator": 8192,
+          "decimal_summary": 0.1666259765625
+        }
+      },
+      "binary64_two_thirds_as_exact_rational": {
+        "input_T2": {
+          "numerator": 5192296858534827070084142535278607,
+          "denominator": 5192296858534827628530496329220096,
+          "decimal_summary": 0.9999999999999999
+        },
+        "nonlinear_difference_T4": {
+          "numerator": 71910743161013117334554575078471347134467307006061704927549602136589,
+          "denominator": 862718293348820473429344482784628181556388621521298319395315527974912,
+          "decimal_summary": 0.08335367838541664
+        },
+        "row_contrast_T4": {
+          "numerator": 71875639063790265394002778824931159174433646747254693931583012864455,
+          "denominator": 431359146674410236714672241392314090778194310760649159697657763987456,
+          "decimal_summary": 0.16662597656249997
+        }
+      },
+      "absolute_coefficient_perturbation": {
+        "input_T2": {
+          "numerator": -558446353793941489,
+          "denominator": 5192296858534827628530496329220096,
+          "decimal_summary": -1.0755285551056204e-16
+        },
+        "nonlinear_difference_T4": {
+          "numerator": -44947021354474584839201854681909839739621807231072729,
+          "denominator": 2588154880046461420288033448353884544669165864563894958185946583924736,
+          "decimal_summary": -1.7366434173239166e-17
+        },
+        "row_contrast_T4": {
+          "numerator": -14527326275069173910883212255863620074499484229303865,
+          "denominator": 431359146674410236714672241392314090778194310760649159697657763987456,
+          "decimal_summary": -3.367802998283098e-17
+        }
+      }
+    },
+    {
+      "fixed_step_count": 96,
+      "checks": {
+        "input_T2": true,
+        "nonlinear_difference_T4": true,
+        "row_contrast_T4": true,
+        "nonlinear_lower_orders_zero": true,
+        "row_contrast_lower_orders_zero": true,
+        "rounded_weight_input_formula": true
+      },
+      "pass": true,
+      "exact_two_thirds_coefficients": {
+        "input_T2": {
+          "numerator": 1,
+          "denominator": 1,
+          "decimal_summary": 1.0
+        },
+        "nonlinear_difference_T4": {
+          "numerator": 884737,
+          "denominator": 10616832,
+          "decimal_summary": 0.08333342752338928
+        },
+        "row_contrast_T4": {
+          "numerator": 884735,
+          "denominator": 5308416,
+          "decimal_summary": 0.1666664782865548
+        }
+      },
+      "binary64_two_thirds_as_exact_rational": {
+        "input_T2": {
+          "numerator": 10384593717069654110144287554753909,
+          "denominator": 10384593717069655257060992658440192,
+          "decimal_summary": 0.9999999999999999
+        },
+        "nonlinear_difference_T4": {
+          "numerator": 575146178975088019838310019557104054464787315006945810246436077688127,
+          "denominator": 6901746346790563787434755862277025452451108972170386555162524223799296,
+          "decimal_summary": 0.08333342752338925
+        },
+        "row_contrast_T4": {
+          "numerator": 575144878823339025960001902362784277384693217742825228581247940962045,
+          "denominator": 3450873173395281893717377931138512726225554486085193277581262111899648,
+          "decimal_summary": 0.16666647828655476
+        }
+      },
+      "absolute_coefficient_perturbation": {
+        "input_T2": {
+          "numerator": -1146916705103686283,
+          "denominator": 10384593717069655257060992658440192,
+          "decimal_summary": -1.1044406130385671e-16
+        },
+        "nonlinear_difference_T4": {
+          "numerator": -10236874839445258335227613372494135198891941343373395729,
+          "denominator": 559041454090035666782215224844439061648539826745801310968164462127742976,
+          "decimal_summary": -1.8311477198248292e-17
+        },
+        "row_contrast_T4": {
+          "numerator": -10183831099019970553500668675477433565457710328137230835,
+          "denominator": 279520727045017833391107612422219530824269913372900655484082231063871488,
+          "decimal_summary": -3.643318764472098e-17
+        }
+      }
+    }
+  ],
+  "all_n_polynomial_identities": {
+    "nonlinear_sum_identity": true,
+    "linear_chain_identity": true,
+    "nonlinear_polynomial_coefficients": [
+      "0",
+      "1/12",
+      "0",
+      "0",
+      "1/12"
+    ],
+    "linear_chain_polynomial_coefficients": [
+      "0",
+      "-1/6",
+      "0",
+      "0",
+      "1/6"
+    ]
+  },
+  "anchor_scalar_evaluation": {
+    "scope": "Scalar binary64 evaluations of frozen formulas; no interval endpoints and no trajectory or training.",
+    "field_argument": 0.07973439569997069,
+    "wire_argument": 0.07973439569996459,
+    "argument_roundoff_difference": 6.106226635438361e-15,
+    "call": 0.008303899981797385,
+    "call_x": 0.3213011991586789,
+    "K": 1.0020588782761692,
+    "K_x": 0.07900770762867514,
+    "R": 0.07655554605338441,
+    "R_x": -0.632650228260217,
+    "R_xx": 4.421988865198184,
+    "neural_boundary_z": 0.0034091731900481375,
+    "message": 0.3432604781248035,
+    "message_z": 3.4091731900481372,
+    "native_message": [
+      0.3432604781248036
+    ],
+    "native_receiver": [
+      0.1
+    ],
+    "native_receiver_delta": 0.0,
+    "native_receiver_z": 1.0,
+    "native_decoded_anchor": 0.05,
+    "native_initial_w_derivative": 0.0,
+    "A_local_x": 0.018061649039315023,
+    "financial_minus_linearized_Dxx_rhs_x": -7.321637376878408,
+    "input_message_T2_per_drive": 2.386421233033696,
+    "financial_minus_linearized_message_T4_per_drive_squared": -1.456042574729647,
+    "time_constants": {
+      "h": 33.333333333333336,
+      "z": 1.4285714285714286,
+      "w": 0.7142857142857143
+    },
+    "fixed_target_relaxation_fraction_over_point75": {
+      "h": 0.022248762806663637,
+      "z": 0.40844463563318484,
+      "w": 0.6500622508888446
+    },
+    "first_frame_leading_term_only_at_abs_drive_point075": {
+      "input_message_T2": 0.002796587382461362,
+      "financial_curvature_message_T4": -1.9995701862437167e-06,
+      "not_a_remainder_or_quality_bound": true
+    }
+  },
+  "historical_period_comparison": {
+    "source_sha256": "a2f62a99edce37864fabdafb64be8f244c980a60f5f9c9ad8096319694064a12",
+    "return_time": 60.60660420972515,
+    "source_theta": [
+      0.1,
+      0.7,
+      0.0004,
+      2.0
+    ],
+    "source_drive": -0.005000000000000001,
+    "point75_fraction": 0.01237488900392232,
+    "period_over_point75": 80.80880561296686,
+    "different_model_and_trajectory": true,
+    "period_existence_or_attraction_proven_here": false
+  },
+  "pass": true,
+  "ode_or_encoder_trajectory_executed": false,
+  "training_or_real_data_access": false,
+  "scope": "Exact rational truncated formal algebra, universal polynomial sum identities, and scalar anchor evaluations. Fixed-n Taylor coefficients are not a finite-horizon error bound or an exact derivative of literal IEEE rounding."
+}

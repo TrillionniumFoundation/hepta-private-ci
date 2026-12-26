@@ -947,13 +947,13 @@ async fn run_review_on_session(
     {
         return (outcome, false, analytics_result);
     }
-    if send_followup_reminder {
-        append_guardian_followup_reminder(review_session).await;
-    }
     let prompt_items = run_before_review_deadline(
         deadline,
         params.external_cancel.as_ref(),
         Box::pin(async {
+            if send_followup_reminder {
+                append_guardian_followup_reminder(review_session).await?;
+            }
             params
                 .parent_session
                 .services
@@ -1256,12 +1256,16 @@ async fn run_review_on_session(
     (outcome.0, outcome.1, analytics_result)
 }
 
-async fn append_guardian_followup_reminder(review_session: &GuardianReviewSession) {
+async fn append_guardian_followup_reminder(
+    review_session: &GuardianReviewSession,
+) -> anyhow::Result<()> {
     let reminder: ResponseItem = ContextualUserFragment::into(GuardianFollowupReviewReminder);
+    let turn_context = review_session.session.new_default_turn().await;
     review_session
         .session
-        .inject_no_new_turn(vec![reminder], /*current_turn_context*/ None)
-        .await;
+        .inject_internal_response_items(vec![reminder], turn_context.as_ref())
+        .await?;
+    Ok(())
 }
 
 async fn load_rollout_items_for_fork(
@@ -1313,7 +1317,44 @@ async fn wait_for_guardian_review(
                 .is_ok();
                 return (GuardianReviewSessionOutcome::Aborted, keep_review_session, false);
             }
-            event = review_session.io.next_event() => {
+            event = review_session.io.next_event_with_completion() => {
+                let event = match event {
+                    Ok(delivery) => {
+                        let crate::EventDelivery { event, terminalization } = delivery;
+                        if event_matches_turn(&event, expected_turn_id)
+                            && matches!(&event.msg, EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_))
+                        {
+                            if let EventMsg::TurnComplete(turn_complete) = &event.msg {
+                                analytics_result.time_to_first_token_ms = turn_complete
+                                    .time_to_first_token_ms
+                                    .and_then(|ms| u64::try_from(ms).ok());
+                            }
+                            // Observe the exact emitting owner before reuse or fork publication.
+                            // This terminal event is consumed, so timeout must not drain another one.
+                            match run_before_review_deadline(
+                                deadline,
+                                external_cancel,
+                                terminalization.wait_or_terminated(
+                                    review_session.io.session_loop_termination.clone(),
+                                ),
+                            )
+                            .await
+                            {
+                                Ok(Ok(())) => {}
+                                Ok(Err(err)) => {
+                                    return (
+                                        GuardianReviewSessionOutcome::Completed(Err(err.into())),
+                                        false,
+                                        false,
+                                    );
+                                }
+                                Err(outcome) => return (outcome, false, false),
+                            }
+                        }
+                        Ok(event)
+                    }
+                    Err(err) => Err(err),
+                };
                 match event {
                     Ok(event) if !event_matches_turn(&event, expected_turn_id) => {}
                     Ok(event) if matches!(&event.msg, EventMsg::ItemCompleted(_)) => {
@@ -1321,9 +1362,6 @@ async fn wait_for_guardian_review(
                     }
                     Ok(event) => match event.msg {
                         EventMsg::TurnComplete(turn_complete) => {
-                            analytics_result.time_to_first_token_ms = turn_complete
-                                .time_to_first_token_ms
-                                .and_then(|ms| u64::try_from(ms).ok());
                             if turn_complete.last_agent_message.is_none()
                                 && let Some(error) = last_error
                             {
@@ -1476,6 +1514,15 @@ async fn run_before_review_deadline<T>(
     external_cancel: Option<&CancellationToken>,
     future: impl Future<Output = T>,
 ) -> Result<T, GuardianReviewSessionOutcome> {
+    // Admission is bounded by the review deadline even if this task was not
+    // scheduled until several branches were ready.
+    if tokio::time::Instant::now() >= deadline {
+        return Err(GuardianReviewSessionOutcome::TimedOut);
+    }
+    if external_cancel.is_some_and(CancellationToken::is_cancelled) {
+        return Err(GuardianReviewSessionOutcome::Aborted);
+    }
+
     tokio::select! {
         biased;
         _ = tokio::time::sleep_until(deadline) => Err(GuardianReviewSessionOutcome::TimedOut),
@@ -1540,6 +1587,10 @@ async fn interrupt_and_drain_turn(
 }
 
 #[cfg(test)]
+#[path = "review_session_completion_tests.rs"]
+mod completion_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use codex_protocol::openai_models::AutoReviewMessages;
@@ -1570,6 +1621,8 @@ mod tests {
             GuardianReviewSession {
                 session,
                 io: SessionIo {
+                    terminal_publications: Default::default(),
+                    event_delivery: Default::default(),
                     tx_sub,
                     rx_event,
                     agent_status,
@@ -1623,7 +1676,7 @@ mod tests {
         }
     }
 
-    async fn test_review_params() -> GuardianReviewSessionParams {
+    pub(super) async fn test_review_params() -> GuardianReviewSessionParams {
         let (session, turn) = crate::session::tests::make_session_and_context().await;
         let model = turn.model_info.slug.clone();
         let reasoning_effort = turn.reasoning_effort.clone();
@@ -2540,3 +2593,7 @@ mod tests {
         assert!(review_session.io.rx_event.try_recv().is_err());
     }
 }
+
+#[cfg(test)]
+#[path = "review_deadline_tests.rs"]
+mod review_deadline_tests;

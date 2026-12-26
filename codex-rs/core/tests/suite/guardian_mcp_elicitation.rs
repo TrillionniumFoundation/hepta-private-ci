@@ -9,6 +9,7 @@ use codex_protocol::protocol::GuardianAssessmentStatus;
 use codex_protocol::protocol::Op;
 use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::user_input::UserInput;
+use codex_utils_absolute_path::AbsolutePathBuf;
 use core_test_support::responses;
 use core_test_support::skip_if_no_network;
 use core_test_support::skip_if_wine_exec;
@@ -69,10 +70,12 @@ async fn interrupt_aborts_server_initiated_mcp_guardian_review() -> Result<()> {
     skip_if_wine_exec!(Ok(()), "the MCP fixture requires a host Python interpreter");
 
     let server = responses::start_mock_server().await;
+    let fixture_cwd = tempfile::tempdir()?;
     let mcp_servers = serde_json::from_value(json!({
         "elicitation": {
             "command": if cfg!(windows) { "python" } else { "python3" },
             "args": ["-u", "-c", ELICITATION_SERVER],
+            "cwd": fixture_cwd.path(),
             "default_tools_approval_mode": "approve",
         }
     }))?;
@@ -84,7 +87,7 @@ async fn interrupt_aborts_server_initiated_mcp_guardian_review() -> Result<()> {
             .set(mcp_servers)
             .expect("set MCP fixture");
     });
-    let test = builder.build_with_auto_env(&server).await?;
+    let test = builder.build_with_remote_and_local_env(&server).await?;
     wait_for_mcp_server(&test.codex, "elicitation").await?;
     responses::mount_sse_once(
         &server,
@@ -132,7 +135,9 @@ async fn interrupt_aborts_server_initiated_mcp_guardian_review() -> Result<()> {
                 text_elements: Vec::new(),
             }])
             .with_thread_settings(ThreadSettingsOverrides {
-                environments: Some(local_selections(test.config.cwd.clone())),
+                environments: Some(local_selections(AbsolutePathBuf::try_from(
+                    fixture_cwd.path(),
+                )?)),
                 ..Default::default()
             }),
         )

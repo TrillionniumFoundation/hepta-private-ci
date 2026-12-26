@@ -245,11 +245,7 @@ mod tests {
         let root = TempDir::new().expect("tempdir");
         let external_agent_home = root.path().join(".external");
         let project_root = root.path().join("repo");
-        let timestamp = time::OffsetDateTime::now_utc()
-            .replace_nanosecond(/*nanosecond*/ 0)
-            .expect("zero nanoseconds is valid")
-            .format(&time::format_description::well_known::Rfc3339)
-            .expect("current fixture time is representable as RFC 3339");
+        let timestamp = crate::timestamp::seconds_now();
         let modified_at = SystemTime::now();
         let mut expected = Vec::new();
         let default_limits = ExternalAgentSessionImportLimits::default();
@@ -412,11 +408,7 @@ mod tests {
     }
 
     fn record(role: &str, text: &str, cwd: &Path) -> JsonValue {
-        let timestamp = time::OffsetDateTime::now_utc()
-            .replace_nanosecond(/*nanosecond*/ 0)
-            .expect("zero nanoseconds is valid")
-            .format(&time::format_description::well_known::Rfc3339)
-            .expect("current fixture time is representable as RFC 3339");
+        let timestamp = crate::timestamp::seconds_now();
         record_at(role, text, cwd, &timestamp)
     }
 

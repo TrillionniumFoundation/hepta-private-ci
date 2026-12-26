@@ -138,21 +138,21 @@ mod tests {
     async fn clamps_rollback_and_advances_only_forward() {
         let pool = pool().await;
         let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.expect("tx");
-        let first = advance_authbus_time_floor(&mut tx, 100)
+        let first = advance_authbus_time_floor(&mut tx, /*observed_at_ms*/ 100)
             .await
             .expect("advance");
         tx.commit().await.expect("commit");
         assert_eq!(first.wall_time_ms, 100);
 
         let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.expect("tx");
-        let rollback = advance_authbus_time_floor(&mut tx, 50)
+        let rollback = advance_authbus_time_floor(&mut tx, /*observed_at_ms*/ 50)
             .await
             .expect("clamp rollback");
         tx.commit().await.expect("commit");
         assert_eq!(rollback, first);
 
         let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.expect("tx");
-        let later = advance_authbus_time_floor(&mut tx, 150)
+        let later = advance_authbus_time_floor(&mut tx, /*observed_at_ms*/ 150)
             .await
             .expect("advance later");
         tx.commit().await.expect("commit");

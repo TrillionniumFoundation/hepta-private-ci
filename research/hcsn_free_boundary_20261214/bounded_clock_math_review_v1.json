@@ -1,0 +1,138 @@
+{
+  "schema": "hcsn-bounded-clock-independent-math-review-v1",
+  "reviewer": "free_boundary_math",
+  "status": "accepted_for_frozen_protocol_with_stated_limitations",
+  "review_mode": "Read-only source/protocol/result review plus exact rational supplements and recomputation of stored trace aggregates; no trajectory or qualification rerun.",
+  "source_hashes": {
+    "bounded_clock_protocol_v1.json": "ab148cad7d430636e0af8f370c4e15c988bf796814b2831801d389780b9223b0",
+    "bounded_clock.py": "e3a021a15716d88179da1687f0c0e9c0c4bfa04bc29ed40b08a696b055fed833",
+    "verify_bounded_clock.py": "6a88d9cde1dfef8c67ad08a6b47f80713d9cda2196af8fe2b601a7983ae7f767",
+    "liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "chebyshev_structure_v1.json": "52168826320c668f4a6af0753228774a4dd96363ced62874de6331125c3093b9",
+    "chebyshev_risk_shape_v1.json": "af50e3afdf72835df4f3f6650c6aa7f35aa40520bf8e2502a71a6d14caf56224",
+    "bounded_clock_invariance_certificate.py": "ef3d9f81b0698167c8b175cbb6344d5abd97adf9263c28c6a75ed3c4534d62be",
+    "bounded_clock_v1.json": "67604cc9a4a41b1fec8cd362133397b921758ae7cc489b9356d1eabd4febdc2d",
+    "bounded_clock_invariance_v1.json": "4dc2ed2f9cd286aa3364870ba834eebcaeed15f90ef0f4b2882dd63680227e71",
+    "BOUNDED_CLOCK_THEORY_ZH.md": "756476f9560104c38ddf527f7efbfb247c8fb7a5b747957ad0333de74110d186",
+    "adaptive_cycle_reference_v4.json": "37f1af75cf906dd130120109dc477b65951f898437ab801be56c4ed5f89c8f84"
+  },
+  "exact_supplement": {
+    "mid": {
+      "numerator": "1261007895663739",
+      "denominator": "36028797018963968",
+      "approximate_display_only": 0.035
+    },
+    "amplitude_abs_max": {
+      "numerator": "564931537257355",
+      "denominator": "1152921504606846976",
+      "approximate_display_only": 0.00049
+    },
+    "actual_axis_lower": {
+      "numerator": "1242993497154257",
+      "denominator": "36028797018963968",
+      "approximate_display_only": 0.0345
+    },
+    "actual_axis_upper": {
+      "numerator": "5116089176692883",
+      "denominator": "144115188075855872",
+      "approximate_display_only": 0.0355
+    },
+    "left_endpoint_slack": {
+      "numerator": "11529215046069",
+      "denominator": "1152921504606846976",
+      "approximate_display_only": 0.00001000000000000046
+    },
+    "right_endpoint_slack": {
+      "numerator": "11529215046061",
+      "denominator": "1152921504606846976",
+      "approximate_display_only": 0.000009999999999993521
+    },
+    "strictly_inside_actual_stored_axis": true,
+    "raw_outward_upper_recomputed": {
+      "numerator": "-5822666513439225976911496392194774351095323911",
+      "denominator": "182687704666362864775460604089535377456991567872",
+      "approximate_display_only": -0.031872240795148145
+    },
+    "xi_derivative_bound_recomputed": {
+      "numerator": "4784764687948000842954479827642163803914082353812578006478231589067100671446200531403874289297",
+      "denominator": "164043804358726037372111957873635471843345515395910861546079776158292798195017582224741498880",
+      "approximate_display_only": 29.167603779078554
+    }
+  },
+  "all_source_chains_match": true,
+  "finite_trace_statistics_recomputed": [
+    {
+      "duration": 0.24,
+      "state_error": 3.784267482709325e-10,
+      "gradient_executed": true,
+      "sampled_margin_range": [
+        -0.013742703563028369,
+        0.017999999999999905
+      ],
+      "raw_control_complete": true,
+      "gradient_reverse_fd_max_error": 1.998912757539273e-8
+    },
+    {
+      "duration": 20,
+      "state_error": 7.67020013627516e-9,
+      "gradient_executed": true,
+      "sampled_margin_range": [
+        -0.9999999999999988,
+        0.24040492355247095
+      ],
+      "raw_control_complete": false,
+      "gradient_reverse_fd_max_error": 0.0000051665748799223365
+    },
+    {
+      "duration": 100,
+      "state_error": 1.7744800073771216e-8,
+      "gradient_executed": false,
+      "sampled_margin_range": [
+        -0.9999999999999988,
+        0.29999999999999466
+      ],
+      "raw_control_complete": false
+    }
+  ],
+  "single_noninitial_raw_return_matches_selected_event": true,
+  "isolated_same_intrinsic_state_error": 6.287375949737273e-10,
+  "isolated_intrinsic_return_time_error": 6.414374809082801e-9,
+  "theory_independent_readonly_review": {
+    "reviewer": "repo_audit",
+    "status": "accepted",
+    "mode": "Read-only review of the complete 189-line theory; no source changes or experiment rerun.",
+    "findings": [
+      "Global forward existence assumptions, complete boundary drift chain and finite-time tube argument are correct.",
+      "Isolated same-field Poincare/Floquet conditions and conditional floating closed-domain claim are correctly restricted.",
+      "The finite near-boundary traces are not presented as exact trajectory certificates or healthy spiking evidence."
+    ]
+  },
+  "source_math_findings": [
+    "The clock-coordinate RHS has D/(-L*U)*(Fa-b_z*Fz), and both recovery and adaptation components are multiplied by the same cell clock.",
+    "The local complex-step Jacobians and stage-by-stage RK4 Jacobian/parameter recurrences have the correct chain rule.",
+    "The fixed-margin initialization makes initial clock coordinates independent of theta. The terminal absolute-state loss includes its direct theta derivative through b.",
+    "The isolated comparison integrates intrinsic time with tau_dot=q and evaluates the raw same-field trajectory at that time. Its sole retained noninitial raw return matches the selected event.",
+    "The strict raw outward witness and the declared-profile xi derivative bound match independent exact rational arithmetic.",
+    "Actual midpoint plus/minus amplitude fits strictly inside both stored liquidity endpoints; this supplement strengthens the certificate's simpler amplitude<binary64(.0005) check."
+  ],
+  "finite_result_interpretation": [
+    "T20 reaches x=-0.9999999999999988 and T100 reaches x=0.29999999999999466; the clock can be extremely slow near these states.",
+    "Passing the fixed numerical budgets establishes the recorded finite checks, not persistent useful spiking, well-conditioned training, or absence of saturation.",
+    "T100 does not include the gradient check; only T=.24 and T=20 do.",
+    "DOP853 and RK4 share the same approximate RHS. This is a solver comparison, not independent financial-model or uniform trajectory certification.",
+    "The isolated period-named values are numerical first-return times from the chosen section state, not an exact new cycle or Floquet certificate.",
+    "Rejected raw RK4 stages do not prove an exact same-initial-state domain crossing; the exact outward witness uses a separately specified isolated initial state."
+  ],
+  "unexercised_engineering_notes": [
+    "In verify_bounded_clock.integrate, a future clock=True StageDomainError would label margins using state[0::3]-b, although those coordinates are xi. Current clock runs have no rejection; the exercised raw rejection path uses the correct expression.",
+    "The verifier and exact-certificate writer do not refuse pre-existing output paths, and the verifier's failed-result status is carried in JSON rather than a nonzero exit. The preserved first-run receipts were reviewed; consumers should not infer acceptance solely from process exit or overwrite them."
+  ],
+  "excluded_claims": [
+    "Uniform true-finance approximation",
+    "Floating-point trajectory or open-domain certification",
+    "Preservation of coupled-network trajectories/stability under unequal cell clocks",
+    "Healthy gradients at saturated states",
+    "Task/generalization/hardware advantage"
+  ]
+}

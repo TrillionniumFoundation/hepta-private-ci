@@ -34,6 +34,9 @@ use crate::ResourceReservationV1;
 use crate::SignedPlannerCheckpointV1;
 use crate::SnapshotRequestV1;
 
+#[path = "planner_store_platform_tests.rs"]
+mod platform_tests;
+
 // This anchor is deliberately a unit fixture, not a production owner service.
 #[derive(Clone)]
 struct FixtureAnchor(Arc<Mutex<Option<SignedPlannerCheckpointV1>>>);

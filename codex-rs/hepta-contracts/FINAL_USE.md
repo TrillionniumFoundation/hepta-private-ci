@@ -88,13 +88,16 @@ are rejected before dispatch.
 
 ## Durable schema and storage protocol
 
-The supported store is an owner-controlled local Unix filesystem providing
-process locks, atomic same-directory rename and file/directory fsync. Other
-platforms reject configuration until an equivalent ACL and durability backend
-exists. Distributed/NFS lock behavior is not qualified by the local tests.
+Local stores are implemented for Unix and for supported local fixed NTFS volumes
+on Windows. Both retain process locks and durable same-directory publication.
+The Windows implementation delegates private directory/child operations to
+`codex_utils_path`, retaining handles and validating owner ACLs, file identity,
+reparse and hardlink constraints. Other platforms reject configuration.
+Distributed/NFS lock behavior and selected-host durability are not qualified by
+the existence of these implementations.
 
-The root directory must belong to the effective user and have no group/world
-permission bits. Creation requests mode 0700. The directory is opened with
+On Unix, the root directory must belong to the effective user and have no
+group/world permission bits. Creation requests mode 0700. The directory is opened with
 `DIRECTORY | NOFOLLOW | CLOEXEC`; subsequent operations use that directory
 file descriptor, `openat`, `statat` and `renameat`. Replacing an ancestor path
 does not redirect an already opened authority's writes.
@@ -102,13 +105,14 @@ does not redirect an already opened authority's writes.
 | Entry | Contents and invariant |
 | --- | --- |
 | `authority.lock` | Owner-only regular file; `File::try_lock` held by the shared authority owner |
-| `authority.json` | JSON schema 2 `{schema:2, signer_id, verifying_key, head}`; maximum read 8 MiB. Schema 1 is migrated fail-closed on open. |
+| `authority.json` | JSON schema 3 `{schema:3, signer_id, trust, head}`; maximum read 8 MiB. `trust` distinguishes single-key bytes, issuer-ring digest and mandatory-control-profile digest. Exact compatible V1/V2 layouts migrate fail-closed on open; trust-mode or digest mismatch rejects. |
 | `authority.claims` | Fixed-width append-only replay frames `(authority_epoch:u64, nonce:[u8;32])`; synced before dispatch admission. |
 | `authority.next` | Temporary revocation/trust snapshot replacement written with owner-only permissions before rename |
 | `authority.claims.next` | Temporary compacted replay journal used on trusted head/epoch transitions |
 
-Files must be regular, singly linked, owned by the effective user and have no
-group/world permissions; opens reject symlinks. The lock is held until the
+Unix files must be regular, singly linked, owned by the effective user and have
+no group/world permissions; opens reject symlinks. Windows enforces the matching
+private-state owner/ACL, retained-handle, single-link and reparse checks. The lock is held until the
 last authority/token reference disappears. It also releases automatically on
 process death. Concurrent opens fail with `StateLocked`.
 
@@ -242,7 +246,7 @@ fetch newer data or replace protected time and the external rollback frontier.
 | `open_state_dir` | Compatibility/test open using the system clock and local durability only |
 | `open_state_dir_with_clock` | Bind an explicit host clock; still has no external rollback oracle |
 | `open_state_dir_with_trust` | Single-issuer compatibility open binding explicit clock plus external CAS frontier |
-| `open_state_dir_with_issuer_keys` | Production-oriented open binding epoch-window issuer key ring, explicit clock and external CAS frontier; durable schema V2 pins the complete trust-set digest |
+| `open_state_dir_with_issuer_keys` | Production-oriented open binding epoch-window issuer key ring, explicit clock and external CAS frontier; durable schema V3 pins the explicit issuer-ring mode and complete trust-set digest |
 | `issuer_key_ids` | Read configured issuer key identifiers for audit/operations; grants no authority |
 | `frontier` | Read the current rollback-protection digest/epoch/revision projection |
 | `update_revocations` | Apply only a newer trusted revision; same-epoch revocations cannot be removed |

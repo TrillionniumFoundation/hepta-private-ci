@@ -158,8 +158,8 @@ impl LineBuffer {
 pub(super) struct ExecutorProcessTransport {
     /// Logical process handle returned by the executor process API.
     ///
-    /// `write` forwards stdin bytes. `terminate` stops the child when rmcp
-    /// closes the transport.
+    /// `write` forwards stdin bytes. `terminate` requests cleanup of this same
+    /// child when rmcp closes the transport; its ACK is not an exit observation.
     process: Arc<dyn ExecProcess>,
 
     /// Prevents concurrent rmcp send futures from issuing overlapping stdin writes.
@@ -184,8 +184,8 @@ pub(super) struct ExecutorProcessTransport {
     stderr: LineBuffer,
 
     /// Whether the executor has reported process closure or a terminal
-    /// subscription failure. Once closed, any remaining partial stdout line is
-    /// flushed once and then rmcp receives EOF.
+    /// subscription failure. A remaining partial stdout line is accepted only
+    /// on a proven process close; failure discards that fragment before EOF.
     closed: bool,
 
     /// Whether this transport already asked the executor to terminate the MCP
@@ -300,6 +300,18 @@ impl ExecutorProcessTransport {
                     // output flushed during process shutdown can still be
                     // decoded into JSON-RPC messages.
                 }
+                Ok(ExecProcessEvent::Indeterminate { seq, reason }) => {
+                    self.note_seq(seq);
+                    warn!(
+                        "Remote MCP process exit is indeterminate ({}): {}",
+                        self.program_name,
+                        reason.message()
+                    );
+                    // This is a failed transport, not a proven EOF. Do not turn
+                    // an unterminated stdout fragment into a complete response.
+                    self.stdout.discard_pending_line();
+                    self.closed = true;
+                }
                 Ok(ExecProcessEvent::Closed { seq }) => {
                     self.note_seq(seq);
                     self.closed = true;
@@ -309,6 +321,7 @@ impl ExecutorProcessTransport {
                         "Remote MCP server process failed ({}): {message}",
                         self.program_name
                     );
+                    self.stdout.discard_pending_line();
                     self.closed = true;
                 }
                 Err(broadcast::error::RecvError::Lagged(skipped)) => {
@@ -321,10 +334,12 @@ impl ExecutorProcessTransport {
                             "Failed to recover remote MCP server output stream ({}): {error}",
                             self.program_name
                         );
+                        self.stdout.clear();
                         self.closed = true;
                     }
                 }
                 Err(broadcast::error::RecvError::Closed) => {
+                    self.stdout.discard_pending_line();
                     self.closed = true;
                 }
             }
@@ -353,14 +368,44 @@ impl ExecutorProcessTransport {
             )
             .await
             .map_err(io::Error::other)?;
+        response
+            .validate_exit_observation()
+            .map_err(io::Error::other)?;
+        if response
+            .indeterminate
+            .is_some_and(|status| status.seq >= response.next_seq)
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "indeterminate process event exceeds replay cursor",
+            ));
+        }
         for chunk in response.chunks {
-            let expected_seq = self.last_seq.saturating_add(1);
+            let mut expected_seq = self.last_seq.saturating_add(/*rhs*/ 1);
+            if let Some(status) = response.indeterminate {
+                if chunk.seq == status.seq {
+                    return Err(self.close_for_lost_output(expected_seq, chunk.seq));
+                }
+                if status.seq == expected_seq && chunk.seq > status.seq {
+                    self.note_seq(status.seq);
+                    expected_seq = self.last_seq.saturating_add(/*rhs*/ 1);
+                }
+            }
             if chunk.seq > expected_seq {
                 return Err(self.close_for_lost_output(expected_seq, chunk.seq));
             }
             self.push_process_output_if_new(chunk);
             if self.closed {
                 return Ok(());
+            }
+        }
+        if let Some(status) = response.indeterminate {
+            let expected_seq = self.last_seq.saturating_add(1);
+            if status.seq > expected_seq {
+                return Err(self.close_for_lost_output(expected_seq, status.seq));
+            }
+            if status.seq == expected_seq {
+                self.note_seq(status.seq);
             }
         }
         // Process reads include output chunks but not the sequenced `Exited`
@@ -378,6 +423,17 @@ impl ExecutorProcessTransport {
                 "Remote MCP server process failed ({}): {message}",
                 self.program_name
             );
+            if !response.closed {
+                self.stdout.discard_pending_line();
+            }
+            self.closed = true;
+        } else if let Some(status) = response.indeterminate {
+            warn!(
+                "Remote MCP process exit is indeterminate ({}): {}",
+                self.program_name,
+                status.reason.message()
+            );
+            self.stdout.discard_pending_line();
             self.closed = true;
         } else if response.closed {
             self.closed = true;

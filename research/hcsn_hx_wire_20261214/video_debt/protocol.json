@@ -1,0 +1,20 @@
+{
+  "clip_conditions": [1, 3],
+  "intensity": 1,
+  "sentences": [1, 2],
+  "repetitions": [1, 2],
+  "drop_duplicates": "Remove both sentences and both repetitions of the actor-condition containing a duplicate object or reduced clip.",
+  "grouped_folds": 6,
+  "order": "Start with actors 01-16 / 17-20 / 21-24. Rotate actor indices by 4. Each actor held out once.",
+  "tasks": ["video", "order", "take"],
+  "seeds": [13, 41, 97],
+  "hidden": 16,
+  "epochs": 20,
+  "batch": 64,
+  "learning_rate": 0.005,
+  "ridge": [0.0001, 0.01, 1.0, 10.0],
+  "select": "minimum validation cross-entropy",
+  "bp_models": ["debt", "tangent", "leak", "lif", "attention"],
+  "direct_models": ["frozen_debt", "linear", "bilinear"],
+  "test_only_controls": ["reversed_video", "audio_minus_200ms", "audio_plus_200ms", "other_take", "silent", "blank"]
+}

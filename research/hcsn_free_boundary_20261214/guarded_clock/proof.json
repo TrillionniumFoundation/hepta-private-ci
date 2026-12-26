@@ -1,0 +1,116 @@
+{
+  "schema": "hcsn-guarded-clock-exact-inequalities-v1",
+  "checks": {
+    "all_available_source_hashes_match": true,
+    "parent_certificate_reports_pass": true,
+    "same_domain_as_parent": true,
+    "coordinate_factor_identity": true,
+    "raw_relative_bound_identity": true,
+    "positive_nonoverlapping_collars": true,
+    "strict_inward_dominance": true,
+    "clock_uniformly_positive": true,
+    "declared_initial_margins_inside": true,
+    "declared_recovery_inside": true,
+    "declared_adaptation_inside": true,
+    "theta_profile_unchanged": true
+  },
+  "status": "pass",
+  "protocol_sha256": "a63e0f481ecc30a46ac276806aeba5be19e867ff88bb3ab06a7dbff4773b6e14",
+  "source_identities": {
+    "../bounded_clock.py": true,
+    "../liquidity_field.py": true,
+    "../bounded_clock_protocol_v1.json": true,
+    "../liquidity_field_table_v1.json": true,
+    "../bounded_clock_invariance_v1.json": true,
+    "guarded_clock.py": true,
+    "proof.py": true,
+    "validate.py": true,
+    "test_guarded_clock.py": true
+  },
+  "parent_linked_identities": {
+    "bounded_clock_protocol_v1.json": true,
+    "liquidity_field_table_v1.json": true,
+    "bounded_clock.py": true
+  },
+  "exact_values": {
+    "low": {
+      "numerator": "-1",
+      "denominator": "1",
+      "approximate_display_only": -1.0
+    },
+    "high": {
+      "numerator": "5404319552844595",
+      "denominator": "18014398509481984",
+      "approximate_display_only": 0.3
+    },
+    "margin": {
+      "numerator": "3602879701896397",
+      "denominator": "72057594037927936",
+      "approximate_display_only": 0.05
+    },
+    "strength": {
+      "numerator": "8",
+      "denominator": "1",
+      "approximate_display_only": 8.0
+    },
+    "inner_low": {
+      "numerator": "-68454714336031539",
+      "denominator": "72057594037927936",
+      "approximate_display_only": -0.95
+    },
+    "inner_high": {
+      "numerator": "18014398509481983",
+      "denominator": "72057594037927936",
+      "approximate_display_only": 0.25
+    },
+    "central_low": {
+      "numerator": "-32425917317067571",
+      "denominator": "36028797018963968",
+      "approximate_display_only": -0.9
+    },
+    "central_high": {
+      "numerator": "7205759403792793",
+      "denominator": "36028797018963968",
+      "approximate_display_only": 0.19999999999999998
+    },
+    "raw_relative_rate_abs_bound": {
+      "numerator": "204313689383587416732498226216234007356342153820330284747664850426452562681643",
+      "denominator": "30354201441027044324937009456100958987439595048563537785050326898717075963904",
+      "approximate_display_only": 6.730985487479667
+    },
+    "dominance_gap": {
+      "numerator": "38519922144628937866997849432573664543174606568178017532737764763284045029589",
+      "denominator": "30354201441027044324937009456100958987439595048563537785050326898717075963904",
+      "approximate_display_only": 1.2690145125203334
+    },
+    "q_uniform_lower_bound": {
+      "numerator": "324518553658426741194674828161843",
+      "denominator": "1557689057560448230913073668423680",
+      "approximate_display_only": 0.20833333333333334
+    },
+    "inward_relative_velocity_lower_bound": {
+      "numerator": "12500429421410186447285669990342771502090280943303844780763570639645446769083158306794194083312673185415772527",
+      "denominator": "47282407435673416284411010279946394628608660054094019421203002481798867945946259528054328234964911624258846720",
+      "approximate_display_only": 0.26437802344173617
+    },
+    "new_coordinate_rate_abs_bound": {
+      "numerator": "2094323314476767393415353743881152645496155464015187161284034150978690505828377368337196944925",
+      "denominator": "32808760871745207474422391574727094368669103079182172309215955231658559639003516444948299776",
+      "approximate_display_only": 63.834270445745226
+    }
+  },
+  "assumptions": [
+    "The parent exact certificate's approximate-field bounds remain assumptions here; its upstream Chebyshev proofs are not rederived.",
+    "The original parameter guard and comparison bounds on h,z hold, and the initial margins are in the inner interval.",
+    "Real arithmetic, the stated fixed field and guard, and C1 solutions; no binary64 trajectory-error certificate."
+  ],
+  "conclusion": "The inner margin interval is positively invariant; every per-cell clock is at least q_min for all forward time. This excludes starvation caused solely by approach to the outer chart boundary.",
+  "not_proved": [
+    "recurring threshold crossings",
+    "nonvanishing state velocity or gradients",
+    "task accuracy",
+    "training speed",
+    "hardware energy",
+    "true financial-field approximation"
+  ]
+}

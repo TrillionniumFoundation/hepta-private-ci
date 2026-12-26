@@ -7,6 +7,19 @@
 
 #![forbid(unsafe_code)]
 
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+mod cell_split_cns_runtime_port;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitCnsKernelRuntimePortV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitCnsKernelWitnessV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::cell_split_cns_live_route_signing_bytes_v1;
+
+mod cell_lifecycle;
+mod cell_lifecycle_journal;
+mod cell_lifecycle_recovery;
+mod cell_lifecycle_transition;
 mod cell_split;
 mod organs;
 mod topology_execution;
@@ -49,6 +62,19 @@ use sqlx::SqliteConnection;
 use sqlx::sqlite::SqliteConnectOptions;
 use zeroize::Zeroizing;
 
+pub use cell_lifecycle::RuntimeCellLifecycleError;
+pub use cell_lifecycle::RuntimeCellLifecycleIntentV1;
+pub use cell_lifecycle::RuntimeCellLifecycleNativeOutcomeV1;
+pub use cell_lifecycle::RuntimeCellLifecycleObservationV1;
+pub use cell_lifecycle::RuntimeCellLifecycleObserverV1;
+pub use cell_lifecycle::RuntimeCellLifecyclePlanV1;
+pub use cell_lifecycle::RuntimeCellLifecycleSnapshotV1;
+pub use cell_lifecycle::RuntimeCellLifecycleStageV1;
+pub use cell_lifecycle::RuntimeCellStructuralChangeV1;
+pub use cell_lifecycle_journal::RuntimeCellLifecycleAnchorStoreV1;
+pub use cell_lifecycle_journal::RuntimeCellLifecycleAnchorV1;
+pub use cell_lifecycle_journal::RuntimeCellLifecycleJournalV1;
+pub use cell_lifecycle_journal::runtime_cell_lifecycle_journal_scope_v1;
 pub use cell_split::CellSplitCheckpointV1;
 pub use cell_split::CellSplitChildInputV1;
 pub use cell_split::CellSplitChildMigrationV1;
@@ -1200,3 +1226,7 @@ mod tests {
         Ok(())
     }
 }
+
+mod execution_port;
+pub use execution_port::RuntimeCutoverStageV1;
+pub use execution_port::RuntimeExecutionPortV1;

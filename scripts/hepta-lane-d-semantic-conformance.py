@@ -8,6 +8,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -196,6 +197,50 @@ def verify_truth_boundary(row: dict[str, Any], mapping: dict[str, Any]) -> None:
             )
 
 
+def verify_objective_product_operations(objective_map: dict) -> None:
+    objective_operations = {
+        operation["operation"] for operation in objective_map["operations"]
+    }
+    required_objective_operations = {
+        "decode_source_envelope_json_v1",
+        "validate_structure",
+        "canonical_objective_intent_digest_v1",
+        "admit_objective_v1",
+        "compile_admitted_objective_v1",
+        "check_feasibility_v1",
+        "encode_authenticated_objective_function_v1",
+        "validate_admission_profile_v1",
+        "compile_authoritative_objective_v1",
+        "encode_proof_bearing_objective_function_v1",
+        "decode_objective_function_v1",
+    }
+    need(
+        required_objective_operations <= objective_operations,
+        "objective.compiler canonical operation mapping incomplete",
+    )
+    need(
+        objective_map.get("checkpointedProductOperations")
+        == [
+            "decode_source_envelope_json_v1",
+            "validate_structure",
+            "validate_admission_profile_v1",
+            "compile_authoritative_objective_v1",
+            "encode_proof_bearing_objective_function_v1",
+            "decode_objective_function_v1",
+        ],
+        "objective.compiler canonical product operation order",
+    )
+    wrapper = next(
+        operation
+        for operation in objective_map["operations"]
+        if operation["operation"] == "admit_and_compile_objective_v1"
+    )
+    need(
+        wrapper.get("productRole") == "compatibility_not_canonical_product_path",
+        "objective.compiler convenience wrapper product-role drift",
+    )
+
+
 def verify() -> int:
     for path in REQUIRED_DOCS:
         need((ROOT / path).is_file(), f"missing document {path}")
@@ -240,6 +285,24 @@ def verify() -> int:
     need(
         wrapper.get("productRole") == "compatibility_not_canonical_product_path",
         "objective.compiler convenience wrapper product-role drift",
+    )
+
+    verify_objective_product_operations(objective_map)
+    contract = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/hepta-objective-contract-consistency.py"),
+            "verify",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    need(
+        contract.returncode == 0,
+        "objective canonical contract verification failed: "
+        + (contract.stderr or contract.stdout).strip(),
     )
 
     objective = (

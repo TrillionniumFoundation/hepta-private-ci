@@ -2,6 +2,7 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::Hash;
 use std::hash::Hasher;
 use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
@@ -32,6 +33,10 @@ use super::handle_server_notification;
 use super::is_transport_closed_error;
 use crate::client_transport::ExecServerReconnectStrategy;
 use crate::process::ExecProcessEvent;
+use crate::protocol::EXEC_CLOSED_METHOD;
+use crate::protocol::EXEC_EXITED_METHOD;
+use crate::protocol::EXEC_INDETERMINATE_METHOD;
+use crate::protocol::EXEC_OUTPUT_DELTA_METHOD;
 use crate::protocol::EXEC_READ_METHOD;
 use crate::protocol::EXEC_TERMINATE_METHOD;
 use crate::protocol::ExecServerNetworkPolicyDecision;
@@ -39,6 +44,7 @@ use crate::protocol::ExecServerNetworkProtocol;
 use crate::protocol::MAX_NETWORK_POLICY_HOST_BYTES;
 use crate::protocol::MAX_NETWORK_POLICY_PROCESS_ID_BYTES;
 use crate::protocol::MAX_NETWORK_POLICY_REASON_BYTES;
+use crate::protocol::NETWORK_POLICY_DECISION_METHOD;
 use crate::protocol::NETWORK_POLICY_REQUEST_METHOD;
 use crate::protocol::NetworkPolicyRequestParams;
 use crate::protocol::NetworkPolicyRequestResponse;
@@ -90,32 +96,87 @@ impl SessionState {
     }
 
     fn recover_events(&self, response: ReadResponse) -> Result<bool, ExecServerError> {
-        let ReadResponse {
-            chunks,
-            next_seq,
-            exited,
-            exit_code,
-            closed,
-            failure,
-            sandbox_denied,
-        } = response;
-        if let Some(message) = failure {
+        // A failed replay can still report independently valid lifecycle facts.
+        // Keep them before any failure/gap/output-order refusal, without
+        // advancing the ordered cursor or inventing an exit/close event.
+        // The same validator rejects contradictions with the original owner.
+        let retained_observation = self.retain_read_observation(&response);
+        if response.closed
+            && response.chunks.iter().any(|chunk| {
+                chunk.seq == response.next_seq.saturating_sub(/*rhs*/ 1)
+            })
+        {
+            return Err(ExecServerError::Protocol(format!(
+                "process close sequence {} conflicts with recovered output",
+                response.next_seq.saturating_sub(/*rhs*/ 1),
+            )));
+        }
+        retained_observation.map_err(ExecServerError::Protocol)?;
+        response
+            .validate_exit_observation()
+            .map_err(|message| ExecServerError::Protocol(message.to_string()))?;
+        if let Some(message) = response.failure.as_ref() {
             return Err(ExecServerError::Protocol(format!(
                 "process failed while recovering: {message}"
             )));
         }
 
-        let target_seq = next_seq.saturating_sub(1);
+        let target_seq = response.next_seq.saturating_sub(1);
         let published_closed = {
             let mut ordered_events = self
                 .ordered_events
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
-            if ordered_events.failure.is_some()
-                || ordered_events.closed_published
-                || target_seq <= ordered_events.last_published_seq
+            let read_evidence = ordered_events
+                .checked_read_observation(&response)
+                .map_err(ExecServerError::Protocol)?;
+            let ReadResponse {
+                chunks,
+                exited,
+                exit_code,
+                closed,
+                indeterminate,
+                sandbox_denied,
+                ..
+            } = response;
+            if let Some(status) = indeterminate {
+                if status.seq > target_seq {
+                    return Err(ExecServerError::Protocol(
+                        "indeterminate event exceeds retained replay cursor".to_string(),
+                    ));
+                }
+                if ordered_events.exit_published
+                    || (ordered_events.indeterminate.is_some()
+                        && ordered_events.indeterminate != Some(status))
+                    || (status.seq <= ordered_events.last_published_seq
+                        && ordered_events.indeterminate != Some(status))
+                {
+                    return Err(ExecServerError::Protocol(
+                        "indeterminate replay conflicts with published process events".to_string(),
+                    ));
+                }
+            }
+            if exited
+                && (ordered_events.indeterminate.is_some()
+                    || (ordered_events.exit_published && ordered_events.exit_code != exit_code))
             {
+                return Err(ExecServerError::Protocol(
+                    "recovered exit conflicts with published process observation".to_string(),
+                ));
+            }
+            if ordered_events.closed_published || target_seq <= ordered_events.last_published_seq {
+                ordered_events.terminal_evidence = read_evidence;
                 return Ok(false);
+            }
+            if let Some(status) = indeterminate
+                && status.seq > ordered_events.last_published_seq
+            {
+                ordered_events
+                    .insert_pending(ExecProcessEvent::Indeterminate {
+                        seq: status.seq,
+                        reason: status.reason,
+                    })
+                    .map_err(ExecServerError::Protocol)?;
             }
             let pending_exit = ordered_events.pending.range_mut(..=target_seq).find_map(
                 |(_, event)| match event {
@@ -164,14 +225,18 @@ impl SessionState {
                             sandbox_denied: Some(sandbox_denied),
                         })
                         .map_err(ExecServerError::Protocol)?;
-                    published_closed |= self.publish_ready(&mut ordered_events);
+                    published_closed |= self
+                        .publish_ready(&mut ordered_events)
+                        .map_err(ExecServerError::Protocol)?;
                     exit_known = true;
                 }
                 if chunk.seq > ordered_events.last_published_seq {
                     ordered_events
                         .insert_pending(ExecProcessEvent::Output(chunk))
                         .map_err(ExecServerError::Protocol)?;
-                    published_closed |= self.publish_ready(&mut ordered_events);
+                    published_closed |= self
+                        .publish_ready(&mut ordered_events)
+                        .map_err(ExecServerError::Protocol)?;
                 }
             }
             if closed
@@ -217,7 +282,17 @@ impl SessionState {
             } else if missing_count != 0 {
                 return Err(recovery_gap_error(target_seq));
             }
-            published_closed |= self.publish_ready(&mut ordered_events);
+            published_closed |= self
+                .publish_ready(&mut ordered_events)
+                .map_err(ExecServerError::Protocol)?;
+            if let Some(code) = read_evidence.exit_code {
+                ordered_events.terminal_evidence.exit_code = Some(code);
+            }
+            ordered_events.terminal_evidence.closed |= read_evidence.closed;
+            ordered_events.terminal_evidence.sandbox_denied |= read_evidence.sandbox_denied;
+            if let Some(status) = read_evidence.indeterminate {
+                ordered_events.terminal_evidence.indeterminate = Some(status);
+            }
             published_closed
         };
 
@@ -483,8 +558,10 @@ impl Inner {
         // to this connection during initialize. Drain them immediately so a
         // burst cannot fill the bounded event channel and block the initialize
         // response behind it.
-        client.spawn_rpc_reader(&rpc_client, events_rx);
-        client.initialize_rpc(&rpc_client, options).await?;
+        let process_exit_observation_confirmed = client.spawn_rpc_reader(&rpc_client, events_rx);
+        client
+            .initialize_rpc(&rpc_client, options, &process_exit_observation_confirmed)
+            .await?;
 
         self.recover_processes(&rpc_client).await?;
         Ok((rpc_client, attempt_permit))
@@ -517,9 +594,9 @@ impl Inner {
                 Err(error) => Err(error),
             };
             match recovered {
-                Ok(true) => self.remove_session_if(process_id, session),
-                Ok(false) => {}
+                Ok(_) => self.remove_session_if(process_id, session),
                 Err(error) => {
+                    session.set_failure(format!("failed to recover process {process_id}: {error}"));
                     let terminated: Result<TerminateResponse, ExecServerError> = rpc_client
                         .call_for_cleanup(
                             EXEC_TERMINATE_METHOD,
@@ -534,8 +611,9 @@ impl Inner {
                     {
                         return Err(terminate_error);
                     }
+                    // This removes only a witnessed terminal process. A cleanup
+                    // acknowledgement, failure, or missing replay never does.
                     self.remove_session_if(process_id, session);
-                    session.set_failure(format!("failed to recover process {process_id}: {error}"));
                 }
             }
         }
@@ -568,7 +646,9 @@ impl ExecServerClient {
         &self,
         rpc_client: &Arc<RpcClient>,
         mut events_rx: mpsc::Receiver<RpcClientEvent>,
-    ) {
+    ) -> Arc<AtomicBool> {
+        let process_exit_observation_confirmed = Arc::new(AtomicBool::new(false));
+        let confirmed_for_reader = Arc::clone(&process_exit_observation_confirmed);
         let inner = Arc::downgrade(&self.inner);
         let rpc_inbound_request_slots = Arc::clone(&self.inner.rpc_inbound_request_slots);
         let rpc_client = Arc::downgrade(rpc_client);
@@ -673,7 +753,9 @@ impl ExecServerClient {
                             && request.host.len() <= MAX_NETWORK_POLICY_HOST_BYTES
                             && !request.host.chars().any(char::is_control)
                             && !request.host.chars().any(char::is_whitespace);
-                        let session = (process_id_valid && host_valid)
+                        let session = (confirmed_for_reader.load(Ordering::Acquire)
+                            && process_id_valid
+                            && host_valid)
                             .then(|| inner.get_session(&process_id))
                             .flatten();
                         let controller = session
@@ -788,6 +870,23 @@ impl ExecServerClient {
                         tokio::spawn(task.instrument(task_span));
                     }
                     RpcClientEvent::Notification(notification) => {
+                        // Resume can redirect notifications before initialize responds.
+                        // Drain without trusting process observations until this exact
+                        // connection confirms the capability and original session.
+                        // A successful resume recovers the retained sequence below;
+                        // a rejected handshake cannot publish a legacy fake exit.
+                        if !confirmed_for_reader.load(Ordering::Acquire)
+                            && matches!(
+                                notification.method.as_str(),
+                                EXEC_OUTPUT_DELTA_METHOD
+                                    | EXEC_EXITED_METHOD
+                                    | EXEC_INDETERMINATE_METHOD
+                                    | EXEC_CLOSED_METHOD
+                                    | NETWORK_POLICY_DECISION_METHOD
+                            )
+                        {
+                            continue;
+                        }
                         if let Err(error) = handle_server_notification(&inner, notification).await {
                             rpc_client.close_transport().await;
                             inner.request_recovery(
@@ -804,6 +903,7 @@ impl ExecServerClient {
                 }
             }
         });
+        process_exit_observation_confirmed
     }
 }
 

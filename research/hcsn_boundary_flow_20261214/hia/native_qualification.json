@@ -1,0 +1,58 @@
+{
+  "schema": "hcsn.restoring.q24.native-qualification.v1",
+  "pass": true,
+  "workload_artifact": {
+    "id": "a-23ade25d97444103ae43d1566b743ec8",
+    "sha256": "7d0884d897cc23fe7a6b474f9a7af5597a1da622cad5cf02317aa1e06aa3af67",
+    "uri": "hia://artifacts/ca49d3fd6924419f94fa1f4a531bbb4d"
+  },
+  "native_artifact": {
+    "id": "a-afb77370391c4748b4da08da8c527924",
+    "sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+    "uri": "hia://artifacts/14481c40df5045f599f0cc05ea410245"
+  },
+  "measurement_artifact": {
+    "id": "a-fbc546cc892245e6adf23a56ed0d4648",
+    "sha256": "a7b69f5f30044878908a9309d980789ab68e06e6bef36cf1cb19fd2edf4ccbb3",
+    "uri": "hia://artifacts/410d6ce6af064f1e93298c3e1bc66ab5"
+  },
+  "full_measurement_verified": true,
+  "full_measurement_sha256": "a7b69f5f30044878908a9309d980789ab68e06e6bef36cf1cb19fd2edf4ccbb3",
+  "full_measurement_bytes": 1129001,
+  "native_runs_match_full_artifact": true,
+  "native_measurements_file_sha256": "76d5958d5fe8dcd819164cfc9d343738978db1c14db246049a2a39e5bcbfb63b",
+  "python_reference_file_sha256": "ea582f05667bf63faae56e4d6a5ae2d869623d3316a9785579a0596640bc0f43",
+  "runs": {
+    "baseline": {
+      "actual_native_cases": 300,
+      "bit_exact_mismatch_count": 0,
+      "mismatches": [],
+      "max_native_vs_real_python_error": 1.430511471278706e-06,
+      "real_point_count": 298,
+      "measured_calls": 1500,
+      "warmup_iterations": 2,
+      "repetitions": 5,
+      "total_native_ns": 3043923,
+      "mean_ns_per_measured_call": 2029.282,
+      "timing_scope": "ctypes scalar call including FFI overhead"
+    },
+    "candidate": {
+      "actual_native_cases": 300,
+      "bit_exact_mismatch_count": 0,
+      "mismatches": [],
+      "max_native_vs_real_python_error": 1.430511471278706e-06,
+      "real_point_count": 298,
+      "measured_calls": 1500,
+      "warmup_iterations": 2,
+      "repetitions": 5,
+      "total_native_ns": 2021064,
+      "mean_ns_per_measured_call": 1347.376,
+      "timing_scope": "ctypes scalar call including FFI overhead"
+    }
+  },
+  "oracle_scope": "Actual native returns independently compared with each frozen workload expected integer, then decoded and compared with the real-valued Python restoring field. Same-artifact baseline/candidate parity is not the correctness oracle.",
+  "relative_speedup_claim": false,
+  "all_real_error_proved": false,
+  "training_or_AD_implemented": false,
+  "global_adoption": false
+}

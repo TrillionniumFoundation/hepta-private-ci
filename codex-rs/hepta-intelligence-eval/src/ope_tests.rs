@@ -241,6 +241,34 @@ fn exact_ess_floor_cannot_be_weakened_by_q32_rounding() {
 }
 
 #[test]
+fn maximum_ess_requires_equal_original_propensity_ratios() {
+    let (mut plan, mut rows) = fixture();
+    let unit = 1_u64 << 32;
+    plan.minimum_ess = FixedQ32::from_raw(4 << 32);
+    for row in &mut rows {
+        row.actions[0].behavior_probability = must(ProbabilityQ32::from_raw(unit - 1));
+        row.actions[0].evaluation_probability = must(ProbabilityQ32::from_raw(unit - 2));
+        row.actions[1].behavior_probability = must(ProbabilityQ32::from_raw(1));
+        row.actions[1].evaluation_probability = must(ProbabilityQ32::from_raw(2));
+    }
+    assert_eq!(
+        must(estimate_ope(&plan, &rows)).effective_sample_size,
+        plan.minimum_ess
+    );
+
+    // Both chosen ratios round to the same Q32 weight, but (S - 2)/(S - 1)
+    // and (S - 3)/(S - 2) are not equal, so the exact ESS is below four.
+    rows[0].actions[0].behavior_probability = must(ProbabilityQ32::from_raw(unit - 2));
+    rows[0].actions[0].evaluation_probability = must(ProbabilityQ32::from_raw(unit - 3));
+    rows[0].actions[1].behavior_probability = must(ProbabilityQ32::from_raw(2));
+    rows[0].actions[1].evaluation_probability = must(ProbabilityQ32::from_raw(3));
+    assert_eq!(
+        estimate_ope(&plan, &rows),
+        Err(OpeError::InsufficientSupport)
+    );
+}
+
+#[test]
 fn scaled_ratio_preserves_exact_floor_and_ties_even_at_wide_bounds() {
     let cases = [
         (0, i128::MAX, 0, 0),
@@ -278,10 +306,10 @@ fn missing_evidence_and_out_of_range_outcomes_are_rejected() {
 
 #[test]
 fn signed_rounding_is_ties_to_even() {
-    assert_eq!(must(round_ratio(5, 2)), 2);
-    assert_eq!(must(round_ratio(7, 2)), 4);
-    assert_eq!(must(round_ratio(-5, 2)), -2);
-    assert_eq!(must(round_ratio(-7, 2)), -4);
+    assert_eq!(must(round_ratio(/*numerator*/ 5, /*denominator*/ 2)), 2);
+    assert_eq!(must(round_ratio(/*numerator*/ 7, /*denominator*/ 2)), 4);
+    assert_eq!(must(round_ratio(/*numerator*/ -5, /*denominator*/ 2)), -2);
+    assert_eq!(must(round_ratio(/*numerator*/ -7, /*denominator*/ 2)), -4);
 }
 
 #[test]
@@ -289,9 +317,9 @@ fn tiny_supported_weights_retain_exact_ess() {
     let (mut plan, mut rows) = fixture();
     plan.minimum_ess = FixedQ32::from_raw(4 << 32);
     for row in &mut rows {
-        row.actions[0].behavior_probability = probability(2);
-        row.actions[1].behavior_probability = probability(2);
-        row.actions[0].evaluation_probability = must(ProbabilityQ32::from_raw(1));
+        row.actions[0].behavior_probability = probability(/*quarters*/ 2);
+        row.actions[1].behavior_probability = probability(/*quarters*/ 2);
+        row.actions[0].evaluation_probability = must(ProbabilityQ32::from_raw(/*raw*/ 1));
         row.actions[1].evaluation_probability = must(ProbabilityQ32::from_raw((1 << 32) - 1));
         row.finalized_outcome = Some(FixedQ32::ONE);
     }

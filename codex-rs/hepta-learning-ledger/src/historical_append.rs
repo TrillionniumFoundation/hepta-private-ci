@@ -10,24 +10,37 @@ use codex_hepta_types::StableId;
 use crate::AppendDisposition;
 use crate::AppendReceipt;
 use crate::AuthenticatedDecisionRecordV2;
+use crate::AuthenticatedInputReservationRecordV1;
 use crate::AuthenticatedOutcomeRecordV2;
 use crate::AuthenticatedOutcomeTerminality;
 use crate::AuthenticatedOutcomeV1;
+use crate::CreditAllocationBatchRecordV2;
+use crate::CreditAllocationBatchV1;
+use crate::CreditAllocationRecordV2;
 use crate::LearningEvidenceRoleV1;
 use crate::LedgerEvent;
 use crate::LedgerRecord;
 use crate::LedgerWitnessFrontier;
 use crate::OutcomeTerminalityV1;
 use crate::SignedLearningEvidenceV1;
+use crate::causal_v2::canonical_credit_batch_receipt;
 
 use super::LedgerWriter;
 use super::ProductionDecisionV2;
+use super::ProductionInputReservationV1;
 use super::ProductionLedgerError;
+use super::credit_batch_signing_payload_v2;
 use super::decision_signing_payload_v2;
+use super::input_reservation_signing_payload_v1;
 use super::outcome_signing_payload_v2;
 use super::signed_evidence_digest;
 use super::validate_production_completeness;
 use super::validate_witness_state;
+
+#[path = "reserved_decision_writer.rs"]
+mod reserved_decision_writer;
+pub use reserved_decision_writer::ProductionReservedDecisionV3;
+pub use reserved_decision_writer::reserved_decision_signing_payload_v3;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HistoricalAppendStateV1 {
@@ -45,6 +58,55 @@ pub struct HistoricalAppendReceiptV1 {
 }
 
 impl LedgerWriter {
+    /// Inspect the exact original reservation even after signer expiry, trust
+    /// rotation or record withdrawal. This never advances the witness, retries
+    /// execution or constructs FreshAcknowledgedInputReservationV1.
+    pub fn historical_input_reservation_receipt_v1(
+        &self,
+        request: &ProductionInputReservationV1,
+        evidence: &SignedLearningEvidenceV1,
+    ) -> Result<Option<HistoricalAppendReceiptV1>, ProductionLedgerError> {
+        let Some((record, witness)) = self.historical_record(&request.record_id)? else {
+            return Ok(None);
+        };
+        let LedgerEvent::AuthenticatedInputReservationV1(original) = &record.event else {
+            return Err(ProductionLedgerError::Binding(
+                "historical input reservation type",
+            ));
+        };
+        let payload = input_reservation_signing_payload_v1(request)?;
+        if request.context.ledger_binding != self.backend.binding()
+            || record.predecessor_chain_digest != request.context.predecessor_chain_digest
+            || evidence.role != LearningEvidenceRoleV1::Generator
+            || evidence.principal_id != original.generator_id
+            || evidence.payload_digest != Digest32::of_bytes(&payload)
+        {
+            return Err(ProductionLedgerError::Binding(
+                "historical input reservation request",
+            ));
+        }
+        let expected = AuthenticatedInputReservationRecordV1 {
+            record_id: request.record_id.clone(),
+            episode_id: request.episode_id.clone(),
+            context: request.context.clone(),
+            generator_id: original.generator_id.clone(),
+            generator_controller_id: original.generator_controller_id.clone(),
+            generator_credential_chain_digest: original.generator_credential_chain_digest,
+            generator_signing_key_digest: original.generator_signing_key_digest,
+            generator_scope_digest: original.generator_scope_digest,
+            generator_authority_epoch: original.generator_authority_epoch,
+            trust_distribution_digest: request.expected_trust_distribution_digest,
+            trust_generation: request.expected_trust_generation,
+            authentication_digest: signed_evidence_digest(evidence),
+        };
+        self.historical_receipt(
+            record,
+            witness,
+            LedgerEvent::AuthenticatedInputReservationV1(expected),
+        )
+        .map(Some)
+    }
+
     /// Inspect the exact original Decision and evidence without admitting it.
     ///
     /// Current evidence expiry/revocation is deliberately irrelevant. The
@@ -158,6 +220,107 @@ impl LedgerWriter {
             LedgerEvent::AuthenticatedOutcomeV2(expected),
         )
         .map(Some)
+    }
+
+    /// Inspect the exact original conserved CreditBatch, including its original
+    /// signed evidence. This neither refreshes allocator authority nor advances
+    /// a witness that has not acknowledged the durable event.
+    ///
+    /// Allocation permutation follows the existing canonical batch identity.
+    /// Missing local history is not evidence that an external effect never ran.
+    pub fn historical_credit_batch_receipt(
+        &self,
+        expected_predecessor: Digest32,
+        batch: &CreditAllocationBatchV1,
+        evidence: &SignedLearningEvidenceV1,
+    ) -> Result<Option<HistoricalAppendReceiptV1>, ProductionLedgerError> {
+        let Some((record, witness)) = self.historical_record(&batch.batch_id)? else {
+            return Ok(None);
+        };
+        self.historical_credit_batch_for_record(
+            record,
+            witness,
+            expected_predecessor,
+            batch,
+            evidence,
+        )
+    }
+
+    /// Inspect an already stored batch using its recorded predecessor.
+    ///
+    /// This is the read-only counterpart of `append_credit_batch_current`:
+    /// unrelated facts may precede the original credit. The predecessor comes
+    /// from this same validated owner's record, never from the current head or
+    /// from an invented historical time. Complete original inputs and evidence
+    /// still pass the same exact-record check as the explicit-predecessor API.
+    pub fn historical_credit_batch_receipt_at_recorded_predecessor(
+        &self,
+        batch: &CreditAllocationBatchV1,
+        evidence: &SignedLearningEvidenceV1,
+    ) -> Result<Option<HistoricalAppendReceiptV1>, ProductionLedgerError> {
+        let Some((record, witness)) = self.historical_record(&batch.batch_id)? else {
+            return Ok(None);
+        };
+        self.historical_credit_batch_for_record(
+            record,
+            witness,
+            record.predecessor_chain_digest,
+            batch,
+            evidence,
+        )
+    }
+
+    fn historical_credit_batch_for_record(
+        &self,
+        record: &LedgerRecord,
+        witness: LedgerWitnessFrontier,
+        expected_predecessor: Digest32,
+        batch: &CreditAllocationBatchV1,
+        evidence: &SignedLearningEvidenceV1,
+    ) -> Result<Option<HistoricalAppendReceiptV1>, ProductionLedgerError> {
+        let LedgerEvent::CreditBatchV2(original) = &record.event else {
+            return Err(ProductionLedgerError::Binding(
+                "historical CreditBatch type",
+            ));
+        };
+        crate::causal_v2::validate_credit_batch_shape(batch)?;
+        let canonical = canonical_credit_batch_receipt(batch.clone())?;
+        let payload = credit_batch_signing_payload_v2(batch, canonical.batch_digest);
+        if record.predecessor_chain_digest != expected_predecessor
+            || evidence.role != LearningEvidenceRoleV1::CreditAllocator
+            || evidence.principal_id != original.allocator_id
+            || evidence.payload_digest != Digest32::of_bytes(&payload)
+        {
+            return Err(ProductionLedgerError::Binding(
+                "historical CreditBatch request",
+            ));
+        }
+        let expected = CreditAllocationBatchRecordV2 {
+            record_id: batch.batch_id.clone(),
+            batch_id: batch.batch_id.clone(),
+            episode_id: batch.episode_id.clone(),
+            outcome_id: batch.outcome_id.clone(),
+            allocator_id: batch.allocator.principal_id.clone(),
+            allocator_controller_id: original.allocator_controller_id.clone(),
+            allocator_credential_chain_digest: batch.allocator.credential_chain_digest,
+            allocator_signing_key_digest: batch.allocator.signing_key_digest,
+            allocator_scope_digest: batch.allocator.scope_digest,
+            allocator_authority_epoch: batch.allocator.authority_epoch,
+            terminal_outcome: batch.terminal_outcome,
+            allocations: batch
+                .allocations
+                .iter()
+                .map(|allocation| CreditAllocationRecordV2 {
+                    target_artifact_id: allocation.target_id.clone(),
+                    credit: allocation.credit,
+                })
+                .collect(),
+            conservation_residual: batch.conservation_residual,
+            support_digest: batch.support_digest,
+            authentication_digest: signed_evidence_digest(evidence),
+        };
+        self.historical_receipt(record, witness, LedgerEvent::CreditBatchV2(expected))
+            .map(Some)
     }
 
     fn historical_record(

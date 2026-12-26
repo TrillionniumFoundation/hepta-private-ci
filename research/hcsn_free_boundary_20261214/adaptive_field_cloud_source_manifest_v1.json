@@ -1,0 +1,42 @@
+{
+  "schema": "hcsn-adaptive-field-cloud-source-manifest-v1",
+  "science_executed_at_packaging": false,
+  "protocol_sha256": "78334932a666418c150ecb2da6f6b0f6ba488cc181c6cc3b5a67e8a7067b658e",
+  "builder_sha256": "010420648fceafbae03478512dbfb88ec0c58b40f4c386b9ee48c4c8983dd93b",
+  "standalone": {
+    "path": "adaptive_field_cloud_standalone.py",
+    "bytes": 80030,
+    "sha256": "88371a0030a40b10fcb349d2b9b28e6b00bc0ca7906507a57019e6759d8168fe"
+  },
+  "sources": {
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": {
+      "sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+      "bytes": 6472
+    },
+    "research/hcsn_free_boundary_20261214/polynomial_contact.py": {
+      "sha256": "954db98baf29a9ff55e0297561a6c0c0f5ec5f875e5f1e224f4fa9f305cc9693",
+      "bytes": 5945
+    },
+    "research/hcsn_free_boundary_20261214/vectorized_contact.py": {
+      "sha256": "c8b41ad4c42366e898b40e7bab86765a6d7c9a8a7d1288d4053502d0da0f31b8",
+      "bytes": 4126
+    },
+    "research/hcsn_free_boundary_20261214/liquidity_field.py": {
+      "sha256": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+      "bytes": 6444
+    },
+    "research/hcsn_free_boundary_20261214/liquidity_field_table_v1.json": {
+      "sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+      "bytes": 28878
+    },
+    "research/hcsn_free_boundary_20261214/adaptive_field_cloud_protocol_v1.json": {
+      "sha256": "78334932a666418c150ecb2da6f6b0f6ba488cc181c6cc3b5a67e8a7067b658e",
+      "bytes": 3307
+    },
+    "research/hcsn_free_boundary_20261214/adaptive_field_cloud.py": {
+      "sha256": "62391b7c01cb1db2759078372086ce16327adaae9324ad2cb1f673eb22cafb0c",
+      "bytes": 20551
+    }
+  },
+  "scope": "CUDA required; exact raw arrays and JSON bundled; CPU prerequisite is an external execution admission gate."
+}

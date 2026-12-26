@@ -9,24 +9,71 @@ use std::fs::{self};
 use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Read;
+use std::io::Seek;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 
+use serde::Deserialize;
+use serde::Serialize;
+
+#[path = "journal_checkpoint_frame.rs"]
+mod checkpoint_frame;
+#[path = "journal_checkpoint_replay.rs"]
+mod checkpoint_replay;
+#[path = "generation_control.rs"]
+pub mod generation;
+#[path = "generation_journal_maintenance.rs"]
+mod generation_maintenance;
+#[cfg(feature = "qualification-owned-file-read")]
+#[path = "durable_control_observation.rs"]
+mod observation;
+#[path = "ordinary_liability.rs"]
+mod ordinary_liability;
+#[cfg(target_os = "linux")]
+#[path = "durable_control_file.rs"]
+mod owned_file;
+#[path = "journal_prefix_compaction.rs"]
+mod prefix_compaction;
+use generation_maintenance::push_image_line;
+use generation_maintenance::replay_legacy_checkpoint;
+
+#[path = "durable_control_production.rs"]
+mod production;
+#[path = "durable_control_metrics.rs"]
+mod wal_metrics;
+
+const LEGACY_CHECKPOINT_PREFIX: &str = "legacy-checkpoint-v1|";
+
 #[path = "native_capture_journal.rs"]
 pub mod capture;
+#[path = "local_candidate_completion.rs"]
+pub mod local_candidate;
+#[path = "native_turn_material.rs"]
+pub mod material;
 #[path = "native_control.rs"]
 pub mod native;
+
+#[path = "neuron_feature_dispatch_journal.rs"]
+pub mod feature;
+#[path = "neuron_feature_readback.rs"]
+mod feature_readback;
 #[path = "neuron_feature_journal.rs"]
-mod neuron;
-pub use neuron::NeuronFeatureJournalRecordV1;
+mod feature_request;
+#[path = "native_candidate_completion.rs"]
+pub mod native_candidate;
+#[path = "neuron_control.rs"]
+pub mod neuron;
+pub use feature_readback::NeuronFeatureRecordQuery;
+pub use feature_request::NeuronFeatureJournalRecordV1;
 
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_JOURNAL_LINE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_TOKENS: u32 = 1_000_000;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum RequestState {
     Pending,
     Reserved,
@@ -74,7 +121,8 @@ impl RequestState {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct InferenceRequest {
     pub request_id: String,
     pub principal_id: String,
@@ -85,7 +133,8 @@ pub struct InferenceRequest {
     pub semantic_digest: String,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Reservation {
     pub reservation_id: String,
     pub quota_units: u64,
@@ -94,14 +143,16 @@ pub struct Reservation {
     pub valid_until_ms: u64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Assignment {
     pub worker_id: String,
     pub worker_generation: u64,
     pub assignment_digest: String,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct TerminalObservation {
     pub request_id: String,
     pub reservation_id: String,
@@ -116,7 +167,8 @@ pub struct TerminalObservation {
     pub usage_units: u64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct RequestRecord {
     pub request: InferenceRequest,
     pub revision: u64,
@@ -138,6 +190,27 @@ pub struct ControlReceipt {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+pub struct JournalCompactionReceipt {
+    pub before_bytes: u64,
+    pub after_bytes: u64,
+    pub legacy_records: usize,
+    pub native_records: usize,
+    pub generation_records: usize,
+    pub reserved_headroom_bytes: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct JournalCapacityStatus {
+    pub journal_bytes: u64,
+    pub maximum_journal_bytes: u64,
+    pub reserved_headroom_bytes: u64,
+    pub admissible_bytes: u64,
+    pub legacy_records: usize,
+    pub native_records: usize,
+    pub generation_records: usize,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Error {
     InvalidIdentity(&'static str),
     InvalidDigest(&'static str),
@@ -150,6 +223,7 @@ pub enum Error {
     StaleRevision,
     ReservationMismatch,
     AssignmentMismatch,
+    FeatureContract,
     UsageExceeded,
     TerminalObservationMissing,
     CorruptJournal(&'static str),
@@ -176,21 +250,39 @@ impl From<std::io::Error> for Error {
 pub struct DurableInferenceControl {
     path: PathBuf,
     file: File,
+    // An owned descriptor's diagnostic label grants no directory-entry replacement.
+    owns_path: bool,
+    // A normal pathname owner retains this stable lock across inode replacement.
+    // Descriptor-only and production namespace owners retain their current contracts.
+    _writer_lock: Option<File>,
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
+    generation: generation::GenerationJournal,
     capture: capture::NativeCaptureJournal,
-    neuron: neuron::NeuronFeatureJournal,
+    neuron: feature_request::NeuronFeatureJournal,
+    neuron_dispatch: neuron::NeuronJournal,
+    features: feature::NeuronFeatureJournal,
+    material: material::NativeTurnMaterialJournal,
+    local_candidate: local_candidate::LocalCandidateJournalV1,
+    native_candidate: native_candidate::NativeCandidateJournalV1,
     capacity: usize,
     journal_bytes: u64,
+    ordinary_reserved_bytes: u64,
     poisoned: bool,
+    metrics: wal_metrics::WalMetrics,
+    #[cfg(unix)]
+    production_owner: Option<production::ProductionJournalOwner>,
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 impl Drop for DurableInferenceControl {
     fn drop(&mut self) {
         // A fork can temporarily retain the open file description. Release
         // the journal lease when this owner ends, not when the last copy closes.
         let _ = self.file.unlock();
+        if let Some(writer_lock) = &self._writer_lock {
+            let _ = writer_lock.unlock();
+        }
     }
 }
 
@@ -210,68 +302,6 @@ impl DurableInferenceControl {
             use std::os::unix::fs::OpenOptionsExt;
             options.mode(0o600);
         }
-        let file = options.open(&path)?;
-        // Lock before replay: two owners must never admit from the same stale cut.
-        file.try_lock().map_err(|error| match error {
-            std::fs::TryLockError::WouldBlock => Error::WriterUnavailable,
-            std::fs::TryLockError::Error(error) => Error::from(error),
-        })?;
-        let mut records = BTreeMap::new();
-        let mut native = native::NativeJournal::default();
-        let mut capture = capture::NativeCaptureJournal::default();
-        let mut neuron = neuron::NeuronFeatureJournal::default();
-        let mut reader = BufReader::new(file.try_clone()?);
-        let mut journal_bytes = 0_u64;
-        let mut line = Vec::new();
-        loop {
-            line.clear();
-            // Bound actual reads and allocation, including files whose metadata
-            // races with open. One extra byte distinguishes EOF from overflow.
-            let remaining = MAX_JOURNAL_BYTES.saturating_sub(journal_bytes) + 1;
-            let limit = remaining.min(MAX_JOURNAL_LINE_BYTES as u64 + 1);
-            let count = (&mut reader).take(limit).read_until(b'\n', &mut line)?;
-            if count == 0 {
-                break;
-            }
-            journal_bytes += count as u64;
-            if count > MAX_JOURNAL_LINE_BYTES || journal_bytes > MAX_JOURNAL_BYTES {
-                return Err(Error::CapacityExceeded);
-            }
-            if line.pop() != Some(b'\n') {
-                return Err(Error::CorruptJournal("incomplete line"));
-            }
-            if line.last() == Some(&b'\r') {
-                line.pop();
-            }
-            let line = std::str::from_utf8(&line).map_err(|_| Error::CorruptJournal("utf8"))?;
-            if line.is_empty() {
-                continue;
-            }
-            if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
-                native.replay(json)?;
-            } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
-                capture.replay(json, &native.records)?;
-            } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
-                neuron.replay(json, &records)?;
-            } else {
-                apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
-            }
-            if records.len() + native.records.len() > capacity
-                || capture.records.len() > capacity
-                || neuron.records.len() > capacity
-                || records.keys().any(|id| native.records.contains_key(id))
-            {
-                return Err(Error::CapacityExceeded);
-            }
-        }
-        let reserved = capture
-            .pending_response_bytes()
-            .checked_add(neuron.pending_receipt_bytes())
-            .and_then(|bytes| bytes.checked_add(journal_bytes))
-            .ok_or(Error::ArithmeticOverflow)?;
-        if reserved > MAX_JOURNAL_BYTES {
-            return Err(Error::CapacityExceeded);
-        }
         #[cfg(unix)]
         {
             let parent = path
@@ -280,16 +310,109 @@ impl DurableInferenceControl {
                 .unwrap_or_else(|| Path::new("."));
             File::open(parent)?.sync_all()?;
         }
+        let mut lock_path = path.as_os_str().to_os_string();
+        lock_path.push(".writer.lock");
+        let writer_lock = options.open(PathBuf::from(lock_path))?;
+        writer_lock.try_lock().map_err(|error| match error {
+            std::fs::TryLockError::WouldBlock => Error::WriterUnavailable,
+            std::fs::TryLockError::Error(error) => Error::from(error),
+        })?;
+        // Open the data inode only after the stable path ownership lock is held.
+        let file = options.open(&path)?;
+        let mut control = Self::replay_file(file, &path, capacity, /*owns_path*/ true)?;
+        control._writer_lock = Some(writer_lock);
+        #[cfg(unix)]
+        {
+            let parent = path
+                .parent()
+                .filter(|parent| !parent.as_os_str().is_empty())
+                .unwrap_or_else(|| Path::new("."));
+            File::open(parent)?.sync_all()?;
+        }
+        Ok(control)
+    }
+
+    /// Replay an already opened, host-selected Linux read/append file. The path
+    /// is diagnostic only: replay, locking and append-sync use this descriptor.
+    /// The caller must not retain a writer or change its shared descriptor flags.
+    #[cfg(target_os = "linux")]
+    pub fn open_file(file: File, path: impl AsRef<Path>, capacity: usize) -> Result<Self, Error> {
+        owned_file::validate_read_append(&file)?;
+        Self::replay_file(file, path, capacity, /*owns_path*/ false)
+    }
+
+    fn replay_file(
+        mut file: File,
+        path: impl AsRef<Path>,
+        capacity: usize,
+        owns_path: bool,
+    ) -> Result<Self, Error> {
+        if capacity == 0 || capacity > MAX_RECORDS {
+            return Err(Error::CapacityExceeded);
+        }
+        if !file.metadata()?.is_file() {
+            return Err(Error::CorruptJournal("journal is not a regular file"));
+        }
+        let path = path.as_ref().to_path_buf();
+        // Lock before replay: two owners must never admit from the same stale cut.
+        file.try_lock().map_err(|error| match error {
+            std::fs::TryLockError::WouldBlock => Error::WriterUnavailable,
+            std::fs::TryLockError::Error(error) => Error::from(error),
+        })?;
+        file.rewind()?;
+        let checkpoint_replay::ReplayState {
+            records,
+            native,
+            generation,
+            capture,
+            neuron,
+            neuron_dispatch,
+            features,
+            material,
+            local_candidate,
+            native_candidate,
+            journal_bytes,
+            dependency_cut: _,
+            #[cfg(test)]
+                identity_work: _,
+        } = checkpoint_replay::read(
+            file.try_clone()?,
+            capacity,
+            /*capture_dependency_cut*/ false,
+        )?;
+        // Historical ordinary WALs may predate terminal-space admission.
+        // Rebuild their liability without rejecting already retained work.
+        let ordinary_reserved_bytes =
+            records.values().try_fold(/*init*/ 0_u64, |total, record| {
+                total
+                    .checked_add(ordinary_liability::legacy_record_headroom(record))
+                    .ok_or(Error::ArithmeticOverflow)
+            })?;
+        // A complete visible tail can follow a write whose sync failed. Only
+        // this same locked File can confirm durability before a healthy owner.
+        sync_journal_file(&file)?;
         Ok(Self {
             path,
             file,
+            owns_path,
+            _writer_lock: None,
             records,
             native,
+            generation,
             capture,
             neuron,
+            neuron_dispatch,
+            features,
+            material,
+            local_candidate,
+            native_candidate,
             capacity,
             journal_bytes,
+            ordinary_reserved_bytes,
             poisoned: false,
+            metrics: wal_metrics::WalMetrics::default(),
+            #[cfg(unix)]
+            production_owner: None,
         })
     }
 
@@ -305,10 +428,21 @@ impl DurableInferenceControl {
             }
             return Err(Error::Conflict);
         }
-        if self.native.records.contains_key(&request.request_id) {
+        if self.native.records.contains_key(&request.request_id)
+            || self.generation.records.contains_key(&request.request_id)
+            || self
+                .neuron_dispatch
+                .records
+                .contains_key(&request.request_id)
+        {
             return Err(Error::Conflict);
         }
-        if self.records.len() + self.native.records.len() >= self.capacity {
+        if self.records.len()
+            + self.native.records.len()
+            + self.generation.records.len()
+            + self.neuron_dispatch.records.len()
+            >= self.capacity
+        {
             return Err(Error::CapacityExceeded);
         }
         let event = Event::Submit(request);
@@ -324,6 +458,13 @@ impl DurableInferenceControl {
     ) -> Result<ControlReceipt, Error> {
         validate_identity(request_id, "request")?;
         validate_reservation(now_ms, &reservation)?;
+        if self
+            .neuron_dispatch
+            .reservation_owners
+            .contains_key(&reservation.reservation_id)
+        {
+            return Err(Error::Conflict);
+        }
         let record = self.records.get(request_id).ok_or(Error::RequestNotFound)?;
         if record.revision != expected_revision {
             return Err(Error::StaleRevision);
@@ -470,40 +611,192 @@ impl DurableInferenceControl {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
-        // Reject invalid transitions before durable append; a rejected command
-        // must not poison the next reopen with an invalid journal event.
-        let mut next = self.records.clone();
-        apply_event(&mut next, &event, /*replay*/ false)?;
-        let encoded = format!("{}\n", encode_event(&event));
-        self.append(&encoded)?;
+        // Stage only the affected predecessor. Every legacy event changes one
+        // request; submit still performs global capacity/namespace admission.
+        // Invalid transitions and uncertain append leave all live records intact.
         let request_id = event.request_id().to_string();
-        self.records = next;
-        let record = self
-            .records
-            .get(&request_id)
-            .ok_or(Error::RequestNotFound)?;
-        Ok(receipt(record, /*idempotent*/ false))
-    }
-
-    fn append(&mut self, encoded: &str) -> Result<(), Error> {
-        self.append_with_capture_budget(encoded, self.capture.pending_response_bytes())
-    }
-
-    fn append_with_capture_budget(
-        &mut self,
-        encoded: &str,
-        pending_response_bytes: u64,
-    ) -> Result<(), Error> {
-        let reserved = pending_response_bytes
-            .checked_add(self.neuron.pending_receipt_bytes())
+        if let Event::Settle { observation, .. } = &event {
+            self.features
+                .validate_settlement(&request_id, observation, &self.neuron.records)?;
+        }
+        let mut staged = BTreeMap::new();
+        if let Some(previous) = self.records.get(&request_id) {
+            staged.insert(request_id.clone(), previous.clone());
+        }
+        apply_event(&mut staged, &event, /*replay*/ false)?;
+        let prepared = staged.remove(&request_id).ok_or(Error::RequestNotFound)?;
+        let result = receipt(&prepared, /*idempotent*/ false);
+        let previous_headroom = self.records.get(&request_id).map_or(
+            /*default*/ 0,
+            ordinary_liability::legacy_record_headroom,
+        );
+        let ordinary_after = self
+            .ordinary_reserved_bytes
+            .checked_sub(previous_headroom)
+            .and_then(|bytes| {
+                bytes.checked_add(ordinary_liability::legacy_record_headroom(&prepared))
+            })
             .ok_or(Error::ArithmeticOverflow)?;
-        self.append_with_reserved_bytes(encoded, reserved)
+        let encoded = format!("{}\n", encode_event(&event));
+        self.append_with_complete_liabilities(
+            &encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+            self.generation.reserved_bytes()?,
+            self.native.required_headroom_bytes()?,
+            ordinary_after,
+            self.neuron.pending_receipt_bytes(),
+            self.neuron_dispatch.pending_completion_bytes(),
+            self.features.pending_response_bytes(),
+            self.local_candidate.pending_commit_bytes(),
+            self.native_candidate.pending_commit_bytes(),
+        )?;
+        self.local_candidate.observe_source(&event);
+        self.records.insert(request_id, prepared);
+        self.ordinary_reserved_bytes = ordinary_after;
+        Ok(result)
     }
 
-    fn append_with_reserved_bytes(
+    fn append_with_optional_budgets(
         &mut self,
         encoded: &str,
         pending_response_bytes: u64,
+        pending_material_bytes: u64,
+    ) -> Result<(), Error> {
+        self.append_with_all_budgets(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            self.generation.reserved_bytes()?,
+        )
+    }
+
+    fn required_append_bytes(
+        &self,
+        next_bytes: u64,
+        generation_reserved: u64,
+    ) -> Result<u64, Error> {
+        let native_reserved = self.native.required_headroom_bytes()?;
+        next_bytes
+            .checked_add(self.capture.pending_response_bytes())
+            .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron_dispatch.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.features.pending_response_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .and_then(|bytes| bytes.checked_add(native_reserved))
+            .and_then(|bytes| bytes.checked_add(self.ordinary_reserved_bytes))
+            .ok_or(Error::ArithmeticOverflow)
+    }
+
+    fn ensure_append_capacity(
+        &self,
+        encoded: &str,
+        generation_reserved: u64,
+    ) -> Result<u64, Error> {
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        let next_bytes = self
+            .journal_bytes
+            .checked_add(encoded.len() as u64)
+            .ok_or(Error::ArithmeticOverflow)?;
+        // Generation preflight and the eventual append use the same exact
+        // component budget predicate, including historical native overcommit.
+        if !self.append_fits_with_liabilities(
+            encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+            generation_reserved,
+            self.native.required_headroom_bytes()?,
+        )? {
+            return Err(Error::CapacityExceeded);
+        }
+        Ok(next_bytes)
+    }
+
+    fn append_with_generation_reserve(
+        &mut self,
+        encoded: &str,
+        generation_reserved: u64,
+    ) -> Result<(), Error> {
+        self.append_with_all_budgets(
+            encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+            generation_reserved,
+        )
+    }
+
+    fn append_with_all_budgets(
+        &mut self,
+        encoded: &str,
+        pending_response_bytes: u64,
+        pending_material_bytes: u64,
+        generation_reserved: u64,
+    ) -> Result<(), Error> {
+        self.append_with_liability_budgets(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            generation_reserved,
+            self.native.required_headroom_bytes()?,
+        )
+    }
+
+    fn append_with_native_reserve(
+        &mut self,
+        encoded: &str,
+        native_reserved: u64,
+    ) -> Result<(), Error> {
+        self.append_with_liability_budgets(
+            encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+            self.generation.reserved_bytes()?,
+            native_reserved,
+        )
+    }
+
+    fn append_with_liability_budgets(
+        &mut self,
+        encoded: &str,
+        pending_response_bytes: u64,
+        pending_material_bytes: u64,
+        generation_reserved: u64,
+        native_reserved: u64,
+    ) -> Result<(), Error> {
+        self.append_with_complete_liabilities(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            generation_reserved,
+            native_reserved,
+            self.ordinary_reserved_bytes,
+            self.neuron.pending_receipt_bytes(),
+            self.neuron_dispatch.pending_completion_bytes(),
+            self.features.pending_response_bytes(),
+            self.local_candidate.pending_commit_bytes(),
+            self.native_candidate.pending_commit_bytes(),
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn append_with_complete_liabilities(
+        &mut self,
+        encoded: &str,
+        pending_response_bytes: u64,
+        pending_material_bytes: u64,
+        generation_reserved: u64,
+        native_reserved: u64,
+        ordinary_reserved: u64,
+        pending_neuron_bytes: u64,
+        pending_neuron_dispatch_bytes: u64,
+        pending_feature_dispatch_bytes: u64,
+        pending_local_candidate_bytes: u64,
+        pending_native_candidate_bytes: u64,
     ) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
@@ -512,17 +805,40 @@ impl DurableInferenceControl {
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .ok_or(Error::ArithmeticOverflow)?;
-        let required_bytes = next_bytes
-            .checked_add(pending_response_bytes)
-            .ok_or(Error::ArithmeticOverflow)?;
-        if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
+        if !self.append_fits_with_complete_liabilities(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            generation_reserved,
+            native_reserved,
+            ordinary_reserved,
+            pending_neuron_bytes,
+            pending_neuron_dispatch_bytes,
+            pending_feature_dispatch_bytes,
+            pending_local_candidate_bytes,
+            pending_native_candidate_bytes,
+        )? {
             return Err(Error::CapacityExceeded);
         }
+        #[cfg(unix)]
+        if let Some(owner) = &self.production_owner
+            && let Err(error) = owner.validate(&self.file)
+        {
+            self.poisoned = true;
+            return Err(error);
+        }
+        let started = std::time::Instant::now();
+        // Once persistence begins, an unwind must not reuse an in-memory view
+        // that may lag the durable journal. Clear only after the append and
+        // its observations have returned and local byte accounting is updated.
+        self.poisoned = true;
         let persisted = self
             .file
             .write_all(encoded.as_bytes())
             .and_then(|()| self.file.flush())
-            .and_then(|()| self.file.sync_all());
+            .and_then(|()| sync_journal_file(&self.file));
+        self.metrics
+            .record(&self.path, encoded, started, persisted.is_ok());
         if let Err(error) = persisted {
             // A partial write or failed sync has an unknown durable outcome.
             // Keep this owner fenced until explicit inspection and reopen.
@@ -530,7 +846,56 @@ impl DurableInferenceControl {
             return Err(error.into());
         }
         self.journal_bytes = next_bytes;
+        self.poisoned = false;
         Ok(())
+    }
+}
+
+fn sync_journal_file(file: &File) -> std::io::Result<()> {
+    #[cfg(test)]
+    sync_faults::reject_if_armed()?;
+    file.sync_all()
+}
+
+// A thread-local, one-shot refusal exercises the real file's sync boundary.
+// It is absent from production and does not simulate an OS or power-loss fault.
+#[cfg(test)]
+mod sync_faults {
+    use std::cell::Cell;
+
+    pub(super) const MESSAGE: &str = "controlled journal sync rejection";
+
+    std::thread_local! {
+        static REJECT_NEXT: Cell<bool> = const { Cell::new(false) };
+    }
+
+    pub(super) struct RejectNext;
+
+    impl RejectNext {
+        pub(super) fn arm() -> Self {
+            REJECT_NEXT.with(|state| {
+                assert!(!state.replace(true), "journal sync refusal already armed");
+            });
+            Self
+        }
+
+        pub(super) fn was_consumed(&self) -> bool {
+            REJECT_NEXT.with(|state| !state.get())
+        }
+    }
+
+    impl Drop for RejectNext {
+        fn drop(&mut self) {
+            REJECT_NEXT.with(|state| state.set(false));
+        }
+    }
+
+    pub(super) fn reject_if_armed() -> std::io::Result<()> {
+        if REJECT_NEXT.with(|state| state.replace(false)) {
+            Err(std::io::Error::other(MESSAGE))
+        } else {
+            Ok(())
+        }
     }
 }
 
@@ -951,3 +1316,27 @@ mod tests;
 #[cfg(test)]
 #[path = "durable_history_tests.rs"]
 mod history_tests;
+
+#[cfg(test)]
+#[path = "durable_scaling_tests.rs"]
+mod scaling_tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "durable_control_file_tests.rs"]
+mod owned_file_tests;
+
+#[cfg(test)]
+#[path = "durable_control_production_tests.rs"]
+mod production_tests;
+
+#[cfg(test)]
+#[path = "durable_control_metrics_tests.rs"]
+mod metrics_tests;
+
+#[cfg(test)]
+#[path = "durable_metrics_panic_tests.rs"]
+mod metrics_panic_tests;
+
+#[cfg(test)]
+#[path = "journal_reservation_merge_tests.rs"]
+mod reservation_merge_tests;

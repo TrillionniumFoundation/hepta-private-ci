@@ -1,0 +1,56 @@
+{
+  "input_bits": 61,
+  "owners": 87,
+  "provenance": {
+    "dataset_sha256": "118f91e31b0894d399bb940bc143cd0b8e9732f077c7219d9fbc525bfebf5bb9",
+    "numpy": "2.3.5",
+    "protocol_sha256": "fc5876cd08bc94c6de5c02c50d40d8a6091b73bc7006531ed53019e12d97f47f",
+    "python": "3.12.16",
+    "scope": "fixed in-sample predictor; exposed labels; no new model performance evidence",
+    "source_sha256": "100a0b84626aee250494ed4e0b60a6f13739c44d8c123526fbd0490081ee1e3f"
+  },
+  "rows": 15607,
+  "verification": {
+    "conditional_bound_monotonicity": true,
+    "examples": 13,
+    "mismatches": 0,
+    "permutation_invariance": true,
+    "predictors_enumerated": 896,
+    "row_and_owner_objectives_can_choose_different_labels": true,
+    "uniform_replication_invariance": true
+  },
+  "x_only": {
+    "conflicting_groups": 591,
+    "distinct_groups": 7519,
+    "maximum_correct_rows": 14693,
+    "owner_equal_weight_bound": {
+      "decimal": 0.9498224093205931,
+      "denominator": "95919451094630651855235242290076563235932473544894330318897725540000",
+      "numerator": "91106444139410890325166305517942468804552889222188681519925006732679"
+    },
+    "row_weighted_bound": {
+      "decimal": 0.9414365348881912,
+      "denominator": "15607",
+      "numerator": "14693"
+    },
+    "rows_in_conflicting_groups": 2790,
+    "unavoidable_row_errors": 914
+  },
+  "x_owner_conditioned": {
+    "conflicting_groups": 423,
+    "distinct_groups": 9192,
+    "maximum_correct_rows": 15051,
+    "owner_equal_weight_bound": {
+      "decimal": 0.9684859279800931,
+      "denominator": "60544901754766865355432174211466766865233972663089329066538280660000",
+      "numerator": "58636885360428960404286631147134302109560677581406237441546177568059"
+    },
+    "row_weighted_bound": {
+      "decimal": 0.9643749599538669,
+      "denominator": "15607",
+      "numerator": "15051"
+    },
+    "rows_in_conflicting_groups": 1677,
+    "unavoidable_row_errors": 556
+  }
+}

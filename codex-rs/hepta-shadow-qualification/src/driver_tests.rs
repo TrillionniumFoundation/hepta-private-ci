@@ -25,7 +25,7 @@ async fn app_and_mcp_fsm_persist_before_every_sample_write() -> Result<(), Quali
         Some(run_root.join("app_server-01.pre-send.json")),
         Some(run_root.join("app_server-02.pre-send.json")),
     ];
-    let mut app = run.app_server(ProbeWriter::new(app_checks, None))?;
+    let mut app = run.app_server(ProbeWriter::new(app_checks, /*fail_at*/ None))?;
     app.initialize().await?;
     app.initialized().await?;
     app.start_thread().await?;
@@ -40,7 +40,7 @@ async fn app_and_mcp_fsm_persist_before_every_sample_write() -> Result<(), Quali
         Some(run_root.join("mcp-01.pre-send.json")),
         Some(run_root.join("mcp-02.pre-send.json")),
     ];
-    let mut mcp = run.mcp(ProbeWriter::new(mcp_checks, None))?;
+    let mut mcp = run.mcp(ProbeWriter::new(mcp_checks, /*fail_at*/ None))?;
     mcp.initialize().await?;
     mcp.initialized().await?;
     mcp.start_thread().await?;

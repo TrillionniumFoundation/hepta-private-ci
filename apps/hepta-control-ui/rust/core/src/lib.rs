@@ -3,15 +3,21 @@
 //! No filesystem, transport, credential, durable execution or grant owner lives here.
 
 pub mod canonical;
-#[path = "../../../../hepta-ui-shared/chat.rs"]
 pub mod chat;
+pub mod chat_owner;
+pub mod chat_timeline;
 #[path = "../../../../hepta-ui-shared/chat_transport.rs"]
 pub mod chat_transport;
 pub mod confirmation;
 pub mod controller;
 pub mod error;
 pub mod ledger;
+pub mod objective_ui;
+pub mod owner_view;
 pub mod projection;
 pub mod recovery;
+pub mod runtime_view;
 pub mod scheduler;
+#[path = "../../../../hepta-ui-shared/chat.rs"]
+mod shared_chat;
 pub mod theme;

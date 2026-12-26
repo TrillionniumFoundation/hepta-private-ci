@@ -1,0 +1,112 @@
+{
+  "source_baseline_commit": "9c0dd24a40723fb1b4529530eb35d4c2bf11928f",
+  "local_projection_commit": "415b8f42cbc1f35e2ae942e3cae91d1db35653e2",
+  "status": "complete",
+  "purpose": "restore only two unrelated automatic fixes, retain exact adapter, and execute eight native tests",
+  "prior_attempt": "attempt_03",
+  "prior_result": "just fix and fmt succeeded; source scope guard stopped before tests",
+  "started_utc": "2026-12-06T12:11:37Z",
+  "lock_identity": [
+    2050,
+    55876396
+  ],
+  "restored_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "automatic_fix_sha256": "c04ad627bc6b1b6f2673a04ad6723433d4363b55ad1a1abbd8aca252e2e79451",
+      "restored_sha256": "8e6a4ce07ceb2d487b0376d2c6fba91d70dea14a63715d4f6ace4126f3f6cb4c",
+      "restored_git_blob": "1d367c68b8b30e595b7d529f994b03db37599aee"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "automatic_fix_sha256": "ce74de0b6c2e875e8ee3b40a707cff645c2cb023d3fc06128eb37e3dd656583a",
+      "restored_sha256": "b558d5aca7fad33cd1b7adaa97df23fd4df90efcb8a2f0ecb797216a0a3730e3",
+      "restored_git_blob": "1d1042dcec1e7dc0501f116c4e88c865264e70c1"
+    }
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "commands": [
+    [
+      "just",
+      "fmt"
+    ],
+    [
+      "just",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "-E",
+      "test(calibrated_cell_)",
+      "--test-threads",
+      "2",
+      "--retries",
+      "0"
+    ]
+  ],
+  "steps": [
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.405522023094818,
+      "user_seconds": 0.255299,
+      "system_seconds": 0.139303
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "-E",
+        "test(calibrated_cell_)",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 88.53242980502546,
+      "user_seconds": 73.133712,
+      "system_seconds": 7.593031
+    }
+  ],
+  "fix_repeated": false,
+  "test_source_sha256": {
+    "codex-rs/hepta-agentd/src/calibrated_cell_activation.rs": "5cae6b9e4d9f59471d5a01f0ccfe814c2e42d208b30fe675b89640b35a4f0a7c",
+    "codex-rs/hepta-agentd/src/calibrated_cell_activation_learning_tests.rs": "70fcf5fcff1201385184d6565d76efbb2068292d56f9c1213489401c98acb330",
+    "codex-rs/hepta-agentd/src/calibrated_cell_activation_tests.rs": "ceb9c6b10430d333e4b6642ac1dc0872724271472b498457703fe69114816279",
+    "codex-rs/hepta-agentd/src/lib.rs": "8ed2b29e23370ec6a4c28a8f85fc6a698b0eadc70b99f9c07933880ceeb41fd1"
+  },
+  "unrelated_baseline_changes_before_tests": [],
+  "test_source_unchanged": true,
+  "unrelated_baseline_changes_after_tests": [],
+  "exit_code": 0,
+  "outer_wall_seconds": 91.22453599586152,
+  "logs": {
+    "step1.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "step0.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "step1.stderr.log": {
+      "bytes": 59122,
+      "sha256": "b5f3b1adbae78f1a74a8a2307cedb0cff2c28f34832c67efca24fa1d9fad3b78"
+    },
+    "step0.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

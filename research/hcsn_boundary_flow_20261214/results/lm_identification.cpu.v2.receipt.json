@@ -1,0 +1,112 @@
+{
+  "schema": "hcsn.lm-identification.cpu.execution.v2",
+  "request_id": "hcsn-lm-identification-cpu-execute-20261214-v2",
+  "source_sha256": "145e2ce110428eb4a63defdf1d8efe33f239cbe31aa99b1e5941aa6089cc05ae",
+  "source_bytes": 123073,
+  "host": "rog",
+  "device": "cpu",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "external_timeout_seconds": 600,
+  "internal_budget_seconds": 240,
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport hashlib,os,json\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-lm-identification-20261214-v2.py\"\nif source.is_symlink() or hashlib.sha256(source.read_bytes()).hexdigest()!=\"145e2ce110428eb4a63defdf1d8efe33f239cbe31aa99b1e5941aa6089cc05ae\":raise RuntimeError(\"SOURCE_CHANGED\")\noutput=root/\"hcsn_lm_identification_v2\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_TRAINING_OUTPUT\")\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"145e2ce110428eb4a63defdf1d8efe33f239cbe31aa99b1e5941aa6089cc05ae\",\"source_bytes\":123073,\"device\":\"cpu\",\"fresh_output_check\":True,\"external_timeout_seconds\":600,\"internal_budget_seconds\":240}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source)])\n"
+      ],
+      "created_unix_ms": 1797250276970,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a27476de6a-10ced-18db4",
+      "idempotency_key": "hcsn-lm-identification-cpu-execute-20261214-v2",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a27476de6a-10ced-18db4",
+      "request_digest": "dcafa6566a21363568a23f25b3b94dbd6d64b1eda34cd3bab3cc7507c05df660",
+      "request_fingerprint": 15902111699346470000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a27476de6a-10ced-18db4"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a27476de6a-10ced-18db4"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1797250293505,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a27476de6a-10ced-18db4",
+    "launch_nonce": "dff874298227b91625c7d6e7b0d478b9",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 26282,
+        "stored": 26282
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_stage_result": {
+    "mode": 384,
+    "sha256": "145e2ce110428eb4a63defdf1d8efe33f239cbe31aa99b1e5941aa6089cc05ae",
+    "size": 123073,
+    "version": "66306:45420546:123073:1797250268096418416:1797250268099146157",
+    "written": 123073
+  },
+  "artifacts": [
+    {
+      "remote_path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_lm_identification_v2/lm_identification_result_v2.json",
+      "sha256": "46773319aee8ce3bc91d87a9dbd86952951b360d8da8650e40a6dbda593db092",
+      "size": 31430,
+      "version": "66306:45420557:31430:1797250292771229034:1797250292771229034"
+    },
+    {
+      "remote_path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_lm_identification_v2/lm_identification_progress_v2.jsonl",
+      "sha256": "b7781481e67098c2e24022860afb5cf9ae526423f8c51ef6187463157e8261cc",
+      "size": 21198,
+      "version": "66306:45420556:21198:1797250292321427168:1797250292321427168"
+    }
+  ],
+  "science_status": "quality_fail",
+  "science_pass": false,
+  "scientific_results_preserved_even_if_failed": true
+}

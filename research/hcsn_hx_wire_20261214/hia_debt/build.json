@@ -1,0 +1,179 @@
+{
+  "compiler_commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "path": "local Hepta direct x86-64 emitter and GNU ld",
+  "contract": {
+    "panel": "A",
+    "barrier": 0.8720838388329487,
+    "coupon": 0.012607848236235519,
+    "q": 0.8205773213504098,
+    "equity_center": 0.13548806011047052,
+    "loss_center": 0.6476766045066493,
+    "contact_slope_coefficient": 0.8205773213504098,
+    "loss_at_contact": 0.06374319537896167,
+    "rest_slopes": [
+      0.7100487132146134,
+      -1.596747624447384
+    ],
+    "invariant": {
+      "call": {
+        "value": [
+          -2.99513466654199e-07,
+          0.7820149368558211
+        ],
+        "slope": [
+          -4.37385411663043e-06,
+          0.7574524276911848
+        ],
+        "round_value_bound": 2.99513466654199e-07,
+        "round_slope_bound": 4.37385411663043e-06,
+        "internal_abs_bound": 28.976666680562033
+      },
+      "panic": {
+        "value": [
+          0.0003217609431840469,
+          1.0000003711629268
+        ],
+        "slope": [
+          -1.5974982985326012,
+          4.7774278401168604e-06
+        ],
+        "round_value_bound": 3.711629268526234e-07,
+        "round_slope_bound": 4.7774278401168604e-06,
+        "internal_abs_bound": 66.55025370255285
+      },
+      "invariant": {
+        "x": [
+          -1.2970126098168224,
+          1.528181803017199
+        ],
+        "a": [
+          -0.4207806494514598,
+          0.22901045315231636
+        ],
+        "wire_abs": 6.468050451921814
+      }
+    }
+  },
+  "bridge_sha256": "344bd3e3c040e46a40f709d408c4d101bcf172e78264de71c3e95c1bc15f6db3",
+  "workload_sha256": "c8f15b8d1da8088c267e70075b3bd4112c3f2f0ba18687982b18949cd1ad0fbb",
+  "images": {
+    "cell": {
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "062f5981a66f81fa53b736689b7acd83fcd2eadbc87af2bd6ecb3f84060c7a7f",
+      "implementation_sha256": "a6151e88e0565c556ae02b42b11a5447a30cf2f7613fe5e567924ddf34f8f862",
+      "machine_text_sha256": "aee65007db3497475e2da2468a9e82a37d78c926d82e667dea476bda9018b74b",
+      "object_sha256": "9bf0fdfb1120aedfc1239a2f77145842c5774033e4bb98b4b59bb4b377ed33e7",
+      "artifact_sha256": "1466cd473e165406551d347b2d129dd255f1347829d6aaaa3dd4a889db4a4127",
+      "artifact_bytes": 43584,
+      "exports": [
+        "hx2_add",
+        "hx2_adj",
+        "hx2_call",
+        "hx2_ce",
+        "hx2_dm",
+        "hx2_dot8",
+        "hx2_du",
+        "hx2_dx",
+        "hx2_exp",
+        "hx2_mac",
+        "hx2_mean",
+        "hx2_panic",
+        "hx2_round",
+        "hx2_state",
+        "hx2_step",
+        "hx2_tanh",
+        "hx2_wire"
+      ],
+      "claims": {
+        "standalone_core_reverified": true,
+        "direct_machine_code": true,
+        "llvm_ir_used": false,
+        "llvm_codegen_used": false,
+        "assembler_used": false,
+        "source_ast_required": false,
+        "rust_reference_required": false,
+        "rust_codegen_used": false,
+        "c_codegen_used": false,
+        "fallback_used": false,
+        "external_linker_used": true,
+        "native_execution_qualified": false,
+        "backend_refinement_proved": false,
+        "whole_language_soundness_proved": false,
+        "self_hosted": false,
+        "foreign_buffer_entrypoints_exposed": false
+      },
+      "assembly_sha256": "7e268daa940267f606cd027cc589f99bc0623713f1a75108b0d4fc88b442adc4",
+      "assembly_bytes": 35657,
+      "compile_seconds": 0.6920744069993816
+    },
+    "loop": {
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "3069d0f28212e253e3085d44edca96280c785f203bf778b603722d0d8d26fec6",
+      "implementation_sha256": "a6151e88e0565c556ae02b42b11a5447a30cf2f7613fe5e567924ddf34f8f862",
+      "machine_text_sha256": "53a77d5dd05831fbe4e204e3a8e88c77bc46264b6d76c2dc96d54aff9a25ad56",
+      "object_sha256": "1a0bf1ff722e2499cc347830448d915f93964393ceb73540788b2c4ab8c047af",
+      "artifact_sha256": "dc78bfcdcc82d1e6b347f465213b33639a01ead5f5516f90fca64372b43bae2e",
+      "artifact_bytes": 71784,
+      "exports": [
+        "hx2_train"
+      ],
+      "claims": {
+        "standalone_core_reverified": true,
+        "direct_machine_code": true,
+        "llvm_ir_used": false,
+        "llvm_codegen_used": false,
+        "assembler_used": false,
+        "source_ast_required": false,
+        "rust_reference_required": false,
+        "rust_codegen_used": false,
+        "c_codegen_used": false,
+        "fallback_used": false,
+        "external_linker_used": true,
+        "native_execution_qualified": false,
+        "backend_refinement_proved": false,
+        "whole_language_soundness_proved": false,
+        "self_hosted": false,
+        "foreign_buffer_entrypoints_exposed": false
+      },
+      "assembly_sha256": "1b40eec10b6d9ee5fdb9790202ac71fffc8dcd5134bc1f291c8724035a8af683",
+      "assembly_bytes": 65320,
+      "compile_seconds": 0.8303648900000553
+    },
+    "unscaled": {
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "ef5f53ea330a09a970c88a8f36ecbb7dd75d1d900a8ed9666dae8954dc909cf0",
+      "implementation_sha256": "a6151e88e0565c556ae02b42b11a5447a30cf2f7613fe5e567924ddf34f8f862",
+      "machine_text_sha256": "8f4b5b4153ceec37a73a0333c73549c088951424c66db2451024e2d22a55e5ac",
+      "object_sha256": "fe79b15b4ce83dea99b68d39c5a5b57fa2635bca2c1078c29348740b753c1982",
+      "artifact_sha256": "7350499cab04b67a20cce9d4c8c72578a263f79fd7c008eb875561ff8493f121",
+      "artifact_bytes": 71784,
+      "exports": [
+        "hx2_train"
+      ],
+      "claims": {
+        "standalone_core_reverified": true,
+        "direct_machine_code": true,
+        "llvm_ir_used": false,
+        "llvm_codegen_used": false,
+        "assembler_used": false,
+        "source_ast_required": false,
+        "rust_reference_required": false,
+        "rust_codegen_used": false,
+        "c_codegen_used": false,
+        "fallback_used": false,
+        "external_linker_used": true,
+        "native_execution_qualified": false,
+        "backend_refinement_proved": false,
+        "whole_language_soundness_proved": false,
+        "self_hosted": false,
+        "foreign_buffer_entrypoints_exposed": false
+      },
+      "assembly_sha256": "ce46402459b38158555da79d6b78664c3cddd8b4537e9d6e6b01b959df55237f",
+      "assembly_bytes": 65320,
+      "compile_seconds": 0.892202924999765
+    }
+  }
+}

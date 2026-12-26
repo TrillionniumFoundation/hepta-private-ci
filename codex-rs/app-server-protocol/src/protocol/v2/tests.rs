@@ -5027,3 +5027,48 @@ fn tool_request_user_input_params_default_legacy_missing_is_blocking_to_true() {
         }
     );
 }
+
+#[test]
+fn unconfirmed_command_failure_preserves_null_exit_through_v2_and_serde() {
+    let command = TurnItem::CommandExecution(CommandExecutionItem {
+        id: "unconfirmed-command".to_string(),
+        plugin_id: None,
+        script_path: None,
+        process_id: Some("retained-process".to_string()),
+        command: vec!["fixture".to_string()],
+        cwd: PathUri::from_abs_path(&test_path_buf("/tmp").abs()),
+        parsed_cmd: Vec::new(),
+        source: CoreExecCommandSource::UnifiedExecStartup,
+        interaction_input: None,
+        status: CoreCommandExecutionStatus::Failed,
+        stdout: Some(String::new()),
+        stderr: Some("exit observation lost".to_string()),
+        aggregated_output: Some("exit observation lost".to_string()),
+        exit_code: None,
+        duration: Some(Duration::from_millis(/*millis*/ 5)),
+        formatted_output: Some("exit observation lost".to_string()),
+    });
+    let wire =
+        serde_json::to_value(ThreadItem::from(command)).expect("serialize canonical failure");
+    assert_eq!(wire.get("exitCode"), Some(&serde_json::Value::Null));
+    assert_eq!(wire["status"], "failed");
+    assert_eq!(wire["processId"], "retained-process");
+    let round_trip: ThreadItem =
+        serde_json::from_value(wire).expect("deserialize canonical failure");
+    let ThreadItem::CommandExecution {
+        id,
+        process_id,
+        status,
+        exit_code,
+        aggregated_output,
+        ..
+    } = round_trip
+    else {
+        panic!("command item remains typed");
+    };
+    assert_eq!(id, "unconfirmed-command");
+    assert_eq!(process_id.as_deref(), Some("retained-process"));
+    assert_eq!(status, CommandExecutionStatus::Failed);
+    assert_eq!(exit_code, None);
+    assert_eq!(aggregated_output.as_deref(), Some("exit observation lost"));
+}

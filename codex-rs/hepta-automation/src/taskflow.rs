@@ -40,6 +40,10 @@ pub use history::TaskFlowEventCursor;
 pub use history::TaskFlowEventPage;
 pub use history::TaskFlowEventRun;
 
+#[path = "taskflow_wait_evidence.rs"]
+mod wait_evidence;
+use wait_evidence::deserialize_wait_evidence;
+
 pub const TASKFLOW_SCHEMA_VERSION: u32 = 1;
 // Retained for on-disk compatibility with the original ledger namespace. The
 // namespace string is not an authority or activation claim.
@@ -50,6 +54,8 @@ pub const TASKFLOW_PRODUCTION_CALLER: bool = false;
 pub const TASKFLOW_SCHEDULER_AUTHORITY: bool = false;
 
 const MAX_ID_BYTES: usize = 256;
+/// Maximum retained bytes in an authority-free wait evidence payload.
+pub const TASKFLOW_WAIT_EVIDENCE_MAX_BYTES: usize = 16 * 1024;
 const MAX_NODES: usize = 256;
 const MAX_EDGES: usize = 1_024;
 const MAX_CAPABILITIES: usize = 256;
@@ -578,6 +584,15 @@ pub enum TaskFlowTransition {
         token: String,
         resume_node: Option<String>,
     },
+    /// Retain bounded opaque evidence without expanding the wait token or
+    /// granting scheduler, provider, or effect authority. The evidence is
+    /// part of the immutable command and event payload, not a new run fence.
+    WaitWithEvidence {
+        token: String,
+        resume_node: Option<String>,
+        #[serde(deserialize_with = "deserialize_wait_evidence")]
+        evidence: Vec<u8>,
+    },
     Resume {
         token: String,
     },
@@ -598,6 +613,11 @@ pub enum TaskFlowTransition {
         proof_digest: Sha256Digest,
     },
     Cancel {
+        reason: String,
+    },
+    /// Owner-normalized cancellation with an unfinished provider-contact
+    /// barrier. Retains cancellation intent until provider evidence settles.
+    CancelPendingEffect {
         reason: String,
     },
     Succeed {
@@ -657,6 +677,7 @@ impl TaskFlowCommand {
         validate_text(&command.run_id, "run_id", MAX_ID_BYTES)?;
         validate_text(&command.command_id, "command_id", MAX_ID_BYTES)?;
         command.fence.validate()?;
+        command.transition.validate_wait_evidence()?;
         Ok(command)
     }
 
@@ -978,14 +999,32 @@ impl AutomationStore {
         now_ms: u64,
         lease_duration_ms: u64,
     ) -> Result<TaskFlowRun, TaskFlowError> {
+        self.claim_taskflow_run_with_time(
+            run_id,
+            fence,
+            crate::taskflow_clock::TaskFlowClaimTime::Caller(now_ms),
+            lease_duration_ms,
+        )
+        .await
+    }
+
+    pub(crate) async fn claim_taskflow_run_with_time(
+        &self,
+        run_id: &str,
+        fence: &TaskFlowFence,
+        time: crate::taskflow_clock::TaskFlowClaimTime<'_>,
+        lease_duration_ms: u64,
+    ) -> Result<TaskFlowRun, TaskFlowError> {
         validate_text(run_id, "run_id", MAX_ID_BYTES)?;
         self.validate_taskflow_fence(fence)?;
         if lease_duration_ms == 0 {
             return Err(invalid("lease duration must be non-zero"));
         }
-        let expires = now_ms
-            .checked_add(lease_duration_ms)
-            .ok_or_else(|| invalid("lease duration overflows timestamp"))?;
+        if let crate::taskflow_clock::TaskFlowClaimTime::Caller(now_ms) = time {
+            now_ms
+                .checked_add(lease_duration_ms)
+                .ok_or_else(|| invalid("lease duration overflows timestamp"))?;
+        }
         let mut tx = self.begin_taskflow_write().await?;
         let row =
             sqlx::query("SELECT * FROM taskflow_runs WHERE owner_agent_id = ? AND run_id = ?")
@@ -1003,6 +1042,23 @@ impl AutomationStore {
         // no concurrent writer can alter the chain between verification and
         // the eventual append.
         let fence_history = verify_taskflow_event_chain_tx(&mut tx, &run).await?;
+        // A pre-existing lease has no persisted clock-domain provenance.
+        // Never infer takeover eligibility by comparing its number to Unix
+        // time, even when that number appears expired. Only the original owner
+        // may clear/requeue it before a new typed clock claim is possible.
+        if time.new_claim_required()
+            && (run.lease_expires_at_ms.is_some()
+                || run.owner_id.is_some()
+                || run.owner_epoch.is_some()
+                || run.generation.is_some()
+                || run.fencing_token.is_some())
+        {
+            return Err(TaskFlowError::Conflict(
+                "a pre-existing lease cannot be wrapped or inferred expired by a clock claim"
+                    .into(),
+            ));
+        }
+        let now_ms = time.observe()?;
         if run.state.terminal() {
             return Err(TaskFlowError::Conflict(
                 "terminal TaskFlow run cannot be claimed".to_string(),
@@ -1082,6 +1138,15 @@ impl AutomationStore {
                 "cancelled TaskFlow run cannot be claimed".to_string(),
             ));
         }
+        // Refresh after the awaited pending-effect queries. Legacy logical
+        // timestamps remain explicit values; only the typed owner mode samples.
+        if time.new_claim_required() {
+            crate::taskflow_clock::validate_next_generation(&mut tx, self, run_id, fence).await?;
+        }
+        let now_ms = time.observe_after(now_ms)?;
+        let expires = now_ms
+            .checked_add(lease_duration_ms)
+            .ok_or_else(|| invalid("lease duration overflows timestamp"))?;
         run.owner_id = Some(fence.owner_id.clone());
         run.owner_epoch = Some(fence.owner_epoch);
         run.generation = Some(fence.generation);
@@ -1120,13 +1185,18 @@ impl AutomationStore {
             &command.transition,
             TaskFlowTransition::RequeueProvenAbsent { .. }
                 | TaskFlowTransition::CancelProvenAbsent { .. }
+                | TaskFlowTransition::CancelPendingEffect { .. }
         ) {
             return Err(invalid(
-                "provider-absence transitions are restricted to automation recovery",
+                "provider-evidence transitions are restricted to the automation owner",
             ));
         }
-        self.apply_taskflow_command_inner(command, false, false)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ false,
+            /*allow_effect_observation_quarantine*/ false,
+            /*allow_effect_reconciliation*/ false,
+        )
+        .await
     }
 
     pub(crate) async fn apply_taskflow_requeue_proven_absent(
@@ -1141,8 +1211,12 @@ impl AutomationStore {
                 "internal requeue requires provider-absence transition",
             ));
         }
-        self.apply_taskflow_command_inner(command, true, false)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ true,
+            /*allow_effect_observation_quarantine*/ false,
+            /*allow_effect_reconciliation*/ false,
+        )
+        .await
     }
 
     pub(crate) async fn apply_taskflow_cancel_proven_absent(
@@ -1157,8 +1231,12 @@ impl AutomationStore {
                 "internal cancellation requires provider-absence transition",
             ));
         }
-        self.apply_taskflow_command_inner(command, true, false)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ true,
+            /*allow_effect_observation_quarantine*/ false,
+            /*allow_effect_reconciliation*/ false,
+        )
+        .await
     }
 
     pub(crate) async fn apply_taskflow_effect_observation_quarantine(
@@ -1173,8 +1251,28 @@ impl AutomationStore {
                 "effect observation quarantine requires indeterminate transition",
             ));
         }
-        self.apply_taskflow_command_inner(command, false, true)
-            .await
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ false,
+            /*allow_effect_observation_quarantine*/ true,
+            /*allow_effect_reconciliation*/ false,
+        )
+        .await
+    }
+
+    /// Retained-effect settlement still verifies the original ledger and step facts.
+    pub(crate) async fn apply_taskflow_effect_reconciliation(
+        &self,
+        command: &TaskFlowCommand,
+    ) -> Result<TaskFlowCommandResult, TaskFlowError> {
+        if !matches!(&command.transition, TaskFlowTransition::Reconcile { .. }) {
+            return Err(invalid("effect reconciliation requires a terminal receipt"));
+        }
+        self.apply_taskflow_command_inner(
+            command, /*allow_proven_absence_requeue*/ false,
+            /*allow_effect_observation_quarantine*/ false,
+            /*allow_effect_reconciliation*/ true,
+        )
+        .await
     }
 
     async fn apply_taskflow_command_inner(
@@ -1182,11 +1280,16 @@ impl AutomationStore {
         command: &TaskFlowCommand,
         allow_proven_absence_requeue: bool,
         allow_effect_observation_quarantine: bool,
+        allow_effect_reconciliation: bool,
     ) -> Result<TaskFlowCommandResult, TaskFlowError> {
         validate_text(&command.run_id, "run_id", MAX_ID_BYTES)?;
         validate_text(&command.command_id, "command_id", MAX_ID_BYTES)?;
         self.validate_taskflow_fence(&command.fence)?;
-        let command_digest = command.digest()?;
+        // Public command fields may bypass the constructor. Bound evidence
+        // before cloning, encoding, or reserving a SQLite writer.
+        command.transition.validate_wait_evidence()?;
+        let mut command = command.clone();
+        let mut command_digest = command.digest()?;
         let mut tx = self.begin_taskflow_write().await?;
         let row =
             sqlx::query("SELECT * FROM taskflow_runs WHERE owner_agent_id = ? AND run_id = ?")
@@ -1217,7 +1320,7 @@ impl AutomationStore {
             ));
         }
         if let Some(previous) = sqlx::query(
-            "SELECT command_digest, revision, event_seq FROM taskflow_events
+            "SELECT command_digest, revision, event_seq, payload_json FROM taskflow_events
              WHERE owner_agent_id = ? AND run_id = ? AND command_id = ?",
         )
         .bind(self.taskflow_owner_agent_id().as_str())
@@ -1227,6 +1330,23 @@ impl AutomationStore {
         .await
         .map_err(|_| TaskFlowError::Unavailable)?
         {
+            // Replay the original normalization even after provider recovery
+            // has completed; the caller's unchanged Cancel stays idempotent.
+            if let TaskFlowTransition::Cancel { reason } = &command.transition {
+                let payload: String = previous
+                    .try_get("payload_json")
+                    .map_err(|_| corrupt("command payload column"))?;
+                if let Ok(TaskFlowTransition::CancelPendingEffect {
+                    reason: stored_reason,
+                }) = serde_json::from_str::<TaskFlowTransition>(&payload)
+                    && *reason == stored_reason
+                {
+                    command.transition = TaskFlowTransition::CancelPendingEffect {
+                        reason: stored_reason,
+                    };
+                    command_digest = command.digest()?;
+                }
+            }
             let digest: String = previous
                 .try_get("command_digest")
                 .map_err(|_| TaskFlowError::Corrupt("command digest column".to_string()))?;
@@ -1253,6 +1373,20 @@ impl AutomationStore {
                 state: run.state,
                 state_digest: run.state_digest,
             });
+        }
+        if let TaskFlowTransition::Cancel { reason } = &command.transition
+            && self
+                .has_pending_effect_projection_tx(
+                    &mut tx,
+                    &command.run_id,
+                    /*except_step_attempt*/ None,
+                )
+                .await?
+        {
+            command.transition = TaskFlowTransition::CancelPendingEffect {
+                reason: reason.clone(),
+            };
+            command_digest = command.digest()?;
         }
         let explicit_reconcile = run.state == TaskFlowRunState::Indeterminate
             && matches!(&command.transition, TaskFlowTransition::Reconcile { .. });
@@ -1289,6 +1423,18 @@ impl AutomationStore {
                 command.expected_revision, run.revision
             )));
         }
+        // Any generic state move can strand an admitted effect (Wait/Retry
+        // as well as terminal clearing). Only retained original evidence may
+        // settle it; Indeterminate preserves the exact recovery tuple.
+        crate::taskflow_step::guard_effect_run_transition(
+            self,
+            &mut tx,
+            &command.run_id,
+            &command.fence,
+            &command.transition,
+            allow_effect_reconciliation,
+        )
+        .await?;
         let transition_name = transition_name(&command.transition);
         apply_transition(&mut run, &definition, &command.transition, command.now_ms)?;
         run.revision = run
@@ -1330,7 +1476,7 @@ impl AutomationStore {
         Ok(())
     }
 
-    fn check_run_fence(
+    pub(crate) fn check_run_fence(
         &self,
         run: &TaskFlowRun,
         fence: &TaskFlowFence,
@@ -1346,7 +1492,7 @@ impl AutomationStore {
         Ok(())
     }
 
-    fn check_run_identity_fence(
+    pub(crate) fn check_run_identity_fence(
         &self,
         run: &TaskFlowRun,
         fence: &TaskFlowFence,
@@ -1432,7 +1578,10 @@ fn apply_transition(
             }
             run.state = TaskFlowRunState::Running;
         }
-        TaskFlowTransition::Wait { token, resume_node } => {
+        TaskFlowTransition::Wait { token, resume_node }
+        | TaskFlowTransition::WaitWithEvidence {
+            token, resume_node, ..
+        } => {
             if run.state != TaskFlowRunState::Running {
                 return Err(invalid_transition("wait requires running state"));
             }
@@ -1540,6 +1689,19 @@ fn apply_transition(
             run.terminal_reason = Some(reason.clone());
             clear_lease(run);
         }
+        TaskFlowTransition::CancelPendingEffect { reason } => {
+            if run.state.terminal() {
+                return Err(invalid_transition(
+                    "terminal run cannot accept pending cancellation",
+                ));
+            }
+            validate_text(reason, "cancel reason", MAX_ID_BYTES)?;
+            run.cancel_requested = true;
+            run.state = TaskFlowRunState::Indeterminate;
+            run.terminal_reason = Some(reason.clone());
+            run.wait_token = None;
+            run.retry_at_ms = None;
+        }
         TaskFlowTransition::Succeed { output_digest } => {
             if !matches!(
                 run.state,
@@ -1618,11 +1780,13 @@ fn transition_name(transition: &TaskFlowTransition) -> &'static str {
     match transition {
         TaskFlowTransition::Start => "started",
         TaskFlowTransition::Wait { .. } => "waiting",
+        TaskFlowTransition::WaitWithEvidence { .. } => "waiting_with_evidence",
         TaskFlowTransition::Resume { .. } => "resumed",
         TaskFlowTransition::Retry { .. } => "retry_scheduled",
         TaskFlowTransition::RequeueProvenAbsent { .. } => "requeued_proven_absent",
         TaskFlowTransition::CancelProvenAbsent { .. } => "cancelled_proven_absent",
         TaskFlowTransition::Cancel { .. } => "cancelled",
+        TaskFlowTransition::CancelPendingEffect { .. } => "cancel_pending_effect",
         TaskFlowTransition::Succeed { .. } => "succeeded",
         TaskFlowTransition::Fail { .. } => "failed",
         TaskFlowTransition::Indeterminate { .. } => "indeterminate",
@@ -2049,6 +2213,17 @@ pub(crate) async fn verify_taskflow_event_chain_tx(
             let payload: String = row
                 .try_get("payload_json")
                 .map_err(|_| corrupt("event payload column"))?;
+            if transition == "waiting_with_evidence" {
+                // The bounded decoder also rejects an oversized retained
+                // carrier during ordinary read-only history verification.
+                let decoded: TaskFlowTransition = serde_json::from_str(&payload)
+                    .map_err(|_| corrupt("TaskFlow wait evidence payload is invalid"))?;
+                if !matches!(decoded, TaskFlowTransition::WaitWithEvidence { .. }) {
+                    return Err(corrupt(
+                        "TaskFlow wait evidence kind does not match payload",
+                    ));
+                }
+            }
             let revision = to_u64(
                 row.try_get("revision")
                     .map_err(|_| corrupt("event revision column"))?,
@@ -2502,3 +2677,7 @@ impl fmt::Display for TaskFlowCommandStatus {
         })
     }
 }
+
+#[cfg(test)]
+#[path = "taskflow_wait_evidence_tests.rs"]
+mod wait_evidence_tests;

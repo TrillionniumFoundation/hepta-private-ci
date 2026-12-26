@@ -1,0 +1,185 @@
+{
+  "schema": "hepta-hcsn-clean-causal-equilibrium-bounds-v1",
+  "status": "pass",
+  "sources": {
+    "this_proof_sha256": "0341457a4f1476c0fb5920d5cb2c7b9773993e580b244acbc14f12ae7247d498",
+    "inward_proof": {
+      "table": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+      "field": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+      "proof_script": "eb648ed6cdf52b86afcf91296b31d301d08c2a703a095575ddfbbdbcb48800a1"
+    },
+    "communication_proof": {
+      "inward_proof_sha256": "eb648ed6cdf52b86afcf91296b31d301d08c2a703a095575ddfbbdbcb48800a1",
+      "table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+      "field_sha256": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+      "this_proof_sha256": "64b0f635e24491a08bc66a67ad6a0b46420a9a5ebcedd85d8752129fb9fda7ba"
+    }
+  },
+  "contract": {
+    "network": "clean decoded-boundary wire, constant exogenous input, fixed matched calibration",
+    "physical_weight_row_l1_upper": {
+      "numerator": "1",
+      "denominator": "2",
+      "display_only": 0.5
+    },
+    "constant_drive_abs_upper": {
+      "numerator": "3602879701896397",
+      "denominator": "72057594037927936",
+      "display_only": 0.05
+    },
+    "positive_amplitude_box": [
+      {
+        "numerator": "5534023222112865",
+        "denominator": "18446744073709551616",
+        "display_only": 0.0003
+      },
+      {
+        "numerator": "564931537257355",
+        "denominator": "1152921504606846976",
+        "display_only": 0.00049
+      }
+    ],
+    "eta_box": [
+      0.3,
+      1.2
+    ],
+    "receiver_ratio_box": [
+      0.5,
+      3.0
+    ],
+    "scalar_equation": "H_e(x)=K(x,ell0+e*tanh(2*x))*(x-.05)-C(x)",
+    "equilibrium": "H_e(x)=v+W*x; z=w=2*x; h=1.62*R(x,ell0+e*tanh(2*x))",
+    "differentiated_H": "Total derivative includes A_x+2*e*sech(2*x)^2*A_ell",
+    "original_H_slope_parameter_scope": "Recomputed over |e|<=.00049; the positive prototype box is a subset"
+  },
+  "checks": {
+    "original_full_parameter_box_proof_recomputed": true,
+    "full_box_total_equilibrium_call_derivative_nonnegative": true,
+    "left_scalar_endpoint_covers_all_rhs": true,
+    "right_scalar_endpoint_covers_all_rhs": true,
+    "scalar_inverse_contraction": true,
+    "strict_matrix_diagonal_margin": true,
+    "equilibrium_lower_strictly_inside_core": true,
+    "equilibrium_coarse_upper_in_core": true,
+    "equilibrium_refined_upper_strictly_inside_core": true,
+    "positive_message_inverse_for_entire_positive_amplitude_box": true,
+    "positive_equilibrium_scalar_derivative_upper": true
+  },
+  "bounds": {
+    "full_box_equilibrium_scalar_slope_lower": {
+      "numerator": "4157797988768838516548177015426486837344572786941452528252186423302547046310909409643974041811",
+      "denominator": "4271974071841823959065223540716195868779445809398670075844940739354441896507393871343356215296",
+      "display_only": 0.9732732265802916
+    },
+    "scalar_H_left": {
+      "numerator": "-363890849891536077",
+      "denominator": "72057594037927936",
+      "display_only": -5.05
+    },
+    "scalar_H_right_lower": {
+      "numerator": "306244774661193727",
+      "denominator": "72057594037927936",
+      "display_only": 4.25
+    },
+    "full_box_rhs_abs_upper": {
+      "numerator": "39631676720860365",
+      "denominator": "72057594037927936",
+      "display_only": 0.55
+    },
+    "inverse_iteration_contraction": {
+      "numerator": "2135987035920911979532611770358097934389722904699335037922470369677220948253696935671678107648",
+      "denominator": "4157797988768838516548177015426486837344572786941452528252186423302547046310909409643974041811",
+      "display_only": 0.5137303547913344
+    },
+    "iteration_residual_error_multiplier": {
+      "numerator": "4157797988768838516548177015426486837344572786941452528252186423302547046310909409643974041811",
+      "denominator": "2021810952847926537015565245068388902954849882242117490329716053625326098057212473972295934163",
+      "display_only": 2.056472185449464
+    },
+    "input_lipschitz_and_equation_residual_error_multiplier": {
+      "numerator": "4271974071841823959065223540716195868779445809398670075844940739354441896507393871343356215296",
+      "denominator": "2021810952847926537015565245068388902954849882242117490329716053625326098057212473972295934163",
+      "display_only": 2.1129443708989277
+    },
+    "equilibrium_centered_radius": {
+      "numerator": "10808639105689191",
+      "denominator": "72057594037927936",
+      "display_only": 0.15000000000000002
+    },
+    "equilibrium_margin_lower": {
+      "numerator": "-3602879701896397",
+      "denominator": "36028797018963968",
+      "display_only": -0.1
+    },
+    "equilibrium_margin_coarse_upper": {
+      "numerator": "3602879701896397",
+      "denominator": "18014398509481984",
+      "display_only": 0.2
+    },
+    "equilibrium_input_abs_upper": {
+      "numerator": "10808639105689191",
+      "denominator": "72057594037927936",
+      "display_only": 0.15000000000000002
+    },
+    "K_above_rest_lower": {
+      "numerator": "1697843221136102165197334225216367285196981450646987819434438616021",
+      "denominator": "1695273910248264729591205068760839211578049465799347411561346020932",
+      "display_only": 1.0015155727179574
+    },
+    "equilibrium_margin_refined_upper": {
+      "numerator": "24440728759597680155278024299455319639702183993088158318316411880573306133178522349",
+      "denominator": "122342497568673157591594369694011475856222263941696545469078200019452057498373062656",
+      "display_only": 0.19977300811501447
+    },
+    "equilibrium_gap_to_lower_core": {
+      "numerator": "720575940379279",
+      "denominator": "36028797018963968",
+      "display_only": 0.01999999999999999
+    },
+    "equilibrium_gap_to_upper_core": {
+      "numerator": "27770754136952721315426548228707689409648968344978933084388640907360914046982999",
+      "denominator": "122342497568673157591594369694011475856222263941696545469078200019452057498373062656",
+      "display_only": 0.0002269918849855462
+    },
+    "equilibrium_scalar_derivative_upper": {
+      "numerator": "1323648190474178701363577429356058252550877873853696777283108265746002673140183987721550337958816091608910532227480652686408761995359704917218954048132135253",
+      "denominator": "1160234963706057804427378216938675839229988884279933868591019934316743137038271853362108603363463404725068825254753952354062818487676910488254354167628300288",
+      "display_only": 1.1408449425159033
+    },
+    "equilibrium_matrix_norm_infinity_upper": {
+      "numerator": "1903765672327207603577266537825396172165872315993663711578618232904374241659319914402604639640547793971444944854857628863440171239198160161346131131946285397",
+      "denominator": "1160234963706057804427378216938675839229988884279933868591019934316743137038271853362108603363463404725068825254753952354062818487676910488254354167628300288",
+      "display_only": 1.6408449425159033
+    },
+    "equilibrium_matrix_condition_infinity_upper": {
+      "numerator": "1903765672327207603577266537825396172165872315993663711578618232904374241659319914402604639640547793971444944854857628863440171239198160161346131131946285397",
+      "denominator": "549108144864433518274335815635060420343047588746213826318063268790135547716342879590197578851396822702207937930105710446964296713948978452659890350670725689",
+      "display_only": 3.467014084806953
+    },
+    "actual_binary64_amplitude_ratio": {
+      "numerator": "1844674407370955",
+      "denominator": "2459565876494607",
+      "display_only": 0.7499999999999999
+    },
+    "new_parameter_box_message_slope_lower": {
+      "numerator": "599325648868711555957037170083802645839428547275963968493473040045092273340089356218745184836053861431599157608985930948193343636888526129651988983154296875",
+      "denominator": "3299381422540485703505672705283142571615878042051783308967166658821163734687747742324279069592364332418169301096991405320517704619790683628751063106919071744",
+      "display_only": 0.18164788247102323
+    }
+  },
+  "conclusions": [
+    "Unique equilibrium in the entire declared rectangular state domain for any finite graph satisfying the stated row bound",
+    "All equilibrium margins lie strictly inside the force-free core",
+    "Same unique in-domain equilibrium with the confinement force removed, without claiming global invariance of that unconfined flow",
+    "Global static input Lipschitz bound and a posteriori equation-residual error bound",
+    "Finite-dimensional equilibrium implicit derivative and matrix condition bound"
+  ],
+  "not_implied": [
+    "dynamic stability of the equilibrium",
+    "absence or persistence of periodic orbits",
+    "time-dependent input-to-state stability",
+    "unique equilibrium for the earlier normalized-boundary wire",
+    "task quality, training advantage, or zero-derivative parameter effect on transients"
+  ],
+  "arithmetic": "All displayed bounds are recomputed with exact Fraction arithmetic; JSON decimals are display only."
+}

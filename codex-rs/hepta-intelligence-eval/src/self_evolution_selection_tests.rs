@@ -15,6 +15,7 @@ pub(super) fn generation(value: u64) -> Generation {
 
 pub(super) fn receipt() -> SelfEvolutionSelectionReceiptV1 {
     SelfEvolutionSelectionReceiptV1 {
+        product_qualification_binding: None,
         selection_id: id("selection"),
         objective_digest: digest("objective"),
         predecessor_id: id("baseline"),
@@ -30,6 +31,8 @@ pub(super) fn receipt() -> SelfEvolutionSelectionReceiptV1 {
         evaluation_evidence_digest: digest("evaluation"),
         evaluation_authentication_digest: digest("authentication"),
         evaluation_trust_digest: digest("trust"),
+        qualification_evidence_digest: digest("qualification-evidence"),
+        qualification_publication_digest: digest("qualification-publication"),
         frozen_plan_digest: digest("plan"),
         minimum_dataset_records: 10,
         minimum_future_window_micros: 1_000,
@@ -191,6 +194,8 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
     let mut admitted_receipt = receipt();
     admitted_receipt.evaluation_trust_digest = verifier.trust_digest();
     let prepared = PreparedSelfEvolutionSelectionV1 {
+        product_qualification: None,
+        candidate_binding: None,
         receipt: admitted_receipt,
         generator,
         evaluator,
@@ -208,7 +213,7 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
             ),
         },
     };
-    let selector_payload = selection_signing_payload_v1(prepared.receipt())
+    let selector_payload = selection_signing_payload_v2(prepared.receipt())
         .unwrap_or_else(|error| panic!("selection payload: {error:?}"));
     let selector_evidence = signed(
         &verifier,
@@ -258,6 +263,33 @@ fn receipt_rejects_generation_rewind_and_baseline_drift() {
     changed.no_change_baseline_id = id("other-baseline");
     assert_eq!(
         selection_signing_payload_v1(&changed),
+        Err(SelfEvolutionSelectionError::BindingMismatch)
+    );
+}
+
+#[test]
+fn signing_payload_binds_predecessor_candidate_and_longitudinal_policy_qualified_v2() {
+    let first = selection_signing_payload_v2(&receipt()).unwrap_or_else(|error| panic!("payload: {error:?}"));
+    let mut changed = receipt();
+    changed.predecessor_artifact_digest = digest("other-baseline");
+    changed.no_change_baseline_digest = changed.predecessor_artifact_digest;
+    let second = selection_signing_payload_v2(&changed).unwrap_or_else(|error| panic!("payload: {error:?}"));
+    assert_ne!(first, second);
+}
+
+
+#[test]
+fn receipt_rejects_generation_rewind_and_baseline_drift_qualified_v2() {
+    let mut changed = receipt();
+    changed.candidate_generation = generation(9);
+    assert_eq!(
+        selection_signing_payload_v2(&changed),
+        Err(SelfEvolutionSelectionError::BindingMismatch)
+    );
+    let mut changed = receipt();
+    changed.no_change_baseline_id = id("other-baseline");
+    assert_eq!(
+        selection_signing_payload_v2(&changed),
         Err(SelfEvolutionSelectionError::BindingMismatch)
     );
 }

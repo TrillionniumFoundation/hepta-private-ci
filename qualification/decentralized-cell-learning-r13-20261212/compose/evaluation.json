@@ -1,0 +1,666 @@
+{
+ "support": {
+  "novel": {
+   "rows": 985,
+   "tasks": 123,
+   "accounts": 79,
+   "patterns": 492
+  },
+  "composed": {
+   "rows": 864,
+   "tasks": 123,
+   "accounts": 79,
+   "patterns": 452
+  },
+  "seen_bigrams": {
+   "rows": 651,
+   "tasks": 117,
+   "accounts": 77,
+   "patterns": 347
+  }
+ },
+ "policies": {
+  "active": {
+   "hit": 7465,
+   "active": 997,
+   "multi": 440,
+   "false": 532,
+   "calls": 13965,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1877,
+    1821,
+    2017,
+    1750
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "atom": {
+   "hit": 7480,
+   "active": 899,
+   "multi": 393,
+   "false": 419,
+   "calls": 11751,
+   "novel": 3,
+   "mixed": 3,
+   "seen_bigrams": 3,
+   "teacher": [
+    1855,
+    1833,
+    2026,
+    1766
+   ],
+   "new_accounts": 2,
+   "new_tasks": 2,
+   "new_patterns": 2,
+   "novel_rows": [
+    {
+     "row": 9929,
+     "source": "m",
+     "user": "967e840320f02118a53c8038",
+     "task": "f400ada9a85ae90684ca5c8a",
+     "program": [
+      "find_user_id_by_email",
+      "get_order_details"
+     ]
+    },
+    {
+     "row": 11596,
+     "source": "m",
+     "user": "967e840320f02118a53c8038",
+     "task": "f400ada9a85ae90684ca5c8a",
+     "program": [
+      "find_user_id_by_email",
+      "get_order_details"
+     ]
+    },
+    {
+     "row": 13755,
+     "source": "o",
+     "user": "a95286a31f243ad1d8c44bf3",
+     "task": "fa0ee2846217c79516edf190",
+     "program": [
+      "find_user_id_by_name_zip",
+      "*get_order_details"
+     ]
+    }
+   ]
+  },
+  "ban": {
+   "hit": 7210,
+   "active": 784,
+   "multi": 212,
+   "false": 574,
+   "calls": 8192,
+   "novel": 2,
+   "mixed": 2,
+   "seen_bigrams": 2,
+   "teacher": [
+    1793,
+    1710,
+    1955,
+    1752
+   ],
+   "new_accounts": 1,
+   "new_tasks": 1,
+   "new_patterns": 1,
+   "novel_rows": [
+    {
+     "row": 9929,
+     "source": "m",
+     "user": "967e840320f02118a53c8038",
+     "task": "f400ada9a85ae90684ca5c8a",
+     "program": [
+      "find_user_id_by_email",
+      "get_order_details"
+     ]
+    },
+    {
+     "row": 11596,
+     "source": "m",
+     "user": "967e840320f02118a53c8038",
+     "task": "f400ada9a85ae90684ca5c8a",
+     "program": [
+      "find_user_id_by_email",
+      "get_order_details"
+     ]
+    }
+   ]
+  },
+  "best": {
+   "hit": 7430,
+   "active": 902,
+   "multi": 353,
+   "false": 472,
+   "calls": 11735,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1793,
+    1860,
+    2024,
+    1753
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "budget": {
+   "hit": 7407,
+   "active": 887,
+   "multi": 325,
+   "false": 480,
+   "calls": 10656,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1794,
+    1841,
+    2014,
+    1758
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "drop0atom": {
+   "hit": 7418,
+   "active": 868,
+   "multi": 346,
+   "false": 450,
+   "calls": 12095,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1813,
+    1853,
+    1998,
+    1754
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "drop0expand": {
+   "hit": 7426,
+   "active": 899,
+   "multi": 372,
+   "false": 473,
+   "calls": 12986,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1816,
+    1842,
+    2010,
+    1758
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "drop0typed": {
+   "hit": 7426,
+   "active": 902,
+   "multi": 353,
+   "false": 476,
+   "calls": 12312,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1808,
+    1848,
+    2006,
+    1764
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "drop1atom": {
+   "hit": 7428,
+   "active": 894,
+   "multi": 366,
+   "false": 466,
+   "calls": 11941,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1836,
+    1821,
+    2010,
+    1761
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "drop1expand": {
+   "hit": 7502,
+   "active": 947,
+   "multi": 397,
+   "false": 445,
+   "calls": 12806,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1853,
+    1866,
+    2023,
+    1760
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "drop1typed": {
+   "hit": 7509,
+   "active": 961,
+   "multi": 381,
+   "false": 452,
+   "calls": 12097,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1855,
+    1875,
+    2014,
+    1765
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "drop2atom": {
+   "hit": 7405,
+   "active": 887,
+   "multi": 357,
+   "false": 482,
+   "calls": 11944,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1801,
+    1849,
+    1998,
+    1757
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "drop2expand": {
+   "hit": 7486,
+   "active": 923,
+   "multi": 389,
+   "false": 437,
+   "calls": 12924,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1844,
+    1850,
+    2023,
+    1769
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "drop2typed": {
+   "hit": 7483,
+   "active": 922,
+   "multi": 366,
+   "false": 439,
+   "calls": 12066,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1834,
+    1856,
+    2022,
+    1771
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "expand": {
+   "hit": 7474,
+   "active": 926,
+   "multi": 396,
+   "false": 452,
+   "calls": 12442,
+   "novel": 3,
+   "mixed": 3,
+   "seen_bigrams": 3,
+   "teacher": [
+    1836,
+    1853,
+    2030,
+    1755
+   ],
+   "new_accounts": 1,
+   "new_tasks": 1,
+   "new_patterns": 1,
+   "novel_rows": [
+    {
+     "row": 10291,
+     "source": "m",
+     "user": "ec6c9bff3ec7ebe2539b94e3",
+     "task": "3fc98241a8ee5acbb26e7324",
+     "program": [
+      "find_user_id_by_name_zip",
+      "get_order_details",
+      "get_product_details",
+      "get_product_details"
+     ]
+    },
+    {
+     "row": 11066,
+     "source": "m",
+     "user": "ec6c9bff3ec7ebe2539b94e3",
+     "task": "3fc98241a8ee5acbb26e7324",
+     "program": [
+      "find_user_id_by_name_zip",
+      "get_order_details",
+      "get_product_details",
+      "get_product_details"
+     ]
+    },
+    {
+     "row": 11868,
+     "source": "m",
+     "user": "ec6c9bff3ec7ebe2539b94e3",
+     "task": "3fc98241a8ee5acbb26e7324",
+     "program": [
+      "find_user_id_by_name_zip",
+      "get_order_details",
+      "get_product_details",
+      "get_product_details"
+     ]
+    }
+   ]
+  },
+  "favor": {
+   "hit": 7486,
+   "active": 940,
+   "multi": 392,
+   "false": 454,
+   "calls": 12072,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1842,
+    1857,
+    2025,
+    1762
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "keep1atom": {
+   "hit": 7457,
+   "active": 890,
+   "multi": 371,
+   "false": 433,
+   "calls": 11758,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1821,
+    1852,
+    2021,
+    1763
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "keep1expand": {
+   "hit": 7472,
+   "active": 940,
+   "multi": 412,
+   "false": 468,
+   "calls": 12663,
+   "novel": 2,
+   "mixed": 2,
+   "seen_bigrams": 2,
+   "teacher": [
+    1839,
+    1855,
+    2020,
+    1758
+   ],
+   "new_accounts": 1,
+   "new_tasks": 1,
+   "new_patterns": 1,
+   "novel_rows": [
+    {
+     "row": 13156,
+     "source": "o",
+     "user": "a95286a31f243ad1d8c44bf3",
+     "task": "fa0ee2846217c79516edf190",
+     "program": [
+      "find_user_id_by_name_zip",
+      "*get_order_details"
+     ]
+    },
+    {
+     "row": 13755,
+     "source": "o",
+     "user": "a95286a31f243ad1d8c44bf3",
+     "task": "fa0ee2846217c79516edf190",
+     "program": [
+      "find_user_id_by_name_zip",
+      "*get_order_details"
+     ]
+    }
+   ]
+  },
+  "keep1typed": {
+   "hit": 7457,
+   "active": 925,
+   "multi": 381,
+   "false": 468,
+   "calls": 11950,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1830,
+    1854,
+    2013,
+    1760
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "keep2atom": {
+   "hit": 7444,
+   "active": 892,
+   "multi": 377,
+   "false": 448,
+   "calls": 11812,
+   "novel": 2,
+   "mixed": 2,
+   "seen_bigrams": 2,
+   "teacher": [
+    1814,
+    1827,
+    2035,
+    1768
+   ],
+   "new_accounts": 1,
+   "new_tasks": 1,
+   "new_patterns": 1,
+   "novel_rows": [
+    {
+     "row": 9929,
+     "source": "m",
+     "user": "967e840320f02118a53c8038",
+     "task": "f400ada9a85ae90684ca5c8a",
+     "program": [
+      "find_user_id_by_email",
+      "get_order_details"
+     ]
+    },
+    {
+     "row": 11596,
+     "source": "m",
+     "user": "967e840320f02118a53c8038",
+     "task": "f400ada9a85ae90684ca5c8a",
+     "program": [
+      "find_user_id_by_email",
+      "get_order_details"
+     ]
+    }
+   ]
+  },
+  "keep2expand": {
+   "hit": 7455,
+   "active": 909,
+   "multi": 397,
+   "false": 454,
+   "calls": 12735,
+   "novel": 1,
+   "mixed": 1,
+   "seen_bigrams": 1,
+   "teacher": [
+    1840,
+    1850,
+    2011,
+    1754
+   ],
+   "new_accounts": 1,
+   "new_tasks": 1,
+   "new_patterns": 1,
+   "novel_rows": [
+    {
+     "row": 13156,
+     "source": "o",
+     "user": "a95286a31f243ad1d8c44bf3",
+     "task": "fa0ee2846217c79516edf190",
+     "program": [
+      "find_user_id_by_name_zip",
+      "*get_order_details"
+     ]
+    }
+   ]
+  },
+  "keep2typed": {
+   "hit": 7472,
+   "active": 926,
+   "multi": 391,
+   "false": 454,
+   "calls": 11920,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1843,
+    1858,
+    2010,
+    1761
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "safe": {
+   "hit": 7473,
+   "active": 925,
+   "multi": 362,
+   "false": 452,
+   "calls": 10755,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1794,
+    1857,
+    2036,
+    1786
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "short": {
+   "hit": 7451,
+   "active": 915,
+   "multi": 357,
+   "false": 464,
+   "calls": 11541,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1825,
+    1855,
+    2009,
+    1762
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  },
+  "typed": {
+   "hit": 7477,
+   "active": 932,
+   "multi": 378,
+   "false": 455,
+   "calls": 11863,
+   "novel": 0,
+   "mixed": 0,
+   "seen_bigrams": 0,
+   "teacher": [
+    1840,
+    1857,
+    2019,
+    1761
+   ],
+   "new_accounts": 0,
+   "new_tasks": 0,
+   "new_patterns": 0,
+   "novel_rows": []
+  }
+ }
+}

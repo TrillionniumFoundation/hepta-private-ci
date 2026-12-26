@@ -1,0 +1,14 @@
+144 |     pub(crate) async fn initialize(
+    |                         ^^^^^^^^^^
+...
+251 |     pub(crate) async fn close_and_verify_current(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-infer-worker-host` (test "native_operator_source_restore") generated 31 warnings
+    Finished `test` profile [unoptimized] target(s) in 5.39s
+────────────
+ Nextest run ID 2a13238d-ac1e-4bc6-be69-4e9ce331d545 with nextest profile: local
+    Starting 1 test across 1 binary
+        PASS [  10.306s] (1/1) codex-hepta-infer-worker-host::native_operator_source_restore cold_operator_restores_original_policies_and_refuses_missing_or_revoked_owners
+────────────
+     Summary [  10.306s] 1 test run: 1 passed, 0 skipped

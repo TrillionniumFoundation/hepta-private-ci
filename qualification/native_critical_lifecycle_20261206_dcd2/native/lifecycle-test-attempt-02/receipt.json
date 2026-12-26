@@ -1,0 +1,292 @@
+{
+  "schema": "hepta.native.critical-lifecycle-validation.v1",
+  "source_baseline_commit": "22e1d3ddd5817519451fcd27f14a05970a0958dd",
+  "source_projection_commit": "58c1ca25fc5b0ac92787a37e740943ad791c6a09",
+  "source_projection_commit_is_upstream": false,
+  "source": "/home/qian-qi/hepta-final-answer-dcd208d0bfcd/source",
+  "source_before": {
+    "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "1718b312cae231d5551b851fbff7a660ce25d3b03d481aeb3de7c64b5184f5bc",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "8bf2f28b600d5e7e2d5eb36f7e4e3e9fdc5a10e71cab2e496e2240a214340b92",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": "1c1cb19a90c0f7c0595dbfd77d02377160a3c08ed2907b6904010c404eda6731",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "625ebc7c3362b83134c2ab126e8f25de771751661cd32952999a6a4618a7cb47",
+    "codex-rs/hepta-infer-worker-host/src/native_final_answer.rs": "d883d3aaf0780626f536a4a4b8ac7ad12dea7a50a70006536c5944a1d18e237c",
+    "codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs": "09de4b7198bbe36a3cb5c2e9103d93126c9136c979234cbd4e7ab5b53cf46b8b",
+    "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs": "8d8d22401dd842d4774c2c99d5089c92206ed2a6db16960ef4f72334592b2392",
+    "codex-rs/app-server-client/src/remote.rs": "3b817c93b78571fa7896540bc88b9b841aea75a1ab93433f028925941cc6b880",
+    "codex-rs/app-server-client/src/lib.rs": "e70096efd3db170f8da98773ff6840405b696fb394042bebeeaf7becd28d6ada",
+    "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs": "c2a1f314dff712b434ce8bf603256f7a06037cea686846ff0cec0a4278086644"
+  },
+  "lock_identity": [
+    2050,
+    55876396
+  ],
+  "started_utc": "2026-12-06T12:49:17.180658+00:00",
+  "stages": [
+    {
+      "phase": "fmt-before",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.580091604962945,
+      "child_user_seconds": 0.367625,
+      "child_system_seconds": 0.20765499999999998,
+      "source_after": {
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "1718b312cae231d5551b851fbff7a660ce25d3b03d481aeb3de7c64b5184f5bc",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "8bf2f28b600d5e7e2d5eb36f7e4e3e9fdc5a10e71cab2e496e2240a214340b92",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": "1c1cb19a90c0f7c0595dbfd77d02377160a3c08ed2907b6904010c404eda6731",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "625ebc7c3362b83134c2ab126e8f25de771751661cd32952999a6a4618a7cb47",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer.rs": "d883d3aaf0780626f536a4a4b8ac7ad12dea7a50a70006536c5944a1d18e237c",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs": "09de4b7198bbe36a3cb5c2e9103d93126c9136c979234cbd4e7ab5b53cf46b8b",
+        "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs": "8d8d22401dd842d4774c2c99d5089c92206ed2a6db16960ef4f72334592b2392",
+        "codex-rs/app-server-client/src/remote.rs": "3b817c93b78571fa7896540bc88b9b841aea75a1ab93433f028925941cc6b880",
+        "codex-rs/app-server-client/src/lib.rs": "e70096efd3db170f8da98773ff6840405b696fb394042bebeeaf7becd28d6ada",
+        "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs": "055f50d8c9c58e343734bbfecfb4d84c93f3c1a38e84e0d33a67cb2255ce2bb2"
+      },
+      "git_status": " M codex-rs/app-server-client/src/lib.rs\u0000 M codex-rs/app-server-client/src/remote.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs\u0000?? codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs\u0000",
+      "unexpected_source_paths": [],
+      "logs": {
+        "fmt-before.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fmt-before.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "phase": "client-tests",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-app-server-client",
+        "--lib",
+        "-E",
+        "test(malformed_lifecycle_) or test(malformed_critical_lifecycle_) or test(unknown_notification_method_) or test(bounded_remote_events_disconnect_and_require_resync_on_overflow)",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 22.992323203012347,
+      "child_user_seconds": 18.046319,
+      "child_system_seconds": 6.006297,
+      "source_after": {
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "1718b312cae231d5551b851fbff7a660ce25d3b03d481aeb3de7c64b5184f5bc",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "8bf2f28b600d5e7e2d5eb36f7e4e3e9fdc5a10e71cab2e496e2240a214340b92",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": "1c1cb19a90c0f7c0595dbfd77d02377160a3c08ed2907b6904010c404eda6731",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "625ebc7c3362b83134c2ab126e8f25de771751661cd32952999a6a4618a7cb47",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer.rs": "d883d3aaf0780626f536a4a4b8ac7ad12dea7a50a70006536c5944a1d18e237c",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs": "09de4b7198bbe36a3cb5c2e9103d93126c9136c979234cbd4e7ab5b53cf46b8b",
+        "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs": "8d8d22401dd842d4774c2c99d5089c92206ed2a6db16960ef4f72334592b2392",
+        "codex-rs/app-server-client/src/remote.rs": "3b817c93b78571fa7896540bc88b9b841aea75a1ab93433f028925941cc6b880",
+        "codex-rs/app-server-client/src/lib.rs": "e70096efd3db170f8da98773ff6840405b696fb394042bebeeaf7becd28d6ada",
+        "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs": "055f50d8c9c58e343734bbfecfb4d84c93f3c1a38e84e0d33a67cb2255ce2bb2"
+      },
+      "git_status": " M codex-rs/app-server-client/src/lib.rs\u0000 M codex-rs/app-server-client/src/remote.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs\u0000?? codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs\u0000",
+      "unexpected_source_paths": [],
+      "logs": {
+        "client-tests.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "client-tests.stderr.log": {
+          "bytes": 51263,
+          "sha256": "35c5ec5ad72e6070e30d23f6be911832785b8906e18b0c6c6338b3f198e34dd2"
+        }
+      }
+    },
+    {
+      "phase": "driver-tests",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--test",
+        "native_final_answer_capture",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 84.96108403988183,
+      "child_user_seconds": 63.670078000000004,
+      "child_system_seconds": 14.67734,
+      "source_after": {
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "1718b312cae231d5551b851fbff7a660ce25d3b03d481aeb3de7c64b5184f5bc",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "8bf2f28b600d5e7e2d5eb36f7e4e3e9fdc5a10e71cab2e496e2240a214340b92",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": "1c1cb19a90c0f7c0595dbfd77d02377160a3c08ed2907b6904010c404eda6731",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "625ebc7c3362b83134c2ab126e8f25de771751661cd32952999a6a4618a7cb47",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer.rs": "d883d3aaf0780626f536a4a4b8ac7ad12dea7a50a70006536c5944a1d18e237c",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs": "09de4b7198bbe36a3cb5c2e9103d93126c9136c979234cbd4e7ab5b53cf46b8b",
+        "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs": "8d8d22401dd842d4774c2c99d5089c92206ed2a6db16960ef4f72334592b2392",
+        "codex-rs/app-server-client/src/remote.rs": "3b817c93b78571fa7896540bc88b9b841aea75a1ab93433f028925941cc6b880",
+        "codex-rs/app-server-client/src/lib.rs": "e70096efd3db170f8da98773ff6840405b696fb394042bebeeaf7becd28d6ada",
+        "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs": "055f50d8c9c58e343734bbfecfb4d84c93f3c1a38e84e0d33a67cb2255ce2bb2"
+      },
+      "git_status": " M codex-rs/app-server-client/src/lib.rs\u0000 M codex-rs/app-server-client/src/remote.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs\u0000?? codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs\u0000",
+      "unexpected_source_paths": [],
+      "logs": {
+        "driver-tests.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "driver-tests.stderr.log": {
+          "bytes": 53356,
+          "sha256": "067826c6dfdbbe25cb5ceaf0a116c7ff243787a635e648c5c865e7f7561be996"
+        }
+      }
+    },
+    {
+      "phase": "client-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-app-server-client",
+        "--locked",
+        "--offline",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 193.0528988330625,
+      "child_user_seconds": 246.247343,
+      "child_system_seconds": 27.173882000000003,
+      "source_after": {
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "1718b312cae231d5551b851fbff7a660ce25d3b03d481aeb3de7c64b5184f5bc",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "8bf2f28b600d5e7e2d5eb36f7e4e3e9fdc5a10e71cab2e496e2240a214340b92",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": "1c1cb19a90c0f7c0595dbfd77d02377160a3c08ed2907b6904010c404eda6731",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "625ebc7c3362b83134c2ab126e8f25de771751661cd32952999a6a4618a7cb47",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer.rs": "d883d3aaf0780626f536a4a4b8ac7ad12dea7a50a70006536c5944a1d18e237c",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs": "09de4b7198bbe36a3cb5c2e9103d93126c9136c979234cbd4e7ab5b53cf46b8b",
+        "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs": "8d8d22401dd842d4774c2c99d5089c92206ed2a6db16960ef4f72334592b2392",
+        "codex-rs/app-server-client/src/remote.rs": "58ddd9dea38bd47c30e5f261d797976926cf389b9079531fab7917561ca3a2b4",
+        "codex-rs/app-server-client/src/lib.rs": "e70096efd3db170f8da98773ff6840405b696fb394042bebeeaf7becd28d6ada",
+        "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs": "055f50d8c9c58e343734bbfecfb4d84c93f3c1a38e84e0d33a67cb2255ce2bb2"
+      },
+      "git_status": " M codex-rs/app-server-client/src/lib.rs\u0000 M codex-rs/app-server-client/src/remote.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs\u0000?? codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs\u0000",
+      "unexpected_source_paths": [],
+      "logs": {
+        "client-fix.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "client-fix.stderr.log": {
+          "bytes": 48293,
+          "sha256": "6ad31891f871c10dce4fe9f16dbffd44c112a0d96bd373c30a2503e892c93964"
+        }
+      }
+    },
+    {
+      "phase": "worker-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--offline",
+        "--lib",
+        "--test",
+        "native_final_answer_capture"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 30.443345753941685,
+      "child_user_seconds": 21.465507000000002,
+      "child_system_seconds": 3.648881000000003,
+      "source_after": {
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "1718b312cae231d5551b851fbff7a660ce25d3b03d481aeb3de7c64b5184f5bc",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "8bf2f28b600d5e7e2d5eb36f7e4e3e9fdc5a10e71cab2e496e2240a214340b92",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": "1c1cb19a90c0f7c0595dbfd77d02377160a3c08ed2907b6904010c404eda6731",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "625ebc7c3362b83134c2ab126e8f25de771751661cd32952999a6a4618a7cb47",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer.rs": "d883d3aaf0780626f536a4a4b8ac7ad12dea7a50a70006536c5944a1d18e237c",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs": "09de4b7198bbe36a3cb5c2e9103d93126c9136c979234cbd4e7ab5b53cf46b8b",
+        "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs": "8d8d22401dd842d4774c2c99d5089c92206ed2a6db16960ef4f72334592b2392",
+        "codex-rs/app-server-client/src/remote.rs": "58ddd9dea38bd47c30e5f261d797976926cf389b9079531fab7917561ca3a2b4",
+        "codex-rs/app-server-client/src/lib.rs": "e70096efd3db170f8da98773ff6840405b696fb394042bebeeaf7becd28d6ada",
+        "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs": "055f50d8c9c58e343734bbfecfb4d84c93f3c1a38e84e0d33a67cb2255ce2bb2"
+      },
+      "git_status": " M codex-rs/app-server-client/src/lib.rs\u0000 M codex-rs/app-server-client/src/remote.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs\u0000?? codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs\u0000",
+      "unexpected_source_paths": [],
+      "logs": {
+        "worker-fix.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "worker-fix.stderr.log": {
+          "bytes": 41912,
+          "sha256": "f0d328659587ffe5855105e093077ec4724b35dc81876a67f3367770e6703494"
+        }
+      }
+    },
+    {
+      "phase": "fmt-after",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.5850264180917293,
+      "child_user_seconds": 0.41768600000000333,
+      "child_system_seconds": 0.16611199999999826,
+      "source_after": {
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "1718b312cae231d5551b851fbff7a660ce25d3b03d481aeb3de7c64b5184f5bc",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "8bf2f28b600d5e7e2d5eb36f7e4e3e9fdc5a10e71cab2e496e2240a214340b92",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": "1c1cb19a90c0f7c0595dbfd77d02377160a3c08ed2907b6904010c404eda6731",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "625ebc7c3362b83134c2ab126e8f25de771751661cd32952999a6a4618a7cb47",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer.rs": "d883d3aaf0780626f536a4a4b8ac7ad12dea7a50a70006536c5944a1d18e237c",
+        "codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs": "09de4b7198bbe36a3cb5c2e9103d93126c9136c979234cbd4e7ab5b53cf46b8b",
+        "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs": "8d8d22401dd842d4774c2c99d5089c92206ed2a6db16960ef4f72334592b2392",
+        "codex-rs/app-server-client/src/remote.rs": "58ddd9dea38bd47c30e5f261d797976926cf389b9079531fab7917561ca3a2b4",
+        "codex-rs/app-server-client/src/lib.rs": "e70096efd3db170f8da98773ff6840405b696fb394042bebeeaf7becd28d6ada",
+        "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs": "055f50d8c9c58e343734bbfecfb4d84c93f3c1a38e84e0d33a67cb2255ce2bb2"
+      },
+      "git_status": " M codex-rs/app-server-client/src/lib.rs\u0000 M codex-rs/app-server-client/src/remote.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs\u0000?? codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs\u0000",
+      "unexpected_source_paths": [],
+      "logs": {
+        "fmt-after.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "fmt-after.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "codex_executable_sha256": "d9d167943ecbe9efad7c5e412212713b932b6d6abcaf120d0a93df9c58fb342d",
+  "tests_started": true,
+  "tests_not_rerun_after_fix_or_fmt": true,
+  "state": "completed",
+  "exit_code": 0,
+  "finished_utc": "2026-12-06T12:54:49.894599+00:00",
+  "source_after": {
+    "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "1718b312cae231d5551b851fbff7a660ce25d3b03d481aeb3de7c64b5184f5bc",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "8bf2f28b600d5e7e2d5eb36f7e4e3e9fdc5a10e71cab2e496e2240a214340b92",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": "1c1cb19a90c0f7c0595dbfd77d02377160a3c08ed2907b6904010c404eda6731",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "625ebc7c3362b83134c2ab126e8f25de771751661cd32952999a6a4618a7cb47",
+    "codex-rs/hepta-infer-worker-host/src/native_final_answer.rs": "d883d3aaf0780626f536a4a4b8ac7ad12dea7a50a70006536c5944a1d18e237c",
+    "codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs": "09de4b7198bbe36a3cb5c2e9103d93126c9136c979234cbd4e7ab5b53cf46b8b",
+    "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs": "8d8d22401dd842d4774c2c99d5089c92206ed2a6db16960ef4f72334592b2392",
+    "codex-rs/app-server-client/src/remote.rs": "58ddd9dea38bd47c30e5f261d797976926cf389b9079531fab7917561ca3a2b4",
+    "codex-rs/app-server-client/src/lib.rs": "e70096efd3db170f8da98773ff6840405b696fb394042bebeeaf7becd28d6ada",
+    "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs": "055f50d8c9c58e343734bbfecfb4d84c93f3c1a38e84e0d33a67cb2255ce2bb2"
+  },
+  "git_status": " M codex-rs/app-server-client/src/lib.rs\u0000 M codex-rs/app-server-client/src/remote.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs\u0000?? codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs\u0000"
+}

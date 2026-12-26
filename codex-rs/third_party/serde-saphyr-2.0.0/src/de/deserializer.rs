@@ -58,8 +58,6 @@ use crate::de_error::budget_error;
 use crate::location::Location;
 #[cfg(any(feature = "garde", feature = "validator"))]
 use crate::location::Locations;
-use crate::parse_scalars::compatibility_leading_zero_integer;
-use crate::parse_scalars::leading_zero_decimal;
 use crate::parse_scalars::maybe_not_string;
 use crate::parse_scalars::parse_int_signed;
 use crate::parse_scalars::parse_int_unsigned;
@@ -68,8 +66,10 @@ use crate::parse_scalars::parse_yaml11_bool;
 use crate::parse_scalars::parse_yaml12_float;
 use crate::parse_scalars::scalar_is_null;
 use crate::parse_scalars::scalar_is_nullish;
-use crate::parse_scalars::try_parse_float_incl_overflow;
 use crate::parse_scalars::yaml_trim;
+
+#[path = "scalar_any.rs"]
+mod scalar_any;
 
 struct TupleLenExpected {
     len: usize,
@@ -832,149 +832,8 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
             return YamlDeserializer::new(&mut replay, self.cfg).deserialize_map(visitor);
         }
 
-        if let Some((value, tag, style, location)) = self.peek_effective_scalar()? {
-            // Explicit scalar types take precedence over implicit null and string inference,
-            // including for quoted and block scalars buffered by Serde's flatten support.
-            match tag {
-                SfTag::Null => {
-                    let _ = self.take_scalar_event()?;
-                    return visitor.visit_unit();
-                }
-                SfTag::Bool => return self.deserialize_bool(visitor),
-                SfTag::Int if yaml_trim(&value).starts_with('-') => {
-                    return self.deserialize_i64(visitor);
-                }
-                SfTag::Int => return self.deserialize_u64(visitor),
-                SfTag::Float => {
-                    let view = self.take_scalar_view()?;
-                    let value = try_parse_float_incl_overflow(
-                        &view.effective,
-                        view.location,
-                        view.tag,
-                        self.cfg.angle_conversions,
-                    )
-                    .ok_or(Error::InvalidScalar {
-                        ty: "floating point",
-                        location: view.location,
-                    })?;
-                    return self.visit_typeless_float(
-                        value,
-                        view.raw.into_owned(),
-                        view.location,
-                        visitor,
-                    );
-                }
-                _ => {}
-            }
-            let is_plain = matches!(style, ScalarStyle::Plain);
-            // String tags (!!str and !) preserve null-like text (null, ~, empty).
-            if scalar_is_null(&tag, &value, &style) {
-                let _ = self.ev.next()?; // consume
-                return visitor.visit_unit();
-            }
-            if !is_plain
-                || !tag.can_parse_into_string()
-                || tag == SfTag::Binary
-                || tag.forces_string()
-            {
-                // For string-ish scalars, rely on the parser's own zero-copy capability:
-                // if the scalar is returned as `Cow::Borrowed`, we can pass it through.
-                // Otherwise we fall back to owning.
-                if tag == SfTag::Binary && !self.cfg.ignore_binary_tag_for_string {
-                    return visitor.visit_string(self.take_string_scalar()?);
-                }
-                if !(tag.can_parse_into_string()
-                    || self.cfg.ignore_binary_tag_for_string && tag == SfTag::Binary)
-                {
-                    return Err(Error::TaggedScalarCannotDeserializeIntoString { location });
-                }
-
-                let (cow, _tag2, _location) = self.take_scalar_cow_event()?;
-                return match cow {
-                    Cow::Borrowed(b) => visitor.visit_borrowed_str(b),
-                    Cow::Owned(s) => visitor.visit_string(s),
-                };
-            }
-
-            // Consume the scalar and attempt typed parses in order: bool -> int -> float.
-            // Parse the effective value, but keep the raw source text for diagnostics.
-            let view = self.take_scalar_view()?;
-            let effective = view.effective;
-            let location = view.location;
-
-            // Try booleans.
-            if self.cfg.strict_booleans {
-                let tt = yaml_trim(&effective);
-                if let Some(value) = parse_strict_bool(tt) {
-                    return visitor.visit_bool(value);
-                }
-                // otherwise not a bool in strict mode; continue to numbers/float/string
-            } else if let Ok(b) = parse_yaml11_bool(&effective) {
-                return visitor.visit_bool(b);
-            }
-
-            // Try integers: signed if leading '-', else unsigned, using 64-bit visitors.
-            let t = yaml_trim(&effective);
-            if t.starts_with('-') {
-                if (!leading_zero_decimal(t) || self.cfg.legacy_octal_numbers)
-                    && let Ok(v) =
-                        parse_int_signed::<i64>(t, "i64", location, self.cfg.legacy_octal_numbers)
-                {
-                    return visitor.visit_i64(v);
-                }
-            } else {
-                if let Ok(v) =
-                    parse_int_unsigned::<u64>(t, "u64", location, self.cfg.legacy_octal_numbers)
-                {
-                    return visitor.visit_u64(v);
-                }
-            }
-
-            // The previous Value deserializer tried 128-bit integers before
-            // floating-point inference. Its Value visitor rejects those outside
-            // 64 bits, whereas a typed i128/u128 visitor can still accept them.
-            // Keep that distinction instead of rejecting every large decimal
-            // or silently rounding a valid integer into an f64.
-            if cfg!(feature = "hepta-legacy-scalars") {
-                if t.starts_with('-') {
-                    if let Ok(value) =
-                        parse_int_signed::<i128>(t, "i128", location, self.cfg.legacy_octal_numbers)
-                    {
-                        return visitor.visit_i128(value);
-                    }
-                } else if let Ok(value) =
-                    parse_int_unsigned::<u128>(t, "u128", location, self.cfg.legacy_octal_numbers)
-                {
-                    return visitor.visit_u128(value);
-                }
-            }
-
-            // Try float per YAML 1.2 forms, treating an f64-overflowing literal (e.g.
-            // `1e999`) as non-finite too, so both shapes are handled consistently below.
-            // The opt-in legacy path keeps leading-zero integers as strings and
-            // uses finite inference; explicit YAML infinities remain supported.
-            let float = if cfg!(feature = "hepta-legacy-scalars")
-                && compatibility_leading_zero_integer(t)
-            {
-                None
-            } else {
-                try_parse_float_incl_overflow(
-                    &effective,
-                    location,
-                    view.tag,
-                    self.cfg.angle_conversions,
-                )
-            };
-            if let Some(v) = float {
-                return self.visit_typeless_float(v, view.raw.into_owned(), location, visitor);
-            }
-
-            // Fallback: treat as string as-is, preserving zero-copy borrowing when the
-            // parser handed us a slice of the original input.
-            return match effective {
-                Cow::Borrowed(b) => visitor.visit_borrowed_str(b),
-                Cow::Owned(s) => visitor.visit_string(s),
-            };
+        if let Some(scalar) = self.peek_effective_scalar()? {
+            return self.deserialize_scalar_any(scalar, visitor);
         }
 
         match self.ev.peek()? {
@@ -1074,6 +933,8 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     }
     /// Parse an unsigned 16-bit integer.
     fn deserialize_u16<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        #[cfg(feature = "hepta-legacy-scalars")]
+        super::hepta_typed::require_unsigned_style(self.ev, "u16")?;
         let (s, tag, location) = self.take_scalar_cow_event()?;
         validate_core_scalar_tag(tag, SfTag::Int, "u16", location)?;
         let v: u16 =
@@ -1082,6 +943,8 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     }
     /// Parse an unsigned 32-bit integer.
     fn deserialize_u32<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        #[cfg(feature = "hepta-legacy-scalars")]
+        super::hepta_typed::require_unsigned_style(self.ev, "u32")?;
         let (s, tag, location) = self.take_scalar_cow_event()?;
         validate_core_scalar_tag(tag, SfTag::Int, "u32", location)?;
         let v: u32 =
@@ -2591,6 +2454,10 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
                 location,
                 ..
             }) => {
+                #[cfg(feature = "hepta-legacy-scalars")]
+                if tag == SfTag::NonSpecific {
+                    return Err(Error::unexpected("a named enum scalar").with_location(location));
+                }
                 if let Some(tag_name) = simple_tagged_enum_name(&raw_tag, &tag) {
                     tagged_enum = Some((tag_name, location));
                 }
@@ -2841,6 +2708,12 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
 
             /// Handle unit variants: `Variant` or `{ Variant: null/~ }`.
             fn unit_variant(mut self) -> Result<(), Error> {
+                #[cfg(feature = "hepta-legacy-scalars")]
+                if self.map_mode {
+                    return Err(Error::UnexpectedValueForUnitEnumVariant {
+                        location: self.ev.last_location(),
+                    });
+                }
                 if self.map_mode {
                     match self.ev.peek()? {
                         Some(Ev::MapEnd { .. }) => {
@@ -2862,7 +2735,14 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
                         None => Err(eof_with_loc(self.ev)),
                     }
                 } else if self.tagged_payload {
-                    skip_one_node_from_events(self.ev)
+                    #[cfg(feature = "hepta-legacy-scalars")]
+                    {
+                        super::hepta_typed::consume_unit_payload(self.ev)
+                    }
+                    #[cfg(not(feature = "hepta-legacy-scalars"))]
+                    {
+                        skip_one_node_from_events(self.ev)
+                    }
                 } else {
                     Ok(())
                 }
@@ -2961,7 +2841,15 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
             type Error = Error;
 
             fn unit_variant(self) -> Result<(), Error> {
-                Ok(())
+                #[cfg(feature = "hepta-legacy-scalars")]
+                {
+                    let mut replay = self.replay;
+                    super::hepta_typed::consume_unit_payload(&mut *replay)
+                }
+                #[cfg(not(feature = "hepta-legacy-scalars"))]
+                {
+                    Ok(())
+                }
             }
 
             fn newtype_variant_seed<T>(mut self, seed: T) -> Result<T::Value, Error>

@@ -14,14 +14,19 @@ use crate::AgentdIntuitionServiceErrorV1;
 use crate::RunPhase;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct CanonicalIntuitionAdmissionV2 {
+pub struct CanonicalIntuitionAdmissionV2 {
     outcome: AgentdIntelligenceAdmittedOutcomeV1,
     policy_receipt: Option<AgentdIntuitionDecisionReceiptV2>,
     binding_digest: Option<Digest32>,
 }
 
 impl CanonicalIntuitionAdmissionV2 {
-    pub(crate) fn disposition(&self) -> &'static str {
+    /// Read the original admitted result; this envelope has no public constructor.
+    pub fn outcome(&self) -> &AgentdIntelligenceAdmittedOutcomeV1 {
+        &self.outcome
+    }
+
+    pub fn disposition(&self) -> &'static str {
         match &self.outcome {
             AgentdIntelligenceAdmittedOutcomeV1::Ready { .. } => "canonical_ready",
             AgentdIntelligenceAdmittedOutcomeV1::Abstained => "canonical_abstained",
@@ -29,12 +34,35 @@ impl CanonicalIntuitionAdmissionV2 {
         }
     }
 
-    pub(crate) fn policy_receipt(&self) -> Option<&AgentdIntuitionDecisionReceiptV2> {
+    pub fn policy_receipt(&self) -> Option<&AgentdIntuitionDecisionReceiptV2> {
         self.policy_receipt.as_ref()
     }
 
-    pub(crate) fn binding_digest(&self) -> Option<Digest32> {
+    pub fn binding_digest(&self) -> Option<Digest32> {
         self.binding_digest
+    }
+
+    /// A compatibility admission is not sufficient to enter the physical path.
+    /// Reuse the original full authenticated binding before any native work.
+    pub(crate) fn require_physical_admission(&self) -> Result<(), AgentdError> {
+        let receipt = self.policy_receipt.as_ref().ok_or_else(|| {
+            AgentdError::Protocol(
+                "agentd.intelligence.physical.authenticated_policy_required".into(),
+            )
+        })?;
+        let digest = bind_admitted_outcome(&self.outcome, receipt)?;
+        if self.binding_digest != Some(digest) {
+            return Err(mismatch());
+        }
+        let AgentdIntelligenceAdmittedOutcomeV1::Ready { prepared, .. } = &self.outcome else {
+            return Err(mismatch());
+        };
+        if prepared.prompt_delivery().is_none() {
+            return Err(AgentdError::Protocol(
+                "agentd.intelligence.physical.owner_prompt_required".into(),
+            ));
+        }
+        Ok(())
     }
 }
 
@@ -46,10 +74,15 @@ pub(crate) fn finish_canonical_admission(
     policy_receipt: Option<AgentdIntuitionDecisionReceiptV2>,
 ) -> Result<CanonicalIntuitionAdmissionV2, AgentdError> {
     let Some(receipt) = policy_receipt else {
-        return admission.map(|outcome| CanonicalIntuitionAdmissionV2 {
-            outcome,
-            policy_receipt: None,
-            binding_digest: None,
+        return admission.and_then(|outcome| {
+            if let AgentdIntelligenceAdmittedOutcomeV1::Ready { prepared, .. } = &outcome {
+                prepared.validate_integrity().map_err(|_| mismatch())?;
+            }
+            Ok(CanonicalIntuitionAdmissionV2 {
+                outcome,
+                policy_receipt: None,
+                binding_digest: None,
+            })
         });
     };
     let bound = admission.and_then(|outcome| {
@@ -62,7 +95,7 @@ pub(crate) fn finish_canonical_admission(
             binding_digest: Some(digest),
         }),
         Err(source) => Err(AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-            receipt,
+            receipt: Box::new(receipt),
             source: Box::new(source),
         }
         .into()),
@@ -98,6 +131,7 @@ fn bind_admitted_outcome(
             },
             ProductionDispositionV1::Selected(selected),
         ) => {
+            prepared.validate_integrity().map_err(|_| mismatch())?;
             let AdvisoryDecisionV1::Selected {
                 candidate_id,
                 propensity,

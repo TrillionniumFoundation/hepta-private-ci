@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -27,7 +28,7 @@ class SourceIdentityTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.root_patch = patch.object(maps, "ROOT", self.root)
         self.root_patch.start()
         self.addCleanup(self.root_patch.stop)
@@ -171,6 +172,42 @@ class SourceIdentityTests(unittest.TestCase):
         self.rows["alpha"]["sourceBase"] = self.commit("public crate source")
         self.rows["alpha"]["closedWorldPublicFunctions"] = True
         self.change_maps()
+
+
+    def checkpointed_public_inventory(self, symbols):
+        source = "src/alpha/src/checkpointed.rs"
+        self.write(source, "pub fn calculate() {}\npub fn validated() {}\n")
+        for symbol in symbols:
+            self.rows["alpha"]["operations"].append(
+                {
+                    "operation": symbol.replace("::", "_"),
+                    "nativeSymbol": symbol,
+                    "sourcePath": source,
+                    "tests": [],
+                    "delegatedCallees": [],
+                }
+            )
+        self.closed_public_inventory(
+            "pub fn calculate() {}\npub mod checkpointed;\n"
+        )
+
+    def test_closed_inventory_accepts_exact_complete_public_namespace(self):
+        self.checkpointed_public_inventory(
+            ["checkpointed::calculate", "checkpointed::validated"]
+        )
+        self.verify()
+
+    def test_closed_inventory_rejects_unqualified_namespaced_symbol(self):
+        self.checkpointed_public_inventory(
+            ["checkpointed::calculate", "validated"]
+        )
+        with self.assertRaisesRegex(SystemExit, "checkpointed::validated"):
+            self.verify()
+
+    def test_closed_inventory_rejects_missing_same_leaf_namespace_function(self):
+        self.checkpointed_public_inventory(["checkpointed::validated"])
+        with self.assertRaisesRegex(SystemExit, "checkpointed::calculate"):
+            self.verify()
 
     def test_strong_navigation_migration_without_observation_survives_commit(self):
         self.rows["alpha"]["sourceIdentityPolicy"] = "candidate_or_exact_observation_v1"
@@ -343,6 +380,74 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
             self.git("rev-parse", "HEAD:src/alpha/lib.rs"),
         )
         self.assertFalse(result["claimBoundary"]["productExecutionProved"])
+
+    def test_manifest_only_source_drift_is_persisted(self):
+        manifest_path = "host/caller.rs"
+        self.rows["alpha"]["exactSourceEvidence"] = {
+            "kind": "path_blob_manifest_v1",
+            "entries": [
+                {
+                    "path": path,
+                    "blobSha": self.git("rev-parse", f"HEAD:{path}"),
+                }
+                for path in ("src/alpha/lib.rs", manifest_path)
+            ],
+        }
+        self.change_maps()
+        self.normalize_maps()
+        self.verify()
+        before_bytes = self.map_bytes()
+        before_row = maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json")
+
+        # This source is pinned only by the exact manifest, outside the module
+        # roots and other observations. Migration must still persist its blob.
+        self.write(manifest_path, "fn caller_v2() {}\n")
+        self.commit("change only an exact manifest input")
+        with self.assertRaisesRegex(SystemExit, "exact source blob drift"):
+            self.verify()
+        result = self.migrate(["alpha"])
+        self.assertEqual(result["migrated"], 1)
+        self.assertEqual(result["maps"], ["docs/modules/alpha/IMPLEMENTATION_MAP.json"])
+        expected = copy.deepcopy(before_row)
+        expected["exactSourceEvidence"]["entries"][1]["blobSha"] = self.git(
+            "rev-parse", f"HEAD:{manifest_path}"
+        )
+        self.assertEqual(
+            maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json"), expected
+        )
+        self.assertEqual(self.map_bytes()["beta"], before_bytes["beta"])
+        self.assertFalse(expected["claimBoundary"]["productExecutionProved"])
+
+        self.commit("persist the changed exact manifest")
+        self.verify()
+        stable_bytes = self.map_bytes()
+        self.assertEqual(self.migrate(["alpha"])["migrated"], 0)
+        self.assertEqual(self.map_bytes(), stable_bytes)
+
+    def test_execution_claim_cannot_rebind_manifest_only_source_drift(self):
+        manifest_path = "host/caller.rs"
+        self.rows["alpha"]["exactSourceEvidence"] = {
+            "kind": "path_blob_manifest_v1",
+            "entries": [
+                {
+                    "path": path,
+                    "blobSha": self.git("rev-parse", f"HEAD:{path}"),
+                }
+                for path in ("src/alpha/lib.rs", manifest_path)
+            ],
+        }
+        self.change_maps()
+        self.normalize_maps()
+        self.rows["alpha"]["claimBoundary"]["productExecutionProved"] = True
+        self.change_maps()
+        self.verify()
+        before = self.map_bytes()
+
+        self.write(manifest_path, "fn caller_v2() {}\n")
+        self.commit("change an execution manifest input")
+        with self.assertRaisesRegex(ValueError, "exact source blob drift"):
+            self.migrate(["alpha"])
+        self.assertEqual(self.map_bytes(), before)
 
     def test_exact_blob_verify_requires_explicit_current_observation(self):
         row = self.rows["alpha"]
@@ -1053,12 +1158,101 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
                 self.rows["alpha"]["claimBoundary"][claim] = False
                 self.change_maps()
 
+    def test_explicit_verification_scope_keeps_global_failures_visible(self):
+        self.rows["beta"]["schemaVersion"] = 0
+        self.change_maps()
+        before = self.map_bytes()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(selected_modules=["alpha"])
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["modules"], 1)
+        self.assertEqual(report["moduleSelection"], "explicit")
+        self.assertEqual(report["selectedModules"], ["alpha"])
+        self.assertTrue(report["currentSourceIdentityRequired"])
+        self.assertFalse(report["productionImplementationProved"])
+        self.assertEqual(self.map_bytes(), before)
+        self.reject()
+
+    def test_invalid_verification_selection_cannot_pass_an_empty_scope(self):
+        before = self.map_bytes()
+        for selection in ([], ["unknown"], ["alpha", "alpha"], [""], ["alpha", 7]):
+            with self.subTest(selection=selection):
+                with self.assertRaises(SystemExit):
+                    maps.verify(selected_modules=selection)
+                self.assertEqual(self.map_bytes(), before)
+
+    def test_explicit_scope_retains_source_identity_and_checkout_checks(self):
+        self.write("src/alpha/lib.rs", "pub fn calculate() { let _revision = 1; }\n")
+        self.commit("selected module source drift")
+        with self.assertRaisesRegex(SystemExit, "FAIL_HEPTA_IMPLEMENTATION_MAPS"):
+            maps.verify(selected_modules=["alpha"])
+        self.migrate(["alpha"])
+        self.commit("rebind selected current source")
+        with contextlib.redirect_stdout(io.StringIO()):
+            maps.verify(selected_modules=["alpha"])
+        self.git("update-index", "--assume-unchanged", "README.md")
+        with self.assertRaisesRegex(SystemExit, "FAIL_HEPTA_IMPLEMENTATION_MAPS"):
+            maps.verify(selected_modules=["alpha"])
+
+    def test_scoped_verify_checks_only_selected_registered_modules(self):
+        self.rows["beta"]["laneId"] = "wrong-lane"
+        self.change_maps()
+
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(selected_modules=["alpha"])
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["modules"], 1)
+        self.assertEqual(result["maps"], 1)
+        self.assertEqual(result["selectedModules"], ["alpha"])
+        self.assertEqual(len(maps.load("docs/modules/MODULES.json")["modules"]), 2)
+        self.assertEqual(result["moduleSelection"], "explicit")
+        self.reject()
+
+    def test_scoped_verify_rejects_unknown_and_duplicate_modules(self):
+        with self.assertRaisesRegex(SystemExit, "unknown modules"):
+            maps.verify(selected_modules=["missing"])
+        with self.assertRaisesRegex(
+            SystemExit, "module selection must contain distinct nonempty identities"
+        ):
+            maps.verify(selected_modules=["alpha", "alpha"])
+
+    def test_cli_routes_module_selection_to_verify(self):
+        with (
+            patch.object(
+                sys,
+                "argv",
+                ["hepta-implementation-maps.py", "--module", "alpha", "verify"],
+            ),
+            patch.object(maps, "verify") as verify,
+        ):
+            maps.main()
+        verify.assert_called_once_with(
+            selected_modules=["alpha"],
+            expected_sha=None,
+            expected_tree=None,
+            profile="qualification",
+        )
+
+    def test_development_profile_preserves_module_selection_on_dirty_navigation(self):
+        self.write("README.md", "work in progress\n")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(selected_modules=["alpha"], profile="development")
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["selectedModules"], ["alpha"])
+        self.assertEqual(result["verificationProfile"], "development")
+        self.assertFalse(result["historicalEvidenceRevalidated"])
+        with self.assertRaisesRegex(SystemExit, "dirty|clean"):
+            maps.verify(selected_modules=["alpha"], profile="qualification")
+
 
 class PublicReexportInventoryTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.source = self.root / "owner-crate" / "src"
         self.source.mkdir(parents=True)
         patcher = patch.object(maps, "ROOT", self.root)
@@ -1143,6 +1337,81 @@ class PublicReexportInventoryTests(unittest.TestCase):
         self.write("first.rs", "pub fn run() {}\n")
         self.write("second.rs", "pub fn run() {}\n")
         with self.assertRaisesRegex(ValueError, "ambiguous Rust module path"):
+            maps.public_rust_functions("owner-crate")
+
+
+    def test_public_namespace_keeps_default_and_checkpointed_names_distinct(self):
+        self.write(
+            "lib.rs",
+            "pub fn publish() {}\npub mod checkpointed;\n",
+        )
+        self.write(
+            "checkpointed.rs",
+            "pub fn publish() {}\npub fn publish_validated() {}\n",
+        )
+        self.assertEqual(
+            maps.public_rust_functions("owner-crate"),
+            {"publish", "checkpointed::publish", "checkpointed::publish_validated"},
+        )
+
+    def test_nested_public_file_modules_keep_full_paths(self):
+        self.write("lib.rs", "pub mod first;\npub mod second;\n")
+        self.write("first.rs", "pub mod child;\n")
+        self.write("first/child.rs", "pub fn run() {}\n")
+        self.write("second.rs", "pub fn run() {}\n")
+        self.assertEqual(
+            maps.public_rust_functions("owner-crate"),
+            {"first::child::run", "second::run"},
+        )
+
+    def test_private_and_restricted_modules_do_not_become_public_namespaces(self):
+        self.write(
+            "lib.rs",
+            "mod private;\npub(crate) mod restricted;\npub(super) mod parent;\n"
+            "pub use private::run as permitted;\n",
+        )
+        self.write("private.rs", "pub fn run() {}\n")
+        self.write("restricted.rs", "pub fn hidden() {}\n")
+        self.write("parent.rs", "pub fn hidden() {}\n")
+        self.assertEqual(maps.public_rust_functions("owner-crate"), {"permitted"})
+
+    def test_public_namespace_path_and_reexport_alias_keep_public_name(self):
+        self.write(
+            "lib.rs",
+            '#[path = "actual.rs"]\npub mod facade;\n'
+            "pub use facade::execute as root_execute;\n",
+        )
+        self.write(
+            "actual.rs",
+            '#[path = "implementation.rs"]\nmod inner;\n'
+            "pub use inner::run as execute;\n",
+        )
+        self.write("implementation.rs", "pub fn run() {}\n")
+        self.assertEqual(
+            maps.public_rust_functions("owner-crate"),
+            {"facade::execute", "root_execute"},
+        )
+
+    def test_missing_public_namespace_file_is_rejected(self):
+        self.write("lib.rs", "pub mod missing;\n")
+        with self.assertRaisesRegex(ValueError, "missing or ambiguous Rust module"):
+            maps.public_rust_functions("owner-crate")
+
+    def test_public_namespace_cycle_is_rejected(self):
+        self.write("lib.rs", '#[path = "lib.rs"]\npub mod looped;\n')
+        with self.assertRaisesRegex(ValueError, "cyclic local Rust re-export"):
+            maps.public_rust_functions("owner-crate")
+
+    def test_unsupported_public_inline_namespace_is_not_silently_omitted(self):
+        self.write("lib.rs", "pub mod nested { pub fn run() {} }\n")
+        with self.assertRaisesRegex(ValueError, "unsupported public inline Rust module"):
+            maps.public_rust_functions("owner-crate")
+
+    def test_unsupported_inline_reexport_is_not_mistaken_for_external_crate(self):
+        self.write(
+            "lib.rs", "mod nested { pub fn run() {} }\npub use nested::run;\n"
+        )
+        with self.assertRaisesRegex(ValueError, "unsupported re-exported inline"):
             maps.public_rust_functions("owner-crate")
 
 

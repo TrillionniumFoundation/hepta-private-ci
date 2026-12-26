@@ -46,7 +46,7 @@ use crate::stream_events_utils::HandleOutputCtx;
 use crate::stream_events_utils::TurnItemContributorPolicy;
 use crate::stream_events_utils::finalize_non_tool_response_item;
 use crate::stream_events_utils::handle_non_tool_response_item;
-use crate::stream_events_utils::handle_output_item_done;
+use crate::stream_events_utils::handle_observed_output_item_done;
 use crate::stream_events_utils::last_assistant_message_from_item;
 use crate::stream_events_utils::mark_thread_memory_mode_polluted_if_external_context;
 use crate::stream_events_utils::raw_assistant_output_text_from_item;
@@ -2800,7 +2800,7 @@ async fn try_run_sampling_request(
         );
 
         let event = match stream
-            .next()
+            .next_observed()
             .instrument(trace_span!(parent: &handle_responses, "receiving"))
             .or_cancel(&cancellation_token)
             .await
@@ -2811,9 +2811,11 @@ async fn try_run_sampling_request(
             }
         };
 
-        let event = match event {
-            Some(Ok(event)) => event,
-            Some(Err(err)) => break Err(err),
+        let (event, provider_tool_origin) = match event {
+            Some(envelope) => match envelope.event {
+                Ok(event) => (event, envelope.tool_origin),
+                Err(err) => break Err(err),
+            },
             None => {
                 break Err(CodexErr::Stream(
                     "stream closed before response.completed".into(),
@@ -2943,14 +2945,18 @@ async fn try_run_sampling_request(
                     | ResponseItem::Other => false,
                 };
 
-                let output_result =
-                    match handle_output_item_done(&mut ctx, item, previously_streamed_item)
-                        .instrument(handle_responses)
-                        .await
-                    {
-                        Ok(output_result) => output_result,
-                        Err(err) => break Err(err),
-                    };
+                let output_result = match handle_observed_output_item_done(
+                    &mut ctx,
+                    item,
+                    previously_streamed_item,
+                    provider_tool_origin,
+                )
+                .instrument(handle_responses)
+                .await
+                {
+                    Ok(output_result) => output_result,
+                    Err(err) => break Err(err),
+                };
                 if let Some(tool_future) = output_result.tool_future {
                     in_flight.push_back(tool_future);
                 }

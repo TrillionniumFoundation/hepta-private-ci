@@ -35,9 +35,21 @@ impl Drop for Fixture {
     }
 }
 
+// The lock owner execs the worker without a wrapper child. Keep every
+// spawned worker owned through error unwinding as well as normal completion.
+struct Worker(std::process::Child);
+
+impl Drop for Worker {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
 fn worker(root: &Path, operation: &str, fault: &str) -> Command {
     let mut cmd = Command::new("flock");
-    cmd.arg("-w")
+    cmd.arg("--no-fork")
+        .arg("-w")
         .arg("10")
         .arg(root.join("writer.lock"))
         .arg(
@@ -86,18 +98,24 @@ fn duplicate_delivery_and_conflicting_payload_survive_reopen() {
 #[test]
 fn two_processes_cannot_commit_one_checkpoint_twice() {
     let f = Fixture::new("cas");
-    let mut a = worker(&f.0, "publish~op1~1~0~a~r1~-", "never")
-        .spawn()
-        .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
-    let mut b = worker(&f.0, "publish~op2~1~0~b~r2~-", "never")
-        .spawn()
-        .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
+    let mut a = Worker(
+        worker(&f.0, "publish~op1~1~0~a~r1~-", "never")
+            .spawn()
+            .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}")),
+    );
+    let mut b = Worker(
+        worker(&f.0, "publish~op2~1~0~b~r2~-", "never")
+            .spawn()
+            .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}")),
+    );
+    let a_status = a.0.wait();
+    let b_status = b.0.wait();
     let successes = usize::from(
-        a.wait()
+        a_status
             .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"))
             .success(),
     ) + usize::from(
-        b.wait()
+        b_status
             .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"))
             .success(),
     );

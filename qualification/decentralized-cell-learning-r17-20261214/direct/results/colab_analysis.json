@@ -1,0 +1,1072 @@
+{
+  "all_18_runs_retained": true,
+  "array_elements_compared": 1310988,
+  "arrays_compared": 42,
+  "artifact_bytes": 263951,
+  "artifact_sha256": "2797a551a46aa7f52b762658e3af561cf7e33f53b72b3afe09e7c39144ca44f0",
+  "cross_host_time_ratios_computed": false,
+  "entrypoint_cpu_ns": 268101737688,
+  "entrypoint_cpu_outside_online_run_boundaries_ns": 232450487129,
+  "entrypoint_wall_ns": 270733868546,
+  "environment_label": "heptaruntime_colab_original_v2",
+  "floating_argmax_is_truth": false,
+  "members_verified": 22,
+  "metadata": {
+    "dataset_sha256": "118f91e31b0894d399bb940bc143cd0b8e9732f077c7219d9fbc525bfebf5bb9",
+    "fast_manifest_sha256": "aef4124d487bc436b051826ed039d9c39418b7401e8bf15a278b6e78363e1145",
+    "numpy": "2.4.6",
+    "numpy_runtime": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.13.8/lib/python3.13/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.13.8/lib/python3.13/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.31.188.0\n  lapack:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.13.8/lib/python3.13/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.13.8/lib/python3.13/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.31.188.0\nCompilers:\n  c:\n    commands: cc\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  c++:\n    commands: c++\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.2.4\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\nPython Information:\n  path: /tmp/build-env-v_sw_7zo/bin/python\n  version: '3.13'\nSIMD Extensions:\n  baseline:\n  - X86_V2\n  found:\n  - X86_V3\n  not found:\n  - X86_V4\n  - AVX512_ICL\n  - AVX512_SPR\n\n[{'numpy_version': '2.4.6',\n  'python': '3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]',\n  'uname': uname_result(system='Linux', node='f99330c3a0b9', release='6.6.159+', version='#1 SMP Thu Oct 22 03:07:54 UTC 2026', machine='x86_64')},\n {'simd_extensions': {'baseline': ['X86_V2'],\n                      'found': ['X86_V3'],\n                      'not_found': ['X86_V4', 'AVX512_ICL', 'AVX512_SPR']}},\n {'ignore_floating_point_errors_in_matmul': False},\n {'architecture': 'Haswell',\n  'filepath': '/usr/local/lib/python3.13/dist-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.31.188.0'},\n {'architecture': 'Haswell',\n  'filepath': '/usr/local/lib/python3.13/dist-packages/scipy.libs/libscipy_openblas-b75cc656.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.29.dev'}]\n",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "random_order_seed": 17018,
+    "repeats": 3,
+    "restoration": {
+      "ast_unchanged": true,
+      "canonical_bytes": 9033,
+      "canonical_git_blob": "1549e6b2db31fa0f18d9d9dcde4d0543ede4f829",
+      "canonical_sha256": "24dd3989f6f67377e3b040e1ff2ef7e4cd87a13efaa626df4ba8d41d71690d3e",
+      "original_repository_bytes_unchanged": true,
+      "restored_bytes": 9034,
+      "restored_sha256": "2495548fe70a6cc28c7754b9ee94f9d252e18ad247867f861862f636d374d36b",
+      "transformation": "append exactly one LF at EOF"
+    },
+    "scipy": "1.16.3",
+    "scope": "known development panel; exact certificate, no floating oracle",
+    "source_sha256": {
+      "PROTOCOL.md": "b2d02c240ad739103cab4b2de33acd313ad9a4ced5553443636132db3bda0435",
+      "direct_guard.py": "9b2aec2f50070e116748a1d14bdc5475153719b950cbeeec63ed8c33358da303",
+      "run.py": "4d9306c2b78d98adc1187a38f6571de0fdb056c7ed80f1716f565974bb572e6d",
+      "test_direct.py": "32cfce3a0ea3bb3b676f5a7ef107f35a12d2501e33b93e81757f50442d22e125"
+    },
+    "widths": [
+      8,
+      256
+    ]
+  },
+  "outer_execution": {
+    "artifact_sha256": "2797a551a46aa7f52b762658e3af561cf7e33f53b72b3afe09e7c39144ca44f0",
+    "bundle_sha256": "2a20b5294be705bd907adf34e4d3f3cce7e4a068a1f76e2e39db500c1400bde3",
+    "child_cpu_seconds": 268.250465,
+    "complete": true,
+    "cpu_count": 2,
+    "error": null,
+    "experiment_exit_code": 0,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "requested_device": "cpu",
+    "schema": "hepta.r17.cloud-direct-experiment.v1",
+    "self_cpu_seconds": 0.442669056,
+    "timing_runs": 18,
+    "unit_summary": {
+      "accepted": 2806,
+      "compared": 2996,
+      "exact_state_rebuilds_checked": true,
+      "exact_zero_rhs_queries": 618,
+      "false_certificates": 0,
+      "fault_candidate_accepted": 51,
+      "fault_candidate_refused": 171,
+      "fresh_candidate_per_event": true,
+      "insertion_withdrawal_checked": true,
+      "no_redundant_fallback": true,
+      "ordinary_systems": 100,
+      "refused": 190,
+      "scope": "independent exact-rational action oracle; not task utility",
+      "seed": 17019,
+      "zero_candidate_fault_systems": 8
+    },
+    "wall_seconds": 270.93698318200006
+  },
+  "results_sha256": "e517ad1ac137243a772864399b73d0d6d18230bc0f0b9b5445af646710cbdfc4",
+  "runs": [
+    {
+      "archive_sha256": "78186dd8a97d9854477df656a33b8ab8d503789e23b6cfb3f244d3fdf8b5adca",
+      "arm": "FLOAT_RESOLVE",
+      "array_differences_from_frozen": {
+        "predictions": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": null,
+      "cpu_ns": 498607451,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w8-FLOAT_RESOLVE-r0",
+      "measured_other_cpu_ns": null,
+      "repeat": 0,
+      "wall_ns": 504274258,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "DIRECT_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": 3943,
+      "cost_ns": {
+        "candidate_decision_ns": 1785131145,
+        "candidate_solve_ns": 554283792,
+        "candidate_witness_ns": 1288847849,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 572792037
+      },
+      "cpu_ns": 4372921998,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w8-DIRECT_A-r0",
+      "measured_other_cpu_ns": 171867175,
+      "repeat": 0,
+      "wall_ns": 4381037752,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "RLS_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": {
+        "candidate_decision_ns": 2011476693,
+        "candidate_witness_ns": 1400227320,
+        "fallback_decision_ns": 3658364,
+        "fallback_solve_ns": 2152211,
+        "fallback_witness_ns": 5178110,
+        "integer_state_update_ns": 647802307,
+        "recurrence_update_ns": 681674580
+      },
+      "cpu_ns": 4984722561,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w8-RLS_A-r0",
+      "measured_other_cpu_ns": 232552976,
+      "repeat": 0,
+      "wall_ns": 5030738184,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "DIRECT_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": 3943,
+      "cost_ns": {
+        "candidate_decision_ns": 2368943410,
+        "candidate_solve_ns": 725545740,
+        "candidate_witness_ns": 1791141617,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 767530275
+      },
+      "cpu_ns": 5872357694,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w8-DIRECT_A-r1",
+      "measured_other_cpu_ns": 219196652,
+      "repeat": 1,
+      "wall_ns": 6099345799,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "RLS_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": {
+        "candidate_decision_ns": 1767994680,
+        "candidate_witness_ns": 1243852469,
+        "fallback_decision_ns": 3468211,
+        "fallback_solve_ns": 2276078,
+        "fallback_witness_ns": 5077710,
+        "integer_state_update_ns": 568971700,
+        "recurrence_update_ns": 611436496
+      },
+      "cpu_ns": 4412258979,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w8-RLS_A-r1",
+      "measured_other_cpu_ns": 209181635,
+      "repeat": 1,
+      "wall_ns": 4414958095,
+      "width": 8
+    },
+    {
+      "archive_sha256": "78186dd8a97d9854477df656a33b8ab8d503789e23b6cfb3f244d3fdf8b5adca",
+      "arm": "FLOAT_RESOLVE",
+      "array_differences_from_frozen": {
+        "predictions": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": null,
+      "cpu_ns": 470719286,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w8-FLOAT_RESOLVE-r1",
+      "measured_other_cpu_ns": null,
+      "repeat": 1,
+      "wall_ns": 470992411,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "RLS_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": {
+        "candidate_decision_ns": 1783230683,
+        "candidate_witness_ns": 1255106496,
+        "fallback_decision_ns": 3202517,
+        "fallback_solve_ns": 2097998,
+        "fallback_witness_ns": 4853919,
+        "integer_state_update_ns": 576291877,
+        "recurrence_update_ns": 619080073
+      },
+      "cpu_ns": 4454046610,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w8-RLS_A-r2",
+      "measured_other_cpu_ns": 210183047,
+      "repeat": 2,
+      "wall_ns": 4461674040,
+      "width": 8
+    },
+    {
+      "archive_sha256": "78186dd8a97d9854477df656a33b8ab8d503789e23b6cfb3f244d3fdf8b5adca",
+      "arm": "FLOAT_RESOLVE",
+      "array_differences_from_frozen": {
+        "predictions": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": null,
+      "cpu_ns": 565084865,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w8-FLOAT_RESOLVE-r2",
+      "measured_other_cpu_ns": null,
+      "repeat": 2,
+      "wall_ns": 566330179,
+      "width": 8
+    },
+    {
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "DIRECT_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": 3943,
+      "cost_ns": {
+        "candidate_decision_ns": 1854750774,
+        "candidate_solve_ns": 548081033,
+        "candidate_witness_ns": 1327143154,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 583161597
+      },
+      "cpu_ns": 4489144853,
+      "diagnostic": {
+        "abstained_rows": 15,
+        "abstention_ids": [
+          [
+            5558,
+            7646,
+            9965,
+            10749,
+            12135,
+            12529,
+            13066,
+            13588,
+            14968,
+            15092
+          ],
+          [
+            5257,
+            5686,
+            6044,
+            14237,
+            14303
+          ]
+        ],
+        "accepted_rows": 31199,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w8-DIRECT_A-r2",
+      "measured_other_cpu_ns": 176008295,
+      "repeat": 2,
+      "wall_ns": 4492561706,
+      "width": 8
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "RLS_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": {
+        "candidate_decision_ns": 361980334,
+        "candidate_witness_ns": 92625409,
+        "fallback_decision_ns": 985599,
+        "fallback_solve_ns": 682275,
+        "fallback_witness_ns": 1580361,
+        "integer_state_update_ns": 396257297,
+        "recurrence_update_ns": 410455177
+      },
+      "cpu_ns": 1320831827,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w256-RLS_A-r0",
+      "measured_other_cpu_ns": 56265375,
+      "repeat": 0,
+      "wall_ns": 1355136165,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "DIRECT_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": 169,
+      "cost_ns": {
+        "candidate_decision_ns": 241913370,
+        "candidate_solve_ns": 29522247,
+        "candidate_witness_ns": 61380669,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 250513612
+      },
+      "cpu_ns": 617662089,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w256-DIRECT_A-r0",
+      "measured_other_cpu_ns": 34332191,
+      "repeat": 0,
+      "wall_ns": 618306490,
+      "width": 256
+    },
+    {
+      "archive_sha256": "7b32704331f1d0c6f59b151770f04d4b1ccf1a0b4784a44da37207569bf2e51e",
+      "arm": "FLOAT_RESOLVE",
+      "array_differences_from_frozen": {
+        "predictions": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": null,
+      "cpu_ns": 49442814,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w256-FLOAT_RESOLVE-r0",
+      "measured_other_cpu_ns": null,
+      "repeat": 0,
+      "wall_ns": 49542488,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "RLS_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": {
+        "candidate_decision_ns": 361026202,
+        "candidate_witness_ns": 92300415,
+        "fallback_decision_ns": 1085101,
+        "fallback_solve_ns": 673873,
+        "fallback_witness_ns": 1632517,
+        "integer_state_update_ns": 387894268,
+        "recurrence_update_ns": 404982847
+      },
+      "cpu_ns": 1304758315,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w256-RLS_A-r1",
+      "measured_other_cpu_ns": 55163092,
+      "repeat": 1,
+      "wall_ns": 1363317772,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "DIRECT_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": 169,
+      "cost_ns": {
+        "candidate_decision_ns": 236554131,
+        "candidate_solve_ns": 28020382,
+        "candidate_witness_ns": 60522924,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 247126471
+      },
+      "cpu_ns": 605776985,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w256-DIRECT_A-r1",
+      "measured_other_cpu_ns": 33553077,
+      "repeat": 1,
+      "wall_ns": 606514669,
+      "width": 256
+    },
+    {
+      "archive_sha256": "7b32704331f1d0c6f59b151770f04d4b1ccf1a0b4784a44da37207569bf2e51e",
+      "arm": "FLOAT_RESOLVE",
+      "array_differences_from_frozen": {
+        "predictions": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": null,
+      "cpu_ns": 48869888,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w256-FLOAT_RESOLVE-r1",
+      "measured_other_cpu_ns": null,
+      "repeat": 1,
+      "wall_ns": 48908242,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "RLS_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": {
+        "candidate_decision_ns": 262218251,
+        "candidate_witness_ns": 65288541,
+        "fallback_decision_ns": 864806,
+        "fallback_solve_ns": 505297,
+        "fallback_witness_ns": 1219209,
+        "integer_state_update_ns": 265397506,
+        "recurrence_update_ns": 287093291
+      },
+      "cpu_ns": 921596521,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "control_array_differences": {
+          "predictions": 0,
+          "proposals": 0,
+          "statuses": 0
+        },
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w256-RLS_A-r2",
+      "measured_other_cpu_ns": 39009620,
+      "repeat": 2,
+      "wall_ns": 931774294,
+      "width": 256
+    },
+    {
+      "archive_sha256": "7b32704331f1d0c6f59b151770f04d4b1ccf1a0b4784a44da37207569bf2e51e",
+      "arm": "FLOAT_RESOLVE",
+      "array_differences_from_frozen": {
+        "predictions": 0
+      },
+      "candidate_solve_calls": null,
+      "cost_ns": null,
+      "cpu_ns": 53889968,
+      "diagnostic": {
+        "float_historical_disagreements": 0
+      },
+      "identity": "w256-FLOAT_RESOLVE-r2",
+      "measured_other_cpu_ns": null,
+      "repeat": 2,
+      "wall_ns": 54122831,
+      "width": 256
+    },
+    {
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "DIRECT_A",
+      "array_differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "candidate_solve_calls": 169,
+      "cost_ns": {
+        "candidate_decision_ns": 238709973,
+        "candidate_solve_ns": 28252171,
+        "candidate_witness_ns": 59824170,
+        "fallback_decision_ns": 0,
+        "fallback_solve_ns": 0,
+        "fallback_witness_ns": 0,
+        "integer_state_update_ns": 248364065
+      },
+      "cpu_ns": 608557855,
+      "diagnostic": {
+        "abstained_rows": 6,
+        "abstention_ids": [
+          [
+            13121
+          ],
+          [
+            457,
+            4604,
+            4616,
+            5947,
+            8740
+          ]
+        ],
+        "accepted_rows": 31208,
+        "additional_accepted_rows": 0,
+        "certified_vs_float_diagnostic": 0,
+        "changed_proposals": 0,
+        "changed_statuses": 0,
+        "jointly_accepted_action_disagreements": 0,
+        "lost_accepted_rows": 0
+      },
+      "identity": "w256-DIRECT_A-r2",
+      "measured_other_cpu_ns": 33407476,
+      "repeat": 2,
+      "wall_ns": 609266421,
+      "width": 256
+    }
+  ],
+  "runs_verified": 18,
+  "schema": "hepta.r17.direct.independent-analysis.v1",
+  "scope": "known development panel; one environment per analysis; no new full replay",
+  "state_rebuilds_reported": 1056,
+  "sum_online_run_cpu_ns": 35651250559,
+  "summary": {
+    "256": {
+      "all_paired_runs_direct_faster": true,
+      "all_paired_runs_direct_slower": false,
+      "arms": {
+        "DIRECT_A": {
+          "cpu_max_ns": 617662089,
+          "cpu_median_ns": 608557855,
+          "cpu_min_ns": 605776985,
+          "cpu_ns_by_repeat": [
+            617662089,
+            605776985,
+            608557855
+          ],
+          "representative_cost_ns": {
+            "candidate_decision_ns": 238709973,
+            "candidate_solve_ns": 28252171,
+            "candidate_witness_ns": 59824170,
+            "fallback_decision_ns": 0,
+            "fallback_solve_ns": 0,
+            "fallback_witness_ns": 0,
+            "integer_state_update_ns": 248364065
+          },
+          "representative_median_run": "w256-DIRECT_A-r2",
+          "representative_other_ns": 33407476,
+          "wall_median_ns": 609266421,
+          "wall_ns_by_repeat": [
+            618306490,
+            606514669,
+            609266421
+          ]
+        },
+        "FLOAT_RESOLVE": {
+          "cpu_max_ns": 53889968,
+          "cpu_median_ns": 49442814,
+          "cpu_min_ns": 48869888,
+          "cpu_ns_by_repeat": [
+            49442814,
+            48869888,
+            53889968
+          ],
+          "representative_cost_ns": null,
+          "representative_median_run": "w256-FLOAT_RESOLVE-r0",
+          "representative_other_ns": null,
+          "wall_median_ns": 49542488,
+          "wall_ns_by_repeat": [
+            49542488,
+            48908242,
+            54122831
+          ]
+        },
+        "RLS_A": {
+          "cpu_max_ns": 1320831827,
+          "cpu_median_ns": 1304758315,
+          "cpu_min_ns": 921596521,
+          "cpu_ns_by_repeat": [
+            1320831827,
+            1304758315,
+            921596521
+          ],
+          "representative_cost_ns": {
+            "candidate_decision_ns": 361026202,
+            "candidate_witness_ns": 92300415,
+            "fallback_decision_ns": 1085101,
+            "fallback_solve_ns": 673873,
+            "fallback_witness_ns": 1632517,
+            "integer_state_update_ns": 387894268,
+            "recurrence_update_ns": 404982847
+          },
+          "representative_median_run": "w256-RLS_A-r1",
+          "representative_other_ns": 55163092,
+          "wall_median_ns": 1355136165,
+          "wall_ns_by_repeat": [
+            1355136165,
+            1363317772,
+            931774294
+          ]
+        }
+      },
+      "median_direct_over_float": 12.308317544385723,
+      "median_direct_speedup": 2.1440168823389847,
+      "median_rls_over_direct": 2.1440168823389847,
+      "median_rls_over_float": 26.389240608352104,
+      "observed_coverage_matches_frozen": true,
+      "paired_repeats": [
+        {
+          "direct_over_float": 12.492454191624287,
+          "repeat": 0,
+          "rls_over_direct": 2.1384375867044674
+        },
+        {
+          "direct_over_float": 12.395710524239384,
+          "repeat": 1,
+          "rls_over_direct": 2.153859171457298
+        },
+        {
+          "direct_over_float": 11.292600043852318,
+          "repeat": 2,
+          "rls_over_direct": 1.5143942575517326
+        }
+      ],
+      "paired_rls_over_direct_range": [
+        1.5143942575517326,
+        2.153859171457298
+      ]
+    },
+    "8": {
+      "all_paired_runs_direct_faster": false,
+      "all_paired_runs_direct_slower": false,
+      "arms": {
+        "DIRECT_A": {
+          "cpu_max_ns": 5872357694,
+          "cpu_median_ns": 4489144853,
+          "cpu_min_ns": 4372921998,
+          "cpu_ns_by_repeat": [
+            4372921998,
+            5872357694,
+            4489144853
+          ],
+          "representative_cost_ns": {
+            "candidate_decision_ns": 1854750774,
+            "candidate_solve_ns": 548081033,
+            "candidate_witness_ns": 1327143154,
+            "fallback_decision_ns": 0,
+            "fallback_solve_ns": 0,
+            "fallback_witness_ns": 0,
+            "integer_state_update_ns": 583161597
+          },
+          "representative_median_run": "w8-DIRECT_A-r2",
+          "representative_other_ns": 176008295,
+          "wall_median_ns": 4492561706,
+          "wall_ns_by_repeat": [
+            4381037752,
+            6099345799,
+            4492561706
+          ]
+        },
+        "FLOAT_RESOLVE": {
+          "cpu_max_ns": 565084865,
+          "cpu_median_ns": 498607451,
+          "cpu_min_ns": 470719286,
+          "cpu_ns_by_repeat": [
+            498607451,
+            470719286,
+            565084865
+          ],
+          "representative_cost_ns": null,
+          "representative_median_run": "w8-FLOAT_RESOLVE-r0",
+          "representative_other_ns": null,
+          "wall_median_ns": 504274258,
+          "wall_ns_by_repeat": [
+            504274258,
+            470992411,
+            566330179
+          ]
+        },
+        "RLS_A": {
+          "cpu_max_ns": 4984722561,
+          "cpu_median_ns": 4454046610,
+          "cpu_min_ns": 4412258979,
+          "cpu_ns_by_repeat": [
+            4984722561,
+            4412258979,
+            4454046610
+          ],
+          "representative_cost_ns": {
+            "candidate_decision_ns": 1783230683,
+            "candidate_witness_ns": 1255106496,
+            "fallback_decision_ns": 3202517,
+            "fallback_solve_ns": 2097998,
+            "fallback_witness_ns": 4853919,
+            "integer_state_update_ns": 576291877,
+            "recurrence_update_ns": 619080073
+          },
+          "representative_median_run": "w8-RLS_A-r2",
+          "representative_other_ns": 210183047,
+          "wall_median_ns": 4461674040,
+          "wall_ns_by_repeat": [
+            5030738184,
+            4414958095,
+            4461674040
+          ]
+        }
+      },
+      "median_direct_over_float": 9.00336495974265,
+      "median_direct_speedup": 0.9921815303026935,
+      "median_rls_over_direct": 0.9921815303026935,
+      "median_rls_over_float": 8.93297242363111,
+      "observed_coverage_matches_frozen": true,
+      "paired_repeats": [
+        {
+          "direct_over_float": 8.770270057596873,
+          "repeat": 0,
+          "rls_over_direct": 1.1399065803780202
+        },
+        {
+          "direct_over_float": 12.475285947812218,
+          "repeat": 1,
+          "rls_over_direct": 0.7513607325909599
+        },
+        {
+          "direct_over_float": 7.944195874012658,
+          "repeat": 2,
+          "rls_over_direct": 0.9921815303026935
+        }
+      ],
+      "paired_rls_over_direct_range": [
+        0.7513607325909599,
+        1.1399065803780202
+      ]
+    }
+  },
+  "unit": {
+    "accepted": 2806,
+    "compared": 2996,
+    "exact_state_rebuilds_checked": true,
+    "exact_zero_rhs_queries": 618,
+    "false_certificates": 0,
+    "fault_candidate_accepted": 51,
+    "fault_candidate_refused": 171,
+    "fresh_candidate_per_event": true,
+    "insertion_withdrawal_checked": true,
+    "no_redundant_fallback": true,
+    "ordinary_systems": 100,
+    "refused": 190,
+    "scope": "independent exact-rational action oracle; not task utility",
+    "seed": 17019,
+    "zero_candidate_fault_systems": 8
+  }
+}

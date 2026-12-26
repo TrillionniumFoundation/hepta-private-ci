@@ -15,10 +15,13 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
 pub mod canonical;
+pub mod compat;
 mod graph;
 pub mod local_shadow;
+pub mod policy;
 pub mod resource_portfolio;
 pub mod verified;
+pub mod wire;
 
 pub use graph::GraphBoundPromptPortfolioReceipt;
 pub use graph::optimize_with_factor_graph;

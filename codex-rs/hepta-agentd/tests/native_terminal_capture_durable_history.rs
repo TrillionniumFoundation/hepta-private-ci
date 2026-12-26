@@ -3,6 +3,7 @@
 
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
+use std::task::Poll;
 use std::time::Duration;
 
 use codex_hepta_agentd::NativeTerminalSignedOutcomeWireV1;
@@ -42,11 +43,10 @@ async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission(
 async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let physical = response::mount_response(&server, "durable-history-scope").await;
-    let host = host::DriverHost::start(&server.uri()).await?;
+    let (host, _identity, _registry) = host::DriverHost::start(&server.uri()).await?;
     let journal = host.root.path().join("history-scope.journal");
     let mut control = DurableInferenceControl::open(&journal, 8)?;
-    let observer =
-        observer::Observer::new(Arc::clone(&host.signing), observer::ObserverMode::Censored);
+    let observer = observer::Observer::new(Arc::clone(&host.signing), Poll::Ready(()));
     let directory = host.root.path().join("history-observer");
     let endpoint = endpoint::Endpoint::start(
         &directory,
@@ -145,12 +145,10 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let recovery = NativeDurableCaptureRecoveryV1::new(
         host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
         client,
-        Duration::from_secs(5),
+        Duration::from_secs(/*secs*/ 5),
     )?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     // The deliberately narrow variant preserves the true historical Outcome
@@ -158,7 +156,7 @@ async fn run_fixture() -> TestResult<()> {
     let NativeDurableCaptureV1::HistoricalOutcomeReceipt {
         attempt_id,
         recovery,
-    } = learning
+    } = recovery
         .reconcile_capture(&mut control, &request_id, &CancellationToken::new())
         .await
     else {

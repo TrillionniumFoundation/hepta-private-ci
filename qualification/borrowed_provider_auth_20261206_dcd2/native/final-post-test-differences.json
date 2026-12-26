@@ -1,0 +1,8 @@
+[
+  {
+    "path": "codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs",
+    "before_sha256": "4a284f2c2ef3f1476e556476fd491aa0a85adf795498a7fabef0bb83f2974efa",
+    "after_sha256": "2279ab6902e7d0b2effc7c4899913581ed8024fd5192bd2e277cd354c4bed169",
+    "diff": "--- tested/codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs\n+++ final/codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs\n@@ -133,7 +133,7 @@\n     let original_auth = if auth == ProviderAuth::Borrowed {\n         let original = std::fs::read(source_home_path.join(\"auth.json\"))?;\n         let client = support::fleet::connect_app_server(\n-            &agent.layout.app_server_socket(),\n+            agent.layout.app_server_socket(),\n             \"borrowed-provider-auth-test\",\n             64,\n         )\n"
+  }
+]

@@ -1,0 +1,373 @@
+{
+  "schema": "hepta-r19-cost-operation-receipts-v1",
+  "scope": "Tiny exact arithmetic and read-only historical-result extraction; no training or benchmark task.",
+  "arithmetic": {
+    "request": {
+      "host": "mac",
+      "executable": "/opt/homebrew/bin/python3",
+      "args": [
+        "-B",
+        "validate.py",
+        "--output",
+        "results/arithmetic.json"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/r19_cost",
+      "idempotency_key": "r19-cost-exact-arithmetic-f14e-20261214-v1",
+      "timeout_seconds": 60
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"validate.py\",\n      \"--output\",\n      \"results/arithmetic.json\"\n    ],\n    \"created_unix_ms\": 1797242303985,\n    \"cwd\": \"/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/r19_cost\",\n    \"env_keys\": [],\n    \"executable\": \"/opt/homebrew/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a273fd35f1-10ced-17e8b\",\n    \"idempotency_key\": \"r19-cost-exact-arithmetic-f14e-20261214-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a273fd35f1-10ced-17e8b\",\n    \"request_digest\": \"c3e8bd2f751b29f100e521a835cd0f7a530bb10a5c9f8ea67c5b0a581a65b441\",\n    \"request_fingerprint\": 14116741043518646769,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a273fd35f1-10ced-17e8b\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 1029,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a273fd35f1-10ced-17e8b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "read": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a273fd35f1-10ced-17e8b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22616c6c5f636865636b735f706173736564223a20747275652c2022636f756e7473223a207b2263656c6c5f626f756e645f6361736573223a203136322c2022636f75706c696e67735f776974685f73616d655f6d617267696e616c73223a20322c202265696768745f657069736f64655f616363657074616e63655f7061746873223a203531322c2022656d7074795f616e645f6e6f6e656d7074795f656c696769626c655f73657473223a20332c2022686f6d6f67656e656f75735f7468726573686f6c645f6361736573223a20313238302c20226e6f6e5f65786163745f696e7075745f7265667573616c73223a20322c20227374726963745f72657573655f626f756e646172795f6361736573223a20353132302c202276657273696f6e5f636f756e745f6361736573223a2031352c20227a65726f5f6661696c7572655f706f6c6963795f6361736573223a20387d2c20226f7574707574223a2022726573756c74732f61726974686d657469632e6a736f6e222c2022736861323536223a202238343263323230323965323830633034663539306636636666366263666166333339343563326164633639633161616239323735316238373232356630326538227d0a\",\n    \"eof\": true,\n    \"next_offset\": 458,\n    \"offset\": 0,\n    \"size\": 458,\n    \"text\": \"{\\\"all_checks_passed\\\": true, \\\"counts\\\": {\\\"cell_bound_cases\\\": 162, \\\"couplings_with_same_marginals\\\": 2, \\\"eight_episode_acceptance_paths\\\": 512, \\\"empty_and_nonempty_eligible_sets\\\": 3, \\\"homogeneous_threshold_cases\\\": 1280, \\\"non_exact_input_refusals\\\": 2, \\\"strict_reuse_boundary_cases\\\": 5120, \\\"version_count_cases\\\": 15, \\\"zero_failure_policy_cases\\\": 8}, \\\"output\\\": \\\"results/arithmetic.json\\\", \\\"sha256\\\": \\\"842c22029e280c04f590f6cff6bcfaf33945c2adc69c1aab92751b87225f02e8\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797242304435,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a273fd35f1-10ced-17e8b\",\n  \"launch_nonce\": \"c4e1019607ba19a98dde5a9ffeca81d2\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 458,\n      \"stored\": 458\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "extraction": {
+    "request": {
+      "host": "mac",
+      "executable": "/opt/homebrew/bin/python3",
+      "args": [
+        "-B",
+        "empirical_extract.py",
+        "--input-root",
+        ".",
+        "--input-map",
+        "MAC_INPUT_MAP.json",
+        "--output",
+        "results/empirical.json"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/r19_cost",
+      "idempotency_key": "r19-cost-readonly-extraction-f14e-20261214-v1",
+      "timeout_seconds": 60
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"empirical_extract.py\",\n      \"--input-root\",\n      \".\",\n      \"--input-map\",\n      \"MAC_INPUT_MAP.json\",\n      \"--output\",\n      \"results/empirical.json\"\n    ],\n    \"created_unix_ms\": 1797243379532,\n    \"cwd\": \"/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/r19_cost\",\n    \"env_keys\": [],\n    \"executable\": \"/opt/homebrew/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2740d9f4c-10ced-18135\",\n    \"idempotency_key\": \"r19-cost-readonly-extraction-f14e-20261214-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2740d9f4c-10ced-18135\",\n    \"request_digest\": \"a1b9ee91c5f9e7a4aa8f796777b9dadb52c41f1a4f6cbeb0ed5bfc396f4e4a96\",\n    \"request_fingerprint\": 11653607820657026980,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2740d9f4c-10ced-18135\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 45036,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2740d9f4c-10ced-18135\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "read": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2740d9f4c-10ced-18135\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226e65775f74696d696e675f72756e73223a20302c20226e65775f747261696e696e675f72756e73223a20302c20226f7574707574223a2022726573756c74732f656d7069726963616c2e6a736f6e222c202270616e656c73223a2031302c2022736861323536223a202232653338653962643163626632646564313535306263343635393763363038633733623862343065333361393137643932396464626362376133313738663839222c2022736f75726365735f7665726966696564223a20367d0a\",\n    \"eof\": true,\n    \"next_offset\": 198,\n    \"offset\": 0,\n    \"size\": 198,\n    \"text\": \"{\\\"new_timing_runs\\\": 0, \\\"new_training_runs\\\": 0, \\\"output\\\": \\\"results/empirical.json\\\", \\\"panels\\\": 10, \\\"sha256\\\": \\\"2e38e9bd1cbf2ded1550bc46597c608c73b8b40e33a917d929ddbcb7a3178f89\\\", \\\"sources_verified\\\": 6}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797243379852,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2740d9f4c-10ced-18135\",\n  \"launch_nonce\": \"3ce05a77a9dc0997afdf2f0601366ec4\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 198,\n      \"stored\": 198\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "checkpoints": [
+    {
+      "job_id": "1a273fcd82b-10ced-17e7c",
+      "receipt": {
+        "files": [
+          {
+            "bytes": 6090,
+            "path": "PROTOCOL.md",
+            "sha256": "d8af70f4ad56160262cf5a9aa935e00c9f082f826fa41a38979e21cdb73f6d6e",
+            "source_store_trailing_lf_added": 1
+          },
+          {
+            "bytes": 4649,
+            "path": "cost_model.py",
+            "sha256": "8cbb9d7ac7d00c204f0ce8435ca0a0ee2e5e4094ed1b28e73696d0c212fa586d",
+            "source_store_trailing_lf_added": 0
+          },
+          {
+            "bytes": 8151,
+            "path": "validate.py",
+            "sha256": "8ec4bca0d864a9eb3ab67a69e242053b004e518b729e4051adafd04c0e9468a1",
+            "source_store_trailing_lf_added": 0
+          }
+        ],
+        "manifest_sha256": "a02bc9e3722a6de277e368e35376586c71da2df52d1e07a7fce07258e0a1e4fa",
+        "root": "/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/r19_cost"
+      },
+      "read": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a273fcd82b-10ced-17e7c\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2266696c6573223a205b7b226279746573223a20363039302c202270617468223a202250524f544f434f4c2e6d64222c2022736861323536223a202264386166373066346164353631363032363263663561396161393335653030633966303832663832366661343161333839373965323163646237336636643665222c2022736f757263655f73746f72655f747261696c696e675f6c665f6164646564223a20317d2c207b226279746573223a20343634392c202270617468223a2022636f73745f6d6f64656c2e7079222c2022736861323536223a202238636262396437616337643030633230346630636538343335636130613065653265356534303934656431623238653733363936643063323132666135383664222c2022736f757263655f73746f72655f747261696c696e675f6c665f6164646564223a20307d2c207b226279746573223a20383135312c202270617468223a202276616c69646174652e7079222c2022736861323536223a202238656334626361306438363461396562336162363761363965323432303533623030346535313862373239653430353161646166643034633065393436386131222c2022736f757263655f73746f72655f747261696c696e675f6c665f6164646564223a20307d5d2c20226d616e69666573745f736861323536223a202261303262633965333732326136646532373765333638653335333736353836633731646132646635326431653037613766636530373235386530613165346661222c2022726f6f74223a20222f55736572732f7169616e71692f486570746152756e74696d655461736b732f63656c6c2d7231372d6631346535613138323735642f7231395f636f7374227d0a\",\n    \"eof\": true,\n    \"next_offset\": 640,\n    \"offset\": 0,\n    \"size\": 640,\n    \"text\": \"{\\\"files\\\": [{\\\"bytes\\\": 6090, \\\"path\\\": \\\"PROTOCOL.md\\\", \\\"sha256\\\": \\\"d8af70f4ad56160262cf5a9aa935e00c9f082f826fa41a38979e21cdb73f6d6e\\\", \\\"source_store_trailing_lf_added\\\": 1}, {\\\"bytes\\\": 4649, \\\"path\\\": \\\"cost_model.py\\\", \\\"sha256\\\": \\\"8cbb9d7ac7d00c204f0ce8435ca0a0ee2e5e4094ed1b28e73696d0c212fa586d\\\", \\\"source_store_trailing_lf_added\\\": 0}, {\\\"bytes\\\": 8151, \\\"path\\\": \\\"validate.py\\\", \\\"sha256\\\": \\\"8ec4bca0d864a9eb3ab67a69e242053b004e518b729e4051adafd04c0e9468a1\\\", \\\"source_store_trailing_lf_added\\\": 0}], \\\"manifest_sha256\\\": \\\"a02bc9e3722a6de277e368e35376586c71da2df52d1e07a7fce07258e0a1e4fa\\\", \\\"root\\\": \\\"/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/r19_cost\\\"}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797242280240,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a273fcd82b-10ced-17e7c\",\n  \"launch_nonce\": \"24ab4c04dc370219078db247806df638\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 640,\n      \"stored\": 640\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "job_id": "1a274090694-10ced-1808a",
+      "receipt": {
+        "files": [
+          {
+            "bytes": 19736,
+            "path": "THEORY.zh-CN.md",
+            "sha256": "b207045c59017cc6208156b25ed6f3495f0103278d1df736d29b1395ab6adc9f"
+          },
+          {
+            "bytes": 7943,
+            "path": "SOURCES.md",
+            "sha256": "2709e033833d29d85c795964654f8b9abb9aa6197f88043c4ca861d896468c7d"
+          }
+        ],
+        "risk_fixtures": [
+          {
+            "alpha_fixture": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "at_m_holds": true,
+            "at_previous_fails": true,
+            "attempts": 1,
+            "epsilon": {
+              "denominator": 10,
+              "numerator": 1
+            },
+            "minimum_trials": 29
+          },
+          {
+            "alpha_fixture": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "at_m_holds": true,
+            "at_previous_fails": true,
+            "attempts": 2,
+            "epsilon": {
+              "denominator": 10,
+              "numerator": 1
+            },
+            "minimum_trials": 36
+          },
+          {
+            "alpha_fixture": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "at_m_holds": true,
+            "at_previous_fails": true,
+            "attempts": 16,
+            "epsilon": {
+              "denominator": 10,
+              "numerator": 1
+            },
+            "minimum_trials": 55
+          },
+          {
+            "alpha_fixture": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "at_m_holds": true,
+            "at_previous_fails": true,
+            "attempts": 256,
+            "epsilon": {
+              "denominator": 10,
+              "numerator": 1
+            },
+            "minimum_trials": 82
+          },
+          {
+            "alpha_fixture": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "at_m_holds": true,
+            "at_previous_fails": true,
+            "attempts": 1,
+            "epsilon": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "minimum_trials": 59
+          },
+          {
+            "alpha_fixture": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "at_m_holds": true,
+            "at_previous_fails": true,
+            "attempts": 2,
+            "epsilon": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "minimum_trials": 72
+          },
+          {
+            "alpha_fixture": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "at_m_holds": true,
+            "at_previous_fails": true,
+            "attempts": 16,
+            "epsilon": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "minimum_trials": 113
+          },
+          {
+            "alpha_fixture": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "at_m_holds": true,
+            "at_previous_fails": true,
+            "attempts": 256,
+            "epsilon": {
+              "denominator": 20,
+              "numerator": 1
+            },
+            "minimum_trials": 167
+          }
+        ]
+      },
+      "read": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a274090694-10ced-1808a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2266696c6573223a205b7b226279746573223a2031393733362c202270617468223a20225448454f52592e7a682d434e2e6d64222c2022736861323536223a202262323037303435633539303137636336323038313536623235656436663334393566303130333237386431646637333664323962313339356162366164633966227d2c207b226279746573223a20373934332c202270617468223a2022534f55524345532e6d64222c2022736861323536223a202232373039653033333833336432396438356337393539363436353466386239616262396161363139376638383034336334636138363164383936343638633764227d5d2c20227269736b5f6669787475726573223a205b7b22616c7068615f66697874757265223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c202261745f6d5f686f6c6473223a20747275652c202261745f70726576696f75735f6661696c73223a20747275652c2022617474656d707473223a20312c2022657073696c6f6e223a207b2264656e6f6d696e61746f72223a2031302c20226e756d657261746f72223a20317d2c20226d696e696d756d5f747269616c73223a2032397d2c207b22616c7068615f66697874757265223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c202261745f6d5f686f6c6473223a20747275652c202261745f70726576696f75735f6661696c73223a20747275652c2022617474656d707473223a20322c2022657073696c6f6e223a207b2264656e6f6d696e61746f72223a2031302c20226e756d657261746f72223a20317d2c20226d696e696d756d5f747269616c73223a2033367d2c207b22616c7068615f66697874757265223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c202261745f6d5f686f6c6473223a20747275652c202261745f70726576696f75735f6661696c73223a20747275652c2022617474656d707473223a2031362c2022657073696c6f6e223a207b2264656e6f6d696e61746f72223a2031302c20226e756d657261746f72223a20317d2c20226d696e696d756d5f747269616c73223a2035357d2c207b22616c7068615f66697874757265223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c202261745f6d5f686f6c6473223a20747275652c202261745f70726576696f75735f6661696c73223a20747275652c2022617474656d707473223a203235362c2022657073696c6f6e223a207b2264656e6f6d696e61746f72223a2031302c20226e756d657261746f72223a20317d2c20226d696e696d756d5f747269616c73223a2038327d2c207b22616c7068615f66697874757265223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c202261745f6d5f686f6c6473223a20747275652c202261745f70726576696f75735f6661696c73223a20747275652c2022617474656d707473223a20312c2022657073696c6f6e223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c20226d696e696d756d5f747269616c73223a2035397d2c207b22616c7068615f66697874757265223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c202261745f6d5f686f6c6473223a20747275652c202261745f70726576696f75735f6661696c73223a20747275652c2022617474656d707473223a20322c2022657073696c6f6e223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c20226d696e696d756d5f747269616c73223a2037327d2c207b22616c7068615f66697874757265223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c202261745f6d5f686f6c6473223a20747275652c202261745f70726576696f75735f6661696c73223a20747275652c2022617474656d707473223a2031362c2022657073696c6f6e223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c20226d696e696d756d5f747269616c73223a203131337d2c207b22616c7068615f66697874757265223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c202261745f6d5f686f6c6473223a20747275652c202261745f70726576696f75735f6661696c73223a20747275652c2022617474656d707473223a203235362c2022657073696c6f6e223a207b2264656e6f6d696e61746f72223a2032302c20226e756d657261746f72223a20317d2c20226d696e696d756d5f747269616c73223a203136377d5d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 1783,\n    \"offset\": 0,\n    \"size\": 1783,\n    \"text\": \"{\\\"files\\\": [{\\\"bytes\\\": 19736, \\\"path\\\": \\\"THEORY.zh-CN.md\\\", \\\"sha256\\\": \\\"b207045c59017cc6208156b25ed6f3495f0103278d1df736d29b1395ab6adc9f\\\"}, {\\\"bytes\\\": 7943, \\\"path\\\": \\\"SOURCES.md\\\", \\\"sha256\\\": \\\"2709e033833d29d85c795964654f8b9abb9aa6197f88043c4ca861d896468c7d\\\"}], \\\"risk_fixtures\\\": [{\\\"alpha_fixture\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"at_m_holds\\\": true, \\\"at_previous_fails\\\": true, \\\"attempts\\\": 1, \\\"epsilon\\\": {\\\"denominator\\\": 10, \\\"numerator\\\": 1}, \\\"minimum_trials\\\": 29}, {\\\"alpha_fixture\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"at_m_holds\\\": true, \\\"at_previous_fails\\\": true, \\\"attempts\\\": 2, \\\"epsilon\\\": {\\\"denominator\\\": 10, \\\"numerator\\\": 1}, \\\"minimum_trials\\\": 36}, {\\\"alpha_fixture\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"at_m_holds\\\": true, \\\"at_previous_fails\\\": true, \\\"attempts\\\": 16, \\\"epsilon\\\": {\\\"denominator\\\": 10, \\\"numerator\\\": 1}, \\\"minimum_trials\\\": 55}, {\\\"alpha_fixture\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"at_m_holds\\\": true, \\\"at_previous_fails\\\": true, \\\"attempts\\\": 256, \\\"epsilon\\\": {\\\"denominator\\\": 10, \\\"numerator\\\": 1}, \\\"minimum_trials\\\": 82}, {\\\"alpha_fixture\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"at_m_holds\\\": true, \\\"at_previous_fails\\\": true, \\\"attempts\\\": 1, \\\"epsilon\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"minimum_trials\\\": 59}, {\\\"alpha_fixture\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"at_m_holds\\\": true, \\\"at_previous_fails\\\": true, \\\"attempts\\\": 2, \\\"epsilon\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"minimum_trials\\\": 72}, {\\\"alpha_fixture\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"at_m_holds\\\": true, \\\"at_previous_fails\\\": true, \\\"attempts\\\": 16, \\\"epsilon\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"minimum_trials\\\": 113}, {\\\"alpha_fixture\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"at_m_holds\\\": true, \\\"at_previous_fails\\\": true, \\\"attempts\\\": 256, \\\"epsilon\\\": {\\\"denominator\\\": 20, \\\"numerator\\\": 1}, \\\"minimum_trials\\\": 167}]}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "job_id": "1a2740d63c2-10ced-18126",
+      "receipt": {
+        "files": [
+          {
+            "bytes": 8215,
+            "path": "empirical_extract.py",
+            "sha256": "9ef44277c90b8a3c657c1cdcc8165ff9f445a4d13ba97d474f70cefdb1bdc8fe"
+          },
+          {
+            "bytes": 2635,
+            "path": "INPUTS.json",
+            "sha256": "f72b6a0dbee5c364b13fdaa212540671cd30b4624428761e90f83c1515fcc753"
+          },
+          {
+            "bytes": 697,
+            "path": "PUBLISHED_INPUT_MAP.json",
+            "sha256": "548010af32cc06de1419d5e9fd4f8724cf8c66a89c05e9495ad3af4f17bc2e51"
+          },
+          {
+            "bytes": 6464,
+            "path": "SOURCE_EVIDENCE.json",
+            "sha256": "579a40b1ee06128736210b63adeea937862209f195adbc15136b334aa59962aa"
+          }
+        ],
+        "freeze": {
+          "bytes": 760,
+          "path": "FROZEN_EXTRACTOR.json",
+          "sha256": "6a2b12fe55c951abe76793cd15a89590faea93d92befbc0aeba99b23d7524f71"
+        },
+        "reference_inputs": [
+          {
+            "bytes": 33613,
+            "path": "reference_inputs/r17_direct_colab.json",
+            "sha256": "ee9cc831718a2eb22e6857e232746979da71eae72df233c30a0afb23a94d9267"
+          },
+          {
+            "bytes": 34473,
+            "path": "reference_inputs/r17_direct_local.json",
+            "sha256": "0fe684f5672cfe0c3986aa1d7e2c9ccfe75bbbd6691b9464fe7ada7a3af5932a"
+          },
+          {
+            "bytes": 93771,
+            "path": "reference_inputs/r17_fast.json",
+            "sha256": "8bf58905ca4c830c51a32d8dfbfe5ff1b3118a231ea0ae67afbef6901c9c831d"
+          },
+          {
+            "bytes": 31976,
+            "path": "reference_inputs/r18_gate.json",
+            "sha256": "4b3bb83ae00370d8a55124bbdaf18a47c12b812fb9ceca3b32b3300eb3177f4d"
+          },
+          {
+            "bytes": 17689,
+            "path": "reference_inputs/r18_gate_cost.json",
+            "sha256": "84058b0b3894e9a91ed6c8920c205e2936d97df53cdfb0ac40f1f93c7d27737f"
+          },
+          {
+            "bytes": 31115,
+            "path": "reference_inputs/r18_sparse.json",
+            "sha256": "f691692e4a71b65063b1043cac8781c9037e0ead9bd187dae569ad846c7557b4"
+          }
+        ]
+      },
+      "read": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2740d63c2-10ced-18126\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2266696c6573223a205b7b226279746573223a20383231352c202270617468223a2022656d7069726963616c5f657874726163742e7079222c2022736861323536223a202239656634343237376339306238613363363537633163646363383136356666396634343561346431336261393764343734663730636566646231626463386665227d2c207b226279746573223a20323633352c202270617468223a2022494e505554532e6a736f6e222c2022736861323536223a202266373262366130646265653563333634623133666461613231323534303637316364333062343632343432383736316539306638336331353135666363373533227d2c207b226279746573223a203639372c202270617468223a20225055424c49534845445f494e5055545f4d41502e6a736f6e222c2022736861323536223a202235343830313061663332636330366465313431396435653966643466383732346366386336366138396330356539343935616433616634663137626332653531227d2c207b226279746573223a20363436342c202270617468223a2022534f555243455f45564944454e43452e6a736f6e222c2022736861323536223a202235373961343062316565303631323837333632313062363361646565613933373836323230396631393561646263313531333662333334616135393936326161227d5d2c2022667265657a65223a207b226279746573223a203736302c202270617468223a202246524f5a454e5f455854524143544f522e6a736f6e222c2022736861323536223a202236613262313266653535633935316162653736373933636431356138393539306661656139336439326265666263306165626139396232336437353234663731227d2c20227265666572656e63655f696e70757473223a205b7b226279746573223a2033333631332c202270617468223a20227265666572656e63655f696e707574732f7231375f6469726563745f636f6c61622e6a736f6e222c2022736861323536223a202265653963633833313731386132656232326536383537653233323734363937396461373165616537326466323333633330613061666232336139346439323637227d2c207b226279746573223a2033343437332c202270617468223a20227265666572656e63655f696e707574732f7231375f6469726563745f6c6f63616c2e6a736f6e222c2022736861323536223a202230666536383466353637326366653063333938366161316437653263396363666537356262626436363931623934363466653761646137613361663539333261227d2c207b226279746573223a2039333737312c202270617468223a20227265666572656e63655f696e707574732f7231375f666173742e6a736f6e222c2022736861323536223a202238626635383930356361346338333063353161333264386466626665356666316233313138613233316561306165363761666265663639303163396338333164227d2c207b226279746573223a2033313937362c202270617468223a20227265666572656e63655f696e707574732f7231385f676174652e6a736f6e222c2022736861323536223a202234623362623833616530303337306438613535313234626264616631386134376331326238313266623963656361336233326233333030656233313737663464227d2c207b226279746573223a2031373638392c202270617468223a20227265666572656e63655f696e707574732f7231385f676174655f636f73742e6a736f6e222c2022736861323536223a202238343035386230623338393465396139316564366338393230633230356532393336643937646635336364666230616334306631663933633764323737333766227d2c207b226279746573223a2033313131352c202270617468223a20227265666572656e63655f696e707574732f7231385f7370617273652e6a736f6e222c2022736861323536223a202266363931363932653461373162363530363362313034336361633837383163393033376530656164396264313837646165353639616438343663373535376234227d5d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 1524,\n    \"offset\": 0,\n    \"size\": 1524,\n    \"text\": \"{\\\"files\\\": [{\\\"bytes\\\": 8215, \\\"path\\\": \\\"empirical_extract.py\\\", \\\"sha256\\\": \\\"9ef44277c90b8a3c657c1cdcc8165ff9f445a4d13ba97d474f70cefdb1bdc8fe\\\"}, {\\\"bytes\\\": 2635, \\\"path\\\": \\\"INPUTS.json\\\", \\\"sha256\\\": \\\"f72b6a0dbee5c364b13fdaa212540671cd30b4624428761e90f83c1515fcc753\\\"}, {\\\"bytes\\\": 697, \\\"path\\\": \\\"PUBLISHED_INPUT_MAP.json\\\", \\\"sha256\\\": \\\"548010af32cc06de1419d5e9fd4f8724cf8c66a89c05e9495ad3af4f17bc2e51\\\"}, {\\\"bytes\\\": 6464, \\\"path\\\": \\\"SOURCE_EVIDENCE.json\\\", \\\"sha256\\\": \\\"579a40b1ee06128736210b63adeea937862209f195adbc15136b334aa59962aa\\\"}], \\\"freeze\\\": {\\\"bytes\\\": 760, \\\"path\\\": \\\"FROZEN_EXTRACTOR.json\\\", \\\"sha256\\\": \\\"6a2b12fe55c951abe76793cd15a89590faea93d92befbc0aeba99b23d7524f71\\\"}, \\\"reference_inputs\\\": [{\\\"bytes\\\": 33613, \\\"path\\\": \\\"reference_inputs/r17_direct_colab.json\\\", \\\"sha256\\\": \\\"ee9cc831718a2eb22e6857e232746979da71eae72df233c30a0afb23a94d9267\\\"}, {\\\"bytes\\\": 34473, \\\"path\\\": \\\"reference_inputs/r17_direct_local.json\\\", \\\"sha256\\\": \\\"0fe684f5672cfe0c3986aa1d7e2c9ccfe75bbbd6691b9464fe7ada7a3af5932a\\\"}, {\\\"bytes\\\": 93771, \\\"path\\\": \\\"reference_inputs/r17_fast.json\\\", \\\"sha256\\\": \\\"8bf58905ca4c830c51a32d8dfbfe5ff1b3118a231ea0ae67afbef6901c9c831d\\\"}, {\\\"bytes\\\": 31976, \\\"path\\\": \\\"reference_inputs/r18_gate.json\\\", \\\"sha256\\\": \\\"4b3bb83ae00370d8a55124bbdaf18a47c12b812fb9ceca3b32b3300eb3177f4d\\\"}, {\\\"bytes\\\": 17689, \\\"path\\\": \\\"reference_inputs/r18_gate_cost.json\\\", \\\"sha256\\\": \\\"84058b0b3894e9a91ed6c8920c205e2936d97df53cdfb0ac40f1f93c7d27737f\\\"}, {\\\"bytes\\\": 31115, \\\"path\\\": \\\"reference_inputs/r18_sparse.json\\\", \\\"sha256\\\": \\\"f691692e4a71b65063b1043cac8781c9037e0ead9bd187dae569ad846c7557b4\\\"}]}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "source_recovery": {
+    "original_protocol_bytes": 6090,
+    "original_protocol_sha256": "d8af70f4ad56160262cf5a9aa935e00c9f082f826fa41a38979e21cdb73f6d6e",
+    "store_literal_required_one_trailing_lf_to_reconstruct_original": true,
+    "local_write_failure": "Failed to write file /workspace/scratch/f14e5a18275d/r19_cost/cost_model.py while scratch offline; subsequent local inspection found only the frozen PROTOCOL.md.",
+    "local_result_copy_first_failure": "/bin/bash: line 1: cannot create temp file for here-document: No space left on device",
+    "recovery": "Original arithmetic JSON transferred in two immutable-version binary chunks; ASCII decoded and written by apply_patch, then full SHA256 verified.",
+    "arithmetic_result_sha256": "842c22029e280c04f590f6cff6bcfaf33945c2adc69c1aab92751b87225f02e8",
+    "scientific_execution_replayed": false,
+    "old_r17_r18_frozen_bytes_modified": false
+  }
+}

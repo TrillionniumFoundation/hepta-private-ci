@@ -11,6 +11,7 @@ use std::time::UNIX_EPOCH;
 
 use codex_hepta_types::Digest32;
 
+#[cfg(target_os = "linux")]
 const MAX_EXECUTABLE_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

@@ -78,7 +78,7 @@ but not arithmetic semantics. `FixedQ32` compatibility multiply/divide uses
 `fixed-q32-toward-zero-v1`; the numeric conversion profile uses
 nearest-ties-even. The source API exposes this distinction explicitly.
 
-## Durability and product composition
+## Durability and activation
 
 The module is stateless and has no durability. `productCallerState` is
 `not_composed`: source tests, generated bindings and conformance oracles are
@@ -86,7 +86,7 @@ not a named production caller. Product provisioning of an authenticated
 registry generation, target-host qualification and operator acceptance are
 separate gates.
 
-## Owned target protocols still source-pending
+## Target-only design
 
 Canonical registries assign these protocols to `platform.types`, but no native
 Rust contract exists for them in this candidate:
@@ -97,6 +97,12 @@ Rust contract exists for them in this candidate:
 
 Their ownership does not make the module's full target protocol inventory source
 complete.
+
+## Known limits and non-claims
+
+The owned target protocols above remain source-pending. Generated bindings and
+canonical registries do not authenticate a product registry generation, choose a
+production caller, grant authority or establish target-host qualification.
 
 ## Verification
 
@@ -110,3 +116,10 @@ Python/Node accepted and rejected conformance oracles, regenerate bindings with
 `--check`, run generated Python/JavaScript consumer compatibility gates and
 run Lane A native tests plus strict lint. Executed workflow artifacts, not this
 document, are the candidate receipts.
+
+## Integration prerequisites
+
+A product owner must provision and authenticate the exact registry generation
+used by its consumer, retain source-bound compatibility and target-host receipts,
+and obtain the separately governed acceptance before activation. No runtime
+binding or conformance fixture supplies those decisions.

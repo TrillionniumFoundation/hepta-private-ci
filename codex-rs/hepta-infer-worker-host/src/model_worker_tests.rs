@@ -19,6 +19,7 @@ struct Driver {
     run_calls: usize,
     neuron_calls: usize,
     unload_calls: usize,
+    unload_handles: Vec<DriverModelHandle>,
 }
 
 impl ModelDriver for Driver {
@@ -77,8 +78,9 @@ impl ModelDriver for Driver {
         })
     }
 
-    fn unload(&mut self, _handle: DriverModelHandle) -> Result<(), Error> {
+    fn unload(&mut self, handle: DriverModelHandle) -> Result<(), Error> {
         self.unload_calls += 1;
+        self.unload_handles.push(handle);
         if self.fail_unload {
             return Err(Error::DriverFailure("unload indeterminate".to_string()));
         }
@@ -502,12 +504,20 @@ fn single_observations_keep_the_loaded_model_residency() {
             feature_resident_bytes: Some(reported),
             ..Driver::default()
         };
-        let mut worker =
-            InferenceWorker::new(100, "worker.memory".into(), 3, grant(), driver).expect("worker");
-        worker.load_model(100, manifest()).expect("load");
-        let text = worker.run(100, "model.1", request()).expect("run");
+        let mut worker = InferenceWorker::new(
+            /*now_ms*/ 100,
+            "worker.memory".into(),
+            /*generation*/ 3,
+            grant(),
+            driver,
+        )
+        .expect("worker");
+        worker.load_model(/*now_ms*/ 100, manifest()).expect("load");
+        let text = worker
+            .run(/*now_ms*/ 100, "model.1", request())
+            .expect("run");
         let feature = worker
-            .run_neuron_features(100, "model.1", neuron_feature_request())
+            .run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request())
             .expect("features");
         assert_eq!(
             [text.observed_memory_bytes, feature.observed_memory_bytes],
@@ -851,4 +861,191 @@ fn invalid_provider_observations_fence_without_reusing_the_backend() {
         assert_eq!(worker.driver.run_calls, 1);
         assert_eq!(worker.driver.unload_calls, 0);
     }
+}
+
+#[test]
+fn uncertain_unload_fences_both_run_routes_and_all_later_driver_calls() -> Result<(), Error> {
+    use pretty_assertions::assert_eq;
+
+    let mut resource = grant();
+    resource.maximum_models = 1;
+    let driver = Driver {
+        fail_unload: true,
+        ..Driver::default()
+    };
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.cleanup".to_owned(),
+        /*generation*/ 3,
+        resource,
+        driver,
+    )?;
+    let loaded = worker.load_model(/*now_ms*/ 100, manifest())?;
+    let original_handle = worker.models["model.1"].handle.clone();
+
+    assert_eq!(
+        worker.unload_model(/*now_ms*/ 100, "model.1"),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert!(worker.poisoned);
+    assert_eq!(worker.driver.loaded, 1);
+    assert_eq!(worker.driver.unload_handles, vec![original_handle.clone()]);
+    assert_eq!(original_handle.opaque_id, loaded.handle_id);
+
+    assert_eq!(
+        worker.run(/*now_ms*/ 100, "model.1", request()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(
+        worker.load_model(/*now_ms*/ 100, manifest()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    let mut other = manifest();
+    other.model_id = "model.2".to_owned();
+    assert_eq!(
+        worker.load_model(/*now_ms*/ 100, other),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(
+        worker.unload_model(/*now_ms*/ 10_000, "model.1"),
+        Err(Error::IndeterminateLifecycle)
+    );
+
+    // Changing the fixture's future response does not reconcile the owner.
+    // The fenced worker still refuses another physical call before dispatch.
+    worker.driver.fail_unload = false;
+    assert_eq!(
+        worker.unload_model(/*now_ms*/ 100, "model.1"),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(worker.driver.load_calls, 1);
+    assert_eq!(worker.driver.run_calls, 0);
+    assert_eq!(worker.driver.neuron_calls, 0);
+    assert_eq!(worker.driver.unload_calls, 1);
+    assert_eq!(worker.driver.unload_handles, vec![original_handle]);
+    assert_eq!(worker.driver.loaded, 1);
+    Ok(())
+}
+
+#[test]
+fn run_preflight_is_read_only_and_execution_revalidates_authority() -> Result<(), Error> {
+    use pretty_assertions::assert_eq;
+
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.preflight".into(),
+        /*generation*/ 3,
+        grant(),
+        Driver::default(),
+    )?;
+    worker.load_model(/*now_ms*/ 100, manifest())?;
+    for _ in 0..2 {
+        worker.validate_run_request(/*now_ms*/ 100, "model.1", &request())?;
+    }
+    assert!(worker.active_requests.is_empty());
+    assert_eq!(worker.models["model.1"].active_requests, 0);
+    assert_eq!(worker.driver.run_calls, 0);
+
+    // A successful preflight is not a retained permission to execute later.
+    worker.grant.revoked = true;
+    let mut cancelled = request();
+    cancelled.cancelled = true;
+    assert_eq!(
+        worker.run(/*now_ms*/ 100, "model.1", cancelled.clone()),
+        Err(Error::GrantRevoked)
+    );
+    assert_eq!(worker.driver.run_calls, 0);
+    assert!(worker.active_requests.is_empty());
+
+    worker.grant.revoked = false;
+    worker.validate_run_request(/*now_ms*/ 100, "model.1", &cancelled)?;
+    let stopped = worker.run(/*now_ms*/ 100, "model.1", cancelled)?;
+    assert_eq!(stopped.status, ExecutionStatus::Cancelled);
+    assert_eq!(stopped.consumed_tokens, 0);
+    assert!(stopped.terminal_observed);
+    assert_eq!(worker.driver.run_calls, 0);
+
+    let completed = worker.run(/*now_ms*/ 100, "model.1", request())?;
+    assert_eq!(completed.status, ExecutionStatus::Succeeded);
+    assert_eq!(worker.driver.run_calls, 1);
+    assert!(worker.active_requests.is_empty());
+    assert_eq!(worker.models["model.1"].active_requests, 0);
+    Ok(())
+}
+
+#[test]
+fn run_preflight_preserves_existing_rejection_precedence() -> Result<(), Error> {
+    use pretty_assertions::assert_eq;
+
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.preflight-order".into(),
+        /*generation*/ 3,
+        grant(),
+        Driver::default(),
+    )?;
+    worker.load_model(/*now_ms*/ 100, manifest())?;
+    let mut invalid = request();
+    invalid.model_digest = "a".repeat(64);
+    invalid.maximum_tokens = 65;
+    invalid.lease_payload_digest = "b".repeat(64);
+    worker.poisoned = true;
+    worker.grant.revoked = true;
+    assert_eq!(
+        worker.validate_run_request(/*now_ms*/ 100, "invalid model", &invalid),
+        Err(Error::IndeterminateLifecycle)
+    );
+    worker.poisoned = false;
+    assert_eq!(
+        worker.validate_run_request(/*now_ms*/ 100, "invalid model", &invalid),
+        Err(Error::GrantRevoked)
+    );
+    worker.grant.revoked = false;
+    assert_eq!(
+        worker.validate_run_request(/*now_ms*/ 100, "invalid model", &invalid),
+        Err(Error::InvalidIdentity("model"))
+    );
+    assert_eq!(
+        worker.validate_run_request(/*now_ms*/ 9_000, "model.1", &invalid),
+        Err(Error::DeadlineExpired)
+    );
+    worker
+        .active_requests
+        .insert(invalid.request_id.clone(), "model.1".into());
+    assert_eq!(
+        worker.validate_run_request(/*now_ms*/ 100, "missing-model", &invalid),
+        Err(Error::RequestCapacity)
+    );
+    assert_eq!(worker.active_requests.len(), 1);
+    worker.active_requests.clear();
+    assert_eq!(
+        worker.validate_run_request(/*now_ms*/ 100, "missing-model", &invalid),
+        Err(Error::ModelNotLoaded)
+    );
+    assert_eq!(
+        worker.validate_run_request(/*now_ms*/ 100, "model.1", &invalid),
+        Err(Error::ModelMismatch)
+    );
+    invalid.model_digest = manifest().model_digest;
+    assert_eq!(
+        worker.validate_run_request(/*now_ms*/ 100, "model.1", &invalid),
+        Err(Error::TokenLimit)
+    );
+    invalid.maximum_tokens = 64;
+    assert_eq!(
+        worker.validate_run_request(/*now_ms*/ 100, "model.1", &invalid),
+        Err(Error::PayloadMismatch)
+    );
+    invalid.lease_payload_digest = invalid.payload_digest.clone();
+    worker.validate_run_request(/*now_ms*/ 100, "model.1", &invalid)?;
+    assert!(worker.active_requests.is_empty());
+    assert_eq!(worker.models["model.1"].active_requests, 0);
+    assert_eq!(worker.driver.run_calls, 0);
+    assert_eq!(worker.driver.unload_calls, 0);
+    assert_eq!(worker.driver.loaded, 1);
+    Ok(())
 }

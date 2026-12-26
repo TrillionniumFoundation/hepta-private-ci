@@ -1,3 +1,4 @@
+#[cfg(not(windows))]
 use std::fs;
 use std::time::Duration;
 use std::time::SystemTime;
@@ -65,7 +66,10 @@ async fn prepared() -> (
 ) {
     let temp = TempDir::new().expect("temp");
     let root = temp.path().join("fleet");
+    #[cfg(not(windows))]
     fs::create_dir_all(&root).expect("fleet root");
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&root).expect("fleet root");
     let root = root.canonicalize().expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(root).expect("fleet");
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000971").expect("owner");
@@ -109,7 +113,10 @@ async fn prepared_with_ttl(
 ) {
     let temp = TempDir::new().expect("temp");
     let root = temp.path().join("fleet");
+    #[cfg(not(windows))]
     fs::create_dir_all(&root).expect("fleet root");
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&root).expect("fleet root");
     let root = root.canonicalize().expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(root).expect("fleet");
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000972").expect("owner");

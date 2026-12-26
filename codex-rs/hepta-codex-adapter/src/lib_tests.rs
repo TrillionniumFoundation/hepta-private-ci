@@ -596,3 +596,162 @@ fn prompt_delivery_rejection_and_positions_fail_closed() {
         Err(Error::NonCanonicalTokenPositions)
     );
 }
+
+fn live_reconciliation_response(
+    session_id: &str,
+    turns: Vec<Turn>,
+) -> RemoteAppServerObservedResponse<codex_app_server_protocol::ThreadReadLiveResponse> {
+    let observed = reconciliation_response(session_id, turns);
+    RemoteAppServerObservedResponse::from_test_response(
+        codex_app_server_protocol::ThreadReadLiveResponse {
+            thread: observed.response().thread.clone(),
+        },
+        THREAD_READ_LIVE_RPC_METHOD.to_string(),
+        RequestId::Integer(20),
+        observed.connection_id(),
+        observed.server_version().map(str::to_string),
+        observed.codex_home().map(str::to_string),
+    )
+}
+
+#[test]
+fn live_thread_recovery_preserves_terminal_outcomes_without_authority() {
+    for (status, expected) in [
+        (TurnStatus::Completed, AdapterStatus::Succeeded),
+        (TurnStatus::Failed, AdapterStatus::Failed),
+        (TurnStatus::Interrupted, AdapterStatus::Interrupted),
+    ] {
+        let observed = live_reconciliation_response(
+            "session:test",
+            vec![recovery_turn(
+                "turn:original",
+                "request:test",
+                "hello",
+                status,
+            )],
+        );
+        let receipt = adapt_observed_thread_read_live_reconciliation(
+            &product_intent(),
+            "request:test",
+            &recovery_input("hello"),
+            &observed,
+        )
+        .expect("real terminal readback")
+        .expect("the exact operation was observed");
+        pretty_assertions::assert_eq!(receipt.status, expected);
+        pretty_assertions::assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
+        assert!(receipt.correlation_digest.is_some());
+        assert!(receipt.response_digest.is_some());
+    }
+}
+
+#[test]
+fn live_thread_recovery_rejects_session_input_and_duplicate_observations() {
+    for (session, turns, reason) in [
+        (
+            "session:other",
+            vec![recovery_turn(
+                "turn:original",
+                "request:test",
+                "hello",
+                TurnStatus::Completed,
+            )],
+            "reconciliation session",
+        ),
+        (
+            "session:test",
+            vec![recovery_turn(
+                "turn:original",
+                "request:test",
+                "different",
+                TurnStatus::Completed,
+            )],
+            "reconciliation user input",
+        ),
+        (
+            "session:test",
+            vec![
+                recovery_turn("turn:one", "request:test", "hello", TurnStatus::Completed),
+                recovery_turn("turn:two", "request:test", "hello", TurnStatus::Completed),
+            ],
+            "reconciliation duplicate turn",
+        ),
+    ] {
+        let observed = live_reconciliation_response(session, turns);
+        pretty_assertions::assert_eq!(
+            adapt_observed_thread_read_live_reconciliation(
+                &product_intent(),
+                "request:test",
+                &recovery_input("hello"),
+                &observed,
+            ),
+            Err(Error::CorrelationMismatch(reason))
+        );
+    }
+}
+
+#[test]
+fn live_thread_recovery_keeps_missing_or_active_observations_indeterminate() {
+    for turns in [
+        Vec::new(),
+        vec![recovery_turn(
+            "turn:active",
+            "request:test",
+            "hello",
+            TurnStatus::InProgress,
+        )],
+    ] {
+        let observed = live_reconciliation_response("session:test", turns);
+        pretty_assertions::assert_eq!(
+            adapt_observed_thread_read_live_reconciliation(
+                &product_intent(),
+                "request:test",
+                &recovery_input("hello"),
+                &observed,
+            )
+            .expect("valid live observation"),
+            None
+        );
+    }
+}
+
+#[test]
+fn live_thread_recovery_rejects_a_persistent_or_wrong_method_response() {
+    for (ephemeral, method, reason) in [
+        (
+            false,
+            THREAD_READ_LIVE_RPC_METHOD,
+            "reconciliation ephemeral thread",
+        ),
+        (true, THREAD_READ_RPC_METHOD, "reconciliation method"),
+    ] {
+        let mut response = live_reconciliation_response(
+            "session:test",
+            vec![recovery_turn(
+                "turn:original",
+                "request:test",
+                "hello",
+                TurnStatus::Completed,
+            )],
+        )
+        .into_response();
+        response.thread.ephemeral = ephemeral;
+        let observed = RemoteAppServerObservedResponse::from_test_response(
+            response,
+            method.to_string(),
+            RequestId::Integer(20),
+            99,
+            Some(SERVER_VERSION.to_string()),
+            Some(CODEX_HOME.to_string()),
+        );
+        pretty_assertions::assert_eq!(
+            adapt_observed_thread_read_live_reconciliation(
+                &product_intent(),
+                "request:test",
+                &recovery_input("hello"),
+                &observed,
+            ),
+            Err(Error::CorrelationMismatch(reason))
+        );
+    }
+}

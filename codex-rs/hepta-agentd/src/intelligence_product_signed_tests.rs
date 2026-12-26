@@ -1,12 +1,21 @@
 use super::*;
 use crate::intelligence_product::evaluation_tests::evidence_fixture;
 use codex_hepta_intelligence::build_legal_candidates;
+use pretty_assertions::assert_eq;
 
 pub(super) fn signed_fixture() -> (
     Fixture,
     codex_hepta_learning_ledger::ActivatedLearningTrustV1,
 ) {
-    let mut value = fixture();
+    signed_fixture_from(fixture())
+}
+
+pub(super) fn signed_fixture_from(
+    mut value: Fixture,
+) -> (
+    Fixture,
+    codex_hepta_learning_ledger::ActivatedLearningTrustV1,
+) {
     value.request.legal_candidates.candidates.insert(
         /*index*/ 0,
         LegalActionCandidateV1 {
@@ -28,10 +37,9 @@ pub(super) fn signed_fixture() -> (
             .expect("complete candidate order");
     intuition.completeness.candidate_count =
         u32::try_from(intuition.candidates.len()).expect("candidate count");
-    let key = SigningKey::from_bytes(&[47; 32]);
     for owner in &mut value.owners {
         if owner.owner_id.as_str() == "learning.eval" {
-            owner.key_digest = Digest32::of_bytes(&key.verifying_key().to_bytes());
+            owner.key_digest = super::super::evaluation_tests::fixture_evaluator_key_digest();
         }
     }
     let snapshot = &value.request.snapshot;
@@ -56,21 +64,21 @@ pub(super) fn signed_fixture() -> (
         selected_candidate_id: id("action.read"),
     };
     let (trust, signed) = evidence_fixture(&binding, wall_clock_ms().expect("clock"));
-    value.inputs.signed_evaluation = Some(signed);
+    value.inputs.signed_evaluation = Some(signed.into());
     (value, trust)
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn signed_evaluation_completes_existing_owner_preparation_and_run_admission() {
     let (value, trust) = signed_fixture();
-    let directory = tempfile::tempdir().expect("directory");
+    let directory = authority_test_directory().expect("directory");
     let path = directory.path().join("authority.json");
     write_authority_file(
         &path,
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+    let runner = fixture_runner(path, authority_verifier())
         .expect("runner")
         .with_evaluation_trust(trust)
         .expect("host-root trust");
@@ -86,6 +94,7 @@ async fn signed_evaluation_completes_existing_owner_preparation_and_run_admissio
     else {
         panic!("expected the signed existing path to reach ready");
     };
+    assert_eq!(prepared.consumed_product_qualification(), None);
     assert!(!prepared.envelope.evaluation_receipt_digest.is_zero());
     assert!(!prepared.envelope.authority.grants_any());
     assert_eq!(run_receipt.run_id, prepared.run_snapshot().run_id);
@@ -95,15 +104,14 @@ async fn signed_evaluation_completes_existing_owner_preparation_and_run_admissio
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn signed_input_cannot_install_host_trust_or_change_actual_context() {
     let (value, _) = signed_fixture();
-    let directory = tempfile::tempdir().expect("directory");
+    let directory = authority_test_directory().expect("directory");
     let path = directory.path().join("authority.json");
     write_authority_file(
         &path,
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner =
-        AgentdIntelligenceProductRunnerV1::new(path.clone(), authority_verifier()).expect("runner");
+    let runner = fixture_runner(path.clone(), authority_verifier()).expect("runner");
     assert!(matches!(
         runner
             .prepare(&product_test_coordinator(), value.request, value.inputs)
@@ -113,7 +121,7 @@ async fn signed_input_cannot_install_host_trust_or_change_actual_context() {
 
     let (mut value, trust) = signed_fixture();
     value.inputs.context_request.items[0].content_digest = digest("substituted-context");
-    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+    let runner = fixture_runner(path, authority_verifier())
         .expect("runner")
         .with_evaluation_trust(trust)
         .expect("trust");

@@ -1,0 +1,114 @@
+{
+  "all_models_frozen_sha256": "8f18535114d3a41444500c8719a31e3c4aa231569400f13cd4280dd55abf4715",
+  "counts": {
+    "conditions": 36,
+    "confirmation_rows": 294912,
+    "original_files_preserved": 147,
+    "prespecified_arms": 6,
+    "same_hypothesis_action_comparisons": 294912,
+    "same_hypothesis_action_mismatches": 0,
+    "training_observed_chosen_labels": 18432
+  },
+  "descriptive_environment_aggregates": {
+    "aligned": {
+      "confirmation_rows": 98304,
+      "descriptive_pooled_success_difference": 0.0,
+      "lower_bound_range": [
+        -0.040078204836695885,
+        -0.040078204836695885
+      ],
+      "positive_simultaneous_lower_bounds": 0,
+      "raw_positional_swap_violations": 10713,
+      "successes": {
+        "monolithic_context": 65757,
+        "parent": 65757,
+        "raw_positional": 65491,
+        "shared_context": 65757,
+        "shared_linear": 65757,
+        "symmetrized_positional": 65757
+      }
+    },
+    "context_reversal": {
+      "confirmation_rows": 98304,
+      "descriptive_pooled_success_difference": 0.1177978515625,
+      "lower_bound_range": [
+        0.06563468578830411,
+        0.12276359203830411
+      ],
+      "positive_simultaneous_lower_bounds": 12,
+      "raw_positional_swap_violations": 57507,
+      "successes": {
+        "monolithic_context": 62494,
+        "parent": 51700,
+        "raw_positional": 51228,
+        "shared_context": 62494,
+        "shared_linear": 51700,
+        "symmetrized_positional": 50914
+      }
+    },
+    "hidden": {
+      "confirmation_rows": 98304,
+      "descriptive_pooled_success_difference": -0.000213623046875,
+      "lower_bound_range": [
+        -0.047402423586695885,
+        -0.035073322024195885
+      ],
+      "positive_simultaneous_lower_bounds": 0,
+      "raw_positional_swap_violations": 79649,
+      "successes": {
+        "monolithic_context": 49246,
+        "parent": 49315,
+        "raw_positional": 49107,
+        "shared_context": 49246,
+        "shared_linear": 49274,
+        "symmetrized_positional": 49267
+      }
+    }
+  },
+  "end_time_utc": null,
+  "familywise_alpha": 0.05,
+  "frozen_source_commit": "95e88e40dcbc375885025ee0b2d429dcc5e333ca",
+  "frozen_source_sha256": {
+    "PROTOCOL.md": "2c4f51b924da1000f547fc2a8ff27650f5dd6c77fc04401e3f1302adbacac4b2",
+    "experiment.py": "e21f5a35aeade8cc3535efab9ba3927c7caa1e773165b9c111d2b2d0148ebfd4",
+    "scorer.py": "733b172a1244b23758d13026fdf67f15e7a28c7ae598ab7b3e9056f592695e41",
+    "test_scorer.py": "1bc7feceeb7ea7c95eb85a011709add98d8e031ad8971b56e46a75084ab11ab5"
+  },
+  "hoeffding_radius": 0.040078204836695885,
+  "max_shared_monolithic_weight_difference": 6.994405055138486e-15,
+  "packaging_checks": {
+    "all_archive_member_sha256": true,
+    "all_confirmation_array_shapes": true,
+    "all_model_training_confirmation_hash_bindings": true,
+    "new_fit_or_policy_execution_performed": false,
+    "new_training_or_confirmation_generated": false,
+    "seed_selection_or_protocol_changes": false,
+    "source_matches_frozen_git_objects": true
+  },
+  "protocol_manifest_sha256": "f29d52bd5493022963ec4fe19c3ed3dcb1ee86013bc471961624ca890e355977",
+  "receipt_kind": "Packaging attestation from original frozen local-run files, not an independent provider receipt",
+  "registered_run_instances_in_package": 1,
+  "run_source_directory": "/workspace/scratch/dbbcea0714cb/credit_confirmation_local_01",
+  "runtime_reported_by_summary": {
+    "cpu_seconds": 5.973273379,
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "wall_seconds": 6.028586135000296
+  },
+  "schema": "hepta.candidate-credit-local-execution-receipt.v1",
+  "scope": {
+    "candidate_identity_causal_benefit_demonstrated": false,
+    "cloud_completion_claimed": false,
+    "cloud_job_reconciliation": "Original Kaggle job HTTP/provider state is reconciled separately. Local output is not cloud completion evidence.",
+    "execution_location": "local executor",
+    "general_rsi_demonstrated": false,
+    "independent_real_world_sources": 0,
+    "parameter_or_full_cost_matched": false,
+    "production_adoption": false,
+    "seven_cell_benefit_demonstrated": false
+  },
+  "start_time_utc": null,
+  "status": "completed_outputs_verified",
+  "summary_sha256": "5e0903ca01d2f5838c5d3fc688430837213f6f04095a7c6c446264df59d794aa",
+  "timestamp_note": "Runner outputs omit absolute start/end times. No timestamps are invented; Git publication chronology is separate."
+}

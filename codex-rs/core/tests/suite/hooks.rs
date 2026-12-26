@@ -2850,7 +2850,17 @@ async fn permission_request_hook_allow_bypasses_strict_auto_review() -> Result<(
         "request_permissions currently requires a host-native cwd"
     );
 
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "permission_request_hook_allow_bypasses_strict_auto_review",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let permission_call_id = "strict-hook-permissions";
     let command_call_id = "strict-hook-exec-command";
     let marker_name = "strict-hook-exec-command-marker";
@@ -2902,6 +2912,7 @@ async fn permission_request_hook_allow_bypasses_strict_auto_review() -> Result<(
     .await;
 
     let mut builder = test_codex()
+        .with_host_command_hook_cwd()
         .with_pre_build_hook(|home| {
             install_allow_permission_request_hook(home)
                 .expect("failed to write permission request hook test fixture");
@@ -2915,6 +2926,7 @@ async fn permission_request_hook_allow_bypasses_strict_auto_review() -> Result<(
         });
     // Command hooks currently need a local executor even when the tool executor is remote.
     let test = builder.build_with_remote_and_local_env(&server).await?;
+    phase("setup.complete");
 
     let marker = test
         .executor_environment()
@@ -2930,8 +2942,10 @@ async fn permission_request_hook_allow_bypasses_strict_auto_review() -> Result<(
         )
         .await
         .context("create strict auto-review marker")?;
+    phase("marker.created");
     let (sandbox_policy, permission_profile) =
         turn_permission_fields(PermissionProfile::Disabled, test.config.cwd.as_path());
+    phase("turn.submit");
     test.codex
         .start_or_steer_turn(
             TurnInputRequest::user_input(vec![UserInput::Text {
@@ -2947,14 +2961,20 @@ async fn permission_request_hook_allow_bypasses_strict_auto_review() -> Result<(
         )
         .await?;
 
+    phase("permission.event.await");
     let request = wait_for_event(&test.codex, |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::RequestPermissions(_))
     })
     .await;
     let EventMsg::RequestPermissions(request) = request else {
         panic!("expected request permissions event");
     };
+    phase("permission.event.observed");
     assert_eq!(request.call_id, permission_call_id);
+    phase("permission.response.submit");
     test.codex
         .submit(Op::RequestPermissionsResponse {
             id: permission_call_id.to_string(),
@@ -2966,11 +2986,16 @@ async fn permission_request_hook_allow_bypasses_strict_auto_review() -> Result<(
         })
         .await?;
 
+    phase("turn.complete.await");
     wait_for_event(&test.codex, |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::TurnComplete(_))
     })
     .await;
 
+    phase("turn.complete.observed");
     let requests = responses.requests();
     assert_eq!(requests.len(), 3);
     requests[2].function_call_output(command_call_id);
@@ -2987,6 +3012,7 @@ async fn permission_request_hook_allow_bypasses_strict_auto_review() -> Result<(
         /*description*/ None,
     )?;
 
+    phase("assertions.verified");
     Ok(())
 }
 
@@ -5324,4 +5350,19 @@ async fn post_tool_use_records_apply_patch_context_with_edit_alias() -> Result<(
     assert_eq!(hook_inputs[0]["tool_input"]["command"], patch);
 
     Ok(())
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "fixed test phases locate original remote fixture timeouts without logging payloads"
+)]
+fn trace_remote15_fixture_phase(
+    started: std::time::Instant,
+    case: &'static str,
+    phase: &'static str,
+) {
+    eprintln!(
+        "[remote15 fixture] case={case} phase={phase} elapsed={:.3}s",
+        started.elapsed().as_secs_f64()
+    );
 }

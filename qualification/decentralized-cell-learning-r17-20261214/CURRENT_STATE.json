@@ -1,0 +1,76 @@
+{
+  "schema": "r17-research-state-v2",
+  "date": "2026-12-14",
+  "publication_head_before_state_commit": "655b4bf07ab1f8e565b747bb4dfd13fbebd4b571",
+  "publication_tree_before_state_commit": "6a31c6f5e45c848689e3d7376c45ca44a452a94e",
+  "branch": "research/decentralized-cell-learning-r17-20261214-f14e",
+  "base": "4740b5d39213ee9e807586de92b5119c446a5e18",
+  "hepta_pull_request": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8569",
+  "chain_pull_request": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1103",
+  "cloud": {
+    "fast": "Kaggle completed, collected and verified",
+    "circuit": "Kaggle completed, collected and verified",
+    "direct_colab_v2": {
+      "request": "cell-r17-direct-colab-replica-f14e-20261214-v2",
+      "provider": "hc-761b00d7d185ea5e92e91600db0f446f7451c4f5",
+      "experiment_complete": true,
+      "runs": 18,
+      "all_original_artifacts_recovered": true,
+      "collector_error": "FIXED_RUNTIME_NOT_FOUND",
+      "cleanup_confirmed": false
+    },
+    "direct_kaggle_v1": {
+      "request": "cell-r17-direct-f14e-20261214-v1",
+      "provider": "hc-4cc99e3ef9d86ad652228d057edf446adb30769e",
+      "state": "RECONCILIATION_REQUIRED",
+      "original_resubmitted": false
+    },
+    "direct_local": {
+      "complete": true,
+      "runs": 18,
+      "separately_frozen_fallback": true
+    }
+  },
+  "hia": {
+    "exact_64MiB": {
+      "outcome": "reference fault before report",
+      "native_calls": 0,
+      "original_failure_retained": true
+    },
+    "exact_256MiB": {
+      "complete": true,
+      "distinct_inputs": 128,
+      "accepted": 21,
+      "refused": 107,
+      "observed_native_calls": 256,
+      "track_comparisons": 512,
+      "differences": 0,
+      "core_admission": "proved",
+      "encoding_check": "proved",
+      "independent_lowering_refinement": "unsupported: int.mul.checked",
+      "adopted": false
+    },
+    "conservative": {
+      "original_job": "1a273831972-10ced-173fa",
+      "host": "x230",
+      "request_key": "r17-conservative-context-f14e-20261214-v1",
+      "state": "HIA_OPERATION_UNKNOWN",
+      "replacement_issued": false,
+      "native_execution_issued": false
+    }
+  },
+  "historical_obligations": {
+    "total": 57,
+    "prior_closed_local": 16,
+    "remaining_under_original_scope": 41,
+    "reclassified": false
+  },
+  "new_user_or_model_samples": 0,
+  "production_adoption_performed": false,
+  "all_scientific_blockers_closed": false,
+  "continuation": {
+    "phase": "R18 sparse exact state and tiered certificate research",
+    "sparse_v1": "qualified; target-width state timing slower; all negative runs retained",
+    "changed_methods_require_new_frozen_identity": true
+  }
+}

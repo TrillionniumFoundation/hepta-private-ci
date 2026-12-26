@@ -3,7 +3,7 @@
 import type { ContentBlock as McpContentBlock } from "@modelcontextprotocol/sdk/types.js";
 
 /** The status of a command execution. */
-export type CommandExecutionStatus = "in_progress" | "completed" | "failed";
+export type CommandExecutionStatus = "in_progress" | "completed" | "failed" | "declined";
 
 /** A command executed by the agent. */
 export type CommandExecutionItem = {
@@ -13,8 +13,8 @@ export type CommandExecutionItem = {
   command: string;
   /** Aggregated stdout and stderr captured while the command was running. */
   aggregated_output: string;
-  /** Set when the command exits; omitted while still running. */
-  exit_code?: number;
+  /** Observed native exit code; absent or null while running or when exit is unconfirmed. */
+  exit_code?: number | null;
   /** Current status of the command execution. */
   status: CommandExecutionStatus;
 };
@@ -29,15 +29,15 @@ export type FileUpdateChange = {
 };
 
 /** The status of a file change. */
-export type PatchApplyStatus = "completed" | "failed";
+export type PatchApplyStatus = "in_progress" | "completed" | "failed";
 
-/** A set of file changes by the agent. Emitted once the patch succeeds or fails. */
+/** A set of file changes by the agent, including updates while a patch is in progress. */
 export type FileChangeItem = {
   id: string;
   type: "file_change";
   /** Individual file changes that comprise the patch. */
   changes: FileUpdateChange[];
-  /** Whether the patch ultimately succeeded or failed. */
+  /** Current status of the patch application. */
   status: PatchApplyStatus;
 };
 
@@ -62,13 +62,47 @@ export type McpToolCallItem = {
     content: McpContentBlock[];
     _meta?: unknown;
     structured_content: unknown;
-  };
+  } | null;
   /** Error message reported for failed calls. */
   error?: {
     message: string;
-  };
+  } | null;
   /** Current status of the tool invocation. */
   status: McpToolCallStatus;
+};
+
+/** The status of a collaboration tool call. */
+export type CollabToolCallStatus = "in_progress" | "completed" | "failed";
+
+/** Collaboration tools emitted by the CLI's JSONL event stream. */
+export type CollabTool = "spawn_agent" | "send_input" | "wait" | "close_agent";
+
+/** The last observed status of a collaboration agent. */
+export type CollabAgentStatus =
+  | "pending_init"
+  | "running"
+  | "interrupted"
+  | "completed"
+  | "errored"
+  | "shutdown"
+  | "not_found";
+
+/** The last known state reported for a collaboration agent. */
+export type CollabAgentState = {
+  status: CollabAgentStatus;
+  message: string | null;
+};
+
+/** A collaboration tool call, preserving the CLI's thread identities and agent states. */
+export type CollabToolCallItem = {
+  id: string;
+  type: "collab_tool_call";
+  tool: CollabTool;
+  sender_thread_id: string;
+  receiver_thread_ids: string[];
+  prompt: string | null;
+  agents_states: Record<string, CollabAgentState>;
+  status: CollabToolCallStatus;
 };
 
 /** Response from the agent. Either natural-language text or JSON when structured output is requested. */
@@ -123,6 +157,7 @@ export type ThreadItem =
   | CommandExecutionItem
   | FileChangeItem
   | McpToolCallItem
+  | CollabToolCallItem
   | WebSearchItem
   | TodoListItem
   | ErrorItem;

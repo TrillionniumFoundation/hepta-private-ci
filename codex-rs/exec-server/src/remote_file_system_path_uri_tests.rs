@@ -210,6 +210,10 @@ async fn authorized_reads_fail_closed_for_explicit_false_capability_on_fresh_con
 #[tokio::test]
 async fn authorized_read_redacts_all_remote_server_errors() {
     let cases = [
+        (
+            LEGACY_AUTHORIZED_READ_BOUND_EXCEEDED_ERROR_CODE,
+            std::io::ErrorKind::InvalidData,
+        ),
         (INVALID_REQUEST_ERROR_CODE, std::io::ErrorKind::InvalidInput),
         (-32602, std::io::ErrorKind::InvalidInput),
         (NOT_FOUND_ERROR_CODE, std::io::ErrorKind::NotFound),
@@ -1079,6 +1083,7 @@ async fn complete_websocket_initialize(websocket: &mut WebSocketStream<TcpStream
         JSONRPCMessage::Response(JSONRPCResponse {
             id: request.id,
             result: serde_json::to_value(InitializeResponse {
+                process_exit_observation_v1: true,
                 session_id: "session-1".to_string(),
                 environment_info: None,
             })

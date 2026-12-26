@@ -5,6 +5,9 @@ mod connect;
 mod journal_mode;
 mod locking_mode;
 mod parse;
+mod resource_custody;
+pub(crate) use resource_custody::ConnectionResourceCustody;
+pub(crate) use resource_custody::RetainedConnectionResource;
 mod synchronous;
 
 use crate::connection::LogSettings;
@@ -91,6 +94,7 @@ pub struct SqliteConnectOptions {
     pub(crate) thread_name: Arc<DebugFn<dyn Fn(u64) -> String + Send + Sync + 'static>>,
 
     pub(crate) optimize_on_close: OptimizeOnClose,
+    pub(crate) resource_custody: Option<ConnectionResourceCustody>,
 
     #[cfg(feature = "regexp")]
     pub(crate) register_regexp_function: bool,
@@ -215,6 +219,7 @@ impl SqliteConnectOptions {
             command_channel_size: 50,
             row_channel_size: 50,
             optimize_on_close: OptimizeOnClose::Disabled,
+            resource_custody: None,
             #[cfg(feature = "regexp")]
             register_regexp_function: false,
         }

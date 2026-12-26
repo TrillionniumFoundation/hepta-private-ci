@@ -29,6 +29,9 @@ The exact process driver, Agentd readiness/drain acknowledgements and current-ge
 | `signed_upgrade` | `owner_native` | `codex-rs/hepta-supervisor/src/supervisor.rs` — `pub fn apply_production_grant(` |
 | `signed_rollback` | `owner_native` | `codex-rs/hepta-supervisor/src/supervisor.rs` — `pub fn apply_production_grant(` |
 | `reconcile_signed_intent` | `owner_native` | `codex-rs/hepta-supervisor/src/supervisor.rs` — `pub fn resolve_production_recovery(` |
+| `forward_signed_request` | `owner_native` | `codex-rs/hepta-supervisor/src/production_caller.rs` — `pub async fn execute_production_caller(` |
+| `observe_daemon_lock_latency` | `owner_native` | `codex-rs/hepta-supervisor/src/daemon.rs` — `pub async fn run_supervisord_qualification(` |
+| `read_bounded_roster` | `owner_native` | `codex-rs/hepta-supervisor/src/daemon_client.rs` — `pub async fn roster(` |
 
 External evidence gates:
 
@@ -77,11 +80,15 @@ Agentd preserves dispatch-boundary uncertainty and accepts terminal state only f
 | `shared_terminal_cell_train` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_cell.rs` — `pub async fn train(` |
 | `shared_terminal_cell_load` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_cell.rs` — `pub async fn load(` |
 | `shared_terminal_cell_predict` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_cell.rs` — `pub async fn predict(` |
+| `record_configured_policy_decision` | `owner_native` | `codex-rs/hepta-agentd/src/intelligence_policy_recording.rs` — `pub(crate) fn record_policy_decision(` |
+| `advertise_configured_canonical_capability` | `owner_native` | `codex-rs/hepta-agentd/src/state.rs` — `canonical_intelligence_enabled` |
+| `retrieval_context_provider` | `owner_native` | `codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs` — `pub struct ProductMemoryRetrievalContextV1` |
+| `cognitive_retrieval_profile_selection` | `owner_native` | `codex-rs/hepta-agentd/src/config.rs` — `pub enum CognitiveRetrievalMode` |
 
 Remaining repository implementation gaps:
 
 - Compose the canonical caller through runtime.codex so physical turn start/interrupt and terminal observations are real invocation edges rather than design-only delegated targets.
-- Bind current AuthBus/trust revalidation to the durable RunStartRecordV1 before start_revalidated_run_start; raw journal records are not current authentication evidence. Post-dispatch recovery remains Indeterminate and non-redispatchable.
+- The configured State path binds full original durable RunStart provenance and current trust before admission; selected-host activation and end-to-end qualification remain separate. Raw journal records are not current authority, and post-dispatch recovery remains non-redispatchable.
 - Compose AgentdNeuronOwner into the daemon-owned run lifecycle once the canonical runtime.agentd coordinator line converges, with selected-artifact/current inference.control/witness dependencies constructed by the registered owner composition rather than an ambient singleton.
 
 External evidence gates:
@@ -263,6 +270,6 @@ External evidence gates:
 
 ## 13. Cross-module acceptance boundary
 
-All 52 operations require an owner entrypoint, build target and test path. Owner entrypoints remain inside owner roots; delegated callees name their real owner. Exact-head and deterministic synthetic-merge validation must agree with all eleven maps and generated projections.
+All 59 operations require an owner entrypoint, build target and test path. Owner entrypoints remain inside owner roots; delegated callees name their real owner. Exact-head and deterministic synthetic-merge validation must agree with all eleven maps and generated projections.
 
 Repository source closure does not self-issue real model/provider execution, Servo or Matrix effects, deployed Web/native artifacts, target-host measurements, hardware evidence, external-owner consent, independent acceptance, selection, promotion or release.

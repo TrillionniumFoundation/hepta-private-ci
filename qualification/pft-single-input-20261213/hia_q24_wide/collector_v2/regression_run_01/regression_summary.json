@@ -1,0 +1,24 @@
+{
+  "all_passed": true,
+  "checks": {
+    "abort_raw_stderr_retained": true,
+    "campaign_does_not_false_pass": true,
+    "four_incremental_result_events": true,
+    "incomplete_campaign_refuses_finalize": true,
+    "injected_storage_error_propagates": true,
+    "normal_raw_streams_exact": true,
+    "previous_results_unchanged": true,
+    "timeout_partial_both_streams": true,
+    "timeout_terminal_observed": true,
+    "unexpected_exit_and_traceback_retained": true,
+    "validator_exception_and_raw_output_retained": true
+  },
+  "finalize_exception": "Cannot finalize incomplete evidence or storage failure",
+  "freeze_sha256": "c2346404c76cdb0d64bab2fc584fd6d618468ac16bd03a620cadb78ebdc11431",
+  "full_native_success_set_rerun": false,
+  "hia_native_images_loaded": 0,
+  "injected_storage_failure": "result.json write raises simulated ENOSPC; no actual filesystem was filled",
+  "schema": "pft-collector-v2-synthetic-result",
+  "storage_exception": "result persistence/readback failed: injected ENOSPC at result.json",
+  "synthetic_children": 5
+}

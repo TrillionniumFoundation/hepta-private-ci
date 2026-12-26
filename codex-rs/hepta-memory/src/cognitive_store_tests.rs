@@ -25,6 +25,7 @@ use crate::MemoryLifecycleState;
 use crate::MemoryRevisionDraft;
 use crate::MemoryVerification;
 use crate::StableMemoryId;
+use crate::cognitive_store::MIGRATOR_FOR_TESTS as MIGRATOR;
 use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
 use crate::cognitive_test_support::source;
@@ -1091,14 +1092,49 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
                 .expect("legacy projection revoked");
         assert_eq!(count, 0, "legacy {table} rows must be revoked");
     }
+    // Schema migration must not manufacture evidence that a target actually
+    // acknowledged retirement. Only the original writer can append that event.
     assert_eq!(
-        sqlx::query_scalar::<_, String>(
-            "SELECT group_concat(version, ',') FROM (SELECT version FROM _sqlx_migrations ORDER BY version)",
+        sqlx::query_scalar::<_, i64>(
+            "SELECT COUNT(*) FROM cognitive_local_events WHERE event_kind = 'retirement_acknowledged'",
         )
         .fetch_one(&migrated.pool)
         .await
-        .expect("migration ledger"),
-        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+        .expect("migration does not fabricate retirement ACKs"),
+        0
+    );
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>(
+            "SELECT COUNT(*) FROM cognitive_local_events WHERE event_kind = 'notes_fence_excluded'",
+        )
+        .fetch_one(&migrated.pool)
+        .await
+        .expect("migration does not fabricate Notes fence terminals"),
+        0
+    );
+    let expected_versions: Vec<i64> = (1..=26).collect();
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT version FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&migrated.pool)
+            .await
+            .expect("migration ledger"),
+        expected_versions
+    );
+    assert_eq!(
+        MIGRATOR
+            .iter()
+            .map(|migration| migration.version)
+            .collect::<Vec<_>>(),
+        expected_versions
+    );
+
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM shared_experience_use_events")
+            .fetch_one(&migrated.pool)
+            .await
+            .expect("new purpose-specific owner grants"),
+        0,
+        "migrating legacy memory must not invent shared-experience use authority"
     );
 
     let shared_experience_migration =
@@ -1114,6 +1150,23 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
     );
     assert!(
         shared_experience_migration
+            .try_get::<bool, _>("success")
+            .expect("migration success")
+    );
+
+    let replay_grant_migration =
+        sqlx::query("SELECT description, success FROM _sqlx_migrations WHERE version = 26")
+            .fetch_one(&migrated.pool)
+            .await
+            .expect("replay grant effect migration ledger entry");
+    assert_eq!(
+        replay_grant_migration
+            .try_get::<String, _>("description")
+            .expect("migration description"),
+        "replay grant effect"
+    );
+    assert!(
+        replay_grant_migration
             .try_get::<bool, _>("success")
             .expect("migration success")
     );
@@ -1149,6 +1202,31 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
     .execute(&migrated.pool)
     .await
     .expect("latest migration accepts a valid owner grant");
+    let missing_operation = sqlx::query(
+        "INSERT INTO replay_grant_effect_v1 (
+            operation_id, payload_sha256, policy_id, policy_revision,
+            receipt_json, receipt_sha256
+         ) VALUES ('migration-missing-operation', ?, ?, 1, '{}', ?)",
+    )
+    .bind("5".repeat(64))
+    .bind(&policy_id)
+    .bind("6".repeat(64))
+    .execute(&migrated.pool)
+    .await
+    .expect_err("migrated effect must reference an existing operation");
+    assert!(
+        missing_operation
+            .as_database_error()
+            .is_some_and(sqlx::error::DatabaseError::is_foreign_key_violation),
+        "the migrated operation relation must reject with a foreign-key violation: {missing_operation}"
+    );
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM replay_grant_effect_v1")
+            .fetch_one(&migrated.pool)
+            .await
+            .expect("migrated replay effect count"),
+        0
+    );
     assert!(
         sqlx::query(
             "UPDATE shared_experience_use_events SET expires_at = 201

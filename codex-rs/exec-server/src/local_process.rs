@@ -3,6 +3,9 @@ use std::collections::HashSet;
 use std::collections::VecDeque;
 use std::collections::hash_map::Entry;
 use std::sync::Arc;
+use std::sync::Mutex as StdMutex;
+use std::sync::OnceLock;
+use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -45,6 +48,9 @@ use crate::protocol::EXEC_CLOSED_METHOD;
 use crate::protocol::ExecClosedNotification;
 use crate::protocol::ExecEnvPolicy;
 use crate::protocol::ExecExitedNotification;
+use crate::protocol::ExecIndeterminateNotification;
+use crate::protocol::ExecIndeterminateReason;
+use crate::protocol::ExecIndeterminateStatus;
 use crate::protocol::ExecOutputDeltaNotification;
 use crate::protocol::ExecOutputStream;
 use crate::protocol::ExecParams;
@@ -74,6 +80,12 @@ use crate::rpc_server_requests::RpcServerRequestSender;
 use crate::telemetry::ExecServerTelemetry;
 use crate::telemetry::ProcessMetricGuard;
 
+#[path = "local_process_custody.rs"]
+mod custody;
+use custody::ProcessCustody;
+pub(crate) use custody::ProcessCustodyRegistry;
+use custody::ProcessLaunch;
+
 const RETAINED_OUTPUT_BYTES_PER_PROCESS: usize = 1024 * 1024;
 // Each process/read chunk needs four JSON values. Keep retained replay below the
 // shared 256K-value JSON-RPC decoder budget even when output arrives in tiny chunks.
@@ -95,14 +107,16 @@ struct RetainedOutputChunk {
 }
 
 struct RunningProcess {
-    session: ExecCommandSession,
+    session: Arc<ExecCommandSession>,
+    custody: Arc<ProcessCustody>,
     tty: bool,
     pipe_stdin: bool,
-    accepted_stdin_write_ids: Arc<Mutex<AcceptedStdinWriteIds>>,
+    accepted_stdin_write_ids: Arc<StdMutex<AcceptedStdinWriteIds>>,
     output: VecDeque<RetainedOutputChunk>,
     retained_bytes: usize,
     next_seq: u64,
     exit_code: Option<i32>,
+    indeterminate: Option<ExecIndeterminateStatus>,
     wake_tx: watch::Sender<u64>,
     events: ExecProcessEventLog,
     output_notify: Arc<Notify>,
@@ -147,7 +161,11 @@ impl AcceptedStdinWriteIds {
     }
 }
 
-struct ProcessStart;
+struct ProcessStart {
+    custody: Arc<ProcessCustody>,
+    cancelled: AtomicBool,
+    failure: OnceLock<String>,
+}
 
 enum ProcessEntry {
     Starting(Arc<ProcessStart>),
@@ -166,6 +184,7 @@ struct Inner {
 #[derive(Clone)]
 pub(crate) struct LocalProcess {
     inner: Arc<Inner>,
+    custody: Arc<ProcessCustodyRegistry>,
     runtime_paths: Option<ExecServerRuntimePaths>,
 }
 
@@ -202,14 +221,29 @@ impl LocalProcess {
         notifications: RpcNotificationSender,
         telemetry: ExecServerTelemetry,
         runtime_paths: ExecServerRuntimePaths,
+        custody: Arc<ProcessCustodyRegistry>,
     ) -> Self {
-        Self::with_runtime_paths(notifications, telemetry, Some(runtime_paths))
+        Self::with_runtime_paths_and_custody(notifications, telemetry, Some(runtime_paths), custody)
     }
 
     fn with_runtime_paths(
         notifications: RpcNotificationSender,
         telemetry: ExecServerTelemetry,
         runtime_paths: Option<ExecServerRuntimePaths>,
+    ) -> Self {
+        Self::with_runtime_paths_and_custody(
+            notifications,
+            telemetry,
+            runtime_paths,
+            Arc::new(ProcessCustodyRegistry::default()),
+        )
+    }
+
+    fn with_runtime_paths_and_custody(
+        notifications: RpcNotificationSender,
+        telemetry: ExecServerTelemetry,
+        runtime_paths: Option<ExecServerRuntimePaths>,
+        custody: Arc<ProcessCustodyRegistry>,
     ) -> Self {
         let requests = notifications.request_sender();
         Self {
@@ -222,28 +256,38 @@ impl LocalProcess {
                 telemetry,
             }),
             runtime_paths,
+            custody,
         }
     }
 
     pub(crate) async fn shutdown(&self) {
-        let remaining = {
-            let mut processes = self.inner.processes.lock().await;
-            processes
-                .drain()
-                .filter_map(|(_, process)| match process {
-                    ProcessEntry::Starting(_) => None,
-                    ProcessEntry::Running(process) => Some(process),
-                })
-                .collect::<Vec<_>>()
-        };
-        for mut process in remaining {
+        let mut processes = self.inner.processes.lock().await;
+        for entry in processes.values_mut() {
+            let ProcessEntry::Running(process) = entry else {
+                if let ProcessEntry::Starting(start) = entry {
+                    start.cancelled.store(true, Ordering::SeqCst);
+                    start.custody.mark_unknown(/*publish_failure*/ true);
+                    start.custody.request_cleanup();
+                }
+                continue;
+            };
             if let Some(network_policy_shutdown) = process.network_policy_shutdown.take() {
                 network_policy_shutdown.cancel();
             }
             if let Some(metrics) = process.metrics.take() {
                 metrics.finish("terminated");
             }
-            process.session.terminate();
+            if process
+                .exit_code
+                .or(process.custody.observed_exit_code())
+                .is_none()
+            {
+                process.custody.mark_unknown(/*publish_failure*/ true);
+                process.termination_requested = true;
+            }
+            // Keep the same-owner cleanup request even when the parent exit was
+            // observed: descendants may still hold the original output streams.
+            process.session.request_terminate();
         }
     }
 
@@ -367,19 +411,28 @@ impl LocalProcess {
             SandboxType::WindowsRestrictedToken => Some(ProcessSandboxType::WindowsRestrictedToken),
         };
 
-        let start = Arc::new(ProcessStart);
-        {
+        let (start, launch) = {
             let mut process_map = self.inner.processes.lock().await;
             if process_map.contains_key(&process_id) {
                 return Err(invalid_request(format!(
                     "process {process_id} already exists"
                 )));
             }
+            let mut launch = self.custody.reserve(Arc::clone(&self.inner))?;
+            let start = Arc::new(ProcessStart {
+                custody: launch.custody(),
+                cancelled: AtomicBool::new(false),
+                failure: OnceLock::new(),
+            });
             process_map.insert(
                 process_id.clone(),
                 ProcessEntry::Starting(Arc::clone(&start)),
             );
-        }
+            // Shutdown uses this same map lock. Once it can see Starting,
+            // an untyped backend call may already have created a child.
+            launch.begin_effect();
+            (start, launch)
+        };
 
         let spawned_result = codex_sandboxing::spawn_process(codex_sandboxing::SpawnRequest {
             command: &prepared.command,
@@ -396,16 +449,16 @@ impl LocalProcess {
         let spawned = match spawned_result {
             Ok(spawned) => spawned,
             Err(err) => {
-                let mut process_map = self.inner.processes.lock().await;
-                if matches!(
-                    process_map.get(&process_id),
-                    Some(ProcessEntry::Starting(current)) if Arc::ptr_eq(current, &start)
-                ) {
-                    process_map.remove(&process_id);
-                }
+                // The backend may have failed after spawn. Keep the same reservation.
+                start.custody.mark_unknown(/*publish_failure*/ true);
+                let _ = start
+                    .failure
+                    .set("process start outcome is unknown".to_string());
                 return Err(internal_error(err.to_string()));
             }
         };
+        let session = Arc::new(spawned.session);
+        start.custody.attach_owner(Arc::clone(&session))?;
 
         let output_notify = Arc::new(Notify::new());
         let (wake_tx, _wake_rx) = watch::channel(0);
@@ -413,6 +466,11 @@ impl LocalProcess {
             PROCESS_EVENT_CHANNEL_CAPACITY,
             RETAINED_OUTPUT_BYTES_PER_PROCESS,
         );
+        start.custody.attach_observation(
+            wake_tx.clone(),
+            Arc::clone(&output_notify),
+            events.clone(),
+        )?;
         {
             let mut process_map = self.inner.processes.lock().await;
             if !matches!(
@@ -420,7 +478,8 @@ impl LocalProcess {
                 Some(ProcessEntry::Starting(current)) if Arc::ptr_eq(current, &start)
             ) {
                 drop(process_map);
-                spawned.session.terminate();
+                start.custody.mark_unknown(/*publish_failure*/ true);
+                session.request_terminate();
                 return Err(invalid_request(format!(
                     "process {process_id} start was cancelled"
                 )));
@@ -428,16 +487,18 @@ impl LocalProcess {
             process_map.insert(
                 process_id.clone(),
                 ProcessEntry::Running(Box::new(RunningProcess {
-                    session: spawned.session,
+                    session: Arc::clone(&session),
+                    custody: Arc::clone(&start.custody),
                     tty: params.tty,
                     pipe_stdin: params.pipe_stdin,
-                    accepted_stdin_write_ids: Arc::new(
-                        Mutex::new(AcceptedStdinWriteIds::default()),
-                    ),
+                    accepted_stdin_write_ids: Arc::new(StdMutex::new(
+                        AcceptedStdinWriteIds::default(),
+                    )),
                     output: VecDeque::new(),
                     retained_bytes: 0,
                     next_seq: 1,
                     exit_code: None,
+                    indeterminate: None,
                     wake_tx: wake_tx.clone(),
                     events: events.clone(),
                     output_notify: Arc::clone(&output_notify),
@@ -479,7 +540,16 @@ impl LocalProcess {
             spawned.exit_rx,
             Arc::clone(&self.inner),
             output_notify,
+            launch,
         ));
+
+        if start.cancelled.load(Ordering::SeqCst) {
+            start.custody.mark_unknown(/*publish_failure*/ true);
+            session.request_terminate();
+            return Err(invalid_request(format!(
+                "process {process_id} start was cancelled"
+            )));
+        }
 
         Ok((
             ExecResponse {
@@ -513,6 +583,14 @@ impl LocalProcess {
                     invalid_request(format!("unknown process id {}", params.process_id))
                 })?;
                 let ProcessEntry::Running(process) = process else {
+                    if let ProcessEntry::Starting(start) = process {
+                        if let Some(failure) = start.failure.get() {
+                            return Err(internal_error(failure.clone()));
+                        }
+                        if start.custody.outcome_is_unknown() {
+                            return Err(internal_error(custody::UNKNOWN_OUTCOME.to_string()));
+                        }
+                    }
                     return Err(invalid_request(format!(
                         "process id {} is starting",
                         params.process_id
@@ -541,14 +619,22 @@ impl LocalProcess {
                 if params.max_bytes.is_none() {
                     next_seq = process.next_seq;
                 }
+                let exit_code = process.exit_code.or(process.custody.observed_exit_code());
+                let indeterminate = exit_code.is_none().then_some(process.indeterminate).flatten();
                 (
                     ReadResponse {
                         chunks,
                         next_seq,
-                        exited: process.exit_code.is_some(),
-                        exit_code: process.exit_code,
+                        exited: exit_code.is_some(),
+                        exit_code,
                         closed: process.closed,
-                        failure: None,
+                        // An abandoned publisher can leave only the retained same-owner
+                        // failure. Do not invent a typed sequence or an exit code for it.
+                        failure: (exit_code.is_none()
+                            && indeterminate.is_none()
+                            && process.custody.outcome_is_unknown())
+                            .then(|| custody::UNKNOWN_OUTCOME.to_string()),
+                        indeterminate,
                         sandbox_denied: process.sandbox_denied,
                     },
                     Arc::clone(&process.output_notify),
@@ -559,6 +645,8 @@ impl LocalProcess {
                 response.exited && after_seq < response.next_seq.saturating_sub(1);
             if !response.chunks.is_empty()
                 || response.closed
+                || response.indeterminate.is_some()
+                || response.failure.is_some()
                 || has_new_terminal_event
                 || tokio::time::Instant::now() >= deadline
             {
@@ -587,7 +675,7 @@ impl LocalProcess {
             return Err(invalid_params("writeId must not be empty".to_string()));
         }
 
-        let (writer_tx, accepted_stdin_write_ids) = {
+        let (writer_tx, accepted_stdin_write_ids, custody, published_exit_code, mut outcome_wake) = {
             let process_map = self.inner.processes.lock().await;
             let Some(process) = process_map.get(&params.process_id) else {
                 return Ok(WriteResponse {
@@ -607,38 +695,82 @@ impl LocalProcess {
             (
                 process.session.writer_sender(),
                 Arc::clone(&process.accepted_stdin_write_ids),
+                Arc::clone(&process.custody),
+                process.exit_code,
+                process.wake_tx.subscribe(),
             )
         };
 
-        if accepted_stdin_write_ids
-            .lock()
-            .await
-            .contains(&params.write_id)
+        let already_accepted = {
+            let accepted_stdin_write_ids = accepted_stdin_write_ids
+                .lock()
+                .map_err(|_| internal_error("stdin write ID state is poisoned".to_string()))?;
+            accepted_stdin_write_ids.contains(&params.write_id)
+        };
+        if already_accepted {
+            return Ok(WriteResponse {
+                status: WriteStatus::Accepted,
+            });
+        }
+
+        let reserve = writer_tx.reserve();
+        tokio::pin!(reserve);
+        let permit = loop {
+            if published_exit_code.or(custody.observed_exit_code()).is_some() {
+                return Ok(WriteResponse {
+                    status: WriteStatus::StdinClosed,
+                });
+            }
+            if custody.outcome_is_unknown() {
+                return Err(invalid_request("process exit is indeterminate".to_string()));
+            }
+            tokio::select! {
+                result = &mut reserve => {
+                    break result.map_err(|_| internal_error("failed to write to process stdin".to_string()))?;
+                }
+                changed = outcome_wake.changed() => {
+                    if changed.is_err() {
+                        custody.mark_unknown(/*publish_failure*/ true);
+                        return Err(invalid_request("process exit is indeterminate".to_string()));
+                    }
+                }
+            }
+        };
         {
-            return Ok(WriteResponse {
-                status: WriteStatus::Accepted,
-            });
+            let processes = self.inner.processes.lock().await;
+            let mut accepted_stdin_write_ids = accepted_stdin_write_ids
+                .lock()
+                .map_err(|_| internal_error("stdin write ID state is poisoned".to_string()))?;
+            if accepted_stdin_write_ids.contains(&params.write_id) {
+                return Ok(WriteResponse {
+                    status: WriteStatus::Accepted,
+                });
+            }
+
+            if matches!(processes.get(&params.process_id),
+                Some(ProcessEntry::Running(process)) if process.indeterminate.is_some())
+            {
+                return Err(invalid_request("process exit is indeterminate".to_string()));
+            }
+            // Preserve the current process-map and synchronous write-id guards.
+            // The same registry lock also orders this effect against an outcome
+            // retained before asynchronous map publication.
+            custody.with_outcome(|observed_exit, unknown| {
+                if published_exit_code.or(observed_exit).is_some() {
+                    return Ok(WriteResponse {
+                        status: WriteStatus::StdinClosed,
+                    });
+                }
+                if unknown {
+                    return Err(invalid_request("process exit is indeterminate".to_string()));
+                }
+                permit.send(params.chunk.into_inner());
+                accepted_stdin_write_ids.remember(params.write_id);
+                Ok(WriteResponse {
+                    status: WriteStatus::Accepted,
+                })
+            })
         }
-
-        let permit = writer_tx
-            .reserve()
-            .await
-            .map_err(|_| internal_error("failed to write to process stdin".to_string()))?;
-        let mut accepted_stdin_write_ids = accepted_stdin_write_ids.lock().await;
-        if accepted_stdin_write_ids.contains(&params.write_id) {
-            return Ok(WriteResponse {
-                status: WriteStatus::Accepted,
-            });
-        }
-
-        // After this synchronous send, record the write id before any further await.
-        // Otherwise a cancelled RPC handler could retry and write the same bytes again.
-        permit.send(params.chunk.into_inner());
-        accepted_stdin_write_ids.remember(params.write_id);
-
-        Ok(WriteResponse {
-            status: WriteStatus::Accepted,
-        })
     }
 
     pub(crate) async fn signal_process(
@@ -649,13 +781,20 @@ impl LocalProcess {
             let process_map = self.inner.processes.lock().await;
             match process_map.get(&params.process_id) {
                 Some(ProcessEntry::Running(process)) => {
-                    if process.exit_code.is_some() {
-                        return Ok(SignalResponse {});
-                    }
-                    process
-                        .session
-                        .signal(pty_process_signal(params.signal))
-                        .map_err(|err| internal_error(format!("failed to signal process: {err}")))?
+                    process.custody.with_outcome(|observed_exit, unknown| {
+                        if process.exit_code.or(observed_exit).is_some() {
+                            return Ok(());
+                        }
+                        if process.indeterminate.is_some() || unknown {
+                            return Err(invalid_request(
+                                "process exit is indeterminate".to_string(),
+                            ));
+                        }
+                        process
+                            .session
+                            .signal(pty_process_signal(params.signal))
+                            .map_err(|err| internal_error(format!("failed to signal process: {err}")))
+                    })?;
                 }
                 Some(ProcessEntry::Starting(_)) | None => {}
             }
@@ -675,15 +814,21 @@ impl LocalProcess {
                     if let Some(network_policy_shutdown) = &process.network_policy_shutdown {
                         network_policy_shutdown.cancel();
                     }
-                    if process.exit_code.is_some() {
+                    if process
+                        .exit_code
+                        .or(process.custody.observed_exit_code())
+                        .is_some()
+                    {
                         return Ok(TerminateResponse { running: false });
                     }
                     process.termination_requested = true;
-                    process.session.terminate();
+                    process.session.request_terminate();
                     true
                 }
-                Some(ProcessEntry::Starting(_)) => {
-                    process_map.remove(&params.process_id);
+                Some(ProcessEntry::Starting(start)) => {
+                    start.cancelled.store(true, Ordering::SeqCst);
+                    start.custody.mark_unknown(/*publish_failure*/ true);
+                    start.custody.request_cleanup();
                     true
                 }
                 None => false,
@@ -950,8 +1095,24 @@ async fn watch_exit(
     exit_rx: tokio::sync::oneshot::Receiver<i32>,
     inner: Arc<Inner>,
     output_notify: Arc<Notify>,
+    launch: ProcessLaunch,
 ) {
-    let exit_code = exit_rx.await.unwrap_or(-1);
+    let exit_code = match exit_rx.await {
+        Ok(exit_code) => {
+            launch.confirm_native_exit(exit_code);
+            exit_code
+        },
+        Err(_) => {
+            let custody = launch.custody();
+            custody.mark_unknown(/*publish_failure*/ false);
+            custody.request_cleanup();
+            publish_indeterminate(&process_id, &inner, &output_notify).await;
+            // Drop remains a fallback if publication is cancelled. Once the
+            // typed event was published it does not emit a duplicate failure.
+            drop(launch);
+            return;
+        }
+    };
     let sandboxed = {
         let mut processes = inner.processes.lock().await;
         match processes.get_mut(&process_id) {
@@ -980,6 +1141,7 @@ async fn watch_exit(
             let seq = process.next_seq;
             process.next_seq += 1;
             process.exit_code = Some(exit_code);
+            process.indeterminate = None;
             if process.sandbox != SandboxType::None {
                 let mut stdout = Vec::new();
                 let mut stderr = Vec::new();
@@ -1034,6 +1196,44 @@ async fn watch_exit(
     maybe_emit_closed(process_id, Arc::clone(&inner)).await;
 }
 
+async fn publish_indeterminate(
+    process_id: &ProcessId,
+    inner: &Arc<Inner>,
+    output_notify: &Arc<Notify>,
+) {
+    let notification = {
+        let mut processes = inner.processes.lock().await;
+        let Some(ProcessEntry::Running(process)) = processes.get_mut(process_id) else {
+            return;
+        };
+        if process.exit_code.or(process.custody.observed_exit_code()).is_some()
+            || process.indeterminate.is_some()
+        {
+            return;
+        }
+        let status = ExecIndeterminateStatus {
+            seq: process.next_seq,
+            reason: ExecIndeterminateReason::ExitObservationLost,
+        };
+        process.next_seq += 1;
+        process.indeterminate = Some(status);
+        process.custody.publish_indeterminate(status);
+        ExecIndeterminateNotification {
+            process_id: process_id.clone(),
+            seq: status.seq,
+            reason: status.reason,
+        }
+    };
+    output_notify.notify_waiters();
+    if let Some(notifications) = notification_sender(inner) {
+        let _ = notifications
+            .notify(crate::protocol::EXEC_INDETERMINATE_METHOD, &notification)
+            .await;
+    }
+    // No Closed event or retention timer: only an observed exit can retire the
+    // original process owner. Cleanup requests remain available on this handle.
+}
+
 async fn finish_output_stream(process_id: ProcessId, inner: Arc<Inner>) {
     {
         let mut processes = inner.processes.lock().await;
@@ -1056,10 +1256,13 @@ async fn maybe_emit_closed(process_id: ProcessId, inner: Arc<Inner>) {
             return;
         };
 
-        if process.closed || process.open_streams != 0 || process.exit_code.is_none() {
+        let exit_code = process.exit_code.or(process.custody.observed_exit_code());
+        if process.closed || process.open_streams != 0 || exit_code.is_none() {
             return;
         }
 
+        process.exit_code = exit_code;
+        process.indeterminate = None;
         process.closed = true;
         if let Some(network_policy_shutdown) = process.network_policy_shutdown.take() {
             network_policy_shutdown.cancel();
@@ -1547,6 +1750,7 @@ mod tests {
                 exit_code: Some(0),
                 closed: false,
                 failure: None,
+                indeterminate: None,
                 sandbox_denied: false,
             }
         );
@@ -1669,6 +1873,7 @@ mod tests {
                 exit_code: None,
                 closed: false,
                 failure: None,
+                indeterminate: None,
                 sandbox_denied: false,
             }
         );
@@ -1847,15 +2052,167 @@ mod tests {
         backend.shutdown().await;
     }
 
-    struct TestProcess {
-        process_id: ProcessId,
-        stdout_tx: mpsc::Sender<Vec<u8>>,
-        stderr_tx: mpsc::Sender<Vec<u8>>,
-        exit_tx: Option<oneshot::Sender<i32>>,
+    struct RetainedTestOwner(Arc<std::sync::atomic::AtomicUsize>);
+
+    impl codex_utils_pty::ProcessCleanupCustody for RetainedTestOwner {
+        fn observe_cleanup(&self) -> std::io::Result<codex_utils_pty::ProcessCleanupObservation> {
+            Ok(codex_utils_pty::ProcessCleanupObservation::NoTerminalObservation)
+        }
+    }
+
+    impl Drop for RetainedTestOwner {
+        fn drop(&mut self) {
+            self.0.fetch_add(/*val*/ 1, Ordering::SeqCst);
+        }
+    }
+
+    #[tokio::test]
+    async fn lost_exit_observer_retains_original_owner_after_output_eof_and_cleanup_request() {
+        let backend = LocalProcess::default();
+        let mut process = spawn_test_process(&backend, "indeterminate-owner").await;
+        let drops = Arc::new(std::sync::atomic::AtomicUsize::new(/*v*/ 0));
+        let custody = Arc::new(RetainedTestOwner(Arc::clone(&drops)));
+        let retained = Arc::downgrade(&custody);
+        let mut events = {
+            let mut processes = backend.inner.processes.lock().await;
+            let Some(ProcessEntry::Running(running)) = processes.get_mut(&process.process_id)
+            else {
+                panic!("original process must exist");
+            };
+            running.pipe_stdin = true;
+            running
+                .session
+                .retain_cleanup_custody(custody)
+                .expect("attach same owner");
+            running.events.subscribe()
+        };
+        drop(process.exit_tx.take());
+        let event = timeout(Duration::from_secs(/*secs*/ 1), events.recv())
+            .await
+            .expect("unknown observation deadline")
+            .expect("unknown event");
+        assert_eq!(
+            event,
+            ExecProcessEvent::Indeterminate {
+                seq: 1,
+                reason: ExecIndeterminateReason::ExitObservationLost,
+            }
+        );
+        let read = backend
+            .exec_read(ReadParams {
+                process_id: process.process_id.clone(),
+                after_seq: None,
+                max_bytes: None,
+                wait_ms: Some(0),
+            })
+            .await
+            .expect("read unknown process");
+        assert!(!read.exited);
+        assert_eq!(read.exit_code, None);
+        assert!(!read.closed);
+        assert_eq!(
+            read.indeterminate,
+            Some(ExecIndeterminateStatus {
+                seq: 1,
+                reason: ExecIndeterminateReason::ExitObservationLost,
+            })
+        );
+        assert!(
+            backend
+                .exec_write(WriteParams {
+                    process_id: process.process_id.clone(),
+                    chunk: b"no new input".to_vec().into(),
+                    write_id: "new-write".to_string(),
+                })
+                .await
+                .expect_err("unknown process cannot accept new stdin")
+                .message
+                .contains("indeterminate")
+        );
+        drop(process.stdout_tx);
+        drop(process.stderr_tx);
+        timeout(Duration::from_secs(/*secs*/ 1), async {
+            loop {
+                let output_closed = {
+                    let processes = backend.inner.processes.lock().await;
+                    let Some(ProcessEntry::Running(running)) = processes.get(&process.process_id)
+                    else {
+                        panic!("unknown owner was removed");
+                    };
+                    running.open_streams == 0
+                };
+                if output_closed {
+                    break;
+                }
+                tokio::task::yield_now().await;
+            }
+        })
+        .await
+        .expect("actual output EOF");
+        tokio::time::sleep(EXITED_PROCESS_RETENTION + Duration::from_millis(/*millis*/ 10)).await;
+        assert_eq!(
+            backend
+                .terminate_process(TerminateParams {
+                    process_id: process.process_id.clone()
+                })
+                .await
+                .expect("cleanup request"),
+            TerminateResponse { running: true }
+        );
+        let read = backend
+            .exec_read(ReadParams {
+                process_id: process.process_id,
+                after_seq: None,
+                max_bytes: None,
+                wait_ms: Some(0),
+            })
+            .await
+            .expect("retained unknown after cleanup");
+        assert!(!read.exited);
+        assert_eq!(read.exit_code, None);
+        assert!(!read.closed);
+        assert_eq!(read.next_seq, 2);
+        assert!(retained.upgrade().is_some());
+        assert_eq!(drops.load(Ordering::SeqCst), 0);
+        backend.shutdown().await;
+        assert!(retained.upgrade().is_some());
+        assert_eq!(drops.load(Ordering::SeqCst), 0);
+        assert!(
+            backend.custody.reserve(Arc::clone(&backend.inner)).is_err(),
+            "session shutdown cannot clear an unconfirmed original process outcome"
+        );
+    }
+
+    #[tokio::test]
+    async fn observed_negative_one_remains_a_known_exit_and_closes_normally() {
+        let backend = LocalProcess::default();
+        let mut process = spawn_test_process(&backend, "known-negative-one").await;
+        process.exit(/*exit_code*/ -1);
+        drop(process.stdout_tx);
+        drop(process.stderr_tx);
+        let read = timeout(
+            Duration::from_secs(/*secs*/ 1),
+            read_process_until_closed(&backend, &process.process_id),
+        )
+        .await
+        .expect("known exit closes");
+        assert!(read.exited);
+        assert_eq!(read.exit_code, Some(-1));
+        assert!(read.closed);
+        assert_eq!(read.indeterminate, None);
+        backend.shutdown().await;
+    }
+
+    pub(super) struct TestProcess {
+        pub(super) process_id: ProcessId,
+        pub(super) stdout_tx: mpsc::Sender<Vec<u8>>,
+        pub(super) stderr_tx: mpsc::Sender<Vec<u8>>,
+        pub(super) exit_tx: Option<oneshot::Sender<i32>>,
+        pub(super) exit_task: tokio::task::JoinHandle<()>,
     }
 
     impl TestProcess {
-        fn exit(&mut self, exit_code: i32) {
+        pub(super) fn exit(&mut self, exit_code: i32) {
             self.exit_tx
                 .take()
                 .expect("process should not have exited")
@@ -1864,7 +2221,18 @@ mod tests {
         }
     }
 
-    async fn spawn_test_process(backend: &LocalProcess, process_id: &str) -> TestProcess {
+    pub(super) async fn spawn_test_process(
+        backend: &LocalProcess,
+        process_id: &str,
+    ) -> TestProcess {
+        spawn_test_process_with_session(backend, process_id, dummy_session()).await
+    }
+
+    pub(super) async fn spawn_test_process_with_session(
+        backend: &LocalProcess,
+        process_id: &str,
+        session: ExecCommandSession,
+    ) -> TestProcess {
         let process_id = ProcessId::from(process_id);
         let (stdout_tx, stdout_rx) = mpsc::channel(16);
         let (stderr_tx, stderr_rx) = mpsc::channel(16);
@@ -1876,18 +2244,36 @@ mod tests {
             RETAINED_OUTPUT_BYTES_PER_PROCESS,
         );
 
+        let mut launch = match backend.custody.reserve(Arc::clone(&backend.inner)) {
+            Ok(launch) => launch,
+            Err(error) => panic!("fixture custody admission failed: {}", error.message),
+        };
+        let session = Arc::new(session);
+        let custody = launch.custody();
+        if let Err(error) = custody.attach_owner(Arc::clone(&session)) {
+            panic!("fixture custody attachment failed: {}", error.message);
+        }
+        if let Err(error) =
+            custody.attach_observation(wake_tx.clone(), Arc::clone(&output_notify), events.clone())
+        {
+            panic!("fixture observation attachment failed: {}", error.message);
+        }
+        launch.begin_effect();
+
         let mut processes = backend.inner.processes.lock().await;
         let previous = processes.insert(
             process_id.clone(),
             ProcessEntry::Running(Box::new(RunningProcess {
-                session: dummy_session(),
+                session,
+                custody,
                 tty: false,
                 pipe_stdin: false,
-                accepted_stdin_write_ids: Arc::new(Mutex::new(AcceptedStdinWriteIds::default())),
+                accepted_stdin_write_ids: Arc::new(StdMutex::new(AcceptedStdinWriteIds::default())),
                 output: VecDeque::new(),
                 retained_bytes: 0,
                 next_seq: 1,
                 exit_code: None,
+                indeterminate: None,
                 wake_tx: wake_tx.clone(),
                 events: events.clone(),
                 output_notify: Arc::clone(&output_notify),
@@ -1918,11 +2304,12 @@ mod tests {
             Arc::clone(&backend.inner),
             Arc::clone(&output_notify),
         ));
-        tokio::spawn(watch_exit(
+        let exit_task = tokio::spawn(watch_exit(
             process_id.clone(),
             exit_rx,
             Arc::clone(&backend.inner),
             output_notify,
+            launch,
         ));
 
         TestProcess {
@@ -1930,6 +2317,7 @@ mod tests {
             stdout_tx,
             stderr_tx,
             exit_tx: Some(exit_tx),
+            exit_task,
         }
     }
 
@@ -1989,3 +2377,7 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "local_process_observation_tests.rs"]
+mod observation_tests;

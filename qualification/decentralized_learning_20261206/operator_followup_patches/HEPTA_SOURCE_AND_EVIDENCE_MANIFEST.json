@@ -1,0 +1,336 @@
+{
+  "schema": "hepta.blobs-only-handoff.v1",
+  "base_commit": "780177fcc42ea65f4410d14116d9c342ab3dc871",
+  "base_tree": "ddf853e51f8ec459b81dc8c7804b140f361fc3da",
+  "mutated_refs": false,
+  "groups": {
+    "common_and_live_evidence": [
+      {
+        "path": "qualification/decentralized_learning_20261206/live_native_780_evidence/live-native-safe-evidence.tar.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f367bcc5035ca7570b784aefcf1a00af8beeda87",
+        "base_blob": null
+      },
+      {
+        "path": "qualification/decentralized_learning_20261206/live_native_780_evidence/FINAL_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d5b62953175a84b0314eb0b7e6b7acf476b3865d",
+        "base_blob": null
+      },
+      {
+        "path": "qualification/decentralized_learning_20261206/live_native_780_evidence/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "edaca49748dd7e3e298797ed5fefd88abfa69b7e",
+        "base_blob": null
+      },
+      {
+        "path": "qualification/decentralized_learning_20261206/common_mac_780_qualification/SUMMARY.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c25a1cdf0d2174af0a8d33f2fc3ddf365d8bde99",
+        "base_blob": null
+      },
+      {
+        "path": "qualification/decentralized_learning_20261206/common_mac_780_qualification/ARCHIVE_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a6104f251b2ddc5ab23d5bbaecc5b538d5aef108",
+        "base_blob": null
+      },
+      {
+        "path": "qualification/decentralized_learning_20261206/common_mac_780_qualification/mac-common-780-qualification.tar.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97636eac5ab5dc453e81dd335092b358d5ff6bb3",
+        "base_blob": null
+      }
+    ],
+    "formatter": {
+      "sources": [
+        {
+          "path": "scripts/format.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bc173bb53fb2e58cf330be747635add9ec95e0a6",
+          "base_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+          "sha256": "a7a5aa8f40e446ffae8e7928b7bd349b7883c53cd59d266ac9127e2bd047bbb9",
+          "bytes": 23087
+        },
+        {
+          "path": "scripts/test_hepta_format_scope.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ac7ffd8cf1cef4f6101087a86f4295eb35ee4ae0",
+          "base_blob": "0abcbddba494508a02e5f7dba2a8b4d20244bde7",
+          "sha256": "a1aaad70afe2720d8d87611237dd5dfdbaf62a197c11564f0eb1c17c7e1eb170",
+          "bytes": 24736
+        },
+        {
+          "path": "scripts/test_format_rustfmt.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f5ff965f3033746761f2d1fb5b7d5846ba64d8ee",
+          "base_blob": "db0c392c4ebba71f4c323d11d36a2a9e8b15cff5",
+          "sha256": "15eb3daaca8d2c78fcebbff8dbf137eeedf19071394567e7967d1a7582f1c0bd",
+          "bytes": 6290
+        },
+        {
+          "path": "scripts/test_format_frozen_artifacts.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5579c182eb9f60ebfa5c9492fb27ecac46c437d7",
+          "base_blob": null,
+          "sha256": "80adb0c5d6905c46f9cd32e9015586db2be6ffbed8d406addd78f41472524954",
+          "bytes": 9162
+        },
+        {
+          "path": "scripts/FORMAT_FROZEN_ARTIFACTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "37454c61d5f47d756a1ae487bbdbfdb9622d0767",
+          "base_blob": null,
+          "sha256": "ab01f714896901e555d7d104b27ec8819361f51fec7bb9b9223d4d8ac0836e92",
+          "bytes": 2820
+        },
+        {
+          "path": ".github/format-frozen-artifacts.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "632a7a565ea2e00f3fed63b3ac5494620d96bd1e",
+          "base_blob": null,
+          "sha256": "bcdd0859f2b764a04b4ce25687b98224035df7d74722275c97e8c62f73a7a09a",
+          "bytes": 5741
+        }
+      ],
+      "evidence": [
+        {
+          "path": "qualification/decentralized_learning_20261206/frozen_formatter_qualification/SOURCE_MANIFEST.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d7c389699296fc3033b47b9e8bfaa0b8c8b6a3a5",
+          "base_blob": null
+        },
+        {
+          "path": "qualification/decentralized_learning_20261206/frozen_formatter_qualification/sealed-format-qualification.tar.gz",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "06418d147537fceeec5267d74d5603d98ad2b4c5",
+          "base_blob": null
+        }
+      ]
+    },
+    "provider_failure_diagnostic": {
+      "original_job": "1a24c66a9a2-e37d-1482f",
+      "qualified_new_tests": 1,
+      "real_provider_calls": 0,
+      "sources": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/operator_action_sample.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d491972e852b0943eca1ab052c99f8d9db170375",
+          "base_blob": "4a698d6d2f0b7e40ef841fa0fbadd31ea7c0aecf",
+          "sha256": "d0543bf52636493035625456070d8b91c739bb7ae7857d35f18d8330a8111d4e",
+          "bytes": 12103,
+          "inherited_from_chain_predictor": true
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/operator_runtime.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ef3868f247e55d500fdc63ca68182b7007e8907",
+          "base_blob": "e470fb6c10cca3c8ea63c6473460d83b693ebe34",
+          "sha256": "cea1b9d55a80d812d30f5676567c033e6cb7c918b2d98bc6adb8d6e8103574a9",
+          "bytes": 17389,
+          "inherited_from_chain_predictor": false
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/tests/native_operator_binary.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "abc905fff49c5b3afc6e6288d24221bcc6655076",
+          "base_blob": "036901b2fd027a6012393f35309c2881f76c6797",
+          "sha256": "a12d2457ef7f4385beee23d7ca2ca2a7e52c0813f5b3f77b458350292e7e551e",
+          "bytes": 18909,
+          "inherited_from_chain_predictor": false
+        }
+      ],
+      "evidence_pending": false,
+      "evidence": [
+        {
+          "path": "qualification/decentralized_learning_20261206/provider_failure_diagnostic_qualification/provider-failure-diagnostic-qualification.tar.gz",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9e67d3380e8fc9a6e363aac7ca627bad0e3c24ec",
+          "base_blob": null,
+          "bytes": 39260,
+          "sha256": "12e90468b4dd6b74cb30cd21d1351fd9ea1daf2b1aec8aa0269e0d68a05b7d5a"
+        }
+      ],
+      "execution_receipt": {
+        "schema": "hepta.native-provider-failure-diagnostic-qualification.v1",
+        "base_head": "780177fcc42ea65f4410d14116d9c342ab3dc871",
+        "base_tree": "ddf853e51f8ec459b81dc8c7804b140f361fc3da",
+        "source": "/Users/qianqi/hepta-live-dcd208/provider-failure-780177fc-01/source",
+        "target": "/Users/qianqi/hepta-live-dcd208/provider-failure-780177fc-01/target",
+        "allowed_paths": [
+          "codex-rs/hepta-infer-worker-host/src/operator_action_sample.rs",
+          "codex-rs/hepta-infer-worker-host/src/operator_runtime.rs",
+          "codex-rs/hepta-infer-worker-host/tests/native_operator_binary.rs"
+        ],
+        "real_provider_calls": 0,
+        "synthetic_failure_expected": "one insufficient_quota SSE -> failed native terminal -> original output retained, zero pair/update and no replay",
+        "new_test_count": 1,
+        "stages": [
+          {
+            "name": "fmt-before",
+            "command": [
+              "just",
+              "fmt"
+            ],
+            "exit_code": 0,
+            "wall_seconds": 0.30105750006623566,
+            "child_user_seconds": 0.14437,
+            "child_system_seconds": 0.149988
+          },
+          {
+            "name": "failed-terminal-test",
+            "command": [
+              "just",
+              "test",
+              "--locked",
+              "--offline",
+              "-p",
+              "codex-hepta-infer-worker-host",
+              "--test",
+              "native_operator_binary",
+              "-E",
+              "test(native_operator_failed_terminal_preserves_original_output_without_capture_or_retry)",
+              "--test-threads",
+              "1",
+              "--retries",
+              "0"
+            ],
+            "exit_code": 0,
+            "wall_seconds": 159.6049115830101,
+            "child_user_seconds": 252.707118,
+            "child_system_seconds": 19.37613
+          },
+          {
+            "name": "scoped-fix",
+            "command": [
+              "just",
+              "fix",
+              "-p",
+              "codex-hepta-infer-worker-host",
+              "--locked",
+              "--offline",
+              "--bin",
+              "hepta-operator-self-imitation",
+              "--test",
+              "native_operator_binary"
+            ],
+            "exit_code": 0,
+            "wall_seconds": 63.532597000012174,
+            "child_user_seconds": 99.616938,
+            "child_system_seconds": 10.845256
+          },
+          {
+            "name": "fmt-after",
+            "command": [
+              "just",
+              "fmt"
+            ],
+            "exit_code": 0,
+            "wall_seconds": 1.9663892078679055,
+            "child_user_seconds": 0.5181759999999827,
+            "child_system_seconds": 0.9841879999999996
+          }
+        ],
+        "verified_tracked": 12413,
+        "input_bytes_modes_preserved_and_mtime_refreshed": true,
+        "helper_codex_sha256": "fbf01c0720790d5f3a32adb6ec9fc19d2c11dc32edd187c2206e7862551f659c",
+        "test_passed": true,
+        "final_candidate_sources": [
+          {
+            "path": "codex-rs/hepta-infer-worker-host/src/operator_action_sample.rs",
+            "mode": "100644",
+            "git_blob_sha1": "d491972e852b0943eca1ab052c99f8d9db170375",
+            "sha256": "d0543bf52636493035625456070d8b91c739bb7ae7857d35f18d8330a8111d4e",
+            "bytes": 12103
+          },
+          {
+            "path": "codex-rs/hepta-infer-worker-host/src/operator_runtime.rs",
+            "mode": "100644",
+            "git_blob_sha1": "5ef3868f247e55d500fdc63ca68182b7007e8907",
+            "sha256": "cea1b9d55a80d812d30f5676567c033e6cb7c918b2d98bc6adb8d6e8103574a9",
+            "bytes": 17389
+          },
+          {
+            "path": "codex-rs/hepta-infer-worker-host/tests/native_operator_binary.rs",
+            "mode": "100644",
+            "git_blob_sha1": "abc905fff49c5b3afc6e6288d24221bcc6655076",
+            "sha256": "a12d2457ef7f4385beee23d7ca2ca2a7e52c0813f5b3f77b458350292e7e551e",
+            "bytes": 18909
+          }
+        ],
+        "operator_binary": {
+          "path": "/Users/qianqi/hepta-live-dcd208/provider-failure-780177fc-01/target/debug/hepta-operator-self-imitation",
+          "sha256": "1ae1b78859e170eff787063ba4e206dcb90f1cf69934f40e907cd7e575c9fc52",
+          "observation": "post-run binary; helper and exact command/source recorded"
+        },
+        "tests_rerun_after_fix": false,
+        "status": "succeeded",
+        "exit_code": 0
+      },
+      "original_job_status": {
+        "at_unix_ms": 1796578354372,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a24c66a9a2-e37d-1482f",
+        "launch_nonce": "6e71c03735297245a86761f7a96f62cd",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1252,
+            "stored": 1252
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  },
+  "notes": [
+    "Common qualification uses exact 780177fc. Later formatting layer is separate and is not retroactively the as-run source.",
+    "operator_runtime.rs and native_operator_binary.rs start from already archived post-format equivalents; one logical failure-check move and one new fatal-provider test are the diagnosis delta.",
+    "operator_action_sample.rs is the exact necessary re-export allow from Chain, not a new independent behavior. Merge this shared file explicitly with the predictor; do not overwrite other predictor changes.",
+    "Common archive path alone exceeds 512000 bytes and needs its exact intentional-asset allowlist entry.",
+    "Live archive excludes keys, custody, registry state, FinalUse state, Memory agents, issuance history and inference journal. 2 real Training rows, 0 Retention, 0 fit/adopt/PoUW.",
+    "Old owner terminated normally through its owned launcher; no further provider calls."
+  ]
+}

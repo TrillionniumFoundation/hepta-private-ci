@@ -4,7 +4,13 @@ use crate::CandidateSetCompleteness;
 use crate::verify_dataset_snapshot_receipt_against_ledger_v3;
 use pretty_assertions::assert_eq;
 
+#[path = "production_history_tests.rs"]
+mod history;
+
 type TestResult = Result<(), Box<dyn std::error::Error>>;
+
+#[path = "feedback_projection_tests.rs"]
+mod feedback_projection_tests;
 
 fn sign_current(
     writer: &LedgerWriter,

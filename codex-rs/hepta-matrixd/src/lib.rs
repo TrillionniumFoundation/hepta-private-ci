@@ -16,6 +16,7 @@ pub mod send_observer;
 
 mod config;
 mod control;
+mod durable_turn;
 mod final_use;
 mod runner;
 
@@ -27,6 +28,7 @@ use std::pin::Pin;
 use std::sync::Arc;
 use std::sync::atomic::AtomicI64;
 use std::sync::atomic::Ordering;
+use std::time::Duration;
 
 use codex_app_server_client::AppServerEvent;
 use codex_app_server_client::RemoteAppServerClient;
@@ -46,6 +48,8 @@ use codex_app_server_protocol::QueuedSubmission;
 use codex_app_server_protocol::RequestId;
 use codex_app_server_protocol::SortDirection;
 use codex_app_server_protocol::ThreadHistoryMode;
+use codex_app_server_protocol::ThreadItemsListParams;
+use codex_app_server_protocol::ThreadItemsListResponse;
 use codex_app_server_protocol::ThreadListCwdFilter;
 use codex_app_server_protocol::ThreadListParams;
 use codex_app_server_protocol::ThreadListResponse;
@@ -53,12 +57,16 @@ use codex_app_server_protocol::ThreadQueueReconcileMode;
 use codex_app_server_protocol::ThreadQueueReconcileOutcome;
 use codex_app_server_protocol::ThreadQueueReconcileParams;
 use codex_app_server_protocol::ThreadQueueReconcileResponse;
+use codex_app_server_protocol::ThreadReadParams;
+use codex_app_server_protocol::ThreadReadResponse;
 use codex_app_server_protocol::ThreadResumeParams;
 use codex_app_server_protocol::ThreadResumeResponse;
 use codex_app_server_protocol::ThreadSortKey;
 use codex_app_server_protocol::ThreadSource;
 use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
+use codex_app_server_protocol::ThreadTurnsListParams;
+use codex_app_server_protocol::ThreadTurnsListResponse;
 use codex_app_server_protocol::TurnInterruptParams;
 use codex_app_server_protocol::TurnInterruptResponse;
 use codex_app_server_protocol::UserInput;
@@ -102,6 +110,7 @@ pub use runner::run;
 
 pub use runtime::MatrixDispatchOutcome;
 pub use runtime::MatrixEventProjection;
+pub use runtime::MatrixPersistedTurnWindow;
 pub use runtime::MatrixRecoveryPolicy;
 pub use runtime::MatrixRuntime;
 pub use runtime::MatrixRuntimeBridge;
@@ -115,6 +124,7 @@ const DEFAULT_PAGE_SIZE: u32 = 100;
 const DEFAULT_COMMAND_CAPACITY: usize = 64;
 const DEFAULT_EVENT_CAPACITY: usize = 512;
 const MAX_RECONCILIATION_PAGES: usize = 1_024;
+const HISTORY_REQUEST_TIMEOUT: Duration = Duration::from_secs(/*secs*/ 5);
 const JSON_RPC_INVALID_REQUEST_CODE: i64 = -32_600;
 
 /// The strongest admission guarantee this bridge and Core queue jointly make.
@@ -156,6 +166,19 @@ pub trait MatrixAppServerTransport: Send + Sync {
         &self,
         request: BridgeQueueReconcile,
     ) -> BridgeFuture<'_, BridgeQueueReconcileResponse>;
+
+    /// Read-only canonical history. These calls never authorize queue admission.
+    fn read_thread(&self, thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread>;
+
+    fn list_turns(
+        &self,
+        request: ThreadTurnsListParams,
+    ) -> BridgeFuture<'_, ThreadTurnsListResponse>;
+
+    fn list_items(
+        &self,
+        request: ThreadItemsListParams,
+    ) -> BridgeFuture<'_, ThreadItemsListResponse>;
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -194,6 +217,12 @@ pub struct BridgeThread {
     pub cwd: AbsolutePathBuf,
     pub ephemeral: bool,
     pub thread_source: Option<String>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct BridgeHistoryThread {
+    pub thread: BridgeThread,
+    pub history_mode: ThreadHistoryMode,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -790,6 +819,21 @@ impl RemoteMatrixAppServerTransport {
             .map_err(|error| MatrixBridgeError::AppServer(error.to_string()))
     }
 
+    // Bound each history RPC separately: a multi-page recovery window may
+    // legitimately take longer than one request's deadline.
+    async fn history_request<T>(&self, request: ClientRequest) -> Result<T, MatrixBridgeError>
+    where
+        T: serde::de::DeserializeOwned,
+    {
+        tokio::time::timeout(HISTORY_REQUEST_TIMEOUT, self.request(request))
+            .await
+            .map_err(|_| {
+                MatrixBridgeError::AppServer(
+                    "persisted Matrix turn observation timed out".to_string(),
+                )
+            })?
+    }
+
     async fn interrupt_turn(
         &self,
         thread_id: String,
@@ -927,6 +971,50 @@ impl RemoteMatrixAppServerEvents {
 }
 
 impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
+    fn read_thread(&self, thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread> {
+        Box::pin(async move {
+            let response: ThreadReadResponse = self
+                .history_request(ClientRequest::ThreadRead {
+                    request_id: self.request_id(),
+                    params: ThreadReadParams {
+                        thread_id,
+                        include_turns: false,
+                    },
+                })
+                .await?;
+            Ok(BridgeHistoryThread {
+                history_mode: response.thread.history_mode,
+                thread: bridge_thread(response.thread),
+            })
+        })
+    }
+
+    fn list_turns(
+        &self,
+        request: ThreadTurnsListParams,
+    ) -> BridgeFuture<'_, ThreadTurnsListResponse> {
+        Box::pin(async move {
+            self.history_request(ClientRequest::ThreadTurnsList {
+                request_id: self.request_id(),
+                params: request,
+            })
+            .await
+        })
+    }
+
+    fn list_items(
+        &self,
+        request: ThreadItemsListParams,
+    ) -> BridgeFuture<'_, ThreadItemsListResponse> {
+        Box::pin(async move {
+            self.history_request(ClientRequest::ThreadItemsList {
+                request_id: self.request_id(),
+                params: request,
+            })
+            .await
+        })
+    }
+
     fn create_project(&self, request: BridgeProjectCreate) -> BridgeFuture<'_, BridgeProject> {
         Box::pin(async move {
             let response: ProjectCreateResponse = self
@@ -1133,11 +1221,16 @@ pub enum MatrixBridgeError {
     Protocol(String),
     #[error("Matrix App Server request failed: {0}")]
     AppServer(String),
+    #[error("Matrix persisted turn evidence is incomplete: {0}")]
+    IncompleteHistory(String),
     #[error(transparent)]
     Agentd(#[from] codex_hepta_agentd::AgentdError),
     #[error(transparent)]
     Io(#[from] std::io::Error),
 }
+
+#[cfg(test)]
+mod remote_history_timeout_tests;
 
 #[cfg(test)]
 mod tests;

@@ -18,10 +18,18 @@ use crate::HttpClient;
 use crate::HttpClientFactory;
 use crate::HttpError;
 use crate::OutboundProxyRoute;
+use crate::RouteAwareRequestError;
+use crate::address_policy::RestrictedResolver;
 use crate::chatgpt_cloudflare_cookies::ChatGptCookieStore;
 use crate::client::RequestLogging;
 use crate::custom_ca::build_reqwest_client_with_custom_ca;
 use crate::with_chatgpt_cloudflare_cookie_store;
+
+#[path = "restricted_tunnel.rs"]
+mod restricted_tunnel;
+pub(crate) use restricted_tunnel::RestrictedClient;
+use restricted_tunnel::RestrictedRoute;
+use restricted_tunnel::RestrictedTunnel;
 
 /// Configures an [`HttpClient`] without exposing the underlying HTTP implementation.
 ///
@@ -32,6 +40,7 @@ use crate::with_chatgpt_cloudflare_cookie_store;
 pub struct HttpClientBuilder {
     default_headers: Option<HeaderMap>,
     follow_redirects: bool,
+    request_retries: bool,
     connect_timeout: Option<Duration>,
     chatgpt_cloudflare_cookie_store: bool,
     chatgpt_cookie_store: Option<Arc<ChatGptCookieStore>>,
@@ -96,6 +105,11 @@ impl HttpClientBuilder {
         self.follow_redirects
     }
 
+    pub(crate) fn without_request_retries(mut self) -> Self {
+        self.request_retries = false;
+        self
+    }
+
     pub(crate) fn with_rustls_tls(mut self) -> Self {
         self.tls_backend = TlsBackend::Rustls;
         self
@@ -157,6 +171,39 @@ impl HttpClientBuilder {
             route,
         )?;
         Ok(HttpClient::from_parts(inner, request_logging))
+    }
+
+    /// Keeps destination filtering and route selection on the shared factory.
+    /// No unrestricted pool or legacy CA fallback is reused for this client.
+    pub(crate) async fn build_for_restricted_destination(
+        mut self,
+        http_client_factory: &HttpClientFactory,
+        destination: &reqwest::Url,
+        route_class: ClientRouteClass,
+        resolver: RestrictedResolver,
+    ) -> Result<(RestrictedClient, RestrictedRoute), RouteAwareRequestError> {
+        self.chatgpt_cookie_store = http_client_factory.chatgpt_cookie_store();
+        let route = http_client_factory.resolve_proxy_route_async(destination.to_string())
+            .await.map_err(crate::RouteAwareClientPoolError::Resolve)?;
+        if let Some(proxy) = crate::restricted_proxy::select_restricted_proxy(
+            &route, destination, route_class,
+        )? {
+            let selected = RestrictedRoute::HttpProxy {
+                uri: proxy.uri().clone(),
+                authorization: proxy.basic_auth().cloned(),
+            };
+            return Ok((RestrictedClient::Tunnel(Box::new(RestrictedTunnel {
+                builder: self, proxy, resolver,
+            })), selected));
+        }
+        let (builder, request_logging) = self.into_reqwest_parts();
+        let inner = http_client_factory.build_reqwest_client_for_resolved_route(
+            builder.dns_resolver(Arc::new(resolver)),
+            route_class,
+            &OutboundProxyRoute::Direct,
+        ).map_err(crate::RouteAwareClientPoolError::from)?;
+        Ok((RestrictedClient::Direct(HttpClient::from_parts(inner, request_logging)),
+            RestrictedRoute::Direct))
     }
 
     /// Builds a client using the transport's default proxy behavior.
@@ -316,6 +363,9 @@ impl HttpClientBuilder {
         if !self.follow_redirects {
             builder = builder.redirect(reqwest::redirect::Policy::none());
         }
+        if !self.request_retries {
+            builder = builder.retry(reqwest::retry::never());
+        }
         if let Some(connect_timeout) = self.connect_timeout {
             builder = builder.connect_timeout(connect_timeout);
         }
@@ -334,6 +384,7 @@ impl Default for HttpClientBuilder {
         Self {
             default_headers: None,
             follow_redirects: true,
+            request_retries: true,
             connect_timeout: None,
             chatgpt_cloudflare_cookie_store: false,
             chatgpt_cookie_store: None,

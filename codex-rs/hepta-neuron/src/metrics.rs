@@ -191,7 +191,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
             header.extend_from_slice(&generation.get().to_be_bytes());
             file.seek(SeekFrom::Start(0))?;
             file.write_all(&header)?;
-            file.sync_data()?;
+            sync_metrics_file(&file)?;
             return Ok(Self {
                 file,
                 scope_digest,
@@ -293,8 +293,11 @@ impl NeuronMetricsGroupCommitWriterV1 {
         let recovered = offset < size;
         if recovered {
             file.set_len(offset as u64)?;
-            file.sync_data()?;
         }
+        // A complete tail may have survived an uncertain previous sync.
+        // Confirm the replayed bytes through this same locked File before a
+        // healthy owner can expose durable execution facts. Errors return no owner.
+        sync_metrics_file(&file)?;
         file.seek(SeekFrom::End(0))?;
         Ok(Self {
             file,
@@ -405,7 +408,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
                 return Err(std::io::Error::other("metrics length drift"));
             }
             self.file.write_all(&buffer)?;
-            self.file.sync_data()
+            sync_metrics_file(&self.file)
         })();
         if result.is_err() {
             self.poisoned = true;
@@ -494,6 +497,52 @@ impl NeuronMetricsGroupCommitWriterV1 {
 
     pub fn recovered_partial_tail(&self) -> bool {
         self.recovered_partial_tail
+    }
+}
+
+fn sync_metrics_file(file: &File) -> std::io::Result<()> {
+    #[cfg(test)]
+    sync_faults::reject_if_armed()?;
+    file.sync_data()
+}
+
+// This one-shot thread-local refusal is absent from production. It exercises
+// the real write/replay boundary without claiming an OS or power-loss failure.
+#[cfg(test)]
+mod sync_faults {
+    use std::cell::Cell;
+
+    std::thread_local! {
+        static REJECT_NEXT: Cell<bool> = const { Cell::new(false) };
+    }
+
+    pub(super) struct RejectNext;
+
+    impl RejectNext {
+        pub(super) fn arm() -> Self {
+            REJECT_NEXT.with(|state| {
+                assert!(!state.replace(true), "metrics sync refusal already armed");
+            });
+            Self
+        }
+
+        pub(super) fn was_consumed(&self) -> bool {
+            REJECT_NEXT.with(|state| !state.get())
+        }
+    }
+
+    impl Drop for RejectNext {
+        fn drop(&mut self) {
+            REJECT_NEXT.with(|state| state.set(false));
+        }
+    }
+
+    pub(super) fn reject_if_armed() -> std::io::Result<()> {
+        if REJECT_NEXT.with(|state| state.replace(false)) {
+            Err(std::io::Error::other("controlled metrics sync rejection"))
+        } else {
+            Ok(())
+        }
     }
 }
 

@@ -1,0 +1,32 @@
+{
+  "schema": "hcsn-programmed-memory-independent-review-v1",
+  "reviewer": "learning_research",
+  "review_mode": "read-only; no code changes or reruns",
+  "checks": {
+    "unique_condition_seed_arm_rows_54": true,
+    "five_direct_source_hashes_match": true,
+    "three_state_hashes_match": true,
+    "frozen_protocol_matches": true,
+    "original_checkpoint_matches": true,
+    "all_218_parameters_rewritten": true,
+    "twenty_nonzero_parameters": true,
+    "all_call_weights_zero": true,
+    "report_six_means_match": true,
+    "recovery_source_and_result_hash_match": true
+  },
+  "transitive_dependency_identity_added": true,
+  "sources": {
+    "research/hcsn_free_boundary_20261214/programmed_memory.py": "2a9e93e13aa36a68a2505895e8e9911cbe6412fa19020dc4ef14ab988507e52d",
+    "research/hcsn_free_boundary_20261214/programmed_memory_protocol.json": "8d78779b801e05fe579378116c1860ba781f4bebe8a24839a1d3143d6dbb946a",
+    "research/hcsn_free_boundary_20261214/programmed_memory_v1.json": "cd93c428f44e2aa2f2afead8b09cd5ed1fe80a442af714eabf407143db51964a",
+    "research/hcsn_free_boundary_20261214/programmed_memory_recovery_v1.json": "c596a62d8dbab97a8d2363004292a6d9cacbf9771587dd7e6476f4b20a8a4b77",
+    "research/hcsn_free_boundary_20261214/polynomial_contact.py": "954db98baf29a9ff55e0297561a6c0c0f5ec5f875e5f1e224f4fa9f305cc9693",
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+  },
+  "limits": [
+    "Task-informed whole-weight construction, not representation-preserving repair",
+    "Common degree16 backend, no full96step quadrature equivalence check",
+    "FP64 only; small Risk difference amplification about1.13e6 prevents inference of FP32/Q31 qualification"
+  ]
+}

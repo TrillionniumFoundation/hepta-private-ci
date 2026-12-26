@@ -1,0 +1,287 @@
+{
+  "schema": "pft-cross-repository-audit-v1",
+  "report": {
+    "path": "pft_audit_snapshot.md",
+    "sha256": "e474b437eaf67d5147d9575ae096120dcbabf3dd0b2c24b63e98dd2f7c5e37c4"
+  },
+  "scope": "Fixed relevant source and experiment audit; no claim of reading every repository-history line or every branch.",
+  "pinned_revisions": [
+    {
+      "repository_ref": "hepta-private-ci/main",
+      "commit": "b49ecb2b7b88c95a855572b815bc514ac8413ca2",
+      "scope": "主干 NDU、PFT 候选、分片、CellHead 接口。tree 为 `790ce6fe9c3022ddaa2e5c78aab152a50d408bb3`。"
+    },
+    {
+      "repository_ref": "hepta-private-ci/research/pft-anchored-head-20261210",
+      "commit": "b8cc0561807c4c3e4e98cadd1871edd2a89d6843",
+      "scope": "锚定读出、条件场、Q24、分片与缓存实验；本会话已物化并重新验证。"
+    },
+    {
+      "repository_ref": "hepta-private-ci/qualification/pft-frozen-evidence-20261210-5757",
+      "commit": "734e74fd6ccf510ecfd82bbd47c28ff941e755a1",
+      "scope": "[PR 8348](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8348) 观察时仍 open、未合并、behind。它补齐了归档输入打包和 Rust 锁文件；整体 CI 尚未通过。"
+    },
+    {
+      "repository_ref": "hepta-private-ci/feat/pft-actual-readout-inverse-v7-20261126-8a32",
+      "commit": "97239878a7f239161a3e7ce0846456b9a621ef0e",
+      "scope": "SmallHCSN 实际模型的可识别读出与不可识别反例。"
+    },
+    {
+      "repository_ref": "hepta-private-ci/research/pft-registered-native-worker-c688d5e",
+      "commit": "c688d5ea615b79c19f07a4b0ff36df030c16cf1e",
+      "scope": "原生 worker 的运行、输入、评估、保留集身份绑定。不能据此推断已执行新的前向。"
+    },
+    {
+      "repository_ref": "hepta-private-ci/research/decentralized-cell-learning-r16-20261213-f14e",
+      "commit": "4740b5d39213ee9e807586de92b5119c446a5e18",
+      "scope": "12 月 13 日纽约时间的新跨系统复核、精确残差证书；57 项义务中报告 16 项局部完成、41 项仍开放。"
+    },
+    {
+      "repository_ref": "hepta-private-ci/research/wsp-20261213-r17",
+      "commit": "179744d7162a99509504be3cf490b7bb064a10fb",
+      "scope": "冻结表示上的直接编辑、匹配梯度基线、HIA 生成器、交易回放；另有独立 Colab 检查。"
+    },
+    {
+      "repository_ref": "hepta-papers/main",
+      "commit": "0b0deb48727defd62aab2221b1f4b7396758a675",
+      "scope": "导航主干；不应因主干未含完整 `papers/LLM_theory` 就宣称论文或实验不存在。README 指向研究分支，NDU 材料已迁至独立 NDU 仓库。"
+    },
+    {
+      "repository_ref": "hepta-papers/revision/pft-jmlr-field-20261211-5f46",
+      "commit": "df82092f0b28a920c3b2406ed936624dad94f1cc",
+      "scope": "最新发现的 12 月 11 日 PFT 修订，完整 blocker 表及新增理论/原生计算。"
+    },
+    {
+      "repository_ref": "hepta-papers 历史采集固定版本",
+      "commit": "8f67964b87d35f58ab2471caf88c5aebac16d7e7",
+      "scope": "原始 61 前缀与 24 guards、16 key/三措辞的 Pythia-70M 采集源码及模型身份。"
+    },
+    {
+      "repository_ref": "heptatrader/main",
+      "commit": "ffec655e69c610e0c4af41c00e3565e84edeb940",
+      "scope": "生产基线版本。"
+    },
+    {
+      "repository_ref": "heptatrader/research/wsp-live-audit-20261213-5177",
+      "commit": "c3195ff1d8d270d394423a8c2fc720ec67cae76d",
+      "scope": "最新同目标、收敛投影梯度与解析 trust-region 的对照，未修改生产模型。"
+    },
+    {
+      "repository_ref": "Trillionnium-Chain/main",
+      "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "scope": "Chain 主干基线。"
+    },
+    {
+      "repository_ref": "Trillionnium-Chain/fix/chain-usefulness-mixture-current-20261209-0910",
+      "commit": "432b52fad4a1bfe62ea6240ee73312a57db88be6",
+      "scope": "V2 分簇混合证据账本和 native panel 接口；不能当作主干已合并。"
+    }
+  ],
+  "paper_blocker_register": {
+    "repository": "TrillionniumFoundation/hepta-papers",
+    "commit": "df82092f0b28a920c3b2406ed936624dad94f1cc",
+    "path": "papers/LLM_theory/review/field_revision/BLOCKERS.csv",
+    "status_counts": {
+      "open": 7,
+      "closed_current_lifecycle": 1,
+      "closed": 7,
+      "closed_for_formal_publication_and_active_keys": 1
+    },
+    "items": [
+      {
+        "id": "S_NATIVE32_NUMERICAL_POPULATION",
+        "status": "open",
+        "item": "原 native32 部署判据的数值误差与总体或完整有限律推断",
+        "evidence": "review/revision_20261211/INHERITED_OPEN_ITEMS_20261209.txt | review/revision_20261211/REVIEW_ITEMS_20261211.csv | experiments/adamw_memory_20261211/independent_review.json"
+      },
+      {
+        "id": "S_H4_EXECUTION",
+        "status": "open",
+        "item": "原固定 H4 请求的执行结果",
+        "evidence": "review/revision_20261211/INHERITED_OPEN_ITEMS_20261209.txt | experiments/adamw_memory_20261211/operations/original_requests/original_h4_inspect_071514.json"
+      },
+      {
+        "id": "C_ORIGINAL_FULL70M",
+        "status": "open",
+        "item": "原 full70M 未知远端效果",
+        "evidence": "review/revision_20261211/INHERITED_OPEN_ITEMS_20261209.txt | experiments/adamw_memory_20261211/operations/original_requests/original_full70m_current_route_status_20261211.json | experiments/adamw_memory_20261211/operations/original_requests/legacy_full70m_recovery_capability.json"
+      },
+      {
+        "id": "C_BOUNDED70M_RELEASE",
+        "status": "open",
+        "item": "已完成 bounded70M 原分配的释放记录",
+        "evidence": "review/revision_20261211/INHERITED_OPEN_ITEMS_20261209.txt | experiments/adamw_memory_20261211/operations/original_requests/original_bounded70m_reconcile_20261211.json"
+      },
+      {
+        "id": "W_CONTINUOUS_20_HOURS",
+        "status": "open",
+        "item": "超过二十小时的连续实质研究",
+        "evidence": "review/revision_20261211/INHERITED_OPEN_ITEMS_20261209.txt | experiments/adamw_memory_20261211/collected/adamw_memory_receipt.json | review/revision_20261211/REVIEW_ITEMS_20261211.csv"
+      },
+      {
+        "id": "S_CONFIRMATION_1024_EXECUTION",
+        "status": "open",
+        "item": "冻结的 1024 对确认实验",
+        "evidence": "review/revision_20261211/INHERITED_OPEN_ITEMS_20261209.txt | experiments/adamw_memory_20261211/operations/original_requests/original_confirmation_inspect_064533.json | experiments/adamw_memory_20261211/operations/original_requests/original_confirmation_collect_065250.json"
+      },
+      {
+        "id": "C_NEW_COLAB_ALLOCATION_20261209",
+        "status": "closed_current_lifecycle",
+        "item": "原替代Colab分配r1的当前资源生命周期",
+        "evidence": "review/revision_20261211/INHERITED_OPEN_ITEMS_20261209.txt | experiments/adamw_memory_20261211/operations/original_requests/original_memory_colab_r1_reconcile_20261211.json | experiments/adamw_memory_20261211/operations/original_requests/C_NEW_COLAB_ALLOCATION_20261209_ID_MAP.json"
+      },
+      {
+        "id": "S_NATIVE_MEMORY_20261209",
+        "status": "open",
+        "item": "原 SGDm 144 路径记忆实验 v2",
+        "evidence": "review/revision_20261211/INHERITED_OPEN_ITEMS_20261209.txt | experiments/adamw_memory_20261211/operations/original_requests/original_memory_inspect_063933.json | experiments/adamw_memory_20261211/independent_review.json"
+      },
+      {
+        "id": "R20261211_SCHEDULED_HORIZON",
+        "status": "closed",
+        "item": "可测日程及随机 Lipschitz 终值的尖锐适定时限",
+        "evidence": "source/appendix/02_sharp_horizon.tex#thm:scheduled-feedback-horizon | review/revision_20261211/SCHEDULED_HORIZON_PROOF_REVIEW.md | experiments/sharp_horizon_schedule_20261211/results/summary.json"
+      },
+      {
+        "id": "R20261211_FINITE_WINDOW",
+        "status": "closed",
+        "item": "固定有限记忆窗的增益条件 χ_m",
+        "evidence": "source/appendix/08_memory_approximation.tex#prop:finite-memory-feedback | source/appendix/08_memory_approximation.tex#eq:memory-window-gain | experiments/finite_memory_window_20261211/check.py | experiments/finite_memory_window_20261211/results.json | review/revision_20261211/SCHEDULED_HORIZON_PROOF_REVIEW.md"
+      },
+      {
+        "id": "R20261211_ADAMW_HALF_CONSTANT",
+        "status": "closed",
+        "item": "双侧可行矩域上 AdamW 方差敏感度的尖锐半常数",
+        "evidence": "source/appendix/08_nonlinear_replay.tex#eq:pft-normalized-memory | experiments/adamw_normalization_20261211/THEOREM.md | experiments/adamw_normalization_20261211/results.json | review/revision_20261211/ADAMW_HALF_COEFFICIENT_CROSS_REVIEW.md"
+      },
+      {
+        "id": "R20261211_QUANTIZED_LAW",
+        "status": "closed",
+        "item": "二元量化采样律的加性误差及记忆估计",
+        "evidence": "source/appendix/08_nonlinear_replay.tex#prop:pft-nonlinear-replay | review/revision_20261211_reference_audit/QUANTIZED_SAMPLER_PROOF_REVIEW.md | review/revision_20261211_reference_audit/quantized_modulus_results.json | source/appendix/08_native_adamw_memory.tex#app:native-adamw-memory"
+      },
+      {
+        "id": "R20261211_NATIVE_ADAMW",
+        "status": "closed",
+        "item": "新 AdamW 完整有限树及两份独立结果重构",
+        "evidence": "experiments/adamw_memory_20261211/SOURCE_FREEZE.json | experiments/adamw_memory_20261211/protocol.json | experiments/adamw_memory_20261211/collected/adamw_memory_receipt.json | experiments/adamw_memory_20261211/collected/adamw_memory_results.zip | experiments/adamw_memory_20261211/independent_review.json | experiments/adamw_memory_20261211/peer_result_review.json | source/appendix/08_native_adamw_memory.tex#tab:native-adamw-memory"
+      },
+      {
+        "id": "R20261211_REFERENCES",
+        "status": "closed_for_formal_publication_and_active_keys",
+        "item": "正式出版、活动引用键和 Qian Qi 三项最新相关出版记录",
+        "evidence": "review/revision_20261211_reference_audit/active_citations.json | review/revision_20261211_reference_audit/publisher_evidence.json | review/revision_20261211_reference_audit/REFERENCE_AUDIT.md | review/revision_20261211_reference_audit/VENUE_SCOPE.md | source/sections/01_introduction.tex"
+      },
+      {
+        "id": "R20261211_SOURCE_CLOSURE",
+        "status": "closed",
+        "item": "完整 TeX 输入闭包、标题结构与交叉引用",
+        "evidence": "review/revision_20261211/audit_source.py | review/revision_20261211/source_audit.json | review/revision_20261211_reference_audit/FINAL_TEXT_AUDIT.json | review/revision_20261211/PACKAGING_INPUTS_20261211.json"
+      },
+      {
+        "id": "R20261211_FINAL_PDF_QA",
+        "status": "closed",
+        "item": "最终四份 PDF 排版与链接审计",
+        "evidence": "review/revision_20261211/CLEAN_BUILD.json | review/revision_20261211/PDF_AUDIT.json | review/revision_20261211/VISUAL_REVIEW.json | review/revision_20261211/EXPORT_PDF_AUDIT.json | review/revision_20261211/CLEAN_REPLAY.json"
+      }
+    ]
+  },
+  "new_archive_verification": {
+    "source_commit": "b8cc0561807c4c3e4e98cadd1871edd2a89d6843",
+    "materialized_files": 139,
+    "git_blob_sha1_verified": true,
+    "command": "node verify.cjs",
+    "output": {
+      "source": "sha256:13458e3f0dd9c84d07a0fb1f81bd1a9e3817fe0188f16ea2af7b26b48586463e",
+      "files": 115,
+      "fixtureScores": 260,
+      "rawSplitScores": 68698,
+      "subsets": 84,
+      "negativeStates": 5394,
+      "deltaConstraints": 1254,
+      "reranFullModels": false
+    }
+  },
+  "frozen_evidence_pr": {
+    "number": 8348,
+    "commit": "734e74fd6ccf510ecfd82bbd47c28ff941e755a1",
+    "observed_state": "open",
+    "merged": false,
+    "mergeable_state": "behind",
+    "reported_native_rust_cases": 20,
+    "reported_native_rust_scores": 260,
+    "rust_reexecuted_in_session": false,
+    "architecture_required": "success",
+    "ci_required": "failure"
+  },
+  "source_evidence": [
+    {
+      "path": "audit_repo/current_paper/README.md",
+      "bytes": 5218,
+      "sha256": "6c335a1b6975c1425d741d42da96a9f850b74f72d38594097477d1c26f926bbe"
+    },
+    {
+      "path": "audit_repo/current_paper/BLOCKERS.csv",
+      "bytes": 22923,
+      "sha256": "adb51701bdb2b2e80a6f11fbce74111cc29ca2cbf164812648699a45fee6bfa9"
+    },
+    {
+      "path": "audit_repo/current_paper/AUDIT.zh-CN.md",
+      "bytes": 20806,
+      "sha256": "3246b54c8ac08192e103cd0bde32070839a99728612829cf031bd8f0e33ebc45"
+    },
+    {
+      "path": "audit_repo/latest_report_0.md",
+      "bytes": 18970,
+      "sha256": "147ff1c8dbc944609706528bae8a8cecbcc5a9e6c2acc2224ca69f6983c67b3a"
+    },
+    {
+      "path": "audit_repo/latest_report_1.md",
+      "bytes": 25847,
+      "sha256": "bbd02e4bafc2a8e507fc098b274ba8300f6a2443e9fef1e757b8cf0501a8c4fd"
+    },
+    {
+      "path": "audit_repo/latest_report_2.json",
+      "bytes": 8520,
+      "sha256": "a8537b7fabfe3687662c561476ee6620e92a622f088062ca719c1b08db21570b"
+    },
+    {
+      "path": "audit_repo/latest_report_3.md",
+      "bytes": 8564,
+      "sha256": "c784c4d1fba3dab9e10970cc9830e81ea54226d9e7ff6c9b856e9ab84129d194"
+    },
+    {
+      "path": "audit_repo/cell_head.rs",
+      "bytes": 11391,
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7"
+    },
+    {
+      "path": "pft_anchor/FETCH_MANIFEST.json",
+      "bytes": 27082,
+      "sha256": "4d67a31bf79b1cf9a95a526b80fa544e9e21212744e7b57582d0919f45cb5553"
+    },
+    {
+      "path": "pft_anchor/old_acquisition/native_runner.py",
+      "bytes": 12826,
+      "sha256": "054edecc906bba75edf7fb798f4f0cf22f8918d79c6fcf74752957b7024a969b"
+    },
+    {
+      "path": "pft_anchor/old_acquisition/data/acquisition.json",
+      "bytes": 12763,
+      "sha256": "536075c47abfbcd30ad06e9848a3111f525d578838bad075c63c30cf6301ef90"
+    },
+    {
+      "path": "pft_anchor/old_acquisition/generalization/data/acquisition.json",
+      "bytes": 17479,
+      "sha256": "78af63cc022cfe5d5eda4877dac64ddb6b3179c94661ac9db8966e0619101d7b"
+    },
+    {
+      "path": "pft_anchor/old_acquisition/full_model_forward/references/config.json",
+      "bytes": 567,
+      "sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43"
+    }
+  ],
+  "new_full_model_forward_by_audit_agent": false,
+  "production_mutations_or_pushes_by_audit_agent": false,
+  "account_identifiers_included": false
+}

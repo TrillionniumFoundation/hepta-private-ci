@@ -1,0 +1,115 @@
+{
+  "schema": "generator-owner-policy-coverage-validation-v1",
+  "base": "5a6238abdadaac59898468ba0d4c84eebbf3e069",
+  "platform": "native macOS arm64",
+  "toolchain": "Rust 1.96.0",
+  "initial_harness": {
+    "head": "e47579e22fd7ae8cb6880d0959020727064a02c3",
+    "result": "compiler E0432: the crate has no pretty_assertions dependency; this is not behavioral red",
+    "correction": "remove only the unavailable macro import; retain the standard deep-equality assertions"
+  },
+  "behavior_red": {
+    "head": "2f2b477d5a62591f9d78af037428e2764cdb2f16",
+    "parent": "e47579e22fd7ae8cb6880d0959020727064a02c3",
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-plasticity",
+      "--lib",
+      "policy_coverage_tests"
+    ],
+    "exit_code": 100,
+    "elapsed_seconds": 5.56,
+    "log": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/generator-policy-coverage-behavior-red.log"
+  },
+  "green": [
+    {
+      "label": "targeted",
+      "head": "647be9e2277e33b5dbed7489ad0215641088be02",
+      "tree": "2f4097f34e31c485572694b0f012ce62cda03dfb",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-plasticity",
+        "--lib",
+        "policy_coverage_tests"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.51,
+      "log": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/generator-policy-coverage-targeted-green.log"
+    },
+    {
+      "label": "full-package",
+      "head": "647be9e2277e33b5dbed7489ad0215641088be02",
+      "tree": "2f4097f34e31c485572694b0f012ce62cda03dfb",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-plasticity"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.73,
+      "log": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/generator-policy-coverage-full-package-green.log"
+    }
+  ],
+  "final_source": {
+    "final_head": "f05e4fbec3b8da2836632ebb40cf9a6a99262a4a",
+    "final_tree": "b598cb2baf705ecc24e57c75ffe114eba8d220ce",
+    "test_head": "647be9e2277e33b5dbed7489ad0215641088be02",
+    "behavior_red_head": "2f2b477d5a62591f9d78af037428e2764cdb2f16",
+    "base": "5a6238abdadaac59898468ba0d4c84eebbf3e069",
+    "format_changed_files": [],
+    "pack": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/generator-policy-coverage-final-with-clippy-history.pack",
+    "pack_size": 20042,
+    "pack_sha256": "e890d63d6b771b04454860109e654deb15bcbc128cda4232544f43251d273517",
+    "file_blobs": {
+      "codex-rs/hepta-plasticity/src/generator_v3.rs": "8ce94a99a49b4ea0f36e1d4c52ac0e8bb202c3d3",
+      "codex-rs/hepta-plasticity/src/generator_policy_coverage_tests.rs": "ef0efc98b0e836c714f79a6b19241fde1e70bd14"
+    },
+    "clean": true,
+    "post_test_fix": {
+      "head": "647be9e2277e33b5dbed7489ad0215641088be02",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-plasticity"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.97,
+      "log": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/generator-policy-coverage-scoped-fix.log",
+      "changed_files": [
+        "codex-rs/hepta-plasticity/src/generator_v3.rs"
+      ],
+      "patch": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/generator-policy-coverage-scoped-fix.patch"
+    },
+    "post_test_scope": "one redundant clone removed from an existing test; rustfmt expands a single-expression closure body and wraps a fixture signature; behavior unchanged; no tests rerun",
+    "post_fix_format_changed_files": [
+      "codex-rs/hepta-plasticity/src/generator_v3.rs"
+    ]
+  },
+  "observed_results": {
+    "behavior_red": {
+      "passed": 1,
+      "failed": 2,
+      "filtered": 76
+    },
+    "targeted_green": {
+      "passed": 3,
+      "failed": 0,
+      "filtered": 76
+    },
+    "full_package_green": {
+      "passed": 79,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "limitations": "The 79-test run is bound to 647be9e; final f05 includes only the reviewed post-test lint/format changes. Native Windows and required repository CI remain separate."
+}

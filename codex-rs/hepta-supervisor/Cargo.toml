@@ -1,4 +1,5 @@
 [package]
+build = "build.rs"
 edition.workspace = true
 license.workspace = true
 name = "codex-hepta-supervisor"
@@ -18,10 +19,25 @@ qualification = []
 # Explicit build opt-in for externally authorized mutation; default daemons
 # remain lifecycle-only and keep signed mutation admission fail-closed.
 production-authority = []
+# Explicit opt-in for the real journal/CellSplit protocol adapter. Never
+# activate in the default Supervisor daemon or use fixture authorization.
+cell-split-supervisor-port = ["dep:codex-hepta-operator-acceptance"]
+
+[[bin]]
+name = "hepta-agent-launch"
+path = "src/bin/hepta-agent-launch.rs"
+test = false
 
 [[bin]]
 name = "hepta-supervisord"
 path = "src/main.rs"
+test = false
+
+# A small private child program for the native paired-process tests. It is
+# compiled in the ordinary profile; no authority feature is enabled.
+[[bin]]
+name = "hepta-supervisor-paired-fixture"
+path = "src/bin/hepta-supervisor-paired-fixture.rs"
 test = false
 
 [[bin]]
@@ -38,6 +54,12 @@ test = false
 name = "hepta-supervisor-recovery-diagnose"
 path = "src/bin/hepta-supervisor-recovery-diagnose.rs"
 test = false
+
+[[bin]]
+name = "hepta-supervisor-production-caller"
+path = "src/bin/hepta-supervisor-production-caller.rs"
+test = false
+required-features = ["production-authority"]
 
 [[bin]]
 name = "hepta-authority-signer"
@@ -63,6 +85,16 @@ path = "src/bin/hepta-final-use-revocation-signer.rs"
 test = false
 required-features = ["production-authority"]
 
+[[test]]
+name = "final_use_courier_cli"
+path = "tests/final_use_courier_cli.rs"
+required-features = ["production-authority"]
+
+[[test]]
+name = "unknown_recovery_signer"
+path = "tests/unknown_recovery_signer.rs"
+required-features = ["production-authority"]
+
 [lints]
 workspace = true
 
@@ -75,6 +107,7 @@ codex-hepta-control-plane = { path = "../hepta-control-plane" }
 codex-hepta-fleet = { workspace = true }
 codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval" }
 codex-hepta-memory = { workspace = true }
+codex-hepta-operator-acceptance = { path = "../hepta-operator-acceptance", optional = true }
 codex-hepta-matrix-protocol = { workspace = true }
 codex-hepta-paths = { workspace = true }
 codex-hepta-types = { workspace = true }
@@ -101,10 +134,18 @@ uuid = { workspace = true, features = ["v4"] }
 zeroize = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-agentd = { workspace = true }
+codex-hepta-infer-worker-host = { path = "../hepta-infer-worker-host" }
+codex-state = { workspace = true }
+codex-utils-absolute-path = { workspace = true }
 codex-utils-cargo-bin = { workspace = true }
 jsonschema = { version = "=0.33.0", default-features = false }
 pretty_assertions = { workspace = true }
+sqlx = { workspace = true }
 tempfile = { workspace = true }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+codex-utils-path = { workspace = true }

@@ -38,6 +38,10 @@ include!("policy_portfolio_helpers.rs");
 include!("policy_digest.rs");
 
 #[cfg(test)]
+#[path = "policy_restoration_tests.rs"]
+mod restoration_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -97,8 +101,8 @@ mod tests {
 
     fn confidence() -> PromptConfidenceIntervalV1 {
         PromptConfidenceIntervalV1 {
-            lower_q32: FixedQ32::from_raw(80),
-            upper_q32: FixedQ32::from_raw(120),
+            lower_q32: FixedQ32::from_raw(/*raw*/ 80),
+            upper_q32: FixedQ32::from_raw(/*raw*/ 120),
             confidence_ppm: 900_000,
             support_digest: digest("confidence-support"),
             scope_digest: digest("confidence-scope"),
@@ -187,8 +191,8 @@ mod tests {
             state_digest: candidates.state_digest,
             model_profile_digest: digest("model-profile"),
             realization_context_digest: digest("realization-context"),
-            incremental_recursive_utility_q32: FixedQ32::from_raw(100),
-            downside_q32: FixedQ32::from_raw(5),
+            incremental_recursive_utility_q32: FixedQ32::from_raw(/*raw*/ 100),
+            downside_q32: FixedQ32::from_raw(/*raw*/ 5),
             confidence_interval: confidence(),
             causal_support_digest: digest("causal-support"),
         }];
@@ -197,21 +201,24 @@ mod tests {
             token_cost: 7,
             latency_cost_micros: 50,
             interference_ppm: 25_000,
-            token_utility_cost_q32: FixedQ32::from_raw(1),
-            latency_utility_cost_q32: FixedQ32::from_raw(1),
-            context_crowding_cost_q32: FixedQ32::from_raw(1),
-            instruction_interference_cost_q32: FixedQ32::from_raw(1),
-            privacy_cost_q32: FixedQ32::from_raw(1),
-            instability_cost_q32: FixedQ32::from_raw(1),
-            future_context_option_value_cost_q32: FixedQ32::from_raw(1),
-            resource_cost_q32: FixedQ32::from_raw(1),
+            token_utility_cost_q32: FixedQ32::from_raw(/*raw*/ 1),
+            latency_utility_cost_q32: FixedQ32::from_raw(/*raw*/ 1),
+            context_crowding_cost_q32: FixedQ32::from_raw(/*raw*/ 1),
+            instruction_interference_cost_q32: FixedQ32::from_raw(/*raw*/ 1),
+            privacy_cost_q32: FixedQ32::from_raw(/*raw*/ 1),
+            instability_cost_q32: FixedQ32::from_raw(/*raw*/ 1),
+            future_context_option_value_cost_q32: FixedQ32::from_raw(/*raw*/ 1),
+            resource_cost_q32: FixedQ32::from_raw(/*raw*/ 1),
             cost_support_digest: digest("cost-support"),
         }];
 
         let priced = price_factors(&candidates, &estimates, &costs)
             .unwrap_or_else(|error| panic!("pricing failed: {error}"));
         assert_eq!(priced.len(), 1);
-        assert_eq!(priced[0].expected_utility_q32, FixedQ32::from_raw(92));
+        assert_eq!(
+            priced[0].expected_utility_q32,
+            FixedQ32::from_raw(/*raw*/ 92)
+        );
         assert_eq!(priced[0].token_cost, 7);
         assert!(!priced[0].authority().grants_any());
     }
@@ -221,7 +228,7 @@ mod tests {
         let registry = PromptRegistrySnapshotV1 {
             registry_digest: digest("registry"),
             source_evidence_digest: digest("registry-source"),
-            factors: vec![factor_snapshot(0)],
+            factors: vec![factor_snapshot(/*index*/ 0)],
         };
         let candidates = enumerate_factors_audited(&registry, &objective(), &model_profile())
             .unwrap_or_else(|error| panic!("enumeration failed: {error}"));
@@ -232,7 +239,7 @@ mod tests {
             state_digest: candidates.receipt.state_digest,
             model_profile_digest: digest("wrong-model-profile"),
             realization_context_digest: candidates.audit.bindings[0].realization_context_digest,
-            incremental_recursive_utility_q32: FixedQ32::from_raw(100),
+            incremental_recursive_utility_q32: FixedQ32::from_raw(/*raw*/ 100),
             downside_q32: FixedQ32::ZERO,
             confidence_interval: confidence(),
             causal_support_digest: digest("causal-support"),
@@ -272,12 +279,18 @@ mod tests {
             .collect::<Vec<_>>();
         let prices = factor_ids
             .iter()
-            .map(|factor_id| price(factor_id.as_str(), 10, 1))
+            .map(|factor_id| price(factor_id.as_str(), /*gain*/ 10, /*token_cost*/ 1))
             .collect::<Vec<_>>();
         let graph = graph(factor_ids, Vec::new());
         let pricing = pricing_batch(graph.candidate_set_digest, prices);
-        let result = select_portfolio_audited(&pricing, &graph, &budget(16, 16))
-            .unwrap_or_else(|error| panic!("portfolio selection failed: {error}"));
+        let result = select_portfolio_audited(
+            &pricing,
+            &graph,
+            &budget(
+                /*maximum_selected_factors*/ 16, /*token_budget*/ 16,
+            ),
+        )
+        .unwrap_or_else(|error| panic!("portfolio selection failed: {error}"));
 
         assert_eq!(result.receipt.factor_ids.len(), 16);
         assert_eq!(result.receipt.factor_ids[0], id("factor:000"));
@@ -299,16 +312,26 @@ mod tests {
         let graph = graph(factor_ids, constraints);
         let pricing = pricing_batch(
             graph.candidate_set_digest,
-            vec![price("factor:000", 100, 1), price("factor:001", -1, 1)],
+            vec![
+                price("factor:000", /*gain*/ 100, /*token_cost*/ 1),
+                price("factor:001", /*gain*/ -1, /*token_cost*/ 1),
+            ],
         );
-        let result = select_portfolio_audited(&pricing, &graph, &budget(2, 2))
-            .unwrap_or_else(|error| panic!("portfolio selection failed: {error}"));
+        let result = select_portfolio_audited(
+            &pricing,
+            &graph,
+            &budget(/*maximum_selected_factors*/ 2, /*token_budget*/ 2),
+        )
+        .unwrap_or_else(|error| panic!("portfolio selection failed: {error}"));
 
         assert_eq!(
             result.receipt.factor_ids,
             vec![id("factor:001"), id("factor:000")]
         );
-        assert_eq!(result.receipt.expected_utility_q32, FixedQ32::from_raw(99));
+        assert_eq!(
+            result.receipt.expected_utility_q32,
+            FixedQ32::from_raw(/*raw*/ 99)
+        );
     }
 
     #[test]
@@ -329,9 +352,16 @@ mod tests {
         let graph = graph(factor_ids, constraints);
         let pricing = pricing_batch(
             graph.candidate_set_digest,
-            vec![price("factor:000", 10, 1), price("factor:001", 10, 1)],
+            vec![
+                price("factor:000", /*gain*/ 10, /*token_cost*/ 1),
+                price("factor:001", /*gain*/ 10, /*token_cost*/ 1),
+            ],
         );
-        let result = select_portfolio_audited(&pricing, &graph, &budget(2, 2));
+        let result = select_portfolio_audited(
+            &pricing,
+            &graph,
+            &budget(/*maximum_selected_factors*/ 2, /*token_budget*/ 2),
+        );
         assert!(matches!(result, Err(PolicyError::RequiresCycle(_))));
     }
 
@@ -353,9 +383,16 @@ mod tests {
         let graph = graph(factor_ids, constraints);
         let pricing = pricing_batch(
             graph.candidate_set_digest,
-            vec![price("factor:000", 10, 1), price("factor:001", 10, 1)],
+            vec![
+                price("factor:000", /*gain*/ 10, /*token_cost*/ 1),
+                price("factor:001", /*gain*/ 10, /*token_cost*/ 1),
+            ],
         );
-        let result = select_portfolio_audited(&pricing, &graph, &budget(2, 2));
+        let result = select_portfolio_audited(
+            &pricing,
+            &graph,
+            &budget(/*maximum_selected_factors*/ 2, /*token_budget*/ 2),
+        );
         assert_eq!(
             result,
             Err(PolicyError::UnsatisfiableConstraintGraph(
@@ -373,7 +410,10 @@ mod tests {
             complete_eligible_set_digest: digest("complete-set"),
             omitted_count: 7,
             model_profile_digest: digest("model-profile"),
-            receipts: vec![price("factor:000", 10, 1), price("factor:001", -5, 1)],
+            receipts: vec![
+                price("factor:000", /*gain*/ 10, /*token_cost*/ 1),
+                price("factor:001", /*gain*/ -5, /*token_cost*/ 1),
+            ],
             audit_entries: Vec::new(),
             unavailable: vec![PromptUnavailablePricingV1 {
                 factor_id: id("factor:002"),
@@ -381,8 +421,12 @@ mod tests {
             }],
             batch_digest: digest("pricing-batch"),
         };
-        let result = select_portfolio_audited(&pricing, &graph, &budget(2, 2))
-            .unwrap_or_else(|error| panic!("portfolio selection failed: {error}"));
+        let result = select_portfolio_audited(
+            &pricing,
+            &graph,
+            &budget(/*maximum_selected_factors*/ 2, /*token_budget*/ 2),
+        )
+        .unwrap_or_else(|error| panic!("portfolio selection failed: {error}"));
 
         assert_eq!(result.audit.omitted_count, 7);
         assert_eq!(result.audit.unavailable_pricing_count, 1);
@@ -414,7 +458,7 @@ mod tests {
             candidate_set_digest: digest("candidate-set"),
             factor_ids: vec![id("factor:000")],
             interaction_digest: digest("interaction"),
-            expected_utility_q32: FixedQ32::from_raw(10),
+            expected_utility_q32: FixedQ32::from_raw(/*raw*/ 10),
             total_token_upper_bound: 1,
             valid_until_unix_ms: 100,
         };
@@ -433,7 +477,7 @@ mod tests {
             registry_digest: digest("registry"),
             model_profile_digest: digest("model-profile"),
             observed_at_unix_ms: 99,
-            wait_value_q32: FixedQ32::from_raw(5),
+            wait_value_q32: FixedQ32::from_raw(/*raw*/ 5),
         };
         let decision = exercise(&portfolio, &boundary, &state)
             .unwrap_or_else(|error| panic!("exercise failed: {error}"));

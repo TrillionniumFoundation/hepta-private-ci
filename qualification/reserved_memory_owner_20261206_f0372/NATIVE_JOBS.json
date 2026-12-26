@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.r7.native-jobs.v1",
+  "host": "desktop",
+  "jobs": {
+    "probe": "1a24a22e3e1-e37d-130d5",
+    "install": "1a24a2772c2-e37d-13104",
+    "bazel_overlay": "1a24a2d02dd-e37d-13128",
+    "format_before": "1a24a2d34b5-e37d-1312b",
+    "test": "1a24a2d9b71-e37d-13130",
+    "fix": "1a24a380533-e37d-1317e",
+    "restore_unowned": "1a24a3de67c-e37d-131bb",
+    "final_format_lock_refused": "1a24a3e3820-e37d-131c6",
+    "lock_observation": "1a24a401315-e37d-131d2",
+    "source_only_final_format": "1a24a403fa7-e37d-131d5"
+  },
+  "transport_notes": [
+    "An initial process-start call using relative executable python3 was rejected before launch; the actual admitted executable was /usr/bin/python3.",
+    "Two read-only native log retrievals encountered remote-helper transport failures; successful retrievals were bound to exact byte lengths, versions and SHA-256. These did not rerun the gates."
+  ]
+}

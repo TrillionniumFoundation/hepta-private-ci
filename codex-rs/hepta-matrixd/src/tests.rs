@@ -61,6 +61,36 @@ struct FakeSnapshot {
 }
 
 impl MatrixAppServerTransport for FakeTransport {
+    fn read_thread(&self, _thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread> {
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "unscripted history read".to_string(),
+            ))
+        })
+    }
+
+    fn list_turns(
+        &self,
+        _request: ThreadTurnsListParams,
+    ) -> BridgeFuture<'_, ThreadTurnsListResponse> {
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "unscripted turns read".to_string(),
+            ))
+        })
+    }
+
+    fn list_items(
+        &self,
+        _request: ThreadItemsListParams,
+    ) -> BridgeFuture<'_, ThreadItemsListResponse> {
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "unscripted items read".to_string(),
+            ))
+        })
+    }
+
     fn create_project(&self, request: BridgeProjectCreate) -> BridgeFuture<'_, BridgeProject> {
         Box::pin(async move {
             let mut state = self

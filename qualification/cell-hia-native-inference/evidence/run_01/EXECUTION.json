@@ -1,0 +1,39 @@
+{
+  "RSI": false,
+  "archive_sha256": "e19c186e544cc6d58f02fd7881df7b88720f77dfec3fb0a45583cd95c2819297",
+  "cases_sha256": "8d228c0b93e0c0be71947825c048b1169485da42dbb0413b86d20628d18a95e4",
+  "command": [
+    "python",
+    "-B",
+    "qualification/cell-hia-native-inference/qualify.py",
+    "--frozen-manifest",
+    "qualification/cell-hia-native-inference/PROTOCOL_MANIFEST.json",
+    "--hepta-root",
+    "/workspace/scratch/dbbcea0714cb/hia-credit-compiler-1f42",
+    "--retained-archive",
+    "/workspace/scratch/7434c55bcbc9/hepta-private-ci/qualification/cell-hia-head-learning/evidence/run_01/raw_head_learning_run.tar.gz",
+    "--output",
+    "/workspace/scratch/7434c55bcbc9/native-inference-formal-01"
+  ],
+  "development_native_calls_completed": 16,
+  "development_report_sha256": "3b89524430d8309ca2c2d4f75ba61581746f7cc1e691f75dbf6e86306b9bf1b3",
+  "exit_code": 0,
+  "formal_native_calls_completed": 8986,
+  "formal_report_sha256": "bd87449a0338910cfab681d315f46d613ceb550d04f66476b7b2403f1bc84fcc",
+  "formatter_attempt": {
+    "command": "just fmt",
+    "exit_code": 127,
+    "reason": "just not installed on this host",
+    "rust_files_changed": false
+  },
+  "production_adoption": false,
+  "retained_observations_are_new_holdout": false,
+  "schema": "hepta.cell.native-inference-execution.v1",
+  "source_freeze": {
+    "frozen_manifest_sha256": "496fc67ddf4c7de54f52c18f31bf2f92a4364d23b1fd8e93de688369842dbd60",
+    "publication_reported_by_parent_before_formal_run": true,
+    "source_checkout_observed_by_runner": "616e2c1794badfeca74f1a612eef00a3b04f12ad",
+    "source_commit": "616e2c1794badfeca74f1a612eef00a3b04f12ad",
+    "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/616e2c1794badfeca74f1a612eef00a3b04f12ad"
+  }
+}

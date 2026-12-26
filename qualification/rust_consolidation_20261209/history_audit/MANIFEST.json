@@ -1,0 +1,344 @@
+{
+  "schema": "hepta.frozen-branch-audit-package.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "classificationBase": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "auditedCandidate": "9f59e0e4c8f5c122941a1bfcbca45eb2bf713dca",
+  "snapshot_sha256": "c11c994c644e8ff854c6792eba19a603be4bab5e0262ecbbef158e095b8d7a95",
+  "audit_script_sha256": "5caf94e2e94cf0c79a26e3dea258631f6f91add5e5c2024df6b86c3385393a4e",
+  "part_limit_bytes": 368640,
+  "packaged_at_utc": "2026-12-09T11:52:46.636115+00:00",
+  "datasets": [
+    {
+      "logical_name": "audit_history.py",
+      "source_bytes": 14586,
+      "source_sha256": "5caf94e2e94cf0c79a26e3dea258631f6f91add5e5c2024df6b86c3385393a4e",
+      "storage_encoding": "identity",
+      "stored_bytes": 14586,
+      "stored_sha256": "5caf94e2e94cf0c79a26e3dea258631f6f91add5e5c2024df6b86c3385393a4e",
+      "parts": [
+        {
+          "path": "scripts/audit_history.py",
+          "bytes": 14586,
+          "sha256": "5caf94e2e94cf0c79a26e3dea258631f6f91add5e5c2024df6b86c3385393a4e"
+        }
+      ]
+    },
+    {
+      "logical_name": "test_audit_history.py",
+      "source_bytes": 5553,
+      "source_sha256": "40132566bb6ba8ee727cd9d83a80dd2f7dbd8e8b8a35ca4d526b6104f914d75f",
+      "storage_encoding": "identity",
+      "stored_bytes": 5553,
+      "stored_sha256": "40132566bb6ba8ee727cd9d83a80dd2f7dbd8e8b8a35ca4d526b6104f914d75f",
+      "parts": [
+        {
+          "path": "scripts/test_audit_history.py",
+          "bytes": 5553,
+          "sha256": "40132566bb6ba8ee727cd9d83a80dd2f7dbd8e8b8a35ca4d526b6104f914d75f"
+        }
+      ]
+    },
+    {
+      "logical_name": "remote-heads-frozen.tsv",
+      "source_bytes": 754099,
+      "source_sha256": "c11c994c644e8ff854c6792eba19a603be4bab5e0262ecbbef158e095b8d7a95",
+      "storage_encoding": "gzip",
+      "stored_bytes": 281051,
+      "stored_sha256": "0a16b162afcf05ebc27356b623aff2c0ac69c8f9eb94666ead9e5597813c172b",
+      "parts": [
+        {
+          "path": "inputs/frozen-heads.tsv.gz",
+          "bytes": 281051,
+          "sha256": "0a16b162afcf05ebc27356b623aff2c0ac69c8f9eb94666ead9e5597813c172b"
+        }
+      ]
+    },
+    {
+      "logical_name": "history-audit-summary.json",
+      "source_bytes": 1490,
+      "source_sha256": "f6c9aadd5ddb8a76d11d9ca20a951c21f320839c8e029e896ffbf37d7414aed0",
+      "storage_encoding": "identity",
+      "stored_bytes": 1490,
+      "stored_sha256": "f6c9aadd5ddb8a76d11d9ca20a951c21f320839c8e029e896ffbf37d7414aed0",
+      "parts": [
+        {
+          "path": "records/history-audit-summary.json",
+          "bytes": 1490,
+          "sha256": "f6c9aadd5ddb8a76d11d9ca20a951c21f320839c8e029e896ffbf37d7414aed0"
+        }
+      ]
+    },
+    {
+      "logical_name": "direct-evidence-checkpoint.json",
+      "source_bytes": 444,
+      "source_sha256": "c4464129f194709cb4e2801e3c5dc0588ebfaf5e138b1cbae88bd9e70ed0d87d",
+      "storage_encoding": "identity",
+      "stored_bytes": 444,
+      "stored_sha256": "c4464129f194709cb4e2801e3c5dc0588ebfaf5e138b1cbae88bd9e70ed0d87d",
+      "parts": [
+        {
+          "path": "records/direct-evidence-checkpoint.json",
+          "bytes": 444,
+          "sha256": "c4464129f194709cb4e2801e3c5dc0588ebfaf5e138b1cbae88bd9e70ed0d87d"
+        }
+      ]
+    },
+    {
+      "logical_name": "history-excluded-branches.json",
+      "source_bytes": 146768,
+      "source_sha256": "3bdaee3c4816b116c5ce280a88d119e4180f01e2ffe891c2687ceb7307749507",
+      "storage_encoding": "identity",
+      "stored_bytes": 146768,
+      "stored_sha256": "3bdaee3c4816b116c5ce280a88d119e4180f01e2ffe891c2687ceb7307749507",
+      "parts": [
+        {
+          "path": "records/protected-branches.json",
+          "bytes": 146768,
+          "sha256": "3bdaee3c4816b116c5ce280a88d119e4180f01e2ffe891c2687ceb7307749507"
+        }
+      ]
+    },
+    {
+      "logical_name": "candidate-reachable-branches.json",
+      "source_bytes": 98674,
+      "source_sha256": "1f2e3aa12a248989f7b0349d9a62ddb932d672b7d9ed97662b7944a13f83651b",
+      "storage_encoding": "identity",
+      "stored_bytes": 98674,
+      "stored_sha256": "1f2e3aa12a248989f7b0349d9a62ddb932d672b7d9ed97662b7944a13f83651b",
+      "parts": [
+        {
+          "path": "records/candidate-reachable-branches.json",
+          "bytes": 98674,
+          "sha256": "1f2e3aa12a248989f7b0349d9a62ddb932d672b7d9ed97662b7944a13f83651b"
+        }
+      ]
+    },
+    {
+      "logical_name": "history-branch-classification.json",
+      "source_bytes": 9906147,
+      "source_sha256": "b229cc67cddcbcee33369037bffec9f63b326e436bf139cf923f701fb559bebe",
+      "storage_encoding": "gzip",
+      "stored_bytes": 865812,
+      "stored_sha256": "5129e0b7bb06c47dbbf79d23dc978b66f170851e3dfdf692a9ecf5a2ec5b724d",
+      "parts": [
+        {
+          "path": "payload/history-branch-classification.json.gz.part-001",
+          "bytes": 368640,
+          "sha256": "daf56b5e21578cc1516be62a758b47d6c07f076ad156f6938c13771abea69b86"
+        },
+        {
+          "path": "payload/history-branch-classification.json.gz.part-002",
+          "bytes": 368640,
+          "sha256": "1f773286b94b8da57e22dbca6d9b4ed16c4b4446cd22ad24cd24e2af921c6e6b"
+        },
+        {
+          "path": "payload/history-branch-classification.json.gz.part-003",
+          "bytes": 128532,
+          "sha256": "e2525525362b212f0671deb5ae00593bbb1bcd959428721d6a5912eacd4f3c7e"
+        }
+      ]
+    },
+    {
+      "logical_name": "ordinary-rust-coverage-ranking.json",
+      "source_bytes": 1662300,
+      "source_sha256": "0ea02204cc35afd694c4423ed0ea9381b8d7f8a84f540960a39204a99fc73bd7",
+      "storage_encoding": "gzip",
+      "stored_bytes": 244463,
+      "stored_sha256": "cb4677459b0bb3fc7950144c057998093c66eb1cd3dd3b4df2dd6c3d529a68a5",
+      "parts": [
+        {
+          "path": "payload/ordinary-rust-coverage-ranking.json.gz",
+          "bytes": 244463,
+          "sha256": "cb4677459b0bb3fc7950144c057998093c66eb1cd3dd3b4df2dd6c3d529a68a5"
+        }
+      ]
+    },
+    {
+      "logical_name": "greedy-independent-coverage.json",
+      "source_bytes": 3458,
+      "source_sha256": "37a69758d2edb8ae51fcf495f655c9364edeba156c952d4460658e0c03ea7c65",
+      "storage_encoding": "identity",
+      "stored_bytes": 3458,
+      "stored_sha256": "37a69758d2edb8ae51fcf495f655c9364edeba156c952d4460658e0c03ea7c65",
+      "parts": [
+        {
+          "path": "records/greedy-independent-coverage.json",
+          "bytes": 3458,
+          "sha256": "37a69758d2edb8ae51fcf495f655c9364edeba156c952d4460658e0c03ea7c65"
+        }
+      ]
+    },
+    {
+      "logical_name": "exclusive-graph.txt.gz",
+      "source_bytes": 1302750,
+      "source_sha256": "bf9134ccc279df50effd044fd92ce059eabb5f9b62b0efa652e914caa045c4e2",
+      "storage_encoding": "identity",
+      "stored_bytes": 1302750,
+      "stored_sha256": "bf9134ccc279df50effd044fd92ce059eabb5f9b62b0efa652e914caa045c4e2",
+      "parts": [
+        {
+          "path": "payload/exclusive-graph.txt.gz.part-001",
+          "bytes": 368640,
+          "sha256": "400177390f02aa72c5c48676fc68a6c5d642e166a5db4d0d9207ed31d6b4db94"
+        },
+        {
+          "path": "payload/exclusive-graph.txt.gz.part-002",
+          "bytes": 368640,
+          "sha256": "319e815504e29b52ebbabcf2e3eeb3daa170174e6c500debface8d60ea6ef951"
+        },
+        {
+          "path": "payload/exclusive-graph.txt.gz.part-003",
+          "bytes": 368640,
+          "sha256": "5da66a6e2c7eea98de192d11c7fa487b33385a23d50b9d36dbee9f9933a0142f"
+        },
+        {
+          "path": "payload/exclusive-graph.txt.gz.part-004",
+          "bytes": 196830,
+          "sha256": "30739760581c97336037dbe18a173896d40e1b3b89dd0c7eedad28327d13eba3"
+        }
+      ]
+    },
+    {
+      "logical_name": "direct-commit-evidence.jsonl.gz",
+      "source_bytes": 1775216,
+      "source_sha256": "f86e2fccf29d65f3e1e698bf72bcce3d7e4eff5a654c9f0efb7a317aa5abad6a",
+      "storage_encoding": "identity",
+      "stored_bytes": 1775216,
+      "stored_sha256": "f86e2fccf29d65f3e1e698bf72bcce3d7e4eff5a654c9f0efb7a317aa5abad6a",
+      "parts": [
+        {
+          "path": "payload/direct-commit-evidence.jsonl.gz.part-001",
+          "bytes": 368640,
+          "sha256": "949fca510105133f9091957a3d6825e22b4fb9bdf44d67e32c72542c81960d29"
+        },
+        {
+          "path": "payload/direct-commit-evidence.jsonl.gz.part-002",
+          "bytes": 368640,
+          "sha256": "a99aba2445d9beefb47fe54b16d062093b37c81eadefc988469e5e3a3ad99fd1"
+        },
+        {
+          "path": "payload/direct-commit-evidence.jsonl.gz.part-003",
+          "bytes": 368640,
+          "sha256": "e40544f6d452d7982b04f8f83ea3001faad7a06cbceee37145f1411761ff55af"
+        },
+        {
+          "path": "payload/direct-commit-evidence.jsonl.gz.part-004",
+          "bytes": 368640,
+          "sha256": "ea42017fd88fbc81752ccd856dcad0aa3fa8b48b2738bdbdd5d65cbb4315ab0d"
+        },
+        {
+          "path": "payload/direct-commit-evidence.jsonl.gz.part-005",
+          "bytes": 300656,
+          "sha256": "9a5a78f6c1b210bca383db09fa4c338f178c5adfdb3496a5ece4165a88846b0b"
+        }
+      ]
+    },
+    {
+      "logical_name": "hia-path-events.jsonl.gz",
+      "source_bytes": 252360,
+      "source_sha256": "264f0ffbd5c162ae8d1973824fd957b77ba2ed70687816c9cab3b5d77215fd23",
+      "storage_encoding": "identity",
+      "stored_bytes": 252360,
+      "stored_sha256": "264f0ffbd5c162ae8d1973824fd957b77ba2ed70687816c9cab3b5d77215fd23",
+      "parts": [
+        {
+          "path": "payload/protected-path-events.jsonl.gz",
+          "bytes": 252360,
+          "sha256": "264f0ffbd5c162ae8d1973824fd957b77ba2ed70687816c9cab3b5d77215fd23"
+        }
+      ]
+    },
+    {
+      "logical_name": "audit-run.log",
+      "source_bytes": 14772,
+      "source_sha256": "b95ac38fe08cd7b9fd4c75e04c3c968f9ffb57ee8bd8cb7f73678384a0793039",
+      "storage_encoding": "identity",
+      "stored_bytes": 14772,
+      "stored_sha256": "b95ac38fe08cd7b9fd4c75e04c3c968f9ffb57ee8bd8cb7f73678384a0793039",
+      "parts": [
+        {
+          "path": "records/audit-run.log",
+          "bytes": 14772,
+          "sha256": "b95ac38fe08cd7b9fd4c75e04c3c968f9ffb57ee8bd8cb7f73678384a0793039"
+        }
+      ]
+    },
+    {
+      "logical_name": "history-audit-regression.log",
+      "source_bytes": 1871,
+      "source_sha256": "cc47c123685d64d1032f11d03f6e8cd9ee53a40bff6e7ed425fdca52153dff5c",
+      "storage_encoding": "identity",
+      "stored_bytes": 1871,
+      "stored_sha256": "cc47c123685d64d1032f11d03f6e8cd9ee53a40bff6e7ed425fdca52153dff5c",
+      "parts": [
+        {
+          "path": "records/history-audit-regression.log",
+          "bytes": 1871,
+          "sha256": "cc47c123685d64d1032f11d03f6e8cd9ee53a40bff6e7ed425fdca52153dff5c"
+        }
+      ]
+    },
+    {
+      "logical_name": "diff-tree.stderr",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storage_encoding": "identity",
+      "stored_bytes": 0,
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parts": [
+        {
+          "path": "records/diff-tree.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "logical_name": "previous-branch-classification.json",
+      "source_bytes": 8843367,
+      "source_sha256": "92b4abdce2fd5e9bd6e2c4254d46fb2d8c0c4365eb644c69233ceb565995013b",
+      "storage_encoding": "gzip",
+      "stored_bytes": 716072,
+      "stored_sha256": "5ae7e6aee2791f3b36a15c416aab2788937cf8b8af1d6a3a06ab5b13006cdccd",
+      "parts": [
+        {
+          "path": "inputs/previous-branch-classification.json.gz.part-001",
+          "bytes": 368640,
+          "sha256": "37415bdf5933661960243cde1dbae341dd8b9b4f0bca744fc4afeaa1f671454c"
+        },
+        {
+          "path": "inputs/previous-branch-classification.json.gz.part-002",
+          "bytes": 347432,
+          "sha256": "91fb8c723b46a10c7ebdba439f3c943832dd9a1aa385beb59173a07e1562cb5c"
+        }
+      ]
+    },
+    {
+      "logical_name": "previous-inventory-branches.py",
+      "source_bytes": 2726,
+      "source_sha256": "1798cf92791f9bae8b7ba1dc0c32f60d4f56a669befb69d883cc18813cb8606f",
+      "storage_encoding": "identity",
+      "stored_bytes": 2726,
+      "stored_sha256": "1798cf92791f9bae8b7ba1dc0c32f60d4f56a669befb69d883cc18813cb8606f",
+      "parts": [
+        {
+          "path": "scripts/previous-inventory-branches.py",
+          "bytes": 2726,
+          "sha256": "1798cf92791f9bae8b7ba1dc0c32f60d4f56a669befb69d883cc18813cb8606f"
+        }
+      ]
+    }
+  ],
+  "support_files": [
+    {
+      "path": "restore_evidence.py",
+      "bytes": 2495,
+      "sha256": "0ed4226a2cc10855c200695a96625dec0b15ac8abe1d76f5b2e83e1e74b3d3ed"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6202,
+      "sha256": "4d8850318e99678094d90ffb22c088bb0a5515caddc27e06e10601f0ccffa0cc"
+    }
+  ]
+}

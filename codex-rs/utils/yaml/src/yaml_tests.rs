@@ -1,5 +1,7 @@
 use super::from_slice;
+use super::from_slice_with_strict_tags;
 use super::from_str;
+use super::from_str_with_strict_tags;
 use super::scalar_mapping;
 use super::validate;
 use pretty_assertions::assert_eq;
@@ -113,4 +115,33 @@ fn typed_manifests_and_utf8_slices_share_the_same_parser() {
     assert_eq!(from_slice::<Manifest>(input.as_bytes()).unwrap(), expected);
     assert!(from_slice::<Manifest>(&[0xff, 0xfe]).is_err());
     assert!(from_str::<Manifest>("name: demo\ndescription: [wrong]").is_err());
+}
+
+#[test]
+fn strict_typed_metadata_preserves_standard_tags_and_anchors() {
+    for (input, description) in [
+        ("name: &name demo\ndescription: *name\n", "demo"),
+        ("name: demo\ndescription: !!str 0123\n", "0123"),
+        ("name: demo\ndescription: !!binary aGVsbG8=\n", "aGVsbG8="),
+    ] {
+        let expected = Manifest {
+            name: "demo".to_string(),
+            description: description.to_string(),
+        };
+        assert_eq!(
+            from_str_with_strict_tags::<Manifest>(input).unwrap(),
+            expected
+        );
+        assert_eq!(
+            from_slice_with_strict_tags::<Manifest>(input.as_bytes()).unwrap(),
+            expected
+        );
+    }
+}
+
+#[test]
+fn strict_typed_metadata_rejects_unsupported_application_tags() {
+    let input = "name: demo\ndescription: !local ordinary text\n";
+    assert!(from_str_with_strict_tags::<Manifest>(input).is_err());
+    assert!(from_slice_with_strict_tags::<Manifest>(input.as_bytes()).is_err());
 }

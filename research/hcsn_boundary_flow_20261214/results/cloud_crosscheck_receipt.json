@@ -1,0 +1,1406 @@
+{
+  "schema": "hcsn.confined-flow.cloud-crosscheck.receipt.v1",
+  "request_id": "hcsn-confined-flow-crosscheck-20261214-v1",
+  "scientific_objective": "Independent Torch FP64 SSP trajectory and gradient crosscheck plus bounded execution cost measurement for the newly derived confined-flow method.",
+  "distinct_from_existing_request": "hcsn-adaptive-field-gpu-20261214-v1",
+  "state": "COLLECTED",
+  "observed_at_utc": "2026-12-14T11:29:31.581354+00:00",
+  "requested_provider": "kaggle",
+  "requested_account": "sunfo",
+  "requested_accelerator": "T4",
+  "requested_timeout_seconds": 300,
+  "source": {
+    "path": "<rog-home>/HeptaRuntimeTasks/hcsn-confined-flow-crosscheck-20261214-v1/source.py",
+    "sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+    "bytes": 29396,
+    "frozen": true,
+    "staged": true
+  },
+  "artifacts": [
+    "confined_flow_crosscheck.cuda.progress.jsonl",
+    "confined_flow_crosscheck.json"
+  ],
+  "plan_executed": true,
+  "execute_calls": 1,
+  "allocation_observed": true,
+  "numerical_result": null,
+  "latest_official_readiness": {
+    "command": [
+      "hepta-compute",
+      "evaluate",
+      "--provider",
+      "kaggle",
+      "--account",
+      "sunfo",
+      "--accelerator",
+      "T4",
+      "--timeout",
+      "300",
+      "--json"
+    ],
+    "exit_code": 0,
+    "observed_at": "2026-12-14T11:29:31.581354+00:00",
+    "result": {
+      "ok": true,
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "sunfo",
+            "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T11:29:31.568127+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T11:29:24.107883+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "T4",
+              "eligible": true,
+              "remaining_seconds": 108000
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          }
+        ],
+        "elapsed_seconds": 7.461,
+        "observed_at": "2026-12-14T11:29:31.568516+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    },
+    "stderr_bytes": 0
+  },
+  "deployed_contract": {
+    "schema": "hcsn.compute.deployed-source-contract.v1",
+    "checked_at_utc": "2026-12-14T11:29:31.581354+00:00",
+    "official_launcher_sha256": "66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef",
+    "release": "v12-colab-live-capacity-6660",
+    "bootstrap_sha256": "ae5ea9b7292b89d06993d4e3d587d276255a3feb308b41be4b37bd88355a5aff",
+    "deployed_source_files": [
+      {
+        "name": "hepta_compute_adoption.py",
+        "size": 24507,
+        "sha256": "b4251002dccb3721c02baed34bf8308fe78b8bb88e8fb594ca2ea0ca619d86e3"
+      },
+      {
+        "name": "hepta_compute_base.py",
+        "size": 114926,
+        "sha256": "c718f2d067d634e6aa930d93ecf136fe3c93c601945487aae9eaaf134e559b2b"
+      },
+      {
+        "name": "kaggle_jobs.py",
+        "size": 70039,
+        "sha256": "b3611eeef6624952ac0ec6b655e08dcb2ef9b757f12229dc16e060dcd4a14931"
+      },
+      {
+        "name": "kaggle_adoption_target.py",
+        "size": 20435,
+        "sha256": "0e9463facb2ec917bf862876a21d4a3f6bc12fb9e1708f600c643750a359773a"
+      }
+    ],
+    "source": {
+      "absolute_regular_file": true,
+      "symlink_allowed": false,
+      "encoding": "UTF-8",
+      "maximum_bytes": 2097152,
+      "wrapped_source_maximum_bytes": 2097152,
+      "nonempty": true,
+      "references": [
+        "hepta_compute_adoption.py:79-104",
+        "hepta_compute_base.py:675-712",
+        "kaggle_jobs.py:116-138"
+      ]
+    },
+    "request_id": {
+      "pattern": "[A-Za-z0-9][A-Za-z0-9_.-]{0,63}",
+      "reference": "hepta_compute_base.py:30"
+    },
+    "timeout_seconds": {
+      "minimum": 1,
+      "maximum": 43200,
+      "reference": "hepta_compute_adoption.py:93-94"
+    },
+    "artifacts": {
+      "safe_relative_posix": true,
+      "max_name_utf8_bytes": 512,
+      "repeatable_flag": "--artifact",
+      "reserved_manifest": "hepta-execution-manifest.json",
+      "current_working_directory_must_be_unchanged": true,
+      "all_expected_outputs_required": true,
+      "regular_files_only": true,
+      "references": [
+        "hepta_compute_base.py:130-135",
+        "hepta_compute_base.py:615-673"
+      ]
+    },
+    "collection": {
+      "default_maximum_bytes": 67108864,
+      "completed_target_adoption_limit_bytes": 65536,
+      "adoption_limit_not_applied_to_targetless_route": true,
+      "references": [
+        "hepta_compute_adoption.py:159-164",
+        "hepta_compute_adoption.py:288-316",
+        "hepta_compute_adoption.py:341-346"
+      ]
+    },
+    "frozen_intent_fields": [
+      "source_sha256",
+      "timeout",
+      "accelerator",
+      "requested_provider",
+      "requested_account",
+      "artifacts",
+      "kaggle_internet",
+      "kaggle_private"
+    ],
+    "output_integrity": "Official wrapper creates a manifest with each output relative path, byte size and SHA256 after the source completes, verifies expected artifacts and unchanged cwd.",
+    "source_inspection_controller": {
+      "job_id": "1a27450035a-10ced-18955",
+      "request_digest": "4db6ddcf75f59f9804a4d14ecd8a6a0fda8e31f827510552bbdaf99c49d36a52",
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true
+    },
+    "new_task_readiness": {
+      "command": [
+        "hepta-compute",
+        "evaluate",
+        "--provider",
+        "kaggle",
+        "--account",
+        "sunfo",
+        "--accelerator",
+        "T4",
+        "--timeout",
+        "300",
+        "--json"
+      ],
+      "exit_code": 0,
+      "observed_at": "2026-12-14T11:29:31.581354+00:00",
+      "result": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "sunfo",
+              "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+              "authenticated": true,
+              "blockers": [],
+              "completed_at": "2026-12-14T11:29:31.568127+00:00",
+              "notebook_scope_ready": false,
+              "observed_at": "2026-12-14T11:29:24.107883+00:00",
+              "provider": "kaggle",
+              "ready": true,
+              "resource": {
+                "accelerator": "T4",
+                "eligible": true,
+                "remaining_seconds": 108000
+              },
+              "submission_ready": true,
+              "submission_route": "SaveKernel.targetless-new-title.v1"
+            }
+          ],
+          "elapsed_seconds": 7.461,
+          "observed_at": "2026-12-14T11:29:31.568516+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      },
+      "stderr_bytes": 0
+    }
+  },
+  "preparation_procedure": [
+    "Wait for parent-provided immutable standalone source, SHA256 and expected bytes; verify locally.",
+    "Create only the isolated task directory. Stage source through a create-only operation, refusing different existing bytes and all symlinks; read back SHA256. No science executes during staging.",
+    "Invoke the official launcher plan with the exact request, sunfo, Kaggle, T4, timeout 300, source path and artifact name, without --internet or external input references.",
+    "Inspect the plan and pin provider/account, request digest, provision key, source SHA256, artifact list, timeout, private visibility and disabled network.",
+    "After parent authorizes the frozen payload, invoke execute once. If the result is unknown, retain the same request and use official inspect/collect only.",
+    "Read collected bytes only from paths returned by the official collector; verify artifact size/hash and declared device/dtype before evaluating scientific gates.",
+    "If the official independent new request is refused, preserve the exact refusal; use the already available ROG Torch CPU environment for a separately identified CPU-only crosscheck."
+  ],
+  "expected_result_fields": [
+    "source_sha256",
+    "method_revision",
+    "reference_inputs_sha256",
+    "torch_version",
+    "device_type",
+    "device_name",
+    "dtype",
+    "trajectory_errors",
+    "gradient_errors",
+    "positivity_and_mass",
+    "wall_seconds",
+    "pass"
+  ],
+  "fallback": {
+    "host": "rog",
+    "python": "<rog-home>/.venvs/rocm10/bin/python",
+    "device": "cpu",
+    "executed": false
+  },
+  "old_request_replayed": false,
+  "mac_used": false,
+  "readiness_controller": {
+    "job_id": "1a274507f5a-10ced-1896d",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "request_digest": "ccf1310460ce1e0cedc8702867f355dbeb4859fcfbfeac4cdf6a14b58a5c1fa5"
+  },
+  "source_stage": {
+    "source_path": "<rog-home>/HeptaRuntimeTasks/hcsn-confined-flow-crosscheck-20261214-v1/source.py",
+    "created": true,
+    "bytes": 29396,
+    "sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+    "source_executed": false
+  },
+  "plan_observation": {
+    "action": "plan",
+    "exit_code": 0,
+    "observed_at": "2026-12-14T11:35:44.025559+00:00",
+    "result": {
+      "ok": true,
+      "result": {
+        "account": "sunfo",
+        "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+        "created_at": "2026-12-14T11:35:43.959606+00:00",
+        "digest": "a146f9667de9f1c64b6b363e6aeefa846041ad18afb18bb1cb599bb676abadcf",
+        "effects": {},
+        "evaluation": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "sunfo",
+              "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+              "authenticated": true,
+              "blockers": [],
+              "completed_at": "2026-12-14T11:35:43.951791+00:00",
+              "notebook_scope_ready": false,
+              "observed_at": "2026-12-14T11:35:38.150972+00:00",
+              "provider": "kaggle",
+              "ready": true,
+              "resource": {
+                "accelerator": "T4",
+                "eligible": true,
+                "remaining_seconds": 108000
+              },
+              "submission_ready": true,
+              "submission_route": "SaveKernel.targetless-new-title.v1"
+            }
+          ],
+          "elapsed_seconds": 5.801,
+          "observed_at": "2026-12-14T11:35:43.951983+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        },
+        "events": [
+          {
+            "at": "2026-12-14T11:35:43.959618+00:00",
+            "event": "planned"
+          }
+        ],
+        "execution_configuration": {
+          "network": "disabled",
+          "visibility": "private_notebook"
+        },
+        "execution_source": {
+          "manifest_name": "hepta-execution-manifest.json",
+          "original_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+          "path": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/execution.py",
+          "protocol": "kaggle-execution-manifest-v1",
+          "sha256": "8feedf6518b0df2772e2b816292374340e46a0fe1a733cb8cf13f1161582ae53"
+        },
+        "intent": {
+          "accelerator": "T4",
+          "artifacts": [
+            "confined_flow_crosscheck.cuda.progress.jsonl",
+            "confined_flow_crosscheck.json"
+          ],
+          "kaggle_internet": false,
+          "kaggle_private": true,
+          "requested_account": "sunfo",
+          "requested_provider": "kaggle",
+          "source_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+          "timeout": 300
+        },
+        "lease_until": 1797249043.9596167,
+        "provider": "kaggle",
+        "provider_request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+        "provision_key": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+        "receipts": {},
+        "request_id": "hcsn-confined-flow-crosscheck-20261214-v1",
+        "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+        "schema": "hepta-compute-job-v1",
+        "source": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/source.py",
+        "state": "PLANNED",
+        "updated_at": "2026-12-14T11:35:43.959614+00:00"
+      }
+    },
+    "stderr_bytes": 0
+  },
+  "execute_controller": {
+    "job_id": "1a27456c75b-10ced-18a14",
+    "request_digest": "772ab1e5d65d0d2f79a4d6fd0663c483332aa0565f290f026feb6759aec1d8e7",
+    "state": "submitted_to_local_controller"
+  },
+  "execute_observations": [
+    {
+      "action": "inspect",
+      "exit_code": 0,
+      "observed_at": "2026-12-14T11:36:15.970984+00:00",
+      "result": {
+        "ok": true,
+        "result": {
+          "account": "sunfo",
+          "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+          "created_at": "2026-12-14T11:35:43.959606+00:00",
+          "digest": "a146f9667de9f1c64b6b363e6aeefa846041ad18afb18bb1cb599bb676abadcf",
+          "effects": {},
+          "evaluation": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "sunfo",
+                "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+                "authenticated": true,
+                "blockers": [],
+                "completed_at": "2026-12-14T11:35:43.951791+00:00",
+                "notebook_scope_ready": false,
+                "observed_at": "2026-12-14T11:35:38.150972+00:00",
+                "provider": "kaggle",
+                "ready": true,
+                "resource": {
+                  "accelerator": "T4",
+                  "eligible": true,
+                  "remaining_seconds": 108000
+                },
+                "submission_ready": true,
+                "submission_route": "SaveKernel.targetless-new-title.v1"
+              }
+            ],
+            "elapsed_seconds": 5.801,
+            "observed_at": "2026-12-14T11:35:43.951983+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          },
+          "events": [
+            {
+              "at": "2026-12-14T11:35:43.959618+00:00",
+              "event": "planned"
+            }
+          ],
+          "execution_configuration": {
+            "network": "disabled",
+            "visibility": "private_notebook"
+          },
+          "execution_source": {
+            "manifest_name": "hepta-execution-manifest.json",
+            "original_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "path": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/execution.py",
+            "protocol": "kaggle-execution-manifest-v1",
+            "sha256": "8feedf6518b0df2772e2b816292374340e46a0fe1a733cb8cf13f1161582ae53"
+          },
+          "intent": {
+            "accelerator": "T4",
+            "artifacts": [
+              "confined_flow_crosscheck.cuda.progress.jsonl",
+              "confined_flow_crosscheck.json"
+            ],
+            "kaggle_internet": false,
+            "kaggle_private": true,
+            "requested_account": "sunfo",
+            "requested_provider": "kaggle",
+            "source_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "timeout": 300
+          },
+          "lease_until": 1797249043.9596167,
+          "provider": "kaggle",
+          "provider_request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "provision_key": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "receipts": {},
+          "request_id": "hcsn-confined-flow-crosscheck-20261214-v1",
+          "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+          "schema": "hepta-compute-job-v1",
+          "source": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/source.py",
+          "state": "PLANNED",
+          "updated_at": "2026-12-14T11:35:43.959614+00:00"
+        }
+      },
+      "stderr_bytes": 0
+    },
+    {
+      "action": "binding_checks",
+      "checks": {
+        "request": true,
+        "digest": true,
+        "provider": true,
+        "account": true,
+        "provision": true,
+        "state": true,
+        "no_effects": true,
+        "source": true,
+        "accelerator": true,
+        "timeout": true,
+        "artifacts": true,
+        "private": true,
+        "network": true
+      },
+      "execute_calls_about_to_issue": 1
+    },
+    {
+      "action": "execute",
+      "exit_code": 0,
+      "observed_at": "2026-12-14T11:36:51.189272+00:00",
+      "result": {
+        "ok": true,
+        "result": {
+          "account": "sunfo",
+          "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+          "created_at": "2026-12-14T11:35:43.959606+00:00",
+          "digest": "a146f9667de9f1c64b6b363e6aeefa846041ad18afb18bb1cb599bb676abadcf",
+          "effects": {
+            "submit": {
+              "at": "2026-12-14T11:36:18.909378+00:00",
+              "status": "confirmed"
+            }
+          },
+          "evaluation": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "sunfo",
+                "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+                "authenticated": true,
+                "blockers": [],
+                "completed_at": "2026-12-14T11:35:43.951791+00:00",
+                "notebook_scope_ready": false,
+                "observed_at": "2026-12-14T11:35:38.150972+00:00",
+                "provider": "kaggle",
+                "ready": true,
+                "resource": {
+                  "accelerator": "T4",
+                  "eligible": true,
+                  "remaining_seconds": 108000
+                },
+                "submission_ready": true,
+                "submission_route": "SaveKernel.targetless-new-title.v1"
+              }
+            ],
+            "elapsed_seconds": 5.801,
+            "observed_at": "2026-12-14T11:35:43.951983+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          },
+          "events": [
+            {
+              "at": "2026-12-14T11:35:43.959618+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-12-14T11:36:16.067362+00:00",
+              "event": "execution_claimed"
+            },
+            {
+              "at": "2026-12-14T11:36:18.909408+00:00",
+              "event": "effect_intent_persisted",
+              "stage": "submit"
+            },
+            {
+              "at": "2026-12-14T11:36:29.984036+00:00",
+              "event": "effect_response_received",
+              "stage": "submit"
+            },
+            {
+              "at": "2026-12-14T11:36:51.156748+00:00",
+              "event": "observed_original_binding"
+            }
+          ],
+          "execution_configuration": {
+            "network": "disabled",
+            "visibility": "private_notebook"
+          },
+          "execution_source": {
+            "manifest_name": "hepta-execution-manifest.json",
+            "original_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "path": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/execution.py",
+            "protocol": "kaggle-execution-manifest-v1",
+            "sha256": "8feedf6518b0df2772e2b816292374340e46a0fe1a733cb8cf13f1161582ae53"
+          },
+          "intent": {
+            "accelerator": "T4",
+            "artifacts": [
+              "confined_flow_crosscheck.cuda.progress.jsonl",
+              "confined_flow_crosscheck.json"
+            ],
+            "kaggle_internet": false,
+            "kaggle_private": true,
+            "requested_account": "sunfo",
+            "requested_provider": "kaggle",
+            "source_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "timeout": 300
+          },
+          "lease_until": 0,
+          "provider": "kaggle",
+          "provider_request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "provision_key": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "receipts": {
+            "observation": {
+              "event_count": 6,
+              "identity_verified": true,
+              "input_digest": "d807f348e60d5d29098e0025a389718eb825964642446b2c14f758bab21223c5",
+              "kernel_id": 152088617,
+              "kernel_session_id": null,
+              "notebook_ref": "fosun1/hepta-hc-0ce09026f2c1597-e59d35ae09ac40edbc302d66",
+              "notebook_version": 1,
+              "remote_effect_unknown": false,
+              "remote_state": "RUNNING",
+              "remote_submission_state": "ACKNOWLEDGED",
+              "request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+              "schema": "hepta-kaggle-job-v1",
+              "submission_state": "ACCEPTED",
+              "updated_at": "2026-12-14T11:36:51.084319+00:00"
+            },
+            "submit": {
+              "event_count": 5,
+              "identity_verified": false,
+              "input_digest": "d807f348e60d5d29098e0025a389718eb825964642446b2c14f758bab21223c5",
+              "kernel_id": 152088617,
+              "kernel_session_id": null,
+              "notebook_ref": "fosun1/hepta-hc-0ce09026f2c1597-e59d35ae09ac40edbc302d66",
+              "notebook_version": 1,
+              "remote_effect_unknown": false,
+              "remote_state": "UNKNOWN",
+              "remote_submission_state": "ACKNOWLEDGED",
+              "request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+              "schema": "hepta-kaggle-job-v1",
+              "submission_state": "ACCEPTED",
+              "updated_at": "2026-12-14T11:36:29.906304+00:00"
+            }
+          },
+          "request_id": "hcsn-confined-flow-crosscheck-20261214-v1",
+          "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+          "schema": "hepta-compute-job-v1",
+          "source": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/source.py",
+          "state": "RUNNING",
+          "updated_at": "2026-12-14T11:36:51.156725+00:00"
+        }
+      },
+      "stderr_bytes": 0
+    },
+    {
+      "action": "inspect",
+      "exit_code": 0,
+      "observed_at": "2026-12-14T11:37:30.306660+00:00",
+      "result": {
+        "ok": true,
+        "result": {
+          "account": "sunfo",
+          "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+          "created_at": "2026-12-14T11:35:43.959606+00:00",
+          "digest": "a146f9667de9f1c64b6b363e6aeefa846041ad18afb18bb1cb599bb676abadcf",
+          "effects": {
+            "submit": {
+              "at": "2026-12-14T11:36:18.909378+00:00",
+              "status": "confirmed"
+            }
+          },
+          "evaluation": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "sunfo",
+                "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+                "authenticated": true,
+                "blockers": [],
+                "completed_at": "2026-12-14T11:35:43.951791+00:00",
+                "notebook_scope_ready": false,
+                "observed_at": "2026-12-14T11:35:38.150972+00:00",
+                "provider": "kaggle",
+                "ready": true,
+                "resource": {
+                  "accelerator": "T4",
+                  "eligible": true,
+                  "remaining_seconds": 108000
+                },
+                "submission_ready": true,
+                "submission_route": "SaveKernel.targetless-new-title.v1"
+              }
+            ],
+            "elapsed_seconds": 5.801,
+            "observed_at": "2026-12-14T11:35:43.951983+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          },
+          "events": [
+            {
+              "at": "2026-12-14T11:35:43.959618+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-12-14T11:36:16.067362+00:00",
+              "event": "execution_claimed"
+            },
+            {
+              "at": "2026-12-14T11:36:18.909408+00:00",
+              "event": "effect_intent_persisted",
+              "stage": "submit"
+            },
+            {
+              "at": "2026-12-14T11:36:29.984036+00:00",
+              "event": "effect_response_received",
+              "stage": "submit"
+            },
+            {
+              "at": "2026-12-14T11:36:51.156748+00:00",
+              "event": "observed_original_binding"
+            },
+            {
+              "at": "2026-12-14T11:37:30.248625+00:00",
+              "event": "observed_original_binding"
+            }
+          ],
+          "execution_configuration": {
+            "network": "disabled",
+            "visibility": "private_notebook"
+          },
+          "execution_source": {
+            "manifest_name": "hepta-execution-manifest.json",
+            "original_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "path": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/execution.py",
+            "protocol": "kaggle-execution-manifest-v1",
+            "sha256": "8feedf6518b0df2772e2b816292374340e46a0fe1a733cb8cf13f1161582ae53"
+          },
+          "intent": {
+            "accelerator": "T4",
+            "artifacts": [
+              "confined_flow_crosscheck.cuda.progress.jsonl",
+              "confined_flow_crosscheck.json"
+            ],
+            "kaggle_internet": false,
+            "kaggle_private": true,
+            "requested_account": "sunfo",
+            "requested_provider": "kaggle",
+            "source_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "timeout": 300
+          },
+          "lease_until": 0,
+          "outcome": {
+            "accelerator_execution_verification": "requires_task_specific_artifact",
+            "accelerator_requested": "T4",
+            "compute_succeeded": false,
+            "provider_terminal_state": "ERROR"
+          },
+          "provider": "kaggle",
+          "provider_request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "provision_key": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "receipts": {
+            "observation": {
+              "event_count": 7,
+              "identity_verified": true,
+              "input_digest": "d807f348e60d5d29098e0025a389718eb825964642446b2c14f758bab21223c5",
+              "kernel_id": 152088617,
+              "kernel_session_id": null,
+              "notebook_ref": "fosun1/hepta-hc-0ce09026f2c1597-e59d35ae09ac40edbc302d66",
+              "notebook_version": 1,
+              "remote_effect_unknown": false,
+              "remote_state": "ERROR",
+              "remote_submission_state": "ACKNOWLEDGED",
+              "request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+              "schema": "hepta-kaggle-job-v1",
+              "submission_state": "ACCEPTED",
+              "updated_at": "2026-12-14T11:37:30.156972+00:00"
+            },
+            "submit": {
+              "event_count": 5,
+              "identity_verified": false,
+              "input_digest": "d807f348e60d5d29098e0025a389718eb825964642446b2c14f758bab21223c5",
+              "kernel_id": 152088617,
+              "kernel_session_id": null,
+              "notebook_ref": "fosun1/hepta-hc-0ce09026f2c1597-e59d35ae09ac40edbc302d66",
+              "notebook_version": 1,
+              "remote_effect_unknown": false,
+              "remote_state": "UNKNOWN",
+              "remote_submission_state": "ACKNOWLEDGED",
+              "request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+              "schema": "hepta-kaggle-job-v1",
+              "submission_state": "ACCEPTED",
+              "updated_at": "2026-12-14T11:36:29.906304+00:00"
+            }
+          },
+          "request_id": "hcsn-confined-flow-crosscheck-20261214-v1",
+          "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+          "schema": "hepta-compute-job-v1",
+          "source": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/source.py",
+          "state": "REMOTE_TERMINAL",
+          "updated_at": "2026-12-14T11:37:30.248592+00:00"
+        }
+      },
+      "stderr_bytes": 0
+    }
+  ],
+  "collect_observations": [
+    {
+      "action": "collect",
+      "exit_code": 0,
+      "observed_at": "2026-12-14T11:38:27.726843+00:00",
+      "result": {
+        "ok": true,
+        "result": {
+          "account": "sunfo",
+          "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+          "created_at": "2026-12-14T11:35:43.959606+00:00",
+          "digest": "a146f9667de9f1c64b6b363e6aeefa846041ad18afb18bb1cb599bb676abadcf",
+          "effects": {
+            "submit": {
+              "at": "2026-12-14T11:36:18.909378+00:00",
+              "status": "confirmed"
+            }
+          },
+          "evaluation": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "sunfo",
+                "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+                "authenticated": true,
+                "blockers": [],
+                "completed_at": "2026-12-14T11:35:43.951791+00:00",
+                "notebook_scope_ready": false,
+                "observed_at": "2026-12-14T11:35:38.150972+00:00",
+                "provider": "kaggle",
+                "ready": true,
+                "resource": {
+                  "accelerator": "T4",
+                  "eligible": true,
+                  "remaining_seconds": 108000
+                },
+                "submission_ready": true,
+                "submission_route": "SaveKernel.targetless-new-title.v1"
+              }
+            ],
+            "elapsed_seconds": 5.801,
+            "observed_at": "2026-12-14T11:35:43.951983+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          },
+          "events": [
+            {
+              "at": "2026-12-14T11:35:43.959618+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-12-14T11:36:16.067362+00:00",
+              "event": "execution_claimed"
+            },
+            {
+              "at": "2026-12-14T11:36:18.909408+00:00",
+              "event": "effect_intent_persisted",
+              "stage": "submit"
+            },
+            {
+              "at": "2026-12-14T11:36:29.984036+00:00",
+              "event": "effect_response_received",
+              "stage": "submit"
+            },
+            {
+              "at": "2026-12-14T11:36:51.156748+00:00",
+              "event": "observed_original_binding"
+            },
+            {
+              "at": "2026-12-14T11:37:30.248625+00:00",
+              "event": "observed_original_binding"
+            },
+            {
+              "at": "2026-12-14T11:38:22.574396+00:00",
+              "event": "observed_original_binding"
+            },
+            {
+              "at": "2026-12-14T11:38:27.698640+00:00",
+              "event": "artifacts_verified_and_retained"
+            },
+            {
+              "at": "2026-12-14T11:38:27.703299+00:00",
+              "event": "complete_and_resources_reconciled"
+            }
+          ],
+          "execution_configuration": {
+            "network": "disabled",
+            "visibility": "private_notebook"
+          },
+          "execution_source": {
+            "manifest_name": "hepta-execution-manifest.json",
+            "original_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "path": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/execution.py",
+            "protocol": "kaggle-execution-manifest-v1",
+            "sha256": "8feedf6518b0df2772e2b816292374340e46a0fe1a733cb8cf13f1161582ae53"
+          },
+          "intent": {
+            "accelerator": "T4",
+            "artifacts": [
+              "confined_flow_crosscheck.cuda.progress.jsonl",
+              "confined_flow_crosscheck.json"
+            ],
+            "kaggle_internet": false,
+            "kaggle_private": true,
+            "requested_account": "sunfo",
+            "requested_provider": "kaggle",
+            "source_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "timeout": 300
+          },
+          "lease_until": 0,
+          "outcome": {
+            "accelerator_execution_verification": "requires_task_specific_artifact",
+            "accelerator_requested": "T4",
+            "compute_succeeded": false,
+            "provider_terminal_state": "ERROR"
+          },
+          "outputs": {
+            "directory": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/outputs",
+            "files": [],
+            "logs": {
+              "stdout": {
+                "bytes": 1044,
+                "complete": true,
+                "path": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/outputs/logs/stdout.log",
+                "provider_snapshot_sha256": "39b245f82174a2176f3197857a7e6b62c2dc4ecd070b9ef8c73cfc1a8f38b9a6",
+                "redacted": false,
+                "sha256": "39b245f82174a2176f3197857a7e6b62c2dc4ecd070b9ef8c73cfc1a8f38b9a6"
+              }
+            },
+            "missing_expected_artifacts": [
+              "confined_flow_crosscheck.cuda.progress.jsonl",
+              "confined_flow_crosscheck.json"
+            ]
+          },
+          "provider": "kaggle",
+          "provider_request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "provision_key": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "receipts": {
+            "observation": {
+              "event_count": 8,
+              "identity_verified": true,
+              "input_digest": "d807f348e60d5d29098e0025a389718eb825964642446b2c14f758bab21223c5",
+              "kernel_id": 152088617,
+              "kernel_session_id": null,
+              "notebook_ref": "fosun1/hepta-hc-0ce09026f2c1597-e59d35ae09ac40edbc302d66",
+              "notebook_version": 1,
+              "remote_effect_unknown": false,
+              "remote_state": "ERROR",
+              "remote_submission_state": "ACKNOWLEDGED",
+              "request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+              "schema": "hepta-kaggle-job-v1",
+              "submission_state": "ACCEPTED",
+              "updated_at": "2026-12-14T11:38:22.486009+00:00"
+            },
+            "submit": {
+              "event_count": 5,
+              "identity_verified": false,
+              "input_digest": "d807f348e60d5d29098e0025a389718eb825964642446b2c14f758bab21223c5",
+              "kernel_id": 152088617,
+              "kernel_session_id": null,
+              "notebook_ref": "fosun1/hepta-hc-0ce09026f2c1597-e59d35ae09ac40edbc302d66",
+              "notebook_version": 1,
+              "remote_effect_unknown": false,
+              "remote_state": "UNKNOWN",
+              "remote_submission_state": "ACKNOWLEDGED",
+              "request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+              "schema": "hepta-kaggle-job-v1",
+              "submission_state": "ACCEPTED",
+              "updated_at": "2026-12-14T11:36:29.906304+00:00"
+            }
+          },
+          "request_id": "hcsn-confined-flow-crosscheck-20261214-v1",
+          "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+          "schema": "hepta-compute-job-v1",
+          "source": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/source.py",
+          "state": "COLLECTED",
+          "updated_at": "2026-12-14T11:38:27.703283+00:00"
+        }
+      },
+      "stderr_bytes": 0
+    },
+    {
+      "action": "inspect",
+      "exit_code": 0,
+      "observed_at": "2026-12-14T11:38:27.839574+00:00",
+      "result": {
+        "ok": true,
+        "result": {
+          "account": "sunfo",
+          "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+          "created_at": "2026-12-14T11:35:43.959606+00:00",
+          "digest": "a146f9667de9f1c64b6b363e6aeefa846041ad18afb18bb1cb599bb676abadcf",
+          "effects": {
+            "submit": {
+              "at": "2026-12-14T11:36:18.909378+00:00",
+              "status": "confirmed"
+            }
+          },
+          "evaluation": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "sunfo",
+                "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+                "authenticated": true,
+                "blockers": [],
+                "completed_at": "2026-12-14T11:35:43.951791+00:00",
+                "notebook_scope_ready": false,
+                "observed_at": "2026-12-14T11:35:38.150972+00:00",
+                "provider": "kaggle",
+                "ready": true,
+                "resource": {
+                  "accelerator": "T4",
+                  "eligible": true,
+                  "remaining_seconds": 108000
+                },
+                "submission_ready": true,
+                "submission_route": "SaveKernel.targetless-new-title.v1"
+              }
+            ],
+            "elapsed_seconds": 5.801,
+            "observed_at": "2026-12-14T11:35:43.951983+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          },
+          "events": [
+            {
+              "at": "2026-12-14T11:35:43.959618+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-12-14T11:36:16.067362+00:00",
+              "event": "execution_claimed"
+            },
+            {
+              "at": "2026-12-14T11:36:18.909408+00:00",
+              "event": "effect_intent_persisted",
+              "stage": "submit"
+            },
+            {
+              "at": "2026-12-14T11:36:29.984036+00:00",
+              "event": "effect_response_received",
+              "stage": "submit"
+            },
+            {
+              "at": "2026-12-14T11:36:51.156748+00:00",
+              "event": "observed_original_binding"
+            },
+            {
+              "at": "2026-12-14T11:37:30.248625+00:00",
+              "event": "observed_original_binding"
+            },
+            {
+              "at": "2026-12-14T11:38:22.574396+00:00",
+              "event": "observed_original_binding"
+            },
+            {
+              "at": "2026-12-14T11:38:27.698640+00:00",
+              "event": "artifacts_verified_and_retained"
+            },
+            {
+              "at": "2026-12-14T11:38:27.703299+00:00",
+              "event": "complete_and_resources_reconciled"
+            }
+          ],
+          "execution_configuration": {
+            "network": "disabled",
+            "visibility": "private_notebook"
+          },
+          "execution_source": {
+            "manifest_name": "hepta-execution-manifest.json",
+            "original_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "path": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/execution.py",
+            "protocol": "kaggle-execution-manifest-v1",
+            "sha256": "8feedf6518b0df2772e2b816292374340e46a0fe1a733cb8cf13f1161582ae53"
+          },
+          "intent": {
+            "accelerator": "T4",
+            "artifacts": [
+              "confined_flow_crosscheck.cuda.progress.jsonl",
+              "confined_flow_crosscheck.json"
+            ],
+            "kaggle_internet": false,
+            "kaggle_private": true,
+            "requested_account": "sunfo",
+            "requested_provider": "kaggle",
+            "source_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+            "timeout": 300
+          },
+          "lease_until": 0,
+          "outcome": {
+            "accelerator_execution_verification": "requires_task_specific_artifact",
+            "accelerator_requested": "T4",
+            "compute_succeeded": false,
+            "provider_terminal_state": "ERROR"
+          },
+          "outputs": {
+            "directory": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/outputs",
+            "files": [],
+            "logs": {
+              "stdout": {
+                "bytes": 1044,
+                "complete": true,
+                "path": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/outputs/logs/stdout.log",
+                "provider_snapshot_sha256": "39b245f82174a2176f3197857a7e6b62c2dc4ecd070b9ef8c73cfc1a8f38b9a6",
+                "redacted": false,
+                "sha256": "39b245f82174a2176f3197857a7e6b62c2dc4ecd070b9ef8c73cfc1a8f38b9a6"
+              }
+            },
+            "missing_expected_artifacts": [
+              "confined_flow_crosscheck.cuda.progress.jsonl",
+              "confined_flow_crosscheck.json"
+            ]
+          },
+          "provider": "kaggle",
+          "provider_request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "provision_key": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+          "receipts": {
+            "observation": {
+              "event_count": 8,
+              "identity_verified": true,
+              "input_digest": "d807f348e60d5d29098e0025a389718eb825964642446b2c14f758bab21223c5",
+              "kernel_id": 152088617,
+              "kernel_session_id": null,
+              "notebook_ref": "fosun1/hepta-hc-0ce09026f2c1597-e59d35ae09ac40edbc302d66",
+              "notebook_version": 1,
+              "remote_effect_unknown": false,
+              "remote_state": "ERROR",
+              "remote_submission_state": "ACKNOWLEDGED",
+              "request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+              "schema": "hepta-kaggle-job-v1",
+              "submission_state": "ACCEPTED",
+              "updated_at": "2026-12-14T11:38:22.486009+00:00"
+            },
+            "submit": {
+              "event_count": 5,
+              "identity_verified": false,
+              "input_digest": "d807f348e60d5d29098e0025a389718eb825964642446b2c14f758bab21223c5",
+              "kernel_id": 152088617,
+              "kernel_session_id": null,
+              "notebook_ref": "fosun1/hepta-hc-0ce09026f2c1597-e59d35ae09ac40edbc302d66",
+              "notebook_version": 1,
+              "remote_effect_unknown": false,
+              "remote_state": "UNKNOWN",
+              "remote_submission_state": "ACKNOWLEDGED",
+              "request_id": "hc-0ce09026f2c15976d7c189b23c314431334aff5d",
+              "schema": "hepta-kaggle-job-v1",
+              "submission_state": "ACCEPTED",
+              "updated_at": "2026-12-14T11:36:29.906304+00:00"
+            }
+          },
+          "request_id": "hcsn-confined-flow-crosscheck-20261214-v1",
+          "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+          "schema": "hepta-compute-job-v1",
+          "source": "<rog-home>/.local/state/hepta-compute/jobs/0ce09026f2c15976d7c189b23c314431334aff5d15705d2789e3129bde07b9ef/source.py",
+          "state": "COLLECTED",
+          "updated_at": "2026-12-14T11:38:27.703283+00:00"
+        }
+      },
+      "stderr_bytes": 0
+    }
+  ],
+  "provider_log": {
+    "size": 1044,
+    "sha256": "39b245f82174a2176f3197857a7e6b62c2dc4ecd070b9ef8c73cfc1a8f38b9a6",
+    "text": "[{\"stream_name\":\"stdout\",\"time\":7.724046766,\"data\":\"{\\\"status\\\": \\\"error\\\", \\\"device\\\": \\\"cuda\\\", \\\"passed_cases\\\": null, \\\"total_cases\\\": null, \\\"artifact_sha256\\\": \\\"ae2522a7e151ecf111155ce000e89413096371b83facb1d2dc3744a08ba87cc5\\\"}\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":11.236736784,\"data\":\"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\\\|'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":11.236783694,\"data\":\"  cells[i][c] = re.sub('\\\\\\\\\\\\\\\\\\\\|', '|', cell)\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":11.635934739,\"data\":\"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\\\_'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":11.636069826,\"data\":\"  text = re.sub(r'_', '\\\\_', text) # Escape underscores in display text\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":12.650555377,\"data\":\"[NbConvertApp] Converting notebook __script__.ipynb to html\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":14.114293659,\"data\":\"[NbConvertApp] Writing 326587 bytes to __results__.html\\n\"}\n]"
+  },
+  "collector_contract": {
+    "source_sha256": "c718f2d067d634e6aa930d93ecf136fe3c93c601945487aae9eaaf134e559b2b",
+    "lines": [
+      "1731:     def collect(self, request_id, max_bytes=64 * 1024 * 1024):",
+      "1732:         if not 1 <= max_bytes <= 1024 * 1024 * 1024:",
+      "1733:             raise RouterError(\"INVALID_COLLECTION_BYTE_LIMIT\")",
+      "1734:         with self.store.request_lock(request_id):",
+      "1735:             record = self.store.get(request_id)",
+      "1736:             if record[\"state\"] in TERMINAL:",
+      "1737:                 return record",
+      "1738:             if record[\"state\"] in (\"PLANNED\", \"PREPARING\") and not record[\"effects\"]:",
+      "1739:                 raise RouterError(\"REQUEST_NOT_EXECUTED\", {\"job\": record})",
+      "1740:             with self.store.account_lock(record[\"provider\"], record[\"account\"]):",
+      "1741:                 if self.try_retire_absent_locked(record, max_bytes=max_bytes):",
+      "1742:                     return record",
+      "1743:                 if \"close_unstarted\" in record[\"effects\"]:",
+      "1744:                     return self.cleanup_unstarted(record, observe_only=True)",
+      "1745:                 if record[\"provider\"] == \"colab\" and \"release\" in record[\"effects\"] and record.get(\"outputs\"):",
+      "1746:                     directory = self.verify_retained_outputs(record, max_bytes)",
+      "1747:                     released = record[\"receipts\"].get(\"release\", {})",
+      "1748:                     if released.get(\"phase\") != \"released\":",
+      "1749:                         released = self.call(record, [\"manage\", \"reconcile\", \"--key\", record[\"provision_key\"]])",
+      "1750:                     record[\"receipts\"][\"release\"] = safe_receipt(released)",
+      "1751:                     if released.get(\"phase\") != \"released\":",
+      "1752:                         record[\"state\"] = \"RELEASE_PENDING\"",
+      "1753:                         self.store.save(record, {\"event\": \"resource_release_unconfirmed\"})",
+      "1754:                         return record",
+      "1755:                     record[\"effects\"][\"release\"][\"status\"] = \"confirmed\"",
+      "1756:                     return self.finish_collection(record, directory)",
+      "1757:                 record = self.observe_locked(record)",
+      "1758:                 if record[\"state\"] != \"REMOTE_TERMINAL\":",
+      "1759:                     if record[\"state\"] == \"REJECTED\":",
+      "1760:                         return record",
+      "1761:                     if record[\"provider\"] == \"colab\" and \"allocate\" in record[\"effects\"] and \"run\" not in record[\"effects\"]:",
+      "1762:                         return self.cleanup_unstarted(record)",
+      "1763:                     raise RouterError(\"REMOTE_COMPLETION_UNCONFIRMED\", {\"job\": record})",
+      "1764:                 directory = private_dir(self.store.job_dir(request_id) / \"outputs\")",
+      "1765:                 artifact_directory = private_dir(directory / \"artifacts\")",
+      "1766:                 log_directory = private_dir(directory / \"logs\")",
+      "1767:                 files, logs, missing = [], {}, []",
+      "1768:                 if record[\"provider\"] == \"kaggle\":",
+      "1769:                     logs[\"stdout\"] = self.kaggle_logs(record, log_directory, max_bytes)",
+      "1770:                     if record[\"outcome\"][\"compute_succeeded\"]:",
+      "1771:                         artifact_args = [\"batch\", \"artifacts\", \"--request-id\", record[\"provider_request_id\"],",
+      "1772:                                          \"--max-bytes\", str(max_bytes)]",
+      "1773:                         if record.get(\"execution_source\"):",
+      "1774:                             verified_execution_path(record, Path(record[\"source\"]).read_bytes())",
+      "1775:                             artifact_args += [\"--manifest-name\", KAGGLE_MANIFEST_NAME]",
+      "1776:                         artifacts = self.call(record, artifact_args, timeout=180)",
+      "1777:                         if record.get(\"execution_source\") and (artifacts.get(\"remote_manifest_verified\") is not True",
+      "1778:                                 or artifacts.get(\"remote_manifest_name\") != KAGGLE_MANIFEST_NAME):",
+      "1779:                             raise RouterError(\"EXECUTION_MANIFEST_UNVERIFIED\")",
+      "1780:                     else:",
+      "1781:                         # The adapter intentionally allows artifact retrieval",
+      "1782:                         # only for COMPLETE versions; retain failed-task logs.",
+      "1783:                         artifacts = {\"directory\": str(directory), \"files\": []}",
+      "1784:                     base = Path(artifacts.get(\"directory\", \"\"))",
+      "1785:                     if not base.is_absolute():",
+      "1786:                         raise RouterError(\"ARTIFACT_DIRECTORY_UNVERIFIED\")",
+      "1787:                     total = 0",
+      "1788:                     for entry in artifacts.get(\"files\", []):",
+      "1789:                         name = artifact_name(entry[\"path\"])",
+      "1790:                         path = base / name",
+      "1791:                         if path.resolve().is_relative_to(base.resolve()) is False or path.is_symlink():",
+      "1792:                             raise RouterError(\"ARTIFACT_PATH_UNSAFE\")",
+      "1793:                         payload = path.read_bytes()",
+      "1794:                         total += len(payload)",
+      "1795:                         if total > max_bytes:",
+      "1796:                             raise RouterError(\"ARTIFACT_COLLECTION_LIMIT\")",
+      "1797:                         if len(payload) != entry[\"bytes\"] or digest(payload) != entry[\"sha256\"]:",
+      "1798:                             raise RouterError(\"ARTIFACT_INTEGRITY_MISMATCH\")",
+      "1799:                         target = artifact_directory / name",
+      "1800:                         atomic_write(target, payload)",
+      "1801:                         files.append({\"name\": name, \"path\": str(target), \"bytes\": len(payload), \"sha256\": digest(payload)})",
+      "1802:                     missing = sorted(set(record[\"intent\"][\"artifacts\"]) - {x[\"name\"] for x in files})",
+      "1803:                     if missing and record[\"outcome\"][\"compute_succeeded\"]:",
+      "1804:                         raise RouterError(\"EXPECTED_ARTIFACT_MISSING\", {\"names\": missing})",
+      "1805:                 else:",
+      "1806:                     job_id = record[\"adapter_job_id\"]",
+      "1807:                     for stream in (\"stdout\", \"stderr\"):",
+      "1808:                         chunks = []",
+      "1809:                         offset = 0",
+      "1810:                         for _ in range(1024):",
+      "1811:                             chunk = self.call(record, self.colab_args(record, \"read\", \"--job-id\", job_id, \"--stream\", stream,",
+      "1812:                                                                      \"--offset\", str(offset), \"--limit\", \"16384\"))",
+      "1813:                             if chunk.get(\"verified\") is not True:",
+      "1814:                                 raise RouterError(\"LOG_INTEGRITY_UNVERIFIED\")",
+      "1815:                             try:",
+      "1816:                                 raw = base64.b64decode(chunk.get(\"data_base64\", \"\"), validate=True)",
+      "1817:                             except (ValueError, TypeError):",
+      "1818:                                 raise RouterError(\"LOG_BYTES_INVALID\") from None",
+      "1819:                             if digest(raw) != chunk.get(\"sha256\"):",
+      "1820:                                 raise RouterError(\"LOG_INTEGRITY_MISMATCH\")",
+      "1821:                             chunks.append(raw)",
+      "1822:                             following = chunk.get(\"next_offset\")",
+      "1823:                             if following != offset + len(raw) or sum(map(len, chunks)) > max_bytes:",
+      "1824:                                 raise RouterError(\"LOG_CURSOR_OR_SIZE_INVALID\")",
+      "1825:                             if chunk.get(\"eof\") is True:",
+      "1826:                                 break",
+      "1827:                             if not isinstance(following, int) or following <= offset:",
+      "1828:                                 raise RouterError(\"LOG_CURSOR_STALLED\")",
+      "1829:                             offset = following",
+      "1830:                         else:",
+      "1831:                             raise RouterError(\"LOG_COLLECTION_LIMIT\")",
+      "1832:                         payload = b\"\".join(chunks)",
+      "1833:                         atomic_write(log_directory / (stream + \".log\"), payload)",
+      "1834:                         logs[stream] = {\"path\": str(log_directory / (stream + \".log\")), \"bytes\": len(payload),",
+      "1835:                                         \"sha256\": digest(payload), \"complete\": True}",
+      "1836:                     total = 0",
+      "1837:                     for name in record[\"intent\"][\"artifacts\"]:",
+      "1838:                         entry = record.get(\"artifact_manifest\", {}).get(name)",
+      "1839:                         if entry is None and not record[\"outcome\"][\"compute_succeeded\"]:",
+      "1840:                             missing.append(name)",
+      "1841:                             continue",
+      "1842:                         if not isinstance(entry, dict) or not isinstance(entry.get(\"size\"), int):",
+      "1843:                             raise RouterError(\"ARTIFACT_MANIFEST_UNVERIFIED\")",
+      "1844:                         total += entry[\"size\"]",
+      "1845:                         if total > max_bytes or entry[\"size\"] < 0:",
+      "1846:                             raise RouterError(\"ARTIFACT_COLLECTION_LIMIT\")",
+      "1847:                         target = artifact_directory / name",
+      "1848:                         private_dir(target.parent)",
+      "1849:                         item = self.call(record, self.colab_args(record, \"fetch\", \"--job-id\", job_id, \"--artifact\", name,",
+      "1850:                                                                 \"--destination\", str(target)), timeout=150)",
+      "1851:                         if item.get(\"verified\") is not True or item.get(\"path\") != str(target):",
+      "1852:                             raise RouterError(\"ARTIFACT_INTEGRITY_UNVERIFIED\")",
+      "1853:                         payload = target.read_bytes()",
+      "1854:                         if (len(payload) != item.get(\"size\") or digest(payload) != item.get(\"sha256\")",
+      "1855:                                 or len(payload) != entry[\"size\"] or digest(payload) != entry.get(\"sha256\")):",
+      "1856:                             raise RouterError(\"ARTIFACT_INTEGRITY_MISMATCH\")",
+      "1857:                         actual_total = sum(x[\"bytes\"] for x in files) + len(payload)",
+      "1858:                         if actual_total > max_bytes:",
+      "1859:                             raise RouterError(\"ARTIFACT_COLLECTION_LIMIT\")",
+      "1860:                         files.append({\"name\": name, \"path\": str(target), \"bytes\": len(payload), \"sha256\": digest(payload)})",
+      "1861:                 record[\"outputs\"] = {\"directory\": str(directory), \"files\": files, \"logs\": logs,",
+      "1862:                                      \"missing_expected_artifacts\": missing}",
+      "1863:                 self.store.save(record, {\"event\": \"artifacts_verified_and_retained\"})",
+      "1864:                 if record[\"provider\"] == \"colab\":",
+      "1865:                     if self.try_retire_absent_locked(record, max_bytes=max_bytes):",
+      "1866:                         return record",
+      "1867:                     if record[\"effects\"].get(\"release\", {}).get(\"status\") in (\"started\", \"unknown\"):",
+      "1868:                         released = self.call(record, [\"manage\", \"reconcile\", \"--key\", record[\"provision_key\"]])",
+      "1869:                     else:",
+      "1870:                         if not self.require_colab_ownership(record):",
+      "1871:                             return record",
+      "1872:                         released = self.effect(record, \"release\", [\"manage\", \"release\", \"--key\", record[\"provision_key\"]], timeout=150)",
+      "1873:                     record[\"receipts\"][\"release\"] = safe_receipt(released)",
+      "1874:                     if released.get(\"phase\") != \"released\":",
+      "1875:                         record[\"state\"] = \"RELEASE_PENDING\"",
+      "1876:                         self.store.save(record, {\"event\": \"resource_release_unconfirmed\"})",
+      "1877:                         return record",
+      "1878:                     record[\"effects\"][\"release\"][\"status\"] = \"confirmed\"",
+      "1879:                 return self.finish_collection(record, directory)"
+    ]
+  },
+  "provider_terminal_state": "ERROR",
+  "scientific_status": "ERROR_OBSERVED_DETAILS_NOT_COLLECTABLE",
+  "scientific_pass": null,
+  "artifact_collection_limit": "Official deployed collector retrieves Kaggle artifacts only for COMPLETE versions; ERROR retains logs only.",
+  "science_error_message_observed": false,
+  "expected_artifacts_missing": [
+    "confined_flow_crosscheck.cuda.progress.jsonl",
+    "confined_flow_crosscheck.json"
+  ],
+  "provider_execution_observed": true,
+  "allocation_kind": "Confirmed provider notebook binding; requested accelerator not independently verified",
+  "accelerator_execution_observed": false,
+  "cpu_fallback": {
+    "controller": {
+      "at_unix_ms": 1797248738703,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2745f324f-10ced-18b08",
+      "launch_nonce": "e54896141b0cb39449f0e5b555cf857b",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1866,
+          "stored": 1866
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "previous_failure": {
+      "initial_job": "1a2745b927a-10ced-18aa4",
+      "status": {
+        "at_unix_ms": 1797248496844,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": -6,
+        "job_id": "1a2745b927a-10ced-18aa4",
+        "launch_nonce": "164381b14d5ec7abeff1491aed08ae8f",
+        "log_bytes": {
+          "stderr": {
+            "seen": 205,
+            "stored": 205
+          },
+          "stdout": {
+            "seen": 88,
+            "stored": 88
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stream": {
+        "audit_recorded": true,
+        "job_id": "1a2745b927a-10ced-18aa4",
+        "stderr": {
+          "bytes_hex": "46313231342030363a34313a33352e3638303937382031313734353735206167656e742e6370703a3230385d2053657175656e636520272d312720696e204849505f56495349424c455f444556494345533d2d31206e6f74207265636f676e697a65642e20457870656374656420646576696365206f7264696e616c206f72204750552d58585820776865726520585858206973207468652068657861646563696d616c20555549440a2a2a2a20436865636b206661696c75726520737461636b2074726163653a202a2a2a0a",
+          "eof": true,
+          "next_offset": 205,
+          "offset": 0,
+          "size": 205,
+          "text": "F1214 06:41:35.680978 1174575 agent.cpp:208] Sequence '-1' in HIP_VISIBLE_DEVICES=-1 not recognized. Expected device ordinal or GPU-XXX where XXX is the hexadecimal UUID\n*** Check failure stack trace: ***\n"
+        },
+        "stdout": {
+          "bytes_hex": "7b22636865636b706f696e74223a20227365747570222c2022646576696365223a2022637075222c20226e616d65223a206e756c6c2c2022706173736564223a206e756c6c2c20227365636f6e6473223a206e756c6c7d0a",
+          "eof": true,
+          "next_offset": 88,
+          "offset": 0,
+          "size": 88,
+          "text": "{\"checkpoint\": \"setup\", \"device\": \"cpu\", \"name\": null, \"passed\": null, \"seconds\": null}\n"
+        }
+      },
+      "source_sha256": "b12dd8c591bdb2f75eea695d6358a4ebf114bd0f1beeb3f5ec4f7d46172c3178",
+      "cause": "Assistant-added HIP_VISIBLE_DEVICES=-1 is invalid for this installed ROCm runtime; no science gate was completed in this attempt."
+    },
+    "unknown_mkdir": {
+      "initial": {
+        "automatic_retry": false,
+        "job_id": "1a2745c9810-10ced-18ac5",
+        "outcome": "unknown",
+        "reconcile_via": "process_status",
+        "state": "launch_unknown",
+        "status_authoritative": false
+      },
+      "job_id": "1a2745c9810-10ced-18ac5",
+      "same_key_recovery": true,
+      "observed_directory_absent": true
+    },
+    "files": [
+      {
+        "name": "confined_flow_crosscheck.json",
+        "sha256": "bbd648c28d433626f917b2b94ed2a11826ca750ababb55dd4b92b3404e9b6876",
+        "bytes": 23852
+      },
+      {
+        "name": "confined_flow_crosscheck.cpu.progress.jsonl",
+        "sha256": "3b275b4118d763034c2b6196a09ae9e83cc3a21815f7d943388558309cecc294",
+        "bytes": 42701
+      }
+    ],
+    "scientific_status": "pass"
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "schema": "hcsn-r19-bounded-recovery-verification-v1",
+  "status": "PASS_PREPARATION",
+  "scientific_execution": "NOT_RUN",
+  "scope": "Offline exact-source and evidence restoration; no numerical audit, optimization, native compilation or campaign execution",
+  "checks": {
+    "default_check_has_zero_writes": true,
+    "pinned_source_and_cache_complete": true,
+    "transport_complete": true,
+    "isolated_recovery_succeeded": true,
+    "all_frozen_bindings_match": true,
+    "native_original_bytes_restored": true,
+    "import_and_cli_ready": true,
+    "existing_destination_refused_unchanged": true,
+    "repository_destination_refused": true,
+    "changed_source_refused_before_write": true,
+    "continuous_negatives_preserved": true,
+    "original_sources_unchanged": true,
+    "no_bytecode_cache_created": true,
+    "write_count_exact": true,
+    "compiler_not_silently_adapted": true,
+    "no_scientific_campaign": true
+  },
+  "source_hashes": {
+    "replay_recovery.py": "68be8541371a7ecec7f69db4f372746f1dca66a7255cd203aaa99775f1186450",
+    "replay_sources_manifest.json": "24015c3721c655b54f6d01ef708eea579da59f774e1b2278b309f38a18b53916",
+    "replay_sources.json": "bcb75ecd06b8dc6c129c41e40e5894e762b45b4d18c89feccb7ed081d0974751"
+  },
+  "component_source_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+  "dependency_commit": "b25601c9bae257ffb651c8f9354fc380d8333f38",
+  "protected_main_files": 102,
+  "original_source_hashes": {
+    "experiments/hcsn_unknown_generator_r19_20261101/ACCEPTANCE.json": "e8f3c7bbfa4255ee41bed2c3a2d01c6273c9ada5d505af315c1de321690b0a32",
+    "experiments/hcsn_unknown_generator_r19_20261101/ARTIFACT_MANIFEST.json": "10937e02474b54f34ad576789e54919a51272301bbc653452cb4026665024e6d",
+    "experiments/hcsn_unknown_generator_r19_20261101/AUDIT_PREPARE_REFERENCE.json": "c6ddef3fc7fdd0278a3518e5237df004247d96f6758db751d8e2e8214977fa59",
+    "experiments/hcsn_unknown_generator_r19_20261101/AUDIT_REFERENCE.json": "10ff945242f7b46a1e76dd0951d3d246b27aeacd9606e382e6c1946fcbaaf290",
+    "experiments/hcsn_unknown_generator_r19_20261101/AUDIT_STATISTICS.json": "8d70d611ea3a57fa3c20402fcb864e79bc1e0556da15ffe3bde936413b7e827b",
+    "experiments/hcsn_unknown_generator_r19_20261101/CALIBRATION_PUBLICATION.json": "34fc207deb6566d26ab7335f846cbe8b7558f788595c3193c10f75c70ae7f8c9",
+    "experiments/hcsn_unknown_generator_r19_20261101/CONFIRM_PROCESS_RECEIPT.json": "3af7cbb9c29950c2a481c37b76d4f621d84328c8d6e2b160b63158386b3fd1ab",
+    "experiments/hcsn_unknown_generator_r19_20261101/DEPENDENCY_IDENTITIES.json": "e6feed76f39f428b31b2967fdc57bc7d3796a036f885dfb3174ee4a68ea4a13b",
+    "experiments/hcsn_unknown_generator_r19_20261101/ENGINEERING_CHECKS.json": "59853e54a8f638ef2427ed46ef7cbbebb7def85c73c2e88a5d4b6ee33be845a7",
+    "experiments/hcsn_unknown_generator_r19_20261101/EVIDENCE_TRANSPORT.json": "3cfaffc544355d524dc67d1ecf4935b949b4f7e325fae28ed7658c4587404f5b",
+    "experiments/hcsn_unknown_generator_r19_20261101/EXACT_DEPENDENCY_PREPARATION_REPLAY.json": "547ba9e41203f283e0415b0be91010f9926e6d090db9e95be1ea073ea5b8c49e",
+    "experiments/hcsn_unknown_generator_r19_20261101/LAUNCH_OBSERVED_CALIBRATION_PUBLICATION.json": "041c85e75fcb0f1a0704e99e6145ead04b907f05408fd27de7606e80d0370823",
+    "experiments/hcsn_unknown_generator_r19_20261101/POSTCALIBRATION_FREEZE.json": "b8694bddc670cddb9f93e7df68e189fed62769a2ca6b0da549c6813a9e44fd95",
+    "experiments/hcsn_unknown_generator_r19_20261101/PREPARE_PROCESS_RECEIPT.json": "6686525e3649cdcb94b6b09ae58a068efb5b1bb95a4f5a521bc8dedcb8500ede",
+    "experiments/hcsn_unknown_generator_r19_20261101/REPORT_ZH.md": "158ab35e0058efab9229fc28eb961b15cf8c28075cd6e52283288b73822d8fde",
+    "experiments/hcsn_unknown_generator_r19_20261101/REPRODUCE.md": "195d72bd25aa8979545e92d4e56f58dd5acd594f42fb37a0b3e0e0173142880e",
+    "experiments/hcsn_unknown_generator_r19_20261101/SOURCE_FREEZE.json": "c57ed9a893b402e89adadb05bb37d379f127fdb2c2de383c7f4369cbceff534d",
+    "experiments/hcsn_unknown_generator_r19_20261101/SOURCE_PUBLICATION.json": "ccde35716e6350c2ea23f440694959605df88fe14760db64c1f338a1060df493",
+    "experiments/hcsn_unknown_generator_r19_20261101/TRANSPORT.md": "dea10d69cc060d43e9999514908624fcb33c738a3c6326ac17b70922e9391b03",
+    "experiments/hcsn_unknown_generator_r19_20261101/TRANSPORT_ROUNDTRIP.json": "4a52e4d5d21339b9f9b493ea4653bd8a3a2ae50a2778b2a337622a6ed9f9c3ca",
+    "experiments/hcsn_unknown_generator_r19_20261101/audit_reference.py": "40a5078b1e1a94e07a7a1a68d63567f41d77ec36b8172c94f6b302c32cefed93",
+    "experiments/hcsn_unknown_generator_r19_20261101/audit_statistics.py": "689516af060de4bd8e897f7150e6004a378ae3003fd84fffca91a47eb6ae8586",
+    "experiments/hcsn_unknown_generator_r19_20261101/campaign.py": "9f4e509d5e16d25c26e0c4edb46620c5432a113f999c16ee0b14441fc119c032",
+    "experiments/hcsn_unknown_generator_r19_20261101/model.py": "0cd514d56236a57c95bbf7d5b88f40111f9423e92cbcb8240f150176a9969563",
+    "experiments/hcsn_unknown_generator_r19_20261101/protocol.json": "57e46aad627710e3f359e54868fcc2a762f7fd4402d8f176b1737f4e3b189570",
+    "experiments/hcsn_unknown_generator_r19_20261101/restore_evidence.py": "19c2d6e5bbad29881c0c39eb6b8b74d0824d76e066795743d811d2770bcb452a",
+    "experiments/hcsn_unknown_generator_r19_20261101/transport/0000.part": "efb2cba33eb4e33c2998ba9fc01e515c43bd652edf6b4937cdafe2c4d9fbd0d6",
+    "experiments/hcsn_unknown_generator_r19_20261101/transport/0001.part": "85b69505b5c3b58102c060fbd5653f939bef98f5eea6c77c0b8141c72e5fb09c",
+    "experiments/hcsn_unknown_generator_r19_20261101/transport/0002.part": "3db8e4b66190e416d52e13acebddc9f8962970069c596a952e3191723ed57a89",
+    "experiments/hcsn_unknown_generator_r19_20261101/world.py": "637c8edad714426a33eb4cea1f58f7508077041ed34151dbda407539e6ebccc9",
+    "tools/hcsn/continuous_task_r19_20261101/ACCEPTANCE.json": "761095aa69879fb7f36d668f9126a52b056ecc388418f6c1222cf57d87d77cbc",
+    "tools/hcsn/continuous_task_r19_20261101/ARTIFACT_MANIFEST.json": "4ff8b1f47aec7f92dd7b17cb1c0eb5e2c4d92617c69d532a161bb462563f3c3a",
+    "tools/hcsn/continuous_task_r19_20261101/CONFIRMATION.json": "9ff7d3c4ac6d7a1ac4b3764e5d194b03e0122de17fb7ed515fa2c430de011003",
+    "tools/hcsn/continuous_task_r19_20261101/CONFIRMATION.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hcsn/continuous_task_r19_20261101/CONFIRMATION.stdout.log": "9407da9086a408eb8572c243911789f8520cecf9647311dd4b881e043293ab1f",
+    "tools/hcsn/continuous_task_r19_20261101/CONFIRMATION_PROCESS.json": "d0d0d2699157abcd5682bf091944746a2835f8a8a59f27dafe96c5346ba5855d",
+    "tools/hcsn/continuous_task_r19_20261101/DERIVATION.md": "14f9f2cbf612d9b85a373e12c3220cce3a7b50a65063f66b535c697dcd067be0",
+    "tools/hcsn/continuous_task_r19_20261101/DEVELOPMENT_01.json": "396b63433998a0e0091efff5ff2f0fc75b9b591f83c67cdea483b9a16c9483e1",
+    "tools/hcsn/continuous_task_r19_20261101/DEVELOPMENT_AUDIT.json": "d474da7b782e6152243f92b8035ac6acf6a06f9ecdc0d8c96be2657dfce290b7",
+    "tools/hcsn/continuous_task_r19_20261101/DEVELOPMENT_AUDIT.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hcsn/continuous_task_r19_20261101/DEVELOPMENT_AUDIT.stdout.log": "42fb4c5bd661f1e73212687365516b2230ceb065bf74553fed323881c0ea532e",
+    "tools/hcsn/continuous_task_r19_20261101/DEVELOPMENT_AUDIT_V2.json": "d8dada62c15f54e94a91079fdf7bf38246b9937f46abe0da375524a6c90874ac",
+    "tools/hcsn/continuous_task_r19_20261101/DEVELOPMENT_AUDIT_V2.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hcsn/continuous_task_r19_20261101/DEVELOPMENT_AUDIT_V2.stdout.log": "77f332bfc70c487307b7e70217fe4b2ed5fcc761ca38f9dab439748e0f2b8c48",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP.stdout.log": "a37f5f5b58c340354c375e26b50a9140be4bc25825985a5911faa968af60f1a8",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP_INDEPENDENT_RECORD_CHECK.json": "aab53d368bb8ad49797891fbf173865b24bf7639179cf3a3c7a9a2f1457e3cf8",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP_PROCESS.json": "d31df00fdfc72fc1c8c312cf84aedba339ae46fe21bc8a00bfd2ceadfc08009e",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP_PROTOCOL.json": "8484de2ed4fe89300cf66795899556f3de3b7d8fdbf296a47c80d7513bd2997d",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP_PUBLICATION.json": "7d78e1b286cdd79d833f7bd1a914e36d82d071471f5316e0b31de4ec1c57827e",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP_REPRODUCE.md": "553b50cc925d1a525785c88c1053846e7dc92827c3d01f0e272cd3618c9febd7",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP_RESULTS.json": "3c06afd74dfe44f1bb125d1bc47f45df39a1be350a8192680847b68092d31d3e",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP_SOURCE_FREEZE.json": "8fa53e39f2562290ff5259c9c5c72aba00fa5588a06b0840b4b2c02f8dc6e68f",
+    "tools/hcsn/continuous_task_r19_20261101/FOLLOWUP_SOURCE_REVIEW.md": "058fe40ede5f6caabd9b75787b01355d68ee3856c40c96509cc709d10454b1d4",
+    "tools/hcsn/continuous_task_r19_20261101/INDEPENDENT_RECORD_CHECK.json": "c1b12840bda154cdc3085787a37d4572c443fc8777366bd30858cb2f43672721",
+    "tools/hcsn/continuous_task_r19_20261101/INDEPENDENT_SOURCE_REVIEW.md": "b84af0baefbb4bbbc6357246be73762c34cc9c98420228880ad9dc4df42952b6",
+    "tools/hcsn/continuous_task_r19_20261101/INPUT_IDENTITIES.json": "815ca5d3a2a2065fbc3855d49e05b18cd804caec65911668c0fd50e23b669250",
+    "tools/hcsn/continuous_task_r19_20261101/LEGACY_DIAGNOSTIC.json": "ee97a808ed1d5e8311f8a3ece64f1228e93e93424eab34730ba8f8cf56bc08b3",
+    "tools/hcsn/continuous_task_r19_20261101/PROTOCOL.json": "7959fd222c1a175eaab27b2ebeda544ba1e572a28abf24bf122ab933d2516f77",
+    "tools/hcsn/continuous_task_r19_20261101/PUBLICATION.json": "14bcfcea6afffd4a0721416430fa76771b29775fe1bee0dfed8a201c1a886649",
+    "tools/hcsn/continuous_task_r19_20261101/REPORT_ZH.md": "a56d7b0ab19947911ae0ed512e213749142b9faf87e1a72d3c39c4dd9e333332",
+    "tools/hcsn/continuous_task_r19_20261101/REPRODUCE.md": "3a80a4319d9a098e24258465efbdd581b0b9e39345958cd83ba1b9e90739ad7c",
+    "tools/hcsn/continuous_task_r19_20261101/SOURCE_FREEZE.json": "2deff0a5c1c4e2e34bce298816c56778e55493eaead2980ece47bc2946d8d417",
+    "tools/hcsn/continuous_task_r19_20261101/audit.py": "95fb214a77f73e34dfa599f9d76b90bfa68157955bdfc2f61b45a4e957ca2a8e",
+    "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v1.py": "4062bbe5f51e0cd3375d9a7e5f9c4bd3f254524cfd90a462f6b6e193f7073a9a",
+    "tools/hcsn/continuous_task_r19_20261101/development_source/audit_v2.py": "5c6bf0a836a1999a5eca1772cac8d367a23f08bd1bd8f38cc9e650066706f3d1",
+    "tools/hcsn/continuous_task_r19_20261101/followup.py": "4bc871dd9b01bfdb0c7a6983d1f1ba3b18a703cd57bb0efae31cfdb2a511c530",
+    "tools/hcsn/continuous_task_r19_20261101/followup_record_check.py": "a5f0124a7d609466c1efd4fe4ebef9ef5fe0e0f2a9386f467a279a20969ab85a",
+    "tools/hcsn/continuous_task_r19_20261101/record_check.py": "3bbedf6e510bc582119447234925706bb0be70c7e24c89e0bee4e8e22130ea35",
+    "tools/hcsn/continuous_task_r19_20261101/tangent_solver.py": "172a3895685b9222864dd15b6f4344fa292ca930aa912c0405d8b303f25184e7",
+    "tools/hcsn/native_kernel_r19_20261101/ARTIFACT_MANIFEST.json": "4b493d20be0fc85444c11a443fdb15a25d0a79e0d4c0527c977cd18332275226",
+    "tools/hcsn/native_kernel_r19_20261101/BASELINE_INPUTS.json": "88ed0776fdbb4f5144bfe946d3a37b0c99beec0e4e4b31eaecbb9f87724bf669",
+    "tools/hcsn/native_kernel_r19_20261101/BLOCKERS.json": "cf82a487b1aa6fada9add15c5ec3950eae298415c8baf1376411e08cb85730de",
+    "tools/hcsn/native_kernel_r19_20261101/HISTORICAL_SOURCE.md": "ce20dfd09c2537e9fb32588310c48e66529c48a88df37205eb1453d960ca2e45",
+    "tools/hcsn/native_kernel_r19_20261101/INDEPENDENT_SOURCE_REVIEW.json": "d19ce554684f3d50f816bf78745f99c49b0965cca89b8205a4cabf55e1b0c8ad",
+    "tools/hcsn/native_kernel_r19_20261101/NUMERICAL_SCOPE.md": "c137cc1561cc0fbe541896b3d57c5cfe00e3e6da3d37c8815251876ea913e29e",
+    "tools/hcsn/native_kernel_r19_20261101/PROTOCOL.json": "e3682c89243007f4e08117fc2ef6118d12607ce87020c9d18bb0e30967ca157f",
+    "tools/hcsn/native_kernel_r19_20261101/PUBLICATION.json": "bf471922c0ba3f24d5ee9209cdaf965d5d715aead02e2b25541b90e90fe68b69",
+    "tools/hcsn/native_kernel_r19_20261101/REPORT_ZH.md": "37a8fb81dfc069c31c7137e94c6fa1e2259294c07fac2672a4a7ed7f9da4a451",
+    "tools/hcsn/native_kernel_r19_20261101/REPRODUCE.md": "10d91a079468653402633f6fd3aa9ea7a792757b1d451dd126a8e54b305b28f9",
+    "tools/hcsn/native_kernel_r19_20261101/confirmation01.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hcsn/native_kernel_r19_20261101/confirmation01.stdout": "f5b24280d28bafedd937a90bc5e8aac1293743ca050ec163d7d495647bcce188",
+    "tools/hcsn/native_kernel_r19_20261101/confirmation01/RAW.json.gz": "0b50e1d2f3e5626c3d4140271988dffe83328d319a5525c47bbc3c7d31bf43db",
+    "tools/hcsn/native_kernel_r19_20261101/confirmation01/SUMMARY.json": "f5b24280d28bafedd937a90bc5e8aac1293743ca050ec163d7d495647bcce188",
+    "tools/hcsn/native_kernel_r19_20261101/confirmation01/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hcsn/native_kernel_r19_20261101/confirmation01/build.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hcsn/native_kernel_r19_20261101/development01/RAW.json.gz": "bd20b08dfb42823cd96a8859eb48a5acd1a90d57d86b1a3974aa04377a9ea8ab",
+    "tools/hcsn/native_kernel_r19_20261101/development01/RAW_IDENTITY.json": "d4320c2afdd9c41c785bc8a43d8adf47ff7e47f06a00869bef0131c7f921bbda",
+    "tools/hcsn/native_kernel_r19_20261101/development01/SUMMARY.json": "385d02b7de6c925191311ad3279c1bc4769ab9532e2dc15af892afe1afc77fb1",
+    "tools/hcsn/native_kernel_r19_20261101/development01/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hcsn/native_kernel_r19_20261101/development01/build.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hcsn/native_kernel_r19_20261101/development01/executed_PROTOCOL.json": "e3682c89243007f4e08117fc2ef6118d12607ce87020c9d18bb0e30967ca157f",
+    "tools/hcsn/native_kernel_r19_20261101/development01/executed_main.rs": "c2ffbc4c80065c73a936a80e2b237458f3727c5b442f4153bc01c63052b6ffa5",
+    "tools/hcsn/native_kernel_r19_20261101/development01/executed_main.rs.txt": "45b5da6550dbb92898de5e91922edc7ec74d652d5e02b6657eac99cbe11b2bca",
+    "tools/hcsn/native_kernel_r19_20261101/development01/executed_verify.py": "9bd10b8f753fe50b80a61107b5e488439f1e222ffe43e2519373af14d6b744d2",
+    "tools/hcsn/native_kernel_r19_20261101/independent_cycle_probe.py": "bee3d23b7d487a3c330b0123034162607665a6cb83b4c66039e29c6bf4c4931c",
+    "tools/hcsn/native_kernel_r19_20261101/independent_cycle_probe01/RESULT.json": "2939af0eae4358a87d66adb08f44e9daab19b4a977bf82b7c15234871b0aedb8",
+    "tools/hcsn/native_kernel_r19_20261101/main.rs": "b92a118e50d0db585ba0eaecf4b26757a55be371c2a0a86f3debb3fcc9fd2537",
+    "tools/hcsn/native_kernel_r19_20261101/main.rs.txt": "0ca2a70b8604b57fd91ed71b1d147a52e37f6de2d0836b7b54d5c2ae7b73da86",
+    "tools/hcsn/native_kernel_r19_20261101/verify.py": "7f8c37210673125820527410cc74fd4224e0828ebc26b625f4dd84320ebd53aa",
+    "tools/hcsn/unified_cell_r12_20261031/PROTOCOL.json": "a49c8525b824b8b79b245a78ba388423d4b2ff8b82cf4179c4e4ef76ca8dde50",
+    "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+  },
+  "main_dependency_states": {
+    "MISSING_OR_NONREGULAR": 16,
+    "MISMATCH": 2
+  },
+  "isolated_inputs": 293,
+  "isolated_files_including_preparation_receipt": 294,
+  "native_execution": "BLOCKED_MISSING_HISTORICAL_COMPILER",
+  "runs": [
+    {
+      "name": "default_check",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/34a59fc4ba50/hepta-private-ci/research/hcsn_free_boundary_20261213/replay_recovery.py"
+      ],
+      "exit_code": 2,
+      "wall_seconds": 0.17497663900030602,
+      "stdout_sha256": "0810879acdb79538ba6faacc9757b087e7ac7a3b8506db59280daae3575d326c",
+      "stderr": "",
+      "report": {
+        "schema": "hcsn-r19-recovery-preparation-v1",
+        "scientific_execution": "NOT_RUN",
+        "scope": "Source/evidence preparation and optional import/CLI checks only",
+        "component_source_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+        "dependency_commit": "b25601c9bae257ffb651c8f9354fc380d8333f38",
+        "recovery_hint": "Provide intact pinned component files via --repository; use a fresh --destination to restore cached dependencies and evidence",
+        "helper_sha256": "68be8541371a7ecec7f69db4f372746f1dca66a7255cd203aaa99775f1186450",
+        "manifest_sha256": "24015c3721c655b54f6d01ef708eea579da59f774e1b2278b309f38a18b53916",
+        "verified_component_files": 100,
+        "verified_cached_dependencies": 18,
+        "archive": {
+          "parts": 3,
+          "objects": 97,
+          "logical_files": 175,
+          "gzip_sha256": "7dfd24e0577b4ca4936846bdbe08dc606f8b8edfe6fc0f4fcbe4eefb4e9a7783",
+          "tar_sha256": "84a2c4e291f955a002f92f1a6ef859fea5dd5ffc9cb990a175b079398ea30464",
+          "complete": true
+        },
+        "before": {
+          "dependency_states": {
+            "experiments/hcsn_unknown_generator_r18_20261101/campaign.py": "MISSING_OR_NONREGULAR",
+            "experiments/hcsn_unknown_generator_r18_20261101/fit.py": "MISSING_OR_NONREGULAR",
+            "experiments/hcsn_unknown_generator_r18_20261101/posterior.py": "MISSING_OR_NONREGULAR",
+            "experiments/hcsn_unknown_generator_r18_20261101/world.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/BLOCKERS.json": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/REPORT_ZH.md": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/TASK_DERIVATION.md": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/followup.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/gradients.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/jump_solver.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/meter.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/positive_reference.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/solver.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/task.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/addressed_decision_r15_20261101/law.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/unified_cell_r12_20261031/cell.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/unified_cell_r12_20261031/PROTOCOL.json": "MISMATCH",
+            "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "MISMATCH"
+          },
+          "exact_dependencies": 0,
+          "resident_evidence_files": 0,
+          "frozen_bindings": {
+            "unknown/SOURCE_FREEZE.json": false,
+            "unknown/POSTCALIBRATION_FREEZE.json": false,
+            "continuous/SOURCE_FREEZE.json": true,
+            "continuous/FOLLOWUP_SOURCE_FREEZE.json": true,
+            "unknown/SOURCE_PUBLICATION.json": true,
+            "unknown/CALIBRATION_PUBLICATION.json": true,
+            "native/confirmation_source": false
+          },
+          "source_and_evidence_ready": {
+            "unknown": false,
+            "continuous": false,
+            "native": false
+          },
+          "historical_continuous_passed": {
+            "CONFIRMATION.json": false,
+            "FOLLOWUP_RESULTS.json": false
+          }
+        },
+        "compiler": {
+          "path": "/tmp/hcsn-r15-runtime-tools/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "required_version": "rustc 1.95.0",
+          "adaptation": "NOT_ATTEMPTED",
+          "status": "BLOCKED",
+          "reason": "Historical compiler path is missing"
+        },
+        "python": "3.12.16",
+        "packages": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        },
+        "mode": "CHECK_ONLY",
+        "status": "RECOVERY_OR_COMPILER_REQUIRED",
+        "writes": 0
+      }
+    },
+    {
+      "name": "recover_and_check_cli",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/34a59fc4ba50/hepta-private-ci/research/hcsn_free_boundary_20261213/replay_recovery.py",
+        "--destination",
+        "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/prepared",
+        "--check-cli"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.7982301720003306,
+      "stdout_sha256": "24db02ec6240795d8c8a18092bae4734f20ec2be3b1ffb5e87b3c60d8826c6e4",
+      "stderr": "",
+      "report": {
+        "schema": "hcsn-r19-recovery-preparation-v1",
+        "scientific_execution": "NOT_RUN",
+        "scope": "Source/evidence preparation and optional import/CLI checks only",
+        "component_source_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+        "dependency_commit": "b25601c9bae257ffb651c8f9354fc380d8333f38",
+        "recovery_hint": "Provide intact pinned component files via --repository; use a fresh --destination to restore cached dependencies and evidence",
+        "helper_sha256": "68be8541371a7ecec7f69db4f372746f1dca66a7255cd203aaa99775f1186450",
+        "manifest_sha256": "24015c3721c655b54f6d01ef708eea579da59f774e1b2278b309f38a18b53916",
+        "verified_component_files": 100,
+        "verified_cached_dependencies": 18,
+        "archive": {
+          "parts": 3,
+          "objects": 97,
+          "logical_files": 175,
+          "gzip_sha256": "7dfd24e0577b4ca4936846bdbe08dc606f8b8edfe6fc0f4fcbe4eefb4e9a7783",
+          "tar_sha256": "84a2c4e291f955a002f92f1a6ef859fea5dd5ffc9cb990a175b079398ea30464",
+          "complete": true
+        },
+        "before": {
+          "dependency_states": {
+            "experiments/hcsn_unknown_generator_r18_20261101/campaign.py": "MISSING_OR_NONREGULAR",
+            "experiments/hcsn_unknown_generator_r18_20261101/fit.py": "MISSING_OR_NONREGULAR",
+            "experiments/hcsn_unknown_generator_r18_20261101/posterior.py": "MISSING_OR_NONREGULAR",
+            "experiments/hcsn_unknown_generator_r18_20261101/world.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/BLOCKERS.json": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/REPORT_ZH.md": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/TASK_DERIVATION.md": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/followup.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/gradients.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/jump_solver.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/meter.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/positive_reference.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/solver.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/continuous_task_r18_20261101/task.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/addressed_decision_r15_20261101/law.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/unified_cell_r12_20261031/cell.py": "MISSING_OR_NONREGULAR",
+            "tools/hcsn/unified_cell_r12_20261031/PROTOCOL.json": "MISMATCH",
+            "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "MISMATCH"
+          },
+          "exact_dependencies": 0,
+          "resident_evidence_files": 0,
+          "frozen_bindings": {
+            "unknown/SOURCE_FREEZE.json": false,
+            "unknown/POSTCALIBRATION_FREEZE.json": false,
+            "continuous/SOURCE_FREEZE.json": true,
+            "continuous/FOLLOWUP_SOURCE_FREEZE.json": true,
+            "unknown/SOURCE_PUBLICATION.json": true,
+            "unknown/CALIBRATION_PUBLICATION.json": true,
+            "native/confirmation_source": false
+          },
+          "source_and_evidence_ready": {
+            "unknown": false,
+            "continuous": false,
+            "native": false
+          },
+          "historical_continuous_passed": {
+            "CONFIRMATION.json": false,
+            "FOLLOWUP_RESULTS.json": false
+          }
+        },
+        "compiler": {
+          "path": "/tmp/hcsn-r15-runtime-tools/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "required_version": "rustc 1.95.0",
+          "adaptation": "NOT_ATTEMPTED",
+          "status": "BLOCKED",
+          "reason": "Historical compiler path is missing"
+        },
+        "python": "3.12.16",
+        "packages": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        },
+        "mode": "RECOVERY",
+        "destination": "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/prepared",
+        "written_input_files": 293,
+        "writes": 294,
+        "after": {
+          "dependency_states": {
+            "experiments/hcsn_unknown_generator_r18_20261101/campaign.py": "EXACT",
+            "experiments/hcsn_unknown_generator_r18_20261101/fit.py": "EXACT",
+            "experiments/hcsn_unknown_generator_r18_20261101/posterior.py": "EXACT",
+            "experiments/hcsn_unknown_generator_r18_20261101/world.py": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/BLOCKERS.json": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/REPORT_ZH.md": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/TASK_DERIVATION.md": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/followup.py": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/gradients.py": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/jump_solver.py": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/meter.py": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/positive_reference.py": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/solver.py": "EXACT",
+            "tools/hcsn/continuous_task_r18_20261101/task.py": "EXACT",
+            "tools/hcsn/addressed_decision_r15_20261101/law.py": "EXACT",
+            "tools/hcsn/unified_cell_r12_20261031/cell.py": "EXACT",
+            "tools/hcsn/unified_cell_r12_20261031/PROTOCOL.json": "EXACT",
+            "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "EXACT"
+          },
+          "exact_dependencies": 18,
+          "resident_evidence_files": 175,
+          "frozen_bindings": {
+            "unknown/SOURCE_FREEZE.json": true,
+            "unknown/POSTCALIBRATION_FREEZE.json": true,
+            "continuous/SOURCE_FREEZE.json": true,
+            "continuous/FOLLOWUP_SOURCE_FREEZE.json": true,
+            "unknown/SOURCE_PUBLICATION.json": true,
+            "unknown/CALIBRATION_PUBLICATION.json": true,
+            "native/confirmation_source": true
+          },
+          "source_and_evidence_ready": {
+            "unknown": true,
+            "continuous": true,
+            "native": true
+          },
+          "historical_continuous_passed": {
+            "CONFIRMATION.json": false,
+            "FOLLOWUP_RESULTS.json": false
+          }
+        },
+        "native_byte_restorations": [
+          {
+            "source": "tools/hcsn/native_kernel_r19_20261101/main.rs.txt",
+            "destination": "tools/hcsn/native_kernel_r19_20261101/main.rs"
+          },
+          {
+            "source": "tools/hcsn/native_kernel_r19_20261101/development01/executed_main.rs.txt",
+            "destination": "tools/hcsn/native_kernel_r19_20261101/development01/executed_main.rs"
+          }
+        ],
+        "cli_checks": [
+          {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+              "-I",
+              "-B",
+              "-c",
+              "import importlib,json,sys; from pathlib import Path; root=Path(sys.argv[1]); sys.path.insert(0,str(root)); mods=[importlib.import_module(x) for x in sys.argv[2:]]; assert all(Path(m.__file__).resolve().is_relative_to(root) for m in mods); print(json.dumps({'imported':len(mods),'origins_in_isolated_root':True}))",
+              "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/prepared",
+              "experiments.hcsn_unknown_generator_r19_20261101.campaign",
+              "tools.hcsn.continuous_task_r19_20261101.audit",
+              "tools.hcsn.continuous_task_r19_20261101.followup",
+              "tools.hcsn.native_kernel_r19_20261101.verify",
+              "experiments.hcsn_unknown_generator_r19_20261101.audit_reference",
+              "experiments.hcsn_unknown_generator_r19_20261101.audit_statistics"
+            ],
+            "exit_code": 0,
+            "wall_seconds": 1.259340161000182,
+            "stdout": "{\"imported\": 6, \"origins_in_isolated_root\": true}\n",
+            "stderr": ""
+          },
+          {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+              "-I",
+              "-B",
+              "-c",
+              "import runpy,sys; root,module=sys.argv[1:3]; sys.path.insert(0,root); sys.argv=[module,'--help']; runpy.run_module(module,run_name='__main__')",
+              "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/prepared",
+              "experiments.hcsn_unknown_generator_r19_20261101.campaign"
+            ],
+            "exit_code": 0,
+            "wall_seconds": 0.9249843329998839,
+            "stdout": "usage: experiments.hcsn_unknown_generator_r19_20261101.campaign\n       [-h] [--child] {prepare,confirm}\n\npositional arguments:\n  {prepare,confirm}\n\noptions:\n  -h, --help         show this help message and exit\n  --child\n",
+            "stderr": ""
+          },
+          {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+              "-I",
+              "-B",
+              "-c",
+              "import runpy,sys; root,module=sys.argv[1:3]; sys.path.insert(0,root); sys.argv=[module,'--help']; runpy.run_module(module,run_name='__main__')",
+              "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/prepared",
+              "tools.hcsn.continuous_task_r19_20261101.audit"
+            ],
+            "exit_code": 0,
+            "wall_seconds": 0.3644881640002495,
+            "stdout": "usage: tools.hcsn.continuous_task_r19_20261101.audit [-h] --mode\n                                                     {development,confirmation}\n                                                     --out OUT\n\noptions:\n  -h, --help            show this help message and exit\n  --mode {development,confirmation}\n  --out OUT\n",
+            "stderr": ""
+          },
+          {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+              "-I",
+              "-B",
+              "-c",
+              "import runpy,sys; root,module=sys.argv[1:3]; sys.path.insert(0,root); sys.argv=[module,'--help']; runpy.run_module(module,run_name='__main__')",
+              "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/prepared",
+              "tools.hcsn.continuous_task_r19_20261101.followup"
+            ],
+            "exit_code": 0,
+            "wall_seconds": 0.48603099699994345,
+            "stdout": "usage: tools.hcsn.continuous_task_r19_20261101.followup [-h] --out OUT\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT\n",
+            "stderr": ""
+          },
+          {
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+              "-I",
+              "-B",
+              "-c",
+              "import runpy,sys; root,module=sys.argv[1:3]; sys.path.insert(0,root); sys.argv=[module,'--help']; runpy.run_module(module,run_name='__main__')",
+              "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/prepared",
+              "tools.hcsn.native_kernel_r19_20261101.verify"
+            ],
+            "exit_code": 0,
+            "wall_seconds": 0.48316197199983435,
+            "stdout": "usage: tools.hcsn.native_kernel_r19_20261101.verify [-h] --namespace NAMESPACE\n                                                    output\n\npositional arguments:\n  output\n\noptions:\n  -h, --help            show this help message and exit\n  --namespace NAMESPACE\n",
+            "stderr": ""
+          }
+        ],
+        "cli_status": "PASSED",
+        "status": "PREPARED_WITH_COMPILER_BLOCKER"
+      }
+    },
+    {
+      "name": "refuse_existing_destination",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/34a59fc4ba50/hepta-private-ci/research/hcsn_free_boundary_20261213/replay_recovery.py",
+        "--destination",
+        "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/prepared"
+      ],
+      "exit_code": 2,
+      "wall_seconds": 0.08173499100030313,
+      "stdout_sha256": "11009960f1ffc14e410b6caa0f83250aae8b455355ab76a923401a847d9cf26e",
+      "stderr": "",
+      "report": {
+        "schema": "hcsn-r19-recovery-preparation-v1",
+        "scientific_execution": "NOT_RUN",
+        "scope": "Source/evidence preparation and optional import/CLI checks only",
+        "component_source_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+        "dependency_commit": "b25601c9bae257ffb651c8f9354fc380d8333f38",
+        "recovery_hint": "Provide intact pinned component files via --repository; use a fresh --destination to restore cached dependencies and evidence",
+        "helper_sha256": "68be8541371a7ecec7f69db4f372746f1dca66a7255cd203aaa99775f1186450",
+        "manifest_sha256": "24015c3721c655b54f6d01ef708eea579da59f774e1b2278b309f38a18b53916",
+        "status": "BLOCKED",
+        "error": "Destination must not already exist; no files were overwritten"
+      }
+    },
+    {
+      "name": "refuse_repository_destination",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/34a59fc4ba50/hepta-private-ci/research/hcsn_free_boundary_20261213/replay_recovery.py",
+        "--destination",
+        "/workspace/scratch/34a59fc4ba50/hepta-private-ci/research/hcsn_free_boundary_20261213/replay_should_not_be_created"
+      ],
+      "exit_code": 2,
+      "wall_seconds": 0.09310436899977503,
+      "stdout_sha256": "5f53b5f5d1fdc0da82434d3cbc5e71307250c29f7ffb3e434ed8e79a84b2002e",
+      "stderr": "",
+      "report": {
+        "schema": "hcsn-r19-recovery-preparation-v1",
+        "scientific_execution": "NOT_RUN",
+        "scope": "Source/evidence preparation and optional import/CLI checks only",
+        "component_source_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+        "dependency_commit": "b25601c9bae257ffb651c8f9354fc380d8333f38",
+        "recovery_hint": "Provide intact pinned component files via --repository; use a fresh --destination to restore cached dependencies and evidence",
+        "helper_sha256": "68be8541371a7ecec7f69db4f372746f1dca66a7255cd203aaa99775f1186450",
+        "manifest_sha256": "24015c3721c655b54f6d01ef708eea579da59f774e1b2278b309f38a18b53916",
+        "status": "BLOCKED",
+        "error": "Destination must have an existing parent and be outside the source repository"
+      }
+    },
+    {
+      "name": "refuse_changed_source",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/34a59fc4ba50/hepta-private-ci/research/hcsn_free_boundary_20261213/replay_recovery.py",
+        "--repository",
+        "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/corrupted_source",
+        "--destination",
+        "/workspace/scratch/34a59fc4ba50/audit-scratch/replay-verification-final-20261214/must_not_be_created"
+      ],
+      "exit_code": 2,
+      "wall_seconds": 0.14889459700043517,
+      "stdout_sha256": "6d0fdd27e093fec7a1692da06cbf53922840b23673932cda1eb19e5285819cdb",
+      "stderr": "",
+      "report": {
+        "schema": "hcsn-r19-recovery-preparation-v1",
+        "scientific_execution": "NOT_RUN",
+        "scope": "Source/evidence preparation and optional import/CLI checks only",
+        "component_source_commit": "e76b324a27d8fdb4a3aeddbf2794123c860c48d5",
+        "dependency_commit": "b25601c9bae257ffb651c8f9354fc380d8333f38",
+        "recovery_hint": "Provide intact pinned component files via --repository; use a fresh --destination to restore cached dependencies and evidence",
+        "helper_sha256": "68be8541371a7ecec7f69db4f372746f1dca66a7255cd203aaa99775f1186450",
+        "manifest_sha256": "24015c3721c655b54f6d01ef708eea579da59f774e1b2278b309f38a18b53916",
+        "status": "BLOCKED",
+        "error": "Pinned component source mismatch: experiments/hcsn_unknown_generator_r19_20261101/ACCEPTANCE.json"
+      }
+    }
+  ]
+}

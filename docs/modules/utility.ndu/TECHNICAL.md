@@ -208,7 +208,7 @@ The [module-specific implementation design](../../../qualification/module-execut
 
 ## 11. Observability and operations
 
-Embed the deterministic evaluator under a frozen objective and versioned policy. A real request-local read-only caller is established through `runtime.agentd cognitive_context -> control plan_observed_context -> evaluate_prepared_plan_with_ndu -> NDU V2 evaluator`; this does not establish the authenticated production NDU owner/caller or activate global adaptive reconfiguration. `NduProjectionJournalV1` remains the semantic journal, while `NduProjectionStoreV1` is a crash-bounded durable-writer source candidate with exclusive writer locking, complete-image temp write + file sync, atomic rename, Unix parent-directory sync, indeterminate-handle fencing and monotonic backup restore. Neither source existence nor local qualification substitutes for governed production writer selection, host enrollment, retention/off-host backup policy, monitoring or target-host acceptance.
+Embed the deterministic evaluator under a frozen objective and versioned policy. Current source composes a request-local read-only path through `state_control -> cognitive_context::read_with_retrieval_context_and_learning -> cognitive_context_core -> plan_observed_context -> evaluate_prepared_plan_with_ndu -> NDU V2 evaluator`. Its current execution qualification requires a retained matching receipt; this source path does not establish the authenticated production NDU owner/caller or activate global adaptive reconfiguration. `NduProjectionJournalV1` remains the semantic journal, while `NduProjectionStoreV1` is a crash-bounded durable-writer source candidate with exclusive writer locking, complete-image temp write + file sync, atomic rename, Unix parent-directory sync, indeterminate-handle fencing and monotonic backup restore. Neither source existence nor local qualification substitutes for governed production writer selection, host enrollment, retention/off-host backup policy, monitoring or target-host acceptance.
 
 Current operating and state-format references:
 
@@ -220,6 +220,8 @@ Current operating and state-format references:
 [Shared observability and operations requirements](../README.md#shared-observability-and-operations) specify safe events and alert classes; concrete deployment thresholds require the selected host profile.
 
 ## 12. Verification and qualification
+
+The retained map at `8914a46dfc5984532f03dd2d559bf547ca4f1e69` asserted `requestLocalReadOnlyProductExecutionProved=true`, with its own earlier source anchor. No corresponding execution receipt was located during the current source audit. That assertion and its old call chain remain explicitly historical in the implementation map. The current caller has changed: the former `cognitive_context::read` entry is test-only. Updating source observations preserves this history and leaves the current execution claim pending; it cannot renew the historical assertion.
 
 Current focused test sources (source references, not pass receipts):
 

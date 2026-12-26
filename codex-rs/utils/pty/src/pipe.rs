@@ -17,6 +17,7 @@ use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio::task::JoinHandle;
 
+use crate::exit_observation::publish_native_exit;
 use crate::process::ChildTerminator;
 use crate::process::ProcessHandle;
 use crate::process::ProcessSignal;
@@ -277,7 +278,7 @@ async fn spawn_process_with_stdin_mode(
         WindowsChildTerminator::Process(_) => None,
     };
     let wait_handle: JoinHandle<()> = tokio::spawn(async move {
-        let code = match child.wait().await {
+        let observed_exit = match child.wait().await {
             Ok(status) => {
                 #[cfg(windows)]
                 if let Some(job) = wait_job
@@ -287,15 +288,11 @@ async fn spawn_process_with_stdin_mode(
                         "Windows pipe failed to preserve descendants after root exit: {err}"
                     );
                 }
-                exit_code_from_status(status)
+                Ok(exit_code_from_status(status))
             }
-            Err(_) => -1,
+            Err(error) => Err(error),
         };
-        wait_exit_status.store(true, std::sync::atomic::Ordering::SeqCst);
-        if let Ok(mut guard) = wait_exit_code.lock() {
-            *guard = Some(code);
-        }
-        let _ = exit_tx.send(code);
+        publish_native_exit(observed_exit, &wait_exit_status, &wait_exit_code, exit_tx);
     });
 
     let handle = ProcessHandle::new(

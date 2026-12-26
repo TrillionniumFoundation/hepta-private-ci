@@ -1,0 +1,220 @@
+{
+  "complete": true,
+  "counterexamples": {
+    "batch_vs_sequential": {
+      "batch_gain": {
+        "denominator": 5,
+        "numerator": 1
+      },
+      "second_increment": {
+        "denominator": 5,
+        "numerator": -2
+      },
+      "values": [
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 5,
+          "numerator": 3
+        },
+        {
+          "denominator": 5,
+          "numerator": 3
+        },
+        {
+          "denominator": 5,
+          "numerator": 1
+        }
+      ]
+    },
+    "higher_order": {
+      "base_pair_differences": [
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        }
+      ],
+      "full_gain": {
+        "denominator": 3,
+        "numerator": -1
+      },
+      "singleton_gains": [
+        {
+          "denominator": 3,
+          "numerator": 1
+        },
+        {
+          "denominator": 3,
+          "numerator": 1
+        },
+        {
+          "denominator": 3,
+          "numerator": 1
+        }
+      ],
+      "values": [
+        {
+          "denominator": 3,
+          "numerator": 1
+        },
+        {
+          "denominator": 3,
+          "numerator": 2
+        },
+        {
+          "denominator": 3,
+          "numerator": 2
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 3,
+          "numerator": 2
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 0
+        }
+      ]
+    },
+    "noncommuting": {
+      "frozen_parent": [
+        2,
+        2
+      ],
+      "orders": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    }
+  },
+  "cpu_seconds": 0.11126556000000001,
+  "edge_budgets": {
+    "cut_checks": 5103,
+    "feasible": 396,
+    "infeasible": 333,
+    "systems": 729,
+    "verified_allocations": 396
+  },
+  "empirical_samples": 0,
+  "environment": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "evidence_kind": "finite_exact_arithmetic",
+  "model_executed": false,
+  "schema": "hepta.r19.parallel-edit-exact-qualification.v1",
+  "set_functions": {
+    "functions": 6561,
+    "marginal_checks": 78732,
+    "subset_checks": 45927,
+    "tight_subset_bounds": 29505
+  },
+  "smooth_quadratic": {
+    "cost": {
+      "denominator": 16,
+      "numerator": 1
+    },
+    "full_gain": {
+      "denominator": 16,
+      "numerator": 7
+    },
+    "interaction_bounds": [
+      {
+        "bound": {
+          "denominator": 16,
+          "numerator": 1
+        },
+        "endpoints": [
+          0,
+          1
+        ]
+      },
+      {
+        "bound": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "endpoints": [
+          0,
+          2
+        ]
+      },
+      {
+        "bound": {
+          "denominator": 16,
+          "numerator": 1
+        },
+        "endpoints": [
+          1,
+          2
+        ]
+      }
+    ],
+    "net_lower_bound": {
+      "denominator": 8,
+      "numerator": 3
+    },
+    "singleton_gains": [
+      {
+        "denominator": 16,
+        "numerator": 3
+      },
+      {
+        "denominator": 16,
+        "numerator": 3
+      },
+      {
+        "denominator": 16,
+        "numerator": 3
+      }
+    ],
+    "staleness_checks": 81,
+    "subset_checks": 7
+  },
+  "sources": {
+    "PROTOCOL.md": {
+      "bytes": 4297,
+      "sha256": "5d52e4eede8ca284d1efdb0b7c834e0936207467cc3cbf119a9ef4c5d6ad8d91"
+    },
+    "THEORY.zh-CN.md": {
+      "bytes": 12231,
+      "sha256": "97e277ed5b6c1e59acb85fe55b540670f58573d0508cf0f7921471d050bd9fee"
+    },
+    "exact_budget.py": {
+      "bytes": 3875,
+      "sha256": "0044d311f5079471eb941ac57012e1c21a91f5074d09b99666c984f71a78cc89"
+    },
+    "validate.py": {
+      "bytes": 9416,
+      "sha256": "8548dee8aef384f7225103defd88d5740ee0675ab95e36902543cfe4f2706840"
+    }
+  },
+  "wall_seconds": 0.11375458398833871
+}

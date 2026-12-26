@@ -1,0 +1,38 @@
+{
+  "schema": "hepta-global-substep-independent-readback-v1",
+  "date": "2026-12-14",
+  "checks": {
+    "result_identity_matches_original_cloud_manifest": true,
+    "original_frozen_worker_identity": true,
+    "protocol_bytes_equal_frozen_local": true,
+    "source_manifest_bytes_equal_frozen_local": true,
+    "declared_source_identity_matches_frozen_local": true,
+    "96_rows_and_one_separate_noncommuting": true,
+    "24_scalar_rows": true,
+    "returncode_zero": true,
+    "precision_matches_protocol": true,
+    "all_reported_gates_true": true,
+    "all_row_gates_true": true,
+    "all_scalar_gates_true": true,
+    "noncommuting_flags_true": true,
+    "commutator_matches_fixed_pair": true,
+    "stored_rounded_errors_inside_reported_bound_and_margin": true,
+    "reported_raw_excess_below_frozen_margin": true,
+    "all_reported_sharp_equality_defects_below_margin": true,
+    "time_order_both_gaps_exceed_frozen_threshold": true,
+    "maximum_raw_excess_consistent": true
+  },
+  "passed": true,
+  "evidence_path": "/workspace/scratch/27970ba03330/runtime-audit/cloud-global-tail-20261214/verified-artifacts/global_tail_results.cloud.json",
+  "result_sha256": "d5baceb04e8ee96e13c0e9c8b5b9b6bf1adbf10a6bc42793916b3a3803103f31",
+  "cloud_execution": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "mpmath": "1.3.0",
+    "elapsed_seconds": 1.1960047899999608
+  },
+  "maximum_raw_positive_excess": "1.043182361375766892532851540434583574132e-90",
+  "lifecycle": "REMOTE_TERMINAL; original seven-artifact contract is not COLLECTED because global_tail_check.py source artifact is still unavailable. Six returned data/protocol/manifest/log artifacts are byte-verified.",
+  "scope": "Readback and decimal comparisons of stored rows only; no new 97-case execution. Stored errors/bounds have 40 significant digits, so this review does not reconstruct internal 90-digit arithmetic. High-precision margin is not a machine-roundoff enclosure.",
+  "scientific_source_caveat": "The returned source hash and manifests equal the frozen local source, but the original source .py artifact itself has not been retrieved."
+}

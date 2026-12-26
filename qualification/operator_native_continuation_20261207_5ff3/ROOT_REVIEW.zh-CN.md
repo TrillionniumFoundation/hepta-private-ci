@@ -1,0 +1,35 @@
+# root 复核：实际两批原生训练、同一Artifact owner gen3与完整冷CLI
+
+对象为本地冻结 ec3f10d88175a49a188636ab96d7dfb1f99fed02 / 远端90bde3c1b1813cdca4a3c552e38f3822fc8cd68d。受验codex-rs树05fb8d01646855b4a751bedff890356fbac1ddc3与格式后c4045304fa2a176625226f296f7a2b0e88e32334分别记录，不能把格式后的树称为原运行身份。本review不涉及随后未验证的ParentUse代码。
+
+root阅读了全部五个新continuation模块、实际CLI接线、旧owner/runtime/memory-training的完整冻结diff、实际新增测试和fixture，并读取verification/source-identities/timings、原stderr的Nextest摘要与SHA。继承此前Stage4B原owner/冷恢复完整审查。没有因审查重跑。
+
+## 当前范围内的关键边界
+
+命令JSON只有选定原始状态和pins，不反序列化权限。fresh config原始字节在dispatch前再次核对；unknown producer字段拒绝。选择必须保持实际control/agent/workspace/cell/ordered source profile，新run与custody不和旧root重叠。producer取自原Artifact authority并与严格训练route一致，不因新run_id凭空换生产者。
+
+最初snapshot是受检callback得到的描述性artifact/binding副本，真正fit会重新进入原owner及新owner。旧Replay和新Replay目的不同；fresh ModelUpdate由新真实registry按新preview签发，原ModelUpdate不复用。fit前核对当前旧parent和binding仍等于训练目标，再由新Replay authorization进入journal.admit.run；两边Current/Memory及Artifact后置检查保留。
+
+发布使用原writer key和owner，key必须匹配保留public authority，原有效期不延长。实际发布request含旧父本及其完整祖先closure；新manifest有效期取原父本/authority界限。旧父本的CURRENT受检callback与新source/live join中完成发布，真正ACK后CAS推进原custody floor。严格检查新head generation、predecessor和原expiry。历史signed descriptor不重签；新generation是新的实际publication。
+
+冷读必须同时有实际两边Memory源、原完成journal、原publisher authority、真实ACK、显式同一registry head和实际payload/binding。旧父本与新选定模型在同一指定frontier下分别核对。冷读取不加载signing key、不发publication、不重建缺失floor/ACK、不续期grant/writer。输出current_parent_artifact_verified只描述该受检边界，不能带到未来请求作为权限。
+
+runtime保留数值产物即使后置检查随后拒绝的描述性记录，这是原有DENY_ALL行为；最终成功及后续publication仍需实际source/current/journal检查，不能把孤立candidate文件当授权。
+
+## 已实际观察
+
+Nextest bbb7b4c3-7a3b-45f9-bc72-212dffc087ef：1项PASS，54.658秒，0skipped。原stderr56767B，SHA256 bd0155761ba33c47a07d041d8106791478eecbe495cb31e18d5df8cbaa5e7a1f，保留41个测试模块warnings，不称为无warning/strict-Clippy qualification。
+
+成功轮12个真实local synthetic provider观察、2fits、3publications；第二批5个新训练行，复用1个原冻结retention input。gen3 payload SHA2568b4ae8987b2a417f069656cb53db11c92d6e3c9715931bbebc4a9abd8c39fd34。四次独立冷进程成功，其中一次暂时移走writer key。调用计数、原journals/witnesses/grant registries/历史publication descriptors与原authority字节保持核对。
+
+两次失败尝试没有丢弃：第一轮原Replay4MiB被误请求8MiB，SourceUseDenied正确；第二轮missing-gen3-ACK在旧parent CURRENT处先触发RecoveryRequired，测试预期应反映实际拒绝层级。三轮总账36观察、6fits、8publications有效，不能只计最后轮。
+
+实际未知caller producer、stale CURRENT、缺旧/新Memory floor、缺Artifact floor、缺ACK均拒绝；缺失文件未重建。ancestor withdrawal在干净lineage上实际拒绝。两个source revoke在ancestor withdrawal之后，虽然各自实际Memory policy拒绝可见，不能叫独立clean-lineage对照；verification中false字段正确保留。
+
+## 限制与下一步
+
+该切片是同一authenticated agent/workspace、两Memory DB、一个原Artifact owner，0真实用户轨迹、0外部teacher。合成响应不能证明外部模型优势转移。4次cold不构成20小时权限、无限generation、吞吐、全旧能力retention或生产稳定性证据。
+
+fit544333ns嵌于parent wrapper532067666ns；publication pair1544036583ns；cold内部约3.332/3.462/3.999/4.236秒，不能相加或归因给某一guard。它再次说明只替换求解器不足以证明端到端训练优势。
+
+just_test/fix/fmt已记录，Bazel lock gate仍pending；候选可供draft审查，不据此合并或开production。没有发现破坏本有限同owner gen3/冷读取声明的额外源码缺口。长期ParentUse、新ModelUpdate、Evaluation及各owner期限、withdrawal和真实独立效用/采用/结算仍须各自建立，不能从本轮结果提前提升。

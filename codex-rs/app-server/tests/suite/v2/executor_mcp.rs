@@ -1,4 +1,5 @@
 use anyhow::Result;
+use app_test_support::HttpConnectProxy;
 use app_test_support::MockResponsesConfig;
 use app_test_support::TestAppServer;
 use axum::Json;
@@ -36,7 +37,7 @@ use rmcp::model::CallToolResult;
 use rmcp::model::JsonObject;
 use rmcp::model::ListToolsResult;
 use rmcp::model::ServerCapabilities;
-use rmcp::model::ServerInfo;
+use rmcp::model::ServerConfig;
 use rmcp::model::Tool;
 use rmcp::model::ToolAnnotations;
 use rmcp::service::RequestContext;
@@ -71,7 +72,6 @@ const HTTP_MCP_SERVER_NAME: &str = "executor_http";
 const MCP_SERVER_NAME: &str = "executor_demo";
 const OAUTH_MCP_SERVER_NAME: &str = "executor_oauth";
 const PRE_REGISTERED_OAUTH_MCP_SERVER_NAME: &str = "executor_oauth_preregistered";
-const EXECUTOR_OAUTH_MCP_URL: &str = "http://oauth-only.invalid/oauth-mcp";
 const HOST_OAUTH_ACCESS_TOKEN: &str = "host-access-token";
 const EXECUTOR_OAUTH_ACCESS_TOKEN: &str = "executor-access-token";
 const EXECUTOR_ENV_NAME: &str = "MCP_EXECUTOR_MARKER";
@@ -170,54 +170,70 @@ async fn selected_executor_discovers_browser_mcp_with_executor_only_bearer_token
     let thread_id = start_thread(&mut app_server, /*selected_capability_roots*/ None).await?;
 
     let namespace = format!("mcp__{PROJECT_MCP_SERVER_NAME}");
-    let response_mock = responses::mount_sse_sequence(
-        &responses_server,
-        vec![
-            responses::sse(vec![
-                responses::ev_response_created("resp-browser-mcp-call"),
-                responses::ev_function_call_with_namespace(
-                    "browser-mcp-call",
-                    &namespace,
-                    "echo",
-                    &json!({"message": "browser use works"}).to_string(),
-                ),
-                responses::ev_completed("resp-browser-mcp-call"),
-            ]),
-            responses::sse(vec![
-                responses::ev_response_created("resp-browser-mcp-done"),
-                responses::ev_assistant_message("msg-browser-mcp-done", "Done"),
-                responses::ev_completed("resp-browser-mcp-done"),
-            ]),
-        ],
-    )
-    .await;
-    let request_id = app_server
-        .send_turn_start_request(TurnStartParams {
-            thread_id: thread_id.clone(),
-            input: vec![UserInput::Text {
-                text: "Use the executor browser".to_string(),
-                text_elements: Vec::new(),
-            }],
-            ..Default::default()
-        })
-        .await?;
-    let _: TurnStartResponse =
-        timeout(DEFAULT_READ_TIMEOUT, app_server.read_response(request_id)).await??;
-    timeout(
-        DEFAULT_READ_TIMEOUT,
-        app_server.read_stream_until_notification_message("turn/completed"),
-    )
-    .await??;
-    let requests = response_mock.requests();
-    assert_eq!(requests.len(), 2);
-    assert!(requests[0].tool_by_name(&namespace, "echo").is_some());
-    let output = requests[1].function_call_output("browser-mcp-call");
-    assert!(
-        output
-            .get("output")
-            .and_then(serde_json::Value::as_str)
-            .is_some_and(|output| output.contains("ECHOING: browser use works"))
-    );
+    for phase in ["initial", "reloaded"] {
+        if phase == "reloaded" {
+            let request_id = app_server
+                .send_raw_request("config/mcpServer/reload", /*params*/ None)
+                .await?;
+            timeout(
+                DEFAULT_READ_TIMEOUT,
+                app_server.read_stream_until_response_message(RequestId::Integer(request_id)),
+            )
+            .await??;
+        }
+        let call_id = format!("browser-mcp-call-{phase}");
+        let response_mock = responses::mount_sse_sequence(
+            &responses_server,
+            vec![
+                responses::sse(vec![
+                    responses::ev_response_created(&format!("resp-browser-mcp-call-{phase}")),
+                    responses::ev_function_call_with_namespace(
+                        &call_id,
+                        &namespace,
+                        "echo",
+                        &json!({"message": "browser use works"}).to_string(),
+                    ),
+                    responses::ev_completed(&format!("resp-browser-mcp-call-{phase}")),
+                ]),
+                responses::sse(vec![
+                    responses::ev_response_created(&format!("resp-browser-mcp-done-{phase}")),
+                    responses::ev_assistant_message(
+                        &format!("msg-browser-mcp-done-{phase}"),
+                        "Done",
+                    ),
+                    responses::ev_completed(&format!("resp-browser-mcp-done-{phase}")),
+                ]),
+            ],
+        )
+        .await;
+        let request_id = app_server
+            .send_turn_start_request(TurnStartParams {
+                thread_id: thread_id.clone(),
+                input: vec![UserInput::Text {
+                    text: "Use the executor browser".to_string(),
+                    text_elements: Vec::new(),
+                }],
+                ..Default::default()
+            })
+            .await?;
+        let _: TurnStartResponse =
+            timeout(DEFAULT_READ_TIMEOUT, app_server.read_response(request_id)).await??;
+        timeout(
+            DEFAULT_READ_TIMEOUT,
+            app_server.read_stream_until_notification_message("turn/completed"),
+        )
+        .await??;
+        let requests = response_mock.requests();
+        assert_eq!(requests.len(), 2);
+        assert!(requests[0].tool_by_name(&namespace, "echo").is_some());
+        let output = requests[1].function_call_output(&call_id);
+        assert!(
+            output
+                .get("output")
+                .and_then(serde_json::Value::as_str)
+                .is_some_and(|output| output.contains("ECHOING: browser use works"))
+        );
+    }
 
     let servers = mcp_server_statuses(&mut app_server, thread_id).await?;
     assert!(
@@ -532,8 +548,14 @@ async fn selected_executor_plugin_exposes_its_mcps_only_to_that_thread() -> Resu
     let responses_server = responses::start_mock_server().await;
     let http_listener = TcpListener::bind("127.0.0.1:0").await?;
     let http_addr = http_listener.local_addr()?;
+    let executor_oauth_mcp_url = format!("http://{http_addr}/oauth-mcp");
+    let proxy = HttpConnectProxy::start(http_addr, &["executor-only.invalid"]).await?;
     let http_server_config = StreamableHttpServerConfig::default()
-        .with_allowed_hosts(["executor-only.invalid", "oauth-only.invalid"]);
+        .with_allowed_hosts([
+            "executor-only.invalid".to_string(),
+            "oauth-only.invalid".to_string(),
+            http_addr.to_string(),
+        ]);
     let http_mcp_service = StreamableHttpService::new(
         || Ok(ExecutorHttpMcpServer),
         Arc::new(LocalSessionManager::default()),
@@ -583,10 +605,10 @@ async fn selected_executor_plugin_exposes_its_mcps_only_to_that_thread() -> Resu
     let (registration_request_tx, mut registration_request_rx) = mpsc::unbounded_channel();
     let (token_request_tx, mut token_request_rx) = mpsc::unbounded_channel();
     let oauth_metadata = json!({
-        "issuer": EXECUTOR_OAUTH_MCP_URL,
+        "issuer": executor_oauth_mcp_url.as_str(),
         "authorization_endpoint": "https://oauth-only.invalid/authorize",
-        "token_endpoint": "http://oauth-only.invalid/token",
-        "registration_endpoint": "http://oauth-only.invalid/register",
+        "token_endpoint": format!("http://{http_addr}/token"),
+        "registration_endpoint": format!("http://{http_addr}/register"),
         "authorization_response_iss_parameter_supported": true,
         "scopes_supported": ["read", "write"],
         "response_types_supported": ["code"],
@@ -654,12 +676,12 @@ async fn selected_executor_plugin_exposes_its_mcps_only_to_that_thread() -> Resu
         .with_provider_config("supports_websockets = false")
         .write(codex_home.path())?;
     let executor_config: codex_config::types::McpServerConfig = serde_json::from_value(json!({
-        "url": EXECUTOR_OAUTH_MCP_URL,
+        "url": executor_oauth_mcp_url.as_str(),
         "environment_id": EXECUTOR_ID,
     }))?;
     let host_oauth_credential = json!({
         "server_name": executor_config.oauth_credential_name(OAUTH_MCP_SERVER_NAME),
-        "server_url": EXECUTOR_OAUTH_MCP_URL,
+        "server_url": executor_oauth_mcp_url.as_str(),
         "client_id": "host-oauth-client",
         "access_token": HOST_OAUTH_ACCESS_TOKEN,
         "expires_at": null,
@@ -678,7 +700,14 @@ async fn selected_executor_plugin_exposes_its_mcps_only_to_that_thread() -> Resu
         .env("CODEX_HOME", executor_home.path())
         .env(EXECUTOR_ENV_NAME, EXECUTOR_ENV_VALUE)
         .env(EXECUTOR_HTTP_AUTH_ENV_NAME, EXECUTOR_HTTP_AUTH_ENV_VALUE)
-        .env("HTTP_PROXY", format!("http://{http_addr}"))
+        .env("HTTP_PROXY", proxy.uri())
+        .env("http_proxy", proxy.uri())
+        .env_remove("HTTPS_PROXY")
+        .env_remove("https_proxy")
+        .env_remove("ALL_PROXY")
+        .env_remove("all_proxy")
+        .env_remove("NO_PROXY")
+        .env_remove("no_proxy")
         .spawn()?;
     let stdout = executor.stdout.take().expect("executor stdout is piped");
     let mut lines = BufReader::new(stdout).lines();
@@ -725,13 +754,13 @@ url = "{executor_url}"
                     "startup_timeout_sec": 10,
                 },
                 (OAUTH_MCP_SERVER_NAME): {
-                    "url": EXECUTOR_OAUTH_MCP_URL,
+                    "url": executor_oauth_mcp_url.as_str(),
                     "environment_id": "local",
                     "oauth": {"callbackPort": plugin_callback_port},
                     "startup_timeout_sec": 10,
                 },
                 (PRE_REGISTERED_OAUTH_MCP_SERVER_NAME): {
-                    "url": EXECUTOR_OAUTH_MCP_URL,
+                    "url": executor_oauth_mcp_url.as_str(),
                     "environment_id": "local",
                     "oauth": {
                         "clientId": "configured-client",
@@ -813,7 +842,7 @@ startup_timeout_sec = 10
         .query_pairs_mut()
         .append_pair("code", "configured-test-code")
         .append_pair("state", &parameters["state"])
-        .append_pair("iss", EXECUTOR_OAUTH_MCP_URL);
+        .append_pair("iss", executor_oauth_mcp_url.as_str());
     HttpClientBuilder::new()
         .build_direct()?
         .get(callback_url)
@@ -877,7 +906,7 @@ startup_timeout_sec = 10
         .query_pairs_mut()
         .append_pair("code", "executor-test-code")
         .append_pair("state", &state)
-        .append_pair("iss", EXECUTOR_OAUTH_MCP_URL);
+        .append_pair("iss", executor_oauth_mcp_url.as_str());
     HttpClientBuilder::new()
         .build_direct()?
         .get(callback_url)
@@ -1083,6 +1112,12 @@ startup_timeout_sec = 10
             && name != PRE_REGISTERED_OAUTH_MCP_SERVER_NAME
     }));
 
+    let (connects, forwarded_requests, errors) = proxy.observations();
+    assert!(!connects.is_empty(), "OAuth must traverse the configured CONNECT proxy");
+    assert!(connects.iter().all(|target| *target == http_addr));
+    assert!(forwarded_requests > 0, "ordinary executor MCP must still traverse the proxy");
+    assert_eq!(errors, Vec::<String>::new());
+
     http_server_handle.abort();
     let _ = http_server_handle.await;
 
@@ -1093,8 +1128,8 @@ startup_timeout_sec = 10
 struct ExecutorHttpMcpServer;
 
 impl ServerHandler for ExecutorHttpMcpServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     async fn list_tools(

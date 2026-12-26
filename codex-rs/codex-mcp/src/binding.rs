@@ -29,6 +29,10 @@ use crate::server::McpServerMetadata;
 use crate::server::McpServerOrigin;
 use crate::tools::ToolInfo;
 
+#[path = "binding_retained.rs"]
+mod retained;
+pub use retained::RetainedMcpCalls;
+
 /// Validated plugin identities projected for one published MCP runtime.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct SelectedPluginSnapshot {

@@ -333,6 +333,32 @@ impl CodexThread {
         self.session.pending_admission_fence_completion()
     }
 
+    /// Checks a consumed terminal publication against this exact live runtime.
+    ///
+    /// This read-only snapshot grants no admission or cleanup authority. A busy
+    /// active-turn lock, a retained terminalizer, or an unconsumed publication
+    /// prevents a complete live read even when the status watch appears idle.
+    pub fn terminal_observation_is_current(
+        &self,
+        observation: Option<&crate::TerminalEventObservation>,
+    ) -> bool {
+        let Ok(active_turn) = self.session.active_turn.try_lock() else {
+            return false;
+        };
+        if active_turn.is_some()
+            || self.session.has_pending_admission_fence()
+            || self.session.shutdown_started()
+        {
+            return false;
+        }
+        let current = self
+            .io
+            .terminal_publications
+            .observation_is_current(observation);
+        drop(active_turn);
+        current
+    }
+
     /// Waits only for the finish owner of an observed normal TurnComplete.
     ///
     /// This must not be used for TurnAborted, whose turn ID may be reused by
@@ -353,6 +379,24 @@ impl CodexThread {
         self.session
             .ensure_rollout_materialized(PersistContext::Standard)
             .await;
+    }
+
+    /// Materializes this live owner's history and its pending thread metadata.
+    ///
+    /// Readers that need paginated history must await both through the original live handle.
+    /// Persisting only the store writer can leave durable JSONL without its metadata row.
+    pub async fn materialize_thread(&self) -> ThreadStoreResult<()> {
+        let live_thread = self
+            .session
+            .live_thread_for_persistence("materialize thread")
+            .map_err(|err| ThreadStoreError::Internal {
+                message: err.to_string(),
+            })?;
+        let result = live_thread.persist(PersistContext::Standard).await;
+        if result.is_err() {
+            self.session.mark_rollout_persistence_failure();
+        }
+        result
     }
 
     #[doc(hidden)]
@@ -788,7 +832,17 @@ impl CodexThread {
         request: TurnInputRequest,
         mode: TurnInputMode,
     ) -> CodexResult<TurnInputSubmission> {
-        if !matches!(mode, TurnInputMode::Steer { .. }) {
+        if matches!(&mode, TurnInputMode::StartIfIdle) {
+            if let Some(reason) = self
+                .session
+                .services
+                .agent_control
+                .check_execution_capacity_for_turn_start(self)
+                .await?
+            {
+                return Ok(TurnInputSubmission::NotSubmitted { reason });
+            }
+        } else if !matches!(mode, TurnInputMode::Steer { .. }) {
             self.session
                 .services
                 .agent_control
@@ -899,6 +953,12 @@ impl CodexThread {
 
     pub async fn next_event(&self) -> CodexResult<Event> {
         self.io.next_event().await
+    }
+
+    /// Receive the next event without waiting for its exact terminal owner.
+    /// Consumers must observe the returned witness before publishing completion.
+    pub async fn next_event_with_completion(&self) -> CodexResult<crate::EventDelivery> {
+        self.io.next_event_with_completion().await
     }
 
     pub async fn agent_status(&self) -> AgentStatus {

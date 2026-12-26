@@ -1,0 +1,625 @@
+{
+  "broader_neuron_integration_difference": {
+    "added": 26,
+    "changes": [
+      {
+        "path": "codex-rs/hepta-neuron/examples/digits_head_compare.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_artifact.rs",
+        "status": "M"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_artifact_tests.rs",
+        "status": "M"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+        "status": "M"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+        "status": "M"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+        "status": "M"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_inference_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_preflight_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_readout.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_readout_contract_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_readout_learner.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_readout_model.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_readout_model_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_readout_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_test_support.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_tests.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+        "status": "A"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "status": "M"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/sparse.rs",
+        "status": "M"
+      }
+    ],
+    "modified": 7,
+    "path_count": 33,
+    "scope_note": "Old digits example and owner/batch/readout/journal additions, lib exports and sparse changes make the complete Dense integration a different test target. No transfer of the 159-test historical result to that integrated tree."
+  },
+  "conclusion": "The 20 frozen paths can be added to Dense for review without overwriting the old example, library, manifests or dependencies. Reproduction requires full upstream d28 plus the exact 107 measured-source overlay and pinned original-inputs, using fresh build/run receipts. Direct execution of the formatted publication tree intentionally fails historical source pins. No claim of identical rebuilt ELF or timings, whole-main CI or production model capability.",
+  "created_utc": "2026-11-30T12:13:23.915642+00:00",
+  "executed_scope": {
+    "after_final_fix_fmt_tests_or_benchmarks": false,
+    "child_exit_failures": 0,
+    "later227_library_test_scope_is_distinct": true,
+    "measured_elf_bytes": 4159272,
+    "measured_elf_sha256": "dd41f7d21f93d389c22074f9254aa9593fccaeb61b1491034a59e887c6797602",
+    "measurement_children": 21,
+    "new_example_tests": 3,
+    "not_blind": true,
+    "original_historical_library_tests": 156,
+    "qualification_children": 7,
+    "source_manifest_entries": 99,
+    "test_passed": 159,
+    "test_skipped": 0
+  },
+  "five_kernel_review": [
+    {
+      "byte_identical": true,
+      "historical_sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "publication_sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+      "static_classification": "byte-identical"
+    },
+    {
+      "byte_identical": true,
+      "historical_sha256": "10ff449054491168612e3d0700f7dd82b56818b2125b744a22a47fbd7b934bc6",
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "publication_sha256": "10ff449054491168612e3d0700f7dd82b56818b2125b744a22a47fbd7b934bc6",
+      "static_classification": "byte-identical"
+    },
+    {
+      "byte_identical": false,
+      "historical_sha256": "d65ade8cc64a3cab265ec71479a21f5423ede088c1a4bd28a3c3e3f7dbd010dd",
+      "path": "codex-rs/hepta-neuron/src/cell_head_artifact.rs",
+      "publication_sha256": "1deb4e1ed209d4c424e047125b651fe19898203bbd25d998da1c9641d34cc8f9",
+      "static_classification": "Complete Git diff reread: import splitting and formatting only; no changed arithmetic, validation, budget or serialization operation identified. This is static review, not execution."
+    },
+    {
+      "byte_identical": false,
+      "historical_sha256": "5577da3296672053003bcf6315c43423af9e42dacb69cb583b036331eaeae126",
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "publication_sha256": "668c8b4dede523f698d7c400aa4caf5fec7abda1d6fe2d02c567cc8cf777344d",
+      "static_classification": "Complete Git diff reread: import splitting and formatting only; no changed arithmetic, validation, budget or serialization operation identified. This is static review, not execution."
+    },
+    {
+      "byte_identical": false,
+      "historical_sha256": "4e5f56e734d10fd05afb3dce12d1116a0a224dcd1983c53c976ab6a41435b4c6",
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+      "publication_sha256": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9",
+      "static_classification": "Complete Git diff reread: import splitting and formatting only; no changed arithmetic, validation, budget or serialization operation identified. This is static review, not execution."
+    }
+  ],
+  "measured_historical_commit": "168f2c9aa87749614cc785654cc31369d0aa02f0",
+  "original_delivery_review_slices": [
+    {
+      "binary_bytes": 0,
+      "intent": "frozen protocol and mechanically extracted original fixture/provenance",
+      "paths": [
+        "qualification/public-digits-krylov-supplement-20261130/PROTOCOL.json",
+        "qualification/public-digits-krylov-supplement-20261130/PROTOCOL.sha256",
+        "qualification/public-digits-krylov-supplement-20261130/HELPER_ORIGIN.json",
+        "codex-rs/hepta-neuron/examples/digits_krylov/fixture.rs"
+      ],
+      "python_lines": 0,
+      "rust_lines": 274,
+      "stage": 1,
+      "text_lines": 538
+    },
+    {
+      "binary_bytes": 0,
+      "intent": "single native example with independent bounded CG/PCG, cumulative selection and analytic tests",
+      "paths": [
+        "codex-rs/hepta-neuron/examples/digits_head_krylov.rs",
+        "codex-rs/hepta-neuron/examples/digits_krylov/search.rs",
+        "codex-rs/hepta-neuron/examples/digits_krylov/solver.rs",
+        "codex-rs/hepta-neuron/examples/digits_krylov/solver_tests.rs"
+      ],
+      "python_lines": 0,
+      "rust_lines": 540,
+      "stage": 2,
+      "text_lines": 540
+    },
+    {
+      "binary_bytes": 507696,
+      "intent": "explicit build/run/report tools and complete original qualification evidence/results; remaining whitelist paths",
+      "paths": [
+        "qualification/public-digits-krylov-supplement-20261130/BUNDLE.json",
+        "qualification/public-digits-krylov-supplement-20261130/DELIVERY.json",
+        "qualification/public-digits-krylov-supplement-20261130/MEASURED_TO_FINAL.patch",
+        "qualification/public-digits-krylov-supplement-20261130/QUALIFICATION.json",
+        "qualification/public-digits-krylov-supplement-20261130/QUALIFICATION_EVIDENCE.tar.xz",
+        "qualification/public-digits-krylov-supplement-20261130/README.md",
+        "qualification/public-digits-krylov-supplement-20261130/RESULTS.json",
+        "qualification/public-digits-krylov-supplement-20261130/SOURCE_MAP.json",
+        "qualification/public-digits-krylov-supplement-20261130/SOURCE_PREPARATION.json",
+        "qualification/public-digits-krylov-supplement-20261130/build_supplement.py",
+        "qualification/public-digits-krylov-supplement-20261130/report_supplement.py",
+        "qualification/public-digits-krylov-supplement-20261130/run_supplement.py"
+      ],
+      "python_lines": 476,
+      "rust_lines": 0,
+      "stage": 3,
+      "text_lines": 2708
+    }
+  ],
+  "physical_inputs": {
+    "git_object_repository": "/workspace/scratch/6b5ea481277a/audit/root-source-6b5e",
+    "payload_index": "/workspace/scratch/6b5ea481277a/audit/krylov-publication/payloads.json",
+    "payload_index_sha256": "7748c387883331df6e05ecfda695b94f4ea39667e9a08faec36e418cdd9d7c54"
+  },
+  "prior_review_identity": {
+    "bytes": 12822,
+    "exact_file_recovered": false,
+    "sha256": "414070c3c2d4aeb30749161146d279f60cbbb52b7e41d27eb1d56a5972fccc20"
+  },
+  "publication_base_commit": "efb8a3a80181220351141cae2caec328cbb78b3c",
+  "publication_base_tree": "10c6f026f5f85d1e8b95d218538391c71f1935bc",
+  "publication_branch": "research/digits-krylov-comparison-20261130-6b5e",
+  "publication_commit_guidance": "Root may split original stage3 into Python tooling (476 lines), README+RESULTS+SOURCE_MAP (679 lines), then remaining generated qualification/archive material. MEASURED_TO_FINAL.patch is generated 910-line evidence, not 910 lines of algorithm changes. Note and this v2 review are additional files outside the frozen 20-path delivery.",
+  "publication_whitelist": {
+    "all_paths_are_additions": true,
+    "all_payload_size_sha256_and_git_blob_checks_passed": true,
+    "base_path_collisions": [],
+    "entries": [
+      {
+        "bytes": 7669,
+        "lines": 169,
+        "mode": "100644",
+        "path": "codex-rs/hepta-neuron/examples/digits_head_krylov.rs",
+        "sha": "d1a579d95f90eb7e8ccefa1fec3e4baa5d84b206",
+        "sha256": "d0314c58d001d621b369d0393055f42f87a367934932016c5540d8b2c44ff0f9"
+      },
+      {
+        "bytes": 9063,
+        "lines": 274,
+        "mode": "100644",
+        "path": "codex-rs/hepta-neuron/examples/digits_krylov/fixture.rs",
+        "sha": "3412b23b1d0bec20412231f07ff17f6ddda86e4a",
+        "sha256": "d315aae6ad20cbc0410b71074019a8c87ddfc572965a90a18664ebd2472c65e2"
+      },
+      {
+        "bytes": 5703,
+        "lines": 134,
+        "mode": "100644",
+        "path": "codex-rs/hepta-neuron/examples/digits_krylov/search.rs",
+        "sha": "b30513caa0c83157cd2fa85ec2b8b98b3b596364",
+        "sha256": "178bb82ba7008015ab9f45c6511f4fc94e7baca5c019ce9d025138d9b4a70790"
+      },
+      {
+        "bytes": 6618,
+        "lines": 187,
+        "mode": "100644",
+        "path": "codex-rs/hepta-neuron/examples/digits_krylov/solver.rs",
+        "sha": "3eefc8059f20f5a9a627b644d3fd675d22d8af58",
+        "sha256": "cce60cc91557c1e717735bea554a3fe01d0a7cd3df94769eaad8dde726c39042"
+      },
+      {
+        "bytes": 1568,
+        "lines": 50,
+        "mode": "100644",
+        "path": "codex-rs/hepta-neuron/examples/digits_krylov/solver_tests.rs",
+        "sha": "7d3cad11d93964d2992a30f35968a1b4723c5554",
+        "sha256": "ad7b10376b3fdc58b37695f2e3a46969ff7c8c08119bd70cd7eacfff857dd6f1"
+      },
+      {
+        "bytes": 829,
+        "lines": 15,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/BUNDLE.json",
+        "sha": "a4d0ded8ea1d508f8e58dbd31664ed277788bdb7",
+        "sha256": "4db414a5b9a4dbbd2eb01125d07a0a00118888ebc56faa914803a0518d48f7c2"
+      },
+      {
+        "bytes": 2415,
+        "lines": 63,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/HELPER_ORIGIN.json",
+        "sha": "5ff1e33a78516d4a1c632f0e5bf5ef755a52b4d1",
+        "sha256": "9b3faac82d22f896d3802d5f43f35bdcc2dea5dafe36a5f8903a87c30d7ea39b"
+      },
+      {
+        "bytes": 43539,
+        "lines": 910,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/MEASURED_TO_FINAL.patch",
+        "sha": "7ee22a92d4d2fd8d71ff0895d2ad5af58a6ca69c",
+        "sha256": "0b258085f18be17afddc42bc576df2ba4be7dfdf0bfbf12c25982810bece55d9"
+      },
+      {
+        "bytes": 9742,
+        "lines": 200,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/PROTOCOL.json",
+        "sha": "d378027b0c6cbf3551e71e9531e2849c1e6d5814",
+        "sha256": "69e12d8f9024f834512c14fe47110a0e7543364d2141ccb96426f772db97dcb4"
+      },
+      {
+        "bytes": 65,
+        "lines": 1,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/PROTOCOL.sha256",
+        "sha": "3861df43d17ac519476990dd497e606e875af76b",
+        "sha256": "4e04c0d7f4f208ce66fb58eacec6b326c61bb8ffcd20156581b33585b9ef0a55"
+      },
+      {
+        "bytes": 10035,
+        "lines": 240,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/QUALIFICATION.json",
+        "sha": "845456f939c8432f229701c507bb7a880d661bb4",
+        "sha256": "7c2a149d78e15c9480eebc807ba2dbde13461f11745c0232882973d22dd58144"
+      },
+      {
+        "bytes": 507696,
+        "lines": null,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/QUALIFICATION_EVIDENCE.tar.xz",
+        "sha": "54e52348965e1effb7b49e9c03ed671393ab3914",
+        "sha256": "1d415dfd0d6720f4781ba6a6fb01483f6f25f6275bca18133c2df5fa230aa5cf"
+      },
+      {
+        "bytes": 14425,
+        "lines": 231,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/README.md",
+        "sha": "3c4ed153944a0a62f636a6c45aeb5215b3001151",
+        "sha256": "932c1afc97edd439014687bdb1795f50731ce77fb078f59abdb6445ea7f42abd"
+      },
+      {
+        "bytes": 11321,
+        "lines": 389,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/RESULTS.json",
+        "sha": "aadf4e309a4c7c792381754f45d980a2f172d299",
+        "sha256": "b81590a0e635e96c7678966996edabe4aa7325c134e1d43c4ac4a6fd32b596de"
+      },
+      {
+        "bytes": 3529,
+        "lines": 59,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/SOURCE_MAP.json",
+        "sha": "734fb7ed4dd5e7a2f840eec7009f3789b6d0b2c4",
+        "sha256": "c1926f6aed5783223f6cb09419a8d0594e0ea7f0c0264f62f8f1277e39c31614"
+      },
+      {
+        "bytes": 9625,
+        "lines": 240,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/SOURCE_PREPARATION.json",
+        "sha": "e7f86de24d2572466538fefd425963deaf0b27a3",
+        "sha256": "ae0b7df83b8d1a94caccf5666c4f2e4912a5983cee2daa8a6e9f6b51cca10d3a"
+      },
+      {
+        "bytes": 3420,
+        "lines": 61,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/build_supplement.py",
+        "sha": "e7f79fe3c67cbf6d1aba6242fa139a6f20d6c719",
+        "sha256": "d693432d9a16c58c7bf642e5ac5ba53f02c9b52589d693bf3197d1ab0171b049"
+      },
+      {
+        "bytes": 13089,
+        "lines": 193,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/report_supplement.py",
+        "sha": "6c6c0d64f64735c38b8ad1f4f68a1e2fd6d08230",
+        "sha256": "53b1760018318b8d2ebec453d985c3f65c05eea3417e324211b8b49538d862a2"
+      },
+      {
+        "bytes": 12128,
+        "lines": 222,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/run_supplement.py",
+        "sha": "e757da04423e8f9cc8ea8ab4a9e85856389ad47e",
+        "sha256": "7b393854ee1199d5bb7e88cc9b737fe75adb995944c85839f0a03f38c00ca25d"
+      },
+      {
+        "bytes": 6557,
+        "lines": 148,
+        "mode": "100644",
+        "path": "qualification/public-digits-krylov-supplement-20261130/DELIVERY.json",
+        "sha": "be0c6bdee0044f9a56b1f5b25e6f198f33612e2d",
+        "sha256": "71fdf9d43b62c42f0802c70feb1a77bb478fc074974ab9ff9c6c2457f0171184"
+      }
+    ],
+    "paths": 20
+  },
+  "qualification_archive": {
+    "all_member_hashes_verified_again": true,
+    "bytes": 507696,
+    "elf_bytes_embedded": false,
+    "members": 473,
+    "path": "qualification/public-digits-krylov-supplement-20261130/QUALIFICATION_EVIDENCE.tar.xz",
+    "payload_bytes": 7595914,
+    "payload_manifest_sha256": "39485a1be1a8a462c885d70d77e1a4b38d8f2818c861a1c1cfcffc0b0bc31f03",
+    "payload_members": 472,
+    "sha256": "1d415dfd0d6720f4781ba6a6fb01483f6f25f6275bca18133c2df5fa230aa5cf"
+  },
+  "reconstruction_proof": {
+    "additional_context_paths": [
+      "AGENTS.md",
+      "codex-rs/.config/nextest.toml",
+      "justfile",
+      "qualification/public-digits-krylov-supplement-20261130/README.md",
+      "qualification/public-digits-krylov-supplement-20261130/SOURCE_PREPARATION.json",
+      "scripts/format.py",
+      "scripts/just-shell.py",
+      "scripts/run-nextest.py"
+    ],
+    "all107_actual_archive_sha_size_checks": true,
+    "all84_present_in_measured_archive": true,
+    "all94_equal_git_blobs": true,
+    "all_six_historical_changes_in_archive_and_identical": true,
+    "changes": [
+      {
+        "bytes": 3902,
+        "historical_git_blob": "bb7c32264d7834ea53c33b9fe71ab54942b2cf26",
+        "path": "codex-rs/hepta-neuron/src/cell_head_artifact.rs",
+        "sha256": "d65ade8cc64a3cab265ec71479a21f5423ede088c1a4bd28a3c3e3f7dbd010dd",
+        "status": "A"
+      },
+      {
+        "bytes": 4202,
+        "historical_git_blob": "e6fc688204cfca214628655195ab48469b8612de",
+        "path": "codex-rs/hepta-neuron/src/cell_head_artifact_tests.rs",
+        "sha256": "1ee1516c2153ee6f7fa9d5e7c3568b6dc159dea986b558fd5c2745896578229d",
+        "status": "A"
+      },
+      {
+        "bytes": 11473,
+        "historical_git_blob": "425b0fa56a7fc0db4a4506b5aaec025289bb3167",
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+        "sha256": "5577da3296672053003bcf6315c43423af9e42dacb69cb583b036331eaeae126",
+        "status": "A"
+      },
+      {
+        "bytes": 4344,
+        "historical_git_blob": "5f6230d734d0262d22549cfa6d5fa104d2f5e6bd",
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+        "sha256": "4e5f56e734d10fd05afb3dce12d1116a0a224dcd1983c53c976ab6a41435b4c6",
+        "status": "A"
+      },
+      {
+        "bytes": 11120,
+        "historical_git_blob": "8f7c7b285ed23956e58400c6190e8ed6ecb21947",
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+        "sha256": "8ea2c38a1b4f3e3b9daaa585c5227d3eeaf79eb9ce7cf7f2aa0660038e949e6c",
+        "status": "A"
+      },
+      {
+        "bytes": 13150,
+        "historical_git_blob": "db9e734ebb774c421bd1cf345c8c51f9478d45ba",
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "sha256": "a6e33bb4005a3f34cb2eade47b5685d6a0f45fdc9996bfe295cc0ec76cbee610",
+        "status": "M"
+      }
+    ],
+    "d28_to_historical_complete_git_change_count": 6,
+    "existing_historical_tracked_files_compared_to_git": 94,
+    "git_head_after_overlay": "d28 with the documented uncommitted verified overlay, not historical 168",
+    "historical_three_package_rust_and_manifest_paths": 84,
+    "measured_source_bytes": 1440477,
+    "measured_source_files": 107,
+    "measured_source_manifest_sha256": "d1d1ecbd6fd8b27590f1f6ce79b66de9db5238be48118c1d5f65756ce40ed890",
+    "new_example_paths": [
+      "codex-rs/hepta-neuron/examples/digits_head_krylov.rs",
+      "codex-rs/hepta-neuron/examples/digits_krylov/fixture.rs",
+      "codex-rs/hepta-neuron/examples/digits_krylov/search.rs",
+      "codex-rs/hepta-neuron/examples/digits_krylov/solver.rs",
+      "codex-rs/hepta-neuron/examples/digits_krylov/solver_tests.rs"
+    ],
+    "original_input_files_verified": 10,
+    "original_native_source_pins_verified": 8,
+    "reconstructed_source_inventory_matches_all99_native_entries_exactly": true,
+    "remote_historical_commit_lookup": "Previously observed GitHub 422 No commit found for SHA; no availability claim or reason inferred."
+  },
+  "reconstruction_upstream_commit": "d28e19fb275915ec6336ca8c0e2a4d87ad871975",
+  "remote_base_blob_checks": {
+    "all_match": true,
+    "entries": [
+      {
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb8a3a80181220351141cae2caec328cbb78b3c/codex-rs/hepta-neuron/src/cell_head.rs",
+        "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+        "sha": "43e2259fd71a000c953cad69b85f024e506de1e3"
+      },
+      {
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb8a3a80181220351141cae2caec328cbb78b3c/codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "sha": "195d93e81308b33662dc4dcba0516aa1d5071f3e"
+      },
+      {
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb8a3a80181220351141cae2caec328cbb78b3c/codex-rs/hepta-neuron/src/cell_head_artifact.rs",
+        "path": "codex-rs/hepta-neuron/src/cell_head_artifact.rs",
+        "sha": "20ee8d2cf3f5a5d62204f896baded66183c4aee7"
+      },
+      {
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb8a3a80181220351141cae2caec328cbb78b3c/codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+        "sha": "9939950951b1dadb47484d768269fa27ece3e30a"
+      },
+      {
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb8a3a80181220351141cae2caec328cbb78b3c/codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+        "sha": "908c1139c2ea63806400596bea9eb122740a37ca"
+      },
+      {
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb8a3a80181220351141cae2caec328cbb78b3c/codex-rs/hepta-neuron/Cargo.toml",
+        "path": "codex-rs/hepta-neuron/Cargo.toml",
+        "sha": "dbd650a75e7ebe47d2642bc653468355d42cd2e3"
+      },
+      {
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb8a3a80181220351141cae2caec328cbb78b3c/codex-rs/Cargo.toml",
+        "path": "codex-rs/Cargo.toml",
+        "sha": "f51d0a8e3710e487fff8b9aa4512176c901e2c6b"
+      },
+      {
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb8a3a80181220351141cae2caec328cbb78b3c/codex-rs/Cargo.lock",
+        "path": "codex-rs/Cargo.lock",
+        "sha": "7de5ddad11b1b12aa8ca83b40fbb1cb797e55695"
+      },
+      {
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb8a3a80181220351141cae2caec328cbb78b3c/codex-rs/hepta-neuron/src/lib.rs",
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "sha": "675aee8fa1a881895c350d97ba9209950bb3e58b"
+      }
+    ],
+    "method": "Fresh GitHub connector fetch_file at exact efb commit; returned whole-file Git blob ids compared to physical 10c6 tree. Only two source lines per fetch were requested."
+  },
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "revision_reason": "New read-only verification after exec-environment replacement. The former /tmp review file is unavailable; this revision is not claimed byte-identical to it.",
+  "schema": "hepta.public-digits.krylov-publication-base-review.v2",
+  "scope": "Git/blob/archive/source inventory comparison only; no native compilation, tests, training, benchmark, report rerun or production execution.",
+  "unchanged_numerical_dependency_and_build_objects": [
+    {
+      "equal": true,
+      "historical_and_publication_git_object": "ee71d3c1aa9bceae6bab9f304fc75e115dc49297",
+      "path": "codex-rs/hepta-types"
+    },
+    {
+      "equal": true,
+      "historical_and_publication_git_object": "ba194de4cf40f1060d7cc5e4e111c778e36f9071",
+      "path": "codex-rs/hepta-infer-core"
+    },
+    {
+      "equal": true,
+      "historical_and_publication_git_object": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+      "path": "codex-rs/hepta-neuron/Cargo.toml"
+    },
+    {
+      "equal": true,
+      "historical_and_publication_git_object": "f51d0a8e3710e487fff8b9aa4512176c901e2c6b",
+      "path": "codex-rs/Cargo.toml"
+    },
+    {
+      "equal": true,
+      "historical_and_publication_git_object": "7de5ddad11b1b12aa8ca83b40fbb1cb797e55695",
+      "path": "codex-rs/Cargo.lock"
+    },
+    {
+      "equal": true,
+      "historical_and_publication_git_object": "239231471d3b5c1fb23103b1009547233a44a467",
+      "path": "codex-rs/.cargo"
+    },
+    {
+      "equal": true,
+      "historical_and_publication_git_object": "917d2492264a35bc9c0feaef41878d8825870866",
+      "path": "codex-rs/rust-toolchain.toml"
+    }
+  ],
+  "verification_history": [
+    {
+      "attempt": 1,
+      "cause": "The first local checker sorted path strings, whereas the actual runner sorts pathlib Paths component-wise. The same 99 records differed only in the order of plasticity.rs and two plasticity/ child files.",
+      "correction": "Match the unmodified runner by sorting with key=Path; hashes, set membership and source bytes were unchanged.",
+      "result": "AssertionError at inventory-list comparison; no report written"
+    },
+    {
+      "attempt": 2,
+      "result": "All assertions in this recorded verifier passed before writing the v2 review."
+    }
+  ]
+}

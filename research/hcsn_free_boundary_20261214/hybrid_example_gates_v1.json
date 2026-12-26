@@ -1,0 +1,66 @@
+{
+  "schema": "hcsn-hybrid-example-engineering-gates-v1",
+  "status": "fail",
+  "started_at_utc": "2026-12-14T06:11:39.805152+00:00",
+  "scope": "scoped crate tests, example Clippy and formatting after executor recovery; no fixture retraining or scientific benchmark rerun",
+  "source_before": {
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid.rs": "027bc7f438e3aa97e9ccaef90dc8f08023dc73567e9006c0d5211a4e82763c8d",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid_tests.rs": "8a65d23321e7abc9e9698c20920be8bc69030945b7652dd99f8aaa69f3ed032a",
+    "codex-rs/hepta-learning-artifacts/src/lib.rs": "0eceef5f961d145340265426124bc8821c0cad17652ba2688f8fa6a6fd3ecbbf",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6",
+    "codex-rs/hepta-learning-artifacts/examples/hcsn_hybrid_check.rs": "10532e7fd2baee2ada2ba9e749838c4834a281b2e85d84aed2109f8e8d051674",
+    "research/hcsn_free_boundary_20261214/produce_hybrid_recall.py": "6616494984e6d1c88d128c99d5162649c9544c7ad4ed2167680b9530ae0c9855",
+    "research/hcsn_free_boundary_20261214/check_hybrid_recall.py": "da503b624103963df4ad4448d446c94d9faabd70138dda276e2284cb00c7e949",
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c",
+    "research/hcsn_free_boundary_20261214/recall_protocol.json": "947a06f919174ee79ceb760f7901fcc4a1b5eb03b8ce8ff14c59762de3078ffc",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+  },
+  "commands": [
+    {
+      "name": "test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-learning-artifacts"
+      ],
+      "working_directory": "codex-rs",
+      "log": "hybrid_example_gate_test.raw.log",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_seconds": 62.984921953000594,
+      "log_sha256": "9aa1a79b85eaa7daf9207857c3191dbed9f86dd117676eead4c1becf481b261d"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--example",
+        "hcsn_hybrid_check"
+      ],
+      "working_directory": "codex-rs",
+      "log": "hybrid_example_gate_clippy.raw.log",
+      "status": "fail",
+      "exit_code": 255,
+      "duration_seconds": 16.861974206000014,
+      "log_sha256": "0e14e0878493af31f3a3cc0c3b6a36ee742c56b4e33203fed28671b31902b3ce"
+    }
+  ],
+  "source_after": {
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid.rs": "027bc7f438e3aa97e9ccaef90dc8f08023dc73567e9006c0d5211a4e82763c8d",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid_tests.rs": "8a65d23321e7abc9e9698c20920be8bc69030945b7652dd99f8aaa69f3ed032a",
+    "codex-rs/hepta-learning-artifacts/src/lib.rs": "0eceef5f961d145340265426124bc8821c0cad17652ba2688f8fa6a6fd3ecbbf",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6",
+    "codex-rs/hepta-learning-artifacts/examples/hcsn_hybrid_check.rs": "10532e7fd2baee2ada2ba9e749838c4834a281b2e85d84aed2109f8e8d051674",
+    "research/hcsn_free_boundary_20261214/produce_hybrid_recall.py": "6616494984e6d1c88d128c99d5162649c9544c7ad4ed2167680b9530ae0c9855",
+    "research/hcsn_free_boundary_20261214/check_hybrid_recall.py": "da503b624103963df4ad4448d446c94d9faabd70138dda276e2284cb00c7e949",
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c",
+    "research/hcsn_free_boundary_20261214/recall_protocol.json": "947a06f919174ee79ceb760f7901fcc4a1b5eb03b8ce8ff14c59762de3078ffc",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+  },
+  "source_unchanged": true,
+  "finished_at_utc": "2026-12-14T06:12:59.683799+00:00"
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "hcsn-dyadic-micro-independent-integer-record-review-v1",
+  "pass": true,
+  "checks": {
+    "protocol_identity": true,
+    "source_identities": true,
+    "qualified_complete_four_cases": true,
+    "qualification_identity": true,
+    "scope_markers": true
+  },
+  "cases": [
+    {
+      "name": "negative_core",
+      "checks": {
+        "artifact_identity": true,
+        "original_case_pass": true,
+        "exact_endpoint_sums": true,
+        "independent_integer_horner_domains": true,
+        "rational_residual_sums": true,
+        "frozen_defect_target": true,
+        "exact_local_error_amplification": true
+      },
+      "pass": true
+    },
+    {
+      "name": "negative_confinement",
+      "checks": {
+        "artifact_identity": true,
+        "original_case_pass": true,
+        "exact_endpoint_sums": true,
+        "independent_integer_horner_domains": true,
+        "rational_residual_sums": true,
+        "frozen_defect_target": true,
+        "exact_local_error_amplification": true
+      },
+      "pass": true
+    },
+    {
+      "name": "positive_confinement",
+      "checks": {
+        "artifact_identity": true,
+        "original_case_pass": true,
+        "exact_endpoint_sums": true,
+        "independent_integer_horner_domains": true,
+        "rational_residual_sums": true,
+        "frozen_defect_target": true,
+        "exact_local_error_amplification": true
+      },
+      "pass": true
+    },
+    {
+      "name": "positive_core",
+      "checks": {
+        "artifact_identity": true,
+        "original_case_pass": true,
+        "exact_endpoint_sums": true,
+        "independent_integer_horner_domains": true,
+        "rational_residual_sums": true,
+        "frozen_defect_target": true,
+        "exact_local_error_amplification": true
+      },
+      "pass": true
+    }
+  ],
+  "summary_sha256": "f2732e81c1ce1b55fd6e05c673f19ab3dc6b4e63a42a70508ed7f69d33ee9024",
+  "review_source_sha256": "178378a3fd3f302c625dabc1c4596c664f04497f4ec0fe600a68c3ce923f9375",
+  "scope": "Independent record identities, exact coefficient endpoint sums, whole-path Horner domain enclosures and rational bound assembly. Analytic arithmetic/series proof read separately; no full residual recomputation, no new trajectory or periodic-orbit proof."
+}

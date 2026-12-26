@@ -1,0 +1,25 @@
+9 | use codex_hepta_types::AuthorityPosture;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0609]: no field `access` on type `memory::Memory`
+   --> hepta-agentd/tests/cell_head_publication_reopen.rs:272:56
+    |
+272 |     original.memory.revoke_shared_experience(&original.access,&original.uses[0]).await?;
+    |                                                        ^^^^^^ unknown field
+    |
+    = note: available fields are: `root`, `memory`, `clock`, `admin`, `consumer` ... and 4 others
+
+warning: unused import: `codex_hepta_contracts::AuthorityClock`
+ --> hepta-agentd/tests/cell_head_publication_reopen.rs:6:5
+  |
+6 | use codex_hepta_contracts::AuthorityClock;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0609`.
+warning: `codex-hepta-agentd` (test "cell_head_publication_reopen") generated 2 warnings
+error: could not compile `codex-hepta-agentd` (test "cell_head_publication_reopen") due to 1 previous error; 2 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+error: command `/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo '--color=auto' test --manifest-path /Users/qianqi/hepta-continuation-5ff3/source/codex-rs/Cargo.toml --no-run --message-format json-render-diagnostics --package codex-hepta-agentd --test cell_head_publication_reopen --locked --offline` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101

@@ -1,6 +1,9 @@
 use codex_hepta_authbus::IssuerPurpose;
+use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::IssuerRetirement;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::Digest32Builder;
+use futures::TryStreamExt;
 use sqlx::Row;
 use sqlx::Sqlite;
 use sqlx::Transaction;
@@ -10,6 +13,10 @@ use crate::EvidenceError;
 use crate::HeptaEvidenceStore;
 use crate::authbus_time::authbus_now;
 use crate::schema_validation::classify_sqlx_error;
+
+#[path = "authbus_frontier_guard.rs"]
+mod guard;
+pub(crate) use guard::verify_replay_frontier;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct ReplayCheckpoint {
@@ -29,6 +36,8 @@ pub enum AuthBusRecoveryError {
     RetirementConflict,
     #[error("AuthBus replay epoch still has active deliveries")]
     ActiveDeliveries,
+    #[error(transparent)]
+    Admission(#[from] crate::AuthBusAdmissionError),
     #[error(transparent)]
     Storage(#[from] EvidenceError),
 }
@@ -133,6 +142,9 @@ impl HeptaEvidenceStore {
             .ok_or(AuthBusRecoveryError::RollbackDetected)?;
         let pending = load_pending_checkpoint(&mut tx).await?;
         if external == current {
+            if replay_frontier_digest_tx(&mut tx).await? != pending.unwrap_or(current).digest {
+                return Err(AuthBusRecoveryError::RollbackDetected);
+            }
             tx.commit().await.map_err(classify_sqlx_error)?;
             return Ok(pending);
         }
@@ -195,6 +207,8 @@ impl HeptaEvidenceStore {
     /// has produced an opaque retirement proof and the external checkpoint is
     /// current. The tombstone is retained permanently and itself participates
     /// in the next checkpoint root.
+    /// A PQ owner must pin this exact revoked key before retirement and before
+    /// advancing its issuer floor to a later epoch; unknown old keys fail closed.
     pub async fn retire_authbus_replay_epoch(
         &self,
         retirement: &IssuerRetirement,
@@ -212,6 +226,16 @@ impl HeptaEvidenceStore {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(classify_sqlx_error)?;
+        crate::authbus_issuer_floor::require_current_issuer(
+            &mut tx,
+            &IssuerRegistration {
+                issuer_id: retirement.issuer_id().clone(),
+                key_epoch: retirement.key_epoch(),
+                verifying_key: retirement.verifying_key().clone(),
+                revoked: true,
+            },
+        )
+        .await?;
         if replay_checkpoint_pending(&mut tx).await? {
             return Err(AuthBusRecoveryError::CheckpointPending);
         }
@@ -388,7 +412,7 @@ async fn load_checkpoint_storage(
 
 async fn load_pending_checkpoint(
     tx: &mut Transaction<'_, Sqlite>,
-) -> Result<Option<ReplayCheckpoint>, AuthBusRecoveryError> {
+) -> Result<Option<ReplayCheckpoint>, EvidenceError> {
     sqlx::query(
         "SELECT generation, checkpoint_digest
          FROM authbus_restore_checkpoint_pending WHERE singleton = 1",
@@ -398,7 +422,6 @@ async fn load_pending_checkpoint(
     .map_err(classify_sqlx_error)?
     .map(|row| checkpoint_from_row(&row))
     .transpose()
-    .map_err(Into::into)
 }
 
 fn checkpoint_from_row(row: &SqliteRow) -> Result<ReplayCheckpoint, EvidenceError> {
@@ -417,62 +440,109 @@ fn checkpoint_from_row(row: &SqliteRow) -> Result<ReplayCheckpoint, EvidenceErro
     Ok(ReplayCheckpoint { generation, digest })
 }
 
-async fn replay_frontier_digest_tx(
+pub(crate) async fn replay_frontier_digest_tx(
     tx: &mut Transaction<'_, Sqlite>,
 ) -> Result<Digest32, EvidenceError> {
-    let replay_rows = sqlx::query(
-        "SELECT issuer_id, key_epoch, subject_id, scope_digest, sequence, envelope_digest
-         FROM authbus_replay_sequences
-         ORDER BY issuer_id, key_epoch, subject_id, scope_digest",
-    )
-    .fetch_all(&mut **tx)
-    .await
-    .map_err(classify_sqlx_error)?;
-    let retired_rows = sqlx::query(
-        "SELECT issuer_id, key_epoch, retirement_digest
-         FROM authbus_retired_epochs ORDER BY issuer_id, key_epoch",
-    )
-    .fetch_all(&mut **tx)
-    .await
-    .map_err(classify_sqlx_error)?;
+    let mut prefix = b"hepta.authbus.replay-frontier.v1\0".to_vec();
+    match crate::authbus_crypto_profile::profile(tx).await? {
+        None | Some(1) => {}
+        Some(2) => {
+            prefix = b"hepta.authbus.replay-frontier.pq.v2\0".to_vec();
+            crate::authbus_issuer_floor::append_frontier(tx, &mut prefix).await?;
+            crate::authbus_owner_policy::append_frontier(tx, &mut prefix).await?;
+        }
+        Some(_) => return Err(EvidenceError::Corrupt("invalid AuthBus profile".into())),
+    }
 
-    let mut bytes = b"hepta.authbus.replay-frontier.v1\0".to_vec();
-    bytes.extend_from_slice(&(replay_rows.len() as u64).to_be_bytes());
-    for row in replay_rows {
-        push_text(
-            &mut bytes,
-            row.try_get::<String, _>("issuer_id")
-                .map_err(classify_sqlx_error)?
-                .as_bytes(),
-        );
-        bytes.extend_from_slice(&blob::<8>(&row, "key_epoch")?);
-        push_text(
-            &mut bytes,
-            row.try_get::<String, _>("subject_id")
-                .map_err(classify_sqlx_error)?
-                .as_bytes(),
-        );
-        bytes.extend_from_slice(&blob::<32>(&row, "scope_digest")?);
-        bytes.extend_from_slice(&blob::<8>(&row, "sequence")?);
-        bytes.extend_from_slice(&blob::<32>(&row, "envelope_digest")?);
+    // Counts and ordered rows belong to the caller's same SQLite snapshot.
+    // The count headers and every field retain their original wire encoding.
+    let replay_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM authbus_replay_sequences")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(classify_sqlx_error)?;
+    let replay_count = u64::try_from(replay_count)
+        .map_err(|_| EvidenceError::Corrupt("invalid AuthBus replay count".into()))?;
+    let retired_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM authbus_retired_epochs")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(classify_sqlx_error)?;
+    let retired_count = u64::try_from(retired_count)
+        .map_err(|_| EvidenceError::Corrupt("invalid AuthBus retirement count".into()))?;
+
+    let mut digest = Digest32Builder::default();
+    digest.update(&prefix);
+    digest.update(&replay_count.to_be_bytes());
+    {
+        let mut rows = sqlx::query(
+            "SELECT issuer_id, key_epoch, subject_id, scope_digest, sequence, envelope_digest
+             FROM authbus_replay_sequences
+             ORDER BY issuer_id, key_epoch, subject_id, scope_digest",
+        )
+        .fetch(&mut **tx);
+        let mut observed = 0_u64;
+        while let Some(row) = rows.try_next().await.map_err(classify_sqlx_error)? {
+            hash_text(
+                &mut digest,
+                row.try_get::<String, _>("issuer_id")
+                    .map_err(classify_sqlx_error)?
+                    .as_bytes(),
+            );
+            digest.update(&blob::<8>(&row, "key_epoch")?);
+            hash_text(
+                &mut digest,
+                row.try_get::<String, _>("subject_id")
+                    .map_err(classify_sqlx_error)?
+                    .as_bytes(),
+            );
+            digest.update(&blob::<32>(&row, "scope_digest")?);
+            digest.update(&blob::<8>(&row, "sequence")?);
+            digest.update(&blob::<32>(&row, "envelope_digest")?);
+            observed = observed
+                .checked_add(1)
+                .ok_or_else(|| EvidenceError::Corrupt("AuthBus replay count overflow".into()))?;
+        }
+        if observed != replay_count {
+            return Err(EvidenceError::Corrupt(
+                "AuthBus replay row count changed".into(),
+            ));
+        }
     }
-    bytes.extend_from_slice(&(retired_rows.len() as u64).to_be_bytes());
-    for row in retired_rows {
-        push_text(
-            &mut bytes,
-            row.try_get::<String, _>("issuer_id")
-                .map_err(classify_sqlx_error)?
-                .as_bytes(),
-        );
-        bytes.extend_from_slice(&blob::<8>(&row, "key_epoch")?);
-        bytes.extend_from_slice(&blob::<32>(&row, "retirement_digest")?);
+
+    // Retirement history has no live-issuer or live-replay capacity bound.
+    // Consume every tombstone without retaining that history in a Vec.
+    digest.update(&retired_count.to_be_bytes());
+    {
+        let mut rows = sqlx::query(
+            "SELECT issuer_id, key_epoch, retirement_digest
+             FROM authbus_retired_epochs ORDER BY issuer_id, key_epoch",
+        )
+        .fetch(&mut **tx);
+        let mut observed = 0_u64;
+        while let Some(row) = rows.try_next().await.map_err(classify_sqlx_error)? {
+            hash_text(
+                &mut digest,
+                row.try_get::<String, _>("issuer_id")
+                    .map_err(classify_sqlx_error)?
+                    .as_bytes(),
+            );
+            digest.update(&blob::<8>(&row, "key_epoch")?);
+            digest.update(&blob::<32>(&row, "retirement_digest")?);
+            observed = observed.checked_add(1).ok_or_else(|| {
+                EvidenceError::Corrupt("AuthBus retirement count overflow".into())
+            })?;
+        }
+        if observed != retired_count {
+            return Err(EvidenceError::Corrupt(
+                "AuthBus retirement row count changed".into(),
+            ));
+        }
     }
-    Ok(Digest32::of_bytes(&bytes))
+    Ok(digest.finish())
 }
 
-fn push_text(bytes: &mut Vec<u8>, value: &[u8]) {
-    bytes.extend_from_slice(&(value.len() as u64).to_be_bytes());
-    bytes.extend_from_slice(value);
+fn hash_text(digest: &mut Digest32Builder, value: &[u8]) {
+    digest.update(&(value.len() as u64).to_be_bytes());
+    digest.update(value);
 }
 
 fn blob<const N: usize>(row: &SqliteRow, column: &str) -> Result<[u8; N], EvidenceError> {
@@ -492,3 +562,11 @@ fn digest32(value: Vec<u8>) -> Result<Digest32, AuthBusRecoveryError> {
 #[cfg(test)]
 #[path = "authbus_recovery_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "authbus_retirement_pq_tests.rs"]
+mod pq_retirement_tests;
+
+#[cfg(test)]
+#[path = "authbus_recovery_stream_tests.rs"]
+mod stream_tests;

@@ -111,3 +111,7 @@ pub mod store;
 pub use store::Store;
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+#[path = "legacy_default_tests.rs"]
+mod legacy_default_tests;

@@ -1,7 +1,9 @@
 use super::IntelligenceCliOptions;
 use super::Invocation;
 use super::NativeCliOptions;
+use super::OutputGenerationCliOptions;
 use super::parse;
+use pretty_assertions::assert_eq;
 use std::path::PathBuf;
 
 // A rooted drive-less path is not absolute on Windows.
@@ -67,13 +69,18 @@ fn complete_invocation_is_parsed_before_external_io() {
             request_id: "request-1".into(),
             maximum_in_flight: 2,
             context_query: None,
+            context_delivery: super::NativeContextDelivery::Attach,
             final_use_authority_config: PathBuf::from("/authority.json"),
+            observed_turn_output: None,
+            capture_record_path: None,
+            remember_dev_owner: false,
             intelligence: Some(IntelligenceCliOptions {
                 run_id: "run-1".into(),
                 expected_revision: 3,
                 context_digest: "context-digest".into(),
                 envelope_digest: "envelope-digest".into(),
             }),
+            output_generation: None,
             timeout_ms: 5000,
         }))
     );
@@ -166,4 +173,225 @@ fn missing_required_arguments_and_invalid_flags_fail_during_parsing() {
     assert!(parse(arguments).is_err());
     assert!(parse(["--unknown".to_string(), "value".to_string()]).is_err());
     assert_eq!(parse(["--help".to_string()]).unwrap(), Invocation::Help);
+}
+
+#[test]
+fn signed_execution_and_writer_flags_are_rejected_before_external_io() {
+    assert!(matches!(
+        parse(required_arguments()).unwrap(),
+        Invocation::Run(_)
+    ));
+    for (flag, value) in [
+        ("--execution-trust-store", "/execution-trust.json"),
+        ("--execution-authority-bundle", "/execution-bundle.json"),
+        ("--output-protector-config", "/output-protector.json"),
+        ("--writer-ordinary-capacity", "256"),
+        ("--writer-terminal-capacity", "64"),
+        ("--writer-record-observation-capacity", "1024"),
+        ("--writer-reply-timeout-ms", "30000"),
+        ("--writer-shutdown-timeout-ms", "30000"),
+    ] {
+        let mut arguments = required_arguments();
+        arguments.extend([flag.to_string(), value.to_string()]);
+        assert_eq!(
+            parse(arguments).unwrap_err().to_string(),
+            format!("unknown argument: {flag}")
+        );
+    }
+}
+
+#[test]
+fn delivery_mode_is_checked_by_the_complete_parser_before_external_io() {
+    let Invocation::Run(default) = parse(required_arguments()).unwrap() else {
+        panic!("default invocation should run");
+    };
+    assert_eq!(
+        default.context_delivery,
+        super::NativeContextDelivery::Attach
+    );
+    let mut arguments = required_arguments();
+    arguments.extend(["--context-delivery", "withhold"].map(str::to_string));
+    assert_eq!(
+        parse(arguments.clone()).unwrap_err().to_string(),
+        "withhold requires a nonempty --context-query"
+    );
+    arguments.extend(["--context-query", "fixture nonce"].map(str::to_string));
+    let Invocation::Run(withheld) = parse(arguments).unwrap() else {
+        panic!("validated context intervention should run");
+    };
+    assert_eq!(withheld.context_query.as_deref(), Some("fixture nonce"));
+    assert_eq!(
+        withheld.context_delivery,
+        super::NativeContextDelivery::Withhold
+    );
+    for (mode, query) in [("reader-off", "fixture nonce"), ("withhold", "")] {
+        let mut arguments = required_arguments();
+        arguments
+            .extend(["--context-delivery", mode, "--context-query", query].map(str::to_string));
+        assert!(parse(arguments).is_err());
+    }
+}
+
+#[test]
+fn observed_turn_export_requires_one_explicit_absolute_path() {
+    let mut arguments = required_arguments();
+    arguments.extend([
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    let Invocation::Run(options) = parse(arguments.clone()).unwrap() else {
+        panic!("explicit observation export should run");
+    };
+    assert_eq!(
+        options.observed_turn_output,
+        Some(PathBuf::from(ABSOLUTE_JOURNAL_PATH))
+    );
+    arguments.extend([
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "--observed-turn-output must be supplied at most once"
+    );
+    let mut relative = required_arguments();
+    relative.extend([
+        "--observed-turn-output".to_string(),
+        "relative.json".to_string(),
+    ]);
+    assert_eq!(
+        parse(relative).unwrap_err().to_string(),
+        "--observed-turn-output must be absolute"
+    );
+}
+
+#[test]
+fn record_capture_and_dev_owner_flags_preserve_the_existing_export_option() {
+    let record_path = PathBuf::from(ABSOLUTE_JOURNAL_PATH).with_file_name("record.json");
+    let mut arguments = required_arguments();
+    arguments.extend([
+        "--capture-native-turn-record".to_string(),
+        record_path.to_string_lossy().into_owned(),
+        "--remember-native-turn-with-dev-owner".to_string(),
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    let Invocation::Run(options) = parse(arguments.clone()).unwrap() else {
+        panic!("explicit record persistence should run");
+    };
+    assert_eq!(options.capture_record_path, Some(record_path));
+    assert_eq!(
+        options.observed_turn_output,
+        Some(PathBuf::from(ABSOLUTE_JOURNAL_PATH))
+    );
+    assert!(options.remember_dev_owner);
+    arguments.push("--remember-native-turn-with-dev-owner".to_string());
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "dev-owner persistence must be selected only once"
+    );
+}
+
+#[test]
+fn distinct_record_formats_cannot_reserve_the_same_destination() {
+    let mut arguments = required_arguments();
+    arguments.extend([
+        "--capture-native-turn-record".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "native record and observed-turn output require distinct destinations"
+    );
+}
+
+#[test]
+fn output_generation_requires_a_complete_local_profile_group()
+-> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    let mut arguments = required_arguments();
+    arguments.extend(
+        [
+            "--output-generation-profile",
+            ABSOLUTE_JOURNAL_PATH,
+            "--output-generation-session-id",
+            "9",
+        ]
+        .into_iter()
+        .map(str::to_string),
+    );
+    let Invocation::Run(options) = parse(arguments.clone())? else {
+        return Err("expected run invocation".into());
+    };
+    assert_eq!(
+        options.output_generation,
+        Some(OutputGenerationCliOptions {
+            profile: PathBuf::from(ABSOLUTE_JOURNAL_PATH),
+            session_id: 9
+        })
+    );
+    for additional in [
+        vec!["--context-query", "query"],
+        vec!["--output-generation-session-id", "10"],
+        vec!["--output-generation-profile", ABSOLUTE_JOURNAL_PATH],
+        vec![
+            "--intelligence-run-id",
+            "run",
+            "--intelligence-revision",
+            "1",
+            "--intelligence-context-digest",
+            "context",
+            "--intelligence-envelope-digest",
+            "envelope",
+        ],
+    ] {
+        let mut incompatible = arguments.clone();
+        incompatible.extend(additional.into_iter().map(str::to_string));
+        assert!(parse(incompatible).is_err());
+    }
+    for additional in [
+        vec!["--output-generation-profile", ABSOLUTE_JOURNAL_PATH],
+        vec!["--output-generation-session-id", "9"],
+        vec![
+            "--output-generation-profile",
+            "relative.json",
+            "--output-generation-session-id",
+            "9",
+        ],
+        vec![
+            "--output-generation-profile",
+            ABSOLUTE_JOURNAL_PATH,
+            "--output-generation-session-id",
+            "0",
+        ],
+    ] {
+        let mut invalid = required_arguments();
+        invalid.extend(additional.into_iter().map(str::to_string));
+        assert!(parse(invalid).is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn output_generation_does_not_consume_single_turn_capture_or_export_options() {
+    let mut generation = required_arguments();
+    generation.extend([
+        "--output-generation-profile",
+        ABSOLUTE_JOURNAL_PATH,
+        "--output-generation-session-id",
+        "9",
+    ].map(str::to_string));
+    for additional in [
+        vec!["--observed-turn-output", ABSOLUTE_JOURNAL_PATH],
+        vec!["--capture-native-turn-record", ABSOLUTE_JOURNAL_PATH],
+        vec!["--remember-native-turn-with-dev-owner"],
+    ] {
+        let mut arguments = generation.clone();
+        arguments.extend(additional.into_iter().map(str::to_string));
+        assert_eq!(
+            parse(arguments).unwrap_err().to_string(),
+            "output generation requires separate per-step observation/capture ownership"
+        );
+    }
 }

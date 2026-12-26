@@ -134,7 +134,7 @@ fn policy_manifest(
     ArtifactManifest {
         artifact_id: id(artifact_id),
         kind: ArtifactKind::Policy,
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         predecessor_id: None,
         content_digest,
         objective_digest,
@@ -149,7 +149,7 @@ fn sparse_config(selected_artifact_digest: Digest32) -> SparseConfig {
     SparseConfig {
         model_digest: selected_artifact_digest,
         normalization_digest: digest("normalization"),
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -199,7 +199,69 @@ fn ledger_decision(objective_digest: Digest32) -> LedgerEvent {
     })
 }
 
+// The complete original owner is retained, including both queue receivers and
+// durable stores. Close its files before removing the private fixture directory.
+pub(crate) struct PlasticityOwnerFixture {
+    _owner: super::PlasticityRuntimeOwnerV1,
+    _root: TempDir,
+}
+
+impl PlasticityOwnerFixture {
+    pub(crate) fn attach(state: &AgentdState) -> Result<Self, Box<dyn std::error::Error>> {
+        let root = tempfile::tempdir()?;
+        let files = runtime_files(root.path());
+        let mut ledger = DurableLedger::create(
+            new_file(&files.ledger),
+            digest("ledger:binding"),
+            /*max_records*/ 32,
+        )?;
+        ledger.append_qualification(
+            Digest32::ZERO,
+            ledger_decision(digest("plasticity-objective")),
+        )?;
+        let sources = build_owner_sources(
+            root.path(),
+            &ledger,
+            digest("plasticity-objective"),
+            digest("selected-artifact:lifetime"),
+        );
+        let signing = SigningFixture::new();
+        let verifier = signing.verifier(sources.objective_digest);
+        let (parameter_writer, parameter_anchor_store) = bootstrap_agentd_plasticity_writer_v1(
+            new_file(&files.parameter_registry),
+            new_file(&files.parameter_anchor),
+            digest("parameter-registry:scope"),
+            /*maximum_records*/ 32,
+        )?;
+        let (topology_writer, topology_anchor_store) = bootstrap_agentd_topology_writer_v1(
+            new_file(&files.topology_registry),
+            new_file(&files.topology_anchor),
+            digest("topology-registry:scope"),
+            /*maximum_records*/ 32,
+        )?;
+        let bootstrap = PlasticityRuntimeBootstrapV1::new(
+            /*capacity*/ 2,
+            sources.artifacts.clone(),
+            ledger,
+            Box::new(resolver(&sources)),
+            sources.owner_policy.clone(),
+            verifier,
+            parameter_writer,
+            parameter_anchor_store,
+            topology_writer,
+            topology_anchor_store,
+        )?;
+        let (handle, owner) = bootstrap.into_channel()?;
+        state.attach_plasticity_runtime(handle)?;
+        Ok(Self {
+            _owner: owner,
+            _root: root,
+        })
+    }
+}
+
 struct AgentdFixture {
+    plasticity_owners: Mutex<Vec<PlasticityOwnerFixture>>,
     _temp: TempDir,
     registry: FleetRegistry,
     identity: AgentdIdentity,
@@ -223,10 +285,18 @@ impl AgentdFixture {
         .expect("manifest");
         let record = registry.register(manifest).expect("register");
         registry
-            .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 0,
+                AgentLifecycle::Starting,
+            )
             .expect("starting");
         registry
-            .compare_and_transition(&agent_id, 1, AgentLifecycle::Running)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 1,
+                AgentLifecycle::Running,
+            )
             .expect("running");
         let identity = AgentdIdentity {
             agent_id,
@@ -241,6 +311,7 @@ impl AgentdFixture {
             app_server_socket: record.layout.app_server_socket().to_path_buf(),
         };
         Self {
+            plasticity_owners: Mutex::new(Vec::new()),
             _temp: temp,
             registry,
             identity,
@@ -248,12 +319,74 @@ impl AgentdFixture {
     }
 
     fn state(&self) -> Arc<AgentdState> {
-        let state =
-            AgentdState::new(self.identity.clone(), self.registry.clone(), 16).expect("state");
+        let state = self.unattached_state();
+        self.retain_plasticity_owner(&state)
+            .expect("retain original fixture plasticity owner");
+        state
+    }
+
+    // Native proposal tests attach their own exact bootstrap to this state.
+    fn unattached_state(&self) -> Arc<AgentdState> {
+        let state = AgentdState::new(
+            self.identity.clone(),
+            self.registry.clone(),
+            /*event_capacity*/ 16,
+        )
+        .expect("state");
         state.refresh_generation().expect("refresh running");
         state.mark_app_server_ready().expect("app ready");
         Arc::new(state)
     }
+
+    fn ready_state(&self) -> Arc<AgentdState> {
+        let state = self.state();
+        assert!(
+            state
+                .plasticity_admission_ready()
+                .expect("retained owner readiness")
+        );
+        state
+    }
+
+    fn retain_plasticity_owner(
+        &self,
+        state: &AgentdState,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let owner = PlasticityOwnerFixture::attach(state)?;
+        self.plasticity_owners
+            .lock()
+            .map_err(|_| std::io::Error::other("fixture plasticity owners poisoned"))?
+            .push(owner);
+        Ok(())
+    }
+}
+
+#[test]
+fn fixture_readiness_requires_the_retained_original_owner() {
+    let daemon = AgentdFixture::new();
+    let unattached = daemon.unattached_state();
+    assert!(
+        !unattached
+            .plasticity_admission_ready()
+            .expect("unattached fixture readiness")
+    );
+    drop(unattached);
+    let state = daemon.state();
+    assert!(
+        state
+            .plasticity_admission_ready()
+            .expect("live fixture owner")
+    );
+    daemon
+        .plasticity_owners
+        .lock()
+        .expect("retained fixture owners")
+        .clear();
+    assert!(
+        !state
+            .plasticity_admission_ready()
+            .expect("released fixture owner")
+    );
 }
 
 struct SigningFixture {
@@ -398,7 +531,7 @@ fn build_owner_sources(
         new_file(&neuron_path),
         sparse_config(selected_artifact_digest),
         sparse_scope(objective_digest),
-        16,
+        /*max_records*/ 16,
     )
     .expect("neuron journal");
     neuron_journal
@@ -468,7 +601,7 @@ fn build_owner_sources(
             ArtifactManifest {
                 artifact_id: id("artifact:baseline"),
                 kind: ArtifactKind::Model,
-                generation: generation(1),
+                generation: generation(/*value*/ 1),
                 predecessor_id: None,
                 content_digest: selected_artifact_digest,
                 objective_digest,
@@ -538,7 +671,7 @@ fn build_owner_sources(
             pending_outcomes: 0,
             censored_outcomes: 0,
         },
-        50,
+        /*now*/ 50,
     )
     .expect("dataset freeze");
     let dataset_digest = dataset.snapshot.dataset_digest;
@@ -638,15 +771,15 @@ fn resolver(sources: &OwnerSources) -> ConcretePlasticityOwnerEvidenceResolverV1
         sources.artifacts.clone(),
         id("policy:broadcast"),
         vec![sources.binding.clone()],
-        40,
-        60,
+        /*observed_at*/ 40,
+        /*expires_at*/ 60,
     )
     .expect("dynamic resolver");
     ConcretePlasticityOwnerEvidenceResolverV1::new(
         sources.dataset.clone(),
         sources.artifacts.clone(),
-        40,
-        60,
+        /*artifact_observed_at*/ 40,
+        /*artifact_expires_at*/ 60,
         vec![
             PlasticityArtifactOwnerBindingV1 {
                 kind: PlasticityOwnerEvidenceKindV1::UpdateRule,
@@ -673,8 +806,8 @@ fn signed_request(
         objective_digest: sources.objective_digest,
         generator_profile: sources.profile.clone(),
         generated: sources.generated.clone(),
-        baseline_generation: generation(1),
-        candidate_generation: generation(2),
+        baseline_generation: generation(/*value*/ 1),
+        candidate_generation: generation(/*value*/ 2),
         dataset_digest: sources.dataset_digest,
         update_rule_digest: sources.update_rule_digest,
         modulator_digest: sources.modulator_digest,
@@ -690,7 +823,7 @@ fn signed_request(
         &sources.owner_policy,
         artifact_head,
         ledger_head,
-        50,
+        /*now*/ 50,
     )
     .expect("owner frontier");
     let coverage = build_generator_coverage_receipt_v1(
@@ -714,28 +847,28 @@ fn signed_request(
         ledger,
         &owner_evidence_resolver,
         &sources.owner_policy,
-        50,
+        /*now*/ 50,
     )
     .expect("resolve admission");
 
     let generator_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        0,
+        /*signer*/ 0,
         LearningEvidenceRoleV1::Generator,
         &parameter_generator_signing_payload_v3(&sources.generated),
     );
     let admission_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &plasticity_admission_signing_payload_v1(&admission),
     );
     let coverage_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &generator_coverage_signing_payload_v1(&coverage),
     );
@@ -748,7 +881,7 @@ fn signed_request(
     let no_change_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        2,
+        /*signer*/ 2,
         LearningEvidenceRoleV1::Evaluator,
         &no_change_payload,
     );
@@ -783,8 +916,8 @@ fn signed_topology_request(
         id("module:topology:lifetime"),
         id("owner:topology:current"),
         id("owner:topology:next"),
-        1,
-        2,
+        /*predecessor_writer_fence*/ 1,
+        /*successor_writer_fence*/ 2,
         digest("topology:source-store:lifetime"),
         digest("topology:migration:lifetime"),
         digest("topology:rollback:lifetime"),
@@ -811,8 +944,8 @@ fn signed_topology_request(
         proposer_generation_id: signing.principals[0].principal_id.clone(),
         selected_artifact_digest,
         window: window.clone(),
-        baseline_generation: generation(1),
-        candidate_generation: generation(2),
+        baseline_generation: generation(/*value*/ 1),
+        candidate_generation: generation(/*value*/ 2),
         rollback_predecessor_digest: selected_artifact_digest,
         changes: vec![change],
         handoffs: vec![handoff],
@@ -823,29 +956,29 @@ fn signed_topology_request(
             artifact_registry_head_digest: Digest32::ZERO,
             qualification_evidence_head_digest: Digest32::ZERO,
             window: window.clone(),
-            baseline_generation: generation(1),
-            candidate_generation: generation(2),
+            baseline_generation: generation(/*value*/ 1),
+            candidate_generation: generation(/*value*/ 2),
             generation_digest: Digest32::ZERO,
             evaluation_receipt_digest: digest("topology:evaluation:lifetime"),
         },
         generator_attestation: signing.sign(
             verifier,
             sources.objective_digest,
-            0,
+            /*signer*/ 0,
             LearningEvidenceRoleV1::Generator,
             b"topology-placeholder",
         ),
         observer_attestation: signing.sign(
             verifier,
             sources.objective_digest,
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             b"topology-placeholder",
         ),
         evaluator_attestation: signing.sign(
             verifier,
             sources.objective_digest,
-            2,
+            /*signer*/ 2,
             LearningEvidenceRoleV1::Evaluator,
             b"topology-placeholder",
         ),
@@ -861,8 +994,8 @@ fn signed_topology_request(
             objective_digest: sources.objective_digest,
             selected_artifact_digest,
             window,
-            baseline_generation: generation(1),
-            candidate_generation: generation(2),
+            baseline_generation: generation(/*value*/ 1),
+            candidate_generation: generation(/*value*/ 2),
             generation_digest,
             evaluation_receipt_digest: request.admission.evaluation_receipt_digest,
         },
@@ -873,21 +1006,21 @@ fn signed_topology_request(
     request.generator_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        0,
+        /*signer*/ 0,
         LearningEvidenceRoleV1::Generator,
         &generation_payload,
     );
     request.observer_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &topology_admission_signing_payload_v1(&request.admission),
     );
     request.evaluator_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        2,
+        /*signer*/ 2,
         LearningEvidenceRoleV1::Evaluator,
         &topology_evaluation_signing_payload_v1(&request.admission),
     );
@@ -919,8 +1052,12 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     let files = runtime_files(runtime_root.path());
     let ledger_binding = digest("ledger:binding");
 
-    let mut ledger =
-        DurableLedger::create(new_file(&files.ledger), ledger_binding, 32).expect("ledger create");
+    let mut ledger = DurableLedger::create(
+        new_file(&files.ledger),
+        ledger_binding,
+        /*max_records*/ 32,
+    )
+    .expect("ledger create");
     ledger
         .append_qualification(
             Digest32::ZERO,
@@ -951,19 +1088,19 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         new_file(&files.parameter_registry),
         new_file(&files.parameter_anchor),
         parameter_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("parameter writer");
     let (topology_writer, topology_anchor_store) = bootstrap_agentd_topology_writer_v1(
         new_file(&files.topology_registry),
         new_file(&files.topology_anchor),
         topology_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("topology writer");
 
     let bootstrap = PlasticityRuntimeBootstrapV1::new(
-        8,
+        /*capacity*/ 8,
         sources.artifacts.clone(),
         ledger,
         Box::new(resolver(&sources)),
@@ -975,7 +1112,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         topology_anchor_store,
     )
     .expect("runtime bootstrap");
-    let state = daemon.state();
+    let state = daemon.unattached_state();
     let owner = crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))
         .expect("compose daemon plasticity owner");
     let cancellation = CancellationToken::new();
@@ -984,9 +1121,15 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         owner,
         cancellation.clone(),
     );
+    assert!(
+        state
+            .plasticity_admission_ready()
+            .expect("live owner admission"),
+        "only the active generation-bound plasticity owner permits submission"
+    );
 
     let first = state
-        .submit_parameter_plasticity_v1(request.clone(), 50)
+        .submit_parameter_plasticity_v1(request.clone(), /*now*/ 50)
         .await
         .expect("first product proposal");
     assert_eq!(
@@ -997,7 +1140,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     assert_eq!(first.registry.disposition, AppendDisposition::Inserted);
 
     let first_topology = state
-        .submit_topology_plasticity_v1(topology_request.clone(), 50)
+        .submit_topology_plasticity_v1(topology_request.clone(), /*now*/ 50)
         .await
         .expect("first topology product proposal");
     assert_eq!(first_topology.durable.sequence, 1);
@@ -1011,12 +1154,18 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         .await
         .expect("owner task join")
         .expect("owner task shutdown");
+    assert!(
+        !state
+            .plasticity_admission_ready()
+            .expect("closed owner admission"),
+        "a stopped/closed producer must never leave Agentd plasticity admission open"
+    );
     drop(state);
 
     let recovered_ledger = DurableLedger::recover(
         existing_file(&files.ledger),
         ledger_binding,
-        32,
+        /*max_records*/ 32,
         LedgerRecovery::Acknowledged(ledger_anchor),
     )
     .expect("recover ledger");
@@ -1024,20 +1173,20 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         existing_file(&files.parameter_registry),
         existing_file(&files.parameter_anchor),
         parameter_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("reopen parameter writer");
     let (topology_writer, topology_anchor_store) = reopen_agentd_topology_writer_v1(
         existing_file(&files.topology_registry),
         existing_file(&files.topology_anchor),
         topology_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("reopen acknowledged topology writer");
 
-    let restarted_state = daemon.state();
+    let restarted_state = daemon.unattached_state();
     let restarted_bootstrap = PlasticityRuntimeBootstrapV1::new(
-        8,
+        /*capacity*/ 8,
         sources.artifacts.clone(),
         recovered_ledger,
         Box::new(resolver(&sources)),
@@ -1060,9 +1209,15 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         restarted_owner,
         restarted_cancellation.clone(),
     );
+    assert!(
+        restarted_state
+            .plasticity_admission_ready()
+            .expect("restart readiness"),
+        "a newly attached owner is necessary for replay proposals"
+    );
 
     let second = restarted_state
-        .submit_parameter_plasticity_v1(request, 50)
+        .submit_parameter_plasticity_v1(request, /*now*/ 50)
         .await
         .expect("idempotent replay after restart");
     assert_eq!(second.registry.sequence, 1);
@@ -1073,7 +1228,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     );
 
     let second_topology = restarted_state
-        .submit_topology_plasticity_v1(topology_request, 50)
+        .submit_topology_plasticity_v1(topology_request, /*now*/ 50)
         .await
         .expect("idempotent topology replay after restart");
     assert_eq!(second_topology.durable.sequence, 1);
@@ -1091,6 +1246,12 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         .await
         .expect("restart task join")
         .expect("restart task shutdown");
+    assert!(
+        !restarted_state
+            .plasticity_admission_ready()
+            .expect("restarted owner shutdown readiness"),
+        "replayed requests must not re-open a dead owner channel"
+    );
     drop(restarted_state);
 
     let (reconciled, _anchor_store): (
@@ -1100,7 +1261,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         existing_file(&files.parameter_registry),
         existing_file(&files.parameter_anchor),
         parameter_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("final reconcile");
     assert_eq!(reconciled.record_count().expect("record count"), 1);
@@ -1109,3 +1270,18 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         Some(first.committed_registry_anchor)
     );
 }
+
+#[path = "plasticity_runtime_scheduler_tests.rs"]
+mod scheduler_tests;
+
+#[path = "plasticity_host_replay_tests.rs"]
+mod replay_host_tests;
+
+#[path = "plasticity_qualification_budget_tests.rs"]
+mod qualification_budget_tests;
+
+#[path = "terminal_learning_tests.rs"]
+mod terminal_learning_tests;
+
+#[path = "learning_iteration_runtime_tests.rs"]
+mod learning_iteration_tests;

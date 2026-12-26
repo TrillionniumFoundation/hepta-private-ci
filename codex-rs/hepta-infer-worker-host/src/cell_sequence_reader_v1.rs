@@ -29,6 +29,10 @@ use crate::sequence_reader_runtime_v1::sample_process_rss;
 
 #[path = "cell_sequence_input_v1.rs"]
 mod input;
+#[path = "cell_sequence_generation_v1.rs"]
+mod generation;
+pub use generation::GenerationCellErrorV1;
+pub use generation::GenerationCellObservationV1;
 
 /// Explicit model y = scalar * e_index, with a zero prediction channel.
 /// This is not a learned multi-coordinate head or general sparse model.

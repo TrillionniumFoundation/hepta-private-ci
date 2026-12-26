@@ -1,0 +1,46 @@
+{
+  "schema": "hcsn-liquidity-field-enospc-recovery-v1",
+  "first_attempt_failure": "Traceback (most recent call last):\n  File \"/workspace/scratch/34a59fc4ba50/hepta-private-ci/research/hcsn_free_boundary_20261214/liquidity_field_check.py\", line 237, in <module>\n    main()\n  File \"/workspace/scratch/34a59fc4ba50/hepta-private-ci/research/hcsn_free_boundary_20261214/liquidity_field_check.py\", line 229, in main\n    handle.write(json.dumps(result, indent=2, allow_nan=False)+\"\\n\")\nOSError: [Errno 28] No space left on device\n",
+  "first_output": {
+    "path": "research/hcsn_free_boundary_20261214/liquidity_field_cpu_v1.json",
+    "exists": true,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_identities_before": {
+    "liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "liquidity_field_strict.py": "dcf3f7bad1459b14d90a9ce6ff3663e01cc2d7c1f295602a30424d54c766ec82",
+    "liquidity_field_build.py": "bc678edd3c5069cb69c833386b29e9a06d2ec41f34b13630bd8bb35b4dbb7328",
+    "liquidity_field_check.py": "a983114000648a239303dfd74ee4acbef38e754f564526e0be008a5d616d70dc",
+    "liquidity_field_protocol_v1.json": "3b228125400093e517cb2f6d1fa4601b5420e231d04e190979153256260f59f3",
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "reason": "Scientific publication failed with ENOSPC. First scientific status unknown. Repeat frozen program/protocol/table, changing only output destination.",
+  "started_at_utc": "2026-12-14T08:16:12.942898+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "research/hcsn_free_boundary_20261214/liquidity_field_check.py",
+    "--table",
+    "research/hcsn_free_boundary_20261214/liquidity_field_table_v1.json",
+    "--output",
+    "/dev/shm/hcsn-liquidity-field-20261214-906rguvb/liquidity_field_cpu_recovered_v1.json"
+  ],
+  "returncode": 0,
+  "stdout_sha256": "aa2474dff86573756c58cd8b18a59d5b81e28479949749315b4a9dadc1eaa9a7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_identities_after": {
+    "liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "liquidity_field_strict.py": "dcf3f7bad1459b14d90a9ce6ff3663e01cc2d7c1f295602a30424d54c766ec82",
+    "liquidity_field_build.py": "bc678edd3c5069cb69c833386b29e9a06d2ec41f34b13630bd8bb35b4dbb7328",
+    "liquidity_field_check.py": "a983114000648a239303dfd74ee4acbef38e754f564526e0be008a5d616d70dc",
+    "liquidity_field_protocol_v1.json": "3b228125400093e517cb2f6d1fa4601b5420e231d04e190979153256260f59f3",
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "finished_at_utc": "2026-12-14T08:16:16.876898+00:00",
+  "sources_unchanged": true,
+  "output": {
+    "filename": "liquidity_field_cpu_recovered_v1.json",
+    "bytes": 17030,
+    "sha256": "e48ef7fea011392e2c421108d58ef7075cf459d4c0c40d54e70689501c09b240"
+  }
+}

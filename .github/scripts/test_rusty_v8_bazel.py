@@ -94,6 +94,7 @@ class RustyV8BazelTest(unittest.TestCase):
                 [
                     "bazel",
                     "build",
+                    "--config=ci-v8",
                     "//third_party/v8:release",
                 ],
                 rusty_v8_bazel.bazel_command(

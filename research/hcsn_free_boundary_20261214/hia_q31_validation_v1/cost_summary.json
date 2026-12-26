@@ -1,0 +1,87 @@
+{
+  "adoption_wall_ns": null,
+  "context": {
+    "id": "ctx-23046393ca2548d4aa7d7b9dc7e5b421",
+    "sha256": "ce2b4fc3261e47176c2956e53f0dbf491abab6e17d944cdf02e7d87bcf463e2c"
+  },
+  "context_tool_wall_ns_before_evaluation": "1037254726",
+  "entries_truncated": false,
+  "evaluation_wall_ns_through_report": "28515415564",
+  "external_cost_source": "caller-supplied report, independently unmeasured",
+  "external_costs": {
+    "discovery_wall_ns": null,
+    "model_tokens": null,
+    "model_wall_ns": null
+  },
+  "external_costs_complete": false,
+  "failed_attempts_retained": true,
+  "full_search_cost_complete": false,
+  "future_execution_count": "0",
+  "native_child_wall_ns": "20238934432",
+  "net_optimization_benefit_proved": false,
+  "schema": "hepta.hia.agent.cost-ledger.v1",
+  "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+  "unattributed_discovery_artifact_read_wall_ns": "98504985648",
+  "original_artifact": {
+    "artifact": {
+      "id": "a-4cc444e30eff43e9b41beb71bec609a7",
+      "sha256": "c91e83c916cd874e697682126a208e5969bb40addd0ac2983c8ff6cf900157dc",
+      "uri": "hia://artifacts/fa414ddb5be94c9795a3bfa8a1863f4c"
+    },
+    "raw_bytes": 268378,
+    "raw_sha256_verified": true
+  },
+  "entry_selection": "Only exact current-context entries retained; all unrelated/unscoped entries omitted.",
+  "original_entry_count": 1210,
+  "current_context_entries": [
+    {
+      "context_id": "ctx-23046393ca2548d4aa7d7b9dc7e5b421",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-6a98a3dc8546f254f82bcbd9ad116acfd42060b8195acc149a06c2668db1197b",
+      "sequence": 1542,
+      "status": "completed",
+      "tool": "hia_candidate",
+      "wall_ns": "111275087"
+    },
+    {
+      "context_id": "ctx-23046393ca2548d4aa7d7b9dc7e5b421",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-e592a61da54c1434927ca0ae28161a18d42bc32726c8b32f550735137c7434a5",
+      "sequence": 1543,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "118283300"
+    },
+    {
+      "context_id": "ctx-23046393ca2548d4aa7d7b9dc7e5b421",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-a8bfba8327a215c114d6d920fdc92629d6cfb1f5a865219b55d58339ccc41549",
+      "sequence": 1544,
+      "status": "completed",
+      "tool": "hia_emit",
+      "wall_ns": "360708187"
+    },
+    {
+      "context_id": "ctx-23046393ca2548d4aa7d7b9dc7e5b421",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-9ecd6c6472f3fb47cf708ae250875dfc685796e31c015a98da85c196206af415",
+      "sequence": 1548,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "446988152"
+    }
+  ],
+  "omitted_entry_count": 1206
+}

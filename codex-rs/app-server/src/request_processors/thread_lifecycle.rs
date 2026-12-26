@@ -1,8 +1,10 @@
 use super::*;
+use crate::bespoke_event_handling::prepare_bespoke_event_delivery;
 use crate::extensions::send_thread_warning;
 use codex_app_server_protocol::ThreadQueueChangedNotification;
 use codex_extension_api::ThreadIdleCause;
 use codex_protocol::config_types::MultiAgentMode;
+use std::ops::ControlFlow;
 
 pub(super) const THREAD_UNLOADING_DELAY: Duration = Duration::from_secs(30 * 60);
 
@@ -242,8 +244,8 @@ pub(super) async fn ensure_listener_task_running(
             &environments,
         )
         .await;
-    let thread_settings_baseline =
-        thread_settings_from_config_snapshot(&conversation.config_snapshot().await);
+    let config_snapshot = conversation.config_snapshot().await;
+    let thread_settings_baseline = thread_settings_from_config_snapshot(&config_snapshot);
     let (mut listener_command_rx, listener_generation) = {
         let mut thread_state = thread_state.lock().await;
         if thread_state.listener_matches(&conversation) {
@@ -254,6 +256,7 @@ pub(super) async fn ensure_listener_task_running(
             &conversation,
             watch_registration,
             thread_settings_baseline,
+            &config_snapshot,
         );
         let Some(listener_command_tx) = thread_state.listener_command_tx() else {
             tracing::warn!(
@@ -304,14 +307,37 @@ pub(super) async fn ensure_listener_task_running(
                     )
                     .await;
                 }
-                event = conversation.next_event() => {
-                    let event = match event {
-                        Ok(event) => event,
+                delivery = conversation.next_event_with_completion() => {
+                    let delivery = match delivery {
+                        Ok(delivery) => delivery,
                         Err(err) => {
                             tracing::warn!("thread.next_event() failed with: {err}");
                             break;
                         }
                     };
+                    // This sender is used only to release requests by thread
+                    // and request identity. Subscribers are resolved afresh
+                    // below, after the same terminal owner has completed.
+                    let request_outgoing = ThreadScopedOutgoingMessageSender::new(
+                        outgoing_for_task.clone(),
+                        Vec::new(),
+                        conversation_id,
+                    );
+                    let terminalization = delivery.terminalization.clone();
+                    let event = match prepare_bespoke_event_delivery(
+                        delivery,
+                        &conversation,
+                        &request_outgoing,
+                        &thread_state,
+                        &mut cancel_rx,
+                    ).await {
+                        ControlFlow::Continue(event) => event,
+                        // Do not repoll a consumed cancellation receiver or
+                        // publish state for an unfinished terminal owner.
+                        ControlFlow::Break(()) => break,
+                    };
+                    let terminal_observation = terminalization.observation();
+                    drop(terminalization);
 
                     if let Some(worker) = &turn_cost_worker {
                         worker.observe_event(
@@ -327,7 +353,22 @@ pub(super) async fn ensure_listener_task_running(
                     // synchronized with the conversation.
                     let raw_events_enabled = {
                         let mut thread_state = thread_state.lock().await;
+                        if thread_state.listener_generation != listener_generation
+                            || !thread_state.listener_matches(&conversation)
+                        {
+                            break;
+                        }
                         thread_state.track_current_turn_event(&event.id, &event.msg);
+                        if matches!(&event.msg, EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_))
+                            && thread_state.ephemeral_terminal_turns.is_some()
+                        {
+                            // Commit only after the exact owner completed and
+                            // this listener retained the entire terminal turn.
+                            thread_state.ephemeral_terminal_observation = terminal_observation;
+                            if thread_state.ephemeral_terminal_observation.is_none() {
+                                thread_state.ephemeral_terminal_turns = None;
+                            }
+                        }
                         thread_state.experimental_raw_events
                     };
                     if matches!(

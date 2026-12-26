@@ -1,0 +1,107 @@
+{
+  "schema": "pft-r3-current-isolated-guard-observation-v1",
+  "job": {
+    "host": "rog",
+    "job_id": "1a273e0d6db-10ced-17bc2",
+    "idempotency_key": "pft-r3-isolated-ledger-readonly-20261214-91d79-v1",
+    "request_digest": "2022fb234dd96ada15eb73aa3dd449cfd5e65c3460fedbab8c91bd74bc576678"
+  },
+  "terminal": {
+    "at_unix_ms": 1797240446912,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a273e0d6db-10ced-17bc2",
+    "launch_nonce": "714774c9c1e01688336f285a075fac07",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1543,
+        "stored": 1543
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "observation": {
+    "accounts": [
+      {
+        "absence_with_valid_current_ledger": true,
+        "configured_index": 0,
+        "matching_runner_found": false,
+        "observed_at_utc": "2026-12-14T09:27:26.586752+00:00",
+        "runner_sha256": null,
+        "seconds": 0.24287524598184973,
+        "started_at_utc": "2026-12-14T09:27:26.343866+00:00",
+        "status": "guard_passed"
+      },
+      {
+        "absence_with_valid_current_ledger": true,
+        "configured_index": 1,
+        "matching_runner_found": false,
+        "observed_at_utc": "2026-12-14T09:27:26.770575+00:00",
+        "runner_sha256": null,
+        "seconds": 0.1837921020342037,
+        "started_at_utc": "2026-12-14T09:27:26.586774+00:00",
+        "status": "guard_passed"
+      },
+      {
+        "absence_with_valid_current_ledger": true,
+        "configured_index": 2,
+        "matching_runner_found": false,
+        "observed_at_utc": "2026-12-14T09:27:26.870289+00:00",
+        "runner_sha256": null,
+        "seconds": 0.09968192304950207,
+        "started_at_utc": "2026-12-14T09:27:26.770599+00:00",
+        "status": "guard_passed"
+      }
+    ],
+    "completed_at_utc": "2026-12-14T09:27:26.870314+00:00",
+    "configuration_changed": false,
+    "installed_dispatcher_sha256": "6c94197c4da9211201fbbac3a748804eb37619f7ddf24c475230bc1d95cc4800",
+    "ledger_changed_by_probe": false,
+    "original_account_mapping_claimed": false,
+    "original_request_replayed": false,
+    "proposal_sha256": "114aa47d25f0a106af4e00eb0801235a68f2b83741ee9f6305549f18d2fe00ed",
+    "provider_calls": 0,
+    "provider_request_id": "hc-fc7b80ece6b40335c0f084bccab66ba240bc85f4",
+    "python": "3.14.4",
+    "release_acknowledged": false,
+    "schema": "pft-r3-isolated-ledger-readonly-v1",
+    "sqlite_version": "3.46.1",
+    "started_at_utc": "2026-12-14T09:27:26.343843+00:00"
+  },
+  "collection": {
+    "stdout_eof": true,
+    "stdout_bytes": 1543,
+    "stderr_eof": true,
+    "stderr_bytes": 0
+  },
+  "conclusions": [
+    "At 09:27:26 UTC all three currently configured account ledgers passed the original read guards through the separately frozen diagnostic copy.",
+    "No matching original provider key was present in those successful reads.",
+    "This sequential account scan does not identify which account originally owned the R3 reservation.",
+    "This does not reproduce or explain the earlier DISPATCH_LEDGER_INVALID, prove historical non-execution, or acknowledge release.",
+    "The probe used SQLite mode=ro/query_only and performed no application writes to installed code, configuration, database or original request. It does not assert absence of concurrent writers or SQLite reader-coordination effects."
+  ]
+}

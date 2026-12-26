@@ -33,7 +33,8 @@
       "sourcePathExists": true,
       "designOperation": "estimate_ope",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "a869557e5804e8b7086abd25dfc7ad5a9263a412"
     },
     {
       "operation": "estimate_cluster_intervals",
@@ -52,7 +53,8 @@
           "path": "codex-rs/hepta-intelligence-eval/src/ope.rs",
           "symbol": "estimate_ope"
         }
-      ]
+      ],
+      "sourceBlob": "1802a11ae97d6c22731e38039927f9a664495267"
     },
     {
       "operation": "estimate_sequential",
@@ -66,7 +68,8 @@
       "sourcePathExists": true,
       "designOperation": "estimate_sequential",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "5958224fddb05e5f756a43e37af446795168e6c4"
     },
     {
       "operation": "evaluate_temporal_holdout",
@@ -89,7 +92,8 @@
           "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence.rs",
           "symbol": "estimate_cluster_intervals"
         }
-      ]
+      ],
+      "sourceBlob": "c698ce60c14fe542ba4fb52b1e6673f546a47e2b"
     },
     {
       "operation": "freeze_product_evaluation_plan_v1",
@@ -108,7 +112,8 @@
           "path": "codex-rs/hepta-intelligence-eval/src/metric_roles.rs",
           "symbol": "freeze_cross_fold_plan_v2"
         }
-      ]
+      ],
+      "sourceBlob": "53f8611501a46a6c93aad8b1640acd94355d7c52"
     },
     {
       "operation": "ProductEvaluationRunnerV1::evaluate_temporal_comparison",
@@ -135,7 +140,8 @@
           "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation.rs",
           "symbol": "evaluate_temporal_holdout"
         }
-      ]
+      ],
+      "sourceBlob": "53f8611501a46a6c93aad8b1640acd94355d7c52"
     },
     {
       "operation": "ProductEvaluationRunnerV1::qualify_and_persist",
@@ -162,7 +168,8 @@
           "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
           "symbol": "ProductQualificationEvidenceSinkV1::persist"
         }
-      ]
+      ],
+      "sourceBlob": "53f8611501a46a6c93aad8b1640acd94355d7c52"
     },
     {
       "operation": "FencedFinalHoldoutOwnerV1::consume",
@@ -181,7 +188,8 @@
           "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
           "symbol": "FinalHoldoutCasStoreV1::compare_and_swap"
         }
-      ]
+      ],
+      "sourceBlob": "b21d43cbdd9fdbc95b60a7ea7951aa547338a88e"
     },
     {
       "operation": "LockedFileFinalHoldoutCasStoreV1",
@@ -195,7 +203,8 @@
       "sourcePathExists": true,
       "designOperation": "locked_file_final_holdout_cas_store",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "866aa9ae9afabadbb8feadfeb39ad930786276ed"
     },
     {
       "operation": "decide_with_signed_evidence_v2",
@@ -209,7 +218,8 @@
       "sourcePathExists": true,
       "designOperation": "signed_v2_admission",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "3d8e7c9ba9b2406284a140dce74c3e53f9b66956"
     },
     {
       "operation": "decide_with_signed_longitudinal_evidence_v3",
@@ -223,7 +233,8 @@
       "sourcePathExists": true,
       "designOperation": "signed_v3_longitudinal_admission",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "40b18e431a5dda566f91e369743c377431e5b9b8"
     },
     {
       "operation": "run_evaluated_shadow_v1",
@@ -243,7 +254,372 @@
           "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
           "symbol": "ProductQualificationReceiptV1::validate_integrity"
         }
-      ]
+      ],
+      "sourceBlob": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa"
+    },
+    {
+      "operation": "estimate_ope_strict_support_v3",
+      "nativeSymbol": "estimate_ope_strict_support_v3",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/ope_strict_support.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/tests/propensity_support.rs",
+        "codex-rs/hepta-intelligence-eval/tests/snips_precision.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "estimate_ope_strict_support_v3",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "eaeef8ed0225e01e197b39561121f80b6acb3124"
+    },
+    {
+      "operation": "estimate_cluster_intervals_strict_support_v3",
+      "nativeSymbol": "estimate_cluster_intervals_strict_support_v3",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/ope_confidence_strict_support.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/tests/propensity_support.rs",
+        "codex-rs/hepta-intelligence-eval/tests/snips_precision.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "estimate_cluster_intervals_strict_support_v3",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "5754509bc1d44d1ee1f880c2101e287e78acf8bf"
+    },
+    {
+      "operation": "estimate_sequential_strict_support_v2",
+      "nativeSymbol": "estimate_sequential_strict_support_v2",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/sequential_strict_support.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/tests/propensity_support.rs",
+        "codex-rs/hepta-intelligence-eval/tests/sequential_strict_intermediate_range.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "estimate_sequential_strict_support_v2",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "6d8cfb14c88a33b0ce70665f73babf6bcaab4b63"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::evaluate_temporal_comparison_strict_support_v3",
+      "nativeSymbol": "ProductEvaluationRunnerV1::evaluate_temporal_comparison_strict_support_v3",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_retained_execution.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_strict_support_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_retention_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::evaluate_temporal_comparison_strict_support_v3",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "7fc782d673dff0066c28d276edad681a35341df9"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::create_retained_inputs",
+      "nativeSymbol": "ProductEvaluationRunnerV1::create_retained_inputs",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_retention.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_retention_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::create_retained_inputs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "93929febf9e4afbf30939064dd66bed6cfa7611a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::recover_retained_inputs",
+      "nativeSymbol": "ProductEvaluationRunnerV1::recover_retained_inputs",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_retention.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_retention_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::recover_retained_inputs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "93929febf9e4afbf30939064dd66bed6cfa7611a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::start_retained_temporal_comparison",
+      "nativeSymbol": "ProductEvaluationRunnerV1::start_retained_temporal_comparison",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_retention.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_retention_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::start_retained_temporal_comparison",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "93929febf9e4afbf30939064dd66bed6cfa7611a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::recompute_retained_temporal_comparison",
+      "nativeSymbol": "ProductEvaluationRunnerV1::recompute_retained_temporal_comparison",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_retention.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_retention_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::recompute_retained_temporal_comparison",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "93929febf9e4afbf30939064dd66bed6cfa7611a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::create_retained_evaluation_v2",
+      "nativeSymbol": "ProductEvaluationRunnerV1::create_retained_evaluation_v2",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_validation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::create_retained_evaluation_v2",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "ffd252d6664f06ab897084ffec7b737d4cdf6c3a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::recover_retained_evaluation_v2",
+      "nativeSymbol": "ProductEvaluationRunnerV1::recover_retained_evaluation_v2",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_validation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::recover_retained_evaluation_v2",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "ffd252d6664f06ab897084ffec7b737d4cdf6c3a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::start_retained_temporal_comparison_v2",
+      "nativeSymbol": "ProductEvaluationRunnerV1::start_retained_temporal_comparison_v2",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_validation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::start_retained_temporal_comparison_v2",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "ffd252d6664f06ab897084ffec7b737d4cdf6c3a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::recompute_retained_temporal_comparison_v2",
+      "nativeSymbol": "ProductEvaluationRunnerV1::recompute_retained_temporal_comparison_v2",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_validation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::recompute_retained_temporal_comparison_v2",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "ffd252d6664f06ab897084ffec7b737d4cdf6c3a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::read_retained_temporal_comparison_v2",
+      "nativeSymbol": "ProductEvaluationRunnerV1::read_retained_temporal_comparison_v2",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_validation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::read_retained_temporal_comparison_v2",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "ffd252d6664f06ab897084ffec7b737d4cdf6c3a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::create_retained_qualification_v1",
+      "nativeSymbol": "ProductEvaluationRunnerV1::create_retained_qualification_v1",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_publication.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_validation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::create_retained_qualification_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "e08888d3941956383167eee17c37bdf607a5389a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::recover_retained_qualification_v1",
+      "nativeSymbol": "ProductEvaluationRunnerV1::recover_retained_qualification_v1",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_publication.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_history_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::recover_retained_qualification_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "e08888d3941956383167eee17c37bdf607a5389a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::publish_retained_qualification_v1",
+      "nativeSymbol": "ProductEvaluationRunnerV1::publish_retained_qualification_v1",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_publication.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_validation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::publish_retained_qualification_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "e08888d3941956383167eee17c37bdf607a5389a"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::read_retained_qualification_v1",
+      "nativeSymbol": "ProductEvaluationRunnerV1::read_retained_qualification_v1",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_publication_read.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_history_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_current_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::read_retained_qualification_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "bc3aea75ae65580fdf2d3fde5036061a092aa630"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::revalidate_retained_qualification_v1",
+      "nativeSymbol": "ProductEvaluationRunnerV1::revalidate_retained_qualification_v1",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_publication_read.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_history_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_validation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::revalidate_retained_qualification_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "bc3aea75ae65580fdf2d3fde5036061a092aa630"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::recover_historical_retained_inputs_v1",
+      "nativeSymbol": "ProductEvaluationRunnerV1::recover_historical_retained_inputs_v1",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_retained_history_inputs.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_snips_compatibility_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_support_compatibility_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::recover_historical_retained_inputs_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "5f294505baf086167349ddd8559d2d13326533d4"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::recover_historical_retained_evaluation_v2",
+      "nativeSymbol": "ProductEvaluationRunnerV1::recover_historical_retained_evaluation_v2",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_retained_history_results.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_snips_compatibility_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_support_compatibility_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::recover_historical_retained_evaluation_v2",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "2e293ea9330ba7571215e384b87a3cd1ea4d86a7"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::read_historical_retained_temporal_comparison_v2",
+      "nativeSymbol": "ProductEvaluationRunnerV1::read_historical_retained_temporal_comparison_v2",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_retained_history_results.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_snips_compatibility_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_support_compatibility_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::read_historical_retained_temporal_comparison_v2",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "2e293ea9330ba7571215e384b87a3cd1ea4d86a7"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::recover_historical_retained_qualification_v1",
+      "nativeSymbol": "ProductEvaluationRunnerV1::recover_historical_retained_qualification_v1",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_retained_history_qualification.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_snips_compatibility_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_support_compatibility_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::recover_historical_retained_qualification_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "26460e554c39452485ebadf4bbdb583abbad1f3b"
+    },
+    {
+      "operation": "ProductEvaluationRunnerV1::read_historical_retained_qualification_v1",
+      "nativeSymbol": "ProductEvaluationRunnerV1::read_historical_retained_qualification_v1",
+      "sourcePath": "codex-rs/hepta-intelligence-eval/src/product_retained_history_qualification_read.rs",
+      "state": "source_implemented",
+      "authority": "deny_all",
+      "tests": [
+        "codex-rs/hepta-intelligence-eval/src/product_runner_snips_compatibility_tests.rs",
+        "codex-rs/hepta-intelligence-eval/src/product_runner_support_compatibility_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "ProductEvaluationRunnerV1::read_historical_retained_qualification_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourceBlob": "c5ceb701fac10a6c98d770d413a2d9e34bc58e70"
     }
   ],
   "repositoryControlledGaps": [
@@ -298,79 +674,143 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-intelligence-eval",
-      "object": "bb774876e0cb7a3c2acda57eaacca9c042d75787"
+      "object": "62a3984d42fc4bbfa8fd78ad4907f1cb9fc34ded"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/closure_tests.rs",
-      "object": "4f233e860a611dae892a5ed61839c2a7160b7222"
+      "object": "c8a63215afce6f61ec61c215009b5d0697046822"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
-      "object": "65d71a566c92610b2c8dfd655d66a66d3400d4b7"
+      "object": "b21d43cbdd9fdbc95b60a7ea7951aa547338a88e"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
-      "object": "6ac0616799eca4fd6948f1cf859093fb2495c616"
+      "object": "866aa9ae9afabadbb8feadfeb39ad930786276ed"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file_tests.rs",
-      "object": "80601a64c74d5eb08fa3bef05820a76aa15d845d"
+      "object": "effc72b29c417ef8d1595f3b62c65360cc89a7c2"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_tests.rs",
-      "object": "4cdfe5bc2a242dd9962e51e101e42f2bad503ca1"
+      "object": "7589ed41ebd2e1a775b4ffaeb8fff2f361e22e38"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs",
-      "object": "a75053280ae55e6329eab4276034cbfebb8d23b3"
+      "object": "40b18e431a5dda566f91e369743c377431e5b9b8"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time_tests.rs",
-      "object": "a0475e5638f7602ed235b49c911e3341583dfb1f"
+      "object": "4e1b4c28e90f01c4ec21fdab830ffe63d42479ed"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/metric_roles.rs",
-      "object": "06eaddfeee7e46dd4e983a0d37cbf469e43c76b5"
+      "object": "2c9bccd2d452a03ba7a223fcb4c11e885b447c6d"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/ope.rs",
-      "object": "52fb8b882012f2561c65a95639a63da8e2c12ff4"
+      "object": "a869557e5804e8b7086abd25dfc7ad5a9263a412"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence.rs",
-      "object": "1a6467723a7f1060178869f915b08286bcaeb502"
+      "object": "1802a11ae97d6c22731e38039927f9a664495267"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence_strict_support.rs",
+      "object": "5754509bc1d44d1ee1f880c2101e287e78acf8bf"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence_tests.rs",
       "object": "50d35f65931eeea7b3d69d4ef9e7b49ff6d2e4e3"
     },
     {
+      "path": "codex-rs/hepta-intelligence-eval/src/ope_strict_support.rs",
+      "object": "eaeef8ed0225e01e197b39561121f80b6acb3124"
+    },
+    {
       "path": "codex-rs/hepta-intelligence-eval/src/ope_tests.rs",
-      "object": "09ad24ba537f5f3237fe19a9db9adfe26d5df160"
+      "object": "a0c5374376b2da19ac34133a73e6619f34e45fcf"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
-      "object": "dcdf44b10897ae0f35a77ba8e7185f1c896d13d8"
+      "object": "53f8611501a46a6c93aad8b1640acd94355d7c52"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_current_tests.rs",
+      "object": "8c8997dbee8dcbba2b602d644f540099838b699b"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_history_tests.rs",
+      "object": "6da58592ed07c53cc4c297d69bb248591f817e26"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_tests.rs",
+      "object": "40143332b0308f4170f41ca29300e797702b4e08"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_lifecycle_validation_tests.rs",
+      "object": "7ee959824b302c00956fc1297d90e707438d50a3"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_publication.rs",
+      "object": "e08888d3941956383167eee17c37bdf607a5389a"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_qualification_publication_read.rs",
+      "object": "bc3aea75ae65580fdf2d3fde5036061a092aa630"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention.rs",
+      "object": "ffd252d6664f06ab897084ffec7b737d4cdf6c3a"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_tests.rs",
+      "object": "221e9fa5d2afdd1d6285d95ef544e08e5f9463b0"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_result_retention_validation_tests.rs",
+      "object": "87e4e0d512021212681c4fd2ec0990197cdf8b3d"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_retained_execution.rs",
+      "object": "7fc782d673dff0066c28d276edad681a35341df9"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_retention.rs",
+      "object": "93929febf9e4afbf30939064dd66bed6cfa7611a"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_retention_tests.rs",
+      "object": "d90c4b9a286b0052731c8f4e11b9318bba153388"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_strict_support_tests.rs",
+      "object": "d2cb37c5bc5c18f907e3930fe1be1b235a47ae11"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
-      "object": "71de57078be9fa94539e8ba65094db048b770f4e"
+      "object": "ea5c53ea0a95bcb4a0c5b1fc245f4bf0d2d85371"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/sequential.rs",
-      "object": "72d41fe1fd6c2710ba7873778d5b74140c89faa4"
+      "object": "5958224fddb05e5f756a43e37af446795168e6c4"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/sequential_strict_support.rs",
+      "object": "6d8cfb14c88a33b0ce70665f73babf6bcaab4b63"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/sequential_tests.rs",
-      "object": "aacfd9ea2cf55815991097cd06c9e9ca2990e431"
+      "object": "8ca77ca6d885e07511995b4ac10fa69f4ac98c56"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/signed_evaluation.rs",
-      "object": "35237acc5fa429dcd0eb5e8641a2dad33fa77667"
+      "object": "3d8e7c9ba9b2406284a140dce74c3e53f9b66956"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation.rs",
-      "object": "0f9fdb396613b94ae447b7ed6624008412d5f7ab"
+      "object": "c698ce60c14fe542ba4fb52b1e6673f546a47e2b"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation_tests.rs",
@@ -381,20 +821,67 @@
       "object": "90873c75e04cccc7fcd82d06432dbbe91d1e1c81"
     },
     {
+      "path": "codex-rs/hepta-intelligence-eval/tests/propensity_support.rs",
+      "object": "81b7c21671771c5495ddec02930a095f49a81924"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/tests/sequential_strict_intermediate_range.rs",
+      "object": "b3d1da74bf8bb11a8ed9d082e01f315fb55b021d"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/tests/snips_precision.rs",
+      "object": "e8b702a741b13a653e0966ea8b3ffb3ea11e78c6"
+    },
+    {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
       "object": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs",
-      "object": "d5bb2fcd262feead81536add997f5dd66917b90a"
+      "object": "94e4875662d97a1746ac472c4b5d66b39f3c5686"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
-      "object": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456"
+      "object": "896bb123f1c7a27bec2ea73aee0629e2fd4432c5"
     },
     {
       "path": "docs/modules/learning.eval/TECHNICAL.md",
-      "object": "9cc96e05394f08aca263048ecdd40bfc112f7601"
+      "object": "0d1fead38da1b79a32edab484159a5d5c3fd36d8"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "cca8cc59993fa4604db4cd4714faf564335dd58b",
+    "tree": "f40f2f6bdd0ff940947050df9a07971202cc1621"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-intelligence-eval",
+    "codex-rs/hepta-intelligence-eval/src/closure_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+    "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
+    "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/fenced_holdout_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs",
+    "codex-rs/hepta-intelligence-eval/src/longitudinal_time_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/metric_roles.rs",
+    "codex-rs/hepta-intelligence-eval/src/ope.rs",
+    "codex-rs/hepta-intelligence-eval/src/ope_confidence.rs",
+    "codex-rs/hepta-intelligence-eval/src/ope_confidence_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/ope_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+    "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/sequential.rs",
+    "codex-rs/hepta-intelligence-eval/src/sequential_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/signed_evaluation.rs",
+    "codex-rs/hepta-intelligence-eval/src/temporal_evaluation.rs",
+    "codex-rs/hepta-intelligence-eval/src/temporal_evaluation_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/temporal_fold.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+    "docs/modules/learning.eval/TECHNICAL.md"
   ]
 }

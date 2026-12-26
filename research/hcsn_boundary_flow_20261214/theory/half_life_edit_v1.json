@@ -1,0 +1,2611 @@
+{
+  "schema": "hepta-hcsn-half-life-direct-edit-result-v1",
+  "protocol": {
+    "schema": "hepta-hcsn-half-life-direct-edit-protocol-v1",
+    "scope": "Direct formula edit of two shared dynamics parameters in the clean causal four-state model; exact mathematical static-map preservation and two separately clamped half-life targets. No optimizer, backpropagation, task learning or whole-network period target.",
+    "dependency_sha256": {
+      "causal_network.py": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+      "confinement.py": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+      "reference/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+      "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+    },
+    "parameter_order": [
+      "coupling_gain",
+      "eta",
+      "boundary_amplitude",
+      "receiver_ratio"
+    ],
+    "edit": "eta_new=log(2)/tau_z; receiver_ratio_new=tau_z/tau_w; preserve coupling gain and positive boundary amplitude exactly; return a new parameter array",
+    "parameter_box": {
+      "coupling_abs_max": 0.5,
+      "eta": [
+        0.3,
+        1.2
+      ],
+      "boundary_amplitude": [
+        0.0003,
+        0.00049
+      ],
+      "receiver_ratio": [
+        0.5,
+        3.0
+      ]
+    },
+    "legal_targets": [
+      {
+        "name": "equal_half_lives",
+        "tau_z": 1.0,
+        "tau_w": 1.0
+      },
+      {
+        "name": "maximum_ratio",
+        "tau_z": 1.5,
+        "tau_w": 0.5
+      },
+      {
+        "name": "minimum_ratio",
+        "tau_z": 1.0,
+        "tau_w": 2.0
+      },
+      {
+        "name": "maximum_eta",
+        "tau_z": 0.5776226504666211,
+        "tau_w": 0.5776226504666211
+      },
+      {
+        "name": "minimum_eta",
+        "tau_z": 2.3104906018664844,
+        "tau_w": 1.1552453009332422
+      },
+      {
+        "name": "interior_faster_modes",
+        "tau_z": 0.75,
+        "tau_w": 0.375
+      }
+    ],
+    "illegal_targets": [
+      {
+        "name": "eta_too_fast",
+        "tau_z": 0.1,
+        "tau_w": 0.1
+      },
+      {
+        "name": "eta_too_slow",
+        "tau_z": 3.0,
+        "tau_w": 3.0
+      },
+      {
+        "name": "ratio_too_large",
+        "tau_z": 1.0,
+        "tau_w": 0.2
+      },
+      {
+        "name": "ratio_too_small",
+        "tau_z": 1.0,
+        "tau_w": 3.0
+      },
+      {
+        "name": "zero_tau_z",
+        "tau_z": 0.0,
+        "tau_w": 1.0
+      },
+      {
+        "name": "negative_tau_w",
+        "tau_z": 1.0,
+        "tau_w": -1.0
+      },
+      {
+        "name": "nonfinite_tau_z",
+        "tau_z": "nan",
+        "tau_w": 1.0
+      },
+      {
+        "name": "infinite_tau_w",
+        "tau_z": 1.0,
+        "tau_w": "inf"
+      }
+    ],
+    "illegal_source_parameters": [
+      {
+        "name": "zero_boundary_amplitude",
+        "theta": [
+          0.35,
+          0.7,
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "name": "coupling_outside_box",
+        "theta": [
+          0.6,
+          0.7,
+          0.0004,
+          2.5
+        ]
+      },
+      {
+        "name": "source_ratio_outside_box",
+        "theta": [
+          0.35,
+          0.7,
+          0.0004,
+          4.0
+        ]
+      }
+    ],
+    "networks": [
+      {
+        "name": "two_layer",
+        "graph": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.65,
+            0.35,
+            0.0,
+            0.0
+          ],
+          [
+            -0.4,
+            0.6,
+            0.0,
+            0.0
+          ]
+        ],
+        "source_theta": [
+          0.4,
+          0.7,
+          0.0004,
+          2.0
+        ]
+      },
+      {
+        "name": "recurrent_cycle",
+        "graph": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.8
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.6,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "source_theta": [
+          0.35,
+          0.7,
+          0.0004,
+          2.5
+        ]
+      }
+    ],
+    "constant_input_panels": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.05,
+        -0.05,
+        0.05,
+        -0.05
+      ],
+      [
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      [
+        -0.05,
+        -0.05,
+        -0.05,
+        -0.05
+      ]
+    ],
+    "static_solver": {
+      "method": "scalar monotone brentq inverse inside the proved contraction iteration",
+      "initial_margin": 0.05,
+      "maximum_iterations": 80,
+      "step_stop_tolerance": 5e-14,
+      "scalar_xtol": 1e-14,
+      "scalar_rtol": 8.881784197001252e-16
+    },
+    "clamps": {
+      "margin_for_z": 0.07,
+      "initial_z": -0.2,
+      "sender_z_for_w": 0.12,
+      "initial_w": -0.3,
+      "recovery_state": 0.15,
+      "z_probe_receiver_state": 0.1,
+      "sample_half_life_multipliers": [
+        0.0,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "w_input_policy": "hold sender z constant; use the actual numerical decoded constant in the analytic receiver mode"
+    },
+    "budgets": {
+      "half_life_relative_error": 2e-15,
+      "mode_half_ratio_error": 2e-15,
+      "actual_clamped_component_rhs_error": 1e-11,
+      "static_equation_residual": 1e-11,
+      "full_four_state_static_rhs_error": 1e-10,
+      "unchanged_component_max_error": 0.0
+    },
+    "claim_boundary": "The all-input static-map equality is a theorem of the exact calibrated model. Finite root/RHS checks and machine half-life arithmetic cover the stated examples; they are not a global floating-point proof or a full-feedback timing guarantee."
+  },
+  "protocol_sha256": "826bed034bf4bcc1f7e2559dd590dab1839f202d685145f1c2c88a1e340b341c",
+  "probe_sha256": "374388fce10f45b471d0b5a1d1a71b283e295e0b883a9e76646beb719a90c83b",
+  "editor_sha256": "3155a35e3b5d9e578429d532acc083c3d80989ef77a4b2175808b5aeba726211",
+  "network_sources": {
+    "prototype_sha256": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "base_sha256": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+    "financial_table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "financial_field_sha256": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903"
+  },
+  "uses_backpropagation": false,
+  "uses_forward_derivatives": false,
+  "uses_optimizer": false,
+  "edited_shared_parameters": 2,
+  "networks": [
+    {
+      "name": "two_layer",
+      "source_theta": [
+        0.4,
+        0.7,
+        0.0004,
+        2.0
+      ],
+      "static_roots": [
+        {
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "converged": true,
+          "inverse_iterations": 2,
+          "last_margin_iteration_change": 0.0,
+          "static_equation_residual_max_abs": 3.469446951953614e-18,
+          "state": [
+            0.05,
+            0.12401998460648275,
+            0.1,
+            0.1,
+            0.05,
+            0.12401998460648275,
+            0.1,
+            0.1,
+            0.06992242429401016,
+            0.1049745551134953,
+            0.13984484858802032,
+            0.13984484858802032,
+            0.05399048285631212,
+            0.11998721910065555,
+            0.10798096571262424,
+            0.10798096571262424
+          ],
+          "source_full_rhs_max_abs": 1.6689427617677664e-14,
+          "numeric_root_scope": "finite floating-point root and RHS check; all-input equality is proved separately"
+        },
+        {
+          "input": [
+            0.05,
+            -0.05,
+            0.05,
+            -0.05
+          ],
+          "converged": true,
+          "inverse_iterations": 3,
+          "last_margin_iteration_change": 0.0,
+          "static_equation_residual_max_abs": 1.3877787807814457e-17,
+          "state": [
+            0.09962801008836203,
+            0.08121919894461921,
+            0.19925602017672406,
+            0.19925602017672406,
+            1.900068321045522e-18,
+            0.18506556544587305,
+            3.800136642091044e-18,
+            3.800136642091044e-18,
+            0.1250584603389078,
+            0.06469702757656666,
+            0.2501169206778156,
+            0.2501169206778156,
+            -0.01594048161413791,
+            0.20775593929504615,
+            -0.03188096322827582,
+            -0.03188096322827582
+          ],
+          "source_full_rhs_max_abs": 8.859579736508749e-15,
+          "numeric_root_scope": "finite floating-point root and RHS check; all-input equality is proved separately"
+        },
+        {
+          "input": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "converged": true,
+          "inverse_iterations": 3,
+          "last_margin_iteration_change": 0.0,
+          "static_equation_residual_max_abs": 1.3877787807814457e-17,
+          "state": [
+            0.09962801008836203,
+            0.08121919894461921,
+            0.19925602017672406,
+            0.19925602017672406,
+            0.09962801008836203,
+            0.08121919894461921,
+            0.19925602017672406,
+            0.19925602017672406,
+            0.1386566352308595,
+            0.05711561146564887,
+            0.277313270461719,
+            0.277313270461719,
+            0.10747615612904028,
+            0.07577280869209246,
+            0.21495231225808056,
+            0.21495231225808056
+          ],
+          "source_full_rhs_max_abs": 7.810418978237976e-15,
+          "numeric_root_scope": "finite floating-point root and RHS check; all-input equality is proved separately"
+        },
+        {
+          "input": [
+            -0.05,
+            -0.05,
+            -0.05,
+            -0.05
+          ],
+          "converged": true,
+          "inverse_iterations": 3,
+          "last_margin_iteration_change": 0.0,
+          "static_equation_residual_max_abs": 7.600273284182088e-19,
+          "state": [
+            1.900068321045522e-18,
+            0.18506556544587305,
+            3.800136642091044e-18,
+            3.800136642091044e-18,
+            1.900068321045522e-18,
+            0.18506556544587305,
+            3.800136642091044e-18,
+            3.800136642091044e-18,
+            1.900068321045522e-18,
+            0.18506556544587305,
+            3.800136642091044e-18,
+            3.800136642091044e-18,
+            1.900068321045522e-18,
+            0.18506556544587305,
+            3.800136642091044e-18,
+            3.800136642091044e-18
+          ],
+          "source_full_rhs_max_abs": 1.4637815136232665e-17,
+          "numeric_root_scope": "finite floating-point root and RHS check; all-input equality is proved separately"
+        }
+      ],
+      "edits": [
+        {
+          "target": {
+            "name": "equal_half_lives",
+            "tau_z": 1.0,
+            "tau_w": 1.0
+          },
+          "edited_theta": [
+            0.4,
+            0.6931471805599453,
+            0.0004,
+            1.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            1.0,
+            1.0
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 0.0,
+            "actual_w_component_rhs_max_error": 2.7755575615628914e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.25,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.5,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.0,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 2.0,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.25,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.5,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.0,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 2.0,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 8.26302121310897e-15
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 4.386423368076473e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 3.866978495541102e-15
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 1.3877787807814457e-17
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "maximum_ratio",
+            "tau_z": 1.5,
+            "tau_w": 0.5
+          },
+          "edited_theta": [
+            0.4,
+            0.46209812037329684,
+            0.0004,
+            3.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            1.5,
+            0.5
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 0.0,
+            "actual_w_component_rhs_max_error": 5.551115123125783e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.375,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.75,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.5,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 3.0,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.125,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.25,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.5,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 1.0,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 1.652604242621794e-14
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 8.772846736152947e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 7.733956991082203e-15
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 1.5397842464650873e-17
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "minimum_ratio",
+            "tau_z": 1.0,
+            "tau_w": 2.0
+          },
+          "edited_theta": [
+            0.4,
+            0.6931471805599453,
+            0.0004,
+            0.5
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            1.0,
+            2.0
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 0.0,
+            "actual_w_component_rhs_max_error": 1.3877787807814457e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.25,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.5,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.0,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 2.0,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.5,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 1.0,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 2.0,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 4.0,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 4.131510606554485e-15
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 2.1932116840382366e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 1.933489247770551e-15
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 1.3877787807814457e-17
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "maximum_eta",
+            "tau_z": 0.5776226504666211,
+            "tau_w": 0.5776226504666211
+          },
+          "edited_theta": [
+            0.4,
+            1.2,
+            0.0004,
+            1.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            0.5776226504666211,
+            0.5776226504666211
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 5.551115123125783e-17,
+            "actual_w_component_rhs_max_error": 5.551115123125783e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.14440566261665527,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.28881132523331055,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.5776226504666211,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 1.1552453009332422,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.14440566261665527,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.28881132523331055,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.5776226504666211,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 1.1552453009332422,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 1.430522367229514e-14
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 7.59392548843607e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 6.694644838489694e-15
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 1.3877787807814457e-17
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "minimum_eta",
+            "tau_z": 2.3104906018664844,
+            "tau_w": 1.1552453009332422
+          },
+          "edited_theta": [
+            0.4,
+            0.3,
+            0.0004,
+            2.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            2.3104906018664844,
+            1.1552453009332422
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 1.3877787807814457e-17,
+            "actual_w_component_rhs_max_error": 2.7755575615628914e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.5776226504666211,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 1.1552453009332422,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 2.3104906018664844,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 4.620981203732969,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.28881132523331055,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.5776226504666211,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.1552453009332422,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 2.3104906018664844,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 7.15261183614757e-15
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 3.796962744218035e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 3.347322419244847e-15
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 1.4637815136232665e-17
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "interior_faster_modes",
+            "tau_z": 0.75,
+            "tau_w": 0.375
+          },
+          "edited_theta": [
+            0.4,
+            0.9241962407465937,
+            0.0004,
+            2.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            0.75,
+            0.375
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 0.0,
+            "actual_w_component_rhs_max_error": 1.1102230246251565e-16,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.1875,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.375,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.75,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 1.5,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.09375,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.1875,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.375,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 0.75,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 2.2034723234957254e-14
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 1.1697128981537262e-14
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 1.031194265477627e-14
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 1.4637815136232665e-17
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        }
+      ],
+      "checks": {
+        "all_numeric_roots_converged": true,
+        "all_static_equation_residuals": true,
+        "all_source_static_rhs": true
+      },
+      "pass": true,
+      "prototype_inverse_evaluations": 376,
+      "prototype_max_visited_inverse_z_error": 1.6330686802845662e-14
+    },
+    {
+      "name": "recurrent_cycle",
+      "source_theta": [
+        0.35,
+        0.7,
+        0.0004,
+        2.5
+      ],
+      "static_roots": [
+        {
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "converged": true,
+          "inverse_iterations": 23,
+          "last_margin_iteration_change": 3.0142555118573e-14,
+          "static_equation_residual_max_abs": 6.376843497690743e-15,
+          "state": [
+            0.0673164217930453,
+            0.10731492741490921,
+            0.1346328435860906,
+            0.1346328435860906,
+            0.07346053352396696,
+            0.10186662969358798,
+            0.14692106704793392,
+            0.14692106704793392,
+            0.034588848820261406,
+            0.14068793739460048,
+            0.06917769764052281,
+            0.06917769764052281,
+            0.06206856678925328,
+            0.11216259346780372,
+            0.12413713357850656,
+            0.12413713357850656
+          ],
+          "source_full_rhs_max_abs": 2.0448920334814602e-14,
+          "numeric_root_scope": "finite floating-point root and RHS check; all-input equality is proved separately"
+        },
+        {
+          "input": [
+            0.05,
+            -0.05,
+            0.05,
+            -0.05
+          ],
+          "converged": true,
+          "inverse_iterations": 24,
+          "last_margin_iteration_change": 2.6999236180103026e-14,
+          "static_equation_residual_max_abs": 7.559924908306925e-15,
+          "state": [
+            0.10848499622566753,
+            0.07509596783756055,
+            0.21696999245133505,
+            0.21696999245133505,
+            0.03798430291099935,
+            0.1368620160906871,
+            0.0759686058219987,
+            0.0759686058219987,
+            0.09175397891483683,
+            0.08701699772822297,
+            0.18350795782967366,
+            0.18350795782967366,
+            0.03212952103242063,
+            0.14351499671035847,
+            0.06425904206484126,
+            0.06425904206484126
+          ],
+          "source_full_rhs_max_abs": 1.1463052729254741e-14,
+          "numeric_root_scope": "finite floating-point root and RHS check; all-input equality is proved separately"
+        },
+        {
+          "input": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "converged": true,
+          "inverse_iterations": 24,
+          "last_margin_iteration_change": 1.9623191960249642e-14,
+          "static_equation_residual_max_abs": 5.800915303666443e-15,
+          "state": [
+            0.13352102021974177,
+            0.059883427488127194,
+            0.26704204043948354,
+            0.26704204043948354,
+            0.14533945344632884,
+            0.05367998433680296,
+            0.2906789068926577,
+            0.2906789068926577,
+            0.06940420611973737,
+            0.10543646337915613,
+            0.13880841223947474,
+            0.13880841223947474,
+            0.123482642749398,
+            0.06562925288993221,
+            0.246965285498796,
+            0.246965285498796
+          ],
+          "source_full_rhs_max_abs": 1.9040324872321435e-14,
+          "numeric_root_scope": "finite floating-point root and RHS check; all-input equality is proved separately"
+        },
+        {
+          "input": [
+            -0.05,
+            -0.05,
+            -0.05,
+            -0.05
+          ],
+          "converged": true,
+          "inverse_iterations": 24,
+          "last_margin_iteration_change": 4.0257198602556985e-14,
+          "static_equation_residual_max_abs": 8.453391665341441e-15,
+          "state": [
+            6.9870961739177745e-15,
+            0.18506556544586303,
+            1.3974192347835549e-14,
+            1.3974192347835549e-14,
+            6.980597638604106e-15,
+            0.18506556544586303,
+            1.3961195277208212e-14,
+            1.3961195277208212e-14,
+            6.9870961739177745e-15,
+            0.18506556544586303,
+            1.3974192347835549e-14,
+            1.3974192347835549e-14,
+            6.9870961739177745e-15,
+            0.18506556544586303,
+            1.3974192347835549e-14,
+            1.3974192347835549e-14
+          ],
+          "source_full_rhs_max_abs": 9.335298533500075e-15,
+          "numeric_root_scope": "finite floating-point root and RHS check; all-input equality is proved separately"
+        }
+      ],
+      "edits": [
+        {
+          "target": {
+            "name": "equal_half_lives",
+            "tau_z": 1.0,
+            "tau_w": 1.0
+          },
+          "edited_theta": [
+            0.35,
+            0.6931471805599453,
+            0.0004,
+            1.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            1.0,
+            1.0
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 0.0,
+            "actual_w_component_rhs_max_error": 2.7755575615628914e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.25,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.5,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.0,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 2.0,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.25,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.5,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.0,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 2.0,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 8.099492271755242e-15
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 7.067263441129512e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 7.688294445529209e-15
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 8.80199107626255e-15
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "maximum_ratio",
+            "tau_z": 1.5,
+            "tau_w": 0.5
+          },
+          "edited_theta": [
+            0.35,
+            0.46209812037329684,
+            0.0004,
+            3.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            1.5,
+            0.5
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 0.0,
+            "actual_w_component_rhs_max_error": 5.551115123125783e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.375,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.75,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.5,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 3.0,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.125,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.25,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.5,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 1.0,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 1.6198984543510484e-14
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 9.08066591987761e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 1.5083140002508575e-14
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 9.513067685912582e-15
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "minimum_ratio",
+            "tau_z": 1.0,
+            "tau_w": 2.0
+          },
+          "edited_theta": [
+            0.35,
+            0.6931471805599453,
+            0.0004,
+            0.5
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            1.0,
+            2.0
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 0.0,
+            "actual_w_component_rhs_max_error": 1.3877787807814457e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.25,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.5,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.0,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 2.0,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.5,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 1.0,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 2.0,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 4.0,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 7.147060721024445e-15
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 7.317063621670172e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 6.737665980693919e-15
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 8.624221923850041e-15
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "maximum_eta",
+            "tau_z": 0.5776226504666211,
+            "tau_w": 0.5776226504666211
+          },
+          "edited_theta": [
+            0.35,
+            1.2,
+            0.0004,
+            1.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            0.5776226504666211,
+            0.5776226504666211
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 5.551115123125783e-17,
+            "actual_w_component_rhs_max_error": 5.551115123125783e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.14440566261665527,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.28881132523331055,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.5776226504666211,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 1.1552453009332422,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.14440566261665527,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.28881132523331055,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.5776226504666211,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 1.1552453009332422,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 1.4022116801015727e-14
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 7.860379014346108e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 1.305622276959184e-14
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 8.80199107626255e-15
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "minimum_eta",
+            "tau_z": 2.3104906018664844,
+            "tau_w": 1.1552453009332422
+          },
+          "edited_theta": [
+            0.35,
+            0.3,
+            0.0004,
+            2.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            2.3104906018664844,
+            1.1552453009332422
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 1.3877787807814457e-17,
+            "actual_w_component_rhs_max_error": 2.7755575615628914e-17,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.5776226504666211,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 1.1552453009332422,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 2.3104906018664844,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 4.620981203732969,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.28881132523331055,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.5776226504666211,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 1.1552453009332422,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 2.3104906018664844,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 9.530570777016578e-15
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 6.567663080048192e-15
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 9.58955137519979e-15
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 9.157529381087567e-15
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        },
+        {
+          "target": {
+            "name": "interior_faster_modes",
+            "tau_z": 0.75,
+            "tau_w": 0.375
+          },
+          "edited_theta": [
+            0.35,
+            0.9241962407465937,
+            0.0004,
+            2.0
+          ],
+          "edited_parameter_indices": [
+            1,
+            3
+          ],
+          "realized_half_lives": [
+            0.75,
+            0.375
+          ],
+          "half_life_max_relative_error": 0.0,
+          "clamped_modes": {
+            "z_half_fraction_error": 0.0,
+            "w_half_fraction_error": 0.0,
+            "actual_z_component_rhs_max_error": 0.0,
+            "actual_w_component_rhs_max_error": 1.1102230246251565e-16,
+            "actual_constant_decoded_input_for_w": [
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786,
+              0.12000000000000786
+            ],
+            "z_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": 1.0
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.1875,
+                "remaining_fraction": 0.8408964152537145
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.375,
+                "remaining_fraction": 0.7071067811865476
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.75,
+                "remaining_fraction": 0.5
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 1.5,
+                "remaining_fraction": 0.25
+              }
+            ],
+            "w_mode": [
+              {
+                "half_life_multiple": 0.0,
+                "time": 0.0,
+                "remaining_fraction": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              {
+                "half_life_multiple": 0.25,
+                "time": 0.09375,
+                "remaining_fraction": [
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146,
+                  0.8408964152537146
+                ]
+              },
+              {
+                "half_life_multiple": 0.5,
+                "time": 0.1875,
+                "remaining_fraction": [
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477,
+                  0.7071067811865477
+                ]
+              },
+              {
+                "half_life_multiple": 1.0,
+                "time": 0.375,
+                "remaining_fraction": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              },
+              {
+                "half_life_multiple": 2.0,
+                "time": 0.75,
+                "remaining_fraction": [
+                  0.25,
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "scope": "separate external clamps; these are not full feedback-network trajectories"
+          },
+          "static_rhs_checks": [
+            {
+              "input": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "edited_full_rhs_max_abs": 2.1598646058013978e-14
+            },
+            {
+              "input": [
+                0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 1.2107554559836815e-14
+            },
+            {
+              "input": [
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ],
+              "edited_full_rhs_max_abs": 2.0110853336678097e-14
+            },
+            {
+              "input": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05
+              ],
+              "edited_full_rhs_max_abs": 9.157529381087567e-15
+            }
+          ],
+          "checks": {
+            "source_array_unchanged": true,
+            "coupling_and_amplitude_unchanged": true,
+            "realized_half_lives": true,
+            "z_half_fraction": true,
+            "w_half_fraction": true,
+            "actual_clamped_z_rhs": true,
+            "actual_clamped_w_rhs": true,
+            "all_edited_static_rhs": true
+          },
+          "pass": true
+        }
+      ],
+      "checks": {
+        "all_numeric_roots_converged": true,
+        "all_static_equation_residuals": true,
+        "all_source_static_rhs": true
+      },
+      "pass": true,
+      "prototype_inverse_evaluations": 376,
+      "prototype_max_visited_inverse_z_error": 1.6330686802845662e-14
+    }
+  ],
+  "rejected_inputs": [
+    {
+      "kind": "target",
+      "name": "eta_too_fast",
+      "rejected": true,
+      "error": "parameters outside the clean causal-network box"
+    },
+    {
+      "kind": "target",
+      "name": "eta_too_slow",
+      "rejected": true,
+      "error": "parameters outside the clean causal-network box"
+    },
+    {
+      "kind": "target",
+      "name": "ratio_too_large",
+      "rejected": true,
+      "error": "parameters outside the clean causal-network box"
+    },
+    {
+      "kind": "target",
+      "name": "ratio_too_small",
+      "rejected": true,
+      "error": "parameters outside the clean causal-network box"
+    },
+    {
+      "kind": "target",
+      "name": "zero_tau_z",
+      "rejected": true,
+      "error": "finite strictly positive half-lives required"
+    },
+    {
+      "kind": "target",
+      "name": "negative_tau_w",
+      "rejected": true,
+      "error": "finite strictly positive half-lives required"
+    },
+    {
+      "kind": "target",
+      "name": "nonfinite_tau_z",
+      "rejected": true,
+      "error": "finite strictly positive half-lives required"
+    },
+    {
+      "kind": "target",
+      "name": "infinite_tau_w",
+      "rejected": true,
+      "error": "finite strictly positive half-lives required"
+    },
+    {
+      "kind": "source",
+      "name": "zero_boundary_amplitude",
+      "rejected": true,
+      "error": "parameters outside the clean causal-network box"
+    },
+    {
+      "kind": "source",
+      "name": "coupling_outside_box",
+      "rejected": true,
+      "error": "parameters outside the clean causal-network box"
+    },
+    {
+      "kind": "source",
+      "name": "source_ratio_outside_box",
+      "rejected": true,
+      "error": "parameters outside the clean causal-network box"
+    }
+  ],
+  "pass": true,
+  "elapsed_seconds": 0.7746493260001444,
+  "device": "CPU",
+  "scope": "Direct formula edit of two shared dynamics parameters in the clean causal four-state model; exact mathematical static-map preservation and two separately clamped half-life targets. No optimizer, backpropagation, task learning or whole-network period target.",
+  "claim_boundary": "The all-input static-map equality is a theorem of the exact calibrated model. Finite root/RHS checks and machine half-life arithmetic cover the stated examples; they are not a global floating-point proof or a full-feedback timing guarantee."
+}

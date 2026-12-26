@@ -1,0 +1,42 @@
+{
+  "schema": "hepta-independent-decoder-assumptions-v1",
+  "status": "pass",
+  "checks": {
+    "noiseless_correct_order": true,
+    "wrong_order_has_nonzero_bias": true,
+    "omitting_transient_is_false_even_at_zero_noise": true,
+    "declared_transient_budget_covers_error": true,
+    "finite_parseval": true,
+    "real_band_derivative_skew": true
+  },
+  "contract": {
+    "n": 2048,
+    "period": 64.0,
+    "harmonic_cap": 3,
+    "eta": 0.7,
+    "amplitude": 0.0004,
+    "z_interval": [
+      -0.24,
+      0.4
+    ],
+    "noise": 0
+  },
+  "source_sha256": {
+    "script": "be41a9d927ce32cd4523d684868e71bf203f250a0899eb5ff23147ce474fa3c9",
+    "table": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "rational_bounds": "9a0f5692e64afd6f31612c89c850569bedb9dd2bb38e684524832e2c84dda899"
+  },
+  "noiseless_proper_order_margin_rms": 1.0774761969856014e-17,
+  "noiseless_message_projection_before_inverse_margin_rms": 8.44041266473801e-07,
+  "startup": {
+    "c": 0.2,
+    "margin": 0.05,
+    "rms_error_if_ignored": 0.0059705332899799134,
+    "sample_dc_bias": 0.0022566459285358552,
+    "continuous_dc_bias": 0.0022321428571428575,
+    "conservative_declared_error_budget": 0.12802564595556068
+  },
+  "parseval_squared_norm_difference": 0.0,
+  "derivative_skew_inner_product": 4.235164736271502e-22,
+  "scope": "finite independent numerical check of ordering and explicit counterexamples to omitted assumptions; no learning, no continuous-noise sampling theorem"
+}

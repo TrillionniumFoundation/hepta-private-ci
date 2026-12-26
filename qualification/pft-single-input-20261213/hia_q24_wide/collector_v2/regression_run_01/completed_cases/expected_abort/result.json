@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-c",
+    "import os,sys; print('abort-before',file=sys.stderr,flush=True); os.abort()"
+  ],
+  "automatic_retry": false,
+  "case_id": "expected_abort",
+  "control_error": null,
+  "elapsed_seconds": 0.08951806500044768,
+  "expected_returncodes": [
+    -6
+  ],
+  "partial_output": false,
+  "passed": true,
+  "returncode": -6,
+  "started_unix_ns": 1797238581803842414,
+  "stderr": {
+    "bytes": 13,
+    "path": "stderr.bin",
+    "sha256": "f6c49f84c0f3701de841411ae7e6e66e712280054f6aac6f948cdf73ae8d684d"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "stdout.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "terminal_observed": true,
+  "termination": null,
+  "timed_out": false,
+  "timeout_seconds": 10.0,
+  "validation": null
+}

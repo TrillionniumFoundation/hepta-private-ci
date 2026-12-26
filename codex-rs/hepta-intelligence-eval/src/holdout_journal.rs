@@ -376,7 +376,7 @@ mod tests {
         let first_plan = frozen_plan("first-plan");
         let next_plan = frozen_plan("next-plan");
         let mut journal = must(
-            FinalHoldoutJournalV1::with_record_limit(1),
+            FinalHoldoutJournalV1::with_record_limit(/*record_limit*/ 1),
             "valid capacity",
         );
         must(
@@ -402,7 +402,7 @@ mod tests {
         );
         assert_eq!(journal.snapshot(), before);
         let mut reopened = must(
-            FinalHoldoutJournalV1::from_snapshot_with_record_limit(before, 2),
+            FinalHoldoutJournalV1::from_snapshot_with_record_limit(before, /*record_limit*/ 2),
             "host raises capacity",
         );
         assert_eq!(

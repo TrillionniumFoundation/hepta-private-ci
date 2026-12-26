@@ -7,6 +7,7 @@ use codex_exec_server::RouteAwareHttpClient;
 use codex_http_client::HttpClientFactory;
 use codex_http_client::OutboundProxyPolicy;
 use pretty_assertions::assert_eq;
+use rmcp::transport::auth::OAuthDiscoveryRequestRole;
 use rmcp::transport::auth::OAuthHttpRedirectPolicy;
 use wiremock::Mock;
 use wiremock::MockServer;
@@ -18,6 +19,7 @@ use wiremock::matchers::path;
 use super::MAX_OAUTH_HTTP_RESPONSE_BODY_BYTES;
 use super::OAuthHttpClientAdapter;
 use crate::http_client_adapter::StreamableHttpRedirectMode;
+use crate::oauth_fixture_capability::fixture_http_client;
 use crate::utils::MCP_USER_AGENT;
 use crate::utils::build_default_headers;
 
@@ -73,10 +75,24 @@ async fn oauth_registration_redirects_never_forward_resource_only_headers() -> R
                 "resource-only-content-type".to_string(),
             )])
         };
-        let adapter = OAuthHttpClientAdapter::new_with_redirect_mode(
+        let http_client: Arc<dyn codex_exec_server::HttpClient> = if has_resource_only_headers {
             Arc::new(RouteAwareHttpClient::new(HttpClientFactory::new(
                 OutboundProxyPolicy::ReqwestDefault,
-            ))),
+            )))
+        } else {
+            fixture_http_client(
+                &resource_url,
+                &[
+                    ("POST", format!("{}/register", resource_server.uri())),
+                    (
+                        "POST",
+                        format!("{}/redirected-register", redirect_target.uri()),
+                    ),
+                ],
+            )
+        };
+        let adapter = OAuthHttpClientAdapter::new_with_redirect_mode(
+            http_client,
             build_default_headers(Some(configured_headers), /*env_http_headers*/ None)?,
             &resource_url,
             /*has_configured_headers*/ true,
@@ -166,5 +182,93 @@ async fn same_origin_redirects_preserve_timeout_and_response_body_limits() -> Re
         server.verify().await;
     }
 
+    Ok(())
+}
+
+#[tokio::test]
+async fn discovery_request_role_separates_headers_at_the_same_exact_url() -> Result<()> {
+    const RESOURCE_AUTHORIZATION: &str = "Bearer resource-only-secret";
+    const RESOURCE_API_KEY: &str = "resource-api-key-secret";
+    const RESOURCE_USER_AGENT: &str = "resource-only-user-agent";
+
+    let server = MockServer::start().await;
+    let resource_url = format!("{}/mcp", server.uri());
+    let metadata_url = format!("{}/metadata", server.uri());
+    Mock::given(method("GET"))
+        .and(path("/metadata"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(serde_json::json!({})))
+        .expect(2)
+        .mount(&server)
+        .await;
+
+    let adapter = OAuthHttpClientAdapter::new_with_redirect_mode(
+        Arc::new(RouteAwareHttpClient::new(HttpClientFactory::new(
+            OutboundProxyPolicy::ReqwestDefault,
+        ))),
+        build_default_headers(
+            Some(HashMap::from([
+                ("Authorization".to_string(), RESOURCE_AUTHORIZATION.to_string()),
+                ("X-Api-Key".to_string(), RESOURCE_API_KEY.to_string()),
+                ("User-Agent".to_string(), RESOURCE_USER_AGENT.to_string()),
+            ])),
+            /*env_http_headers*/ None,
+        )?,
+        &resource_url,
+        /*has_configured_headers*/ true,
+        StreamableHttpRedirectMode::Legacy,
+    )?;
+    for role in [
+        OAuthDiscoveryRequestRole::ProtectedResource,
+        OAuthDiscoveryRequestRole::AuthorizationServer,
+    ] {
+        adapter
+            .execute_request(
+                oauth2::http::Request::builder()
+                    .method("GET")
+                    .uri(metadata_url.as_str())
+                    .extension(role)
+                    .body(Vec::new())?,
+                OAuthHttpRedirectPolicy::Stop,
+                /*timeout*/ None,
+            )
+            .await
+            .map_err(|error| anyhow::anyhow!(error))?;
+    }
+
+    let requests = server
+        .received_requests()
+        .await
+        .expect("request recording should be enabled");
+    let observed_headers = requests
+        .iter()
+        .map(|request| {
+            (
+                request
+                    .headers
+                    .get("authorization")
+                    .map(wiremock::http::HeaderValue::as_bytes),
+                request
+                    .headers
+                    .get("x-api-key")
+                    .map(wiremock::http::HeaderValue::as_bytes),
+                request
+                    .headers
+                    .get("user-agent")
+                    .map(wiremock::http::HeaderValue::as_bytes),
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        observed_headers,
+        vec![
+            (
+                Some(RESOURCE_AUTHORIZATION.as_bytes()),
+                Some(RESOURCE_API_KEY.as_bytes()),
+                Some(RESOURCE_USER_AGENT.as_bytes()),
+            ),
+            (None, None, Some(MCP_USER_AGENT.as_bytes())),
+        ]
+    );
+    server.verify().await;
     Ok(())
 }
