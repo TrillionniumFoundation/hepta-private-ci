@@ -1,0 +1,134 @@
+{
+  "schema": "ndu.native-c0.root-real-N2-actual-review.v1",
+  "source_commit": "6499e7e47052e0f1b1ea3f1eebc6dce7395df592",
+  "normal_job_id": "1a2b3a79631-d253-32b1a",
+  "source_manifest_sha256": "59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551",
+  "executor_manifest_sha256": "8bc85697acde7cdcf484e82afc6a4ef2b7716df0ec30fcc03fee0ccec103910d",
+  "normal": {
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "stdout_bytes": 424,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "truncated": false
+  },
+  "root_full_result_readback": {
+    "bytes": 291150,
+    "sha256": "c840780738e999b22feb78b7d4ce209a7baa741e1e1e173f166b1024c16b72ab",
+    "version_bound_chunks": 5
+  },
+  "root_independent_saved_arithmetic": {
+    "exact_comparisons": 280,
+    "exact_max_error": {
+      "numerator": "4898076297043103",
+      "denominator": "20282409603651670423947251286016"
+    },
+    "approximate_max_error": 2.4149380634543773e-16,
+    "all_passed": true,
+    "fd": [
+      {
+        "kind": "whole_graph",
+        "h": 0.0001220703125,
+        "central": -0.007438821660798567,
+        "analytic": -0.0074388216897712505,
+        "error": 2.897268362722638e-11,
+        "bound": 1.5877643379542503e-7,
+        "passed": true
+      },
+      {
+        "kind": "whole_graph",
+        "h": 0.00006103515625,
+        "central": -0.007438821681716945,
+        "analytic": -0.0074388216897712505,
+        "error": 8.054305486449032e-12,
+        "bound": 1.5877643379542503e-7,
+        "passed": true
+      },
+      {
+        "kind": "local_missing",
+        "h": 0.0001220703125,
+        "central": 0.000002910012954569774,
+        "analytic": 0.000002910012954584424,
+        "error": 1.464985833923675e-17,
+        "bound": 1.005820025909169e-8,
+        "passed": true
+      },
+      {
+        "kind": "local_missing",
+        "h": 0.00006103515625,
+        "central": 0.000002910012954576713,
+        "analytic": 0.000002910012954584424,
+        "error": 7.710964435329523e-18,
+        "bound": 1.005820025909169e-8,
+        "passed": true
+      }
+    ],
+    "physical_comparisons": 221,
+    "physical_max_error": 0,
+    "old_C0_comparisons": 80,
+    "old_C0_max_error": 2.220446049250313e-16,
+    "new_scientific_evaluations": 0
+  },
+  "count_review": {
+    "all_equal": true,
+    "roles": 36,
+    "calls": 2258,
+    "errors": 0,
+    "last_call_id": 2888,
+    "last_call_id_is_not_total_function_invocations": true,
+    "native_commands": {
+      "HELLO": 1,
+      "LINEARIZE": 100,
+      "VJP": 20,
+      "QUIT": 1
+    },
+    "native_commands_total": 122
+  },
+  "source_after_122_members_against_original_full_bytes": true,
+  "root_full_control_reads": [
+    "PROCESS.json",
+    "EXECUTION.json",
+    "first_qualification_q1.RECEIPT.json",
+    "ADMISSION.json",
+    "ACTUAL_LIMITS.json",
+    "SOURCE_AFTER.json",
+    "SCIENCE_RETURN.json",
+    "NORMAL_CONTROLS.original.json"
+  ],
+  "new_compile_runs": 0,
+  "prior_compile_cost_seconds": 7.122140692081302,
+  "source_binary_link_count": 2,
+  "destination_binary_link_count": 1,
+  "archive": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1.original.zip",
+    "sha256": "53d17058383d1786c4854b5b8acfa0f0bc2535409c3e13bc6bb0be7e73960d72",
+    "size": 309689489,
+    "version": "66306:32964535:309689489:1798310462981188491:1798310462981188491"
+  },
+  "root_archive_full_SHA_verified": true,
+  "root_did_not_expand_all_binary_capture_frames": true,
+  "original_failed_run_unchanged": true,
+  "qualified_scope": {
+    "one_real_train_only_N2_profile": true,
+    "continuous_leaf_quality_extension": true,
+    "hardcodec_derivative": false,
+    "external_CE_gradient": false,
+    "full4microbatch_training": false,
+    "foundation_encoder_frozen": true,
+    "adoption": false,
+    "authority": "DENY_ALL"
+  },
+  "remaining_scope": "One real N2 graph; not the 4-microbatch pool, not hardcodec differentiation"
+}
