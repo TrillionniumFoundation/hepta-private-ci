@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.english384.recursive-qualification-collector.v1",
+  "dispatch": {
+    "tool": "mcp__codex_apps__h_process_start",
+    "arguments_blob": "2d31cfaedada0a9499f2ebf045683edd77e5dfad",
+    "qualification_entry_limit": 1,
+    "new_key_after_unknown": false,
+    "actual": null
+  },
+  "retain": [
+    "exact request",
+    "original start response",
+    "original host/job_id/request digest",
+    "status/wait/read responses",
+    "complete raw stdout",
+    "complete raw stderr"
+  ],
+  "read": {
+    "tool": "mcp__codex_apps__h_process_read",
+    "fixed_host": "rog",
+    "job_id": "use only the identity actually returned by this dispatch",
+    "initial_offsets": {
+      "stdout_offset": 0,
+      "stderr_offset": 0
+    },
+    "limit": 16384,
+    "advance": "Use independent returned byte offsets; preserve exact bytes, not text truncation",
+    "stdout_cap": 1048576,
+    "stderr_cap": 65536,
+    "maximum_calls": 68
+  },
+  "terminal": {
+    "tools": [
+      "mcp__codex_apps__h_process_status",
+      "mcp__codex_apps__h_process_wait"
+    ],
+    "status_calls_max": 8,
+    "wait_calls_max": 8,
+    "wait_seconds_each_max": 30,
+    "require": [
+      "terminal",
+      "complete",
+      "durable",
+      "exit_code0",
+      "stdoutEOF",
+      "stderrEOF"
+    ],
+    "on_unclosed": "keep unknown/failed identity and prefix; do not create another workload"
+  },
+  "accept": {
+    "stderr_empty": true,
+    "all_JSONL_full": true,
+    "seq_contiguous_from0": true,
+    "last_kind": "final",
+    "final_flags": {
+      "qualification_and_preclose_passed": true,
+      "first_error": null,
+      "source_checks_after": 3
+    },
+    "compile_names": [
+      "english_pair_math.py",
+      "english_pair_recursive.py",
+      "test_english_pair_recursive.py"
+    ],
+    "loaded_names": "exact same3",
+    "raw": {
+      "cases": 8,
+      "checks_started": 37,
+      "checks_passed": 37,
+      "complete": true,
+      "passed": true,
+      "first_error": null
+    },
+    "trace": {
+      "entry_calls": 1,
+      "entry_returns": 1,
+      "catalogue_calls": 7,
+      "catalogue_returns": 7,
+      "compare_calls": 3,
+      "compare_returns": 3,
+      "phi_calls_all": 46,
+      "standalone_phi_calls": 14,
+      "standalone_phi_returns": 12,
+      "standalone_phi_exceptions": 2
+    },
+    "raw_catalogue_dispositions": {
+      "complete": 4,
+      "specified_reject": 3
+    },
+    "raw_comparison_dispositions": {
+      "complete": 1,
+      "specified_reject": 2
+    },
+    "exception_interpretation": "exception events may be caught by frozen code; never classify every observed exception as an unexpected failure. Preserve original first_error/result and disposition.",
+    "sources": "All three first/last full SHA and exact STDIN source text agree with parent normal publication",
+    "raw_result": "Retain original_result.raw unchanged. Independently reconstruct the declared ASCII sorted compact canonical JSON and verify bytes/SHA; do not rerun any math.",
+    "late_close": "Final footer is pre-close. H exit1 overrides a passed numerical object; no external delivery assumed."
+  },
+  "expected_numeric_outputs": "Only original FIXED_PLAN/37 source checks; collector adds no alternative numerical oracle",
+  "failure": {
+    "keep_all_raw": true,
+    "no_silent_truncation": true,
+    "no_replay": true,
+    "hard_kill": "Unflushed memory prefix may be unavailable; absence of final/H0/EOF is failure or unknown, never success"
+  },
+  "actual": {
+    "H": null,
+    "status": null,
+    "stdout": null,
+    "stderr": null,
+    "raw_result": null,
+    "root_review": null,
+    "publication": null
+  }
+}

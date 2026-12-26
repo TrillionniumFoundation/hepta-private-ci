@@ -10,3 +10,86 @@
     "local_RLIMIT_AS_bytes": 201326592,
     "local_CPU_soft_seconds": 15,
     "local_CPU_hard_seconds": 20,
+    "local_work_timer_seconds": 20,
+    "local_tail_timer_seconds": 15,
+    "limits_rule": "Only lower inherited limits; observations are recorded. H must actually admit requested resource controls.",
+    "timing_scope": "H is the outer process-group termination contract, not an SSH/tool roundtrip bound. Python signal handling may be delayed by C/syscall work."
+  },
+  "input": {
+    "stdin_bytes": 39092,
+    "stdin_sha256": "1ef86466fe4123203c981672cb21d8ac7925b47a0168ffa1c947e6434c63da5b",
+    "stdin_cap": 65536,
+    "stdin_read_calls": 1,
+    "source_count": 3,
+    "source_bytes": 36127,
+    "source_SHA_passes": 2,
+    "source_full_bytes_hashed": 72254,
+    "stdin_full_bytes_hashed": 39092,
+    "implicit_stdlib_import_reads": "not measured by these explicit counters"
+  },
+  "output": {
+    "directory_created": false,
+    "non_stdio_file_writes": 0,
+    "stdout_requested_byte_cap": 1048576,
+    "stdout_returned_bytes_recorded": true,
+    "per_record_cap": 524288,
+    "tail_reserve": 65536,
+    "os_write_call_cap": 1024,
+    "chunk_bytes": 16384,
+    "late_write_rule": "Reserve requested bytes before each os.write; unknown/short writes cannot make the stdout upper bound free.",
+    "stderr_controlled_tail_max_bytes": 8192,
+    "stderr_scope": "Only the runner's two bounded tail/close writes. An interpreter startup failure has no successful footer and cannot pass.",
+    "record_count_cap_from_writes": 1024,
+    "interpreter_trace_note": "Handled exception events may appear on caller frames; no fixed event-count oracle is added. Acceptance uses original checks and exact function call/return counts."
+  },
+  "observer": {
+    "stdlib": "sys.settrace",
+    "exact_original_code_objects": 4,
+    "function_replacements": 0,
+    "trace_event_cap": 2000000,
+    "active_selected_frames_max": 8,
+    "qualification_entry_calls": 1,
+    "catalogue_calls": 7,
+    "catalogue_returns": 7,
+    "comparison_calls": 3,
+    "comparison_returns": 3,
+    "all_Phi_calls": 46,
+    "standalone_Phi_attempts": 14,
+    "standalone_Phi_returns": 12,
+    "standalone_Phi_exceptions": 2,
+    "reason_for_all46": "32 Phi calls already inside the four complete original catalogues plus the original14 isolated attempts; no new algorithm call"
+  },
+  "original_fixed_checks": {
+    "cases": 8,
+    "checks": 37,
+    "catalogue_dispositions": [
+      4,
+      3
+    ],
+    "comparison_dispositions": [
+      1,
+      2
+    ],
+    "new_cases": 0,
+    "new_expected_numeric_oracle": 0,
+    "model_calls": 0,
+    "fit_calls": 0,
+    "old_test_replays": 0
+  },
+  "collector": {
+    "stdout_read_cap": 1048576,
+    "stderr_read_cap": 65536,
+    "tool_chunk_max_per_stream": 16384,
+    "read_calls_max": 68,
+    "status_calls_max": 8,
+    "wait_calls_max": 8,
+    "wait_seconds_each_max": 30,
+    "rule": "Only original exact host/job_id; no process_start replay/new key/cancel. If caps or closure fail, retain raw prefix and leave unaccepted."
+  },
+  "actual": {
+    "H": null,
+    "wall": null,
+    "RSS": null,
+    "qualification": null
+  }
+}
