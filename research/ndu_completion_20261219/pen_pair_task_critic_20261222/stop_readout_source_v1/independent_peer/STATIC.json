@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.pen-pair.stop-readout-independent-static.v1",
+  "scope": "source/metadata/pin/exact patch/integer arithmetic only; zero candidate execution",
+  "checks": [
+    {
+      "name": "40_payload_bytes",
+      "passed": true
+    },
+    {
+      "name": "21_native_bytes",
+      "passed": true
+    },
+    {
+      "name": "20_freeze_members",
+      "passed": true
+    },
+    {
+      "name": "15_py_bindings",
+      "passed": true
+    },
+    {
+      "name": "map_freeze",
+      "passed": true
+    },
+    {
+      "name": "map_destinations",
+      "passed": true
+    },
+    {
+      "name": "AUTH_runtime_reconciliation",
+      "passed": true
+    },
+    {
+      "name": "auth_not_approved",
+      "passed": true
+    },
+    {
+      "name": "auth_request_freeze",
+      "passed": true
+    },
+    {
+      "name": "fixed_limits",
+      "passed": true
+    },
+    {
+      "name": "37_inputs_pin_sum",
+      "passed": true
+    },
+    {
+      "name": "10_output_caps_sum",
+      "passed": true
+    },
+    {
+      "name": "130_normal_opens",
+      "passed": true
+    },
+    {
+      "name": "50686842_normal_requested_bytes",
+      "passed": true,
+      "detail": {
+        "formula": "2*(214396+65536)+2*19707891+2*15097+10680872+130"
+      }
+    },
+    {
+      "name": "266_fullblock_calls",
+      "passed": true
+    },
+    {
+      "name": "29_no_test_inputs",
+      "passed": true
+    },
+    {
+      "name": "113_reject_branch_opens",
+      "passed": true
+    },
+    {
+      "name": "231_reject_fullblock_calls",
+      "passed": true
+    },
+    {
+      "name": "14420992_normal_equation_terms",
+      "passed": true
+    },
+    {
+      "name": "407271_residual_terms",
+      "passed": true
+    },
+    {
+      "name": "artifact_sizes",
+      "passed": true
+    },
+    {
+      "name": "HEADS_RISK_writeback_before_cal",
+      "passed": true
+    },
+    {
+      "name": "manifest_all40_exact_pins",
+      "passed": true
+    },
+    {
+      "name": "11_original_Python_dependencies_identical",
+      "passed": true,
+      "detail": {
+        "files": [
+          "bootstrap.py",
+          "byte_inputs.py",
+          "pen_backoff_saved_inputs.py",
+          "pen_backoff_saved.py",
+          "pen_constrained_backoff.py",
+          "pen_numpy_epoch.py",
+          "pen_pair_critic.py",
+          "pen_pair_data.py",
+          "pen_pair_transport.py",
+          "pen_pair_verify.py",
+          "recovered_runtime.py"
+        ]
+      }
+    },
+    {
+      "name": "three_core_and_prereg_unchanged",
+      "passed": true
+    },
+    {
+      "name": "entry_delta_exact_forward_reverse",
+      "passed": true,
+      "detail": {
+        "forward_same": true,
+        "reverse_same": true,
+        "hunks": 10,
+        "adds": 45,
+        "dels": 27
+      }
+    },
+    {
+      "name": "43_sources_first_last_whole_equal",
+      "passed": true
+    }
+  ],
+  "count": 27,
+  "budget_recomputed": {
+    "filecount": 130,
+    "normalBytes": 50686842,
+    "calls": 266,
+    "calOpens": 113,
+    "calCalls": 231,
+    "capSum": 10680872
+  },
+  "candidate_executions": 0,
+  "H_calls": 0,
+  "host_calls": 0,
+  "ref_updates": 0
+}
