@@ -149,3 +149,154 @@
         "name": "native_cases.rs",
         "directory": "source_v1",
         "pin": {
+          "bytes": 9844,
+          "sha256": "f2ffc402465cc033c47b7463dfb8e6ac254bfbc0f3bebdc829163d3636ce82b2"
+        }
+      },
+      {
+        "name": "TOOL_PLAN.json",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 13780,
+          "sha256": "208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473"
+        }
+      },
+      {
+        "name": "OWNER_RUNTIME.json",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 2872,
+          "sha256": "e431ef23efff8d98952aa55bbd588cdc3a6f5e7f4a7dcc0f351173d591d303f9"
+        }
+      },
+      {
+        "name": "COMPILER_PROFILE.original.json",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 64682,
+          "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+        }
+      },
+      {
+        "name": "F64_WORD_FIXTURES.json",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 16118,
+          "sha256": "9dfd11fada3ae6a82262a954c7aa0e4d732704a4d657657b90f7518aa72bb266"
+        }
+      },
+      {
+        "name": "ACTUAL_INPUT.json",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 18984,
+          "sha256": "c5f990eeab739c79b8dddc769212d9e2f4ecdfe7905d7da160679c38883c6125"
+        }
+      },
+      {
+        "name": "ACTUAL_RESULT.json",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 139948,
+          "sha256": "d4efb8faa7d7c0bf90a350863c7fe12f1a0aed70c5c142b16b3b72ffd4ea1bd8"
+        }
+      },
+      {
+        "name": "SOURCE_FREEZE.json",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 2523,
+          "sha256": "831b87e4888fb6b44985d29794cf1b332f85ac3ffc60e9578e705f7e4179bef5"
+        }
+      }
+    ],
+    "profile_text": "COMPILER_PROFILE.original.json is embedded as its original UTF8 text; no JS Number normalization of ns integers",
+    "source_publication": null
+  },
+  "sequence": [
+    "Validate isolated Python path/flags and the fixed whole stdin length+SHA.",
+    "Parse duplicate-key-free finite JSON; verify all18 payload bytes/pins, exact total374708 and fixed freeze inventory.",
+    "Compile exactly the eight fixed Python sources with compile(...,'exec',dont_inherit=True,optimize=0), without exec/import. All eight must finish before opening target directories or mkdir.",
+    "Open each parent component with O_DIRECTORY|O_NOFOLLOW. Require the dedicated root absent; create new root/source_v1 as0700, files O_EXCL|O_NOFOLLOW0600.",
+    "For each file complete write/fsync/close and immediate complete readback; after all files repeat full pin+metadata reads and exact source inventory.",
+    "fsync source, root and parent; preserve first error, all additional close errors and any partial file prefix without rollback.",
+    "Create at most one new receipt <=65536B, full readback/fsync, final root membership and all descriptor closes; print final summary. Receipt.complete alone cannot override late error or H failure. The final50s deadline is checked again after descriptor closure."
+  ],
+  "compile_only_names": [
+    "build_profile.py",
+    "byte_inputs.py",
+    "owned_command.py",
+    "q52_checks.py",
+    "q52_disk.py",
+    "q52_start.py",
+    "run_q52_native.py",
+    "worker_checks.py"
+  ],
+  "resource_limits": {
+    "H_seconds": 60,
+    "work_seconds": 30,
+    "final_seconds": 50,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "source_bundle_max_bytes": 524288,
+    "read_requested_cap": 2097152,
+    "read_call_cap": 4096,
+    "write_byte_cap": 524288,
+    "write_call_cap": 4096,
+    "open_cap": 128,
+    "metadata_call_cap": 1024,
+    "fsync_call_cap": 128,
+    "directory_entry_cap": 512,
+    "per_scan_entry_cap": 64,
+    "receipt_max_bytes": 65536,
+    "actual_capacity_observed": false
+  },
+  "budget_delta": {
+    "parent_bundle_cap": 393216,
+    "new_bundle_cap": 524288,
+    "actual_bundle": 400484,
+    "parent_read_requested_cap": 1048576,
+    "new_read_requested_cap": 2097152,
+    "full_return_read_request_bound": 1215474,
+    "formula": "C+1 +2*(D+18 EOF) +R+1, C=400484, D=374708, R<=65536. Arbitrary short returns are separately capped by total requests/calls.",
+    "file_write_bound": 440244,
+    "write_formula": "18 sources D + one receipt R <=374708+65536=440244; original524288 writer cap retained",
+    "normal_logical_calls": {
+      "opens": 62,
+      "read_requests": 79,
+      "metadata": 157,
+      "fsync": 23,
+      "write_full_return": 19,
+      "directory_entries": 21
+    },
+    "scope": "Counters cover explicit helper requests, not all Python import or kernel IO. Filesystem syscalls are not individually interrupted by tick; the outer60s H bound remains required."
+  },
+  "acceptance": {
+    "H": "original H0 complete/durable/terminal with stdout/stderr EOF",
+    "summary_schema": "hepta.q52-native.materialization-summary.v1",
+    "summary_complete": true,
+    "summary_first_error": null,
+    "summary_receipt_error": null,
+    "summary_cleanup_errors": [],
+    "receipt_schema": "hepta.q52-native.source-materialization.v1",
+    "expected_source_files": 18,
+    "first_last_pins_metadata_equal": true,
+    "compile_only_count": 8,
+    "expected_candidates": 0,
+    "expected_rustc": 0,
+    "expected_Owner": 0,
+    "expected_AUTH_created": 0,
+    "expected_qualification_outputs": 0,
+    "Root_must_read_receipt_and_all18_native_pins": true
+  },
+  "authorization_and_next_step": "Root reviews and dispatches the one fixed materialization request. No approved flag or scientific AUTH is fabricated. After accepted materialization and normal scientific source publication, Root separately fills/materializes the original AUTH template. The materializer never dispatches the qualification.",
+  "failure_rules": "Do not replay terminal jobs or substitute another key after unknown transport; reconcile original job identity. Existing root fails without a new receipt there. A partially created fresh root is retained for Root review. H failure and final stdout remain authoritative even if earlier receipt.complete was true.",
+  "actual": {
+    "source_publication": null,
+    "materialization_H": null,
+    "receipt_pin": null,
+    "source_materialized": false,
+    "AUTH": null,
+    "qualification": null
+  }
+}
