@@ -11,3 +11,220 @@
   "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1",
   "files": {
     "QUALIFICATION.json": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/QUALIFICATION.json",
+      "cap": 65536,
+      "actual": null
+    },
+    "FAMILY.json": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/FAMILY.json",
+      "cap": 16384,
+      "actual": null
+    },
+    "PROJECTION.json": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/PROJECTION.json",
+      "cap": 131072,
+      "actual": null
+    },
+    "STAGE64.bin": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/STAGE64.bin",
+      "cap": 14552,
+      "actual": null
+    },
+    "STAGE46.bin": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/STAGE46.bin",
+      "cap": 14552,
+      "actual": null
+    },
+    "STAGE44.bin": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/STAGE44.bin",
+      "cap": 14552,
+      "actual": null
+    },
+    "DYNAMIC.bin": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/DYNAMIC.bin",
+      "cap": 43312,
+      "actual": null
+    },
+    "FIT.json": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/FIT.json",
+      "cap": 4194304,
+      "actual": null
+    },
+    "CALIBRATION.json": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/CALIBRATION.json",
+      "cap": 2097152,
+      "actual": null
+    },
+    "ADOPTION.json": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/ADOPTION.json",
+      "cap": 65536,
+      "actual": null
+    },
+    "SAVED_PARITY.json": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/SAVED_PARITY.json",
+      "cap": 262144,
+      "actual": null
+    },
+    "RESULT.json": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/RESULT.json",
+      "cap": 12582912,
+      "actual": null
+    },
+    "MANIFEST.json": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/MANIFEST.json",
+      "cap": 65536,
+      "actual": null
+    }
+  },
+  "success": {
+    "H": "original requested H exit0, terminal complete/durable, both EOF; never infer H0 solely from RESULT",
+    "RESULT": "execution_passed=true; qualification passed8; candidate_fit_attempts=returns=3; all29 before/after plus HEADS/source/runtime complete; no cleanup error",
+    "MANIFEST": "complete12 pre-manifest members; actual bytes match whole raw files, manifest separately pinned",
+    "calibration": "consumer.calibration_adopted may be false on complete H0; new native/evaluation cannot use a rejected proposal"
+  },
+  "formats": {
+    "STAGE": {
+      "magic": "PNPDS001",
+      "bytes": 14552,
+      "header_bytes": 160,
+      "stage_at": 160,
+      "body_at": 168,
+      "F64_values": 1798,
+      "stage_order": [
+        64,
+        46,
+        44
+      ],
+      "payload": "224 means +224 scales +6 rows of225 coefficients, little-endian F64"
+    },
+    "DYNAMIC": {
+      "magic": "PNPDY001",
+      "bytes": 43312,
+      "header_bytes": 160,
+      "block_bytes": 14384,
+      "block_order": [
+        44,
+        64,
+        46
+      ],
+      "F64_values": 5394
+    },
+    "inference": "raw32 then reached left/right voltage/filtered/sum/last words;224 finite F64 features; sequential multiply then addition, no BLAS inference or FMA concession"
+  },
+  "FIT": {
+    "schema": "hepta.pen-dynamic.fit-bundle.v1",
+    "fields": {
+      "fit": "original frozen core fit report; data/HEADS/contract bound in artifact",
+      "work": "all actual ridge attempts/returns/residual and768 features/512 suffix predictions/1024 new-head records",
+      "global_pair_offset": 256,
+      "global_digit_offset": 512,
+      "states_projection": "PROJECTION whole pin",
+      "HEADS": "permanently frozen actual HEADS whole pin"
+    },
+    "no_new_decoder_fit": true,
+    "only_B_labels": true
+  },
+  "CALIBRATION": {
+    "schema": "hepta.pen-dynamic.cal-bundle.v1",
+    "fields": {
+      "calibration": "sole frozen candidate, static_comparator, candidate_vs_static and candidate_vs_anchor48, adopted",
+      "work": "cal512 new-head predictions/256 stage predictions and four same-mu gates"
+    },
+    "label_scope": "original exposed cal128; no claim of population confidence"
+  },
+  "ADOPTION": {
+    "schema": "hepta.pen-dynamic.adoption.v1",
+    "required": [
+      "family",
+      "projection",
+      "artifact",
+      "fit",
+      "calibration",
+      "adopted",
+      "static_arm"
+    ],
+    "candidate_count": 1,
+    "root_threshold_search": false,
+    "UJI_actual": null
+  },
+  "SAVED_PARITY": {
+    "schema": "hepta.pen-dynamic.saved-parity.v1",
+    "fixed_pairs": [
+      256,
+      257,
+      258,
+      259
+    ],
+    "global_digits": [
+      512,
+      520
+    ],
+    "source": "original teacher_06 rows32..39, with complete original shard/row pins and raw input identity",
+    "records": "records[i]={pair,global_digits,source_teacher_rows,input,parity}; i=0..3 always local B offset i",
+    "native_input": "input=records[i].input; parity=records[i].parity; no other keys appended inside deny_unknown_fields Parity",
+    "parity_fields": [
+      "input_sha256",
+      "static_arm",
+      "candidate_arm",
+      "decisions",
+      "reference",
+      "candidate"
+    ],
+    "decision_fields": [
+      "stage",
+      "feature_f64_le",
+      "raw_score_words",
+      "clipped_score_words",
+      "side"
+    ],
+    "output_fields": [
+      "original_words",
+      "classes",
+      "new_heads"
+    ],
+    "new_head_fields": [
+      "feature_words",
+      "score_words"
+    ],
+    "stop8": "new_heads entry null; class/logits are original paid F32 output, never new stop8 head",
+    "no_reference_rewrite_to_native_result": true,
+    "created_after_rejected_cal": "diagnostic fixed reference only; native learned qualification/evaluation remains parked under current plan"
+  },
+  "native_future_mapping": {
+    "index": "4dbcc479144e417650440e9fb24c1aa6f5df2d01",
+    "phase": "dynamic_pair",
+    "model": "same original10664B/PEN model, no model bytes loaded by this saved run",
+    "HEADS": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_run_v1/HEADS.bin",
+    "dynamic_hex": "complete DYNAMIC.bin lower-case hex,86624 characters",
+    "original_FIT": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/FIT.json",
+    "original_FIT_pin": {
+      "bytes": 13686,
+      "sha256": "1311fd2f1b8810d09f8b7096703b5cd370e895ee4e39ab10ac49ca5747c48bde"
+    },
+    "not_new_FIT_for_target_loader": true,
+    "prerequisites": {
+      "source_freeze": "Root accepted native source freeze",
+      "training_manifest": "this complete MANIFEST",
+      "training_result": "this complete RESULT + accepted original H",
+      "calibration_result": "this CALIBRATION",
+      "adoption": "this ADOPTION; adopted=true mandatory in external admission",
+      "compiler_result": "future independent accepted compiler qualification",
+      "numeric_epoch": "actual accepted native numeric/FENV epoch",
+      "input_receipt": "original DATA_RECEIPT bound by exact source row identity",
+      "static_arm": "ADOPTION.static_arm",
+      "task_contract_sha256": "32bbbb944d24bdf17050dd7d3b71c931c21a71e109e41cd9d5076885dd8216fd",
+      "bound_dynamic_sha256": "actual DYNAMIC whole SHA",
+      "use_case": {
+        "purpose": "trained_parity",
+        "protocol_qualification": null,
+        "saved_reference": null
+      }
+    },
+    "all_future_actuals": null,
+    "complete_root_receiver_must_read_evidence": true,
+    "typed_hash_fields_alone_are_not_acceptance": true
+  },
+  "failure": "every attempted numerical stage and file retained; no automatic stage resume/refit. Hard timeout/kill leaves partial files and original H failure. Original experiment H1/negative QUALITY remain unchanged.",
+  "original_eight_pure_checks": "new saved H runs this frozen8 exactly once; later native outer can bind this accepted QUALIFICATION rather than repeat them",
+  "all_candidate_actuals": null
+}
