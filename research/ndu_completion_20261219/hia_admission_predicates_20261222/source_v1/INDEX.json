@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.ndu.hia-bounded-admission-delivery-index.v1",
+  "status": "complete_source_only",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "task": "Read actual Hepta/hepta-runtime HIA/Core primitives and deliver minimal bounded native admission source; no full rational-128 claim.",
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob_sha": "2b97f3f17deafd42ee0c26a637a36b0b09d98a02",
+    "bytes": 3047,
+    "sha256": "9145522c70dbe4077ea5984d5e9e976577398f8a9bef8897e1dc19fa7f788ffc",
+    "lines": 103,
+    "readback_equal": true
+  },
+  "payload_count": 8,
+  "payload_bytes": 73496,
+  "files": [
+    {
+      "name": "ndu_s7_risk_row.hiaasm",
+      "bytes": 2002,
+      "sha256": "c79d52a73ac1853bd5262ceaae871637d2a63d3116ee183bbe7e4c6483d50069",
+      "lines": 51,
+      "blob_sha": "c579025153ac6d78a42540cefd9b89d5aa38af95",
+      "readback_equal": true
+    },
+    {
+      "name": "ndu_budget_coordinate.hiaasm",
+      "bytes": 1708,
+      "sha256": "f6f2afb603ff194758c6bfd553bc03b6986b51a44ba5eb5a7dbd3276507d28ed",
+      "lines": 39,
+      "blob_sha": "c97a32e4dbc9d08134a0cf8e6e29ce020f35e5f6",
+      "readback_equal": true
+    },
+    {
+      "name": "FIXED_CASES.json",
+      "bytes": 13324,
+      "sha256": "db44e9eafaa8ab46f83d534c5a0c933bedfe66be4434e9002b0dbe250dc05a53",
+      "lines": 568,
+      "blob_sha": "b49cf9776cdeacc893d636305717e809b57003a2",
+      "readback_equal": true
+    },
+    {
+      "name": "HIA_ADMISSION_AUDIT_ZH.md",
+      "bytes": 14152,
+      "sha256": "5cfd0b0b690b1c43e9818abb28c8659338a49370ac1d9371c005c946f2d3b8d5",
+      "lines": 157,
+      "blob_sha": "daf6f813e276a2f95a3459421fa6f126fc0cba1a",
+      "readback_equal": true
+    },
+    {
+      "name": "ABI_CONTRACT.json",
+      "bytes": 7617,
+      "sha256": "b068566e3deabc9fd5577d6e9b1fb79d899793ca1e719ab06b75979141d376e0",
+      "lines": 243,
+      "blob_sha": "553f6a638bde4cdb261da1bbaa46287136b4907e",
+      "readback_equal": true
+    },
+    {
+      "name": "STATIC.json",
+      "bytes": 2437,
+      "sha256": "61c97f47f4d9858f2ba5342234b8bb9dbc8fe59064db4536c445de2c7ce72737",
+      "lines": 104,
+      "blob_sha": "6ac57d4c69f2fcf719971156314d71dbbcef4dbc",
+      "readback_equal": true
+    },
+    {
+      "name": "EXECUTION_PLAN.json",
+      "bytes": 5316,
+      "sha256": "cb5883d8ba4df393e25fe1ed09e2159a356c1b8313ccd2dc8c61a4e9953a69db",
+      "lines": 133,
+      "blob_sha": "2c299ca6c5e7e7e6fc9eea1923b1ea0a57232a6b",
+      "readback_equal": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "bytes": 26940,
+      "sha256": "a976724fe44be1a1dc4be7c2ac7871b73006eadc905ec90a998b1f3586665fd5",
+      "lines": 548,
+      "blob_sha": "7dd425a68e0a77d425220aeefdde06e509a2315b",
+      "readback_equal": true
+    }
+  ],
+  "read_first": [
+    "HIA_ADMISSION_AUDIT_ZH.md",
+    "ndu_s7_risk_row.hiaasm",
+    "ndu_budget_coordinate.hiaasm",
+    "ABI_CONTRACT.json",
+    "FIXED_CASES.json",
+    "EXECUTION_PLAN.json",
+    "STATIC.json",
+    "SOURCE_BINDINGS.json"
+  ],
+  "exact_normal_refs": {
+    "Hepta": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+    "hepta_runtime": "ffc085a6bd719bad530e5b6ff3f2c7d221597a01"
+  },
+  "findings": [
+    "Hepta Core primitive widths stop at 64 bits; no u128/rational/gcd primitive is supplied.",
+    "Direct native producer implements checked multiplication/division, but the actual old Q30 supplied-byte refinement was unsupported for int.mul.checked; current Safe Core still excludes that opcode.",
+    "Two new separate single-function asm-v1/Core-v6 programs use only u64/bool, checked add, compare and acyclic branch, within 29/21 ops, 9/7 blocks and 4/6 ABI words.",
+    "Fixed k3/q8/beta1/16 S7 reduces exactly to n>=986; normalized three counts plus the fixed span-TV capital gate reduce to 2*n0>=14*n1+n.",
+    "The resource function checks only one exact bounded coordinate: used+held+remaining=limit and cost+reserve<=remaining. It creates no owner/capability and cannot attest paid mask/completion/source identity.",
+    "40 frozen hand-derived boundary cases are supplied, not executed; 10 local accepts and 30 designated refusals, no random samples or model work.",
+    "The full Delta/critic/actor/gain and alias/menu/value-box contracts remain with the frozen finite-sampling kernel; no local status implies full admission."
+  ],
+  "new_scope": {
+    "HIA_candidate_calls": 0,
+    "compiler_calls": 0,
+    "SMT_calls": 0,
+    "reference_calls": 0,
+    "native_calls": 0,
+    "host_H_calls": 0,
+    "model_calls": 0,
+    "ref_updates": 0,
+    "imported_sources": 0,
+    "objects_generated": 0,
+    "ELFs_generated": 0,
+    "source_only_actual_slots": null
+  },
+  "source_reading": {
+    "objects": 34,
+    "bytes": 1241520,
+    "all_complete_returned_bodies_retained": true,
+    "scope_details": "SOURCE_BINDINGS.json",
+    "current_machine_installation_observed": false
+  },
+  "next_root_action": "Independently read sources/ABI/cases, bind an actual original HIA profile that supports the stated direct scalar subset, then use the existing isolated workflow for exact Core/object/ELF refinement and the fixed 40-call table. No invented workload schema, compiler or Owner is supplied.",
+  "old_evidence_unchanged": {
+    "sampling_index": "79d4cf4ed206a6628f020192c7e0179740b23219",
+    "q30_normal": "e0631b0eb29d2a8204b97813246a7e563b748226",
+    "q52_native_normal": "f09e5d5b0df57043a4ca272b780526050efd0a13"
+  },
+  "all_payloads_readback_equal": true
+}

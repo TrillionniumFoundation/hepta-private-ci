@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.ndu.hia-fixed40-typed-adapter-plan.v1",
+  "status": "source_only_not_dispatched",
+  "predecessor": {
+    "index": "b3c827a46857f53465e95d99d9e47d5784ab6326",
+    "manifest": "2b97f3f17deafd42ee0c26a637a36b0b09d98a02",
+    "unchanged_assembly_and_case_files": [
+      "ndu_s7_risk_row.hiaasm",
+      "ndu_budget_coordinate.hiaasm",
+      "FIXED_CASES.json"
+    ]
+  },
+  "template_rule": "The args objects are templates, not callable requests until every listed null pointer is replaced with the exact returned value. The bind annotations are authoring metadata outside args, not new HIA syntax. Root preserves the fully materialized request raw UTF-8 and its SHA before dispatch. Unlisted nulls such as base_program stay null.",
+  "result_alias_rule": "For a completed tool response Q use Q.result. An accepted/unknown response is not Q: recover only its original host/job_id and exact raw hia-agent-worker-report-v1, validate all original bindings, then Q=report.response with Q.status=completed. In every alias below '.completed' denotes this original terminal Q, not a newly submitted request.",
+  "exact_integer_rule": "All argument and result u64 words remain canonical decimal strings in FIXED_CASES.json or exact integer tokens inside the frozen workload UTF-8. Copy source.text exactly; never JSON.parse a workload/measurement through Number then JSON.stringify it. Use a lossless JSON parser or raw bytes; 18446744073709551615 must remain that exact token.",
+  "root_read_only_discovery": [
+    {
+      "id": "D01",
+      "tool": "mcp__codex_apps__h_hia_describe",
+      "args": {
+        "section": "manifest",
+        "max_bytes": 65536
+      },
+      "bind": []
+    },
+    {
+      "id": "D02",
+      "tool": "mcp__codex_apps__h_hia_describe",
+      "args": {
+        "section": "language",
+        "language_schema": "hepta.hia.program.v6",
+        "max_bytes": 65536
+      },
+      "bind": []
+    },
+    {
+      "id": "D03",
+      "tool": "mcp__codex_apps__h_hia_describe",
+      "args": {
+        "section": "backend",
+        "max_bytes": 65536
+      },
+      "bind": []
+    }
+  ],
+  "discovery_reads": {
+    "tool": "mcp__codex_apps__h_hia_read",
+    "args": {
+      "artifact": null,
+      "catalog_sha256": null,
+      "max_bytes": 65536
+    },
+    "binding": "First artifact=D01.completed.result.manifest, catalog=D01.completed.result.catalog_sha256. Thereafter only exact returned manifest/profile/resource/artifact references; continue only the returned next_cursor and same artifact. No filesystem or installation path guessed.",
+    "minimum_complete_documents": [
+      "installation manifest",
+      "tool catalog",
+      "compiler profile",
+      "target profile",
+      "backend profile",
+      "lowering profile",
+      "validation profile",
+      "artifact profile",
+      "v6 type/opcode catalog",
+      "hia-asm.v1 grammar",
+      "proof contract and explicit supplied-byte Safe Core assumptions"
+    ],
+    "no_observation_key": true,
+    "no_slot_status": true
+  },
+  "selected": {
+    "catalog_sha256": null,
+    "installation": null,
+    "manifest": null,
+    "profiles": {
+      "artifact": null,
+      "compiler": null,
+      "target": null,
+      "backend": null,
+      "lowering": null,
+      "validation": null
+    },
+    "profile_manifest_artifacts": null,
+    "root_has_read_complete_selected_profiles": false
+  },
+  "profile_admission": {
+    "producer": "Only the existing hia-direct Linux x86-64 canonical producer in this plan. Tool arguments do not install or select another implementation. If current installation is another producer/layout, stop for a separately reviewed binding.",
+    "actual_target_triple": "x86_64-unknown-linux-gnu",
+    "target_spelling_correction": "Parent ABI_CONTRACT.json used x86_64-linux-gnu as authored target shorthand. The exact original hia_program_native.TARGET string and this adapter gate are x86_64-unknown-linux-gnu; function ABI/source/cases are unchanged.",
+    "compiler_backend": "hia-direct",
+    "backend_profile_body": "hepta.hia.program.direct-linux-x86_64.v1",
+    "input_language": "hia-asm.v1",
+    "core_schema": "hepta.hia.program.v6",
+    "workload_schema": "hepta.hia.agent.workload.v1",
+    "native_kind": "shared",
+    "independent_method": "independent_safe_core_machine_validation",
+    "independent_service_profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+    "independent_artifact_profile": "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1",
+    "foreign_buffer_exports": [],
+    "single_function_limits": {
+      "functions": 1,
+      "blocks": 16,
+      "operations": 64,
+      "abi_argument_words": 6
+    },
+    "required_implemented_ops": [
+      "const",
+      "compare.gt",
+      "compare.le",
+      "compare.eq",
+      "compare.ge",
+      "bool.and",
+      "int.add.checked",
+      "branch",
+      "ret"
+    ],
+    "source_audit_is_not_installed_identity": true,
+    "current_callable_metadata_is_not_an_installation_receipt": true,
+    "missing_or_changed_requirement": "No implicit fallback, no provider switch, no omitted proof and no new verifier. Preserve actual discovery and stop before candidate.",
+    "actual_catalog_schema_gate": "The currently read catalog must admit every concrete request shape below, including the native_artifact/lowering_refinement verification subject. The exposed verify declaration is opaque; matching tool descriptions alone does not establish this schema. If a new mandatory field/semantic profile is needed, stop for an explicit adapter revision."
+  },
+  "effect_requests": [
+    {
+      "id": "A01",
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "args": {
+        "artifact_profile": null,
+        "catalog_sha256": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/source_s7",
+        "source": {
+          "kind": "utf8",
+          "text": "hia-asm.v1 hepta.hia.program.v6 ndu_s7_risk_row_v1\nexports(ndu_s7_risk_row)\nfn ndu_s7_risk_row(n:u64,n0:u64,n1:u64,n2:u64) -> (u64) effects(trap) entry(entry)\nblock entry(n:u64,n0:u64,n1:u64,n2:u64)\n  bound:u64 = const() {\"value\":4294967295}\n  zero:u64 = const() {\"value\":0}\n  n_positive:bool = compare.gt(n,zero)\n  n_bounded:bool = compare.le(n,bound)\n  n0_bounded:bool = compare.le(n0,n)\n  n1_bounded:bool = compare.le(n1,n)\n  n2_bounded:bool = compare.le(n2,n)\n  n_valid:bool = bool.and(n_positive,n_bounded)\n  first_counts_valid:bool = bool.and(n0_bounded,n1_bounded)\n  counts_valid:bool = bool.and(first_counts_valid,n2_bounded)\n  all_valid:bool = bool.and(n_valid,counts_valid)\n  branch all_valid normalize(n,n0,n1,n2) invalid_domain()\nblock normalize(sn:u64,s0:u64,s1:u64,s2:u64)\n  sum01:u64 = int.add.checked(s0,s1)\n  sum012:u64 = int.add.checked(sum01,s2)\n  normalized:bool = compare.eq(sum012,sn)\n  branch normalized confidence(sn,s0,s1) invalid_counts()\nblock confidence(cn:u64,c0:u64,c1:u64)\n  minimum_n:u64 = const() {\"value\":986}\n  sample_ok:bool = compare.ge(cn,minimum_n)\n  branch sample_ok risk(cn,c0,c1) insufficient_sample()\nblock risk(rn:u64,r0:u64,r1:u64)\n  twice0:u64 = int.add.checked(r0,r0)\n  twice1:u64 = int.add.checked(r1,r1)\n  four1:u64 = int.add.checked(twice1,twice1)\n  eight1:u64 = int.add.checked(four1,four1)\n  twelve1:u64 = int.add.checked(eight1,four1)\n  fourteen1:u64 = int.add.checked(twelve1,twice1)\n  required:u64 = int.add.checked(fourteen1,rn)\n  risk_ok:bool = compare.ge(twice0,required)\n  branch risk_ok accepted() insufficient_risk()\nblock accepted()\n  status_ok:u64 = const() {\"value\":0}\n  ret(status_ok)\nblock invalid_domain()\n  status_domain:u64 = const() {\"value\":1}\n  ret(status_domain)\nblock invalid_counts()\n  status_counts:u64 = const() {\"value\":2}\n  ret(status_counts)\nblock insufficient_sample()\n  status_sample:u64 = const() {\"value\":3}\n  ret(status_sample)\nblock insufficient_risk()\n  status_risk:u64 = const() {\"value\":4}\n  ret(status_risk)\nend\n"
+        }
+      },
+      "bind": [
+        {
+          "pointer": "/artifact_profile",
+          "from": "selected.profiles.artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        }
+      ],
+      "required_before_next": [
+        "completed.result.artifact.sha256 equals the full frozen UTF-8 SHA of ndu_s7_risk_row.hiaasm",
+        "completed.result.byte_length equals its exact UTF-8 byte count; content_admitted_as_program=false and execution_authority_granted=false",
+        "retain the whole raw request and terminal response before using the returned artifact reference"
+      ]
+    },
+    {
+      "id": "A02",
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "args": {
+        "artifact_profile": null,
+        "catalog_sha256": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/source_budget",
+        "source": {
+          "kind": "utf8",
+          "text": "hia-asm.v1 hepta.hia.program.v6 ndu_budget_coordinate_v1\nexports(ndu_budget_coordinate)\nfn ndu_budget_coordinate(limit:u64,used:u64,held:u64,remaining:u64,cost:u64,reserve:u64) -> (u64) effects(trap) entry(entry)\nblock entry(limit:u64,used:u64,held:u64,remaining:u64,cost:u64,reserve:u64)\n  bound:u64 = const() {\"value\":4294967295}\n  limit_ok:bool = compare.le(limit,bound)\n  used_ok:bool = compare.le(used,bound)\n  held_ok:bool = compare.le(held,bound)\n  remaining_ok:bool = compare.le(remaining,bound)\n  cost_ok:bool = compare.le(cost,bound)\n  reserve_ok:bool = compare.le(reserve,bound)\n  valid01:bool = bool.and(limit_ok,used_ok)\n  valid012:bool = bool.and(valid01,held_ok)\n  valid0123:bool = bool.and(valid012,remaining_ok)\n  valid01234:bool = bool.and(valid0123,cost_ok)\n  valid_all:bool = bool.and(valid01234,reserve_ok)\n  branch valid_all conservation(limit,used,held,remaining,cost,reserve) invalid_domain()\nblock conservation(bl:u64,bu:u64,bh:u64,br:u64,bc:u64,be:u64)\n  consumed_and_held:u64 = int.add.checked(bu,bh)\n  accounted:u64 = int.add.checked(consumed_and_held,br)\n  balance_ok:bool = compare.eq(accounted,bl)\n  branch balance_ok admission(br,bc,be) invalid_balance()\nblock admission(ar:u64,ac:u64,ae:u64)\n  required:u64 = int.add.checked(ac,ae)\n  admits:bool = compare.le(required,ar)\n  branch admits accepted() insufficient_remaining()\nblock accepted()\n  status_ok:u64 = const() {\"value\":0}\n  ret(status_ok)\nblock invalid_domain()\n  status_domain:u64 = const() {\"value\":1}\n  ret(status_domain)\nblock invalid_balance()\n  status_balance:u64 = const() {\"value\":2}\n  ret(status_balance)\nblock insufficient_remaining()\n  status_remaining:u64 = const() {\"value\":3}\n  ret(status_remaining)\nend\n"
+        }
+      },
+      "bind": [

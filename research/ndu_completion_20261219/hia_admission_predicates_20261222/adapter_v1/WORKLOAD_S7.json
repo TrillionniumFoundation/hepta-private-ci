@@ -1,0 +1,31 @@
+{
+  "schema":"hepta.hia.agent.workload.v1",
+  "cases":[
+    {"function":"ndu_s7_risk_row","arguments":[986,986,0,0],"expected":{"status":"returned","values":[0]}},
+    {"function":"ndu_s7_risk_row","arguments":[985,985,0,0],"expected":{"status":"returned","values":[3]}},
+    {"function":"ndu_s7_risk_row","arguments":[0,0,0,0],"expected":{"status":"returned","values":[1]}},
+    {"function":"ndu_s7_risk_row","arguments":[1,1,0,0],"expected":{"status":"returned","values":[3]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,0,0,986],"expected":{"status":"returned","values":[4]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,0,986,0],"expected":{"status":"returned","values":[4]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,493,0,493],"expected":{"status":"returned","values":[0]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,492,0,494],"expected":{"status":"returned","values":[4]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,500,1,485],"expected":{"status":"returned","values":[0]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,499,1,486],"expected":{"status":"returned","values":[4]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,501,1,484],"expected":{"status":"returned","values":[0]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,987,0,0],"expected":{"status":"returned","values":[1]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,0,987,0],"expected":{"status":"returned","values":[1]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,0,0,987],"expected":{"status":"returned","values":[1]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,985,0,0],"expected":{"status":"returned","values":[2]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,986,0,1],"expected":{"status":"returned","values":[2]}},
+    {"function":"ndu_s7_risk_row","arguments":[4294967295,4294967295,0,0],"expected":{"status":"returned","values":[0]}},
+    {"function":"ndu_s7_risk_row","arguments":[4294967295,2147483648,0,2147483647],"expected":{"status":"returned","values":[0]}},
+    {"function":"ndu_s7_risk_row","arguments":[4294967295,2147483647,0,2147483648],"expected":{"status":"returned","values":[4]}},
+    {"function":"ndu_s7_risk_row","arguments":[4294967296,4294967296,0,0],"expected":{"status":"returned","values":[1]}},
+    {"function":"ndu_s7_risk_row","arguments":[18446744073709551615,18446744073709551615,0,0],"expected":{"status":"returned","values":[1]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,18446744073709551615,0,0],"expected":{"status":"returned","values":[1]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,0,18446744073709551615,0],"expected":{"status":"returned","values":[1]}},
+    {"function":"ndu_s7_risk_row","arguments":[986,0,0,18446744073709551615],"expected":{"status":"returned","values":[1]}}
+  ],
+  "warmup_iterations":0,
+  "repetitions":1
+}
