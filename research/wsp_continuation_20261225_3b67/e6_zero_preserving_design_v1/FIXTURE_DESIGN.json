@@ -1,0 +1,44 @@
+{
+  "fixture_runs": 0,
+  "fixtures": [
+    {
+      "check": "desired 2 versus equal-score legal 1 requires a strict inequality; desired 1 versus equal-score legal 2 is weak",
+      "id": "lowest-index-tie"
+    },
+    {
+      "check": "changing only one zero score sign preserves numeric argmax but must fail whole recorded-zero identity",
+      "id": "signed-zero-record"
+    },
+    {
+      "check": "bool action, extra binding key, missing auxiliary hash and nonfinite score are malformed, never model rejection",
+      "id": "record-schema"
+    },
+    {
+      "check": "one row g=-1, ||r||=1 and radius=1: weak is not excluded by the pair; strict is excluded",
+      "id": "sphere-tangent"
+    },
+    {
+      "check": "r=0 and g<0 excludes every delta; strict g=0 is also excluded",
+      "id": "fixed-terminal"
+    },
+    {
+      "check": "r dot delta>0 and -r dot delta>=0 with unit multipliers give a zero-sum strict contradiction",
+      "id": "strict-combination"
+    },
+    {
+      "check": "all zero multipliers return no_certificate and never feasible",
+      "id": "no-certificate"
+    },
+    {
+      "check": "a supplied U excludes current call while supplied child V includes future calls; the helper merely returns t+(EV-U)/A",
+      "id": "anchor-call-scope"
+    },
+    {
+      "check": "probability upper 0 yields all zero bounds; upper 1 is only the stated range bound, not evidence of improvement",
+      "id": "first-divergence-endpoints"
+    }
+  ],
+  "new_model_calls": 0,
+  "schema": "hepta.e6-zero-preserving.fixture-design.v1",
+  "status": "not_executed"
+}

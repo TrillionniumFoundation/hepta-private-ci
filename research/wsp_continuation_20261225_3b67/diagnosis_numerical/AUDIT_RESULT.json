@@ -1,0 +1,732 @@
+{
+  "PT_deserializations": 0,
+  "counts": {
+    "candidate_entries": 378,
+    "candidates": 333,
+    "evaluated_entries": 378,
+    "menus": 72,
+    "metric_recomputations": 737,
+    "reused_metrics": 45,
+    "selected_checkpoints": 44,
+    "test_vectors": 53
+  },
+  "cpu_seconds": 0.477352401,
+  "descriptive_nine_point_contrasts": [
+    {
+      "cases": [
+        "MNIST_7_1001",
+        "MNIST_7_2002",
+        "MNIST_7_3003",
+        "FashionMNIST_9_1001",
+        "FashionMNIST_9_2002",
+        "FashionMNIST_9_3003",
+        "FashionMNIST_2_1001",
+        "FashionMNIST_2_2002",
+        "FashionMNIST_2_3003"
+      ],
+      "losses": 6,
+      "mean": -0.3797607415717227,
+      "median": -0.6036988168946156,
+      "method": "analytical_local_full",
+      "paired_gain_difference_pp": [
+        -0.6568206746389667,
+        -1.0273271826119212,
+        -0.6036988168946156,
+        -1.6500000000000012,
+        0.14999999999999947,
+        0.8500000000000005,
+        -0.9999999999999998,
+        -0.01999999999999999,
+        0.54
+      ],
+      "reference": "adam_single_row",
+      "ties": 0,
+      "wins": 3
+    },
+    {
+      "cases": [
+        "MNIST_7_1001",
+        "MNIST_7_2002",
+        "MNIST_7_3003",
+        "FashionMNIST_9_1001",
+        "FashionMNIST_9_2002",
+        "FashionMNIST_9_3003",
+        "FashionMNIST_2_1001",
+        "FashionMNIST_2_2002",
+        "FashionMNIST_2_3003"
+      ],
+      "losses": 5,
+      "mean": -0.08309407490505603,
+      "median": -0.23999999999999966,
+      "method": "analytical_local_damped",
+      "paired_gain_difference_pp": [
+        -0.6568206746389667,
+        -1.0273271826119212,
+        -0.6036988168946156,
+        -0.5300000000000011,
+        0.14999999999999947,
+        1.5100000000000007,
+        -0.23999999999999966,
+        0.10999999999999999,
+        0.54
+      ],
+      "reference": "adam_single_row",
+      "ties": 0,
+      "wins": 4
+    },
+    {
+      "cases": [
+        "MNIST_7_1001",
+        "MNIST_7_2002",
+        "MNIST_7_3003",
+        "FashionMNIST_9_1001",
+        "FashionMNIST_9_2002",
+        "FashionMNIST_9_3003",
+        "FashionMNIST_2_1001",
+        "FashionMNIST_2_2002",
+        "FashionMNIST_2_3003"
+      ],
+      "losses": 9,
+      "mean": -2.2590486100014693,
+      "median": -1.1052412730519712,
+      "method": "analytical_all_full",
+      "paired_gain_difference_pp": [
+        -0.9185252596142055,
+        -1.1052412730519712,
+        -1.017670957347041,
+        -5.540000000000001,
+        -5.62,
+        -3.17,
+        -0.9999999999999998,
+        -0.029999999999999992,
+        -1.9299999999999997
+      ],
+      "reference": "adam_single_row",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "cases": [
+        "MNIST_7_1001",
+        "MNIST_7_2002",
+        "MNIST_7_3003",
+        "FashionMNIST_9_1001",
+        "FashionMNIST_9_2002",
+        "FashionMNIST_9_3003",
+        "FashionMNIST_2_1001",
+        "FashionMNIST_2_2002",
+        "FashionMNIST_2_3003"
+      ],
+      "losses": 9,
+      "mean": -1.4990486100014688,
+      "median": -1.1052412730519712,
+      "method": "analytical_all_damped",
+      "paired_gain_difference_pp": [
+        -0.9185252596142055,
+        -1.1052412730519712,
+        -1.017670957347041,
+        -3.780000000000001,
+        -2.6400000000000006,
+        -1.4699999999999989,
+        -0.6499999999999996,
+        -0.029999999999999992,
+        -1.8800000000000008
+      ],
+      "reference": "adam_single_row",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "cases": [
+        "MNIST_7_1001",
+        "MNIST_7_2002",
+        "MNIST_7_3003",
+        "FashionMNIST_9_1001",
+        "FashionMNIST_9_2002",
+        "FashionMNIST_9_3003",
+        "FashionMNIST_2_1001",
+        "FashionMNIST_2_2002",
+        "FashionMNIST_2_3003"
+      ],
+      "losses": 9,
+      "mean": -3.576881161906142,
+      "median": -4.546385235526284,
+      "method": "analytical_wrong_row_damped",
+      "paired_gain_difference_pp": [
+        -5.753210495679046,
+        -4.546385235526284,
+        -4.812334725949944,
+        -5.440000000000002,
+        -5.510000000000002,
+        -3.1799999999999997,
+        -0.9999999999999998,
+        -0.029999999999999992,
+        -1.9199999999999997
+      ],
+      "reference": "adam_single_row",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "cases": [
+        "MNIST_7_1001",
+        "MNIST_7_2002",
+        "MNIST_7_3003",
+        "FashionMNIST_9_1001",
+        "FashionMNIST_9_2002",
+        "FashionMNIST_9_3003",
+        "FashionMNIST_2_1001",
+        "FashionMNIST_2_2002",
+        "FashionMNIST_2_3003"
+      ],
+      "losses": 9,
+      "mean": -3.600679787263187,
+      "median": -4.557423671392466,
+      "method": "qp_full",
+      "paired_gain_difference_pp": [
+        -5.753210495679046,
+        -4.557423671392466,
+        -4.805483918297167,
+        -5.540000000000001,
+        -5.62,
+        -3.17,
+        -0.9999999999999998,
+        -0.029999999999999992,
+        -1.9299999999999997
+      ],
+      "reference": "adam_single_row",
+      "ties": 0,
+      "wins": 0
+    },
+    {
+      "cases": [
+        "MNIST_7_1001",
+        "MNIST_7_2002",
+        "MNIST_7_3003",
+        "FashionMNIST_9_1001",
+        "FashionMNIST_9_2002",
+        "FashionMNIST_9_3003",
+        "FashionMNIST_2_1001",
+        "FashionMNIST_2_2002",
+        "FashionMNIST_2_3003"
+      ],
+      "losses": 6,
+      "mean": -0.2527451305956285,
+      "median": -0.5500000000000007,
+      "method": "qp_damped",
+      "paired_gain_difference_pp": [
+        -0.29862734472824304,
+        -0.7131652662791557,
+        0.017086435646743503,
+        -0.5500000000000007,
+        -0.9400000000000004,
+        1.6799999999999997,
+        -0.8199999999999998,
+        0.5599999999999998,
+        -1.2099999999999997
+      ],
+      "reference": "adam_single_row",
+      "ties": 0,
+      "wins": 3
+    },
+    {
+      "cases": [
+        "MNIST_7_1001",
+        "MNIST_7_2002",
+        "MNIST_7_3003",
+        "FashionMNIST_9_1001",
+        "FashionMNIST_9_2002",
+        "FashionMNIST_9_3003",
+        "FashionMNIST_2_1001",
+        "FashionMNIST_2_2002",
+        "FashionMNIST_2_3003"
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "method": "adam_single_row",
+      "paired_gain_difference_pp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference": "adam_single_row",
+      "ties": 9,
+      "wins": 0
+    }
+  ],
+  "descriptive_scope": "same published sources/shared test, no new bootstrap, significance, confidence interval or independent-world claim",
+  "eight_arm_summary": [
+    {
+      "cases": 9,
+      "heldout_gate_successes": 8,
+      "mean_test_gain_pp": 3.220919045691464,
+      "mean_worst_loss_pp": 0.5657419854968655,
+      "method": "analytical_local_full",
+      "validation_acceptances": 8
+    },
+    {
+      "cases": 9,
+      "heldout_gate_successes": 9,
+      "mean_test_gain_pp": 3.5175857123581307,
+      "mean_worst_loss_pp": 0.7324086521635323,
+      "method": "analytical_local_damped",
+      "validation_acceptances": 9
+    },
+    {
+      "cases": 9,
+      "heldout_gate_successes": 3,
+      "mean_test_gain_pp": 1.341631177261718,
+      "mean_worst_loss_pp": 0.31574862912647894,
+      "method": "analytical_all_full",
+      "validation_acceptances": 3
+    },
+    {
+      "cases": 9,
+      "heldout_gate_successes": 5,
+      "mean_test_gain_pp": 2.101631177261718,
+      "mean_worst_loss_pp": 1.31574862912648,
+      "method": "analytical_all_damped",
+      "validation_acceptances": 8
+    },
+    {
+      "cases": 9,
+      "heldout_gate_successes": 3,
+      "mean_test_gain_pp": 0.02379862535704485,
+      "mean_worst_loss_pp": 0.4664647314693442,
+      "method": "analytical_wrong_row_damped",
+      "validation_acceptances": 6
+    },
+    {
+      "cases": 9,
+      "heldout_gate_successes": 0,
+      "mean_test_gain_pp": 0.0,
+      "mean_worst_loss_pp": 0.0,
+      "method": "qp_full",
+      "validation_acceptances": 0
+    },
+    {
+      "cases": 9,
+      "heldout_gate_successes": 9,
+      "mean_test_gain_pp": 3.347934656667558,
+      "mean_worst_loss_pp": 0.8218674889469776,
+      "method": "qp_damped",
+      "validation_acceptances": 9
+    },
+    {
+      "cases": 9,
+      "heldout_gate_successes": 8,
+      "mean_test_gain_pp": 3.600679787263187,
+      "mean_worst_loss_pp": 1.206685921317601,
+      "method": "adam_single_row",
+      "validation_acceptances": 9
+    }
+  ],
+  "executor_provenance": "independently rebuilt after local executor outage; not a byte restoration/minimal diff of v1",
+  "input_pins_after": {
+    "GIT_INPUT_MANIFEST.json": {
+      "bytes": 1899,
+      "sha256": "deb2d41d3ffb43877e3caf217c3a70265ff6260817015923ecea5c9476ba50ef"
+    },
+    "STREAM.raw.json": {
+      "bytes": 27704,
+      "sha256": "b8cbb1f8d1dcae6522b51d0054a65eeea3bc8c127b150cf02ec0ec6649757472"
+    },
+    "TERMINAL.raw.json": {
+      "bytes": 732,
+      "sha256": "2a3f8cc3ca927f4484c442729bff02ddbaefd67b3e55c603f94035b19021e64d"
+    },
+    "archive": {
+      "bytes": 6227234,
+      "sha256": "a33bf0b8ca18f6db8ebae006da58c2679689cf2ffa764494c178bc0b65cca2a1"
+    },
+    "numerics.py": {
+      "bytes": 16115,
+      "sha256": "59285a9c69256ff740680eb83910b23836258bdddcc8dc953a458f9b9e2a2b27"
+    },
+    "numpy_loops_utils.h.src": {
+      "bytes": 7842,
+      "sha256": "010d518e293705f4842ce64454bb4d3219c42366d98ac29962c8cbe3023b1148"
+    },
+    "paired_fashion.npz": {
+      "bytes": 44513,
+      "sha256": "981d39ece9e663ce5d0dc8ab497a12a4cab1579d143b175a41d4772ece147a7e"
+    },
+    "paired_mnist.npz": {
+      "bytes": 19409,
+      "sha256": "64abfc715fabb83f9123948a57544d9e05e319e7f37f93df69580b2eaa89c25a"
+    },
+    "semantic_manifest": {
+      "bytes": 11242,
+      "sha256": "9237ce1c5a8cc6a9b5e52678cc76a4dc09213ebf4c7eede66c7c8829f287e7bb"
+    },
+    "stdout.log": {
+      "bytes": 8704,
+      "sha256": "9092df4b7e627fae17b73a06328e7719cd4dd9e0a8dabbe4f5faa22963cd655a"
+    },
+    "uncertainty.py": {
+      "bytes": 3333,
+      "sha256": "3fb42f9eb540b156f302b9c396bf0ce14ceaaaa51ecccf8bf61e5081590c09e0"
+    },
+    "upstream/LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "upstream/confirmatory/baselines.py": {
+      "bytes": 5055,
+      "sha256": "62863d8e9f52fc617e459703175465504fd69b119bff2da5a622b5dad0da7866"
+    },
+    "upstream/confirmatory/checkpoints/1001/US1/model.pt": {
+      "bytes": 103945,
+      "sha256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11"
+    },
+    "upstream/confirmatory/checkpoints/2002/US1/model.pt": {
+      "bytes": 103945,
+      "sha256": "f28ef14fd9193f98105d89094109806552e795005837672c96272db40044883d"
+    },
+    "upstream/confirmatory/checkpoints/3003/US1/model.pt": {
+      "bytes": 103945,
+      "sha256": "d830c70de37c5ba3bbe5e23e5fbf23b9f032b5ae70963ed23de2e5cf50ca1098"
+    },
+    "upstream/confirmatory/config.json": {
+      "bytes": 317,
+      "sha256": "b21f8684ab242477f32f5355ff32147081ae3ba1a992164450877beab3c8f7b5"
+    },
+    "upstream/confirmatory/prepare.py": {
+      "bytes": 6646,
+      "sha256": "ff241d7109c732cb07fac024987b81c0cf180846c89b7891496d38f444b34caf"
+    },
+    "upstream/fashion_panel/checkpoints/1001/US1_2/model.pt": {
+      "bytes": 103552,
+      "sha256": "3b38138fbcc7c7909e090dc525ea426d5e919f2a486979bb7dd2fa639270d433"
+    },
+    "upstream/fashion_panel/checkpoints/1001/US1_9/model.pt": {
+      "bytes": 103552,
+      "sha256": "1c8c470cf25ed38c3597c67633bc7f2ce866149b43a0e4f1c1065582a3d84cdc"
+    },
+    "upstream/fashion_panel/checkpoints/2002/US1_2/model.pt": {
+      "bytes": 103552,
+      "sha256": "8c40fd4a4784cfe5cb7b51ef74f7a38dd8e91fe2ad01e6d8be32de452b509059"
+    },
+    "upstream/fashion_panel/checkpoints/2002/US1_9/model.pt": {
+      "bytes": 103552,
+      "sha256": "84b38bc9b5f34ea605715a81eeef526ac16bfeb837f4cf0b308f4de8af4885ea"
+    },
+    "upstream/fashion_panel/checkpoints/3003/US1_2/model.pt": {
+      "bytes": 103552,
+      "sha256": "51e5f708195c5f5cf42a22c4dc7e40b4efeb2c5d6c75430d71e715b88ed9cc88"
+    },
+    "upstream/fashion_panel/checkpoints/3003/US1_9/model.pt": {
+      "bytes": 103552,
+      "sha256": "94de707094e277587cf8ec514a5868861355f98c6bc0c27716275659846cc1b2"
+    },
+    "upstream/fashion_panel/private/manifest.json": {
+      "bytes": 1892748,
+      "sha256": "f91dab47e76544f8e7b059b9b6a1bc205c7c1635cb5b9e1849eff4195b7986ef"
+    },
+    "upstream/harness_private/manifest.json": {
+      "bytes": 650098,
+      "sha256": "8ff293fd25a220c2a86378d61dcd0622b7ed264bc99a6358efe319ab032785bd"
+    },
+    "upstream/network.py": {
+      "bytes": 371,
+      "sha256": "c18ee675d6a7d8fbfdab72c167a7e9945d9b12a7e68cf0b6af5ece942205ac22"
+    },
+    "upstream/requirements-numerical.txt": {
+      "bytes": 67,
+      "sha256": "e1bc3bde1b5d144d08a089ec7c34e698df48d13a895bbce96c96adb1a2b3d844"
+    },
+    "upstream/requirements.txt": {
+      "bytes": 47,
+      "sha256": "8fcff4d8750b9a923d5ebd65fcdbba06b508bae38e411307b72fd730605b4114"
+    },
+    "upstream/review_followup/manifest.json": {
+      "bytes": 8062,
+      "sha256": "9f6851419b5f1c27a8d1dce061a9872090734766f74decef108b574adcf21739"
+    },
+    "upstream/review_followup/methods.py": {
+      "bytes": 7732,
+      "sha256": "4eb64ef631042ec4c9ab6a6c2401a1dbba57d2774272fc1aadd55f1d555450d2"
+    },
+    "upstream/submission_analysis/common.py": {
+      "bytes": 679,
+      "sha256": "40d4eeb30b2ad80c6eef473f95812ccad685c98c849f0b28787116d8ea951d97"
+    },
+    "upstream/submission_analysis/numerics.py": {
+      "bytes": 16115,
+      "sha256": "59285a9c69256ff740680eb83910b23836258bdddcc8dc953a458f9b9e2a2b27"
+    },
+    "upstream/train.py": {
+      "bytes": 6271,
+      "sha256": "ac894dc1fe5e735cffac717445a22abad551cb0eaa20e6c562c685e6db961b1f"
+    },
+    "upstream/train_small_models.py": {
+      "bytes": 13207,
+      "sha256": "2d8c4e54fe67e77002cf320ede173a50178c9cfdd609b2cdd40b2801bfc500bb"
+    },
+    "upstream_manifest": {
+      "bytes": 8585,
+      "sha256": "0bdbbbf043295ba898602bb52ca40ecb5fcc95f8d8665130059a6f7182865348"
+    }
+  },
+  "input_pins_before": {
+    "GIT_INPUT_MANIFEST.json": {
+      "bytes": 1899,
+      "sha256": "deb2d41d3ffb43877e3caf217c3a70265ff6260817015923ecea5c9476ba50ef"
+    },
+    "STREAM.raw.json": {
+      "bytes": 27704,
+      "sha256": "b8cbb1f8d1dcae6522b51d0054a65eeea3bc8c127b150cf02ec0ec6649757472"
+    },
+    "TERMINAL.raw.json": {
+      "bytes": 732,
+      "sha256": "2a3f8cc3ca927f4484c442729bff02ddbaefd67b3e55c603f94035b19021e64d"
+    },
+    "archive": {
+      "bytes": 6227234,
+      "sha256": "a33bf0b8ca18f6db8ebae006da58c2679689cf2ffa764494c178bc0b65cca2a1"
+    },
+    "numerics.py": {
+      "bytes": 16115,
+      "sha256": "59285a9c69256ff740680eb83910b23836258bdddcc8dc953a458f9b9e2a2b27"
+    },
+    "numpy_loops_utils.h.src": {
+      "bytes": 7842,
+      "sha256": "010d518e293705f4842ce64454bb4d3219c42366d98ac29962c8cbe3023b1148"
+    },
+    "paired_fashion.npz": {
+      "bytes": 44513,
+      "sha256": "981d39ece9e663ce5d0dc8ab497a12a4cab1579d143b175a41d4772ece147a7e"
+    },
+    "paired_mnist.npz": {
+      "bytes": 19409,
+      "sha256": "64abfc715fabb83f9123948a57544d9e05e319e7f37f93df69580b2eaa89c25a"
+    },
+    "semantic_manifest": {
+      "bytes": 11242,
+      "sha256": "9237ce1c5a8cc6a9b5e52678cc76a4dc09213ebf4c7eede66c7c8829f287e7bb"
+    },
+    "stdout.log": {
+      "bytes": 8704,
+      "sha256": "9092df4b7e627fae17b73a06328e7719cd4dd9e0a8dabbe4f5faa22963cd655a"
+    },
+    "uncertainty.py": {
+      "bytes": 3333,
+      "sha256": "3fb42f9eb540b156f302b9c396bf0ce14ceaaaa51ecccf8bf61e5081590c09e0"
+    },
+    "upstream/LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "upstream/confirmatory/baselines.py": {
+      "bytes": 5055,
+      "sha256": "62863d8e9f52fc617e459703175465504fd69b119bff2da5a622b5dad0da7866"
+    },
+    "upstream/confirmatory/checkpoints/1001/US1/model.pt": {
+      "bytes": 103945,
+      "sha256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11"
+    },
+    "upstream/confirmatory/checkpoints/2002/US1/model.pt": {
+      "bytes": 103945,
+      "sha256": "f28ef14fd9193f98105d89094109806552e795005837672c96272db40044883d"
+    },
+    "upstream/confirmatory/checkpoints/3003/US1/model.pt": {
+      "bytes": 103945,
+      "sha256": "d830c70de37c5ba3bbe5e23e5fbf23b9f032b5ae70963ed23de2e5cf50ca1098"
+    },
+    "upstream/confirmatory/config.json": {
+      "bytes": 317,
+      "sha256": "b21f8684ab242477f32f5355ff32147081ae3ba1a992164450877beab3c8f7b5"
+    },
+    "upstream/confirmatory/prepare.py": {
+      "bytes": 6646,
+      "sha256": "ff241d7109c732cb07fac024987b81c0cf180846c89b7891496d38f444b34caf"
+    },
+    "upstream/fashion_panel/checkpoints/1001/US1_2/model.pt": {
+      "bytes": 103552,
+      "sha256": "3b38138fbcc7c7909e090dc525ea426d5e919f2a486979bb7dd2fa639270d433"
+    },
+    "upstream/fashion_panel/checkpoints/1001/US1_9/model.pt": {
+      "bytes": 103552,
+      "sha256": "1c8c470cf25ed38c3597c67633bc7f2ce866149b43a0e4f1c1065582a3d84cdc"
+    },
+    "upstream/fashion_panel/checkpoints/2002/US1_2/model.pt": {
+      "bytes": 103552,
+      "sha256": "8c40fd4a4784cfe5cb7b51ef74f7a38dd8e91fe2ad01e6d8be32de452b509059"
+    },
+    "upstream/fashion_panel/checkpoints/2002/US1_9/model.pt": {
+      "bytes": 103552,
+      "sha256": "84b38bc9b5f34ea605715a81eeef526ac16bfeb837f4cf0b308f4de8af4885ea"
+    },
+    "upstream/fashion_panel/checkpoints/3003/US1_2/model.pt": {
+      "bytes": 103552,
+      "sha256": "51e5f708195c5f5cf42a22c4dc7e40b4efeb2c5d6c75430d71e715b88ed9cc88"
+    },
+    "upstream/fashion_panel/checkpoints/3003/US1_9/model.pt": {
+      "bytes": 103552,
+      "sha256": "94de707094e277587cf8ec514a5868861355f98c6bc0c27716275659846cc1b2"
+    },
+    "upstream/fashion_panel/private/manifest.json": {
+      "bytes": 1892748,
+      "sha256": "f91dab47e76544f8e7b059b9b6a1bc205c7c1635cb5b9e1849eff4195b7986ef"
+    },
+    "upstream/harness_private/manifest.json": {
+      "bytes": 650098,
+      "sha256": "8ff293fd25a220c2a86378d61dcd0622b7ed264bc99a6358efe319ab032785bd"
+    },
+    "upstream/network.py": {
+      "bytes": 371,
+      "sha256": "c18ee675d6a7d8fbfdab72c167a7e9945d9b12a7e68cf0b6af5ece942205ac22"
+    },
+    "upstream/requirements-numerical.txt": {
+      "bytes": 67,
+      "sha256": "e1bc3bde1b5d144d08a089ec7c34e698df48d13a895bbce96c96adb1a2b3d844"
+    },
+    "upstream/requirements.txt": {
+      "bytes": 47,
+      "sha256": "8fcff4d8750b9a923d5ebd65fcdbba06b508bae38e411307b72fd730605b4114"
+    },
+    "upstream/review_followup/manifest.json": {
+      "bytes": 8062,
+      "sha256": "9f6851419b5f1c27a8d1dce061a9872090734766f74decef108b574adcf21739"
+    },
+    "upstream/review_followup/methods.py": {
+      "bytes": 7732,
+      "sha256": "4eb64ef631042ec4c9ab6a6c2401a1dbba57d2774272fc1aadd55f1d555450d2"
+    },
+    "upstream/submission_analysis/common.py": {
+      "bytes": 679,
+      "sha256": "40d4eeb30b2ad80c6eef473f95812ccad685c98c849f0b28787116d8ea951d97"
+    },
+    "upstream/submission_analysis/numerics.py": {
+      "bytes": 16115,
+      "sha256": "59285a9c69256ff740680eb83910b23836258bdddcc8dc953a458f9b9e2a2b27"
+    },
+    "upstream/train.py": {
+      "bytes": 6271,
+      "sha256": "ac894dc1fe5e735cffac717445a22abad551cb0eaa20e6c562c685e6db961b1f"
+    },
+    "upstream/train_small_models.py": {
+      "bytes": 13207,
+      "sha256": "2d8c4e54fe67e77002cf320ede173a50178c9cfdd609b2cdd40b2801bfc500bb"
+    },
+    "upstream_manifest": {
+      "bytes": 8585,
+      "sha256": "0bdbbbf043295ba898602bb52ca40ecb5fcc95f8d8665130059a6f7182865348"
+    }
+  },
+  "max_rss_KiB": 51948,
+  "new_backward": 0,
+  "new_models": 0,
+  "new_scientific_runs": 0,
+  "official_comparison": {
+    "ASTRA": "name/order only, excluded from new-run comparison; zero ASTRA executions",
+    "all_equal": true,
+    "elements": 360000,
+    "equal_vectors": 36,
+    "mismatches_never_change_original_gates": true,
+    "mismatching_elements": 0,
+    "vectors": 36
+  },
+  "ordering": {
+    "all_nine_before_test": true,
+    "evidence_scope": "fixed executed code, immutable saved seals, original full log/phase order; no new trusted timestamp attestation",
+    "first_test_phase": 137,
+    "last_selection_phase": 136,
+    "selection_lines": [
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88,
+      99
+    ],
+    "test_lines": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ]
+  },
+  "original_gates_modified": false,
+  "original_inputs_unchanged_after": true,
+  "original_v1_restored": false,
+  "output_records": {
+    "CANDIDATES.jsonl": {
+      "bytes": 514842,
+      "sha256": "63dc23947fd5f0d2aecf81b3726d320d53e35421c0d2c75c43e7482b5c0d8aa9"
+    },
+    "OFFICIAL_COMPARISONS.jsonl": {
+      "bytes": 19719,
+      "sha256": "404a812d84043b9c34575fdca3b83a4295fd0e2a5719068efd6b3c6698b4bf3f"
+    },
+    "SELECTIONS.jsonl": {
+      "bytes": 30085,
+      "sha256": "3cc1f1f3c81c40a930aa989cdc2ee6bd974bf647e4bda78e4f9300d84592a270"
+    },
+    "TEST_ROWS.jsonl": {
+      "bytes": 146689,
+      "sha256": "d65e8afef976ce004af9466ec91acb3de0964acf07459642949bf7bc4fd8c2cc"
+    }
+  },
+  "protocol": {
+    "bytes": 14450,
+    "sha256": "0ef45472e65ba9da3318de7499c3561827db580a13d9417ef3b995e1e63bb20e"
+  },
+  "resources_observed": {
+    "address_space_bytes": [
+      536870912,
+      536870912
+    ],
+    "affinity": [
+      0
+    ],
+    "cpu_seconds": [
+      30,
+      35
+    ]
+  },
+  "schema": "hepta.diagnosis-rebuilt-saved-audit-result.v2",
+  "scope_limits": [
+    "Norm, actual tensor support and tensor fingerprint are original-run records bound through JSONL/history, opaque PT bytes, seals and executed source; not independently recomputed.",
+    "QP protected-example losses and tolerance Boolean are independently counted; geometric violation/solver solution remain bound original records.",
+    "Repair label raw SHA binds semantic manifest; validation labels are shared saved ordered vectors; training IDX not reread.",
+    "Historical repair NPZ byte identity remains missing/open; semantic reconstruction and prior data_for array_equal do not replace it.",
+    "Original36000 backward is a preserved logged counter, not a new execution or new training measurement.",
+    "Original code/seals/log order is saved execution consistency, not a separate trusted timestamp proof."
+  ],
+  "source": {
+    "bytes": 36282,
+    "sha256": "61b3f2640ffef7161bd07b8466317afb4d3c6f335bd0e820ae1ef4ae65a3cfa6"
+  },
+  "status": "passed",
+  "upstream_code_imports": 0,
+  "verified_provenance": {
+    "official_git_inputs": 5,
+    "original_members": 250,
+    "original_protocol_sha256": "b905a39bbb6210ce8de35b6bbf1a391e52d953261addd48d89f5b04d99b9ebd5",
+    "original_source": {
+      "bytes": 23073,
+      "sha256": "39600f4baadb7e88e99878285daeffb5a56492f5661a26867cbd44dd803b8ef4"
+    },
+    "original_upstream_files": 24,
+    "payload_bytes": 31913390,
+    "payloads": 249,
+    "seals": 224
+  },
+  "wall_seconds": 0.4962608751375228
+}

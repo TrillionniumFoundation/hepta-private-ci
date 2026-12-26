@@ -1,0 +1,33 @@
+{
+  "schema": "hepta-static-mathematical-review.v1",
+  "reviewer": "methodology",
+  "source": {
+    "bytes": 8244,
+    "sha256": "eb00a5127152e89a08776cc021806a3c7d07928afc4bd44b9d32b059e40ee43a"
+  },
+  "blocking_findings": [],
+  "checked": [
+    "The finite terminal loss support covers at least one CVaR minimizing eta for each finite policy PMF, so a truly positive common gain must survive the inherited primary fixed-eta upper screen. Numerical status2 alone is never used as a proof.",
+    "For the retained U11 dual, secondary hinge changes only risk and gain rows. c=20*w_R+5*w_G and k=w_R+w_G/4 have the correct signs. x-column change is c*rho*Delta_h; z-column change is -c*g*Delta_h; objective RHS change is -k*(t-1). The free tau equality is unchanged.",
+    "A nonnegative-column deficit r can be repaired only through the certified mass<=8 row. Adding r to that dual increases every x/z slack by r and upper RHS by8*r; free tau must remain exactly1 and be verified separately.",
+    "h(t) is decreasing; c,rho,g are nonnegative. Thus x slack minima occur at interval hi, z slack minima at lo; the base RHS maximum is at lo. A common endpoint deficit plus8*r gives a uniform interval upper without omitting interior eta.",
+    "For CVaR95, P(L>eta)<=1/20<=P(L>=eta) is the exact subgradient condition, including atoms and flat minimizer intervals. Adding it to the outer occupancy relaxation retains all actual policies for which the chosen eta minimizes CVaR.",
+    "The strict tail branches at1 are valid only when actual common gain exceeds the retained(1,1) upper: then secondary1 is not minimizing. A minimizing t<1 implies P(L>=1)<1/20; t>1 implies P(L>1)>1/20. Closed relaxations are safe. The qualification in the document is essential.",
+    "A baseline with trueCVaR1 need not satisfy an eta<1 hinge cap. Future mixture repair must enumerate the full finite-support CVaR envelope and its complete feasible lambda set, not reuse fixed-eta affine risk interpolation."
+  ],
+  "implementation_requirements": [
+    "Use the actual retained repaired dual and its exact RHS objective, not a different clipped/min-combined upper whose value is unsupported by that dual. A rounded outward upper may replace the actual objective only in the conservative direction.",
+    "The common interval endpoint construction applies to x/z including all terminal and continuation columns; continuation Delta_h=0. Check all1468 nonnegative columns and the free tau column after transformation.",
+    "Keep every eta or covering interval including unresolved ones; global upper is maximum of their certified uppers. No claim that the proposed192-transform scan has run.",
+    "Because CVaR is concave piecewise-linear as a function of mixture probability, its cap sublevel can be disconnected. Future exact lambda enumeration should preserve all feasible intervals and boundary points; baseline feasibility alone does not justify one convex interval."
+  ],
+  "operations": {
+    "new_LP": 0,
+    "DP": 0,
+    "PMF": 0,
+    "dual_scan": 0,
+    "candidate": 0,
+    "model": 0
+  },
+  "conclusion": "No static mathematical blocker in the fixed derivation; implementation and execution remain separate."
+}

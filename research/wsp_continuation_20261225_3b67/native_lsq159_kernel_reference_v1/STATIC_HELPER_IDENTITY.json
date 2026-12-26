@@ -1,0 +1,78 @@
+{
+  "all_sources_after_equal": true,
+  "checks": [
+    {
+      "alpha_text_equal": true,
+      "exact_text_equal": true,
+      "function": "shr_jam64",
+      "source": "rn64"
+    },
+    {
+      "alpha_text_equal": true,
+      "exact_text_equal": true,
+      "function": "round_pack64",
+      "source": "rn64"
+    },
+    {
+      "alpha_text_equal": true,
+      "exact_text_equal": true,
+      "function": "f64_add_word",
+      "source": "rn64"
+    },
+    {
+      "alpha_text_equal": true,
+      "exact_text_equal": true,
+      "function": "f64_mul_word",
+      "source": "rn64"
+    },
+    {
+      "alpha_text_equal": true,
+      "exact_text_equal": true,
+      "function": "load_word64",
+      "source": "rn64"
+    },
+    {
+      "alpha_text_equal": true,
+      "exact_text_equal": false,
+      "function": "f64_div_word",
+      "source": "division"
+    }
+  ],
+  "counts": {
+    "Core": 0,
+    "HIA_parse": 0,
+    "HIA_verify": 0,
+    "menu": 0,
+    "model": 0,
+    "native": 0,
+    "oracle": 0,
+    "solver": 0,
+    "source_emission": 0
+  },
+  "inputs": {
+    "builder": {
+      "bytes": 18310,
+      "path": "/workspace/scratch/3b67c274e91c/hepta-private-ci/research/wsp_continuation_20261225_3b67/native_lsq159_kernel_v1/BUILD_LDL159.py",
+      "sha256": "ba385115f51cdedd0b3b96d1aeb6a91b0513bf124a17d38435efbe385472b160"
+    },
+    "division": {
+      "bytes": 15719,
+      "path": "/workspace/scratch/3b67c274e91c/hepta-private-ci/research/wsp_continuation_20261225_3b67/native_lsq159_kernel_reference_v1/source_evidence/DIVISION_PRIMITIVES.hia",
+      "sha256": "81e610a175d8bd9fbeecc363c460929bd0437c2b45d391a7b9508cb97dac67db"
+    },
+    "kernel": {
+      "bytes": 50688,
+      "path": "/workspace/scratch/3b67c274e91c/hepta-private-ci/research/wsp_continuation_20261225_3b67/native_lsq159_kernel_v1/LDL159.hia",
+      "sha256": "394f5f65e8806ab1f6b3f92bb091af2b4b1bc60d881e021645647f21a781987e"
+    },
+    "rn64": {
+      "bytes": 25241,
+      "path": "/workspace/scratch/3b67c274e91c/hepta-private-ci/research/wsp_continuation_20261225_3b67/native_lsq159_kernel_reference_v1/source_evidence/RN64_PRIMITIVES.hia",
+      "sha256": "1f860d095d12e050df001ce578345fd3e7c092b59a58dde47a283c4f559831b2"
+    }
+  },
+  "new_function_count": 14,
+  "schema": "hepta.ldl159.static-helper-source-comparison.v1",
+  "scope": "source lexical alpha-renaming identity only; not compilation or execution qualification",
+  "status": "passed_static_text_only"
+}

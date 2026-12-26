@@ -1,0 +1,1099 @@
+{
+  "checkpoint": {
+    "bytes": 172222,
+    "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+  },
+  "counts": {
+    "test": {
+      "augmented_states": 31475,
+      "original_actor_bit_qualifications": 192,
+      "original_encoder_forward_rows": 30036,
+      "worlds_prepared": 64
+    },
+    "train_selection": {
+      "augmented_states": 25220,
+      "original_actor_bit_qualifications": 144,
+      "original_encoder_forward_rows": 24101,
+      "restricted_teacher_states": 16100,
+      "worlds_prepared": 48
+    }
+  },
+  "limits": [
+    "real E6 checkpoint on new declared finite worlds, not Pocket4 Laya",
+    "159 residual coordinates; original E6 4324 parameters unchanged",
+    "direct49_raw is 147 coordinates, other 12 zero",
+    "same quadratic and norm ball; fixed Adam4096, not whole-model BP",
+    "conditional on frozen candidate and selection, not training seed uncertainty",
+    "bootstrap pointwise approximate, not simultaneous",
+    "independent nominal CTMC with shared learned confusion, not real market truth",
+    "local CPU fallback, no cloud scientific job; no HIA experiment; no production adoption"
+  ],
+  "protocol_sha256": "f273828a9245dfbf526289b8bf94b060e0664b7f11d61d88c7712f1baafdfeb9",
+  "schema": "hepta-ls159-e044-public-summary-v1",
+  "seal_sha256": "53ebbce47d218e9763f670469168bd39fcc79eb1bc2b68c8f790150c3742931c",
+  "selected": {
+    "adam": "e6",
+    "direct": "e6"
+  },
+  "selection_gates": {
+    "adam_0.25": {
+      "calls": false,
+      "mean": false,
+      "risk": true
+    },
+    "adam_0.5": {
+      "calls": false,
+      "mean": true,
+      "risk": true
+    },
+    "adam_1.0": {
+      "calls": false,
+      "mean": false,
+      "risk": true
+    },
+    "direct_0.25": {
+      "calls": false,
+      "mean": false,
+      "risk": true
+    },
+    "direct_0.5": {
+      "calls": false,
+      "mean": false,
+      "risk": true
+    },
+    "direct_1.0": {
+      "calls": false,
+      "mean": false,
+      "risk": true
+    }
+  },
+  "selection_metrics": {
+    "adam_0.25": {
+      "F_eta": -0.17618514111694206,
+      "J": -0.16053742168990193,
+      "calls": 5.039614565470527,
+      "eta_gap": 0.015647719427040116,
+      "mean": 0.19685660051516943,
+      "pooled_CVaR95": 1.2279915062014644
+    },
+    "adam_0.5": {
+      "F_eta": -0.15223735103803396,
+      "J": -0.13241147452593954,
+      "calls": 5.033120647533598,
+      "eta_gap": 0.019825876512094415,
+      "mean": 0.21890991014878983,
+      "pooled_CVaR95": 1.2039607127975736
+    },
+    "adam_1.0": {
+      "F_eta": -0.17218004187013528,
+      "J": -0.1523802426104764,
+      "calls": 5.080857062528276,
+      "eta_gap": 0.019799799259658878,
+      "mean": 0.19754427260041696,
+      "pooled_CVaR95": 1.1964637783424423
+    },
+    "direct_0.25": {
+      "F_eta": -0.17177802455860866,
+      "J": -0.15802727571412034,
+      "calls": 4.970369159242066,
+      "eta_gap": 0.013750748844488332,
+      "mean": 0.1986742924286664,
+      "pooled_CVaR95": 1.2279915062014644
+    },
+    "direct_0.5": {
+      "F_eta": -0.15822258999077143,
+      "J": -0.13903946212951682,
+      "calls": 5.011392052262737,
+      "eta_gap": 0.01918312786125461,
+      "mean": 0.21411806733263766,
+      "pooled_CVaR95": 1.2121744357581083
+    },
+    "direct_1.0": {
+      "F_eta": -0.23828370943867375,
+      "J": -0.2120097830975313,
+      "calls": 5.868574161752889,
+      "eta_gap": 0.026273926341142447,
+      "mean": 0.1519781649679477,
+      "pooled_CVaR95": 1.2212088257918003
+    },
+    "e6": {
+      "F_eta": -0.2179221927140037,
+      "J": -0.1351846897255198,
+      "calls": 4.025169431896287,
+      "eta_gap": 0.08273750298848387,
+      "mean": 0.2149976767963951,
+      "pooled_CVaR95": 1.2397226888118082
+    }
+  },
+  "solver": {
+    "adam": {
+      "CPU_seconds": 0.129105212999999,
+      "certified_gap": 0.001861749135784307,
+      "dimensions": 159,
+      "gradient_evaluations": 4096,
+      "objective": 0.015192447250554759,
+      "shared_lower_bound": 0.013330698114770452
+    },
+    "direct": {
+      "CPU_seconds": 0.0031666529999991866,
+      "certified_gap": 5.7481271943119684e-15,
+      "dimensions": 159,
+      "gradient_evaluations": 0,
+      "objective": 0.013330698114776201,
+      "shared_lower_bound": 0.013330698114770452
+    },
+    "exact_certificate_CPU_seconds": 0.0859874670000007,
+    "shared_exact_LDL_CPU_seconds": 2.75817496
+  },
+  "source_pins": {
+    "context.py": {
+      "bytes": 2649,
+      "sha256": "eff8fc8d4cb983fc91b7d9c4831b5a98f0f6d23e4c1b39538625ed973d2e8d2f"
+    },
+    "run.py": {
+      "bytes": 14751,
+      "sha256": "04a902b85b0cb548796bf135d08c4b355f9b538390653bc1cf834769467438b4"
+    },
+    "source/fit_core.py": {
+      "bytes": 6427,
+      "sha256": "53057a876fc994a90ab1199dd47e87458ec5f57f78728028a3620e4b0356f773"
+    },
+    "source/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "source/joint_law.py": {
+      "bytes": 4396,
+      "sha256": "2e7f19a2534567e31370eea24dec096a309e4db4aa42770efbf544bed84bcf65"
+    },
+    "source/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "source/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "source/planning.py": {
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "source/policy.py": {
+      "bytes": 991,
+      "sha256": "a178d048f0028e543e7552f6fc0745e5a91f81b85106a03d52c853ed13843b2d"
+    },
+    "source/risk_graph.py": {
+      "bytes": 6475,
+      "sha256": "8373b737b47aa2bfd89abfe04c20db7aeb30b8209b9e564a9a124238c7e65c4f"
+    },
+    "source/risk_summary.py": {
+      "bytes": 1916,
+      "sha256": "c638f8b7c1c45922a776eb7f348b7a669755e411e89c715949484ee9c4a9fe11"
+    },
+    "statistics.py": {
+      "bytes": 4554,
+      "sha256": "b64b81b1f06aed7f4c96840c6ae5490ff140098cecf7350b694017ca4fbe6aa1"
+    },
+    "worlds.py": {
+      "bytes": 8047,
+      "sha256": "22f2d4cdc0208c9399337f9f6ada07ce81b325dc0fd0b154b3dc3ea30076cda5"
+    }
+  },
+  "statistics": {
+    "CPU_seconds": 0.464193857,
+    "laws": {
+      "independent": {
+        "contrasts": {
+          "adam_raw minus e6": {
+            "J": {
+              "point": -0.011010007339230798,
+              "pointwise_percentile95": [
+                -0.04666195313917533,
+                0.025606506438900816
+              ]
+            },
+            "calls": {
+              "Hoeffding95": [
+                -0.08244637238100205,
+                3.9918581748408566
+              ],
+              "paired_stddev": 2.8660220117402235,
+              "point": 1.9547059012299277,
+              "pointwise_percentile95": [
+                1.2291651535858477,
+                2.633499567369096
+              ]
+            },
+            "mean": {
+              "Hoeffding95": [
+                -1.3475770259558317,
+                1.3686260055254074
+              ],
+              "paired_stddev": 0.16004276017355387,
+              "point": 0.010524489784787816,
+              "pointwise_percentile95": [
+                -0.026865055772112994,
+                0.050597557769980026
+              ]
+            },
+            "pooled_CVaR95": {
+              "point": 0.007949752446877456,
+              "pointwise_percentile95": [
+                -0.021569131878204726,
+                0.04262896851756709
+              ]
+            }
+          },
+          "direct_raw minus adam_raw": {
+            "J": {
+              "point": -0.02607556140695172,
+              "pointwise_percentile95": [
+                -0.05868371543754395,
+                0.004564187560576155
+              ]
+            },
+            "calls": {
+              "Hoeffding95": [
+                -1.9488846612506705,
+                2.125419885971188
+              ],
+              "paired_stddev": 0.4876777410866933,
+              "point": 0.0882676123602586,
+              "pointwise_percentile95": [
+                -0.017549043263529927,
+                0.2162708571399525
+              ]
+            },
+            "mean": {
+              "Hoeffding95": [
+                -1.3833866006148097,
+                1.3328164308664294
+              ],
+              "paired_stddev": 0.1218024265641756,
+              "point": -0.025285084874190032,
+              "pointwise_percentile95": [
+                -0.05697636852819855,
+                0.003288726753983234
+              ]
+            },
+            "pooled_CVaR95": {
+              "point": -0.000368798363363565,
+              "pointwise_percentile95": [
+                -0.01585648689125575,
+                0.01152607771547784
+              ]
+            }
+          },
+          "direct_raw minus e6": {
+            "J": {
+              "point": -0.03708556874618252,
+              "pointwise_percentile95": [
+                -0.08502071999672128,
+                0.010521223871753681
+              ]
+            },
+            "calls": {
+              "Hoeffding95": [
+                0.005821239979256987,
+                4.080125787201116
+              ],
+              "paired_stddev": 2.9962036048636085,
+              "point": 2.0429735135901863,
+              "pointwise_percentile95": [
+                1.2899109434649692,
+                2.746380122200684
+              ]
+            },
+            "mean": {
+              "Hoeffding95": [
+                -1.3728621108300219,
+                1.3433409206512172
+              ],
+              "paired_stddev": 0.20084941063962058,
+              "point": -0.014760595089402216,
+              "pointwise_percentile95": [
+                -0.06307403033425964,
+                0.03626771816714323
+              ]
+            },
+            "pooled_CVaR95": {
+              "point": 0.007580954083513891,
+              "pointwise_percentile95": [
+                -0.021118991709918128,
+                0.03951557454010451
+              ]
+            }
+          },
+          "selected_direct minus selected_adam": {
+            "J": {
+              "point": 0.0,
+              "pointwise_percentile95": [
+                0.0,
+                0.0
+              ]
+            },
+            "calls": {
+              "Hoeffding95": [
+                -2.0371522736109293,
+                2.0371522736109293
+              ],
+              "paired_stddev": 0.0,
+              "point": 0.0,
+              "pointwise_percentile95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean": {
+              "Hoeffding95": [
+                -1.3581015157406195,
+                1.3581015157406195
+              ],
+              "paired_stddev": 0.0,
+              "point": 0.0,
+              "pointwise_percentile95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pooled_CVaR95": {
+              "point": 0.0,
+              "pointwise_percentile95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "learned": {
+        "contrasts": {
+          "adam_raw minus e6": {
+            "J": {
+              "point": 0.0075762365269804455,
+              "pointwise_percentile95": [
+                -0.02887665400561137,
+                0.04631268166587048
+              ]
+            },
+            "calls": {
+              "Hoeffding95": [
+                -0.0874770827846647,
+                3.986827464437194
+              ],
+              "paired_stddev": 2.8700977525740905,
+              "point": 1.9496751908262642,
+              "pointwise_percentile95": [
+                1.2223565677215138,
+                2.6259996185796677
+              ]
+            },
+            "mean": {
+              "Hoeffding95": [
+                -1.32966164791516,
+                1.3865413835660791
+              ],
+              "paired_stddev": 0.15576893227996996,
+              "point": 0.028439867825459653,
+              "pointwise_percentile95": [
+                -0.007341534033197432,
+                0.06710527618445165
+              ]
+            },
+            "pooled_CVaR95": {
+              "point": 0.005467517560866275,
+              "pointwise_percentile95": [
+                -0.024013920092143405,
+                0.04230669438976919
+              ]
+            }
+          },
+          "direct_raw minus adam_raw": {
+            "J": {
+              "point": -0.0275103103352069,
+              "pointwise_percentile95": [
+                -0.055555879262435694,
+                -0.0014772523663762983
+              ]
+            },
+            "calls": {
+              "Hoeffding95": [
+                -1.9517610879556844,
+                2.1225434592661743
+              ],
+              "paired_stddev": 0.49008387264454045,
+              "point": 0.0853911856552445,
+              "pointwise_percentile95": [
+                -0.02065842032619487,
+                0.2138036328263657
+              ]
+            },
+            "mean": {
+              "Hoeffding95": [
+                -1.38533152337758,
+                1.330871508103659
+              ],
+              "paired_stddev": 0.10117359932783886,
+              "point": -0.0272300076369604,
+              "pointwise_percentile95": [
+                -0.05376593453105666,
+                -0.002830216979454776
+              ]
+            },
+            "pooled_CVaR95": {
+              "point": -0.0022944366332238175,
+              "pointwise_percentile95": [
+                -0.017270214176374494,
+                0.009800367024120588
+              ]
+            }
+          },
+          "direct_raw minus e6": {
+            "J": {
+              "point": -0.019934073808226455,
+              "pointwise_percentile95": [
+                -0.06581392180363456,
+                0.030080969731345084
+              ]
+            },
+            "calls": {
+              "Hoeffding95": [
+                -0.002085897129419756,
+                4.072218650092439
+              ],
+              "paired_stddev": 2.999053170531334,
+              "point": 2.0350663764815087,
+              "pointwise_percentile95": [
+                1.2797896978619725,
+                2.7395138023975982
+              ]
+            },
+            "mean": {
+              "Hoeffding95": [
+                -1.3568916555521202,
+                1.3593113759291189
+              ],
+              "paired_stddev": 0.1936622577311093,
+              "point": 0.001209860188499251,
+              "pointwise_percentile95": [
+                -0.04430671789023504,
+                0.05017628218307607
+              ]
+            },
+            "pooled_CVaR95": {
+              "point": 0.0031730809276424576,
+              "pointwise_percentile95": [
+                -0.026253014908560277,
+                0.0369419818469836
+              ]
+            }
+          },
+          "selected_direct minus selected_adam": {
+            "J": {
+              "point": 0.0,
+              "pointwise_percentile95": [
+                0.0,
+                0.0
+              ]
+            },
+            "calls": {
+              "Hoeffding95": [
+                -2.0371522736109293,
+                2.0371522736109293
+              ],
+              "paired_stddev": 0.0,
+              "point": 0.0,
+              "pointwise_percentile95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean": {
+              "Hoeffding95": [
+                -1.3581015157406195,
+                1.3581015157406195
+              ],
+              "paired_stddev": 0.0,
+              "point": 0.0,
+              "pointwise_percentile95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pooled_CVaR95": {
+              "point": 0.0,
+              "pointwise_percentile95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "protocol": {
+      "bootstrap_interval": "pointwise percentile95; no simultaneous or population superiority claim",
+      "bootstrap_replicates": 4000,
+      "bootstrap_seed": 20261225044,
+      "bootstrap_unit": "paired entire world conditional PMF",
+      "bounds": "distribution-free Hoeffding for paired mean/calls only; payoff[-3,1],calls[1,7]",
+      "contrasts": [
+        [
+          "direct_raw",
+          "adam_raw"
+        ],
+        [
+          "direct_raw",
+          "e6"
+        ],
+        [
+          "adam_raw",
+          "e6"
+        ],
+        [
+          "selected_direct",
+          "selected_adam"
+        ]
+      ],
+      "exact_point": "equal-world pooled PMF CVaR, not mean of conditional CVaR"
+    },
+    "resample_weights_sha256": "c0f216a57df4f0ceb7d131851d3202f04eaafed4cdd92b79640d114cac6544a1",
+    "resamples": 4000,
+    "schema": "hepta-ls159-paired-world-statistics-v1",
+    "scope": "pointwise approximate bootstrap intervals; exact finite-mixture points; no simultaneous superiority claim",
+    "wall_seconds": 0.46749948100023175,
+    "worlds": 64
+  },
+  "teacher_gap": {
+    "restricted_equal_unrestricted_roots": 32,
+    "worlds": 32
+  },
+  "test_metrics": {
+    "independent": {
+      "adam_raw": {
+        "F_eta": {
+          "display": -0.2929645603897473,
+          "lower": -0.29296456038974733,
+          "upper": -0.2929645603897473
+        },
+        "J": {
+          "display": -0.26808333885336577,
+          "lower": -0.2680833388533658,
+          "upper": -0.26808333885336577
+        },
+        "calls": {
+          "display": 5.308814732190172,
+          "lower": 5.308814732190172,
+          "upper": 5.308814732190173
+        },
+        "eta_gap": {
+          "display": 0.0248812215363815,
+          "lower": 0.0248812215363815,
+          "upper": 0.024881221536381504
+        },
+        "mean": {
+          "display": 0.08326328248421758,
+          "lower": 0.08326328248421756,
+          "upper": 0.08326328248421758
+        },
+        "pooled_CVaR95": {
+          "display": 1.1930338960627265,
+          "lower": 1.1930338960627265,
+          "upper": 1.1930338960627267
+        }
+      },
+      "belief_only": {
+        "F_eta": {
+          "display": -0.32223852891475585,
+          "lower": -0.3222385289147559,
+          "upper": -0.32223852891475585
+        },
+        "J": {
+          "display": -0.2748742217883109,
+          "lower": -0.2748742217883109,
+          "upper": -0.27487422178831084
+        },
+        "calls": {
+          "display": 3.4903389624911343,
+          "lower": 3.490338962491134,
+          "upper": 3.4903389624911343
+        },
+        "eta_gap": {
+          "display": 0.047364307126444995,
+          "lower": 0.047364307126444995,
+          "upper": 0.047364307126445
+        },
+        "mean": {
+          "display": 0.058046839143613714,
+          "lower": 0.058046839143613714,
+          "upper": 0.05804683914361372
+        },
+        "pooled_CVaR95": {
+          "display": 1.192070685228053,
+          "lower": 1.192070685228053,
+          "upper": 1.1920706852280532
+        }
+      },
+      "direct49_raw": {
+        "F_eta": {
+          "display": -0.32148319210453985,
+          "lower": -0.3214831921045399,
+          "upper": -0.32148319210453985
+        },
+        "J": {
+          "display": -0.30368628023710675,
+          "lower": -0.30368628023710675,
+          "upper": -0.3036862802371067
+        },
+        "calls": {
+          "display": 5.015293434716614,
+          "lower": 5.015293434716614,
+          "upper": 5.0152934347166145
+        },
+        "eta_gap": {
+          "display": 0.01779691186743313,
+          "lower": 0.01779691186743313,
+          "upper": 0.017796911867433134
+        },
+        "mean": {
+          "display": 0.044503575392504574,
+          "lower": 0.044503575392504574,
+          "upper": 0.04450357539250458
+        },
+        "pooled_CVaR95": {
+          "display": 1.1921476851297808,
+          "lower": 1.1921476851297805,
+          "upper": 1.1921476851297808
+        }
+      },
+      "direct_raw": {
+        "F_eta": {
+          "display": -0.31620303859116206,
+          "lower": -0.3162030385911621,
+          "upper": -0.31620303859116206
+        },
+        "J": {
+          "display": -0.2941589002603175,
+          "lower": -0.29415890026031755,
+          "upper": -0.2941589002603175
+        },
+        "calls": {
+          "display": 5.397082344550432,
+          "lower": 5.397082344550431,
+          "upper": 5.397082344550432
+        },
+        "eta_gap": {
+          "display": 0.022044138330844572,
+          "lower": 0.022044138330844572,
+          "upper": 0.022044138330844575
+        },
+        "mean": {
+          "display": 0.05797819761002754,
+          "lower": 0.05797819761002754,
+          "upper": 0.057978197610027545
+        },
+        "pooled_CVaR95": {
+          "display": 1.192665097699363,
+          "lower": 1.1926650976993627,
+          "upper": 1.192665097699363
+        }
+      },
+      "e6": {
+        "F_eta": {
+          "display": -0.3008254142910379,
+          "lower": -0.3008254142910379,
+          "upper": -0.3008254142910378
+        },
+        "J": {
+          "display": -0.25707333151413486,
+          "lower": -0.2570733315141349,
+          "upper": -0.25707333151413486
+        },
+        "calls": {
+          "display": 3.3541088309602456,
+          "lower": 3.354108830960245,
+          "upper": 3.3541088309602456
+        },
+        "eta_gap": {
+          "display": 0.04375208277690298,
+          "lower": 0.04375208277690298,
+          "upper": 0.043752082776902984
+        },
+        "mean": {
+          "display": 0.07273879269942976,
+          "lower": 0.07273879269942975,
+          "upper": 0.07273879269942976
+        },
+        "pooled_CVaR95": {
+          "display": 1.1850841436158488,
+          "lower": 1.1850841436158486,
+          "upper": 1.1850841436158488
+        }
+      },
+      "selected_adam": {
+        "F_eta": {
+          "display": -0.3008254142910379,
+          "lower": -0.3008254142910379,
+          "upper": -0.3008254142910378
+        },
+        "J": {
+          "display": -0.25707333151413486,
+          "lower": -0.2570733315141349,
+          "upper": -0.25707333151413486
+        },
+        "calls": {
+          "display": 3.3541088309602456,
+          "lower": 3.354108830960245,
+          "upper": 3.3541088309602456
+        },
+        "eta_gap": {
+          "display": 0.04375208277690298,
+          "lower": 0.04375208277690298,
+          "upper": 0.043752082776902984
+        },
+        "mean": {
+          "display": 0.07273879269942976,
+          "lower": 0.07273879269942975,
+          "upper": 0.07273879269942976
+        },
+        "pooled_CVaR95": {
+          "display": 1.1850841436158488,
+          "lower": 1.1850841436158486,
+          "upper": 1.1850841436158488
+        }
+      },
+      "selected_direct": {
+        "F_eta": {
+          "display": -0.3008254142910379,
+          "lower": -0.3008254142910379,
+          "upper": -0.3008254142910378
+        },
+        "J": {
+          "display": -0.25707333151413486,
+          "lower": -0.2570733315141349,
+          "upper": -0.25707333151413486
+        },
+        "calls": {
+          "display": 3.3541088309602456,
+          "lower": 3.354108830960245,
+          "upper": 3.3541088309602456
+        },
+        "eta_gap": {
+          "display": 0.04375208277690298,
+          "lower": 0.04375208277690298,
+          "upper": 0.043752082776902984
+        },
+        "mean": {
+          "display": 0.07273879269942976,
+          "lower": 0.07273879269942975,
+          "upper": 0.07273879269942976
+        },
+        "pooled_CVaR95": {
+          "display": 1.1850841436158488,
+          "lower": 1.1850841436158486,
+          "upper": 1.1850841436158488
+        }
+      },
+      "zero159": {
+        "F_eta": {
+          "display": -0.2901117897028797,
+          "lower": -0.2901117897028797,
+          "upper": -0.29011178970287965
+        },
+        "J": {
+          "display": -0.282726669044249,
+          "lower": -0.28272666904424903,
+          "upper": -0.282726669044249
+        },
+        "calls": {
+          "display": 4.080445415587718,
+          "lower": 4.080445415587717,
+          "upper": 4.080445415587718
+        },
+        "eta_gap": {
+          "display": 0.007385120658630677,
+          "lower": 0.007385120658630676,
+          "upper": 0.007385120658630677
+        },
+        "mean": {
+          "display": 0.05139342703536821,
+          "lower": 0.05139342703536821,
+          "upper": 0.051393427035368214
+        },
+        "pooled_CVaR95": {
+          "display": 1.1732625676949602,
+          "lower": 1.17326256769496,
+          "upper": 1.1732625676949602
+        }
+      }
+    },
+    "learned": {
+      "adam_raw": {
+        "F_eta": {
+          "display": -0.17165667488633016,
+          "lower": -0.17165667488633016,
+          "upper": -0.17165667488633013
+        },
+        "J": {
+          "display": -0.1535421103905911,
+          "lower": -0.15354211039059112,
+          "upper": -0.1535421103905911
+        },
+        "calls": {
+          "display": 5.307901809682251,
+          "lower": 5.307901809682251,
+          "upper": 5.307901809682252
+        },
+        "eta_gap": {
+          "display": 0.01811456449573905,
+          "lower": 0.018114564495739047,
+          "upper": 0.01811456449573905
+        },
+        "mean": {
+          "display": 0.19631375114238545,
+          "lower": 0.19631375114238545,
+          "upper": 0.19631375114238547
+        },
+        "pooled_CVaR95": {
+          "display": 1.1871073737446163,
+          "lower": 1.187107373744616,
+          "upper": 1.1871073737446163
+        }
+      },
+      "belief_only": {
+        "F_eta": {
+          "display": -0.1747550604597866,
+          "lower": -0.1747550604597866,
+          "upper": -0.17475506045978656
+        },
+        "J": {
+          "display": -0.13557778679205335,
+          "lower": -0.13557778679205337,
+          "upper": -0.13557778679205335
+        },
+        "calls": {
+          "display": 3.490879276029925,
+          "lower": 3.490879276029925,
+          "upper": 3.4908792760299256
+        },
+        "eta_gap": {
+          "display": 0.03917727366773323,
+          "lower": 0.03917727366773323,
+          "upper": 0.039177273667733235
+        },
+        "mean": {
+          "display": 0.19624934114963682,
+          "lower": 0.19624934114963682,
+          "upper": 0.19624934114963685
+        },
+        "pooled_CVaR95": {
+          "display": 1.1876733407255637,
+          "lower": 1.1876733407255635,
+          "upper": 1.1876733407255637
+        }
+      },
+      "direct49_raw": {
+        "F_eta": {
+          "display": -0.19092529132961447,
+          "lower": -0.1909252913296145,
+          "upper": -0.19092529132961447
+        },
+        "J": {
+          "display": -0.1785160757013069,
+          "lower": -0.17851607570130693,
+          "upper": -0.1785160757013069
+        },
+        "calls": {
+          "display": 5.009106951284093,
+          "lower": 5.009106951284093,
+          "upper": 5.009106951284094
+        },
+        "eta_gap": {
+          "display": 0.01240921562830758,
+          "lower": 0.01240921562830758,
+          "upper": 0.012409215628307583
+        },
+        "mean": {
+          "display": 0.1678892721517131,
+          "lower": 0.1678892721517131,
+          "upper": 0.16788927215171312
+        },
+        "pooled_CVaR95": {
+          "display": 1.1852571133607162,
+          "lower": 1.1852571133607162,
+          "upper": 1.1852571133607164
+        }
+      },
+      "direct_raw": {
+        "F_eta": {
+          "display": -0.1970738582127901,
+          "lower": -0.1970738582127901,
+          "upper": -0.19707385821279008
+        },
+        "J": {
+          "display": -0.181052420725798,
+          "lower": -0.181052420725798,
+          "upper": -0.18105242072579797
+        },
+        "calls": {
+          "display": 5.393292995337497,
+          "lower": 5.393292995337496,
+          "upper": 5.393292995337497
+        },
+        "eta_gap": {
+          "display": 0.016021437486992106,
+          "lower": 0.016021437486992106,
+          "upper": 0.01602143748699211
+        },
+        "mean": {
+          "display": 0.16908374350542504,
+          "lower": 0.16908374350542504,
+          "upper": 0.16908374350542507
+        },
+        "pooled_CVaR95": {
+          "display": 1.1848129371113922,
+          "lower": 1.1848129371113922,
+          "upper": 1.1848129371113925
+        }
+      },
+      "e6": {
+        "F_eta": {
+          "display": -0.19798794659254682,
+          "lower": -0.19798794659254684,
+          "upper": -0.19798794659254682
+        },
+        "J": {
+          "display": -0.1611183469175716,
+          "lower": -0.1611183469175716,
+          "upper": -0.16111834691757157
+        },
+        "calls": {
+          "display": 3.358226618855987,
+          "lower": 3.3582266188559866,
+          "upper": 3.358226618855987
+        },
+        "eta_gap": {
+          "display": 0.03686959967497524,
+          "lower": 0.03686959967497524,
+          "upper": 0.036869599674975245
+        },
+        "mean": {
+          "display": 0.16787388331692576,
+          "lower": 0.16787388331692576,
+          "upper": 0.1678738833169258
+        },
+        "pooled_CVaR95": {
+          "display": 1.18163985618375,
+          "lower": 1.1816398561837498,
+          "upper": 1.18163985618375
+        }
+      },
+      "selected_adam": {
+        "F_eta": {
+          "display": -0.19798794659254682,
+          "lower": -0.19798794659254684,
+          "upper": -0.19798794659254682
+        },
+        "J": {
+          "display": -0.1611183469175716,
+          "lower": -0.1611183469175716,
+          "upper": -0.16111834691757157
+        },
+        "calls": {
+          "display": 3.358226618855987,
+          "lower": 3.3582266188559866,
+          "upper": 3.358226618855987
+        },
+        "eta_gap": {
+          "display": 0.03686959967497524,
+          "lower": 0.03686959967497524,
+          "upper": 0.036869599674975245
+        },
+        "mean": {
+          "display": 0.16787388331692576,
+          "lower": 0.16787388331692576,
+          "upper": 0.1678738833169258
+        },
+        "pooled_CVaR95": {
+          "display": 1.18163985618375,
+          "lower": 1.1816398561837498,
+          "upper": 1.18163985618375
+        }
+      },
+      "selected_direct": {
+        "F_eta": {
+          "display": -0.19798794659254682,
+          "lower": -0.19798794659254684,
+          "upper": -0.19798794659254682
+        },
+        "J": {
+          "display": -0.1611183469175716,
+          "lower": -0.1611183469175716,
+          "upper": -0.16111834691757157
+        },
+        "calls": {
+          "display": 3.358226618855987,
+          "lower": 3.3582266188559866,
+          "upper": 3.358226618855987
+        },
+        "eta_gap": {
+          "display": 0.03686959967497524,
+          "lower": 0.03686959967497524,
+          "upper": 0.036869599674975245
+        },
+        "mean": {
+          "display": 0.16787388331692576,
+          "lower": 0.16787388331692576,
+          "upper": 0.1678738833169258
+        },
+        "pooled_CVaR95": {
+          "display": 1.18163985618375,
+          "lower": 1.1816398561837498,
+          "upper": 1.18163985618375
+        }
+      },
+      "zero159": {
+        "F_eta": {
+          "display": -0.159081750159999,
+          "lower": -0.159081750159999,
+          "upper": -0.15908175015999898
+        },
+        "J": {
+          "display": -0.1550616010454093,
+          "lower": -0.1550616010454093,
+          "upper": -0.15506160104540928
+        },
+        "calls": {
+          "display": 4.0847973290304616,
+          "lower": 4.0847973290304616,
+          "upper": 4.084797329030462
+        },
+        "eta_gap": {
+          "display": 0.00402014911458969,
+          "lower": 0.004020149114589689,
+          "upper": 0.00402014911458969
+        },
+        "mean": {
+          "display": 0.1762347444686492,
+          "lower": 0.1762347444686492,
+          "upper": 0.17623474446864923
+        },
+        "pooled_CVaR95": {
+          "display": 1.1617934888950157,
+          "lower": 1.1617934888950154,
+          "upper": 1.1617934888950157
+        }
+      }
+    }
+  },
+  "timing": {
+    "fit_selection_CPU_seconds": 15.617188871,
+    "fit_selection_wall_seconds": 15.70290179299991,
+    "fit_with_graph_proofs_CPU_seconds": 11.03599866,
+    "statistics_CPU_seconds": 0.464193857,
+    "statistics_wall_seconds": 0.46749948100023175,
+    "test_CPU_seconds": 16.565209127,
+    "test_wall_seconds": 16.646357424000144,
+    "total_measured_phase_CPU_seconds": 32.646591855
+  }
+}
