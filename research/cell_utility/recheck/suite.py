@@ -19,12 +19,14 @@ def parse(f):
     return set(ids),missing
 
 
-def report(main,sdk,torch,hia=None):
+def report(main,sdk,torch,hia=None,pinned=None):
     coverage = {}
     others = set()
     paths = [("discovery",main),("sdk",sdk),("torch",torch)]
     if hia is not None:
         paths.append(("hia",hia))
+    if pinned is not None:
+        paths.append(("pinned",pinned))
     for key,path in paths:
         ids,missing = parse(path)
         if key=="discovery":

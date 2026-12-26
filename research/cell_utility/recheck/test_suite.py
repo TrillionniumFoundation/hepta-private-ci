@@ -41,3 +41,17 @@ class Coverage(TestCase):
             p.write_text(p.read_text()[:-3]+"FAILED\n")
             with self.assertRaisesRegex(ValueError,"incomplete"):
                 parse(p)
+
+    def test_isolated_compilers(self):
+        with TemporaryDirectory() as root:
+            a,b,c,d,e = [Path(root)/k for k in "abcde"]
+            emit(a,"12345","2345")
+            for i,f in enumerate([b,c,d,e],2):
+                emit(f,"1"+str(i))
+            with self.assertRaisesRegex(ValueError,"unresolved"):
+                report(a,b,c,d)
+            self.assertEqual(report(a,b,c,d,e)["runs"]["pinned"]["supplemental_names"],
+                             ["test_5 (x.Y.test_5)"])
+            emit(e,"15","5")
+            with self.assertRaisesRegex(ValueError,"supplement"):
+                report(a,b,c,d,e)
