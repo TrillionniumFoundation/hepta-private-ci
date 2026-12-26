@@ -1,0 +1,736 @@
+{
+  "schema": "hepta.compute-auth-recovery.readonly-evidence.v1",
+  "root_observation": {
+    "source": "parent-supplied retained evaluate observation; not independently rerun by this audit",
+    "job_id": "1a2b0137693-d253-2b2db",
+    "timestamp_utc": "2026-12-26T02:00:11.968712Z",
+    "exit_code": 0,
+    "kaggle": {
+      "count": 3,
+      "authenticated": false,
+      "error": "HTTP_ERROR"
+    },
+    "colab": {
+      "count": 3,
+      "authenticated": true,
+      "T4_eligible": true,
+      "active_runtime_count": 0,
+      "ready": false,
+      "blockers": {
+        "AUTH_KEYRING_PERSISTENCE_UNVERIFIED": 2,
+        "AUTH_KEYRING_UNAVAILABLE": 1
+      }
+    }
+  },
+  "actual_sources": [
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
+      "bytes": 464,
+      "version": "66306:27678169:464:1797987907351719635:1797987907354450747",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/bootstrap_fixed.py",
+      "sha256": "5035bd700e3517a0aade4b3045640e8e232074de0c387051cfdd5f570d8d8d9f",
+      "bytes": 4517,
+      "version": "66306:42101847:4517:1797987907235213519:1797987907235213519",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "sha256": "0046bc9967c8ffa320f22e46bf5627fb139393827dbcfb2b19ffc87285d3175e",
+      "bytes": 1027,
+      "version": "66306:27681065:1027:1797924249945203292:1797924249946528682",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-colab-authorize",
+      "sha256": "7ea2b71bf43cf4e14872212a1a8661c2c58fe81bb62885d11a82adfd67d34c73",
+      "bytes": 444,
+      "version": "66306:27718478:444:1794039994890505396:1794039994890505396",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/trusted/account_launcher.py",
+      "sha256": "4ac7d361f11f7712154f39d23ae924b1e4805238afd084cf477f436e443bb5f4",
+      "bytes": 6426,
+      "version": "66306:42101870:6426:1797976022920093875:1797987868558001032",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/artifact-observation-dispatch-v336r1/release_dispatcher.py",
+      "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+      "bytes": 31582,
+      "version": "66306:36307729:31582:1797924249262196828:1797924249262196828",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1/account_launcher.py",
+      "sha256": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+      "bytes": 10561,
+      "version": "66306:36307150:10561:1797976022841644941:1797976022841644941",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1/authorize_colab.py",
+      "sha256": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9",
+      "bytes": 17919,
+      "version": "66306:36307152:17919:1797976022842765839:1797976022842765839",
+      "read_scope": "complete_actual_source"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py",
+      "sha256": "1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1",
+      "bytes": 66542,
+      "read_scope": "whole_file_hash_and_selected_text_ranges",
+      "ranges": [
+        [
+          210,
+          242
+        ],
+        [
+          292,
+          335
+        ],
+        [
+          690,
+          741
+        ],
+        [
+          1174,
+          1202
+        ]
+      ]
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py",
+      "sha256": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0",
+      "bytes": 131364,
+      "read_scope": "whole_file_hash_and_selected_text_ranges",
+      "ranges": [
+        [
+          1169,
+          1197
+        ]
+      ]
+    }
+  ],
+  "routing_metadata": {
+    "bytes": 34368,
+    "closures": {
+      "authorize": {
+        "directory": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1",
+        "files": {
+          "account_launcher.py": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+          "authorize_colab.py": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9",
+          "hepta_colab.py": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c",
+          "launch_authorization.py": "67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8",
+          "manage_colab.py": "a5ab4f50ff4d1d96240339b39ebc70ebcaa12792e18924d5580053106a71b2a6"
+        },
+        "python": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+        "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "runner_sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171"
+      },
+      "manage": {
+        "directory": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1",
+        "files": {
+          "account_launcher.py": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+          "authorize_colab.py": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9",
+          "hepta_colab.py": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c",
+          "launch_authorization.py": "67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8",
+          "manage_colab.py": "1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1"
+        },
+        "python": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+        "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "runner_sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171"
+      }
+    },
+    "current": "private-owned-encoder-v1",
+    "path": "/home/qian-qi/.config/hepta-colab/release-map.json",
+    "routing_schema": 2,
+    "schema": 3,
+    "sha256": "a827b61cfd05f32e22048748db6ff47412a7376f530cea4e096fd0d8f43e90fd"
+  },
+  "processes": [
+    {
+      "purpose": "formal_compute_help",
+      "job_id": "1a2b01abdc0-d253-2b393",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "--help"
+          ],
+          "created_unix_ms": 1798250872256,
+          "cwd": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372",
+          "env_keys": [],
+          "executable": "/home/qian-qi/.local/bin/hepta-compute",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2b01abdc0-d253-2b393",
+          "idempotency_key": "repo-audit-compute-recovery-help-29c21622-20261225-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b01abdc0-d253-2b393",
+          "request_digest": "4454863859d0a52e554ee11a04c67118aec51ae4ada903998a1c9ccc050eca1f",
+          "request_fingerprint": 4923707869205931000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2b01abdc0-d253-2b393"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2b01abdc0-d253-2b393"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1798250873494,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b01abdc0-d253-2b393",
+        "launch_nonce": "8bd2cd1455df6f116cd1f6b2df5a03c7",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1784,
+            "stored": 1784
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": {
+        "bytes": 1784,
+        "sha256": "4a8c4d987500b10a81322993bba779da5ff3a04bf3ccba4e765653507399ea46",
+        "text": "usage: bootstrap_fixed.py [-h] [--version]\n                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,retire-private-stage-absent,batch-plan,batch-execute,batch-inspect,batch-collect} ...\n\nSix-account router with a separate signed completed-target adoption route.\nEligibility uses current provider observations, not historical job rows.\nExplicit inspection can still reconcile the original request without replay.\n\npositional arguments:\n  {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,retire-private-stage-absent,batch-plan,batch-execute,batch-inspect,batch-collect}\n    execute\n    inspect\n    collect\n    adoption-intent     Export the frozen intent for the current Mac to sign\n    authorize-adoption  Verify the transported Mac signature and freeze the\n                        provider plan\n    retire-private-stage-absent\n    batch-plan          Freeze independent task sources and spread across\n                        ready account slots; no cloud dispatch\n    batch-execute       Parallel execute of the same frozen independent\n                        children; no account rotation\n    batch-inspect       Parallel inspect of the same frozen independent\n                        children; no account rotation\n    batch-collect       Parallel collect of the same frozen independent\n                        children; no account rotation\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n\nAdoption order: plan (REQUIRED) -> adoption-intent -> Mac hepta-kaggle-\nauthorize -> ROG import-authorization -> authorize-adoption (VERIFIED) ->\nexecute -> inspect/collect. One registered CPU target permits one new frozen\nrequest permanently.\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "purpose": "known_source_rg",
+      "job_id": "1a2b01b5635-d253-2b39b",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-n",
+            "-e",
+            "AUTH_KEYRING",
+            "-e",
+            "authorize",
+            "-e",
+            "add_parser",
+            "-e",
+            "def main",
+            "-e",
+            "keyring",
+            "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py",
+            "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py"
+          ],
+          "created_unix_ms": 1798250911285,
+          "cwd": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372",
+          "env_keys": [],
+          "executable": "/usr/bin/rg",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2b01b5635-d253-2b39b",
+          "idempotency_key": "repo-audit-compute-recovery-source-rg-29c21622-20261225-v2",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b01b5635-d253-2b39b",
+          "request_digest": "599c356c3eb958563eaec7068bc2e9f9369e4b23ecac109d6b5aafc6e98c0067",
+          "request_fingerprint": 6457094704767523000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2b01b5635-d253-2b39b"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2b01b5635-d253-2b39b"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1798250912118,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b01b5635-d253-2b39b",
+        "launch_nonce": "b2e8bbb7f4d6f91ae525f29a2a07da18",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 4323,
+            "stored": 4323
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": {
+        "bytes": 4323,
+        "sha256": "ad41cc753492a4686cb1f275420614fb4e505183e61df5311c7f5f04cee1cdb7",
+        "text": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py:39:COLAB_RELEASE_AUTH_LOCKED = {\"AUTH_KEYRING_LOCKED\", \"COLAB_AUTH_KEYRING_LOCKED\"}\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py:145:        verified = account.get(\"status\") == \"authorized\"\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py:1125:                result[\"authenticated\"] = inv.get(\"account\", {}).get(\"status\") == \"authorized\"\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py:1533:                    # ran, nor authorize retrying the next uncertain effect.\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py:1954:            record[\"release_blocker\"] = (\"AUTH_KEYRING_LOCKED\" if exc.code in COLAB_RELEASE_AUTH_LOCKED else exc.code)\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py:2118:        command = commands.add_parser(name)\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py:2141:        command = commands.add_parser(name)\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py:2148:def main(argv=None):\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:235:    def authorize_adoption(self, request_id, grant_id):\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:260:    def _authorized(self, record, *, allow_expired):\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:276:            self._authorized(record, allow_expired=bool(record[\"effects\"]))\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:281:        self._authorized(record, allow_expired=args[:2] != [\"batch\", \"submit\"] or bool(record[\"effects\"].get(\"submit\")))\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:309:        self._authorized(record, allow_expired=True)\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:335:        \"Adoption order: plan (REQUIRED) -> adoption-intent -> Mac hepta-kaggle-authorize -> \"\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:336:        \"ROG import-authorization -> authorize-adoption (VERIFIED) -> execute -> inspect/collect. \"\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:341:        command = commands.add_parser(name)\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:363:    for name in (\"execute\", \"inspect\", \"collect\", \"adoption-intent\", \"authorize-adoption\", \"retire-private-stage-absent\"):\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:365:                     \"authorize-adoption\":\"Verify the transported Mac signature and freeze the provider plan\"}.get(name)\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:366:        command = commands.add_parser(name, help=help_text)\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:369:        if name == \"authorize-adoption\": command.add_argument(\"--grant-id\", required=True)\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:370:    from hepta_compute_batch import add_parsers\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:371:    add_parsers(commands)\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:375:def main(argv=None, *, _router=None):\n/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py:385:        elif args.command == \"authorize-adoption\": out = router.authorize_adoption(args.request_id, args.grant_id)\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "purpose": "router_source_ranges",
+      "job_id": "1a2b01eed8a-d253-2b3f1",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-S",
+            "-B",
+            "-c",
+            "import pathlib,hashlib,json\np=pathlib.Path('/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py')\nb=p.read_bytes(); lines=b.decode('utf-8').splitlines()\nranges=[(1,180),(1060,1170),(2100,2168)]\nprint(json.dumps({'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'ranges':[{'start':a,'end':z,'lines':[(i+1,lines[i]) for i in range(a-1,min(z,len(lines)))]} for a,z in ranges]},ensure_ascii=False))"
+          ],
+          "created_unix_ms": 1798251146634,
+          "cwd": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2b01eed8a-d253-2b3f1",
+          "idempotency_key": "repo-audit-compute-recovery-base-source-ranges-29c21622-20261225-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b01eed8a-d253-2b3f1",
+          "request_digest": "d2cbca97270ae334c9af6d5ca3eeb4f269279db86c592cbb46214c63a3ac7507",
+          "request_fingerprint": 15189456918781026000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2b01eed8a-d253-2b3f1"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2b01eed8a-d253-2b3f1"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1798251147354,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b01eed8a-d253-2b3f1",
+        "launch_nonce": "1cc0e6520c53052c2f91e147566bcc23",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 23021,
+            "stored": 23021
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": {
+        "bytes": 23021,
+        "sha256": "6fa1dca88e2c7faf69f3dd7cf6a40d167ec97a35d5af385dcc46461691d99178",
+        "text": "{\"path\": \"/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py\", \"bytes\": 131364, \"sha256\": \"930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0\", \"ranges\": [{\"start\": 1, \"end\": 180, \"lines\": [[1, \"#!/usr/bin/env python3\"], [2, \"\\\"\\\"\\\"Bounded, durable Colab/Kaggle routing through account-isolated adapters.\"], [3, \"\"], [4, \"This controller never copies credentials, aggregates account quotas, repeats an\"], [5, \"uncertain cloud effect, or changes a request's provider/account after planning.\"], [6, \"All provider APIs are invoked through the installed account launchers.\"], [7, \"\\\"\\\"\\\"\"], [8, \"from __future__ import annotations\"], [9, \"\"], [10, \"import argparse\"], [11, \"import base64\"], [12, \"from concurrent.futures import ThreadPoolExecutor, as_completed\"], [13, \"from contextlib import contextmanager\"], [14, \"from datetime import datetime, timezone\"], [15, \"import fcntl\"], [16, \"import hashlib\"], [17, \"import json\"], [18, \"import math\"], [19, \"import os\"], [20, \"from pathlib import Path\"], [21, \"import re\"], [22, \"import sqlite3\"], [23, \"import stat\"], [24, \"import subprocess\"], [25, \"import sys\"], [26, \"import time\"], [27, \"import uuid\"], [28, \"import colab_private_protocol as colab_private\"], [29, \"import colab_private_cpu600 as colab_private600\"], [30, \"import colab_private_owned_encoder as colab_owned\"], [31, \"import resource_profiles as resources\"], [32, \"\"], [33, \"VERSION = \\\"0.1.11-private-owned-encoder-v1\\\"\"], [34, \"SAFE_ID = re.compile(r\\\"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\\\\Z\\\")\"], [35, \"PROVIDERS = (\\\"kaggle\\\", \\\"colab\\\")\"], [36, \"RETIRED_REMOTE_ABSENT = \\\"RETIRED_REMOTE_ABSENT\\\"\"], [37, \"TERMINAL = {\\\"COLLECTED\\\", \\\"CLEANED_NOT_EXECUTED\\\", \\\"REJECTED\\\", \\\"EXPIRED\\\", RETIRED_REMOTE_ABSENT}\"], [38, \"COLAB_TERMINAL = {\\\"succeeded\\\", \\\"failed\\\", \\\"cancelled\\\", \\\"timed_out\\\"}\"], [39, \"COLAB_RELEASE_AUTH_LOCKED = {\\\"AUTH_KEYRING_LOCKED\\\", \\\"COLAB_AUTH_KEYRING_LOCKED\\\"}\"], [40, \"COLAB_READY_PHASES = {\\\"runtime_ready\\\", \\\"kernel_ready\\\", \\\"bound\\\"}\"], [41, \"KAGGLE_TERMINAL = {\\\"COMPLETE\\\", \\\"ERROR\\\", \\\"CANCEL_ACKNOWLEDGED\\\"}\"], [42, \"MAX_SOURCE = 2 * 1024 * 1024\"], [43, \"INPUT_REFERENCE_KINDS = (\\\"dataset\\\", \\\"kernel\\\", \\\"model\\\", \\\"competition\\\")\"], [44, \"INPUT_ATTESTATION = \\\"hepta-input-attestation.json\\\"\"], [45, \"MAX_PRIVATE_INPUT_BYTES = 64 * 1024 * 1024\"], [46, \"\"], [47, \"\"], [48, \"class RouterError(Exception):\"], [49, \"    def __init__(self, code, details=None):\"], [50, \"        super().__init__(code)\"], [51, \"        self.code = code\"], [52, \"        self.details = details or {}\"], [53, \"\"], [54, \"\"], [55, \"def now():\"], [56, \"    return datetime.now(timezone.utc).isoformat()\"], [57, \"\"], [58, \"\"], [59, \"def canonical(value):\"], [60, \"    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(\\\",\\\", \\\":\\\")).encode()\"], [61, \"\"], [62, \"\"], [63, \"def digest(value):\"], [64, \"    return hashlib.sha256(value).hexdigest()\"], [65, \"\"], [66, \"\"], [67, \"def private_dir(path):\"], [68, \"    path = Path(path).absolute()\"], [69, \"    if path.resolve() != path:\"], [70, \"        raise RouterError(\\\"STATE_SYMLINK_REJECTED\\\")\"], [71, \"    path.mkdir(mode=0o700, parents=True, exist_ok=True)\"], [72, \"    info = path.stat()\"], [73, \"    if info.st_uid != os.geteuid() or info.st_mode & 0o077:\"], [74, \"        raise RouterError(\\\"STATE_DIRECTORY_NOT_PRIVATE\\\")\"], [75, \"    return path\"], [76, \"\"], [77, \"\"], [78, \"def atomic_write(path, data):\"], [79, \"    path = Path(path)\"], [80, \"    parent = private_dir(path.parent)\"], [81, \"    temp = parent / (\\\".write-\\\" + uuid.uuid4().hex)\"], [82, \"    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)\"], [83, \"    try:\"], [84, \"        with os.fdopen(fd, \\\"wb\\\") as stream:\"], [85, \"            stream.write(data)\"], [86, \"            stream.flush()\"], [87, \"            os.fsync(stream.fileno())\"], [88, \"        os.replace(temp, path)\"], [89, \"        fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)\"], [90, \"        try:\"], [91, \"            os.fsync(fd)\"], [92, \"        finally:\"], [93, \"            os.close(fd)\"], [94, \"    finally:\"], [95, \"        temp.unlink(missing_ok=True)\"], [96, \"\"], [97, \"\"], [98, \"@contextmanager\"], [99, \"def locked(path, timeout=15):\"], [100, \"    path = Path(path)\"], [101, \"    private_dir(path.parent)\"], [102, \"    fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)\"], [103, \"    try:\"], [104, \"        info = os.fstat(fd)\"], [105, \"        if info.st_uid != os.geteuid() or info.st_nlink != 1 or info.st_mode & 0o077:\"], [106, \"            raise RouterError(\\\"LOCK_FILE_UNSAFE\\\")\"], [107, \"        until = time.monotonic() + timeout\"], [108, \"        while True:\"], [109, \"            try:\"], [110, \"                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\"], [111, \"                break\"], [112, \"            except BlockingIOError:\"], [113, \"                if time.monotonic() >= until:\"], [114, \"                    raise RouterError(\\\"ACCOUNT_OR_REQUEST_BUSY\\\")\"], [115, \"                time.sleep(0.05)\"], [116, \"        yield\"], [117, \"    finally:\"], [118, \"        os.close(fd)\"], [119, \"\"], [120, \"\"], [121, \"def duration(value):\"], [122, \"    if isinstance(value, bool):\"], [123, \"        raise RouterError(\\\"QUOTA_SCHEMA_INVALID\\\")\"], [124, \"    if isinstance(value, str) and re.fullmatch(r\\\"\\\\d+(?:\\\\.\\\\d+)?s\\\", value):\"], [125, \"        result = float(value[:-1])\"], [126, \"    elif isinstance(value, (int, float)):\"], [127, \"        result = float(value)\"], [128, \"    else:\"], [129, \"        raise RouterError(\\\"QUOTA_SCHEMA_INVALID\\\")\"], [130, \"    if not math.isfinite(result) or result < 0:\"], [131, \"        raise RouterError(\\\"QUOTA_SCHEMA_INVALID\\\")\"], [132, \"    return result\"], [133, \"\"], [134, \"\"], [135, \"def artifact_name(value):\"], [136, \"    p = Path(value)\"], [137, \"    if (not value or p.is_absolute() or any(x in (\\\".\\\", \\\"..\\\") for x in p.parts)\"], [138, \"            or \\\"\\\\\\\\\\\" in value or \\\"\\\\x00\\\" in value or len(value.encode()) > 512 or value != p.as_posix()):\"], [139, \"        raise RouterError(\\\"INVALID_ARTIFACT_NAME\\\")\"], [140, \"    return value\"], [141, \"\"], [142, \"\"], [143, \"def account_identity(provider, account):\"], [144, \"    if provider == \\\"colab\\\":\"], [145, \"        verified = account.get(\\\"status\\\") == \\\"authorized\\\"\"], [146, \"        identifier = account.get(\\\"account_email\\\")\"], [147, \"    else:\"], [148, \"        verified = account.get(\\\"authenticated\\\") is True\"], [149, \"        identifier = account.get(\\\"username\\\")\"], [150, \"    if not verified or not isinstance(identifier, str) or not identifier.strip():\"], [151, \"        raise RouterError(\\\"AUTHENTICATED_IDENTITY_UNVERIFIED\\\")\"], [152, \"    return digest((provider + \\\":\\\" + identifier.strip().casefold()).encode())\"], [153, \"\"], [154, \"\"], [155, \"def input_references(values, kind):\"], [156, \"    \\\"\\\"\\\"Freeze bounded references as argv values, never URLs or shell fragments.\\\"\\\"\\\"\"], [157, \"    if not isinstance(values, (list, tuple)) or len(values) > 50:\"], [158, \"        raise RouterError(\\\"INVALID_INPUT_REFERENCE\\\", {\\\"kind\\\": kind})\"], [159, \"    result = []\"], [160, \"    for value in values:\"], [161, \"        if (not isinstance(value, str) or not value\"], [162, \"                or len(value.encode(\\\"utf-8\\\")) > 512\"], [163, \"                or not re.fullmatch(r\\\"[A-Za-z0-9][A-Za-z0-9_./:@+-]*\\\", value)\"], [164, \"                or \\\"://\\\" in value or value in result):\"], [165, \"            raise RouterError(\\\"INVALID_INPUT_REFERENCE\\\", {\\\"kind\\\": kind})\"], [166, \"        result.append(value)\"], [167, \"    return result\"], [168, \"\"], [169, \"\"], [170, \"def read_private_manifest(path, request_id):\"], [171, \"    \\\"\\\"\\\"Read a complete declaration; the adapter independently snapshots all bytes.\\\"\\\"\\\"\"], [172, \"    path = Path(path)\"], [173, \"    if not path.is_absolute() or path.resolve() != path:\"], [174, \"        raise RouterError(\\\"PRIVATE_INPUT_MANIFEST_PATH_UNSAFE\\\")\"], [175, \"    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)\"], [176, \"    try:\"], [177, \"        info = os.fstat(fd)\"], [178, \"        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:\"], [179, \"            raise RouterError(\\\"PRIVATE_INPUT_MANIFEST_NOT_PRIVATE\\\")\"], [180, \"        with os.fdopen(fd, \\\"rb\\\", closefd=False) as stream:\"]]}, {\"start\": 1060, \"end\": 1170, \"lines\": [[1060, \"            row = db.execute(\\\"SELECT * FROM jobs WHERE request_id=?\\\", (record[\\\"request_id\\\"],)).fetchone()\"], [1061, \"            if row is None or (row[\\\"provider\\\"], row[\\\"account\\\"], row[\\\"digest\\\"]) != (record[\\\"provider\\\"], record[\\\"account\\\"], record[\\\"digest\\\"]):\"], [1062, \"                raise RouterError(\\\"IMMUTABLE_BINDING_CONFLICT\\\")\"], [1063, \"            current = json.loads(row[\\\"data\\\"])\"], [1064, \"            if row[\\\"state\\\"] != \\\"PLANNED\\\":\"], [1065, \"                return current\"], [1066, \"            if current.get(\\\"effects\\\"):\"], [1067, \"                raise RouterError(\\\"PLANNED_JOB_HAS_EFFECTS\\\")\"], [1068, \"            expired = row[\\\"lease_until\\\"] <= time.time()\"], [1069, \"            current[\\\"state\\\"] = \\\"EXPIRED\\\" if expired else \\\"PREPARING\\\"\"], [1070, \"            current[\\\"updated_at\\\"] = now()\"], [1071, \"            current.setdefault(\\\"events\\\", []).append({\\\"at\\\": now(), \\\"event\\\": \\\"unexecuted_plan_expired\\\" if expired else \\\"execution_claimed\\\"})\"], [1072, \"            db.execute(\\\"UPDATE jobs SET state=?,data=? WHERE request_id=?\\\", (current[\\\"state\\\"], canonical(current).decode(), current[\\\"request_id\\\"]))\"], [1073, \"        return current\"], [1074, \"\"], [1075, \"    def job_dir(self, request_id):\"], [1076, \"        return private_dir(self.jobs / digest(request_id.encode()))\"], [1077, \"\"], [1078, \"    def request_lock(self, request_id):\"], [1079, \"        return locked(self.locks / (\\\"request-\\\" + digest(request_id.encode()) + \\\".lock\\\"), timeout=1)\"], [1080, \"\"], [1081, \"    def account_lock(self, provider, account, *, timeout=120):\"], [1082, \"        return locked(self.locks / (\\\"account-\\\" + digest((provider + \\\":\\\" + account).encode()) + \\\".lock\\\"), timeout=timeout)\"], [1083, \"\"], [1084, \"\"], [1085, \"class Router:\"], [1086, \"    def __init__(self, home=None, state=None, launcher=None):\"], [1087, \"        self.home = Path(home or Path.home()).absolute()\"], [1088, \"        self.store = Store(state or self.home / \\\".local/state/hepta-compute\\\")\"], [1089, \"        self.launcher = launcher or Launcher(self.home)\"], [1090, \"\"], [1091, \"    def accounts(self, provider=None, account=None):\"], [1092, \"        result = []\"], [1093, \"        for name in PROVIDERS:\"], [1094, \"            if provider and name != provider:\"], [1095, \"                continue\"], [1096, \"            path = self.home / \\\".config\\\" / (\\\"hepta-\\\" + name) / \\\"accounts.json\\\"\"], [1097, \"            try:\"], [1098, \"                data = json.loads(path.read_text())\"], [1099, \"            except (OSError, ValueError):\"], [1100, \"                raise RouterError(\\\"ACCOUNT_CONFIGURATION_UNAVAILABLE\\\", {\\\"provider\\\": name}) from None\"], [1101, \"            entries = data.get(\\\"accounts\\\")\"], [1102, \"            if not isinstance(entries, dict):\"], [1103, \"                raise RouterError(\\\"ACCOUNT_CONFIGURATION_INVALID\\\", {\\\"provider\\\": name})\"], [1104, \"            default = data.get(\\\"default_account\\\")\"], [1105, \"            ordered = sorted(entries, key=lambda key: (key != default, key != \\\"qiqian\\\", key))\"], [1106, \"            for alias in ordered:\"], [1107, \"                if account and account != alias:\"], [1108, \"                    continue\"], [1109, \"                if not SAFE_ID.fullmatch(alias):\"], [1110, \"                    raise RouterError(\\\"INVALID_ACCOUNT_ALIAS\\\")\"], [1111, \"                result.append((name, alias))\"], [1112, \"        if not result:\"], [1113, \"            raise RouterError(\\\"ACCOUNT_NOT_CONFIGURED\\\")\"], [1114, \"        return result\"], [1115, \"\"], [1116, \"    def probe(self, provider, account, accelerator, wall_seconds, request_id):\"], [1117, \"        result = {\\\"provider\\\": provider, \\\"account\\\": account, \\\"observed_at\\\": now(), \\\"authenticated\\\": False,\"], [1118, \"                  \\\"ready\\\": False, \\\"blockers\\\": [], \\\"resource\\\": {\\\"accelerator\\\": accelerator}}\"], [1119, \"        try:\"], [1120, \"            with self.store.account_lock(provider, account, timeout=0):\"], [1121, \"                # Detect a live mutation, but do not hold the lock during read-only probes.\"], [1122, \"                pass\"], [1123, \"            if provider == \\\"colab\\\":\"], [1124, \"                inv = self.launcher.call(provider, account, [\\\"manage\\\", \\\"inventory\\\"])\"], [1125, \"                result[\\\"authenticated\\\"] = inv.get(\\\"account\\\", {}).get(\\\"status\\\") == \\\"authorized\\\"\"], [1126, \"                result[\\\"account_identity_sha256\\\"] = account_identity(provider, inv.get(\\\"account\\\", {}))\"], [1127, \"                eligibility = inv.get(\\\"eligibility\\\", {})\"], [1128, \"                assignments = inv.get(\\\"assignments\\\", {})\"], [1129, \"                kind = \\\"DEFAULT\\\" if accelerator == \\\"cpu\\\" else \\\"GPU\\\"\"], [1130, \"                model = \\\"NONE\\\" if accelerator == \\\"cpu\\\" else accelerator\"], [1131, \"                eligible = eligibility.get(\\\"status\\\") == \\\"available\\\" and any(\"], [1132, \"                    x.get(\\\"variant\\\") == kind and x.get(\\\"accelerator\\\") == model and x.get(\\\"shape\\\") == \\\"STANDARD\\\"\"], [1133, \"                    and x.get(\\\"eligible\\\") is True for x in eligibility.get(\\\"runtime_specs\\\", []))\"], [1134, \"                result[\\\"resource\\\"].update(eligible=eligible, eligibility_evidence=\\\"public_runtime_specs_eligible_true\\\" if eligible else None)\"], [1135, \"                if not eligible:\"], [1136, \"                    result[\\\"blockers\\\"].append(\\\"RESOURCE_NOT_ELIGIBLE\\\")\"], [1137, \"                result[\\\"active_runtime_count\\\"] = len(assignments.get(\\\"runtimes\\\", [])) if assignments.get(\\\"status\\\") == \\\"available\\\" else None\"], [1138, \"                if assignments.get(\\\"status\\\") != \\\"available\\\":\"], [1139, \"                    result[\\\"blockers\\\"].append(\\\"ASSIGNMENTS_UNKNOWN\\\")\"], [1140, \"                elif result[\\\"active_runtime_count\\\"]:\"], [1141, \"                    result[\\\"blockers\\\"].append(\\\"EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING\\\")\"], [1142, \"                readiness = self.launcher.call(provider, account, [\\\"manage\\\", \\\"readiness\\\"])\"], [1143, \"                result[\\\"profile_binding_ready\\\"] = readiness.get(\\\"job_profile_supported\\\") is True\"], [1144, \"                result[\\\"allocation_blockers\\\"] = [\"], [1145, \"                    {k: item.get(k) for k in (\\\"key\\\", \\\"phase\\\", \\\"error_code\\\") if item.get(k) is not None}\"], [1146, \"                    for item in readiness.get(\\\"allocation_blockers\\\", [])]\"], [1147, \"                if readiness.get(\\\"can_create\\\") is not True:\"], [1148, \"                    result[\\\"blockers\\\"].append(\\\"ALLOCATION_ADAPTER_NOT_READY\\\")\"], [1149, \"                if not result[\\\"profile_binding_ready\\\"]:\"], [1150, \"                    result[\\\"blockers\\\"].append(\\\"JOB_PROFILE_BINDING_UNAVAILABLE\\\")\"], [1151, \"            else:\"], [1152, \"                quota = self.launcher.call(provider, account, [\\\"batch\\\", \\\"quota\\\"])\"], [1153, \"                result[\\\"authenticated\\\"] = quota.get(\\\"account\\\", {}).get(\\\"authenticated\\\") is True\"], [1154, \"                result[\\\"account_identity_sha256\\\"] = account_identity(provider, quota.get(\\\"account\\\", {}))\"], [1155, \"                raw = quota.get(\\\"raw_quota\\\", {})\"], [1156, \"                gpu = raw.get(\\\"gpuQuota\\\", raw.get(\\\"gpu_quota\\\"))\"], [1157, \"                if not isinstance(gpu, dict):\"], [1158, \"                    raise RouterError(\\\"QUOTA_SCHEMA_INVALID\\\")\"], [1159, \"                remaining = max(0.0, duration(gpu.get(\\\"totalTimeAllowed\\\", 0)) - duration(gpu.get(\\\"timeUsed\\\", \\\"0s\\\")) - duration(gpu.get(\\\"timeReserved\\\", \\\"0s\\\")))\"], [1160, \"                result[\\\"resource\\\"].update(remaining_seconds=remaining, eligible=accelerator == \\\"cpu\\\" or remaining >= wall_seconds)\"], [1161, \"                if accelerator != \\\"cpu\\\" and remaining < wall_seconds:\"], [1162, \"                    result[\\\"blockers\\\"].append(\\\"INSUFFICIENT_ACCOUNT_QUOTA\\\")\"], [1163, \"                readiness = self.launcher.call(provider, account, [\\\"batch\\\", \\\"readiness\\\", \\\"--request-id\\\", request_id])\"], [1164, \"                result[\\\"submission_ready\\\"] = readiness.get(\\\"ready\\\") is True\"], [1165, \"                result[\\\"notebook_scope_ready\\\"] = readiness.get(\\\"inventory_verified\\\", readiness.get(\\\"ready\\\")) is True\"], [1166, \"                result[\\\"submission_route\\\"] = readiness.get(\\\"creation_protocol\\\", \\\"owned_inventory_legacy\\\")\"], [1167, \"                if not result[\\\"submission_ready\\\"]:\"], [1168, \"                    result[\\\"blockers\\\"].append((readiness.get(\\\"error\\\") or {}).get(\\\"code\\\", \\\"NOTEBOOK_PREFLIGHT_FAILED\\\"))\"], [1169, \"            if not result[\\\"authenticated\\\"]:\"], [1170, \"                result[\\\"blockers\\\"].append(\\\"AUTHORIZATION_UNVERIFIED\\\")\"]]}, {\"start\": 2100, \"end\": 2168, \"lines\": [[2100, \"                            raise RouterError(\\\"ARTIFACT_COLLECTION_LIMIT\\\")\"], [2101, \"                        files.append({\\\"name\\\": name, \\\"path\\\": str(target), \\\"bytes\\\": len(payload), \\\"sha256\\\": digest(payload)})\"], [2102, \"                record[\\\"outputs\\\"] = {\\\"directory\\\": str(directory), \\\"files\\\": files, \\\"logs\\\": logs,\"], [2103, \"                                     \\\"missing_expected_artifacts\\\": missing}\"], [2104, \"                self.store.save(record, {\\\"event\\\": \\\"artifacts_verified_and_retained\\\"})\"], [2105, \"                if record[\\\"provider\\\"] == \\\"colab\\\":\"], [2106, \"                    if self.try_retire_absent_locked(record, max_bytes=max_bytes):\"], [2107, \"                        return record\"], [2108, \"                    return self.release_after_colab_collection(record, directory)\"], [2109, \"                return self.finish_collection(record, directory)\"], [2110, \"\"], [2111, \"\"], [2112, \"def parser():\"], [2113, \"    p = argparse.ArgumentParser(description=__doc__)\"], [2114, \"    p.add_argument(\\\"--state-dir\\\", type=Path, help=\\\"Private controller state (default ~/.local/state/hepta-compute)\\\")\"], [2115, \"    p.add_argument(\\\"--version\\\", action=\\\"version\\\", version=VERSION)\"], [2116, \"    commands = p.add_subparsers(dest=\\\"command\\\", required=True)\"], [2117, \"    for name in (\\\"evaluate\\\", \\\"plan\\\"):\"], [2118, \"        command = commands.add_parser(name)\"], [2119, \"        command.add_argument(\\\"--provider\\\", choices=PROVIDERS)\"], [2120, \"        command.add_argument(\\\"--account\\\")\"], [2121, \"        command.add_argument(\\\"--accelerator\\\", choices=(\\\"T4\\\", \\\"cpu\\\"), default=\\\"T4\\\")\"], [2122, \"        command.add_argument(\\\"--timeout\\\", type=int, default=120, help=\\\"Required bounded compute duration, in seconds\\\")\"], [2123, \"        command.add_argument(\\\"--json\\\", action=\\\"store_true\\\", help=\\\"JSON is always emitted; retained for explicit machine use\\\")\"], [2124, \"        if name == \\\"plan\\\":\"], [2125, \"            command.add_argument(\\\"--request-id\\\", required=True)\"], [2126, \"            command.add_argument(\\\"--source\\\", type=Path, required=True)\"], [2127, \"            command.add_argument(\\\"--artifact\\\", action=\\\"append\\\", default=[])\"], [2128, \"            command.add_argument(\\\"--private-input-manifest\\\", type=Path, help=\\\"Complete task-owned private input manifest; never inline payload chunks\\\")\"], [2129, \"            command.add_argument(\\\"--colab-resource-profile\\\", choices=(resources.PUBLIC_ML, resources.PRIVATE_CPU600, resources.PRIVATE_OWNED_ENCODER),\"], [2130, \"                                 help=\\\"Closed public-ML, private CPU600 or independent owned-provider1560 resource contract\\\")\"], [2131, \"            command.add_argument(\\\"--colab-private-inputs-v1\\\", action=\\\"store_true\\\",\"], [2132, \"                                 help=\\\"Explicit versioned CPU/60s private-file and child-process contract\\\")\"], [2133, \"            command.add_argument(\\\"--colab-private-inputs-cpu600-v1\\\", action=\\\"store_true\\\",\"], [2134, \"                                 help=\\\"Independent private CPU600/16GiB-AS contract; requires its named resource profile\\\")\"], [2135, \"            command.add_argument(\\\"--colab-private-owned-encoder-v1\\\", action=\\\"store_true\\\",\"], [2136, \"                                 help=\\\"Independent owned public-provider preparation900 + unchanged private science600; parent1560\\\")\"], [2137, \"            command.add_argument(\\\"--internet\\\", action=\\\"store_true\\\", help=\\\"Explicit Kaggle internet access, frozen in the task intent\\\")\"], [2138, \"            for kind in INPUT_REFERENCE_KINDS:\"], [2139, \"                command.add_argument(\\\"--\\\" + kind + \\\"-source\\\", action=\\\"append\\\", default=[])\"], [2140, \"    for name in (\\\"execute\\\", \\\"inspect\\\", \\\"collect\\\", \\\"retire-private-stage-absent\\\"):\"], [2141, \"        command = commands.add_parser(name)\"], [2142, \"        command.add_argument(\\\"--request-id\\\", required=True)\"], [2143, \"        if name == \\\"collect\\\":\"], [2144, \"            command.add_argument(\\\"--max-bytes\\\", type=int, default=64 * 1024 * 1024)\"], [2145, \"    return p\"], [2146, \"\"], [2147, \"\"], [2148, \"def main(argv=None):\"], [2149, \"    os.umask(0o077)\"], [2150, \"    args = parser().parse_args(argv)\"], [2151, \"    try:\"], [2152, \"        router = Router(state=args.state_dir)\"], [2153, \"        if args.command == \\\"evaluate\\\":\"], [2154, \"            out = router.evaluate(provider=args.provider, account=args.account, accelerator=args.accelerator, wall_seconds=args.timeout)\"], [2155, \"        elif args.command == \\\"plan\\\":\"], [2156, \"            out = router.plan(args.request_id, args.source, provider=args.provider, account=args.account,\"], [2157, \"                              accelerator=args.accelerator, wall_seconds=args.timeout, artifacts=args.artifact,\"], [2158, \"                              internet=args.internet, dataset_sources=args.dataset_source, kernel_sources=args.kernel_source,\"], [2159, \"                              model_sources=args.model_source, competition_sources=args.competition_source,\"], [2160, \"                              private_input_manifest=args.private_input_manifest, colab_private_inputs_v1=args.colab_private_inputs_v1,\"], [2161, \"                              colab_resource_profile=args.colab_resource_profile,\"], [2162, \"                              colab_private_inputs_cpu600_v1=args.colab_private_inputs_cpu600_v1,\"], [2163, \"                               colab_private_owned_encoder_v1=args.colab_private_owned_encoder_v1)\"], [2164, \"        elif args.command == \\\"execute\\\":\"], [2165, \"            out = router.execute(args.request_id)\"], [2166, \"        elif args.command == \\\"inspect\\\":\"], [2167, \"            out = router.inspect(args.request_id)\"], [2168, \"        elif args.command == \\\"retire-private-stage-absent\\\":\"]]}]}\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "purpose": "source_routing_metadata",
+      "job_id": "1a2b02199ab-d253-2b412",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-S",
+            "-B",
+            "-c",
+            "import pathlib,hashlib,json,os\np=pathlib.Path('/home/qian-qi/.config/hepta-colab/release-map.json')\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\nwith os.fdopen(fd,'rb') as f:b=f.read(262145)\nif len(b)>262144:raise RuntimeError('map too large')\nm=json.loads(b); route=m['original_routing'] if m['schema']==3 else m\nregistry=route['job_registry'] if route['schema']==2 else route\nnames=('account_launcher.py','authorize_colab.py','manage_colab.py','hepta_colab.py','launch_authorization.py')\nresult={'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'schema':m['schema'],'routing_schema':route['schema'],'current':registry['current'],'closures':{}}\nfor role,item in [('authorize',registry['releases'][registry['current']]),('manage',route.get('control',registry['releases'][registry['current']]))]:\n result['closures'][role]={k:item[k] for k in ('directory','python','python_sha256','runner_sha256')}\n result['closures'][role]['files']={k:item['files'][k] for k in names}\nprint(json.dumps(result,sort_keys=True))"
+          ],
+          "created_unix_ms": 1798251321771,
+          "cwd": "/home/qian-qi/.hepta-colab-releases/artifact-observation-dispatch-v336r1",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2b02199ab-d253-2b412",
+          "idempotency_key": "repo-audit-compute-recovery-source-routing-map-29c21622-20261225-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b02199ab-d253-2b412",
+          "request_digest": "69e9d83ec7c39f8105fd3f9ad86960c588728f12877fef15dd08b07191dd0d4b",
+          "request_fingerprint": 7631868807707075000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2b02199ab-d253-2b412"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2b02199ab-d253-2b412"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1798251322495,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b02199ab-d253-2b412",
+        "launch_nonce": "a53fb057b12dcc0b0c6f4d2b543b5f6b",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1875,
+            "stored": 1875
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": {
+        "bytes": 1875,
+        "sha256": "73a3639049553afed0259d11a417c558dfa1c1bf123633b0dde6e7468be7c1a1",
+        "text": "{\"bytes\": 34368, \"closures\": {\"authorize\": {\"directory\": \"/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1\", \"files\": {\"account_launcher.py\": \"6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b\", \"authorize_colab.py\": \"2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9\", \"hepta_colab.py\": \"88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c\", \"launch_authorization.py\": \"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\", \"manage_colab.py\": \"a5ab4f50ff4d1d96240339b39ebc70ebcaa12792e18924d5580053106a71b2a6\"}, \"python\": \"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\", \"python_sha256\": \"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\", \"runner_sha256\": \"80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171\"}, \"manage\": {\"directory\": \"/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1\", \"files\": {\"account_launcher.py\": \"6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b\", \"authorize_colab.py\": \"2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9\", \"hepta_colab.py\": \"88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c\", \"launch_authorization.py\": \"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\", \"manage_colab.py\": \"1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1\"}, \"python\": \"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\", \"python_sha256\": \"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\", \"runner_sha256\": \"80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171\"}}, \"current\": \"private-owned-encoder-v1\", \"path\": \"/home/qian-qi/.config/hepta-colab/release-map.json\", \"routing_schema\": 2, \"schema\": 3, \"sha256\": \"a827b61cfd05f32e22048748db6ff47412a7376f530cea4e096fd0d8f43e90fd\"}\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "purpose": "manage_auth_source_rg",
+      "job_id": "1a2b0264b61-d253-2b43c",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-n",
+            "-e",
+            "def inventory",
+            "-e",
+            "def readiness",
+            "-e",
+            "authorize\\(",
+            "-e",
+            "AuthFailure",
+            "-e",
+            "preflight_keyring",
+            "-e",
+            "def _credentials",
+            "-e",
+            "AUTH_KEYRING",
+            "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py",
+            "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/hepta_colab.py"
+          ],
+          "created_unix_ms": 1798251629409,
+          "cwd": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1",
+          "env_keys": [],
+          "executable": "/usr/bin/rg",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2b0264b61-d253-2b43c",
+          "idempotency_key": "repo-audit-compute-recovery-manage-auth-source-rg-29c21622-20261225-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0264b61-d253-2b43c",
+          "request_digest": "c5962fa93ad7c107ea94d32a0cc9e61045f9934de9efbce09438d4593e706831",
+          "request_fingerprint": 14237619675861598000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2b0264b61-d253-2b43c"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2b0264b61-d253-2b43c"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1798251630186,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b0264b61-d253-2b43c",
+        "launch_nonce": "02c248a552f0c704001a203a39ff391c",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1364,
+            "stored": 1364
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": {
+        "bytes": 1364,
+        "sha256": "f3fb18babbae09c52613aaf56604709f39109a4d9f01d03a2d274fe98376e62d",
+        "text": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py:36:from authorize_colab import AuthFailure, authorize, _open_status_parent\n/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py:223:        self.account = authorize(argparse.Namespace(expected_account=expected_email,\n/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py:299:    def inventory(self):\n/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py:700:    def readiness(self):\n/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py:1190:        except AuthFailure as exc:\n/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/hepta_colab.py:947:            from authorize_colab import preflight_keyring, AuthFailure\n/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/hepta_colab.py:949:                preflight_keyring(auth)\n/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/hepta_colab.py:950:            except AuthFailure as exc:\n/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/hepta_colab.py:962:                    preflight_keyring(auth)\n/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/hepta_colab.py:963:                except AuthFailure as exc:\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "purpose": "manage_auth_source_ranges",
+      "job_id": "1a2b0279a38-d253-2b450",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-S",
+            "-B",
+            "-c",
+            "import pathlib,hashlib,json\nrequests=[{\"path\":\"/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py\",\"sha256\":\"1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1\",\"ranges\":[[210,242],[292,335],[690,741],[1174,1202]]},{\"path\":\"/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py\",\"sha256\":\"930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0\",\"ranges\":[[1169,1197]]}]\nresults=[]\nfor item in requests:\n p=pathlib.Path(item['path']);b=p.read_bytes();s=hashlib.sha256(b).hexdigest()\n if s!=item['sha256']:raise RuntimeError('source identity changed')\n lines=b.decode('utf-8').splitlines()\n results.append({'path':str(p),'bytes':len(b),'sha256':s,'ranges':[{'start':a,'end':z,'text':'\\n'.join(str(i+1)+': '+lines[i] for i in range(a-1,min(z,len(lines))))} for a,z in item['ranges']]})\nprint(json.dumps(results,ensure_ascii=False))"
+          ],
+          "created_unix_ms": 1798251715128,
+          "cwd": "/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2b0279a38-d253-2b450",
+          "idempotency_key": "repo-audit-compute-recovery-auth-source-excerpts-29c21622-20261225-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0279a38-d253-2b450",
+          "request_digest": "12c7821b0875cd28d763bc1643fdf8e2ba4eb168c58263d29278ac5f74e97dea",
+          "request_fingerprint": 1353193265665789200,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2b0279a38-d253-2b450"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2b0279a38-d253-2b450"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1798251715662,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b0279a38-d253-2b450",
+        "launch_nonce": "f380ad0f77a5282629c6a74bb9b1278c",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 12635,
+            "stored": 12635
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": {
+        "bytes": 12635,
+        "sha256": "bf2765bdbcda48193925b3b65445da63e39815f95113de10375628aaf70cabdb",
+        "text": "[{\"path\": \"/home/qian-qi/.hepta-colab-releases/private-owned-encoder-control-v1/manage_colab.py\", \"bytes\": 66542, \"sha256\": \"1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1\", \"ranges\": [{\"start\": 210, \"end\": 242, \"text\": \"210:         if previous and any(previous.get(k) != getattr(session, k)\\n211:                             for k in (\\\"endpoint\\\", \\\"kernel_id\\\", \\\"session_id\\\")):\\n212:             raise BootstrapError(\\\"SESSION_STORE_IDENTITY_CONFLICT\\\")\\n213:         sessions[session.name] = session.model_dump(mode=\\\"json\\\")\\n214:         private_write(self.state_file, sessions)\\n215: \\n216: \\n217: class Backend:\\n218:     def __init__(self, expected_email=None, quota_project=None):\\n219:         if quota_project is not None and not re.fullmatch(r\\\"[a-z][a-z0-9-]{4,28}[a-z0-9]\\\", quota_project):\\n220:             raise BootstrapError(\\\"INVALID_QUOTA_PROJECT\\\")\\n221:         self.quota_project = quota_project\\n222:         logging.disable(logging.CRITICAL)\\n223:         self.account = authorize(argparse.Namespace(expected_account=expected_email,\\n224:             non_interactive=True, open_browser=False, status_file=None), io.StringIO(), io.StringIO())\\n225:         from colab_cli.client import Client, Prod\\n226:         from google.auth.transport.requests import AuthorizedSession\\n227:         # Explicitly disable AuthorizedSession's auth retry: a mutation must\\n228:         # never be replayed automatically after an uncertain response.\\n229:         creds = cached_credentials(\\\"oauth2\\\")\\n230:         actual_account = cached_account(creds)\\n231:         if actual_account[\\\"email\\\"].casefold() != self.account[\\\"account_email\\\"].casefold():\\n232:             raise BootstrapError(\\\"AUTH_ACCOUNT_CHANGED_DURING_BOOTSTRAP\\\")\\n233:         self.session = AuthorizedSession(creds, max_refresh_attempts=0)\\n234:         os.environ[\\\"COLAB_CLI_ASSIGN_RETRIES\\\"] = \\\"0\\\"\\n235:         os.environ[\\\"COLAB_CLI_REQUEST_TIMEOUT\\\"] = \\\"45\\\"\\n236:         self.client = Client(Prod(), self.session)\\n237: \\n238:     def close(self):\\n239:         self.session.close()\\n240: \\n241:     def read_rest(self, resource):\\n242:         try:\"}, {\"start\": 292, \"end\": 335, \"text\": \"292:             return {\\\"status\\\": \\\"unavailable\\\", \\\"error_code\\\": exc.code}\\n293:         except Exception:\\n294:             return {\\\"status\\\": \\\"unavailable\\\", \\\"error_code\\\": \\\"PUBLIC_API_READ_FAILED\\\"}\\n295: \\n296:     def assignments(self):\\n297:         return self.client.list_assignments()\\n298: \\n299:     def inventory(self):\\n300:         try:\\n301:             usage = self.client.get_consumption_user_info()\\n302:             balance, rate = float(usage.paid_compute_units_balance), float(usage.consumption_rate_hourly)\\n303:             count = int(usage.assignments_count)\\n304:             if not math.isfinite(balance) or not math.isfinite(rate) or count < 0:\\n305:                 raise BootstrapError(\\\"CONSUMPTION_SCHEMA_INVALID\\\")\\n306:             consumption = {\\\"status\\\": \\\"available\\\", \\\"paid_compute_units_balance\\\": balance,\\n307:                            \\\"consumption_rate_hourly\\\": rate, \\\"assignments_count\\\": count}\\n308:         except Exception:\\n309:             consumption = {\\\"status\\\": \\\"unavailable\\\", \\\"error_code\\\": \\\"CONSUMPTION_READ_FAILED\\\"}\\n310:         try:\\n311:             assignments = {\\\"status\\\": \\\"available\\\", \\\"runtimes\\\": [assignment_projection(a) for a in self.assignments()]}\\n312:         except Exception:\\n313:             assignments = {\\\"status\\\": \\\"unavailable\\\", \\\"error_code\\\": \\\"ASSIGNMENTS_READ_FAILED\\\"}\\n314:         return {\\\"status\\\": \\\"observed\\\", \\\"account\\\": self.account, \\\"observed_at\\\": now(),\\n315:                 \\\"subscription\\\": self.read_rest(\\\"subscription\\\"),\\n316:                 \\\"eligibility\\\": self.read_rest(\\\"runtimespecs\\\"),\\n317:                 \\\"consumption\\\": consumption, \\\"assignments\\\": assignments}\\n318: \\n319:     def assign(self, notebook_hash, spec):\\n320:         from colab_cli.client import Accelerator, Shape, Variant, TooManyAssignmentsError\\n321:         # Overwrite even if a caller changed its environment after construction.\\n322:         os.environ[\\\"COLAB_CLI_ASSIGN_RETRIES\\\"] = \\\"0\\\"\\n323:         try:\\n324:             return self.client.assign(uuid.UUID(notebook_hash), Variant[spec[\\\"variant\\\"]],\\n325:                                       Accelerator[spec[\\\"accelerator\\\"]], Shape[spec[\\\"shape\\\"]])\\n326:         except TooManyAssignmentsError:\\n327:             # The pinned SDK raises this only for the allocation POST's HTTP 412.\\n328:             # That is an explicit refusal, unlike a timeout or gateway failure.\\n329:             raise AllocationRefused(\\\"ALLOCATION_REFUSED_PRECONDITION\\\") from None\\n330: \\n331:     def reconcile_assignment(self, notebook_hash, spec):\\n332:         from colab_cli.client import Accelerator, Shape, Variant, Assignment\\n333:         value = self.client._get_assignment(uuid.UUID(notebook_hash), Variant[spec[\\\"variant\\\"]],\\n334:                                             Accelerator[spec[\\\"accelerator\\\"]], Shape[spec[\\\"shape\\\"]])\\n335:         return value if isinstance(value, Assignment) else None\"}, {\"start\": 690, \"end\": 741, \"text\": \"690:             \\\"original_phase\\\": record[\\\"phase\\\"], \\\"original_error_code\\\": record.get(\\\"error_code\\\"),\\n691:             \\\"scope_sha256\\\": evidence[\\\"scope_sha256\\\"], \\\"at\\\": now(),\\n692:             \\\"historical_allocation_outcome\\\": \\\"unknown\\\", \\\"current_allocation_absence_verified\\\": True,\\n693:             \\\"original_request_must_not_be_replayed\\\": True, \\\"atomic_provider_snapshot\\\": False,\\n694:             \\\"future_allocation_impossibility_proven\\\": False, \\\"age_gate_role\\\": \\\"stability_only\\\"}\\n695:         record[\\\"phase\\\"] = \\\"allocation_absent\\\"\\n696:         record.pop(\\\"error_code\\\", None)\\n697:         validate_absence_retirement(record)\\n698:         return True\\n699: \\n700:     def readiness(self):\\n701:         \\\"\\\"\\\"Describe the authenticated adapter, not unrelated request history.\\\"\\\"\\\"\\n702:         return {\\\"status\\\": \\\"ready\\\", \\\"authorized\\\": True, \\\"can_create\\\": True,\\n703:                 \\\"job_profile_supported\\\": True, \\\"allocation_blockers\\\": [],\\n704:                 \\\"resource_profiles\\\": list(resources.NAMES)}\\n705: \\n706:     def _assignment(self, record):\\n707:         found = [a for a in self.backend.assignments() if a.endpoint == record.get(\\\"endpoint\\\")]\\n708:         if len(found) != 1:\\n709:             raise BootstrapError(\\\"FIXED_RUNTIME_NOT_FOUND\\\")\\n710:         actual = assignment_projection(found[0])\\n711:         actual.pop(\\\"endpoint\\\")\\n712:         if actual != record[\\\"requested_spec\\\"]:\\n713:             record[\\\"actual_spec\\\"] = actual\\n714:             record[\\\"phase\\\"] = \\\"allocation_mismatch\\\"\\n715:             record[\\\"error_code\\\"] = \\\"ALLOCATED_SPEC_MISMATCH\\\"\\n716:             self.journal.save(record)\\n717:             raise BootstrapError(\\\"ALLOCATED_SPEC_MISMATCH\\\")\\n718:         record[\\\"actual_spec\\\"] = actual\\n719:         return found[0]\\n720: \\n721:     def create(self, key, kind, accelerator=\\\"auto\\\", shape=\\\"standard\\\", resource_profile=resources.LEGACY):\\n722:         resource_contract = resources.contract(resource_profile)\\n723:         with self.journal.locked():\\n724:             existing = self.journal.load(key)\\n725:             intent = {\\\"kind\\\": kind, \\\"accelerator\\\": accelerator, \\\"shape\\\": shape}\\n726:             if resource_profile != resources.LEGACY:\\n727:                 intent[\\\"resource_profile\\\"] = resource_profile\\n728:             if existing:\\n729:                 record = self._record(key)\\n730:                 if resources.normalized_intent(record[\\\"intent\\\"]) != intent:\\n731:                     raise BootstrapError(\\\"REQUEST_KEY_INTENT_CONFLICT\\\")\\n732:                 # Repeating create is never another allocation or kernel POST.\\n733:                 return self._reconcile(record)\\n734:             selection = select_resource(self.backend.inventory(), kind, accelerator, shape)\\n735:             record = {\\\"schema\\\": 1, \\\"key\\\": key, \\\"intent\\\": intent,\\n736:                 \\\"resource_contract\\\": resource_contract,\\n737:                 \\\"account_email\\\": self.backend.account[\\\"account_email\\\"],\\n738:                 \\\"notebook_hash\\\": str(uuid.uuid4()), \\\"client_session_id\\\": str(uuid.uuid4()),\\n739:                 \\\"kernel_path\\\": \\\"hepta_\\\" + uuid.uuid4().hex + \\\".ipynb\\\",\\n740:                 \\\"session_name\\\": \\\"hepta-\\\" + uuid.uuid4().hex,\\n741:                 \\\"requested_spec\\\": selection[\\\"spec\\\"], \\\"selection\\\": selection,\"}, {\"start\": 1174, \"end\": 1202, \"text\": \"1174:                     elif args.command == \\\"stage-retire-absent\\\":\\n1175:                         import hepta_colab as original_adapter\\n1176:                         from stage_absence_control import retire_original_stage\\n1177:                         result = retire_original_stage(manager, args.key, args.job_id,\\n1178:                             adapter=original_adapter, manager_api=sys.modules[__name__])\\n1179:                     elif args.command == \\\"reconcile\\\":\\n1180:                         result = manager.reconcile(args.key)\\n1181:                     elif args.command == \\\"bind\\\":\\n1182:                         result = manager.bind(args.key, args.profile, args.name, args.jobs_state_dir)\\n1183:                     elif args.command in (\\\"reconcile-unstarted-absent\\\", \\\"inspect-unstarted-absent\\\"):\\n1184:                         result = manager.reconcile_unstarted_absent(args.key,\\n1185:                             observe_only=args.command == \\\"inspect-unstarted-absent\\\")\\n1186:                     elif args.command == \\\"close-unstarted\\\":\\n1187:                         result = manager.close_unstarted(args.key)\\n1188:                     else:\\n1189:                         result = manager.release(args.key, args.jobs_state_dir)\\n1190:         except AuthFailure as exc:\\n1191:             result, rc = {\\\"status\\\": \\\"authorization_required\\\", \\\"error_code\\\": exc.code}, 3\\n1192:         except (BootstrapError, resources.ResourceProfileError, stale_bound.ContractError, ContinuationError) as exc:\\n1193:             result, rc = {\\\"status\\\": \\\"blocked\\\", \\\"error_code\\\": exc.code}, 2\\n1194:         except BaseException:\\n1195:             result, rc = {\\\"status\\\": \\\"blocked\\\", \\\"error_code\\\": \\\"BOOTSTRAP_OPERATION_FAILED\\\"}, 2\\n1196:         finally:\\n1197:             if backend is not None:\\n1198:                 try:\\n1199:                     backend.close()\\n1200:                 except Exception:\\n1201:                     pass\\n1202:     print(canonical(result).decode())\"}]}, {\"path\": \"/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py\", \"bytes\": 131364, \"sha256\": \"930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0\", \"ranges\": [{\"start\": 1169, \"end\": 1197, \"text\": \"1169:             if not result[\\\"authenticated\\\"]:\\n1170:                 result[\\\"blockers\\\"].append(\\\"AUTHORIZATION_UNVERIFIED\\\")\\n1171:             result[\\\"ready\\\"] = not result[\\\"blockers\\\"]\\n1172:         except RouterError as exc:\\n1173:             result[\\\"blockers\\\"].append(exc.code)\\n1174:         result[\\\"completed_at\\\"] = now()\\n1175:         return result\\n1176: \\n1177:     def retire_private_stage_absent(self, request_id):\\n1178:         \\\"\\\"\\\"Retire the original reservation using the versioned absence proof.\\\"\\\"\\\"\\n1179:         from stage_absence_router import retire\\n1180:         return retire(self, request_id)\\n1181: \\n1182:     def retire_absent_locked(self, record, max_bytes=1024 ** 3):\\n1183:         \\\"\\\"\\\"Caller holds the original request and account locks.\\\"\\\"\\\"\\n1184:         from reservation_retirement import age_seconds, evidence_for\\n1185: \\n1186:         try:\\n1187:             evidence = evidence_for(self, record, max_bytes)\\n1188:         except (OSError, ValueError, KeyError, TypeError, AttributeError):\\n1189:             raise RouterError(\\\"RETIREMENT_EVIDENCE_UNVERIFIED\\\") from None\\n1190:         if evidence is None:\\n1191:             return False\\n1192:         if not 0 <= age_seconds(evidence[\\\"observed_at\\\"]) <= 60:\\n1193:             raise RouterError(\\\"RETIREMENT_EVIDENCE_STALE\\\")\\n1194:         record[\\\"reservation_retirement\\\"] = {\\n1195:             \\\"schema\\\": \\\"hepta-compute-reservation-retirement-v1\\\",\\n1196:             \\\"prior_state\\\": record[\\\"state\\\"], \\\"at\\\": now(), \\\"evidence\\\": evidence,\\n1197:             \\\"remote_mutation_performed\\\": False, \\\"original_request_must_not_be_replayed\\\": True,\"}]}]\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    }
+  ],
+  "failures_preserved": {
+    "relative_executable_preflight": {
+      "content": [
+        {
+          "type": "text",
+          "text": "executable `rg` must be an absolute path without parent traversal"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "original_read_timeout": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/h.process_read`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+        }
+      ],
+      "isError": true
+    },
+    "response_decoder_failure": {
+      "kind": "local_result_aggregation_SyntaxError",
+      "text": "Unexpected token 'o', \"tool call e\"... is not valid JSON",
+      "remote_execution_affected": false,
+      "raw_response_saved_before_decode": true
+    },
+    "recovery": "The original router source job was not relaunched. Only the identical stdout offset 16384 was read again, then concatenated to the original first page."
+  },
+  "privacy": "No accounts.json, credential store, tokens, private account status or browser cookies were read. The historical single-account wrapper was read as a code file, but its embedded email and full text are excluded from this public evidence; only its source identity is included. Published code, source excerpts, program help and routing code identities are retained.",
+  "no_science_or_auth": {
+    "authorization_calls": 0,
+    "readiness_or_evaluate_calls": 0,
+    "cloud_allocations": 0,
+    "kernel_submissions": 0,
+    "model_calls": 0,
+    "service_restarts": 0,
+    "credential_api_calls": 0,
+    "code_or_guard_changes": 0
+  }
+}
