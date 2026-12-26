@@ -17,6 +17,8 @@ impl AgentdProductionWriterHost {
             mutation,
             recovered_source_anchor: _,
             reconcile_cursor,
+            #[cfg(target_os = "linux")]
+            terminal_owner_claimed: _,
         } = self;
         drop((
             dispatchers,

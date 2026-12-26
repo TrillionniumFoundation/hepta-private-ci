@@ -60,6 +60,25 @@ impl PairedTrainingReadRequest {
         &self.ingress
     }
 
+    /// Read only the proposed correlation field. The caller must still rebuild
+    /// the frozen request and verify_registered before admitting any effect.
+    pub(crate) fn proposed_original_turn(&self) -> std::io::Result<String> {
+        if self.schema != SCHEMA || self.payload_json.len() > 16 * 1024 {
+            return Err(std::io::Error::other("unsupported paired training request"));
+        }
+        let payload: PreparationPayload = serde_json::from_str(&self.payload_json)?;
+        if payload.schema != "hepta.paired-learning.native-preparation.v1" {
+            return Err(std::io::Error::other("unsupported paired preparation payload"));
+        }
+        payload
+            .identity
+            .get("turn")
+            .and_then(Value::as_str)
+            .filter(|turn| !turn.is_empty() && turn.len() <= 128)
+            .map(str::to_owned)
+            .ok_or_else(|| std::io::Error::other("invalid original paired turn reference"))
+    }
+
     /// Exact correlation with the already registered Root metadata. The digest
     /// duplicates the original v2 outbox framing only for comparison with the
     /// real writer result; it never substitutes for the original authorization.

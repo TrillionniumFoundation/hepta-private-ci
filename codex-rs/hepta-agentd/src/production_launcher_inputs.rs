@@ -354,7 +354,6 @@ pub(super) fn parse(
         &[
             historical_handoff,
             learning_handoff,
-            paired_handoff,
             q24_model_handoff,
             publication_handoff,
             independent_b_handoff,
@@ -362,6 +361,7 @@ pub(super) fn parse(
         &[
             initial_deployment,
             initial_handoff,
+            paired_handoff,
             notes,
             notes_deployment,
             notes_listener,

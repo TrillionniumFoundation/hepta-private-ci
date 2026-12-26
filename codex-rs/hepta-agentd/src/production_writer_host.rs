@@ -649,6 +649,13 @@ impl AgentdProductionWriterHost {
         !self.dispatchers.is_empty() && self.grants.is_some()
     }
 
+    /// Registration alone excludes the paired read-only preparation route,
+    /// even if no grant provider has been attached to dispatch it.
+    #[cfg(target_os = "linux")]
+    pub(crate) fn has_registered_destination(&self, destination: &str) -> bool {
+        self.dispatchers.contains_key(destination)
+    }
+
     pub(crate) fn has_destination(&self, destination: &str) -> bool {
         self.dispatchers.contains_key(destination) && self.grants.is_some()
     }
