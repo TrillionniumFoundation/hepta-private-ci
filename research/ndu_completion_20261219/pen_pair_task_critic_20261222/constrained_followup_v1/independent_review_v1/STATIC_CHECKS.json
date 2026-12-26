@@ -1,0 +1,274 @@
+{
+  "schema": "hepta.pen-constrained-peer.static-review.v1",
+  "reviewer": "/root/ndu_theory_v2",
+  "source_only": true,
+  "candidate_calls": 0,
+  "target": {
+    "index": "0c19f9c3a84e30f97569278b2974f78991405c36",
+    "manifest": "3b5b70bf1b18165682e92906b1308974c35c13b5"
+  },
+  "core9_unchanged": true,
+  "source_modules": {
+    "new": 4,
+    "unchanged": 5,
+    "total_bytes": 90103
+  },
+  "exact_parent_patch": {
+    "hunks": 8,
+    "added": 117,
+    "removed": 18,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "parent_LF": true,
+    "child_LF": true
+  },
+  "finite_count_derivations": {
+    "schema": "hepta.pen-backoff.static-count-review.v1",
+    "candidate_calls": 0,
+    "actual_counts": [
+      [
+        59,
+        232
+      ],
+      [
+        230,
+        232
+      ],
+      [
+        230,
+        41
+      ],
+      [
+        144,
+        120
+      ]
+    ],
+    "uniform_second_error_numerators": [
+      191,
+      191,
+      0,
+      79
+    ],
+    "input_pin_count": 37,
+    "input_bytes": 19707891,
+    "caps_count": 37,
+    "member_caps_sum": 50814560,
+    "normal_two_pass_requests": 101629194,
+    "normal_two_pass_opens": 74,
+    "normal_block_read_calls": 206,
+    "actual_size_two_pass_read_calls": 148,
+    "calibration_only_reads": 29,
+    "full_reads": 37,
+    "calibration_gate_rows": 2048,
+    "test_gate_rows": 256,
+    "quality_rows": 2304,
+    "coefficient_terms": 6912,
+    "error_terms": 4608,
+    "controller_choices": 2304,
+    "score_words": 1152,
+    "old_score_scalar_arithmetic": 589824,
+    "old_score_argmin_comparisons": 768,
+    "saved_logit_comparisons": 52992,
+    "old_count_comparisons": 2048,
+    "operation_delta_terms": 3840
+  },
+  "parent_identity_joins": [
+    {
+      "name": "37 fixed inputs and 19707891 bytes",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "reconciliation RESULT/MANIFEST/Root-review pins",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "normal acceptance root review H identity",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "original H0 terminal observation",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "original exact stdout/stderr EOF",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "38 original files equal first/last",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "13 reconciliation sources and runtime equal",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "40 raw archive member descriptors",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "30 scientific input pins equal reconciliation",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "29 original manifest payloads retain identities",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "support manifest archive/result joined",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "support six cases and eight reports already complete",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "original negative result and known sole entry cleanup",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "no new scientific work asserted by reconciliation",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "original work summary unchanged",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "two original stream pins and sole receipt difference",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    },
+    {
+      "name": "original source first/last common 25 match; 3 admitted extras explicit",
+      "verified": true,
+      "kind": "existing_saved_JSON_identity_not_candidate_execution"
+    }
+  ],
+  "symbolic_checks": [
+    {
+      "name": "same_mu coefficients",
+      "formula": "(511*sum(delta_k)+n*delta_i,k)/(512*n)",
+      "scope": "same n=128 or n=256 and epsilon=1/512; shared exponent atoms grouped before interval signs"
+    },
+    {
+      "name": "per-output error supports",
+      "formula": "(511*sum(d)+n*max(d))/(512*n)",
+      "scope": "both errors must be <=0; moment strict gain cannot replace either hard gate"
+    },
+    {
+      "name": "CE lower",
+      "formula": "CE_new(mu)-CE_base(mu)>=-U/5 when all vertex DeltaM upper bounds <=U<0",
+      "assumptions": "eta=5, r in {0,1/2,1}, same mu, baseline M<=1, no unknown physical-cost term added"
+    },
+    {
+      "name": "constant catalogue",
+      "uniform_second_error_coefficients": [
+        "191/256",
+        "191/256",
+        "0",
+        "79/256"
+      ],
+      "feasible_weights": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "lambda": "256/79",
+      "dual_z": "exact M_baseline",
+      "per_vertex_lambda": "1/79",
+      "scope": "only constant whole-policy weights over the original four columns"
+    },
+    {
+      "name": "joint moment insufficiency",
+      "correct_vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "same_reward": "1/2",
+      "same_moment": "exp(-5/2)",
+      "different_per_output_errors": true,
+      "scope": "future fit-only per-output critic proposal; no current source change"
+    }
+  ],
+  "qualification_hand_review": {
+    "cases": 8,
+    "executed": 0,
+    "expected_work": {
+      "gate_calls": 6,
+      "vertex_rows": 15,
+      "coefficient_terms": 45,
+      "error_terms": 30,
+      "word_decode_calls": 8,
+      "choose_calls": 23,
+      "phase_guard_calls": 6
+    },
+    "status": "source/manual arithmetic reviewed; no new qualification pass asserted"
+  },
+  "required_outer_bounds": {
+    "source_runtime_first_last": true,
+    "original_Reader_full_read": true,
+    "create_only_two_freezes_with_fsync_readback": true,
+    "family_freeze_before_first_callback": true,
+    "selection_freeze_before_test_shards": true,
+    "full_input_first_last_opens": 74,
+    "full_input_first_last_requested_bytes": 101629194,
+    "normal_block_read_calls": 206,
+    "no_test_branch_logical_reads": 29,
+    "wall_seconds": null,
+    "memory_bytes": null,
+    "resource_sufficiency_proved": false
+  },
+  "exposure": {
+    "prior_test_exposed": true,
+    "quality_and_all_label_metadata_read_for_identity": true,
+    "no_cal_pass_test_shards": 0,
+    "no_fresh_holdout_claim": true
+  },
+  "late_failure": {
+    "core_completed_not_outer_completed": true,
+    "callback_attempt_consumed": true,
+    "first_error_phase_preserved": true,
+    "no_automatic_retry": true
+  },
+  "reviewed_actual_sources_only": {
+    "parent_science_completed": false,
+    "parent_quality_passed": false,
+    "parent_reconciliation_passed": true,
+    "new_cases": null,
+    "new_consumer": null,
+    "new_native_actor": null,
+    "full_physical_price": null,
+    "independent_generalization": null
+  },
+  "execution": {
+    "new_candidate": 0,
+    "new_qualification": 0,
+    "new_model": 0,
+    "H": 0,
+    "host": 0,
+    "HIA": 0,
+    "ref_updates": 0
+  }
+}
