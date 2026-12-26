@@ -350,3 +350,22 @@ def saved_rows(reader, phase, result, checker):
             row=loads(line);reader.work["JSON_documents"]+=1
             need(row.get("schema")=="hepta.pen-pair.native-row.v1"
                  and row["phase"]==phase, "fixed_original_row_schema_and_phase")
+            yield row
+            reader.work[phase+"_rows"]+=1
+    encoded=sink["footer_raw_hex"]
+    need(type(encoded) is str and 0<len(encoded)<=2*ROW_BYTES and len(encoded)%2==0
+         and all(c in "0123456789abcdef" for c in encoded), "original_footer_hex")
+    tail=bytes.fromhex(encoded);obj=loads(tail)
+    reader.work["JSON_documents"]+=1
+    need(tail.endswith(b"\n") and obj==sink["footer"] and
+         obj["schema"]=="hepta.pen-pair.native-complete.v1"
+         and obj["records"]==total and obj["phase"]==phase and
+         obj["request_sha256"]==record["request"]["sha256"], "original_complete_footer")
+    digest.update(tail);size+=len(tail)
+    observed=dict(bytes=size,sha256=digest.hexdigest())
+    need(observed==sink["delivered_stdout_pin"] and
+         observed==dict(bytes=record["receipt"]["observed_bytes"]["stdout"],
+                        sha256=record["receipt"]["observed_sha256"]["stdout"]),
+         "all_saved_shards_plus_original_footer_equal_Owner_stdout")
+    footer(SimpleNamespace(footer=obj,finished=True),checker,reader.data_sha)
+    need(checker.work==record["partial_native_work"], "full_original_saved_validation_work")
