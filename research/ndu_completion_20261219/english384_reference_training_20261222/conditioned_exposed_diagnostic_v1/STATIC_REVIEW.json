@@ -1,0 +1,203 @@
+{
+  "schema": "hepta.english384.diagnostic-static-review.v1",
+  "source_only": true,
+  "executed_candidate": false,
+  "compiled_candidate": false,
+  "H_calls": 0,
+  "host_calls": 0,
+  "model_calls": 0,
+  "normal_ref_writes": 0,
+  "deltas": [
+    {
+      "file": "ENTRY_DELTA.patch",
+      "pin": {
+        "name": "ENTRY_DELTA.patch",
+        "blob_sha": "38fec9f71b5329d8e13ed7870b2e51362bc7f6d0",
+        "bytes": 18944,
+        "sha256": "be4b8f2752813b64ef5904baf4feb66ecf7b8e4e9f2a2a2c7eba1268d5935e5e"
+      },
+      "hunks": 16,
+      "added": 102,
+      "removed": 49,
+      "forward_reverse_exact": true
+    },
+    {
+      "file": "MATERIALIZER_DELTA.patch",
+      "pin": {
+        "name": "MATERIALIZER_DELTA.patch",
+        "blob_sha": "14fbe5e1323f2f295948bac0cb70493116998b44",
+        "bytes": 6593,
+        "sha256": "7ef82ba941decfff8b0dda86bf5ae48dce4f53bc519642a6759e4763d37e507b"
+      },
+      "hunks": 6,
+      "added": 35,
+      "removed": 15,
+      "forward_reverse_exact": true
+    },
+    {
+      "file": "CORE_OUTPUT_CAP.patch",
+      "pin": {
+        "name": "CORE_OUTPUT_CAP.patch",
+        "blob_sha": "bcaa69a7c63d4dbf7793145244f4f8dad99f6a35",
+        "bytes": 473,
+        "sha256": "617319310ceea67cebc63bd04dc4415353e1496ca06a15b6a3ed2e2442d408d7"
+      },
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_reverse_exact": true
+    }
+  ],
+  "unchanged_parent_helpers": [
+    "need",
+    "error",
+    "unique",
+    "decode",
+    "canonical",
+    "pin",
+    "hex64",
+    "stamp",
+    "clock",
+    "opened",
+    "closed",
+    "synced",
+    "read_file",
+    "fsync_directory",
+    "put",
+    "persist",
+    "source_snapshot",
+    "free_observe",
+    "tick",
+    "cpu_observation",
+    "check_observer",
+    "check_original_h"
+  ],
+  "unchanged_helper_count": 22,
+  "unchanged_reference_and_math": [
+    {
+      "name": "english_pair_reference.py",
+      "blob_sha": "a9ff8ae53ab5f0810d46d86fa5069b03a964a2df",
+      "bytes": 22467,
+      "sha256": "26f0547bfcde1e753eaedac0296bc41064e480233918f0049734b923ee04810b"
+    },
+    {
+      "name": "english_pair_fit.py",
+      "blob_sha": "adef4898506466d96e14e4b4e5393aa9f29d66eb",
+      "bytes": 10797,
+      "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4"
+    },
+    {
+      "name": "english_pair_math.py",
+      "blob_sha": "b29f218ea73b73a065c147381ddf64ddbd823594",
+      "bytes": 7124,
+      "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c"
+    },
+    {
+      "name": "english384_head_export.py",
+      "blob_sha": "f60fdadfc5ea5aa283585f3f5026507b9ab64021",
+      "bytes": 5609,
+      "sha256": "f8a2af2bdbd4076b8436b1e68348be1b8f06533f6bfecb8e74ff28ba18072fc2"
+    }
+  ],
+  "new_gate_source": {
+    "name": "diagnostic_fit_admission.py",
+    "blob_sha": "7bc34497fe6c0a913b62d04a81d31579cdb44bce",
+    "bytes": 16187,
+    "sha256": "a00adc5f7724ea9c6ba96677a404be2bc46d95a4c538d839a689b6c297b2d222"
+  },
+  "new_diagnostic_source": {
+    "name": "diagnose_saved_critic.py",
+    "blob_sha": "cb4180d5ca6b9bbc24cda0e861a82ca51942e00f",
+    "bytes": 27872,
+    "sha256": "8de34dec80a94c67f61920070dd2ecbbee06307b0a6565e4c3236c7fef71ea5b"
+  },
+  "source_members": 24,
+  "python_members": 11,
+  "source_bytes": 629298,
+  "bundle": {
+    "bytes": 684567,
+    "sha256": "fc73fbc5eba6b900a1fe0da6e01a2559f3c9f33d3d5fb46ec2973451fe181735"
+  },
+  "source_freeze": {
+    "bytes": 3446,
+    "sha256": "d334517f2df9193d79dfb324c7ec6e52cb6a31dfd199664fab77ab4afb9bbf8b"
+  },
+  "source_bundle_members_exact": true,
+  "original_MF_joins": [
+    {
+      "name": "CALIBRATION_ACQUISITION.json",
+      "bytes": 23636,
+      "sha256": "19e4186e0e51988b41f3aca1fbc8408d5368e17a3e11440601092f2df788c10c",
+      "metadata_fields": 9
+    },
+    {
+      "name": "CAL_OUTPUTS.json",
+      "bytes": 134710,
+      "sha256": "16cc8d5595d8275154a087fab347234d75603509ffd0bea9aa252317510fc1b5",
+      "metadata_fields": 9
+    },
+    {
+      "name": "TEST_OUTPUTS.json",
+      "bytes": 133576,
+      "sha256": "c3aa1ed4fa7dd6bbf3ff95f0eb3556f02ed4c763c5a8045b4085121ace9d135b",
+      "metadata_fields": 9
+    },
+    {
+      "name": "CAL_COMPARISON.json",
+      "bytes": 17389,
+      "sha256": "956d5e36088f11bf83dca915b1702f88f340d911bda34099588f572657ac6a5d",
+      "metadata_fields": 9
+    },
+    {
+      "name": "TEST_COMPARISON.json",
+      "bytes": 17485,
+      "sha256": "de351c59cfca6beb8c6e210f74afd37445cd66cef312b6f8ebf9a89868259c39",
+      "metadata_fields": 9
+    },
+    {
+      "name": "CAL_TASK_SCORES.json",
+      "bytes": 1480,
+      "sha256": "5b97b0206a21492be568a9357a805edc0bdad95bf528b8521e65987557b5f5d0",
+      "metadata_fields": 9
+    },
+    {
+      "name": "PREFERENCE_Q32.json",
+      "bytes": 1083,
+      "sha256": "7fb1d31a78be6a00c636bad4e32af31d314eec5a0d193383cc84884ee4c99bb2",
+      "metadata_fields": 9
+    },
+    {
+      "name": "TASK_HEAD_left.json",
+      "bytes": 7389,
+      "sha256": "634060210033bce47302c6b1f581a28cf8653d3c6eb6b9306f4659d14f68ebf2",
+      "metadata_fields": 9
+    },
+    {
+      "name": "TASK_HEAD_right.json",
+      "bytes": 7390,
+      "sha256": "4044580266462674bf3694fb4437a2c21f02eca6261951cee4885d166d373dab",
+      "metadata_fields": 9
+    },
+    {
+      "name": "TRAINED_BUNDLE.json",
+      "bytes": 6842,
+      "sha256": "f9583ed70f4d2c8806be8946d5252c99ebabac01da3d266a080433467779d1ab",
+      "metadata_fields": 9
+    },
+    {
+      "name": "DATA_MANIFEST.json",
+      "bytes": 1285,
+      "sha256": "6f30820b501421d7414f421d1d2a3de840f184217a3c24252be53ee0a2ae1bf7",
+      "metadata_fields": 9
+    },
+    {
+      "name": "CRITIC_Q24.json",
+      "bytes": 20724,
+      "sha256": "92e78506cbccf483b922a5facb0968781f34eb45af9d4cf8ca854510fa6d3d15",
+      "metadata_fields": 9
+    },
+    {
+      "name": "TRAIN_CRITIC.json",
+      "bytes": 77958,
+      "sha256": "3a5ba2a67c2c6abb728377ca81e9373f2c7ddd62740c2ad47a5f854d50fa95fe",
+      "metadata_fields": 9
