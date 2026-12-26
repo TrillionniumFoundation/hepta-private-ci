@@ -1,0 +1,34 @@
+--- a/run_native35.py
++++ b/run_native35.py
+@@ -9,14 +9,16 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v8")
++SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v9")
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ TREE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1")
+ TARGET = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1")
+ CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+ UNIT_OUTPUT = ROOT / "unit29_v5"
+-CLI_OUTPUT = ROOT / "cli6_v8"
++CLI_OUTPUT = ROOT / "cli6_v9"
++RETAINED_CLI8_OUTPUT = ROOT / "cli6_v8"
++RETAINED_CLI8_SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v3")
+ ARTIFACT_FAILURE_OUTPUT = ROOT / "cli6_v7"
+ RECOVERY_SOURCE = ROOT / "source_artifact_recovery_v1"
+ RECOVERY_OUTPUT = ROOT / "artifact_recovery_v1"
+@@ -26,7 +28,7 @@
+ RETAINED_SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v1")
+ FAILED_CLI_OUTPUT = ROOT / "cli6_v5"
+ V5_FREEZE_SHA256 = "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+-SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v3")
++SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v4")
+ FAILED_OUTPUT = ROOT / "unit29_v3"
+ V16_OUTPUT = OLD_SOURCE.parent / "validation_run_v1"
+ C01_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/probe_run_v1")
+@@ -122,21 +124,22 @@
+ }
+ RUNTIME_NAMES = {"run_native35.py", "native35_install.py", "native35_tests.py", "native35_disk.py",
+                  "native35_proc.py", "owned_command.py", "SOURCE_TARGET_MAP.json",
