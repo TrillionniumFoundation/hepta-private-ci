@@ -13,6 +13,8 @@ use super::guarded_header;
 use super::header;
 use super::replay_journal;
 use crate::AnchorWitnessStore;
+use crate::CellKernelV1;
+use crate::SparseConfig;
 use crate::CellDecisionReceiptV1;
 use crate::CellExecutionError;
 use crate::CellGenerationCurrentV1;
@@ -27,9 +29,9 @@ use crate::journal_lock::LockedFile;
 
 /// An immutable observation of the state at the original witness's head.
 /// Neither the view nor returned data authorizes inference or mutation.
-pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore> {
+pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore, K: CellKernelV1 = SparseConfig> {
     _file: LockedFile,
-    owner: CellPartitionOwnerV1,
+    owner: CellPartitionOwnerV1<K>,
     witness: W,
     head: JournalAnchor,
     current: Option<(
@@ -38,7 +40,7 @@ pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore> {
     )>,
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
     /// Open an existing regular file with an authenticated, independent witness
     /// supplied by its host. A shared lock excludes the journal writer. Empty
     /// journals and incomplete or unwitnessed tails require the original owner;
@@ -46,33 +48,18 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     pub fn open(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         Self::open_inner(file, witness, specs, max_records, /*current*/ None)
     }
 
-    /// Read an exactly acknowledged guarded journal while retaining the
-    /// current shared lock and fresh independent witness check on every read.
-    pub fn open_guarded(
-        file: File,
-        witness: W,
-        specs: Vec<CellJournalPartitionV1>,
-        max_records: usize,
-        binding: CellGenerationOwnerBindingV1,
-        current: Arc<dyn CellGenerationCurrentV1>,
-    ) -> Result<Self, CellExecutionError> {
-        check_guarded_partition(&specs, &binding)?;
-        current
-            .check_current(&binding)
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        Self::open_inner(file, witness, specs, max_records, Some((current, binding)))
-    }
+
 
     fn open_inner(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
         current: Option<(
             Arc<dyn CellGenerationCurrentV1>,
@@ -94,7 +81,20 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
             .current()
             .map_err(|_| CellExecutionError::OwnerUnavailable)?
             .ok_or(CellExecutionError::AcknowledgedHistoryMissing)?;
-        let replayed = replay_journal(&mut file, &header, &specs, max_records, Some(head))?;
+        // This V1 view accepts ordinary CJ03 and its explicitly guarded CJ04
+        // profile. Heterogeneous CJ04 requires its complete owner and exact
+        // admission table; this view must not silently expose a subset.
+        let replayed = replay_journal(
+            &mut file,
+            &header,
+            &specs,
+            &[],
+            max_records,
+            Some(head),
+            /*split_descriptor*/ None,
+            current.is_some(),
+            &super::JournalReplayV1::ordinary(),
+        )?;
         if !replayed.complete || replayed.head != Some(head) {
             return Err(if current.is_some() {
                 CellExecutionError::AcknowledgedHistoryMissing
@@ -113,7 +113,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
         Ok(readback)
     }
 
-    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
+    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
         let snapshot = self.owner.snapshot(scope)?;
         self.require_current()?;
         Ok(snapshot)
@@ -135,7 +135,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     pub fn pending_inference(
         &self,
         scope: &CellScopeV1,
-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
+    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
         let pending = self.owner.pending_inference(scope)?;
         self.require_current()?;
         Ok(pending)
@@ -156,5 +156,24 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
                 .map_err(|_| CellExecutionError::OwnerUnavailable)?;
         }
         Ok(())
+    }
+}
+
+impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
+    /// Read an exactly acknowledged guarded journal while retaining the
+    /// current shared lock and fresh independent witness check on every read.
+    pub fn open_guarded(
+        file: File,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1>,
+        max_records: usize,
+        binding: CellGenerationOwnerBindingV1,
+        current: Arc<dyn CellGenerationCurrentV1>,
+    ) -> Result<Self, CellExecutionError> {
+        check_guarded_partition(&specs, &binding)?;
+        current
+            .check_current(&binding)
+            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+        Self::open_inner(file, witness, specs, max_records, Some((current, binding)))
     }
 }

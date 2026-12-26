@@ -79,6 +79,7 @@ async fn run_composed_with_shutdown(
     shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
     mut memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
 ) -> Result<(), AgentdError> {
+    config.require_intelligence_composition()?;
     #[cfg(target_os = "linux")]
     config.require_root_learning_assembled()?;
     let compaction_recovery = config.take_compaction_recovery_runtime();

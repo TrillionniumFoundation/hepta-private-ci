@@ -832,3 +832,6 @@ mod complete_withdrawal_tests;
 mod drain;
 #[path = "owner_revocation_tests.rs"]
 mod revocation_tests;
+
+#[path = "cell_parameter_closure_tests.rs"]
+mod parameter_closure;

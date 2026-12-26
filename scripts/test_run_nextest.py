@@ -107,6 +107,87 @@ class FilterMetadataStrategyTests(unittest.TestCase):
             self.assertFalse((Path(directory) / "rejected").exists())
 
 
+    def test_hash_partition_inventory_keeps_full_scope_and_existing_v8_feature(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for feature in ([], ["--features", "codex-v8-poc/sandbox"]):
+                for index in range(1, 5):
+                    selectors = ["--locked", "--workspace", *feature]
+                    args = [*selectors, "--partition", f"hash:{index}/4"]
+                    output = Path(directory) / f"{bool(feature)}-{index}.json"
+                    with self.subTest(args=args), patch.object(RUNNER, "invoke", return_value=0) as invoke:
+                        self.assertEqual(RUNNER.planned_inventory(output, args), 0)
+                        self.assertEqual(invoke.call_args.args[0], selectors)
+                        self.assertEqual(invoke.call_args.args[1],
+                            ["list", "--list-type", "binaries-only", "--message-format", "json"])
+                        self.assertEqual(args[-2:], ["--partition", f"hash:{index}/4"])
+
+    def test_hash_partition_inventory_rejects_malformed_or_narrowed_scope(self):
+        rejected = [
+            ["--locked", "-p", "consumer", "--partition", "hash:1/4"],
+            ["--locked", "--workspace", "--partition", "hash:0/4"],
+            ["--locked", "--workspace", "--partition", "hash:4/2"],
+            ["--locked", "--workspace", "--partition", "hash:1/1"],
+            ["--locked", "--workspace", "--partition", "hash:1/5"],
+            ["--locked", "--workspace", "--partition", "count:1/4"],
+            ["--locked", "--workspace", "--partition", "hash:1/4", "--partition", "hash:2/4"],
+            ["--locked", "--workspace", "--partition"],
+            ["--locked", "--workspace", "--partition=hash:1/4"],
+            ["--locked", "--workspace", "--features", "other", "--partition", "hash:1/4"],
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "rejected.json"
+            for args in rejected:
+                with self.subTest(args=args), self.assertRaises(ValueError):
+                    RUNNER.planned_inventory(output, args)
+                self.assertFalse(output.exists())
+
+    def test_native_planner_keeps_hash_partition_on_actual_test_command(self):
+        import json
+        from scripts import hepta_ci_native_binaries as native
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            checkout = root / "checkout"
+            target = root / "target"
+            checkout.mkdir()
+            target.mkdir()
+            harness = target / "original-test"
+            harness.write_bytes(b"unit-test executable fixture")
+            harness.chmod(0o755)
+            inventory = {
+                "rust-build-meta": {"target-directory": str(target), "non-test-binaries": {}},
+                "rust-binaries": {"original-test": {"binary-path": str(harness)}},
+            }
+            actual = []
+            stages = []
+            command = ["just", "test", "--locked", "--workspace", "--features",
+                       "codex-v8-poc/sandbox", "--partition", "hash:2/4"]
+            def process(argv, **kwargs):
+                actual.append(argv)
+                if argv[:3] == ["cargo", "nextest", "list"]:
+                    kwargs["stdout"].write(json.dumps(inventory).encode())
+                    return 0
+                self.assertEqual(argv[:3], ["cargo", "nextest", "run"])
+                return 17
+            def stage(_root, _tested, argv, _record, _environment):
+                stages.append(argv)
+                if argv[:2] == ["just", "test-planned-binaries"]:
+                    return RUNNER.planned_inventory(argv[2], argv[3:])
+                self.assertEqual(argv, command)
+                return RUNNER.run(argv[2:])
+            with (
+                patch.object(native, "stage", side_effect=stage),
+                patch.object(RUNNER.subprocess, "call", side_effect=process),
+                patch.dict(os.environ, {}, clear=True),
+            ):
+                status = native.run_planned_tests(checkout, command, "a" * 40, root / "run.json")
+            self.assertEqual(status, 17)
+            self.assertEqual(stages[0][3:], command[2:])
+            self.assertEqual(stages[1], command)
+            self.assertEqual(actual[0], ["cargo", "nextest", "list", "--list-type",
+                "binaries-only", "--message-format", "json", "--locked", "--workspace",
+                "--features", "codex-v8-poc/sandbox"])
+            self.assertEqual(actual[1], ["cargo", "nextest", "run", "--no-fail-fast", *command[2:]])
+
 @unittest.skipUnless(
     shutil.which("cargo") and shutil.which("cargo-nextest"),
     "requires Cargo and nextest",

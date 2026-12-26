@@ -28,12 +28,32 @@ impl AgentdIntelligenceProductRunnerV1 {
     pub(super) async fn prepare_with_run_fence_profile(
         &self,
         request: CanonicalIntelligenceRunRequestV1,
-        mut inputs: AgentdIntelligenceOwnerInputsV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
         run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
         profile: EvaluationInputV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_with_run_fence_profile_cell(
+            request, inputs, generation, fence_digest, run_start, profile, None,
+        )
+        .await
+        .map(|(outcome, _)| outcome)
+    }
+
+    pub(super) async fn prepare_with_run_fence_profile_cell(
+        &self,
+        request: CanonicalIntelligenceRunRequestV1,
+        mut inputs: AgentdIntelligenceOwnerInputsV1,
+        generation: u64,
+        fence_digest: String,
+        run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
+        profile: EvaluationInputV1,
+        mut cell: Option<super::cell_runner::CellRunWindowV1>,
+    ) -> Result<
+        (AgentdIntelligenceProductOutcomeV1, Option<crate::AgentdCellScoredPolicyV1>),
+        AgentdIntelligenceProductError,
+    > {
         let candidate_ids = request
             .legal_candidates
             .candidates
@@ -81,6 +101,29 @@ impl AgentdIntelligenceProductRunnerV1 {
         let authority_rollback = std::sync::Arc::clone(&self.authority_rollback);
         // Reject an untrusted signed input before admitting any blocking work.
         // Its current-owner file read belongs to the same bounded worker below.
+        if cell.is_some() && !matches!(&profile, EvaluationInputV1::Current) {
+            return Err(AgentdIntelligenceProductError::MixedEvaluationProfile);
+        }
+        let cell_evaluation = match cell.as_mut() {
+            None => None,
+            Some(window) => {
+                let prebuilt = inputs.signed_evaluation.take();
+                match window.selected_evaluation.take() {
+                    Some(port) => Some(AgentdEvaluationMaterialV1::ForSelected(port)),
+                    None => prebuilt.map(|signed| {
+                        AgentdEvaluationMaterialV1::Prebuilt(Box::new(signed))
+                    }),
+                }
+            }
+        };
+        let cell_evaluation = match cell_evaluation {
+            None => None,
+            Some(material) => {
+                let trust = self.evaluation_trust.as_ref()
+                    .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
+                Some((std::sync::Arc::clone(trust), material))
+            }
+        };
         let evidence = match profile {
             EvaluationInputV1::Current => inputs
                 .signed_evaluation
@@ -128,7 +171,11 @@ impl AgentdIntelligenceProductRunnerV1 {
                 .checked_add(Duration::from_micros(timeout_micros))
                 .ok_or(AgentdIntelligenceProductError::Clock)?,
         };
-        let (outcome, canonical_request_digest) = self
+        let worker_deadline = cell.as_ref().map_or(worker_deadline, |window| {
+            worker_deadline.min(window.deadline)
+        });
+        let cell_runtime = cell.as_ref().map(|_| tokio::runtime::Handle::current());
+        let (outcome, canonical_request_digest, cell_policy) = self
             .run_owner_work_until(worker_deadline, move || {
                 if let (Some(original), Some((entered, deadline))) =
                     (&worker_original, durable_window)
@@ -192,9 +239,42 @@ impl AgentdIntelligenceProductRunnerV1 {
                         })
                     }
                 };
+                let cell_evaluation_source = match cell_evaluation {
+                    None => None,
+                    Some((trust, material)) => {
+                        let mut oracle = FileBackedFreshnessOracleV1::new(
+                            authority_file.clone(),
+                            authority_verifier.clone(),
+                            std::sync::Arc::clone(&authority_rollback),
+                        )
+                        .with_telemetry(std::sync::Arc::clone(&worker_telemetry));
+                        let owner_id = StableId::new("learning.eval")
+                            .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
+                        let current_owner = oracle.current(&owner_id)
+                            .inspect_err(|error| worker_telemetry.record_canonical_error(error))
+                            .map_err(AgentdIntelligenceProductError::Canonical)?;
+                        Some(AgentdEvaluationSourceV1 {
+                            run_id: request.run_id.clone(),
+                            current_owner,
+                            trust,
+                            material,
+                        })
+                    }
+                };
                 let commitment_request = request.clone();
+                let inner = AgentdOwnerPortsV1::new(inputs, evaluation_session);
+                let inner = match cell {
+                    None => inner,
+                    Some(window) => inner.with_cell(
+                        window.expected_scopes,
+                        window.stage,
+                        cell_runtime.ok_or(AgentdIntelligenceProductError::CellRunBindingMismatch)?,
+                        worker_deadline,
+                        cell_evaluation_source,
+                    ),
+                };
                 let mut ports = ObservedAgentdOwnerPortsV1::new(
-                    AgentdOwnerPortsV1::new(inputs, evaluation_session),
+                    inner,
                     std::sync::Arc::clone(&worker_telemetry),
                 );
                 let mut oracle = FileBackedFreshnessOracleV1::new(
@@ -212,7 +292,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                             crate::intelligence_ingress::canonical_intelligence_request_digest_v1(
                                 &commitment_request,
                             )?;
-                        Ok((outcome, canonical_request_digest))
+                        Ok((outcome, canonical_request_digest, ports.take_cell_policy()))
                     })
                     .inspect_err(|error| worker_telemetry.record_canonical_error(error))
                     .map_err(AgentdIntelligenceProductError::Canonical)
@@ -303,7 +383,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         run_snapshot,
                         context_attachment,
                         run_start,
-                        run_start_deadline: durable_window.map(|(_, deadline)| deadline),
+                        run_start_deadline: durable_window.map(|_| worker_deadline),
                         product_qualification,
                     },
                 ));
@@ -313,15 +393,15 @@ impl AgentdIntelligenceProductRunnerV1 {
                     return Err(AgentdIntelligenceProductError::TimedOut);
                 }
                 self.telemetry.record_ready();
-                Ok(outcome)
+                Ok((outcome, cell_policy))
             }
             CanonicalRunOutcomeV1::Abstained(_) => {
                 self.telemetry.record_abstained();
-                Ok(AgentdIntelligenceProductOutcomeV1::Abstained)
+                Ok((AgentdIntelligenceProductOutcomeV1::Abstained, cell_policy))
             }
             CanonicalRunOutcomeV1::SlowPath(_) => {
                 self.telemetry.record_slow_path();
-                Ok(AgentdIntelligenceProductOutcomeV1::SlowPath)
+                Ok((AgentdIntelligenceProductOutcomeV1::SlowPath, cell_policy))
             }
         }
     }

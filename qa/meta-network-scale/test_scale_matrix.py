@@ -531,5 +531,74 @@ class ScaleMatrixTests(unittest.TestCase):
                 self.assertEqual(scale_matrix.load_strict_json(stream), record)
 
 
+    def valid_result(self):
+        return self.make_record(8, "shared_encoder")
+
+    def test_non_object_result_is_rejected_without_raising(self):
+        for value in (None, [], "result", 1, True):
+            with self.subTest(value=value):
+                self.assertEqual(
+                    scale_matrix.validate_result(value), ["result must be an object"]
+                )
+
+    def test_size_requires_an_exact_registered_integer(self):
+        for value in (True, False, 1.0, 8.0, "8", None):
+            with self.subTest(value=value):
+                result = self.valid_result()
+                result["size"] = value
+                self.assertTrue(scale_matrix.validate_result(result))
+
+    def test_required_metrics_reject_non_numeric_values(self):
+        for key in scale_matrix.REQUIRED_METRICS:
+            for value in (None, "0", True, False, [], {}):
+                with self.subTest(key=key, value=value):
+                    result = self.valid_result()
+                    result["metrics"][key] = value
+                    self.assertTrue(scale_matrix.validate_result(result))
+
+    def test_required_metrics_reject_non_finite_values(self):
+        for key in scale_matrix.REQUIRED_METRICS:
+            for value in (float("nan"), float("inf"), float("-inf")):
+                with self.subTest(key=key, value=value):
+                    result = self.valid_result()
+                    result["metrics"][key] = value
+                    self.assertTrue(scale_matrix.validate_result(result))
+
+    def test_resource_metrics_reject_negative_values(self):
+        for key in scale_matrix.REQUIRED_METRICS:
+            if key in ("task_utility", "future_window_utility"):
+                continue
+            with self.subTest(key=key):
+                result = self.valid_result()
+                result["metrics"][key] = -1
+                self.assertTrue(scale_matrix.validate_result(result))
+
+    def test_byte_and_event_counts_require_exact_integers(self):
+        for key in ("rss_bytes", "starvation_count"):
+            for value in (0.0, 1.0, 0.5):
+                with self.subTest(key=key, value=value):
+                    result = self.valid_result()
+                    result["metrics"][key] = value
+                    self.assertTrue(scale_matrix.validate_result(result))
+
+    def test_signed_utility_is_valid_and_current_bounds_reject_large_or_extra_values(self):
+        result = self.valid_result()
+        result["metrics"]["task_utility"] = -0.25
+        result["metrics"]["throughput_per_host"] = 0.5
+        self.assertEqual(scale_matrix.validate_result(result), [])
+        for key, value in (
+            ("rss_bytes", 10**400),
+            ("queue_age_ms", 10**400),
+            ("custom_metric", "not a required metric"),
+        ):
+            with self.subTest(key=key):
+                result = self.valid_result()
+                result["metrics"][key] = value
+                self.assertTrue(scale_matrix.validate_result(result))
+        result = self.valid_result()
+        result["metadata"] = {"custom": True}
+        self.assertTrue(scale_matrix.validate_result(result))
+
+
 if __name__ == "__main__":
     unittest.main()

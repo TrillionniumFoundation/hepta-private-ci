@@ -49,6 +49,15 @@ jobs:
           "$RUNNER_TEMP/codespell-venv/bin/python" -m pip install \
             --disable-pip-version-check --only-binary=:all: \
             --require-hashes -r "$RUNNER_TEMP/codespell-requirements.txt"
+      - name: Test reviewed spelling projection
+        run: '"$RUNNER_TEMP/codespell-venv/bin/python" -B -m unittest discover -s scripts/tests -p test_hepta_codespell_reviewed.py -v'
+      - name: Prepare reviewed spelling projection
+        id: reviewed
+        run: |
+          python3 -B scripts/hepta_codespell_reviewed.py \
+            --manifest scripts/codespell_reviewed.json \
+            --output-dir "$RUNNER_TEMP/codespell-reviewed" \
+            --github-output "$GITHUB_OUTPUT"
       - name: Annotate locations with typos
         uses: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42 # v1.1.0
       - name: Verify the encoded V6 numerical fixture
@@ -62,9 +71,12 @@ jobs:
           # Exact compressed archives and hash-bound fixture payloads are binary evidence.
           CODESPELL_SKIP: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./qualification/rust_consolidation_20261209/context_lease_validation/complete-evidence.tar.gz.b64,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00003.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00004.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00005.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00008.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00019.bin,./codex-rs/hepta-neuron/tests/fixtures/associative-memory/procedure.v6.json,./qualification/hcsn_differentiable/ci_baseline.json,./qualification/hcsn_regenerative/studies/s81-20261107/artifacts/suite-artifacts.zip.part-006,./qualification/cell-common-20261109-e1c98/actual-model-no-update/full/raw-all-model.tar.gz.part000,./qualification/cell-common-20261109-e1c98/actual-model-no-update/full/raw-all-model.tar.gz.part001,./qualification/cell-common-20261109-e1c98/actual-model-no-update/full/raw-all-model.tar.gz.part002,./qualification/cell-common-20261109-e1c98/actual-model-no-update/full/raw-all-model.tar.gz.part003,./qualification/cell-common-20261109-e1c98/actual-model-no-update/full/raw-all-model.tar.gz.part004,./qualification/cell-common-20261109-e1c98/actual-model-no-update/full/raw-all-model.tar.gz.part005,./qualification/cell-common-20261109-e1c98/actual-model-no-update/full/raw-all-model.tar.gz.part006,./archive/branch-convergence-20261113/historical-automation/originals/scripts/.hepta-intelligence-bootstrap/part-00,./archive/branch-convergence-20261113/historical-automation/originals/scripts/.hepta-intelligence-bootstrap/part-01,./archive/branch-convergence-20261113/historical-automation/originals/scripts/.hepta-intelligence-bootstrap/part-02,./archive/branch-convergence-20261113/historical-automation/originals/scripts/.hepta-intelligence-bootstrap/part-03,./archive/branch-convergence-20261113/historical-automation/originals/scripts/.hepta-intelligence-bootstrap/part-04,./archive/branch-convergence-20261113/historical-automation/originals/scripts/.hepta-intelligence-bootstrap/part-05,./qualification/memory-cell-mem9-causal-20261112/EVIDENCE.tar.xz.b64
           CODESPELL_CUSTODY_SKIP: ${{ steps.custody.outputs.skip }}
+          CODESPELL_REVIEWED_SKIP: ${{ steps.reviewed.outputs.skip }}
         run: |
           "$RUNNER_TEMP/codespell-venv/bin/codespell" --count \
-            --ignore-words .codespellignore --skip "${CODESPELL_SKIP},${CODESPELL_CUSTODY_SKIP}"
+            --ignore-words .codespellignore \
+            --skip "${CODESPELL_SKIP},${CODESPELL_CUSTODY_SKIP},${CODESPELL_REVIEWED_SKIP}" \
+            . "$RUNNER_TEMP/codespell-reviewed"
 
       - name: Recheck excluded archived source bytes
         if: always() && !cancelled() && steps.custody.outcome == 'success'

@@ -65,6 +65,7 @@ pub trait AgentdSource16dEvaluationInvocationProviderV1: Send + Sync {
 pub(crate) enum RegisteredIntelligenceInvocationProviderV1 {
     Current(Arc<dyn AgentdIntelligenceInvocationProviderV1>),
     Source16d(Arc<dyn AgentdSource16dEvaluationInvocationProviderV1>),
+    Cell(Arc<dyn AgentdIntelligenceInvocationProviderV1>),
 }
 
 impl RegisteredIntelligenceInvocationProviderV1 {
@@ -81,6 +82,9 @@ impl RegisteredIntelligenceInvocationProviderV1 {
         AgentdError,
     > {
         match self {
+            Self::Cell(_) => Err(AgentdError::Invalid(
+                "Cell provider requires the explicit Cell build route".to_string(),
+            )),
             Self::Current(provider) => runner
                 .build_host_invocation(Arc::clone(provider), identity, record)
                 .await
@@ -94,4 +98,10 @@ impl RegisteredIntelligenceInvocationProviderV1 {
             }
         }
     }
+}
+
+pub(crate) struct CellInvocationMaterialV1 {
+    pub(crate) scopes: crate::AgentdCanonicalCellScopesV1,
+    pub(crate) stage: crate::AgentdCanonicalCellStageV3,
+    pub(crate) selected_evaluation: Option<Box<dyn crate::AgentdSelectedEvaluationPortV1>>,
 }

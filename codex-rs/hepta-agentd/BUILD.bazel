@@ -67,6 +67,15 @@ codex_rust_crate(
         "src/dense_cell_head_test_support.rs",
         "src/dev_memory_owner_protocol.rs",
         "src/native_terminal_owners_test_support.rs",
+        "src/intelligence_product_test_fixture.rs",
+        "src/intelligence_objective_test_fixture.rs",
+        "src/intelligence_cell_scoring_test_fixture.rs",
+        "src/intelligence_evaluation_test_fixture.rs",
+        "src/intelligence_signed_test_fixture.rs",
+        "src/intelligence_authority_test_support.rs",
+        "src/intelligence_qualification_test_support.rs",
+        "//codex-rs/hepta-infer-worker-host:tests/sequence_agentd/support.rs",
+        "//codex-rs/hepta-infer-worker-host:tests/sequence_agentd/issuer.rs",
         "//codex-rs/hepta-infer-worker-host:src/final_use_issuer_test_support.rs",
     ],
     # Retain the full qualification graph. Only the two Cargo opt-in generation
@@ -516,6 +525,20 @@ exports_files(
         "src/cognitive_process_evaluation.rs",
         "src/cognitive_process_materials.rs",
         "src/cognitive_process_product_wire.rs",
+    ],
+    visibility = ["//codex-rs/hepta-infer-worker-host:__pkg__"],
+)
+
+# Shared test fixtures for the original parameter-backed Cell integrations.
+exports_files(
+    [
+        "src/intelligence_product_test_fixture.rs",
+        "src/intelligence_objective_test_fixture.rs",
+        "src/intelligence_cell_scoring_test_fixture.rs",
+        "src/intelligence_evaluation_test_fixture.rs",
+        "src/intelligence_signed_test_fixture.rs",
+        "src/intelligence_authority_test_support.rs",
+        "src/intelligence_qualification_test_support.rs",
     ],
     visibility = ["//codex-rs/hepta-infer-worker-host:__pkg__"],
 )

@@ -1409,3 +1409,16 @@ mod source16d_evaluation;
 
 #[path = "intelligence_product_qualified_tests.rs"]
 mod qualified_product;
+
+#[path = "intelligence_cell_run_start_fixture.rs"]
+mod fixture_support;
+use fixture_support::run_record;
+
+#[path = "intelligence_cell_tests.rs"]
+mod cell;
+
+#[path = "intelligence_selected_evaluation_tests.rs"]
+mod selected_evaluation;
+
+#[path = "intelligence_cell_run_start_tests.rs"]
+mod cell_run_start;

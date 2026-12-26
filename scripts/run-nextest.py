@@ -280,14 +280,24 @@ def run(args):
 def planned_inventory(output, args):
     # This entry accepts only execution_command's selectors. Ordinary `test`
     # continues to forward arbitrary nextest arguments through run unchanged.
-    selectors = args
-    if args[-2:] == ["--features", "codex-v8-poc/sandbox"]:
-        selectors = args[:-2]
+    inventory_args = args
+    test_partition = None
+    if len(args) >= 2 and args[-2] == "--partition":
+        test_partition = args[-1]
+        match = re.fullmatch(r"hash:([1-4])/([2-4])", test_partition)
+        if match is None or int(match[1]) > int(match[2]):
+            raise ValueError("native inventory requires a bounded hash partition")
+        inventory_args = args[:-2]
+    selectors = inventory_args
+    if inventory_args[-2:] == ["--features", "codex-v8-poc/sandbox"]:
+        selectors = inventory_args[:-2]
         if (
             selectors != ["--locked", "--workspace"]
             and "codex-v8-poc" not in selectors[2::2]
         ):
             raise ValueError("V8 inventory feature requires the selected V8 package")
+    if test_partition is not None and selectors != ["--locked", "--workspace"]:
+        raise ValueError("test partition requires the complete workspace inventory")
     packages = selectors[2::2]
     if selectors != ["--locked", "--workspace"] and not (
         len(selectors) >= 3
@@ -299,8 +309,9 @@ def planned_inventory(output, args):
     ):
         raise ValueError("native inventory requires the exact planner selectors")
     with Path(output).open("xb") as stream:
+        # Bind the complete Cargo graph; run() receives untouched test-ID selectors.
         return invoke(
-            args,
+            inventory_args,
             ["list", "--list-type", "binaries-only", "--message-format", "json"],
             stdout=stream,
         )

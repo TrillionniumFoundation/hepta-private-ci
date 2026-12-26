@@ -32,6 +32,9 @@ mod evaluation;
 mod evaluation_profile;
 pub use evaluation::AgentdEvaluationBindingV1;
 use evaluation::AgentdEvaluationSessionV1;
+use evaluation::AgentdEvaluationSourceV1;
+use evaluation::AgentdEvaluationMaterialV1;
+pub use evaluation::AgentdSelectedEvaluationPortV1;
 pub use evaluation::AgentdIntelligenceEvaluationError;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
@@ -249,6 +252,8 @@ pub enum AgentdIntelligenceProductError {
     InvalidAuthorityVerifier,
     InvalidWorkerPolicy,
     MixedEvaluationProfile,
+    MissingCellPolicy,
+    CellRunBindingMismatch,
     Run(crate::AgentRunError),
 }
 
@@ -288,6 +293,11 @@ mod prepare;
 mod prepared_integrity;
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+#[path = "intelligence_cell_runner.rs"]
+mod cell_runner;
+pub use cell_runner::AgentdPreparedCellRunV1;
+#[path = "intelligence_deadline.rs"]
+mod deadline;
 #[path = "intelligence_product_source16d_evaluation.rs"]
 mod source16d_evaluation;
 #[path = "intelligence_product_worker.rs"]

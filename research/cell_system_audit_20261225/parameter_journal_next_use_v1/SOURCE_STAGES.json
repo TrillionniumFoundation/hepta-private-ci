@@ -1,0 +1,1039 @@
+{
+  "compile_repair_manifest": {
+    "additions": 4,
+    "after_tracked_frontier_sha256": "1c9f348ebfa1a0c7516475fcbff9ce24e435e1134970ff3d350e0de5a9f5f7c6",
+    "before_tracked_frontier_sha256": "1b4f0964e4254a1e781e4c474f5149c82e1c276e264a2e707b61a0215650294b",
+    "deletions": 1,
+    "files": [
+      {
+        "additions": 4,
+        "after_sha256": "c67579fa8784a35ad8e9f43271831a8f3d277d2676054406a2bc15ef1096018d",
+        "before_bytes": 7091,
+        "before_sha256": "f413d0f2fad447ccb5fba5f673ee2df21cd6838cafa27afe558454bf4a14ace1",
+        "bytes": 7164,
+        "deletions": 1,
+        "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/interleaving.rs"
+      }
+    ],
+    "formatter_executed": false,
+    "observed_compile_failure": {
+      "exit_code": 101,
+      "job_id": "1a2ac485ded-d253-24a28",
+      "reason": "scope_digest returns Option<Digest32>, but checked accepts Result",
+      "reported_by": "root actual full package gate",
+      "rust_error": "E0308",
+      "tests_executed_in_failed_gate": false
+    },
+    "old_delivery_modified": false,
+    "patch_sha256": "0b889e73cab0132a8bb8dcdf30c5d5ad1e1bfc5e00f4febc9273313aa1d28f0a",
+    "previous_delivery_sha256": "c3798fb7555e5b16e9bc5c07ab9dd04ecdd9a58efb80dbe158a9127b3ca0793c",
+    "previous_final_file_map_sha256": "b27ccb9abaf6baf10fb7708227d9d03961a3e375debdd1dd841c6631b8815015",
+    "previous_stage_manifest_sha256": "b24da4bc72f42669e21bcd822e0482445c492abc5972dda39fb4c332f04453d7",
+    "requires": [
+      "B",
+      "C",
+      "D1",
+      "D2",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "G"
+    ],
+    "semantics": "Missing original withdrawal scope now returns an explicit error; no default, unwrap, Ok wrapping or fabricated digest.",
+    "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+    "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+    "stage": "H",
+    "tests_executed": false
+  },
+  "original_failed_compile_retained": {
+    "command_semantics_not_inferred_from_exit_code": true,
+    "exit": {
+      "bytes": 505,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2ac485ded-d253-24a28/exit.json",
+      "sha256": "c7e5c5bce69764a4c59f76c1dd402df764ed4b53ebfdb7ae49827ef1e5a86011"
+    },
+    "exit_witness": {
+      "bytes": 208,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2ac485ded-d253-24a28/exit.witness.json",
+      "sha256": "49b46c363241c2470136e14df80268d7127d091070270a999a4327f1c5743a2c"
+    },
+    "job_id": "1a2ac485ded-d253-24a28",
+    "reported_by_root": {
+      "rust_error": "E0308",
+      "tests_executed": false
+    },
+    "request": {
+      "bytes": 1293,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2ac485ded-d253-24a28/request.json",
+      "sha256": "64d1ab2b62f77dd98191abe47bd624876a48bf0d5ff94c516f13df820100e7bd"
+    }
+  },
+  "publication": "B+C together; H folded into F4; separate mechanical format commit",
+  "stages": [
+    {
+      "original_manifest": {
+        "additions": 301,
+        "after_tracked_frontier_sha256": "1772eac2c64807d1d870aeb8944661e770ddd6c8f6b11dc02fff4ced24377505",
+        "before_tracked_frontier_sha256": "2756c3115ee3eab87de3680d2c451fe9ed2f097f4f28861bd985b551d74422ff",
+        "deletions": 15,
+        "files": [
+          {
+            "additions": 22,
+            "after_sha256": "e00bad05f428c9836843c747887f6ef69e13f6905dc0215df22b4ed8c0dd3760",
+            "before_sha256": "09cb8f59b69e58a34dcc24a5a55f28f66453182d88a6c707c612ad7ab0834cfa",
+            "bytes": 12928,
+            "deletions": 2,
+            "path": "codex-rs/hepta-infer-worker-host/src/agentd_sequence_cell_v1.rs"
+          },
+          {
+            "additions": 79,
+            "after_sha256": "4a4ac3ccd9688b480d489422d6dcf17e654380b34e7626d87f6f2b2746d813c4",
+            "before_sha256": "61f17b720963159d03b510460350eac238f91073fb95539f338d853ef1f0d871",
+            "bytes": 9280,
+            "deletions": 12,
+            "path": "codex-rs/hepta-infer-worker-host/src/sequence_parameter_reader_v1.rs"
+          },
+          {
+            "additions": 1,
+            "after_sha256": "bd26a4aa6bdb4d03fb2ada2e58715947dd0fc6268d40d6b407bdf1c15bc76374",
+            "before_sha256": "1a71cda299dedb2ad45c50c9fdc9f14555413cf325455b7905daec3c4fcd64f0",
+            "bytes": 7798,
+            "deletions": 1,
+            "path": "codex-rs/hepta-infer-worker-host/tests/mem_credit_native/parameters.rs"
+          },
+          {
+            "additions": 195,
+            "after_sha256": "563c6f6f3e42a0210b5a24026e654cfdb8894226036c1c701a1df3131de32f50",
+            "before_sha256": null,
+            "bytes": 8216,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/tests/parameter_next_use/ordinary.rs"
+          },
+          {
+            "additions": 4,
+            "after_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+            "before_sha256": "d164c30c8d3f570a5e2f4f9aecfbee32d6edaef8a46f745c66432707578b113d",
+            "bytes": 10080,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/tests/parameter_next_use.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "a0a7f61c6d3ab799d4900acd49681b2b9df79e91ceddf08abfd80641d559d043",
+        "previous_stage_manifest_sha256": null,
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "e00bad05f428c9836843c747887f6ef69e13f6905dc0215df22b4ed8c0dd3760",
+              "before_sha256": "09cb8f59b69e58a34dcc24a5a55f28f66453182d88a6c707c612ad7ab0834cfa",
+              "frozen_after_sha256": "e00bad05f428c9836843c747887f6ef69e13f6905dc0215df22b4ed8c0dd3760",
+              "frozen_expected_before_sha256": "09cb8f59b69e58a34dcc24a5a55f28f66453182d88a6c707c612ad7ab0834cfa",
+              "path": "codex-rs/hepta-infer-worker-host/src/agentd_sequence_cell_v1.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "4a4ac3ccd9688b480d489422d6dcf17e654380b34e7626d87f6f2b2746d813c4",
+              "before_sha256": "61f17b720963159d03b510460350eac238f91073fb95539f338d853ef1f0d871",
+              "frozen_after_sha256": "4a4ac3ccd9688b480d489422d6dcf17e654380b34e7626d87f6f2b2746d813c4",
+              "frozen_expected_before_sha256": "61f17b720963159d03b510460350eac238f91073fb95539f338d853ef1f0d871",
+              "path": "codex-rs/hepta-infer-worker-host/src/sequence_parameter_reader_v1.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "bd26a4aa6bdb4d03fb2ada2e58715947dd0fc6268d40d6b407bdf1c15bc76374",
+              "before_sha256": "1a71cda299dedb2ad45c50c9fdc9f14555413cf325455b7905daec3c4fcd64f0",
+              "frozen_after_sha256": "bd26a4aa6bdb4d03fb2ada2e58715947dd0fc6268d40d6b407bdf1c15bc76374",
+              "frozen_expected_before_sha256": "1a71cda299dedb2ad45c50c9fdc9f14555413cf325455b7905daec3c4fcd64f0",
+              "path": "codex-rs/hepta-infer-worker-host/tests/mem_credit_native/parameters.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "563c6f6f3e42a0210b5a24026e654cfdb8894226036c1c701a1df3131de32f50",
+              "before_sha256": null,
+              "frozen_after_sha256": "563c6f6f3e42a0210b5a24026e654cfdb8894226036c1c701a1df3131de32f50",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-infer-worker-host/tests/parameter_next_use/ordinary.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+              "before_sha256": "d164c30c8d3f570a5e2f4f9aecfbee32d6edaef8a46f745c66432707578b113d",
+              "frozen_after_sha256": "1d0d7618197fabc814378440d653b13ab69f94ac8dbcdc3978886bcd8149cba3",
+              "frozen_expected_before_sha256": "4d5a7604c8698ea9db4dfb38c8d4f1843a84b3f21f357f314f597295afe8598c",
+              "path": "codex-rs/hepta-infer-worker-host/tests/parameter_next_use.rs",
+              "rebase": "Retain A final formatting and add only B ordinary module registration."
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_v1/candidate_b_manifest.json",
+          "original_manifest_sha256": "8d3b55172a94361516b6d4c2aaa31673e4a4faed173f2ddcf0aaadf1efd68ee7",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "b"
+        },
+        "requires": [],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "B",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "8fd423889d4bd1d71d120790f0f5b9f3c95731d794e17efcdfd97e81d1fa243f",
+      "stage": "B"
+    },
+    {
+      "original_manifest": {
+        "additions": 2,
+        "after_tracked_frontier_sha256": "5cd0a4a2017e91090e2b3624307fadd5ac859abbd1611e3b258462d329c5e2f9",
+        "before_tracked_frontier_sha256": "1772eac2c64807d1d870aeb8944661e770ddd6c8f6b11dc02fff4ced24377505",
+        "deletions": 1,
+        "files": [
+          {
+            "additions": 1,
+            "after_sha256": "8a98b9ec42045bac5d653873a8dd63497c4267980cc9b2ddaa4a37eac6c46a05",
+            "before_sha256": "e00bad05f428c9836843c747887f6ef69e13f6905dc0215df22b4ed8c0dd3760",
+            "bytes": 12927,
+            "deletions": 1,
+            "path": "codex-rs/hepta-infer-worker-host/src/agentd_sequence_cell_v1.rs"
+          },
+          {
+            "additions": 1,
+            "after_sha256": "c4316d00f7514f263a831fe980a511584287d1b6bbf3f0482c365db7bb416f2a",
+            "before_sha256": "93b5c82065a34b84a791241f164efa878f046507f6803076648750b84b3636a2",
+            "bytes": 13085,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "f3e618811b03dbc0327b46cd2ff9864cb24aeb253987a72e494f5a38836870d3",
+        "previous_stage_manifest_sha256": "6004a0565182bc9d004783f37131cc27a1ba5e21f36192bd6eb41e2c99c35e47",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "8a98b9ec42045bac5d653873a8dd63497c4267980cc9b2ddaa4a37eac6c46a05",
+              "before_sha256": "e00bad05f428c9836843c747887f6ef69e13f6905dc0215df22b4ed8c0dd3760",
+              "frozen_after_sha256": "8a98b9ec42045bac5d653873a8dd63497c4267980cc9b2ddaa4a37eac6c46a05",
+              "frozen_expected_before_sha256": "e00bad05f428c9836843c747887f6ef69e13f6905dc0215df22b4ed8c0dd3760",
+              "path": "codex-rs/hepta-infer-worker-host/src/agentd_sequence_cell_v1.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "c4316d00f7514f263a831fe980a511584287d1b6bbf3f0482c365db7bb416f2a",
+              "before_sha256": "93b5c82065a34b84a791241f164efa878f046507f6803076648750b84b3636a2",
+              "frozen_after_sha256": "c4316d00f7514f263a831fe980a511584287d1b6bbf3f0482c365db7bb416f2a",
+              "frozen_expected_before_sha256": "93b5c82065a34b84a791241f164efa878f046507f6803076648750b84b3636a2",
+              "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_c_module_visibility/manifest.json",
+          "original_manifest_sha256": "6bf56a61c3248098ec749b0e48f03d918dfc47650ef67ad8b4bbcc44f4e3f065",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "c"
+        },
+        "requires": [
+          "b"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "C",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "81559c58ec621bc0044175ae97443c9a686c28aedae843bb97a417e46292d628",
+      "stage": "C"
+    },
+    {
+      "original_manifest": {
+        "additions": 332,
+        "after_tracked_frontier_sha256": "bec50a3748ea2fb0f4b333825ff0542041f412aeb1905437a41a904142cad984",
+        "before_tracked_frontier_sha256": "5cd0a4a2017e91090e2b3624307fadd5ac859abbd1611e3b258462d329c5e2f9",
+        "deletions": 16,
+        "files": [
+          {
+            "additions": 286,
+            "after_sha256": "b5b2ab336c4efbd4595e1798c6602468ac0f6a807717be160cc6a64e3437e000",
+            "before_sha256": null,
+            "bytes": 11808,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_owners.rs"
+          },
+          {
+            "additions": 46,
+            "after_sha256": "1188387be8665d2c059a8cce257ef3ffe26da24183ca8e5dde4578505b114604",
+            "before_sha256": "913cdc25c0b9805705ae84e501dc50cf30f9507fdfa952ce5222dbc5305e5f26",
+            "bytes": 14013,
+            "deletions": 16,
+            "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "f39dc8fe2875f9ae675e94b13ad62dea08ef6962593ea38713075f745ce5c309",
+        "previous_stage_manifest_sha256": "4e39044de3d47c11593ecb1792929222814b93ebe299a67d61ae52a8df69fa2f",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "b5b2ab336c4efbd4595e1798c6602468ac0f6a807717be160cc6a64e3437e000",
+              "before_sha256": null,
+              "frozen_after_sha256": "b5b2ab336c4efbd4595e1798c6602468ac0f6a807717be160cc6a64e3437e000",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_owners.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "1188387be8665d2c059a8cce257ef3ffe26da24183ca8e5dde4578505b114604",
+              "before_sha256": "913cdc25c0b9805705ae84e501dc50cf30f9507fdfa952ce5222dbc5305e5f26",
+              "frozen_after_sha256": "1188387be8665d2c059a8cce257ef3ffe26da24183ca8e5dde4578505b114604",
+              "frozen_expected_before_sha256": "913cdc25c0b9805705ae84e501dc50cf30f9507fdfa952ce5222dbc5305e5f26",
+              "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_d_v1/candidate_d1_manifest.json",
+          "original_manifest_sha256": "beea8c5799e5ec7cbb63dd9973efad827aca305567cf4280f6d936b3882689a7",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "d1"
+        },
+        "requires": [
+          "b",
+          "c"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "D1",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "0c5425ab3fc4b7eda165d0721095752c35008ee22fe34e1ca17927b6a0f95c24",
+      "stage": "D1"
+    },
+    {
+      "original_manifest": {
+        "additions": 283,
+        "after_tracked_frontier_sha256": "0587fe4aac69bf12736863641c21b4dc05dd5456ddd2d66f541cdd8ff5a00c7f",
+        "before_tracked_frontier_sha256": "bec50a3748ea2fb0f4b333825ff0542041f412aeb1905437a41a904142cad984",
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 279,
+            "after_sha256": "917071e47e3cd8cf032106d35c8804bbdf25af882f421c4d1fc472ea4b56e9e4",
+            "before_sha256": null,
+            "bytes": 11039,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_next_use.rs"
+          },
+          {
+            "additions": 4,
+            "after_sha256": "ee2af4dd3e4b135c990e9a6906ec64b02b28d03238c3b827e24c71de27174d76",
+            "before_sha256": "8fbb3b41571efda9dacbb046c19a0397ff1ae96c913aa92755818c1d2a041ce5",
+            "bytes": 14487,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "b1d84bcaa35056c1f4487be096839456a83f018f51949cb4386a6d2a5fd56bfd",
+        "previous_stage_manifest_sha256": "b91e078ef9e5da3827eb86a07c9b2bcc8e752ace21c961850d18d4e81de4f87a",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "917071e47e3cd8cf032106d35c8804bbdf25af882f421c4d1fc472ea4b56e9e4",
+              "before_sha256": null,
+              "frozen_after_sha256": "917071e47e3cd8cf032106d35c8804bbdf25af882f421c4d1fc472ea4b56e9e4",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_next_use.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "ee2af4dd3e4b135c990e9a6906ec64b02b28d03238c3b827e24c71de27174d76",
+              "before_sha256": "8fbb3b41571efda9dacbb046c19a0397ff1ae96c913aa92755818c1d2a041ce5",
+              "frozen_after_sha256": "ee2af4dd3e4b135c990e9a6906ec64b02b28d03238c3b827e24c71de27174d76",
+              "frozen_expected_before_sha256": "8fbb3b41571efda9dacbb046c19a0397ff1ae96c913aa92755818c1d2a041ce5",
+              "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_d_v1/candidate_d2_manifest.json",
+          "original_manifest_sha256": "2fe7b504d06c4bfe231e4acdd41b4499a525b0ff7f620b7a70fad5304021165b",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "d2"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "D2",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "4d0cdf6774b2ba24160c82bf9039d620e8505eaa3c3665c38c03f293f8c393fc",
+      "stage": "D2"
+    },
+    {
+      "original_manifest": {
+        "additions": 274,
+        "after_tracked_frontier_sha256": "d231cd427ef44a45863d2d29591e922348ab3791d4f4a4a26c5b5ce8fdd871d2",
+        "before_tracked_frontier_sha256": "0587fe4aac69bf12736863641c21b4dc05dd5456ddd2d66f541cdd8ff5a00c7f",
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 274,
+            "after_sha256": "6364728508442eda28b28db99b625e8e958781a50a29b40b5a8371bfaa2942c5",
+            "before_sha256": null,
+            "bytes": 10409,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_codec.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "f2996f0bd36a97773d3a5599bccab0422cc11337cd8d97d361714f95876b37b4",
+        "previous_stage_manifest_sha256": "13497891ca4ea157607ec1f297be622c558fc16a0d03fdb51b10554c2ca92058",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "6364728508442eda28b28db99b625e8e958781a50a29b40b5a8371bfaa2942c5",
+              "before_sha256": null,
+              "frozen_after_sha256": "6364728508442eda28b28db99b625e8e958781a50a29b40b5a8371bfaa2942c5",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_codec.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_e_v1/candidate_e1_manifest.json",
+          "original_manifest_sha256": "22b7882a2b9916576c3329440afbbd3c0123af38fcf322b8605651b585ac0a2f",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "e1"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1",
+          "d2"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "E1",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "8beb84a5a1cc256fbf89bc4adfec5cd2572ab1bf1b7e5719685ea101b1274308",
+      "stage": "E1"
+    },
+    {
+      "original_manifest": {
+        "additions": 315,
+        "after_tracked_frontier_sha256": "0d88d384dcb2df4ecad1b8df73052a10132ef899f05d45249f3d45aa134d6baf",
+        "before_tracked_frontier_sha256": "d231cd427ef44a45863d2d29591e922348ab3791d4f4a4a26c5b5ce8fdd871d2",
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 311,
+            "after_sha256": "75815530fd78608559d42ea45f7933dcf07d4f592a08258d9b840aafc376285e",
+            "before_sha256": null,
+            "bytes": 11887,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_journal.rs"
+          },
+          {
+            "additions": 4,
+            "after_sha256": "d8f4cd0cec06d842e68d45c1b28fb60627915f4efa6b4585dfb4290e46b16140",
+            "before_sha256": "b90b8d6dff92080ea86727729123c8fc0f2dea22d0c16efbe552a37f549c6692",
+            "bytes": 18829,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/lib.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "0390276fd35822288761ba088c084d80f9c149a11cfe538ae48d82b065196eaa",
+        "previous_stage_manifest_sha256": "d6f267a5566c65cffc594b1fe4e800ac15c2047a67f7eb52e84d0c83083c3816",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "75815530fd78608559d42ea45f7933dcf07d4f592a08258d9b840aafc376285e",
+              "before_sha256": null,
+              "frozen_after_sha256": "75815530fd78608559d42ea45f7933dcf07d4f592a08258d9b840aafc376285e",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_journal.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "d8f4cd0cec06d842e68d45c1b28fb60627915f4efa6b4585dfb4290e46b16140",
+              "before_sha256": "b90b8d6dff92080ea86727729123c8fc0f2dea22d0c16efbe552a37f549c6692",
+              "frozen_after_sha256": "d8f4cd0cec06d842e68d45c1b28fb60627915f4efa6b4585dfb4290e46b16140",
+              "frozen_expected_before_sha256": "b90b8d6dff92080ea86727729123c8fc0f2dea22d0c16efbe552a37f549c6692",
+              "path": "codex-rs/hepta-agentd/src/lib.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_e_v1/candidate_e2_manifest.json",
+          "original_manifest_sha256": "8f254e59821360d395602119aa041ae6c1527fe1890f14ca99e7d258a0e9fd53",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "e2"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1",
+          "d2",
+          "e1"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "E2",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "093123e446432498ef1cfdc418b364de4e5a60c52a8a5c295a78449109ad3167",
+      "stage": "E2"
+    },
+    {
+      "original_manifest": {
+        "additions": 229,
+        "after_tracked_frontier_sha256": "ead990f1db037579db57da2169f12a16177b7d2cec9ade67d3da2fb52120f5cd",
+        "before_tracked_frontier_sha256": "0d88d384dcb2df4ecad1b8df73052a10132ef899f05d45249f3d45aa134d6baf",
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 3,
+            "after_sha256": "550c3bd46226499e49deadeb6a7326e13b134fc4bbbc92f90063997818104343",
+            "before_sha256": "75815530fd78608559d42ea45f7933dcf07d4f592a08258d9b840aafc376285e",
+            "bytes": 11955,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_journal.rs"
+          },
+          {
+            "additions": 134,
+            "after_sha256": "cb497c119e5054f03359e015e6dd0c1bd9952d3bd4c3df7fc486ed32a027e8a5",
+            "before_sha256": null,
+            "bytes": 5729,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_test_support.rs"
+          },
+          {
+            "additions": 92,
+            "after_sha256": "c13d6e9f0905d8c3a938b67cf80ea61d45e2b0c89f2e8d1c74242e4176700252",
+            "before_sha256": null,
+            "bytes": 4497,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "294d2f37c79700731ad1d7e875eedfa8c116be3220e0e93f86a18611b50386df",
+        "previous_stage_manifest_sha256": "d3b58e675df1c5d270817be8466eae257a9788a7a66d37a33ba11bc76fb72919",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "550c3bd46226499e49deadeb6a7326e13b134fc4bbbc92f90063997818104343",
+              "before_sha256": "75815530fd78608559d42ea45f7933dcf07d4f592a08258d9b840aafc376285e",
+              "frozen_after_sha256": "550c3bd46226499e49deadeb6a7326e13b134fc4bbbc92f90063997818104343",
+              "frozen_expected_before_sha256": "75815530fd78608559d42ea45f7933dcf07d4f592a08258d9b840aafc376285e",
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_journal.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "cb497c119e5054f03359e015e6dd0c1bd9952d3bd4c3df7fc486ed32a027e8a5",
+              "before_sha256": null,
+              "frozen_after_sha256": "cb497c119e5054f03359e015e6dd0c1bd9952d3bd4c3df7fc486ed32a027e8a5",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_test_support.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "c13d6e9f0905d8c3a938b67cf80ea61d45e2b0c89f2e8d1c74242e4176700252",
+              "before_sha256": null,
+              "frozen_after_sha256": "c13d6e9f0905d8c3a938b67cf80ea61d45e2b0c89f2e8d1c74242e4176700252",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_e_v1/candidate_e3_manifest.json",
+          "original_manifest_sha256": "325945723172e9f5e5936304529de4aa11fb81c79f9d288b4e5245c8df110035",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "e3"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1",
+          "d2",
+          "e1",
+          "e2"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "E3",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "2fea81c23083d4e1e097b1b901a0e3d79e07e1e1f0644c4e28e4da15f731dc3a",
+      "stage": "E3"
+    },
+    {
+      "original_manifest": {
+        "additions": 203,
+        "after_tracked_frontier_sha256": "bb100fb6cf76a59cdb5366d2a32765acfec4dd2992bd6c5197013d448777cd0b",
+        "before_tracked_frontier_sha256": "ead990f1db037579db57da2169f12a16177b7d2cec9ade67d3da2fb52120f5cd",
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 200,
+            "after_sha256": "f15b229f53e601b42feaefa6ec3522f450304d95fa10e7c33b9f0c2b0f3c3c9e",
+            "before_sha256": null,
+            "bytes": 9611,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_fault_tests.rs"
+          },
+          {
+            "additions": 3,
+            "after_sha256": "d6ee5742a5fbd7d28d5165b0b5a5ca074980eeb9ae03f4d9b59f971a4b78d9fa",
+            "before_sha256": "c13d6e9f0905d8c3a938b67cf80ea61d45e2b0c89f2e8d1c74242e4176700252",
+            "bytes": 4560,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "a1b7e76c27598ddb49d8fb761595486831a0625ea86c35aae2373561afd74b48",
+        "previous_stage_manifest_sha256": "f0d7198bb475924ef13bb43abf2b9f81055766bbd55c739c50cf775bd8955067",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "f15b229f53e601b42feaefa6ec3522f450304d95fa10e7c33b9f0c2b0f3c3c9e",
+              "before_sha256": null,
+              "frozen_after_sha256": "f15b229f53e601b42feaefa6ec3522f450304d95fa10e7c33b9f0c2b0f3c3c9e",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_fault_tests.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "d6ee5742a5fbd7d28d5165b0b5a5ca074980eeb9ae03f4d9b59f971a4b78d9fa",
+              "before_sha256": "c13d6e9f0905d8c3a938b67cf80ea61d45e2b0c89f2e8d1c74242e4176700252",
+              "frozen_after_sha256": "d6ee5742a5fbd7d28d5165b0b5a5ca074980eeb9ae03f4d9b59f971a4b78d9fa",
+              "frozen_expected_before_sha256": "c13d6e9f0905d8c3a938b67cf80ea61d45e2b0c89f2e8d1c74242e4176700252",
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_e_v1/candidate_e4_manifest.json",
+          "original_manifest_sha256": "a1b3e1afd4ccfb4fb57fe8985b0e351de70ba6b2da24a196cb2bf5d37deb0e26",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "e4"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1",
+          "d2",
+          "e1",
+          "e2",
+          "e3"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "E4",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "7d57b52d9de30820d6bd6f9616d9e7791556e5cfb50c5f91d110c4ad71fb37bd",
+      "stage": "E4"
+    },
+    {
+      "original_manifest": {
+        "additions": 129,
+        "after_tracked_frontier_sha256": "de08bc6417cc621b7fec9a1f3a48c063eb7caeef173ef95ba15308f2b669f785",
+        "before_tracked_frontier_sha256": "bb100fb6cf76a59cdb5366d2a32765acfec4dd2992bd6c5197013d448777cd0b",
+        "deletions": 56,
+        "files": [
+          {
+            "additions": 20,
+            "after_sha256": "c02f378cedea1228bac237e311ddd78c7989f5043d57a0e773c2fc0a751cf7d0",
+            "before_sha256": "5487d6a515d5575a802e68526179c35eaea48fc50b9c853a4b859a0850f4cfa1",
+            "bytes": 6169,
+            "deletions": 33,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_next_use.rs"
+          },
+          {
+            "additions": 53,
+            "after_sha256": "025fdb3376ad22c6a05ca3d9974b878ac3ffa56c56ff772b229b4e76c6771d18",
+            "before_sha256": null,
+            "bytes": 2179,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_read_port.rs"
+          },
+          {
+            "additions": 54,
+            "after_sha256": "3cc761676967da2d575cec386e91fcc1500cc939bdb597aedd3aee9d7ab3646b",
+            "before_sha256": "7bda0aabaddccf4a1db7c191fa98eff2114e064f5288e8e518436f4b5d350174",
+            "bytes": 11364,
+            "deletions": 23,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_reader.rs"
+          },
+          {
+            "additions": 2,
+            "after_sha256": "be4ee8378bd71af207ab7777d6777fad82093b31841fc0dd50657476cc21b22c",
+            "before_sha256": "d8f4cd0cec06d842e68d45c1b28fb60627915f4efa6b4585dfb4290e46b16140",
+            "bytes": 18955,
+            "deletions": 0,
+            "path": "codex-rs/hepta-agentd/src/lib.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "2b3399059f82a889df87d9c961e9ddcb287b413b7b179f1d36cddf15d5e0a069",
+        "previous_stage_manifest_sha256": "8b5f6918580b3c50ebf69c492170256e8cdc8869e46947e0850d7bdd25742da6",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "c02f378cedea1228bac237e311ddd78c7989f5043d57a0e773c2fc0a751cf7d0",
+              "before_sha256": "5487d6a515d5575a802e68526179c35eaea48fc50b9c853a4b859a0850f4cfa1",
+              "frozen_after_sha256": "c02f378cedea1228bac237e311ddd78c7989f5043d57a0e773c2fc0a751cf7d0",
+              "frozen_expected_before_sha256": "4899747c6bd7a2a21d2755e6a115ed8e2bbd3f43f95da866714bf5aebecaee0d",
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_next_use.rs",
+              "rebase": "A final only reformatted the two lock statements replaced by F1; F1 complete result is unchanged."
+            },
+            {
+              "after_sha256": "025fdb3376ad22c6a05ca3d9974b878ac3ffa56c56ff772b229b4e76c6771d18",
+              "before_sha256": null,
+              "frozen_after_sha256": "025fdb3376ad22c6a05ca3d9974b878ac3ffa56c56ff772b229b4e76c6771d18",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_read_port.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "3cc761676967da2d575cec386e91fcc1500cc939bdb597aedd3aee9d7ab3646b",
+              "before_sha256": "7bda0aabaddccf4a1db7c191fa98eff2114e064f5288e8e518436f4b5d350174",
+              "frozen_after_sha256": "3cc761676967da2d575cec386e91fcc1500cc939bdb597aedd3aee9d7ab3646b",
+              "frozen_expected_before_sha256": "7bda0aabaddccf4a1db7c191fa98eff2114e064f5288e8e518436f4b5d350174",
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_reader.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "be4ee8378bd71af207ab7777d6777fad82093b31841fc0dd50657476cc21b22c",
+              "before_sha256": "d8f4cd0cec06d842e68d45c1b28fb60627915f4efa6b4585dfb4290e46b16140",
+              "frozen_after_sha256": "be4ee8378bd71af207ab7777d6777fad82093b31841fc0dd50657476cc21b22c",
+              "frozen_expected_before_sha256": "d8f4cd0cec06d842e68d45c1b28fb60627915f4efa6b4585dfb4290e46b16140",
+              "path": "codex-rs/hepta-agentd/src/lib.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_f_v1/candidate_f1_manifest.json",
+          "original_manifest_sha256": "7539ab457fadd75ae9025508278a75f449f119fd4c2f036e38e4df8e44af8db4",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "f1"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1",
+          "d2",
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "F1",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "1b840ca0839eb614ed0f633b91b9692997a4d6d22e2beaddd4053206ee74ba57",
+      "stage": "F1"
+    },
+    {
+      "original_manifest": {
+        "additions": 172,
+        "after_tracked_frontier_sha256": "d2b69eb4e95c822b6ebd7068e85e1b51e6ff896de64e99076c5768759f8df27f",
+        "before_tracked_frontier_sha256": "de08bc6417cc621b7fec9a1f3a48c063eb7caeef173ef95ba15308f2b669f785",
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 172,
+            "after_sha256": "f7cd202fbdd78ac2415e4d2ae64fc3d5fe7d19427b1bec98c1434ac61a5573c9",
+            "before_sha256": null,
+            "bytes": 10646,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/support.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "e3187ec40b5b898d5215e8e264633fccd1436121a7a48c676906a42af6fddc7f",
+        "previous_stage_manifest_sha256": "111388b8c0ba00b1812c401fa61488f45d819b1cb77efb547a1cf0d63dcc74e1",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "f7cd202fbdd78ac2415e4d2ae64fc3d5fe7d19427b1bec98c1434ac61a5573c9",
+              "before_sha256": null,
+              "frozen_after_sha256": "f7cd202fbdd78ac2415e4d2ae64fc3d5fe7d19427b1bec98c1434ac61a5573c9",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/support.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_f_v1/candidate_f2_manifest.json",
+          "original_manifest_sha256": "172cda250c55ad615e1add56ecbf1ff54214c57cd4aec4ca75cd42c3da15a1c6",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "f2"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1",
+          "d2",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "f1"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "F2",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "14d233917dd9812bd4932ae16ffecb1f01c254b759ea4994ff03ec3e4e360416",
+      "stage": "F2"
+    },
+    {
+      "original_manifest": {
+        "additions": 143,
+        "after_tracked_frontier_sha256": "dc37907bd0683266f17cb78d768ef7d76f3d7a395467d90c68e63701faa1adfa",
+        "before_tracked_frontier_sha256": "d2b69eb4e95c822b6ebd7068e85e1b51e6ff896de64e99076c5768759f8df27f",
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 143,
+            "after_sha256": "a1503c244c8914c0f4dcfa9be9e8450e249d3b36140261d1b90dd725c4a2c22d",
+            "before_sha256": null,
+            "bytes": 6768,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "57bc7fe9c2a0252aef866baba5e453141d57b7ca3ca2ef72d1c22b6fae6f5610",
+        "previous_stage_manifest_sha256": "5438e9043830fd8ea9a8df65e60264407c245cf4d3e2ce60184d95639cb6d123",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "a1503c244c8914c0f4dcfa9be9e8450e249d3b36140261d1b90dd725c4a2c22d",
+              "before_sha256": null,
+              "frozen_after_sha256": "a1503c244c8914c0f4dcfa9be9e8450e249d3b36140261d1b90dd725c4a2c22d",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_f_v1/candidate_f3_manifest.json",
+          "original_manifest_sha256": "bc46e3d53bce07f0496468da28e416e169a0e40d234e086d055429a335702dd6",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "f3"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1",
+          "d2",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "f1",
+          "f2"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "F3",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "e390029422ebde756927ad2beb08547a4f5dbe76c7a43fb40dd848b4e6ba460c",
+      "stage": "F3"
+    },
+    {
+      "original_manifest": {
+        "additions": 185,
+        "after_tracked_frontier_sha256": "5926b05dc92440df2d44015ce4cf052fba73e5b2fa0f0f73526b05fa49c5c668",
+        "before_tracked_frontier_sha256": "dc37907bd0683266f17cb78d768ef7d76f3d7a395467d90c68e63701faa1adfa",
+        "deletions": 10,
+        "files": [
+          {
+            "additions": 6,
+            "after_sha256": "ffb88c570dd55dbfb6e5d3ca888f262e0d4e4b437dd0d2e1ff6053e2686042e5",
+            "before_sha256": "c02f378cedea1228bac237e311ddd78c7989f5043d57a0e773c2fc0a751cf7d0",
+            "bytes": 6322,
+            "deletions": 3,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_next_use.rs"
+          },
+          {
+            "additions": 14,
+            "after_sha256": "c0990904d8949828c8e3aee0d83995752e02275c141fd7961c9beb132277eb46",
+            "before_sha256": "3cc761676967da2d575cec386e91fcc1500cc939bdb597aedd3aee9d7ab3646b",
+            "bytes": 11842,
+            "deletions": 5,
+            "path": "codex-rs/hepta-agentd/src/cell_parameter_reader.rs"
+          },
+          {
+            "additions": 143,
+            "after_sha256": "f413d0f2fad447ccb5fba5f673ee2df21cd6838cafa27afe558454bf4a14ace1",
+            "before_sha256": null,
+            "bytes": 7091,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/interleaving.rs"
+          },
+          {
+            "additions": 20,
+            "after_sha256": "96a665a4498f841832262b94dd082ddd495a0f8176d8a09934c4a58c786c469d",
+            "before_sha256": "f7cd202fbdd78ac2415e4d2ae64fc3d5fe7d19427b1bec98c1434ac61a5573c9",
+            "bytes": 11551,
+            "deletions": 2,
+            "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/support.rs"
+          },
+          {
+            "additions": 2,
+            "after_sha256": "ef7110b65e4f951d5a10848a923be1ebe92be7d6ddaa40215af4bb04009797ce",
+            "before_sha256": "a1503c244c8914c0f4dcfa9be9e8450e249d3b36140261d1b90dd725c4a2c22d",
+            "bytes": 6841,
+            "deletions": 0,
+            "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "43b71dbc28b6b18916b947377c6a85f23665f3056d440b2742ad72f07ec7dea4",
+        "previous_stage_manifest_sha256": "6adf4cfe2bbb7d9a526bf753903e3af9e2b29549481d10905dab3e04ca0d99c6",
+        "provenance": {
+          "files": [
+            {
+              "after_sha256": "ffb88c570dd55dbfb6e5d3ca888f262e0d4e4b437dd0d2e1ff6053e2686042e5",
+              "before_sha256": "c02f378cedea1228bac237e311ddd78c7989f5043d57a0e773c2fc0a751cf7d0",
+              "frozen_after_sha256": "ffb88c570dd55dbfb6e5d3ca888f262e0d4e4b437dd0d2e1ff6053e2686042e5",
+              "frozen_expected_before_sha256": "c02f378cedea1228bac237e311ddd78c7989f5043d57a0e773c2fc0a751cf7d0",
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_next_use.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "c0990904d8949828c8e3aee0d83995752e02275c141fd7961c9beb132277eb46",
+              "before_sha256": "3cc761676967da2d575cec386e91fcc1500cc939bdb597aedd3aee9d7ab3646b",
+              "frozen_after_sha256": "c0990904d8949828c8e3aee0d83995752e02275c141fd7961c9beb132277eb46",
+              "frozen_expected_before_sha256": "3cc761676967da2d575cec386e91fcc1500cc939bdb597aedd3aee9d7ab3646b",
+              "path": "codex-rs/hepta-agentd/src/cell_parameter_reader.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "f413d0f2fad447ccb5fba5f673ee2df21cd6838cafa27afe558454bf4a14ace1",
+              "before_sha256": null,
+              "frozen_after_sha256": "f413d0f2fad447ccb5fba5f673ee2df21cd6838cafa27afe558454bf4a14ace1",
+              "frozen_expected_before_sha256": null,
+              "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/interleaving.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "96a665a4498f841832262b94dd082ddd495a0f8176d8a09934c4a58c786c469d",
+              "before_sha256": "f7cd202fbdd78ac2415e4d2ae64fc3d5fe7d19427b1bec98c1434ac61a5573c9",
+              "frozen_after_sha256": "96a665a4498f841832262b94dd082ddd495a0f8176d8a09934c4a58c786c469d",
+              "frozen_expected_before_sha256": "f7cd202fbdd78ac2415e4d2ae64fc3d5fe7d19427b1bec98c1434ac61a5573c9",
+              "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/support.rs",
+              "rebase": null
+            },
+            {
+              "after_sha256": "ef7110b65e4f951d5a10848a923be1ebe92be7d6ddaa40215af4bb04009797ce",
+              "before_sha256": "a1503c244c8914c0f4dcfa9be9e8450e249d3b36140261d1b90dd725c4a2c22d",
+              "frozen_after_sha256": "ef7110b65e4f951d5a10848a923be1ebe92be7d6ddaa40215af4bb04009797ce",
+              "frozen_expected_before_sha256": "a1503c244c8914c0f4dcfa9be9e8450e249d3b36140261d1b90dd725c4a2c22d",
+              "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs",
+              "rebase": null
+            }
+          ],
+          "original_manifest": "/workspace/scratch/fcf2ff80ef6d/mem_adoption_20261225/delivery_f4_v1/candidate_f4_manifest.json",
+          "original_manifest_sha256": "bbd6f0bf807a04678aa4543abf6597f9219ae0ae53d895b68bc2160c18f83bfc",
+          "preserved_ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+          "stage": "f4"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1",
+          "d2",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "f1",
+          "f2",
+          "f3"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "F4",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "4068ab1307107a9ef59893bb7dc3f3ff26d5587903fec276dbde0d4df8d91f31",
+      "stage": "F4"
+    },
+    {
+      "original_manifest": {
+        "additions": 104,
+        "after_tracked_frontier_sha256": "1b4f0964e4254a1e781e4c474f5149c82e1c276e264a2e707b61a0215650294b",
+        "before_tracked_frontier_sha256": "5926b05dc92440df2d44015ce4cf052fba73e5b2fa0f0f73526b05fa49c5c668",
+        "deletions": 32,
+        "files": [
+          {
+            "additions": 28,
+            "after_sha256": "2fbf328c27d6b89d777684b7f7db71cf09672f346882f17a58e21e6c9866af80",
+            "before_sha256": "917071e47e3cd8cf032106d35c8804bbdf25af882f421c4d1fc472ea4b56e9e4",
+            "bytes": 12322,
+            "deletions": 14,
+            "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_next_use.rs"
+          },
+          {
+            "additions": 76,
+            "after_sha256": "ca0e3380ad8e1fb80e539d419a034f9f9422735b4e6aa1033014efd4cc93b155",
+            "before_sha256": "b5b2ab336c4efbd4595e1798c6602468ac0f6a807717be160cc6a64e3437e000",
+            "bytes": 15049,
+            "deletions": 18,
+            "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_owners.rs"
+          }
+        ],
+        "formatter_executed": false,
+        "ordinary_parent_sha256": "c43a08ddcc8772644d0f0d54a77e7305d756f7c454702ba940691e170444b52c",
+        "patch_sha256": "fe9afe5679d672fc99b3190d3e58606e3b46f93d4b0d74aa2758418635b1c129",
+        "previous_stage_manifest_sha256": "118f2740e8777ae65e9a0bee34773d03a8d5a325d5652cbb0b263f83542163b8",
+        "provenance": {
+          "original_manifest": null,
+          "reason": "new managed target durable-owner qualification fixture",
+          "stage": "g"
+        },
+        "requires": [
+          "b",
+          "c",
+          "d1",
+          "d2",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "f1",
+          "f2",
+          "f3",
+          "f4"
+        ],
+        "source_commit": "c8cc5a3b5d117d8b02b4107f0420976e5244cb83",
+        "source_tree": "842a65a84e6474107e0d907ae81659165993fd26",
+        "stage": "G",
+        "tests_executed": false
+      },
+      "source_transfer_sha256": "8b411d029a226f09b3b65297dfec15f21a8cf6254a50c92817d7faa7eb2d4875",
+      "stage": "G"
+    }
+  ]
+}

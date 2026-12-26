@@ -163,6 +163,49 @@ impl NeuronRuntimeConfigV1 {
         crate::NeuronShadowConfigV1::from(self).validate_native(native)?;
         self.calibration.validate(self.generation)
     }
+
+    pub(crate) fn validate_kernel_binding(
+        &self,
+        generation: Generation,
+        head_digest: Digest32,
+        normalization_digest: Digest32,
+        config_digest: Result<Digest32, NeuronRuntimeError>,
+        state_width: usize,
+    ) -> Result<(), NeuronRuntimeError> {
+        for (field, digest) in [
+            ("model manifest", self.model_manifest_digest),
+            ("encoder", self.encoder_digest),
+            ("head", self.head_digest),
+            ("weights", self.weights_digest),
+            ("tokenizer", self.tokenizer_digest),
+            ("preprocessor", self.preprocessor_digest),
+            ("quantization", self.quantization_digest),
+            ("runtime", self.runtime_digest),
+            ("device", self.device_digest),
+            ("normalization", self.normalization_digest),
+            ("native config", self.native_config_digest),
+        ] {
+            if digest.is_zero() {
+                return Err(NeuronRuntimeError::EmptyDigest(field));
+            }
+        }
+        if self.generation != generation
+            || self.head_digest != head_digest
+            || self.normalization_digest != normalization_digest
+            || self.native_config_digest != config_digest?
+            || self.state_width != state_width
+            || !(1..=MAX_INPUT_FEATURES).contains(&self.input_feature_dimension)
+            || !(1..=MAX_MODULATORS).contains(&self.modulator_dimension)
+            || self.resource_envelope.p95_latency_micros == 0
+            || self.resource_envelope.p99_latency_micros < self.resource_envelope.p95_latency_micros
+            || self.resource_envelope.transient_allocation_bytes == 0
+            || self.resource_envelope.checkpoint_bytes == 0
+            || !(1_000_000..=4_000_000).contains(&self.resource_envelope.write_amplification_ppm)
+        {
+            return Err(NeuronRuntimeError::InvalidConfig);
+        }
+        self.calibration.validate(self.generation)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -557,6 +600,33 @@ pub(crate) fn calibrate(
         || receipt.active_fraction_ppm < profile.minimum_active_ppm
         || receipt.active_fraction_ppm > profile.maximum_active_ppm
         || receipt.projection_count > profile.maximum_projection_count;
+    Ok((confidence_ppm, ood_ppm, abstain))
+}
+
+pub(crate) fn calibrate_kernel_signal(
+    profile: &NeuronCalibrationProfileV1,
+    prediction_error_q24: i64,
+    active_fraction_ppm: u32,
+    projection_count: u32,
+    sequence: u64,
+) -> Result<(u32, u32, bool), NeuronRuntimeError> {
+    if sequence < profile.valid_from_sequence || sequence > profile.expires_after_sequence {
+        return Ok((0, PPM as u32, true));
+    }
+    let error = u64::try_from(prediction_error_q24).map_err(|_| NeuronRuntimeError::Arithmetic)?;
+    let zero_confidence = profile.zero_confidence_error_q24 as u64;
+    let in_domain = profile.maximum_in_domain_error_q24 as u64;
+    let confidence = PPM
+        .saturating_sub(error.saturating_mul(PPM) / zero_confidence)
+        .min(PPM);
+    let ood = (error.saturating_mul(PPM) / in_domain).min(PPM);
+    let confidence_ppm = confidence as u32;
+    let ood_ppm = ood as u32;
+    let abstain = confidence_ppm < profile.minimum_confidence_ppm
+        || ood_ppm > profile.maximum_ood_ppm
+        || active_fraction_ppm < profile.minimum_active_ppm
+        || active_fraction_ppm > profile.maximum_active_ppm
+        || projection_count > profile.maximum_projection_count;
     Ok((confidence_ppm, ood_ppm, abstain))
 }
 

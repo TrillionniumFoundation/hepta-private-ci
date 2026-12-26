@@ -1215,6 +1215,42 @@ impl AgentdConfig {
         self.memory_federation_host_profile
     }
 
+    /// Select the committed Cell profile explicitly. Missing Cell bindings reject;
+    /// this never falls back to the Current or retained Source16d provider route.
+    pub fn with_canonical_cell_invocation_provider(
+        mut self,
+        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
+    ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
+        if self.intelligence_invocation_provider.is_some() {
+            return Err(AgentdError::Invalid(
+                "intelligence invocation provider already configured".to_string(),
+            ));
+        }
+        self.intelligence_invocation_provider = Some(
+            crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1::Cell(provider),
+        );
+        Ok(self)
+    }
+
+    /// Check an explicitly selected canonical runner/provider pair before
+    /// runtime owners, sockets or background tasks are composed. Policy hosts
+    /// may also serve independent capabilities; product admission remains at use.
+    pub(crate) fn require_intelligence_composition(&self) -> Result<(), AgentdError> {
+        match (
+            self.intelligence_product_runner.is_some(),
+            self.intelligence_invocation_provider.is_some(),
+        ) {
+            (true, false) => Err(AgentdError::Invalid(
+                "agentd.intelligence.startup.invocation_provider_required".to_string(),
+            )),
+            (false, true) => Err(AgentdError::Invalid(
+                "agentd.intelligence.startup.product_runner_required".to_string(),
+            )),
+            (false, false) | (true, true) => Ok(()),
+        }
+    }
+
     pub fn identity(&self) -> &AgentdIdentity {
         &self.identity
     }
@@ -1490,3 +1526,7 @@ impl AgentdConfig {
         self.neuron_generation_bootstrap.take()
     }
 }
+
+#[cfg(test)]
+#[path = "intelligence_startup_tests.rs"]
+mod intelligence_startup_tests;

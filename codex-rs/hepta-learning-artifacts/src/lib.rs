@@ -485,3 +485,10 @@ pub use typed_role::TypedRoleEvaluationReceiptV1;
 pub use typed_role::TypedRoleOwnerErrorV1;
 pub use typed_role::TypedRoleStepReceiptV1;
 pub use typed_role::is_generic_learned_role;
+
+mod cell_parameter_closure;
+pub use cell_parameter_closure::CellParameterClosureErrorV1;
+pub use cell_parameter_closure::CellParameterClosureInputsV1;
+pub use cell_parameter_closure::CellParameterPayloadV1;
+pub use cell_parameter_closure::LoadedCellParameterClosureV1;
+pub use cell_parameter_closure::load_owned_cell_parameter_closure_v1;

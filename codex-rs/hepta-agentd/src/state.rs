@@ -1019,12 +1019,41 @@ impl AgentdState {
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
-        let (invocation, source16d_evaluation) = provider
-            .build(runner, self.identity.clone(), record.clone())
-            .await?;
+        let (invocation, source16d_evaluation, cell_material) = match provider {
+            crate::intelligence_ingress::RegisteredIntelligenceInvocationProviderV1::Cell(provider) => {
+                let (invocation, cell) = runner
+                    .build_cell_host_invocation(
+                        std::sync::Arc::clone(provider),
+                        self.identity.clone(),
+                        record.clone(),
+                    )
+                    .await?;
+                (invocation, None, Some(cell))
+            }
+            _ => {
+                let (invocation, evaluation) = provider
+                    .build(runner, self.identity.clone(), record.clone())
+                    .await?;
+                (invocation, evaluation, None)
+            }
+        };
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
         invocation.validate(&self.identity, record)?;
+        if let Some(cell) = &cell_material {
+            if !cell.scopes.compatible()
+                || cell.scopes.members().any(|scope| {
+                    scope.agent_id.as_str() != self.identity.agent_id.as_str()
+                        || scope.run_id != record.snapshot.run_id
+                        || scope.principal_digest
+                            != invocation.inputs.objective_profile.principal_scope_digest
+                })
+            {
+                return Err(AgentdError::Invalid(
+                    "canonical committed Cell scope does not match the original RunStart".to_string(),
+                ));
+            }
+        }
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
@@ -1038,28 +1067,54 @@ impl AgentdState {
         .map_err(|error| {
             AgentdError::Protocol(format!("canonical original RunStart binding: {error}"))
         })?;
-        let intuition_request = inputs.intuition_request.clone();
-
-        // Carry the current, authenticated durable generation and fence into both
-        // the prepared run snapshot and its context attachment.
-        let outcome = match source16d_evaluation {
-            None => runner.prepare_for_run_start(record, request, inputs).await,
-            Some(signed_evaluation) => {
-                runner
-                    .prepare_for_run_start_with_source16d_evaluation(
+        // Current and Source16d retain their original preparation routes. Cell
+        // consumes the actual post-commit policy and the same final admission checks.
+        let (outcome, intuition_product, intuition_request) = match cell_material {
+            Some(cell) => {
+                let completed = runner
+                    .prepare_canonical_cell_v3_for_run_start(
                         record,
                         request,
                         inputs,
-                        signed_evaluation,
+                        cell.scopes,
+                        cell.stage,
+                        cell.selected_evaluation,
                     )
                     .await
+                    .map_err(|error| {
+                        AgentdError::Protocol(format!(
+                            "canonical intelligence preparation failed: {error}"
+                        ))
+                    })?;
+                (
+                    completed.outcome,
+                    Some(completed.policy.product),
+                    completed.policy.request,
+                )
             }
-        }
-        .map_err(|error| {
-            AgentdError::Protocol(format!(
-                "canonical intelligence preparation failed: {error}"
-            ))
-        })?;
+            None => {
+                let intuition_request = inputs.intuition_request.clone();
+                let outcome = match source16d_evaluation {
+                    None => runner.prepare_for_run_start(record, request, inputs).await,
+                    Some(signed_evaluation) => {
+                        runner
+                            .prepare_for_run_start_with_source16d_evaluation(
+                                record,
+                                request,
+                                inputs,
+                                signed_evaluation,
+                            )
+                            .await
+                    }
+                }
+                .map_err(|error| {
+                    AgentdError::Protocol(format!(
+                        "canonical intelligence preparation failed: {error}"
+                    ))
+                })?;
+                (outcome, intuition_product, intuition_request)
+            }
+        };
 
         if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
             prepared.require_run_start(record).map_err(|error| {

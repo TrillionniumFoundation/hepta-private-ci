@@ -85,3 +85,46 @@ fn invocation_error(error: AgentdIntelligenceProductError) -> AgentdError {
 
 #[path = "intelligence_invocation_source16d_worker.rs"]
 mod source16d_evaluation;
+
+impl AgentdIntelligenceProductRunnerV1 {
+    pub(crate) async fn build_cell_host_invocation(
+        &self,
+        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        identity: AgentdIdentity,
+        record: RunStartRecordV1,
+    ) -> Result<
+        (
+            AgentdIntelligenceInvocationV1,
+            crate::intelligence_ingress::CellInvocationMaterialV1,
+        ),
+        AgentdError,
+    > {
+        let window = InvocationWindow::new(&record).map_err(invocation_error)?;
+        window.require_live().map_err(invocation_error)?;
+        let worker_window = window.clone();
+        let result = self
+            .run_owner_work_until(window.deadline, move || {
+                worker_window.require_live()?;
+                let result = (|| {
+                    let invocation = provider.build(&identity, &record)?;
+                    let stage = provider.canonical_cell_stage_v3(&identity, &record)?;
+                    let scopes = stage.scopes();
+                    let selected_evaluation = provider.selected_evaluation(&identity, &record)?;
+                    Ok((
+                        invocation,
+                        crate::intelligence_ingress::CellInvocationMaterialV1 {
+                            scopes,
+                            stage,
+                            selected_evaluation,
+                        },
+                    ))
+                })();
+                worker_window.require_live()?;
+                Ok(result)
+            })
+            .await
+            .map_err(invocation_error)?;
+        window.require_live().map_err(invocation_error)?;
+        result
+    }
+}

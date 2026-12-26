@@ -47,6 +47,8 @@ codex-hepta-codex-adapter = { path = "../hepta-codex-adapter" }
 codex-hepta-contracts = { workspace = true }
 codex-hepta-memory = { workspace = true }
 codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-intelligence = { path = "../hepta-intelligence" }
+codex-hepta-intuition = { path = "../hepta-intuition" }
 codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-utils-absolute-path = { workspace = true }
 ed25519-dalek = { workspace = true }
@@ -61,6 +63,11 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+anyhow = { workspace = true }
+codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
+codex-hepta-objective = { path = "../hepta-objective" }
+codex-hepta-prompt-optimizer = { path = "../hepta-prompt-optimizer" }
+rustix = { workspace = true, features = ["time"] }
 codex-hepta-bellman-operator = { path = "../hepta-bellman-operator" }
 codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }

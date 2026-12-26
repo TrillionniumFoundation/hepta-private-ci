@@ -412,3 +412,19 @@ mod control_actor_signed_fixture;
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+mod mem_direct_arithmetic_v1;
+mod mem_direct_loss_v1;
+pub use mem_direct_loss_v1::MemDirectLossErrorV1;
+pub use mem_direct_loss_v1::MemDirectLossInputV1;
+pub use mem_direct_loss_v1::MemDirectLossReceiptV1;
+mod mem_direct_parameter_v1;
+pub use mem_direct_parameter_v1::MemDirectCandidateEncoderV1;
+pub use mem_direct_parameter_v1::MemDirectParameterErrorV1;
+pub use mem_direct_parameter_v1::MemDirectParameterV1;
+mod agentd_sequence_cell_v1;
+pub use agentd_sequence_cell_v1::AgentdSequenceCellOwnersV1;
+pub use agentd_sequence_cell_v1::AgentdSequenceCellStageV1;
+pub use sequence_reader_provider_v1::AgentdSequenceParameterStageOwnersV1;
+pub use sequence_reader_provider_v1::PreparedSequenceParameterCellV1;
+pub use sequence_reader_provider_v1::SequenceParameterErrorV1;

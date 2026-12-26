@@ -43,7 +43,7 @@ jobs:
           fi
           python3 scripts/hepta_ci_history.py "${history[@]}"
       - name: Construct exact contract merge candidate
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && inputs.profile != 'development'
         id: synthetic
         uses: ./.github/actions/hepta-synthetic-merge
         with:
