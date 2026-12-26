@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.root.minilm-cpython314-incremental-source-review.v1",
+  "source_index": "3d370fc715ec8c3b34e80e660d33bdf0e197e10e",
+  "parent_index": "e8e74c944f81b9b6d6a6f401f26b3d7a641fd7e0",
+  "source_objects_full_collected": 42,
+  "source_payload_bytes": 6128450,
+  "independent_peer": "8b563f6df27406f2316d18cee9281ea1ec2e565c",
+  "exact_deltas": [
+    {
+      "patch": "CORE_DELTA.patch",
+      "target": "source/minilm_start.py",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "CORE_DELTA.patch",
+      "target": "source/byte_inputs.py",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "CORE_DELTA.patch",
+      "target": "source/minilm_epoch.py",
+      "hunks": 1,
+      "added": 2,
+      "removed": 2,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "source/SOURCE_FREEZE.json",
+      "hunks": 4,
+      "added": 7,
+      "removed": 7,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "EXECUTION_PLAN.json",
+      "hunks": 6,
+      "added": 23,
+      "removed": 14,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "BUDGET.json",
+      "hunks": 1,
+      "added": 2,
+      "removed": 2,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "MATERIALIZATION_MAP.json",
+      "hunks": 19,
+      "added": 55,
+      "removed": 55,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "REQUESTS.template.json",
+      "hunks": 4,
+      "added": 16,
+      "removed": 16,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "AUTH_build.template.json",
+      "hunks": 2,
+      "added": 12,
+      "removed": 12,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "AUTH_integration.template.json",
+      "hunks": 2,
+      "added": 9,
+      "removed": 9,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "NUMERIC_BINDING.template.json",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "CURRENT_INPUTS_REQUIRED_ZH.md",
+      "hunks": 2,
+      "added": 7,
+      "removed": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "target": "EXECUTION_CONTRACT_ZH.md",
+      "hunks": 3,
+      "added": 8,
+      "removed": 2,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "TREE_ROOT_DELTA.patch",
+      "target": "source/TREE.json",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "patch": "CACHE_ROOT_DELTA.patch",
+      "target": "source/CACHE_PLAN.json",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    }
+  ],
+  "root_only": [
+    {
+      "name": "source/TREE.json",
+      "before": "/home/qian-qi/.cache/ndu-mm384-282018-v1/checkout_v1",
+      "after": "/home/qian-qi/.cache/ndu-mm384-282018-v2/checkout_v1",
+      "members_unchanged": true
+    },
+    {
+      "name": "source/CACHE_PLAN.json",
+      "before": "/home/qian-qi/.cache/ndu-mm384-282018-v1/cargo_home",
+      "after": "/home/qian-qi/.cache/ndu-mm384-282018-v2/cargo_home",
+      "members_unchanged": true
+    }
+  ],
+  "native": {
+    "files": 21,
+    "bytes": 2106642,
+    "delta_bytes": 18
+  },
+  "unchanged": {
+    "workspace_members": 10505,
+    "workspace_bytes": 110829486,
+    "cache_members": 2268,
+    "cache_bytes": 343508292,
+    "Owner_commands": 13,
+    "build_Owner_commands": 11,
+    "integration_Owner_commands": 2,
+    "pure_Rust_checks": 8,
+    "ORT_forward_calls": 4,
+    "real_Cell_checks": 1,
+    "numerical_budget_fields": true,
+    "scientific_inputs": true
+  },
+  "source_increment_accepted": true,
+  "actual": {
+    "build": null,
+    "integration": null,
+    "numeric_epoch": null,
+    "semantic_quality": null
+  },
+  "required": "Complete actual deployment + independently observed runtime catalog, current compiler profile and materialization, then one build and integration on their original bounded identities.",
+  "boundary": "The retained system parent interpreter is not the private venv numeric interpreter. ORT1.24.1 is a new numerical epoch. Protocol384 transfer cases do not establish trained semantic decoder or all-modality generation."
+}
