@@ -27,6 +27,11 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: "3.13"
+      # The original evidence ledger stays bound to its historical source and config.
+      # Current source scanning and archive custody continue in the steps below.
+      - name: Test historical spelling evidence verifier
+        run: python3 -I -B -m unittest discover -s scripts -p test_codespell_evidence.py
+
       - name: Test archived source spelling boundary
         run: python3 -B -m unittest discover -s .github/scripts -p test_codespell_custody.py -v
 
