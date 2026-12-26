@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.usps-cloud.v3-independent-review-manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "candidate_index": {
+    "blob": "6d03dc8969c58edaa13d5c3f0e63ada7f0c5fc10",
+    "bytes": 27703,
+    "sha256": "b71cdae188cd5d01bcaa3e28f6dcb21c79ea983c3366cb0c669311ce138cb190"
+  },
+  "candidate_manifest": {
+    "blob": "c3818603ca40373ced00c00cae24970c71736c2b",
+    "bytes": 7078,
+    "sha256": "9d87af3461601118ada47511009a07f0c26f58eabeef9f21e88b3ea177b492b6"
+  },
+  "files": [
+    {
+      "relative": "cloud_v3_independent_review/REVIEW_ZH.md",
+      "blob_sha": "beab6619e44f71f3be925a2b1f44837db0cf0e44",
+      "bytes": 12446,
+      "sha256": "ff9165b3c73764ddceef0bade33c69772ca4e4996e0fa85fe097fdfedaf666a9",
+      "lines": 89,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "cloud_v3_independent_review/READS.json",
+      "blob_sha": "63001589e27b6c7f852d38219b4f4c919f04d48c",
+      "bytes": 17445,
+      "sha256": "801dc5fa29e3b4b6fe4c9ac7a9505d33e0f40c10085bb0db4021d269ef178743",
+      "lines": 522,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "cloud_v3_independent_review/STATIC_JOINS.json",
+      "blob_sha": "33bbafb0b101ef8853c564f147824bc175bd6991",
+      "bytes": 22029,
+      "sha256": "5580ecb9c0da75ecc6ab5bd32c5b2373bd38adbf2cb8d9bc257611b801d9ae4c",
+      "lines": 753,
+      "full_readback": "full_equal"
+    }
+  ],
+  "payload_count": 3,
+  "payload_bytes": 51920,
+  "source_read_objects": 55,
+  "source_read_bytes": 1370850,
+  "all_source_first_last_full_equal": true,
+  "independent_static_joins": 70,
+  "known_deterministic_blockers_found": [],
+  "source_scope": "Four Python route/receiver changes, final entry and metadata, required original installed Router/CPU600 interfaces; prior 32 science and 40 cases unchanged by exact source pins.",
+  "patch_verification": {
+    "ordinary_python": {
+      "hunks": 11,
+      "added": 118,
+      "removed": 44
+    },
+    "entry": {
+      "hunks": 1,
+      "added": 2,
+      "removed": 2
+    },
+    "metadata": {
+      "hunks": 24,
+      "added": 575,
+      "removed": 160
+    },
+    "zero_fuzz_forward_reverse": true
+  },
+  "not_claimed": [
+    "cloud runtime or qualification passed",
+    "whole installed 23-member release newly qualified",
+    "complete owner execute within support H900",
+    "population holdout",
+    "all512 science result"
+  ],
+  "execution": {
+    "candidate": false,
+    "H": false,
+    "model": false,
+    "cloud": false,
+    "host_write": false,
+    "ref_write": false
+  },
+  "actual": null
+}
