@@ -295,5 +295,32 @@ class CodespellCustodyTests(unittest.TestCase):
                         codespell_custody.parse_manifest(json.dumps(document))
 
 
+    def test_privacy_withdrawn_artifacts_are_not_custody_exemptions(self):
+        withdrawn = {
+            (
+                "research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/"
+                "Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001"
+            ): "97c6eef55df9f48a002f696b78f7ebc3743450aaf92ffab7541005c232957630",
+            (
+                "research/wsp_pocket72_full_forward_20261221_0b80/"
+                "qualification_v1_v2/archive_parts/"
+                "Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001"
+            ): "0d4996bc0f4d6e69797a812e5399c9e0e9146e8cc1fd09ebfb3a8c776f5e3693",
+            (
+                "research/wsp_pocket72_full_forward_20261221_0b80/"
+                "qualification_v1_v2/archive_parts/"
+                "Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003"
+            ): "31b868b56e85d2962aad161495be0ad77c9892fbb292c2281f46d3cfbc128278",
+        }
+        for path, expected in withdrawn.items():
+            with self.subTest(path=path):
+                document = {
+                    "schema": codespell_custody.SCHEMA,
+                    "files": {path: expected},
+                }
+                with self.assertRaisesRegex(ValueError, "exact repository path"):
+                    codespell_custody.parse_manifest(json.dumps(document))
+
+
 if __name__ == "__main__":
     unittest.main()

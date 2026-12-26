@@ -57,12 +57,10 @@ BINARY_ARCHIVE_PATHS = frozenset(
     }
 )
 
+# Private raw artifacts withdrawn by 5d7c75b490998445af792087592976294f27b17a
+# are not custody exemptions; all retained registrations remain fail-closed.
 # These retained qualification inputs admit only their registered original bytes.
 QUALIFICATION_SOURCE_SHA256 = {
-    (
-        "research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/"
-        "Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001"
-    ): "97c6eef55df9f48a002f696b78f7ebc3743450aaf92ffab7541005c232957630",
     (
         "qualification/hcsn_adaptive/evidence/20261120-1d88/"
         "ci-followup-v1.tar.gz.part-02"
@@ -446,16 +444,6 @@ QUALIFICATION_SOURCE_SHA256 = {
         "qualification/decentralized-cell-learning-r20-20261214/graph/"
         "decisions.npz.zlib.b64.txt"
     ): "21c52ef6cd003684acf2c88bdf8bc46c74d927cedb33a32d4d359c48dd17a8c9",
-    (
-        "research/wsp_pocket72_full_forward_20261221_0b80/"
-        "qualification_v1_v2/archive_parts/"
-        "Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001"
-    ): "0d4996bc0f4d6e69797a812e5399c9e0e9146e8cc1fd09ebfb3a8c776f5e3693",
-    (
-        "research/wsp_pocket72_full_forward_20261221_0b80/"
-        "qualification_v1_v2/archive_parts/"
-        "Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003"
-    ): "31b868b56e85d2962aad161495be0ad77c9892fbb292c2281f46d3cfbc128278",
 }
 
 
