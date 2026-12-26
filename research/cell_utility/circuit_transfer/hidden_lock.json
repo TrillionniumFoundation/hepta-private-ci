@@ -1,0 +1,694 @@
+{
+ "files": {
+  "../moments.py": "bf5ae826607a297241cf33152b600c72d86c93aa433cbe4e55cef225560f0500",
+  "../prefix.py": "e4e149a621ff11e6607d714f4b368c432955c030801713d0fcd4f3c646a471e4",
+  "HIDDEN_PLAN.md": "933915d56e7d10e96b5273b6e14137cd387c0780e6abb38d80cf1922232ebb7a",
+  "hidden_edit.py": "fe25e34c50a6fa45ddb9b2aff9e91d64c46bd930ea0a41a88ded9610b13724fb",
+  "hidden_trial.py": "bc5c9ef4821586519d270664540edac71e1f7a8cf97f70511f775bdbb2fbfa7b",
+  "sources.json": "be3c9e6cd1ec6c60ebba4df4cb6aa284940f7b464327dc4c5fdf3351b5faf5eb",
+  "student.py": "e0331e2c2b90bdada2e9536387f19fa2b14b5f25ce6378ed190fedcf385980c6",
+  "teachers.py": "f04f646ff554e9b58bcfc589f32159a7148b8760361e54200beb0612fb7de1b7"
+ },
+ "trials": {
+  "airline_claude": {
+   "details": {
+    "adam32": {
+     "changed_units": 16,
+     "digest": "3bd38056102d8ff84d1e89edcbfba192a9298fc5b7bbddaed11d32dd0d226343",
+     "fit": 618,
+     "loss": 500.23251850012963,
+     "old_drift": 0.7620188511388871,
+     "old_flips": 610
+    },
+    "adam96": {
+     "changed_units": 16,
+     "digest": "9af7ac5a91aa0282f0d188a375542f6008095ec06a78c3faba616e03efcddecb",
+     "fit": 638,
+     "loss": 482.05446143905067,
+     "old_drift": 0.7951823622534525,
+     "old_flips": 609
+    },
+    "direct1": {
+     "changed_units": 16,
+     "digest": "3dac2f392213097a8c0ebb23c5582ebbe71627268fe46055e555bdf4811e24de",
+     "fit": 612,
+     "loss": 508.7658847039953,
+     "old_drift": 0.7048786909021246,
+     "old_flips": 581
+    },
+    "direct3": {
+     "changed_units": 16,
+     "digest": "7187c2d22d8fb538f5dfd2561d282a9f95201135b0bea14a910ad80592164ef3",
+     "fit": 622,
+     "loss": 497.194203464609,
+     "old_drift": 0.7219833791074939,
+     "old_flips": 588
+    },
+    "head": {
+     "changed_units": 0,
+     "digest": "7d3da4f64fca6cf6f5be5a4b062907e3914a00fe97cb30526ebbf6ebea60d19a",
+     "fit": 559,
+     "loss": 549.896280022357,
+     "old_drift": 0.6046308010224803,
+     "old_flips": 526
+    },
+    "lbfgs": {
+     "changed_units": 16,
+     "digest": "485b77e42e31aeb270f8386365fe4879eca09e4d029d760545b0b26674da1a44",
+     "fit": 628,
+     "loss": 486.4636214515896,
+     "old_drift": 0.7448106216638227,
+     "old_flips": 613
+    },
+    "null8": {
+     "changed_units": 0,
+     "digest": "3a4ed37cc4af286d8b206420b8ead7870a2f2425e7b99c780ec353b7043c30da",
+     "fit": 503,
+     "loss": 596.2301558434643,
+     "old_drift": 0.34998152353950607,
+     "old_flips": 193
+    },
+    "null_all": {
+     "changed_units": 0,
+     "digest": "5b8ecbd4963747f77d5aca25476bb8eb09d5374c6ca9a4fabc3c331658078f2e",
+     "fit": 462,
+     "loss": 635.4853838782554,
+     "old_drift": 0.0,
+     "old_flips": 0
+    },
+    "parent": {
+     "changed_units": 0,
+     "digest": "5b8ecbd4963747f77d5aca25476bb8eb09d5374c6ca9a4fabc3c331658078f2e",
+     "fit": 462,
+     "loss": 635.4853838782554,
+     "old_drift": 0.0,
+     "old_flips": 0
+    }
+   },
+   "lbfgs": {
+    "evaluations": 104,
+    "reason": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "steps": 96
+   },
+   "new": 947,
+   "null8": 9,
+   "null_all": 0,
+   "old": 2166
+  },
+  "airline_gpt": {
+   "details": {
+    "adam32": {
+     "changed_units": 16,
+     "digest": "d75b9e9c4a96513e871197f4813de6c84081c85d13f8c54497a27fc0743573da",
+     "fit": 470,
+     "loss": 305.35572956685286,
+     "old_drift": 0.7043631743367073,
+     "old_flips": 705
+    },
+    "adam96": {
+     "changed_units": 16,
+     "digest": "a8b8b771e7c52063a1d2eb3852d0a1f9a2837c860827a73412fabe08ab9ad00b",
+     "fit": 475,
+     "loss": 300.3021990932722,
+     "old_drift": 0.9357673946069718,
+     "old_flips": 714
+    },
+    "direct1": {
+     "changed_units": 16,
+     "digest": "1c182a7987a8ecf4db105dc8baee651c9d1397a1d5fb1e3785e5ae26ad492217",
+     "fit": 470,
+     "loss": 313.28554133001035,
+     "old_drift": 0.67998869807428,
+     "old_flips": 749
+    },
+    "direct3": {
+     "changed_units": 16,
+     "digest": "4314b42a587ff6d62adb33e5d760b541387c0b0109ccde90f82ff5013eadee49",
+     "fit": 473,
+     "loss": 306.59087857848743,
+     "old_drift": 0.691251750706553,
+     "old_flips": 718
+    },
+    "head": {
+     "changed_units": 0,
+     "digest": "3b3f0dadb877b0fc19ae9e88c2b8b7d30d1b52058c4e49670cc1cff27269c237",
+     "fit": 441,
+     "loss": 335.13456469635474,
+     "old_drift": 0.586098960041005,
+     "old_flips": 626
+    },
+    "lbfgs": {
+     "changed_units": 16,
+     "digest": "d083a3661631f8b5a96773601f3873a370ff94bc9b1e2f65cd03576e79bc4760",
+     "fit": 475,
+     "loss": 301.18419041626123,
+     "old_drift": 0.8414465115375658,
+     "old_flips": 713
+    },
+    "null8": {
+     "changed_units": 0,
+     "digest": "b6f76143ab8fdf85e4c5e5eedf8e43a467c9bede52c1f1402cf68df4a3c092a3",
+     "fit": 429,
+     "loss": 351.85928416794707,
+     "old_drift": 0.41097741618843175,
+     "old_flips": 261
+    },
+    "null_all": {
+     "changed_units": 0,
+     "digest": "44ce85a407edc8cbd0cfba91444cdbc22da662464a2292521ec6183bf23bcaea",
+     "fit": 409,
+     "loss": 365.84502097611676,
+     "old_drift": 0.0,
+     "old_flips": 0
+    },
+    "parent": {
+     "changed_units": 0,
+     "digest": "44ce85a407edc8cbd0cfba91444cdbc22da662464a2292521ec6183bf23bcaea",
+     "fit": 409,
+     "loss": 365.84502097611676,
+     "old_drift": 0.0,
+     "old_flips": 0
+    }
+   },
+   "lbfgs": {
+    "evaluations": 102,
+    "reason": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "steps": 96
+   },
+   "new": 670,
+   "null8": 9,
+   "null_all": 0,
+   "old": 2443
+  },
+  "airline_mini": {
+   "details": {
+    "adam32": {
+     "changed_units": 16,
+     "digest": "85ccc29dcd2d2f8e2c85b0733f35ea197e040a183ffe57b83a97e3b3e42ea951",
+     "fit": 475,
+     "loss": 323.246861506292,
+     "old_drift": 0.7368622495124129,
+     "old_flips": 857
+    },
+    "adam96": {
+     "changed_units": 16,
+     "digest": "403cb279b1e0f9107a10695df46e30cbc301e86a21aa3a9f429ec5c56fe42fac",
+     "fit": 482,
+     "loss": 318.53617450590997,
+     "old_drift": 0.8860447997789229,
+     "old_flips": 800
+    },
+    "direct1": {
+     "changed_units": 16,
+     "digest": "68a51829925d8f7bcda7b9c00d7458886689de47bc44c3d6b2e629490cb806ca",
+     "fit": 466,
+     "loss": 328.47863797099103,
+     "old_drift": 0.7147637407797791,
+     "old_flips": 862
+    },
+    "direct3": {
+     "changed_units": 16,
+     "digest": "b1e6f1868b800a9770427dc444de8bd16c490eacbaa49f3dc3e3ea74b64f6bc9",
+     "fit": 479,
+     "loss": 322.8044838009017,
+     "old_drift": 0.7986488287141358,
+     "old_flips": 790
+    },
+    "head": {
+     "changed_units": 0,
+     "digest": "29da5b777344f631efb05785067b679672e66edc01c7137656872262abc2868e",
+     "fit": 443,
+     "loss": 345.62370254297247,
+     "old_drift": 0.5251267965149025,
+     "old_flips": 896
+    },
+    "lbfgs": {
+     "changed_units": 16,
+     "digest": "3d0d6273a9d94af66ae7b135afcaf539073509f3da88e0a809c8aaa6769d78e6",
+     "fit": 474,
+     "loss": 319.669501067271,
+     "old_drift": 0.7302439883792162,
+     "old_flips": 838
+    },
+    "null8": {
+     "changed_units": 0,
+     "digest": "48ac933f0edc4efd397eb0b3d52879d0aedb7e0a65dc6a43120efdab83142813",
+     "fit": 419,
+     "loss": 368.8461220304466,
+     "old_drift": 0.4120303874054873,
+     "old_flips": 361
+    },
+    "null_all": {
+     "changed_units": 0,
+     "digest": "83e1dfd241915e021d89a0b60a807d34ff51458f13e164d6903c7018aaf19357",
+     "fit": 413,
+     "loss": 392.8663563950338,
+     "old_drift": 0.0,
+     "old_flips": 0
+    },
+    "parent": {
+     "changed_units": 0,
+     "digest": "83e1dfd241915e021d89a0b60a807d34ff51458f13e164d6903c7018aaf19357",
+     "fit": 413,
+     "loss": 392.8663563950338,
+     "old_drift": 0.0,
+     "old_flips": 0
+    }
+   },
+   "lbfgs": {
+    "evaluations": 103,
+    "reason": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "steps": 96
+   },
+   "new": 692,
+   "null8": 9,
+   "null_all": 0,
+   "old": 2421
+  },
+  "airline_o4": {
+   "details": {
+    "adam32": {
+     "changed_units": 16,
+     "digest": "ddba856c868c989c405efb29848bc58c74406412e0d76f781a47bba1c7528abb",
+     "fit": 531,
+     "loss": 401.19250979651895,
+     "old_drift": 0.8427396537735556,
+     "old_flips": 372
+    },
+    "adam96": {
+     "changed_units": 16,
+     "digest": "3652d2a32794baf0cba7e57ed2cd3f11748d5b54da93869220d55fb863ec5ed0",
+     "fit": 541,
+     "loss": 394.9934851046713,
+     "old_drift": 0.9651125096556024,
+     "old_flips": 413
+    },
+    "direct1": {
+     "changed_units": 16,
+     "digest": "9721140e4bcb9d461d558baeac2318ba5ebd379a98c00cea8ce3f1c79802c615",
+     "fit": 524,
+     "loss": 408.17733345253964,
+     "old_drift": 0.7696784183321839,
+     "old_flips": 315
+    },
+    "direct3": {
+     "changed_units": 16,
+     "digest": "efdc1667e27de2b3255136b397b65cc575d5ecc736c057ca5ccdc1b7baf48bd2",
+     "fit": 535,
+     "loss": 401.6965863586588,
+     "old_drift": 0.822431788402177,
+     "old_flips": 366
+    },
+    "head": {
+     "changed_units": 0,
+     "digest": "d7e970039c3d39578116b5eea6134116d7e5134f43624b328e6e792f9e6f9e3a",
+     "fit": 475,
+     "loss": 429.1952993974387,
+     "old_drift": 0.4362379312987317,
+     "old_flips": 284
+    },
+    "lbfgs": {
+     "changed_units": 16,
+     "digest": "9383ab0ce9ff10fbc1f3239188e37216ce463a197d486849cdb6c17ae7685217",
+     "fit": 544,
+     "loss": 394.273763538123,
+     "old_drift": 0.9576894254286918,
+     "old_flips": 448
+    },
+    "null8": {
+     "changed_units": 0,
+     "digest": "af253f99aaaa1a6f95fb034481c7e4be4becb5f1945ac09227441e8de8d767f6",
+     "fit": 474,
+     "loss": 439.79656758540864,
+     "old_drift": 0.3307479283473441,
+     "old_flips": 177
+    },
+    "null_all": {
+     "changed_units": 0,
+     "digest": "3662314e85d51fcae3be5b947474d6cfbc13cddb7cf23de98e392b0f0899f78e",
+     "fit": 475,
+     "loss": 455.40037884844867,
+     "old_drift": 0.0,
+     "old_flips": 0
+    },
+    "parent": {
+     "changed_units": 0,
+     "digest": "3662314e85d51fcae3be5b947474d6cfbc13cddb7cf23de98e392b0f0899f78e",
+     "fit": 475,
+     "loss": 455.40037884844867,
+     "old_drift": 0.0,
+     "old_flips": 0
+    }
+   },
+   "lbfgs": {
+    "evaluations": 102,
+    "reason": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "steps": 96
+   },
+   "new": 804,
+   "null8": 9,
+   "null_all": 0,
+   "old": 2309
+  },
+  "retail_claude": {
+   "details": {
+    "adam32": {
+     "changed_units": 16,
+     "digest": "8f0d8d81bb849f806aad134288e907c3589fad789cf34e7a943b2778aff31e0e",
+     "fit": 2454,
+     "loss": 1559.5915911474394,
+     "old_drift": 0.6179254606581699,
+     "old_flips": 1769
+    },
+    "adam96": {
+     "changed_units": 16,
+     "digest": "375682908d1e8aebc4f2a036c29c59252bfc61f5350bde33172c5653db33c871",
+     "fit": 2511,
+     "loss": 1505.8053033779483,
+     "old_drift": 0.8042384611561526,
+     "old_flips": 1865
+    },
+    "direct1": {
+     "changed_units": 16,
+     "digest": "f63f53be15f86573818e17297c9392596aec8c1e5d519b5108a887bc9482a673",
+     "fit": 2437,
+     "loss": 1591.9519654578162,
+     "old_drift": 0.6213462708923966,
+     "old_flips": 1685
+    },
+    "direct3": {
+     "changed_units": 16,
+     "digest": "fbdc4ed609006d36d95de6378cb0ba3bf426922a12a5d84793e8ffac48e328bc",
+     "fit": 2490,
+     "loss": 1546.5406078390945,
+     "old_drift": 0.6834074868645957,
+     "old_flips": 1821
+    },
+    "head": {
+     "changed_units": 0,
+     "digest": "5d4d830af2513aed5672eff3ed00b15b1915dd2c300bbc884d905b055bcbb9cf",
+     "fit": 2404,
+     "loss": 1699.2822685907809,
+     "old_drift": 0.5448060267409609,
+     "old_flips": 1530
+    },
+    "lbfgs": {
+     "changed_units": 16,
+     "digest": "43a631c5e201dc1d0b5c3d562dd5d5b134f646f1d301c5c535f6d1f47784f333",
+     "fit": 2503,
+     "loss": 1514.1029469496134,
+     "old_drift": 0.775034392414351,
+     "old_flips": 1848
+    },
+    "null8": {
+     "changed_units": 0,
+     "digest": "a20ad7a4ca23ed5154284be4f4568712a0d56c0e00756717fbc591c0a00f94a2",
+     "fit": 2293,
+     "loss": 1841.5352825505395,
+     "old_drift": 0.36013049400006647,
+     "old_flips": 748
+    },
+    "null_all": {
+     "changed_units": 0,
+     "digest": "eca113b449b2ee9423e23000a1dd5a8bff8e5a98a030d10a82d102571d9e45da",
+     "fit": 2075,
+     "loss": 1901.9504773578005,
+     "old_drift": 0.0,
+     "old_flips": 0
+    },
+    "parent": {
+     "changed_units": 0,
+     "digest": "eca113b449b2ee9423e23000a1dd5a8bff8e5a98a030d10a82d102571d9e45da",
+     "fit": 2075,
+     "loss": 1901.9504773578005,
+     "old_drift": 0.0,
+     "old_flips": 0
+    }
+   },
+   "lbfgs": {
+    "evaluations": 104,
+    "reason": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "steps": 96
+   },
+   "new": 3517,
+   "null8": 9,
+   "null_all": 0,
+   "old": 8166
+  },
+  "retail_gpt": {
+   "details": {
+    "adam32": {
+     "changed_units": 16,
+     "digest": "207c35678eadc59410ad5f42f424ea8d4efff545180f132b338073f41f89bd69",
+     "fit": 2016,
+     "loss": 1014.4578089351586,
+     "old_drift": 0.5277705486989062,
+     "old_flips": 1759
+    },
+    "adam96": {
+     "changed_units": 16,
+     "digest": "4e5f6ce248b01e3031d556bd76d1faf32f518cbcdd6103f99c1fe5298ffd6ae3",
+     "fit": 2073,
+     "loss": 970.8858427320666,
+     "old_drift": 0.5396197970535758,
+     "old_flips": 2053
+    },
+    "direct1": {
+     "changed_units": 16,
+     "digest": "05a48a7f9a0151000edae89b37f43529f1563bd10507afe07eaeb03d5ecdbbed",
+     "fit": 1998,
+     "loss": 1037.0224287044111,
+     "old_drift": 0.5478179387088968,
+     "old_flips": 2007
+    },
+    "direct3": {
+     "changed_units": 16,
+     "digest": "61c04d97983fc1390bd9db59aa4e5ab227cf390ee5b165e57646e3a38be2a631",
+     "fit": 2052,
+     "loss": 1002.4586451962741,
+     "old_drift": 0.5155722093561137,
+     "old_flips": 2110
+    },
+    "head": {
+     "changed_units": 0,
+     "digest": "b6734da81ffe0538cf854ce23a491b357140e292494c2dfb812cd847ccad11c4",
+     "fit": 1933,
+     "loss": 1117.3039980891108,
+     "old_drift": 0.38285156144917126,
+     "old_flips": 1789
+    },
+    "lbfgs": {
+     "changed_units": 16,
+     "digest": "907d2f50afe9cbbd2d35a87af67fd15ba7b964ef48d8269919fb8ceb2cefa3e7",
+     "fit": 2080,
+     "loss": 971.2267566620569,
+     "old_drift": 0.7096835624840917,
+     "old_flips": 2221
+    },
+    "null8": {
+     "changed_units": 0,
+     "digest": "42468848f7c13a1df5166cfaa5b6a1a8fa9cfcfdead4f3c050cd4c09310e16ca",
+     "fit": 1935,
+     "loss": 1162.4422426174413,
+     "old_drift": 0.26707564987396454,
+     "old_flips": 1011
+    },
+    "null_all": {
+     "changed_units": 0,
+     "digest": "5b32081e8b49a141cfebc53c85cddca92bf0eb62306a8615caecbc895699dc5b",
+     "fit": 1811,
+     "loss": 1200.860363684867,
+     "old_drift": 0.0,
+     "old_flips": 0
+    },
+    "parent": {
+     "changed_units": 0,
+     "digest": "5b32081e8b49a141cfebc53c85cddca92bf0eb62306a8615caecbc895699dc5b",
+     "fit": 1811,
+     "loss": 1200.860363684867,
+     "old_drift": 0.0,
+     "old_flips": 0
+    }
+   },
+   "lbfgs": {
+    "evaluations": 104,
+    "reason": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "steps": 96
+   },
+   "new": 2690,
+   "null8": 9,
+   "null_all": 0,
+   "old": 8993
+  },
+  "retail_mini": {
+   "details": {
+    "adam32": {
+     "changed_units": 16,
+     "digest": "9cd12f98946d87c003330aad5172bb294d00bdd24393b5c9faecd330fbf6828c",
+     "fit": 1906,
+     "loss": 1069.427378610276,
+     "old_drift": 0.5438696648986232,
+     "old_flips": 2334
+    },
+    "adam96": {
+     "changed_units": 16,
+     "digest": "e5b2d3f4ab54caaf692c035637f6198b67441b93ff20ae79d3fd20cf47894001",
+     "fit": 1948,
+     "loss": 1017.531250808138,
+     "old_drift": 0.6415642860280595,
+     "old_flips": 2181
+    },
+    "direct1": {
+     "changed_units": 16,
+     "digest": "1b88739f533e5d17402c6cb598ad34801ddcdf3ae4d6f7e66ffa198766bce8f3",
+     "fit": 1874,
+     "loss": 1093.3672166979582,
+     "old_drift": 0.5225632046202087,
+     "old_flips": 2671
+    },
+    "direct3": {
+     "changed_units": 16,
+     "digest": "5db453d8fe3049a77ec369e79231d02d03592e3c7a2386b2a74905dc574ba400",
+     "fit": 1916,
+     "loss": 1059.7785139151035,
+     "old_drift": 0.5994150161466975,
+     "old_flips": 2220
+    },
+    "head": {
+     "changed_units": 0,
+     "digest": "bb96796c99d46c1373220317357968350fc735e6158b88dd2f7cf64b0d1cf1e9",
+     "fit": 1763,
+     "loss": 1175.040734286445,
+     "old_drift": 0.4868395674290312,
+     "old_flips": 2637
+    },
+    "lbfgs": {
+     "changed_units": 16,
+     "digest": "4a19cb2f5654bdd0bed78d1bf38bfc0b83acb143dc77860d16a6849b4d7fcf90",
+     "fit": 1933,
+     "loss": 1025.7456581170932,
+     "old_drift": 0.7324626757097428,
+     "old_flips": 2513
+    },
+    "null8": {
+     "changed_units": 0,
+     "digest": "3956f7769776688d8395126cacd0afe3d47befae9edf6a097b782974efcd3606",
+     "fit": 1662,
+     "loss": 1248.9550417005098,
+     "old_drift": 0.42501470232195326,
+     "old_flips": 980
+    },
+    "null_all": {
+     "changed_units": 0,
+     "digest": "cf4e515a398823457071bb2019cccc831b8b80b16b9b199078fbd18903d147b5",
+     "fit": 1625,
+     "loss": 1327.803613110525,
+     "old_drift": 0.0,
+     "old_flips": 0
+    },
+    "parent": {
+     "changed_units": 0,
+     "digest": "cf4e515a398823457071bb2019cccc831b8b80b16b9b199078fbd18903d147b5",
+     "fit": 1625,
+     "loss": 1327.803613110525,
+     "old_drift": 0.0,
+     "old_flips": 0
+    }
+   },
+   "lbfgs": {
+    "evaluations": 107,
+    "reason": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "steps": 96
+   },
+   "new": 2574,
+   "null8": 9,
+   "null_all": 0,
+   "old": 9109
+  },
+  "retail_o4": {
+   "details": {
+    "adam32": {
+     "changed_units": 16,
+     "digest": "03ee409a663bb9cef897c273bdb26529bf08a48c68a5134d52201b9f79bf4653",
+     "fit": 1876,
+     "loss": 1421.0669422434473,
+     "old_drift": 0.563722289313533,
+     "old_flips": 2378
+    },
+    "adam96": {
+     "changed_units": 16,
+     "digest": "a99340cb1814db0ce753db3e7fd502801b9caf969aab7950bebf82ae7606e7fa",
+     "fit": 1935,
+     "loss": 1383.4373005463656,
+     "old_drift": 0.6877298729560591,
+     "old_flips": 2316
+    },
+    "direct1": {
+     "changed_units": 16,
+     "digest": "c2d5e853aa6077633132de088b1b8285dcb05e130a22a082c8107d0822788e44",
+     "fit": 1878,
+     "loss": 1436.3488161745145,
+     "old_drift": 0.5655481293104185,
+     "old_flips": 2349
+    },
+    "direct3": {
+     "changed_units": 16,
+     "digest": "6cc26dbc6d96fd39d52014f04225381d4eed925b544be1cc9178161bdce64b0d",
+     "fit": 1918,
+     "loss": 1407.4512948121735,
+     "old_drift": 0.6212892931912353,
+     "old_flips": 2215
+    },
+    "head": {
+     "changed_units": 0,
+     "digest": "7f4529b764c038876572add04cb6c49e11c664e92f3f18b127a84a58bbcf7685",
+     "fit": 1773,
+     "loss": 1512.947293323259,
+     "old_drift": 0.48687867591223594,
+     "old_flips": 2103
+    },
+    "lbfgs": {
+     "changed_units": 16,
+     "digest": "e4ffc88d0c67f34e4ec473c7016af365d761d948639c4008b5a20f589b59d9ac",
+     "fit": 1936,
+     "loss": 1387.145119843015,
+     "old_drift": 0.6728639779664737,
+     "old_flips": 2262
+    },
+    "null8": {
+     "changed_units": 0,
+     "digest": "f71e28debf1f499f84ddb4c7db673c51a281dcc6a70009e8b2c8267563c944ff",
+     "fit": 1755,
+     "loss": 1573.820879647265,
+     "old_drift": 0.456724948949488,
+     "old_flips": 677
+    },
+    "null_all": {
+     "changed_units": 0,
+     "digest": "73da92111b767d07583c463b26ffc1c7c3c5e81ef7b19d8f439e841db1832083",
+     "fit": 1719,
+     "loss": 1606.5334853078687,
+     "old_drift": 0.0,
+     "old_flips": 0
+    },
+    "parent": {
+     "changed_units": 0,
+     "digest": "73da92111b767d07583c463b26ffc1c7c3c5e81ef7b19d8f439e841db1832083",
+     "fit": 1719,
+     "loss": 1606.5334853078687,
+     "old_drift": 0.0,
+     "old_flips": 0
+    }
+   },
+   "lbfgs": {
+    "evaluations": 105,
+    "reason": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "steps": 96
+   },
+   "new": 2902,
+   "null8": 9,
+   "null_all": 0,
+   "old": 8781
+  }
+ }
+}
