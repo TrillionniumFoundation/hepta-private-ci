@@ -1,0 +1,128 @@
+--- a/minilm_start.py
++++ b/minilm_start.py
+@@ -1,4 +1,4 @@
+-"""One saved-data English384 critic refit with twelve separate operator cases.
++"""One fixed exposed-data English384 critic diagnostic after one accepted fit.
+ No subprocess, download, install, compiler, Rust/Cell call or production activation.
+ Accept only H0 plus final summary, complete manifest and all original output bytes.
+ """
+@@ -12,9 +12,10 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1")
++ROOT = Path("/dev/shm/ndu-english384-critic-diagnostic-282018167c22-v1")
++FITTED = Path("/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/run_v1")
+ ORIGINAL = Path("/dev/shm/ndu-english384-reference-282018167c22-v2/run_v1")
+-SOURCE, OUTPUT, AUTH = ROOT / "source_v1", ROOT / "run_v1", ROOT / "transport_v1/AUTH.critic.json"
++SOURCE, OUTPUT, AUTH = ROOT / "source_v1", ROOT / "run_v1", ROOT / "transport_v1/AUTH.diagnostic.json"
+ PYTHON = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python"
+ WORK_SECONDS, FINAL_SECONDS = 540, 580
+ READ_LIMIT, WRITE_LIMIT = 1 << 30, 256 << 20
+@@ -25,7 +26,7 @@
+ CLEANUP, CREATED = [], {}
+ STARTED = time.monotonic()
+ WORK, FINAL = STARTED + WORK_SECONDS, STARTED + FINAL_SECONDS
+-RECORD = {"schema": "hepta.english384.conditioned-fit-run.v1", "passed": False,
++RECORD = {"schema": "hepta.english384.diagnostic-run.v1", "passed": False,
+     "first_error": None, "errors": [], "late_output_error": None,
+     "source_before": {}, "source_after": {}, "model_before": {}, "model_after": {},
+     "authority_before": None, "authority_after": None, "free_observations": [],
+@@ -34,7 +35,9 @@
+     "tokenizer_attempts": 0, "tokenizer_returns": 0,
+     "normalization_returns": 0, "pooled_returns": 0, "returned_packets": 0,
+     "duplicate_word_comparisons": 0, "labels_opened": [], "runtime": None,
+-    "cleanup_errors": [], "science": {}, "operator_checks": {},
++    "cleanup_errors": [], "science": {}, "fit_acceptance": {},
++    "fitted_inputs_before": {}, "fitted_inputs_after": {},
++    "fitted_evidence_before": {}, "fitted_evidence_after": {},
+     "saved_inputs_before": {}, "saved_inputs_after": {},
+     "original_evidence_before": {}, "original_evidence_after": {},
+     "Rust_or_Cell_executed": False, "qualification13_executed": False,
+@@ -337,8 +340,11 @@
+     need(type(expires) is int and now + 600000 < expires <= now + 86400000,
+          "fixed_bounded_reference_authority_lifetime")
+     expected = dict(template)
++    need(type(auth["fitted_actual"]) is dict
++         and set(auth["fitted_actual"]) == set(template["fitted_actual"]),
++         "only_declared_future_fit_actual_fields")
+     expected.update(approved=True, source_publication=commit, source_freeze=freeze_pin,
+-                    expires_at_ms=expires)
++                    expires_at_ms=expires, fitted_actual=auth["fitted_actual"])
+     need(auth == expected, "only_declared_Root_approval_fields")
+ 
+ 
+@@ -415,13 +421,32 @@
+              "original_evidence_transport_metadata:" + name)
+     need(stamp(ORIGINAL.lstat()) == stamp(directory), "stable_original_directory_during_hash")
+     return {"directory_metadata": stamp(directory), "files": rows,
+-            "RESULT_parsed": False, "old_calibration_or_test_rows_consumed": 0}
++            "RESULT_parsed": False, "calibration_test_scope": "explicit exposed saved diagnostic"}
+ 
+ 
++def fitted_evidence_snapshot(actual, names, deadline):
++    need(FITTED.resolve(strict=True) == FITTED
++         and not any(p.is_symlink() for p in (FITTED, *FITTED.parents)),
++         "exact_readonly_completed_fit_run")
++    directory = FITTED.lstat()
++    need(stat.S_ISDIR(directory.st_mode), "fitted_output_directory")
++    entries = list(FITTED.iterdir())
++    need(len(entries) == 34 and {p.name for p in entries} == set(names)
++         and all(not p.is_symlink() and p.is_file() for p in entries),
++         "exact34 completed fit outputs; Root review remains embedded authority")
++    rows = {}
++    for name, key, cap in (("OUTPUT_MANIFEST.json", "manifest_pin", 2 << 20),
++                            ("RESULT.json", "result_pin", 16 << 20)):
++        _, rows[name] = read_file(FITTED / name, deadline, cap, actual[key], False)
++    need(stamp(FITTED.lstat()) == stamp(directory), "stable_fitted_directory_during_hash")
++    return {"directory_metadata": stamp(directory), "files": rows}
++
++
+ def main():
+     made = False
+     freeze = binding = auth = epoch = None
+     freeze_pin = auth_pin = input_binding = evidence_pins = None
++    fitted_actual = fit_names = None
+     success = False
+     try:
+         need(len(sys.argv) == 5 and sys.argv[1] == "--source-freeze-sha"
+@@ -435,7 +460,7 @@
+         need(ROOT.resolve(strict=True) == ROOT and SOURCE.resolve(strict=True) == SOURCE
+              and AUTH.parent.resolve(strict=True) == AUTH.parent
+              and not any(p.is_symlink() for p in (ROOT, *ROOT.parents))
+-             and not os.path.lexists(OUTPUT), "fresh_independent_conditioned_root")
++             and not os.path.lexists(OUTPUT), "fresh_independent_diagnostic_root")
+         need(sys.pycache_prefix == str(OUTPUT / "pycache"), "declared_never_created_bytecode_prefix")
+         for name, value in {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
+                 "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1",
+@@ -446,7 +471,7 @@
+         need(freeze_pin["sha256"] == sys.argv[2], "explicit_frozen_source_digest")
+         freeze = decode(freeze_raw)
+         need(set(freeze) == {"schema", "source", "files"}
+-             and freeze["schema"] == "hepta.english384.conditioned-source-freeze.v1"
++             and freeze["schema"] == "hepta.english384.diagnostic-source-freeze.v1"
+              and freeze["source"] == str(SOURCE), "fixed_freeze_schema_and_root")
+         RECORD["source_before"] = source_snapshot(freeze, freeze_pin, WORK)
+         auth_raw, RECORD["authority_before"] = read_file(AUTH, WORK, 65536)
+@@ -473,18 +498,18 @@
+         h_raw, _ = read_file(SOURCE / "ORIGINAL_H_STATUS.json", WORK, 16384)
+         r_raw, _ = read_file(SOURCE / "ORIGINAL_H_READ.json", WORK, 16384)
+         RECORD["original_H"] = check_original_h(decode(h_raw), decode(r_raw), original_manifest)
+-        selected_raw, selected_row = read_file(SOURCE / "SAVED_INPUTS.json", WORK, 128 << 10)
++        selected_raw, selected_row = read_file(SOURCE / "SAVED_INPUTS.json", WORK, 256 << 10)
+         input_binding = decode(selected_raw)
+         expected_names = input_binding["original_pins"]
+-        need(input_binding["schema"] == "hepta.english384.conditioned-saved-inputs.v1"
++        need(input_binding["schema"] == "hepta.english384.diagnostic-saved-inputs.v1"
+              and selected_row["pin"] == auth["saved_inputs"]
+              and input_binding["original_output"] == str(ORIGINAL)
+              and input_binding["original_manifest"] == mf_row["pin"]
+-             and len(expected_names) == 268
++             and len(expected_names) == 401
+              and all(original_manifest["members"][name] == row
+                      for name, row in expected_names.items())
+-             and sum(row["bytes"] for row in expected_names.values()) == 3372731,
+-             "all268 selected original member pins")
++             and sum(row["bytes"] for row in expected_names.values()) == 5072520,
++             "all401 selected original diagnostic member pins")
+         need(set(input_binding["original_metadata_decimals"]) == set(expected_names)
