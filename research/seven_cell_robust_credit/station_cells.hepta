@@ -1,0 +1,135 @@
+hia-asm.v1 hepta.hia.program.v8 station_policy
+exports(station_fraction,station_refund,station_reserve,station_update)
+fn station_fraction(take:u64,total:u64,parent:u64) -> (u64) effects(trap) entry(entry)
+block entry(take:u64,total:u64,parent:u64)
+  cap:u64 = const() {"value":2199023255552}
+  one:u64 = const() {"value":1}
+  a:bool = compare.le(take,total)
+  b:bool = compare.le(total,cap)
+  c:bool = compare.le(parent,one)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok valid(take,total,parent) invalid()
+block valid(x:u64,y:u64,base:u64)
+  zero:u64 = const() {"value":0}
+  none:bool = compare.eq(y,zero)
+  branch none fallback(base) divide(x,y)
+block fallback(bit:u64)
+  unit:u64 = const() {"value":4096}
+  v:u64 = int.mul.checked(bit,unit)
+  ret(v)
+block divide(num:u64,den:u64)
+  scale:u64 = const() {"value":4096}
+  two:u64 = const() {"value":2}
+  half:u64 = int.div.checked(den,two)
+  full:u64 = int.mul.checked(num,scale)
+  rounded:u64 = int.add.checked(full,half)
+  result:u64 = int.div.checked(rounded,den)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn station_update(weight:u64,action:u64,price:u64,credit:u64) -> (u64) effects(trap) entry(entry)
+block entry(weight:u64,action:u64,price:u64,credit:u64)
+  cap:u64 = const() {"value":274877906944}
+  bit:u64 = const() {"value":1}
+  size:u64 = const() {"value":4096}
+  limit:u64 = const() {"value":2048}
+  a:bool = compare.le(weight,cap)
+  b:bool = compare.le(action,bit)
+  c:bool = compare.le(price,size)
+  d:bool = compare.le(credit,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid advance(weight,action,price,credit,cap) invalid()
+block advance(w:u64,x:u64,p:u64,v:u64,maxval:u64)
+  unit:u64 = const() {"value":4096}
+  offset:u64 = const() {"value":1088}
+  aq:u64 = int.mul.checked(x,unit)
+  plus:u64 = int.mul.checked(aq,v)
+  minus:u64 = int.mul.checked(p,v)
+  correction:u64 = int.mul.checked(p,offset)
+  fee:u64 = int.mul.checked(aq,offset)
+  new:u64 = int.add.checked(w,plus)
+  left:u64 = int.add.checked(new,correction)
+  right:u64 = int.add.checked(minus,fee)
+  positive:bool = compare.gt(left,right)
+  larger:u64 = select(positive,left,right)
+  delta:u64 = int.sub.checked(larger,right)
+  within:bool = compare.le(delta,maxval)
+  branch within done(delta) invalid()
+block done(val:u64)
+  ret(val)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn station_reserve(balance:u64,parent:u64,price:u64,draw:u64) -> (u64) effects(trap) entry(entry)
+block entry(balance:u64,parent:u64,price:u64,draw:u64)
+  high:u64 = const() {"value":4294967295}
+  size:u64 = const() {"value":4096}
+  bit:u64 = const() {"value":1}
+  a:bool = compare.le(balance,high)
+  b:bool = compare.le(parent,bit)
+  c:bool = compare.le(price,size)
+  d:bool = compare.lt(draw,size)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid reserve(balance,parent,price,draw) invalid()
+block reserve(units:u64,base:u64,p:u64,coin:u64)
+  no:u64 = const() {"value":0}
+  yes:u64 = const() {"value":1}
+  up:u64 = const() {"value":1088}
+  down:u64 = const() {"value":960}
+  four:u64 = const() {"value":4}
+  offered:bool = compare.lt(coin,p)
+  proposed:u64 = select(offered,yes,no)
+  same:bool = compare.eq(proposed,base)
+  liability:u64 = select(offered,up,down)
+  required:u64 = select(same,no,liability)
+  covered:bool = compare.le(required,units)
+  held:u64 = select(covered,required,no)
+  actual:u64 = select(covered,proposed,base)
+  left:u64 = int.sub.checked(units,held)
+  head:u64 = int.mul.checked(left,four)
+  flags:u64 = int.add.checked(proposed,proposed)
+  both:u64 = int.add.checked(flags,actual)
+  result:u64 = int.add.checked(head,both)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn station_refund(balance:u64,parent:u64,action:u64,credit:u64) -> (u64) effects(trap) entry(entry)
+block entry(balance:u64,parent:u64,action:u64,credit:u64)
+  high:u64 = const() {"value":4294967295}
+  bit:u64 = const() {"value":1}
+  size:u64 = const() {"value":2048}
+  a:bool = compare.le(balance,high)
+  b:bool = compare.le(parent,bit)
+  c:bool = compare.le(action,bit)
+  d:bool = compare.le(credit,size)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid refund(balance,parent,action,credit,high) invalid()
+block refund(units:u64,base:u64,effect:u64,entryval:u64,limit:u64)
+  span:u64 = const() {"value":2048}
+  zero:u64 = const() {"value":0}
+  other:u64 = int.sub.checked(span,entryval)
+  buy:bool = compare.gt(effect,base)
+  equal:bool = compare.eq(effect,base)
+  changed:u64 = select(buy,entryval,other)
+  returned:u64 = select(equal,zero,changed)
+  result:u64 = int.add.checked(units,returned)
+  within:bool = compare.le(result,limit)
+  branch within finish(result) invalid()
+block finish(x:u64)
+  ret(x)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
