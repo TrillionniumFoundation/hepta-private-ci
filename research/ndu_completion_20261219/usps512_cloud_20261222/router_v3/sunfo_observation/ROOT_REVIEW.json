@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.root.sunfo-original-account-observation.v1",
+  "H": {
+    "job_id": "1a2b082c130-d253-2bf32",
+    "request_digest": "9653a1bcca73abff28566bd4087ce0a0b68519ed2c9a5633e789695d30aa59d0",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 699,
+    "stderr_bytes": 0
+  },
+  "candidates": [
+    {
+      "account": "sunfo",
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "completed_at": "2026-12-26T04:01:31.795997+00:00",
+      "observed_at": "2026-12-26T04:01:29.694806+00:00",
+      "provider": "kaggle",
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    },
+    {
+      "account": "sunfo",
+      "authenticated": false,
+      "blockers": [
+        "AUTH_KEYRING_LOCKED"
+      ],
+      "completed_at": "2026-12-26T04:01:31.264395+00:00",
+      "observed_at": "2026-12-26T04:01:29.695176+00:00",
+      "provider": "colab",
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    }
+  ],
+  "scope": "Original evaluate only; no plan, allocation or scientific submission. HTTP_ERROR does not identify the exact HTTP status here.",
+  "configured_aliases_normal_ref": "2a5cdc8647eac84fd5372e40053433700b1b5dbe",
+  "automatic_account_rotation": false,
+  "credentials_returned": false,
+  "scientific_stage_passed": false
+}
