@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.pen-pair.backoff-request.v1",
+  "dispatch_ready": false,
+  "source_freeze": {
+    "bytes": 2565,
+    "sha256": "e85f24de2577daee5bb8ae27238bb5b272b0868e774f4c077b036e7c0af11dd2"
+  },
+  "authority_template": {
+    "bytes": 3236,
+    "sha256": "6f389108b8af80e12e1c5bc081d9ae2c2dfbd8e6ee6a6f9bd837cf99f462ed6e",
+    "blob_sha": "76e19e6ea1c6343c3284ebc55c75813bc302a3ab",
+    "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_backoff_v1.json"
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/backoff_run_v1/pycache",
+      "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/backoff_source_v1/run_saved_backoff.py",
+      "--source-freeze-sha256",
+      "e85f24de2577daee5bb8ae27238bb5b272b0868e774f4c077b036e7c0af11dd2",
+      "--authority-sha256",
+      "ROOT_APPROVED_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "idempotency_key": "ndu-pen-pair-saved-constrained-backoff-282018167c22-v1",
+    "timeout_seconds": 300,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100
+  },
+  "Root_allowed_changes": [
+    "AUTH.approved true after full review",
+    "AUTH.source_publication actual new normal commit",
+    "request authority SHA exact approved AUTH SHA only"
+  ],
+  "no_profile_replacement": true,
+  "no_input_pin_replacement": true,
+  "no_source_mutation": true,
+  "no_model_Owner_fit_exp_log": true,
+  "automatic_restart": false,
+  "actual": null
+}
