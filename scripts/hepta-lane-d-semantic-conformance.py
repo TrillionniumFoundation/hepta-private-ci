@@ -145,12 +145,18 @@ def verify_map(module: str) -> tuple[str, ...]:
             )
             need((ROOT / test_path).is_file(), f"missing test {test_path}")
             test_source = (ROOT / test_path).read_text(encoding="utf-8")
-            test_symbol = test["symbol"]
-            if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", test_symbol):
-                need(
-                    f"fn {test_symbol}" in test_source,
-                    f"missing test symbol {test_symbol}",
-                )
+            test_symbol = test.get("symbol")
+            need(
+                isinstance(test_symbol, str)
+                and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", test_symbol)
+                is not None,
+                f"invalid test symbol {test_symbol!r}",
+            )
+            need(
+                re.search(rf"\bfn\s+{re.escape(test_symbol)}\b", test_source)
+                is not None,
+                f"missing test symbol {test_symbol}",
+            )
 
     return tuple(owner_roots)
 

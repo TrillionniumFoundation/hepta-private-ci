@@ -159,6 +159,30 @@ class NativeBindingCoverageTests(unittest.TestCase):
         self.assertFalse(actual['consumerCallsitesProved'])
         self.assertFalse(actual['productExecutionProved'])
 
+class NativeEntrypointReferenceTests(unittest.TestCase):
+    def test_qualified_and_multi_symbol_entrypoints_are_strict(self):
+        self.assertEqual(
+            c.entrypoint_identifiers("AuthorityPosture::try_from_wire_bytes"),
+            ("try_from_wire_bytes",),
+        )
+        self.assertEqual(
+            c.entrypoint_identifiers(
+                "canonical_runtime_config_v1 / canonical_checkpoint_v1"
+            ),
+            ("canonical_runtime_config_v1", "canonical_checkpoint_v1"),
+        )
+
+    def test_malformed_or_duplicate_entrypoint_references_reject(self):
+        for symbol in (
+            "",
+            "Owner::",
+            "owner method",
+            "same / same",
+            "one / two-three",
+        ):
+            with self.subTest(symbol=symbol), self.assertRaises(c.Invalid):
+                c.entrypoint_identifiers(symbol)
+
 class GraphAndEvolutionTests(unittest.TestCase):
     def test_stable_topology(self): self.assertEqual(c.topo(['b','a','c'],[('a','c'),('b','c')]),['a','b','c'])
     def test_cycle_rejects(self):

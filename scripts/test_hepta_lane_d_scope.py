@@ -387,6 +387,19 @@ class LaneDOwnerMapTests(unittest.TestCase):
                     target.unlink()
                     target.write_text(original)
 
+    def test_test_symbols_must_be_concrete_existing_functions(self) -> None:
+        test = self.mapping["operations"][0]["tests"][0]
+        for symbol in ("", "natural language fixture", "first / second", None):
+            with self.subTest(symbol=symbol):
+                test["symbol"] = symbol
+                with self.assertRaisesRegex(SystemExit, "invalid test symbol"):
+                    self.verify()
+        test["symbol"] = "missing_regression"
+        with self.assertRaisesRegex(SystemExit, "missing test symbol"):
+            self.verify()
+        test["symbol"] = "regression"
+        self.assertEqual(self.verify(), tuple(self.roots))
+
     def test_real_json_loader_rejects_ambiguous_or_nonobject_maps(self) -> None:
         relative = LANE_D.MAPS[self.module]
         for content in (
