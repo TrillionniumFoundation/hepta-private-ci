@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.pen-pair.numpy-requests.v1",
+  "source_freeze": {
+    "blob_sha": "384175a775647310bb6fe5a9538efa5dcdffdc4c",
+    "bytes": 3375,
+    "sha256": "b4f02b0a14b4f713d2644601a4d805cc6d400fa4c0ae086b077aa99d797c21cf",
+    "lines": 98
+  },
+  "actual": null,
+  "requests": {
+    "probe": {
+      "dispatch_ready": false,
+      "AUTH": {
+        "blob_sha": "0f0166536d5b0bbe6a744bc15d29bb60cfcc70e3",
+        "bytes": 651,
+        "sha256": "4ee63f2a4468adbd87f2e7e804c40e84d9146a36f8cf59096318a578b70a4d2e",
+        "lines": 19
+      },
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "-X",
+          "pycache_prefix=/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/numpy_epoch_v1/pycache",
+          "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_numpy_v1/run_numpy_probe.py",
+          "--source-freeze-sha256",
+          "b4f02b0a14b4f713d2644601a4d805cc6d400fa4c0ae086b077aa99d797c21cf",
+          "--authority-sha256",
+          "ROOT_APPROVED_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+        "env": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "idempotency_key": "ndu-pen-pair-numpy-probe-282018167c22-v1",
+        "timeout_seconds": 120,
+        "memory_max_bytes": 536870912,
+        "cpu_quota_percent": 100
+      }
+    },
+    "science": {
+      "dispatch_ready": false,
+      "AUTH": {
+        "blob_sha": "dc5ac0f393319cd6e59d02a811ef81e6b805c56f",
+        "bytes": 2835,
+        "sha256": "8e36b07eec0bf4bee25e8a476c9944b62a5974aa87e8e7db43204ab300c32c6d",
+        "lines": 90
+      },
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "-X",
+          "pycache_prefix=/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/pycache",
+          "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_numpy_v1/run_pen_pair.py",
+          "--phase",
+          "science",
+          "--source-freeze-sha256",
+          "b4f02b0a14b4f713d2644601a4d805cc6d400fa4c0ae086b077aa99d797c21cf",
+          "--authority-sha256",
+          "ROOT_APPROVED_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+        "env": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "idempotency_key": "ndu-pen-pair-numpy-science-282018167c22-v1",
+        "timeout_seconds": 600,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 100
+      }
+    }
+  },
+  "sequence": [
+    "Root approves/publishes and materializes source and probe AUTH; one probe.",
+    "Root completely accepts actual current runtime and fills science AUTH from original accepted data/build and new runtime.",
+    "One science; no data/build or actor dispatch, no retry after failure."
+  ],
+  "no_fixed_bootstrap_output_root_before_H": true,
+  "source_root_create_only": true,
+  "Root_allowed_template_changes": [
+    "approved -> true only after review",
+    "source_publication -> actual new normal ref",
+    "science.runtime_publication -> actual accepted probe ref",
+    "science prerequisites compile_H/runtime_H -> accepted complete originals",
+    "science compile_result/compile_manifest/binary/runtime_profile pin -> actual accepted pins",
+    "request authority SHA -> exact separately frozen approved AUTH"
+  ],
+  "not_allowed": [
+    "change scientific data/split/menu/lambda/alpha or error gate",
+    "replace original build identity with new science freeze",
+    "infer new backend from old version",
+    "run science with unknown/unsupported declared thread queries"
+  ]
+}
