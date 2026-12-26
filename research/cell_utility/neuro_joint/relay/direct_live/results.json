@@ -1,0 +1,456 @@
+{
+ "handshakes": {
+  "launch": 160,
+  "shutdown": 320
+ },
+ "panels": {
+  "airline_claude_pair": {
+   "arms": {
+    "model": {
+     "inference": {
+      "answer": 3156,
+      "ingress": 58720,
+      "partial": 19628,
+      "total": 81504
+     },
+     "integer_audit": 2856,
+     "scores": {
+      "brier": 0.1697223546670864,
+      "hit": 0.7540490179133057
+     },
+     "steps": 352,
+     "tasks": 17,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 87004,
+      "remote": 18144,
+      "total": 109144
+     }
+    },
+    "raw": {
+     "inference": {
+      "answer": 3156,
+      "ingress": 56340,
+      "partial": 0,
+      "total": 59496
+     },
+     "integer_audit": 2856,
+     "scores": {
+      "brier": 0.1586221835505277,
+      "hit": 0.7744223054427302
+     },
+     "steps": 352,
+     "tasks": 17,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 0,
+      "ingress": 87004,
+      "remote": 71775,
+      "total": 161375
+     }
+    },
+    "sparse": {
+     "inference": {
+      "answer": 3156,
+      "ingress": 58720,
+      "partial": 19628,
+      "total": 81504
+     },
+     "integer_audit": 2856,
+     "scores": {
+      "brier": 0.1586221835505277,
+      "hit": 0.7744223054427302
+     },
+     "steps": 352,
+     "tasks": 17,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 87004,
+      "remote": 825987,
+      "total": 916987
+     }
+    }
+   },
+   "difference": {
+    "absolute": 0.5435538457665281,
+    "flips": 73
+   }
+  },
+  "airline_gpt_pair": {
+   "arms": {
+    "model": {
+     "inference": {
+      "answer": 3092,
+      "ingress": 56136,
+      "partial": 19236,
+      "total": 78464
+     },
+     "integer_audit": 2792,
+     "scores": {
+      "brier": 0.17655103037340525,
+      "hit": 0.7213373139704765
+     },
+     "steps": 344,
+     "tasks": 17,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 84542,
+      "remote": 18144,
+      "total": 106682
+     }
+    },
+    "raw": {
+     "inference": {
+      "answer": 3092,
+      "ingress": 53756,
+      "partial": 0,
+      "total": 56848
+     },
+     "integer_audit": 2792,
+     "scores": {
+      "brier": 0.16688302276805295,
+      "hit": 0.7297604134250564
+     },
+     "steps": 344,
+     "tasks": 17,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 0,
+      "ingress": 84542,
+      "remote": 72099,
+      "total": 159237
+     }
+    },
+    "sparse": {
+     "inference": {
+      "answer": 3092,
+      "ingress": 56136,
+      "partial": 19236,
+      "total": 78464
+     },
+     "integer_audit": 2792,
+     "scores": {
+      "brier": 0.16688302276805295,
+      "hit": 0.7297604134250564
+     },
+     "steps": 344,
+     "tasks": 17,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 84542,
+      "remote": 859107,
+      "total": 947645
+     }
+    }
+   },
+   "difference": {
+    "absolute": 0.31772079289707733,
+    "flips": 25
+   }
+  },
+  "airline_o4_pair": {
+   "arms": {
+    "model": {
+     "inference": {
+      "answer": 2988,
+      "ingress": 53940,
+      "partial": 18599,
+      "total": 75527
+     },
+     "integer_audit": 2688,
+     "scores": {
+      "brier": 0.17836911527604357,
+      "hit": 0.7446038657311698
+     },
+     "steps": 331,
+     "tasks": 17,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 92285,
+      "remote": 18144,
+      "total": 114425
+     }
+    },
+    "raw": {
+     "inference": {
+      "answer": 2988,
+      "ingress": 51560,
+      "partial": 0,
+      "total": 54548
+     },
+     "integer_audit": 2688,
+     "scores": {
+      "brier": 0.1637927739082864,
+      "hit": 0.7741835924623208
+     },
+     "steps": 331,
+     "tasks": 17,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 0,
+      "ingress": 92285,
+      "remote": 78930,
+      "total": 173811
+     }
+    },
+    "sparse": {
+     "inference": {
+      "answer": 2988,
+      "ingress": 53940,
+      "partial": 18599,
+      "total": 75527
+     },
+     "integer_audit": 2688,
+     "scores": {
+      "brier": 0.1637927739082864,
+      "hit": 0.7741835924623208
+     },
+     "steps": 331,
+     "tasks": 17,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 92285,
+      "remote": 903963,
+      "total": 1000244
+     }
+    }
+   },
+   "difference": {
+    "absolute": 0.4747581204528508,
+    "flips": 45
+   }
+  },
+  "retail_claude_pair": {
+   "arms": {
+    "model": {
+     "inference": {
+      "answer": 7760,
+      "ingress": 127752,
+      "partial": 48195,
+      "total": 183707
+     },
+     "integer_audit": 7040,
+     "scores": {
+      "brier": 0.1385692950535556,
+      "hit": 0.79987566178277
+     },
+     "steps": 875,
+     "tasks": 38,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 232293,
+      "remote": 18144,
+      "total": 254433
+     }
+    },
+    "raw": {
+     "inference": {
+      "answer": 7760,
+      "ingress": 122432,
+      "partial": 0,
+      "total": 130192
+     },
+     "integer_audit": 7040,
+     "scores": {
+      "brier": 0.12554270185540045,
+      "hit": 0.8242920014709415
+     },
+     "steps": 875,
+     "tasks": 38,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 0,
+      "ingress": 232293,
+      "remote": 201153,
+      "total": 436042
+     }
+    },
+    "sparse": {
+     "inference": {
+      "answer": 7760,
+      "ingress": 127752,
+      "partial": 48195,
+      "total": 183707
+     },
+     "integer_audit": 7040,
+     "scores": {
+      "brier": 0.12554270185540045,
+      "hit": 0.8242920014709415
+     },
+     "steps": 875,
+     "tasks": 38,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 232293,
+      "remote": 1224363,
+      "total": 1460652
+     }
+    }
+   },
+   "difference": {
+    "absolute": 0.2620051871416855,
+    "flips": 52
+   }
+  },
+  "retail_gpt_pair": {
+   "arms": {
+    "model": {
+     "inference": {
+      "answer": 7800,
+      "ingress": 129848,
+      "partial": 48440,
+      "total": 186088
+     },
+     "integer_audit": 7080,
+     "scores": {
+      "brier": 0.11696523432720436,
+      "hit": 0.844861298993998
+     },
+     "steps": 880,
+     "tasks": 38,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 238554,
+      "remote": 18144,
+      "total": 260694
+     }
+    },
+    "raw": {
+     "inference": {
+      "answer": 7800,
+      "ingress": 124528,
+      "partial": 0,
+      "total": 132328
+     },
+     "integer_audit": 7080,
+     "scores": {
+      "brier": 0.1050789480915053,
+      "hit": 0.8586411631350735
+     },
+     "steps": 880,
+     "tasks": 38,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 0,
+      "ingress": 238554,
+      "remote": 207590,
+      "total": 448740
+     }
+    },
+    "sparse": {
+     "inference": {
+      "answer": 7800,
+      "ingress": 129848,
+      "partial": 48440,
+      "total": 186088
+     },
+     "integer_audit": 7080,
+     "scores": {
+      "brier": 0.1050789480915053,
+      "hit": 0.8586411631350735
+     },
+     "steps": 880,
+     "tasks": 38,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 238554,
+      "remote": 1252251,
+      "total": 1494801
+     }
+    }
+   },
+   "difference": {
+    "absolute": 0.40236363074839687,
+    "flips": 76
+   }
+  },
+  "retail_o4_pair": {
+   "arms": {
+    "model": {
+     "inference": {
+      "answer": 8024,
+      "ingress": 135000,
+      "partial": 49812,
+      "total": 192836
+     },
+     "integer_audit": 7304,
+     "scores": {
+      "brier": 0.10473473811876093,
+      "hit": 0.8722480099503174
+     },
+     "steps": 908,
+     "tasks": 38,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 230764,
+      "remote": 18144,
+      "total": 252904
+     }
+    },
+    "raw": {
+     "inference": {
+      "answer": 8024,
+      "ingress": 129680,
+      "partial": 0,
+      "total": 137704
+     },
+     "integer_audit": 7304,
+     "scores": {
+      "brier": 0.10332894661838493,
+      "hit": 0.8711187689636576
+     },
+     "steps": 908,
+     "tasks": 38,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 0,
+      "ingress": 230764,
+      "remote": 200845,
+      "total": 434205
+     }
+    },
+    "sparse": {
+     "inference": {
+      "answer": 8024,
+      "ingress": 135000,
+      "partial": 49812,
+      "total": 192836
+     },
+     "integer_audit": 7304,
+     "scores": {
+      "brier": 0.10332894661838493,
+      "hit": 0.8711187689636576
+     },
+     "steps": 908,
+     "tasks": 38,
+     "train": {
+      "diagnostic": 2596,
+      "distribution": 1400,
+      "ingress": 230764,
+      "remote": 1224299,
+      "total": 1459059
+     }
+    }
+   },
+   "difference": {
+    "absolute": 0.24046956719706714,
+    "flips": 39
+   }
+  }
+ },
+ "repeats": 3,
+ "requests": 1485,
+ "stamp": "4ccd25a6940e65fe061a0a31cee04d1020d267481c8071c97997c5c2e75be058",
+ "trials": 54
+}
