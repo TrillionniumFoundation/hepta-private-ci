@@ -190,3 +190,12 @@ def runtime_check(runtime):
              and profile["old_restoration_receipt_inherited"] is False
              and all(n==v["path"] for n,v in profile["files"].items()),"same_explicit_physical_epoch")
         actual={name:bound_row(reader,row) for name,row in profile["files"].items()}
+        inventory=current_installed_metadata()
+        need(same(inventory,result["installed_metadata"]),"full_installed_metadata_matches_actual_D_SHA_epoch")
+        return dict(critical_files=actual,epoch_H=binding["epoch_H"],epoch_files=binding["files"],
+                    epoch_source_manifest=EPOCH_SOURCE_PIN,installed_entries=inventory["entries"],
+                    installed_bytes=inventory["bytes"],registered_gate_IO=reader.obs,
+                    scope="Current full SHA of fourteen critical files; full installed metadata equals D's complete installed SHA epoch.703 files are checked separately.")
+    except BaseException as exc:
+        reader.note(exc)
+        raise
