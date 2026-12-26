@@ -147,3 +147,39 @@ def capture(raw,index,row,deadline,*,complete):
             "one_actual_pass_no_empty_or_ignored_test")
     return records
 
+def run(artifact,workspace,env,output,deadline,meter,state):
+    state.update(OBSERVED)
+    state["listing"]="started"
+    streams,_=checks.command([artifact["path"],"--list"],workspace/"codex-rs",env,output,
+        "pnps8_list",deadline,10,STREAM_CAP,meter)
+    text=streams["stdout"].decode("utf-8")
+    names=[line[:-6] for line in text.splitlines() if line.endswith(": test")]
+    state["actual_list_names"]=names
+    bio.require(len(names)==16 and len(set(names))==16 and set(names)==ALL_NAMES and
+        re.search(r"(?m)^16 tests, 0 benchmarks$",text),"exact_sixteen_inventory_only_eight_new_run")
+    bio.require(streams["stderr"]==b"","no_list_stderr")
+    state["listing"]="completed"
+    for index,row in enumerate(state["cases"]):
+        name="pnps8_case"+str(index+1);row["status"]="started";returned=False
+        try:
+            streams,item=checks.command([artifact["path"],row["name"],"--exact","--nocapture",
+                "--test-threads=1"],workspace/"codex-rs",env,output,name,deadline,30,STREAM_CAP,meter)
+            returned=True
+            capture(streams["stdout"],index,row,deadline,complete=True)
+            bio.require(streams["stderr"]==b"","no_successful_test_stderr")
+            row.update(status="completed",passed=True,command=name,stdout_pin=item["stdout_pin"])
+            state["passed_cases"]+=1
+        except BaseException as exc:
+            row["status"]="incomplete";row["first_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+            if not returned:
+                try:
+                    raw=bio.raw_file(output/(name+".stdout.bin"),deadline,STREAM_CAP)
+                    capture(raw,index,row,deadline,complete=False)
+                except BaseException as tail:
+                    row["partial_scan_error"]=dict(type=type(tail).__name__,message=str(tail)[:2000])
+            raise
+    bio.require(state["passed_cases"]==8 and len(checks.OBSERVED)==10 and
+        all(r["complete"] is True for r in checks.OBSERVED),"compile_list_eight_original_Owners_closed")
+    bio.require(sum(r["word_pairs"] for r in state["cases"])==192 and
+        len(state["records"])==33,"all_192_word_pairs_and_16_same_thread_samples")
+    state["complete"]=True
