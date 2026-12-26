@@ -42,6 +42,7 @@ pub async fn run(
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let neuron_runtime = config.take_neuron_runtime_bootstrap();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -299,6 +300,9 @@ pub async fn run(
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
         }
+        spawn_neuron_runtime(
+            &mut tasks, neuron_runtime, Arc::clone(&state), cancellation.clone(),
+        )?;
         if let Some(owner) = shared_terminal_runtime {
             tasks.spawn_required(
                 "shared-terminal-owner",
@@ -327,6 +331,20 @@ pub async fn run(
             drain_runtime(state).await
         })
         .await
+}
+
+/// The production startup and its behavior tests use this same task insertion.
+pub(crate) fn spawn_neuron_runtime(
+    tasks: &mut RuntimeTasks,
+    bootstrap: Option<crate::AgentdNeuronRuntimeBootstrapV1>,
+    state: Arc<AgentdState>,
+    cancellation: CancellationToken,
+) -> Result<(), AgentdError> {
+    if let Some(bootstrap) = bootstrap {
+        bootstrap.require_identity(state.identity())?;
+        tasks.spawn_required("neuron-owner", bootstrap.run(state, cancellation))?;
+    }
+    Ok(())
 }
 
 fn require_cognitive_retrieval_context_for_mode(

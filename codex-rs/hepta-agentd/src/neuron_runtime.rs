@@ -8,6 +8,12 @@
 
 use std::fs::File;
 
+#[path = "neuron_runtime_task.rs"]
+mod task;
+pub use task::{
+    AgentdNeuronRuntimeBootstrapV1, AgentdNeuronRuntimeErrorV1, AgentdNeuronRuntimeHandleV1,
+};
+
 use codex_hepta_neuron::AnchorWitnessStore;
 use codex_hepta_neuron::InferenceControlModelPort;
 use codex_hepta_neuron::NeuronInferenceControlPort;

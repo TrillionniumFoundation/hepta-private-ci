@@ -91,6 +91,7 @@ pub struct AgentdConfig {
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
+    neuron_bootstrap: Option<crate::AgentdNeuronRuntimeBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -216,6 +217,7 @@ impl AgentdConfig {
             cognitive_retrieval_learning: None,
             plasticity_bootstrap: None,
             shared_terminal_bootstrap: None,
+            neuron_bootstrap: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
@@ -469,6 +471,26 @@ impl AgentdConfig {
         &mut self,
     ) -> Option<crate::PlasticityRuntimeBootstrapV1> {
         self.plasticity_bootstrap.take()
+    }
+
+    /// Install an explicitly constructed original Neuron owner. No CLI/env
+    /// defaults create a model, journal, witness, calibration or permission.
+    pub fn with_neuron_runtime_bootstrap(
+        mut self,
+        bootstrap: crate::AgentdNeuronRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.neuron_bootstrap.is_some() {
+            return Err(AgentdError::Invalid("neuron runtime already configured".into()));
+        }
+        self.neuron_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_neuron_runtime_bootstrap(
+        &mut self,
+    ) -> Option<crate::AgentdNeuronRuntimeBootstrapV1> {
+        self.neuron_bootstrap.take()
     }
 
     /// Attach learning for this exact workspace and generation, sharing the
