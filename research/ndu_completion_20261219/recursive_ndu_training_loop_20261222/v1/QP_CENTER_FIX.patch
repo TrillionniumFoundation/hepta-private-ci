@@ -1,0 +1,8 @@
+--- a/TRAINING_LOOP_VERIFICATION_ZH.md
++++ b/TRAINING_LOOP_VERIFICATION_ZH.md
+@@ -247,7 +247,9 @@
+ 
+ 当A正定，
+ argmax H = argmin_(w in K) (w-A^-1g)^T A(w-A^-1g)。             (T23)
+-只有已声明曲率在相关自由方向上为标量正单位（例如A=kappa I,kappa>0），且额外资源约束无效/不活跃时，才可一般性地化为Euclidean simplex projection Pi_Delta(g/kappa)。若资源约束活跃，即使A=kappa I也是对K投影，不是仅对simplex；若A一般正定，则是A-metric投影。特殊输入碰巧给相同点不构成一般等价。
++直接使用Euclidean simplex projection Pi_Delta(g/kappa)的明确充分子类是A=kappa I，或A=kappa I+c11^T，kappa>0，且额外资源约束无效/不活跃；后者在simplex上只增加常数二次项。仅有A在simplex切空间上的曲率等于kappa I还不足以保留未调整的中心g/kappa。若A=kappa I+1u^T+u1^T，则在1^T w=1上Hamiltonian的线性项变为(g-u)^T w，正确中心是(g-u)/kappa。更一般切向表述必须先显式推导对应线性偏移。若资源约束活跃，即使A=kappa I也是对K投影，不是仅对simplex；若A一般正定，则是A-metric投影。特殊输入碰巧给相同点不构成一般等价。

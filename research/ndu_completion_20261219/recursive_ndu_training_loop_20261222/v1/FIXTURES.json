@@ -292,3 +292,475 @@
         {
           "path": "complete",
           "equals": true
+        },
+        {
+          "path": "accepted",
+          "equals": true
+        },
+        {
+          "path": "first_error",
+          "equals": null
+        },
+        {
+          "path": "critic",
+          "equals": {
+            "tuple_order": [
+              "root",
+              "Lchild",
+              "Rchild"
+            ],
+            "training_law": "mu0",
+            "baseline": "L",
+            "before": [
+              "1/4",
+              "1/4",
+              "1/2"
+            ],
+            "frozen_targets": [
+              "13/64",
+              "27/128",
+              "93/128"
+            ],
+            "gradient": [
+              "3/64",
+              "5/128",
+              "-29/128"
+            ],
+            "step": "1",
+            "after": [
+              "13/64",
+              "27/128",
+              "93/128"
+            ],
+            "loss_before": "451/16384",
+            "loss_on_frozen_targets_after": "0",
+            "recomputed_evaluation_residuals": [
+              "2215/65536",
+              "0",
+              "0"
+            ],
+            "fitting_loss_is_current_residual": false
+          }
+        },
+        {
+          "path": "actor",
+          "equals": {
+            "menu": [
+              "L",
+              "R"
+            ],
+            "Q": [
+              "11097/65536",
+              "44361/65536"
+            ],
+            "centered_targets": [
+              "-2079/8192",
+              "2079/8192"
+            ],
+            "score_before": [
+              "0",
+              "0"
+            ],
+            "score_after": [
+              "-2079/8192",
+              "2079/8192"
+            ],
+            "step": "1",
+            "loss_before": "4322241/67108864",
+            "loss_after": "0",
+            "selector_before": "L",
+            "selector_after": "R",
+            "gap_before": "2079/4096",
+            "gap_after": "0",
+            "tie_order": [
+              "L",
+              "R"
+            ],
+            "complete_optimality_residual_at_critic_root": "31049/65536",
+            "surrogate": "Frozen centered-Q half-square distillation; not a general recursive policy-gradient identity."
+          }
+        },
+        {
+          "path": "comparison",
+          "equals": [
+            {
+              "law": "mu0",
+              "baseline": "L",
+              "selected": "R",
+              "terminal_error": "0",
+              "model_defect": "0",
+              "child_errors": [
+                "0",
+                "0"
+              ],
+              "root_lipschitz": "3/2",
+              "baseline_current_residual": "2215/65536",
+              "baseline_error_bound": "2215/65536",
+              "candidate_error_bound": "0",
+              "baseline_prediction": "13/64",
+              "candidate_prediction": "44361/65536",
+              "lower_same_mu_gain": "14417/32768",
+              "true_same_mu_gain": "2079/4096",
+              "bound_valid": true,
+              "risk_difference": [
+                "-1",
+                "0"
+              ],
+              "risk_pass": true,
+              "resource_pass": true,
+              "strict_gain_gate": true
+            },
+            {
+              "law": "mu1",
+              "baseline": "L",
+              "selected": "R",
+              "terminal_error": "0",
+              "model_defect": "0",
+              "child_errors": [
+                "27/256",
+                "35/256"
+              ],
+              "root_lipschitz": "3/2",
+              "baseline_current_residual": "2215/65536",
+              "baseline_error_bound": "12583/65536",
+              "candidate_error_bound": "105/512",
+              "baseline_prediction": "13/64",
+              "candidate_prediction": "44361/65536",
+              "lower_same_mu_gain": "2513/32768",
+              "true_same_mu_gain": "14663/32768",
+              "bound_valid": true,
+              "risk_difference": [
+                "-1",
+                "0"
+              ],
+              "risk_pass": true,
+              "resource_pass": true,
+              "strict_gain_gate": true
+            }
+          ]
+        },
+        {
+          "path": "result",
+          "equals": {
+            "mode": "one_update",
+            "baseline": "L",
+            "selected": "R",
+            "accepted": true,
+            "lower_same_mu_gains": [
+              "14417/32768",
+              "2513/32768"
+            ],
+            "minimum_lower_same_mu_gain": "2513/32768",
+            "true_same_mu_gains": [
+              "2079/4096",
+              "14663/32768"
+            ],
+            "minimum_true_same_mu_gain": "14663/32768",
+            "policy_commit": "R",
+            "new_model_or_utility_parameters": false,
+            "finite_law_catalogue_only": true,
+            "physical_price": null,
+            "training_scope": "One exact tabular critic step and zero/one actor distillation step; fixed synthetic model only."
+          }
+        },
+        {
+          "path": "structural_work",
+          "equals": {
+            "programs": 3,
+            "state_events": 18,
+            "refines": 2,
+            "emits": 4,
+            "terminal_atoms": 12,
+            "risk_terms": 24,
+            "capital_checks": 24,
+            "phi_calls": 16,
+            "critic_updates": 3,
+            "actor_updates": 2,
+            "bound_rows": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "input_text": "{\"schema\":\"hepta.recursive-training.input.v1\",\"case_id\":\"F3\",\"mode\":\"one_update\",\"state_profile\":\"full-history-P-budget-paid-completion-v1\",\"objective_id\":\"fixed-correctness-mean-v1\",\"utility_scale\":\"1\",\"critic_step\":\"1\",\"actor_step\":\"0\"}",
+      "checks": [
+        {
+          "path": "complete",
+          "equals": true
+        },
+        {
+          "path": "accepted",
+          "equals": false
+        },
+        {
+          "path": "first_error",
+          "equals": null
+        },
+        {
+          "path": "critic",
+          "equals": {
+            "tuple_order": [
+              "root",
+              "Lchild",
+              "Rchild"
+            ],
+            "training_law": "mu0",
+            "baseline": "L",
+            "before": [
+              "1/4",
+              "1/4",
+              "1/2"
+            ],
+            "frozen_targets": [
+              "13/64",
+              "27/128",
+              "93/128"
+            ],
+            "gradient": [
+              "3/64",
+              "5/128",
+              "-29/128"
+            ],
+            "step": "1",
+            "after": [
+              "13/64",
+              "27/128",
+              "93/128"
+            ],
+            "loss_before": "451/16384",
+            "loss_on_frozen_targets_after": "0",
+            "recomputed_evaluation_residuals": [
+              "2215/65536",
+              "0",
+              "0"
+            ],
+            "fitting_loss_is_current_residual": false
+          }
+        },
+        {
+          "path": "actor",
+          "equals": {
+            "menu": [
+              "L",
+              "R"
+            ],
+            "Q": [
+              "11097/65536",
+              "44361/65536"
+            ],
+            "centered_targets": [
+              "-2079/8192",
+              "2079/8192"
+            ],
+            "score_before": [
+              "0",
+              "0"
+            ],
+            "score_after": [
+              "0",
+              "0"
+            ],
+            "step": "0",
+            "loss_before": "4322241/67108864",
+            "loss_after": "4322241/67108864",
+            "selector_before": "L",
+            "selector_after": "L",
+            "gap_before": "2079/4096",
+            "gap_after": "2079/4096",
+            "tie_order": [
+              "L",
+              "R"
+            ],
+            "complete_optimality_residual_at_critic_root": "31049/65536",
+            "surrogate": "Frozen centered-Q half-square distillation; not a general recursive policy-gradient identity."
+          }
+        },
+        {
+          "path": "comparison",
+          "equals": [
+            {
+              "law": "mu0",
+              "baseline": "L",
+              "selected": "L",
+              "terminal_error": "0",
+              "model_defect": "0",
+              "child_errors": [
+                "0",
+                "0"
+              ],
+              "root_lipschitz": "3/2",
+              "baseline_current_residual": "2215/65536",
+              "baseline_error_bound": "2215/65536",
+              "candidate_error_bound": "0",
+              "baseline_prediction": "13/64",
+              "candidate_prediction": "11097/65536",
+              "lower_same_mu_gain": "-2215/32768",
+              "true_same_mu_gain": "0",
+              "bound_valid": true,
+              "risk_difference": [
+                "0",
+                "0"
+              ],
+              "risk_pass": true,
+              "resource_pass": true,
+              "strict_gain_gate": false
+            },
+            {
+              "law": "mu1",
+              "baseline": "L",
+              "selected": "L",
+              "terminal_error": "0",
+              "model_defect": "0",
+              "child_errors": [
+                "27/256",
+                "35/256"
+              ],
+              "root_lipschitz": "3/2",
+              "baseline_current_residual": "2215/65536",
+              "baseline_error_bound": "12583/65536",
+              "candidate_error_bound": "81/512",
+              "baseline_prediction": "13/64",
+              "candidate_prediction": "11097/65536",
+              "lower_same_mu_gain": "-12583/32768",
+              "true_same_mu_gain": "0",
+              "bound_valid": true,
+              "risk_difference": [
+                "0",
+                "0"
+              ],
+              "risk_pass": true,
+              "resource_pass": true,
+              "strict_gain_gate": false
+            }
+          ]
+        },
+        {
+          "path": "result",
+          "equals": {
+            "mode": "one_update",
+            "baseline": "L",
+            "selected": "L",
+            "accepted": false,
+            "lower_same_mu_gains": [
+              "-2215/32768",
+              "-12583/32768"
+            ],
+            "minimum_lower_same_mu_gain": "-12583/32768",
+            "true_same_mu_gains": [
+              "0",
+              "0"
+            ],
+            "minimum_true_same_mu_gain": "0",
+            "policy_commit": "baseline_L_retained",
+            "new_model_or_utility_parameters": false,
+            "finite_law_catalogue_only": true,
+            "physical_price": null,
+            "training_scope": "One exact tabular critic step and zero/one actor distillation step; fixed synthetic model only."
+          }
+        },
+        {
+          "path": "structural_work",
+          "equals": {
+            "programs": 3,
+            "state_events": 18,
+            "refines": 2,
+            "emits": 4,
+            "terminal_atoms": 12,
+            "risk_terms": 24,
+            "capital_checks": 24,
+            "phi_calls": 16,
+            "critic_updates": 3,
+            "actor_updates": 0,
+            "bound_rows": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "input_text": "{\"schema\":\"hepta.recursive-training.input.v1\",\"case_id\":\"F4\",\"mode\":\"one_update\",\"state_profile\":\"drop-P-state-alias\",\"objective_id\":\"fixed-correctness-mean-v1\",\"utility_scale\":\"1\",\"critic_step\":\"1\",\"actor_step\":\"1\"}",
+      "checks": [
+        {
+          "path": "complete",
+          "equals": false
+        },
+        {
+          "path": "accepted",
+          "equals": false
+        },
+        {
+          "path": "first_error",
+          "equals": {
+            "type": "Error",
+            "message": "state_interface_exact",
+            "phase": "admission"
+          }
+        },
+        {
+          "path": "programs",
+          "equals": []
+        },
+        {
+          "path": "critic",
+          "equals": null
+        },
+        {
+          "path": "actor",
+          "equals": null
+        },
+        {
+          "path": "work.critic_updates",
+          "equals": 0
+        },
+        {
+          "path": "work.actor_updates",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "input_text": "{\"schema\":\"hepta.recursive-training.input.v1\",\"case_id\":\"F5\",\"mode\":\"one_update\",\"state_profile\":\"full-history-P-budget-paid-completion-v1\",\"objective_id\":\"fixed-correctness-mean-v1\",\"utility_scale\":\"2\",\"critic_step\":\"1\",\"actor_step\":\"1\"}",
+      "checks": [
+        {
+          "path": "complete",
+          "equals": false
+        },
+        {
+          "path": "accepted",
+          "equals": false
+        },
+        {
+          "path": "first_error",
+          "equals": {
+            "type": "Error",
+            "message": "fixed_external_objective",
+            "phase": "admission"
+          }
+        },
+        {
+          "path": "programs",
+          "equals": []
+        },
+        {
+          "path": "critic",
+          "equals": null
+        },
+        {
+          "path": "actor",
+          "equals": null
+        },
+        {
+          "path": "work.critic_updates",
+          "equals": 0
+        },
+        {
+          "path": "work.actor_updates",
+          "equals": 0
+        }
+      ]
+    }
+  ],
+  "expected_checks": 43
+}
