@@ -96,7 +96,6 @@ pub use fenced_holdout::HoldoutWriterFenceV1;
 pub use fenced_holdout_file::LockedFileCasErrorV1;
 pub use fenced_holdout_file::LockedFileFinalHoldoutCasStoreV1;
 mod ope;
-mod propensity_support;
 mod product_cohort;
 mod product_evidence_file;
 mod product_execution_file;
@@ -105,6 +104,7 @@ mod product_publication;
 mod product_qualification_use;
 mod product_registration;
 mod product_runner;
+mod propensity_support;
 mod qualification_evidence_file;
 #[cfg(any(test, feature = "qualification-file-observation"))]
 mod qualification_file_observation;
@@ -849,3 +849,12 @@ pub mod product_source16d_v1;
 #[path = "self_evolution_source16d_v1/mod.rs"]
 pub mod self_evolution_source16d_v1;
 pub use self_evolution_source16d_v1::selection_signing_payload_v2;
+
+mod product_evaluation_journal_v2;
+mod product_input_codec;
+mod product_input_journal;
+mod product_result_codec_io;
+/// Explicit retained input/result/publication profile; Current defaults are unchanged.
+pub mod product_retained_v1;
+mod qualification_publication_journal;
+pub use temporal_evaluation::evaluate_temporal_holdout_strict_support;

@@ -557,3 +557,7 @@ mod source16d_paired;
 #[cfg(test)]
 #[path = "fenced_holdout_source16d_tests.rs"]
 mod source16d_tests;
+
+#[path = "fenced_holdout_retained.rs"]
+mod retained;
+pub(crate) use retained::ConfirmedHoldoutConsumptionV1;

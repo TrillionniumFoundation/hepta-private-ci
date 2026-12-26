@@ -413,3 +413,6 @@ pub(super) fn round_ratio(numerator: i128, denominator: i128) -> Result<i128, Op
 #[cfg(test)]
 #[path = "ope_tests.rs"]
 mod tests;
+
+pub(crate) use confidence::read_cluster_estimate;
+pub(crate) use confidence::write_cluster_estimate;

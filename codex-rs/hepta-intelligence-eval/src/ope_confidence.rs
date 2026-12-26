@@ -357,3 +357,8 @@ fn interval(center: FixedQ32, radius: i128) -> Result<OpeInterval, ClusterConfid
 #[cfg(test)]
 #[path = "ope_confidence_tests.rs"]
 mod tests;
+
+#[path = "ope_confidence_result_codec.rs"]
+mod retained_result_codec;
+pub(crate) use retained_result_codec::read_cluster_estimate;
+pub(crate) use retained_result_codec::write_cluster_estimate;

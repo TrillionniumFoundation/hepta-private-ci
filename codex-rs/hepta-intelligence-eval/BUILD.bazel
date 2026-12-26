@@ -14,6 +14,10 @@ _CALIBRATION_HOST_DEPS = [
 
 codex_rust_crate(
     name = "hepta-intelligence-eval",
+    compile_data = glob([
+        "tests/fixtures/snips_legacy/**",
+        "tests/fixtures/support_v2_history/**",
+    ]),
     crate_name = "codex_hepta_intelligence_eval",
     integration_compile_data_extra = glob(["examples/memory_cell_lab/**/*.rs"]),
     opt_in_binary_features = {
@@ -60,6 +64,10 @@ _CALIBRATION_TEST_REPLACEMENTS = {
 
 rust_library(
     name = "hepta-intelligence-eval-fixed-calibration-host-test-lib",
+    compile_data = glob([
+        "tests/fixtures/snips_legacy/**",
+        "tests/fixtures/support_v2_history/**",
+    ]),
     testonly = True,
     srcs = glob(
         ["src/**/*.rs"],
@@ -86,6 +94,10 @@ rust_library(
 
 rust_test(
     name = "hepta-intelligence-eval-fixed-calibration-host-unit-tests",
+    compile_data = glob([
+        "tests/fixtures/snips_legacy/**",
+        "tests/fixtures/support_v2_history/**",
+    ]),
     aliases = crate_aliases(
         DEP_DATA[package_name()],
         RESOLVED_PLATFORMS,
