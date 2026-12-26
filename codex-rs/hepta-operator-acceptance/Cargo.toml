@@ -30,6 +30,10 @@ test = false
 [lints]
 workspace = true
 
+[features]
+# Explicit additional native matrix; setup denial must fail, never skip/pass.
+windows-custody-privileged-tests = []
+
 [dependencies]
 base64 = { workspace = true }
 codex-hepta-neuron = { path = "../hepta-neuron" }
@@ -50,3 +54,13 @@ windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_Storage
 [dev-dependencies]
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+] }

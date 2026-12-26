@@ -421,3 +421,7 @@ fn malformed_g5_signature_never_verifies_or_mutates_the_challenge_tree() {
     assert!(!assessed.signature_verified);
     assert_eq!(capture_tree(&fixture.root), before);
 }
+
+#[cfg(windows)]
+#[path = "g5_trust_windows_custody_tests.rs"]
+mod windows_custody_tests;

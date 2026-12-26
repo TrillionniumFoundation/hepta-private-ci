@@ -9,7 +9,6 @@ use serde::Deserialize;
 use serde::Serialize;
 use sha2::Digest;
 use sha2::Sha256;
-use std::fs;
 use std::path::Path;
 use thiserror::Error;
 
@@ -73,6 +72,8 @@ pub enum CellSplitTargetHostErrorV1 {
     Invalid(&'static str),
     #[error("target-host report I/O failed: {0}")]
     Io(#[from] std::io::Error),
+    #[error("target-host report durable I/O failed: {0}")]
+    Durable(String),
     #[error("target-host report encoding failed: {0}")]
     Encoding(#[from] serde_json::Error),
 }
@@ -98,7 +99,7 @@ impl CellSplitTargetHostHarnessV1 {
         if split_id.is_empty()
             || target_host_id.is_empty()
             || parent_generation == 0
-            || child_generation != parent_generation.saturating_add(1)
+            || parent_generation.checked_add(1) != Some(child_generation)
             || resource_budget_units == 0
         {
             return Err(CellSplitTargetHostErrorV1::Invalid(
@@ -274,19 +275,20 @@ impl CellSplitTargetHostHarnessV1 {
     /// Persist into an existing private directory using the platform's durable replacement.
     pub fn persist(&self, path: &Path) -> Result<(), CellSplitTargetHostErrorV1> {
         let bytes = serde_json::to_vec_pretty(&self.report)?;
+        if bytes.len() > crate::durable::MAX_SMALL_FILE_BYTES {
+            return Err(CellSplitTargetHostErrorV1::Invalid(
+                "report exceeds read bound",
+            ));
+        }
         let temporary = path.with_extension("tmp");
-        crate::durable::write_private_atomic_replace(path, &temporary, &bytes).map_err(
-            |error| match error {
-                crate::AcceptanceError::Io(error) => error,
-                error => std::io::Error::other(error),
-            },
-        )?;
-        Ok(())
+        crate::durable::write_private_atomic_replace(path, &temporary, &bytes)
+            .map_err(|error| CellSplitTargetHostErrorV1::Durable(error.to_string()))
     }
 
     pub fn reopen(path: &Path) -> Result<Self, CellSplitTargetHostErrorV1> {
-        let report: CellSplitTargetHostQualificationReportV1 =
-            serde_json::from_slice(&fs::read(path)?)?;
+        let bytes = crate::durable::secure_read(path, crate::durable::MAX_SMALL_FILE_BYTES)
+            .map_err(|error| CellSplitTargetHostErrorV1::Durable(error.to_string()))?;
+        let report: CellSplitTargetHostQualificationReportV1 = serde_json::from_slice(&bytes)?;
         if report.schema != SCHEMA
             || report.origin != CellSplitQualificationOriginV1::SourceSimulation
             || report.production_evidence
@@ -296,7 +298,7 @@ impl CellSplitTargetHostHarnessV1 {
             || report.split_id.is_empty()
             || report.target_host_id.is_empty()
             || report.parent_generation == 0
-            || report.child_generation != report.parent_generation.saturating_add(1)
+            || report.parent_generation.checked_add(1) != Some(report.child_generation)
             || (report.state == CellSplitQualificationStateV1::Retired
                 && report.tombstone_digest.is_empty())
             || (report.state == CellSplitQualificationStateV1::RolledBack
@@ -323,3 +325,7 @@ fn hex_digest(bytes: &[u8]) -> String {
 #[cfg(test)]
 #[path = "cell_split_target_host_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_split_target_host_bounds_tests.rs"]
+mod bounds_tests;

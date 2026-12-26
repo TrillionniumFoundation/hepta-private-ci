@@ -89,11 +89,18 @@ pub use directory::canonical_existing_path_without_reparse;
 mod recovery;
 pub use recovery::PrivateStateSnapshot;
 pub use recovery::create_new_private_state_child;
+pub use recovery::create_private_publication_staging;
+pub use recovery::create_private_recovery_copy;
+pub use recovery::discard_private_recovery_copy;
 pub use recovery::open_existing_private_state_directory_for_sync;
 pub use recovery::open_frozen_private_state_child;
 pub use recovery::private_state_directory_snapshot;
 pub use recovery::private_state_file_snapshot;
 pub use recovery::read_private_state_child;
+
+#[path = "private_state_windows_identity.rs"]
+mod identity;
+pub use identity::require_non_impersonating_thread;
 
 const ACCESS_ALLOWED_ACE_TYPE: u8 = 0;
 const ACCESS_DENIED_ACE_TYPE: u8 = 1;

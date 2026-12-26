@@ -136,3 +136,7 @@ pub(crate) fn retain_oracle_output(path: &std::path::Path) {
         bytes
     );
 }
+
+#[cfg(windows)]
+#[path = "windows_custody_test_support.rs"]
+pub(crate) mod windows_custody;

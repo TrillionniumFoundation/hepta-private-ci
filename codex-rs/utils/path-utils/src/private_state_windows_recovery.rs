@@ -9,6 +9,7 @@ use super::final_path;
 use super::open_existing_private_state_directory;
 use super::unsafe_state;
 use super::validate_handle;
+use std::ffi::OsStr;
 use std::ffi::c_void;
 use std::fs::File;
 use std::fs::OpenOptions;
@@ -30,16 +31,19 @@ use windows_sys::Win32::Security::GetSecurityDescriptorLength;
 use windows_sys::Win32::Security::IsValidSecurityDescriptor;
 use windows_sys::Win32::Security::OWNER_SECURITY_INFORMATION;
 use windows_sys::Win32::Storage::FileSystem::FILE_BASIC_INFO;
+use windows_sys::Win32::Storage::FileSystem::FILE_DISPOSITION_INFO;
 use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
 use windows_sys::Win32::Storage::FileSystem::FILE_ID_INFO;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_STANDARD_INFO;
 use windows_sys::Win32::Storage::FileSystem::FileBasicInfo;
+use windows_sys::Win32::Storage::FileSystem::FileDispositionInfo;
 use windows_sys::Win32::Storage::FileSystem::FileIdInfo;
 use windows_sys::Win32::Storage::FileSystem::FileStandardInfo;
 use windows_sys::Win32::Storage::FileSystem::GetDriveTypeW;
 use windows_sys::Win32::Storage::FileSystem::GetFileInformationByHandleEx;
 use windows_sys::Win32::Storage::FileSystem::GetVolumeInformationByHandleW;
+use windows_sys::Win32::Storage::FileSystem::SetFileInformationByHandle;
 
 // GetDriveTypeW's DRIVE_FIXED result (WinBase.h / windows-sys WindowsProgramming).
 const DRIVE_FIXED: u32 = 3;
@@ -285,6 +289,72 @@ fn snapshot(file: &File, kind: HandleKind) -> io::Result<PrivateStateSnapshot> {
         changed: basic.ChangeTime,
         descriptor: bytes,
     })
+}
+
+/// Create one new private copy, retaining its exact DELETE-capable handle.
+/// Current literal-name and local-NTFS admission also apply to this original
+/// deny-write/delete-sharing entry point. Existing names are never adopted.
+pub fn create_private_recovery_copy(parent: &File, name: &OsStr) -> io::Result<File> {
+    require_literal_leaf(
+        name.to_str()
+            .ok_or_else(|| unsafe_state("recovery child must be a literal Unicode leaf"))?,
+    )?;
+    super::require_non_impersonating_thread()?;
+    private_state_directory_snapshot(parent)?;
+    let file = super::directory::open_recovery_child(parent, name, /*create*/ true)?;
+    let validation = (|| {
+        private_state_file_snapshot(&file)?;
+        private_state_directory_snapshot(parent)?;
+        super::require_non_impersonating_thread()
+    })();
+    if let Err(error) = validation {
+        discard_private_recovery_copy(&file)?;
+        return Err(error);
+    }
+    Ok(file)
+}
+
+/// Create one new private publication stage relative to the retained parent.
+/// Only this writer permits delete sharing for native rename; other writers
+/// remain excluded while the original file is retained.
+pub fn create_private_publication_staging(parent: &File, name: &OsStr) -> io::Result<File> {
+    require_literal_leaf(
+        name.to_str()
+            .ok_or_else(|| unsafe_state("publication child must be a literal Unicode leaf"))?,
+    )?;
+    super::require_non_impersonating_thread()?;
+    private_state_directory_snapshot(parent)?;
+    let file = super::directory::open_publication_child(parent, name)?;
+    let validation = (|| {
+        private_state_file_snapshot(&file)?;
+        private_state_directory_snapshot(parent)?;
+        super::require_non_impersonating_thread()
+    })();
+    if let Err(error) = validation {
+        discard_private_recovery_copy(&file)?;
+        return Err(error);
+    }
+    Ok(file)
+}
+
+/// Mark only this retained DELETE-capable file for deletion. This never follows
+/// or removes a pathname and does not extend cleanup authority after publication.
+pub fn discard_private_recovery_copy(file: &File) -> io::Result<()> {
+    let information = FILE_DISPOSITION_INFO { DeleteFile: 1 };
+    // SAFETY: this fixed-size information buffer and owned handle remain live
+    // throughout the synchronous call. A source read-only handle lacks DELETE.
+    let result = unsafe {
+        SetFileInformationByHandle(
+            file.as_raw_handle() as HANDLE,
+            FileDispositionInfo,
+            (&information as *const FILE_DISPOSITION_INFO).cast(),
+            std::mem::size_of::<FILE_DISPOSITION_INFO>() as u32,
+        )
+    };
+    if result == 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(())
 }
 
 #[cfg(test)]

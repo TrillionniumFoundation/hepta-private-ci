@@ -236,7 +236,16 @@ fn durable_publication_distinguishes_create_from_replace() {
     write_private_atomic_replace(&artifact, &staging, b"second")
         .expect("durably replace the old artifact");
     assert_eq!(secure_read(&artifact, 16).unwrap(), b"second");
-    assert_eq!(std::fs::read_dir(directory.path()).unwrap().count(), 1);
+    let entries = std::fs::read_dir(directory.path())
+        .unwrap()
+        .map(|entry| entry.unwrap().path())
+        .collect::<Vec<_>>();
+    assert_eq!(entries.len(), 2);
+    let retained = entries
+        .iter()
+        .find(|entry| *entry != &artifact)
+        .expect("the failed create-only attempt retains its owned private stage");
+    assert_eq!(secure_read(retained, 16).unwrap(), b"second");
 }
 
 #[test]

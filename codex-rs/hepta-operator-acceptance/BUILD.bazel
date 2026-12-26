@@ -44,7 +44,13 @@ rust_test(
     deps = [
         "@crates//:pretty_assertions",
         "@crates//:tempfile",
-    ],
+    ] + select({
+        "@platforms//os:windows": [
+            "//codex-rs/utils/path-utils",
+            "@crates//:windows-sys-0.52.0",
+        ],
+        "//conditions:default": [],
+    }),
 )
 
 # Keep Rust compilation and its proc-macro dependencies in one execution domain.

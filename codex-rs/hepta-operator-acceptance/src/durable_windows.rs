@@ -1,5 +1,9 @@
 use std::fs::File;
 use std::io;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
+use std::io::Write;
 use std::os::windows::ffi::OsStrExt;
 use std::path::Path;
 use std::path::PathBuf;
@@ -7,6 +11,8 @@ use std::path::PathBuf;
 use codex_utils_path::PrivateFileAccess;
 use codex_utils_path::PrivateStateSnapshot;
 use codex_utils_path::create_new_private_state_child;
+use codex_utils_path::create_private_publication_staging;
+use codex_utils_path::discard_private_recovery_copy;
 use codex_utils_path::open_existing_private_state_directory;
 use codex_utils_path::open_existing_private_state_directory_for_sync;
 use codex_utils_path::open_frozen_private_state_child;
@@ -14,11 +20,12 @@ use codex_utils_path::open_private_state_child;
 use codex_utils_path::private_state_directory_snapshot;
 use codex_utils_path::private_state_file_snapshot;
 use codex_utils_path::replace_private_state_child;
+use codex_utils_path::require_non_impersonating_thread;
 
 use super::invalid;
+use super::publication::PublicationAttempt;
 use super::secure_read;
 use super::sidecar_parent;
-use super::write_new_file;
 use crate::AcceptanceError;
 use crate::ceremony::random_hex;
 use windows_sys::Win32::Storage::FileSystem::MOVEFILE_REPLACE_EXISTING;
@@ -60,6 +67,7 @@ impl DirectoryIdentity {
 
 impl DirectoryGuard {
     pub(super) fn open(path: &Path, writable: bool) -> Result<Self, AcceptanceError> {
+        require_non_impersonating_thread()?;
         let file = if writable {
             open_existing_private_state_directory_for_sync(path)?
         } else {
@@ -67,6 +75,7 @@ impl DirectoryGuard {
         };
         private_state_directory_snapshot(&file)?;
         let identity = DirectoryIdentity::capture(&file)?;
+        require_non_impersonating_thread()?;
         Ok(Self {
             file,
             path: path.to_path_buf(),
@@ -75,6 +84,7 @@ impl DirectoryGuard {
     }
 
     pub(super) fn verify(&self) -> Result<(), AcceptanceError> {
+        require_non_impersonating_thread()?;
         // Recheck owner/DACL and both real handle identities. Directory mutation
         // timestamps may legitimately change when publishing a child.
         private_state_directory_snapshot(&self.file)?;
@@ -84,6 +94,7 @@ impl DirectoryGuard {
         {
             return Err(invalid("sidecar parent changed its retained identity"));
         }
+        require_non_impersonating_thread()?;
         Ok(())
     }
 
@@ -149,9 +160,22 @@ fn parent(path: &Path) -> Result<&Path, AcceptanceError> {
 }
 
 fn leaf(path: &Path) -> Result<&str, AcceptanceError> {
-    path.file_name()
+    let name = path
+        .file_name()
         .and_then(|name| name.to_str())
-        .ok_or_else(|| invalid("private artifact needs one literal Unicode leaf"))
+        .ok_or_else(|| invalid("private artifact needs one literal Unicode leaf"))?;
+    if name.is_empty()
+        || name.encode_utf16().count() > 255
+        || matches!(name, "." | "..")
+        || name.ends_with('.')
+        || name.ends_with(' ')
+        || name
+            .chars()
+            .any(|value| matches!(value, '\0' | '/' | '\\' | ':'))
+    {
+        return Err(invalid("private artifact needs one literal normal leaf"));
+    }
+    Ok(name)
 }
 
 /// Immutable inputs refuse concurrent write/delete sharing while bytes are read.
@@ -202,6 +226,7 @@ pub(super) struct FileSnapshot {
 
 impl FileSnapshot {
     pub(super) fn capture(file: &File, _label: &str) -> Result<Self, AcceptanceError> {
+        require_non_impersonating_thread()?;
         // This exact handle is checked for owner/DACL, one-link regular-file
         // identity, reparse attributes, mutation metadata and deletion state.
         Ok(Self {
@@ -238,34 +263,79 @@ pub(super) fn verify_path(path: &Path, label: &str) -> Result<(), AcceptanceErro
     verify_unchanged(&file, path, &before, label)
 }
 
+fn verify_bytes(file: &mut File, expected: &[u8]) -> Result<(), AcceptanceError> {
+    file.seek(SeekFrom::Start(0))?;
+    let mut persisted = Vec::with_capacity(expected.len());
+    (&mut *file)
+        .take(expected.len().saturating_add(1) as u64)
+        .read_to_end(&mut persisted)?;
+    if persisted != expected {
+        return Err(invalid("sidecar staging bytes differ after file flush"));
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 fn open_without_following(path: &Path) -> Result<File, AcceptanceError> {
-    let directory = DirectoryGuard::open(parent(path)?, false)?;
-    Ok(open_private_state_child(
-        &directory.file,
-        leaf(path)?,
-        PrivateFileAccess::Read,
-    )?)
+    use std::os::windows::fs::OpenOptionsExt;
+    use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
+    require_non_impersonating_thread()?;
+    // Native test fixtures must be able to open an unsafe object before the
+    // real FileSnapshot checker rejects it. Production still uses open_input.
+    Ok(std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+        .open(path)?)
 }
 
 pub(super) fn write_new(path: &Path, bytes: &[u8]) -> Result<(), AcceptanceError> {
+    leaf(path)?;
     let parent = sidecar_parent(path)?;
     let directory = DirectoryGuard::open(parent, /*writable*/ true)?;
     let staging = parent.join(format!(".operator-write-{}.tmp", random_hex::<16>()?));
-    write_new_file(&staging, bytes)?;
-    directory.verify()?;
-    let result = publish(&staging, path, /*replace*/ false);
-    if result.is_err() {
-        let _ = std::fs::remove_file(&staging);
+    let mut file =
+        create_private_publication_staging(&directory.file, std::ffi::OsStr::new(leaf(&staging)?))?;
+    let mut publication = PublicationAttempt::default();
+    let result = (|| -> Result<(File, FileSnapshot), AcceptanceError> {
+        FileSnapshot::capture(&file, "new sidecar staging artifact")?;
+        file.write_all(bytes)?;
+        file.sync_all()?;
+        let staged = FileSnapshot::capture(&file, "sidecar staging artifact")?;
+        verify_bytes(&mut file, bytes)?;
+        verify_unchanged(&file, &staging, &staged, "sidecar staging artifact")?;
+        #[cfg(test)]
+        output_tests::before_publication(parent);
+        directory.verify()?;
+        publication.run(|| publish(&staging, path, /*replace*/ false))?;
+        directory.verify()?;
+        let published = FileSnapshot::capture(&file, "published sidecar artifact")?;
+        verify_bytes(&mut file, bytes)?;
+        verify_unchanged(&file, path, &published, "published sidecar artifact")?;
+        // Transfer identity to an existing read-only handle before dropping the
+        // original writer, so the modern frozen readback can acquire its share.
+        let retained =
+            open_private_state_child(&directory.file, leaf(path)?, PrivateFileAccess::Read)?;
+        verify_unchanged(&retained, path, &published, "published sidecar artifact")?;
+        Ok((retained, published))
+    })();
+    match result {
+        Err(error) => publication.finish(Err(error), || {
+            // Only a pre-publication failure may delete this exact owned file.
+            // Native errors and postchecks never authorize pathname cleanup.
+            discard_private_recovery_copy(&file)?;
+            Ok(())
+        }),
+        Ok((retained, published)) => {
+            drop(file);
+            if secure_read(path, bytes.len())? != bytes {
+                return Err(invalid(
+                    "sidecar artifact differs after durable publication",
+                ));
+            }
+            verify_unchanged(&retained, path, &published, "published sidecar artifact")?;
+            directory.verify()
+        }
     }
-    result?;
-    directory.verify()?;
-    if secure_read(path, bytes.len())? != bytes {
-        return Err(invalid(
-            "sidecar artifact differs after durable publication",
-        ));
-    }
-    Ok(())
 }
 
 pub(super) fn publish(staging: &Path, destination: &Path, replace: bool) -> io::Result<()> {
@@ -325,3 +395,11 @@ std::thread_local! {
 #[cfg(test)]
 #[path = "durable_windows_replacement_tests.rs"]
 mod replacement_tests;
+
+#[cfg(test)]
+#[path = "durable_windows_custody_tests.rs"]
+pub(super) mod custody_tests;
+
+#[cfg(test)]
+#[path = "durable_windows_output_tests.rs"]
+mod output_tests;
