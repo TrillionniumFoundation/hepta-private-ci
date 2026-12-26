@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.ndu.q52-four-mass.work-budget.v1",
+  "source_only": true,
+  "logical_core": {
+    "functions": 1,
+    "blocks": 1,
+    "abi_input_u64": 4,
+    "abi_output_u64": 1,
+    "operations": 20,
+    "terminators": 1,
+    "declared_effects": [],
+    "native_source_traps": 0,
+    "user_memory_reads": 0,
+    "user_memory_writes": 0,
+    "loop_iterations": 0,
+    "inner_calls": 0
+  },
+  "operation_histogram": {
+    "const": 3,
+    "compare.le": 4,
+    "bool.and": 4,
+    "select": 5,
+    "int.add.wrap": 3,
+    "compare.eq": 1
+  },
+  "mathematical_bounds": {
+    "Q": "4503599627370496",
+    "max_sanitized_pair": "9007199254740992",
+    "max_sanitized_total": "18014398509481984",
+    "largest_input": "18446744073709551615",
+    "maximum_sanitized_total_bits": 55,
+    "overflow_possible": false
+  },
+  "source_retain_bytes": 6245,
+  "retain_calls": 5,
+  "context_calls": 1,
+  "candidate_calls": 1,
+  "core_verify_calls": 1,
+  "emit_calls": 1,
+  "native_verify_calls": 1,
+  "evaluate_calls": 1,
+  "total_logical_requests": 11,
+  "qualification": {
+    "distinct_cases": 16,
+    "accepted_cases": 8,
+    "rejected_cases": 8,
+    "warmup_iterations": 0,
+    "repetitions": 1,
+    "arms": 2,
+    "complete_native_calls": 32,
+    "complete_vm_calls": 32,
+    "native_batch_children": 2,
+    "reference_batch_children": 2,
+    "source_operations_per_native_call": 20,
+    "native_equivalent_core_operations": 640,
+    "native_returns": 32,
+    "vm_core_operations": 640,
+    "vm_returns": 32,
+    "planned_traps": 0,
+    "adopt_calls": 0
+  },
+  "context_caps": {
+    "max_candidates": 1,
+    "max_memory_bytes": "268435456",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 60000,
+    "max_total_wall_ms": 300000,
+    "total_wall_starts_at_context_creation": true,
+    "resource_sufficiency_proved": false
+  },
+  "adapter_scope": {
+    "compiled": false,
+    "called_in_this_qualification": false,
+    "projection_reruns": 0,
+    "native_attempts_per_complete_valid_projection": 1,
+    "native_attempts_per_rejected_projection": 0,
+    "max_local_range_comparisons": 4,
+    "max_local_checked_adds": 3,
+    "max_local_total_equalities": 1,
+    "whole_receipt_and_external_publication_cost": "must be charged separately; not zero",
+    "panic_and_transport_prefix_retained": true
+  },
+  "prohibited_replays": {
+    "HIA40": 0,
+    "JS26": 0,
+    "Rust24": 0,
+    "statistics16": 0,
+    "old_HIA618": 0,
+    "model": 0,
+    "training": 0
+  },
+  "physical_costs": {
+    "compiler": null,
+    "SMT": null,
+    "linker": null,
+    "loader": null,
+    "FFI": null,
+    "IO": null,
+    "Owner": null,
+    "wall": null,
+    "peak_memory": null,
+    "energy": null
+  },
+  "notes": [
+    "Maximum sanitized total is 2^54, whose nonzero binary representation needs 55 bits.",
+    "Logical operations are not x86 instruction or physical I/O counts.",
+    "All complete counts are planned; failures preserve actual prefixes and may stop before them.",
+    "The existing HIA runtime/owner owns limits and closure; no new scheduler or Owner is introduced."
+  ],
+  "actual": null
+}
