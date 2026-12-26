@@ -4,7 +4,11 @@ on:
   pull_request:
     paths:
       - .github/workflows/hepta-temporary-bazel-lock.yml
+      - codex-rs/Cargo.toml
       - codex-rs/Cargo.lock
+      - codex-rs/third_party/zip-9.1.3/**
+      - codex-rs/third_party/i18n-config-0.4.8/**
+      - codex-rs/secrets/Cargo.toml
       - MODULE.bazel
       - MODULE.bazel.lock
 
@@ -48,7 +52,7 @@ jobs:
           evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "hepta-lock-candidate"
           evidence.mkdir(parents=True, exist_ok=True)
           expected = os.environ["HEPTA_LOCK_SOURCE_SHA"]
-          paths = ["MODULE.bazel", "MODULE.bazel.lock", "codex-rs/Cargo.lock", ".bazelversion"]
+          paths = ["MODULE.bazel", "MODULE.bazel.lock", "codex-rs/Cargo.toml", "codex-rs/Cargo.lock", ".bazelversion"]
           before = {
               "expected_source_sha": expected,
               "source_sha": git("rev-parse", "HEAD"),
@@ -94,6 +98,15 @@ jobs:
           printf '%s\n' "$check_exit" > "$evidence/bazel-lock-check.exit"
           test "$check_exit" -eq 0
           sha256sum --check "$evidence/generated-lock.sha256"
+
+          ./.github/scripts/run_bazel_with_buildbuddy.py query 'deps(@crates//:zip, 4)' --output=build > "$evidence/zip-generated-target.bazel" 2> "$evidence/zip-generated-target.log"
+          test -s "$evidence/zip-generated-target.bazel"
+          if [[ "${GITHUB_HEAD_REF:-}" == "fix/private-ci-i18n-parser-20261103" ]]; then
+            ./.github/scripts/run_bazel_with_buildbuddy.py query 'deps(@crates//:i18n-config, 3)' --output=build > "$evidence/i18n-generated-target.bazel" 2> "$evidence/i18n-generated-target.log"
+            test -s "$evidence/i18n-generated-target.bazel"
+            ./.github/scripts/run_bazel_with_buildbuddy.py build @crates//:i18n-config > "$evidence/i18n-crate-build.log" 2>&1
+            ./.github/scripts/run_bazel_with_buildbuddy.py build @crates//:zip > "$evidence/zip-crate-build.log" 2>&1
+          fi
 
       - name: Retain source-bound result and enforce lock-only changes
         if: always() && steps.checkout.outcome == 'success'
