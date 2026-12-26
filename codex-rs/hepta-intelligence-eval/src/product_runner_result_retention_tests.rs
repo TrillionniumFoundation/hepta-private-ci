@@ -295,3 +295,6 @@ fn phases_without_a_complete_result_read_none_without_new_work() -> TestResult {
     }
     Ok(())
 }
+
+#[path = "product_runner_qualification_lifecycle_tests.rs"]
+mod qualification_lifecycle;

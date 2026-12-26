@@ -1131,3 +1131,6 @@ mod strict_support_tests;
 
 #[path = "product_runner_result_codec_tests.rs"]
 mod result_codec;
+
+#[path = "product_runner_qualification_codec_tests.rs"]
+mod qualification_codec_tests;

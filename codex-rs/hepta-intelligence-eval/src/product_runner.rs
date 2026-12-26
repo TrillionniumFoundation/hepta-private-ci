@@ -750,63 +750,11 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         now: u64,
         sink: &mut dyn ProductQualificationEvidenceSinkV1,
     ) -> Result<ProductQualificationReceiptV1, ProductEvaluationError> {
-        let bundle = self.qualification_bundle(temporal, context)?;
-        let candidate_id = bundle.candidate_id.clone();
-        let evaluator = bundle.evaluator.clone();
-        let generator = bundle.generator.clone();
-        let objective_digest = bundle.objective_digest;
-        let dataset_digest = bundle.dataset_digest;
-        let snapshot_ids = bundle.snapshot_ids.clone();
-        let claim_scope = bundle.claim_scope;
-        let roles = temporal.product_plan.metric_roles.clone();
-        let decision = match timing {
-            ProductTimingEvidenceV1::Qualification => {
-                if bundle.claim_scope != EvaluationClaimScopeV1::Qualification {
-                    return Err(ProductEvaluationError::Binding("qualification scope"));
-                }
-                decide_with_signed_evidence_v2(bundle, roles, evidence, verifier, now)?
-            }
-            ProductTimingEvidenceV1::SystemLongitudinal {
-                timing,
-                minimum_window_micros,
-            } => {
-                if bundle.claim_scope != EvaluationClaimScopeV1::SystemLongitudinal {
-                    return Err(ProductEvaluationError::Binding("longitudinal scope"));
-                }
-                decide_with_signed_longitudinal_evidence_v3(
-                    bundle,
-                    roles,
-                    evidence,
-                    timing,
-                    minimum_window_micros,
-                    verifier,
-                    now,
-                )?
-            }
-        };
-        let publication_digest = sink.persist(temporal.execution_digest, &decision)?;
-        if publication_digest.is_zero() {
-            return Err(ProductEvaluationError::Integrity("publication digest"));
-        }
-        let mut receipt = ProductQualificationReceiptV1 {
-            temporal_execution_digest: temporal.execution_digest,
-            candidate_id,
-            evaluator,
-            generator,
-            objective_digest,
-            dataset_digest,
-            snapshot_ids,
-            claim_scope,
-            decision,
-            publication_digest,
-            evidence_digest: Digest32::ZERO,
-            authority: AuthorityPosture::DENY_ALL,
-            receipt_seal: Digest32::ZERO,
-        };
-        receipt.evidence_digest = product_qualification_evidence_digest(&receipt);
-        receipt.receipt_seal = product_qualification_seal(&receipt);
-        receipt.validate_integrity()?;
-        Ok(receipt)
+        let prepared = qualification_prepare::prepare_verified_qualification(
+            self, temporal, context, evidence, timing, verifier, now,
+        )?;
+        let publication_digest = sink.persist(temporal.execution_digest, &prepared.decision)?;
+        qualification_prepare::seal_prepared_qualification(prepared, publication_digest)
     }
 }
 
@@ -1469,3 +1417,19 @@ pub use result_retention::ProductEvaluationResultDeliveryV2;
 pub use result_retention::ProductEvaluationRetentionPolicyV2;
 pub use result_retention::RetainedProductEvaluationV2;
 pub use result_retention::RetainedProductTemporalEvaluationV2;
+
+#[path = "product_runner_qualification_prepare.rs"]
+mod qualification_prepare;
+#[path = "product_runner_qualification_codec.rs"]
+mod qualification_codec;
+#[path = "product_runner_qualification_publication.rs"]
+mod qualification_publication;
+pub use qualification_publication::ProductQualificationCurrentTimingV1;
+pub use qualification_publication::ProductQualificationCurrentUseV1;
+pub use qualification_publication::ProductQualificationDeliveryV1;
+pub use qualification_publication::ProductQualificationOperationV1;
+pub use qualification_publication::ProductQualificationPublicationPolicyV1;
+pub use qualification_publication::ProductQualificationPublicationRequestV1;
+pub use qualification_publication::ProductQualificationSourceV1;
+pub use qualification_publication::RetainedProductQualificationReceiptV1;
+pub use qualification_publication::RetainedProductQualificationV1;
