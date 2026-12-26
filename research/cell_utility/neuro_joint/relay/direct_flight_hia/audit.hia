@@ -1,0 +1,183 @@
+hia-asm.v1 hepta.hia.program.v9 flight_columns_v1
+fn advance(events:readbuf,members:readbuf,state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(events:readbuf,members:readbuf,state:mutbuf)
+  input_len:usize = buffer.len(events)
+  member_len:usize = buffer.len(members)
+  state_len:usize = buffer.len(state)
+  need_members:usize = const() {"value":256}
+  need_state:usize = const() {"value":12544}
+  shortest:usize = const() {"value":8}
+  longest:usize = const() {"value":65544}
+  good_members:bool = compare.eq(member_len,need_members)
+  good_state:bool = compare.eq(state_len,need_state)
+  min_input:bool = compare.ge(input_len,shortest)
+  max_input:bool = compare.le(input_len,longest)
+  static_ok:bool = bool.and(good_members,good_state)
+  dynamic_ok:bool = bool.and(min_input,max_input)
+  ok:bool = bool.and(static_ok,dynamic_ok)
+  branch ok mode(events,members,state,input_len) malformed()
+block mode(me:readbuf,mm:readbuf,ms:mutbuf,ml:usize)
+  at_zero:usize = const() {"value":0}
+  code:u64 = buffer.load.u64.le(me,at_zero)
+  query:u64 = const() {"value":0}
+  change:u64 = const() {"value":1}
+  is_read:bool = compare.eq(code,query)
+  is_update:bool = compare.eq(code,change)
+  read_bytes:usize = const() {"value":72}
+  read_len:bool = compare.eq(ml,read_bytes)
+  read_ok:bool = bool.and(is_read,read_len)
+  header:usize = const() {"value":8}
+  width:usize = const() {"value":32}
+  suffix:usize = int.sub.wrap(ml,header)
+  items:usize = int.div.checked(suffix,width)
+  shape:usize = int.mul.wrap(items,width)
+  update_len:bool = compare.eq(suffix,shape)
+  update_ok:bool = bool.and(is_update,update_len)
+  branch read_ok check_query(me,ms,header) maybe_update(me,mm,ms,header,update_ok)
+block check_query(qe:readbuf,qs:mutbuf,qi:usize)
+  slot:u64 = buffer.load.u64.le(qe,qi)
+  nslots:u64 = const() {"value":384}
+  inside:bool = compare.lt(slot,nslots)
+  qstep:usize = const() {"value":8}
+  qnext:usize = int.add.wrap(qi,qstep)
+  branch inside check_end(qe,qs,qnext) bad_index()
+block check_end(ce:readbuf,cs:mutbuf,ci:usize)
+  qstop:usize = buffer.len(ce)
+  qall:bool = compare.eq(ci,qstop)
+  begin:usize = const() {"value":8}
+  first:usize = const() {"value":12288}
+  branch qall freeze(ce,cs,begin,first) check_query(ce,cs,ci)
+block freeze(fe:readbuf,fs:mutbuf,fi:usize,fd:usize)
+  read_slot:u64 = buffer.load.u64.le(fe,fi)
+  row:usize = int.cast(read_slot) {"mode":"wrap"}
+  row_bytes:usize = const() {"value":32}
+  origin:usize = int.mul.wrap(row,row_bytes)
+  jump copy(fe,fs,fi,fd,origin,row_bytes)
+block copy(be:readbuf,bs:mutbuf,bi:usize,bd:usize,bp:usize,left:usize)
+  word:u64 = buffer.load.u64.le(bs,bp)
+  _ = buffer.store.u64.le(bs,bd,word)
+  step:usize = const() {"value":8}
+  rest:usize = int.sub.wrap(left,step)
+  read_next:usize = int.add.wrap(bp,step)
+  write_next:usize = int.add.wrap(bd,step)
+  entry_next:usize = int.add.wrap(bi,step)
+  last:bool = compare.eq(left,step)
+  branch last freeze_end(be,bs,entry_next,write_next) copy(be,bs,bi,write_next,read_next,rest)
+block freeze_end(ee:readbuf,es:mutbuf,ei:usize,ed:usize)
+  end_read:usize = buffer.len(ee)
+  finished:bool = compare.eq(ei,end_read)
+  branch finished done() freeze(ee,es,ei,ed)
+block maybe_update(ue:readbuf,um:readbuf,us:mutbuf,ui:usize,allowed:bool)
+  branch allowed check_update(ue,um,us,ui) malformed()
+block check_update(te:readbuf,tm:readbuf,ts:mutbuf,ti:usize)
+  bound:usize = buffer.len(te)
+  all_valid:bool = compare.eq(ti,bound)
+  offset:usize = const() {"value":8}
+  branch all_valid update(te,tm,ts,offset) validate(te,tm,ts,ti)
+block validate(ve:readbuf,vm:readbuf,vs:mutbuf,vi:usize)
+  stride:usize = const() {"value":8}
+  pos_arm:usize = int.add.wrap(vi,stride)
+  pos_target:usize = int.add.wrap(pos_arm,stride)
+  pos_flags:usize = int.add.wrap(pos_target,stride)
+  pos_next:usize = int.add.wrap(pos_flags,stride)
+  id:u64 = buffer.load.u64.le(ve,vi)
+  arm:u64 = buffer.load.u64.le(ve,pos_arm)
+  target:u64 = buffer.load.u64.le(ve,pos_target)
+  flags:u64 = buffer.load.u64.le(ve,pos_flags)
+  ncell:u64 = const() {"value":8}
+  arms:u64 = const() {"value":2}
+  targets:u64 = const() {"value":128}
+  low:u64 = const() {"value":1}
+  high:u64 = const() {"value":15}
+  check_c:bool = compare.lt(id,ncell)
+  check_a:bool = compare.lt(arm,arms)
+  check_t:bool = compare.lt(target,targets)
+  check_l:bool = compare.ge(flags,low)
+  check_h:bool = compare.le(flags,high)
+  good_id:bool = bool.and(check_c,check_a)
+  good_flag:bool = bool.and(check_l,check_h)
+  good_rec:bool = bool.and(check_t,good_flag)
+  valid:bool = bool.and(good_id,good_rec)
+  branch valid check_update(ve,vm,vs,pos_next) bad_index()
+block update(re:readbuf,rm:readbuf,rs:mutbuf,ri:usize)
+  upper:usize = buffer.len(re)
+  exhausted:bool = compare.eq(ri,upper)
+  branch exhausted done() read_record(re,rm,rs,ri)
+block read_record(ae:readbuf,am:readbuf,as:mutbuf,ai:usize)
+  delta:usize = const() {"value":8}
+  p_arm:usize = int.add.wrap(ai,delta)
+  p_target:usize = int.add.wrap(p_arm,delta)
+  p_mask:usize = int.add.wrap(p_target,delta)
+  p_after:usize = int.add.wrap(p_mask,delta)
+  raw_cell:u64 = buffer.load.u64.le(ae,ai)
+  raw_arm:u64 = buffer.load.u64.le(ae,p_arm)
+  raw_target:u64 = buffer.load.u64.le(ae,p_target)
+  raw_mask:u64 = buffer.load.u64.le(ae,p_mask)
+  cell:usize = int.cast(raw_cell) {"mode":"wrap"}
+  index:usize = int.cast(raw_target) {"mode":"wrap"}
+  columns:usize = const() {"value":32}
+  masks:usize = const() {"value":96}
+  choices_at:usize = const() {"value":12288}
+  at_member:usize = int.mul.wrap(cell,columns)
+  at_decision:usize = int.add.wrap(at_member,choices_at)
+  at_target:usize = int.mul.wrap(index,masks)
+  zero:u64 = const() {"value":0}
+  eight:u64 = const() {"value":8}
+  direct:bool = compare.eq(raw_arm,zero)
+  complete:bool = compare.ge(raw_mask,eight)
+  jump apply(ae,am,as,p_after,at_member,at_decision,at_target,raw_mask,direct,complete,columns)
+block apply(de:readbuf,dm:readbuf,ds:mutbuf,di:usize,im:usize,ip:usize,it:usize,mask:u64,use_direct:bool,full:bool,remain:usize)
+  participants:u64 = buffer.load.u64.le(dm,im)
+  chosen:u64 = buffer.load.u64.le(ds,ip)
+  alternative:u64 = bit.not(chosen)
+  intended:u64 = select(use_direct,chosen,alternative)
+  eligible:u64 = bit.and(participants,intended)
+  inverse:u64 = bit.not(eligible)
+  distance:usize = const() {"value":32}
+  it1:usize = int.add.wrap(it,distance)
+  it2:usize = int.add.wrap(it1,distance)
+  nil:u64 = const() {"value":0}
+  bit0:u64 = const() {"value":1}
+  bit1:u64 = const() {"value":2}
+  bit2:u64 = const() {"value":4}
+  m0:u64 = bit.and(mask,bit0)
+  m1:u64 = bit.and(mask,bit1)
+  m2:u64 = bit.and(mask,bit2)
+  present0:bool = compare.ne(m0,nil)
+  present1:bool = compare.ne(m1,nil)
+  present2:bool = compare.ne(m2,nil)
+  old0:u64 = buffer.load.u64.le(ds,it)
+  old1:u64 = buffer.load.u64.le(ds,it1)
+  old2:u64 = buffer.load.u64.le(ds,it2)
+  clear0:u64 = bit.and(old0,inverse)
+  clear1:u64 = bit.and(old1,inverse)
+  clear2:u64 = bit.and(old2,inverse)
+  keep0:u64 = select(full,clear0,old0)
+  keep1:u64 = select(full,clear1,old1)
+  keep2:u64 = select(full,clear2,old2)
+  set0:u64 = bit.or(old0,eligible)
+  set1:u64 = bit.or(old1,eligible)
+  set2:u64 = bit.or(old2,eligible)
+  next0:u64 = select(present0,set0,keep0)
+  next1:u64 = select(present1,set1,keep1)
+  next2:u64 = select(present2,set2,keep2)
+  _ = buffer.store.u64.le(ds,it,next0)
+  _ = buffer.store.u64.le(ds,it1,next1)
+  _ = buffer.store.u64.le(ds,it2,next2)
+  next_word:usize = const() {"value":8}
+  next_m:usize = int.add.wrap(im,next_word)
+  next_p:usize = int.add.wrap(ip,next_word)
+  next_t:usize = int.add.wrap(it,next_word)
+  remaining:usize = int.sub.wrap(remain,next_word)
+  last_word:bool = compare.eq(remain,next_word)
+  branch last_word update(de,dm,ds,di) apply(de,dm,ds,di,next_m,next_p,next_t,mask,use_direct,full,remaining)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+block malformed()
+  frame:u32 = const() {"value":100}
+  ret(frame)
+block bad_index()
+  invalid:u32 = const() {"value":101}
+  ret(invalid)
+end
