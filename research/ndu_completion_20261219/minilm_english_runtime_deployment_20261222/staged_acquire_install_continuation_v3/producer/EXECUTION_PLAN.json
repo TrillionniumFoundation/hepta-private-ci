@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.minilm.continuation-v3-plan.v1",
+  "source_only": true,
+  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3",
+  "source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob": "dd6e683a5f231b203245de3cc2a44d711e9abfdf",
+    "bytes": 2594,
+    "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
+  },
+  "native_files": 18,
+  "native_bytes": 180333,
+  "parent_source": "d53c5c004ca264c8bfbb430912f2db272bf0f404",
+  "retained_failed_actual": "5d5b9f710dfe17ce27ea3bdb44dd91080b530950",
+  "actual_redirect_publication": "abc6801e88af4717a32e305a45afd9e8b93d56ea",
+  "new_paths": {
+    "authority": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v3",
+    "acquire": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/acquire_v3",
+    "wheelhouse": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/wheelhouse_v2",
+    "model": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/model_v2",
+    "install": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3",
+    "environment": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1"
+  },
+  "before_materialization": {
+    "old_root_may_exist": true,
+    "all_old_items_preserved": true,
+    "source_directory_new": true,
+    "authority_directory_new": true,
+    "payload_mode": "0600",
+    "directory_mode": "0700",
+    "require_absent": [
+      "source_v3",
+      "transport_v3",
+      "acquire_v3",
+      "wheelhouse_v2",
+      "model_v2",
+      "install_v3",
+      "venv_v1"
+    ],
+    "no_output_directory_precreation": true
+  },
+  "stages": [
+    {
+      "name": "acquire",
+      "commands": [
+        "fetch_22",
+        "fetch_23",
+        "fetch_24",
+        "fetch_25"
+      ],
+      "limits": {
+        "host_seconds": 5400,
+        "work_seconds": 5160,
+        "final_seconds": 5320,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "parent_read_bytes": 8589934592,
+        "parent_read_calls": 200000,
+        "parent_write_bytes": 1073741824,
+        "root_disk_bytes": 2147483648,
+        "free_reserve_bytes": 2147483648,
+        "disk_sample_records": 640,
+        "owner_attempts": 4,
+        "network_files": 4,
+        "network_payload_bytes": 23513498,
+        "network_sentinel_bytes": 47,
+        "network_primary_requests": 47,
+        "network_http_attempts": 235,
+        "network_read_calls": 2048,
+        "network_retries": 0,
+        "numeric_forwards": 0
+      },
+      "sequence": [
+        "Whole exactAUTH/freeze/all17source payloads before imports; originalOwner7/runtime15 unchanged.",
+        "Fresh verify originalABI/bootstrap/resolution; all originalORT outputs/source; originalfailed134-memberMF and22 receipt/argv/JOB/stream joins.",
+        "Fresh fullhash+metadata of22complete originalobjects and preserved0BfailedONNX; noexistinginputopenedforwrite.",
+        "Consume frozen3821Bactual302 rawmetadata andexactH/publication/Rootreview; exactHTTPS443/no userinfo/fragment. Originprovenance alone doesnotgrantpermission.",
+        "Wholeadmission ends before sourceobjectcopy ornetwork; createfresh wheelhouse_v2/model_v2; copy22completeobjects withreadback,49,701,002bytes.",
+        "Four orderedOwner calls fororiginalfixedmodelURLs:44exactONNX512KiBranges,3small200wholefiles. EachredirectretainsRange; onlyfetch22addsonehost. Unsupportedorigin/status/range/length/fullSHA fails; noautomaticretry.",
+        "Writeoriginalsource.json; full27artifacts73,216,651bytes; fullsource/prior/ABI/bootstrap/Owner runtimeafter andcompletefinaldisk scan.",
+        "WriteRESULT/fullOUTPUT_MANIFEST; finalsummary+lateclose andauthoritativeH0 allrequired."
+      ],
+      "expected_output_members": 27,
+      "actual_H": null
+    },
+    {
+      "name": "install_authority",
+      "writer": {
+        "name": "write_install_authority.py",
+        "blob": "a38366dbbd14826ab7385af8d0a18ecb09e00549",
+        "bytes": 20069,
+        "sha256": "3e5813024a338079eaeb9fcab54fe3c61c96190a5765ab6a698601b02733de81"
+      },
+      "request_relative": "writer/REQUEST.template.json",
+      "wait_for": "Rootacceptedactualfour-acquireH0/fullMF/summary/currentartifacthashes",
+      "writes_only": [
+        "transport_v3/AUTH.install.json",
+        "MATERIALIZATION_INSTALL_AUTH_v2.json"
+      ],
+      "installer_calls": 0,
+      "actual_H": null
+    },
+    {
+      "name": "install",
+      "commands": [
+        "bootstrap_private_venv",
+        "offline_install_fixed_wheels",
+        "offline_pip_check",
+        "installed_distribution_inventory"
+      ],
+      "limits": {
+        "host_seconds": 900,
+        "work_seconds": 780,
+        "final_seconds": 860,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "parent_read_bytes": 8589934592,
+        "parent_read_calls": 200000,
+        "parent_write_bytes": 1073741824,
+        "root_disk_bytes": 2147483648,
+        "free_reserve_bytes": 2147483648,
+        "disk_sample_records": 640,
+        "owner_attempts": 4,
+        "network_files": 0,
+        "network_payload_bytes": 0,
+        "network_sentinel_bytes": 0,
+        "network_primary_requests": 0,
+        "network_http_attempts": 0,
+        "network_read_calls": 0,
+        "network_retries": 0,
+        "numeric_forwards": 0
+      },
+      "sequence": [
+        "Repeat originalwholeinputadmission andexactoldH1history; consumeactual acquire_v3 completeMF/newfourOwners plus22copies.",
+        "Full27artifactbefore; original20wheelMETADATA/CRC/RECORD/dependencygraph andactualbootstrap pip verification.",
+        "Originalfour offlineOwner commands; onlyfind-linksusesnewwheelhouse_v2. Privatevenv_v1mustnotexist. No systempackagechanges.",
