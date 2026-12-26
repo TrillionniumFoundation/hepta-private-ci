@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE46.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bbada8de1d1c3df656d134094933691908bd10cb/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE49.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bbada8de1d1c3df656d134094933691908bd10cb/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -141,6 +141,8 @@
 [三邻居回路](CUE.md)在同组强信号训练下 8/8 折通过，同组变化后的平均暴露少 34.2%。弱信号只有 5/8 折胜本地。分组变化时，直接合并让 13.53% 的健康端被停用。
 
 [一位预警与四机复验](CUE_BIT.md)核对 768 条选择及 1,536 次首次停用时刻。减少消息位数但比原完整回路多暴露 2,354 个请求，物理调度仍由单一控制端中继。
+
+[两仓新进展](UPDATE49.md)重跑并行样本量分析和 SDK 汇总，核对四张服务表和 147 组航空净分。更精确的对称信道只新增一个费用与失败率组合，跨域先验的主比较仍为零。
 
 ## 阻碍真实部署的证据缺口
 
