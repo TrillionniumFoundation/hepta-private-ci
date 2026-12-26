@@ -12,8 +12,9 @@ from fractions import Fraction
 
 import av
 import numpy as np
-from media import SCRIPTS, Observation
 from PIL import Image
+
+from media import SCRIPTS, Observation
 
 
 @dataclass(frozen=True)
@@ -85,7 +86,20 @@ def append(obs, which, block):
     return Observation(a, v, obs.initial, obs.revealed, obs.mask | which)
 
 
-def encode(out):
+def validate_scripts(scripts):
+    if (
+        type(scripts) is not tuple
+        or len(scripts) != 2
+        or any(type(t) is not bytes or not 1 <= len(t) <= 256 for t in scripts)
+        or scripts[0] == scripts[1]
+    ):
+        raise ValueError("expected two distinct UTF-8 scripts")
+    for t in scripts:
+        t.decode("utf-8")
+
+
+def encode(out, *, scripts=SCRIPTS):
+    validate_scripts(scripts)
     if (
         out.script.shape != (1,)
         or out.audio.shape != (1, 4, 800)
@@ -93,7 +107,9 @@ def encode(out):
         or out.video.shape != (1, 4, 32, 32, 3)
     ):
         raise ValueError("one complete delivery required")
-    sentence = SCRIPTS[int(out.script[0])]
+    if not np.isin(out.script, [0, 1]).all():
+        raise ValueError("invalid script id")
+    sentence = scripts[int(out.script[0])]
     picture = io.BytesIO()
     Image.fromarray(out.image[0]).save(picture, format="PNG")
     sound = io.BytesIO()
@@ -117,10 +133,11 @@ def encode(out):
     return sentence, picture.getvalue(), sound.getvalue(), video.getvalue()
 
 
-def decode(payload):
+def decode(payload, *, scripts=SCRIPTS):
+    validate_scripts(scripts)
     txt, png, wav, avi = payload
     text = txt.decode("utf-8")
-    script = np.array([SCRIPTS.index(text.encode("utf-8"))], dtype=np.uint8)
+    script = np.array([scripts.index(text.encode("utf-8"))], dtype=np.uint8)
     with Image.open(io.BytesIO(png)) as im:
         if (im.format, im.mode, im.size) != ("PNG", "RGB", (32, 32)):
             raise ValueError("bad image format")

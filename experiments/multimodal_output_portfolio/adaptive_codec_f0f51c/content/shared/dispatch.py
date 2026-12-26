@@ -6,7 +6,7 @@ import struct
 import numpy as np
 from counterfactual import known
 from delivery import append, decode, encode
-from media import Outputs
+from media import SCRIPTS, Outputs
 from native import from_words, vector, wire
 
 from backward import CAPS, N
@@ -95,7 +95,7 @@ def packet_digests(proc, payload):
     return version, left, used, digests
 
 
-def deliver(proc, gate, b, initial, letter, read, stats, policy):
+def deliver(proc, gate, b, initial, letter, read, stats, policy, *, scripts=SCRIPTS):
     if type(b) is not int or b not in BUDGETS:
         raise ValueError("budget")
     obs = {0: initial}
@@ -147,7 +147,7 @@ def deliver(proc, gate, b, initial, letter, read, stats, policy):
         raise ValueError("payment mismatch")
     final = read_words(proc)
     out = physical_outputs(obs, letter, heads, final, action.source)
-    payload = encode(out)
+    payload = encode(out, scripts=scripts)
     version, left, used, digests = packet_digests(proc, payload)
     if (version, left, used) != (
         len(path) + 1,
@@ -155,7 +155,7 @@ def deliver(proc, gate, b, initial, letter, read, stats, policy):
         BEGIN + len(path) * REFINE + EMIT,
     ):
         raise ValueError("seal mismatch")
-    decoded = decode(payload)
+    decoded = decode(payload, scripts=scripts)
     for name, a in zip(FIELDS, decoded, strict=True):
         np.testing.assert_array_equal(a, getattr(out, name))
     return j, tuple(path), out, digests, used, known_x
