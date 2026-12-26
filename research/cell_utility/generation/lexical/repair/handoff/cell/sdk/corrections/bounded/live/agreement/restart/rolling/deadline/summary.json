@@ -1,0 +1,541 @@
+{
+  "ordinary": {
+    "by_point": {
+      "before_admission": {
+        "interaction": -621726230,
+        "overlap": -98432661.0,
+        "single": 474269742.0,
+        "total": 375837081
+      },
+      "before_commit": {
+        "interaction": 469152585,
+        "overlap": -237598810.5,
+        "single": 321477758.5,
+        "total": 83878948
+      },
+      "end_receipt": {
+        "interaction": 254665740,
+        "overlap": 473235985.0,
+        "single": -401977861.0,
+        "total": 71258124
+      },
+      "first_ack": {
+        "interaction": 330328785,
+        "overlap": -143507321.5,
+        "single": 199108145.5,
+        "total": 55600824
+      },
+      "published": {
+        "interaction": -758970298,
+        "overlap": 58615024.0,
+        "single": -552860117.0,
+        "total": -494245093
+      },
+      "reader_ack": {
+        "interaction": -458895812,
+        "overlap": -57814069.0,
+        "single": -208476454.0,
+        "total": -266290523
+      },
+      "reply_received": {
+        "interaction": -580750267,
+        "overlap": -100819135.5,
+        "single": -339354156.5,
+        "total": -440173292
+      },
+      "second_staged": {
+        "interaction": 392664845,
+        "overlap": 814856424.5,
+        "single": -211986056.5,
+        "total": 602870368
+      }
+    },
+    "cases": {
+      "once_parallel": {
+        "maximum": 1212293615,
+        "median": 601074832.0,
+        "minimum": 222577832,
+        "n": 8,
+        "p90": 1212293615,
+        "total": 5417957524
+      },
+      "once_serial": {
+        "maximum": 1233766679,
+        "median": 624998937.0,
+        "minimum": 316067466,
+        "n": 8,
+        "p90": 1233766679,
+        "total": 5639727634
+      },
+      "twice_parallel": {
+        "maximum": 1364266507,
+        "median": 283035472.5,
+        "minimum": 194480560,
+        "n": 8,
+        "p90": 1364266507,
+        "total": 4211393199
+      },
+      "twice_serial": {
+        "maximum": 1576696961,
+        "median": 547348034.0,
+        "minimum": 350011219,
+        "n": 8,
+        "p90": 1576696961,
+        "total": 5406693961
+      }
+    },
+    "effects": {
+      "interaction": -973530652,
+      "overlap": 708535436.0,
+      "single": -719798999.0,
+      "total": -11263563
+    },
+    "paired": {
+      "avoid_parallel": {
+        "faster": 3,
+        "maximum": 556054051,
+        "median": -145149312.5,
+        "minimum": -932345266,
+        "n": 8,
+        "p90": 556054051,
+        "total": -1206564325
+      },
+      "avoid_serial": {
+        "faster": 4,
+        "maximum": 785132857,
+        "median": -14003785.5,
+        "minimum": -529310731,
+        "n": 8,
+        "p90": 785132857,
+        "total": -233033673
+      },
+      "overlap_once": {
+        "faster": 3,
+        "maximum": 1011188847,
+        "median": -145142246.5,
+        "minimum": -409295776,
+        "n": 8,
+        "p90": 1011188847,
+        "total": 221770110
+      },
+      "overlap_twice": {
+        "faster": 6,
+        "maximum": 618524002,
+        "median": 200993226.0,
+        "minimum": -472175103,
+        "n": 8,
+        "p90": 618524002,
+        "total": 1195300762
+      },
+      "together": {
+        "faster": 5,
+        "maximum": 602870368,
+        "median": 63429474.0,
+        "minimum": -494245093,
+        "n": 8,
+        "p90": 602870368,
+        "total": -11263563
+      }
+    }
+  },
+  "ordinary_misses": [
+    [
+      "after_admission",
+      "twice_parallel"
+    ]
+  ],
+  "reply": {
+    "clocks": {
+      "cleanup_ns": {
+        "maximum": 158264290,
+        "median": 151080313.5,
+        "minimum": 150488619,
+        "n": 12,
+        "p90": 152656562,
+        "total": 1822353014
+      },
+      "decision_ns": {
+        "maximum": 253360308,
+        "median": 250402152.0,
+        "minimum": 250256572,
+        "n": 12,
+        "p90": 251886714,
+        "total": 3009218149
+      },
+      "elapsed_ns": {
+        "maximum": 411624598,
+        "median": 401633578.5,
+        "minimum": 401023888,
+        "n": 12,
+        "p90": 403055011,
+        "total": 4831571163
+      },
+      "late_ns": {
+        "maximum": 11624598,
+        "median": 1633578.5,
+        "minimum": 1023888,
+        "n": 12,
+        "p90": 3055011,
+        "total": 31571163
+      },
+      "readback_ns": {
+        "maximum": 1319729784,
+        "median": 595522652.5,
+        "minimum": 285217828,
+        "n": 12,
+        "p90": 913147402,
+        "total": 7635001675
+      },
+      "retirement_ns": {
+        "maximum": 20775947,
+        "median": 2449467.0,
+        "minimum": 1451218,
+        "n": 12,
+        "p90": 15995083,
+        "total": 70908327
+      },
+      "total_ns": {
+        "maximum": 1404436699,
+        "median": 849014199.0,
+        "minimum": 650258485,
+        "n": 12,
+        "p90": 1021037159,
+        "total": 10796456505
+      }
+    },
+    "denied": 12,
+    "initial_misses": 0,
+    "recovery_effect": {
+      "by_point": {
+        "host": {
+          "interaction": 399001407,
+          "overlap": 336468710.5,
+          "single": 61878802.5,
+          "total": 398347513
+        },
+        "reader": {
+          "interaction": 252143799,
+          "overlap": 444708336.5,
+          "single": -181030728.5,
+          "total": 263677608
+        },
+        "sender": {
+          "interaction": -270920257,
+          "overlap": 599269124.5,
+          "single": 329997189.5,
+          "total": 929266314
+        }
+      },
+      "cases": {
+        "once_parallel": {
+          "maximum": 390463470,
+          "median": 342367166,
+          "minimum": 285217828,
+          "n": 3,
+          "p90": 390463470,
+          "total": 1018048464
+        },
+        "once_serial": {
+          "maximum": 913147402,
+          "median": 854272466,
+          "minimum": 821187242,
+          "n": 3,
+          "p90": 913147402,
+          "total": 2588607110
+        },
+        "twice_parallel": {
+          "maximum": 585000531,
+          "median": 546597334,
+          "minimum": 287408337,
+          "n": 3,
+          "p90": 585000531,
+          "total": 1419006202
+        },
+        "twice_serial": {
+          "maximum": 1319729784,
+          "median": 683565341,
+          "minimum": 606044774,
+          "n": 3,
+          "p90": 1319729784,
+          "total": 2609339899
+        }
+      },
+      "effects": {
+        "interaction": 380224949,
+        "overlap": 1380446171.5,
+        "single": 210845263.5,
+        "total": 1591291435
+      },
+      "paired": {
+        "avoid_parallel": {
+          "faster": 2,
+          "maximum": 261379506,
+          "median": 194537061,
+          "minimum": -54958829,
+          "n": 3,
+          "p90": 261379506,
+          "total": 400957738
+        },
+        "avoid_serial": {
+          "faster": 1,
+          "maximum": 465457318,
+          "median": -137621901,
+          "minimum": -307102628,
+          "n": 3,
+          "p90": 465457318,
+          "total": 20732789
+        },
+        "overlap_once": {
+          "faster": 3,
+          "maximum": 570780236,
+          "median": 535969414,
+          "minimum": 463808996,
+          "n": 3,
+          "p90": 570780236,
+          "total": 1570558646
+        },
+        "overlap_twice": {
+          "faster": 3,
+          "maximum": 734729253,
+          "median": 318636437,
+          "minimum": 136968007,
+          "n": 3,
+          "p90": 734729253,
+          "total": 1190333697
+        },
+        "together": {
+          "faster": 3,
+          "maximum": 929266314,
+          "median": 398347513,
+          "minimum": 263677608,
+          "n": 3,
+          "p90": 929266314,
+          "total": 1591291435
+        }
+      }
+    },
+    "retries": {
+      "host": {
+        "admitted": 4,
+        "child_bytes": 32,
+        "finished": 0,
+        "host_bytes": 124,
+        "reader_ahead": 0,
+        "repeated": 0
+      },
+      "reader": {
+        "admitted": 4,
+        "child_bytes": 32,
+        "finished": 0,
+        "host_bytes": 124,
+        "reader_ahead": 4,
+        "repeated": 4
+      },
+      "sender": {
+        "admitted": 4,
+        "child_bytes": 0,
+        "finished": 4,
+        "host_bytes": 124,
+        "reader_ahead": 0,
+        "repeated": 0
+      }
+    }
+  },
+  "start": {
+    "clocks": {
+      "cleanup_ns": {
+        "maximum": 171176424,
+        "median": 151324700.0,
+        "minimum": 150436324,
+        "n": 12,
+        "p90": 159447141,
+        "total": 1843344099
+      },
+      "decision_ns": {
+        "maximum": 2565271560,
+        "median": 2503431414.5,
+        "minimum": 2502322726,
+        "n": 12,
+        "p90": 2509700785,
+        "total": 30109472568
+      },
+      "elapsed_ns": {
+        "maximum": 2736447984,
+        "median": 2654891229.5,
+        "minimum": 2653425607,
+        "n": 12,
+        "p90": 2663238306,
+        "total": 31952816667
+      },
+      "late_ns": {
+        "maximum": 86447984,
+        "median": 4891229.5,
+        "minimum": 3425607,
+        "n": 12,
+        "p90": 13238306,
+        "total": 152816667
+      },
+      "readback_ns": {
+        "maximum": 904580556,
+        "median": 565806453.0,
+        "minimum": 279551035,
+        "n": 12,
+        "p90": 892207580,
+        "total": 6958091796
+      },
+      "retirement_ns": {
+        "maximum": 41883403,
+        "median": 3868659.0,
+        "minimum": 1497479,
+        "n": 12,
+        "p90": 9030506,
+        "total": 95548999
+      },
+      "total_ns": {
+        "maximum": 2737224400,
+        "median": 2654983924.5,
+        "minimum": 2653448081,
+        "n": 12,
+        "p90": 2663498440,
+        "total": 31954476150
+      }
+    },
+    "denied": 12,
+    "initial_misses": 0,
+    "recovery_effect": {
+      "by_point": {
+        "host": {
+          "interaction": -186997608,
+          "overlap": 158385650.0,
+          "single": 311922102.0,
+          "total": 470307752
+        },
+        "reader": {
+          "interaction": 141340540,
+          "overlap": 537920851.0,
+          "single": -74735694.0,
+          "total": 463185157
+        },
+        "sender": {
+          "interaction": -136477940,
+          "overlap": -89766030.0,
+          "single": -290308515.0,
+          "total": -380074545
+        }
+      },
+      "cases": {
+        "once_parallel": {
+          "maximum": 790458256,
+          "median": 434272804,
+          "minimum": 283616459,
+          "n": 3,
+          "p90": 790458256,
+          "total": 1508347519
+        },
+        "once_serial": {
+          "maximum": 892207580,
+          "median": 632453256,
+          "minimum": 499159650,
+          "n": 3,
+          "p90": 892207580,
+          "total": 2023820486
+        },
+        "twice_parallel": {
+          "maximum": 652696102,
+          "median": 431910771,
+          "minimum": 279551035,
+          "n": 3,
+          "p90": 652696102,
+          "total": 1364157908
+        },
+        "twice_serial": {
+          "maximum": 904580556,
+          "median": 746801616,
+          "minimum": 410383711,
+          "n": 3,
+          "p90": 904580556,
+          "total": 2061765883
+        }
+      },
+      "effects": {
+        "interaction": -182135008,
+        "overlap": 606540471.0,
+        "single": -53122107.0,
+        "total": 553418364
+      },
+      "paired": {
+        "avoid_parallel": {
+          "faster": 1,
+          "maximum": 218423298,
+          "median": -4065424,
+          "minimum": -358547485,
+          "n": 3,
+          "p90": 218423298,
+          "total": -144189611
+        },
+        "avoid_serial": {
+          "faster": 1,
+          "maximum": 405420906,
+          "median": -145405964,
+          "minimum": -222069545,
+          "n": 3,
+          "p90": 405420906,
+          "total": 37945397
+        },
+        "overlap_once": {
+          "faster": 2,
+          "maximum": 608591121,
+          "median": 64886846,
+          "minimum": -158005000,
+          "n": 3,
+          "p90": 608591121,
+          "total": 515472967
+        },
+        "overlap_twice": {
+          "faster": 2,
+          "maximum": 467250581,
+          "median": 251884454,
+          "minimum": -21527060,
+          "n": 3,
+          "p90": 467250581,
+          "total": 697607975
+        },
+        "together": {
+          "faster": 2,
+          "maximum": 470307752,
+          "median": 463185157,
+          "minimum": -380074545,
+          "n": 3,
+          "p90": 470307752,
+          "total": 553418364
+        }
+      }
+    },
+    "retries": {
+      "host": {
+        "admitted": 0,
+        "child_bytes": 0,
+        "finished": 0,
+        "host_bytes": 120,
+        "reader_ahead": 0,
+        "repeated": 0
+      },
+      "reader": {
+        "admitted": 0,
+        "child_bytes": 0,
+        "finished": 0,
+        "host_bytes": 120,
+        "reader_ahead": 0,
+        "repeated": 0
+      },
+      "sender": {
+        "admitted": 0,
+        "child_bytes": 0,
+        "finished": 0,
+        "host_bytes": 120,
+        "reader_ahead": 0,
+        "repeated": 0
+      }
+    }
+  }
+}
