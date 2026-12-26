@@ -18,7 +18,7 @@ mod memory;
 #[path = "intelligence_sparse_mem_selected_tests.rs"]
 mod composite;
 
-fn two_actions() -> Fixture {
+pub(super) fn two_actions() -> Fixture {
     let mut owners = owner_bindings();
     owners
         .iter_mut()
@@ -84,7 +84,7 @@ fn two_actions() -> Fixture {
 }
 
 #[derive(Clone, Copy)]
-enum ReturnMode {
+pub(super) enum ReturnMode {
     Exact,
     WrongCandidate,
     OldContext,
@@ -105,6 +105,19 @@ struct SelectedEvaluator {
     observed: Arc<Mutex<Vec<AgentdEvaluationBindingV1>>>,
     mode: ReturnMode,
 }
+
+pub(super) fn selected_port(
+    qualified: Vec<AgentdSignedEvaluationV1>,
+    observed: Arc<Mutex<Vec<AgentdEvaluationBindingV1>>>,
+    mode: ReturnMode,
+) -> Box<dyn AgentdSelectedEvaluationPortV1> {
+    Box::new(SelectedEvaluator {
+        qualified,
+        observed,
+        mode,
+    })
+}
+
 impl AgentdSelectedEvaluationPortV1 for SelectedEvaluator {
     fn material_for_use(
         &mut self,
@@ -180,13 +193,8 @@ async fn run(observation: u8, mode: Option<ReturnMode>) -> ObservedRun {
         expected_binding.selected_candidate_id = id("action.read.alternate");
     }
     let observed = Arc::new(Mutex::new(Vec::new()));
-    let selected = mode.map(|mode| {
-        Box::new(SelectedEvaluator {
-            qualified: vec![first, alternate],
-            observed: Arc::clone(&observed),
-            mode,
-        }) as Box<dyn AgentdSelectedEvaluationPortV1>
-    });
+    let selected =
+        mode.map(|mode| selected_port(vec![first, alternate], Arc::clone(&observed), mode));
     let directory = tempfile::tempdir().expect("directory");
     let authority = directory.path().join("authority.json");
     write_authority_file(

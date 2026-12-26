@@ -189,10 +189,22 @@ impl AgentdIntelligenceInvocationV1 {
                         "agentd.intelligence.cell_scope_mismatch".to_string(),
                     ));
                 }
-                let evaluation = provider.selected_evaluation(identity, record)?;
+                let evaluation =
+                    provider
+                        .selected_evaluation(identity, record)?
+                        .ok_or_else(|| {
+                            AgentdError::Invalid(
+                                "agentd.intelligence.selected_evaluation_required".to_string(),
+                            )
+                        })?;
                 let prepared = runner
                     .prepare_canonical_cell_v3_for_run_start(
-                        record, request, inputs, scopes, cell, evaluation,
+                        record,
+                        request,
+                        inputs,
+                        scopes,
+                        cell,
+                        Some(evaluation),
                     )
                     .await
                     .map_err(protocol)?;
@@ -261,9 +273,9 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
             .map(crate::AgentdCanonicalCellStageV3::Single)
     }
 
-    /// Supply the selected candidate's independently signed evaluation after
-    /// context compilation. `None` preserves prebuilt evaluation compatibility;
-    /// an installed port's failure never falls back to another candidate.
+    /// Open a port for independently signed evaluation after candidate selection
+    /// and context compilation. CommittedCell requires this port before updating
+    /// any Cell state. Supplied providers never need to open it.
     fn selected_evaluation(
         &self,
         _identity: &AgentdIdentity,
