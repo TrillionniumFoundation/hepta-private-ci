@@ -1,0 +1,27 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_at_q52_fixed_control_v1
+exports(at_q52_control)
+fn at_q52_control(j:u64,ticket:u64) -> (u64) effects(trap) entry(entry)
+block entry(j:u64,ticket:u64)
+  max_j:u64 = const() {"value":9}
+  max_ticket:u64 = const() {"value":4503599627370495}
+  valid_j:bool = compare.le(j,max_j)
+  valid_ticket:bool = compare.le(ticket,max_ticket)
+  valid:bool = bool.and(valid_j,valid_ticket)
+  branch valid dispatch(j,ticket) invalid()
+block dispatch(dj:u64,dt:u64)
+  last_low:u64 = const() {"value":4}
+  low:bool = compare.le(dj,last_low)
+  branch low low_ticket(dt) emit_path()
+block low_ticket(lt:u64)
+  last_emit:u64 = const() {"value":4500126212962604}
+  emit:bool = compare.le(lt,last_emit)
+  branch emit emit_path() refine_path()
+block emit_path()
+  action_emit:u64 = const() {"value":0}
+  ret(action_emit)
+block refine_path()
+  action_I:u64 = const() {"value":2}
+  ret(action_I)
+block invalid()
+  trap bounds
+end
