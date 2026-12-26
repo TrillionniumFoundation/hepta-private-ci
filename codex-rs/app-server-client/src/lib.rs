@@ -760,6 +760,10 @@ impl AppServerClient {
     }
 }
 
+#[cfg(all(test, unix))]
+#[path = "transport_probe_tests.rs"]
+mod transport_probe_tests;
+
 #[cfg(test)]
 mod tests {
     use super::*;
