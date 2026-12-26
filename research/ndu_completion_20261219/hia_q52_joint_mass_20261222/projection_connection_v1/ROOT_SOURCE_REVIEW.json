@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.root177.q52-connection-source-review.v1",
+  "source_index": "187261823f91eb654a4336cfaa5a7cdb0b0b144a",
+  "source_status": "reviewed, no new compile/adapter/FFI execution",
+  "whole_source_manifest": {
+    "payload_files": 44,
+    "payload_bytes": 2123866,
+    "full_verified": true
+  },
+  "critical_read": [
+    "BRIDGE_CONTRACT_ZH.md",
+    "SOURCE_LINEAGE.json",
+    "q52_native_ffi.rs",
+    "q52_connection_harness.rs",
+    "q52_start.py",
+    "run_q52_connection.py",
+    "connection_checks.py",
+    "EXECUTION_PLAN.json"
+  ],
+  "parent_delta": [
+    {
+      "file": "byte_inputs.py",
+      "hunks": 1,
+      "adds": 1,
+      "dels": 1,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "file": "q52_start.py",
+      "hunks": 4,
+      "adds": 4,
+      "dels": 4,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "file": "run_q52_connection.py",
+      "hunks": 13,
+      "adds": 71,
+      "dels": 30,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "file": "connection_checks.py",
+      "hunks": 1,
+      "adds": 335,
+      "dels": 205,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "file": "q52_connection_harness.rs",
+      "hunks": 2,
+      "adds": 134,
+      "dels": 72,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "file": "q52_native_ffi.rs",
+      "hunks": 1,
+      "adds": 265,
+      "dels": 146,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "originals": {
+    "rust24": "fbb9dacfbea6be2fd4c5f16727da9874cc98457a",
+    "HIA": "1aa484805fa95b276aa2a3a3322f6c3b5644676f",
+    "ELF_sha256": "2da032e886cf3b5a34dc0629cfd7bcbc2805a4278084bddab633fae59e038c7d"
+  },
+  "scope": {
+    "projection_calls": 0,
+    "adapter_calls_planned": 24,
+    "actual_native_FFI_planned": 19,
+    "old_failed_receipts_expected_no_FFI": 5,
+    "model_calls": 0,
+    "VM_calls": 0,
+    "Cargo_calls": 0,
+    "old_scientific_replays": 0
+  },
+  "review_findings": [
+    "Exact original full projection Receipts and u64 hexadecimal words; Python renderer must match typed source before rustc.",
+    "Original safe adapter and projection core unchanged; isolated real dlopen/dlsym layer, held FD/full bytes/canonical inode/mapping checks.",
+    "Published HIA JSON terminal LF distinguished from original artifact bytes; original limited proof assumptions and unchanged/no-adoption outcome preserved.",
+    "Exactly one rustc and one retained harness; full intent/return/first-error/close/Owner/H/manifest acceptance required.",
+    "Bridge proves bounded native integer mass connection, not calibration, policy benefit, speed or whole-language safety."
+  ],
+  "actual": null,
+  "materialization": null
+}

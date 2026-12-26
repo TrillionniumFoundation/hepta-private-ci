@@ -323,3 +323,101 @@
       "encoding": "utf-8"
     },
     {
+      "name": "actual_hia.so",
+      "blob_sha": "472f8973da76920a0236703e6ad0cbdf7001d8cc",
+      "bytes": 13728,
+      "sha256": "2da032e886cf3b5a34dc0629cfd7bcbc2805a4278084bddab633fae59e038c7d",
+      "encoding": "base64"
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "bytes": 4406,
+      "sha256": "b67bc53a0bce9af5764270fce1db15f30d6be1089753ed50540692d36c976caa",
+      "blob_sha": "3648d27578a6a7a908a69bd658319ab67a23e4b8",
+      "encoding": "utf-8"
+    }
+  ],
+  "read_order": [
+    "BRIDGE_CONTRACT_ZH.md",
+    "SOURCE_LINEAGE.json",
+    "PARENT_DELTA.patch",
+    "q52_native_ffi.rs",
+    "q52_connection_harness.rs",
+    "connection_checks.py",
+    "run_q52_connection.py",
+    "FIXED_CASES.json",
+    "EXECUTION_PLAN.json",
+    "RESOURCE_BUDGET.json",
+    "AUTH.template.json",
+    "REQUEST.template.json"
+  ],
+  "accepted_originals": {
+    "Rust24_actual": "fbb9dacfbea6be2fd4c5f16727da9874cc98457a",
+    "HIA_actual": "1aa484805fa95b276aa2a3a3322f6c3b5644676f",
+    "actual_HIA_ELF": {
+      "blob_sha": "472f8973da76920a0236703e6ad0cbdf7001d8cc",
+      "bytes": 13728,
+      "sha256": "2da032e886cf3b5a34dc0629cfd7bcbc2805a4278084bddab633fae59e038c7d"
+    },
+    "Owner7": "f63107c6786ada223029e7ea0a572b5ed796f783"
+  },
+  "source_verification": {
+    "new_numerical_execution": false,
+    "full_readback_files_before_manifest": 43,
+    "full_readback_bytes_before_manifest": 2110209,
+    "parent_files": 6,
+    "hunks": 22,
+    "added": 810,
+    "removed": 458,
+    "forward_reverse_exact": true,
+    "independent_peer": null,
+    "compiler_actual": null
+  },
+  "planned_new_work": {
+    "rustc": 1,
+    "harness": 1,
+    "Owner": 2,
+    "adapter": 24,
+    "FFI": 19,
+    "original_failed_receipts_zero_FFI": 5,
+    "projection_rerun": 0,
+    "JS26_replay": 0,
+    "Rust24_replay": 0,
+    "HIA16_replay": 0,
+    "VM": 0,
+    "Cargo": 0,
+    "model": 0
+  },
+  "resources": {
+    "H_seconds": 300,
+    "work_seconds": 240,
+    "final_seconds": 285,
+    "memory_bytes": 1073741824,
+    "cpu_percent": 100,
+    "explicit_read_upper_bytes": 1708029473,
+    "byte_reader_cap": 4294967296,
+    "writer_cap": 67108864,
+    "disk_cap": 268435456,
+    "Owner_streams_cap": 4194304,
+    "normal_output_cap": 43267488
+  },
+  "limitations": [
+    "Source review is not a compiled or executed result.",
+    "19 successful native mass admissions are planned; every other adapter error branch remains untested here.",
+    "Coordinate semantics, calibrated probabilities, portfolio weights w, preference P and policy-risk guarantees remain separate.",
+    "The HIA ELF is reused cross-host only under new actual loader/ABI qualification; no inherited target success.",
+    "All-input SafeCore proof retains its explicit caller/loader/model assumptions and does not grant execution authority.",
+    "Full retention of other HIA proof/cost dependencies is outside this bridge and is not claimed complete.",
+    "Original projection and HIA measurements retain their original results; no speed or quality benefit is inferred."
+  ],
+  "actual": {
+    "H": null,
+    "materialization": null,
+    "compiler": null,
+    "harness": null,
+    "Root_acceptance": null
+  },
+  "payload_files": 44,
+  "payload_bytes": 2123866,
+  "ordinary_refs_written": 0
+}
