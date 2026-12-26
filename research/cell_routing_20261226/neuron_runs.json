@@ -1,0 +1,120 @@
+{
+  "upstream": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+  "profiles": [
+    {
+      "commands": {
+        "compile": {
+          "status": 0
+        },
+        "format": {
+          "status": 0
+        },
+        "lint": {
+          "status": 0
+        },
+        "metadata": {
+          "status": 0
+        },
+        "nextest": {
+          "cases_sha256": "91346537fa5a3be484da1af22a4e327bf395256ecdfe58388bc3396a194ae084",
+          "groups": {
+            "codex-hepta-infer-core/failure": 1,
+            "codex-hepta-infer-core/passed": 114,
+            "codex-hepta-neuron/passed": 322,
+            "codex-hepta-types/passed": 90
+          },
+          "status": 100
+        },
+        "rust": {
+          "status": 0
+        }
+      },
+      "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "diagnostics": {
+        "warning/clippy::len_without_is_empty": 2
+      },
+      "lock_sha256": "34ab09926ec9727da0d5f93da3ede6e151abe9168c48497d140c34ef4515330d",
+      "packages": 27
+    },
+    {
+      "commands": {
+        "compile": {
+          "status": 0
+        },
+        "format": {
+          "status": 0
+        },
+        "lint": {
+          "status": 0
+        },
+        "metadata": {
+          "status": 0
+        },
+        "nextest": {
+          "status": "unavailable"
+        },
+        "rust": {
+          "status": 0
+        }
+      },
+      "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "diagnostics": {
+        "warning/clippy::len_without_is_empty": 2
+      },
+      "lock_sha256": "34ab09926ec9727da0d5f93da3ede6e151abe9168c48497d140c34ef4515330d",
+      "packages": 27
+    }
+  ],
+  "focus": {
+    "test": "durable_control::neuron::tests::pending_receipt_budget_is_protected_from_other_appends_and_released_by_result",
+    "first": {
+      "seconds": 60.027,
+      "status": "timed-out"
+    },
+    "single": {
+      "seconds": 60.017,
+      "status": "timed-out"
+    },
+    "extended_single": {
+      "seconds": 230.932,
+      "status": "passed"
+    },
+    "volatile": {
+      "cases_sha256": "c9e4b7fa040b5f7170733034e0e27557fc1d7088699361469fec62543437ae7d",
+      "focus": {
+        "seconds": 4.318,
+        "status": "passed"
+      },
+      "fsync": {
+        "max_ns": 24138,
+        "mean_ns": 3224.75,
+        "median_ns": 2561,
+        "min_ns": 2523,
+        "n": 64,
+        "total_ns": 206384
+      },
+      "lock": [
+        27,
+        "34ab09926ec9727da0d5f93da3ede6e151abe9168c48497d140c34ef4515330d"
+      ],
+      "mode": "volatile",
+      "names_sha256": "313efcc31acb952537bdefc5c4b4d0f9715a715063db7e9747a4578b65ec5b3e",
+      "passed": 1,
+      "status": 0,
+      "total": 1
+    }
+  },
+  "probe": [
+    {
+      "source": "b508e184019379a550abb197f3c80d0afe86a187510a173cb68a2a0d5c48c50b",
+      "seconds": 16.624,
+      "sha256": "98b9041c10f051fd8d6a6a29106766c2884fe327bbbcf92849af7b645621eb2b"
+    },
+    {
+      "source": "b508e184019379a550abb197f3c80d0afe86a187510a173cb68a2a0d5c48c50b",
+      "seconds": 2.749,
+      "sha256": "98b9041c10f051fd8d6a6a29106766c2884fe327bbbcf92849af7b645621eb2b"
+    }
+  ],
+  "second_profile_replay_identical": true
+}

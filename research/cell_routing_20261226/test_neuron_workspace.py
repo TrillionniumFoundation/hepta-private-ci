@@ -38,3 +38,18 @@ class Workspace(unittest.TestCase):
                 tmp.write_text(a.replace(old,new))
                 with self.assertRaises(ValueError):
                     verify(rs)
+
+    def test_nonfatal_command_reporting_still_blocks_qualification(self):
+        from neuron_workspace import qualified
+        commands = {k:{"status":0} for k in ("rust","metadata","compile","lint","format","nextest")}
+        doc = {"commands":commands}
+        self.assertFalse(qualified(doc))
+        commands["nextest"]["groups"] = {"codex-hepta-types/passed":90,"codex-hepta-neuron/passed":322,
+                                         "codex-hepta-infer-core/passed":115}
+        self.assertTrue(qualified(doc))
+        for k in commands:
+            commands[k]["status"] = 100
+            self.assertFalse(qualified(doc))
+            commands[k]["status"] = 0
+        commands["nextest"]["status"] = "unavailable"
+        self.assertFalse(qualified(doc))

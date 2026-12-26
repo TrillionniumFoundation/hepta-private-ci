@@ -6,7 +6,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
@@ -136,7 +135,19 @@ def execute(rs):
                 diagnostics={"/".join(k):v for k,v in sorted(diagnostics.items())})
 
 
+def qualified(report):
+    commands = report["commands"]
+    expected = {"rust","metadata","compile","lint","format","nextest"}
+    if set(commands)!=expected or any(v["status"]!=0 for v in commands.values()):
+        return False
+    counts = commands["nextest"].get("groups",{})
+    return counts=={"codex-hepta-types/passed":90,"codex-hepta-neuron/passed":322,
+                    "codex-hepta-infer-core/passed":115}
+
+
 if __name__=="__main__":
     os.umask(0o077)
     base = stage(*(Path(p).resolve() for p in sys.argv[1:]))
-    print(json.dumps(execute(base),sort_keys=True))
+    report = execute(base)
+    print(json.dumps(report,sort_keys=True))
+    sys.exit(0 if qualified(report) else 1)
