@@ -256,3 +256,125 @@
   "patches": {
     "runtime": {
       "pin": {
+        "relative": "artifact_recovery_v1/CORE_DELTA.patch",
+        "blob_sha": "bc45edbcbd63ebb5d0b9435b49d5b84130e11b0c",
+        "bytes": 26459,
+        "sha256": "290ffe761cba086f739557bd9f7de07b21e5000a3191d9099f47364196955d6f",
+        "lines": 386,
+        "full_readback": "full_equal"
+      },
+      "files": 2,
+      "hunks": 21,
+      "added": 113,
+      "deleted": 82,
+      "forward": true,
+      "reverse": true
+    },
+    "new_helper": {
+      "lines": 274,
+      "blob_sha": "59b5ed6522e7430367a3bf747f31e0b059db1ae6"
+    },
+    "metadata": {
+      "pin": {
+        "relative": "artifact_recovery_v1/METADATA_DELTA.patch",
+        "blob_sha": "8df408369aa096d1510a1603b0c0b4c0967a513a",
+        "bytes": 49101,
+        "sha256": "acbb11ecc808df86b461a96cdcfcb430470d7bc3f9c1ef9c4661dd2e8a6c8940",
+        "lines": 1130,
+        "full_readback": "full_equal"
+      },
+      "files": 5,
+      "hunks": 12,
+      "added": 469,
+      "deleted": 464,
+      "forward": true,
+      "reverse": true
+    }
+  },
+  "same_command_environment": "Original unit29 Cargo argv/cwd/empty stdin; exact environment including existing unit29_v5/tmp. Original Owner unchanged.",
+  "strict_acceptance": "One closed Cargo, three whole original artifact bytes/SHA plus compiler rows (fresh recorded separately), zero tests and overlay, original evidence/source/cache/tree/compiler/disk/TMPDIR tail all complete.",
+  "disk_roots": "23 = 1 assets +20 retained +2 active, no new tmp root; both old short namespaces empty and same identity.",
+  "Root_approved_TMPDIR_scope": {
+    "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5/tmp",
+    "writer": "one_original_Cargo_command",
+    "existing_empty_before_after": true,
+    "mkdir_unlink_rmtree_by_runner": false,
+    "old_unit29_entire_root_readonly": false
+  },
+  "caps": {
+    "H_seconds": 1800,
+    "memory_bytes": 8589934592,
+    "cpu_percent": 200,
+    "work_seconds": 1680,
+    "final_seconds": 1760,
+    "compile_seconds": 1500,
+    "list_seconds": 10,
+    "unit_group_seconds": 60,
+    "CLI_group_seconds": 180,
+    "compile_stream_bytes_each": 16777216,
+    "test_stream_bytes_each": 1048576,
+    "artifact_bytes_each": 536870912,
+    "artifact_bytes_total": 1073741824,
+    "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "write_bytes": 1073741824,
+    "metadata_bytes": 8388608,
+    "output_bytes": 1073741824,
+    "output_files": 256,
+    "disk_total_bytes": 21474836480,
+    "disk_active_bytes": 12884901888,
+    "bootstrap_bytes": 2097152,
+    "bootstrap_reads": 32,
+    "disk_free_reserve_bytes": 2147483648,
+    "disk_free_interval_ns": 1000000000,
+    "disk_free_sample_cap": 4096
+  },
+  "consumer_contract": {
+    "relative": "artifact_recovery_v1/CONSUMER_CONTRACT.json",
+    "blob_sha": "d15a5d093cceb6a89033eed22a7de5744adb0d7b",
+    "bytes": 4061,
+    "sha256": "b2a98247d7dd3b4bcb0b0c636d02912fc69a19afceefd3eff473df4a5ff7959a",
+    "lines": 77,
+    "full_readback": "full_equal"
+  },
+  "static_checks": {
+    "relative": "artifact_recovery_v1/STATIC_CHECKS.json",
+    "blob_sha": "05b467d12bb2421a66af5cd2945cb699dcac4e1c",
+    "bytes": 9351,
+    "sha256": "ee41c0e3edce29af0eeb9c12d66887676b53c5896f7035d5b2aef312e6731fe1",
+    "lines": 394,
+    "full_readback": "full_equal"
+  },
+  "read_identities": {
+    "relative": "artifact_recovery_v1/READ_IDENTITIES.json",
+    "blob_sha": "a4c836134f80724cf37fc32ff49a18f7c4dbcb60",
+    "bytes": 6730,
+    "sha256": "8ad87b7ba59e236829176cbf6cdf643122bcd5e15c54514a12f1c20d6b2b1104",
+    "lines": 185,
+    "full_readback": "full_equal"
+  },
+  "scope": "Existing source string/JSON/integer comparisons and immutable blob readbacks only; no candidate Python import/AST/Cargo/H/host/ref.",
+  "superseded_support_drafts": [
+    {
+      "name": "BUDGET.json",
+      "blob_sha": "4472c90b3e7b09c7a4ec97428ed2a68deb0301c5",
+      "reason": "rename prospective field actual_empty_before_after to required_empty_before_after; no cap change"
+    },
+    {
+      "name": "PROTOCOL_ZH.md",
+      "blob_sha": "a39506c2674c5e3cb6ba8545bb7373c1cb80e88d",
+      "reason": "separate original manifest 6759 B from fifty evidence files 5687093 B"
+    }
+  ],
+  "historical_failure": "CLI7 f5b7bce96078d1ddae9cdd45e965758aeb03cd6b retained; no repeated old H and no cause attribution for missing files.",
+  "independent_review": "Root full core review reported; no author claim of executed restore or peer approval of final metadata",
+  "actions": {
+    "H": 0,
+    "Cargo": 0,
+    "tests": 0,
+    "models": 0,
+    "host_reads": 0,
+    "host_writes": 0,
+    "ref_updates": 0
+  }
+}
