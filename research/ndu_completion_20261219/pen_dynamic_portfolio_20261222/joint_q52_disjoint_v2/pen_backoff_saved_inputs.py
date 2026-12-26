@@ -189,3 +189,183 @@ def metadata(reader, accepted_reconciliation):
              and pin(canonical_bytes(x))["sha256"]==ids["input_sha256"]
              and pin(canonical_bytes(y))["sha256"]==ids["labels_sha256"],
              "exact_raw_inputs_and_ground_truth_binding")
+    raw, f = originals["science/critic.bin"], fit["fit"]
+    need(len(raw)==7776 and raw[:8]==critic.MAGIC and raw[8:40].hex()==critic.MODEL_SHA
+         and raw[40:72].hex()==data_sha and fit["artifact"]==pin(raw)
+         and f["schema"]=="hepta.pen-pair.one-ridge.v1"
+         and f["artifact_sha256"]==pin(raw)["sha256"] and f["artifact_bytes"]==7776
+         and f["model_sha256"]==critic.MODEL_SHA and f["data_receipt_sha256"]==data_sha
+         and f["fit_pairs"]==512 and f["feature_width"]==192
+         and f["actions"]==[list(x) for x in critic.MENU]
+         and f["ridge_lambda"]==1 and f["intercept_penalized"] is False
+         and f["critic_solves"]==1 and f["validation_used_to_fit"] is False
+         and f["generator_updates"]==f["neural_backward_calls"]==0
+         and fit["calibration_proposals_used_to_refit"] is False
+         and fit["test_model_calls_before_freeze"]==0, "one_original_frozen_ridge_artifact")
+    baseline=fit["calibration_baseline"]
+    need(type(baseline) is int and baseline==2 and
+         quality["schema"]=="hepta.pen-pair.saved-quality-gate.v1"
+         and quality["fixed_baseline"]==baseline and quality["learned_policy"]==3
+         and quality["contexts"]==256 and quality["epsilon"]==exact(Fraction(1,512)),
+         "same_original_baseline_and_quality_profile")
+    ew=result["exp_work"]
+    need(ew["schema"]=="hepta.canonical-reward.work.v1"
+         and ew["started"] is ew["completed"] is True and ew["first_error"] is None
+         and ew["active"] is None and ew["reward_moment_exp_started"]==2
+         and ew["reward_moment_exp_returned"]==2 and ew["attempted"]==ew["returned"]
+         and ew["attempted"]["blocks"]==2
+         and ew["attempted"]["integer_expression_units_reserved"]==4096
+         and ew["attempted"]["reward_moment_exp_reserved"]==2
+         and all(v==0 for k,v in ew["attempted"].items() if k not in
+                 ("blocks","integer_expression_units_reserved","reward_moment_exp_reserved"))
+         and ew["interval_observed"]=={k:2*v for k,v in EXP_COUNTS.items()}
+         and ew["last_exp_delta"]==EXP_COUNTS, "actual_two_fixed_interval_call_receipts")
+    atoms=quality["certified_atoms"]
+    need(type(atoms) is list and len(atoms)==2, "two_parent_atoms")
+    lower,upper=[Fraction(1)],[Fraction(1)]
+    for saved,arg in zip(atoms,([-5,2],[-5,1])):
+        v=saved["interval"]
+        need(saved["argument"]==arg and set(v)=={"lo","hi","denominator_power"}
+             and v["denominator_power"]==160 and
+             all(type(v[k]) is str and 1<=len(v[k])<=49 and v[k].isascii()
+                 and v[k].isdecimal() for k in ("lo","hi")), "bounded_original_exp160_words")
+        lo,hi=int(v["lo"]),int(v["hi"])
+        need(0<lo<=hi<(1<<160), "positive_exp160_bounds")
+        lower.append(Fraction(lo,1<<160));upper.append(Fraction(hi,1<<160))
+    need(upper[2]<lower[1] and upper[1]<1, "ordered_parent_exp_atoms")
+    return dict(data=data,labels=labels,data_sha=data_sha,raw=raw,fit=fit,
+                quality=quality,result=result,lower=lower,upper=upper)
+
+
+def check_reconciliation(values, reader, result, accepted):
+    """Read-only evidence must already be accepted by Root. This value check does
+    not confer authority or replace the caller's H/Root-review authentication.
+    """
+    need(type(accepted) is dict and set(accepted)==
+         {"publication","Root_review","H","RESULT","MANIFEST"},
+         "exact_reconciliation_acceptance_fields")
+    need(type(accepted["publication"]) is str and len(accepted["publication"])==40 and
+         set(accepted["publication"]) <= set("0123456789abcdef") and
+         type(accepted["Root_review"]) is dict and
+         set(accepted["Root_review"])=={"bytes","sha256"} and
+         type(accepted["Root_review"]["bytes"]) is int and accepted["Root_review"]["bytes"]>0 and
+         type(accepted["Root_review"]["sha256"]) is str and
+         len(accepted["Root_review"]["sha256"])==64 and
+         set(accepted["Root_review"]["sha256"])<=set("0123456789abcdef") and
+         accepted["RESULT"]==reader.expected["reconciliation/RESULT.json"] and
+         accepted["MANIFEST"]==reader.expected["reconciliation/MANIFEST.json"],
+         "Root_accepted_reconciliation_exact_pins")
+    h=accepted["H"]
+    need(h["job_id"]=="1a2b1d54a3a-d253-2e6c2" and
+         h["request_digest"]=="d91b61c95dc282f206f3b42addebb295c84a2a88ab9156c66094375dc2f09eaa" and
+         type(h["exit_code"]) is int and h["exit_code"]==0 and
+         all(h[k] is True for k in ("complete","durable","terminal_confirmed",
+                                    "stdout_eof","stderr_eof")) and
+         h["timed_out"] is False and h["cancelled"] is False,
+         "one_exact_accepted_read_only_H")
+    r=values["reconciliation/RESULT.json"];m=values["reconciliation/MANIFEST.json"]
+    need(r["schema"]=="hepta.pen-pair.receipt-pack-result.v1" and r["passed"] is True and
+         r["first_error"] is None and r["cleanup_errors"]==r["byte_cleanup"]==[] and
+         r["original_H_exit_code"]==1 and r["original_quality_passed"] is False and
+         r["whole_experiment_accepted"] is False and r["automatic_replay_allowed"] is False and
+         all(r[k]==0 for k in ("new_model_calls","new_Owner_calls","new_fit_calls","new_exp_calls")),
+         "support_success_preserves_original_negative_science")
+    need(m["schema"]=="hepta.pen-pair.receipt-pack-manifest.v1" and m["passed"] is True and
+         m["original_H_exit_code"]==1 and m["original_quality_passed"] is False and
+         m["files"]=={"ORIGINALS.tar.gz":r["archive"],
+                     "RESULT.json":reader.expected["reconciliation/RESULT.json"]},
+         "support_manifest_result_and_archive_join")
+    q=r["qualification"]
+    names=["empty_snapshot_survives_later_append","persisted_completed_sample_survives_final_append",
+        "partial_sample_and_nested_error_are_detached","returned_snapshot_cannot_mutate_meter",
+        "two_Owner_receipts_keep_their_original_prefix","all_ninety_six_sample_records_are_detached"]
+    need(q["passed"] is True and q["attempted"]==q["complete"]==names and
+         q["report_started"]==q["report_calls"]==8 and q["first_error"] is None,
+         "six_snapshot_cases_already_completed_not_replayed")
+    original={name.split("/",1)[1] for name in CAPS if name.startswith("science/")}
+    original.update("commands/"+phase+"."+suffix for phase in ("teacher","test")
+                    for suffix in ("argv.json","stdin.bin","stderr.bin","receipt.json"))
+    need(len(original)==38 and set(r["original_before"])==set(r["original_after"])==original and
+         r["original_before"]==r["original_after"] and
+         len(r["source_before"])==13 and r["source_before"]==r["source_after"] and
+         r["runtime_before"] is not None and r["runtime_before"]==r["runtime_after"] and
+         r["original_directory_before"]==r["original_directory_after"],
+         "complete_source_runtime_original_first_last")
+    for name in CAPS:
+        if name.startswith("science/"):
+            short=name.split("/",1)[1]
+            need(r["original_before"][short]["pin"]==reader.expected[name],
+                 "reconciled_original_full_pin:"+short)
+    archive=set(original)|{"_provenance/ORIGINAL_H_STATUS.json",
+                           "_provenance/ORIGINAL_ROOT_PREFIX_SCOPE.json"}
+    need(len(archive)==40 and set(r["archive_members"])==archive and
+         all(r["archive_members"][n]==r["original_before"][n]["pin"] for n in original) and
+         r["archive_uncompressed"]["bytes"]==19599360 and
+         r["compression"]==dict(format="gzip",compresslevel=6,mtime=0,
+                                compress_calls=1,decompress_calls=1),
+         "raw_original_members_remain_unchanged")
+    c=r["reconciliation"]
+    need(c["schema"]=="hepta.pen-pair.saved-reconciliation.v1" and c["reconciled"] is True and
+         c["complete_files"]==sorted(original) and c["original_H_exit_code"]==1 and
+         c["original_quality_passed"] is False and c["whole_experiment_accepted"] is False and
+         c["automatic_model_replay"] is False and
+         all(c[k]==0 for k in ("model_calls","Owner_calls","fit_calls","exp_calls")) and
+         c["original_work_summary"]==result["work_summary"],
+         "accepted_original_bytes_and_work_only")
+    need(len(c["complete_phases"])==len(c["receipt_differences"])==2,
+         "both_original_stdout_and_receipt_pairs")
+    for i,(phase,rows) in enumerate((("teacher",1280),("test",1024))):
+        receipt=result[phase]["receipt"]
+        observed=dict(bytes=receipt["observed_bytes"]["stdout"],
+                      sha256=receipt["observed_sha256"]["stdout"])
+        need(c["complete_phases"][i]==dict(phase=phase,rows=rows,reconstructed_stdout=observed),
+             "reconciled_original_stream:"+phase)
+        d=c["receipt_differences"][i]
+        need(d==dict(phase=phase,path=".disk_measurement.samples.length",original=1,
+             in_RESULT=2,appended_sample=result["disk"]["samples"][1]),
+             "only_known_live_list_difference:"+phase)
+
+def saved_rows(reader, phase, result, checker):
+    """Hash raw saved shards plus original raw footer; no JSON reserialization
+    substitutes for the original Owner stream identity.
+    """
+    need(phase in ("teacher","test"), "only_original_streams")
+    count,per,total = (16,80,1280) if phase=="teacher" else (8,128,1024)
+    record=result[phase];sink=record["sink"]
+    need(record["completed"] is True and sink["complete"] is True
+         and sink["first_error"] is None and sink["records"]==total
+         and len(sink["files"])==count, "accepted_original_stream")
+    digest=hashlib.sha256();size=0
+    for i in range(count):
+        name=f"{phase}_{i:02}.jsonl"
+        need(sink["files"][i]==dict(name=name,pin=reader.expected["science/"+name]),
+             "saved_shard_inventory")
+        raw=reader.read("science/"+name)
+        lines=raw.splitlines(keepends=True)
+        need(len(lines)==per and all(0<len(s)<=ROW_BYTES and s.endswith(b"\n")
+             and b"\r" not in s for s in lines), "exact_complete_native_shard_lines")
+        digest.update(raw);size+=len(raw)
+        for line in lines:
+            reader.checkpoint()
+            row=loads(line);reader.work["JSON_documents"]+=1
+            need(row.get("schema")=="hepta.pen-pair.native-row.v1"
+                 and row["phase"]==phase, "fixed_original_row_schema_and_phase")
+            yield row
+            reader.work[phase+"_rows"]+=1
+    encoded=sink["footer_raw_hex"]
+    need(type(encoded) is str and 0<len(encoded)<=2*ROW_BYTES and len(encoded)%2==0
+         and all(c in "0123456789abcdef" for c in encoded), "original_footer_hex")
+    tail=bytes.fromhex(encoded);obj=loads(tail)
+    reader.work["JSON_documents"]+=1
+    need(tail.endswith(b"\n") and obj==sink["footer"] and
+         obj["schema"]=="hepta.pen-pair.native-complete.v1"
+         and obj["records"]==total and obj["phase"]==phase and
+         obj["request_sha256"]==record["request"]["sha256"], "original_complete_footer")
+    digest.update(tail);size+=len(tail)
+    observed=dict(bytes=size,sha256=digest.hexdigest())
+    need(observed==sink["delivered_stdout_pin"] and
+         observed==dict(bytes=record["receipt"]["observed_bytes"]["stdout"],
+                        sha256=record["receipt"]["observed_sha256"]["stdout"]),
+         "all_saved_shards_plus_original_footer_equal_Owner_stdout")
+    footer(SimpleNamespace(footer=obj,finished=True),checker,reader.data_sha)
+    need(checker.work==record["partial_native_work"], "full_original_saved_validation_work")
