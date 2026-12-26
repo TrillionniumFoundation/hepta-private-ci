@@ -482,9 +482,9 @@ impl StreamableHttpClient for StreamableHttpClientAdapter {
         )?;
         let redirect_policy = self.redirect_policy(&headers);
 
-        let response = self
+        let (response, body_stream) = self
             .http_client
-            .http_request(HttpRequestParams {
+            .http_request_stream(HttpRequestParams {
                 method: "DELETE".to_string(),
                 url: uri.to_string(),
                 headers: protocol_headers(&headers),
@@ -492,11 +492,13 @@ impl StreamableHttpClient for StreamableHttpClientAdapter {
                 timeout_ms: None,
                 redirect_policy,
                 request_id: "buffered-request".to_string(),
-                stream_response: false,
+                stream_response: true,
             })
             .await
             .map_err(StreamableHttpClientAdapterError::from)
             .map_err(StreamableHttpError::Client)?;
+        // Session deletion uses only the status; never buffer an unused response body.
+        drop(body_stream);
 
         if response.status == StatusCode::METHOD_NOT_ALLOWED.as_u16() {
             return Ok(());

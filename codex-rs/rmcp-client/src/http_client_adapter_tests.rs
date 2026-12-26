@@ -1,16 +1,124 @@
+use std::collections::HashMap;
 use std::io::ErrorKind;
+use std::sync::Arc;
+use std::sync::Mutex;
+use std::time::Duration;
 
 use codex_exec_server::HttpRedirectPolicy;
+use codex_exec_server::RouteAwareHttpClient;
+use codex_http_client::HttpClientFactory;
+use codex_http_client::OutboundProxyPolicy;
 use http::HeaderMap;
 use http::HeaderValue;
 use http::header::AUTHORIZATION;
 use pretty_assertions::assert_eq;
+use rmcp::transport::streamable_http_client::StreamableHttpClient;
+use rmcp::transport::streamable_http_client::StreamableHttpError;
+use tokio::io::AsyncReadExt;
+use tokio::io::AsyncWriteExt;
+use tokio::net::TcpListener;
+use tokio::sync::oneshot;
+use tokio::task::JoinSet;
+use tokio::time::timeout;
 
 use super::HttpHeader;
 use super::SseEventSizeLimit;
+use super::StreamableHttpClientAdapter;
 use super::StreamableHttpRedirectMode;
 use super::mcp_redirect_policy;
 use super::protocol_headers;
+
+#[tokio::test]
+async fn delete_session_uses_status_before_an_unfinished_response_body() -> anyhow::Result<()> {
+    for status in [200, 405, 500] {
+        let listener = TcpListener::bind("127.0.0.1:0").await?;
+        let address = listener.local_addr()?;
+        let (headers_sent, headers_received) = oneshot::channel();
+        let (release_body, body_released) = oneshot::channel();
+        // JoinSet aborts its owned task on every early-return or panic path.
+        let mut server = JoinSet::new();
+        server.spawn(async move {
+            let (mut socket, _) = listener.accept().await?;
+            let mut request = Vec::new();
+            let mut chunk = [0_u8; 1024];
+            while !request.ends_with(b"\r\n\r\n") {
+                let count = socket.read(&mut chunk).await?;
+                anyhow::ensure!(count > 0, "DELETE request ended before its headers");
+                anyhow::ensure!(request.len() + count <= 16 * 1024, "request headers too large");
+                request.extend_from_slice(&chunk[..count]);
+            }
+            let request = String::from_utf8(request)?;
+            anyhow::ensure!(request.starts_with("DELETE /mcp HTTP/1.1\r\n"));
+            let headers: HashMap<_, _> = request
+                .split("\r\n")
+                .filter_map(|line| line.split_once(':'))
+                .map(|(name, value)| (name.to_ascii_lowercase(), value.trim().to_string()))
+                .collect();
+            anyhow::ensure!(headers.get("authorization").map(String::as_str) == Some("Bearer delete-token"));
+            anyhow::ensure!(headers.get("mcp-session-id").map(String::as_str) == Some("delete-session"));
+            anyhow::ensure!(headers.get("x-delete-control").map(String::as_str) == Some("present"));
+            socket
+                .write_all(
+                    format!("HTTP/1.1 {status} Control\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n")
+                        .as_bytes(),
+                )
+                .await?;
+            socket.flush().await?;
+            let _ = headers_sent.send(());
+            // No terminating chunk or EOF is sent before the operation has
+            // returned or reached its test-only deadline.
+            let _ = body_released.await;
+            anyhow::Ok(())
+        });
+        let adapter = StreamableHttpClientAdapter::new(
+            Arc::new(RouteAwareHttpClient::new(HttpClientFactory::new(
+                OutboundProxyPolicy::ReqwestDefault,
+            ))),
+            HeaderMap::new(),
+            /*auth_provider*/ None,
+            /*has_configured_headers*/ false,
+            StreamableHttpRedirectMode::AgentPluginV1,
+            Arc::new(Mutex::new(None)),
+        );
+        let operation = adapter.delete_session(
+            format!("http://{address}/mcp").into(),
+            "delete-session".into(),
+            Some("delete-token".to_string()),
+            HashMap::from([(
+                http::HeaderName::from_static("x-delete-control"),
+                HeaderValue::from_static("present"),
+            )]),
+        );
+        let (headers_result, operation_result) = tokio::join!(
+            timeout(Duration::from_secs(2), headers_received),
+            timeout(Duration::from_secs(2), operation),
+        );
+        // Release and join the real socket owner before asserting either
+        // outcome, including the original buffered implementation's timeout.
+        let _ = release_body.send(());
+        let joined = timeout(Duration::from_secs(1), server.join_next()).await;
+        let cleanup = timeout(Duration::from_secs(1), server.shutdown()).await;
+        cleanup.expect("owned DELETE control server must terminate");
+        joined
+            .expect("DELETE control server must join")
+            .expect("one owned DELETE control task")??;
+        headers_result
+            .expect("real HTTP headers must arrive within the control deadline")
+            .expect("real HTTP server must send response headers");
+        let result = operation_result
+            .expect("DELETE must finish without waiting for its unused response body");
+        if status == 500 {
+            assert!(
+                matches!(result, Err(StreamableHttpError::UnexpectedServerResponse(ref message))
+                    if message.as_ref() == "DELETE returned HTTP 500"),
+                "unexpected DELETE failure: {result:?}"
+            );
+        } else {
+            result?;
+        }
+    }
+    Ok(())
+}
 
 #[test]
 fn protocol_headers_preserve_utf8_values() {

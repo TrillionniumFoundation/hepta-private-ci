@@ -8,6 +8,7 @@ use codex_exec_server::HttpClient;
 use codex_exec_server::HttpHeader;
 use codex_exec_server::HttpRedirectPolicy;
 use codex_exec_server::HttpRequestParams;
+use codex_exec_server::HttpRequestRestrictedParams;
 use http::HeaderMap;
 use http::HeaderValue;
 use http::Method;
@@ -69,6 +70,18 @@ pub(crate) struct OAuthHttpClientAdapter {
 }
 
 impl OAuthHttpClientAdapter {
+    pub(crate) fn mcp_probe_context(
+        &self,
+    ) -> crate::oauth_reactive_discovery::McpOAuthProbeContext {
+        crate::oauth_reactive_discovery::McpOAuthProbeContext {
+            http_client: Arc::clone(&self.http_client),
+            default_headers: self.default_headers.clone(),
+            configured_resource_origin: self.resource_origin.ascii_serialization(),
+            has_configured_headers: self.has_configured_headers,
+            redirect_mode: self.redirect_mode,
+        }
+    }
+
     #[cfg(test)]
     pub(crate) fn new(
         http_client: Arc<dyn HttpClient>,
@@ -208,7 +221,11 @@ impl OAuthHttpClientAdapter {
             params.request_id = format!("oauth-request-{request_id}");
             let (response, mut body_stream) = self
                 .http_client
-                .http_request_stream(params.clone())
+                .http_request_stream_restricted(HttpRequestRestrictedParams {
+                    request: params.clone(),
+                    configured_resource_origin: self.resource_origin.ascii_serialization(),
+                    authorization_origins: Default::default(),
+                })
                 .await
                 .map_err(oauth_http_client_error)?;
             let mut body = Vec::new();
@@ -324,13 +341,40 @@ fn oauth_redirect_policy(
 
 impl OAuthHttpClient for OAuthHttpClientAdapter {
     fn execute(&self, request: OAuthHttpRequest) -> OAuthHttpClientFuture<'_> {
-        Box::pin(self.execute_request(request.request, request.redirect_policy, request.timeout))
+        let operation =
+            self.execute_request(request.request, request.redirect_policy, request.timeout);
+        match self.http_client.restricted_request_cancellation() {
+            None => Box::pin(operation),
+            Some(cancelled) => Box::pin(async move {
+                tokio::select! {
+                    biased;
+                    () = cancelled.cancelled() => Err(oauth_http_client_error(
+                        codex_exec_server::ExecServerError::HttpRequest(
+                            "owner-configured OAuth authorization was revoked".to_string(),
+                        ),
+                    )),
+                    result = operation => {
+                        if cancelled.is_cancelled() {
+                            Err(oauth_http_client_error(codex_exec_server::ExecServerError::HttpRequest(
+                                "owner-configured OAuth authorization was revoked".to_string(),
+                            )))
+                        } else {
+                            result
+                        }
+                    }
+                }
+            }),
+        }
     }
 }
 
 #[cfg(test)]
 #[path = "oauth_http_client_security_tests.rs"]
 mod security_tests;
+
+#[cfg(test)]
+#[path = "oauth_address_capability_tests.rs"]
+mod address_capability_tests;
 
 #[cfg(test)]
 mod tests {
