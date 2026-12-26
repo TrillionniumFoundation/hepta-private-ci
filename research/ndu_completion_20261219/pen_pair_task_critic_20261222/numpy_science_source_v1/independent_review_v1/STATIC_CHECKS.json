@@ -1,0 +1,281 @@
+{
+  "schema": "hepta.pen-pair.numpy-independent-static-checks.v1",
+  "scope": "Text, fixed identity projections and bounded integer arithmetic only",
+  "candidate_execution": 0,
+  "diff_checks": [
+    {
+      "old": "parent_rescore_runtime.py",
+      "new": "pen_numpy_epoch.py",
+      "hunks": 7,
+      "added": 162,
+      "removed": 63,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "old": "parent_run_pen_pair.py",
+      "new": "run_pen_pair.py",
+      "hunks": 7,
+      "added": 89,
+      "removed": 153,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "old": "parent_pen_pair_transport.py",
+      "new": "pen_pair_transport.py",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "source_join_checks": [
+    {
+      "name": "delivery_index_whole_pin",
+      "passed": true
+    },
+    {
+      "name": "native_24_size",
+      "passed": true
+    },
+    {
+      "name": "freeze_and_plan_names",
+      "passed": true
+    },
+    {
+      "name": "freeze_plan_source",
+      "passed": true
+    },
+    {
+      "name": "native_join:bootstrap.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:build_profile.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:byte_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:canonical_reward_math.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:interval_math.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:owned_command.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:pen_checks.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:pen_pair_build.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:pen_pair_critic.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:pen_pair_data.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:pen_pair_science.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:pen_pair_verify.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:pen_prepare.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:recovered_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:test_pen_pair_core.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:worker_checks.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:pen_pair_transport.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:run_pen_pair.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:pen_numpy_epoch.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:run_numpy_probe.py",
+      "passed": true
+    },
+    {
+      "name": "native_join:BUILD_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "native_join:SYSTEM_NUMPY_DISCOVERY.json",
+      "passed": true
+    },
+    {
+      "name": "native_join:EXECUTION_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "native_join:SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "core_join:bootstrap.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:build_profile.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:byte_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:canonical_reward_math.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:interval_math.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:owned_command.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:pen_checks.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:pen_pair_build.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:pen_pair_critic.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:pen_pair_data.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:pen_pair_science.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:pen_pair_verify.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:pen_prepare.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:recovered_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:test_pen_pair_core.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:worker_checks.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:pen_pair_transport.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:run_pen_pair.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:pen_numpy_epoch.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:run_numpy_probe.py",
+      "passed": true
+    },
+    {
+      "name": "core_join:BUILD_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "core_join:SYSTEM_NUMPY_DISCOVERY.json",
+      "passed": true
+    },
+    {
+      "name": "sixteen_unmodified_modules",
+      "passed": true,
+      "names": [
+        "bootstrap.py",
+        "build_profile.py",
+        "byte_inputs.py",
+        "canonical_reward_math.py",
+        "interval_math.py",
+        "owned_command.py",
+        "pen_checks.py",
+        "pen_pair_build.py",
+        "pen_pair_critic.py",
+        "pen_pair_data.py",
+        "pen_pair_science.py",
+        "pen_pair_verify.py",
+        "pen_prepare.py",
+        "recovered_runtime.py",
+        "test_pen_pair_core.py",
+        "worker_checks.py"
+      ]
+    },
+    {
+      "name": "seven_preimport_sizes",
+      "passed": true,
+      "bytes": 17020948
+    },
+    {
+      "name": "probe_plain_read_bounds",
+      "passed": true,
+      "files": 53,
+      "normal_calls": 113,
+      "returned_bytes": 9743336,
+      "requested_bytes": 9743389
+    },
+    {
+      "name": "manifest_to_delivery_fixed_prefix_projection",
+      "passed": true,
+      "files": 37,
+      "total_bytes": 369465
+    }
+  ],
+  "finding": "no_definite_new_normal_path_blocker_in_stated_scope",
+  "runtime_actual": null,
+  "science_actual": null,
+  "limits_not_measured_performance": true
+}
