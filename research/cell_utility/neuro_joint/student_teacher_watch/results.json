@@ -1,0 +1,5667 @@
+{
+  "barrier": "period_cancelled",
+  "compiler": {
+    "bytes": 19432,
+    "compiler": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "digest": "ae944fa43114b84022486e3c0a08fa0a2884fb8095ea548e9d3fda45cf82215e",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared"
+    ],
+    "version": "14.2.0",
+    "zlib": 4674
+  },
+  "devices": 319488,
+  "files": {
+    "../student_teacher_confirm/results.json": "f7ec707b6ab4317aa6069fb6aa896e130ee813d37ad583b6008bdf7a88c7a1ea",
+    "../student_teacher_likelihood/assess.py": "b016768f30222a9164f0a94e8f62eaf5f6a9007f5fd769cea5dc99878f70e218",
+    "../student_teacher_likelihood/device.cc": "a7197b8b6cba9353782d4e7579f76eb0e9d8a8b63faf78017c97a6d752c57d81",
+    "../student_teacher_likelihood/device.py": "47c8f39e497435d581eccca011756accca182a973109fdedf6341509ed1f0b83",
+    "../student_teacher_likelihood/results.json": "16b6801de2b984d8be40e8c70f3ebdce700a802d88b26a46b591e5ad87106575",
+    "../student_teacher_likelihood/rollout.json": "0a976378e6d0cfd80b67513a5266e80c9194ab92cb25f481e96b9abce9652e75",
+    "../student_teacher_pilot/price.json": "8fe7eaf458fbac6ac600e286783e4ab9b9ae478dad69d5255e9321ec37a03664",
+    "choose.py": "d38dda16980cd579316028915ac47a2af25f9463eaed1c70201d332ed96f0c74",
+    "life.py": "c92c4056f1c927412f86ca2710715891ea712e70edbce8a0e31eecd29a1a7bdb",
+    "monitor.cc": "8c285e0cc8a3d83e70b0237006108d21d8afe4e3251589ed7ddfa939bca72a48",
+    "monitor.py": "332f9dca40586f25d91f91c351160c257c9e116a71eed1ad82d9870a66f24054",
+    "replay.py": "7012d8b532606c800b3df282c1ca572bc8635c3c73b58d3892f4502dbf38f808",
+    "selection.json": "55d84c1b516682b4f31871bbff8a49d258419712c3b2fc950966e97b33070662",
+    "test_monitor.py": "66a6061d04334e75124cae16cd0f7b72b9fac8fbdb7a311a7d36554a75333e06",
+    "test_replay.py": "bc2dff56c55495605490eb12e1a2e84ec27086e8a66e1c7e7285eb19aae980d0"
+  },
+  "results": {
+    "hidden": {
+      "1_hard_16": {
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-388517/660602880",
+          "different_arms": 18782,
+          "different_first": 11940,
+          "down": 9264,
+          "panels_down": 1029,
+          "panels_same": 2180,
+          "panels_up": 375,
+          "same": 160092,
+          "up": 2676,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 896,
+          "active_rate": "1/4",
+          "descriptive": {
+            "drift": "59697325873/140928614400",
+            "drift_losses": 73,
+            "early": 66956,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "37084009/12902400",
+            "lowest": "-57/512",
+            "opportunities": 35910657,
+            "terminal": 0,
+            "triggered": 91917,
+            "within": "2506468879/4404019200"
+          },
+          "over_random": "-567143/140928614400",
+          "random": "93781049/422785843200",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-2948381/4404019200",
+            "different_arms": 20641,
+            "different_first": 13129,
+            "down": 10219,
+            "panels_down": 1124,
+            "panels_same": 2057,
+            "panels_up": 403,
+            "same": 158903,
+            "up": 2910,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "63269/102400",
+            "delta": "4603981/21139292160",
+            "different_arms": 6753,
+            "different_first": 4213,
+            "down": 868,
+            "panels_down": 130,
+            "panels_same": 3085,
+            "panels_up": 369,
+            "same": 167819,
+            "up": 3345,
+            "worst": "-200491/307200"
+          }
+        },
+        "usage": {
+          "active": 896,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 206,
+          "stopped": 56,
+          "wire": 159790
+        }
+      },
+      "1_hard_2": {
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-16656853/21139292160",
+          "different_arms": 24640,
+          "different_first": 15598,
+          "down": 12169,
+          "panels_down": 1351,
+          "panels_same": 1746,
+          "panels_up": 487,
+          "same": 156434,
+          "up": 3429,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 112,
+          "active_rate": "1/32",
+          "descriptive": {
+            "drift": "1432215751297/3382286745600",
+            "drift_losses": 73,
+            "early": 66812,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "148357141/51609600",
+            "lowest": "-57/512",
+            "opportunities": 35899462,
+            "terminal": 0,
+            "triggered": 91937,
+            "within": "20044710517/35232153600"
+          },
+          "over_random": "-33033529/3382286745600",
+          "random": "93781049/3382286745600",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-30627563/35232153600",
+            "different_arms": 26499,
+            "different_first": 16787,
+            "down": 13124,
+            "panels_down": 1446,
+            "panels_same": 1623,
+            "panels_up": 515,
+            "same": 155245,
+            "up": 3663,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "4989/25600",
+            "delta": "47459/2642411520",
+            "different_arms": 895,
+            "different_first": 555,
+            "down": 115,
+            "panels_down": 18,
+            "panels_same": 3519,
+            "panels_up": 47,
+            "same": 171477,
+            "up": 440,
+            "worst": "-119833/204800"
+          }
+        },
+        "usage": {
+          "active": 112,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 206,
+          "stopped": 56,
+          "wire": 46110
+        }
+      },
+      "1_hard_4": {
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-80125033/105696460800",
+          "different_arms": 23855,
+          "different_first": 15093,
+          "down": 11777,
+          "panels_down": 1306,
+          "panels_same": 1807,
+          "panels_up": 471,
+          "same": 156939,
+          "up": 3316,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 224,
+          "active_rate": "1/16",
+          "descriptive": {
+            "drift": "1432282656961/3382286745600",
+            "drift_losses": 73,
+            "early": 66820,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "148356727/51609600",
+            "lowest": "-57/512",
+            "opportunities": 35902041,
+            "terminal": 0,
+            "triggered": 91939,
+            "within": "60137290783/105696460800"
+          },
+          "over_random": "-12859577/1691143372800",
+          "random": "93781049/1691143372800",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-88723457/105696460800",
+            "different_arms": 25714,
+            "different_first": 16282,
+            "down": 12732,
+            "panels_down": 1401,
+            "panels_same": 1684,
+            "panels_up": 499,
+            "same": 155750,
+            "up": 3550,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "1729/3200",
+            "delta": "210733/4404019200",
+            "different_arms": 1680,
+            "different_first": 1060,
+            "down": 228,
+            "panels_down": 34,
+            "panels_same": 3458,
+            "panels_up": 92,
+            "same": 170972,
+            "up": 832,
+            "worst": "-119833/204800"
+          }
+        },
+        "usage": {
+          "active": 224,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 206,
+          "stopped": 56,
+          "wire": 62350
+        }
+      },
+      "1_hard_8": {
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-73136239/105696460800",
+          "different_arms": 22099,
+          "different_first": 13968,
+          "down": 10883,
+          "panels_down": 1212,
+          "panels_same": 1930,
+          "panels_up": 442,
+          "same": 158064,
+          "up": 3085,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 448,
+          "active_rate": "1/8",
+          "descriptive": {
+            "drift": "1432453852679/3382286745600",
+            "drift_losses": 73,
+            "early": 66859,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "5934025/2064384",
+            "lowest": "-57/512",
+            "opportunities": 35905819,
+            "terminal": 0,
+            "triggered": 91935,
+            "within": "60144279577/105696460800"
+          },
+          "over_random": "2590039/845571686400",
+          "random": "93781049/845571686400",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-81734663/105696460800",
+            "different_arms": 23958,
+            "different_first": 15157,
+            "down": 11838,
+            "panels_down": 1307,
+            "panels_same": 1807,
+            "panels_up": 470,
+            "same": 156875,
+            "up": 3319,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "63269/102400",
+            "delta": "2007731/17616076800",
+            "different_arms": 3436,
+            "different_first": 2185,
+            "down": 459,
+            "panels_down": 63,
+            "panels_same": 3335,
+            "panels_up": 186,
+            "same": 169847,
+            "up": 1726,
+            "worst": "-200491/307200"
+          }
+        },
+        "usage": {
+          "active": 448,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 206,
+          "stopped": 56,
+          "wire": 94830
+        }
+      },
+      "1_static": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 3584,
+          "panels_up": 0,
+          "same": 172032,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 3378,
+          "active_rate": "1689/1792",
+          "descriptive": {
+            "drift": "179288136719/422785843200",
+            "drift_losses": 73,
+            "early": 67306,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "10592801/3686400",
+            "lowest": "-57/512",
+            "opportunities": 35940392,
+            "terminal": 0,
+            "triggered": 91898,
+            "within": "7527176977/13212057600"
+          },
+          "over_random": "-5748927761/189408057753600",
+          "random": "52798730587/63136019251200",
+          "versus_all": {
+            "best": "12151/20480",
+            "delta": "-1074803/13212057600",
+            "different_arms": 1859,
+            "different_first": 1189,
+            "down": 955,
+            "panels_down": 95,
+            "panels_same": 3461,
+            "panels_up": 28,
+            "same": 170843,
+            "up": 234,
+            "worst": "-7961/12800"
+          },
+          "versus_local": {
+            "best": "83709/102400",
+            "delta": "3407305/4227858432",
+            "different_arms": 25535,
+            "different_first": 16153,
+            "down": 3544,
+            "panels_down": 505,
+            "panels_same": 1681,
+            "panels_up": 1398,
+            "same": 155879,
+            "up": 12609,
+            "worst": "-497209/614400"
+          }
+        },
+        "usage": {
+          "active": 3378,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 206,
+          "stopped": 0,
+          "wire": 519680
+        }
+      },
+      "1_watch_16": {
+        "against_hard": {
+          "best": "83709/102400",
+          "delta": "388517/660602880",
+          "different_arms": 18782,
+          "different_first": 11940,
+          "down": 2676,
+          "panels_down": 375,
+          "panels_same": 2180,
+          "panels_up": 1029,
+          "same": 160092,
+          "up": 9264,
+          "worst": "-497209/614400"
+        },
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 3584,
+          "panels_up": 0,
+          "same": 172032,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 3378,
+          "active_rate": "1689/1792",
+          "descriptive": {
+            "drift": "179288136719/422785843200",
+            "drift_losses": 73,
+            "early": 67306,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "10592801/3686400",
+            "lowest": "-57/512",
+            "opportunities": 35940392,
+            "terminal": 0,
+            "triggered": 91898,
+            "within": "7527176977/13212057600"
+          },
+          "over_random": "-5748927761/189408057753600",
+          "random": "52798730587/63136019251200",
+          "versus_all": {
+            "best": "12151/20480",
+            "delta": "-1074803/13212057600",
+            "different_arms": 1859,
+            "different_first": 1189,
+            "down": 955,
+            "panels_down": 95,
+            "panels_same": 3461,
+            "panels_up": 28,
+            "same": 170843,
+            "up": 234,
+            "worst": "-7961/12800"
+          },
+          "versus_local": {
+            "best": "83709/102400",
+            "delta": "3407305/4227858432",
+            "different_arms": 25535,
+            "different_first": 16153,
+            "down": 3544,
+            "panels_down": 505,
+            "panels_same": 1681,
+            "panels_up": 1398,
+            "same": 155879,
+            "up": 12609,
+            "worst": "-497209/614400"
+          }
+        },
+        "usage": {
+          "active": 3378,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 206,
+          "stopped": 0,
+          "wire": 519680
+        }
+      },
+      "1_watch_2": {
+        "against_hard": {
+          "best": "36613/76800",
+          "delta": "823077/11744051200",
+          "different_arms": 2223,
+          "different_first": 1338,
+          "down": 283,
+          "panels_down": 42,
+          "panels_same": 3421,
+          "panels_up": 121,
+          "same": 170694,
+          "up": 1055,
+          "worst": "-99589/153600"
+        },
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-18969143/26424115200",
+          "different_arms": 22521,
+          "different_first": 14326,
+          "down": 11147,
+          "panels_down": 1233,
+          "panels_same": 1903,
+          "panels_up": 448,
+          "same": 157706,
+          "up": 3179,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 393,
+          "active_rate": "393/3584",
+          "descriptive": {
+            "drift": "358098846197/845571686400",
+            "drift_losses": 74,
+            "early": 66848,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "21192719/7372800",
+            "lowest": "-57/512",
+            "opportunities": 35903618,
+            "terminal": 0,
+            "triggered": 91931,
+            "within": "5011794937/8808038400"
+          },
+          "over_random": "-700611661/75763223101440",
+          "random": "12285317419/126272038502400",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-7039583/8808038400",
+            "different_arms": 24380,
+            "different_first": 15515,
+            "down": 12102,
+            "panels_down": 1328,
+            "panels_same": 1780,
+            "panels_up": 476,
+            "same": 156517,
+            "up": 3413,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "36613/76800",
+            "delta": "9306053/105696460800",
+            "different_arms": 3014,
+            "different_first": 1827,
+            "down": 365,
+            "panels_down": 57,
+            "panels_same": 3362,
+            "panels_up": 165,
+            "same": 170205,
+            "up": 1462,
+            "worst": "-99589/153600"
+          }
+        },
+        "usage": {
+          "active": 393,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 206,
+          "stopped": 56,
+          "wire": 86855
+        }
+      },
+      "1_watch_4": {
+        "against_hard": {
+          "best": "83709/102400",
+          "delta": "548843/1887436800",
+          "different_arms": 10654,
+          "different_first": 6685,
+          "down": 1541,
+          "panels_down": 220,
+          "panels_same": 2787,
+          "panels_up": 577,
+          "same": 165347,
+          "up": 5144,
+          "worst": "-23237/30720"
+        },
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-658531/1409286144",
+          "different_arms": 13217,
+          "different_first": 8422,
+          "down": 6640,
+          "panels_down": 730,
+          "panels_same": 2602,
+          "panels_up": 252,
+          "same": 163610,
+          "up": 1782,
+          "worst": "-134843/204800"
+        },
+        "score": {
+          "active": 1628,
+          "active_rate": "407/896",
+          "descriptive": {
+            "drift": "1433086961497/3382286745600",
+            "drift_losses": 72,
+            "early": 67031,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "29662477/10321920",
+            "lowest": "-57/512",
+            "opportunities": 35914382,
+            "terminal": 0,
+            "triggered": 91900,
+            "within": "60168025991/105696460800"
+          },
+          "over_random": "-6098538143/94704028876800",
+          "random": "38168886943/94704028876800",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-57988249/105696460800",
+            "different_arms": 15076,
+            "different_first": 9611,
+            "down": 7595,
+            "panels_down": 825,
+            "panels_same": 2479,
+            "panels_up": 280,
+            "same": 162421,
+            "up": 2016,
+            "worst": "-134843/204800"
+          },
+          "versus_local": {
+            "best": "83709/102400",
+            "delta": "44741/132120576",
+            "different_arms": 12318,
+            "different_first": 7731,
+            "down": 1762,
+            "panels_down": 253,
+            "panels_same": 2663,
+            "panels_up": 668,
+            "same": 164301,
+            "up": 5969,
+            "worst": "-23237/30720"
+          }
+        },
+        "usage": {
+          "active": 1628,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 206,
+          "stopped": 44,
+          "wire": 265930
+        }
+      },
+      "1_watch_8": {
+        "against_hard": {
+          "best": "83709/102400",
+          "delta": "4557463/7046430720",
+          "different_arms": 21112,
+          "different_first": 13306,
+          "down": 2960,
+          "panels_down": 422,
+          "panels_same": 2006,
+          "panels_up": 1156,
+          "same": 158726,
+          "up": 10346,
+          "worst": "-497209/614400"
+        },
+        "against_single_static": {
+          "best": "38311/76800",
+          "delta": "-341021/7549747200",
+          "different_arms": 987,
+          "different_first": 662,
+          "down": 537,
+          "panels_down": 56,
+          "panels_same": 3508,
+          "panels_up": 20,
+          "same": 171370,
+          "up": 125,
+          "worst": "-14089/38400"
+        },
+        "score": {
+          "active": 3259,
+          "active_rate": "3259/3584",
+          "descriptive": {
+            "drift": "102442480481/241591910400",
+            "drift_losses": 72,
+            "early": 67284,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "37073921/12902400",
+            "lowest": "-57/512",
+            "opportunities": 35937264,
+            "terminal": 0,
+            "triggered": 91893,
+            "within": "30106320761/52848230400"
+          },
+          "over_random": "-17448980387/378816115507200",
+          "random": "305632438691/378816115507200",
+          "versus_all": {
+            "best": "12151/20480",
+            "delta": "-6686359/52848230400",
+            "different_arms": 2846,
+            "different_first": 1851,
+            "down": 1492,
+            "panels_down": 151,
+            "panels_same": 3385,
+            "panels_up": 48,
+            "same": 170181,
+            "up": 359,
+            "worst": "-7961/12800"
+          },
+          "versus_local": {
+            "best": "83709/102400",
+            "delta": "8934259/11744051200",
+            "different_arms": 24548,
+            "different_first": 15491,
+            "down": 3419,
+            "panels_down": 485,
+            "panels_same": 1757,
+            "panels_up": 1342,
+            "same": 156541,
+            "up": 12072,
+            "worst": "-497209/614400"
+          }
+        },
+        "usage": {
+          "active": 3259,
+          "episodes": 56,
+          "openings": 56,
+          "periods": 56,
+          "probe": 206,
+          "stopped": 8,
+          "wire": 502425
+        }
+      },
+      "2_hard_16": {
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-12441601/21139292160",
+          "different_arms": 19034,
+          "different_first": 11970,
+          "down": 9330,
+          "panels_down": 1032,
+          "panels_same": 2172,
+          "panels_up": 380,
+          "same": 160062,
+          "up": 2640,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 872,
+          "active_rate": "109/448",
+          "descriptive": {
+            "drift": "477574649759/1127428915200",
+            "drift_losses": 73,
+            "early": 66905,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "148345607/51609600",
+            "lowest": "-57/512",
+            "opportunities": 35911527,
+            "terminal": 0,
+            "triggered": 91934,
+            "within": "6683911979/11744051200"
+          },
+          "over_random": "23498473/15784004812800",
+          "random": "10222134341/47352014438400",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-7867381/11744051200",
+            "different_arms": 20893,
+            "different_first": 13159,
+            "down": 10285,
+            "panels_down": 1127,
+            "panels_same": 2049,
+            "panels_up": 408,
+            "same": 158873,
+            "up": 2874,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "134843/204800",
+            "delta": "1148731/5284823040",
+            "different_arms": 6501,
+            "different_first": 4183,
+            "down": 904,
+            "panels_down": 125,
+            "panels_same": 3093,
+            "panels_up": 366,
+            "same": 167849,
+            "up": 3279,
+            "worst": "-200491/307200"
+          }
+        },
+        "usage": {
+          "active": 872,
+          "episodes": 56,
+          "openings": 109,
+          "periods": 56,
+          "probe": 426,
+          "stopped": 109,
+          "wire": 188210
+        }
+      },
+      "2_hard_2": {
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-3305851/4227858432",
+          "different_arms": 24619,
+          "different_first": 15599,
+          "down": 12172,
+          "panels_down": 1351,
+          "panels_same": 1746,
+          "panels_up": 487,
+          "same": 156433,
+          "up": 3427,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 109,
+          "active_rate": "109/3584",
+          "descriptive": {
+            "drift": "1432225000987/3382286745600",
+            "drift_losses": 73,
+            "early": 66814,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "7064731/2457600",
+            "lowest": "-57/512",
+            "opportunities": 35900337,
+            "terminal": 0,
+            "triggered": 91942,
+            "within": "8590681363/15099494400"
+          },
+          "over_random": "-1131855941/378816115507200",
+          "random": "10222134341/378816115507200",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-13034957/15099494400",
+            "different_arms": 26478,
+            "different_first": 16788,
+            "down": 13127,
+            "panels_down": 1446,
+            "panels_same": 1623,
+            "panels_up": 515,
+            "same": 155244,
+            "up": 3661,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "36613/76800",
+            "delta": "16909/704643072",
+            "different_arms": 916,
+            "different_first": 554,
+            "down": 117,
+            "panels_down": 18,
+            "panels_same": 3519,
+            "panels_up": 47,
+            "same": 171478,
+            "up": 437,
+            "worst": "-119833/204800"
+          }
+        },
+        "usage": {
+          "active": 109,
+          "episodes": 56,
+          "openings": 109,
+          "periods": 56,
+          "probe": 426,
+          "stopped": 109,
+          "wire": 77575
+        }
+      },
+      "2_hard_4": {
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-79655839/105696460800",
+          "different_arms": 23777,
+          "different_first": 15067,
+          "down": 11741,
+          "panels_down": 1306,
+          "panels_same": 1805,
+          "panels_up": 473,
+          "same": 156965,
+          "up": 3326,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 218,
+          "active_rate": "109/1792",
+          "descriptive": {
+            "drift": "204614396497/483183820800",
+            "drift_losses": 73,
+            "early": 66825,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "1030283/358400",
+            "lowest": "-57/512",
+            "opportunities": 35901744,
+            "terminal": 0,
+            "triggered": 91944,
+            "within": "60137759977/105696460800"
+          },
+          "over_random": "-318133829/189408057753600",
+          "random": "10222134341/189408057753600",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-88254263/105696460800",
+            "different_arms": 25636,
+            "different_first": 16256,
+            "down": 12696,
+            "panels_down": 1401,
+            "panels_same": 1682,
+            "panels_up": 501,
+            "same": 155776,
+            "up": 3560,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "36613/76800",
+            "delta": "921131/17616076800",
+            "different_arms": 1758,
+            "different_first": 1086,
+            "down": 218,
+            "panels_down": 32,
+            "panels_same": 3460,
+            "panels_up": 92,
+            "same": 170946,
+            "up": 868,
+            "worst": "-119833/204800"
+          }
+        },
+        "usage": {
+          "active": 218,
+          "episodes": 56,
+          "openings": 109,
+          "periods": 56,
+          "probe": 426,
+          "stopped": 109,
+          "wire": 93380
+        }
+      },
+      "2_hard_8": {
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-37255283/52848230400",
+          "different_arms": 22317,
+          "different_first": 14103,
+          "down": 10988,
+          "panels_down": 1216,
+          "panels_same": 1927,
+          "panels_up": 441,
+          "same": 157929,
+          "up": 3115,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 436,
+          "active_rate": "109/896",
+          "descriptive": {
+            "drift": "47747438273/112742891520",
+            "drift_losses": 73,
+            "early": 66846,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "29671073/10321920",
+            "lowest": "-57/512",
+            "opportunities": 35904830,
+            "terminal": 0,
+            "triggered": 91940,
+            "within": "1202858105/2113929216"
+          },
+          "over_random": "-659969477/94704028876800",
+          "random": "10222134341/94704028876800",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-8310899/10569646080",
+            "different_arms": 24176,
+            "different_first": 15292,
+            "down": 11943,
+            "panels_down": 1311,
+            "panels_same": 1804,
+            "panels_up": 469,
+            "same": 156740,
+            "up": 3349,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "1729/3200",
+            "delta": "3557353/35232153600",
+            "different_arms": 3218,
+            "different_first": 2050,
+            "down": 429,
+            "panels_down": 64,
+            "panels_same": 3338,
+            "panels_up": 182,
+            "same": 169982,
+            "up": 1621,
+            "worst": "-119833/204800"
+          }
+        },
+        "usage": {
+          "active": 436,
+          "episodes": 56,
+          "openings": 109,
+          "periods": 56,
+          "probe": 426,
+          "stopped": 109,
+          "wire": 124990
+        }
+      },
+      "2_static": {
+        "against_single_static": {
+          "best": "38311/76800",
+          "delta": "-7761911/105696460800",
+          "different_arms": 2302,
+          "different_first": 1445,
+          "down": 1123,
+          "panels_down": 124,
+          "panels_same": 3412,
+          "panels_up": 48,
+          "same": 170587,
+          "up": 322,
+          "worst": "-79/200"
+        },
+        "score": {
+          "active": 3085,
+          "active_rate": "3085/3584",
+          "descriptive": {
+            "drift": "286821911683/676457349120",
+            "drift_losses": 72,
+            "early": 67268,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "9269059/3225600",
+            "lowest": "-57/512",
+            "opportunities": 35936645,
+            "terminal": 0,
+            "triggered": 91903,
+            "within": "1337992309/2348810240"
+          },
+          "over_random": "-11838697189/378816115507200",
+          "random": "57862907233/75763223101440",
+          "versus_all": {
+            "best": "12151/20480",
+            "delta": "-363563/2348810240",
+            "different_arms": 4161,
+            "different_first": 2634,
+            "down": 2078,
+            "panels_down": 219,
+            "panels_same": 3289,
+            "panels_up": 76,
+            "same": 169398,
+            "up": 556,
+            "worst": "-7961/12800"
+          },
+          "versus_local": {
+            "best": "83709/102400",
+            "delta": "5530051/7549747200",
+            "different_arms": 23233,
+            "different_first": 14708,
+            "down": 3222,
+            "panels_down": 457,
+            "panels_same": 1853,
+            "panels_up": 1274,
+            "same": 157324,
+            "up": 11486,
+            "worst": "-497209/614400"
+          }
+        },
+        "usage": {
+          "active": 3085,
+          "episodes": 56,
+          "openings": 109,
+          "periods": 56,
+          "probe": 426,
+          "stopped": 0,
+          "wire": 509095
+        }
+      },
+      "2_watch_16": {
+        "against_hard": {
+          "best": "83709/102400",
+          "delta": "3024783/5872025600",
+          "different_arms": 16732,
+          "different_first": 10525,
+          "down": 2318,
+          "panels_down": 332,
+          "panels_same": 2344,
+          "panels_up": 908,
+          "same": 161507,
+          "up": 8207,
+          "worst": "-497209/614400"
+        },
+        "against_single_static": {
+          "best": "38311/76800",
+          "delta": "-7761911/105696460800",
+          "different_arms": 2302,
+          "different_first": 1445,
+          "down": 1123,
+          "panels_down": 124,
+          "panels_same": 3412,
+          "panels_up": 48,
+          "same": 170587,
+          "up": 322,
+          "worst": "-79/200"
+        },
+        "score": {
+          "active": 3085,
+          "active_rate": "3085/3584",
+          "descriptive": {
+            "drift": "286821911683/676457349120",
+            "drift_losses": 72,
+            "early": 67268,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "9269059/3225600",
+            "lowest": "-57/512",
+            "opportunities": 35936645,
+            "terminal": 0,
+            "triggered": 91903,
+            "within": "1337992309/2348810240"
+          },
+          "over_random": "-11838697189/378816115507200",
+          "random": "57862907233/75763223101440",
+          "versus_all": {
+            "best": "12151/20480",
+            "delta": "-363563/2348810240",
+            "different_arms": 4161,
+            "different_first": 2634,
+            "down": 2078,
+            "panels_down": 219,
+            "panels_same": 3289,
+            "panels_up": 76,
+            "same": 169398,
+            "up": 556,
+            "worst": "-7961/12800"
+          },
+          "versus_local": {
+            "best": "83709/102400",
+            "delta": "5530051/7549747200",
+            "different_arms": 23233,
+            "different_first": 14708,
+            "down": 3222,
+            "panels_down": 457,
+            "panels_same": 1853,
+            "panels_up": 1274,
+            "same": 157324,
+            "up": 11486,
+            "worst": "-497209/614400"
+          }
+        },
+        "usage": {
+          "active": 3085,
+          "episodes": 56,
+          "openings": 109,
+          "periods": 56,
+          "probe": 426,
+          "stopped": 0,
+          "wire": 509095
+        }
+      },
+      "2_watch_2": {
+        "against_hard": {
+          "best": "134843/204800",
+          "delta": "7183481/52848230400",
+          "different_arms": 4328,
+          "different_first": 2683,
+          "down": 606,
+          "panels_down": 89,
+          "panels_same": 3253,
+          "panels_up": 242,
+          "same": 169349,
+          "up": 2077,
+          "worst": "-3871/6400"
+        },
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-22759771/35232153600",
+          "different_arms": 20291,
+          "different_first": 12916,
+          "down": 10095,
+          "panels_down": 1109,
+          "panels_same": 2077,
+          "panels_up": 398,
+          "same": 159116,
+          "up": 2821,
+          "worst": "-83709/102400"
+        },
+        "score": {
+          "active": 692,
+          "active_rate": "173/896",
+          "descriptive": {
+            "drift": "159175204449/375809638400",
+            "drift_losses": 75,
+            "early": 66886,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "24724181/8601600",
+            "lowest": "-57/512",
+            "opportunities": 35908111,
+            "terminal": 0,
+            "triggered": 91932,
+            "within": "60149136503/105696460800"
+          },
+          "over_random": "-43150157/3788161155072",
+          "random": "16224121477/94704028876800",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-76877737/105696460800",
+            "different_arms": 22150,
+            "different_first": 14105,
+            "down": 11050,
+            "panels_down": 1204,
+            "panels_same": 1954,
+            "panels_up": 426,
+            "same": 157927,
+            "up": 3055,
+            "worst": "-83709/102400"
+          },
+          "versus_local": {
+            "best": "134843/204800",
+            "delta": "1056457/6606028800",
+            "different_arms": 5244,
+            "different_first": 3237,
+            "down": 723,
+            "panels_down": 107,
+            "panels_same": 3188,
+            "panels_up": 289,
+            "same": 168795,
+            "up": 2514,
+            "worst": "-3871/6400"
+          }
+        },
+        "usage": {
+          "active": 692,
+          "episodes": 56,
+          "openings": 109,
+          "periods": 56,
+          "probe": 426,
+          "stopped": 107,
+          "wire": 162110
+        }
+      },
+      "2_watch_4": {
+        "against_hard": {
+          "best": "83709/102400",
+          "delta": "21299353/52848230400",
+          "different_arms": 13110,
+          "different_first": 8327,
+          "down": 1866,
+          "panels_down": 266,
+          "panels_same": 2586,
+          "panels_up": 732,
+          "same": 163705,
+          "up": 6461,
+          "worst": "-23237/30720"
+        },
+        "against_single_static": {
+          "best": "497209/614400",
+          "delta": "-37057133/105696460800",
+          "different_arms": 10667,
+          "different_first": 6740,
+          "down": 5280,
+          "panels_down": 574,
+          "panels_same": 2803,
+          "panels_up": 207,
+          "same": 165292,
+          "up": 1460,
+          "worst": "-24893/38400"
+        },
+        "score": {
+          "active": 2004,
+          "active_rate": "501/896",
+          "descriptive": {
+            "drift": "159263188829/375809638400",
+            "drift_losses": 72,
+            "early": 67079,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "74164639/25804800",
+            "lowest": "-57/512",
+            "opportunities": 35922741,
+            "terminal": 0,
+            "triggered": 91926,
+            "within": "20060119561/35232153600"
+          },
+          "over_random": "-3863864717/94704028876800",
+          "random": "15661435183/31568009625600",
+          "versus_all": {
+            "best": "497209/614400",
+            "delta": "-15218519/35232153600",
+            "different_arms": 12526,
+            "different_first": 7929,
+            "down": 6235,
+            "panels_down": 669,
+            "panels_same": 2680,
+            "panels_up": 235,
+            "same": 164103,
+            "up": 1694,
+            "worst": "-24893/38400"
+          },
+          "versus_local": {
+            "best": "83709/102400",
+            "delta": "12031373/26424115200",
+            "different_arms": 14868,
+            "different_first": 9413,
+            "down": 2084,
+            "panels_down": 298,
+            "panels_same": 2462,
+            "panels_up": 824,
+            "same": 162619,
+            "up": 7329,
+            "worst": "-23237/30720"
+          }
+        },
+        "usage": {
+          "active": 2004,
+          "episodes": 56,
+          "openings": 109,
+          "periods": 56,
+          "probe": 426,
+          "stopped": 68,
+          "wire": 352350
+        }
+      },
+      "2_watch_8": {
+        "against_hard": {
+          "best": "83709/102400",
+          "delta": "3599243/5872025600",
+          "different_arms": 19438,
+          "different_first": 12259,
+          "down": 2720,
+          "panels_down": 381,
+          "panels_same": 2139,
+          "panels_up": 1064,
+          "same": 159773,
+          "up": 9539,
+          "worst": "-497209/614400"
+        },
+        "against_single_static": {
+          "best": "38311/76800",
+          "delta": "-303881/3303014400",
+          "different_arms": 2879,
+          "different_first": 1844,
+          "down": 1449,
+          "panels_down": 152,
+          "panels_same": 3372,
+          "panels_up": 60,
+          "same": 170188,
+          "up": 395,
+          "worst": "-79/200"
+        },
+        "score": {
+          "active": 3026,
+          "active_rate": "1513/1792",
+          "descriptive": {
+            "drift": "179257184371/422785843200",
+            "drift_losses": 72,
+            "early": 67253,
+            "eligible": 52096,
+            "error_panels": 2,
+            "errors": 2,
+            "future": "148307953/51609600",
+            "lowest": "-57/512",
+            "opportunities": 35935918,
+            "terminal": 0,
+            "triggered": 91906,
+            "within": "7525961453/13212057600"
+          },
+          "over_random": "-6669215201/189408057753600",
+          "random": "141890727137/189408057753600",
+          "versus_all": {
+            "best": "12151/20480",
+            "delta": "-2290327/13212057600",
+            "different_arms": 4738,
+            "different_first": 3033,
+            "down": 2404,
+            "panels_down": 247,
+            "panels_same": 3249,
+            "panels_up": 88,
+            "same": 168999,
+            "up": 629,
+            "worst": "-7961/12800"
+          },
+          "versus_local": {
+            "best": "83709/102400",
+            "delta": "25152811/35232153600",
+            "different_arms": 22656,
+            "different_first": 14309,
+            "down": 3149,
+            "panels_down": 445,
+            "panels_same": 1893,
+            "panels_up": 1246,
+            "same": 157723,
+            "up": 11160,
+            "worst": "-497209/614400"
+          }
+        },
+        "usage": {
+          "active": 3026,
+          "episodes": 56,
+          "openings": 109,
+          "periods": 56,
+          "probe": 426,
+          "stopped": 7,
+          "wire": 500540
+        }
+      }
+    },
+    "independent": {
+      "1_hard_16": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 0,
+          "active_rate": "0",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "0",
+          "random": "0",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 11600
+        }
+      },
+      "1_hard_2": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 0,
+          "active_rate": "0",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "0",
+          "random": "0",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 11600
+        }
+      },
+      "1_hard_4": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 0,
+          "active_rate": "0",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "0",
+          "random": "0",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 11600
+        }
+      },
+      "1_hard_8": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 0,
+          "active_rate": "0",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "0",
+          "random": "0",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 11600
+        }
+      },
+      "1_static": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 0,
+          "active_rate": "0",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "0",
+          "random": "0",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 11600
+        }
+      },
+      "1_watch_16": {
+        "against_hard": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 0,
+          "active_rate": "0",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "0",
+          "random": "0",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 11600
+        }
+      },
+      "1_watch_2": {
+        "against_hard": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 0,
+          "active_rate": "0",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "0",
+          "random": "0",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 11600
+        }
+      },
+      "1_watch_4": {
+        "against_hard": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 0,
+          "active_rate": "0",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "0",
+          "random": "0",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 11600
+        }
+      },
+      "1_watch_8": {
+        "against_hard": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 0,
+          "active_rate": "0",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "0",
+          "random": "0",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 0,
+          "episodes": 0,
+          "openings": 0,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 11600
+        }
+      },
+      "2_hard_16": {
+        "against_single_static": {
+          "best": "1333/38400",
+          "delta": "-17729/15099494400",
+          "different_arms": 12,
+          "different_first": 9,
+          "down": 5,
+          "panels_down": 1,
+          "panels_same": 1022,
+          "panels_up": 1,
+          "same": 49143,
+          "up": 4,
+          "worst": "-31631/614400"
+        },
+        "score": {
+          "active": 8,
+          "active_rate": "1/128",
+          "descriptive": {
+            "drift": "81749744021/193273528320",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261240,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "1144541849/2013265920"
+          },
+          "over_random": "2514223/1932735283200",
+          "random": "-956707/386547056640",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "264767/838860800",
+            "different_arms": 2682,
+            "different_first": 1600,
+            "down": 1000,
+            "panels_down": 145,
+            "panels_same": 710,
+            "panels_up": 169,
+            "same": 47552,
+            "up": 600,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "1333/38400",
+            "delta": "-17729/15099494400",
+            "different_arms": 12,
+            "different_first": 9,
+            "down": 5,
+            "panels_down": 1,
+            "panels_same": 1022,
+            "panels_up": 1,
+            "same": 49143,
+            "up": 4,
+            "worst": "-31631/614400"
+          }
+        },
+        "usage": {
+          "active": 8,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 180,
+          "stopped": 1,
+          "wire": 27260
+        }
+      },
+      "2_hard_2": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 1,
+          "active_rate": "1/1024",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "956707/3092376453120",
+          "random": "-956707/3092376453120",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2694,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 0,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 1,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 180,
+          "stopped": 1,
+          "wire": 26245
+        }
+      },
+      "2_hard_4": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 1,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 2,
+          "active_rate": "1/512",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "956707/1546188226560",
+          "random": "-956707/1546188226560",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2693,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 1,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 2,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 180,
+          "stopped": 1,
+          "wire": 26390
+        }
+      },
+      "2_hard_8": {
+        "against_single_static": {
+          "best": "1333/38400",
+          "delta": "-17729/15099494400",
+          "different_arms": 11,
+          "different_first": 9,
+          "down": 5,
+          "panels_down": 1,
+          "panels_same": 1022,
+          "panels_up": 1,
+          "same": 49143,
+          "up": 4,
+          "worst": "-31631/614400"
+        },
+        "score": {
+          "active": 4,
+          "active_rate": "1/256",
+          "descriptive": {
+            "drift": "81749744021/193273528320",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261240,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "1144541849/2013265920"
+          },
+          "over_random": "81637/1288490188800",
+          "random": "-956707/773094113280",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "264767/838860800",
+            "different_arms": 2683,
+            "different_first": 1600,
+            "down": 1000,
+            "panels_down": 145,
+            "panels_same": 710,
+            "panels_up": 169,
+            "same": 47552,
+            "up": 600,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "1333/38400",
+            "delta": "-17729/15099494400",
+            "different_arms": 11,
+            "different_first": 9,
+            "down": 5,
+            "panels_down": 1,
+            "panels_same": 1022,
+            "panels_up": 1,
+            "same": 49143,
+            "up": 4,
+            "worst": "-31631/614400"
+          }
+        },
+        "usage": {
+          "active": 4,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 180,
+          "stopped": 1,
+          "wire": 26680
+        }
+      },
+      "2_static": {
+        "against_single_static": {
+          "best": "17083/153600",
+          "delta": "-342029/30198988800",
+          "different_arms": 33,
+          "different_first": 24,
+          "down": 11,
+          "panels_down": 3,
+          "panels_same": 1020,
+          "panels_up": 1,
+          "same": 49128,
+          "up": 13,
+          "worst": "-2349/6400"
+        },
+        "score": {
+          "active": 20,
+          "active_rate": "5/256",
+          "descriptive": {
+            "drift": "34062004439/80530636800",
+            "drift_losses": 20,
+            "early": 19169,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "470701/163840",
+            "lowest": "0",
+            "opportunities": 10260838,
+            "terminal": 0,
+            "triggered": 26290,
+            "within": "4291955291/7549747200"
+          },
+          "over_random": "-2206893/429496729600",
+          "random": "-956707/154618822656",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "9225041/30198988800",
+            "different_arms": 2661,
+            "different_first": 1585,
+            "down": 991,
+            "panels_down": 145,
+            "panels_same": 712,
+            "panels_up": 167,
+            "same": 47567,
+            "up": 594,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "17083/153600",
+            "delta": "-342029/30198988800",
+            "different_arms": 33,
+            "different_first": 24,
+            "down": 11,
+            "panels_down": 3,
+            "panels_same": 1020,
+            "panels_up": 1,
+            "same": 49128,
+            "up": 13,
+            "worst": "-2349/6400"
+          }
+        },
+        "usage": {
+          "active": 20,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 180,
+          "stopped": 0,
+          "wire": 29000
+        }
+      },
+      "2_watch_16": {
+        "against_hard": {
+          "best": "17083/153600",
+          "delta": "-306571/30198988800",
+          "different_arms": 21,
+          "different_first": 15,
+          "down": 6,
+          "panels_down": 2,
+          "panels_same": 1022,
+          "panels_up": 0,
+          "same": 49137,
+          "up": 9,
+          "worst": "-2349/6400"
+        },
+        "against_single_static": {
+          "best": "17083/153600",
+          "delta": "-342029/30198988800",
+          "different_arms": 33,
+          "different_first": 24,
+          "down": 11,
+          "panels_down": 3,
+          "panels_same": 1020,
+          "panels_up": 1,
+          "same": 49128,
+          "up": 13,
+          "worst": "-2349/6400"
+        },
+        "score": {
+          "active": 16,
+          "active_rate": "1/64",
+          "descriptive": {
+            "drift": "34062004439/80530636800",
+            "drift_losses": 20,
+            "early": 19169,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "470701/163840",
+            "lowest": "0",
+            "opportunities": 10260838,
+            "terminal": 0,
+            "triggered": 26290,
+            "within": "4291955291/7549747200"
+          },
+          "over_random": "-6161393/966367641600",
+          "random": "-956707/193273528320",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "9225041/30198988800",
+            "different_arms": 2661,
+            "different_first": 1585,
+            "down": 991,
+            "panels_down": 145,
+            "panels_same": 712,
+            "panels_up": 167,
+            "same": 47567,
+            "up": 594,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "17083/153600",
+            "delta": "-342029/30198988800",
+            "different_arms": 33,
+            "different_first": 24,
+            "down": 11,
+            "panels_down": 3,
+            "panels_same": 1020,
+            "panels_up": 1,
+            "same": 49128,
+            "up": 13,
+            "worst": "-2349/6400"
+          }
+        },
+        "usage": {
+          "active": 16,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 180,
+          "stopped": 1,
+          "wire": 28420
+        }
+      },
+      "2_watch_2": {
+        "against_hard": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 1,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 1,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 2,
+          "active_rate": "1/512",
+          "descriptive": {
+            "drift": "408749325991/966367641600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261281,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "17168163193/30198988800"
+          },
+          "over_random": "956707/1546188226560",
+          "random": "-956707/1546188226560",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "956707/3019898880",
+            "different_arms": 2693,
+            "different_first": 1609,
+            "down": 1004,
+            "panels_down": 146,
+            "panels_same": 708,
+            "panels_up": 170,
+            "same": 47543,
+            "up": 605,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 1,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 2,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 180,
+          "stopped": 1,
+          "wire": 26390
+        }
+      },
+      "2_watch_4": {
+        "against_hard": {
+          "best": "1333/38400",
+          "delta": "12151/30198988800",
+          "different_arms": 6,
+          "different_first": 5,
+          "down": 1,
+          "panels_down": 0,
+          "panels_same": 1023,
+          "panels_up": 1,
+          "same": 49147,
+          "up": 4,
+          "worst": "-31631/614400"
+        },
+        "against_single_static": {
+          "best": "1333/38400",
+          "delta": "12151/30198988800",
+          "different_arms": 7,
+          "different_first": 5,
+          "down": 1,
+          "panels_down": 0,
+          "panels_same": 1023,
+          "panels_up": 1,
+          "same": 49147,
+          "up": 4,
+          "worst": "-31631/614400"
+        },
+        "score": {
+          "active": 3,
+          "active_rate": "3/1024",
+          "descriptive": {
+            "drift": "25546866193/60397977600",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261268,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "1073010959/1887436800"
+          },
+          "over_random": "20571917/15461882265600",
+          "random": "-956707/1030792151040",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "9579221/30198988800",
+            "different_arms": 2687,
+            "different_first": 1604,
+            "down": 1000,
+            "panels_down": 145,
+            "panels_same": 709,
+            "panels_up": 170,
+            "same": 47548,
+            "up": 604,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "1333/38400",
+            "delta": "12151/30198988800",
+            "different_arms": 7,
+            "different_first": 5,
+            "down": 1,
+            "panels_down": 0,
+            "panels_same": 1023,
+            "panels_up": 1,
+            "same": 49147,
+            "up": 4,
+            "worst": "-31631/614400"
+          }
+        },
+        "usage": {
+          "active": 3,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 180,
+          "stopped": 1,
+          "wire": 26535
+        }
+      },
+      "2_watch_8": {
+        "against_hard": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "against_single_static": {
+          "best": "1333/38400",
+          "delta": "-17729/15099494400",
+          "different_arms": 11,
+          "different_first": 9,
+          "down": 5,
+          "panels_down": 1,
+          "panels_same": 1022,
+          "panels_up": 1,
+          "same": 49143,
+          "up": 4,
+          "worst": "-31631/614400"
+        },
+        "score": {
+          "active": 5,
+          "active_rate": "5/1024",
+          "descriptive": {
+            "drift": "81749744021/193273528320",
+            "drift_losses": 20,
+            "early": 19168,
+            "eligible": 14774,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "4707097/1638400",
+            "lowest": "0",
+            "opportunities": 10261240,
+            "terminal": 0,
+            "triggered": 26291,
+            "within": "1144541849/2013265920"
+          },
+          "over_random": "5763179/15461882265600",
+          "random": "-956707/618475290624",
+          "versus_all": {
+            "best": "541997/614400",
+            "delta": "264767/838860800",
+            "different_arms": 2683,
+            "different_first": 1600,
+            "down": 1000,
+            "panels_down": 145,
+            "panels_same": 710,
+            "panels_up": 169,
+            "same": 47552,
+            "up": 600,
+            "worst": "-1547/3200"
+          },
+          "versus_local": {
+            "best": "1333/38400",
+            "delta": "-17729/15099494400",
+            "different_arms": 11,
+            "different_first": 9,
+            "down": 5,
+            "panels_down": 1,
+            "panels_same": 1022,
+            "panels_up": 1,
+            "same": 49143,
+            "up": 4,
+            "worst": "-31631/614400"
+          }
+        },
+        "usage": {
+          "active": 5,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 180,
+          "stopped": 1,
+          "wire": 26825
+        }
+      }
+    },
+    "one": {
+      "1_hard_16": {
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-59272763/15099494400",
+          "different_arms": 16062,
+          "different_first": 7988,
+          "down": 6302,
+          "panels_down": 270,
+          "panels_same": 732,
+          "panels_up": 22,
+          "same": 41164,
+          "up": 1686,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 144,
+          "active_rate": "9/64",
+          "descriptive": {
+            "drift": "43570092063/107374182400",
+            "drift_losses": 20,
+            "early": 18164,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "13786333/4915200",
+            "lowest": "-3017/102400",
+            "opportunities": 10085837,
+            "terminal": 0,
+            "triggered": 26213,
+            "within": "16563987721/30198988800"
+          },
+          "over_random": "-54933641/386547056640",
+          "random": "265274117/214748364800",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-15484109/2013265920",
+            "different_arms": 34042,
+            "different_first": 16839,
+            "down": 13231,
+            "panels_down": 552,
+            "panels_same": 423,
+            "panels_up": 49,
+            "same": 32313,
+            "up": 3608,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "130221/204800",
+            "delta": "16506241/15099494400",
+            "different_arms": 5514,
+            "different_first": 2657,
+            "down": 517,
+            "panels_down": 12,
+            "panels_same": 929,
+            "panels_up": 83,
+            "same": 46495,
+            "up": 2140,
+            "worst": "-39403/76800"
+          }
+        },
+        "usage": {
+          "active": 144,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 18,
+          "stopped": 9,
+          "wire": 23490
+        }
+      },
+      "1_hard_2": {
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-146980643/30198988800",
+          "different_arms": 20934,
+          "different_first": 10286,
+          "down": 8163,
+          "panels_down": 343,
+          "panels_same": 650,
+          "panels_up": 31,
+          "same": 38866,
+          "up": 2123,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 18,
+          "active_rate": "9/512",
+          "descriptive": {
+            "drift": "32625738179/80530636800",
+            "drift_losses": 17,
+            "early": 18144,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "10327051/3686400",
+            "lowest": "-3017/102400",
+            "opportunities": 10064268,
+            "terminal": 0,
+            "triggered": 26143,
+            "within": "1377962717/2516582400"
+          },
+          "over_random": "-43856173/15461882265600",
+          "random": "265274117/1717986918400",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-16293547/1887436800",
+            "different_arms": 38914,
+            "different_first": 19137,
+            "down": 15092,
+            "panels_down": 625,
+            "panels_same": 341,
+            "panels_up": 58,
+            "same": 30015,
+            "up": 4045,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "3869/7680",
+            "delta": "915473/6039797760",
+            "different_arms": 642,
+            "different_first": 359,
+            "down": 80,
+            "panels_down": 3,
+            "panels_same": 1011,
+            "panels_up": 10,
+            "same": 48793,
+            "up": 279,
+            "worst": "-5551/12800"
+          }
+        },
+        "usage": {
+          "active": 18,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 18,
+          "stopped": 9,
+          "wire": 5220
+        }
+      },
+      "1_hard_4": {
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-399559/83886080",
+          "different_arms": 20284,
+          "different_first": 9947,
+          "down": 7892,
+          "panels_down": 332,
+          "panels_same": 662,
+          "panels_up": 30,
+          "same": 39205,
+          "up": 2055,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 36,
+          "active_rate": "9/256",
+          "descriptive": {
+            "drift": "391579757369/966367641600",
+            "drift_losses": 17,
+            "early": 18141,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "13770427/4915200",
+            "lowest": "-3017/102400",
+            "opportunities": 10066464,
+            "terminal": 0,
+            "triggered": 26147,
+            "within": "16538692007/30198988800"
+          },
+          "over_random": "-27464963/515396075520",
+          "random": "265274117/858993459200",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-257557349/30198988800",
+            "different_arms": 38264,
+            "different_first": 18798,
+            "down": 14821,
+            "panels_down": 614,
+            "panels_same": 353,
+            "panels_up": 57,
+            "same": 30354,
+            "up": 3977,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "3869/7680",
+            "delta": "80383/314572800",
+            "different_arms": 1292,
+            "different_first": 698,
+            "down": 148,
+            "panels_down": 4,
+            "panels_same": 999,
+            "panels_up": 21,
+            "same": 48454,
+            "up": 550,
+            "worst": "-5551/12800"
+          }
+        },
+        "usage": {
+          "active": 36,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 18,
+          "stopped": 9,
+          "wire": 7830
+        }
+      },
+      "1_hard_8": {
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-68631803/15099494400",
+          "different_arms": 18991,
+          "different_first": 9306,
+          "down": 7399,
+          "panels_down": 310,
+          "panels_same": 689,
+          "panels_up": 25,
+          "same": 39846,
+          "up": 1907,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 72,
+          "active_rate": "9/128",
+          "descriptive": {
+            "drift": "130575391709/322122547200",
+            "drift_losses": 18,
+            "early": 18152,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "2582549/921600",
+            "lowest": "-3017/102400",
+            "opportunities": 10071242,
+            "terminal": 0,
+            "triggered": 26163,
+            "within": "16545269641/30198988800"
+          },
+          "over_random": "-557783597/3865470566400",
+          "random": "265274117/429496729600",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-5577327/671088640",
+            "different_arms": 36971,
+            "different_first": 18157,
+            "down": 14328,
+            "panels_down": 592,
+            "panels_same": 380,
+            "panels_up": 52,
+            "same": 30995,
+            "up": 3829,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "3869/7680",
+            "delta": "7147201/15099494400",
+            "different_arms": 2585,
+            "different_first": 1339,
+            "down": 296,
+            "panels_down": 9,
+            "panels_same": 972,
+            "panels_up": 43,
+            "same": 47813,
+            "up": 1043,
+            "worst": "-5551/12800"
+          }
+        },
+        "usage": {
+          "active": 72,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 18,
+          "stopped": 9,
+          "wire": 13050
+        }
+      },
+      "1_static": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 565,
+          "active_rate": "565/1024",
+          "descriptive": {
+            "drift": "131550455243/322122547200",
+            "drift_losses": 28,
+            "early": 18213,
+            "eligible": 14256,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "277543/98304",
+            "lowest": "0",
+            "opportunities": 10181779,
+            "terminal": 0,
+            "triggered": 26550,
+            "within": "16682533247/30198988800"
+          },
+          "over_random": "5315524087/30923764531200",
+          "random": "29975975221/6184752906240",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-113716109/30198988800",
+            "different_arms": 17980,
+            "different_first": 8851,
+            "down": 6929,
+            "panels_down": 282,
+            "panels_same": 715,
+            "panels_up": 27,
+            "same": 40301,
+            "up": 1922,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "98923/153600",
+            "delta": "6314917/1258291200",
+            "different_arms": 21576,
+            "different_first": 10645,
+            "down": 2203,
+            "panels_down": 34,
+            "panels_same": 637,
+            "panels_up": 353,
+            "same": 38507,
+            "up": 8442,
+            "worst": "-6873/10240"
+          }
+        },
+        "usage": {
+          "active": 565,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 18,
+          "stopped": 0,
+          "wire": 84535
+        }
+      },
+      "1_watch_16": {
+        "against_hard": {
+          "best": "39403/76800",
+          "delta": "-1865407/2516582400",
+          "different_arms": 3554,
+          "different_first": 1637,
+          "down": 1356,
+          "panels_down": 53,
+          "panels_same": 964,
+          "panels_up": 7,
+          "same": 47515,
+          "up": 281,
+          "worst": "-130221/204800"
+        },
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-14093041/3019898880",
+          "different_arms": 19616,
+          "different_first": 9625,
+          "down": 7658,
+          "panels_down": 323,
+          "panels_same": 672,
+          "panels_up": 29,
+          "same": 39527,
+          "up": 1967,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 53,
+          "active_rate": "53/1024",
+          "descriptive": {
+            "drift": "391642800779/966367641600",
+            "drift_losses": 17,
+            "early": 18145,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "41317147/14745600",
+            "lowest": "-3017/102400",
+            "opportunities": 10068724,
+            "terminal": 0,
+            "triggered": 26154,
+            "within": "16541602837/30198988800"
+          },
+          "over_random": "-3176867849/30923764531200",
+          "random": "14059528201/30923764531200",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-84882173/10066329600",
+            "different_arms": 37596,
+            "different_first": 18476,
+            "down": 14587,
+            "panels_down": 605,
+            "panels_same": 363,
+            "panels_up": 56,
+            "same": 30676,
+            "up": 3889,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "3869/7680",
+            "delta": "5313799/15099494400",
+            "different_arms": 1960,
+            "different_first": 1020,
+            "down": 236,
+            "panels_down": 5,
+            "panels_same": 989,
+            "panels_up": 30,
+            "same": 48132,
+            "up": 784,
+            "worst": "-97291/204800"
+          }
+        },
+        "usage": {
+          "active": 53,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 18,
+          "stopped": 9,
+          "wire": 10295
+        }
+      },
+      "1_watch_2": {
+        "against_hard": {
+          "best": "152881/307200",
+          "delta": "64369/1258291200",
+          "different_arms": 441,
+          "different_first": 259,
+          "down": 62,
+          "panels_down": 2,
+          "panels_same": 1014,
+          "panels_up": 8,
+          "same": 48893,
+          "up": 197,
+          "worst": "-3869/7680"
+        },
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-145435787/30198988800",
+          "different_arms": 20695,
+          "different_first": 10123,
+          "down": 8014,
+          "panels_down": 337,
+          "panels_same": 656,
+          "panels_up": 31,
+          "same": 39029,
+          "up": 2109,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 25,
+          "active_rate": "25/1024",
+          "descriptive": {
+            "drift": "6525681709/16106127360",
+            "drift_losses": 17,
+            "early": 18142,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "5163953/1843200",
+            "lowest": "-3017/102400",
+            "opportunities": 10065585,
+            "terminal": 0,
+            "triggered": 26148,
+            "within": "275618291/503316480"
+          },
+          "over_random": "-362698621/30923764531200",
+          "random": "265274117/1236950581248",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-32393987/3774873600",
+            "different_arms": 38675,
+            "different_first": 18974,
+            "down": 14943,
+            "panels_down": 619,
+            "panels_same": 347,
+            "panels_up": 58,
+            "same": 30178,
+            "up": 4031,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "102641/204800",
+            "delta": "6122221/30198988800",
+            "different_arms": 881,
+            "different_first": 522,
+            "down": 94,
+            "panels_down": 3,
+            "panels_same": 1005,
+            "panels_up": 16,
+            "same": 48630,
+            "up": 428,
+            "worst": "-5551/12800"
+          }
+        },
+        "usage": {
+          "active": 25,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 18,
+          "stopped": 9,
+          "wire": 6235
+        }
+      },
+      "1_watch_4": {
+        "against_hard": {
+          "best": "152881/307200",
+          "delta": "-1594547/30198988800",
+          "different_arms": 703,
+          "different_first": 316,
+          "down": 192,
+          "panels_down": 9,
+          "panels_same": 1010,
+          "panels_up": 5,
+          "same": 48836,
+          "up": 124,
+          "worst": "-3869/7680"
+        },
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-145435787/30198988800",
+          "different_arms": 20695,
+          "different_first": 10123,
+          "down": 8014,
+          "panels_down": 337,
+          "panels_same": 656,
+          "panels_up": 31,
+          "same": 39029,
+          "up": 2109,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 25,
+          "active_rate": "25/1024",
+          "descriptive": {
+            "drift": "6525681709/16106127360",
+            "drift_losses": 17,
+            "early": 18142,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "5163953/1843200",
+            "lowest": "-3017/102400",
+            "opportunities": 10065585,
+            "terminal": 0,
+            "triggered": 26148,
+            "within": "275618291/503316480"
+          },
+          "over_random": "-362698621/30923764531200",
+          "random": "265274117/1236950581248",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-32393987/3774873600",
+            "different_arms": 38675,
+            "different_first": 18974,
+            "down": 14943,
+            "panels_down": 619,
+            "panels_same": 347,
+            "panels_up": 58,
+            "same": 30178,
+            "up": 4031,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "102641/204800",
+            "delta": "6122221/30198988800",
+            "different_arms": 881,
+            "different_first": 522,
+            "down": 94,
+            "panels_down": 3,
+            "panels_same": 1005,
+            "panels_up": 16,
+            "same": 48630,
+            "up": 428,
+            "worst": "-5551/12800"
+          }
+        },
+        "usage": {
+          "active": 25,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 18,
+          "stopped": 9,
+          "wire": 6235
+        }
+      },
+      "1_watch_8": {
+        "against_hard": {
+          "best": "13943/38400",
+          "delta": "-8172181/30198988800",
+          "different_arms": 1800,
+          "different_first": 913,
+          "down": 663,
+          "panels_down": 28,
+          "panels_same": 989,
+          "panels_up": 7,
+          "same": 48239,
+          "up": 250,
+          "worst": "-3869/7680"
+        },
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-145435787/30198988800",
+          "different_arms": 20695,
+          "different_first": 10123,
+          "down": 8014,
+          "panels_down": 337,
+          "panels_same": 656,
+          "panels_up": 31,
+          "same": 39029,
+          "up": 2109,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 25,
+          "active_rate": "25/1024",
+          "descriptive": {
+            "drift": "6525681709/16106127360",
+            "drift_losses": 17,
+            "early": 18142,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "5163953/1843200",
+            "lowest": "-3017/102400",
+            "opportunities": 10065585,
+            "terminal": 0,
+            "triggered": 26148,
+            "within": "275618291/503316480"
+          },
+          "over_random": "-362698621/30923764531200",
+          "random": "265274117/1236950581248",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-32393987/3774873600",
+            "different_arms": 38675,
+            "different_first": 18974,
+            "down": 14943,
+            "panels_down": 619,
+            "panels_same": 347,
+            "panels_up": 58,
+            "same": 30178,
+            "up": 4031,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "102641/204800",
+            "delta": "6122221/30198988800",
+            "different_arms": 881,
+            "different_first": 522,
+            "down": 94,
+            "panels_down": 3,
+            "panels_same": 1005,
+            "panels_up": 16,
+            "same": 48630,
+            "up": 428,
+            "worst": "-5551/12800"
+          }
+        },
+        "usage": {
+          "active": 25,
+          "episodes": 9,
+          "openings": 9,
+          "periods": 16,
+          "probe": 18,
+          "stopped": 9,
+          "wire": 6235
+        }
+      },
+      "2_hard_16": {
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-24043331/6039797760",
+          "different_arms": 18694,
+          "different_first": 9066,
+          "down": 6899,
+          "panels_down": 288,
+          "panels_same": 695,
+          "panels_up": 41,
+          "same": 40086,
+          "up": 2167,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 144,
+          "active_rate": "9/64",
+          "descriptive": {
+            "drift": "24506212109/60397977600",
+            "drift_losses": 17,
+            "early": 18154,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "10338737/3686400",
+            "lowest": "-3017/102400",
+            "opportunities": 10084144,
+            "terminal": 0,
+            "triggered": 26206,
+            "within": "1035144787/1887436800"
+          },
+          "over_random": "-381620461/1932735283200",
+          "random": "265274117/214748364800",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-19494397/2516582400",
+            "different_arms": 34214,
+            "different_first": 16847,
+            "down": 13293,
+            "panels_down": 550,
+            "panels_same": 426,
+            "panels_up": 48,
+            "same": 32305,
+            "up": 3554,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "14663/25600",
+            "delta": "31341353/30198988800",
+            "different_arms": 5342,
+            "different_first": 2649,
+            "down": 571,
+            "panels_down": 13,
+            "panels_same": 926,
+            "panels_up": 85,
+            "same": 46503,
+            "up": 2078,
+            "worst": "-927/2048"
+          }
+        },
+        "usage": {
+          "active": 144,
+          "episodes": 13,
+          "openings": 18,
+          "periods": 16,
+          "probe": 34,
+          "stopped": 18,
+          "wire": 25810
+        }
+      },
+      "2_hard_2": {
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-12169843/2516582400",
+          "different_arms": 21238,
+          "different_first": 10488,
+          "down": 8243,
+          "panels_down": 346,
+          "panels_same": 643,
+          "panels_up": 35,
+          "same": 38664,
+          "up": 2245,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 18,
+          "active_rate": "9/512",
+          "descriptive": {
+            "drift": "391515889477/966367641600",
+            "drift_losses": 17,
+            "early": 18134,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "41319467/14745600",
+            "lowest": "-3017/102400",
+            "opportunities": 10066112,
+            "terminal": 0,
+            "triggered": 26159,
+            "within": "16536495131/30198988800"
+          },
+          "over_random": "146239217/5153960755200",
+          "random": "265274117/1717986918400",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-10390169/1207959552",
+            "different_arms": 38916,
+            "different_first": 19117,
+            "down": 15061,
+            "panels_down": 624,
+            "panels_same": 342,
+            "panels_up": 58,
+            "same": 30035,
+            "up": 4056,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "2093/4800",
+            "delta": "459991/2516582400",
+            "different_arms": 640,
+            "different_first": 379,
+            "down": 69,
+            "panels_down": 3,
+            "panels_same": 1010,
+            "panels_up": 11,
+            "same": 48773,
+            "up": 310,
+            "worst": "-927/2048"
+          }
+        },
+        "usage": {
+          "active": 18,
+          "episodes": 13,
+          "openings": 18,
+          "periods": 16,
+          "probe": 34,
+          "stopped": 18,
+          "wire": 7540
+        }
+      },
+      "2_hard_4": {
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-17875699/3774873600",
+          "different_arms": 20865,
+          "different_first": 10373,
+          "down": 8119,
+          "panels_down": 341,
+          "panels_same": 647,
+          "panels_up": 36,
+          "same": 38779,
+          "up": 2254,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 36,
+          "active_rate": "9/256",
+          "descriptive": {
+            "drift": "78317532517/193273528320",
+            "drift_losses": 17,
+            "early": 18141,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "4132069/1474560",
+            "lowest": "-3017/102400",
+            "opportunities": 10067960,
+            "terminal": 0,
+            "triggered": 26160,
+            "within": "367545059/671088640"
+          },
+          "over_random": "-198048557/7730941132800",
+          "random": "265274117/858993459200",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-256721701/30198988800",
+            "different_arms": 38255,
+            "different_first": 18838,
+            "down": 14855,
+            "panels_down": 616,
+            "panels_same": 352,
+            "panels_up": 56,
+            "same": 30314,
+            "up": 3983,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "3869/7680",
+            "delta": "267263/943718400",
+            "different_arms": 1301,
+            "different_first": 658,
+            "down": 142,
+            "panels_down": 5,
+            "panels_same": 1000,
+            "panels_up": 19,
+            "same": 48494,
+            "up": 516,
+            "worst": "-927/2048"
+          }
+        },
+        "usage": {
+          "active": 36,
+          "episodes": 13,
+          "openings": 18,
+          "periods": 16,
+          "probe": 34,
+          "stopped": 18,
+          "wire": 10150
+        }
+      },
+      "2_hard_8": {
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-45415787/10066329600",
+          "different_arms": 20165,
+          "different_first": 9886,
+          "down": 7692,
+          "panels_down": 323,
+          "panels_same": 663,
+          "panels_up": 38,
+          "same": 39266,
+          "up": 2194,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 72,
+          "active_rate": "9/128",
+          "descriptive": {
+            "drift": "195869544641/483183820800",
+            "drift_losses": 17,
+            "early": 18140,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "20665373/7372800",
+            "lowest": "-3017/102400",
+            "opportunities": 10072787,
+            "terminal": 0,
+            "triggered": 26172,
+            "within": "8273142943/15099494400"
+          },
+          "over_random": "-47522693/429496729600",
+          "random": "265274117/429496729600",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-24996347/3019898880",
+            "different_arms": 36899,
+            "different_first": 18211,
+            "down": 14358,
+            "panels_down": 595,
+            "panels_same": 374,
+            "panels_up": 55,
+            "same": 30941,
+            "up": 3853,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "14663/25600",
+            "delta": "1701183/3355443200",
+            "different_arms": 2657,
+            "different_first": 1285,
+            "down": 272,
+            "panels_down": 6,
+            "panels_same": 978,
+            "panels_up": 40,
+            "same": 47867,
+            "up": 1013,
+            "worst": "-927/2048"
+          }
+        },
+        "usage": {
+          "active": 72,
+          "episodes": 13,
+          "openings": 18,
+          "periods": 16,
+          "probe": 34,
+          "stopped": 18,
+          "wire": 15370
+        }
+      },
+      "2_static": {
+        "against_single_static": {
+          "best": "9271/19200",
+          "delta": "-6758801/15099494400",
+          "different_arms": 9870,
+          "different_first": 4641,
+          "down": 2397,
+          "panels_down": 91,
+          "panels_same": 851,
+          "panels_up": 82,
+          "same": 44511,
+          "up": 2244,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 556,
+          "active_rate": "139/256",
+          "descriptive": {
+            "drift": "26291502733/64424509440",
+            "drift_losses": 29,
+            "early": 18210,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "41590259/14745600",
+            "lowest": "-3017/102400",
+            "opportunities": 10170125,
+            "terminal": 0,
+            "triggered": 26508,
+            "within": "3333803129/6039797760"
+          },
+          "over_random": "-170528703/858993459200",
+          "random": "36873102263/7730941132800",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-14137079/3355443200",
+            "different_arms": 18296,
+            "different_first": 9284,
+            "down": 7222,
+            "panels_down": 297,
+            "panels_same": 694,
+            "panels_up": 33,
+            "same": 39868,
+            "up": 2062,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "130221/204800",
+            "delta": "69020203/15099494400",
+            "different_arms": 21260,
+            "different_first": 10212,
+            "down": 2063,
+            "panels_down": 28,
+            "panels_same": 658,
+            "panels_up": 338,
+            "same": 38940,
+            "up": 8149,
+            "worst": "-6873/10240"
+          }
+        },
+        "usage": {
+          "active": 556,
+          "episodes": 13,
+          "openings": 18,
+          "periods": 16,
+          "probe": 34,
+          "stopped": 0,
+          "wire": 85550
+        }
+      },
+      "2_watch_16": {
+        "against_hard": {
+          "best": "5621/9600",
+          "delta": "-1079641/3355443200",
+          "different_arms": 2793,
+          "different_first": 1333,
+          "down": 922,
+          "panels_down": 37,
+          "panels_same": 975,
+          "panels_up": 12,
+          "same": 47819,
+          "up": 411,
+          "worst": "-97291/204800"
+        },
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-8120839/1887436800",
+          "different_arms": 19299,
+          "different_first": 9417,
+          "down": 7330,
+          "panels_down": 308,
+          "panels_same": 680,
+          "panels_up": 36,
+          "same": 39735,
+          "up": 2087,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 98,
+          "active_rate": "49/512",
+          "descriptive": {
+            "drift": "43541142409/107374182400",
+            "drift_losses": 17,
+            "early": 18136,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "1378459/491520",
+            "lowest": "-3017/102400",
+            "opportunities": 10078151,
+            "terminal": 0,
+            "triggered": 26200,
+            "within": "16552599823/30198988800"
+          },
+          "over_random": "-77065789/618475290624",
+          "random": "12998431733/15461882265600",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-81216511/10066329600",
+            "different_arms": 35943,
+            "different_first": 17742,
+            "down": 13996,
+            "panels_down": 580,
+            "panels_same": 391,
+            "panels_up": 53,
+            "same": 31410,
+            "up": 3746,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "5621/9600",
+            "delta": "2703073/3774873600",
+            "different_arms": 3613,
+            "different_first": 1754,
+            "down": 379,
+            "panels_down": 8,
+            "panels_same": 961,
+            "panels_up": 55,
+            "same": 47398,
+            "up": 1375,
+            "worst": "-97291/204800"
+          }
+        },
+        "usage": {
+          "active": 98,
+          "episodes": 13,
+          "openings": 18,
+          "periods": 16,
+          "probe": 34,
+          "stopped": 18,
+          "wire": 19140
+        }
+      },
+      "2_watch_2": {
+        "against_hard": {
+          "best": "102641/204800",
+          "delta": "395443/2516582400",
+          "different_arms": 809,
+          "different_first": 443,
+          "down": 80,
+          "panels_down": 1,
+          "panels_same": 1009,
+          "panels_up": 14,
+          "same": 48709,
+          "up": 363,
+          "worst": "-70707/204800"
+        },
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-2453/524288",
+          "different_arms": 20763,
+          "different_first": 10241,
+          "down": 7978,
+          "panels_down": 335,
+          "panels_same": 652,
+          "panels_up": 37,
+          "same": 38911,
+          "up": 2263,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 40,
+          "active_rate": "5/128",
+          "descriptive": {
+            "drift": "391623926369/966367641600",
+            "drift_losses": 17,
+            "early": 18137,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "4132411/1474560",
+            "lowest": "-3017/102400",
+            "opportunities": 10069359,
+            "terminal": 0,
+            "triggered": 26165,
+            "within": "16541240447/30198988800"
+          },
+          "over_random": "-12423961/3865470566400",
+          "random": "265274117/773094113280",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-255008909/30198988800",
+            "different_arms": 38107,
+            "different_first": 18674,
+            "down": 14698,
+            "panels_down": 610,
+            "panels_same": 357,
+            "panels_up": 57,
+            "same": 30478,
+            "up": 3976,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "102641/204800",
+            "delta": "427717/1258291200",
+            "different_arms": 1449,
+            "different_first": 822,
+            "down": 149,
+            "panels_down": 4,
+            "panels_same": 995,
+            "panels_up": 25,
+            "same": 48330,
+            "up": 673,
+            "worst": "-927/2048"
+          }
+        },
+        "usage": {
+          "active": 40,
+          "episodes": 13,
+          "openings": 18,
+          "periods": 16,
+          "probe": 34,
+          "stopped": 18,
+          "wire": 10730
+        }
+      },
+      "2_watch_4": {
+        "against_hard": {
+          "best": "14663/25600",
+          "delta": "130111/1509949440",
+          "different_arms": 733,
+          "different_first": 388,
+          "down": 102,
+          "panels_down": 3,
+          "panels_same": 1010,
+          "panels_up": 11,
+          "same": 48764,
+          "up": 286,
+          "worst": "-3869/7680"
+        },
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-11700281/2516582400",
+          "different_arms": 20622,
+          "different_first": 10159,
+          "down": 7920,
+          "panels_down": 333,
+          "panels_same": 655,
+          "panels_up": 36,
+          "same": 38993,
+          "up": 2239,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 44,
+          "active_rate": "11/256",
+          "descriptive": {
+            "drift": "78328829417/193273528320",
+            "drift_losses": 17,
+            "early": 18139,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "41325443/14745600",
+            "lowest": "-3017/102400",
+            "opportunities": 10069970,
+            "terminal": 0,
+            "triggered": 26166,
+            "within": "661685195/1207959552"
+          },
+          "over_random": "-62428471/7730941132800",
+          "random": "2918015287/7730941132800",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-254119481/30198988800",
+            "different_arms": 37966,
+            "different_first": 18592,
+            "down": 14640,
+            "panels_down": 608,
+            "panels_same": 360,
+            "panels_up": 56,
+            "same": 30560,
+            "up": 3952,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "14663/25600",
+            "delta": "309851/838860800",
+            "different_arms": 1590,
+            "different_first": 904,
+            "down": 173,
+            "panels_down": 5,
+            "panels_same": 992,
+            "panels_up": 27,
+            "same": 48248,
+            "up": 731,
+            "worst": "-927/2048"
+          }
+        },
+        "usage": {
+          "active": 44,
+          "episodes": 13,
+          "openings": 18,
+          "periods": 16,
+          "probe": 34,
+          "stopped": 18,
+          "wire": 11310
+        }
+      },
+      "2_watch_8": {
+        "against_hard": {
+          "best": "152881/307200",
+          "delta": "-3625579/30198988800",
+          "different_arms": 1311,
+          "different_first": 473,
+          "down": 304,
+          "panels_down": 16,
+          "panels_same": 1003,
+          "panels_up": 5,
+          "same": 48679,
+          "up": 169,
+          "worst": "-3869/7680"
+        },
+        "against_single_static": {
+          "best": "6873/10240",
+          "delta": "-6993647/1509949440",
+          "different_arms": 20574,
+          "different_first": 10111,
+          "down": 7872,
+          "panels_down": 332,
+          "panels_same": 656,
+          "panels_up": 36,
+          "same": 39041,
+          "up": 2239,
+          "worst": "-98923/153600"
+        },
+        "score": {
+          "active": 45,
+          "active_rate": "45/1024",
+          "descriptive": {
+            "drift": "391657474189/966367641600",
+            "drift_losses": 17,
+            "early": 18139,
+            "eligible": 14256,
+            "error_panels": 1,
+            "errors": 1,
+            "future": "41325443/14745600",
+            "lowest": "-3017/102400",
+            "opportunities": 10070229,
+            "terminal": 0,
+            "triggered": 26166,
+            "within": "16542660307/30198988800"
+          },
+          "over_random": "28174367/30923764531200",
+          "random": "265274117/687194767360",
+          "versus_all": {
+            "best": "103309/153600",
+            "delta": "-28176561/3355443200",
+            "different_arms": 37918,
+            "different_first": 18544,
+            "down": 14592,
+            "panels_down": 607,
+            "panels_same": 361,
+            "panels_up": 56,
+            "same": 30608,
+            "up": 3952,
+            "worst": "-2263/3200"
+          },
+          "versus_local": {
+            "best": "14663/25600",
+            "delta": "2921267/7549747200",
+            "different_arms": 1638,
+            "different_first": 952,
+            "down": 173,
+            "panels_down": 5,
+            "panels_same": 991,
+            "panels_up": 28,
+            "same": 48200,
+            "up": 779,
+            "worst": "-927/2048"
+          }
+        },
+        "usage": {
+          "active": 45,
+          "episodes": 13,
+          "openings": 18,
+          "periods": 16,
+          "probe": 34,
+          "stopped": 18,
+          "wire": 11455
+        }
+      }
+    },
+    "sizes": {
+      "1_hard_16": {
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "27865127/483183820800",
+          "different_arms": 135,
+          "different_first": 72,
+          "down": 41,
+          "panels_down": 8,
+          "panels_same": 1010,
+          "panels_up": 6,
+          "same": 49080,
+          "up": 31,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 16,
+          "active_rate": "1/64",
+          "descriptive": {
+            "drift": "2447531214577/5153960755200",
+            "drift_losses": 10,
+            "early": 18732,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "188528473/58982400",
+            "lowest": "0",
+            "opportunities": 10095984,
+            "terminal": 0,
+            "triggered": 25856,
+            "within": "99851523823/161061273600"
+          },
+          "over_random": "39212077/3435973836800",
+          "random": "-87425863/10307921510400",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "292993/536870912",
+            "different_arms": 2842,
+            "different_first": 1662,
+            "down": 1053,
+            "panels_down": 163,
+            "panels_same": 706,
+            "panels_up": 155,
+            "same": 47490,
+            "up": 609,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "31543/196608",
+            "delta": "472037/161061273600",
+            "different_arms": 36,
+            "different_first": 16,
+            "down": 5,
+            "panels_down": 2,
+            "panels_same": 1020,
+            "panels_up": 2,
+            "same": 49136,
+            "up": 11,
+            "worst": "-31707/204800"
+          }
+        },
+        "usage": {
+          "active": 16,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 13920
+        }
+      },
+      "1_hard_2": {
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "3306127/60397977600",
+          "different_arms": 167,
+          "different_first": 88,
+          "down": 52,
+          "panels_down": 10,
+          "panels_same": 1006,
+          "panels_up": 8,
+          "same": 49064,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 2,
+          "active_rate": "1/512",
+          "descriptive": {
+            "drift": "1223759830811/2576980377600",
+            "drift_losses": 10,
+            "early": 18731,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10095936,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "49925525893/80530636800"
+          },
+          "over_random": "87425863/82463372083200",
+          "random": "-87425863/82463372083200",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87425863/161061273600",
+            "different_arms": 2874,
+            "different_first": 1678,
+            "down": 1064,
+            "panels_down": 165,
+            "panels_same": 702,
+            "panels_up": 157,
+            "same": 47474,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 4,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 2,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 11890
+        }
+      },
+      "1_hard_4": {
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "645919/10737418240",
+          "different_arms": 161,
+          "different_first": 84,
+          "down": 48,
+          "panels_down": 9,
+          "panels_same": 1007,
+          "panels_up": 8,
+          "same": 49068,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 4,
+          "active_rate": "1/256",
+          "descriptive": {
+            "drift": "815847062927/1717986918400",
+            "drift_losses": 10,
+            "early": 18732,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10096022,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "299555772697/483183820800"
+          },
+          "over_random": "932316373/123695058124800",
+          "random": "-87425863/41231686041600",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "16555933/30198988800",
+            "different_arms": 2868,
+            "different_first": 1674,
+            "down": 1060,
+            "panels_down": 164,
+            "panels_same": 703,
+            "panels_up": 157,
+            "same": 47478,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "31543/196608",
+            "delta": "2617339/483183820800",
+            "different_arms": 10,
+            "different_first": 4,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1023,
+            "panels_up": 1,
+            "same": 49148,
+            "up": 4,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 4,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 12180
+        }
+      },
+      "1_hard_8": {
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "9326881/161061273600",
+          "different_arms": 148,
+          "different_first": 80,
+          "down": 46,
+          "panels_down": 9,
+          "panels_same": 1008,
+          "panels_up": 7,
+          "same": 49072,
+          "up": 34,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 8,
+          "active_rate": "1/128",
+          "descriptive": {
+            "drift": "7342596454679/15461882265600",
+            "drift_losses": 10,
+            "early": 18732,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "188528473/58982400",
+            "lowest": "0",
+            "opportunities": 10095988,
+            "terminal": 0,
+            "triggered": 25856,
+            "within": "59910937397/96636764160"
+          },
+          "over_random": "91665169/12369505812480",
+          "random": "-87425863/20615843020800",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "4122019/7549747200",
+            "different_arms": 2855,
+            "different_first": 1670,
+            "down": 1058,
+            "panels_down": 164,
+            "panels_same": 704,
+            "panels_up": 156,
+            "same": 47482,
+            "up": 612,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "31543/196608",
+            "delta": "1531627/483183820800",
+            "different_arms": 23,
+            "different_first": 8,
+            "down": 2,
+            "panels_down": 1,
+            "panels_same": 1022,
+            "panels_up": 1,
+            "same": 49144,
+            "up": 6,
+            "worst": "-31707/204800"
+          }
+        },
+        "usage": {
+          "active": 8,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 12760
+        }
+      },
+      "1_static": {
+        "against_single_static": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "score": {
+          "active": 58,
+          "active_rate": "29/512",
+          "descriptive": {
+            "drift": "3670963574797/7730941132800",
+            "drift_losses": 10,
+            "early": 18736,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "94245049/29491200",
+            "lowest": "0",
+            "opportunities": 10094959,
+            "terminal": 0,
+            "triggered": 25850,
+            "within": "149763353171/241591910400"
+          },
+          "over_random": "-5935846111/247390116249600",
+          "random": "-2535350027/82463372083200",
+          "versus_all": {
+            "best": "480877/409600",
+            "delta": "235828573/483183820800",
+            "different_arms": 2707,
+            "different_first": 1590,
+            "down": 1012,
+            "panels_down": 155,
+            "panels_same": 720,
+            "panels_up": 149,
+            "same": 47562,
+            "up": 578,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "59763/204800",
+            "delta": "-3306127/60397977600",
+            "different_arms": 171,
+            "different_first": 88,
+            "down": 36,
+            "panels_down": 8,
+            "panels_same": 1006,
+            "panels_up": 10,
+            "same": 49064,
+            "up": 52,
+            "worst": "-204157/153600"
+          }
+        },
+        "usage": {
+          "active": 58,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 0,
+          "wire": 20010
+        }
+      },
+      "1_watch_16": {
+        "against_hard": {
+          "best": "29093/393216",
+          "delta": "53207/161061273600",
+          "different_arms": 5,
+          "different_first": 3,
+          "down": 2,
+          "panels_down": 0,
+          "panels_same": 1023,
+          "panels_up": 1,
+          "same": 49149,
+          "up": 1,
+          "worst": "-1591/49152"
+        },
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "7006187/120795955200",
+          "different_arms": 140,
+          "different_first": 75,
+          "down": 43,
+          "panels_down": 8,
+          "panels_same": 1009,
+          "panels_up": 7,
+          "same": 49077,
+          "up": 32,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 10,
+          "active_rate": "5/512",
+          "descriptive": {
+            "drift": "3671298622199/7730941132800",
+            "drift_losses": 10,
+            "early": 18732,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "188528473/58982400",
+            "lowest": "0",
+            "opportunities": 10095991,
+            "terminal": 0,
+            "triggered": 25856,
+            "within": "3328385901/5368709120"
+          },
+          "over_random": "706054243/82463372083200",
+          "random": "-87425863/16492674416640",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87951107/161061273600",
+            "different_arms": 2847,
+            "different_first": 1665,
+            "down": 1055,
+            "panels_down": 163,
+            "panels_same": 705,
+            "panels_up": 156,
+            "same": 47487,
+            "up": 610,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "31543/196608",
+            "delta": "131311/40265318400",
+            "different_arms": 31,
+            "different_first": 13,
+            "down": 4,
+            "panels_down": 1,
+            "panels_same": 1021,
+            "panels_up": 2,
+            "same": 49139,
+            "up": 9,
+            "worst": "-31707/204800"
+          }
+        },
+        "usage": {
+          "active": 10,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 13050
+        }
+      },
+      "1_watch_2": {
+        "against_hard": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 3,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "3306127/60397977600",
+          "different_arms": 170,
+          "different_first": 88,
+          "down": 52,
+          "panels_down": 10,
+          "panels_same": 1006,
+          "panels_up": 8,
+          "same": 49064,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 1,
+          "active_rate": "1/1024",
+          "descriptive": {
+            "drift": "1223759830811/2576980377600",
+            "drift_losses": 10,
+            "early": 18731,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10095936,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "49925525893/80530636800"
+          },
+          "over_random": "87425863/164926744166400",
+          "random": "-87425863/164926744166400",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87425863/161061273600",
+            "different_arms": 2877,
+            "different_first": 1678,
+            "down": 1064,
+            "panels_down": 165,
+            "panels_same": 702,
+            "panels_up": 157,
+            "same": 47474,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 1,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 1,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 11745
+        }
+      },
+      "1_watch_4": {
+        "against_hard": {
+          "best": "0",
+          "delta": "-2617339/483183820800",
+          "different_arms": 6,
+          "different_first": 4,
+          "down": 4,
+          "panels_down": 1,
+          "panels_same": 1023,
+          "panels_up": 0,
+          "same": 49148,
+          "up": 0,
+          "worst": "-31543/196608"
+        },
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "3306127/60397977600",
+          "different_arms": 167,
+          "different_first": 88,
+          "down": 52,
+          "panels_down": 10,
+          "panels_same": 1006,
+          "panels_up": 8,
+          "same": 49064,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 2,
+          "active_rate": "1/512",
+          "descriptive": {
+            "drift": "1223759830811/2576980377600",
+            "drift_losses": 10,
+            "early": 18731,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10095936,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "49925525893/80530636800"
+          },
+          "over_random": "87425863/82463372083200",
+          "random": "-87425863/82463372083200",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87425863/161061273600",
+            "different_arms": 2874,
+            "different_first": 1678,
+            "down": 1064,
+            "panels_down": 165,
+            "panels_same": 702,
+            "panels_up": 157,
+            "same": 47474,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 4,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 2,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 11890
+        }
+      },
+      "1_watch_8": {
+        "against_hard": {
+          "best": "31707/204800",
+          "delta": "22619/10066329600",
+          "different_arms": 13,
+          "different_first": 4,
+          "down": 2,
+          "panels_down": 0,
+          "panels_same": 1023,
+          "panels_up": 1,
+          "same": 49148,
+          "up": 2,
+          "worst": "-693/20480"
+        },
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "645919/10737418240",
+          "different_arms": 161,
+          "different_first": 84,
+          "down": 48,
+          "panels_down": 9,
+          "panels_same": 1007,
+          "panels_up": 8,
+          "same": 49068,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 4,
+          "active_rate": "1/256",
+          "descriptive": {
+            "drift": "815847062927/1717986918400",
+            "drift_losses": 10,
+            "early": 18732,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10096022,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "299555772697/483183820800"
+          },
+          "over_random": "932316373/123695058124800",
+          "random": "-87425863/41231686041600",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "16555933/30198988800",
+            "different_arms": 2868,
+            "different_first": 1674,
+            "down": 1060,
+            "panels_down": 164,
+            "panels_same": 703,
+            "panels_up": 157,
+            "same": 47478,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "31543/196608",
+            "delta": "2617339/483183820800",
+            "different_arms": 10,
+            "different_first": 4,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1023,
+            "panels_up": 1,
+            "same": 49148,
+            "up": 4,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 4,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 80,
+          "stopped": 1,
+          "wire": 12180
+        }
+      },
+      "2_hard_16": {
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "9326881/161061273600",
+          "different_arms": 148,
+          "different_first": 80,
+          "down": 46,
+          "panels_down": 9,
+          "panels_same": 1008,
+          "panels_up": 7,
+          "same": 49072,
+          "up": 34,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 8,
+          "active_rate": "1/128",
+          "descriptive": {
+            "drift": "7342596454679/15461882265600",
+            "drift_losses": 10,
+            "early": 18732,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "188528473/58982400",
+            "lowest": "0",
+            "opportunities": 10095988,
+            "terminal": 0,
+            "triggered": 25856,
+            "within": "59910937397/96636764160"
+          },
+          "over_random": "91665169/12369505812480",
+          "random": "-87425863/20615843020800",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "4122019/7549747200",
+            "different_arms": 2855,
+            "different_first": 1670,
+            "down": 1058,
+            "panels_down": 164,
+            "panels_same": 704,
+            "panels_up": 156,
+            "same": 47482,
+            "up": 612,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "31543/196608",
+            "delta": "1531627/483183820800",
+            "different_arms": 23,
+            "different_first": 8,
+            "down": 2,
+            "panels_down": 1,
+            "panels_same": 1022,
+            "panels_up": 1,
+            "same": 49144,
+            "up": 6,
+            "worst": "-31707/204800"
+          }
+        },
+        "usage": {
+          "active": 8,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 173,
+          "stopped": 1,
+          "wire": 26245
+        }
+      },
+      "2_hard_2": {
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "3306127/60397977600",
+          "different_arms": 170,
+          "different_first": 88,
+          "down": 52,
+          "panels_down": 10,
+          "panels_same": 1006,
+          "panels_up": 8,
+          "same": 49064,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 1,
+          "active_rate": "1/1024",
+          "descriptive": {
+            "drift": "1223759830811/2576980377600",
+            "drift_losses": 10,
+            "early": 18731,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10095936,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "49925525893/80530636800"
+          },
+          "over_random": "87425863/164926744166400",
+          "random": "-87425863/164926744166400",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87425863/161061273600",
+            "different_arms": 2877,
+            "different_first": 1678,
+            "down": 1064,
+            "panels_down": 165,
+            "panels_same": 702,
+            "panels_up": 157,
+            "same": 47474,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 1,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 1,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 173,
+          "stopped": 1,
+          "wire": 25230
+        }
+      },
+      "2_hard_4": {
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "3306127/60397977600",
+          "different_arms": 167,
+          "different_first": 88,
+          "down": 52,
+          "panels_down": 10,
+          "panels_same": 1006,
+          "panels_up": 8,
+          "same": 49064,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 2,
+          "active_rate": "1/512",
+          "descriptive": {
+            "drift": "1223759830811/2576980377600",
+            "drift_losses": 10,
+            "early": 18731,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10095936,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "49925525893/80530636800"
+          },
+          "over_random": "87425863/82463372083200",
+          "random": "-87425863/82463372083200",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87425863/161061273600",
+            "different_arms": 2874,
+            "different_first": 1678,
+            "down": 1064,
+            "panels_down": 165,
+            "panels_same": 702,
+            "panels_up": 157,
+            "same": 47474,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 4,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 2,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 173,
+          "stopped": 1,
+          "wire": 25375
+        }
+      },
+      "2_hard_8": {
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "645919/10737418240",
+          "different_arms": 161,
+          "different_first": 84,
+          "down": 48,
+          "panels_down": 9,
+          "panels_same": 1007,
+          "panels_up": 8,
+          "same": 49068,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 4,
+          "active_rate": "1/256",
+          "descriptive": {
+            "drift": "815847062927/1717986918400",
+            "drift_losses": 10,
+            "early": 18732,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10096022,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "299555772697/483183820800"
+          },
+          "over_random": "932316373/123695058124800",
+          "random": "-87425863/41231686041600",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "16555933/30198988800",
+            "different_arms": 2868,
+            "different_first": 1674,
+            "down": 1060,
+            "panels_down": 164,
+            "panels_same": 703,
+            "panels_up": 157,
+            "same": 47478,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "31543/196608",
+            "delta": "2617339/483183820800",
+            "different_arms": 10,
+            "different_first": 4,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1023,
+            "panels_up": 1,
+            "same": 49148,
+            "up": 4,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 4,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 173,
+          "stopped": 1,
+          "wire": 25665
+        }
+      },
+      "2_static": {
+        "against_single_static": {
+          "best": "33173/61440",
+          "delta": "2213261/161061273600",
+          "different_arms": 96,
+          "different_first": 44,
+          "down": 26,
+          "panels_down": 7,
+          "panels_same": 1012,
+          "panels_up": 5,
+          "same": 49108,
+          "up": 18,
+          "worst": "-51261/204800"
+        },
+        "score": {
+          "active": 26,
+          "active_rate": "13/512",
+          "descriptive": {
+            "drift": "7342077154387/15461882265600",
+            "drift_losses": 10,
+            "early": 18729,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "188509697/58982400",
+            "lowest": "0",
+            "opportunities": 10095249,
+            "terminal": 0,
+            "triggered": 25853,
+            "within": "11981333845/19327352832"
+          },
+          "over_random": "-6732718639/247390116249600",
+          "random": "-1136536219/82463372083200",
+          "versus_all": {
+            "best": "480877/409600",
+            "delta": "60617089/120795955200",
+            "different_arms": 2803,
+            "different_first": 1634,
+            "down": 1038,
+            "panels_down": 162,
+            "panels_same": 708,
+            "panels_up": 154,
+            "same": 47518,
+            "up": 596,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "59763/204800",
+            "delta": "-19809233/483183820800",
+            "different_arms": 75,
+            "different_first": 44,
+            "down": 18,
+            "panels_down": 3,
+            "panels_same": 1018,
+            "panels_up": 3,
+            "same": 49108,
+            "up": 26,
+            "worst": "-204157/153600"
+          }
+        },
+        "usage": {
+          "active": 26,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 173,
+          "stopped": 0,
+          "wire": 28855
+        }
+      },
+      "2_watch_16": {
+        "against_hard": {
+          "best": "11641/614400",
+          "delta": "8821/96636764160",
+          "different_arms": 8,
+          "different_first": 5,
+          "down": 2,
+          "panels_down": 0,
+          "panels_same": 1023,
+          "panels_up": 1,
+          "same": 49147,
+          "up": 3,
+          "worst": "-255/16384"
+        },
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "7006187/120795955200",
+          "different_arms": 140,
+          "different_first": 75,
+          "down": 43,
+          "panels_down": 8,
+          "panels_same": 1009,
+          "panels_up": 7,
+          "same": 49077,
+          "up": 32,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 9,
+          "active_rate": "9/1024",
+          "descriptive": {
+            "drift": "3671298622199/7730941132800",
+            "drift_losses": 10,
+            "early": 18732,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "188528473/58982400",
+            "lowest": "0",
+            "opportunities": 10095991,
+            "terminal": 0,
+            "triggered": 25856,
+            "within": "3328385901/5368709120"
+          },
+          "over_random": "1324682623/164926744166400",
+          "random": "-262277589/54975581388800",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87951107/161061273600",
+            "different_arms": 2847,
+            "different_first": 1665,
+            "down": 1055,
+            "panels_down": 163,
+            "panels_same": 705,
+            "panels_up": 156,
+            "same": 47487,
+            "up": 610,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "31543/196608",
+            "delta": "131311/40265318400",
+            "different_arms": 31,
+            "different_first": 13,
+            "down": 4,
+            "panels_down": 1,
+            "panels_same": 1021,
+            "panels_up": 2,
+            "same": 49139,
+            "up": 9,
+            "worst": "-31707/204800"
+          }
+        },
+        "usage": {
+          "active": 9,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 173,
+          "stopped": 1,
+          "wire": 26390
+        }
+      },
+      "2_watch_2": {
+        "against_hard": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "3306127/60397977600",
+          "different_arms": 170,
+          "different_first": 88,
+          "down": 52,
+          "panels_down": 10,
+          "panels_same": 1006,
+          "panels_up": 8,
+          "same": 49064,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 1,
+          "active_rate": "1/1024",
+          "descriptive": {
+            "drift": "1223759830811/2576980377600",
+            "drift_losses": 10,
+            "early": 18731,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10095936,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "49925525893/80530636800"
+          },
+          "over_random": "87425863/164926744166400",
+          "random": "-87425863/164926744166400",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87425863/161061273600",
+            "different_arms": 2877,
+            "different_first": 1678,
+            "down": 1064,
+            "panels_down": 165,
+            "panels_same": 702,
+            "panels_up": 157,
+            "same": 47474,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 1,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 1,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 173,
+          "stopped": 1,
+          "wire": 25230
+        }
+      },
+      "2_watch_4": {
+        "against_hard": {
+          "best": "0",
+          "delta": "0",
+          "different_arms": 0,
+          "different_first": 0,
+          "down": 0,
+          "panels_down": 0,
+          "panels_same": 1024,
+          "panels_up": 0,
+          "same": 49152,
+          "up": 0,
+          "worst": "0"
+        },
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "3306127/60397977600",
+          "different_arms": 167,
+          "different_first": 88,
+          "down": 52,
+          "panels_down": 10,
+          "panels_same": 1006,
+          "panels_up": 8,
+          "same": 49064,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 2,
+          "active_rate": "1/512",
+          "descriptive": {
+            "drift": "1223759830811/2576980377600",
+            "drift_losses": 10,
+            "early": 18731,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10095936,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "49925525893/80530636800"
+          },
+          "over_random": "87425863/82463372083200",
+          "random": "-87425863/82463372083200",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87425863/161061273600",
+            "different_arms": 2874,
+            "different_first": 1678,
+            "down": 1064,
+            "panels_down": 165,
+            "panels_same": 702,
+            "panels_up": 157,
+            "same": 47474,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 4,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 2,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 173,
+          "stopped": 1,
+          "wire": 25375
+        }
+      },
+      "2_watch_8": {
+        "against_hard": {
+          "best": "0",
+          "delta": "-2617339/483183820800",
+          "different_arms": 6,
+          "different_first": 4,
+          "down": 4,
+          "panels_down": 1,
+          "panels_same": 1023,
+          "panels_up": 0,
+          "same": 49148,
+          "up": 0,
+          "worst": "-31543/196608"
+        },
+        "against_single_static": {
+          "best": "204157/153600",
+          "delta": "3306127/60397977600",
+          "different_arms": 167,
+          "different_first": 88,
+          "down": 52,
+          "panels_down": 10,
+          "panels_same": 1006,
+          "panels_up": 8,
+          "same": 49064,
+          "up": 36,
+          "worst": "-59763/204800"
+        },
+        "score": {
+          "active": 3,
+          "active_rate": "3/1024",
+          "descriptive": {
+            "drift": "1223759830811/2576980377600",
+            "drift_losses": 10,
+            "early": 18731,
+            "eligible": 4999,
+            "error_panels": 0,
+            "errors": 0,
+            "future": "18853579/5898240",
+            "lowest": "0",
+            "opportunities": 10095936,
+            "terminal": 0,
+            "triggered": 25857,
+            "within": "49925525893/80530636800"
+          },
+          "over_random": "87425863/54975581388800",
+          "random": "-87425863/54975581388800",
+          "versus_all": {
+            "best": "204157/153600",
+            "delta": "87425863/161061273600",
+            "different_arms": 2874,
+            "different_first": 1678,
+            "down": 1064,
+            "panels_down": 165,
+            "panels_same": 702,
+            "panels_up": 157,
+            "same": 47474,
+            "up": 614,
+            "worst": "-33575/32768"
+          },
+          "versus_local": {
+            "best": "0",
+            "delta": "0",
+            "different_arms": 4,
+            "different_first": 0,
+            "down": 0,
+            "panels_down": 0,
+            "panels_same": 1024,
+            "panels_up": 0,
+            "same": 49152,
+            "up": 0,
+            "worst": "0"
+          }
+        },
+        "usage": {
+          "active": 3,
+          "episodes": 1,
+          "openings": 1,
+          "periods": 16,
+          "probe": 173,
+          "stopped": 1,
+          "wire": 25520
+        }
+      }
+    }
+  },
+  "settings": {
+    "1_hard_16": {
+      "body": {
+        "bytes": 59861,
+        "digest": "9dfec0c223cf578485cfe2cf84f5394d8ffad6879d5417372a753a5039840d9a",
+        "zlib": 26592
+      },
+      "config": "10004001",
+      "demands": "5169644936d7bb2d3a7ad4beb9906632d2086325d92b087a316d453b20b9d4b2"
+    },
+    "1_hard_2": {
+      "body": {
+        "bytes": 59861,
+        "digest": "14e9aff4574c203d8a2f0bb0d61ebd83a600fc7f5c9b455e7341ed7cee705782",
+        "zlib": 26592
+      },
+      "config": "02004001",
+      "demands": "ae6295e69987d906845d706857143bdb6df86d66819d6f3a9d58c2ec2515bd04"
+    },
+    "1_hard_4": {
+      "body": {
+        "bytes": 59861,
+        "digest": "0872a3dfcba9b3eed61c4ee089e31fe91e56e6a9149a40a8b24f9f37e305d0aa",
+        "zlib": 26592
+      },
+      "config": "04004001",
+      "demands": "ca1d3a97b357026fab13baf454888d1aa69da2d7f029e3c6c5135efe51d017aa"
+    },
+    "1_hard_8": {
+      "body": {
+        "bytes": 59861,
+        "digest": "a49964429e7d46c338057f0de35199e21b70f63ce4cc15815ad88ad9f8cb1b52",
+        "zlib": 26593
+      },
+      "config": "08004001",
+      "demands": "387b177ca25270e838d0be1b00bb4fa29aea374e4f79d893251717cd7c41136e"
+    },
+    "1_static": {
+      "body": {
+        "bytes": 59861,
+        "digest": "5cf7f3cfd0feba148aabb52c6af3aa7e44edc4d8bc12421f462fc58eb5dded02",
+        "zlib": 26592
+      },
+      "config": "00004000",
+      "demands": "2aea3ed0224aa2d07d114dadc9eba45fb15ee277ef9bbb72287a6dd926294f0f"
+    },
+    "1_watch_16": {
+      "body": {
+        "bytes": 59861,
+        "digest": "f07bfe35cf0c62cd72ef29084b18428782a7409cdb7daeea60b81eccac55b86b",
+        "zlib": 26593
+      },
+      "config": "97044002",
+      "demands": "b21972a1ac76869f80d88e39145138a7309d6bc0065bcc00d9ae338ae0dcd84b"
+    },
+    "1_watch_2": {
+      "body": {
+        "bytes": 59861,
+        "digest": "fdbc22402adf8c7ceb405ed7846578b64f79cb594abb227aa5488dfc9110e42f",
+        "zlib": 26592
+      },
+      "config": "6d004002",
+      "demands": "b4dd731535cca1fb172f1f69e82a78f84c447fe08c061740e797cccf9a09ef49"
+    },
+    "1_watch_4": {
+      "body": {
+        "bytes": 59861,
+        "digest": "a761593de524b7dc52d0adf77b5e4749c67bca70083dafd9e5a21b8d55b6a572",
+        "zlib": 26593
+      },
+      "config": "07014002",
+      "demands": "fc4cdd7749017325583f189879d8f463bc612d07fffadd2d2c301b87d1ef88cf"
+    },
+    "1_watch_8": {
+      "body": {
+        "bytes": 59861,
+        "digest": "40a02ef8fc55649a1c0343eb50506a0159526a881bb6f9b7bca3c93a9ec0622b",
+        "zlib": 26593
+      },
+      "config": "3b024002",
+      "demands": "b8e443b87f7881513c61573b8cc6dc360d3b951cee52452c6307ca17b9c1a78c"
+    },
+    "2_hard_16": {
+      "body": {
+        "bytes": 59861,
+        "digest": "3659908f8ae48a1c5f31139f47b80b4970ad33d011f6d1526f886944392873d8",
+        "zlib": 26593
+      },
+      "config": "08002001",
+      "demands": "ad02f7915496598284cbe25676675d097315777d77607fd984a61f64574ef085"
+    },
+    "2_hard_2": {
+      "body": {
+        "bytes": 59861,
+        "digest": "d1d77ed6a9fd6537e3508a882de80ea48bbc1692e1577c088c42a9674a983694",
+        "zlib": 26592
+      },
+      "config": "01002001",
+      "demands": "24e8aace77721607294652c7191c1422ccace2afdcb6d81a41f6cacb475771a6"
+    },
+    "2_hard_4": {
+      "body": {
+        "bytes": 59861,
+        "digest": "8d412d3d6ebfcb82d782dc710a2a4706c3c2f5cc0b2e877aade1433805e082af",
+        "zlib": 26592
+      },
+      "config": "02002001",
+      "demands": "5cc7c93da8174faacd9cf4b8f4ae41d811e0db1364e4d22173854b2e96c1577a"
+    },
+    "2_hard_8": {
+      "body": {
+        "bytes": 59861,
+        "digest": "d2540c164ceb6959949038ebe17934b9d59d739e808cddcfb294aa739ec7821d",
+        "zlib": 26592
+      },
+      "config": "04002001",
+      "demands": "3e964cd17ff1c7328c3d0ae90881fb310e7807695f69d60d9e268c7381a36300"
+    },
+    "2_static": {
+      "body": {
+        "bytes": 59861,
+        "digest": "ca20a7344941b278511dcd228e34e785154a8cba46ad372e476bb1ac5fa4cbe8",
+        "zlib": 26592
+      },
+      "config": "00002000",
+      "demands": "20efa5844f5c88f30f0859b2afb911a331422953e88cb838171ea2a9fd65e33a"
+    },
+    "2_watch_16": {
+      "body": {
+        "bytes": 59861,
+        "digest": "d5a426d7fc08562d8ee34f786163e9f7c10399b35337eda4f09d73563aa3914b",
+        "zlib": 26593
+      },
+      "config": "83042002",
+      "demands": "7826b0c0ab3c9ffed9cc236a74bec61ec57143197ba7bc41452e364e2638a49a"
+    },
+    "2_watch_2": {
+      "body": {
+        "bytes": 59861,
+        "digest": "09dd50ec87db4bad1c0ea9125ffaada8dceb3a3c19e2b76c4cde487d2bfd906c",
+        "zlib": 26593
+      },
+      "config": "68002002",
+      "demands": "ab1d7bda1ef05d7a3f3e4312e3a2bb5ed1669e5ce96630a2f37f661340bde916"
+    },
+    "2_watch_4": {
+      "body": {
+        "bytes": 59861,
+        "digest": "b8598e6284a42469bec8e789c20568f3684c0e63ab5a5d59bb9e94be321b46c8",
+        "zlib": 26592
+      },
+      "config": "00012002",
+      "demands": "f783824b2c029cbd291df984274c117cae116e2da578cee5c1a247af103441b1"
+    },
+    "2_watch_8": {
+      "body": {
+        "bytes": 59861,
+        "digest": "55a3bb47b9c5fc53ad2ac26b4d5eb0aa25915a02cc54da2e7754249064c3cf91",
+        "zlib": 26592
+      },
+      "config": "2e022002",
+      "demands": "8dbe880739e3b48e699ffae19fe684e921717348a34d87528663b90a175fdc7f"
+    }
+  }
+}
