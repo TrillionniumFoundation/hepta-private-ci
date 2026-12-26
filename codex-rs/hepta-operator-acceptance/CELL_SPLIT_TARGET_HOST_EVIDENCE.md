@@ -88,12 +88,17 @@ base64. Private keys never belong in the policy file. The embedded public keys
 inside the evidence envelope are checked against this policy and are not
 trusted on their own.
 
+The digest argument is an independently provisioned SHA-256 pin for the exact
+policy bytes. The file-only loader refuses admission without that external pin;
+a digest computed from the same untrusted file is not a deployment authority.
+
 Verify an evidence file without storing it:
 
 ```text
 hepta-operator-acceptance target-host-evidence verify \
   /absolute/path/target-host-evidence.json \
-  /absolute/path/target-host-trust-policy.json
+  /absolute/path/target-host-trust-policy.json \
+  <externally-pinned-policy-sha256>
 ```
 
 `ingest` is an alias for `verify`. Evidence can also be streamed over stdin:
@@ -101,7 +106,8 @@ hepta-operator-acceptance target-host-evidence verify \
 ```text
 cat /absolute/path/target-host-evidence.json | \
   hepta-operator-acceptance target-host-evidence ingest - \
-  /absolute/path/target-host-trust-policy.json
+  /absolute/path/target-host-trust-policy.json \
+  <externally-pinned-policy-sha256>
 ```
 
 Verify and durably store the exact canonical signed envelope:
@@ -110,13 +116,16 @@ Verify and durably store the exact canonical signed envelope:
 hepta-operator-acceptance target-host-evidence store \
   /absolute/path/target-host-evidence.json \
   /absolute/path/target-host-trust-policy.json \
+  <externally-pinned-policy-sha256> \
   /absolute/path/verified-target-host-evidence.json
 ```
 
 The command first verifies the complete lifecycle, signatures, hash chain,
-resource measurements, and trust policy. It then performs a private atomic
-replace and reopens the stored bytes during the write path. A failed
-verification never writes a production receipt. The command does not create
+resource measurements, and trust policy. It then publishes a private create-only
+original witness. Repeating the exact same canonical bytes is idempotent; a
+different signed report cannot replace an existing witness path. Existing bytes
+are securely reread before an idempotent result. A failed verification never
+writes a production receipt. The command does not create
 host or observer signatures, infer hardware counters, execute CNS cutover,
 simulate power loss, or convert a source-simulation report into production
 evidence. The JSON printed on success is the verifier-issued
