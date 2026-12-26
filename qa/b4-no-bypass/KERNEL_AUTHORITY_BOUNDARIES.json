@@ -471,7 +471,9 @@
         "AuthorityLeaseRegistry\\s*::\\s*open_state_dir_with_clock\\s*\\(",
         "AuthorityLeaseRegistry\\s*::\\s*open_state_dir_with_trust\\s*\\("
       ],
-      "allowedCallers": []
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/objective_memory_canonical_generation_authority.rs"
+      ]
     },
     {
       "id": "authority_lease_put",
@@ -481,7 +483,10 @@
         "\\.\\s*put_lease\\s*\\(",
         "AuthorityLeaseRegistry\\s*::\\s*put_lease\\s*\\("
       ],
-      "allowedCallers": []
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/generation_memory_authority.rs",
+        "codex-rs/hepta-agentd/src/objective_memory_classification.rs"
+      ]
     },
     {
       "id": "authority_lease_revoke",
