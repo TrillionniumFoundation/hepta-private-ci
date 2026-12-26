@@ -1,0 +1,651 @@
+{
+  "cell_bytes": 708952,
+  "elapsed_ns": 28328294872,
+  "lifecycle": {
+    "accepted_training": 3,
+    "actions": [
+      "S",
+      "D",
+      "D",
+      "S",
+      "D"
+    ],
+    "active": {
+      "journal": 3980,
+      "witness": 784
+    },
+    "after_one": {
+      "journal": 3980,
+      "witness": 784
+    },
+    "duplicate_added": 0,
+    "elapsed_ns": 1631688796,
+    "fresh_control": {
+      "from_cell": 175,
+      "hits": 0,
+      "inferred": 3,
+      "rust_ns": 59259278,
+      "rust_processes": 1,
+      "to_cell": 110
+    },
+    "local_counts": {
+      "from_cell": 1952,
+      "from_reader": 952,
+      "from_teacher": 275,
+      "hits": 18,
+      "inferred": 11,
+      "reader_processes": 3,
+      "reopen_ns": 794515946,
+      "rust_ns": 238544838,
+      "rust_processes": 11,
+      "teacher_ns": 4496112,
+      "teacher_processes": 3,
+      "to_cell": 1217,
+      "to_reader": 1380,
+      "to_teacher": 49
+    },
+    "old_files_retained": true,
+    "reads": [
+      2,
+      1,
+      2,
+      1
+    ],
+    "restart_hits": 3,
+    "restart_inferences": 0,
+    "retained_checkpoint_equal": true
+  },
+  "sdk": "0.28.0",
+  "side0": {
+    "after_cell": {
+      "owner.sqlite": 184320
+    },
+    "after_cold": {
+      "owner.sqlite": 163840
+    },
+    "cell_effect": {
+      "D": {
+        "equal": 264,
+        "extra": 0,
+        "saved": 0
+      },
+      "S": {
+        "equal": 152,
+        "extra": 58,
+        "saved": 54
+      },
+      "cell": {
+        "equal": 264,
+        "extra": 0,
+        "saved": 0
+      },
+      "cold": {
+        "equal": 152,
+        "extra": 58,
+        "saved": 54
+      },
+      "majority": {
+        "equal": 264,
+        "extra": 0,
+        "saved": 0
+      }
+    },
+    "controls": {
+      "D": {
+        "action": "D",
+        "calls": 460,
+        "found": 126,
+        "host_cpu_ns": 1186402909,
+        "one": 68,
+        "service_ns": 1250285431,
+        "tasks": 264,
+        "whole_host_cpu_ns": 1187031616,
+        "whole_ns": 1578328702,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 50255,
+            "activate_ns": 263723630,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 12162,
+            "close_ns": 94427,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 460,
+            "search_cpu_ns": 6243933,
+            "search_ns": 41189407,
+            "search_received": 920,
+            "search_sent": 47380
+          },
+          "service": {
+            "cpu_load_ns": 40230118,
+            "cpu_ns": 27361011,
+            "load_ns": 49025366,
+            "ns": 28471731,
+            "received": 47467,
+            "requests": 460,
+            "sent": 922
+          }
+        }
+      },
+      "S": {
+        "action": "S",
+        "calls": 456,
+        "found": 126,
+        "host_cpu_ns": 1238677192,
+        "one": 72,
+        "service_ns": 1307371889,
+        "tasks": 264,
+        "whole_host_cpu_ns": 1239609597,
+        "whole_ns": 1654774451,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 413614,
+            "activate_ns": 282884928,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 9147,
+            "close_ns": 60303,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 456,
+            "search_cpu_ns": 6746905,
+            "search_ns": 48898493,
+            "search_received": 912,
+            "search_sent": 46968
+          },
+          "service": {
+            "cpu_load_ns": 44223654,
+            "cpu_ns": 34237200,
+            "load_ns": 50412315,
+            "ns": 35076051,
+            "received": 47055,
+            "requests": 456,
+            "sent": 914
+          }
+        }
+      },
+      "cell": {
+        "action": "D",
+        "calls": 460,
+        "found": 126,
+        "host_cpu_ns": 1705968112,
+        "one": 68,
+        "service_ns": 3086828628,
+        "tasks": 264,
+        "whole_host_cpu_ns": 1706427821,
+        "whole_ns": 3349384544,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 33532,
+            "activate_ns": 198671459,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 12053,
+            "close_ns": 81673,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 460,
+            "search_cpu_ns": 7238526,
+            "search_ns": 62678773,
+            "search_received": 920,
+            "search_sent": 47380
+          },
+          "service": {
+            "cpu_load_ns": 31093635,
+            "cpu_ns": 43249514,
+            "load_ns": 31092472,
+            "ns": 43627175,
+            "received": 47467,
+            "requests": 460,
+            "sent": 922
+          }
+        }
+      },
+      "cold": {
+        "action": "S",
+        "calls": 456,
+        "found": 126,
+        "host_cpu_ns": 1643200517,
+        "one": 72,
+        "service_ns": 3043830376,
+        "tasks": 264,
+        "whole_host_cpu_ns": 1643675467,
+        "whole_ns": 3305210007,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 47840,
+            "activate_ns": 229340252,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 6953,
+            "close_ns": 52037,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 456,
+            "search_cpu_ns": 6948966,
+            "search_ns": 54654405,
+            "search_received": 912,
+            "search_sent": 46968
+          },
+          "service": {
+            "cpu_load_ns": 34445580,
+            "cpu_ns": 37298143,
+            "load_ns": 46200034,
+            "ns": 38064260,
+            "received": 47055,
+            "requests": 456,
+            "sent": 914
+          }
+        }
+      },
+      "majority": {
+        "action": "D",
+        "calls": 460,
+        "found": 126,
+        "host_cpu_ns": 1287132514,
+        "one": 68,
+        "service_ns": 1347583142,
+        "tasks": 264,
+        "whole_host_cpu_ns": 1287717909,
+        "whole_ns": 1631421616,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 118842,
+            "activate_ns": 251927455,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 6994,
+            "close_ns": 44393,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 460,
+            "search_cpu_ns": 6205264,
+            "search_ns": 40782728,
+            "search_received": 920,
+            "search_sent": 47380
+          },
+          "service": {
+            "cpu_load_ns": 41453275,
+            "cpu_ns": 28364347,
+            "load_ns": 41786741,
+            "ns": 28671496,
+            "received": 47467,
+            "requests": 460,
+            "sent": 922
+          }
+        }
+      }
+    },
+    "reset_native": {
+      "from_cell": 187,
+      "hits": 0,
+      "inferred": 1,
+      "rust_ns": 19998379,
+      "rust_processes": 1,
+      "to_cell": 109
+    },
+    "teacher": {
+      "calls": 26,
+      "changes": 1,
+      "durable": {
+        "journal": 43476,
+        "witness": 7504
+      },
+      "found": 14,
+      "host_cpu_ns": 216065568,
+      "host_files": {
+        "owner.sqlite": 163840
+      },
+      "include_grant_ns": 3859494670,
+      "native": {
+        "from_cell": 3300,
+        "from_reader": 320,
+        "from_teacher": 1466,
+        "hits": 289,
+        "inferred": 33,
+        "reader_processes": 1,
+        "reopen_ns": 251926279,
+        "rust_ns": 1613821085,
+        "rust_processes": 18,
+        "teacher_ns": 23762756,
+        "teacher_processes": 16,
+        "to_cell": 2117,
+        "to_reader": 469,
+        "to_teacher": 260
+      },
+      "one": 6,
+      "service_ns": 3566780402,
+      "tasks": 16,
+      "votes": {
+        "D": 10,
+        "S": 6
+      },
+      "whole_host_cpu_ns": 216488209,
+      "whole_ns": 3832562466,
+      "wire": {
+        "host": {
+          "activate_cpu_ns": 50605,
+          "activate_ns": 233835367,
+          "activate_received": 2,
+          "activate_sent": 85,
+          "close_cpu_ns": 19617,
+          "close_ns": 105709,
+          "close_received": 114,
+          "close_sent": 2,
+          "requests": 26,
+          "search_cpu_ns": 416228,
+          "search_ns": 3921473,
+          "search_received": 52,
+          "search_sent": 2678
+        },
+        "service": {
+          "cpu_load_ns": 34156830,
+          "cpu_ns": 2748029,
+          "load_ns": 67706306,
+          "ns": 2764507,
+          "received": 2765,
+          "requests": 26,
+          "sent": 54
+        }
+      }
+    }
+  },
+  "side1": {
+    "after_cell": {
+      "owner.sqlite": 184320
+    },
+    "after_cold": {
+      "owner.sqlite": 167936
+    },
+    "cell_effect": {
+      "D": {
+        "equal": 264,
+        "extra": 0,
+        "saved": 0
+      },
+      "S": {
+        "equal": 143,
+        "extra": 62,
+        "saved": 59
+      },
+      "cell": {
+        "equal": 264,
+        "extra": 0,
+        "saved": 0
+      },
+      "cold": {
+        "equal": 143,
+        "extra": 62,
+        "saved": 59
+      },
+      "majority": {
+        "equal": 264,
+        "extra": 0,
+        "saved": 0
+      }
+    },
+    "controls": {
+      "D": {
+        "action": "D",
+        "calls": 444,
+        "found": 146,
+        "host_cpu_ns": 966325824,
+        "one": 84,
+        "service_ns": 987569749,
+        "tasks": 264,
+        "whole_host_cpu_ns": 966777057,
+        "whole_ns": 1207011966,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 37599,
+            "activate_ns": 187466781,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 6893,
+            "close_ns": 46958,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 444,
+            "search_cpu_ns": 4039280,
+            "search_ns": 24251262,
+            "search_received": 888,
+            "search_sent": 45732
+          },
+          "service": {
+            "cpu_load_ns": 33618520,
+            "cpu_ns": 15541377,
+            "load_ns": 33646135,
+            "ns": 15551268,
+            "received": 45819,
+            "requests": 444,
+            "sent": 890
+          }
+        }
+      },
+      "S": {
+        "action": "S",
+        "calls": 441,
+        "found": 146,
+        "host_cpu_ns": 901790383,
+        "one": 87,
+        "service_ns": 929883687,
+        "tasks": 264,
+        "whole_host_cpu_ns": 902199458,
+        "whole_ns": 1148841558,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 42920,
+            "activate_ns": 186751824,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 8786,
+            "close_ns": 75752,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 441,
+            "search_cpu_ns": 4051463,
+            "search_ns": 32057325,
+            "search_received": 882,
+            "search_sent": 45423
+          },
+          "service": {
+            "cpu_load_ns": 28346397,
+            "cpu_ns": 18453246,
+            "load_ns": 28346785,
+            "ns": 18498012,
+            "received": 45510,
+            "requests": 441,
+            "sent": 884
+          }
+        }
+      },
+      "cell": {
+        "action": "D",
+        "calls": 444,
+        "found": 146,
+        "host_cpu_ns": 1038129456,
+        "one": 84,
+        "service_ns": 1494949918,
+        "tasks": 264,
+        "whole_host_cpu_ns": 1038531697,
+        "whole_ns": 1711688174,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 39634,
+            "activate_ns": 184285756,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 6642,
+            "close_ns": 70713,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 444,
+            "search_cpu_ns": 4157228,
+            "search_ns": 25632550,
+            "search_received": 888,
+            "search_sent": 45732
+          },
+          "service": {
+            "cpu_load_ns": 29351316,
+            "cpu_ns": 15589476,
+            "load_ns": 29351192,
+            "ns": 16620331,
+            "received": 45819,
+            "requests": 444,
+            "sent": 890
+          }
+        }
+      },
+      "cold": {
+        "action": "S",
+        "calls": 441,
+        "found": 146,
+        "host_cpu_ns": 1235610931,
+        "one": 87,
+        "service_ns": 2369751349,
+        "tasks": 264,
+        "whole_host_cpu_ns": 1235920381,
+        "whole_ns": 2609115275,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 33142,
+            "activate_ns": 207573989,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 7494,
+            "close_ns": 64872,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 441,
+            "search_cpu_ns": 5631327,
+            "search_ns": 41886673,
+            "search_received": 882,
+            "search_sent": 45423
+          },
+          "service": {
+            "cpu_load_ns": 33941353,
+            "cpu_ns": 27075893,
+            "load_ns": 34218473,
+            "ns": 27160619,
+            "received": 45510,
+            "requests": 441,
+            "sent": 884
+          }
+        }
+      },
+      "majority": {
+        "action": "D",
+        "calls": 444,
+        "found": 146,
+        "host_cpu_ns": 832758716,
+        "one": 84,
+        "service_ns": 857898990,
+        "tasks": 264,
+        "whole_host_cpu_ns": 833114433,
+        "whole_ns": 1077181404,
+        "wire": {
+          "host": {
+            "activate_cpu_ns": 43963,
+            "activate_ns": 187164431,
+            "activate_received": 2,
+            "activate_sent": 85,
+            "close_cpu_ns": 7995,
+            "close_ns": 42109,
+            "close_received": 119,
+            "close_sent": 2,
+            "requests": 444,
+            "search_cpu_ns": 3922613,
+            "search_ns": 29032478,
+            "search_received": 888,
+            "search_sent": 45732
+          },
+          "service": {
+            "cpu_load_ns": 31686275,
+            "cpu_ns": 16890099,
+            "load_ns": 31709436,
+            "ns": 16915794,
+            "received": 45819,
+            "requests": 444,
+            "sent": 890
+          }
+        }
+      }
+    },
+    "reset_native": {
+      "from_cell": 183,
+      "hits": 0,
+      "inferred": 1,
+      "rust_ns": 16485964,
+      "rust_processes": 1,
+      "to_cell": 109
+    },
+    "teacher": {
+      "calls": 30,
+      "changes": 1,
+      "durable": {
+        "journal": 43476,
+        "witness": 7504
+      },
+      "found": 4,
+      "host_cpu_ns": 207402580,
+      "host_files": {
+        "owner.sqlite": 163840
+      },
+      "include_grant_ns": 1411434031,
+      "native": {
+        "from_cell": 3288,
+        "from_reader": 320,
+        "from_teacher": 1470,
+        "hits": 289,
+        "inferred": 33,
+        "reader_processes": 1,
+        "reopen_ns": 313697035,
+        "rust_ns": 351488837,
+        "rust_processes": 18,
+        "teacher_ns": 19674255,
+        "teacher_processes": 16,
+        "to_cell": 2117,
+        "to_reader": 469,
+        "to_teacher": 268
+      },
+      "one": 2,
+      "service_ns": 1091988809,
+      "tasks": 16,
+      "votes": {
+        "D": 14,
+        "S": 2
+      },
+      "whole_host_cpu_ns": 207980810,
+      "whole_ns": 1396815466,
+      "wire": {
+        "host": {
+          "activate_cpu_ns": 141405,
+          "activate_ns": 272701197,
+          "activate_received": 2,
+          "activate_sent": 85,
+          "close_cpu_ns": 15559,
+          "close_ns": 98735,
+          "close_received": 114,
+          "close_sent": 2,
+          "requests": 30,
+          "search_cpu_ns": 433354,
+          "search_ns": 3723297,
+          "search_received": 60,
+          "search_sent": 3090
+        },
+        "service": {
+          "cpu_load_ns": 40927017,
+          "cpu_ns": 2432897,
+          "load_ns": 52908862,
+          "ns": 2444235,
+          "received": 3177,
+          "requests": 30,
+          "sent": 62
+        }
+      }
+    }
+  },
+  "synthetic": false,
+  "worker_bytes": 639904
+}
