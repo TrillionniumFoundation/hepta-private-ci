@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.cloud-diagnostics-v3.root-source-review.v1",
+  "packet_blob": "14f2e94b450e9c19a819e5939f95afd50c8eaa0b",
+  "manifest_sha256": "03c0e44789470d493c7fe302f9bb62d76337087ca7139f9ef7a747dfb2062786",
+  "executor_manifest_sha256": "7afc92a9f07b453c3a7e9e42bc5c7d64b2d76d3a0640e94c3cfd0bca79b3415f",
+  "source_payload_files": 75,
+  "source_payload_hashes_all_match": true,
+  "minimal_delta": {
+    "prior54_unchanged": true,
+    "driver_only_two_expected_hashes": true,
+    "colab_unchanged": true,
+    "compute_unchanged": true,
+    "kaggle_ordinary_one_fallback": true,
+    "kaggle_sunfo_one_fallback": true
+  },
+  "original_failure": "Actual K03_os PermissionError subtype fell through name map; preserved 11 cases/31 raw records, normal exit1 complete.",
+  "source_change": "Only unnamed OSError subtypes fall back to os_error in both ordinary and sunfo transport; existing named precedence and raw-first boundaries unchanged.",
+  "qualification_assertions": "Same 26 assertions/64 required raw records after only new overlay source SHA bindings.",
+  "actual_static_job": "1a2b243cbbd-d253-2f3bc",
+  "actual_static_compiles": 28,
+  "actual_qualification_runs": 0,
+  "production_installs": 0,
+  "permission": "The fixed first v3 offline qualification may run after actual Git publication and full source readback.",
+  "publication_blocker": "GitHub REST API quota exhausted; no stage381 ref change. Not an automatic approval rejection."
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.cloud.all-configured-readiness.v1",
+  "normal_job": "1a2b1b1c47e-d253-2e2ad",
+  "actual_configured_pairs": 6,
+  "providers": [
+    "colab",
+    "kaggle"
+  ],
+  "accounts": [
+    "qiqian",
+    "sunfo",
+    "tomas"
+  ],
+  "actual_accelerator": "T4",
+  "ready": 0,
+  "scope": "Formal read-only official CLI; all configured six provider/account pairs, not six accounts per provider. Authentication was not established after the transport/bootstrap errors; no assertion that credentials are invalid.",
+  "allocation": false,
+  "rotation": false,
+  "credential_or_release_changes": false,
+  "request_key": "ndu-compute-all-configured-providers-accounts-t4-readiness-29c21622-20261226-v1",
+  "result": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "authenticated": false,
+          "blockers": [
+            "TRANSPORT_ERROR"
+          ],
+          "completed_at": "2026-12-26T09:32:46.541935+00:00",
+          "observed_at": "2026-12-26T09:32:28.488172+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        },
+        {
+          "account": "sunfo",
+          "authenticated": false,
+          "blockers": [
+            "TRANSPORT_ERROR"
+          ],
+          "completed_at": "2026-12-26T09:32:46.335114+00:00",
+          "observed_at": "2026-12-26T09:32:28.488381+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        },
+        {
+          "account": "tomas",
+          "authenticated": false,
+          "blockers": [
+            "TRANSPORT_ERROR"
+          ],
+          "completed_at": "2026-12-26T09:32:46.137998+00:00",
+          "observed_at": "2026-12-26T09:32:28.488652+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        },
+        {
+          "account": "qiqian",
+          "authenticated": false,
+          "blockers": [
+            "BOOTSTRAP_OPERATION_FAILED"
+          ],
+          "completed_at": "2026-12-26T09:32:54.946755+00:00",
+          "observed_at": "2026-12-26T09:32:28.488883+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        },
+        {
+          "account": "sunfo",
+          "authenticated": false,
+          "blockers": [
+            "BOOTSTRAP_OPERATION_FAILED"
+          ],
+          "completed_at": "2026-12-26T09:32:54.935175+00:00",
+          "observed_at": "2026-12-26T09:32:28.523371+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        },
+        {
+          "account": "tomas",
+          "authenticated": false,
+          "blockers": [
+            "BOOTSTRAP_OPERATION_FAILED"
+          ],
+          "completed_at": "2026-12-26T09:33:04.567433+00:00",
+          "observed_at": "2026-12-26T09:32:28.523873+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        }
+      ],
+      "elapsed_seconds": 36.08,
+      "observed_at": "2026-12-26T09:33:04.568054+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  },
+  "publication_progress": {
+    "stage381_commit": "43285826bf0715d600bcd5dff9e6fd86b8de81e8",
+    "github_api_recovered_after_cooldown": true,
+    "normal_git_push_failed_without_credentials": true,
+    "qualification_requires_this_source_publication_and_readback": true
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "cloud-readiness-offline26.execution.v2",
+  "state": "SOURCE_ONLY_NOT_RUN",
+  "root": "/home/qian-qi/work/ndu-cloud-readiness-offline26-29c21622-20261226-v2",
+  "predecessor": {
+    "packet_blob": "a4a912c03a4e7980d8573e7fd5a119bd106da9d6",
+    "packet_sha256": "8d01cd2592fb063f4fc3eeb4173bc7a28b8e18996a9c6a3d3cf33897ede7f3a8",
+    "manifest_sha256": "49404b1f2f84a3a9076de6ff4cc3a99a3e8393b5094ad9d24524694986611bd4",
+    "retained_all_files": true,
+    "executed": false,
+    "hold": "Driver could inspect returned fields before retaining original values"
+  },
+  "semantic_scope": {
+    "overlays_unchanged": true,
+    "cases": 26,
+    "groups": {
+      "colab_main": 8,
+      "kaggle_request": 6,
+      "projection": 6,
+      "launcher_router": 6
+    },
+    "success_raw_records": 64,
+    "case_assertion_rows": 26,
+    "raw_schema": "sequence/case/role/value",
+    "all_raw_returns_before_derived_field_access": true,
+    "first_failure_stops": true,
+    "no_auto_retry": true,
+    "production_installs_edited": 0,
+    "provider_calls": 0,
+    "credential_reads": 0,
+    "credential_writes": 0,
+    "resources_allocated": 0,
+    "new_evaluate": 0,
+    "models": 0
+  },
+  "execution": {
+    "normal_host": "rog",
+    "python": "/usr/bin/python3.14",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "version": "3.14.4",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "normal_key": "ndu-cloud-readiness-offline26-29c21622-20261226-v2",
+    "normal_wall_seconds": 90,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "child_wall_seconds": 30,
+    "child_cpu_soft_hard_seconds": [
+      20,
+      25
+    ],
+    "child_address_space_bytes": 201326592,
+    "child_file_size_bytes": 1048576,
+    "child_cpu_affinity": "minimum inherited allowed CPU",
+    "actual_child_processes": 1,
+    "stdout_stderr": "exclusive raw files, fully flushed/fsynced after wait; exact lengths/SHA/EOF",
+    "source_bytes_cap": 2097152,
+    "source_files_cap": 128,
+    "output_bytes_cap": 1048576,
+    "zip_bytes_cap": 4194304,
+    "archive": "complete source snapshot, original publication, input request, all raw/case/error/guard/process bytes; SHA/CRC each member"
+  },
+  "isolation": {
+    "candidate_imports": "AST subsets of fixed copied source, no full provider imports",
+    "source_root": "owned exact snapshot",
+    "home": "fresh empty private runtime/home",
+    "environment_keys": [
+      "PATH",
+      "HOME",
+      "LANG",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "python_audit_hook": "reject real network/process/ctypes activity; file opens restricted to own roots and stdlib",
+    "claim_limit": "closed fixed code plus Python audit boundary, not an OS sandbox against malicious code",
+    "real_subprocess_inside_child": 0
+  },
+  "success_gate": [
+    "root actual publication exact source bytes and Git blob SHA1",
+    "normal outer terminal exit0 and full durable log EOF",
+    "child exit0 and not timed out",
+    "26 unique fixed cases all true",
+    "64 exact ordered raw records and required raw roles",
+    "guard passed and no blocked activity",
+    "result failure null and all prohibited actual counters known zero",
+    "complete file manifest plus ZIP member bytes/SHA/CRC verification"
+  ],
+  "failure_scope": {
+    "any_known_failure": "preserve fixed first output and prefix; stop version; no alternate key/name",
+    "unknown_job": "observe only original normal h job identity",
+    "missing_raw_row": "not proof corresponding function did not execute",
+    "original_six_pair_failure": "unchanged and separate; no new cloud observation"
+  }
+}

@@ -1,0 +1,189 @@
+--- candidate_v1/qualify_diagnostics.py
++++ executor/qualified_driver.py
+@@ -13,6 +13,7 @@
+ import socket
+ import ssl
+ import types
++import traceback
+ import urllib.error
+ import urllib.request
+ 
+@@ -83,7 +84,23 @@
+         self.root = root
+         self.rows = []
+         self.stream = (root / "CASES.jsonl").open("xb")
++        self.observations = (root / "RAW_RETURNS.jsonl").open("xb")
++        self.observation_count = 0
++        self.current_case = None
+ 
++    def retain(self, role, value):
++        self.observation_count += 1
++        record = {"sequence": self.observation_count, "case": self.current_case,
++                  "role": role, "value": value}
++        data = json.dumps(record, sort_keys=True, allow_nan=False).encode() + b"\n"
++        self.observations.write(data)
++        self.observations.flush()
++        os.fsync(self.observations.fileno())
++
++    def begin(self, name):
++        self.current_case = name
++        self.retain("case_intent", {"name": name})
++
+     def check(self, name, actual, okay):
+         row = {"name": name, "actual": actual, "passed": bool(okay)}
+         encoded = json.dumps(row, sort_keys=True, allow_nan=False).encode() + b"\n"
+@@ -95,7 +112,15 @@
+             raise AssertionError("Frozen offline diagnostic case failed: " + name)
+ 
+     def close(self):
+-        self.stream.close()
++        first_error = None
++        for stream in (self.stream, self.observations):
++            try:
++                stream.close()
++            except BaseException as exc:
++                if first_error is None:
++                    first_error = exc
++        if first_error is not None:
++            raise first_error
+ 
+ 
+ def main():
+@@ -138,13 +163,17 @@
+             ("C06_unknown_private", RuntimeError(SECRET), "unclassified", None),
+         ]
+         for name, error, kind, safe_code in colab_cases:
++            rec.begin(name)
+             def fail_backend(*_args, error=error, **_kwargs):
+                 raise error
+             colab["Backend"] = fail_backend
+             output = io.StringIO()
+             with contextlib.redirect_stdout(output):
+                 rc = colab["main"](["--state-dir", "/not-used", "inventory"])
++            rec.retain("colab_main_raw_return", {"returncode": rc, "stdout_utf8": output.getvalue(),
++                       "stdout_hex": output.getvalue().encode().hex()})
+             actual = json.loads(output.getvalue())
++            rec.retain("colab_main_parsed_return", actual)
+             diagnostic = actual.get("failure_diagnostic", {})
+             rec.check(name, {"rc": rc, "result": actual},
+                       rc == 2 and actual.get("error_code") == "BOOTSTRAP_OPERATION_FAILED"
+@@ -155,6 +184,7 @@
+         for name, command, expected_stage in (
+                 ("C07_inventory_phase", "inventory", "inventory"),
+                 ("C08_readiness_phase", "readiness", "readiness")):
++            rec.begin(name)
+             def stage_failure():
+                 raise RuntimeError(SECRET)
+             colab["Backend"] = lambda *_args, **_kwargs: types.SimpleNamespace(
+@@ -164,7 +194,10 @@
+             output = io.StringIO()
+             with contextlib.redirect_stdout(output):
+                 rc = colab["main"](["--state-dir", "/not-used", command])
++            rec.retain("colab_main_raw_return", {"returncode": rc, "stdout_utf8": output.getvalue(),
++                       "stdout_hex": output.getvalue().encode().hex()})
+             actual = json.loads(output.getvalue())
++            rec.retain("colab_main_parsed_return", actual)
+             rec.check(name, {"rc": rc, "result": actual},
+                       rc == 2 and actual.get("error_code") == "BOOTSTRAP_OPERATION_FAILED"
+                       and actual["failure_diagnostic"]["stage"] == expected_stage
+@@ -217,6 +250,7 @@
+         ]
+         kaggle_rows = []
+         for name, error, action, mutation, kind, number in kaggle_cases:
++            rec.begin(name)
+             transport = object.__new__(kaggle["KaggleTransport"])
+             transport.token, transport.basic, transport.timeout = None, None, 45
+             def open_stub(*_args, error=error, **_kwargs):
+@@ -229,6 +263,7 @@
+                 raise AssertionError("Expected fixed transport refusal")
+             except kaggle["RemoteError"] as caught:
+                 actual = caught.as_dict()
++                rec.retain("kaggle_request_raw_refusal", actual)
+             diagnostic = actual["details"]["failure_diagnostic"]
+             encoded = json.dumps(actual)
+             rec.check(name, actual, actual["code"] == "TRANSPORT_ERROR"
+@@ -258,14 +293,20 @@
+             ("G06_bool_errno", {**kd, "errno": True}, "kaggle", None),
+         ]
+         for name, value, provider, expected in gate_cases:
++            rec.begin(name)
+             actual = public(value, provider)
++            rec.retain("projection_raw_return", actual)
+             rec.check(name, actual, actual == expected and SECRET not in json.dumps(actual))
+ 
+         def launch_error(provider, argv, payload):
+             calls = []
+             def run_stub(command, **kwargs):
+                 calls.append({"argv": command, "timeout": kwargs["timeout"]})
+-                return types.SimpleNamespace(stdout=json.dumps(payload).encode(), stderr=b"", returncode=2)
++                returned = types.SimpleNamespace(stdout=json.dumps(payload).encode(), stderr=b"", returncode=2)
++                rec.retain("injected_provider_raw_return", {"provider": provider, "args": argv,
++                           "stdout_hex": returned.stdout.hex(), "stderr_hex": returned.stderr.hex(),
++                           "returncode": returned.returncode})
++                return returned
+             router["subprocess"] = types.SimpleNamespace(run=run_stub, PIPE=-1, DEVNULL=-3,
+                                                          TimeoutExpired=type("TimeoutExpired", (Exception,), {}))
+             launcher = router["Launcher"]("/owned-fixture")
+@@ -273,18 +314,23 @@
+                 launcher.call(provider, "qiqian", argv)
+                 raise AssertionError("Expected fixed launcher refusal")
+             except router["RouterError"] as caught:
++                rec.retain("launcher_raw_refusal", {"type": type(caught).__name__,
++                           "code": caught.code, "details": caught.details, "calls": calls})
+                 return caught, calls
+ 
++        rec.begin("L01_colab")
+         error_c, calls_c = launch_error("colab", ["manage", "inventory"],
+                     {"status": "blocked", "error_code": "BOOTSTRAP_OPERATION_FAILED", "failure_diagnostic": cd})
+         rec.check("L01_colab", {"code": error_c.code, "details": error_c.details, "calls": calls_c},
+                   error_c.code == "BOOTSTRAP_OPERATION_FAILED" and error_c.details == {"readiness_failure": cd}
+                   and len(calls_c) == 1 and calls_c[0]["timeout"] == 90)
++        rec.begin("L02_kaggle")
+         error_k, calls_k = launch_error("kaggle", ["batch", "quota"],
+                                       {"ok": False, "error": kaggle_rows[-1]})
+         rec.check("L02_kaggle", {"code": error_k.code, "details": error_k.details, "calls": calls_k},
+                   error_k.code == "TRANSPORT_ERROR" and error_k.details == {"readiness_failure": kd}
+                   and len(calls_k) == 1)
++        rec.begin("L03_legacy_cursor")
+         log_error, _ = launch_error("kaggle", ["batch", "logs"],
+                     {"ok": False, "error": {"code": "LOG_REPLACED", "details": {"next_cursor": "fixture:7"}}})
+         rec.check("L03_legacy_cursor", {"code": log_error.code, "details": log_error.details},
+@@ -292,6 +338,7 @@
+ 
+         for name, provider, cause in (("L04_probe_colab", "colab", error_c),
+                                      ("L05_probe_kaggle", "kaggle", error_k)):
++            rec.begin(name)
+             instance = object.__new__(router["Router"])
+             instance.store = types.SimpleNamespace(account_lock=lambda *_args, **_kwargs: contextlib.nullcontext())
+             attempts = []
+@@ -300,10 +347,12 @@
+                 raise cause
+             instance.launcher = types.SimpleNamespace(call=refuse)
+             actual = instance.probe(provider, "qiqian", "T4", 20, "offline")
++            rec.retain("probe_raw_return", {"result": actual, "attempted_calls": attempts})
+             rec.check(name, actual, actual["ready"] is False and actual["authenticated"] is False
+                       and actual["blockers"] == [cause.code]
+                       and actual["failure_diagnostic"] == cause.details["readiness_failure"]
+                       and len(attempts) == 1)
++        rec.begin("L06_bad_diagnostic_original_failure")
+         malformed, _ = launch_error("colab", ["manage", "inventory"],
+                     {"status": "blocked", "error_code": "BOOTSTRAP_OPERATION_FAILED",
+                      "failure_diagnostic": {**cd, "safe_code": {"private": SECRET}}})
+@@ -312,12 +361,15 @@
+         if len(rec.rows) != 26:
+             raise AssertionError("Fixed case count mismatch")
+     except BaseException as exc:
+-        failure = {"type": type(exc).__name__, "completed_rows": len(rec.rows)}
++        failure = {"type": type(exc).__name__, "completed_rows": len(rec.rows),
++                   "traceback": traceback.format_exc()}
++        rec.retain("qualification_error_before_finalization", failure)
+         raise
+     finally:
+         result = {"schema": "cloud-readiness-diagnostics.offline.v1", "source_sha256": EXPECTED,
+                   "case_count": len(rec.rows), "passed": failure is None and len(rec.rows) == 26,
+-                  "failure": failure, "network_calls": 0, "official_entry_invocations": 0,
++                  "failure": failure, "observation_count": rec.observation_count,
++                  "network_calls": 0, "official_entry_invocations": 0,
+                   "credential_reads": 0, "resource_allocations": 0, "science_runs": 0,
+                   "scope": "Actual retained source subsets with synthetic injected outcomes only"}
+         try:

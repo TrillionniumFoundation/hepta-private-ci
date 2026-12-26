@@ -1,0 +1,124 @@
+--- v2/candidate_v1/candidate/kaggle_ordinary_transport.py
++++ v3/candidate_v3/kaggle_ordinary_transport.py
+@@ -233,7 +233,7 @@
+         "JSONDecodeError": "json_decode", "URLError": "url_error",
+     }
+     diagnostic = {"schema": "hepta.readiness.failure.v1", "provider": "kaggle",
+-                  "stage": stage, "kind": kinds.get(type(root).__name__, "unclassified"),
++                  "stage": stage, "kind": kinds.get(type(root).__name__, "os_error" if isinstance(root, OSError) else "unclassified"),
+                   "rpc_action": action, "remote_effect_unknown": bool(mutation)}
+     number = getattr(root, "errno", None)
+     if type(number) is int and number in {-5, -4, -3, -2, -1, 1, 2, 5, 9, 13, 22, 32,
+
+--- v2/candidate_v1/candidate/kaggle_sunfo_transport.py
++++ v3/candidate_v3/kaggle_sunfo_transport.py
+@@ -236,7 +236,7 @@
+         "JSONDecodeError": "json_decode", "URLError": "url_error",
+     }
+     diagnostic = {"schema": "hepta.readiness.failure.v1", "provider": "kaggle",
+-                  "stage": stage, "kind": kinds.get(type(root).__name__, "unclassified"),
++                  "stage": stage, "kind": kinds.get(type(root).__name__, "os_error" if isinstance(root, OSError) else "unclassified"),
+                   "rpc_action": action, "remote_effect_unknown": bool(mutation)}
+     number = getattr(root, "errno", None)
+     if type(number) is int and number in {-5, -4, -3, -2, -1, 1, 2, 5, 9, 13, 22, 32,
+
+--- v2/executor/qualified_driver.py
++++ v3/executor/qualified_driver.py
+@@ -19,8 +19,8 @@
+ 
+ EXPECTED = {
+   "colab_manage.py": "fc8976def311ee9a5cbee4b8ba6522ccd3d8a4715fdb40e8c5dcf372ba341053",
+-  "kaggle_ordinary_transport.py": "95f9d24054da89a50a0374ad49138dcadc4b4bbb9a3d8445e336db2d969a5c0f",
+-  "kaggle_sunfo_transport.py": "8ff9342536495b96a9a00255ef99a5584be44ea494cd1412f200311ef60a0134",
++  "kaggle_ordinary_transport.py": "bebf9c3f574749a857fb648d7cf4cb756d3db2ad8fe895f47d9385ee04b0db5f",
++  "kaggle_sunfo_transport.py": "2210948aa27c42c626272ba13e85b43fbc632d96fb3ec44036f52208c216b1ea",
+   "hepta_compute_base.py": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2"
+ }
+ SECRET = "SYNTHETIC-PRIVATE-URL-AND-TOKEN-MUST-NOT-ESCAPE"
+
+--- v2/executor/offline_child.py
++++ v3/executor/offline_child.py
+@@ -11,7 +11,7 @@
+ import sysconfig
+ import traceback
+ 
+-DRIVER_SHA256 = "78bc586b12f8fa88f474c50f4dbcfad13519dc047b16dc9a9882df7638102b71"
++DRIVER_SHA256 = "df53a04088dac4838c7a4bcc953ae22b670bb67beeb4206db8192127fb90ae81"
+ PYTHON_SHA256 = "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+ 
+ 
+@@ -93,7 +93,7 @@
+     sys.addaudithook(audit)
+     error = None
+     try:
+-        sys.argv = [str(driver), "--source", str(source / "candidate_v1" / "candidate"),
++        sys.argv = [str(driver), "--source", str(source / "candidate_v3"),
+                     "--output", str(output)]
+         runpy.run_path(str(driver), run_name="__main__")
+     except BaseException as exc:
+
+--- v2/executor/execute_offline_once.py
++++ v3/executor/execute_offline_once.py
+@@ -17,7 +17,7 @@
+ import zipfile
+ 
+ PYTHON_SHA256 = "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+-GIT_PREFIX = "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v2"
++GIT_PREFIX = "experiments/multimodal_output_portfolio/cloud_readiness_20261226/failure_diagnostics_qualification_v3"
+ MAX_SOURCE_BYTES = 2097152
+ MAX_OUTPUT_BYTES = 1048576
+ MAX_ZIP_BYTES = 4194304
+@@ -65,7 +65,7 @@
+ def source_admission(root, publication):
+     data = regular(root / "SOURCE_MANIFEST.json", MAX_SOURCE_BYTES)
+     manifest = json.loads(data)
+-    if manifest.get("schema") != "cloud-readiness-offline26.source.v2":
++    if manifest.get("schema") != "cloud-readiness-offline26.source.v3":
+         raise ValueError("Fixed source schema required")
+     rows = manifest.get("files")
+     if type(rows) is not list or not 1 <= len(rows) <= 128:
+@@ -92,7 +92,7 @@
+         raise ValueError("Exact bounded source directory required")
+     receipt_raw = regular(publication, MAX_SOURCE_BYTES)
+     receipt = json.loads(receipt_raw)
+-    if (receipt.get("schema") != "cloud-readiness-offline26.actual-publication.v2"
++    if (receipt.get("schema") != "cloud-readiness-offline26.actual-publication.v3"
+             or receipt.get("source_manifest_sha256") != sha(data)
+             or receipt.get("git_prefix") != GIT_PREFIX
+             or not re.fullmatch(r"[0-9a-f]{40}", str(receipt.get("commit")))
+@@ -188,7 +188,7 @@
+             items.append((name, raw))
+     if total_result > MAX_OUTPUT_BYTES:
+         raise ValueError("Fixed output capacity exceeded")
+-    manifest = {"schema": "cloud-readiness-offline26.original-files.v2",
++    manifest = {"schema": "cloud-readiness-offline26.original-files.v3",
+                 "files": [{"path": name, "bytes": len(raw), "sha256": sha(raw)} for name, raw in items]}
+     manifest_raw = canonical(manifest)
+     write_new(output / "FILE_MANIFEST.json", manifest_raw)
+@@ -232,7 +232,7 @@
+         for name, raw in source.items():
+             write_new(output / "source_snapshot" / name, raw)
+         write_new(output / "PUBLICATION.original.json", receipt_raw)
+-        save(output / "ADMISSION.json", {"schema": "cloud-readiness-offline26.admission.v2",
++        save(output / "ADMISSION.json", {"schema": "cloud-readiness-offline26.admission.v3",
+              "commit": receipt["commit"], "tree": receipt["tree"],
+              "source_manifest_sha256": receipt["source_manifest_sha256"],
+              "executable": str(executable), "executable_sha256": PYTHON_SHA256,
+@@ -283,7 +283,7 @@
+         error = {"type": type(exc).__name__, "traceback": traceback.format_exc()}
+         save(output / "ERROR.original.json", error)
+         traceback.print_exc()
+-    summary = {"schema": "cloud-readiness-offline26.outer-result.v2",
++    summary = {"schema": "cloud-readiness-offline26.outer-result.v3",
+                "passed": error is None and validation is not None,
+                "error": error, "process": process, "validation": validation,
+                "wall_before_archive": time.monotonic() - started,
+@@ -297,7 +297,7 @@
+              "traceback": traceback.format_exc()})
+         traceback.print_exc()
+         return 1
+-    final = {"schema": "cloud-readiness-offline26.complete-receipt.v2",
++    final = {"schema": "cloud-readiness-offline26.complete-receipt.v3",
+              "passed": summary["passed"], "archive": archive_record,
+              "wall_seconds": time.monotonic() - started, "retry_attempts": 0}
+     save(output.parent / (output.name + ".receipt.json"), final)
