@@ -78,3 +78,103 @@
       "filename": "SOURCE_BINDINGS.json",
       "blob": "990afabfeaf9dccd25ae16be81b76f90acad67f1",
       "bytes": 5429,
+      "sha256": "68a26ba02eafc65cc1929e56cd4a93eeb4cb32424c677a7f712a9b4e135961cc",
+      "lines": 141
+    }
+  ],
+  "unchanged_first_delivery": {
+    "proof": {
+      "filename": "RISK_CAPITAL_PORTFOLIO_ZH.md",
+      "blob": "2d0150466ed2dfc92155f68a67c9b058228cecf1",
+      "bytes": 13975,
+      "sha256": "eb40c680c4ce77463143ad8788630a68dd52e785073e2d0a3a99a74bd97d1de6",
+      "lines": 159
+    },
+    "core": {
+      "filename": "risk_policy_portfolio.js",
+      "blob": "b383532cd14802e5ed9ffc3eb4f41e4a67990c96",
+      "bytes": 21856,
+      "sha256": "3b62f954bf4b000ef3410845717982d4f4c2735b59e8a89501b6aa483425d5a3",
+      "lines": 230
+    },
+    "Root_full_source_read_reported": true,
+    "execution_not_authorized_by_that_read": true
+  },
+  "new_scope_clarifications": {
+    "location": "ACCEPTANCE_CONTRACT.json / outcome_and_improvement_scope",
+    "F1": "1/16 is a gain of the declared nonlinear whole-Episode recursive utility. Both output error risks and mean terminal reward remain 1/2; no accuracy gain.",
+    "failed_or_deadline": "terminal.errors are fixed external outcome assessments. The core enforces paid=completed=3 only for success; failure/deadline need not have both errors=1. No all-paths-success claim.",
+    "same_mu_adoption": "The LP maximizes worst absolute root value. Adoption must separately compare lp.values_by_mu[k] to the same-law baseline column. Difference of two minima is not a same-law improvement certificate."
+  },
+  "closed_method": {
+    "legal_columns": "Full finite observable-history policy tables are admitted on every structural atom, including zero-frequency or zero-mass branches; exact cursors/clock/resource/paid/completed state.",
+    "nonlinear_value": "Monotone, invariant [0,1], rational y-only branch maps; single frozen Episode preference profile and shared scalar utility.",
+    "shared_laws": "One fixed finite root catalogue and one complete policy table or root weight vector across laws; no nodewise replacement of mu.",
+    "optimal_capital": "Uniform-reference density-weighted conditional expectation constructs risk capital after policy/seed selection; root expected risk feasibility is equivalent to existence of a dominating capital supermartingale within this contract.",
+    "portfolio": "Independent publicly revealed initial seed with zero-flow affine prefix makes complete-policy columns linear in weights. Exact simplex LP with at most 4 variables, 15 rows, 1365 bases.",
+    "certificates": "Exact Gaussian basis enumeration plus an independent no-Gaussian rational primal/dual verifier; full enumeration distinguishes uniqueness from a single certificate.",
+    "negative_cases": "Late-seed nonlinearity, common-law identity, positive right-risk mixtures, zero-mass physical/support gates and incomplete-work prefixes are retained."
+  },
+  "fixed_once": {
+    "run_key": "risk_policy_portfolio_fixed8_v1",
+    "entry": "runRiskPortfolioFixed(riskPortfolioOracle, verifyPortfolioLP, fixtures, binding)",
+    "fixture_file": {
+      "filename": "FIXTURES.json",
+      "blob": "dd70192954b1e1e57507ae944eb94f2d6f3fbcf2",
+      "bytes": 60988,
+      "sha256": "9d630f4b912051c7f4a7dc873bb8ec0528231b699833d9e229e90324a5710bb0",
+      "lines": 1
+    },
+    "oracle_calls": 8,
+    "verifier_calls": 3,
+    "checks": 98,
+    "complete": 4,
+    "specified_rejects": 4,
+    "structural_work": {
+      "atoms": 70,
+      "policies": 11,
+      "backups": 134,
+      "forward_steps": 136,
+      "capital_nodes": 250,
+      "lp_bases": 243
+    },
+    "Root_review_and_separate_authorization_required": true,
+    "unexpected_failure": "Preserve returned prefix and counts; no source change and replay.",
+    "actual": null
+  },
+  "boundaries": {
+    "subject": "Episode; output/node/neuron/DecisionCell are not separate NDU subjects.",
+    "forward_preference": "frozen_no_update, not a learned diffusion or full coupled FBSDE",
+    "capital": "density-weighted risk capital can exceed 1; not silently canonical probability state",
+    "resources": "pathwise absolute synthetic cap only; no physical-cost parity claim",
+    "randomized_class": "An explicitly enlarged class, not an original deterministic/ridge actor improvement",
+    "finite_mu": "No infinite convex-U optimum claim; an explicit interior-worst example is in the proof.",
+    "physical_price": null,
+    "production_capability": false,
+    "global_NN_optimum": false,
+    "real_data_or_generalization": false
+  },
+  "integrity": {
+    "payload_count": 12,
+    "payload_bytes": 139535,
+    "full_payload_readback": true,
+    "candidate_actual_calls": 0,
+    "normal_ref_writes": 0,
+    "exact_fixture_construction_join": true,
+    "actual_integer_counts": null,
+    "no_reads": [
+      "PEN",
+      "CAL",
+      "UJI",
+      "host runtime"
+    ],
+    "helper": {
+      "filename": "UTF8_SHA256.js",
+      "blob": "d50575c66eb0150867fe8ff139816457a8e5eab8",
+      "bytes": 1742,
+      "sha256": "6ce60990ad592c1bda7be2d3ed14f54c2924a2455efdc3be06fafcd621b09691",
+      "lines": 9
+    }
+  },
+  "actual": null
+}

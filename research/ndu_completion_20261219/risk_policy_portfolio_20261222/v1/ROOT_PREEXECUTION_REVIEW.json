@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.root.risk-policy-portfolio.preexecution-review.v1",
+  "user_date": "2026-12-22",
+  "source_index": {
+    "blob": "3d6acab3bd50b7be8f762d89cc8465408b9fad6e",
+    "bytes": 7824,
+    "sha256": "d7ce18526e48d8bf1ef3a0daf4d2466ae9acc7c27447e0d47929a479e98ef775"
+  },
+  "full_payload_readback": [
+    "risk_policy_portfolio.js",
+    "verify_lp_certificate.js",
+    "fixed_risk_entry.js",
+    "fixed_fixture_builder.js",
+    "FIXTURES.json",
+    "RISK_CAPITAL_PORTFOLIO_ZH.md",
+    "ACCEPTANCE_CONTRACT.json",
+    "WORK_BUDGET.json",
+    "EXECUTION_PLAN.json",
+    "SOURCE_BINDINGS.json",
+    "UTF8_SHA256.js",
+    "SOURCE_FREEZE.json"
+  ],
+  "reviewed": [
+    "conditional capital proof",
+    "early public seed linearity and late-seed counterexample",
+    "complete shared-policy core",
+    "independent rational primal-dual verifier",
+    "fixed driver and all fixture trees plus negative-case differences",
+    "work caps and first-failure preservation"
+  ],
+  "authorized": {
+    "entry": 1,
+    "oracle": 8,
+    "verifier": 3,
+    "checks": 98,
+    "fixture_builder": 0,
+    "old_19": 0,
+    "old_26": 0,
+    "H": 0,
+    "model": 0
+  },
+  "scope": {
+    "preference": "frozen_no_update",
+    "finite_laws_only": true,
+    "F1": "recursive utility improvement; same one-half output risks; no accuracy gain",
+    "failure_mapping": "externally supplied outcome errors; no automatic all-output success guarantee",
+    "adoption": "compare each law against its same-law baseline separately",
+    "physical_cost": null,
+    "continuous_global_optimum": false
+  },
+  "actual": null
+}
