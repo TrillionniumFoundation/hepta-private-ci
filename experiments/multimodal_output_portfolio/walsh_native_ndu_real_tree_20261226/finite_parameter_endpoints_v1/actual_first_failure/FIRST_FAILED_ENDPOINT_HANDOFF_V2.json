@@ -1,0 +1,190 @@
+{
+  "actual_exit_code": 1,
+  "admission": {
+    "eof": true,
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1/OUTER_ADMISSION.json",
+    "sha256": "27413e927b72907ef0eb45f0ffe2b457ce487ff0babcc974e5d40179191e6880",
+    "size": 1433,
+    "text": "{\n  \"argv\": [\n    \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution/supervise.py\",\n    \"--source\",\n    \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source\",\n    \"--output\",\n    \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1\",\n    \"--commit\",\n    \"e139aa0fad580285bd70b843691b594236b22029\",\n    \"--source-manifest\",\n    \"66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf\",\n    \"--executor-manifest\",\n    \"5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c\",\n    \"--publication\",\n    \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json\"\n  ],\n  \"commit\": \"e139aa0fad580285bd70b843691b594236b22029\",\n  \"executor_manifest_sha256\": \"5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c\",\n  \"free_disk\": 3197767680,\n  \"limits\": {\n    \"affinity\": [\n      0\n    ],\n    \"limits\": {\n      \"RLIMIT_AS\": [\n        1610612736,\n        1610612736\n      ],\n      \"RLIMIT_CORE\": [\n        0,\n        0\n      ],\n      \"RLIMIT_CPU\": [\n        200,\n        210\n      ],\n      \"RLIMIT_FSIZE\": [\n        1288490188,\n        1288490188\n      ]\n    },\n    \"nice\": 15\n  },\n  \"normal_host\": \"rog\",\n  \"old25_and10_test_runs\": 0,\n  \"runtime_job_id\": \"1a2b42f4750-d253-34538\",\n  \"source_manifest_sha256\": \"66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf\"\n}\n",
+    "version": "66306:32298556:1433:1798319327959660235:1798319327959660235"
+  },
+  "archive": {
+    "all_member_sha_and_CRC_readback": true,
+    "bytes": 360959,
+    "members": 118,
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1.original.zip",
+    "sha256": "8669aef7166a3bf781467923aa22aefd9943eb24c9aa38c0658db08cd57fce20"
+  },
+  "boundary": "The initial combined h multi-file read returned INVALID_ARGUMENT without partial contents; its precise cause is not established. OUTER_ADMISSION was subsequently fully read and hash-bound. No child was launched. This handoff does not relabel the failed outer as success.",
+  "correction": "Only the explanation of the initial multi-file API read failure is narrowed; its precise cause was not established.",
+  "executor_after_exact_identity_match": true,
+  "executor_after_payload_members": 5,
+  "executor_manifest_sha256": "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+  "failure_stage": "outer_disk_headroom_before_any_child",
+  "free_disk_bytes": 3197767680,
+  "job_id": "1a2b42f4750-d253-34538",
+  "minimum_free_disk_bytes": 3221225472,
+  "no_automatic_retry": true,
+  "no_frozen_source_or_limit_change": true,
+  "normal_controls": {
+    "request": {
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution/supervise.py",
+        "--source",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source",
+        "--output",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1",
+        "--commit",
+        "e139aa0fad580285bd70b843691b594236b22029",
+        "--source-manifest",
+        "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+        "--executor-manifest",
+        "5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c",
+        "--publication",
+        "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution",
+      "env": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "executable": "/usr/bin/python3.14",
+      "host": "rog",
+      "idempotency_key": "ndu-walsh-native-ndu-endpoint-first-q1-29c216-20261226",
+      "memory_max_bytes": 2147483648,
+      "nice": 15,
+      "timeout_seconds": 240
+    },
+    "request_write": {
+      "content": [
+        {
+          "text": "{\"mode\":384,\"sha256\":\"3b3bd1730f9f9453de596526294080dcd82ad813e781c396a6a50d241100598d\",\"size\":1248,\"version\":\"66306:32041501:1248:1798319249543352043:1798319249548556429\",\"written\":1248}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    },
+    "start": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution/supervise.py\",\n      \"--source\",\n      \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1\",\n      \"--commit\",\n      \"e139aa0fad580285bd70b843691b594236b22029\",\n      \"--source-manifest\",\n      \"66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf\",\n      \"--executor-manifest\",\n      \"5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c\",\n      \"--publication\",\n      \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json\"\n    ],\n    \"created_unix_ms\": 1798319327056,\n    \"cwd\": \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b42f4750-d253-34538\",\n    \"idempotency_key\": \"ndu-walsh-native-ndu-endpoint-first-q1-29c216-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b42f4750-d253-34538\",\n    \"request_digest\": \"e406f61a58849c18c39ea72cbb95520d83649cb35d54d7c565348448cab220b8\",\n    \"request_fingerprint\": 16431090883522501656,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b42f4750-d253-34538\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b42f4750-d253-34538\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    },
+    "start_write": {
+      "content": [
+        {
+          "text": "{\"mode\":384,\"sha256\":\"ebb6e588947d3ff6c841ae5faebb6717f9f1de110d0f069be666038fa252e02d\",\"size\":2235,\"version\":\"66306:32041505:2235:1798319343314372614:1798319343316680306\",\"written\":2235}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    },
+    "status": {
+      "content": [
+        {
+          "text": "{\n  \"at_unix_ms\": 1798319328098,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2b42f4750-d253-34538\",\n  \"launch_nonce\": \"ef0e257048ff5a00bb744ce14f60f449\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 399,\n      \"stored\": 399\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    },
+    "streams": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b42f4750-d253-34538\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b22616c6c5f6d656d6265725f7368615f616e645f4352435f726561646261636b223a20747275652c20226279746573223a203336303935392c20226d656d62657273223a203131382c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d6e61746976652d6e64752d656e64706f696e742d32396332313632322d32303236313232362d76312f66697273745f656e64706f696e745f71312e6f726967696e616c2e7a6970222c2022736861323536223a202238363639616566373136366133626637383134363739323361613232616566643939343365623234633961613338633036353864623038636435376663653230227d2c20226f7574707574223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d6e61746976652d6e64752d656e64706f696e742d32396332313632322d32303236313232362d76312f66697273745f656e64706f696e745f7131222c2022737461747573223a20224641494c4544227d0a\",\n    \"eof\": true,\n    \"next_offset\": 399,\n    \"offset\": 0,\n    \"size\": 399,\n    \"text\": \"{\\\"archive\\\": {\\\"all_member_sha_and_CRC_readback\\\": true, \\\"bytes\\\": 360959, \\\"members\\\": 118, \\\"path\\\": \\\"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1.original.zip\\\", \\\"sha256\\\": \\\"8669aef7166a3bf781467923aa22aefd9943eb24c9aa38c0658db08cd57fce20\\\"}, \\\"output\\\": \\\"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1\\\", \\\"status\\\": \\\"FAILED\\\"}\\n\"\n  }\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "observed_work": {
+    "child_processes": 0,
+    "native_worker_commands": 0,
+    "new_tree_forward": 0,
+    "old_test_runs": 0,
+    "original_numerical_input_restores": 0,
+    "pure_scalar_groups": 0
+  },
+  "originals": {
+    "EXECUTION.json": {
+      "eof": true,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1/EXECUTION.json",
+      "sha256": "b2e9a8b3029fc98f3f8c60f9edd7ddb75876cb19ab6fafe38bb70eac952737ea",
+      "size": 695,
+      "text": "{\n  \"elapsed\": 0.17997657088562846,\n  \"error\": {\n    \"message\": \"At least 3 GiB output/archive headroom\",\n    \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution/supervise.py\\\", line 160, in main\\n    if shutil.disk_usage(output).free<3<<30:raise ValueError(\\\"At least 3 GiB output/archive headroom\\\")\\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nValueError: At least 3 GiB output/archive headroom\\n\",\n    \"type\": \"ValueError\"\n  },\n  \"finalization_errors\": [],\n  \"no_retry\": true,\n  \"old_test_execution\": 0,\n  \"returns\": {},\n  \"status\": \"FAILED\"\n}\n",
+      "version": "66306:32298560:695:1798319328005950970:1798319328005950970"
+    },
+    "EXECUTOR_AFTER.json": {
+      "eof": true,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1/EXECUTOR_AFTER.json",
+      "sha256": "61cc6dff84a54d6dc7073a44698c3d636ae02b0fba90150c194d6aa622572123",
+      "size": 727,
+      "text": "{\n  \"files\": {\n    \"PLAN.json\": {\n      \"bytes\": 2348,\n      \"sha256\": \"6c8e689a58e9223c3879d7a315df4181ca8af86631f68306d7f8fbd61738e238\"\n    },\n    \"PRIOR_SUCCESS_BINDING.json\": {\n      \"bytes\": 2245,\n      \"sha256\": \"730beffc7cd65d9abb360abb0acd4c413319bd93ba5b47ddfd315e60c658f385\"\n    },\n    \"integration_io.py\": {\n      \"bytes\": 4005,\n      \"sha256\": \"f9be9c15453b39aa6a55712502d9f8a929fc2b44310c7bbb8ad33654e5586030\"\n    },\n    \"prior_success.py\": {\n      \"bytes\": 7694,\n      \"sha256\": \"9b52f0c1b2ddb11d5bccec05b132dee17cbeb3040244bc81b7155db2787a3f05\"\n    },\n    \"supervise.py\": {\n      \"bytes\": 13034,\n      \"sha256\": \"88eaef8ea5c88e8001e0b025b559b3a63649f1617db0df83c1003fd6e1502530\"\n    }\n  },\n  \"unchanged\": true\n}\n",
+      "version": "66306:32298559:727:1798319327993660280:1798319327993660280"
+    },
+    "OUTER_FAILURE.json": {
+      "eof": true,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1/OUTER_FAILURE.json",
+      "sha256": "67bdf90a14e18006e42502e0b1a5cc989366f90b9c48c245246d60ce25a828f4",
+      "size": 523,
+      "text": "{\n  \"message\": \"At least 3 GiB output/archive headroom\",\n  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution/supervise.py\\\", line 160, in main\\n    if shutil.disk_usage(output).free<3<<30:raise ValueError(\\\"At least 3 GiB output/archive headroom\\\")\\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nValueError: At least 3 GiB output/archive headroom\\n\",\n  \"type\": \"ValueError\"\n}\n",
+      "version": "66306:32298557:523:1798319327969660248:1798319327969660248"
+    },
+    "SOURCE_AFTER.json": {
+      "eof": true,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1/SOURCE_AFTER.json",
+      "sha256": "51b12823d5725059c837e4decb40be17d8fd90e991a59c7b86b937a12ed60377",
+      "size": 16114,
+      "text": "{\n  \"files\": {\n    \"ENDPOINT_METHODS_ZH.md\": {\n      \"bytes\": 5354,\n      \"sha256\": \"624baf7ddb9351c95b0e52bc4d11f6046760d586d2738a4eaed67e9807e40331\"\n    },\n    \"ENDPOINT_PROTOCOL.json\": {\n      \"bytes\": 8743,\n      \"sha256\": \"1dd27fdcfff0941890611861a3e725efe75649c7865086b3a944b4475b400369\"\n    },\n    \"ENDPOINT_PROVENANCE.json\": {\n      \"bytes\": 14998,\n      \"sha256\": \"808a6e6751ad09304de32fba570764aa2f2a66fc67e9c7d092a63c51a1fd5ca5\"\n    },\n    \"INPUT_SELECTION_REPAIR_V2.json\": {\n      \"bytes\": 7849,\n      \"sha256\": \"c3f6195eae93cf808732348b12df31ef96e99785a579cc277b46374a314963d5\"\n    },\n    \"MATHEMATICS_AND_SCOPE_ZH.md\": {\n      \"bytes\": 7485,\n      \"sha256\": \"3fc54d38b1714f11eaaaf8ca4bb2affe8d90001444b0c2083575045744c6ef45\"\n    },\n    \"PREFREEZE_COST_CHECK_FIX.json\": {\n      \"bytes\": 722,\n      \"sha256\": \"cabf1b90d59272d309c2af54a0a40f933fd59e0660edbbc5cf34a308729ea373\"\n    },\n    \"PROTOCOL.json\": {\n      \"bytes\": 7667,\n      \"sha256\": \"a80c86c4f55163f3c42d63d766e24df1d2b6d58773101941c438c65cdedcdd05\"\n    },\n    \"REPRODUCE.md\": {\n      \"bytes\": 2652,\n      \"sha256\": \"4559a8167624b66557a4c7833df770a9420f55add02d31849bb8b9f897258238\"\n    },\n    \"SOURCE_PROVENANCE.json\": {\n      \"bytes\": 12101,\n      \"sha256\": \"2b91fec9b89491d02fa4bf37833ef433c5358ff408c4bcf47e101dd2ecf53fee\"\n    },\n    \"bindings/BASELINE_BINDING.json\": {\n      \"bytes\": 1345,\n      \"sha256\": \"16a7ffe4028d24b5af59391816d1d97775e6f023876399879609e335baf38ad0\"\n    },\n    \"bindings/ENDPOINT_PREREGISTRATION.original.json\": {\n      \"bytes\": 3351,\n      \"sha256\": \"fbe3be6b2d1d2bf21316c1f2fdda783295619c884acf278ed2438b4c1121b7c2\"\n    },\n    \"bindings/ENVIRONMENT_LOCK.json\": {\n      \"bytes\": 1655,\n      \"sha256\": \"f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1\"\n    },\n    \"bindings/INPUT_BINDING.json\": {\n      \"bytes\": 1500,\n      \"sha256\": \"5b9e07e647298995668029d70bef8b4e7faca5bca7a4a93694b7db2c6b0b0cf3\"\n    },\n    \"bindings/PRIOR_C0_SOURCE_MANIFEST.original.json\": {\n      \"bytes\": 19680,\n      \"sha256\": \"59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551\"\n    },\n    \"bindings/PRIOR_WALSH_V2_SOURCE_MANIFEST.original.json\": {\n      \"bytes\": 14038,\n      \"sha256\": \"8878b247575062ddb551f71a1d17c1fdf0045beb7040ba061538c953fd752724\"\n    },\n    \"research/endpoint_fee.py\": {\n      \"bytes\": 4804,\n      \"sha256\": \"2bcb2bb447383f67d3a5bb03f6853001616a2f311d6beb93a9bc99fbc6eed52d\"\n    },\n    \"research/endpoint_proposals.py\": {\n      \"bytes\": 4958,\n      \"sha256\": \"322f1d89e34d7e95deddb4c5beea24730a62f3a1793eece4c6559d5673d65570\"\n    },\n    \"research/endpoint_recovery.py\": {\n      \"bytes\": 10487,\n      \"sha256\": \"367e065eef2e4ee72971137247ffdece5a8fad72eb9d6931a729b6294bc6403c\"\n    },\n    \"research/endpoint_study.py\": {\n      \"bytes\": 8164,\n      \"sha256\": \"45e1e396f2e133e01f2225d5cddf06a2770a469d5fa83fad5c1c058413a11157\"\n    },\n    \"research/endpoint_success.py\": {\n      \"bytes\": 4467,\n      \"sha256\": \"9523b237891151d75b7c0d24aeeb43a4e939e9b112d074f6427140f1ced934c4\"\n    },\n    \"research/finite_step_checks.py\": {\n      \"bytes\": 5694,\n      \"sha256\": \"c478b99c125a9baee499a718270a50b4ab80bdf84a83c8a5ffb48864f81089f4\"\n    },\n    \"research/initial_walsh_field.py\": {\n      \"bytes\": 12659,\n      \"sha256\": \"0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069\"\n    },\n    \"research/integration_environment.py\": {\n      \"bytes\": 967,\n      \"sha256\": \"1bb8bb29a0b098061057b4c879875b0be93c0cf17709c00b4c805b13fc875a5f\"\n    },\n    \"research/integration_inputs.py\": {\n      \"bytes\": 10612,\n      \"sha256\": \"9a473f088f408703fe3acf6bfbc0ffcd981e4a1029d66176825369253f0e1064\"\n    },\n    \"research/integration_io.py\": {\n      \"bytes\": 4005,\n      \"sha256\": \"f9be9c15453b39aa6a55712502d9f8a929fc2b44310c7bbb8ad33654e5586030\"\n    },\n    \"research/integration_math.py\": {\n      \"bytes\": 10538,\n      \"sha256\": \"f6cd261e4724195ff31af78890e681a0e2b11ddc5ee3482270d491124fd3294d\"\n    },\n    \"research/native_walsh_entry.py\": {\n      \"bytes\": 3502,\n      \"sha256\": \"48e7fe238ba0ee961ef9953fadecf8af29783ae139fedcbdc0546f5e98f38f9d\"\n    },\n    \"research/natural400_objective_walsh_native.py\": {\n      \"bytes\": 24327,\n      \"sha256\": \"9190d807fbf31d48a98150d7cef11ff684f954d4beacd8ec917e30b0b844cea5\"\n    },\n    \"research/natural400_walsh_adjoint.py\": {\n      \"bytes\": 4957,\n      \"sha256\": \"bca69d4281b904b193375e126610f18d3ae21163546efba74218e1de3ee73358\"\n    },\n    \"research/natural400_walsh_core.py\": {\n      \"bytes\": 20455,\n      \"sha256\": \"3745f73868183b58ec07fdd76467518a0171c197cf2896e437356d3957590f52\"\n    },\n    \"research/run_endpoint.py\": {\n      \"bytes\": 5738,\n      \"sha256\": \"01b3dd84e4c42bfe5aa4fe9d0dc1400bb299f6e755fbfd6a8bc0249169a6c453\"\n    },\n    \"research/run_walsh_tree.py\": {\n      \"bytes\": 5630,\n      \"sha256\": \"6eee3c5f655cc0d19c7ed214d79d1867b3c0dafc71a563ea318b852ecb690bd8\"\n    },\n    \"research/scalar_matrix.py\": {\n      \"bytes\": 6857,\n      \"sha256\": \"1f669bbffb56377ed7a34788951d6bf1892eadbc461ea637cb500d4834a8b035\"\n    },\n    \"research/walsh_tree_inputs.py\": {\n      \"bytes\": 8577,\n      \"sha256\": \"2d7b086f3e076533762bff2f59035afbe955bca9cc224774bb37f75fc4652e83\"\n    },\n    \"research/walsh_tree_math.py\": {\n      \"bytes\": 7741,\n      \"sha256\": \"00297d98032a41b759950152ad91e5ef0a5e57d9e45d5e7d7f0211e8964a0017\"\n    },\n    \"research/walsh_tree_parameters.py\": {\n      \"bytes\": 3328,\n      \"sha256\": \"1ec7d51d4aa5938c82836491a5837c95853f129702a316bf2bebd77c78b021eb\"\n    },\n    \"research/walsh_tree_study.py\": {\n      \"bytes\": 13565,\n      \"sha256\": \"a1ff915df9ad0f2e4bfa1f395d646815fa2f6e620ee36177a764ad17b9775dec\"\n    },\n    \"research/walsh_tree_success.py\": {\n      \"bytes\": 2531,\n      \"sha256\": \"12f3c991b468f841e90631d44a87935c75d3bd556c446385d6c8df5d59f0c5ae\"\n    },\n    \"vendor_c0/CALL_CHAIN_ZH.md\": {\n      \"bytes\": 8099,\n      \"sha256\": \"23c31f31d8e56bc9503baffadfa33c3a87b00276144f34d73e8990f0b59ba596\"\n    },\n    \"vendor_c0/INTERFACE_ZH.md\": {\n      \"bytes\": 5608,\n      \"sha256\": \"b5fc60284f0f6120a1350e545c18f84cb458cbff88fc2c819cd15c828fbf8c5d\"\n    },\n    \"vendor_c0/PROTOCOL.json\": {\n      \"bytes\": 2598,\n      \"sha256\": \"408383a76e72f7fcb0eadc45b767f1230a9b2e4e64f88887d352c0eb8c97ac79\"\n    },\n    \"vendor_c0/SOURCE_MANIFEST.json\": {\n      \"bytes\": 10588,\n      \"sha256\": \"d3889ded1a6d102348b07de1dbad700d556f6f25dbc46d43d667f471a53f3f4b\"\n    },\n    \"vendor_c0/legacy/checked_io.py\": {\n      \"bytes\": 1306,\n      \"sha256\": \"cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099\"\n    },\n    \"vendor_c0/legacy/hard_acceptance.py\": {\n      \"bytes\": 5142,\n      \"sha256\": \"922b5a24a5777ca690b2a76aebcc2db21b7e1b7c533028b20e241634c3cbcf12\"\n    },\n    \"vendor_c0/legacy/hcsn_weighted_adapter.py\": {\n      \"bytes\": 6659,\n      \"sha256\": \"c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d\"\n    },\n    \"vendor_c0/legacy/memory_codec.py\": {\n      \"bytes\": 5971,\n      \"sha256\": \"179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3\"\n    },\n    \"vendor_c0/legacy/n4_fraction.py\": {\n      \"bytes\": 1613,\n      \"sha256\": \"8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76\"\n    },\n    \"vendor_c0/legacy/n4_meter.py\": {\n      \"bytes\": 7526,\n      \"sha256\": \"e9545be1f537edcd8b33e13733161bfb7e317a2aaf7caf9e46938f1314896507\"\n    },\n    \"vendor_c0/legacy/n4_retention.py\": {\n      \"bytes\": 12140,\n      \"sha256\": \"60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c\"\n    },\n    \"vendor_c0/legacy/n4_return_pack.py\": {\n      \"bytes\": 17404,\n      \"sha256\": \"8f4400536f34616907b887f296ab47abde0b8c7d47d9c44b60a9c4b0587f5f82\"\n    },\n    \"vendor_c0/legacy/n4_return_reader.py\": {\n      \"bytes\": 9391,\n      \"sha256\": \"579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426\"\n    },\n    \"vendor_c0/legacy/natural400_adjoint.py\": {\n      \"bytes\": 4427,\n      \"sha256\": \"281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df\"\n    },\n    \"vendor_c0/legacy/natural400_bank.py\": {\n      \"bytes\": 13941,\n      \"sha256\": \"c06b828bf34fdc64fdf70b23efc7c7c398874ebf67531988d19f121c7a4c8ede\"\n    },\n    \"vendor_c0/legacy/natural400_common.py\": {\n      \"bytes\": 1156,\n      \"sha256\": \"93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97\"\n    },\n    \"vendor_c0/legacy/natural400_composed.py\": {\n      \"bytes\": 3816,\n      \"sha256\": \"c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1\"\n    },\n    \"vendor_c0/legacy/natural400_core.py\": {\n      \"bytes\": 17327,\n      \"sha256\": \"b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327\"\n    },\n    \"vendor_c0/legacy/natural400_frozen_c.py\": {\n      \"bytes\": 11558,\n      \"sha256\": \"cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6\"\n    },\n    \"vendor_c0/legacy/natural400_heads.py\": {\n      \"bytes\": 4196,\n      \"sha256\": \"5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb\"\n    },\n    \"vendor_c0/legacy/natural400_identity.py\": {\n      \"bytes\": 2837,\n      \"sha256\": \"67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a\"\n    },\n    \"vendor_c0/legacy/natural400_input.py\": {\n      \"bytes\": 4190,\n      \"sha256\": \"ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff\"\n    },\n    \"vendor_c0/legacy/natural400_kernel.py\": {\n      \"bytes\": 3442,\n      \"sha256\": \"f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422\"\n    },\n    \"vendor_c0/legacy/natural400_media.py\": {\n      \"bytes\": 4464,\n      \"sha256\": \"6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe\"\n    },\n    \"vendor_c0/legacy/natural400_objective.py\": {\n      \"bytes\": 29272,\n      \"sha256\": \"def932b3c7f7a930bb93b3ac66ff910eb513c7a193e943a7ea869399e8f5cf38\"\n    },\n    \"vendor_c0/legacy/natural400_readout.py\": {\n      \"bytes\": 3691,\n      \"sha256\": \"5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a\"\n    },\n    \"vendor_c0/legacy/natural400_retained_words.py\": {\n      \"bytes\": 5147,\n      \"sha256\": \"d7398010ce824b9c6f6a468aea8f1ef72b28d46d1b4f9c5c5a84073ea2b5f8fe\"\n    },\n    \"vendor_c0/legacy/natural400_runtime.py\": {\n      \"bytes\": 7450,\n      \"sha256\": \"860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328\"\n    },\n    \"vendor_c0/legacy/natural400_terminal.py\": {\n      \"bytes\": 18422,\n      \"sha256\": \"9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0\"\n    },\n    \"vendor_c0/legacy/ndu_weighted_driver.py\": {\n      \"bytes\": 16665,\n      \"sha256\": \"12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd\"\n    },\n    \"vendor_c0/legacy/neural_media_codecs.py\": {\n      \"bytes\": 7793,\n      \"sha256\": \"434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f\"\n    },\n    \"vendor_c0/legacy/nobj_matrix.py\": {\n      \"bytes\": 2997,\n      \"sha256\": \"2bc1544d9102a12998dedc3d031fc42d04759d17c4f32dc21f38432ef28a8537\"\n    },\n    \"vendor_c0/legacy/nobj_support.py\": {\n      \"bytes\": 8601,\n      \"sha256\": \"4d4a8189259b0a33fe5e97e4fdeceb6e74fc00d12cf2e7dab5cb1d7ed5a0b819\"\n    },\n    \"vendor_c0/legacy/ntrain_baseline_gate.py\": {\n      \"bytes\": 8148,\n      \"sha256\": \"d4bfa81b7acf9bcb3149290ac7abdd1159ae62692d4b42ab9ca90ce946b8b1ff\"\n    },\n    \"vendor_c0/legacy/ntrain_batch_gate.py\": {\n      \"bytes\": 4756,\n      \"sha256\": \"719567d93cf3e330fdcc58a1187de313742cc6cbcfc806fcfab47e2f38973fea\"\n    },\n    \"vendor_c0/legacy/ntrain_counts.py\": {\n      \"bytes\": 3721,\n      \"sha256\": \"d92a391cf8fd1dd019a92c4e242b9a39c72312251091934351631024dee179e4\"\n    },\n    \"vendor_c0/legacy/ntrain_generation.py\": {\n      \"bytes\": 5602,\n      \"sha256\": \"e4bfd2d7daa8b7518c9f8090e72f45ded707356f4fed7d367de2f4199e72ef0f\"\n    },\n    \"vendor_c0/legacy/ntrain_menu.py\": {\n      \"bytes\": 7151,\n      \"sha256\": \"0193bf0ec8c9fb62d5945c1d8f91efd1e04f19f2a5ebdedd97e4ae2990094034\"\n    },\n    \"vendor_c0/legacy/ntrain_parameters.py\": {\n      \"bytes\": 5874,\n      \"sha256\": \"2938f31b590788ff64c42ac52db4e346bbd50e1412fba98a9ddf14f2f84f9c06\"\n    },\n    \"vendor_c0/legacy/ntrain_pool.py\": {\n      \"bytes\": 3668,\n      \"sha256\": \"2b443bbf351250566cb11fb5411f0e3b4f42582c0f1516aa72ba795b4126f9c4\"\n    },\n    \"vendor_c0/legacy/ntrain_prerequisites.py\": {\n      \"bytes\": 3277,\n      \"sha256\": \"f9e874881650b808c9704052168c98eabe58ba4848a757d857b82f4a79442277\"\n    },\n    \"vendor_c0/legacy/ntrain_proposals.py\": {\n      \"bytes\": 6741,\n      \"sha256\": \"0cc4cd75afad3e03eadcdb47c5eec12cdfde6f2f2560b6f0c990c75a2eb90d9a\"\n    },\n    \"vendor_c0/legacy/ntrain_qualification.py\": {\n      \"bytes\": 4296,\n      \"sha256\": \"4cc353fc903ae06a7273ab38ade0515b4a2143e927b553a89b923817df06536b\"\n    },\n    \"vendor_c0/legacy/ntrain_receipts.py\": {\n      \"bytes\": 2267,\n      \"sha256\": \"635f798f791cb91c06879155403b291f0190a7ea671d8e479cb67942cef13672\"\n    },\n    \"vendor_c0/legacy/ntrain_study.py\": {\n      \"bytes\": 13323,\n      \"sha256\": \"8023f0128301acf97ae9ca880a18ac76582cd5d0c5b067770006fea5162d0326\"\n    },\n    \"vendor_c0/legacy/outer_support.py\": {\n      \"bytes\": 4986,\n      \"sha256\": \"605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f\"\n    },\n    \"vendor_c0/legacy/qvi_batch.py\": {\n      \"bytes\": 15187,\n      \"sha256\": \"40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca\"\n    },\n    \"vendor_c0/legacy/run_first_training.py\": {\n      \"bytes\": 11613,\n      \"sha256\": \"8d49c3f42ccbd837be458b48c5ca4287c11f5e2b6a8f51642f2cbac1bf5ef629\"\n    },\n    \"vendor_c0/native_baseline/Cargo.toml\": {\n      \"bytes\": 470,\n      \"sha256\": \"92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7\"\n    },\n    \"vendor_c0/native_baseline/conditional_moments.rs\": {\n      \"bytes\": 4962,\n      \"sha256\": \"ce48afe1ce6bfc0e5cea2f0fe7c93c1a8bba55c2918a5ff6c75bc05638fa734a\"\n    },\n    \"vendor_c0/native_baseline/covariance.rs\": {\n      \"bytes\": 12605,\n      \"sha256\": \"4c6e5ceb398af46fcc68d07b87de235a9f265bdd3f2109536f60153000c0913d\"\n    },\n    \"vendor_c0/native_baseline/covariance_profile.rs\": {\n      \"bytes\": 3483,\n      \"sha256\": \"ca81bae981a10f60c61c98b4b8a4324f26e88130fde8f1ac4da04188b48fa6fe\"\n    },\n    \"vendor_c0/native_baseline/finite_law_sensitivity.rs\": {\n      \"bytes\": 21964,\n      \"sha256\": \"8dff1f87cf4a317cbc0c85c23ea19669bc77228890c4be83216626f63fc22588\"\n    },\n    \"vendor_c0/native_baseline/weighted_conditional_moments.rs\": {\n      \"bytes\": 11804,\n      \"sha256\": \"49b28d3041c99690f4a6c289840ac4be1026522dcade2b1b42e27537991999f2\"\n    },\n    \"vendor_c0/native_patch/codex-rs/hepta-ndu/src/bin/ndu-finite-law-numeric.rs\": {\n      \"bytes\": 8324,\n      \"sha256\": \"77da672402cc70f60c2d7f154e7ca9c805e58b3167474ea7bd96c04214d22c9f\"\n    },\n    \"vendor_c0/originals/JOINT_SOURCE_MANIFEST.original.json\": {\n      \"bytes\": 7388,\n      \"sha256\": \"53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141\"\n    },\n    \"vendor_c0/originals/natural400_objective.py\": {\n      \"bytes\": 29272,\n      \"sha256\": \"def932b3c7f7a930bb93b3ac66ff910eb513c7a193e943a7ea869399e8f5cf38\"\n    },\n    \"vendor_c0/originals/ntrain_pool.py\": {\n      \"bytes\": 3668,\n      \"sha256\": \"2b443bbf351250566cb11fb5411f0e3b4f42582c0f1516aa72ba795b4126f9c4\"\n    },\n    \"vendor_c0/originals/ntrain_proposals.py\": {\n      \"bytes\": 6741,\n      \"sha256\": \"0cc4cd75afad3e03eadcdb47c5eec12cdfde6f2f2560b6f0c990c75a2eb90d9a\"\n    },\n    \"vendor_c0/research/native_c0_client.py\": {\n      \"bytes\": 13439,\n      \"sha256\": \"1190eef338fe41929130711a5b1f99ce44930c4f865f40f8678dbce5b476f18c\"\n    },\n    \"vendor_c0/research/native_recursive_entry.py\": {\n      \"bytes\": 3686,\n      \"sha256\": \"f9ab02a46d31d7f6673352866c6828b865751361eddd3bcbbd0a6aadde19d1a5\"\n    },\n    \"vendor_c0/research/native_weighted_adapter.py\": {\n      \"bytes\": 11039,\n      \"sha256\": \"8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6\"\n    },\n    \"vendor_c0/research/natural400_objective_native.py\": {\n      \"bytes\": 31373,\n      \"sha256\": \"d974787faf673ea4406e8cf1bc0506dc4395ebcc500109827e8c08e75a2c7f3c\"\n    },\n    \"vendor_c0/research/ntrain_pool_native.py\": {\n      \"bytes\": 3675,\n      \"sha256\": \"7247b2de14b8abef76b1e952cb4187b3897020d0eb17bf95b9afbef9c412a5a6\"\n    },\n    \"vendor_c0/research/ntrain_proposals_native.py\": {\n      \"bytes\": 7333,\n      \"sha256\": \"5ef75fa62cd7a5b3ac06e0a096a34dbaa3fa20632215803523139b5206d0cd92\"\n    }\n  },\n  \"unchanged\": true\n}\n",
+      "version": "66306:32298558:16114:1798319327987660272:1798319327987660272"
+    },
+    "first_endpoint_q1.RECEIPT.json": {
+      "eof": true,
+      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1.RECEIPT.json",
+      "sha256": "7190ac9e81157254fccaf2727eae4876f6e2615a13a2f57504f4c08f6209e058",
+      "size": 1201,
+      "text": "{\n  \"archive\": {\n    \"all_member_sha_and_CRC_readback\": true,\n    \"bytes\": 360959,\n    \"members\": 118,\n    \"path\": \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/first_endpoint_q1.original.zip\",\n    \"sha256\": \"8669aef7166a3bf781467923aa22aefd9943eb24c9aa38c0658db08cd57fce20\"\n  },\n  \"commit\": \"e139aa0fad580285bd70b843691b594236b22029\",\n  \"elapsed\": 0.22003471897915006,\n  \"error\": {\n    \"message\": \"At least 3 GiB output/archive headroom\",\n    \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/execution/supervise.py\\\", line 160, in main\\n    if shutil.disk_usage(output).free<3<<30:raise ValueError(\\\"At least 3 GiB output/archive headroom\\\")\\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nValueError: At least 3 GiB output/archive headroom\\n\",\n    \"type\": \"ValueError\"\n  },\n  \"executor_manifest_sha256\": \"5552c24b1b7b7871e26e8dfb8417a27ab566460a8c20782e06cbff6dee1a957c\",\n  \"finalization_errors\": [],\n  \"returns\": {},\n  \"source_manifest_sha256\": \"66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf\",\n  \"status\": \"FAILED\"\n}\n",
+      "version": "66306:32041503:1201:1798319328045660348:1798319328045660348"
+    }
+  },
+  "preliminary_multi_read_failure": {
+    "content": [
+      {
+        "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "prior_handoff": {
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/FIRST_FAILED_ENDPOINT_HANDOFF_V1.json",
+    "preserved": true,
+    "sha256": "97d29126b3ae65c059fd6034a70899f50a497e795a91f32c338edec2c42e1c3a"
+  },
+  "schema": "ndu.walsh-endpoint.first-failure-handoff.v2",
+  "shortfall_bytes": 23457792,
+  "source_after_exact_identity_match": true,
+  "source_after_payload_members": 103,
+  "source_commit": "e139aa0fad580285bd70b843691b594236b22029",
+  "source_manifest_sha256": "66e333231e6a0f445bb499dc941565ce4887421a7a7ac8c4c3a1efd5d7f09adf",
+  "status": "FAILED"
+}

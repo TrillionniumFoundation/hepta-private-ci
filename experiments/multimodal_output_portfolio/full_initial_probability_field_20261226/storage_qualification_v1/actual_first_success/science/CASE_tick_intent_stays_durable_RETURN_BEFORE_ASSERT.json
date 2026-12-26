@@ -1,0 +1,105 @@
+{
+  "candidate_pass": true,
+  "case": "tick_intent_stays_durable",
+  "close_error": null,
+  "expected_error": null,
+  "no_model_import_or_call": true,
+  "observed": {
+    "actual": {
+      "arithmetic": {},
+      "calls": {
+        "setup:q_step": {
+          "attempted": 1,
+          "failed": 0,
+          "refused_before_call": 0,
+          "requested": 1,
+          "returned": 1
+        }
+      },
+      "last_call_id": 1,
+      "logging_errors": [],
+      "open_call_ids": [],
+      "retained_by_role": {
+        "setup:q_step": 1
+      },
+      "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+    },
+    "inside": {
+      "bound_present": true,
+      "captures": 0,
+      "events": 1,
+      "frames": 1,
+      "tag": "call_intent"
+    },
+    "return_equal": true
+  },
+  "storage_timing": {
+    "array_cache_entries": 1,
+    "array_operations": {
+      "fresh_F64_words_and_hash": {
+        "attempted": 1,
+        "cpu_seconds": 0.0,
+        "failed": 0,
+        "returned": 1,
+        "wall_seconds": 1.0879000001295935e-05
+      },
+      "numpy_save": {
+        "attempted": 1,
+        "cpu_seconds": 0.0,
+        "failed": 0,
+        "returned": 1,
+        "wall_seconds": 0.0001007870000080402
+      }
+    },
+    "capture_sequence": 1,
+    "captures_retained": 1,
+    "frame_fsync_attempted": 2,
+    "frame_fsync_returned": 2,
+    "frame_operations": {
+      "commit_metadata": {
+        "attempted": 2,
+        "cpu_seconds": 0.0,
+        "failed": 0,
+        "returned": 2,
+        "wall_seconds": 0.00015960100000711464
+      },
+      "frame_fsync": {
+        "attempted": 2,
+        "cpu_seconds": 0.0013916139999996524,
+        "failed": 0,
+        "returned": 2,
+        "wall_seconds": 0.04943558600001552
+      },
+      "frame_readback_and_hash": {
+        "attempted": 2,
+        "cpu_seconds": 0.0,
+        "failed": 0,
+        "returned": 2,
+        "wall_seconds": 0.00019422200000462908
+      },
+      "header_fsync": {
+        "attempted": 1,
+        "cpu_seconds": 0.0006957840000003657,
+        "failed": 0,
+        "returned": 1,
+        "wall_seconds": 0.008776918999956251
+      },
+      "write_all": {
+        "attempted": 15,
+        "cpu_seconds": 0.0,
+        "failed": 0,
+        "returned": 15,
+        "wall_seconds": 0.00023642000002155328
+      }
+    },
+    "frames_acknowledged": 2,
+    "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+    "physical_bytes_observed": 3253,
+    "schema": "hepta.natural400.storage-timing.v3",
+    "store_failed": false,
+    "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+    "writer_closed": true,
+    "writer_poisoned": false
+  },
+  "unexpected_error": null
+}

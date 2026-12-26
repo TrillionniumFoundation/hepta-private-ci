@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.initial-law.storage-pure-normal-controls.v1",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/executor/execute_storage_optimization.py",
+      "--source",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/frozen_source",
+      "--source-manifest",
+      "529d0a036c1588e4d4c8614f560ff5d5f5a847b7dcce3ae335643543288beaad",
+      "--executor",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/executor",
+      "--executor-manifest",
+      "bfe927c69e21f7320a53d0cdea9f44055ac9df8ab483d946c6c1ac55fefe9e47",
+      "--published-commit",
+      "4f08e17958c65d87d189eea1e2e16782f14b390e",
+      "--publication",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+      "--publication-sha256",
+      "30259bd040e6ca590bf5019ec7f10f0d01c42f5437069fa7a163ac39148599fb",
+      "--input-binding",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/ROOT_INPUT_BINDING.json",
+      "--input-binding-sha256",
+      "0ddd17c8f20f3645794f4109caca62f7f24488b9692638bd7dc7f97907f84a31",
+      "--output",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "idempotency_key": "ndu-initial-field-storage-pure-first-29c21622-20261226-v1",
+    "timeout_seconds": 180,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15
+  },
+  "request_descriptor": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/NORMAL_REQUEST.original.json",
+    "bytes": 1876,
+    "sha256": "f151bc96d7304a977c8ff877e5f59fe9a3e0d6bbad9214794f3a755ebdc4dbb6"
+  },
+  "start_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/executor/execute_storage_optimization.py\",\n      \"--source\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/frozen_source\",\n      \"--source-manifest\",\n      \"529d0a036c1588e4d4c8614f560ff5d5f5a847b7dcce3ae335643543288beaad\",\n      \"--executor\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/executor\",\n      \"--executor-manifest\",\n      \"bfe927c69e21f7320a53d0cdea9f44055ac9df8ab483d946c6c1ac55fefe9e47\",\n      \"--published-commit\",\n      \"4f08e17958c65d87d189eea1e2e16782f14b390e\",\n      \"--publication\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json\",\n      \"--publication-sha256\",\n      \"30259bd040e6ca590bf5019ec7f10f0d01c42f5437069fa7a163ac39148599fb\",\n      \"--input-binding\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/ROOT_INPUT_BINDING.json\",\n      \"--input-binding-sha256\",\n      \"0ddd17c8f20f3645794f4109caca62f7f24488b9692638bd7dc7f97907f84a31\",\n      \"--output\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1\"\n    ],\n    \"created_unix_ms\": 1798319667108,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2b43477a4-d253-34623\",\n    \"idempotency_key\": \"ndu-initial-field-storage-pure-first-29c21622-20261226-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b43477a4-d253-34623\",\n    \"request_digest\": \"6188ce798f6b4e41ef475bafbc8a8adf0b9f65f3dc38e772d89003c6d3867cb8\",\n    \"request_fingerprint\": 7028094240004197953,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b43477a4-d253-34623\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b43477a4-d253-34623\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "start_descriptor": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/NORMAL_START.original.json",
+    "bytes": 2906,
+    "sha256": "4c3df5d417ea8a63a5477f993206bd2c930c097c77f7ec7a1f3d36cacef62b2a"
+  },
+  "normal_status_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798319676146,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b43477a4-d253-34623\",\n  \"launch_nonce\": \"02546132c038547bb824d2692d97a2a3\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 752,\n      \"stored\": 752\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "normal_logs_original": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b43477a4-d253-34623\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b2261726368697665223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d696e697469616c2d6669656c642d73746f726167652d7175616c696669636174696f6e2d32396332313632322d32303236313232362d76312f66697273745f7175616c696669636174696f6e5f76312e6f726967696e616c2e7a6970222c2022617263686976655f636f6d7072657373696f6e223a20225a49505f53544f524544222c2022617263686976655f7265636f7264223a207b226279746573223a20323637343432362c2022736861323536223a202237366639393030653634323466346131373136366330393365346433646137656633663564623331626266373963393938663338616164396162633264646635227d2c2022617263686976655f766572696669636174696f6e5f646f65735f6e6f745f726561645f656e746972655f6c617267655f6d656d626572735f696e746f5f6d656d6f7279223a20747275652c20226572726f7273223a205b5d2c202266756c6c5f6d656d6265725f7368615f616e645f656f665f6372635f636865636b6564223a20747275652c20226d616e69666573745f6d656d62657273223a2039302c20227061727469616c5f66696c65735f6172655f72657461696e6564223a20747275652c20227061796c6f61645f66696c6573223a2038392c2022707265736572766174696f6e5f706173736564223a20747275652c202277697468696e5f66697865645f636170223a20747275657d2c20226572726f72223a206e756c6c2c202266696e616c697a6174696f6e5f6572726f7273223a205b5d2c20226e6f726d616c5f61637475616c5f65786974305f636f6d706c6574655f64757261626c655f6c6f67735f73657061726174656c795f7265717569726564223a20747275652c2022706173736564223a20747275652c2022746f74616c5f77616c6c5f7365636f6e6473223a20372e3839343037363430313939393939367d0a\",\n    \"eof\": true,\n    \"next_offset\": 752,\n    \"offset\": 0,\n    \"size\": 752,\n    \"text\": \"{\\\"archive\\\": {\\\"archive\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-initial-field-storage-qualification-29c21622-20261226-v1/first_qualification_v1.original.zip\\\", \\\"archive_compression\\\": \\\"ZIP_STORED\\\", \\\"archive_record\\\": {\\\"bytes\\\": 2674426, \\\"sha256\\\": \\\"76f9900e6424f4a17166c093e4d3da7ef3f5db31bbf79c998f38aad9abc2ddf5\\\"}, \\\"archive_verification_does_not_read_entire_large_members_into_memory\\\": true, \\\"errors\\\": [], \\\"full_member_sha_and_eof_crc_checked\\\": true, \\\"manifest_members\\\": 90, \\\"partial_files_are_retained\\\": true, \\\"payload_files\\\": 89, \\\"preservation_passed\\\": true, \\\"within_fixed_cap\\\": true}, \\\"error\\\": null, \\\"finalization_errors\\\": [], \\\"normal_actual_exit0_complete_durable_logs_separately_required\\\": true, \\\"passed\\\": true, \\\"total_wall_seconds\\\": 7.894076401999996}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

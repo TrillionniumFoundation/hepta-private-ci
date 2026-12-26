@@ -1,0 +1,82 @@
+{
+  "candidate_pass": true,
+  "case": "mutated_same_object",
+  "close_error": null,
+  "expected_error": null,
+  "no_model_import_or_call": true,
+  "observed": {
+    "cache_entries": 2,
+    "first_original": true,
+    "numpy_saves": 2,
+    "second_actual": true
+  },
+  "storage_timing": {
+    "array_cache_entries": 2,
+    "array_operations": {
+      "fresh_F64_words_and_hash": {
+        "attempted": 2,
+        "cpu_seconds": 0.0,
+        "failed": 0,
+        "returned": 2,
+        "wall_seconds": 1.9554000004973204e-05
+      },
+      "numpy_save": {
+        "attempted": 2,
+        "cpu_seconds": 0.0,
+        "failed": 0,
+        "returned": 2,
+        "wall_seconds": 0.00017301999997698658
+      }
+    },
+    "capture_sequence": 2,
+    "captures_retained": 2,
+    "frame_fsync_attempted": 2,
+    "frame_fsync_returned": 2,
+    "frame_operations": {
+      "commit_metadata": {
+        "attempted": 2,
+        "cpu_seconds": 0.0006554429999998668,
+        "failed": 0,
+        "returned": 2,
+        "wall_seconds": 0.00018004399998972076
+      },
+      "frame_fsync": {
+        "attempted": 2,
+        "cpu_seconds": 0.0007435820000001314,
+        "failed": 0,
+        "returned": 2,
+        "wall_seconds": 0.00943825699999934
+      },
+      "frame_readback_and_hash": {
+        "attempted": 2,
+        "cpu_seconds": 0.0,
+        "failed": 0,
+        "returned": 2,
+        "wall_seconds": 0.00012160799997218419
+      },
+      "header_fsync": {
+        "attempted": 1,
+        "cpu_seconds": 0.00047967900000012165,
+        "failed": 0,
+        "returned": 1,
+        "wall_seconds": 0.004903742999999849
+      },
+      "write_all": {
+        "attempted": 21,
+        "cpu_seconds": 0.0,
+        "failed": 0,
+        "returned": 21,
+        "wall_seconds": 0.000257009999870661
+      }
+    },
+    "frames_acknowledged": 2,
+    "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+    "physical_bytes_observed": 2879,
+    "schema": "hepta.natural400.storage-timing.v3",
+    "store_failed": false,
+    "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+    "writer_closed": true,
+    "writer_poisoned": false
+  },
+  "unexpected_error": null
+}
