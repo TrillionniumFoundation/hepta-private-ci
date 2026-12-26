@@ -1,0 +1,1125 @@
+--- a/PROTOCOL.json
++++ b/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
++  "schema": "hepta.full-graph885.bridge-and-development-stage.v3",
++  "status": "source-only storage revision; v2 qualification timed out; no v3 storage cases or graphs executed",
+-  "schema": "hepta.full-graph885.bridge-and-development-stage.v2",
+-  "status": "source-only v2; no bridge qualification or scientific stage executed",
+   "preserved_v1": {
+     "handoff_blob": "a7ee581a823ab21ad3b94d9e814253d5396877f5",
+     "source_manifest": "916d11714855aeef65cd60291af54c122ace067f6e12955263a715ac2a50e354",
+@@ -152,7 +152,7 @@
+   },
+   "success_admission": {
+     "child": "Source/environment before numerical imports; actual RLIMIT/affinity recorded; actual exit0 plus RESULT/PROCESS/science manifest/no errors required.",
++    "prior": "Pinned qualification outer manifest/receipt, full source/executor/env/commit, every member, complete journal,43/36/3/6/3 gate and actual counts; complete archive names/CRC/SHA. The same-source ten storage groups and exact duplicate gate RESULT must also pass.",
+-    "prior": "Pinned qualification outer manifest/receipt, full source/executor/env/commit, every member, complete journal,43/36/3/6/3 gate and actual counts; complete archive names/CRC/SHA.",
+     "stage_input": "Outer copies the entire qualified prefix after verification; inner re-verifies before decoding17 portable arrays.",
+     "actual_process_authority": "Root must directly observe normal h outer exit0 and complete archive before train. Inner files cannot authenticate an external process.",
+     "fixed_baseline_comparison": "Stage recomputes frozen Emit3; its CE must equal qualified baseline bitwise. Difference fails without changing thresholds."
+@@ -214,5 +214,51 @@
+     "status": "blocked: no new source-disjoint natural cohort or complete natural scientific runner supplied in this profile",
+     "old16_and517_not_relabelled": true,
+     "natural400_scope": "Input/readout/terminal/codec and natural stage integration remain separate; this synthetic stage does not close them."
++  },
++  "preserved_v2": {
++    "source_manifest": "c0717866a4927851fc741f32d57443da53e2be7ef1909dbd9575c26a70c2dfd3",
++    "executor_manifest": "c2bcb9d7d4c208aa45f8795df4b6d9f45f44a9d2c3fe397ebecdb16208c9f848",
++    "actual_job": "1a2b0b5f1b9-d253-2c623",
++    "actual_exit": 1,
++    "child_status": "timeout",
++    "child_exit": -9,
++    "child_wait_wall_seconds": 90.16000362695195,
++    "archive_bytes": 78653002,
++    "archive_sha256": "6cf9c9aa26876861a65b2d5dc83e52fc1fefda892a376c32b96259808dc59c66",
++    "readonly_prefix_blob": "f1e3624a5414acafecef70c1af670774bee2c34a",
++    "full_graphs_retained": 19,
++    "reverse_retained": 2,
++    "fd_rows_retained": 16,
++    "incomplete_call": "call00122_forward returned into capture but has no complete RETURN or after_call; its full operator count is not inferred"
++  },
++  "storage_v3": {
++    "format": "HFGPK03 typed content records; no compression or pickle",
++    "array_words": "Original allow_pickle=False NPY bytes; dtype/shape/header/body/hash validated by independent reader",
++    "graph": "Flat capture-local object tokens preserve class names, tuple/list/dict identity, aliases and cycles. Class constructors are not invoked.",
++    "dedup": "Each capture rewalks current values and recomputes content identities. Only exact serialized content identities of completed packs are reused; no cross-call Python object-id memo.",
++    "pack": "At most 64MiB-1 per return,250000 new records. Buffered complete-write loops; one final fsync plus exact byte-prefix readback. Empty new-content packs are allowed.",
++    "completion": "RETURNED.json records actual operator completion/counts separately from RETURN.json and after_call retention acceptance; intent failure still attempts preserving the returned value and remains fatal.",
++    "partial": "Incomplete packs remain as prefixes; no complete RETURN means no accepted capture or reusable content. Hard kill can interrupt any write; no claim of all in-memory return words on hard kill.",
++    "timing": "Per completed capture wall and process CPU before manifest; per operator exposed call+trace wall and CPU. These are observed interpreter intervals, not primitive hardware fairness.",
++    "memory": "Pack admission bounds stored bytes after serialization; it is not a bound on arbitrary caller array creation or temporary np.save allocation. Existing3GiB address-space limit remains.",
++    "immutable_initial_inputs": "fg_inputs.py remains byte-identical; all17 COHORT/*.npy and INDEX.json paths remain the sole training input source.",
++    "pure_gate": {
++      "case_groups": 10,
++      "model_calls": 0,
++      "old_array_reads": 0,
++      "inside_same_qualification_child_budget": true,
++      "cases": [
++        "exact NPY/scalar signed-zero/nonfinite words",
++        "within-capture alias and cycle identity",
++        "same object mutation across captures",
++        "cross-capture exact-content reuse",
++        "noncontiguous array snapshot",
++        "positive short-write loop",
++        "zero-progress write refusal",
++        "partial-write error prefix",
++        "truncation and checksum refusals",
++        "graph-reference and NPY-header bounds"
++      ]
++    }
+   }
+ }
+--- a/README_ZH.md
++++ b/README_ZH.md
+@@ -1,4 +1,4 @@
++# 全885桥 v3：保全表示修订
+-# 全 885 坐标：独立基线、完整 NDU 与外部 CE 两阶段入口 v2
+ 
+ 本版是待审源码。没有执行 43 图资格或科学训练。v1 的 21 个文件和 78 个继承文件已在正常 ROG 独立目录逐字物化，72 个 Python AST/compile-only 通过；这是静态准备，不是模型通过。原 v1 与该次完整原件保留，v2 不覆盖它们。
+ 
+@@ -37,3 +37,7 @@
+ v1 环境记录的 CPython 3.14.4、NumPy 2.3.5、实际 executable SHA 已原字放入 ENVIRONMENT_LOCK.observed.json；该记录仍注明原 metadata job/source 身份，未伪装成 v2 数值运行。新的科学角色仍要通过实际 limits/affinity 和正常 ROG admission。具体预算、超时、原件上限、原资格准入在 PROTOCOL 和 execution/PLAN_FIXED 中固定。父文件 I/O 与调度没有硬实时上界。
+ 
+ 成功资格只是接线与数值一致性证据。一个完成的训练可以仍选择 Emit3，甚至零更新；有限搜索不保证可行性、最优性、自然模态收益或 HIA 全图完成。
++
++## v3 执行状态
++
++v2 的固定首资格在 child90秒等待门被终止，原 exit1、19完整图/2反向/16差分及第20图保全中断全部保留。v3 只改变返回值保存表示，并增加十组纯存储检查；科学43图/36差分/3反向、全部885坐标、17初值数组路径、训练与资源门均不变。v3 当前未运行。具体证据和可重建格式见 V3_RETENTION_REVISION_ZH.md。
+--- a/REPRODUCE.md
++++ b/REPRODUCE.md
+@@ -1,6 +1,6 @@
++# v3 — storage revision with separately authorized qualification and stage
+-# v2 — separately authorized qualification and development stage
+ 
++No v3 scientific command below has been run. Preserve v1 and the complete failed v2 qualification; its19 retained graphs are not relabelled a successful qualification. The actual v1 metadata job succeeded without importing NumPy/models; its exact environment observation is retained, not retrospectively relabelled v2 science.
+-No scientific command below has been run. Preserve the v1 handoff and metadata originals. The actual v1 metadata job succeeded without importing NumPy/models; its exact environment observation is retained, not retrospectively relabelled v2 science.
+ 
+ ## Static preparation and publication
+ 
+@@ -16,7 +16,7 @@
+ 
+ Normal ROG envelope:150s,one CPU,4GiB,nice15. Child:85/90CPU,3GiBAS,64MiB file,nofile64,one affinity,90s wait. Parent admission/wait accounting120s is not a hard real-time bound on filesystem operations. Qualification requires3GiB free for originals. Full archive ceiling1GiB; no shrinking. Existing output is a rejection, never a request to choose another name.
+ 
++The child uses -I -B, verifies source before explicitly importing its own modules, and inherits the four one-thread settings. HEPTA_RUNTIME_JOB_ID is retained. Before loading the model closure, ten storage-only groups run inside the same90-second child budget and retain their complete prefixes. The fixed scientific matrix remains43 graphs/36 FD/3 complete reverse. Three additional pure controller cases use90 mock assessments, no physical calls.
+-The child uses -I -B, verifies source before explicitly importing its own modules, and inherits the four one-thread settings. HEPTA_RUNTIME_JOB_ID is retained. The fixed scientific matrix remains43 graphs/36 FD/3 complete reverse. Three additional pure controller cases use90 mock assessments, no physical calls.
+ 
+ Root must read actual h terminal and raw logs, RESULT/PROCESS/JOURNAL_CLOSE/inner+outer manifests, all numerical assertions and the full original archive. A passed JSON alone is insufficient.
+ 
+@@ -31,3 +31,5 @@
+ At most16 iterations, three actual proposals in each entered iteration; stop at the first no-accept iteration. Baseline remains the original independent Emit3. No change to steps, gradient mask, data, thresholds or schedule after results. The fixed final menu is descriptive reuse of the same two exposed contexts, not held-out selection. Root must retain qualification cost, all training attempts and any failed prefix independently.
+ 
+ Neither role runs old128/16/32-model studies, natural media/foundation/codec calls, old NPZ, confirmation517, or HIA. New natural-source experiments remain separately blocked and require their own complete source and input provenance.
++
++A v3 execution, if separately authorized, is a fresh complete fixed qualification, not a continuation or relabelling of v2. Retain and report all v2 costs separately. A partial PAYLOAD.pack is original evidence but cannot be admitted without its complete RETURN.json and predecessor chain. No hidden resource increase, checkpoint reuse, threshold change, or automatic rerun is authorized by this source.
+--- a/SOURCE_MANIFEST.json
++++ b/SOURCE_MANIFEST.json
+@@ -1,5 +1,5 @@
+ {
++  "schema": "hepta.full885.source-manifest.v3",
+-  "schema": "hepta.full885.source-manifest.v2",
+   "files": {
+     "ENVIRONMENT_LOCK.observed.json": {
+       "bytes": 1136,
+@@ -10,20 +10,20 @@
+       "sha256": "0a414a31b27fd93e44551398a67b4ffb7293adc70d2c12de282a4992bd692b91"
+     },
+     "PROTOCOL.json": {
++      "bytes": 13547,
++      "sha256": "4a706f1c621ee7bb7d017497222ee25a5e507c9eb5a856ee0e909d9bc6414eb5"
+-      "bytes": 10278,
+-      "sha256": "1b0ef109c747ddfba8a0fce3355484494382f883c12fab8f3a5c59bc41c52450"
+     },
+     "README_ZH.md": {
++      "bytes": 5763,
++      "sha256": "1e4ca7ecc48286dd73050d7fad4b0b3744c0b185ed47a7206613c3ffc23c3933"
+-      "bytes": 5392,
+-      "sha256": "5f1cfcfdfc2c217524a422b21725da9f6134e983e1d10356c36542b18144297b"
+     },
+     "REPRODUCE.md": {
++      "bytes": 4813,
++      "sha256": "476a768560a6b6aa54b5be3b63de0f8bd5a46716ad8563fb6ab2fa121c833ad5"
+-      "bytes": 4184,
+-      "sha256": "b35ac3a79c5ddc5397f94315b754e18fa198fd0fc07020d1eab9b52813098520"
+     },
+     "SOURCE_PROVENANCE.json": {
++      "bytes": 3469,
++      "sha256": "b43a57682b54fcb2bcacc5352364aed0558c0978618a97e1b5bc54b806a12518"
+-      "bytes": 2643,
+-      "sha256": "9687fe85f25ddea98dfce3ddb6a1ca73a2b47a8328a6450bcc4bc55e016d35b7"
+     },
+     "UPSTREAM_BINDING.json": {
+       "bytes": 35642,
+@@ -33,13 +33,17 @@
+       "bytes": 3456,
+       "sha256": "7a9751b6eaad4787b998493c5f7b008059dd67e0414960cccde9a57cbe737ba1"
+     },
++    "V3_RETENTION_REVISION_ZH.md": {
++      "bytes": 7329,
++      "sha256": "17de2e4bd807216c2eef7e08729feb4806b46a77c53a2e4d4fc7ae7200bd7941"
++    },
+     "execution/EXECUTOR_MANIFEST.json": {
+       "bytes": 638,
++      "sha256": "841dfb2abe63e1ebcfdc3f337582e0e75c84085b984c85729dba60a8be72a558"
+-      "sha256": "c2bcb9d7d4c208aa45f8795df4b6d9f45f44a9d2c3fe397ebecdb16208c9f848"
+     },
+     "execution/PLAN_FIXED.json": {
++      "bytes": 6746,
++      "sha256": "c12e13ab56876f6068aef3f8b5cf5bb23a0ed47bed4539471e8a83ba9b93a68a"
+-      "bytes": 5353,
+-      "sha256": "0b492af54ecc305150b864e00a64f4f0ea6ec356d9c9608cef557d16e39827f2"
+     },
+     "execution/execute_stage.py": {
+       "bytes": 14399,
+@@ -58,8 +62,8 @@
+       "sha256": "6cc9b429bfb91f0e2ddb5d9102f8588364b0d51b064793e7a5545d86b4f1820a"
+     },
+     "fg_engine.py": {
++      "bytes": 8436,
++      "sha256": "f311f4e04ee1c4c480ad2df2b628d1d2ab0de30163932c4e0d0134573f5f8e10"
+-      "bytes": 8036,
+-      "sha256": "599f57198e5fb101bab0c97d666ad23760b713b3c781e6b71f861230f6ec3467"
+     },
+     "fg_inputs.py": {
+       "bytes": 4690,
+@@ -74,8 +78,20 @@
+       "sha256": "45a191161ee97c1adafd248186b15862c2e3dca9d69b2f0feec92170bd84842b"
+     },
+     "fg_retention.py": {
++      "bytes": 7948,
++      "sha256": "16cd513d94a0b5419ced4367f461ab763e376e38123112ba3aef9cca6d7e8f6c"
++    },
++    "fg_retention_cases.py": {
++      "bytes": 7486,
++      "sha256": "2280e3224082cbb0c176b76d529b636631f03a4412dc7fb5d42273b3bab3912b"
++    },
++    "fg_return_pack.py": {
++      "bytes": 5579,
++      "sha256": "f8001efaad09360b8ed5944ff014642033c76ddbd2db1f86e74c28344e0870d9"
++    },
++    "fg_return_reader.py": {
++      "bytes": 9056,
++      "sha256": "a97b3359bc88dfd4bca3b15ac2ee4ff90fda8df8bc291ab3c2719d639e333512"
+-      "bytes": 5210,
+-      "sha256": "3f5859a5cb1ebeb21343fc0cf03deea8d4ee5980830ec7ba9c22516f6ee313a9"
+     },
+     "fg_scientific_stage.py": {
+       "bytes": 8228,
+@@ -90,12 +106,12 @@
+       "sha256": "b17453c6b9b50b855478efcd370d20b5ba23fc846ebd76853cc2116e9fdd47e3"
+     },
+     "fg_success_gate.py": {
++      "bytes": 7703,
++      "sha256": "6b8019455f5ce7d08cea8fd7ff050e77fa00e2837582cb6a25f5406e13555baa"
+-      "bytes": 7051,
+-      "sha256": "9b47c02318d9b4f3b9a0de7fea8996792be316c0ac770d1b8646f14f69b0ca24"
+     },
+     "run_bridge_stage.py": {
++      "bytes": 9045,
++      "sha256": "eb24d27dbaf69a0befd4a78bb00a2da1fc12ed66c3610c30e984b92f3c93bd66"
+-      "bytes": 8768,
+-      "sha256": "002ba7d590c8af97bf302b24b72ea64ddc44547abdb62c1274bfee39b0314c48"
+     },
+     "vendor/counting.py": {
+       "bytes": 2170,
+--- a/SOURCE_PROVENANCE.json
++++ b/SOURCE_PROVENANCE.json
+@@ -1,5 +1,5 @@
+ {
++  "schema": "hepta.full-graph885.source-provenance.v3",
+-  "schema": "hepta.full-graph885.source-provenance.v2",
+   "audit_commit": "4d54b136cc18f5cb17b0e6e71c340c6526577e04",
+   "upstream_weighted_root_source_commit": "c857bd006a0382c6ea1e16f495ad7d8a2733c91a",
+   "upstream_source_manifest_sha256": "94708180c32015a1358dcf739fcb205d631cb43662d8f0608813dc1eb97ae0a8",
+@@ -23,7 +23,7 @@
+     }
+   ],
+   "original_full885_vjp_and_three_candidate_trial_already_executed": true,
++  "novelty": "Storage-only representation/reader and operator-return diagnostics; all numerical graph, gradient, proposal and science-count contracts are unchanged.",
+-  "novelty": "Callable full885 bridge plus an actual separately gated development-stage runner; no new physical/implicit kernel or held-out data.",
+   "audit_storage": "immutable Git project artifacts, no ref mutation by author",
+   "preparation": {
+     "candidate_model_imports": 0,
+@@ -35,12 +35,11 @@
+     "static_materialization_receipts": "separate immutable metadata artifacts; source declaration is not an execution result"
+   },
+   "outstanding": [
++    "root complete v3 source/diff review and actual publication",
++    "v3 AST/compile-only record",
++    "root separately authorize v3 ten pure storage groups then unchanged43/36/3 qualification",
++    "actual root terminal/complete-original admission before any training",
++    "new natural cohort and natural runner remain separately blocked"
+-    "root complete v2 review/publication",
+-    "actual v2 static AST/manifest record",
+-    "root separately authorize unique43-graph qualification",
+-    "root observe complete actual qualification and archive",
+-    "root separately authorize at-most16 development stage",
+-    "new natural cohort and complete natural runner remain blocked"
+   ],
+   "preserved_v1": {
+     "source_manifest": "916d11714855aeef65cd60291af54c122ace067f6e12955263a715ac2a50e354",
+@@ -57,5 +56,21 @@
+     "file": "ENVIRONMENT_LOCK.observed.json",
+     "sha256": "b2203081279e78393cbad8d3da11ecc168ffdf92992bb8850cca144a3e387354",
+     "meaning": "original v1 metadata observation retained byte-for-byte, numerical modules not imported"
++  },
++  "preserved_v2": {
++    "source_manifest": "c0717866a4927851fc741f32d57443da53e2be7ef1909dbd9575c26a70c2dfd3",
++    "executor_manifest": "c2bcb9d7d4c208aa45f8795df4b6d9f45f44a9d2c3fe397ebecdb16208c9f848",
++    "actual_job": "1a2b0b5f1b9-d253-2c623",
++    "actual_exit": 1,
++    "child_status": "timeout",
++    "child_exit": -9,
++    "child_wait_wall_seconds": 90.16000362695195,
++    "archive_bytes": 78653002,
++    "archive_sha256": "6cf9c9aa26876861a65b2d5dc83e52fc1fefda892a376c32b96259808dc59c66",
++    "readonly_prefix_blob": "f1e3624a5414acafecef70c1af670774bee2c34a",
++    "full_graphs_retained": 19,
++    "reverse_retained": 2,
++    "fd_rows_retained": 16,
++    "incomplete_call": "call00122_forward returned into capture but has no complete RETURN or after_call; its full operator count is not inferred"
+   }
+ }
+--- /dev/null
++++ b/V3_RETENTION_REVISION_ZH.md
+@@ -0,0 +1,47 @@
++# v3：仅修正返回原件的存储表示
++
++## 首次 v2 失败保留
++
++固定 v2 首资格 normal h job 为 1a2b0b5f1b9-d253-2c623。外层实际 exit1，child_status=timeout、child_exit=-9，等待记录90.16000362695195秒；child stdout/stderr均0。完整原档78,653,002字节，SHA256 6cf9c9aa26876861a65b2d5dc83e52fc1fefda892a376c32b96259808dc59c66。原源码 c0717866a4927851fc741f32d57443da53e2be7ef1909dbd9575c26a70c2dfd3、执行器 c2bcb9d7d4c208aa45f8795df4b6d9f45f44a9d2c3fe397ebecdb16208c9f848不覆盖。
++
++唯一只读诊断 job 1a2b0ba4dcb-d253-2c6a0 实际 exit0，2.207653736928478秒，仅检查原manifest、JSON与文件元数据。没有解码NPY、导入模型、写原件或重复科学。完整54,423字节输出在不可变Git blob f1e3624a5414acafecef70c1af670774bee2c34a，SHA256 edfdae1ef2f62c7eb58abef2d6dcb564b4fe86d0d55af51b4274241702742656；reader源blob cbc9d3a5fa46da94cdb187ca0fcdb59bd95caaea。
++
++实际有19/43个完整图、2/3次完整反向、16/36项差分记录，后者覆盖encoder_w、encoder_b、body、adapter的两目标、两步长，最大已保存scaled_error为6.812649792578172e-12。尚未到完整删块见证、资格优化步和6个参数拒绝，不补写未发生结果。597个事件编号连续，122个operator返回已经保全。记录的QVI步为6080、actor399、20段反向合计40、initial_reverse2；encoder/initial各20包含独立静态基线的一次。
++
++最后事件597是call00122_forward的before_call。该返回目录存在，但没有RETURN.json和after_call。冻结源码只在函数返回后创建这个目录，因此可据控制流判断第20次forward已进入保全；其完整返回、trace计数和资格验收没有保存，不能将预期算子数填作观测，也不能将其计为完整通过图。科学RESULT/PROCESS/close/inner manifest均未生成。原失败和所有已付计算继续独立计入成本。
++
++外层manifest共55,330项/345,889,035字节；science部分55,217项/345,017,905字节。其中54,341个NPY共49,748,288字节，261个typed RETURN共294,895,137字节，597个事件共356,529字节。raw cap与单文件64MiB门没有证据显示被触发；实际终止原因是outer child wait。
++
++## 有限的时间证据
++
++文件mtime是墙钟元数据，不是CPU计数，也不是隔离的I/O测量。19个完整forward的before_call至after_call mtime跨度累计72.89548608秒；18个包含新数组的forward从首个新NPY写时点至RETURN写时点累计70.238839998秒，before_call至首数组累计1.961013116秒。所有具备新数组的完成调用该保全尾区间累计79.307985274秒。中间可能包括调度等待，不能据此声称准确CPU或硬件带宽。它足以指出数万次逐文件fsync/readback及重复深层JSON的实际风险。SIGKILL前没有进程rusage尾记录，child用户/系统CPU是未知值，不写为零。
++
++## 最小格式改动
++
++v3保持实际NPY序列化的原字、dtype、shape和标量IEEE字；只改变存放位置。每次capture：
++
++1. 以独立RETURNED.json保留已返回operator的id、实际trace计数及call区间；请求/纯快照的该字段为null。该意图写失败仍尝试保存整个返回值，最后作为失败报告。
++2. 重新遍历本次对象图，用capture内token保存别名、不同但等值对象及循环。绝不按跨调用Python id跳过内容读取；同一数组变更后会重新序列化、产生不同内容身份。
++3. 每个NPY、typed node和完整图描述用kind+SHA256内容身份索引。已经完整提交的内容可被后续图引用；同次pending记录也合并。只有完成pack和RETURN读回后才进入全局已提交索引。
++4. 新记录顺序写入该capture唯一PAYLOAD.pack；64KiB缓冲减少系统写，保留完整短写循环。收尾一次fsync、close，并对实际完整字节作读回相等检查。失败前缀仍保留；不截断或覆盖。
++5. 一个compact RETURN.json绑定pack整体SHA/长度/记录数、root图和前一完整RETURN SHA。大数组和对象内容不在RETURN里再次展开。没有完整RETURN的pack不能被当作成功或后续复用来源。
++
++NPY保留的是原NumPy NPY快照字节，不是任意数组底层内存的未使用padding、strides或外部base allocation；这一点与v2相同。dtype/shape、值字、C/Fortran NPY布局都在快照中。Python对象保存为typed结构和类名，reader不导入/实例化类，不执行pickle。读回保留alias/cycle关系，不把记录解释成可再次运行的owner或模型对象。
++
++内容复用依赖正常SHA256身份与create-only、无外部写者的任务目录合同，不是任意恶意篡改的认证证明。reader重新核pack及每record SHA、长度、kind、NPY header/body和前驱链；后续整体原档仍由既有manifest/CRC/SHA验证。
++
++每pack固定小于64MiB，最多250000条新记录；reader在扫描前限制4096 captures、总2GiB、2000000条索引，单NPY header≤65536字节、对象深度≤256。此处限制存储/解析，不声称能阻止调用者在capture前产生大数组或np.save临时分配。原3GiB地址空间门保留。出现类型、写入、长度、配额或读回失败时保留已有前缀并终止，不把这种失败当成低质量模型提案。
++
++## 计数和诊断
++
++fg_engine仅增加完成调用的retention metadata与wall/processCPU采样；物理函数、调用次序、两目标、梯度及验收都不变。RETURNED里的computation_returned、完整RETURN和旧after_call是三个不同边界。硬杀可能只留下前一边界。新RETURN另记capture开始到manifest前的wall/processCPU；它包括序列化、哈希、写入与读回，不宣称测得每个物理primitive或硬件公平成本。
++
++17个资格初值仍由原字fg_inputs.py写COHORT/*.npy及INDEX.json；训练仍通过同源完整资格/归档准入，再读取这17个原文件。新pack不替换或推导这些输入。fg_parameters、fg_step、fg_qualification、fg_scientific_stage、三vendor以及78成员闭包都不改科学字节。
++
++## 固定纯存储门及资源
++
++新增十组必要纯存储夹具：精确NPY/标量字；alias/cycle；跨capture变更；等值内容复用；非连续array；正短写；零写拒绝；部分写失败；截断/摘要拒绝；对象引用/NPY header边界。全部原返回/写入前缀先保存再断言，不读旧数组、不调用模型/QVI/optimizer。它在同一个资格child内、模型闭包加载前运行；没有新的科学图。其成功原RESULT及全部文件由outer manifest封存，训练准入要求同源十组全部通过。
++
++43图、36FD、3reverse、FD阈值2e-7、四删块门、全部885提案、基线Emit3、两开发context、16轮上限/首次不接受即停完全不变。qualification仍85/90 CPU、90秒wait、120秒父计时、normal h150秒、raw/archive各1GiB、单文件64MiB、3GiB AS和4GiB normal h；没有提高预算。训练原550/560 CPU、600秒child及其余门也不改。减少保全时间是可检验预期，尚无v3速度或成功结果。
++
++v3必须完整源码冻结后另获一次执行授权。它是新的固定资格，不是把v2未完prefix认作通过；任何新的计算与旧失败计算均分别保留。首资格成功后仍需root独立核实际终态、所有原件及archive，才可授权训练。没有自动重试或阈值回调。
+--- a/execution/EXECUTOR_MANIFEST.json
++++ b/execution/EXECUTOR_MANIFEST.json
+@@ -1,21 +1,21 @@
+ {
++  "schema": "hepta.full885.executor-manifest.v3",
+-  "schema": "hepta.full885.executor-manifest.v2",
+   "files": {
+     "execution/execute_stage.py": {
+       "bytes": 14399,
+       "sha256": "26eb69cc518aeae086c4d10199c0a162203f34c14efd52c74837e504c013ff16"
+     },
+     "execution/PLAN_FIXED.json": {
++      "bytes": 6746,
++      "sha256": "c12e13ab56876f6068aef3f8b5cf5bb23a0ed47bed4539471e8a83ba9b93a68a"
+-      "bytes": 5353,
+-      "sha256": "0b492af54ecc305150b864e00a64f4f0ea6ec356d9c9608cef557d16e39827f2"
+     },
+     "fg_stage_io.py": {
+       "bytes": 3185,
+       "sha256": "799633d346a685b96601bde52320a04c912bf766ee03f54318a35076536cf148"
+     },
+     "fg_success_gate.py": {
++      "bytes": 7703,
++      "sha256": "6b8019455f5ce7d08cea8fd7ff050e77fa00e2837582cb6a25f5406e13555baa"
+-      "bytes": 7051,
+-      "sha256": "9b47c02318d9b4f3b9a0de7fea8996792be316c0ac770d1b8646f14f69b0ca24"
+     }
+   }
+ }
+--- a/execution/PLAN_FIXED.json
++++ b/execution/PLAN_FIXED.json
+@@ -1,6 +1,6 @@
+ {
++  "schema": "hepta.full885.actual-stage-supervisor.v3",
++  "status": "source-only storage revision; no v3 role executed",
+-  "schema": "hepta.full885.actual-stage-supervisor.v2",
+-  "status": "source-only;separate root authorization for each scientific role",
+   "source_manifest": "CLI identity must equal complete actually published source",
+   "executor_manifest": "CLI identity must equal actual executor manifest",
+   "entry": "execution/execute_stage.py",
+@@ -129,5 +129,39 @@
+   "automatic_retry": false,
+   "preserve_HEPTA_RUNTIME_JOB_ID": true,
+   "cloud_execution_claim": false,
++  "parent_IO_hard_realtime": false,
++  "storage_gate": {
++    "case_groups": 10,
++    "model_calls": 0,
++    "old_array_reads": 0,
++    "inside_same_qualification_child_budget": true,
++    "cases": [
++      "exact NPY/scalar signed-zero/nonfinite words",
++      "within-capture alias and cycle identity",
++      "same object mutation across captures",
++      "cross-capture exact-content reuse",
++      "noncontiguous array snapshot",
++      "positive short-write loop",
++      "zero-progress write refusal",
++      "partial-write error prefix",
++      "truncation and checksum refusals",
++      "graph-reference and NPY-header bounds"
++    ]
++  },
++  "preceding_v2_failure": {
++    "source_manifest": "c0717866a4927851fc741f32d57443da53e2be7ef1909dbd9575c26a70c2dfd3",
++    "executor_manifest": "c2bcb9d7d4c208aa45f8795df4b6d9f45f44a9d2c3fe397ebecdb16208c9f848",
++    "actual_job": "1a2b0b5f1b9-d253-2c623",
++    "actual_exit": 1,
++    "child_status": "timeout",
++    "child_exit": -9,
++    "child_wait_wall_seconds": 90.16000362695195,
++    "archive_bytes": 78653002,
++    "archive_sha256": "6cf9c9aa26876861a65b2d5dc83e52fc1fefda892a376c32b96259808dc59c66",
++    "readonly_prefix_blob": "f1e3624a5414acafecef70c1af670774bee2c34a",
++    "full_graphs_retained": 19,
++    "reverse_retained": 2,
++    "fd_rows_retained": 16,
++    "incomplete_call": "call00122_forward returned into capture but has no complete RETURN or after_call; its full operator count is not inferred"
++  }
+-  "parent_IO_hard_realtime": false
+ }
+--- a/fg_engine.py
++++ b/fg_engine.py
+@@ -1,6 +1,7 @@
+ """Same real 400-state graph, all nine gradients, and a separate frozen Emit3."""
+ from dataclasses import dataclass
+ import math
++import time
+ import numpy as np
+ from fg_parameters import admit, identity, snapshot, flatten
+ 
+@@ -61,12 +62,17 @@
+         self.sequence += 1
+         self.store.event("before_call", {"id": index, "name": name})
+         completed, result, trace = False, None, None
++        call_wall, call_cpu = time.monotonic(), time.process_time()
+         try:
+             with self.ext.counting.trace_calls(self.ref, len(self.observed)) as trace:
+                 result = function(*args, **kwargs)
+                 completed = True
+             # Do not validate a completed result before preserving it.
++            self.store.capture(f"call{index:05d}_{name}", result, completed_call={
++                "id": index, "name": name, "status": "computation_returned",
++                "counts": self.ext.counting.public_counts(trace),
++                "exposed_call_wall_seconds": time.monotonic() - call_wall,
++                "exposed_call_process_cpu_seconds": time.process_time() - call_cpu})
+-            self.store.capture(f"call{index:05d}_{name}", result)
+         except Exception as error:
+             row = {"id": index, "name": name,
+                    "status": "computation_completed_retention_failed" if completed else "call_failed",
+--- a/fg_retention.py
++++ b/fg_retention.py
+@@ -9,6 +9,7 @@
+ from pathlib import Path
+ import time
+ from types import ModuleType
++from fg_return_pack import MAX_RECORDS, PackWriter, admit_name, compact, content_key
+ import numpy as np
+ 
+ def write_complete(path, raw):
+@@ -40,6 +41,9 @@
+         self.cap = raw_cap
+         self.bytes = 0
+         self.sequence = 0
++        self.capture_sequence = 0
++        self.records = {}
++        self.last_return_sha256 = None
+ 
+     def gate(self):
+         if time.monotonic() >= self.deadline or self.bytes >= self.cap:
+@@ -51,11 +55,48 @@
+         write_complete(self.root / "events" / f"{self.sequence:07d}.json", raw)
+         self.bytes += len(raw)
+ 
++    def capture(self, name, value, *, completed_call=None):
++        admit_name(name)
++        wall, cpu = time.monotonic(), time.process_time()
++        self.capture_sequence += 1
+-    def capture(self, name, value):
+         directory = self.root / name
+         directory.mkdir(parents=True, exist_ok=False)
++        intent = compact({"capture_sequence": self.capture_sequence, "name": name,
++                          "computation_returned": completed_call})
++        intent_error = None
++        try:
++            write_complete(directory / "RETURNED.json", intent)
++        except BaseException as error:
++            # Still attempt the completed value; an intent-write error is fatal later.
++            intent_error = error
++        finally:
++            if (directory / "RETURNED.json").is_file():
++                self.bytes += (directory / "RETURNED.json").stat().st_size
++        writer = PackWriter(directory / "PAYLOAD.pack")
++        pending, seen, nodes = {}, {}, []
++        array_count = 0
++        array_keys = set()
++        reused = 0
++
++        def intern(kind, raw):
++            nonlocal reused
++            key = content_key(kind, raw)
++            prior = pending.get(key, self.records.get(key))
++            if prior is not None:
++                if prior != len(raw):
++                    raise OSError("Content identity has inconsistent length")
++                reused += 1
++            else:
++                if len(self.records) + len(pending) >= 2000000:
++                    raise ValueError("Total content-index bound exceeded")
++                writer.append(kind, raw)
++                pending[key] = len(raw)
++            return key
++
++        def walk(x, depth=0):
++            nonlocal array_count
++            if depth > 256:
++                raise ValueError("Typed graph recursion bound")
+-        seen, arrays = {}, []
+-        def walk(x):
+             if x is None or type(x) in (str, bool, int):
+                 return x
+             if type(x) is float:
+@@ -67,46 +108,69 @@
+             if isinstance(x, np.generic):
+                 return {"numpy_scalar_dtype": x.dtype.str, "raw_hex": x.tobytes().hex()}
+             if isinstance(x, (np.ndarray, dict, tuple, list)) or is_dataclass(x) or hasattr(x, "__dict__"):
++                identity = id(x)
++                if identity in seen:
++                    return {"object_ref": seen[identity]}
++                if len(nodes) >= MAX_RECORDS:
++                    raise ValueError("Typed object graph bound exceeded")
++                token = len(nodes)
++                seen[identity] = token
++                nodes.append(None)
+-                key = id(x)
+-                if key in seen:
+-                    return {"object_ref": seen[key]}
+-                token = len(seen)
+-                seen[key] = token
+                 if type(x) is np.ndarray:
+                     if x.dtype.hasobject:
+                         raise TypeError("Object array cannot be retained")
+                     stream = io.BytesIO()
+                     np.save(stream, x, allow_pickle=False)
+                     raw = stream.getvalue()
++                    key = intern("npy", raw)
++                    array_count += 1
++                    array_keys.add(key)
++                    row = {"kind": "array", "content": key, "bytes": len(raw),
++                           "dtype": x.dtype.str, "shape": list(x.shape)}
++                elif type(x) is dict:
++                    row = {"kind": "dict", "items": [[walk(k, depth + 1), walk(v, depth + 1)] for k, v in x.items()]}
++                elif type(x) in (tuple, list):
++                    row = {"kind": type(x).__name__, "items": [walk(v, depth + 1) for v in x]}
++                else:
++                    values = {f.name: getattr(x, f.name) for f in fields(x)} if is_dataclass(x) else vars(x)
++                    row = {"kind": "class", "class": type(x).__module__ + "." + type(x).__qualname__,
++                           "fields": [[k, walk(v, depth + 1)] for k, v in values.items()]}
++                nodes[token] = intern("node", compact(row))
++                return {"object_ref": token}
+-                    digest = hashlib.sha256(raw).hexdigest()
+-                    filename = "arrays/" + digest + ".npy"
+-                    destination = self.root / filename
+-                    if destination.exists():
+-                        if destination.read_bytes() != raw:
+-                            raise OSError("Content-addressed return bytes differ")
+-                    else:
+-                        write_complete(destination, raw)
+-                        self.bytes += len(raw)
+-                    row = {"path": filename, "bytes": len(raw),
+-                           "sha256": hashlib.sha256(raw).hexdigest(),
+-                           "dtype": x.dtype.str, "shape": list(x.shape), "object_id": token}
+-                    arrays.append(row)
+-                    return row
+-                if type(x) is dict:
+-                    return {"object_id": token, "dict_items": [[walk(k), walk(v)] for k, v in x.items()]}
+-                if type(x) in (tuple, list):
+-                    return {"object_id": token, type(x).__name__: [walk(v) for v in x]}
+-                values = {f.name: getattr(x, f.name) for f in fields(x)} if is_dataclass(x) else vars(x)
+-                return {"object_id": token, "class": type(x).__module__ + "." + type(x).__qualname__,
+-                        "fields": [[k, walk(v)] for k, v in values.items()]}
+             raise TypeError("Unsupported returned value type: " + str(type(x)))
++
++        failure = None
++        try:
++            root = walk(value)
++            graph = intern("graph", compact({"root": root, "nodes": nodes}))
++        except BaseException as error:
++            failure = error
++        try:
++            pack = writer.finish()
++        except BaseException as error:
++            if failure is None:
++                failure = error
++        finally:
++            self.bytes += writer.written
++        if failure is not None:
++            raise failure
++        if intent_error is not None:
++            raise intent_error
++        record = {"schema": "hepta.full-graph.return.v3", "name": name,
++                  "capture_sequence": self.capture_sequence, "graph": graph,
++                  "returned_intent_sha256": hashlib.sha256(intent).hexdigest(),
++                  "pack": {"path": "PAYLOAD.pack", **pack},
++                  "new_content_records": len(pending), "reused_content_records": reused,
++                  "array_objects": array_count, "unique_array_contents": len(array_keys),
++                  "previous_return_sha256": self.last_return_sha256,
++                  "capture_before_manifest_wall_seconds": time.monotonic() - wall,
++                  "capture_before_manifest_process_cpu_seconds": time.process_time() - cpu}
++        raw = compact(record)
+-        structure = walk(value)
+-        raw = encoded({"schema": "hepta.full-graph.return.v1", "value": structure,
+-                       "arrays": arrays})
+         write_complete(directory / "RETURN.json", raw)
+         self.bytes += len(raw)
++        self.records.update(pending)
++        self.last_return_sha256 = hashlib.sha256(raw).hexdigest()
++        self.event("return_retained", {"name": name, "arrays": array_count,
+-        # Return persistence precedes any cap decision. No next call occurs over cap.
+-        self.event("return_retained", {"name": name, "arrays": len(arrays),
+                                       "total_retained_bytes": self.bytes})
+         if self.bytes > self.cap:
+             self.event("cap_crossed_after_retention", {"name": name, "cap": self.cap})
+--- /dev/null
++++ b/fg_retention_cases.py
+@@ -0,0 +1,155 @@
++"""Ten fixed storage-only groups; no graph, target, optimizer, or model import."""
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import numpy as np
++from fg_retention import Store, encoded, write_complete
++from fg_return_pack import MAGIC, PackWriter, compact, content_key, read_record, scan_pack
++from fg_return_reader import read_capture, check_npy
++
++def npy(value):
++    stream = io.BytesIO()
++    np.save(stream, value, allow_pickle=False)
++    return stream.getvalue()
++
++def qualify(output):
++    output = Path(output)
++    output.mkdir(parents=True, exist_ok=False)
++    store = Store(output / "typed", seconds=20.0, raw_cap=4 << 20)
++    rows = []
++    def before(name):
++        write_complete(output / (name + ".before.json"), encoded({"case": name}))
++    def after(name, detail, passed):
++        row = {"case": name, "detail": detail, "passed": bool(passed)}
++        write_complete(output / (name + ".returned.json"), encoded(row))
++        rows.append(row)
++        if not passed:
++            raise AssertionError("Storage qualification failed: " + name)
++    def expect_reject(function):
++        try:
++            function()
++        except (ValueError, OSError, FileNotFoundError) as error:
++            return {"rejected": True, "type": type(error).__name__, "error": str(error)}
++        return {"rejected": False}
++
++    before("01_exact_words")
++    words = np.array([0.0, -0.0, float("inf"), -float("inf"), float("nan")], dtype="<f8")
++    store.capture("words", {"array": words, "scalar": np.float64(-0.0), "python": -0.0})
++    result = read_capture(store.root, "words")
++    expected = npy(words)
++    after("01_exact_words", {"value": result["value"], "expected_sha": hashlib.sha256(expected).hexdigest()},
++          list(result["array_bytes"].values()) == [expected])
++
++    before("02_alias_cycle")
++    shared = np.array([1, 2, 3], dtype="<i8")
++    cycle = [shared, shared, shared.copy()]
++    cycle.append(cycle)
++    store.capture("cycle", cycle)
++    result = read_capture(store.root, "cycle")
++    items = result["value"]["list"]
++    after("02_alias_cycle", {"value": result["value"], "manifest": result["manifest"]},
++          items[0]["object_id"] == 1 and items[1] == {"object_ref": 1}
++          and items[2]["object_id"] == 2 and items[3] == {"object_ref": 0}
++          and result["manifest"]["array_objects"] == 2
++          and result["manifest"]["unique_array_contents"] == 1)
++
++    before("03_mutation")
++    mutable = np.array([11.0, 12.0], dtype="<f8")
++    first = npy(mutable)
++    store.capture("before_mutation", mutable)
++    mutable[0] = 99.0
++    second = npy(mutable)
++    store.capture("after_mutation", mutable)
++    old, new = read_capture(store.root, "before_mutation"), read_capture(store.root, "after_mutation")
++    after("03_mutation", {"before_sha": hashlib.sha256(first).hexdigest(), "after_sha": hashlib.sha256(second).hexdigest()},
++          first != second and list(old["array_bytes"].values()) == [first]
++          and list(new["array_bytes"].values()) == [second])
++
++    before("04_content_reuse")
++    store.capture("equal_again", mutable.copy())
++    result = read_capture(store.root, "equal_again")
++    after("04_content_reuse", result["manifest"], result["manifest"]["new_content_records"] == 0
++          and result["manifest"]["pack"]["bytes"] == len(MAGIC)
++          and list(result["array_bytes"].values()) == [second])
++
++    before("05_noncontiguous")
++    view = np.arange(24, dtype="<f8").reshape(4, 6)[:, ::2]
++    store.capture("noncontiguous", view)
++    result = read_capture(store.root, "noncontiguous")
++    after("05_noncontiguous", {"shape": list(view.shape), "c_contiguous": bool(view.flags.c_contiguous)},
++          not view.flags.c_contiguous and list(result["array_bytes"].values()) == [npy(view)])
++
++    before("06_short_writes")
++    writer = PackWriter(output / "short.pack")
++    calls = []
++    def short(fd, value):
++        calls.append(len(value))
++        return os.write(fd, value[:3])
++    writer._write = short
++    raw = compact({"example": [1, 2, 3]})
++    key = writer.append("node", raw)
++    receipt = writer.finish()
++    locators = scan_pack(writer.path, receipt)
++    after("06_short_writes", {"write_calls": len(calls), "receipt": receipt},
++          len(calls) > 1 and read_record(locators[key], key) == raw)
++
++    before("07_zero_write")
++    writer = PackWriter(output / "zero.pack")
++    writer._write = lambda fd, value: 0
++    writer.append("node", raw)
++    refusal = expect_reject(writer.finish)
++    after("07_zero_write", {**refusal, "prefix_bytes": writer.path.stat().st_size},
++          refusal["rejected"] and writer.path.exists() and writer.path.stat().st_size == 0)
++
++    before("08_partial_error")
++    writer = PackWriter(output / "partial.pack")
++    calls = []
++    def partial(fd, value):
++        calls.append(len(value))
++        if len(calls) == 1:
++            return os.write(fd, value[:7])
++        raise OSError("Fixed pure injected write error")
++    writer._write = partial
++    writer.append("node", raw)
++    refusal = expect_reject(writer.finish)
++    prefix = writer.path.read_bytes()
++    after("08_partial_error", {**refusal, "prefix_hex": prefix.hex(), "write_calls": len(calls)},
++          refusal["rejected"] and prefix == MAGIC[:7] and len(calls) == 2)
++
++    before("09_corruption_bounds")
++    original = (output / "short.pack").read_bytes()
++    truncated = original[:-1]
++    write_complete(output / "truncated.pack", truncated)
++    truncation = expect_reject(lambda: scan_pack(output / "truncated.pack",
++        {"bytes": len(truncated), "sha256": hashlib.sha256(truncated).hexdigest(), "records": 1}))
++    changed = original[:-1] + bytes([original[-1] ^ 1])
++    write_complete(output / "changed.pack", changed)
++    corruption = expect_reject(lambda: scan_pack(output / "changed.pack", receipt))
++    after("09_corruption_bounds", {"truncation": truncation, "corruption": corruption},
++          truncation["rejected"] and corruption["rejected"])
++
++    before("10_reference_header_bounds")
++    directory = output / "bad_graph" / "dangling"
++    directory.mkdir(parents=True)
++    intent = compact({"capture_sequence": 1, "name": "dangling", "computation_returned": None})
++    write_complete(directory / "RETURNED.json", intent)
++    writer = PackWriter(directory / "PAYLOAD.pack")
++    graph_key = writer.append("graph", compact({"root": {"object_ref": 1}, "nodes": []}))
++    pack = writer.finish()
++    record = {"schema": "hepta.full-graph.return.v3", "name": "dangling", "capture_sequence": 1,
++              "graph": graph_key, "pack": {"path": "PAYLOAD.pack", **pack}, "new_content_records": 1,
++              "previous_return_sha256": None, "returned_intent_sha256": hashlib.sha256(intent).hexdigest()}
++    write_complete(directory / "RETURN.json", compact(record))
++    dangling = expect_reject(lambda: read_capture(output / "bad_graph", "dangling"))
++    header = b"\x93NUMPY\x02\x00\xff\xff\xff\x7f"
++    header_refusal = expect_reject(lambda: check_npy(header, {"shape": [], "dtype": "<f8", "bytes": len(header)}))
++    after("10_reference_header_bounds", {"dangling": dangling, "header": header_refusal},
++          dangling["rejected"] and header_refusal["rejected"])
++
++    result = {"schema": "hepta.full885.retention-qualification.v3", "passed": True,
++              "case_groups": len(rows), "cases": rows, "model_calls": 0, "physics_calls": 0,
++              "optimizer_calls": 0, "old_array_reads": 0, "storage_format": 3}
++    write_complete(output / "RESULT.json", encoded(result))
++    return result
+--- /dev/null
++++ b/fg_return_pack.py
+@@ -0,0 +1,138 @@
++"""Version-three content records: bounded packs, complete short-write loops."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import struct
++
++MAGIC = b"HFGPK03\n"
++HEADER = struct.Struct("<BQ32s")
++KINDS = {"npy": 1, "node": 2, "graph": 3}
++NAMES = {value: key for key, value in KINDS.items()}
++MAX_PACK = (64 << 20) - 1
++MAX_RECORDS = 250000
++NAME = re.compile(r"[A-Za-z0-9_]+\Z")
++
++def compact(value):
++    return (json.dumps(value, ensure_ascii=False, sort_keys=True,
++                       separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
++
++def content_key(kind, raw):
++    if kind not in KINDS or type(raw) is not bytes:
++        raise TypeError("Typed immutable record bytes required")
++    return kind + ":" + hashlib.sha256(raw).hexdigest()
++
++def admit_name(name):
++    if type(name) is not str or NAME.fullmatch(name) is None:
++        raise ValueError("One safe capture name is required")
++    return name
++
++class PackWriter:
++    def __init__(self, path):
++        self.path = Path(path)
++        self.fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++        self.raw = bytearray(MAGIC)
++        self.written = 0
++        self.records = 0
++        self.failed = False
++        self.closed = False
++        self._write = os.write
++
++    def _flush(self, final=False):
++        while self.written < len(self.raw) and (final or len(self.raw) - self.written >= 65536):
++            stop = min(len(self.raw), self.written + 65536)
++            view = memoryview(self.raw)[self.written:stop]
++            try:
++                count = self._write(self.fd, view)
++            except BaseException:
++                self.failed = True
++                raise
++            finally:
++                view.release()
++            if type(count) is not int or count <= 0 or count > stop - self.written:
++                self.failed = True
++                raise OSError("Non-progressing or invalid pack write")
++            self.written += count
++
++    def append(self, kind, raw):
++        if self.closed or self.failed:
++            raise RuntimeError("A failed or closed pack cannot receive records")
++        key = content_key(kind, raw)
++        if self.records >= MAX_RECORDS or len(self.raw) + HEADER.size + len(raw) > MAX_PACK:
++            raise ValueError("Fixed pack record/byte bound exceeded")
++        self.raw.extend(HEADER.pack(KINDS[kind], len(raw), bytes.fromhex(key.split(":")[1])))
++        self.raw.extend(raw)
++        self.records += 1
++        self._flush()
++        return key
++
++    def finish(self):
++        if self.closed:
++            raise RuntimeError("Pack finalization is single-use")
++        errors = []
++        try:
++            if not self.failed:
++                self._flush(final=True)
++        except BaseException as error:
++            errors.append(repr(error))
++        try:
++            os.fsync(self.fd)
++        except BaseException as error:
++            errors.append(repr(error))
++        try:
++            os.close(self.fd)
++        except BaseException as error:
++            errors.append(repr(error))
++        self.closed = True
++        try:
++            actual = self.path.read_bytes()
++            if actual != self.raw[:self.written]:
++                raise OSError("Exact pack prefix readback differs")
++        except BaseException as error:
++            errors.append(repr(error))
++        if self.failed or self.written != len(self.raw) or errors:
++            raise OSError("Pack finalization failed: " + repr(errors))
++        return {"bytes": self.written, "sha256": hashlib.sha256(self.raw).hexdigest(),
++                "records": self.records}
++
++def scan_pack(path, expected):
++    path = Path(path)
++    if path.is_symlink() or not path.is_file():
++        raise ValueError("Pack must be a retained regular file")
++    if (type(expected.get("records")) is not int or not 0 <= expected["records"] <= MAX_RECORDS
++            or type(expected.get("bytes")) is not int or not len(MAGIC) <= expected["bytes"] <= MAX_PACK
++            or path.stat().st_size != expected["bytes"]):
++        raise ValueError("Pack length differs")
++    with path.open("rb") as stream:
++        raw = stream.read(MAX_PACK + 1)
++    if len(raw) != expected["bytes"]:
++        raise ValueError("Pack changed during bounded read")
++    if hashlib.sha256(raw).hexdigest() != expected["sha256"] or not raw.startswith(MAGIC):
++        raise ValueError("Pack identity or magic differs")
++    result, offset = {}, len(MAGIC)
++    while offset < len(raw):
++        if len(result) >= MAX_RECORDS or len(raw) - offset < HEADER.size:
++            raise ValueError("Incomplete or overfull record header")
++        code, size, digest = HEADER.unpack_from(raw, offset)
++        offset += HEADER.size
++        if code not in NAMES or size > len(raw) - offset:
++            raise ValueError("Unknown or truncated content record")
++        value = raw[offset:offset + size]
++        kind = NAMES[code]
++        key = content_key(kind, value)
++        if key.split(":")[1] != digest.hex() or key in result:
++            raise ValueError("Record hash differs or duplicate new content")
++        result[key] = {"path": path, "offset": offset, "bytes": size}
++        offset += size
++    if len(result) != expected["records"]:
++        raise ValueError("Record count differs")
++    return result
++
++def read_record(locator, key):
++    with locator["path"].open("rb") as stream:
++        stream.seek(locator["offset"])
++        raw = stream.read(locator["bytes"])
++    if len(raw) != locator["bytes"] or content_key(key.split(":")[0], raw) != key:
++        raise ValueError("Referenced record changed")
++    return raw
+--- /dev/null
++++ b/fg_return_reader.py
+@@ -0,0 +1,178 @@
++"""Read retained typed snapshots without importing classes or unpickling objects."""
++import ast
++import hashlib
++import json
++from pathlib import Path
++import re
++import struct
++import numpy as np
++from fg_return_pack import MAX_RECORDS, admit_name, read_record, scan_pack
++
++KEY = re.compile(r"(npy|node|graph):[0-9a-f]{64}\Z")
++
++def parse_json(raw):
++    def reject(value):
++        raise ValueError("Nonstandard JSON number: " + value)
++    return json.loads(raw, parse_constant=reject)
++
++def regular_bytes(path, limit):
++    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
++        raise ValueError("Unsafe or overlarge retained metadata")
++    with path.open("rb") as stream:
++        raw = stream.read(limit + 1)
++    if len(raw) > limit:
++        raise ValueError("Retained metadata grew beyond its bound")
++    return raw
++
++def check_npy(raw, row):
++    if (type(row.get("bytes")) is not int or row["bytes"] < 0
++            or type(row.get("dtype")) is not str or type(row.get("shape")) is not list
++            or any(type(n) is not int or n < 0 for n in row["shape"])):
++        raise ValueError("Invalid declared NPY type/shape/length")
++    if len(raw) < 10 or raw[:6] != b"\x93NUMPY":
++        raise ValueError("Array record is not NPY")
++    version = tuple(raw[6:8])
++    if version == (1, 0):
++        width, header_length = 2, struct.unpack_from("<H", raw, 8)[0]
++    elif version in ((2, 0), (3, 0)) and len(raw) >= 12:
++        width, header_length = 4, struct.unpack_from("<I", raw, 8)[0]
++    else:
++        raise ValueError("Unsupported bounded NPY version")
++    start, stop = 8 + width, 8 + width + header_length
++    if not 0 < header_length <= 65536 or stop > len(raw):
++        raise ValueError("Invalid NPY header length")
++    header = ast.literal_eval(raw[start:stop].decode("utf-8" if version == (3, 0) else "latin1"))
++    if (type(header) is not dict or set(header) != {"descr", "fortran_order", "shape"}
++            or type(header["fortran_order"]) is not bool or type(header["shape"]) is not tuple
++            or len(header["shape"]) > 64
++            or any(type(n) is not int or n < 0 for n in header["shape"])):
++        raise ValueError("Invalid NPY header fields")
++    dtype = np.dtype(header["descr"])
++    count = 1
++    for size in header["shape"]:
++        count *= size
++    if (dtype.hasobject or list(header["shape"]) != row["shape"]
++            or dtype.str != row["dtype"] or count * dtype.itemsize != len(raw) - stop
++            or len(raw) != row["bytes"]):
++        raise ValueError("NPY shape/type/body differs from retained declaration")
++
++def read_capture(root, name):
++    root = Path(root).resolve(strict=True)
++    admit_name(name)
++    capture_dir = root / name
++    if capture_dir.is_symlink() or capture_dir.resolve(strict=True).parent != root:
++        raise ValueError("Requested capture escaped root")
++    wanted = capture_dir / "RETURN.json"
++    target_raw = regular_bytes(wanted, 65536)
++    target = parse_json(target_raw)
++    sequence = target["capture_sequence"]
++    if type(sequence) is not int or sequence < 1:
++        raise ValueError("Invalid requested capture sequence")
++    records, captures = {}, []
++    for metadata_count, path in enumerate(root.glob("*/RETURN.json"), 1):
++        if metadata_count > 4096:
++            raise ValueError("Capture metadata-count bound exceeded")
++        if path.parent.is_symlink() or path.parent.resolve().parent != root:
++            raise ValueError("Capture directory escaped root")
++        raw = regular_bytes(path, 65536)
++        row = parse_json(raw)
++        number = row["capture_sequence"]
++        if type(number) is not int or number < 1:
++            raise ValueError("Invalid capture sequence")
++        if number <= sequence:
++            captures.append((number, path, raw, row))
++    if len(captures) > 4096:
++        raise ValueError("Capture-count bound exceeded")
++    total_bytes, total_records = 0, 0
++    for _, _, _, row in captures:
++        size, count = row["pack"]["bytes"], row["pack"]["records"]
++        if type(size) is not int or size < 0 or type(count) is not int or count < 0:
++            raise ValueError("Invalid declared pack extent")
++        total_bytes += size
++        total_records += count
++    if total_bytes > (2 << 30) or total_records > 2000000:
++        raise ValueError("Total retained pack/index bound exceeded before scan")
++    captures.sort(key=lambda row: row[0])
++    previous, numbers = None, set()
++    for number, path, raw, row in captures:
++        if number in numbers or row["schema"] != "hepta.full-graph.return.v3":
++            raise ValueError("Duplicate capture or wrong schema")
++        numbers.add(number)
++        if (row["name"] != path.parent.name or row["pack"]["path"] != "PAYLOAD.pack"
++                or row["previous_return_sha256"] != previous
++                or row["new_content_records"] != row["pack"]["records"]):
++            raise ValueError("Capture name/chain/count differs")
++        intent_raw = regular_bytes(path.parent / "RETURNED.json", 65536)
++        intent = parse_json(intent_raw)
++        if (hashlib.sha256(intent_raw).hexdigest() != row["returned_intent_sha256"]
++                or intent["capture_sequence"] != number or intent["name"] != row["name"]):
++            raise ValueError("Returned-call intent identity differs")
++        parsed = scan_pack(path.parent / "PAYLOAD.pack", row["pack"])
++        if set(parsed) & set(records):
++            raise ValueError("Committed immutable content was duplicated")
++        records.update(parsed)
++        previous = hashlib.sha256(raw).hexdigest()
++    if not captures or captures[-1][1] != wanted:
++        raise ValueError("Requested complete capture is absent")
++
++    def content(key, kind):
++        if type(key) is not str or KEY.fullmatch(key) is None or not key.startswith(kind + ":"):
++            raise ValueError("Wrong typed content reference")
++        if key not in records:
++            raise ValueError("Missing earlier committed content")
++        return read_record(records[key], key)
++
++    graph = parse_json(content(target["graph"], "graph"))
++    if set(graph) != {"root", "nodes"} or type(graph["nodes"]) is not list or len(graph["nodes"]) > MAX_RECORDS:
++        raise ValueError("Malformed or overlarge object graph")
++    seen, arrays = set(), {}
++    def expand(value, depth=0):
++        if depth > 256:
++            raise ValueError("Typed graph recursion bound")
++        if value is None or type(value) in (str, bool, int):
++            return value
++        if type(value) is not dict:
++            raise ValueError("Malformed typed value")
++        if set(value) != {"object_ref"}:
++            valid = ({"python_float_hex", "ieee754_le_hex"}, {"numpy_scalar_dtype", "raw_hex"},
++                     {"module", "source_file", "sha256"})
++            if set(value) not in valid:
++                raise ValueError("Unknown scalar encoding")
++            return value
++        token = value["object_ref"]
++        if type(token) is not int or not 0 <= token < len(graph["nodes"]):
++            raise ValueError("Object reference outside graph")
++        if token in seen:
++            return {"object_ref": token}
++        seen.add(token)
++        node = parse_json(content(graph["nodes"][token], "node"))
++        kind = node.get("kind")
++        if kind == "array":
++            if set(node) != {"kind", "content", "bytes", "dtype", "shape"}:
++                raise ValueError("Wrong array node")
++            raw = content(node["content"], "npy")
++            check_npy(raw, node)
++            arrays[node["content"]] = raw
++            return {"object_id": token, "array": {k: v for k, v in node.items() if k != "kind"}}
++        if kind in ("tuple", "list", "dict"):
++            if set(node) != {"kind", "items"} or type(node["items"]) is not list:
++                raise ValueError("Wrong container node")
++            if kind == "dict":
++                if any(type(pair) is not list or len(pair) != 2 for pair in node["items"]):
++                    raise ValueError("Malformed dictionary pair")
++                result = [[expand(k, depth + 1), expand(v, depth + 1)] for k, v in node["items"]]
++                return {"object_id": token, "dict_items": result}
++            return {"object_id": token, kind: [expand(v, depth + 1) for v in node["items"]]}
++        if kind == "class":
++            if (set(node) != {"kind", "class", "fields"} or type(node["class"]) is not str
++                    or type(node["fields"]) is not list
++                    or any(type(pair) is not list or len(pair) != 2 or type(pair[0]) is not str
++                           for pair in node["fields"])):
++                raise ValueError("Malformed class snapshot")
++            return {"object_id": token, "class": node["class"],
++                    "fields": [[key, expand(value, depth + 1)] for key, value in node["fields"]]}
++        raise ValueError("Unknown typed node kind")
++    value = expand(graph["root"])
++    if len(seen) != len(graph["nodes"]):
++        raise ValueError("Unreachable object nodes in snapshot")
++    return {"manifest": target, "value": value, "array_bytes": arrays}
+--- a/fg_success_gate.py
++++ b/fg_success_gate.py
+@@ -27,6 +27,14 @@
+     if science_manifest["finalization_errors"]:
+         raise ValueError("Qualification science manifest records finalization failure")
+     check_members(root / "science", science_manifest["files"])
++    retention = json.loads((root / "RETENTION_QUALIFICATION.json").read_bytes())
++    if (retention["passed"] is not True or retention["case_groups"] != 10
++            or len(retention["cases"]) != 10 or not all(x["passed"] is True for x in retention["cases"])
++            or any(retention[key] != 0 for key in ("model_calls", "physics_calls", "optimizer_calls", "old_array_reads"))
++            or retention["storage_format"] != 3
++            or (root / "retention_qualification" / "RESULT.json").read_bytes()
++                != (root / "RETENTION_QUALIFICATION.json").read_bytes()):
++        raise ValueError("Same-source pure storage gate incomplete")
+     original_source = root / "source_snapshot"
+     check_members(original_source, json.loads((original_source / "SOURCE_MANIFEST.json").read_bytes())["files"])
+     binding = json.loads((original_source / "UPSTREAM_BINDING.json").read_bytes())
+--- a/run_bridge_stage.py
++++ b/run_bridge_stage.py
+@@ -96,6 +96,10 @@
+             _, prior_summary = verify_inner(Path(args.qualification_root), expected)
+         elif args.qualification_root is not None or args.qualification_manifest is not None:
+             raise ValueError("Qualification cannot consume old scientific outputs")
++        if args.role == "qualify":
++            from fg_retention_cases import qualify as qualify_retention
++            retention = qualify_retention(output.parent / "retention_qualification")
++            write(output.parent / "RETENTION_QUALIFICATION.json", encode(retention))
+         from fg_dependencies import load
+         reference, external = load(args.closure_parent)
+         if args.role == "qualify":

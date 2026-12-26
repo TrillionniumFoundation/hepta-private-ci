@@ -1,0 +1,64 @@
+{
+  "schema": "full885.retention-v3.preparation-summary.v1",
+  "science_manifest": {
+    "bytes": 4407,
+    "sha256": "8ce46c060c7be0b053b8b3d2fd88993b930eb6e9a715219b33dc0de08f05ba84"
+  },
+  "executor_manifest": {
+    "bytes": 638,
+    "sha256": "841dfb2abe63e1ebcfdc3f337582e0e75c84085b984c85729dba60a8be72a558"
+  },
+  "source_packet": "4bd0bfe67c7838da13bb0dbf1cb83dc41e93fa45",
+  "actual_source_root": "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/source",
+  "actual_closure_root": "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/closure",
+  "first_static": {
+    "job": "1a2b0c8fd18-d253-2c848",
+    "actual_exit": 1,
+    "ast_compile_completed": 80,
+    "source_files": 32,
+    "closure_files": 78,
+    "engine_AST_equal_after_removing_only_return_diagnostics": true,
+    "exact_patch_reconstruction": true,
+    "failure": "PackageNotFoundError at metadata-only tail under -I -S; original failure retained",
+    "wall": 0.9831463799346238
+  },
+  "metadata_completion": {
+    "job": "1a2b0ca038b-d253-2c873",
+    "actual_exit": 0,
+    "wall": 0.0316428248770535,
+    "receipt": {
+      "bytes": 2878,
+      "sha256": "1b81e105da792d4e236f4ce418bb969b43fd9204432624b5e474893c0d5b872d"
+    },
+    "ast_rerun": 0,
+    "candidate_imports": 0,
+    "environment_matches_original_lock": true
+  },
+  "source_changes_between_jobs": 0,
+  "unchanged_members": [
+    "fg_parameters.py",
+    "fg_dependencies.py",
+    "fg_step.py",
+    "fg_cohorts.py",
+    "fg_qualification.py",
+    "vendor/external_objective.py",
+    "vendor/external_adjoint.py",
+    "vendor/counting.py",
+    "UPSTREAM_BINDING.json",
+    "METHODS_ZH.md",
+    "fg_inputs.py",
+    "fg_scientific_stage.py",
+    "fg_control_cases.py",
+    "fg_stage_io.py",
+    "execution/execute_stage.py",
+    "ENVIRONMENT_LOCK.observed.json",
+    "V2_REVISION_ZH.md"
+  ],
+  "role_budgets_changed": false,
+  "scientific_matrix_changed": false,
+  "pure_storage_cases_planned": 10,
+  "pure_storage_cases_executed": 0,
+  "model_calls": 0,
+  "training": 0,
+  "root_must_freeze_before_science": true
+}
