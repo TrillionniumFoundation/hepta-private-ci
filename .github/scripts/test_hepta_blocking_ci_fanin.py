@@ -46,6 +46,35 @@ class BlockingCiFanInTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "did not succeed"):
             check(needs, "true", "true", "true", "true")
 
+    def test_native_scope_requires_worker_profile_qualification(self):
+        self.assertIn("inference-worker-profile", EXPECTED_JOBS)
+        for scope in VALID_SCOPES:
+            if scope[0] != "true":
+                continue
+            allowed = allowed_skipped(*scope)
+            self.assertNotIn("inference-worker-profile", allowed)
+            check(needs_with_skips(allowed), *scope)
+            for outcome in ("skipped", "failure", "cancelled"):
+                needs = needs_with_skips(allowed)
+                needs["inference-worker-profile"]["result"] = outcome
+                with self.subTest(scope=scope, outcome=outcome):
+                    with self.assertRaisesRegex(ValueError, "did not succeed"):
+                        check(needs, *scope)
+
+    def test_static_scope_may_skip_worker_profile_but_not_fail_or_cancel_it(self):
+        for scope in VALID_SCOPES:
+            if scope[0] != "false":
+                continue
+            allowed = allowed_skipped(*scope)
+            self.assertIn("inference-worker-profile", allowed)
+            check(needs_with_skips(allowed), *scope)
+            for outcome in ("failure", "cancelled"):
+                needs = needs_with_skips(allowed)
+                needs["inference-worker-profile"]["result"] = outcome
+                with self.subTest(scope=scope, outcome=outcome):
+                    with self.assertRaisesRegex(ValueError, "did not succeed"):
+                        check(needs, *scope)
+
     def test_missing_or_noncanonical_scope_is_never_static(self):
         for native, full, windows_wal, memory_federation in (
             (None, "false", "false", "true"),

@@ -1,0 +1,237 @@
+name: Hepta inference.worker qualification
+
+on:
+  # blocking-ci invokes this reusable lane and requires its complete result.
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+  PYTHONDONTWRITEBYTECODE: "1"
+  CARGO_INCREMENTAL: "0"
+  CARGO_BUILD_JOBS: "2"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  profile:
+    name: Worker profiles (${{ matrix.os }}, ${{ matrix.lane }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+        lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","base-merge"]' || '["source-head"]') }}
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: macos-15
+            target: aarch64-apple-darwin
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify GitHub prospective merge identity
+        if: matrix.lane == 'base-merge'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          merge_sha="$(gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge" --jq '.object.sha')"
+          [[ "$merge_sha" =~ ^[0-9a-f]{40}$ ]]
+          observation="$(gh api "repos/$REPO/git/commits/$merge_sha")"
+          test "$(jq '.parents | length' <<<"$observation")" -eq 2
+          test "$(jq -er '.parents[0].sha' <<<"$observation")" = "$BASE_SHA"
+          test "$(jq -er '.parents[1].sha' <<<"$observation")" = "$SOURCE_SHA"
+          merge_tree="$(jq -er '.tree.sha' <<<"$observation")"
+          test "$merge_tree" = "$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"
+          printf 'GITHUB_PROSPECTIVE_MERGE_SHA=%s\n' "$merge_sha" >> "$GITHUB_ENV"
+          printf 'GITHUB_PROSPECTIVE_MERGE_TREE=%s\n' "$merge_tree" >> "$GITHUB_ENV"
+      - name: Construct deterministic prospective merge
+        id: synthetic
+        if: matrix.lane == 'base-merge'
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.event.pull_request.number }}
+          author-name: Hepta inference.worker CI
+          author-email: hepta-inference-worker-ci@users.noreply.github.com
+          message: Synthetic inference.worker merge
+      - name: Bind tested identity and retain reproducible input
+        env:
+          CANDIDATE: ${{ steps.synthetic.outputs.sha || env.SOURCE_SHA }}
+          LANE: ${{ matrix.lane }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          git diff --quiet
+          git diff --cached --quiet
+          printf 'TESTED_SHA=%s\nHEPTA_CI_LANE=%s\n' "$CANDIDATE" "$LANE" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/hepta-inference-records"
+          printf 'source=%s\nbase=%s\ntested=%s\ntree=%s\nlane=%s\ngithub_merge=%s\ngithub_merge_tree=%s\n' \
+            "$SOURCE_SHA" "$BASE_SHA" "$CANDIDATE" "$(git rev-parse HEAD^{tree})" "$LANE" \
+            "${GITHUB_PROSPECTIVE_MERGE_SHA:-}" "${GITHUB_PROSPECTIVE_MERGE_TREE:-}" \
+            > "$RUNNER_TEMP/hepta-inference-records/identity.txt"
+          git archive --format=tar "$CANDIDATE" | gzip -1 > "$RUNNER_TEMP/hepta-inference-records/source-input.tar.gz"
+      - name: Select exact-tree native execution
+        id: execution
+        env:
+          LANE: ${{ matrix.lane }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_candidate.py \
+            --source "$SOURCE_SHA" \
+            --tested "$TESTED_SHA" \
+            --base "$BASE_SHA" \
+            --lane "$LANE" \
+            --github-output "$GITHUB_OUTPUT"
+      - name: Verify actual execution-record and scope regressions
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/runner.json" --minimum-tests 1 -- python3 -m unittest discover -v -s scripts -p 'test_hepta_ci_exec*.py'
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/controls-scope.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_repository_controls
+      - name: Prepare native Linux prerequisites
+        if: steps.execution.outputs.run_native == 'true' && runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - name: Install pinned native Rust toolchain
+        if: steps.execution.outputs.run_native == 'true'
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          targets: ${{ matrix.target }}
+          components: clippy,rustfmt
+      - name: Configure verified V8 artifacts
+        if: steps.execution.outputs.run_native == 'true'
+        uses: ./.github/actions/setup-rusty-v8
+        with:
+          target: ${{ matrix.target }}
+      - name: Install repository test runner
+        if: steps.execution.outputs.run_native == 'true'
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.111
+      - name: Record installed toolchain
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustc --version --verbose > "$RUNNER_TEMP/hepta-inference-records/toolchain.txt"
+          cargo --version >> "$RUNNER_TEMP/hepta-inference-records/toolchain.txt"
+          cargo fmt --version >> "$RUNNER_TEMP/hepta-inference-records/toolchain.txt"
+      - name: Verify control and worker source bindings
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/derived-check.json" -- python3 scripts/hepta-module-docs.py refresh-derived --check
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/module-registry.json" -- python3 scripts/hepta_module_registry.py --strict
+          git diff --check
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/implementation-maps.json" -- python3 scripts/hepta-implementation-maps.py verify --module inference.control --module inference.worker --expected-sha "$TESTED_SHA" --expected-tree "$(git rev-parse HEAD^{tree})"
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/implementation-map-tests.json" --minimum-tests 96 -- python3 scripts/test_hepta_implementation_maps.py
+      - name: Build and bind the real runtime CLI
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, str(Path.cwd() / "scripts"))
+          from hepta_ci_runtime_binaries import binary_plan, build_binaries, test_environment
+          packages = ["codex-hepta-infer-worker-host", "codex-hepta-agentd"]
+          output = Path(os.environ["RUNNER_TEMP"]) / "hepta-inference-records"
+          artifacts = build_binaries(Path.cwd() / "codex-rs", binary_plan(packages), output / "runtime")
+          (output / "runtime-bindings.json").write_text(json.dumps(artifacts, indent=2) + "\n")
+          environment = test_environment(artifacts, packages, {})
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              for key, value in sorted(environment.items()):
+                  if "\n" in value or "\r" in value:
+                      raise ValueError("runtime helper path is not an environment record")
+                  stream.write(f"{key}={value}\n")
+          PY
+      - name: Test default control, worker and Agentd libraries
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/owner.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-agentd --lib --test-threads 1
+      - name: Run the explicit experimental local worker profile
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/local-worker.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-worker-host --lib --features experimental-local-model --test-threads 1
+      - name: Test all worker features
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/merge-all-features.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-worker-host --lib --all-features --test-threads 1
+      - name: Check the explicit experimental local worker profile
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/local-worker-check.json" -- cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-worker-host --all-targets --all-features
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/local-worker-clippy.json" -- just clippy --locked -p codex-hepta-infer-worker-host --all-targets --all-features -- -D warnings
+      - name: Check control and worker strict lints
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/clippy.json" -- just clippy --locked -p codex-hepta-infer-core --all-targets -- -D warnings
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/agentd-clippy.json" -- cargo clippy --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-agentd --lib -- -D warnings
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/control-check.json" -- cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core --all-targets
+      - name: Test original production binary targets
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/control-binary.json" -- just test --locked -p codex-hepta-infer-core --bin hepta-infer-control
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/worker-binary.json" -- just test --locked -p codex-hepta-infer-worker-host --bin hepta-infer-worker
+      - name: Check owner formatting without modifying tested source
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/format.json" -- cargo fmt --manifest-path codex-rs/Cargo.toml --package codex-hepta-infer-core --package codex-hepta-infer-worker-host --package codex-hepta-agentd -- --check
+      - name: Verify the tested source is unchanged
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Retain real command evidence and source input
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-worker-profile-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.os }}-${{ matrix.lane }}
+          path: ${{ runner.temp }}/hepta-inference-records/*
+          if-no-files-found: error
+          retention-days: 14

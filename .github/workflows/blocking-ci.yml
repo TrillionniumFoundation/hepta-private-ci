@@ -96,6 +96,12 @@ jobs:
       profile: development
     secrets: inherit
 
+  inference-worker-profile:
+    name: Native worker profile qualification
+    needs: scope
+    if: needs.scope.outputs.native == 'true'
+    uses: ./.github/workflows/hepta-inference-worker.yml
+
   memory-federation:
     name: Memory federation qualification
     needs: scope
@@ -341,6 +347,7 @@ jobs:
       - rust-ci
       - sdk
       - hepta-scoped
+      - inference-worker-profile
       - windows-scope-wal
       - lightweight
     runs-on: ubuntu-24.04

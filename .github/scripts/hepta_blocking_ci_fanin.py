@@ -27,6 +27,7 @@ EXPECTED_JOBS = frozenset(
         "rust-ci",
         "sdk",
         "hepta-scoped",
+        "inference-worker-profile",
         "windows-scope-wal",
         "lightweight",
     }
@@ -70,6 +71,7 @@ def allowed_skipped(
         allowed.update(FULL_REPO_ONLY)
     if not has_native:
         allowed.add("hepta-scoped")
+        allowed.add("inference-worker-profile")
     if has_native:
         allowed.add("lightweight")
     if not has_windows_wal:
