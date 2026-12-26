@@ -1,0 +1,51 @@
+{
+  "schema": "hia.isolated-shr.runtime-job-mapping-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "source_profile": "same unchanged isolated SHR mathematical profile",
+  "separate_from_scientific_qualification": true,
+  "cases": 16,
+  "accepted": 4,
+  "refused": 12,
+  "approved_job_value_reads": 16,
+  "fixture_values": "Two fixed synthetic native-format IDs; neither authorizes a job.",
+  "execution": {
+    "executable": "Separately observed exact CPython; no implicit environment choice",
+    "argv": [
+      "-I",
+      "-B",
+      "qualify_runtime_job_mapping.py",
+      "--source-manifest",
+      "PUBLISHED_R2_MANIFEST_SHA256",
+      "--output",
+      "ONE_FRESH_MAPPING_DIRECTORY"
+    ],
+    "normal_host_timeout_seconds": 10,
+    "normal_host_memory_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "retry_count": 0,
+    "starts_child_processes": false
+  },
+  "admission": "Root must first review/publish this source and explicitly authorize one mapping-only call.",
+  "observations": [
+    "Missing/foreign HEPTA names reject before any environment value read",
+    "Only HEPTA_RUNTIME_JOB_ID may be accessed",
+    "Mapping values are never assigned or deleted",
+    "Each job keeps its own before/after identity",
+    "Historical capture and new qualification may have different IDs",
+    "Changed/deleted/forged current identity and a newly added selector reject"
+  ],
+  "retained": "Per-case intent then returned/error row before assertions; process/manifest independently attempted. Root checks actual host exit and complete originals.",
+  "scientific_counts_unchanged": {
+    "native": 1152,
+    "positive_artifacts": 7,
+    "positive_obligations": 35,
+    "negative_proofs": 3
+  },
+  "no_hepta_imports": true,
+  "no_z3_imports": true,
+  "no_smt": true,
+  "no_native": true,
+  "no_models": true,
+  "no_real_environment_values": true
+}

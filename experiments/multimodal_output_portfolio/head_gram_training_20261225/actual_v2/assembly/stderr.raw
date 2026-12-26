@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_assembly_q1/source/run_gram_training.py", line 77, in main
+    result=(qualify if args.role=="assembly" else run)(store,admitted,ledgers,qp)
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_assembly_q1/source/gt_study.py", line 56, in qualify
+    store.event("assembly_returned_before_assert",record=result)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_assembly_q1/source/head_source/qualified_optional/qualified_observation/observation_store.py", line 81, in event
+    text = json.dumps(record, sort_keys=True, allow_nan=False)+"\n"
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.14/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.14/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type Fraction is not JSON serializable
+when serializing list item 0
+when serializing dict item 'metric_weights'
+when serializing dict item 'request_binding'
+when serializing dict item 'record'

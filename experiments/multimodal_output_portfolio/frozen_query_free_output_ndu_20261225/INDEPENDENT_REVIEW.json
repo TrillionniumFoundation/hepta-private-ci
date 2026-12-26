@@ -1,0 +1,199 @@
+{
+  "schema": "hepta.fixed-query-free-output-ndu.independent-mathematical-review.v1",
+  "reviewer": "/root/runtime_hia",
+  "verdict": "PASS_WITH_DECLARED_CONDITIONS",
+  "required_source_changes": [],
+  "scope": "Complete mathematical text and fixed-source review only; normalized real-law theorem and conditional IEEE bridge, not a new numerical bound.",
+  "candidate": {
+    "packet_blob": "a4541b4af5b70cb55582d3db9696673f89f7c6e6",
+    "bytes": 18211,
+    "sha256": "a351b5c4ac4bbec461912e65d379cc03cd7fef239fe24aac4efb94caf2824489",
+    "theory_blob": "7a27659a86e7a79bde2fd784da940942b38c9b0a",
+    "theory": {
+      "bytes": 13854,
+      "sha256": "1694efd342b7ceaeb5bdf538b1dec018ea465ecabe2ade50368ba2be846a42ca"
+    },
+    "theory_separate_blob_full_text_equal": true,
+    "provenance": {
+      "bytes": 2566,
+      "sha256": "008e368baf61c52deb8e92e62f9b58a7fcec4870653454f46d502b853e3bb393"
+    },
+    "manifest": {
+      "bytes": 398,
+      "sha256": "67edaacd836114ba9bc018130144a27f7afe14859458ab9796f9c0d997356697"
+    },
+    "complete_packet_members_read": 3,
+    "all_manifest_members_verified": true
+  },
+  "fixed_sources": {
+    "upstream_commit": "3391ae7a6b68a5fb95dc193a25498b4149265d59",
+    "packet_blob": "cbada8492f288db1aedaee27ffe6d46257e997fd",
+    "packet": {
+      "bytes": 585400,
+      "sha256": "0eb2965a5c2fbddcec24324761b3b7e56287758fe38bdacea9c30e56ab4e3e78"
+    },
+    "declared_members_full_read": [
+      {
+        "path": "head_source/hq_objective.py",
+        "bytes": 5113,
+        "sha256": "49cf5b6420a157cf8eb66f4e8f03ef21777e5d9aeaab7e01e518e92d4eb283ba",
+        "matched": true
+      },
+      {
+        "path": "head_source/hq_reverse.py",
+        "bytes": 3849,
+        "sha256": "e383ee59e1b31b74d49df78c333ffe0250d3f2980e27886d68c43e5be4ce2a09",
+        "matched": true
+      },
+      {
+        "path": "head_source/qualified_optional/qualified_observation/observation_terminal.py",
+        "bytes": 4150,
+        "sha256": "c263865ef76061040b46b5c23853119b545d0eb7c221391e8c80a1a5e0180702",
+        "matched": true
+      },
+      {
+        "path": "head_source/qualified_optional/qualified_observation/upstream/weighted_implicit_feedback.py",
+        "bytes": 16665,
+        "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+        "matched": true
+      }
+    ],
+    "additional_manifest_bound_members_full_read": [
+      {
+        "path": "head_source/hq_physics.py",
+        "bytes": 6769,
+        "sha256": "197fed38fb9b3133280cf76d53383e3bac5c27904a4ae5f26e8b009ede1e11d7",
+        "manifest_match": true,
+        "read_scope": "complete text"
+      },
+      {
+        "path": "head_source/hq_dependencies.py",
+        "bytes": 1384,
+        "sha256": "156b59401b3b50eea9065cf803797cbfa789f694035bab80ec0fa1755685e36e",
+        "manifest_match": true,
+        "read_scope": "complete text"
+      },
+      {
+        "path": "head_source/qualified_optional/qualified_observation/observation_contracts.py",
+        "bytes": 4188,
+        "sha256": "5f91847f7433aedab644d3bb636aa3e5c341dc63ec22134e88657c34db003581",
+        "manifest_match": true,
+        "read_scope": "complete text"
+      },
+      {
+        "path": "head_source/qualified_optional/qualified_observation/observation_bayes.py",
+        "bytes": 5359,
+        "sha256": "39cd6684514301d31384e56888f8bb058badfb4c5cf4f0f1b5909929c5280f7b",
+        "manifest_match": true,
+        "read_scope": "complete text"
+      },
+      {
+        "path": "head_source/qualified_optional/qualified_observation/observation_objective.py",
+        "bytes": 5147,
+        "sha256": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118",
+        "manifest_match": true,
+        "read_scope": "complete text"
+      }
+    ]
+  },
+  "mathematical_checks": [
+    {
+      "id": "R1",
+      "sections": "1-2",
+      "status": "pass",
+      "claim": "One terminal output per visible history precedes the hidden-target score.",
+      "evidence": [
+        "For c=0 and32 generated/target coordinates in[0,1], squared distance is at most32. Hence reward and normalized terminal CE lie in[1/4,1].",
+        "The moment factorization exp(-eta/2) sum beta exp(eta*distance2/128) [1-(1-exp(-eta/2))*pi_label] matches the original terminal MSE denominator64.",
+        "At fixed pixels the moment is affine in pi. A simplex vertex minimizes it; non-label vertices are strictly dominated by a positive-mass label vertex. Distinct three-label support gives three pixel problems per history.",
+        "The fixed-token gradient is(z-E_lambda I)/64; its Hessian is I32/64+eta Cov_lambda(I)/4096. The strong-convexity coefficients are correct.",
+        "Simplex/cube compactness and positive moments give free-class attainment. A finite softmax need not represent the pure-token maximizing witness."
+      ]
+    },
+    {
+      "id": "R2",
+      "sections": "1,3",
+      "status": "pass",
+      "claim": "Implicit comparison, contraction and endpoints have the correct domain and signs.",
+      "evidence": [
+        "F_y=1+rho+3*kappa*y²>=1+rho>0 gives a unique smooth real inverse.",
+        "For phi=tanh(z)*sech²(z)/z with phi(0)=1, 0<=phi<=1. The child derivatives are q(1+2Ap delta phi)/D and p(1-2Aq delta phi)/D.",
+        "The sufficient margin2AR<1 makes every possible-child derivative positive. Their corrections cancel, so the derivative sum is1/D and the sup-norm Lipschitz constant is1/(1+rho).",
+        "At p=0 or1 omit the impossible child; the surviving map is F^{-1}(v), not identity. Its derivative is1/D. No p derivative or fabricated absent witness is used."
+      ]
+    },
+    {
+      "id": "R3",
+      "sections": "4-5",
+      "status": "pass",
+      "claim": "Free-product NDU maximum and same-eta external-CE feasibility are compatible.",
+      "evidence": [
+        "Each terminal value is bounded by its own optimum. H and pooled CE are increasing, so the composition at the terminal-optimum vector is an upper bound.",
+        "The Cartesian product allows all visible-history maximizers simultaneously. Shared378-word heads and indistinguishable-history constraints are subsets and need not realize the bound.",
+        "The external moment sum_i w_i(q_i exp(-eta T_minus)+p_i exp(-eta T_plus)) has cost37t and is increasing in the same terminal vector. Thus that vector maximizes both objectives.",
+        "If the exact relaxed external maximum is below B, the shared-head subset is also infeasible. If it is at least B, the relaxed NDU maximum is itself feasible. Overlapping intervals do not establish either strict exclusion or a shared-head witness.",
+        "The conclusions require the same eta, fixed complete laws and a common legal continuation domain. Different eta, extra gates or output-dependent future laws are expressly outside this argument."
+      ]
+    },
+    {
+      "id": "R4",
+      "sections": "6",
+      "status": "pass",
+      "claim": "Outward interval signs and the common cubic bracket are correct.",
+      "evidence": [
+        "tanh² is even and increasing on nonnegative inputs. When[l,u] crosses zero, the lower risk bound is0; squared endpoint minima alone would be invalid.",
+        "For rhs in[r_low,r_high], lower=min(0,r_low/(1+rho)) satisfies F(lower)<=r_low; upper=max(0,r_high/(1+rho)) satisfies F(upper)>=r_high, because kappa>=0.",
+        "Exact rational polynomial sign bisection encloses the real roots. Ordinary libm values and machine residuals are not a directed certificate.",
+        "Leaf interval width<=epsilon yields exact assembled root width<=max_i epsilon/(1+rho_i), prior to additional outward-evaluation widths. No directed numerical evaluation is claimed here."
+      ]
+    },
+    {
+      "id": "R5",
+      "sections": "7",
+      "status": "pass",
+      "claim": "The original19/37 cost placement gives the stated nontrivial NDU price derivative.",
+      "evidence": [
+        "Both query children lose18t; their difference and z are price independent. With p+q=1, F(y)=m_star-18t-A tanh²z, so y'=-18/D.",
+        "Current fee19t then gives Q_i'=-19-18/D_i. Pooled entropic CE differentiates with normalized positive tilted weights: Q_NDU_star'=-19-18 sum_i omega_i/D_i.",
+        "A fixed static output, or the fixed free static class, has derivative-19. Hence the query-minus-static gap derivative is-18 sum_i omega_i/D_i<0.",
+        "There is at most one zero on a connected legal interval, not guaranteed existence. Domain endpoints have one-sided derivatives; an unrepriced constant baseline instead uses Q_NDU_star'.",
+        "External CE query/static difference has derivative-18, which is distinct from recursive NDU. Switching shared-head optima or price-dependent laws/coefficients/asymmetric fees are not covered."
+      ]
+    },
+    {
+      "id": "R6",
+      "sections": "8-10",
+      "status": "pass",
+      "claim": "Normalization and the IEEE boundary preserve the direction and limited scope of exclusion.",
+      "evidence": [
+        "M_raw=S_beta M_normalized gives T_raw^R=T_normalized^R-log(S_beta)/eta. The sign is correct.",
+        "A chosen exact probability convention must be retained; independently rounded p/q or beta words cannot silently replace a normalized law.",
+        "Bayes consistency with a particular parent requires sum_e p_e beta_e,a=beta_parent,a. Without that check only the declared cached joint law is claimed.",
+        "Equation18 follows from uniform leaf/subtraction error, the H Lipschitz constant, uniform kernel/current-fee errors and pooled CE nonexpansion. It requires a common admitted box and a uniform contract over the entire class being excluded.",
+        "An exact real residual bound r implies root error<=r/(1+rho). A stored F64 residual alone does not establish that premise.",
+        "The packet neither supplies new rigorous18-leaf intervals nor closes softmax/sigmoid/matrix/libm/probability/solver error. No machine-level impossibility or global neural optimization result follows without those additional contracts."
+      ]
+    }
+  ],
+  "boundaries": [
+    "No candidate or dependency was imported or executed.",
+    "The eighteen retained leaf-oracle originals were not reopened or recomputed; the theorem is conditional on complete same-law valid positive-moment intervals.",
+    "The generic ScoreSupport validates three label integers but not uniqueness. The manuscript's distinct-label and complete non-dominated-token coverage assumptions must remain explicit at future admission.",
+    "The current fixed full head-only channel is bounded by1/16+(7/8)*sigmoid and both events are possible. Endpoint None handling belongs to the original implicit-driver API; this is not a qualification of new full-graph endpoint execution.",
+    "Ideal normalized-real shared-head outputs are contained in the free class. Literal NumPy outputs require the separate uniform IEEE error contract.",
+    "Costs19/37 are the original abstract tariff, not hardware time."
+  ],
+  "execution_accounting": {
+    "manual_symbolic_review_only": true,
+    "new_numeric_evaluations": 0,
+    "new_interval_evaluations": 0,
+    "new_exp_log_sqrt_tanh_calls": 0,
+    "candidate_imports": 0,
+    "QP_solves": 0,
+    "models": 0,
+    "new_original_archive_reads": 0,
+    "ROG_calls": 0,
+    "Git_tree_commit_ref_mutations": 0
+  },
+  "conclusion_zh": "声明的固定实数法则范围内无需要改稿的数学或费用方向错误。上界和价格定理可发表；不据此填入新数值上界、共享头可实现性、IEEE排除或实际收益。"
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "hia.isolated-shr.readonly-environment-discovery.v1",
+  "status": "DEPENDENCIES_NOT_YET_VERIFIED",
+  "old_metadata": {
+    "job_id": "1a2b0463290-d253-2b7e0",
+    "state": "failed",
+    "exit_code": 1,
+    "output_durable": true,
+    "output_complete": true,
+    "stdout_bytes": 830,
+    "stderr_bytes": 0
+  },
+  "names_only": {
+    "job_id": "1a2b04790ad-d253-2b811",
+    "bytes": 161,
+    "sha256": "32b3dffeaebd3230c0a9dd0b8ea1ab5df19c50e6e43f6688a98755fc80bbe42a",
+    "result": {
+      "hepta_imports": 0,
+      "hepta_variable_names": [
+        "HEPTA_RUNTIME_JOB_ID"
+      ],
+      "native_calls": 0,
+      "solver_checks": 0,
+      "values_read": false,
+      "variables_modified": false
+    }
+  },
+  "observation_instead_of_reexecution": true,
+  "directory_inventory": {
+    "job_id": "1a2b054cb71-d253-2b9cf",
+    "root": "/home/qian-qi/work",
+    "max_depth": 1,
+    "follow_symlinks": false,
+    "entries_limit": 1024,
+    "observed_directories": 510,
+    "output_bytes": 20472,
+    "output_sha256": "e5c348004f42bb9ed515fc618a87b08275bd198c095519a46898ff430afc5431",
+    "exit_code": 0,
+    "output_durable": true,
+    "output_complete": true,
+    "normal_operator_route": true
+  },
+  "observed_python": {
+    "path": "/usr/bin/python3",
+    "version": "3.14.4",
+    "argv_site_disabled": true,
+    "z3_metadata_version": null,
+    "scope": "This -I -S -B metadata path does not include normal site packages; null does not prove absence for the capture -I -B path."
+  },
+  "source_checkout_at_efc259": null,
+  "qualified_z3_python": null,
+  "broad_searches": [
+    {
+      "search_id": "66594aad092aaab0570b9c569b831b22d8ce0952a63bb5f7ba6f2b296cda6c2a",
+      "state": "limited",
+      "reason": "entry_limit",
+      "entries": 10000,
+      "results": 0
+    },
+    {
+      "search_id": "6384bc6610ff3e8e3b0bd3369392622dbdba3da1979a201b88ea1cf9d156ea68",
+      "state": "limited",
+      "reason": "entry_limit",
+      "entries": 10000,
+      "results": 0
+    }
+  ],
+  "limited_results_do_not_prove_absence": true,
+  "ssh_view": {
+    "observed_error": "mux_client_request_session: session request failed: Session open refused by peer",
+    "retry": false,
+    "policy_bypass": false
+  },
+  "new_hepta_imports": 0,
+  "new_z3_imports": 0,
+  "new_solver_checks": 0,
+  "new_native_calls": 0,
+  "environment_mutations": 0,
+  "auth_access": 0,
+  "installed_dependencies": 0,
+  "science_qualification": 0,
+  "normal_python_metadata": {
+    "job_id": "1a2b058452e-d253-2ba4d",
+    "base_prefix": "/usr",
+    "environment_mutations": 0,
+    "hepta_imported": false,
+    "native_calls": 0,
+    "prefix": "/usr",
+    "python_executable": "/usr/bin/python3",
+    "python_version": "3.14.4",
+    "resolved_executable": "/usr/bin/python3.14",
+    "site_disabled": 0,
+    "solver_checks": 0,
+    "z3_distribution": null,
+    "z3_imported": false,
+    "scope": "Distribution metadata only, no imported binding/library verification"
+  },
+  "observed_isolated_root_search": {
+    "search_id": "7cd3287b85c802b80d88cda70682a17d78c9f50342a2e3f1de4ce51a44772a97",
+    "root": "/home/qian-qi/work/hepta-paper-v2-final-isolated-01a9d4ee3924",
+    "entries": 16,
+    "results": 0,
+    "selected_traversal_complete": true,
+    "scope": "Only named hia_safe_core.py or pyvenv.cfg regular single-link files; no claim about other project roots"
+  }
+}

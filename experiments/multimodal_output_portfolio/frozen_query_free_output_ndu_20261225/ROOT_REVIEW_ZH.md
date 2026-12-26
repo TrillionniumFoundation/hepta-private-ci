@@ -1,0 +1,1 @@
+根阅读全文并核对实际hq_objective。每history最大terminal CE经原tanh²/cubic单调核装配，给自由产品输出类递归NDU最大值；共享有限head只是子集。同eta=4时同一terminal向量同时最大化外部CE。query叶费18t、当前费19t给导数−19−18Σω/D，与共同重定价static之差严格递减，最多一个交点，不保证存在。旧external CE交点不能充作NDU交点。跨零tanh²和cubic有向bracket方向正确。本稿只给实数定理与条件机器误差桥，无新数值或18oracle重跑；实际系数身份与统一IEEE余项仍需落实。

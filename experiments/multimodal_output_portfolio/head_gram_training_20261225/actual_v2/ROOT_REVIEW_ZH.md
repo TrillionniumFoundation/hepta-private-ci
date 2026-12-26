@@ -1,0 +1,9 @@
+# v2 首次实际运行
+
+源码863353a3053aa1b02129a21bb45e1255dee770ec。io job1a2b05f8f2a-d253-2bb35 exit0，stdout469B/stderr0，complete/durable。根完整核对10返回、计数和journal；10份RETURN_BEFORE_ASSERT与RESULT逐对象相等。期限、算术拒绝、共同聚合cap、独立close、17字节部分写入及不可变快照符合固定故障合同。0QP/模型/旧输入。science MF67c75c6e61c2a3e541f39b0177f0c15fc51f97503fe8d8e0d4e0d0c701bd1cdb；ZIP307882B SHA a3c611c2029010d67f06e22e027aeed7b5d1d8a6c64ce748e6f1f8f8825958d8，158成员。纯IO壁时0.105331s，outer receipt0.677288s。
+
+assembly job1a2b0609957-d253-2bb56实际exit1，非timeout，stdout482B/stderr0完整持久。内层stderr1549B完整保留。静态2行完成42列和42消费者列、84 KKT、277414 arithmetic_attempts，最大整数485bit，QP journal9153377B。随后gt_study.qualify写assembly_returned_before_assert时，request_binding.metric_weights[0]为Fraction，JSON抛TypeError。query装配及训练未进入。
+
+最终request/role日志均close成功，无finalization_errors，科学失败仍失败。ZIP8785591B SHA b8bb0049369a0f76e9116d007cdca50b2ab829250b6ab890dae4cde9422edb56，718成员，根按固定version读取全部135块。outer receipt6.329401s；child PROCESS5.656335s。所有前缀与实际成本保留，不重试v2。
+
+下一修订限定Fraction报告边界，保留精确分子/分母；原梯度、QP、CE阈值、19/37费用、矩阵和cap不改。源码审查未发现此边界不能免除实际失败，本记录明确替代前一阶段的未执行状态。

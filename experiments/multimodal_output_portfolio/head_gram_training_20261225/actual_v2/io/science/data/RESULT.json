@@ -1,0 +1,1085 @@
+{
+  "cases": [
+    {
+      "case": "outside_deadline",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 494,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": {
+          "event": "work_refused",
+          "fields": {
+            "column": null,
+            "counts": {
+              "arithmetic_attempts": 0,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 1,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "reason": "cooperative_deadline"
+          },
+          "sequence": 0
+        },
+        "log_cap": 268435456,
+        "request_logs": [],
+        "role_log": {
+          "bytes": 494,
+          "close_attempted": true,
+          "close_succeeded": true,
+          "directory": "role_events",
+          "records": 1
+        },
+        "work_counts": {
+          "arithmetic_attempts": 0,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 1,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {},
+      "finalization": {
+        "error": null,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "Cooperative deadline reached",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 53, in <lambda>\n    operation=attempt(lambda:q.work.tick(\"float_parses\"))\n                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gram_source/qp_arithmetic.py\", line 62, in tick\n    raise Limited(\"Cooperative deadline reached\")\nqp_arithmetic.Limited: Cooperative deadline reached\n",
+          "type": "Limited"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "role_events/journal.jsonl": {
+          "bytes": 494,
+          "raw_hex": "7b226576656e74223a2022776f726b5f72656675736564222c20226669656c6473223a207b22636f6c756d6e223a206e756c6c2c2022636f756e7473223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20312c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c2022726561736f6e223a2022636f6f70657261746976655f646561646c696e65227d2c202273657175656e6365223a20307d0a",
+          "sha256": "ce9e2109761157e8d204910ff41406e9dfbf72a5658b6747b3c4863549785a65"
+        }
+      },
+      "trace": [],
+      "transcendental_calls": 0
+    },
+    {
+      "case": "after_end_deadline",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 966,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": {
+          "event": "work_refused",
+          "fields": {
+            "column": null,
+            "counts": {
+              "arithmetic_attempts": 0,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 1,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "reason": "cooperative_deadline"
+          },
+          "sequence": 0
+        },
+        "log_cap": 268435456,
+        "request_logs": [
+          {
+            "bytes": 472,
+            "close_succeeded": true,
+            "directory": "request",
+            "records": 1
+          }
+        ],
+        "role_log": {
+          "bytes": 494,
+          "close_attempted": true,
+          "close_succeeded": true,
+          "directory": "role_events",
+          "records": 1
+        },
+        "work_counts": {
+          "arithmetic_attempts": 0,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 1,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {},
+      "finalization": {
+        "error": null,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "Cooperative deadline reached",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 53, in <lambda>\n    operation=attempt(lambda:q.work.tick(\"float_parses\"))\n                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gram_source/qp_arithmetic.py\", line 62, in tick\n    raise Limited(\"Cooperative deadline reached\")\nqp_arithmetic.Limited: Cooperative deadline reached\n",
+          "type": "Limited"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "request/journal.jsonl": {
+          "bytes": 472,
+          "raw_hex": "7b226576656e74223a2022726571756573745f6f70656e6564222c20226669656c6473223a207b22676c6f62616c5f6265666f7265223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20302c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c20226e616d65223a202272657175657374227d2c202273657175656e6365223a20307d0a",
+          "sha256": "1ffb494452124ea00fdfbbda15556c4a72871bd57f411be5a3f9ea894437af45"
+        },
+        "role_events/journal.jsonl": {
+          "bytes": 494,
+          "raw_hex": "7b226576656e74223a2022776f726b5f72656675736564222c20226669656c6473223a207b22636f6c756d6e223a206e756c6c2c2022636f756e7473223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20312c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c2022726561736f6e223a2022636f6f70657261746976655f646561646c696e65227d2c202273657175656e6365223a20307d0a",
+          "sha256": "ce9e2109761157e8d204910ff41406e9dfbf72a5658b6747b3c4863549785a65"
+        }
+      },
+      "trace": [],
+      "transcendental_calls": 0
+    },
+    {
+      "case": "inside_deadline",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 966,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": {
+          "event": "work_refused",
+          "fields": {
+            "column": null,
+            "counts": {
+              "arithmetic_attempts": 0,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 1,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "reason": "cooperative_deadline"
+          },
+          "sequence": 1
+        },
+        "log_cap": 268435456,
+        "request_logs": [
+          {
+            "bytes": 966,
+            "close_succeeded": true,
+            "directory": "request",
+            "records": 2
+          }
+        ],
+        "role_log": {
+          "bytes": 0,
+          "close_attempted": true,
+          "close_succeeded": true,
+          "directory": "role_events",
+          "records": 0
+        },
+        "work_counts": {
+          "arithmetic_attempts": 0,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 1,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {},
+      "finalization": {
+        "error": null,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "Cooperative deadline reached",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 53, in <lambda>\n    operation=attempt(lambda:q.work.tick(\"float_parses\"))\n                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gram_source/qp_arithmetic.py\", line 62, in tick\n    raise Limited(\"Cooperative deadline reached\")\nqp_arithmetic.Limited: Cooperative deadline reached\n",
+          "type": "Limited"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "request/journal.jsonl": {
+          "bytes": 966,
+          "raw_hex": "7b226576656e74223a2022726571756573745f6f70656e6564222c20226669656c6473223a207b22676c6f62616c5f6265666f7265223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20302c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c20226e616d65223a202272657175657374227d2c202273657175656e6365223a20307d0a7b226576656e74223a2022776f726b5f72656675736564222c20226669656c6473223a207b22636f6c756d6e223a206e756c6c2c2022636f756e7473223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20312c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c2022726561736f6e223a2022636f6f70657261746976655f646561646c696e65227d2c202273657175656e6365223a20317d0a",
+          "sha256": "e466cd4d7052a36d16270b40179233dd97096bf00b04f6d3fe48ed0b5adbd71f"
+        },
+        "role_events/journal.jsonl": {
+          "bytes": 0,
+          "raw_hex": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "trace": [],
+      "transcendental_calls": 0
+    },
+    {
+      "case": "outside_arithmetic_cap",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 512,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": {
+          "event": "work_refused",
+          "fields": {
+            "column": null,
+            "column_arithmetic": 0,
+            "counts": {
+              "arithmetic_attempts": 1,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 0,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "reason": "arithmetic_cap"
+          },
+          "sequence": 0
+        },
+        "log_cap": 268435456,
+        "request_logs": [],
+        "role_log": {
+          "bytes": 512,
+          "close_attempted": true,
+          "close_succeeded": true,
+          "directory": "role_events",
+          "records": 1
+        },
+        "work_counts": {
+          "arithmetic_attempts": 1,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 0,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {},
+      "finalization": {
+        "error": null,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "Exact arithmetic work cap exhausted",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 61, in <lambda>\n    operation=attempt(lambda:q.work.tick(\"arithmetic_attempts\"))\n                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gram_source/qp_arithmetic.py\", line 58, in tick\n    raise Limited(\"Exact arithmetic work cap exhausted\")\nqp_arithmetic.Limited: Exact arithmetic work cap exhausted\n",
+          "type": "Limited"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "role_events/journal.jsonl": {
+          "bytes": 512,
+          "raw_hex": "7b226576656e74223a2022776f726b5f72656675736564222c20226669656c6473223a207b22636f6c756d6e223a206e756c6c2c2022636f6c756d6e5f61726974686d65746963223a20302c2022636f756e7473223a207b2261726974686d657469635f617474656d707473223a20312c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20302c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c2022726561736f6e223a202261726974686d657469635f636170227d2c202273657175656e6365223a20307d0a",
+          "sha256": "ada99dd942b2291a58a08fcf5eddf9a1a36c753ea36e981c8abd0883285ba390"
+        }
+      },
+      "trace": [],
+      "transcendental_calls": 0
+    },
+    {
+      "case": "channels_and_aggregate_cap",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 268435455,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": {
+          "event": "work_refused",
+          "fields": {
+            "column": null,
+            "counts": {
+              "arithmetic_attempts": 0,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 1,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "reason": "cooperative_deadline"
+          },
+          "sequence": 2
+        },
+        "log_cap": 268435456,
+        "request_logs": [
+          {
+            "bytes": 531,
+            "close_succeeded": true,
+            "directory": "request",
+            "records": 2
+          }
+        ],
+        "role_log": {
+          "bytes": 133,
+          "close_attempted": true,
+          "close_succeeded": true,
+          "directory": "role_events",
+          "records": 2
+        },
+        "work_counts": {
+          "arithmetic_attempts": 0,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 1,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {
+        "actual_prior_bytes": 664,
+        "after_refusal_bytes": 664,
+        "charged_prior_bytes": 664,
+        "fixture_injected_used": 268435455,
+        "prior_streams": {
+          "request/journal.jsonl": {
+            "bytes": 531,
+            "raw_hex": "7b226576656e74223a2022726571756573745f6f70656e6564222c20226669656c6473223a207b22676c6f62616c5f6265666f7265223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20302c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c20226e616d65223a202272657175657374227d2c202273657175656e6365223a20307d0a7b226576656e74223a2022696e73696465222c20226669656c6473223a207b2276616c7565223a20327d2c202273657175656e6365223a20317d0a",
+            "sha256": "ee47f5e14bbdcba1c3b2be383ac005165caa7494e806d6ae086b7bdfefe128af"
+          },
+          "role_events/journal.jsonl": {
+            "bytes": 133,
+            "raw_hex": "7b226576656e74223a20226f7574736964655f6265666f7265222c20226669656c6473223a207b2276616c7565223a20317d2c202273657175656e6365223a20307d0a7b226576656e74223a20226f7574736964655f6166746572222c20226669656c6473223a207b2276616c7565223a20337d2c202273657175656e6365223a20317d0a",
+            "sha256": "34d655a3dee5a543623cc5c35d372a35ced07db2bee2a528bc799ac120338a75"
+          }
+        }
+      },
+      "finalization": {
+        "error": null,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "Aggregate QP original-prefix cap; no reset or refund",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 72, in <lambda>\n    operation=attempt(lambda:q.work.tick(\"float_parses\"))\n                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gram_source/qp_arithmetic.py\", line 60, in tick\n    self.emit(\"work_refused\", reason=\"cooperative_deadline\", counts=dict(self.counts),\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n              column=self.column)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_qp_log.py\", line 50, in emit\n    self._charge(raw)\n    ~~~~~~~~~~~~^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_qp_log.py\", line 28, in _charge\n    raise RuntimeError(\"Aggregate QP original-prefix cap; no reset or refund\")\nRuntimeError: Aggregate QP original-prefix cap; no reset or refund\n",
+          "type": "RuntimeError"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "request/journal.jsonl": {
+          "bytes": 531,
+          "raw_hex": "7b226576656e74223a2022726571756573745f6f70656e6564222c20226669656c6473223a207b22676c6f62616c5f6265666f7265223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20302c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c20226e616d65223a202272657175657374227d2c202273657175656e6365223a20307d0a7b226576656e74223a2022696e73696465222c20226669656c6473223a207b2276616c7565223a20327d2c202273657175656e6365223a20317d0a",
+          "sha256": "ee47f5e14bbdcba1c3b2be383ac005165caa7494e806d6ae086b7bdfefe128af"
+        },
+        "role_events/journal.jsonl": {
+          "bytes": 133,
+          "raw_hex": "7b226576656e74223a20226f7574736964655f6265666f7265222c20226669656c6473223a207b2276616c7565223a20317d2c202273657175656e6365223a20307d0a7b226576656e74223a20226f7574736964655f6166746572222c20226669656c6473223a207b2276616c7565223a20337d2c202273657175656e6365223a20317d0a",
+          "sha256": "34d655a3dee5a543623cc5c35d372a35ced07db2bee2a528bc799ac120338a75"
+        }
+      },
+      "trace": [],
+      "transcendental_calls": 0
+    },
+    {
+      "case": "request_close_failure",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 1061,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [
+          {
+            "directory": "request",
+            "message": "injected_request_close_after_actual_close",
+            "stage": "request_close",
+            "type": "OSError"
+          }
+        ],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": null,
+        "log_cap": 268435456,
+        "request_logs": [
+          {
+            "bytes": 472,
+            "close_succeeded": false,
+            "directory": "request",
+            "records": 1
+          }
+        ],
+        "role_log": {
+          "bytes": 589,
+          "close_attempted": true,
+          "close_succeeded": true,
+          "directory": "role_events",
+          "records": 1
+        },
+        "work_counts": {
+          "arithmetic_attempts": 0,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 0,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {},
+      "finalization": {
+        "error": null,
+        "not_retried": true,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "[{\"directory\": \"request\", \"message\": \"injected_request_close_after_actual_close\", \"stage\": \"request_close\", \"type\": \"OSError\"}]",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_qp_log.py\", line 100, in close\n    raise LogFinalizationError(self.close_errors)\ngt_qp_log.LogFinalizationError: [{\"directory\": \"request\", \"message\": \"injected_request_close_after_actual_close\", \"stage\": \"request_close\", \"type\": \"OSError\"}]\n",
+          "type": "LogFinalizationError"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "request/journal.jsonl": {
+          "bytes": 472,
+          "raw_hex": "7b226576656e74223a2022726571756573745f6f70656e6564222c20226669656c6473223a207b22676c6f62616c5f6265666f7265223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20302c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c20226e616d65223a202272657175657374227d2c202273657175656e6365223a20307d0a",
+          "sha256": "1ffb494452124ea00fdfbbda15556c4a72871bd57f411be5a3f9ea894437af45"
+        },
+        "role_events/journal.jsonl": {
+          "bytes": 589,
+          "raw_hex": "7b226576656e74223a2022726571756573745f636c6f73655f6661696c6564222c20226669656c6473223a207b22636f756e7473223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20302c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c20227265636f7264223a207b226469726563746f7279223a202272657175657374222c20226d657373616765223a2022696e6a65637465645f726571756573745f636c6f73655f61667465725f61637475616c5f636c6f7365222c20227374616765223a2022726571756573745f636c6f7365222c202274797065223a20224f534572726f72227d7d2c202273657175656e6365223a20307d0a",
+          "sha256": "af1b45dfc666e9f926f9ae1f7af8e1762d4ac6173915ebdd932da1360cb80620"
+        }
+      },
+      "trace": [
+        "request_actual_close",
+        "role_actual_close"
+      ],
+      "transcendental_calls": 0
+    },
+    {
+      "case": "role_close_failure",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 0,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [
+          {
+            "directory": "role_events",
+            "message": "injected_role_close_after_actual_close",
+            "stage": "role_close",
+            "type": "OSError"
+          }
+        ],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": null,
+        "log_cap": 268435456,
+        "request_logs": [],
+        "role_log": {
+          "bytes": 0,
+          "close_attempted": true,
+          "close_succeeded": false,
+          "directory": "role_events",
+          "records": 0
+        },
+        "work_counts": {
+          "arithmetic_attempts": 0,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 0,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {},
+      "finalization": {
+        "error": null,
+        "not_retried": true,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "[{\"directory\": \"role_events\", \"message\": \"injected_role_close_after_actual_close\", \"stage\": \"role_close\", \"type\": \"OSError\"}]",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_qp_log.py\", line 100, in close\n    raise LogFinalizationError(self.close_errors)\ngt_qp_log.LogFinalizationError: [{\"directory\": \"role_events\", \"message\": \"injected_role_close_after_actual_close\", \"stage\": \"role_close\", \"type\": \"OSError\"}]\n",
+          "type": "LogFinalizationError"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "role_events/journal.jsonl": {
+          "bytes": 0,
+          "raw_hex": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "trace": [
+        "role_actual_close"
+      ],
+      "transcendental_calls": 0
+    },
+    {
+      "case": "both_close_failures",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 1061,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [
+          {
+            "directory": "request",
+            "message": "injected_request_close_after_actual_close",
+            "stage": "request_close",
+            "type": "OSError"
+          },
+          {
+            "directory": "role_events",
+            "message": "injected_role_close_after_actual_close",
+            "stage": "role_close",
+            "type": "OSError"
+          }
+        ],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": null,
+        "log_cap": 268435456,
+        "request_logs": [
+          {
+            "bytes": 472,
+            "close_succeeded": false,
+            "directory": "request",
+            "records": 1
+          }
+        ],
+        "role_log": {
+          "bytes": 589,
+          "close_attempted": true,
+          "close_succeeded": false,
+          "directory": "role_events",
+          "records": 1
+        },
+        "work_counts": {
+          "arithmetic_attempts": 0,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 0,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {},
+      "finalization": {
+        "error": null,
+        "not_retried": true,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "[{\"directory\": \"request\", \"message\": \"injected_request_close_after_actual_close\", \"stage\": \"request_close\", \"type\": \"OSError\"}, {\"directory\": \"role_events\", \"message\": \"injected_role_close_after_actual_close\", \"stage\": \"role_close\", \"type\": \"OSError\"}]",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_qp_log.py\", line 100, in close\n    raise LogFinalizationError(self.close_errors)\ngt_qp_log.LogFinalizationError: [{\"directory\": \"request\", \"message\": \"injected_request_close_after_actual_close\", \"stage\": \"request_close\", \"type\": \"OSError\"}, {\"directory\": \"role_events\", \"message\": \"injected_role_close_after_actual_close\", \"stage\": \"role_close\", \"type\": \"OSError\"}]\n",
+          "type": "LogFinalizationError"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "request/journal.jsonl": {
+          "bytes": 472,
+          "raw_hex": "7b226576656e74223a2022726571756573745f6f70656e6564222c20226669656c6473223a207b22676c6f62616c5f6265666f7265223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20302c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c20226e616d65223a202272657175657374227d2c202273657175656e6365223a20307d0a",
+          "sha256": "1ffb494452124ea00fdfbbda15556c4a72871bd57f411be5a3f9ea894437af45"
+        },
+        "role_events/journal.jsonl": {
+          "bytes": 589,
+          "raw_hex": "7b226576656e74223a2022726571756573745f636c6f73655f6661696c6564222c20226669656c6473223a207b22636f756e7473223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20302c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c20227265636f7264223a207b226469726563746f7279223a202272657175657374222c20226d657373616765223a2022696e6a65637465645f726571756573745f636c6f73655f61667465725f61637475616c5f636c6f7365222c20227374616765223a2022726571756573745f636c6f7365222c202274797065223a20224f534572726f72227d7d2c202273657175656e6365223a20307d0a",
+          "sha256": "af1b45dfc666e9f926f9ae1f7af8e1762d4ac6173915ebdd932da1360cb80620"
+        }
+      },
+      "trace": [
+        "request_actual_close",
+        "role_actual_close"
+      ],
+      "transcendental_calls": 0
+    },
+    {
+      "case": "outside_partial_write",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 494,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": {
+          "event": "work_refused",
+          "fields": {
+            "column": null,
+            "counts": {
+              "arithmetic_attempts": 0,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 1,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "reason": "cooperative_deadline"
+          },
+          "sequence": 0
+        },
+        "log_cap": 268435456,
+        "request_logs": [],
+        "role_log": {
+          "bytes": 0,
+          "close_attempted": true,
+          "close_succeeded": true,
+          "directory": "role_events",
+          "records": 0
+        },
+        "work_counts": {
+          "arithmetic_attempts": 0,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 1,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {},
+      "finalization": {
+        "error": null,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "injected_partial_role_event_after_17_bytes",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 96, in <lambda>\n    try:operation=attempt(lambda:q.work.tick(\"float_parses\"))\n                                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gram_source/qp_arithmetic.py\", line 60, in tick\n    self.emit(\"work_refused\", reason=\"cooperative_deadline\", counts=dict(self.counts),\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n              column=self.column)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_qp_log.py\", line 51, in emit\n    destination.event(event_name,**fields)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gram_source/qp_store.py\", line 46, in event\n    write_all(self.fd,raw);os.fsync(self.fd)\n    ~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 94, in partial\n    raise OSError(\"injected_partial_role_event_after_17_bytes\")\nOSError: injected_partial_role_event_after_17_bytes\n",
+          "type": "OSError"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "role_events/journal.jsonl": {
+          "bytes": 17,
+          "raw_hex": "7b226576656e74223a2022776f726b5f72",
+          "sha256": "024fac4854a6417510f119f420c932ddfc7f8fa7117ebc0b23f148767ead35a5"
+        }
+      },
+      "trace": [],
+      "transcendental_calls": 0
+    },
+    {
+      "case": "immutable_refusal_snapshot",
+      "counts_and_state": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 494,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [],
+        "completed_head_consumers": 0,
+        "completed_head_solves": 0,
+        "last_work_refusal_attempt": {
+          "event": "work_refused",
+          "fields": {
+            "column": null,
+            "counts": {
+              "arithmetic_attempts": 0,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 1,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "reason": "cooperative_deadline"
+          },
+          "sequence": 0
+        },
+        "log_cap": 268435456,
+        "request_logs": [],
+        "role_log": {
+          "bytes": 494,
+          "close_attempted": true,
+          "close_succeeded": true,
+          "directory": "role_events",
+          "records": 1
+        },
+        "work_counts": {
+          "arithmetic_attempts": 0,
+          "candidate_coordinates": 0,
+          "candidate_trust_rows": 0,
+          "columns_completed": 0,
+          "columns_failed": 0,
+          "columns_started": 0,
+          "direction_float_conversions": 0,
+          "dot_products": 0,
+          "float_parses": 1,
+          "iterations": 0,
+          "kkt_checks": 0,
+          "ldl_factorizations": 0,
+          "linear_solves": 0,
+          "max_integer_bits_seen": 0,
+          "pivots": 0,
+          "rank_tests": 0,
+          "rational_checks": 0
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      },
+      "extra": {
+        "caller_mutated_copy": {
+          "event": "work_refused",
+          "fields": {
+            "column": null,
+            "counts": {
+              "arithmetic_attempts": 0,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 999,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "reason": "cooperative_deadline"
+          },
+          "sequence": 0
+        },
+        "fresh_copy": {
+          "event": "work_refused",
+          "fields": {
+            "column": null,
+            "counts": {
+              "arithmetic_attempts": 0,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 1,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "reason": "cooperative_deadline"
+          },
+          "sequence": 0
+        }
+      },
+      "finalization": {
+        "error": null,
+        "returned": null
+      },
+      "fixture_counter_ticks_are_not_model_parses": true,
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "operation": {
+        "error": {
+          "message": "Cooperative deadline reached",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 19, in attempt\n    value=function()\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gt_log_faults.py\", line 53, in <lambda>\n    operation=attempt(lambda:q.work.tick(\"float_parses\"))\n                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v2/first_io_q1/source/gram_source/qp_arithmetic.py\", line 62, in tick\n    raise Limited(\"Cooperative deadline reached\")\nqp_arithmetic.Limited: Cooperative deadline reached\n",
+          "type": "Limited"
+        },
+        "returned": null
+      },
+      "same_Work_instance": true,
+      "streams": {
+        "role_events/journal.jsonl": {
+          "bytes": 494,
+          "raw_hex": "7b226576656e74223a2022776f726b5f72656675736564222c20226669656c6473223a207b22636f6c756d6e223a206e756c6c2c2022636f756e7473223a207b2261726974686d657469635f617474656d707473223a20302c202263616e6469646174655f636f6f7264696e61746573223a20302c202263616e6469646174655f74727573745f726f7773223a20302c2022636f6c756d6e735f636f6d706c65746564223a20302c2022636f6c756d6e735f6661696c6564223a20302c2022636f6c756d6e735f73746172746564223a20302c2022646972656374696f6e5f666c6f61745f636f6e76657273696f6e73223a20302c2022646f745f70726f6475637473223a20302c2022666c6f61745f706172736573223a20312c2022697465726174696f6e73223a20302c20226b6b745f636865636b73223a20302c20226c646c5f666163746f72697a6174696f6e73223a20302c20226c696e6561725f736f6c766573223a20302c20226d61785f696e74656765725f626974735f7365656e223a20302c20227069766f7473223a20302c202272616e6b5f7465737473223a20302c2022726174696f6e616c5f636865636b73223a20307d2c2022726561736f6e223a2022636f6f70657261746976655f646561646c696e65227d2c202273657175656e6365223a20307d0a",
+          "sha256": "ce9e2109761157e8d204910ff41406e9dfbf72a5658b6747b3c4863549785a65"
+        }
+      },
+      "trace": [],
+      "transcendental_calls": 0
+    }
+  ],
+  "counter_fixture_scope": "Only explicit tick/refusal/I/O; no real numeric parse or optimizer",
+  "environment": {
+    "dont_write_bytecode": true,
+    "implementation": "CPython",
+    "python": "3.14.4",
+    "python_executable": "/usr/bin/python3.14",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "fixed_cases": 10,
+  "new_QP_solves": 0,
+  "new_model_calls": 0,
+  "new_parameter_updates": 0,
+  "old_input_reads": 0,
+  "passed": true,
+  "passed_names": [
+    "outside_deadline",
+    "after_end_deadline",
+    "inside_deadline",
+    "outside_arithmetic_cap",
+    "channels_and_aggregate_cap",
+    "request_close_failure",
+    "role_close_failure",
+    "both_close_failures",
+    "outside_partial_write",
+    "immutable_refusal_snapshot"
+  ],
+  "role": "io",
+  "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
+  "source_defect_addressed": "GT-LOG-1; request-external Work refusal has a live durable role channel",
+  "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+  "transcendental_calls": 0,
+  "wall_seconds": 0.10533118597231805
+}
