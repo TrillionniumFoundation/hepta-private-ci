@@ -180,3 +180,282 @@
 +      },
 +      "publication": "18012fbb5b1c56f82fcef99283df4b85ab7e8217",
 +      "prefix": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_continuation_v3/install_v1/actual/",
++      "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3",
++      "authorization": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v3/AUTH.install.json",
++      "result_pin": {
++        "bytes": 717510,
++        "sha256": "2c072b3d64d279398e3917bd4f43cd4d9986b44939e82c7f909d799a2fadeff0"
++      },
++      "manifest_pin": {
++        "bytes": 304,
++        "sha256": "482ee6d025d119caf1dcd0c58bcdfc7f2d15915240db70bb875b85f236462c14"
++      },
++      "resolved_inputs_pin": {
++        "bytes": 7934,
++        "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
++      },
++      "auth_pin": {
++        "bytes": 9278,
++        "sha256": "9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33"
++      },
++      "acquisition_source_freeze": {
++        "bytes": 2594,
++        "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
++      },
++      "first_error": {
++        "message": "actual_filename_wheel_tag_compatibility",
++        "type": "RuntimeError"
++      },
++      "commands": 0,
++      "install_completed": false,
++      "numeric_forward_calls": 0,
++      "Root_review": {
++        "name": "ROOT_REVIEW.json",
++        "blob": "84a07f09bebe218a48304a40f00029cb87776c31",
++        "bytes": 2865,
++        "sha256": "3d673b747e5305d019d686a2496a4a66e4c0a3edddc1a1d90576c5a43a5c3d60",
++        "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_continuation_v3/install_v1/actual/ROOT_REVIEW.json",
++        "ref": "18012fbb5b1c56f82fcef99283df4b85ab7e8217"
++      },
++      "original_H_status": {
++        "name": "ORIGINAL_H_STATUS.json",
++        "blob": "7bc9845eb46eb68eea21df81a68e2bba112d175a",
++        "bytes": 557,
++        "sha256": "e508d30273777d0ab0a96af486cde006672bece6299d1b7ef6f5bf44c241cdbb"
++      },
++      "original_H_read": {
++        "name": "ORIGINAL_H_READ.json",
++        "blob": "718cfc4da0a090a1c64af088eca722e708b3e4cc",
++        "bytes": 880,
++        "sha256": "fe16e9e76b4865dc33a493514da339e52c6e1481bd0b13d5ea4d20c65d9ffbc8"
++      },
++      "venv_absence": "Not inferred from the old H. New live lexists(venv_v1)==false is mandatory before wheel work and again immediately before bootstrap.",
++      "old_artifacts_after": null
+     }
+   },
+   "prior_failed_deployment": {
+--- a/EXECUTION_PLAN.json
++++ b/EXECUTION_PLAN.json
+@@ -1,16 +1,16 @@
+ {
+-  "schema": "hepta.minilm.current-runtime-observation-plan.v3",
++  "schema": "hepta.minilm.current-runtime-observation-plan.v4",
+   "source_only": true,
+-  "source_root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v3/source_v1",
+-  "run_root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v3/run_v1",
+-  "authority": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v3/transport_v1/AUTH.observe.json",
++  "source_root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/source_v1",
++  "run_root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/run_v1",
++  "authority": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/transport_v1/AUTH.observe.json",
+   "source_freeze": {
+     "bytes": 2539,
+-    "sha256": "8bea25730ce91232ea69e26a7cc41fa0c601f6fdf4095f1e0a9695adf9d4212c"
++    "sha256": "8eb6d07f1d1726bcfca75ceb92dd14295065ea1cdb68841baae6dca424fa80c0"
+   },
+   "native_files": 17,
+   "source_payload_files": 16,
+-  "source_payload_bytes": 156033,
++  "source_payload_bytes": 165190,
+   "limits": {
+     "host_seconds": 300,
+     "work_seconds": 240,
+@@ -40,8 +40,8 @@
+   },
+   "sequence": [
+     "Whole bootstrap source/Auth/freeze before importing local code; exact original Owner15/runtime and fixed copied interpreter.",
+-    "Consume Root-approved continued install_v3 RESULT/MF/INSTALLED_TREE/RESOLVED_INPUTS/Rootreview. Require the same four closed offline Owners and four explicit prior roles: oldORT H0, failed22 H1, newfour H0, actualone302 H0. No fabricated25/30-owner success.",
+-    "Project full two-pass source/model/proof/installation read cost before large reads; parent checks complete current private installed inventory before and after.",
++    "Consume Root-approved actual install_v4 H0 and five whole RESULT/MF/INSTALLED_TREE/RESOLVED_INPUTS/Root review inputs. Require execution_revision4, exact producer freeze/approved AUTH and retained install_v3 zero-Owner H1. Read every MF member and join all four raw argv/stdin/stdout/stderr/receipts to saved RESULT; normalized atomic wheel tags retain real runtime compatibility.",
++    "Project all proof bytes, including complete install manifest members and producer freeze/AUTH/failure descriptor, in inherited full two-pass source/model/proof/installation costs before large reads. Parent checks complete current installed inventory before and after; original read caps remain binding.",
+     "One unchanged Owner7 child with original isolated environment and private interpreter; load actual original English MiniLMEncoder once, import original frontend/checks without invoking them.",
+     "Check original English source/encoder identity, 384 dimensions, CPU provider and actual intra/inter thread settings. Record constructor attempts/returns and own thread IDs.",
+     "Original bounded Epoch engine takes two full loaded module/map/file snapshots after constructor; private file pins/metadata must match original installation inventory. Strict known __mp_main__ alias only; no Torch or relative-file exemption.",
+@@ -84,9 +84,10 @@
+       "offline_pip_check",
+       "installed_distribution_inventory"
+     ],
+-    "prior_history_binding": "The producer independently rereads all original134 failed outputs, oldORT outputs/sources,22 complete reused originals and27 current artifacts. This observer reads its5 whole install proofs and checks exact separately approved H/publication/pin history; it does not claim another full reread of134 originals.",
+-    "explicit_new_acquisition_boundary": "Original22 attempts with21 success plus failedfetch22 remain historicalH1. New4 Owners fetch22..25 and22 full copies; only4 offline Owners belong to current installation and1 Owner to observation.",
+-    "future_numeric_gate": "Observed catalog covers actually loaded constructor/import files. Root may approve only after full H/outputs; unknown later lazy files continue to fail the original MiniLmEpoch preflight/maps/module gates."
++    "prior_history_binding": "Producer retains and rereads original134 acquisition failure outputs and original install_v3 zero-Owner H1. Observer consumes complete current install_v4 output set, exact retained-H1 projection and separately approved prior H/publication/pins; it does not claim another independent full reread of134 historical raw files.",
++    "explicit_new_acquisition_boundary": "Original22 attempts with21 success plus failedfetch22 remain historicalH1. New4 Owners fetch22..25 and22 full copies; only4 offline Owners belong to current installation and1 Owner to observation. Original install_v3 tag-normalization failure remains H1 with zero commands. Only actual v4 installation may satisfy this observer.",
++    "future_numeric_gate": "Observed catalog covers actually loaded constructor/import files. Root may approve only after full H/outputs; unknown later lazy files continue to fail the original MiniLmEpoch preflight/maps/module gates.",
++    "supported_execution_revision": 4
+   },
+   "actuals": {
+     "deployment": null,
+@@ -95,23 +96,66 @@
+     "numeric_epoch_admitted": false
+   },
+   "producer": {
+-    "core_index": {
+-      "blob": "c329560b550b506f4c81830b18d4330c23bb2ded",
+-      "bytes": 12453,
+-      "sha256": "17e7448effb42b67167361156247d62185074e6a7596586aeaa68dddfe70e541"
++    "index": {
++      "blob": "f9ee3d06c5744f17cc45fa27cf2e919f5a5f183b",
++      "bytes": 20210,
++      "sha256": "d088b3c1f2fbab87c1f3c04ff3de0d484d378bbdab33866ad4f193401be10bd9"
+     },
++    "source_publication": "6517df39b3cd36e9633bbcb901957e8f0990d7e4",
+     "source_freeze": {
+-      "bytes": 2594,
+-      "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
++      "bytes": 2893,
++      "sha256": "85f168e3bd8174d4003f981695c38409168e27dbb1ef08afe13cb2186713d37e"
+     },
++    "approved_AUTH_publication": "82ac2ee19f640ae3d2e111ed0ec6fe6e2fc87bcf",
++    "approved_AUTH_pin": {
++      "bytes": 14490,
++      "sha256": "aa66f5613daf946ee175302ce340dd35cb08dff8e2cca41350e965431b3af195"
++    },
+     "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+     "stage": "install",
+-    "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3"
++    "execution_revision": 4,
++    "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v4",
++    "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v4",
++    "future_actual_acceptance": false
+   },
+   "unchanged_source": {
+     "numeric_worker": "1b13f30caf35bbc17760828f7c5c6237f8d46083",
+     "original_Owner": "f63107c6786ada223029e7ea0a572b5ed796f783",
+     "numeric_constructor_and_Epoch_policy": true,
+     "original_13_scientific_commands_replayed": 0
++  },
++  "new_manifest_reads": {
++    "required_members": 24,
++    "maximum_members": 256,
++    "maximum_one_member_bytes": 33554432,
++    "maximum_total_bytes": 134217728,
++    "all_original_raw_streams_hashed": true,
++    "all_original_stdin_checked": true,
++    "additional_producer_inputs_bytes": 20096,
++    "actual_count": null
++  },
++  "authority_fill": {
++    "immutable": "All template fields except the following declared slots.",
++    "allowed": [
++      "approved",
++      "deployment.accepted_by_Root",
++      "deployment.H.job_id",
++      "deployment.H.request_digest",
++      "deployment.H.exit_code",
++      "deployment.H.complete",
++      "deployment.H.durable",
++      "deployment.H.terminal",
++      "deployment.H.stdout_eof",
++      "deployment.H.stderr_eof",
++      "deployment.inputs.result.pin",
++      "deployment.inputs.manifest.pin",
++      "deployment.inputs.installed_tree.pin",
++      "deployment.inputs.resolved_inputs.pin",
++      "deployment.inputs.root_review.path",
++      "deployment.inputs.root_review.pin"
++    ],
++    "conditions": "Only after complete actual v4 H/summary/manifest/four raw Owners and full Root review. Accepted H0 is required, not source or terminal summary alone.",
++    "current_install_pins": null,
++    "observer_dispatch_ready": false
+   }
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.minilm.current-runtime-observation-budget.v3",
++  "schema": "hepta.minilm.current-runtime-observation-budget.v4",
+   "limits": {
+     "host_seconds": 300,
+     "work_seconds": 240,
+@@ -30,8 +30,8 @@
+   "normal_caps_and_projections": {
+     "aggregate_named_explicit_read_upper": 7830831104,
+     "aggregate_8_GiB_limit": 8589934592,
+-    "parent_before_large_reads": "2*installed_regular_bytes + 2*(source + five proof bytes + model) + 256MiB <=3GiB; projected calls <=131072.",
+-    "child_before_constructor": "2*(source+five proof bytes+WHEEL_INPUTS+model)+7477160+27MiB+65536 <=256MiB.",
++    "parent_before_large_reads": "2*installed_regular_bytes + 2*(source + all proof bytes + model) + 256MiB <=3GiB; projected calls <=131072.",
++    "child_before_constructor": "2*(source + all proof bytes + WHEEL_INPUTS + model)+7477160+27MiB+65536 <=256MiB.",
+     "loaded_epoch_caps": "Each process's complete before/after use one unchanged 2GiB/16384calls/4100opens Epoch budget; both processes together <=4GiB.",
+     "bootstrap_caps": "Each process <=36 opens and 8MiB requested reads; 30s deadline anchored before reads.",
+     "constructor_direct_read_cap": 25165824,
+@@ -78,18 +78,31 @@
+     "forward_calls": 0,
+     "model_training": 0,
+     "price_from_prior_ROG_epoch": false,
+-    "predecessor_validation": "Same five whole proof reads and unchanged source/model/installation/loaded-epoch reservations. Finite equality checks now retain the22-attempt failedH1 and distinguish22 fullcopies from4 current newOwners. No new transport or scientific13 re-execution."
++    "predecessor_validation": "Five selected actual inputs plus every original install manifest member, exact producer freeze/AUTH/failed-install binding. These are added to proofs, before/after identity checks and inherited parent/child read projections; no new Owner or installation."
+   },
+   "failure_budgets": "All failed reads and Owner output prefixes remain charged by their original counters; constructor nonreturn has bounded unknown internal progress. Final H0 and complete manifest required; a prior written successful RESULT does not hide a later close error.",
+   "actual": null,
+   "source_increment": {
+-    "parent_index": "f56fa8ac090fe42939f44d1ae4eea4a324cb5563",
+-    "source_bytes_old": 152042,
+-    "source_bytes_new": 156033,
+-    "source_delta": 3991,
++    "parent_index": "027584220c8385c79eb84186ea64b804872c6770",
++    "parent_materializer_index": "ca2f7a6ecc411af594fc9a69d925ff0a4e5e3ed7",
++    "source_bytes_old": 156033,
++    "source_bytes_new": 165190,
++    "source_delta": 9157,
+     "native_files": 17,
+-    "native_bytes": 158572,
+-    "additional_bindings": "Original failedH1 +newfourH0 +actualone302; same5proof inputs and existing read projections/caps.",
++    "native_bytes": 167729,
++    "additional_bindings": "Full install_v4 manifest/4 raw Owners, fixed producer freeze/approved AUTH/retained v3 H1. All input bytes enter unchanged finite read projection.",
+     "limits_changed": false
++  },
++  "install_manifest_input_bounds": {
++    "members": 256,
++    "each_bytes": 33554432,
++    "total_bytes": 134217728,
++    "additional_small_inputs_bytes": 20096,
++    "required_members": 24,
++    "actual_member_count": null,
++    "repeated_proof_inputs": "Parent before/after and child before/after; each complete MF member is counted in proofs.",
++    "max_manifest_is_not_guaranteed_to_fit_child_budget": true,
++    "admission": "Original runtime projection must pass before constructor; every read is charged on original IO caps including failed admissions.",
++    "startup_added_source_bytes_per_whole_read": 9157
+   }
+ }
+--- a/REQUEST.template.json
++++ b/REQUEST.template.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.minilm.runtime-observation-request.v3",
++  "schema": "hepta.minilm.runtime-observation-request.v4",
+   "dispatch_ready": false,
+   "Root_only": true,
+   "host": "rog",
+@@ -9,22 +9,24 @@
+     "-S",
+     "-B",
+     "-X",
+-    "pycache_prefix=/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v3/run_v1/pycache",
+-    "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v3/source_v1/observe_start.py",
++    "pycache_prefix=/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/run_v1/pycache",
++    "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/source_v1/observe_start.py",
+     "--stage",
+     "observe",
+     "--auth-sha256",
+     null
+   ],
+-  "cwd": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v3/source_v1",
++  "cwd": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/source_v1",
+   "timeout_seconds": 300,
+   "memory_max_bytes": 4294967296,
+   "cpu_quota_percent": 100,
+-  "idempotency_key": "ndu-minilm-current-runtime-observe-282018167c22-v3",
++  "idempotency_key": "ndu-minilm-current-runtime-observe-282018167c22-v4",
+   "preconditions": [
+-    "Root-accepted continued install H0 and all5 actual full inputs frominstall_v3",
+-    "Known oldORT H0/failed22 H1/one302 H0 and futurefour-fetchH0 remain distinct explicit bindings",
+-    "17 native source files fullSHA; fresh run_v1; AUTHfalse untilactualinstall",
+-    "One originalEnglish constructor;0encode/session.run/forward; source only doesnotadmit a numericalepoch"
++    "Root-accepted install_v4 original H0 with complete/durable/terminal/dual EOF, actual five proof pins and complete manifest.",
++    "Exact v4 producer freeze/approved AUTH, execution_revision4, retained install_v3 zero-Owner H1, normalized twenty wheels and bootstrap tags.",
++    "All original install manifest bytes; four raw argv/stdin/stdout/stderr/receipts joined to result, original Owner close and zero inference.",
++    "Known ORT H0, failed acquisition H1, one302 H0 and actual four-fetch H0 kept distinct; no replay.",
++    "17 exact native source files, fresh run_v1, approved observer AUTH only after full installation acceptance.",
++    "One original English constructor; zero encode/session.run/forward and no scientific13 qualification."
+   ]
+ }
