@@ -1,0 +1,26 @@
+hia-asm.v1 hepta.hia.program.v8 sensor
+exports(sensor_bit)
+fn sensor_bit(cache:u64,cut:u64,prefix:u64) -> (u64) effects(trap) entry(entry)
+block entry(cache:u64,cut:u64,prefix:u64)
+  cap:u64 = const() {"value":1000000}
+  maxp:u64 = const() {"value":3}
+  xok:bool = compare.le(cache,cap)
+  tok:bool = compare.le(cut,cap)
+  pok:bool = compare.le(prefix,maxp)
+  values:bool = bool.and(xok,tok)
+  valid:bool = bool.and(values,pok)
+  branch valid test(cache,cut,prefix) bad()
+block test(x:u64,t:u64,p:u64)
+  z:u64 = int.add.checked(p,p)
+  low:bool = compare.le(x,t)
+  branch low finish(z) right(z)
+block right(y:u64)
+  one:u64 = const() {"value":1}
+  label:u64 = int.add.checked(y,one)
+  ret(label)
+block finish(r:u64)
+  ret(r)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
