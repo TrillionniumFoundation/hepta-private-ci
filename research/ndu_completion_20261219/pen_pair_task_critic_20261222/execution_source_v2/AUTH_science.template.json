@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.pen-pair.stage-authority.v1",
+  "approved": false,
+  "phase": "science",
+  "source_freeze": {
+    "bytes": 4511,
+    "sha256": "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v1",
+  "limits": {
+    "H_seconds": 600,
+    "work_seconds": 480,
+    "final_seconds": 540,
+    "memory_bytes": 2147483648,
+    "cpu_percent": 100
+  },
+  "source_publication": null,
+  "prerequisites": {
+    "data_H": {
+      "job_id": null,
+      "request_digest": null,
+      "exit_code": null,
+      "complete": null,
+      "durable": null,
+      "terminal_confirmed": null,
+      "stdout_eof": null,
+      "stderr_eof": null,
+      "cancelled": null,
+      "timed_out": null
+    },
+    "compile_H": {
+      "job_id": null,
+      "request_digest": null,
+      "exit_code": null,
+      "complete": null,
+      "durable": null,
+      "terminal_confirmed": null,
+      "stdout_eof": null,
+      "stderr_eof": null,
+      "cancelled": null,
+      "timed_out": null
+    }
+  },
+  "inputs": {
+    "compile_result": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/RESULT.json",
+      "pin": null
+    },
+    "compile_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/MANIFEST.json",
+      "pin": null
+    },
+    "data_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/DATA_MANIFEST.json",
+      "pin": null
+    },
+    "model": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "pin": {
+        "bytes": 10664,
+        "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+      }
+    },
+    "binary": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/execution_artifacts/inference",
+      "pin": null
+    }
+  }
+}
