@@ -478,3 +478,483 @@
 +             and review["cleanup_errors"] == [], "original_Root_accepted_scope")
 +        gate(report, status["job_id"] == review["H"]["id"] == "1a2b401d5a0-d253-33bfc"
 +             and status["exit_code"] == 0 and all(status[k] is True for k in
++             ("output_complete", "output_durable", "terminal_publication_confirmed"))
++             and status["cancelled"] is status["timed_out"] is False,
++             "original_H_closed_zero")
++        gate(report, len(result["commands"]) == 2 and result["commands"][1]["name"] == "native24"
++             and result["commands"][1]["receipt"] == owner
++             and owner["observed_bytes"]["stdout"] == len(raw)
++             and owner["observed_sha256"]["stdout"] == SAVED_PIN["sha256"]
++             and owner["returncode"] == 0 and owner["first_error"] is None
++             and owner["cleanup_error"] is None and owner["passed"] is True
++             and all(owner[k] is True for k in
++                 ("started", "wait_returned", "waitpid_ECHILD", "process_group_absent"))
++             and owner["eof"] == {"stdout": True, "stderr": True}, "original_Owner_full_join")
++        gate(report, manifest["result_passed_before_manifest"] is True
++             and manifest["members"]["commands/native24.stdout.bin"]["pin"] == SAVED_PIN,
++             "original_manifest_stdout_join")
++        rows = []
++        expected_ids = [f"C{i:02d}" for i in range(1, 24)] + ["C26"]
++        for index in range(24):
++            attempt, returned = lines[1+2*index:3+2*index]
++            r = returned["receipt"]
++            gate(report, attempt["schema"] == "hepta.q52-native.attempt.v1"
++                 and returned["schema"] == "hepta.q52-native.return.v1"
++                 and attempt["id"] == returned["id"]
++                 and returned["id"].split("_", 1)[0] == expected_ids[index]
++                 and attempt["source_case"] == returned["source_case"]
++                 and r == result["comparison"]["cases"][index]["native"]
++                 and r["input_words"] == attempt["input_words"], "one_exact_saved_receipt")
++            gate(report, r["complete"] is (index < 19) and
++                 (r["first_error"] is None) is (index < 19), "nineteen_complete_five_failed")
++            rows.append(returned)
++            report["saved_receipts"].append({"id": returned["id"],
++                "source_case": returned["source_case"], "complete": r["complete"],
++                "first_error": r["first_error"], "phase": r["phase"],
++                "original_work": r["work"], "original_output": r["output"]})
++        gate(report, lines[-1] == {"schema": "hepta.q52-native.terminal.v1",
++            "complete": True, "first_error": None, "started": 24, "returned": 24,
++            "completed": 19, "expected_rejected": 5, "adapter_only_native_calls": 0,
++            "qualification_verified_by_outer": False}, "original_saved_terminal")
++        gate(report, cases_source == render(rows), "full_typed_receipt_source_exact")
++        report["complete"] = True
++        return rows
+     except BaseException as exc:
+-        record["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
++        report["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+         raise
+ 
+ 
+-def signed_limbs(value):
+-    require(type(value) is list and len(value) == 18 and
+-            all(type(x) is str and HEX64.fullmatch(x) for x in value), "exact_18_hex_limbs")
+-    total = sum(int(word, 16) << (64 * index) for index, word in enumerate(value))
+-    return total - (1 << 1152) if int(value[-1], 16) >> 63 else total
+-
+-
+-def decimal(value):
+-    require(type(value) is str and len(value) <= 16 and DEC.fullmatch(value), "canonical_unsigned_decimal")
+-    return int(value)
++def expected_admission(r):
++    complete = r["complete"]
++    return {"started": True, "finished": True, "original_input_words": r["input_words"],
++        "counts_q00_q10_q01_q11": r["output"]["counts"] if complete else None,
++        "range_comparisons": 4 if complete else 0, "checked_adds": 3 if complete else 0,
++        "total_equalities": 1 if complete else 0, "reference_accepts": True if complete else None,
++        "callback_attempted": complete, "callback_returned": complete,
++        "native_status": "1" if complete else None, "accepted": complete,
++        "first_error": None if complete else "ProjectionNotComplete"}
+ 
+ 
+-def compare(raw, typed, saved, report):
+-    report.update(schema="hepta.q52-native.saved-comparison.v1", complete=False,
+-                  checks_attempted=0, checks_passed=0, parsed_lines=[], cases=[],
+-                  first_error=None, completed=0, expected_rejected=0)
++def compare(raw, rows, report, ELF_path, retained_executable):
++    report.update(schema="hepta.q52-connect.comparison.v1", complete=False, first_error=None,
++        checks_attempted=0, checks_passed=0, cases=[], native_ledger=None,
++        adapter_started=0, adapter_returned=0, FFI_started=0, FFI_returned=0)
+     try:
+-        gate(report, len(raw) <= 512 << 10 and raw.endswith(b"\n"), "whole_bounded_native_stdout")
+-        lines = raw.splitlines()
+-        gate(report, len(lines) == 50 and all(0 < len(x) <= 16384 for x in lines),
+-             "24_attempt_return_pairs_and_two_markers")
+-        for line in lines:
+-            report["parsed_lines"].append(decode(line))
+-        all_rows = report["parsed_lines"]
+-        first = all_rows[0]
+-        gate(report, first == {"schema": "hepta.q52-native.start.v1", "typed_cases": 24,
+-             "wire_only_cases": 2, "endianness": "little", "core_float_operations": 0,
+-             "core_source": CORE_BLOB}, "native_start_exact")
+-        old_by_id = {x["id"]: x for x in saved["records"]}
+-        totals = {k: 0 for k in WORK_FIELDS}
+-        for index, case in enumerate(typed):
+-            attempt, returned = all_rows[1+2*index:3+2*index]
+-            old = old_by_id[case["id"]]
+-            candidate, oracle = old["candidate"], old["oracle"]
+-            limit = 0 if case["id"] == "C26_budget_prefix" else 8192
+-            word_list = case["input"]["words"]
+-            gate(report, attempt == {"schema": "hepta.q52-native.attempt.v1",
+-                "id": case["id"], "source_case": int(case["id"][1:3]),
+-                "input_words": word_list,
+-                "input_le_hex": b"".join(bytes.fromhex(w)[::-1] for w in word_list).hex(),
+-                "limb_limit": limit}, "exact_u64_and_little_endian_bytes")
+-            gate(report, set(returned) == {"schema", "id", "source_case", "receipt"} and
+-                 returned["schema"] == "hepta.q52-native.return.v1" and
+-                 returned["id"] == case["id"] and returned["source_case"] == int(case["id"][1:3]),
+-                 "matching_native_return")
+-            r = returned["receipt"]
+-            row = {"id": case["id"], "checked": False, "native": r,
+-                   "JS_logical_work_reference": candidate["work"]}
+-            report["cases"].append(row)
+-            gate(report, set(r) == {"input_words", "complete", "first_error", "phase",
+-                 "work", "prefix", "output"} and r["input_words"] == word_list
+-                 and r["complete"] is case["expected"]["complete"]
+-                 and r["first_error"] == NATIVE_ERRORS.get(case["expected"]["error"]),
+-                 "whole_native_status_and_input")
+-            w, p = r["work"], r["prefix"]
+-            gate(report, set(w) == set(WORK_FIELDS) and
+-                 all(type(w[k]) is int and 0 <= w[k] <= 8192 for k in WORK_FIELDS)
+-                 and w["limb_limit"] == limit and w["limb_visits"] <= limit,
+-                 "actual_Rust_work_units_bounded")
+-            gate(report, set(p) == {"decoded", "order", "active_tests", "rho",
+-                 "numerators", "floors", "remainders", "remainder_order"}, "complete_prefix_fields")
++        gate(report, len(raw) <= 1 << 20 and raw.endswith(b"\n"), "bounded_whole_connection_stdout")
++        encoded = raw.splitlines()
++        gate(report, len(encoded) == 89 and all(0 < len(line) <= 256 << 10 for line in encoded),
++             "fixed_89_lines")
++        all_rows = [decode(line) for line in encoded]
++        gate(report, all_rows[0] == {"schema": "hepta.q52-connect.start.v1",
++            "saved_projection_receipts": 24, "projection_reruns": 0,
++            "old_wire_only_cases_replayed": 0, "adapter_limit": 24, "FFI_limit": 19,
++            "endianness": "little", "core_float_operations": 0}, "connection_start_exact")
++        cursor, ffi = 1, 0
++        for old in rows:
++            ident, r = old["id"], old["receipt"]
++            attempt = all_rows[cursor]
++            cursor += 1
++            gate(report, attempt == {"schema": "hepta.q52-connect.adapter-intent.v1",
++                 "id": ident, "source_case": old["source_case"], "projection_before": r},
++                 "all_original_receipt_fields_before")
++            report["adapter_started"] += 1
+             if r["complete"]:
+-                gate(report, r["phase"] == "Complete" and type(r["output"]) is dict
+-                     and set(r["output"]) == {"counts", "rho", "active_mask"},
+-                     "complete_output_only_after_verification")
+-                result = r["output"]
+-                gate(report, result["counts"] == candidate["counts"] == oracle["counts"] ==
+-                     case["expected"]["counts"] and result["rho"] == p["rho"] ==
+-                     candidate["prefix"]["rho"] == case["expected"]["rho"]
+-                     and result["active_mask"] == sum(1 << i for i in oracle["active_set"]),
+-                     "original_saved_counts_rho_and_active_set")
+-                gate(report, sum(decimal(x) for x in result["counts"]) == 1 << 52,
+-                     "exact_Q52_mass")
+-                prior = candidate["prefix"]
+-                gate(report, p["order"] == prior["order"]
+-                     and p["active_tests"] == [a["active"] for a in prior["active"]]
+-                     and p["floors"] == prior["floors"]
+-                     and p["remainder_order"] == prior["remainder_order"],
+-                     "stable_active_and_Hamilton_prefix")
+-                for name in ("decoded", "numerators", "remainders"):
+-                    gate(report, type(p[name]) is list and len(p[name]) == 4
+-                         and [signed_limbs(x) for x in p[name]] == [int(x) for x in prior[name]],
+-                         "saved_signed_integer_prefix:" + name)
+-                increments = sum(decimal(x) for x in result["counts"]) - sum(decimal(x) for x in p["floors"])
+-                gate(report, w["decode_returns"] == w["small_divisions"] == 4
+-                     and w["shifts"] == 20 and w["additions"] == 38 + 5 * p["rho"]
+-                     and 16 <= w["negations"] <= 28 and 35 <= w["comparisons"] <= 41
+-                     and 0 < w["limb_visits"] <= 2390
+-                     and w["hamilton_increments"] == increments ==
+-                     candidate["work"]["hamilton_increments"] and 0 <= increments <= 3,
+-                     "source_derived_Rust_counters_not_JS_steps")
+-                report["completed"] += 1
++                ffi += 1
++                gate(report, all_rows[cursor] == {"schema": "hepta.q52-connect.ffi-intent.v1",
++                     "id": ident, "call": ffi, "arguments": r["output"]["counts"]},
++                     "real_FFI_intent_exact_counts")
++                report["FFI_started"] += 1
++                gate(report, all_rows[cursor+1] == {"schema": "hepta.q52-connect.ffi-return.v1",
++                     "id": ident, "call": ffi, "status": "1"}, "real_FFI_return_one")
++                report["FFI_returned"] += 1
++                cursor += 2
++                counts = [int(x) for x in r["output"]["counts"]]
++                output = {"counts": r["output"]["counts"],
++                    "left_error_mass": str(counts[1] + counts[3]),
++                    "right_error_mass": str(counts[2] + counts[3]),
++                    "both_error_mass": str(counts[3])}
+             else:
+-                gate(report, r["output"] is None and p == {
+-                    "decoded": [None]*4, "order": None, "active_tests": [None]*4, "rho": 0,
+-                    "numerators": [None]*4, "floors": [None]*4, "remainders": [None]*4,
+-                    "remainder_order": None}, "empty_only_completed_prefix_on_fixed_reject")
+-                expected_work = {k: 0 for k in WORK_FIELDS}
+-                expected_work["limb_limit"] = limit
+-                if case["id"] == "C26_budget_prefix":
+-                    expected_work["shifts"] = 1
+-                    gate(report, r["phase"] == "Decode", "zero_limb_budget_decode_entry")
+-                else:
+-                    gate(report, r["phase"] == "Admission", "invalid_data_before_decode")
+-                gate(report, w == expected_work, "fixed_rejection_exact_Rust_work")
+-                report["expected_rejected"] += 1
+-            for k in WORK_FIELDS:
+-                totals[k] += w[k]
+-            row["checked"] = True
+-        gate(report, all_rows[-1] == {"schema": "hepta.q52-native.terminal.v1",
+-            "complete": True, "first_error": None, "started": 24, "returned": 24,
+-            "completed": 19, "expected_rejected": 5, "adapter_only_native_calls": 0,
+-            "qualification_verified_by_outer": False}, "complete_single_harness_no_retry")
+-        gate(report, report["completed"] == 19 and report["expected_rejected"] == 5,
+-             "full_frozen_24_verdicts")
+-        report["Rust_work_sum"] = totals
+-        report["JS_steps_are_not_Rust_limb_visits"] = True
++                output = None
++            returned = all_rows[cursor]
++            cursor += 1
++            gate(report, returned == {"schema": "hepta.q52-connect.adapter-return.v1",
++                "id": ident, "source_case": old["source_case"], "outcome": "returned",
++                "projection_after": r, "projection_unchanged": True,
++                "admission": expected_admission(r), "result": output,
++                "error": None if r["complete"] else "ProjectionNotComplete"},
++                "complete_adapter_and_original_prefix_after")
++            report["adapter_returned"] += 1
++            report["cases"].append({"id": ident, "verified": True,
++                "original_complete": r["complete"], "original_first_error": r["first_error"],
++                "original_phase": r["phase"], "admission": returned["admission"],
++                "joint_counts": output})
++        ledger = all_rows[cursor]
++        report["native_ledger"] = ledger
++        w = ledger["work"]
++        gate(report, ledger["schema"] == "hepta.q52-connect.native-ledger.v1"
++             and ledger["ELF"] == ELF_path and ledger["ELF_bytes"] == ELF_PIN["bytes"]
++             and ledger["ELF_sha256"] == ELF_PIN["sha256"]
++             and ledger["ABI"] == "SysV AMD64 (u64,u64,u64,u64)->u64"
++             and ledger["first_error"] is None and ledger["cleanup_errors"] == []
++             and ledger["no_dlclose"] is True and ledger["physical_price"] is None,
++             "bound_native_ledger")
++        gate(report, set(w) == {"open_attempts", "open_returned", "checkpoints", "read_calls",
++             "requested_bytes", "returned_bytes", "compared_bytes", "loads_started", "loads_returned",
++             "symbol_lookups", "intents", "ffi_started", "ffi_returned", "close_return",
++             "maps_started", "maps_returned", "maps_read_calls", "maps_requested_bytes", "maps_returned_bytes"}
++             and all(type(x) is int and x >= 0 for x in w.values()), "typed_native_work")
++        gate(report, all(w[k] == 1 for k in ("open_attempts", "open_returned",
++                "loads_started", "loads_returned", "symbol_lookups"))
++             and all(w[k] == 19 for k in ("intents", "ffi_started", "ffi_returned"))
++             and w["checkpoints"] == 3 and w["close_return"] == 0
++             and w["returned_bytes"] == w["compared_bytes"] == 41184
++             and 6 <= w["read_calls"] <= 32 and w["requested_bytes"] <= 41187
++             and w["maps_started"] == w["maps_returned"] == 3
++             and 3 <= w["maps_read_calls"] <= 96
++             and w["maps_requested_bytes"] <= 393216
++             and 0 < w["maps_returned_bytes"] <= 196608, "all_native_work_bounds")
++        before, loaded, after = (ledger[k] for k in ("maps_before", "maps_loaded", "maps_after"))
++        allowed = {ELF_path, retained_executable, "/usr/lib/x86_64-linux-gnu/libc.so.6",
++            "/usr/lib/x86_64-linux-gnu/libm.so.6", "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
++            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"}
++        gate(report, all(type(x) is list and len(x) <= 256 for x in (before, loaded, after))
++             and before and loaded == after
++             and [x for x in loaded if x["path"] != ELF_path] == before
++             and all(x["path"] in allowed for group in (before, loaded, after) for x in group),
++             "whole_file_mapping_first_loaded_last")
++        symbol = int(ledger["symbol_address"], 16)
++        gate(report, any(x["path"] == ELF_path and x["perms"][2] == "x"
++             and int(x["start"], 16) <= symbol < int(x["end"], 16) for x in loaded),
++             "resolved_symbol_in_bound_ELF")
++        gate(report, cursor+2 == len(all_rows) and all_rows[-1] ==
++            {"schema": "hepta.q52-connect.terminal.v1", "complete": True, "first_error": None,
++             "adapter_started": 24, "adapter_returned": 24, "accepted": 19, "expected_rejected": 5,
++             "FFI_started": 19, "FFI_returned": 19, "projection_reruns": 0,
++             "mock_callbacks": 0, "qualification_verified_by_outer": False},
++             "new_harness_complete_no_old_replay")
+         report["complete"] = True
+     except BaseException as exc:
+         report["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+         raise
++
++
++def hia_admission(build, verify, evaluation, measurements, binding, raw_files, report):
++    """Consume the five exact published originals; never invoke an HIA service."""
++    report.update(schema="hepta.q52-connect.HIA-input-review.v1", complete=False,
++        first_error=None, checks_attempted=0, checks_passed=0,
++        original_native_calls=32, original_VM_calls=32,
++        new_native_calls=0, new_VM_calls=0,
++        full_all_proof_artifacts_retention_claimed=False)
++    try:
++        gate(report, binding["schema"] == "hepta.ndu.q52-hia-native-output.v1"
++             and binding["actual_new_HIA_chain"] is binding["whole_native_bytes_verified"] is True
++             and binding["native_bytes"] == ELF_PIN["bytes"]
++             and binding["native_sha256"] == ELF_PIN["sha256"]
++             and binding["adapter_executed"] is False, "original_new_HIA_output_binding")
++        artifact = binding["native"]
++        gate(report, artifact["sha256"] == ELF_PIN["sha256"]
++             and build["native_artifact"] == verify["subject"]["native_artifact"] ==
++                 evaluation["candidate_artifact"] == evaluation["baseline_artifact"] == artifact,
++             "one_exact_HIA_native_artifact")
++        for name, descriptor in (
++                ("HIA_BUILD_RECEIPT.json", binding["build_receipt"]),
++                ("HIA_NATIVE_VERIFICATION.json", binding["native_verification"]),
++                ("HIA_EVALUATION.json", binding["evaluation"]),
++                ("HIA_MEASUREMENTS.json", evaluation["measurements"])):
++            raw = raw_files[name]
++            gate(report, raw.endswith(b"\n") and sha256(raw[:-1]).hexdigest() ==
++                 descriptor["sha256"], "published_one_LF_vs_original_artifact:" + name)
++        target = "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
++        backend = "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
++        native = build["native_build"]
++        gate(report, build["schema"] == "hepta.hia.agent.build.v1"
++             and build["target_profile"]["sha256"] == target
++             and build["backend_profile"]["sha256"] == backend
++             and build["core_sha256"] == "3492e651f95f6f6d16003ae617db24571aa342a45707026fefcaef0f9302ba8f"
++             and build["signatures"] == {"q52_four_mass_admit_v1":
++                 {"params": ["u64"]*4, "returns": ["u64"]}}
++             and native["ok"] is True and native["artifact_bytes"] == ELF_PIN["bytes"]
++             and native["artifact_sha256"] == ELF_PIN["sha256"]
++             and native["target"] == "x86_64-unknown-linux-gnu"
++             and native["foreign_buffer_exports"] == []
++             and native["machine_text_bytes"] == 858
++             and native["function_frames"] == {"q52_four_mass_admit_v1": 288},
++             "actual_build_ABI_and_target")
++        inv = native["binary_inventory"]
++        gate(report, inv["format"] == "ELF64" and inv["kind"] == "ET_DYN" and inv["machine"] == 62
++             and inv["dynamic_exports"] == ["q52_four_mass_admit_v1"]
++             and inv["unresolved_imports"] == ["abort"]
++             and inv["source_exports_rechecked"] is True, "actual_native_inventory")
++        gate(report, verify["schema"] == "hepta.hia.agent.verification.v1"
++             and len(verify["checks"]) == 2 and
++             [x["claim"] for x in verify["checks"]] == ["encoding_check", "lowering_refinement"],
++             "two_distinct_proof_claims")
++        for row in verify["checks"]:
++            gate(report, row["status"] == "proved"
++                 and row["execution_authority_granted"] is row["global_safety_proved"] is False
++                 and row["subject"]["native_artifact"] == artifact
++                 and row["subject"]["target_profile"]["sha256"] == target
++                 and row["subject"]["backend_profile"]["sha256"] == backend
++                 and row["subject"]["candidate_core_sha256"] == build["core_sha256"],
++                 "proof_subject_and_limited_claim")
++        refinement = verify["checks"][1]
++        gate(report, refinement["checker"]["method"] == "independent_safe_core_machine_validation"
++             and refinement["checker"]["name"] == "hepta.hia_safe_core.validate_safe_core_artifact"
++             and refinement["domain"].startswith("hia.agent.safe-core.scalar-supplied-elf.x86_64.v1:")
++             and {x["id"] for x in refinement["assumptions"]} >= {
++                 "safe_core_assumption_0", "safe_core_assumption_2", "agent_scalar_projection"},
++             "independent_SafeCore_with_caller_loader_assumptions")
++        report["assumptions"] = refinement["assumptions"]
++        report["unproved_obligations"] = refinement["unproved_obligations"]
++        gate(report, evaluation["schema"] == "hepta.hia.agent.evaluation.v1"
++             and evaluation["outcome"] == measurements["outcome"] == "unchanged"
++             and evaluation["adopted"] is evaluation["net_optimization_benefit_proved"] is False
++             and all(evaluation[k] is True for k in
++                 ("planned_workload_complete", "report_complete", "termination_confirmed"))
++             and measurements["planned_cases"] == len(measurements["observations"]) == 16,
++             "original_finite_workload_no_optimization_claim")
++        for arm in ("baseline", "candidate"):
++            native_run = measurements["native_runs"][arm]["normal"]
++            VM_run = measurements["reference_runs"][arm]
++            for run in (native_run, VM_run):
++                gate(report, run["started"] is run["termination_confirmed"] is True
++                     and run["status"] == "returned" and run["returncode"] == 0
++                     and run["report"]["complete"] is True
++                     and run["report"]["planned_cases"] == run["report"]["completed_cases"] == 16,
++                     "original_completed_workload:" + arm)
++            values = [x["values"] for x in native_run["report"]["observations"]]
++            gate(report, native_run["report"]["measured_calls"] == 16
++                 and values == [x["values"] for x in VM_run["report"]["observations"]]
++                 and values.count([1]) == values.count([0]) == 8
++                 and all(x["mismatch"] is False and x["status"] == "returned"
++                     for x in native_run["report"]["observations"]),
++                 "original_16_native_VM_values:" + arm)
++        report["complete"] = True
++    except BaseException as exc:
++        report["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
++        raise
+--- a/q52_harness.rs
++++ b/q52_connection_harness.rs
+@@ -1,23 +1,33 @@
+-#![forbid(unsafe_code)]
+-#[cfg(not(all(target_os = "linux", target_arch = "x86_64", target_endian = "little", target_pointer_width = "64")))]
+-compile_error!("fixed Linux x86_64 little-endian 64-bit qualification");
+-#[path = "exact_f64_q52_18limb.rs"]
+-mod exact;
+-use exact::{Receipt, Reject};
+-use std::fmt::Write as FmtWrite;
+-use std::io::{self, Write as IoWrite};
++//! New adapter/ABI qualification over saved Rust receipts. No projection call.
++#![deny(unsafe_op_in_unsafe_fn)]
++#[cfg(not(all(target_os="linux",target_arch="x86_64",target_endian="little",target_pointer_width="64")))]
++compile_error!("fixed Linux x86_64 little-endian SysV AMD64");
++#[path="exact_f64_q52_18limb.rs"]
++mod exact_f64_q52_18limb;
++#[path="q52_joint_adapter.rs"]
++mod q52_joint_adapter;
++#[path="q52_native_ffi.rs"]
++mod q52_native_ffi;
++use exact_f64_q52_18limb::{Receipt,Reject,Phase,Work,Prefix,Output};
++use q52_joint_adapter::{AdmissionReceipt,AdmissionError,admit_projection_q00_q10_q01_q11};
++use std::io::{self,Write as IoWrite};
+ 
+-struct Case {
+-    id: &'static str,
+-    source_case: u8,
+-    bytes: [[u8; 8]; 4],
+-    words: [&'static str; 4],
+-    limb_limit: u32,
+-    expected_error: Option<Reject>,
+-}
+-include!("native_cases.rs");
++struct Case { id:&'static str,source_case:u8,projection:Receipt }
++include!("saved_receipts.rs");
+ 
+-fn quoted(value: &str) -> String { format!("\"{}\"", value) }
++pub fn quoted(s:&str)->String {
++    let mut out=String::from("\"");
++    for c in s.chars() {
++        match c {
++            '"' => out.push_str("\\\""), '\\' => out.push_str("\\\\"),
++            '\n' => out.push_str("\\n"), '\r' => out.push_str("\\r"),
++            '\t' => out.push_str("\\t"),
++            c if (c as u32)<32 => out.push_str(&format!("\\u{:04x}",c as u32)),
++            _ => out.push(c),
++        }
++    }
++    out.push('"');out
++}
+ fn list(values: impl Iterator<Item = String>) -> String {
+     format!("[{}]", values.collect::<Vec<_>>().join(","))
+ }
+@@ -57,68 +67,120 @@
+         optional_limbs(&p.numerators), floors, optional_limbs(&p.remainders),
+         order(p.remainder_order), output)
+ }
+-fn emit(out: &mut impl IoWrite, line: &str) -> io::Result<()> {
+-    out.write_all(line.as_bytes())?;
+-    out.write_all(b"\n")?;
+-    out.flush()
++
++pub fn emit(out:&mut impl IoWrite,line:&str)->io::Result<()> {
++    out.write_all(line.as_bytes())?;out.write_all(b"\n")?;out.flush()
+ }
+-fn run(out: &mut impl IoWrite) -> io::Result<bool> {
+-    if std::env::args_os().count() != 1 {
+-        emit(out, "{\"schema\":\"hepta.q52-native.terminal.v1\",\"complete\":false,\"first_error\":\"unexpected_arguments\",\"started\":0,\"returned\":0}")?;
+-        return Ok(false);
+-    }
+-    emit(out, "{\"schema\":\"hepta.q52-native.start.v1\",\"typed_cases\":24,\"wire_only_cases\":2,\"endianness\":\"little\",\"core_float_operations\":0,\"core_source\":\"7731c5f071d09e0790e736f38504d6e1ee09573b\"}")?;
+-    let mut started = 0u32;
+-    let mut returned = 0u32;
+-    let mut completed = 0u32;
+-    let mut expected_rejected = 0u32;
++fn admission_json(r:&AdmissionReceipt)->String {
++    format!(concat!(
++        "{{\"started\":{},\"finished\":{},\"original_input_words\":{},\"counts_q00_q10_q01_q11\":{},",
++        "\"range_comparisons\":{},\"checked_adds\":{},\"total_equalities\":{},",
++        "\"reference_accepts\":{},\"callback_attempted\":{},\"callback_returned\":{},",
++        "\"native_status\":{},\"accepted\":{},\"first_error\":{}}}"),
++        r.started,r.finished,r.original_input_words.as_ref().map(words).unwrap_or_else(||"null".into()),
++        r.counts_q00_q10_q01_q11.map(|a|list(a.iter().map(|v|quoted(&v.to_string())))).unwrap_or_else(||"null".into()),
++        r.range_comparisons,r.checked_adds,r.total_equalities,
++        r.reference_accepts.map(|x|x.to_string()).unwrap_or_else(||"null".into()),
++        r.callback_attempted,r.callback_returned,
++        r.native_status.map(|x|quoted(&x.to_string())).unwrap_or_else(||"null".into()),
++        r.accepted,r.first_error.map(|x|quoted(&format!("{:?}",x))).unwrap_or_else(||"null".into()))
++}
++#[derive(Default)]
++struct Progress { started:u8,returned:u8,accepted:u8,rejected:u8 }
++fn cases(native:&mut q52_native_ffi::Native,out:&mut impl IoWrite,p:&mut Progress)->io::Result<()> {
+     for case in &CASES {
+-        let input = case.bytes.map(u64::from_le_bytes);
+-        let mut input_le_hex = String::new();
+-        for row in &case.bytes {
+-            for b in row { write!(&mut input_le_hex, "{:02x}", b).expect("String write"); }
+-        }
+-        let endian_ok = input.iter().zip(case.words).all(|(w, s)| format!("{:016x}", w) == s);
+-        if !endian_ok {
+-            emit(out, &format!("{{\"schema\":\"hepta.q52-native.terminal.v1\",\"complete\":false,\"first_error\":\"input_endian_binding\",\"started\":{},\"returned\":{}}}", started, returned))?;
+-            return Ok(false);
+-        }
+-        emit(out, &format!("{{\"schema\":\"hepta.q52-native.attempt.v1\",\"id\":\"{}\",\"source_case\":{},\"input_words\":{},\"input_le_hex\":\"{}\",\"limb_limit\":{}}}",
+-            case.id, case.source_case, words(&input), input_le_hex, case.limb_limit))?;
+-        started += 1;
+-        let result = std::panic::catch_unwind(|| exact::project_q52(input, case.limb_limit));
+-        let receipt = match result {
+-            Ok(r) => { returned += 1; r }
+-            Err(_) => {
+-                emit(out, &format!("{{\"schema\":\"hepta.q52-native.terminal.v1\",\"complete\":false,\"first_error\":\"core_panic\",\"current_id\":\"{}\",\"started\":{},\"returned\":{},\"unreturned_core_prefix\":null}}",
