@@ -249,3 +249,69 @@ b_j是冻结comparator的条件风险；PEN确定性表可用同pair错误。bas
 \[
  g_h=\ell_h-L_{h,\sigma_h}\max_i(-g_i)_+.                 \tag{J19}
 \]
+则V_h^σ−V_h^π≥g_h。证明将差拆为J18局部advantage及
+\(B^\sigma(V^\sigma)-B^\sigma(V^\pi)\)；取逐坐标min(V^σ,V^π)，它仍在盒内，比较性和Lip给后项≥−L max_i(−g_i)_+。逆拓扑成立。所有ℓ≥0保证不下降；根strict须g_root>0或另证正传播。
+
+已证导数界0≤m_i≤∂_iB^σ≤M_i时可用
+\[
+ g_h=\ell_h+\sum_i\{m_i(g_i)_+ + M_i(g_i)_-\}.             \tag{J20}
+\]
+沿真实值线段积分；正差用m，负差用M。重复child的逐atom式为保守下界，不声称tight；要紧界应先汇总同child。端点和线段均须在导数盒内。
+
+另一个无需局部strict传播的接受法是分别评价两policy：
+\[
+ u_{\rm new,root}-u_{\rm old,root}
+             -E_{\rm new,root}-E_{\rm old,root}>0.       \tag{J21}
+\]
+root输入揭示operator也应计入；除非确为线性期望，不能平均conditional CE。
+
+### 7.3 同μ与风险的分开接受
+一般递归的所有μ改善，需要J15–J21对完整U统一或有已证μ包络，不仅顶点。terminal-entropic特例中固定policy的ΔM(μ)=Eμ(mσ−mπ)线性，才可按同一逐样本差和认证exp区间检查有限顶点。两输出error门各自检查；M改善不蕴含二者改善。
+
+若R∈[0,1]、η=5、所有μ的ΔM≤U<0，则
+\[
+ CE_\sigma(\mu)-CE_\pi(\mu)\ge -U/5>0.                    \tag{J22}
+\]
+证明Mπ≤1，d=Mπ−Mσ≥−U，且0≤d/Mπ<1；
+\(\frac15[-\log(1-d/Mπ)]\ge d/(5Mπ)\ge d/5\)。
+该导出无需新增exp/log调用；数学moments为正、原exp区间和same-μ前件仍需真实绑定。uniform root CE与此worst-same-μ下界是不同字段。
+
+## 8. 接入已冻结PEN训练的最小算法
+
+[S1]的HEADS永久来自A，B=[256,512)拟合，λ=1、截距不罚；不改冻结设置。
+
+1. 准入同源teacher，按global索引形成raw[B,2,16]、states[B,2,3,96]、old_classes[B,2,3]。只训练API可见B labels；当前本数学任务不打开实际数据。
+2. stop4/6用HEADS、stop8用原F32，形成每row三菜单的联合错误/moment。F64 target_words只定义训练数值；最终数学门用已绑定exp外包，不混同。
+3. 分别fit64的(84,66)与fit46的(66,48)，write/fsync/full-readback后冻结；offline为root targets算两个suffix，在线只算实际到达的一支，账分别记。
+4. 同row以冻结suffix选中终端三元目标拟合44，冻结bundle再cal-only选择comparator与同μgate。一般递归后继必须把这一terminal回填换成完整B backup。
+5. 只有ridge residual时报告empirical proposal。要给J17/J21则补全部比较状态/完整可行菜单/共同盒的d、ρ、α与独立风险ζ。现B表不能直接称固定独立条件采样。
+6. 推理从真实view取得exact protected state与224feature，付费当前stage，核选中action/资本/preflight后执行原Refine两次，逐次保存失败prefix。最后两原paidEmit，再付所需新head；不得读未选支feature或未来logits。
+7. 候选输出和账先冻结再按原数据角色做label assessment。任一未完成/超时/late error不能删行、重试或补成fixed48成功。一般概率模型须预先有失败assessment；当前实际实验保持“未完成即不接受”的既有规则。
+
+同一B训练后评价有限empirical table可以是确定的离线算术，但不是总体保证。完整输入在初始已知也不允许label lookup；有限DP可达的任意history表不一定能在当前ridge类和执行预算中实现。因此保持“参考目录最优”与“具体冻结候选改善”两个结论。
+
+## 9. 资源、失败及终局范围
+原成功15维上限为
+\[
+ (24,2,288,576,576,288,288,288,288,960,48,288,288,12,1152),
+\]
+即2BEGIN+12POINT+2EMIT。hit分支导致部分实际账不同。input/state复制、224feature、两stage预测、1或2新head、加载/哈希/持久化/Owner及真实时延另计。new_reward_exp=0不表示原模型exp免费。
+
+Mode B只在共同预定绝对操作/时间/内存/IO帽内比较质量，不能由同12point声称Mode A完整成本不高于baseline。物理价未知保持未知。fixed48 matched head是强baseline；动态新增收益应对同decoder、同完整预算内合法静态比较，而不是只胜旧不匹配head。
+
+失败保存已debit与未决held；settle前/后的不同错误不能统一退款。produced与durable delivery分开。failure/deadline若进入效用，是joint law一部分；不以成功条件化替代无条件任务。随机时长一般递归界还需同一个完整正运输Γ，不能将不同Γ的sup相加。
+
+本稿已证明：在完整共同条件算子、same law、exact protected state、同可行目录与给定误差门下，联合识别、逐输出风险和递归改进下界可检查。
+尚不能由teacher/三次ridge推出：全输入encoder充分性、条件iid、未知故障/时延模型、风险置信上界、一般连续NDU求解、完整物理成本优势、全模态或神经全局最优。没有根据未来UJI结果选择阈值或候选。
+
+## 10. 固定来源及读取范围
+[S1] 动态两步INDEX a66856cf89bf62abad44a0abd582b9ffa712b2be；合同106760a8b903b149ced23cce5abed8c47d4b3a26；331行核心1b0eb6ff65297982399f4208f3c212cf58c91c4a。本任务全读合同/核心，不是实际执行或完整outer审计。
+[S2] teacher/policy bec768fe6e5a72b8d1e4a72e1af6ad9e4a489484，232行；与早期2cfab013…只有两处Result<(), String>标注，数值语义相同。
+[S3] v4 artifact interface de424700818ed3f6b9b6f92460f1660b8db350aa；用于schema/行序，不当当前runtime路径授权。
+[S4] hcsn_pen_portfolio.rs ac26a4f90343f55a19e6464cd8050efc78c16121，254行。
+[S5] hcsn_pen_point.rs b421c3b84f95dacabecfe573ca8bff83eb82b56d，318行。
+[S6] pen_stop_saved.py976f06e895f1c72ef0c393eba28d6e83ebea25ca全读；pen_stop_readout.py17510ca6f2fbea0499da40fd286ee8f97a16bfb0限feature/冻结head/target接口核对。
+[S7] ENCODER_RECURSIVE_ERROR_ZH_v5.md9510d42c23872e3f8f0ec90f284d1c3da4eb8700与contract49b074ea25880c4071479cf8b595d62cdbf178b6全读，沿用原有限理论/连续稿来源范围；不新声称重读原论文。
+[S8] reconciliation消费合同67fe8d3668517dbfbff6e413868ce4dab372a89c；物流准入不改变原science H1与QUALITY=false。本任务不重读大型actual、不继承未见质量证据。
+
+完整bytes/SHA和源范围在SOURCE_BINDINGS.json。本包没有科学运行结果。

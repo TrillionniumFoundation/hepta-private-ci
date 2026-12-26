@@ -1,0 +1,414 @@
+{
+  "schema": "hepta.joint-trajectory.recursive-control-contract.v1",
+  "status": "source_and_mathematics_only",
+  "theorem": {
+    "file": "JOINT_TRAJECTORY_RECURSIVE_CONTROL_ZH.md",
+    "bytes": 25007,
+    "sha256": "a18c147b085b2b94612cca767c99c5b65a38e74c7ae484c8f49c01e81127364f",
+    "lines": 317
+  },
+  "immutable_parent": {
+    "dynamic_index": "a66856cf89bf62abad44a0abd582b9ffa712b2be",
+    "dynamic_contract": "106760a8b903b149ced23cce5abed8c47d4b3a26",
+    "dynamic_core": "1b0eb6ff65297982399f4208f3c212cf58c91c4a",
+    "generator_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+    "heads": {
+      "bytes": 14168,
+      "sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27"
+    },
+    "training_receipt_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+    "existing_sources_changed": false
+  },
+  "question_answer": {
+    "unpaired_stop_marginals_sufficient": false,
+    "actionwise_joint_terminal_table_sufficient_for_conditional_Q": false,
+    "full_endpoint_duration_cost_joint_sufficient_for_general_stopped_operator": false,
+    "complete_observable_history_action_kernel_plus_fixed_operator_sufficient": true,
+    "all_mutually_exclusive_potential_outcome_joint_law_required": false,
+    "qualification": "Counterfactual coupling is additionally required for a stated pathwise identity, shared-seed or failure-anchor claim. Conditional kernels need action coverage and compatible information timing."
+  },
+  "profiles": {
+    "frozen_experiment": {
+      "name": "hybrid-stop46-PNPSH001-stop8-original-F32-v1",
+      "objective": "quality-only terminal entropic moment; eta=5; fixed paired reward",
+      "reward": "r=1-(left_error+right_error)/2",
+      "reward_range": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      ],
+      "exact_math_atom_arguments": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "-5",
+          "denominator": "2"
+        },
+        {
+          "numerator": "-5",
+          "denominator": "1"
+        }
+      ],
+      "target_words": [
+        "000000000000f03f",
+        "25f494c08503b53f",
+        "76530de03f997b3f"
+      ],
+      "target_words_scope": "Original finite F64 fitting words, not exact mathematical exp bounds.",
+      "final_gate": "Reuse independently accepted outward exp intervals and original same-mu joint/per-output gate.",
+      "added_reward_exp_log_calls": 0,
+      "generic_recursive_NDU_implemented": false
+    },
+    "general_recursive_successor": {
+      "status": "Explicit mathematical extension, not a patch to frozen experiment.",
+      "required_fixed_inputs": [
+        "external G",
+        "driver and jump/boundary J",
+        "complete conditional operator or microstep graph",
+        "value boxes",
+        "same law",
+        "all structural outcomes including failure/deadline",
+        "exact protected execution state",
+        "resource and risk allocation catalogue"
+      ],
+      "finite_profile": "B_h^a(v)=sum_i p_i*(J_i(v_child)+duration_i*f_i(J_i(v_child))); failure/deadline has its own fixed assessment.",
+      "comparison": "J monotone, duration>=0, negative driver slope>=-L_f_minus, duration*L_f_minus<=1; separately verify invariant boxes.",
+      "lipschitz": "L_J*(1+duration_max*L_f)>=0",
+      "no_terminal_moment_substitution": true,
+      "z_jump_extension_not_automatically_covered": true
+    }
+  },
+  "frozen_graph": {
+    "edges": [
+      [
+        "44",
+        "left",
+        "64"
+      ],
+      [
+        "44",
+        "right",
+        "46"
+      ],
+      [
+        "64",
+        "left",
+        "84"
+      ],
+      [
+        "64",
+        "right",
+        "66_LR"
+      ],
+      [
+        "46",
+        "left",
+        "66_RL"
+      ],
+      [
+        "46",
+        "right",
+        "48"
+      ]
+    ],
+    "macro": [
+      {
+        "call": "HcsnPenPortfolioV1::step",
+        "action": "Refine(selected_side)"
+      },
+      {
+        "call": "HcsnPenPortfolioV1::step",
+        "action": "Refine(selected_side)"
+      }
+    ],
+    "macro_error": "Read real view after each call; stop at first error, keep spent and held prefix.",
+    "terminal_program": [
+      "Emit(0)",
+      "Emit(1)",
+      "Only then required new stop4/6 heads under exact frozen decoder contract."
+    ],
+    "impossible_fallbacks": {
+      "46": "84",
+      "64": "48"
+    },
+    "merge66": "Only after independently checking required neural state, protected resources, timing, history and operator equivalence. Point counts alone are insufficient.",
+    "learned_early_emit": false,
+    "free_snapshot_restore": false,
+    "successful_original_work": {
+      "begin": 2,
+      "points": 12,
+      "paid_emit": 2
+    },
+    "underlying_point_atom_support": "Keep every real failure/error/deadline outcome; empirical zero frequency does not remove it."
+  },
+  "state_contract": {
+    "exact": [
+      "task/model/decoder/numerical/catalogue epochs",
+      "input binding",
+      "per-output point cursor",
+      "mode/stage/active_cell",
+      "paid_mask",
+      "real output/attempted output identity",
+      "15-dimensional limit/used/remaining/held",
+      "admitted action and control counters",
+      "deadline/local paused clocks and in-flight action",
+      "risk capital promises",
+      "produced-versus-durable-delivery state"
+    ],
+    "private_neural": "Authoritative voltage/filtered/sum/last, decay, spike/event state remains inside real sessions.",
+    "actor_feature": {
+      "width": 224,
+      "raw_coordinates": 32,
+      "computed_state_words": 192,
+      "stage_models": [
+        "44",
+        "64",
+        "46"
+      ]
+    },
+    "prohibited_online": [
+      "labels",
+      "writer IDs",
+      "row IDs as lookup keys",
+      "future or unpaid logits",
+      "unvisited branch features",
+      "test/UJI aggregate scores"
+    ],
+    "provenance_id_scope": "IDs bind records offline; no hidden label-recovery side channel is granted.",
+    "deterministic_information": "Complete input coordinates are already known; computed features are not new exogenous randomness.",
+    "permitted_computation": "Only declared metered primitives; mathematical measurability does not grant free future computation.",
+    "compressed_feature": "Requires a uniform operator/fibre defect for any claimed value guarantee; ridge loss does not supply it.",
+    "post_emit_projection": "Offline neural-word projection only. Preserve source mode and fees; never create a live Ready token.",
+    "no_new_statistical_information": "If H_k=F_k(x) is deterministic at fixed numeric epoch and x is initially known, sigma(x,H_k)=sigma(x) and P(Y|x,H_k)=P(Y|x). Intermediate computation changes available paid state and bounded program cost, not the Bayesian information in x. New beliefs require an explicit new random observation/timing law."
+  },
+  "dataset_join": {
+    "decoder_A_pairs": [
+      0,
+      256
+    ],
+    "critic_B_pairs": [
+      256,
+      512
+    ],
+    "calibration_pairs": 128,
+    "B_first_global_digits": [
+      512,
+      513
+    ],
+    "B_first_teacher_shard": "teacher_06.jsonl",
+    "B_first_zero_based_rows": [
+      32,
+      33
+    ],
+    "teacher_shard_rows": 80,
+    "teacher_total_rows": 1280,
+    "pair_digit": "global_digit=2*global_pair+side; side 0/1",
+    "local_index": "Must carry slice_begin_global_digit; local digit0 of risk-fit outputs maps to global512.",
+    "raw_shape": "[256,2,16] uint8",
+    "state_shape": "[256,2,3,96] little-endian u32; stops 4,6,8; voltage/filtered/sum/last.",
+    "class_shape": "[256,2,3] original paid class; stop8 remains original",
+    "label_fit_shape": "[256,2] for B only; labels never serialized into native selection",
+    "teacher_fields": [
+      "phase",
+      "index",
+      "input",
+      "receipt.completed[].stop",
+      "common_four",
+      "logits",
+      "predicted_class",
+      "final_view"
+    ],
+    "missing_join_rejects": [
+      "wrong phase/global index",
+      "input identity mismatch",
+      "duplicated/missing stop",
+      "local/global index ambiguity",
+      "cross-pair mixing",
+      "model/numerical profile mismatch"
+    ],
+    "additional_general_law_fields": [
+      "same-path observation sequence",
+      "action identity and actual side",
+      "duration/failure/cost joint atom",
+      "paid/output mask transitions",
+      "internal information-reveal order",
+      "fixed terminal assessment including unsuccessful outcomes"
+    ],
+    "deterministic_offline_scope": "Same-source finite-sample terminal/path table only, conditional on exact prefix and schedule equivalence. No population or stochastic-duration identification.",
+    "no_data_opened_by_this_task": true
+  },
+  "record_schema": {
+    "header": [
+      "task_epoch",
+      "generator_pin",
+      "decoder_pin",
+      "numeric_epoch",
+      "data_role",
+      "joint_row_key",
+      "policy_epoch"
+    ],
+    "observed_state": [
+      "stage",
+      "allowed_raw_input",
+      "computed_feature_words",
+      "protected_view_identity",
+      "feature_work"
+    ],
+    "transition": [
+      "action",
+      "same_trajectory_parent",
+      "visible_observation",
+      "child_history",
+      "duration",
+      "delta_work",
+      "completion",
+      "paid_mask_before_after",
+      "output_identity",
+      "failure_prefix",
+      "conditional_probability_or_bound"
+    ],
+    "information": "Only visible observations may select child continuation/capital. Hidden atoms sharing one observation must share the continuation key.",
+    "assessment": [
+      "offline_label_binding",
+      "left_error",
+      "right_error",
+      "joint_moment_atom",
+      "baseline_assessment_identity"
+    ],
+    "word_encoding": "Raw F32/F64 bit strings; exact integer/rational fields as decimal strings when needed. Do not round long counters via JS Number.",
+    "record_of_absent_data": "Unknown stochastic law or physical prices are not inferred from successful traces."
+  },
+  "law_and_risk": {
+    "training_target": "Fixed declared law mu0; not each node's independently chosen worst law.",
+    "original_root_family": {
+      "formula": "U=conv{(1-epsilon)*Uniform_n+epsilon*delta_i}",
+      "epsilon": {
+        "numerator": "1",
+        "denominator": "512"
+      }
+    },
+    "same_policy_all_mu": true,
+    "reference": "rho(I)>0 over the declared root support with one unchanged conditional environment mechanism.",
+    "weighted_assessment": "Z[nu,j]=mu_nu(I)/rho(I)*(error_policy[j]-baseline_conditional_error[j](I))",
+    "terminal_promise": "C[nu,j]>=E_rho[Z[nu,j]|visible_terminal_history], or an explicit no-control assessment layer with C>=Z.",
+    "capital_gate": "sum_i p_rho_i*c_visible_child_i <= C",
+    "robust_gate": "sum_i q_i*c_i + span(c)*TV_bound <= C; c_i>=risk_estimate_i+zeta_i.",
+    "root_gate": "E_rho C0[nu,j] <=0; initial allocation may depend only on allowed observable information.",
+    "all_structural_atoms_including_zero_counts": true,
+    "independent_risk_columns": [
+      "left",
+      "right"
+    ],
+    "risk_prediction_is_upper_bound": false,
+    "generic_value_mu_scope": "Uniform bounds over complete U; finite vertex checking requires an additional property, unlike linear risk expectation.",
+    "correct_robust_control": "Shared-policy attainable value functions of mu, composed by the same action/child plan at every mu; inf applied only at root.",
+    "no_rectangularization": true
+  },
+  "bellman": {
+    "reference_class": "Finite executable action/capital catalogue closed under observable-history pasting; fixed ridge parameter family is not assumed closed.",
+    "value": "V_mu0(h,C)=max_(a,c) B_h,mu0^a(V_mu0(child,c_child))",
+    "empty_menu": "infeasible",
+    "proof_order": "Reverse topological DAG. A t+1 implementation must require adjacent ranks or preserve policy-consistent proof padding and recompute layer constants.",
+    "scopes": [
+      "Relative catalogue optimality only when complete same-menu lift/pasting holds.",
+      "A sound restricted candidate can be evaluated without a full-menu optimality claim."
+    ],
+    "resource_first": true
+  },
+  "train_algorithm": [
+    {
+      "stage": "terminal_table",
+      "operation": "Use permanently frozen hybrid decoder and exactly joined B rows; make per-action M,left-error,right-error on the same row.",
+      "extra_model_calls": 0
+    },
+    {
+      "stage": "64",
+      "operation": "Fit two action targets 84/66 with fixed lambda1; freeze bytes before use."
+    },
+    {
+      "stage": "46",
+      "operation": "Fit two action targets 66/48 with fixed lambda1; freeze bytes before use."
+    },
+    {
+      "stage": "44",
+      "operation": "Use each already frozen suffix's selected true B-row terminal target for its root branch; fit once; do not refit suffix."
+    },
+    {
+      "stage": "qualification",
+      "operation": "Validate actual reached live state, paid heads and trained word parity before any claim of deployed actor."
+    },
+    {
+      "stage": "evaluation",
+      "operation": "Preserve frozen cal rules and future outputs-before-labels comparison. No candidate/threshold choice based on UJI."
+    }
+  ],
+  "proposal_limits": {
+    "reuse_B_for_suffix_and_root": true,
+    "reuse_is_uniform_or_unbiased_certificate": false,
+    "old_PNPSR_weights_compatible": false,
+    "clipped_M_left_right_identifies_joint_transition": false,
+    "general_NDU_targets": "Replace terminal target reuse by full recursive B backup under the same joint law; does not change current source.",
+    "actor_gap": "Relative to same feasible action/capital menu only.",
+    "surrogate_descent_implies_external_gain": false
+  },
+  "error_and_acceptance": {
+    "common_invariant_box": true,
+    "uniform_defect": "|B(v)-Bhat(v)|<=d on every compared state/action/continuation, including representation and failed outcomes.",
+    "incumbent_error": "E_terminal=e; E_h=rho_policy_h+d_h+L_h*max_structural_child E_child",
+    "numeric": "Backup lower/upper enclose the mathematical Bhat; unknown library error is not zero.",
+    "actor_gap_upper": "max_a upper_a - lower_selected",
+    "one_step_gain": "ell_h=lower_selected-u_h-d_selected-L_selected*max E_incumbent_child-E_incumbent_h",
+    "simultaneous_lower": "g_terminal=0; g_h=ell_h-L_selected*max_i max(0,-g_i)",
+    "optional_derivative_lower": "g_h=ell_h+sum_i(m_i*positive(g_i)+M_i*negative(g_i)); negative lower bounds use M.",
+    "root_gain": "u_new_root-u_old_root-E_new_root-E_old_root>0, or a proved positive root g.",
+    "ancestor_strictness": "Local strict gain can vanish under constant ancestor operators or zero root mass; no unproved strict propagation.",
+    "required_separate_gates": [
+      "same fixed utility/law/numeric scope",
+      "legal lift",
+      "all pathwise resource promises",
+      "both output-risk capital/gates",
+      "strict root value lower gain"
+    ],
+    "terminal_eta5_same_mu": "If each vertex upper DeltaM<=U<0 with positive moments and R in[0,1], worst same-mu CE gain >= -U/5.",
+    "no_new_exp_log_required_for_last_bound": true,
+    "alignment": "With z=E(h), compare B_true_h(v composed with E) to Bhat_Eh(v); identical encoded children share a value and protected states cannot be aliased."
+  },
+  "work_contract": {
+    "original_per_portfolio_upper": [
+      "24",
+      "2",
+      "288",
+      "576",
+      "576",
+      "288",
+      "288",
+      "288",
+      "288",
+      "960",
+      "48",
+      "288",
+      "288",
+      "12",
+      "1152"
+    ],
+    "stage_predictions_per_dynamic_success": 2,
+    "new_head_by_route": {
+      "48": 1,
+      "66": 2,
+      "84": 1
+    },
+    "each_stage_additional": {
+      "raw_u8_to_F64": 32,
+      "state_F32_to_F64": 192,
+      "subtractions": 224,
+      "divisions": 224,
+      "multiplies": 1344,
+      "additions": 1344,
+      "clip_bound_slots": 12,
