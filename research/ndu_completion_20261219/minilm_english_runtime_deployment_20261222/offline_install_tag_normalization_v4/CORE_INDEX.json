@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.minilm.offline-install-v4-core-index.v1",
+  "stopped": true,
+  "source_only": true,
+  "parent_index": {
+    "blob": "027584220c8385c79eb84186ea64b804872c6770",
+    "bytes": 45029,
+    "sha256": "b60a3910d3e4370b85dc98a2f8a343f4e077cb48804732cde22a6fab26e8606c"
+  },
+  "old_failure_publication": "18012fbb5b1c56f82fcef99283df4b85ab7e8217",
+  "old_acquisition_publication": "57bd78abaf9ce06d0299c7f5983f7fa74e9e89ce",
+  "changed_sources": [
+    {
+      "name": "deploy_wheels.py",
+      "blob": "4482d550feede23b7ebb0f0fb715aaafd4038fe6",
+      "bytes": 14462,
+      "sha256": "a9efb040d6cc8ebb2ef0c00879b13f161fb09d35fe8f7e9497bea4cbb019fe07"
+    },
+    {
+      "name": "run_minilm_continued.py",
+      "blob": "74401d0f3aabf761b5be0c168b15467ebf830b44",
+      "bytes": 75469,
+      "sha256": "964e1f97c6bb109a069363a9aa138e03191154795b729f5e33624c376d17d8a3"
+    },
+    {
+      "name": "byte_inputs.py",
+      "blob": "a851055085abfe9deedbced4e6b3065eeb7d93a9",
+      "bytes": 9429,
+      "sha256": "073716a496d093c13d4bea3eeb1940d7d7c8345db66d6ef7e5823971076e558f"
+    }
+  ],
+  "added_source_bindings": [
+    {
+      "name": "ACQUISITION_SOURCE_FREEZE.json",
+      "blob": "dd6e683a5f231b203245de3cc2a44d711e9abfdf",
+      "bytes": 2594,
+      "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
+    },
+    {
+      "name": "FAILED_INSTALL_BINDING.json",
+      "blob": "e1a1a7f02115e52ca865de373cd9281540e6eed5",
+      "bytes": 2713,
+      "sha256": "9d9ac17c45a9ec74b8714b6d03efe2e849035fd2e3e0f57a10f700833c3b279b"
+    }
+  ],
+  "source_delta": {
+    "name": "SOURCE_PARENT_DELTA.patch",
+    "blob": "8fa6a8fa8d3118c2e3d7b1ddc8fe9f40bda1b884",
+    "bytes": 18792,
+    "sha256": "5a8986b1e9f99728a7f1c5e3a749c2e5988a0bb34d69e1094c165628acfc7990"
+  },
+  "source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob": "ed8b89b5fc8075d4228bea3c9ec4513f79f61af6",
+    "bytes": 2893,
+    "sha256": "85f168e3bd8174d4003f981695c38409168e27dbb1ef08afe13cb2186713d37e"
+  },
+  "native": {
+    "count": 20,
+    "bytes": 195929,
+    "payload_count": 19,
+    "payload_bytes": 193036
+  },
+  "table": {
+    "name": "TAG_NORMALIZATION_REVIEW.json",
+    "blob": "00398890f308daf463994032a1055b7c3b62f9e2",
+    "bytes": 21151,
+    "sha256": "de9fd90f32eda7ef92647c777945b91a8c145d6270191cee8c038915c1857ca8"
+  },
+  "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+  "new_paths": [
+    "source_v4",
+    "transport_v4/AUTH.install.json",
+    "install_v4"
+  ],
+  "retained_environment_path": "venv_v1",
+  "venv_rule": "Must be live absent; no old-success inference and no environment reuse.",
+  "execution": {
+    "Owners": 4,
+    "network": 0,
+    "forward": 0,
+    "import_numeric": 0,
+    "H_seconds": 900,
+    "work_seconds": 780,
+    "final_seconds": 860,
+    "memory": 1073741824,
+    "CPU": 100,
+    "actual": null
+  },
+  "observer_successor": "Deferred by Root until a real v4 install result; original observer is not claimed to accept v4.",
+  "note": "Only exact immutable source and static analysis. New approval/H/output bindings remain absent."
+}
