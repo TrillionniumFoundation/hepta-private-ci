@@ -20,7 +20,7 @@ def check(ok, why):
         raise ValueError(why)
 
 
-def compile_head(root, compiler, out, lanes):
+def compile_head(root, compiler, out, lanes, *, generator=generate):
     def git(*cmd):
         return subprocess.check_output(["git", "-C", str(root), *cmd], text=True).strip()
     check(git("rev-parse", "HEAD") == REVISION, "source revision")
@@ -31,7 +31,7 @@ def compile_head(root, compiler, out, lanes):
     from hepta.elf_shared_abi import inspect_owned_shared_elf
     import hepta
     check(Path(hepta.__file__).resolve().parent == root.resolve()/"hepta", "package")
-    raw = generate(lanes)
+    raw = generator(lanes)
     value = assemble_program(raw).as_dict()
     check(value["functions"][0]["name"] == "f0", "entry point")
     value["module"] = "selfhost_elf"
@@ -76,7 +76,7 @@ class Native:
 
 
 def quantize(a):
-    check(np.isfinite(a).all() and np.max(np.abs(a)) <= 8, "out of range")
+    check(np.isfinite(a).all() and np.max(np.abs(a), initial=0) <= 8, "out of range")
     return np.rint(a*Q).astype(np.int64)
 
 
