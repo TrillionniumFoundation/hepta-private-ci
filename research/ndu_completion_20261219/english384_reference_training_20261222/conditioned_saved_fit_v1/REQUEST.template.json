@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.english384.conditioned-request-template.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/run_v1/pycache",
+      "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/source_v1/minilm_start.py",
+      "--source-freeze-sha",
+      "dfa6e998ed966e26091705a9dd35058ca39a4ba9e7c08caf805250573e3c7211",
+      "--authority-sha",
+      null
+    ],
+    "cwd": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 3221225472,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-english384-conditioned-critic-282018167c22-v1"
+  },
+  "authority_path": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/transport_v1/AUTH.critic.json",
+  "required_authority_slot": "request.args[9] is the whole UTF8 SHA256 of Root-approved AUTH.critic.json",
+  "source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob_sha": "db297cedf0a4a0473e2170056358d78355ec0eba",
+    "bytes": 3448,
+    "sha256": "dfa6e998ed966e26091705a9dd35058ca39a4ba9e7c08caf805250573e3c7211"
+  },
+  "required_materialization": "Fresh root/source_v1 and transport_v1 only; 24 complete source files and approved authority; run_v1 remains absent.",
+  "existing_inputs": "268 exact retained original files plus whole original MF/RESULT must still match SAVED_INPUTS including all nine metadata fields. No copying, regeneration or fallback.",
+  "actual_H": null,
+  "actual_operator_result": null,
+  "actual_fit_result": null,
+  "actual_root_acceptance": null,
+  "scientific_forwards": 0,
+  "task_fits": 0,
+  "preference_fits": 0,
+  "critic_fits": 1,
+  "old_13_replayed": false
+}
