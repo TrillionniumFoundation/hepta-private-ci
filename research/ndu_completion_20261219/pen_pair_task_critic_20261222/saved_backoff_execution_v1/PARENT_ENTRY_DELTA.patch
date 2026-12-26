@@ -83,3 +83,482 @@
 +         and before.st_nlink==1 and 0<before.st_size<=cap and BOOT["reads"]<3,
 +         "three_fixed_small_bootstrap_reads")
 +    BOOT["reads"]+=1;BOOT["requested_bytes"]+=before.st_size+1
+     with os.fdopen(os.open(path,os.O_RDONLY|os.O_NOFOLLOW),"rb") as stream:
+-        need(stamp(os.fstat(stream.fileno()))==stamp(st),"bootstrap_open")
+-        raw=stream.read(st.st_size+1);BOOT["returned_bytes"]+=len(raw)
+-        need(len(raw)==st.st_size and stamp(os.fstat(stream.fileno()))==stamp(st)==stamp(path.lstat()),
+-             "whole_stable_bootstrap")
++        need(stamp(os.fstat(stream.fileno()))==stamp(before),"bootstrap_open_identity")
++        raw=stream.read(before.st_size+1);BOOT["returned_bytes"]+=len(raw)
++        need(len(raw)==before.st_size and stamp(os.fstat(stream.fileno()))==
++             stamp(before)==stamp(path.lstat()),"whole_stable_bootstrap")
+     return raw
+-def closed(h):
+-    need(type(h) is dict and set(h)=={"job_id","request_digest","exit_code","complete","durable",
+-        "terminal_confirmed","stdout_eof","stderr_eof","cancelled","timed_out"} and
+-        type(h["job_id"]) is str and h["job_id"] and type(h["request_digest"]) is str and
+-        len(h["request_digest"])==64 and set(h["request_digest"])<=set("0123456789abcdef") and
+-        type(h["exit_code"]) is int and h["exit_code"]==0 and
+-        all(h[k] is True for k in ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof")) and
+-        h["cancelled"] is h["timed_out"] is False,"Root_accepted_closed_prerequisite")
++
+ def main():
+-    global LAST_RESULT
+-    need(len(sys.argv)==7 and sys.argv[1]=="--phase" and sys.argv[3]=="--source-freeze-sha256"
+-         and sys.argv[5]=="--authority-sha256" and sys.argv[2] in PROFILE,"fixed_stage_arguments")
+-    phase=sys.argv[2];limits=PROFILE[phase];work=START+limits["work_seconds"];final=START+limits["final_seconds"]
+-    out=ROOT/"science_numpy_v1"
+-    authority=ROOT/"AUTH_science_numpy_v1.json"
++    global LAST
++    need(len(sys.argv)==5 and sys.argv[1]=="--source-freeze-sha256"
++         and sys.argv[3]=="--authority-sha256","fixed_backoff_arguments")
++    work,final=START+LIMITS["work_seconds"],START+LIMITS["final_seconds"]
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==sys.flags.dont_write_bytecode==1
+-         and Path(__file__).resolve()==SOURCE/"run_pen_pair.py" and ROOT.resolve(strict=True)==ROOT
+-         and not os.path.lexists(out),"fixed_isolated_create_only_entry")
++         and Path(__file__).resolve()==SOURCE/"run_saved_backoff.py"
++         and ROOT.resolve(strict=True)==ROOT and SOURCE.resolve(strict=True)==SOURCE
++         and not os.path.lexists(OUTPUT) and sys.pycache_prefix==str(OUTPUT/"pycache"),
++         "fixed_isolated_new_source_and_output")
+     os.umask(0o077)
+-    fr=boot(SOURCE/"SOURCE_FREEZE.json",65536);ar=boot(authority,262144)
+-    need(pin(fr)["sha256"]==sys.argv[4] and pin(ar)["sha256"]==sys.argv[6],"Root_fixed_source_AUTH_bytes")
+-    freeze,auth=json.loads(fr),json.loads(ar)
+-    need(freeze["schema"]=="hepta.pen-pair.execution-freeze.v1" and
+-         freeze["source_root"]==str(SOURCE) and 1<=len(freeze["files"])<=40 and
+-         all(type(n) is str and "/" not in n and "\\" not in n and n not in (".","..","SOURCE_FREEZE.json")
+-             for n in freeze["files"]) and
+-         {p.name for p in SOURCE.iterdir()}==set(freeze["files"])|{"SOURCE_FREEZE.json"},
+-         "whole_flat_frozen_source_inventory")
+-    need(set(auth)=={"schema","approved","phase","source_freeze","source_root","output_root",
+-                     "limits","source_publication","prerequisites","inputs","runtime_publication"} and
+-         auth["schema"]=="hepta.pen-pair.numpy-science-authority.v1" and auth["approved"] is True and
+-         auth["phase"]==phase and auth["source_freeze"]==pin(fr) and
+-         auth["source_root"]==str(SOURCE) and auth["output_root"]==str(out) and auth["limits"]==limits and
+-         type(auth["source_publication"]) is str and len(auth["source_publication"])==40 and
+-         set(auth["source_publication"])<=set("0123456789abcdef") and
+-         type(auth["runtime_publication"]) is str and len(auth["runtime_publication"])==40 and
+-         set(auth["runtime_publication"])<=set("0123456789abcdef"),
+-         "Root_only_current_stage_and_runtime_authority")
+-    need(freeze["files"]["byte_inputs.py"]==BYTE_PIN and
+-         freeze["files"]["owned_command.py"]==OWNER_PIN,"unchanged_original_IO_and_Owner")
+-    need(pin(boot(SOURCE/"byte_inputs.py",65536))==BYTE_PIN,"bootstrap_original_reader")
++    freeze_raw,auth_raw=boot(SOURCE/"SOURCE_FREEZE.json",65536),boot(AUTHORITY,65536)
++    need(pin(freeze_raw)["sha256"]==sys.argv[2] and pin(auth_raw)["sha256"]==sys.argv[4],
++         "Root_exact_freeze_and_AUTH_bytes")
++    freeze,auth=loads(freeze_raw),loads(auth_raw)
++    need(type(freeze) is dict and set(freeze)=={"schema","source_root","files"}
++         and freeze["schema"]=="hepta.pen-pair.backoff-execution-freeze.v1"
++         and freeze["source_root"]==str(SOURCE) and set(freeze["files"])==SOURCE_NAMES
++         and {p.name for p in SOURCE.iterdir()}==SOURCE_NAMES|{"SOURCE_FREEZE.json"},
++         "entire_fixed_flat_source_set")
++    need(set(auth)=={"schema","approved","source_publication","source_freeze","source_root",
++                    "output_root","limits","runtime","reconciliation","input_spec"}
++         and auth["schema"]=="hepta.pen-pair.backoff-authority.v1"
++         and auth["approved"] is True and auth["source_freeze"]==pin(freeze_raw)
++         and auth["source_root"]==str(SOURCE) and auth["output_root"]==str(OUTPUT)
++         and auth["limits"]==LIMITS and type(auth["source_publication"]) is str
++         and len(auth["source_publication"])==40
++         and set(auth["source_publication"])<=set("0123456789abcdef"),
++         "Root_reviewed_single_fixed_backoff_authority")
++    need(freeze["files"]["byte_inputs.py"]==BYTE_PIN
++         and pin(boot(SOURCE/"byte_inputs.py",65536))==BYTE_PIN,"original_byte_reader_bootstrap")
+     sys.path.insert(0,str(SOURCE))
+     bio=importlib.import_module("byte_inputs")
+-    before={};source_raw={}
+-    for name,expected in freeze["files"].items():
+-        p,raw,meta=bio.read_file(SOURCE/name,work,1048576,keep=True)
+-        need(p==expected,"full_source_pin:"+name);source_raw[name]=raw
+-        before[str(SOURCE/name)]=dict(pin=p,metadata=meta)
+-    for path,raw in ((SOURCE/"SOURCE_FREEZE.json",fr),(authority,ar)):
+-        p,again,meta=bio.read_file(path,work,len(raw),keep=True)
+-        need(again==raw,"source_AUTH_full_join");before[str(path)]=dict(pin=p,metadata=meta)
+-    plan=json.loads(source_raw["EXECUTION_PLAN.json"])
+-    need(plan["source_root"]==str(SOURCE) and plan["profiles"]==PROFILE and
+-         set(plan["source_names"])==set(freeze["files"]) and
+-         plan["source_core"]=={n:freeze["files"][n] for n in plan["source_core"]},"fixed_entry_plan")
+-    record=dict(entry_schema="hepta.pen-pair.numpy-entry.v1",phase=phase,source_freeze=pin(fr),authority=pin(ar),
+-        source_before=before,source_after={},entry_error=None,entry_cleanup=[],bootstrap_IO=BOOT,
+-        source_publication=auth["source_publication"],actual_previous_portfolio=plan["portfolio_parent"],
+-        build_source_freeze=BUILD_FREEZE_PIN,build_publication=BUILD_PUBLICATION,
+-        runtime_publication=auth["runtime_publication"])
+-    result={};LAST_RESULT=result;extra=[];runtime=None
++    need(Path(bio.__file__).resolve()==SOURCE/"byte_inputs.py","frozen_reader_origin")
++    bio.READ_CAP,bio.READ_CALL_CAP,bio.WRITE_CAP=READ_BYTES,READ_CALLS,WRITE_BYTES
++    record=dict(schema="hepta.pen-pair.backoff-execution-result.v1",execution_passed=False,
++        first_error=None,cleanup_errors=[],qualification={},consumer_work={},consumer=None,
++        entry=dict(source_freeze=pin(freeze_raw),authority=pin(auth_raw),
++            source_publication=auth["source_publication"],bootstrap_IO=BOOT),
++        sources_before={},sources_after={},runtime_inputs_before=[],runtime_inputs_after=[],
++        saved_inputs_before=[],saved_inputs_after=[],numerical_epoch=None,
++        reads=dict(attempts=[],reserved_bytes=0),outputs=dict(attempts=[],reserved_bytes=0),
++        original_H_exit_code=1,original_quality_passed=False,whole_original_experiment_accepted=False,
++        new_model_calls=0,new_Owner_calls=0,new_fit_calls=0,new_exp_calls=0,new_log_calls=0,
++        new_native_candidate_executed=None,complete_physical_cost_passed=None,
++        independent_generalization_passed=None,automatic_replay_allowed=False)
++    LAST=record
++    source_raw,visited,runtime_inputs={ },[],[]
++    runtime=np=canon=None
++    consumer_work={}
++    output_identity=None
++    phase="source"
++    def checkpoint(): bio.check_time(work)
++    def error(exc,where,cleanup=False):
++        row=dict(stage=where,type=type(exc).__name__,message=str(exc)[:2000])
++        if cleanup: record["cleanup_errors"].append(row)
++        elif record["first_error"] is None: record["first_error"]=row
++    def read(path,expected,cap,deadline,keep=True,purpose="entry"):
++        need(type(expected) is dict and set(expected)=={"bytes","sha256"}
++             and type(expected["bytes"]) is int and 0<=expected["bytes"]<=cap
++             and type(expected["sha256"]) is str and len(expected["sha256"])==64
++             and set(expected["sha256"])<=set("0123456789abcdef"),"bounded_whole_pin")
++        book=record["reads"]
++        need(len(book["attempts"])<READ_OPENS and
++             book["reserved_bytes"]+expected["bytes"]+1<=READ_BYTES,"entry_reserved_read_account")
++        row=dict(path=str(path),expected=dict(expected),purpose=purpose,complete=False)
++        book["attempts"].append(row);book["reserved_bytes"]+=expected["bytes"]+1
++        actual,raw,meta=bio.read_file(path,deadline,expected["bytes"],keep=keep)
++        need(actual==expected,"whole_fixed_entry_pin:"+str(path))
++        observation=dict(path=str(path),pin=actual,metadata=meta)
++        row.update(complete=True,observation=observation)
++        return raw,observation
++    def save(name,raw,deadline):
++        need(name in OUTPUT_CAPS and type(raw) is bytes and len(raw)<=OUTPUT_CAPS[name]
++             and OUTPUT.resolve(strict=True)==OUTPUT,"fixed_output_bytes")
++        st=OUTPUT.lstat()
++        need(stat.S_ISDIR(st.st_mode) and stamp(st)[:5]==output_identity,
++             "same_owned_output_directory")
++        book=record["outputs"]
++        need(len(book["attempts"])<5 and not any(x["name"]==name for x in book["attempts"])
++             and book["reserved_bytes"]+len(raw)<=WRITE_BYTES
++             and bio.IO["write_calls"]<WRITE_CALLS,"fixed_create_only_output_account")
++        bio.check_time(deadline)
++        row=dict(name=name,pin=pin(raw),complete=False,metadata=None)
++        book["attempts"].append(row);book["reserved_bytes"]+=len(raw)
++        bio.write_new(OUTPUT/name,raw)
++        again,observed=read(OUTPUT/name,row["pin"],OUTPUT_CAPS[name],deadline,
++                            purpose="complete_output_readback")
++        need(again==raw,"durable_full_output_readback")
++        row.update(complete=True,metadata=observed["metadata"])
++        return dict(row["pin"])
+     try:
+-        need(set(auth["prerequisites"])=={"data_H","compile_H","runtime_H"} and set(auth["inputs"])==
+-             {"compile_result","compile_manifest","data_manifest","model","binary","runtime_profile"},
+-             "fixed_science_actual_prerequisites")
+-        closed(auth["prerequisites"]["data_H"]);closed(auth["prerequisites"]["compile_H"])
+-        closed(auth["prerequisites"]["runtime_H"])
+-        need(auth["inputs"]["compile_result"]["path"]==str(ROOT/"compile_run_v3/RESULT.json") and
+-             auth["inputs"]["compile_manifest"]["path"]==str(ROOT/"compile_run_v3/MANIFEST.json") and
+-             auth["inputs"]["data_manifest"]["path"]==str(ROOT/"data_run_v1/DATA_MANIFEST.json") and
+-             auth["inputs"]["model"]["path"]==str(ROOT/"compile_run_v3/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin") and
+-             auth["inputs"]["runtime_profile"]["path"]==str(ROOT/"numpy_epoch_v1/RUNTIME_PROFILE.json"),
+-             "only_same_new_stage_outputs_and_original_model")
+-        import pen_pair_transport as transport
+-        profile_raw,profile_observation=transport.read(auth["inputs"]["runtime_profile"],work,262144)
+-        extra.append(profile_observation)
+-        profile=json.loads(profile_raw)
+-        need(sys.pycache_prefix==str(out/"pycache") and not os.path.lexists(out/"pycache"),
+-             "new_absent_science_bytecode_root")
++        for name in sorted(SOURCE_NAMES):
++            raw,obs=read(SOURCE/name,freeze["files"][name],1048576,work,purpose="source_before")
++            source_raw[name]=raw;record["sources_before"][str(SOURCE/name)]=obs
++        for path,raw in ((SOURCE/"SOURCE_FREEZE.json",freeze_raw),(AUTHORITY,auth_raw)):
++            same,obs=read(path,pin(raw),65536,work,purpose="source_AUTH_before")
++            need(same==raw,"bootstrap_to_original_reader_join")
++            record["sources_before"][str(path)]=obs
++        plan=loads(source_raw["EXECUTION_PLAN.json"])
++        inputs=loads(source_raw["INPUTS.json"])
++        accepted=loads(source_raw["RECONCILIATION_ACCEPTED.json"])
++        binding=loads(source_raw["RUNTIME_BINDING.json"])
++        need(plan["schema"]=="hepta.pen-pair.backoff-execution-plan.v1"
++             and plan["source_root"]==str(SOURCE) and plan["output_root"]==str(OUTPUT)
++             and plan["limits"]==LIMITS and set(plan["source_names"])==SOURCE_NAMES
++             and plan["code_bindings"]=={n:freeze["files"][n] for n in SOURCE_NAMES if n.endswith(".py")}
++             and auth["input_spec"]==pin(source_raw["INPUTS.json"])
++             and auth["runtime"]==binding and auth["reconciliation"]==accepted,
++             "whole_fixed_plan_actual_input_and_prerequisite_join")
++        need(binding["profile"]["path"]==str(ROOT/"numpy_epoch_v1/RUNTIME_PROFILE.json")
++             and binding["publication"]=="0ca19d5f6ed08754322c48ac5f20bd1373b439ba",
++             "same_accepted_NumPy_profile_source")
++        # Output exists early enough to retain preflight/case failures, never reused.
++        OUTPUT.mkdir(mode=0o700);output_identity=stamp(OUTPUT.lstat())[:5]
++        fd=os.open(ROOT,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
++        primary=None
++        try:
++            os.fsync(fd)
++        except BaseException as exc:
++            primary=exc
++        try:
++            os.close(fd)
++        except BaseException as exc:
++            error(exc,"new_output_parent_close",True)
++            if primary is None: primary=exc
++        if primary is not None: raise primary
++        phase="numeric_preflight"
++        raw,obs=read(Path(binding["profile"]["path"]),binding["profile"]["pin"],262144,work,
++                     purpose="runtime_profile_before")
++        runtime_inputs.append(obs);record["runtime_inputs_before"]=runtime_inputs
++        profile=loads(raw)
+         from pen_numpy_epoch import NumpyEpoch, THREAD_ENV
+-        need(all(os.environ.get(name)==value for name,value in THREAD_ENV.items()) and
+-             not any(name=="numpy" or name.startswith("numpy.") or name=="torch" or name.startswith("torch.")
+-                     for name in sys.modules),"thread_environment_before_numeric_import")
+-        runtime=NumpyEpoch(SOURCE,out,profile,work,final)
+-        result["numerical_epoch"]=runtime.obs
++        need(not any(n=="numpy" or n.startswith("numpy.") or n=="torch" or n.startswith("torch.")
++                     for n in sys.modules)
++             and all(os.environ.get(k)==v for k,v in THREAD_ENV.items()),
++             "numeric_environment_before_import")
++        runtime=NumpyEpoch(SOURCE,OUTPUT,profile,work,final)
++        record["numerical_epoch"]=runtime.obs
+         runtime.preflight()
+         sys.path[:]=[str(SOURCE),profile["site_packages"]]+profile["boot_paths"]
+         import numpy as np
++        import numpy.linalg
+         import encodings.cp437
+-        import pen_pair_build
+-        import pen_pair_science as science
+-        import pen_checks
++        import ast
++        import linecache
++        import textwrap
++        import tokenize
++        import traceback
++        import unittest
++        import backoff_cases
++        import pen_backoff_saved as consumer
++        from pen_constrained_backoff import canonical as canon
++        for name in plan["loaded_local_modules"]:
++            need(Path(sys.modules[name].__file__).resolve()==SOURCE/(name+".py"),
++                 "frozen_actual_module_path:"+name)
++        from pen_backoff_saved_inputs import ROOTS, CAPS
++        need(inputs["roots"]==ROOTS and set(inputs["pins"])==set(CAPS)
++             and inputs["caps"]==CAPS and inputs["reconciliation_accepted"]==accepted,
++             "original_37_pin_reader_path_projection")
+         runtime.settings("before",np)
+-        for n in plan["loaded_science_modules"]:
+-            need(Path(sys.modules[n].__file__).resolve()==SOURCE/(n+".py"),"actual_frozen_local_module:"+n)
+-        compiled={}
+-        for name in ("compile_result","compile_manifest"):
+-            raw,obs=transport.read(auth["inputs"][name],work,6*1024**2)
+-            extra.append(obs);compiled[name]=json.loads(raw)
+-        c=compiled["compile_result"];m=compiled["compile_manifest"]
+-        need(m["schema"]=="hepta.pen-pair.compile-manifest.v1" and
+-             c["schema"]=="hepta.pen-pair.compile-result.v1" and c["passed"] is True
+-             and c["first_error"] is None and not c["cleanup_errors"] and not c["python_cleanup"]
+-             and c["entry"]["source_freeze"]==BUILD_FREEZE_PIN and
+-             pin(source_raw["BUILD_SOURCE_FREEZE.json"])==BUILD_FREEZE_PIN and
+-             json.loads(source_raw["BUILD_SOURCE_FREEZE.json"])["source_root"]==str(ROOT/"source_v3") and
+-             c["entry"]["entry_error"] is None and not c["entry"]["entry_cleanup"]
+-             and set(c["wire_cases"])==set(pen_pair_build.NAMES) and len(c["wire_cases"])==8
+-             and m["files"]["RESULT.json"]==auth["inputs"]["compile_result"]["pin"]
+-             and len(c["commands"])==4 and all(r["complete"] is True for r in c["commands"]),
+-             "actual_independent_compile_and_all_wire_cases")
+-        a=c["execution_artifacts_after"]["inference"]
+-        original=c["artifacts"]["inference"];saved=original["execution_artifact"]
+-        need(set(c["execution_artifacts_after"])==set(pen_pair_build.ARTIFACT_NAMES) and
+-             a["path"]==str(ROOT/"compile_run_v3/execution_artifacts/inference") and
+-             a=={k:saved[k] for k in ("path","pin","metadata")} and saved["complete"] is True and
+-             a["pin"]==original["pin"]==c["artifacts_after"]["inference"]["pin"] and
+-             all(m["files"]["execution_artifacts/"+name]==c["execution_artifacts_after"][name]["pin"]
+-                 for name in pen_pair_build.ARTIFACT_NAMES) and
+-             auth["inputs"]["binary"]=={k:a[k] for k in ("path","pin")} and
+-             stamp(Path(a["path"]).lstat())==a["metadata"],"same_independently_retained_native_artifact")
+-        record["compile_admission"]=dict(actual_artifact=a,
+-            original_Cargo_artifact=c["artifacts_after"]["inference"],
+-            artifact_retention=c["artifact_retention"],
+-            manifest=auth["inputs"]["compile_manifest"],wire_cases=c["wire_cases"],
+-            commands=[r["name"] for r in c["commands"]])
+-        meter=pen_checks.Meter(out);meter.aggregate_limit=52*1024**2
+-        env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","RUST_BACKTRACE":"0"}
+-        science.run_science(auth["inputs"],env,SOURCE,runtime,work,final,meter,result)
+-        runtime.settings("after",np)
+-        meter.sample(out,final,strict=True)
+-        result["disk"]=meter.report()
++        runtime.snapshot("before")
++        phase="eight_new_cases"
++        backoff_cases.run_cases(record["qualification"])
++        save("QUALIFICATION.json",canon(record["qualification"]),work)
++        need(record["qualification"]["passed"] is True,"all_eight_new_cases_pass")
++        def read_saved(name,expected,cap):
++            part,member=name.split("/",1)
++            need(name in CAPS and expected==inputs["pins"][name] and cap==CAPS[name],
++                 "only_fixed_logical_input_callback")
++            raw,observed=read(Path(ROOTS[part])/member,expected,cap,work,purpose="saved_input_before")
++            visited.append(dict(name=name,**observed))
++            record["saved_inputs_before"]=visited
++            return raw,observed
++        phase="saved_backoff_once"
++        consumer.run_saved_backoff(read_saved,
++            lambda raw:save("FAMILY.json",raw,work),
++            lambda raw:save("SELECTION.json",raw,work),
++            input_pins=inputs["pins"],accepted_reconciliation=accepted,
++            checkpoint=checkpoint,work=consumer_work)
++        need(consumer_work["completed"] is True,"saved_consumer_returned_complete")
+     except BaseException as exc:
+-        record["entry_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+-    for path,item in list(before.items())+[(r["path"],r) for r in extra]:
++        error(exc,phase)
++    # Only completed reads are rechecked. No unvisited test shard is opened.
++    for item in visited:
+         try:
+-            p,_,meta=bio.read_file(Path(path),final,max(1,item["pin"]["bytes"]))
+-            current=dict(pin=p,metadata=meta)
+-            record["source_after"][path]=current
+-            need(current=={k:item[k] for k in ("pin","metadata")},"complete_entry_input_first_last")
++            _,obs=read(Path(item["path"]),item["pin"],item["pin"]["bytes"],final,
++                       keep=False,purpose="visited_input_after")
++            record["saved_inputs_after"].append(dict(name=item["name"],**obs))
++            need(obs=={k:item[k] for k in ("path","pin","metadata")},"same_actual_visited_input")
+         except BaseException as exc:
+-            record["entry_cleanup"].append(dict(path=path,type=type(exc).__name__,message=str(exc)[:2000]))
+-    record["extra_inputs_before"]=extra
+-    if bio.CLEANUP:
+-        record["entry_cleanup"].append(dict(stage="original_byte_reader_cleanup",errors=list(bio.CLEANUP)))
+-    if phase=="science" and out.exists():
++            error(exc,"visited_input_after:"+item["name"],True)
++    for item in runtime_inputs:
+         try:
+-            command_root=out/"commands";commands={}
+-            need(command_root.resolve(strict=True)==command_root and command_root.is_dir(),
+-                 "same_original_Owner_command_directory")
+-            names={p+"."+s for p in ("teacher","test") for s in
+-                   ("argv.json","stdin.bin","stderr.bin","receipt.json")}
+-            total=0
+-            for path in sorted(command_root.iterdir()):
+-                need(path.name in names,"no_unlisted_Owner_output")
+-                cap=(262144 if path.name.endswith(".stdin.bin") else 65536 if path.name.endswith(".stderr.bin")
+-                     else 1048576 if path.name.endswith(".receipt.json") else 8192)
+-                p,raw,meta=bio.read_file(path,final,cap,keep=True);total+=len(raw)
+-                need(total<=4*1024**2,"four_MiB_Owner_original_files")
+-                commands[path.name]=dict(pin=p,metadata=meta)
+-                if path.name.endswith(".receipt.json"):
+-                    owner_record=json.loads(raw);phase_name=path.name.split(".")[0]
+-                    if result.get(phase_name,{}).get("receipt") is not None:
+-                        need(owner_record==result[phase_name]["receipt"],"actual_Owner_receipt_full_join")
+-                    commands[path.name]["original_receipt"]=owner_record
+-            record["command_files"]=commands
+-            if result.get("completed") is True:
+-                need(set(commands)==names,"all_eight_Owner_files_retained")
++            _,obs=read(Path(item["path"]),item["pin"],item["pin"]["bytes"],final,
++                       keep=False,purpose="runtime_profile_after")
++            record["runtime_inputs_after"].append(obs)
++            need(obs==item,"same_runtime_profile")
+         except BaseException as exc:
+-            record["entry_cleanup"].append(dict(stage="Owner_output_inventory",type=type(exc).__name__,message=str(exc)[:2000]))
+-    result["entry"]=record
+-    stage_pass=result.get("completed") is True
+-    stage_pass=stage_pass and record["entry_error"] is None and not record["entry_cleanup"] and not bio.CLEANUP
+-    if phase=="science":
+-        import pen_pair_transport as transport
+-        result["completed"]=stage_pass
+-        work_book=result.get("output_work",transport.new_output_work())
+-        if out.exists():
+-            raw=transport.canonical_bytes(result)
+-            rp=transport.save(out,"RESULT.json",raw,6*1024**2,final,work_book)
+-            files={r["name"]:r["pin"] for r in work_book["attempts"] if r["complete"]}
+-            manifest=dict(schema="hepta.pen-pair.science-manifest.v1",files=files,
+-                command_files={n:r["pin"] for n,r in record.get("command_files",{}).items()},
+-                completed=stage_pass,quality_passed=result.get("quality_passed"))
+-            transport.save(out,"MANIFEST.json",transport.canonical_bytes(manifest),65536,final,work_book)
+-        else: rp=None
+-    summary=json.dumps(dict(passed=stage_pass,phase=phase,RESULT=rp,entry=record,
+-        science_quality_passed=result.get("quality_passed"),automatic_replay_allowed=False,
+-        elapsed_before_stdout_seconds=time.monotonic()-START,
+-        partial_before_output=result if not out.exists() else None),sort_keys=True,allow_nan=False)
+-    need(len(summary.encode())<=1048576,"entry_stdout_one_MiB")
+-    print(summary,flush=True)
+-    return 0 if stage_pass else 1
++            error(exc,"runtime_profile_after",True)
++    for path,item in record["sources_before"].items():
++        try:
++            _,obs=read(Path(path),item["pin"],item["pin"]["bytes"],final,
++                       keep=False,purpose="source_AUTH_after")
++            record["sources_after"][path]=obs
++            need(obs==item,"same_complete_source_AUTH")
++        except BaseException as exc:
++            error(exc,"source_after:"+path,True)
++    try:
++        need({p.name for p in SOURCE.iterdir()}==SOURCE_NAMES|{"SOURCE_FREEZE.json"},
++             "same_entire_flat_source_inventory_after")
++    except BaseException as exc:
++        error(exc,"source_inventory_after",True)
++    if runtime is not None:
++        if runtime.obs["settings"].get("before",{}).get("complete") and np is not None:
++            try:
++                runtime.settings("after",np)
++            except BaseException as exc:
++                error(exc,"numeric_settings_after",True)
++        if runtime.obs["snapshots"].get("before",{}).get("complete"):
++            try:
++                runtime.snapshot("after")
++            except BaseException as exc:
++                error(exc,"complete_runtime_after",True)
++    record["byte_cleanup"]=snapshot(bio.CLEANUP)
++    if bio.CLEANUP:
++        error(ValueError("original_byte_reader_cleanup"),"byte_cleanup",True)
++    if canon is not None:
++        record["consumer"]=loads(canon(consumer_work.get("report_prefix")))
++        record["consumer_work"]=loads(canon({k:v for k,v in consumer_work.items() if k!="report_prefix"}))
++    else:
++        record["consumer_work"]=consumer_work
++    need(record["saved_inputs_after"]==record["saved_inputs_before"] or
++         record["first_error"] is not None or record["cleanup_errors"],"visited_input_closure")
++    successful=(record["first_error"] is None and not record["cleanup_errors"]
++        and record["qualification"].get("passed") is True and consumer_work.get("completed") is True
++        and runtime is not None and runtime.obs["snapshots"].get("after",{}).get("complete") is True)
++    record["execution_passed"]=successful
++    record["byte_IO_before_result"]=snapshot(bio.IO)
++    record["elapsed_before_result_seconds"]=time.monotonic()-START
++    result_pin=manifest_pin=None
++    if output_identity is not None:
++        # Serialize a detached snapshot; later writer accounting cannot change this receipt.
++        encode=canon if canon is not None else lambda v:(json.dumps(v,sort_keys=True,
++            separators=(",",":"),allow_nan=False)+"\n").encode()
++        record["outputs"]=snapshot(record["outputs"])
++        result_raw=encode(record)
++        result_pin=save("RESULT.json",result_raw,final)
++        complete={r["name"]:dict(r["pin"]) for r in record["outputs"]["attempts"] if r["complete"]}
++        names={p.name for p in OUTPUT.iterdir()}
++        need(names=={r["name"] for r in record["outputs"]["attempts"]},"only_fixed_attempted_outputs")
++        manifest=dict(schema="hepta.pen-pair.backoff-execution-manifest.v1",files=complete,
++            execution_passed=successful,original_H_exit_code=1,original_quality_passed=False,
++            consumer_status=None if record["consumer"] is None else record["consumer"]["status"],
++            exposed_test_quality_passed=None if record["consumer"] is None else
++                record["consumer"].get("exposed_test_quality_passed"),
++            output_work_before_manifest=snapshot(record["outputs"]),
++            byte_IO_before_manifest=snapshot(bio.IO),automatic_replay_allowed=False)
++        manifest_pin=save("MANIFEST.json",encode(manifest),final)
++    summary=dict(execution_passed=successful,RESULT=result_pin,MANIFEST=manifest_pin,
++        consumer_status=None if record["consumer"] is None else record["consumer"]["status"],
++        calibration_certified_improvement=None if record["consumer"] is None else
++            record["consumer"].get("calibration_certified_improvement"),
++        exposed_test_quality_passed=None if record["consumer"] is None else
++            record["consumer"].get("exposed_test_quality_passed"),
++        actual_saved_reads=len(visited),test_shards_read=sum(x["name"].startswith("science/test_") for x in visited),
++        first_error=record["first_error"],cleanup_errors=record["cleanup_errors"],
++        final_byte_IO=dict(bio.IO),output_work=snapshot(record["outputs"]),
++        automatic_replay_allowed=False,elapsed_before_stdout_seconds=time.monotonic()-START)
++    if output_identity is None:
++        summary["partial_before_output"]=record
++    raw=json.dumps(summary,sort_keys=True,allow_nan=False)
++    need(len(raw.encode())<=131072,"bounded_complete_summary")
++    print(raw,flush=True)
++    return 0 if successful else 1
++
+ if __name__=="__main__":
+-    try: raise SystemExit(main())
++    try:
++        raise SystemExit(main())
+     except Exception as exc:
+-        print(json.dumps(dict(passed=False,late_error=dict(type=type(exc).__name__,
+-            message=str(exc)[:2000]),first_error=LAST_RESULT.get("first_error"),
+-            entry_error=LAST_RESULT.get("entry",{}).get("entry_error"),
+-            phase=LAST_RESULT.get("phase"),output_work=LAST_RESULT.get("output_work"),
+-            automatic_replay_allowed=False),sort_keys=True),flush=True)
++        print(json.dumps(dict(execution_passed=False,
++            late_error=dict(type=type(exc).__name__,message=str(exc)[:2000]),
++            first_error=LAST.get("first_error"),cleanup_errors=LAST.get("cleanup_errors"),
++            output_work=LAST.get("outputs"),automatic_replay_allowed=False),
++            sort_keys=True,allow_nan=False),flush=True)
+         raise SystemExit(1)
