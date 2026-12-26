@@ -152,3 +152,49 @@ async fn neuron_owner_pending_witness_reconciles_exact_input_without_second_disp
     let output = handle.tick(model.input.clone()).await.expect("original exact-input reconciliation");
     assert_eq!(output.tick.checkpoint_after, anchor.checkpoint_digest);
     assert_eq!(model.count(), (1, 1));
+    assert_eq!(model.journal_bytes(), committed);
+    host.stop().await;
+    model.assert_recovered(&output);
+}
+
+#[tokio::test]
+async fn neuron_owner_post_execution_drain_keeps_the_completed_fact_and_blocks_next() {
+    let mut host = Host::new().await;
+    host.ready();
+    let mut model = Model::new(&host, Fault::DrainDuringModel);
+    let handle = host.install(&mut model);
+    started(&handle).await;
+    let completed = match handle.tick(model.input.clone()).await {
+        Err(AgentdNeuronRuntimeErrorV1::AdmissionChanged { completed, reason }) => {
+            assert!(!reason.is_empty());
+            completed
+        }
+        other => panic!("expected committed historical fact after drain: {other:?}"),
+    };
+    assert_eq!(model.count(), (1, 1));
+    assert!(matches!(handle.tick(model.input.clone()).await, Err(AgentdNeuronRuntimeErrorV1::NotReady)));
+    assert_eq!(model.count(), (1, 1));
+    host.stop().await;
+    model.assert_recovered(&completed);
+}
+
+#[tokio::test]
+async fn neuron_owner_full_queue_has_no_hidden_retry_and_shutdown_joins() {
+    let mut host = Host::new().await;
+    host.ready();
+    let mut model = Model::new(&host, Fault::None);
+    let handle = host.install(&mut model);
+    started(&handle).await;
+    // Current-thread runtime: fill the bounded queue before yielding to the owner.
+    let (reply, receive) = oneshot::channel();
+    handle.sender.try_send(TickCommand { input: model.input.clone(), reply })
+        .unwrap_or_else(|_| panic!("one queue slot"));
+    assert!(matches!(handle.tick(model.input.clone()).await, Err(AgentdNeuronRuntimeErrorV1::Busy)));
+    let output = receive.await.expect("original response").expect("one executed tick");
+    assert_eq!(model.count(), (1, 1));
+    host.stop().await;
+    assert!(!handle.active.load(Ordering::Acquire));
+    assert!(matches!(handle.tick(model.input.clone()).await, Err(AgentdNeuronRuntimeErrorV1::Unavailable)));
+    assert_eq!(model.count(), (1, 1));
+    model.assert_recovered(&output);
+}

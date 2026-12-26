@@ -1,0 +1,331 @@
+diff --git a/codex-rs/hepta-agentd/src/config.rs b/codex-rs/hepta-agentd/src/config.rs
+index 0d1a54ed4e91bc44516d88575d116c12a193cfcf..197c27dc87cd9436cf0cda5734e10931737696e0 100644
+--- a/codex-rs/hepta-agentd/src/config.rs
++++ b/codex-rs/hepta-agentd/src/config.rs
+@@ -91,6 +91,7 @@
+     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
+     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
+     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
++    neuron_bootstrap: Option<crate::AgentdNeuronRuntimeBootstrapV1>,
+     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
+     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
+     intelligence_invocation_provider:
+@@ -216,6 +217,7 @@
+             cognitive_retrieval_learning: None,
+             plasticity_bootstrap: None,
+             shared_terminal_bootstrap: None,
++            neuron_bootstrap: None,
+             intuition_policy_host: None,
+             intelligence_product_runner: None,
+             intelligence_invocation_provider: None,
+@@ -471,6 +473,26 @@
+         self.plasticity_bootstrap.take()
+     }
+ 
++    /// Install an explicitly constructed original Neuron owner. No CLI/env
++    /// defaults create a model, journal, witness, calibration or permission.
++    pub fn with_neuron_runtime_bootstrap(
++        mut self,
++        bootstrap: crate::AgentdNeuronRuntimeBootstrapV1,
++    ) -> Result<Self, AgentdError> {
++        bootstrap.require_identity(&self.identity)?;
++        if self.neuron_bootstrap.is_some() {
++            return Err(AgentdError::Invalid("neuron runtime already configured".into()));
++        }
++        self.neuron_bootstrap = Some(bootstrap);
++        Ok(self)
++    }
++
++    pub(crate) fn take_neuron_runtime_bootstrap(
++        &mut self,
++    ) -> Option<crate::AgentdNeuronRuntimeBootstrapV1> {
++        self.neuron_bootstrap.take()
++    }
++
+     /// Attach learning for this exact workspace and generation, sharing the
+     /// configured product intuition sink's sole LedgerWriter instance.
+     pub fn with_shared_terminal_runtime(
+diff --git a/codex-rs/hepta-agentd/src/runtime.rs b/codex-rs/hepta-agentd/src/runtime.rs
+index 03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3..2192003f4a52f69d6b2e3f16d9ffb3ce7d24c96f 100644
+--- a/codex-rs/hepta-agentd/src/runtime.rs
++++ b/codex-rs/hepta-agentd/src/runtime.rs
+@@ -42,6 +42,7 @@
+     let production_operations = config.take_production_operations();
+     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
+     let shared_terminal_runtime = config.take_shared_terminal_runtime();
++    let neuron_runtime = config.take_neuron_runtime_bootstrap();
+     let trust_file = config
+         .authbus_trust_file()
+         .map(std::path::Path::to_path_buf);
+@@ -299,6 +300,9 @@
+                 owner.run(Arc::clone(&state), cancellation.clone()),
+             )?;
+         }
++        spawn_neuron_runtime(
++            &mut tasks, neuron_runtime, Arc::clone(&state), cancellation.clone(),
++        )?;
+         if let Some(owner) = shared_terminal_runtime {
+             tasks.spawn_required(
+                 "shared-terminal-owner",
+@@ -329,6 +333,20 @@
+         .await
+ }
+ 
++/// The production startup and its behavior tests use this same task insertion.
++pub(crate) fn spawn_neuron_runtime(
++    tasks: &mut RuntimeTasks,
++    bootstrap: Option<crate::AgentdNeuronRuntimeBootstrapV1>,
++    state: Arc<AgentdState>,
++    cancellation: CancellationToken,
++) -> Result<(), AgentdError> {
++    if let Some(bootstrap) = bootstrap {
++        bootstrap.require_identity(state.identity())?;
++        tasks.spawn_required("neuron-owner", bootstrap.run(state, cancellation))?;
++    }
++    Ok(())
++}
++
+ fn require_cognitive_retrieval_context_for_mode(
+     mode: CognitiveRetrievalMode,
+     configured: bool,
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 4cdc074bf8d5a820c03c245322388742c8e15529..4f3060160bd7dfdfb41d15a4a30920f435b8f03a 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -243,6 +243,9 @@
+ pub use lane_b_runtime::RunSnapshot;
+ pub use lane_b_runtime::RuntimeComposition;
+ pub use neuron_runtime::AgentdNeuronOwner;
++pub use neuron_runtime::AgentdNeuronRuntimeBootstrapV1;
++pub use neuron_runtime::AgentdNeuronRuntimeErrorV1;
++pub use neuron_runtime::AgentdNeuronRuntimeHandleV1;
+ pub use objective_input_replay::AgentdObjectiveReplayInputV1;
+ pub use objective_input_replay::AgentdStoredObjectiveInputV1;
+ pub use objective_input_replay::ObjectiveInputReplayErrorV1;
+diff --git a/codex-rs/hepta-agentd/src/neuron_runtime.rs b/codex-rs/hepta-agentd/src/neuron_runtime.rs
+index 58b196367826f87b9a0c65f7d24fd229b8d47413..765c405666b54a111bd5cb59426c625ff1ae0fc1 100644
+--- a/codex-rs/hepta-agentd/src/neuron_runtime.rs
++++ b/codex-rs/hepta-agentd/src/neuron_runtime.rs
+@@ -8,6 +8,12 @@
+ 
+ use std::fs::File;
+ 
++#[path = "neuron_runtime_task.rs"]
++mod task;
++pub use task::{
++    AgentdNeuronRuntimeBootstrapV1, AgentdNeuronRuntimeErrorV1, AgentdNeuronRuntimeHandleV1,
++};
++
+ use codex_hepta_neuron::AnchorWitnessStore;
+ use codex_hepta_neuron::InferenceControlModelPort;
+ use codex_hepta_neuron::NeuronInferenceControlPort;
+diff --git a/codex-rs/hepta-agentd/src/neuron_runtime_task.rs b/codex-rs/hepta-agentd/src/neuron_runtime_task.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..2ae23422a569ed3a20abfb96714d5005dce832ac
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/neuron_runtime_task.rs
+@@ -0,0 +1,204 @@
++//! Explicit Agentd installation of the existing Neuron owner.
++//!
++//! The embedding supplies a constructed runtime and a real inference-control
++//! port. This module adds only a bounded in-process queue and the existing
++//! RuntimeTasks lifetime. It creates no model, journal, witness or authority.
++//! The original synchronous tick is checked before/after admission; cancellation
++//! cannot preempt a backend while that synchronous call is running.
++
++use std::future::Future;
++use std::pin::Pin;
++use std::sync::Arc;
++use std::sync::atomic::{AtomicBool, Ordering};
++
++use codex_hepta_neuron::{
++    AnchorWitnessStore, NeuronInferenceControlPort, NeuronRuntimeError,
++    NeuronRuntimeOutputV1, NeuronTickInputV1,
++};
++use tokio::sync::{mpsc, oneshot};
++use tokio_util::sync::CancellationToken;
++
++use super::AgentdNeuronOwner;
++use crate::{AgentdError, AgentdIdentity, AgentdState};
++
++const MAX_NEURON_RUNTIME_QUEUE: usize = 64;
++
++#[derive(Debug)]
++pub enum AgentdNeuronRuntimeErrorV1 {
++    /// The original daemon task has not started, or has already stopped.
++    Unavailable,
++    Busy,
++    NotReady,
++    Host(AgentdError),
++    Tick(NeuronRuntimeError),
++    /// A committed output is retained as a historical fact, not a current grant.
++    AdmissionChanged {
++        completed: Box<NeuronRuntimeOutputV1>,
++        reason: String,
++    },
++    /// The receiver disappeared after enqueue. Never infer that no tick ran.
++    CompletionUnknown,
++}
++
++impl std::fmt::Display for AgentdNeuronRuntimeErrorV1 {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        write!(f, "{self:?}")
++    }
++}
++impl std::error::Error for AgentdNeuronRuntimeErrorV1 {}
++
++struct TickCommand {
++    input: NeuronTickInputV1,
++    reply: oneshot::Sender<Result<NeuronRuntimeOutputV1, AgentdNeuronRuntimeErrorV1>>,
++}
++
++/// No model, writer or grant is carried by this cloneable handle.
++#[derive(Clone)]
++pub struct AgentdNeuronRuntimeHandleV1 {
++    sender: mpsc::Sender<TickCommand>,
++    active: Arc<AtomicBool>,
++}
++
++impl AgentdNeuronRuntimeHandleV1 {
++    pub async fn tick(
++        &self,
++        input: NeuronTickInputV1,
++    ) -> Result<NeuronRuntimeOutputV1, AgentdNeuronRuntimeErrorV1> {
++        if !self.active.load(Ordering::Acquire) {
++            return Err(AgentdNeuronRuntimeErrorV1::Unavailable);
++        }
++        // Apply the original 512-feature/value/digest bounds before enqueue.
++        input.semantic_digest().map_err(AgentdNeuronRuntimeErrorV1::Tick)?;
++        let (reply, receive) = oneshot::channel();
++        self.sender.try_send(TickCommand { input, reply }).map_err(|error| match error {
++            mpsc::error::TrySendError::Full(_) => AgentdNeuronRuntimeErrorV1::Busy,
++            mpsc::error::TrySendError::Closed(_) => AgentdNeuronRuntimeErrorV1::Unavailable,
++        })?;
++        receive.await.map_err(|_| AgentdNeuronRuntimeErrorV1::CompletionUnknown)?
++    }
++}
++
++type OwnerFuture = Pin<Box<dyn Future<Output = Result<(), AgentdError>> + Send>>;
++type StartOwner = Box<
++    dyn FnOnce(Arc<AgentdState>, CancellationToken) -> OwnerFuture + Send,
++>;
++
++/// A one-use envelope around the original generic AgentdNeuronOwner.
++/// The closure erases W/P only for AgentdConfig; it does not replace their
++/// execution, persistence, selected-model validation or recovery semantics.
++pub struct AgentdNeuronRuntimeBootstrapV1 {
++    identity: AgentdIdentity,
++    start: StartOwner,
++}
++
++impl AgentdNeuronRuntimeBootstrapV1 {
++    pub fn new<W, P>(
++        identity: AgentdIdentity,
++        owner: AgentdNeuronOwner<W, P>,
++        capacity: usize,
++    ) -> Result<(Self, AgentdNeuronRuntimeHandleV1), AgentdError>
++    where
++        W: AnchorWitnessStore + Send + 'static,
++        P: NeuronInferenceControlPort + Send + 'static,
++    {
++        if identity.spawn_generation == 0 || !(1..=MAX_NEURON_RUNTIME_QUEUE).contains(&capacity) {
++            return Err(AgentdError::Invalid("neuron runtime generation/capacity".into()));
++        }
++        let (sender, receiver) = mpsc::channel(capacity);
++        let active = Arc::new(AtomicBool::new(false));
++        let lifetime = Arc::clone(&active);
++        let start: StartOwner = Box::new(move |state, cancellation| {
++            Box::pin(run_owner(owner, receiver, lifetime, state, cancellation))
++        });
++        Ok((Self { identity, start }, AgentdNeuronRuntimeHandleV1 { sender, active }))
++    }
++
++    pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
++        // Scope includes the exact Agentd generation, workspace, registered
++        // resources and paths. Neuron body/model generations keep their own
++        // original meanings; they are never fabricated from spawn_generation.
++        if &self.identity != identity {
++            return Err(AgentdError::GenerationFenced("neuron runtime host identity".into()));
++        }
++        Ok(())
++    }
++
++    pub(crate) fn run(
++        self,
++        state: Arc<AgentdState>,
++        cancellation: CancellationToken,
++    ) -> OwnerFuture {
++        Box::pin(async move {
++            self.require_identity(state.identity())?;
++            state.refresh_generation()?;
++            (self.start)(state, cancellation).await
++        })
++    }
++}
++
++struct Active(Arc<AtomicBool>);
++impl Drop for Active {
++    fn drop(&mut self) {
++        self.0.store(false, Ordering::Release);
++    }
++}
++
++fn require_ready(
++    state: &AgentdState,
++    cancellation: &CancellationToken,
++) -> Result<(), AgentdNeuronRuntimeErrorV1> {
++    if cancellation.is_cancelled() {
++        return Err(AgentdNeuronRuntimeErrorV1::NotReady);
++    }
++    if state.automation_admission_ready().map_err(AgentdNeuronRuntimeErrorV1::Host)? {
++        Ok(())
++    } else {
++        Err(AgentdNeuronRuntimeErrorV1::NotReady)
++    }
++}
++
++async fn run_owner<W, P>(
++    mut owner: AgentdNeuronOwner<W, P>,
++    mut receiver: mpsc::Receiver<TickCommand>,
++    active: Arc<AtomicBool>,
++    state: Arc<AgentdState>,
++    cancellation: CancellationToken,
++) -> Result<(), AgentdError>
++where
++    W: AnchorWitnessStore + Send + 'static,
++    P: NeuronInferenceControlPort + Send + 'static,
++{
++    let _active = Active(Arc::clone(&active));
++    active.store(true, Ordering::Release);
++    loop {
++        let command = tokio::select! {
++            biased;
++            _ = cancellation.cancelled() => return Ok(()),
++            command = receiver.recv() => command,
++        };
++        let Some(command) = command else {
++            // Required owner task stays alive until the original daemon stops.
++            cancellation.cancelled().await;
++            return Ok(());
++        };
++        let result = match require_ready(&state, &cancellation) {
++            Err(error) => Err(error),
++            Ok(()) => match owner.tick(command.input) {
++                Err(error) => Err(AgentdNeuronRuntimeErrorV1::Tick(error)),
++                Ok(completed) => match require_ready(&state, &cancellation) {
++                    Ok(()) => Ok(completed),
++                    Err(reason) => Err(AgentdNeuronRuntimeErrorV1::AdmissionChanged {
++                        completed: Box::new(completed), reason: reason.to_string(),
++                    }),
++                },
++            },
++        };
++        // A dropped reply never causes replay. Any durable tick/witness failure
++        // remains governed by the original runtime's exact-input reconciliation.
++        let _ = command.reply.send(result);
++    }
++}
++
++#[cfg(all(test, unix))]
++#[path = "neuron_runtime_task_tests.rs"]
++mod tests;
