@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE27.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a213e3f9a52eadcb970b9b68b7422d3dd21b8d0e/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE28.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4fb37fd2d48fd0f74c88ba0509f91142e5f2a7b3/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -83,6 +83,8 @@
 [第 27 次主线复核](UPDATE27.md)独立重算所有 145 对有限策略。两个来源单独都不退步时，合并后仍可能变差，必须按共用阈值和任务占比重新评估。
 
 [任意分组权重的最坏变化](MIXTURE.md)可由至多两组实现。[5,280 项重放](POOL.md)中，风险训练和均值训练得到相同可达图。去重学生相对全查的总体目标提高 0.146，特定两组合并会下降 0.181。
+
+[Chain 独立重放](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4fb37fd2d48fd0f74c88ba0509f91142e5f2a7b3/qualification/trajectory-useful-learning/circuit_transfer/RISK.md)从五份公开数据复算所有分组计数与 HIA 调用路径。[主线第 28 次增量核验](UPDATE28.md)复现 40 次生成与 3,328 组对偶检查。并行线的秩一改动能恢复动作词元，旧故事仍有大幅变化。
 
 ## 阻碍真实部署的证据缺口
 
