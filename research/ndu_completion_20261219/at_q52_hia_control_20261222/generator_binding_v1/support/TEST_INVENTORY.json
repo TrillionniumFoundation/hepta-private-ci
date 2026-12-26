@@ -31,3 +31,101 @@
       "model_calls": 0,
       "native_calls": 0
     },
+    {
+      "name": "j_ten",
+      "expected_error": "hia_at_token_u64_domain",
+      "model_calls": 0,
+      "native_calls": 0
+    },
+    {
+      "name": "ticket_negative",
+      "expected_error": "hia_at_ticket_u64_domain",
+      "model_calls": 0,
+      "native_calls": 0
+    },
+    {
+      "name": "ticket_q52",
+      "expected_error": "hia_at_ticket_u64_domain",
+      "model_calls": 0,
+      "native_calls": 0
+    }
+  ],
+  "original_qualification": {
+    "completed": true,
+    "calls": 27,
+    "returned": 22,
+    "expected_rejections": 5,
+    "strict_equal": true,
+    "linear_mac": 258848
+  },
+  "original_study": {
+    "calls_started": 1107,
+    "calls_returned": 1102,
+    "expected_rejections": 5,
+    "full_law_calls": 1080,
+    "linear_mac": 13392288,
+    "contexts": [
+      [
+        0,
+        1059
+      ],
+      [
+        1,
+        205
+      ]
+    ],
+    "order": "context0 keep_at then omit_at; context1 keep_at then omit_at; original leaf order0..319, skip50 zeroTI cells per group",
+    "root_counts": [
+      0,
+      4294967296,
+      0
+    ],
+    "at_counts_low": [
+      4500126212962605,
+      0,
+      3473414407891
+    ],
+    "at_counts_high": [
+      4503599627370496,
+      0,
+      0
+    ],
+    "tickets_per_T_or_TI": 4,
+    "model_updates": 0,
+    "reverse_calls": 0,
+    "random_draws": 0,
+    "full_tree_calls": 0
+  },
+  "new_HIA_inventory": {
+    "pure_argument_checks": 8,
+    "expected_argument_errors": 8,
+    "native_calls_in_argument_checks": 0,
+    "fixed_profile_bindings": 1098,
+    "native_calls_started": 618,
+    "native_calls_returned": 618,
+    "native_calls_verified": 618,
+    "native_qualification_calls": 18,
+    "native_complete_law_calls": 600,
+    "bound_non_T_calls": 480,
+    "unbound_legacy_calls": 6,
+    "unbound_profile_rejections": 3,
+    "library_loads": 1,
+    "retained_ELF_reads": 3,
+    "retained_ELF_reserved_bytes": 41163,
+    "retained_ELF_returned_bytes": 41160,
+    "FFI_arguments_reserved": 1236,
+    "FFI_results_returned": 618,
+    "reference_comparison_slots_reserved": 9888,
+    "audit_rows": 1107,
+    "audit_comparison_slots_reserved": 26568,
+    "one_real_pt_j_and_existing_fourth_ticket": true,
+    "old_80_native_calls_replayed": 0,
+    "native_return_drives_T_or_TI": true,
+    "python_return_is_comparison_only": true,
+    "no_fallback": true
+  },
+  "positive_branch_exact_output_gate": "All original64 image words, pt/token/actor/prefix words, route and returned operation vector remain in at_profile_study.inspect; new metadata is separate.",
+  "end_to_end_gate": "New audit checks actual pt j, original fourth ticket, native return, node selected and original output T/TI; mismatch rejects with no Python fallback.",
+  "expected_success_is_not_observed": true,
+  "actual": null
+}
