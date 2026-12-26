@@ -325,3 +325,61 @@
     ],
     "command_prefixes": [
       "compile_real_agentd_lib",
+      "agentd_lib_list",
+      "agentd_case1",
+      "agentd_case2",
+      "agentd_case3",
+      "agentd_case4",
+      "agentd_case5",
+      "agentd_case6",
+      "agentd_case7",
+      "agentd_case8"
+    ],
+    "per_command": [
+      ".argv.json",
+      ".stdin.bin",
+      ".stdout.bin",
+      ".stderr.bin",
+      ".receipt.json"
+    ],
+    "normal_evidence_members": 57,
+    "late_failure_additional_member_maximum": 1,
+    "late_failure": "FINALIZATION_FAILED.json; first error retained, nonzero terminal",
+    "execution_artifact_files_maximum": 1,
+    "no_automatic_cleanup_or_retry": true
+  },
+  "scope": {
+    "actual_package": "codex-hepta-agentd",
+    "actual_target": "lib",
+    "required_test_module": "neuron_runtime::task::tests::",
+    "default_features": [
+      "default",
+      "production-cognitive-write"
+    ],
+    "fixture_matrix_calls_expected_if_all_eight_pass": 4,
+    "original_port_calls_expected_if_all_eight_pass": 5,
+    "scalar_products_per_matrix_call": 10,
+    "real_components": [
+      "AgentdConfig one-owner transfer",
+      "original runtime spawn helper and RuntimeTasks",
+      "Fleet readiness/drain state",
+      "signed finite test FinalUse through original DurableInferenceControl",
+      "original NeuronMicrobatchWorker WAL",
+      "original Neuron runtime journal and witness reconciliation"
+    ],
+    "limits_of_evidence": [
+      "No pretrained/deployment weights.",
+      "No daemon CLI/App Server handshake: existing readiness hook is invoked explicitly.",
+      "No real encoder/media decoder or complete NDU selection.",
+      "Old 40/Native35/CLI9 cases are not replayed.",
+      "Only the listed compiler/native input epoch is authenticated; this is not a hermetic OS proof."
+    ]
+  },
+  "time_statement": "Original 1800/1680/1760 and compile1500/list10/eight30 budgets remain. Warm cache reuse is attempted only after current checks; cache hit, compilation duration, artifact size and successful cases remain unknown. A 60s scan throttle and 1s cheap-free throttle are not a maximum observation-gap guarantee.",
+  "actual": {
+    "observation": null,
+    "H": null,
+    "artifact": null,
+    "eight_cases": null
+  }
+}
