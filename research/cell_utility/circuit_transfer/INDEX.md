@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE24.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/e5e2cb831e5da1010ca38db601d1e810ca28cf02/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE26.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/31b92f72e73cdffe0c56a73f07d9c2efb185b1e6/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -41,6 +41,17 @@
 | 不同工具词表能共享什么 | [二分类共享头](BRIDGE.md)128 条时高于同特征本地 3.40 个百分点，旧任务下降 0.50 个百分点。[同目标计时](BRIDGE_CLOCK.md)表明小头直接解有优势 |
 | 能否在线知道何时停 | [校准回退](SCOUT.md)减少 53.125% 新训练读入，但联合达标仍为 4 折。按已知接口分两头升至 10 折 |
 | HIA 能否实际执行迁移 | [原生双头](BRIDGE_NATIVE.md)复现 430,080 次判定。[每批六张小表](SUBSET.md)对大批相对逐位实现约快十倍，小批更慢 |
+
+## 直接编辑、工具迁移与真实运行时
+
+| 复核事项 | 结论 |
+|---|---|
+| 主线和并行研究新增多少证据 | [第 25 次检查](UPDATE25.md)重算前瞻留出和尾部风险。[第 26 次](UPDATE26.md)复核原生偏置回滚。可撤回不推出质量改善 |
+| Rust 能否从同样位置学出同一组数 | [三个 Linux 端](RUST.md)与[ARM Mac](RUST_FOUR.md)各自重算 120 个 Q24 头和 860,160 次头分数，和原结果相同。使用独立的三库投影 |
+| 能否一次严格写入 128 个新目标 | [原生编译器与有理数证明](HARD.md)发现所有主设置都有冲突。[整数解](INTEGER.md)恢复 39 个舍入失败，得到 72 个可行解。[独立下界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/31b92f72e73cdffe0c56a73f07d9c2efb185b1e6/qualification/trajectory-useful-learning/circuit_transfer/EXACT_EDITS.md)全部匹配 |
+| 会调用是否等同于会选工具 | [工作流迁移](WORKFLOW.md)发现软保持在 128 行设置下降 17.39 个百分点。[调用代价](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/31b92f72e73cdffe0c56a73f07d9c2efb185b1e6/qualification/trajectory-useful-learning/circuit_transfer/WORKFLOW_PRICE.md)也不支持升级 |
+| 直接把历史加长是否足够 | [嵌套观察](ALIAS.md)中，完整可见历史同样本经验上限超过 99%，不同任务和教师之间精确复用为零 |
+| 什么连边有用 | [触发角色分派](ROLES.md)的固定 UT 将工作流 128 行首动作从 63.07% 提到 68.74%，删任务选边仅 64.12%。[分角色证据](ROLES_PARTS.md)与[计价复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/31b92f72e73cdffe0c56a73f07d9c2efb185b1e6/qualification/trajectory-useful-learning/circuit_transfer/ROLE.md)区分观察收益和选边收益 |
 
 ## 阻碍真实部署的证据缺口
 
