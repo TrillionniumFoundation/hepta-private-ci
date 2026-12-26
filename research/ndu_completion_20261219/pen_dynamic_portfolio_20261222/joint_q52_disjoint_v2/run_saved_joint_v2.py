@@ -375,3 +375,51 @@ def main():
         and record["candidate_fit_attempts"]==record["candidate_fit_returns"]==3)
     record["execution_passed"]=successful
     record["byte_IO_before_result"]=snapshot(bio.IO)
+    record["elapsed_before_result_seconds"]=time.monotonic()-START
+    result_pin=manifest_pin=None
+    if output_identity is not None:
+        # Serialize a detached snapshot; later writer accounting cannot change this receipt.
+        encode=canon if canon is not None else lambda v:(json.dumps(v,sort_keys=True,
+            separators=(",",":"),allow_nan=False)+"\n").encode()
+        record["outputs"]=snapshot(record["outputs"])
+        result_raw=encode(record)
+        result_pin=save("RESULT.json",result_raw,final)
+        complete={r["name"]:dict(r["pin"]) for r in record["outputs"]["attempts"] if r["complete"]}
+        names={p.name for p in OUTPUT.iterdir()}
+        need(names=={r["name"] for r in record["outputs"]["attempts"]},"only_fixed_attempted_outputs")
+        manifest=dict(schema="hepta.pen-dynamic.joint-saved-execution-manifest.v2",files=complete,
+            execution_passed=successful,original_H_exit_code=1,original_quality_passed=False,
+            consumer_status=None if record["consumer"] is None else record["consumer"]["status"],
+            UJI_evaluation=None if record["consumer"] is None else
+                record["consumer"].get("UJI_evaluation"),
+            output_work_before_manifest=snapshot(record["outputs"]),
+            byte_IO_before_manifest=snapshot(bio.IO),automatic_replay_allowed=False)
+        manifest_pin=save("MANIFEST.json",encode(manifest),final)
+    summary=dict(execution_passed=successful,RESULT=result_pin,MANIFEST=manifest_pin,
+        consumer_status=None if record["consumer"] is None else record["consumer"]["status"],
+        calibration_adopted=None if record["consumer"] is None else
+            record["consumer"].get("calibration_adopted"),
+        UJI_evaluation=None if record["consumer"] is None else
+            record["consumer"].get("UJI_evaluation"),
+        actual_saved_reads=len(visited),test_shards_read=sum(x["name"].startswith("science/test_") for x in visited),
+        first_error=record["first_error"],cleanup_errors=record["cleanup_errors"],
+        final_byte_IO=dict(bio.IO),output_work=snapshot(record["outputs"]),
+        automatic_replay_allowed=False,elapsed_before_stdout_seconds=time.monotonic()-START)
+    if output_identity is None:
+        summary["partial_before_output"]=record
+    need(not bio.CLEANUP and time.monotonic()<final,"all_final_IO_closed_before_success")
+    raw=json.dumps(summary,sort_keys=True,allow_nan=False)
+    need(len(raw.encode())<=131072,"bounded_complete_summary")
+    print(raw,flush=True)
+    return 0 if successful else 1
+
+if __name__=="__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(json.dumps(dict(execution_passed=False,
+            late_error=dict(type=type(exc).__name__,message=str(exc)[:2000]),
+            first_error=LAST.get("first_error"),cleanup_errors=LAST.get("cleanup_errors"),
+            output_work=LAST.get("outputs"),automatic_replay_allowed=False),
+            sort_keys=True,allow_nan=False),flush=True)
+        raise SystemExit(1)
