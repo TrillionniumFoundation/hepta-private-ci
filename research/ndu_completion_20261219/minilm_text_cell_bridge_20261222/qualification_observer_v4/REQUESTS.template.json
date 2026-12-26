@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.minilm.qualification-requests.v1",
+  "actuals": null,
+  "dispatch_ready": false,
+  "root_is_only_dispatcher": true,
+  "binding_rule": "Root first accepts the complete original v4 observer H0/11 outputs and exact candidate projection for integration, and the original compiler/materialization/build gates. Fill only approved AUTH content and final AUTH_SHA256 argument. Unknown identity is reconciled only at the same original key; no terminal replay.",
+  "requests": {
+    "build": {
+      "template": {
+        "relative": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/qualification_observer_v4/AUTH_build.template.json",
+        "blob_sha": "3416121677f0620bae85108ea9f70478b20afc24",
+        "bytes": 1630,
+        "sha256": "0b99035ce413d0e21fb2dfe71e7213475d57bbc6e5be92f317ff39f3111efb9b"
+      },
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "-X",
+          "pycache_prefix=/home/qian-qi/.cache/ndu-mm384-282018-v2/build_run_v1/pycache",
+          "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/minilm_start.py",
+          "build",
+          "0d0ed25caa2d811efadbb6dac599b169b1f571b47845c25bfd84801777ebe5f4",
+          "ROOT_APPROVED_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-mm384-282018-v2",
+        "env": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8"
+        },
+        "idempotency_key": "ndu-minilm384-build-282018167c22-observer-v4",
+        "timeout_seconds": 1800,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200
+      }
+    },
+    "integration": {
+      "template": {
+        "relative": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/qualification_observer_v4/AUTH_integration.template.json",
+        "blob_sha": "050405873886fd2bf84cdcbe9242696795563924",
+        "bytes": 2677,
+        "sha256": "dac287ebc2a3cd6690c43407922c76593ad81e6ea7e7123fe8b35ae5e3d1610a"
+      },
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "-X",
+          "pycache_prefix=/home/qian-qi/.cache/ndu-mm384-282018-v2/integration_run_v1/pycache",
+          "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/minilm_start.py",
+          "integration",
+          "0d0ed25caa2d811efadbb6dac599b169b1f571b47845c25bfd84801777ebe5f4",
+          "ROOT_APPROVED_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-mm384-282018-v2",
+        "env": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8"
+        },
+        "idempotency_key": "ndu-minilm384-integration-282018167c22-observer-v4",
+        "timeout_seconds": 600,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200
+      }
+    }
+  }
+}
