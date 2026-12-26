@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.root.single-ORT-acquisition-approved-request.v1",
+  "source_publication": "92e8796f81a49cf816c01443974fa53d871ade1a",
+  "source_review_path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/ort_acquisition_v2/ROOT_REVIEW.json",
+  "authority_pin": {
+    "bytes": 2048,
+    "sha256": "a4396f948ff09e5db9b016e0b46989ac55b44c1190cfa75ed81f7a261474e26b"
+  },
+  "user_authorization": "Continue research, experiments and required implementation work; automatically push completed work to the user's repository.",
+  "scope": "One new bounded acquisition preserving the prior terminal failed deployment; no install, fitting or forward.",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/source_v1/run_ort_acquire.py",
+      "--auth-sha256",
+      "a4396f948ff09e5db9b016e0b46989ac55b44c1190cfa75ed81f7a261474e26b"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/source_v1",
+    "timeout_seconds": 1080,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-minilm-ort-prefix-acquire-282018167c22-v2"
+  },
+  "actual_dispatch": null
+}
