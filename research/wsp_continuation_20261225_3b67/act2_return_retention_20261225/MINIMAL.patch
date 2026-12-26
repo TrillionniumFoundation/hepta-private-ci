@@ -1,0 +1,146 @@
+--- original/CAPTURE.py
++++ CAPTURE.py
+@@ -28,9 +28,10 @@
+ 
+ C = module("act2_cache_common", HERE / "COMMON.py")
+ need, pin = C.need, C.pin
+-
+-
+-def capture(p, output, result):
++R = module("act2_return_prefix", HERE / "RETURN_PREFIX.py")
++
++
++def capture(p, output, result, prefix):
+     raw = C.input_bytes(p)
+     old = json.loads(raw["semantic_protocol"])
+     baseline = json.loads(raw["baseline_result"])
+@@ -91,10 +92,26 @@
+     active = {}
+     counts = result["counts"]
+ 
++    def raw_words(value):
++        counts["tensor_serializations"] += 1
++        return value.detach().contiguous().view(torch.uint8).numpy().tobytes()
++
+     def words(value):
+         need(value.dtype == torch.float32 and value.device.type == "cpu", "F32 CPU materialized value")
+-        counts["tensor_serializations"] += 1
+-        return value.detach().contiguous().view(torch.uint8).numpy().tobytes()
++        return raw_words(value)
++
++    def keep_return(label, answer):
++        saved = prefix.retain(label,
++            {"index": active.get("index"), "feature": pin(active.get("feature_raw", b"")),
++             "parameter_words": before},
++            answer, describe=lambda value: {"dtype": str(value.dtype),
++                "device": str(value.device), "shape": list(value.shape),
++                "strides": list(value.stride()), "byteorder": sys.byteorder,
++                "layout": "logical contiguous CPU bytes, original strides recorded"},
++            capture=raw_words)
++        need(answer.dtype == torch.float32 and answer.device.type == "cpu",
++             "F32 CPU materialized return after retention")
++        return saved
+ 
+     def delegated_linear(value, weight, bias=None):
+         need(bias is None and "index" in active, "only captured adapter linear calls")
+@@ -115,9 +132,11 @@
+         counts[label + "_linear_intents"] += 1
+         answer = original_linear(value, weight, bias)
+         counts[label + "_linear_returns"] += 1
++        saved = keep_return(label, answer)
+         need(list(answer.shape) == shape and bool(torch.isfinite(answer).all()), "finite materialized adapter output")
+-        active[label] = words(answer)
++        active[label] = saved.raw
+         active["order"].append(label)
++        prefix.accept(saved)
+         return answer
+ 
+     scope = {"torch": torch, "nn": torch.nn, "F": types.SimpleNamespace(linear=delegated_linear),
+@@ -157,10 +176,12 @@
+     need(before == baseline["actual_parameter_words"], "actual head parameter words")
+ 
+     def base_hook(_module, args, answer):
++        counts["base_hook_returns"] += 1
++        saved = keep_return("base", answer)
+         need(active["order"] == [] and len(args) == 1 and list(answer.shape) == [1, 2], "single actual base return")
+-        counts["base_hook_returns"] += 1
+-        active["base"] = words(answer)
++        active["base"] = saved.raw
+         active["order"].append("base")
++        prefix.accept(saved)
+ 
+     handle = base.register_forward_hook(base_hook)
+     buffers = {"BASE": [], "T": [], "B_PRODUCT": [], "LOGITS": []}
+@@ -178,12 +199,14 @@
+             with torch.no_grad():
+                 logits = head(x)
+             counts["head_returns"] += 1
++            saved = keep_return("head", logits)
+             need(active["order"] == ["base", "A", "B"] and list(logits.shape) == [1, 2] and
+                  bool(torch.isfinite(logits).all()), "one actual eager base/A/B/head chain")
+-            actual = words(logits)
++            actual = saved.raw
+             need(active["base"] == raw["base_logits"][index * 8:(index + 1) * 8], "actual base bytes unchanged")
+             need(actual == raw["baseline_logits"][index * 8:(index + 1) * 8] ==
+                  raw["restored_actual_logits"][index * 8:(index + 1) * 8], "actual original/restored logits identity")
++            prefix.accept(saved)
+             for name, value in (("BASE", active["base"]), ("T", active["A"]),
+                                 ("B_PRODUCT", active["B"]), ("LOGITS", actual)):
+                 buffers[name].append(value)
+@@ -236,10 +259,10 @@
+          "fresh isolated capture interpreter")
+     p, raw_protocol = C.protocol(HERE, args.protocol, args.protocol_sha256)
+     os.umask(0o077)
+-    output = HERE / "capture_q1"
++    output = HERE / "capture_retention_q1"
+     output.mkdir(mode=0o700, exist_ok=False)
+     start, cpu = time.perf_counter(), time.process_time()
+-    result = {"schema": "hepta.actual-act2-B-cache-capture.v1", "status": "running",
++    result = {"schema": "hepta.actual-act2-B-cache-capture.retention.v1", "status": "running",
+         "protocol": pin(raw_protocol), "source": pin(C.read(Path(__file__))),
+         "phase": "preflight", "failures": [], "already_exposed_rows": 72,
+         "new_holdout": False, "production_adoption": False,
+@@ -247,7 +270,10 @@
+             "A_linear_intents", "A_linear_returns", "B_linear_intents", "B_linear_returns",
+             "tensor_serializations", "tensor_frombuffer_calls", "v2_inference", "full_encoder",
+             "backward", "optimizer", "Core", "native", "owned_slot_invocations")}}
++    prefix = None
+     try:
++        prefix = R.ReturnPrefix(output / "returned_prefix",
++            {"protocol": pin(raw_protocol), "capture_source": result["source"]})
+         result["sources_before"] = C.check_sources(HERE, p)
+         result["inputs_before"] = C.check_inputs(p)
+         result["resource_readback"] = C.resource_readback(p["capture_resources"], output)
+@@ -277,7 +303,7 @@
+         signal.signal(signal.SIGALRM, expire)
+         signal.alarm(p["capture_resources"]["main_alarm_seconds"])
+         sys.addaudithook(audit)
+-        capture(p, output, result)
++        capture(p, output, result, prefix)
+         result["sources_after"] = C.check_sources(HERE, p)
+         result["inputs_after"] = C.check_inputs(p)
+         need(result["sources_before"] == result["sources_after"] and
+@@ -291,6 +317,14 @@
+                                    "message": str(error), "traceback": traceback.format_exc()})
+     finally:
+         signal.alarm(0)
++        if prefix is not None:
++            try:
++                result["returned_prefix"] = prefix.finish(result["counts"],
++                    {"status": result["status"], "phase": result["phase"], "failures": result["failures"]})
++            except BaseException as error:
++                result["status"] = "failed"
++                result["failures"].append({"phase": "returned_prefix_finalize",
++                    "type": type(error).__name__, "message": str(error)})
+         result["wall_seconds_through_pre_result"] = time.perf_counter() - start
+         result["coordinator_CPU_seconds"] = time.process_time() - cpu
+         result["maxrss_KiB"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+@@ -298,7 +332,7 @@
+         if result["artifact_bytes_before_result"] > p["artifact_limit_bytes"]:
+             result["status"] = "failed"
+             result["failures"].append({"phase": "artifact_limit", "message": "bound exceeded; no evidence removed"})
+-        identity = C.write(output / "RESULT.json", result, cap=1 << 20)
++        identity = R.write_exact(output / "RESULT.json", R.json_bytes(result), cap=1 << 20)
+         print(json.dumps({"status": result["status"], "result": identity, "counts": result["counts"]}, sort_keys=True), flush=True)
+     return 0 if result["status"] == "passed" else 1
+ 

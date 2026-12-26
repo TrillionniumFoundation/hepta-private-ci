@@ -1,0 +1,191 @@
+{
+  "schema": "hepta.act2-return-prefix.pure-qualification.v1",
+  "status": "frozen_not_run",
+  "source_profile": "separate maintenance copy of e063 CAPTURE; original successful run immutable",
+  "original_commit": "e0631b0eb29d2a8204b97813246a7e563b748226",
+  "original_capture_git_blob": "503b39e6023bf028ec816755e6483327f2262e05",
+  "original_common_git_blob": "e60696973f98c1fa3ae90bc8319ee275f8b544ac",
+  "qualification_environment": {
+    "implementation": "cpython",
+    "python_version": "3.14.4",
+    "resolved_executable": "/usr/bin/python3.14",
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "cases": [
+    [
+      "success",
+      4,
+      4,
+      4
+    ],
+    [
+      "base_shape",
+      1,
+      1,
+      0
+    ],
+    [
+      "A_shape",
+      2,
+      2,
+      1
+    ],
+    [
+      "A_nonfinite",
+      2,
+      2,
+      1
+    ],
+    [
+      "B_shape",
+      3,
+      3,
+      2
+    ],
+    [
+      "B_nonfinite",
+      3,
+      3,
+      2
+    ],
+    [
+      "head_shape",
+      4,
+      4,
+      3
+    ],
+    [
+      "head_nonfinite",
+      4,
+      4,
+      3
+    ],
+    [
+      "head_order",
+      4,
+      4,
+      3
+    ],
+    [
+      "head_bytes",
+      4,
+      4,
+      3
+    ],
+    [
+      "A_throws",
+      1,
+      1,
+      1
+    ],
+    [
+      "A_capture_fails",
+      2,
+      1,
+      1
+    ],
+    [
+      "short_write_success",
+      4,
+      4,
+      4
+    ],
+    [
+      "A_partial_write_fails",
+      2,
+      1,
+      1
+    ],
+    [
+      "head_wrong_dtype",
+      4,
+      4,
+      3
+    ],
+    [
+      "A_non_cpu_capture_fails",
+      2,
+      1,
+      1
+    ]
+  ],
+  "case_columns": [
+    "name",
+    "observed_returns",
+    "complete_return_records",
+    "accepted_returns"
+  ],
+  "aggregate": {
+    "virtual_operator_intents_including_base": 56,
+    "observed_returns": 46,
+    "complete_return_records": 43,
+    "accepted_returns": 33,
+    "head_intents": 16,
+    "head_returns": 7,
+    "base_hook_returns": 16,
+    "A_linear_intents": 15,
+    "A_linear_returns": 14,
+    "B_linear_intents": 9,
+    "B_linear_returns": 9
+  },
+  "actual_model_calls": 0,
+  "actual_HIA_native_calls": 0,
+  "old_72_row_capture_replays": 0,
+  "private_input_reads": 0,
+  "scientific_data_reads": 0,
+  "max_return_bytes": 65536,
+  "max_return_bytes_is_post_capture_archive_limit": true,
+  "child": {
+    "CPU": [
+      20,
+      25
+    ],
+    "AS": [
+      268435456,
+      268435456
+    ],
+    "FSIZE": [
+      1048576,
+      1048576
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "affinity": 1,
+    "nice": 15,
+    "wall_alarm_seconds": 30
+  },
+  "outer": {
+    "wait_seconds": 35,
+    "admission_wait_deadline_seconds": 40,
+    "archive_limit_bytes": 8388608,
+    "retries": 0,
+    "parent_IO_not_hard_realtime": true
+  },
+  "h": {
+    "timeout_seconds": 60,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "acceptance": [
+    "all 16 frozen cases recorded before assertions",
+    "actual retained callback bodies extracted from hash-bound CAPTURE AST; no original module execution",
+    "same complete binary bytes including NaN payload before semantic refusal",
+    "conversion/write errors are explicitly incomplete and preserve preceding returns",
+    "short writes complete through the same production writer",
+    "source, actual environment/limits, PROCESS, actual outer exit0 and archive gates all required"
+  ],
+  "not_claimed": [
+    "execution of original72 capture",
+    "real model numerical parity for new instrumentation",
+    "guaranteed retention after hard kill or failed storage",
+    "capture peak memory bound",
+    "production adoption"
+  ]
+}
