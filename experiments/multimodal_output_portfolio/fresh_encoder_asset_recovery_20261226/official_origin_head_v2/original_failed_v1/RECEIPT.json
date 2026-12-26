@@ -1,0 +1,83 @@
+{
+  "GET_authorized": false,
+  "actual_source_commit": "1ac251d50a278a1ae10df40a95e1f77a715d830a",
+  "counts": {
+    "GET_requests": 0,
+    "automatic_retries": 0,
+    "opener_calls_started": 1,
+    "opener_normal_returns": 0,
+    "redirects_authorized": 0,
+    "request_intents": 1,
+    "responses_observed": 1,
+    "responses_retained": 1
+  },
+  "error": {
+    "errno": null,
+    "http_status": null,
+    "locations": [
+      {
+        "file": "run_origin_head.py",
+        "function": "main",
+        "line": 345
+      },
+      {
+        "file": "origin_http.py",
+        "function": "run",
+        "line": 164
+      },
+      {
+        "file": "request.py",
+        "function": "open",
+        "line": 521
+      },
+      {
+        "file": "request.py",
+        "function": "http_response",
+        "line": 630
+      },
+      {
+        "file": "request.py",
+        "function": "error",
+        "line": 553
+      },
+      {
+        "file": "request.py",
+        "function": "_call_chain",
+        "line": 492
+      },
+      {
+        "file": "request.py",
+        "function": "http_error_302",
+        "line": 724
+      },
+      {
+        "file": "origin_http.py",
+        "function": "redirect_request",
+        "line": 112
+      },
+      {
+        "file": "origin_io.py",
+        "function": "require",
+        "line": 15
+      }
+    ],
+    "message": "normal HEAD redirect only",
+    "message_chars": 25,
+    "message_is_public_literal": true,
+    "message_sha256": "752280206ab8cda4f1fda339a03769864d3318274f1dad0e62becbf42b6a709e",
+    "type": "origin_io.ContractError"
+  },
+  "finalization_errors": [],
+  "job_after": "1a2b342dfbb-d253-3180a",
+  "job_before": "1a2b342dfbb-d253-3180a",
+  "model_imports": 0,
+  "private_payloads_in_archive": false,
+  "public_archive": {
+    "bytes": 57286,
+    "sha256": "a6b8e6776fb311bc6898d3515c0d8db2937f142f6a760ff46375410c43f6d200"
+  },
+  "schema": "hepta.model-official-head.receipt.v1",
+  "science_calls": 0,
+  "source_manifest_sha256": "215d0c0f22c8eaa7545b96d74a351fe04f92b2954c40894f9cc54a12ef74a2a4",
+  "status": "FAILED"
+}

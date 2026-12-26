@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.model-official-head.redirect-failure-source-proof.v1",
+  "actual_job": "1a2b342dfbb-d253-3180a",
+  "actual_failure": "normal HEAD redirect only",
+  "actual_response_status": 302,
+  "actual_request_intents": 1,
+  "actual_GET": 0,
+  "source_prefix_identity": {
+    "path": "/usr/lib/python3.12/urllib/request.py",
+    "bytes": 65536,
+    "full_size": 103559,
+    "sha256": "d36913d0974c89573716a38c793d4f4e1cc3874d576491de32908279b785e2a1",
+    "version": "2050:36458268:103559:1797359319000000000:1797510355186828120",
+    "offset": 0,
+    "eof": false
+  },
+  "redirect_request_original": "    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        \"\"\"Return a Request or None in response to a redirect.\n\n        This is called by the http_error_30x methods when a\n        redirection response is received.  If a redirection should\n        take place, return a new Request to allow http_error_30x to\n        perform the redirect.  Otherwise, raise HTTPError if no-one\n        else should try to handle this url.  Return None if you can't\n        but another Handler might.\n        \"\"\"\n        m = req.get_method()\n        if (not (code in (301, 302, 303, 307, 308) and m in (\"GET\", \"HEAD\")\n            or code in (301, 302, 303) and m == \"POST\")):\n            raise HTTPError(req.full_url, code, msg, headers, fp)\n\n        # Strictly (according to RFC 2616), 301 or 302 in response to\n        # a POST MUST NOT cause a redirection without confirmation\n        # from the user (of urllib.request, in this case).  In practice,\n        # essentially all clients do redirect in this case, so we do\n        # the same.\n\n        # Be conciliant with URIs containing a space.  This is mainly\n        # redundant with the more complete encoding done in http_error_302(),\n        # but it is kept for compatibility with other callers.\n        newurl = newurl.replace(' ', '%20')\n\n        CONTENT_HEADERS = (\"content-length\", \"content-type\")\n        newheaders = {k: v for k, v in req.headers.items()\n                      if k.lower() not in CONTENT_HEADERS}\n        return Request(newurl,\n                       headers=newheaders,\n                       origin_req_host=req.origin_req_host,\n                       unverifiable=True)\n\n    # Implementation note: To avoid the server sending us into an\n    # infinite loop, the request object needs to track what URLs we\n    # have already seen.  Do this by adding a handler-specific\n    # attribute to the Request object.\n",
+  "get_method_original": "    def get_method(self):\n        \"\"\"Return a string indicating the HTTP request method.\"\"\"\n        default_method = \"POST\" if self.data is not None else \"GET\"\n        return getattr(self, 'method', default_method)\n",
+  "conclusion": "The actual stdlib redirect constructor omits method, yielding GET for a no-data Request. The v1 local HEAD-only guard rejected it before following the redirect. This is a wrapper/stdlib compatibility failure, not evidence of HTTP authorization refusal or expired credentials.",
+  "minimal_fix": "After the standard redirect_request returns a non-None Request, set only its method='HEAD' before retaining the existing HEAD assertion. Preserve normal URL/header construction, endpoint whitelist, deadline, capture, and no-retry rules."
+}

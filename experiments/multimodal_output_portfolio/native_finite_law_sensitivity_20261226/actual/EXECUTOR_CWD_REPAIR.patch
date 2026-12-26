@@ -1,0 +1,54 @@
+--- r1.py
++++ r2.py
+@@ -1,7 +1,7 @@
+ import hashlib,json,os,pathlib,re,signal,subprocess,sys,time,traceback,zipfile
+ root=pathlib.Path("/home/qian-qi/HeptaRuntimeTasks/ndu-native-law-sensitivity-20261226-v1")
+ work=root/"candidate"/"validation"
+-out=root/"first_native_validation_q1";out.mkdir(exist_ok=False)
++out=root/"first_native_validation_q2_cwd_repaired";out.mkdir(exist_ok=False)
+ manifest_path=root/"SOURCE_MANIFEST.json"
+ expected_manifest="bf4f6ea97b1251afa5084196bd13a24d9e40783f900723cac1e67498aacf3f3f"
+ def sha(b):return hashlib.sha256(b).hexdigest()
+@@ -20,7 +20,7 @@
+ def save(name,obj):return put(out/name,json.dumps(obj,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+ def file_record(path):b=path.read_bytes();return {"bytes":len(b),"sha256":sha(b)}
+ started=time.monotonic()
+-record={"schema":"hepta.ndu.native-sensitivity.actual-validation.v1","status":"FAILED","new_tests_planned":10,"old_25_tests_execution":0,"automatic_retries":0,"source_manifest_sha256":expected_manifest,"commands":[],"scope":"isolated numeric Rust closure; not full workspace CI, no model/bank/consumer/ref changes"}
++record={"schema":"hepta.ndu.native-sensitivity.actual-validation.v2","preserved_previous_failure":"first_native_validation_q1","status":"FAILED","new_tests_planned":10,"old_25_tests_execution":0,"automatic_retries":0,"source_manifest_sha256":expected_manifest,"commands":[],"scope":"isolated numeric Rust closure; not full workspace CI, no model/bank/consumer/ref changes"}
+ error=None;code=1
+ try:
+  mb=manifest_path.read_bytes()
+@@ -33,19 +33,19 @@
+  put(out/"SOURCE_MANIFEST.original.json",mb)
+  save("ADMISSION.json",{"source_members":len(mf["files"]),"cwd":str(work),"absolute_close_tolerance":2e-12,"max_elapsed_command_seconds":120,"normal_timeout_seconds":150,"env_keys":["PATH","CARGO_NET_OFFLINE","CARGO_BUILD_JOBS","NEXTEST_PROFILE","RUST_MIN_STACK"],"old_tests_filtered":True,"all_result_debug_written_before_assert":True,"planned_output_bytes":16777216,"python":sys.version,"executable":sys.executable})
+  commands=[
+-  ("compile",["/home/qian-qi/.cargo/bin/cargo","test","--offline","-p","codex-hepta-ndu-finite-law-sensitivity-check","--lib","--no-run"]),
+-  ("test",["/home/qian-qi/.cargo/bin/just","test","--offline","-p","codex-hepta-ndu-finite-law-sensitivity-check","-E","test(finite_law_sensitivity::tests::)","--success-output","immediate"]),
++  ("compile",["/home/qian-qi/.cargo/bin/cargo","test","--offline","-p","codex-hepta-ndu-finite-law-sensitivity-check","--lib","--no-run"],work/"codex-rs"),
++  ("test",["/home/qian-qi/.cargo/bin/just","test","--offline","-p","codex-hepta-ndu-finite-law-sensitivity-check","-E","test(finite_law_sensitivity::tests::)","--success-output","immediate"],work),
+  ]
+- for name,argv in commands:
++ for name,argv,command_cwd in commands:
+   remaining=120-(time.monotonic()-started)
+   if remaining<=0:raise TimeoutError("command admission deadline")
+-  save(name+".REQUEST.json",{"argv":argv,"cwd":str(work),"timeout_remaining_seconds":remaining,"role":name,"no_numerical_retry":True})
++  save(name+".REQUEST.json",{"argv":argv,"cwd":str(command_cwd),"timeout_remaining_seconds":remaining,"role":name,"no_numerical_retry":True})
+   start=time.monotonic()
+   timeout=False;command_error=None;returncode=None
+   try:
+    with (out/(name+".stdout")).open("xb") as so,(out/(name+".stderr")).open("xb") as se:
+     try:
+-     child=subprocess.Popen(argv,cwd=work,stdout=so,stderr=se,start_new_session=True)
++     child=subprocess.Popen(argv,cwd=command_cwd,stdout=so,stderr=se,start_new_session=True)
+      try:
+       returncode=child.wait(timeout=remaining)
+      except subprocess.TimeoutExpired:
+@@ -90,7 +90,7 @@
+  files=[p for p in sorted(out.rglob("*")) if p.is_file()]
+  fmanifest={str(p.relative_to(out)):file_record(p) for p in files}
+  save("FILE_MANIFEST.json",{"files":fmanifest})
+- zpath=root/"first_native_validation_q1.original.zip"
++ zpath=root/"first_native_validation_q2_cwd_repaired.original.zip"
+  with zipfile.ZipFile(zpath,"x",zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+   for p in files+[out/"FILE_MANIFEST.json"]:z.write(p,str(p.relative_to(out)))
+  with zipfile.ZipFile(zpath) as z:

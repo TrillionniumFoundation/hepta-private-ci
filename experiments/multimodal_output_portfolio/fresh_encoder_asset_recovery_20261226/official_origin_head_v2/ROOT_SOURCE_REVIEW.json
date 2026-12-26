@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.model-official-head.root-v2-source-review.v1",
+  "previous_commit": "1ac251d50a278a1ae10df40a95e1f77a715d830a",
+  "source_manifest": "08e48844335900ceb0c2508c69451c44c0d4095d6c90385e4908ff4b76181eff",
+  "source_files": 9,
+  "byte_identical_files": 5,
+  "only_python_change": "Assign redirected.method='HEAD' on the normal returned non-None Request before the unchanged HEAD-only assertion.",
+  "old_failure": {
+    "job": "1a2b342dfbb-d253-3180a",
+    "actual_official_HEAD_responses": 1,
+    "status": 302,
+    "GET": 0,
+    "retry": 0,
+    "guard_failed_before_following_redirect": true,
+    "private_originals_not_read": true,
+    "public_originals_verified": 16,
+    "old_source_members_verified": 9
+  },
+  "unchanged_controls": [
+    "fixed official revision",
+    "same allowed asset path/ETag/extent",
+    "privacy",
+    "60s work/90s normal/25s socket",
+    "zero GET and retry",
+    "old403 preserved",
+    "HEAD success does not authorize download"
+  ],
+  "actual_execution_pending": true
+}

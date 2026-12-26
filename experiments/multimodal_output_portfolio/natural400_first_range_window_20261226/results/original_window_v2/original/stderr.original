@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v2/first_window_v2/source/run_range_window.py", line 265, in <module>
+    if __name__=="__main__":raise SystemExit(main())
+                                             ^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v2/first_window_v2/source/run_range_window.py", line 264, in main
+    return child(args,originals,io,pub_raw,pub,binding_raw) if args.child else outer(args,originals,io,pub_raw,pub,binding_raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v2/first_window_v2/source/run_range_window.py", line 151, in child
+    if primary is not None:raise primary
+                           ^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v2/first_window_v2/source/run_range_window.py", line 121, in child
+    native_after=verify_native(env["codec_environment"],out,"AFTER")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v2/first_window_v2/source/range_runtime.py", line 70, in verify_native
+    raise ValueError("Unbound actual system native file")
+ValueError: Unbound actual system native file
+Additional output finalization: RuntimeError('Phase did not finish successfully')

@@ -1,0 +1,48 @@
+{
+  "automatic_retries": 0,
+  "commands": [
+    {
+      "error": null,
+      "name": "compile",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 899,
+        "sha256": "3baba3ec36c520dfa4b36374215bb146b182692735b30fba87a9c7a1062810a8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout": false,
+      "wall_seconds": 11.660743714001
+    },
+    {
+      "error": null,
+      "name": "test",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 65457,
+        "sha256": "24f19196272e25061c4185f942d24bb4c6d20186657174ac275e48e733b526a7"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout": false,
+      "wall_seconds": 0.40915313599907677
+    }
+  ],
+  "error": {
+    "message": "actual PASS names do not match ten frozen derivative tests: []",
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 70, in <module>\nAssertionError: actual PASS names do not match ten frozen derivative tests: []\n",
+    "type": "AssertionError"
+  },
+  "exit_code": 1,
+  "new_tests_planned": 10,
+  "old_25_tests_execution": 0,
+  "preserved_previous_failure": "first_native_validation_q1",
+  "schema": "hepta.ndu.native-sensitivity.actual-validation.v2",
+  "scope": "isolated numeric Rust closure; not full workspace CI, no model/bank/consumer/ref changes",
+  "source_manifest_sha256": "bf4f6ea97b1251afa5084196bd13a24d9e40783f900723cac1e67498aacf3f3f",
+  "status": "FAILED"
+}
