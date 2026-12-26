@@ -1,0 +1,176 @@
+hia-asm.v1 hepta.hia.program.v8 trial_temporal_half_v1
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf,work:mutbuf)
+  size:usize = buffer.len(input)
+  lo:usize = const() {"value":1}
+  hi:usize = const() {"value":256}
+  valid_lo:bool = compare.ge(size,lo)
+  valid_hi:bool = compare.le(size,hi)
+  valid:bool = bool.and(valid_lo,valid_hi)
+  branch valid rooms(input,output,work,size) failed()
+block rooms(ri:readbuf,ro:mutbuf,rw:mutbuf,rn:usize)
+  need:usize = int.add.wrap(rn,rn)
+  cap:usize = buffer.len(ro)
+  spare:usize = buffer.len(rw)
+  minimum:usize = const() {"value":64}
+  enough:bool = compare.ge(cap,need)
+  scratch:bool = compare.ge(spare,minimum)
+  room:bool = bool.and(enough,scratch)
+  begin:usize = const() {"value":0}
+  branch room scan(ri,ro,rw,rn,begin) failed()
+block scan(si:readbuf,so:mutbuf,sw:mutbuf,sn:usize,sx:usize)
+  letter:u8 = buffer.load(si,sx)
+  top:u8 = const() {"value":16}
+  legal:bool = compare.le(letter,top)
+  advance:usize = const() {"value":1}
+  next:usize = int.add.wrap(sx,advance)
+  branch legal checked(si,so,sw,sn,next) failed()
+block checked(ci:readbuf,co:mutbuf,cw:mutbuf,cn:usize,cx:usize)
+  scanned:bool = compare.eq(cn,cx)
+  origin:usize = const() {"value":0}
+  branch scanned clear(ci,co,cw,cn,origin) scan(ci,co,cw,cn,cx)
+block clear(zi:readbuf,zo:mutbuf,zw:mutbuf,zn:usize,zx:usize)
+  zero:u8 = const() {"value":0}
+  _ = buffer.store(zw,zx,zero)
+  inc:usize = const() {"value":1}
+  nz:usize = int.add.wrap(zx,inc)
+  end:usize = const() {"value":64}
+  done:bool = compare.eq(nz,end)
+  reset:usize = const() {"value":0}
+  branch done step(zi,zo,zw,zn,reset) clear(zi,zo,zw,zn,nz)
+block step(ti:readbuf,to:mutbuf,tw:mutbuf,tn:usize,tx:usize)
+  sym:u8 = buffer.load(ti,tx)
+  symbol:usize = int.cast(sym) {"mode":"wrap"}
+  mask:u64 = call(tw,symbol) {"function":"transition"}
+  left:usize = int.add.wrap(tx,tx)
+  unit:usize = const() {"value":1}
+  right:usize = int.add.wrap(left,unit)
+  low:u8 = int.cast(mask) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  upper:u64 = int.shr.checked(mask,bits)
+  high:u8 = int.cast(upper) {"mode":"wrap"}
+  _ = buffer.store(to,left,low)
+  _ = buffer.store(to,right,high)
+  successor:usize = int.add.wrap(tx,unit)
+  reached:bool = compare.eq(successor,tn)
+  branch reached finish() step(ti,to,tw,tn,successor)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block failed()
+  error:u32 = const() {"value":1}
+  ret(error)
+end
+
+fn transition(memory:mutbuf, code:usize) -> (u64) effects(read,write,trap) entry(first)
+block first(memory:mutbuf, code:usize)
+  empty:u64 = const() {"value":0}
+  base:usize = const() {"value":0}
+  jump loop(memory,code,base,empty,empty,empty)
+block loop(lm:mutbuf,lc:usize,lx:usize,a:u64,b:u64,c:u64)
+  stride:usize = const() {"value":4}
+  offset:usize = int.mul.wrap(lx,stride)
+  same:bool = compare.eq(lx,lc)
+  score:u64 = call(lm,offset,same) {"function":"update"}
+  rank:u64 = call(score,lx) {"function":"priority"}
+  unit:usize = const() {"value":1}
+  next:usize = int.add.wrap(lx,unit)
+  first_place:bool = compare.gt(rank,a)
+  branch first_place decide(lm,lc,next,rank,a,b) second(lm,lc,next,rank,a,b,c)
+block second(sm:mutbuf,sc:usize,sx:usize,sr:u64,sa:u64,sb:u64,sd:u64)
+  higher:bool = compare.gt(sr,sb)
+  branch higher decide(sm,sc,sx,sa,sr,sb) third(sm,sc,sx,sr,sa,sb,sd)
+block third(tm:mutbuf,tc:usize,tx:usize,tr:u64,ta:u64,tb:u64,td:u64)
+  last:bool = compare.gt(tr,td)
+  branch last decide(tm,tc,tx,ta,tb,tr) decide(tm,tc,tx,ta,tb,td)
+block decide(dm:mutbuf,dc:usize,dx:usize,da:u64,db:u64,dd:u64)
+  dim:usize = const() {"value":16}
+  done:bool = compare.eq(dx,dim)
+  branch done emit(da,db,dd) loop(dm,dc,dx,da,db,dd)
+block emit(x:u64,y:u64,z:u64)
+  xy:u64 = bit.or(x,y)
+  xyz:u64 = bit.or(xy,z)
+  bound:u64 = const() {"value":65535}
+  active:u64 = bit.and(xyz,bound)
+  ret(active)
+end
+
+fn priority(amount:u64,index:usize) -> (u64) effects(trap) entry(initial)
+block initial(amount:u64,index:usize)
+  zero:u64 = const() {"value":0}
+  positive:bool = compare.gt(amount,zero)
+  branch positive pack(amount,index) none(zero)
+block pack(magnitude:u64,column:usize)
+  j:u64 = int.cast(column) {"mode":"wrap"}
+  one:u64 = const() {"value":1}
+  flag:u64 = int.shl.checked(one,j)
+  width:u64 = const() {"value":16}
+  inverse:u64 = int.sub.wrap(width,j)
+  tie:u64 = int.shl.checked(inverse,width)
+  low:u64 = bit.or(tie,flag)
+  shift:u64 = const() {"value":32}
+  high:u64 = int.shl.checked(magnitude,shift)
+  result:u64 = bit.or(low,high)
+  ret(result)
+block none(empty:u64)
+  ret(empty)
+end
+
+fn update(state:mutbuf,offset:usize,driven:bool) -> (u64) effects(read,write,trap) entry(start)
+block start(state:mutbuf,offset:usize,driven:bool)
+  old:u64 = call(state,offset) {"function":"load32"}
+  three:u64 = const() {"value":3}
+  remainder:u64 = bit.and(old,three)
+  one:u64 = const() {"value":1}
+  half:u64 = int.shr.checked(old,one)
+  higher:u64 = int.add.wrap(half,one)
+  up:bool = compare.eq(remainder,three)
+  branch up decayed(state,offset,driven,higher) decayed(state,offset,driven,half)
+block decayed(buf:mutbuf,pos:usize,drive:bool,history:u64)
+  q:u64 = const() {"value":16777216}
+  raised:u64 = int.add.wrap(history,q)
+  branch drive save(buf,pos,raised) save(buf,pos,history)
+block save(dst:mutbuf,where:usize,value:u64)
+  done:u32 = call(dst,where,value) {"function":"save32"}
+  ret(value)
+end
+
+fn load32(source:mutbuf,at:usize) -> (u64) effects(read,trap) entry(begin)
+block begin(source:mutbuf,at:usize)
+  zero:u64 = const() {"value":0}
+  jump read(source,at,zero,zero)
+block read(memory:mutbuf,addr:usize,shift:u64,current:u64)
+  raw:u8 = buffer.load(memory,addr)
+  wide:u64 = int.cast(raw) {"mode":"wrap"}
+  up:u64 = int.shl.checked(wide,shift)
+  combined:u64 = bit.or(current,up)
+  byte:u64 = const() {"value":8}
+  delta:usize = const() {"value":1}
+  after:u64 = int.add.wrap(shift,byte)
+  next:usize = int.add.wrap(addr,delta)
+  bits:u64 = const() {"value":32}
+  last:bool = compare.eq(after,bits)
+  branch last done(combined) read(memory,next,after,combined)
+block done(value:u64)
+  ret(value)
+end
+
+fn save32(target:mutbuf,at:usize,word:u64) -> (u32) effects(write,trap) entry(begin)
+block begin(target:mutbuf,at:usize,word:u64)
+  four:usize = const() {"value":4}
+  jump store(target,at,word,four)
+block store(memory:mutbuf,addr:usize,remaining:u64,left:usize)
+  byte:u8 = int.cast(remaining) {"mode":"wrap"}
+  _ = buffer.store(memory,addr,byte)
+  shift:u64 = const() {"value":8}
+  rest:u64 = int.shr.checked(remaining,shift)
+  one:usize = const() {"value":1}
+  count:usize = int.sub.wrap(left,one)
+  next:usize = int.add.wrap(addr,one)
+  zero:usize = const() {"value":0}
+  complete:bool = compare.eq(count,zero)
+  branch complete done() store(memory,next,rest,count)
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
