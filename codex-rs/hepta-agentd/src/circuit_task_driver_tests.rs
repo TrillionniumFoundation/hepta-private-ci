@@ -31,6 +31,9 @@ use crate::circuit_cell::tests::support::scope;
 use crate::circuit_cell_operation_id_v1;
 use crate::circuit_cell_scope_digest_v1;
 
+#[path = "circuit_task_data_tests.rs"]
+mod retained_data_tests;
+
 #[derive(Default)]
 struct Inputs {
     retained: BTreeMap<u64, CellStepInputV1>,
@@ -280,21 +283,26 @@ async fn delayed_feedback_waits_without_appending_empty_scheduling_events() {
     let clock = Arc::new(AtomicU64::new(/*v*/ 20));
     let store = driver.store.clone();
     let advance_clock = async {
-        loop {
-            if checked(store.bounded_circuit_committed_trace("run-1").await)
-                .is_some_and(|trace| !trace.completions().is_empty())
+        let waiting = loop {
+            if let Some(trace) = checked(store.bounded_circuit_committed_trace("run-1").await)
+                && !trace.completions().is_empty()
             {
-                // Advance the injected Circuit clock only after the real
-                // completion schedules feedback and its delay has elapsed.
-                tokio::time::sleep(Duration::from_millis(feedback_delay_ms)).await;
-                clock.store(20 + feedback_delay_ms, Ordering::SeqCst);
-                break;
+                break trace;
             }
-            tokio::time::sleep(Duration::from_millis(/*millis*/ 1)).await;
-        }
+            tokio::time::sleep(Duration::from_millis(1)).await;
+        };
+        assert_eq!(waiting.run().outcome(), None);
+        // Hold the injected Circuit clock at t=20 after the actual completion.
+        // Real host storage latency must not consume this fixture's authority.
+        tokio::time::sleep(Duration::from_millis(feedback_delay_ms)).await;
+        assert_eq!(
+            checked(store.bounded_circuit_committed_trace("run-1").await),
+            Some(waiting)
+        );
+        clock.store(20 + feedback_delay_ms, Ordering::SeqCst);
     };
     let started = Instant::now();
-    let receipt = {
+    let receipt = tokio::time::timeout(Duration::from_secs(2), async {
         let drive = driver.execute(&request, CircuitTaskModeV1::Drive, || {
             Ok(CircuitCellTimeV1 {
                 circuit_millis: clock.load(Ordering::SeqCst),
@@ -306,7 +314,9 @@ async fn delayed_feedback_waits_without_appending_empty_scheduling_events() {
             result = &mut drive => result,
             () = advance_clock => drive.await,
         })
-    };
+    })
+    .await
+    .expect("the original completion must wait for its delayed feedback");
     assert_eq!(
         receipt.trace().run().outcome(),
         Some(CircuitExitV2::Succeeded)
