@@ -246,3 +246,483 @@
 -    return dict(root=stamp(a), commands=stamp(b), top=sorted(top), names=sorted(commands))
  
 -def canonical(value):
+-    return (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)+"\n").encode()
++def sync(fd):
++    need(IO["fsyncs"] < LIMITS["fsyncs"], "fsync_cap")
++    IO["fsyncs"] += 1
++    os.fsync(fd)
+ 
++
++def names(fd, cap):
++    clock(FINAL)
++    need(IO["listings"] < LIMITS["listings"], "directory_listing_cap")
++    IO["listings"] += 1
++    result = os.listdir(fd)
++    need(len(result) <= cap and len(result) == len(set(result)), "bounded_directory_entries")
++    return sorted(result)
++
++
++def absent(name, parent):
++    try:
++        stated(name, parent)
++    except FileNotFoundError:
++        return
++    raise ValueError("create_only_target_exists:" + name)
++
++
++def ordinary(fd):
++    need(stat.S_ISDIR(os.fstat(fd).st_mode), "ordinary_directory_fd")
++
++
++def read_chunk(fd, request, deadline):
++    clock(deadline)
++    need(0 < request <= 1048576 and IO["read_calls"] < LIMITS["read_calls"]
++         and IO["read_requested_bytes"] + request <= LIMITS["read_requested_bytes"],
++         "reserved_requested_read_cap")
++    IO["read_calls"] += 1
++    IO["read_requested_bytes"] += request
++    raw = os.read(fd, request)
++    IO["read_returned_bytes"] += len(raw)
++    return raw
++
++
++def read_file(parent, name, expected, deadline, keep=False, consume=None):
++    clock(deadline)
++    before = stated(name, parent)
++    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
++         and before.st_size == expected["bytes"], "exact_single_link_original")
++    fd, primary, total = None, None, 0
++    digest, crc, pieces = hashlib.sha256(), 0, []
++    try:
++        fd = opened(name, os.O_RDONLY, parent)
++        need(stamp(os.fstat(fd)) == stamp(before), "held_original_identity")
++        while True:
++            raw = read_chunk(fd, min(1048576, before.st_size-total+1), deadline)
++            total += len(raw)
++            need(total <= before.st_size, "original_not_growing")
++            if not raw:
++                break
++            digest.update(raw)
++            crc = zlib.crc32(raw, crc)
++            if keep:
++                pieces.append(raw)
++            if consume is not None:
++                consume(raw)
++        actual = dict(bytes=total, sha256=digest.hexdigest())
++        need(actual == expected and stamp(os.fstat(fd)) == stamp(before),
++             "whole_original_bytes_and_open_metadata")
++    except BaseException as exc:
++        primary = exc
++    primary = close(fd, primary)
++    if primary is not None:
++        raise primary
++    need(stamp(stated(name, parent)) == stamp(before), "original_path_metadata_after_close")
++    observed = dict(pin=actual, metadata=stamp(before), crc32=crc & 0xffffffff)
++    return (observed, b"".join(pieces)) if keep else observed
++
++
++def stdin_config():
++    need(sys.executable == "/usr/bin/python3.14" and sys.version_info[:3] == (3, 14, 4)
++         and sys.flags.isolated == sys.flags.no_site == sys.flags.dont_write_bytecode == 1
++         and __debug__ and sys.flags.optimize == 0 and len(sys.argv) == 2
++         and sys.argv[0] == "-c" and hexval(sys.argv[1], 64), "fixed_isolated_entry")
++    buf = bytearray()
++    while True:
++        raw = read_chunk(0, min(65536, LIMITS["stdin_bytes"]+1-len(buf)), WORK)
++        buf.extend(raw)
++        need(len(buf) <= LIMITS["stdin_bytes"], "bounded_whole_stdin")
++        if not raw:
++            break
++    raw = bytes(buf)
++    STATE["input_stdin"] = pin(raw)
++    need(STATE["input_stdin"]["sha256"] == sys.argv[1], "exact_request_config_SHA")
++    c = decode(raw)
++    need(type(c) is dict and set(c) == {"schema", "approved", "transport_source_publication",
++         "original_source_publication", "original_H", "output_manifest", "auxiliary", "limits"}
++         and c["schema"] == "hepta.english384.saved-transport-authority.v1"
++         and c["approved"] is True and hexval(c["transport_source_publication"], 40)
++         and c["original_source_publication"] == SCIENCE_SOURCE and same(c["limits"], LIMITS),
++         "fixed_transport_authority")
++    h = c["original_H"]
++    need(type(h) is dict and set(h) == {"host", "id", "request_digest", "exit_code",
++         "complete", "durable", "terminal", "stdout_eof", "stderr_eof",
++         "cancelled", "timed_out", "terminal_reviewed"}
++         and h["host"] == "rog" and h["id"] == SCIENCE_H
++         and h["request_digest"] == SCIENCE_DIGEST and type(h["exit_code"]) is int
++         and h["exit_code"] == 0 and all(h[k] is True for k in
++           ("complete", "durable", "terminal", "stdout_eof", "stderr_eof", "terminal_reviewed"))
++         and h["cancelled"] is h["timed_out"] is False, "Root_reviewed_original_terminal_H0")
++    expected_pin(c["output_manifest"], LIMITS["original_manifest_bytes"])
++    need(type(c["auxiliary"]) is dict and set(c["auxiliary"]) == set(AUX),
++         "two_fixed_original_retention_files")
++    for value in c["auxiliary"].values():
++        expected_pin(value, LIMITS["auxiliary_each_bytes"])
++    STATE["original_H"] = h
++    return c
++
++
++def open_originals():
++    fd = opened("/", os.O_RDONLY | os.O_DIRECTORY)
++    ordinary(fd)
++    for name in ("dev", "shm", LEAF):
++        nxt = opened(name, os.O_RDONLY | os.O_DIRECTORY, fd)
++        ordinary(nxt)
++        primary = close(fd)
++        fd = nxt
++        if primary is not None:
++            raise primary
++    DIRS["root"] = fd
++    need(stamp(stated(ROOT)) == stamp(os.fstat(fd)), "fixed_root_path_fd")
++    absent(OUTPUT_NAME, fd)
++    old = {}
++    for name in names(fd, 16):
++        st = stated(name, fd)
++        need(stat.S_ISREG(st.st_mode) or stat.S_ISDIR(st.st_mode),
++             "ordinary_preserved_root_entry")
++        old[name] = stamp(st)
++    STATE["old_root_members"] = old
++    for name, key in (("run_v1", "run"), ("transport_v1", "aux")):
++        child = opened(name, os.O_RDONLY | os.O_DIRECTORY, fd)
++        DIRS[key] = child
++        ordinary(child)
++        need(stamp(stated(name, fd)) == stamp(os.fstat(child)), "original_directory_fd")
++
++
++def directory_snapshot():
++    for name, key in (("run_v1", "run"), ("transport_v1", "aux")):
++        need(stamp(stated(name, DIRS["root"])) == stamp(os.fstat(DIRS[key])),
++             "original_directory_path_fd")
++    return dict(run=stamp(os.fstat(DIRS["run"])), auxiliary=stamp(os.fstat(DIRS["aux"])),
++                run_names=names(DIRS["run"], LIMITS["original_files"]))
++
++
++def validate_manifest():
++    observed, raw = read_file(DIRS["run"], MANIFEST_NAME, CONFIG["output_manifest"], WORK, True)
++    mf = decode(raw)
++    need(type(mf) is dict and set(mf) == {"schema", "members", "incomplete_names",
++         "unobserved_names", "result_requires_terminal_H0_and_stdout"}
++         and mf["schema"] == "hepta.english384.reference-outputs.v1"
++         and mf["incomplete_names"] == [] and mf["unobserved_names"] == []
++         and mf["result_requires_terminal_H0_and_stdout"] is True
++         and type(mf["members"]) is dict and "RESULT.json" in mf["members"]
++         and MANIFEST_NAME not in mf["members"], "complete_original_manifest_schema")
++    members = dict(mf["members"])
++    members[MANIFEST_NAME] = CONFIG["output_manifest"]
++    need(1 <= len(members) <= LIMITS["original_files"], "bounded_manifest_member_count")
++    for name, p in members.items():
++        need(type(name) is str and 1 <= len(name) <= 120 and ".." not in name
++             and set(name) <= set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-"),
++             "original_flat_member_name")
++        expected_pin(p, LIMITS["member_bytes"])
++    before = directory_snapshot()
++    need(set(before["run_names"]) == set(members), "entire_original_run_matches_manifest")
++    STATE["original_directories_before"] = before
++    STATE["original_manifest"] = observed
++    records = [(f"run_v1/{name}", "run", name, p) for name, p in members.items()]
++    records += [(f"transport_v1/{name}", "aux", name, CONFIG["auxiliary"][name]) for name in AUX]
++    need(len(records) <= LIMITS["original_files"] and
++         sum(r[3]["bytes"] for r in records) <= LIMITS["originals_bytes"],
++         "all_retained_originals_in_total_count_and_byte_caps")
++    for index, (logical, namespace, name, p) in enumerate(sorted(records)):
++        ORIGINALS.append(dict(logical_name=logical, namespace=namespace, basename=name, pin=p,
++            tar_name=f"members/{index:04d}.bin", before=None, compression_read=None, after=None))
++    need(not CREATED and not STATE["transport_root_created"], "no_writes_before_manifest_admission")
++
++
++def plan_parts():
++    def total(entries):
++        return ((entries + 1024 + 10239) // 10240) * 10240
++    groups, current, size = [], [], 0
++    for row in ORIGINALS:
++        entry = 512 + ((row["pin"]["bytes"]+511)//512)*512
++        if current and total(size+entry) > LIMITS["tar_part_bytes"]:
++            groups.append((current, total(size)))
++            current, size = [], 0
++        need(total(entry) <= LIMITS["tar_part_bytes"], "single_member_tar_fits")
++        row["header_offset"] = size
++        row["data_offset"] = size + 512
++        current.append(row)
++        size += entry
++    if current:
++        groups.append((current, total(size)))
++    need(1 <= len(groups) <= LIMITS["parts"], "bounded_tar_partition")
++    for i, (rows, count) in enumerate(groups):
++        for row in rows:
++            row["part"] = f"ORIGINALS_{i:04d}.tar.gz"
++        PARTS.append(dict(name=f"ORIGINALS_{i:04d}.tar.gz",
++            expected_tar_bytes=count, members=[r["logical_name"] for r in rows],
++            created=False, complete=False, gzip_pin=None, tar_pin=None, tar_crc32=None,
++            gzip_metadata=None, verification=None))
++    return groups
++
++
++def preserve_root():
++    need(stamp(stated(ROOT)) == stamp(os.fstat(DIRS["root"])), "same_root_path_fd")
++    old = STATE["old_root_members"]
++    wanted = set(old) | ({OUTPUT_NAME} if STATE["transport_root_created"] else set())
++    need(set(names(DIRS["root"], 17)) == wanted, "only_one_new_transport_root_entry")
++    for name, before in old.items():
++        need(stamp(stated(name, DIRS["root"])) == before, "original_root_member_metadata_unchanged")
++
++
++def create_transport():
++    preserve_root()
++    clock(WORK)
++    max_tar = sum(p["expected_tar_bytes"] for p in PARTS)
++    reserve = min(LIMITS["gzip_total_bytes"], max_tar + len(PARTS)*1048576)
++    reserve += LIMITS["map_bytes"] + LIMITS["result_bytes"] + LIMITS["manifest_bytes"]
++    v = os.fstatvfs(DIRS["root"])
++    free = v.f_bavail * v.f_frsize
++    STATE["space_before"] = dict(available=free, transport_write_reservation=reserve,
++                                extra_margin=16777216)
++    need(free >= reserve + 16777216, "separate_transport_capacity_reservation")
++    absent(OUTPUT_NAME, DIRS["root"])
++    os.mkdir(OUTPUT_NAME, mode=0o700, dir_fd=DIRS["root"])
++    STATE["transport_root_created"] = True
++    sync(DIRS["root"])
++    fd = opened(OUTPUT_NAME, os.O_RDONLY | os.O_DIRECTORY, DIRS["root"])
++    DIRS["out"] = fd
++    ordinary(fd)
++    need(stat.S_IMODE(os.fstat(fd).st_mode) == 0o700 and not names(fd, 16),
++         "new_owned_empty_transport_directory")
++    STATE["transport_identity"] = stamp(os.fstat(fd))[:6]
++
++
++def output_write(fd, raw, row, deadline):
++    need(type(raw) is bytes, "byte_only_output")
++    cursor = 0
++    while cursor < len(raw):
++        clock(deadline)
++        need(IO["write_calls"] < LIMITS["write_calls"]
++             and IO["write_bytes"] + len(raw)-cursor <= LIMITS["write_bytes"],
++             "reserved_transport_write_cap")
++        IO["write_calls"] += 1
++        count = os.write(fd, raw[cursor:cursor+1048576])
++        need(0 < count <= min(1048576, len(raw)-cursor), "write_progress")
++        part = raw[cursor:cursor+count]
++        row["_hash"].update(part)
++        cursor += count
++        row["written"] += count
++        IO["write_bytes"] += count
++
++
++class Sink:
++    def __init__(self, fd, row):
++        self.fd, self.row = fd, row
++    def write(self, raw):
++        global GZIP_TOTAL
++        raw = bytes(raw)
++        need(self.row["written"] + len(raw) <= self.row["compressed_cap"]
++             and GZIP_TOTAL + len(raw) <= LIMITS["gzip_total_bytes"], "compressed_byte_caps")
++        before = self.row["written"]
++        try:
++            output_write(self.fd, raw, self.row, WORK)
++        finally:
++            GZIP_TOTAL += self.row["written"] - before
++        return len(raw)
++    def flush(self):
++        pass
++
++
++def make_header(row):
++    info = tarfile.TarInfo(row["tar_name"])
++    info.size, info.mode = row["pin"]["bytes"], 0o600
++    info.uid = info.gid = info.mtime = 0
++    info.uname = info.gname = ""
++    raw = info.tobuf(format=tarfile.USTAR_FORMAT, encoding="ascii", errors="strict")
++    need(len(raw) == 512, "one_fixed_USTAR_header")
++    return raw
++
++
++def make_part(part, members):
++    name = part["name"]
++    need(name not in CREATED, "one_output_attempt")
++    row = dict(name=name, created=False, complete=False, written=0, pin=None,
++               metadata=None, compressed_cap=min(LIMITS["gzip_part_bytes"],
++                   part["expected_tar_bytes"]+1048576), _hash=hashlib.sha256())
++    CREATED[name] = row
++    fd, gz, primary = None, None, None
++    digest, crc, total = hashlib.sha256(), 0, 0
++    def feed(raw):
++        nonlocal crc, total
++        clock(WORK)
++        need(IO["gzip_feed_calls"] < LIMITS["gzip_feed_calls"]
++             and total + len(raw) <= part["expected_tar_bytes"], "tar_feed_cap")
++        IO["gzip_feed_calls"] += 1
++        IO["gzip_feed_bytes"] += len(raw)
++        need(gz.write(raw) == len(raw), "complete_gzip_feed")
++        total += len(raw)
++        digest.update(raw)
++        crc = zlib.crc32(raw, crc)
++    try:
++        absent(name, DIRS["out"])
++        fd = opened(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, DIRS["out"])
++        row["created"] = part["created"] = True
++        IO["gzip_open_attempts"] += 1
++        gz = gzip.GzipFile(filename="", fileobj=Sink(fd, row), mode="wb",
++                           compresslevel=6, mtime=0)
++        for member in members:
++            need(total == member["header_offset"], "fixed_tar_header_offset")
++            feed(make_header(member))
++            observed = read_file(DIRS[member["namespace"]], member["basename"],
++                                 member["pin"], WORK, consume=feed)
++            member["compression_read"] = observed
++            need(same(observed, member["before"]), "compression_reads_same_original")
++            padding = (-member["pin"]["bytes"]) % 512
++            if padding:
++                feed(b"\0" * padding)
++        feed(b"\0" * (part["expected_tar_bytes"]-total))
++        need(total == part["expected_tar_bytes"], "exact_planned_tar_size")
++    except BaseException as exc:
++        primary = exc
++        fail(exc, "compress:"+name)
++    if gz is not None:
++        IO["gzip_close_attempts"] += 1
++        try:
++            gz.close()
++            IO["gzip_close_returns"] += 1
++        except BaseException as exc:
++            fail(exc, "gzip_close:"+name)
++            if primary is None:
++                primary = exc
++    if fd is not None:
++        try:
++            sync(fd)
++        except BaseException as exc:
++            fail(exc, "gzip_fsync:"+name)
++            if primary is None:
++                primary = exc
++    primary = close(fd, primary)
++    row["pin"] = dict(bytes=row["written"], sha256=row["_hash"].hexdigest())
++    del row["_hash"]
++    part["gzip_pin"] = row["pin"]
++    if primary is not None:
++        raise primary
++    sync(DIRS["out"])
++    part["tar_pin"] = dict(bytes=total, sha256=digest.hexdigest())
++    part["tar_crc32"] = crc & 0xffffffff
++    verify_part(part, row)
++
++
++def verify_part(part, row):
++    decoder = zlib.decompressobj(31)
++    digest, crc, total = hashlib.sha256(), 0, 0
++    def consume(raw):
++        nonlocal crc, total
++        pending = raw
++        while True:
++            clock(WORK)
++            need(IO["inflate_calls"] < LIMITS["inflate_calls"], "inflate_call_cap")
++            IO["inflate_calls"] += 1
++            old = len(pending)
++            plain = decoder.decompress(pending, 65536)
++            pending = decoder.unconsumed_tail
++            need(not decoder.unused_data and (not old or plain or len(pending) < old),
++                 "one_gzip_member_no_trailing_data_and_progress")
++            total += len(plain)
++            IO["inflated_bytes"] += len(plain)
++            need(total <= part["expected_tar_bytes"]
++                 and IO["inflated_bytes"] <= LIMITS["inflated_bytes"], "bounded_gunzip_output")
++            digest.update(plain)
++            crc = zlib.crc32(plain, crc)
++            if not pending and len(plain) < 65536:
++                break
++    observed = read_file(DIRS["out"], part["name"], part["gzip_pin"], WORK, consume=consume)
++    need(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail
++         and dict(bytes=total, sha256=digest.hexdigest()) == part["tar_pin"]
++         and (crc & 0xffffffff) == part["tar_crc32"],
++         "gzip_CRC_EOF_and_full_uncompressed_tar_pin")
++    part["gzip_metadata"] = observed["metadata"]
++    part["verification"] = dict(gzip_full_readback=observed,
++        tar_bytes=total, tar_sha256=digest.hexdigest(), tar_crc32=crc & 0xffffffff,
++        gzip_CRC_and_ISIZE_accepted=True, single_member=True)
++    part["complete"] = row["complete"] = True
++    row["metadata"] = observed["metadata"]
++
++
++def put(name, value, cap):
++    raw = canonical(value)
++    need(len(raw) <= cap and name not in CREATED, "bounded_fresh_terminal_artifact")
++    row = dict(name=name, created=False, complete=False, written=0,
++               pin=pin(raw), metadata=None, _hash=hashlib.sha256())
++    CREATED[name] = row
++    fd, primary = None, None
++    try:
++        absent(name, DIRS["out"])
++        fd = opened(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, DIRS["out"])
++        row["created"] = True
++        output_write(fd, raw, row, FINAL)
++        sync(fd)
++    except BaseException as exc:
++        primary = exc
++    primary = close(fd, primary)
++    actual = dict(bytes=row["written"], sha256=row["_hash"].hexdigest())
++    del row["_hash"]
++    if primary is not None:
++        raise primary
++    need(actual == row["pin"], "terminal_whole_write")
++    sync(DIRS["out"])
++    observed = read_file(DIRS["out"], name, row["pin"], FINAL)
++    row["metadata"] = observed["metadata"]
++    row["complete"] = True
++    return row["pin"]
++
++
++def check_originals_after():
++    STATE["stage"] = "originals_after"
++    for row in ORIGINALS:
++        observed = read_file(DIRS[row["namespace"]], row["basename"], row["pin"], FINAL)
++        row["after"] = observed
++        need(same(observed, row["before"]), "original_full_bytes_and_metadata_first_last")
++    STATE["original_directories_after"] = directory_snapshot()
++    need(same(STATE["original_directories_before"], STATE["original_directories_after"]),
++         "original_run_and_aux_directories_unchanged")
++    preserve_root()
++    STATE["original_files_unchanged"] = True
++
++
++def close_all():
++    for fd in list(LIVE):
++        exc = close(fd)
++        if exc is not None:
++            fail(exc, "final_close")
++
++
+ def main():
+-    need(len(sys.argv) == 5 and sys.argv[1] == "--source-freeze-sha256" and
+-         sys.argv[3] == "--authority-sha256", "fixed_arguments")
+-    need(sys.flags.isolated == sys.flags.no_site == sys.flags.dont_write_bytecode == 1 and
+-         Path(sys.executable).resolve() == PYTHON and
+-         Path(__file__).resolve() == SOURCE/"pack_saved_pen.py" and
+-         ROOT.resolve(strict=True) == ROOT and SOURCE.resolve(strict=True) == SOURCE and
+-         not os.path.lexists(OUTPUT), "isolated_fixed_roots")
+-    os.umask(0o077)
+-    fr, ar = boot(SOURCE/"SOURCE_FREEZE.json", 65536), boot(AUTH, 65536)
+-    need(pin(fr)["sha256"] == sys.argv[2] and pin(ar)["sha256"] == sys.argv[4],
+-         "exact_Root_freeze_AUTH")
+-    freeze, auth = json.loads(fr), json.loads(ar)
+-    expected_auth = {"schema", "approved", "source_freeze", "source_root", "output_root",
+-                     "input_root", "limits", "source_publication", "original_publication",
+-                     "original_H", "original_exit_code", "model_replay_allowed"}
+-    need(set(auth) == expected_auth and auth["schema"] == "hepta.pen-receipt-pack-authority.v1" and
+-         auth["approved"] is True and auth["source_freeze"] == pin(fr) and
+-         auth["source_root"] == str(SOURCE) and auth["output_root"] == str(OUTPUT) and
+-         auth["input_root"] == str(INPUT) and auth["limits"] == LIMITS and
+-         auth["original_publication"] == "ecc891fb6f40b240c5f437f3d458370053d4f251" and
+-         auth["original_H"] == "1a2b1adfb7d-d253-2e25b" and
+-         auth["original_exit_code"] == 1 and auth["model_replay_allowed"] is False and
+-         type(auth["source_publication"]) is str and len(auth["source_publication"]) == 40 and
+-         set(auth["source_publication"]) <= set("0123456789abcdef"), "exact_read_only_authority")
+-    need(freeze["schema"] == "hepta.pen-receipt-pack-freeze.v1" and
+-         freeze["source_root"] == str(SOURCE) and len(freeze["files"]) == 11 and
+-         all("/" not in n and "\\" not in n and n not in ("", ".", "..", "SOURCE_FREEZE.json")
+-             for n in freeze["files"]) and
+-         bounded_names(SOURCE, 12) == set(freeze["files"]) | {"SOURCE_FREEZE.json"} and
+-         freeze["files"]["byte_inputs.py"] == BIO_PIN, "fixed_eleven_source_payloads")
+-    need(pin(boot(SOURCE/"byte_inputs.py", 16384)) == BIO_PIN, "original_reader_bootstrap")
+-    sys.path.insert(0, str(SOURCE))
+-    bio = importlib.import_module("byte_inputs")
+-    bio.READ_CAP = LIMITS["read_bytes"] - BOOT["bytes"]
+-    bio.READ_CALL_CAP = LIMITS["read_calls"] - BOOT["reads"]
+-    bio.WRITE_CAP = LIMITS["write_bytes"]
+-    work, final = START+LIMITS["work_seconds"], START+LIMITS["final_seconds"]
