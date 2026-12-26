@@ -160,3 +160,483 @@
         }
       },
       "bind": [
+        {
+          "pointer": "/artifact_profile",
+          "from": "selected.profiles.artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        }
+      ],
+      "required_before_next": [
+        "completed.result.artifact.sha256 equals the full frozen UTF-8 SHA of ndu_budget_coordinate.hiaasm",
+        "completed.result.byte_length equals its exact UTF-8 byte count; content_admitted_as_program=false and execution_authority_granted=false",
+        "retain the whole raw request and terminal response before using the returned artifact reference"
+      ]
+    },
+    {
+      "id": "A03",
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "args": {
+        "artifact_profile": null,
+        "catalog_sha256": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/workload_s7",
+        "source": {
+          "kind": "utf8",
+          "text": "{\n  \"schema\":\"hepta.hia.agent.workload.v1\",\n  \"cases\":[\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,986,0,0],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[985,985,0,0],\"expected\":{\"status\":\"returned\",\"values\":[3]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[0,0,0,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[1,1,0,0],\"expected\":{\"status\":\"returned\",\"values\":[3]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,0,0,986],\"expected\":{\"status\":\"returned\",\"values\":[4]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,0,986,0],\"expected\":{\"status\":\"returned\",\"values\":[4]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,493,0,493],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,492,0,494],\"expected\":{\"status\":\"returned\",\"values\":[4]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,500,1,485],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,499,1,486],\"expected\":{\"status\":\"returned\",\"values\":[4]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,501,1,484],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,987,0,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,0,987,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,0,0,987],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,985,0,0],\"expected\":{\"status\":\"returned\",\"values\":[2]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,986,0,1],\"expected\":{\"status\":\"returned\",\"values\":[2]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[4294967295,4294967295,0,0],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[4294967295,2147483648,0,2147483647],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[4294967295,2147483647,0,2147483648],\"expected\":{\"status\":\"returned\",\"values\":[4]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[4294967296,4294967296,0,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[18446744073709551615,18446744073709551615,0,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,18446744073709551615,0,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,0,18446744073709551615,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_s7_risk_row\",\"arguments\":[986,0,0,18446744073709551615],\"expected\":{\"status\":\"returned\",\"values\":[1]}}\n  ],\n  \"warmup_iterations\":0,\n  \"repetitions\":1\n}\n"
+        }
+      },
+      "bind": [
+        {
+          "pointer": "/artifact_profile",
+          "from": "selected.profiles.artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        }
+      ],
+      "required_before_next": [
+        "completed.result.artifact.sha256 equals the full frozen UTF-8 SHA of WORKLOAD_S7.json",
+        "completed.result.byte_length equals its exact UTF-8 byte count; content_admitted_as_program=false and execution_authority_granted=false",
+        "retain the whole raw request and terminal response before using the returned artifact reference"
+      ]
+    },
+    {
+      "id": "A04",
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "args": {
+        "artifact_profile": null,
+        "catalog_sha256": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/workload_budget",
+        "source": {
+          "kind": "utf8",
+          "text": "{\n  \"schema\":\"hepta.hia.agent.workload.v1\",\n  \"cases\":[\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[100,30,10,60,40,20],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[100,30,10,60,41,20],\"expected\":{\"status\":\"returned\",\"values\":[3]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[100,30,10,59,40,20],\"expected\":{\"status\":\"returned\",\"values\":[2]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[100,30,10,61,40,20],\"expected\":{\"status\":\"returned\",\"values\":[2]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[0,0,0,0,0,0],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,0,0,4294967295,4294967295,0],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,0,0,4294967295,4294967295,1],\"expected\":{\"status\":\"returned\",\"values\":[3]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,4294967295,0,0,0,0],\"expected\":{\"status\":\"returned\",\"values\":[0]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,4294967295,1,0,0,0],\"expected\":{\"status\":\"returned\",\"values\":[2]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,4294967295,4294967295,4294967295,0,0],\"expected\":{\"status\":\"returned\",\"values\":[2]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967296,0,0,0,0,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,18446744073709551615,0,0,0,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,0,18446744073709551615,0,0,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,0,0,18446744073709551615,0,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,0,0,4294967295,18446744073709551615,0],\"expected\":{\"status\":\"returned\",\"values\":[1]}},\n    {\"function\":\"ndu_budget_coordinate\",\"arguments\":[4294967295,0,0,4294967295,0,18446744073709551615],\"expected\":{\"status\":\"returned\",\"values\":[1]}}\n  ],\n  \"warmup_iterations\":0,\n  \"repetitions\":1\n}\n"
+        }
+      },
+      "bind": [
+        {
+          "pointer": "/artifact_profile",
+          "from": "selected.profiles.artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        }
+      ],
+      "required_before_next": [
+        "completed.result.artifact.sha256 equals the full frozen UTF-8 SHA of WORKLOAD_BUDGET.json",
+        "completed.result.byte_length equals its exact UTF-8 byte count; content_admitted_as_program=false and execution_authority_granted=false",
+        "retain the whole raw request and terminal response before using the returned artifact reference"
+      ]
+    },
+    {
+      "id": "A05",
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "args": {
+        "artifact_profile": null,
+        "catalog_sha256": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/objective",
+        "source": {
+          "kind": "utf8",
+          "text": "{\n  \"schema\": \"hepta.hia.agent.objective.v1\",\n  \"metric\": \"artifact_bytes\",\n  \"required_claims\": [\n    \"core_admission\",\n    \"lowering_refinement\"\n  ],\n  \"allow_unchanged\": true,\n  \"min_improvement_ratio\": 0,\n  \"require_net_benefit\": false\n}\n"
+        }
+      },
+      "bind": [
+        {
+          "pointer": "/artifact_profile",
+          "from": "selected.profiles.artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        }
+      ],
+      "required_before_next": [
+        "completed.result.artifact.sha256 equals the full frozen UTF-8 SHA of OBJECTIVE.json",
+        "completed.result.byte_length equals its exact UTF-8 byte count; content_admitted_as_program=false and execution_authority_granted=false",
+        "retain the whole raw request and terminal response before using the returned artifact reference"
+      ]
+    },
+    {
+      "id": "A06",
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "args": {
+        "artifact_profile": null,
+        "catalog_sha256": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/cost",
+        "source": {
+          "kind": "utf8",
+          "text": "{\n  \"schema\": \"hepta.hia.agent.cost-policy.v1\",\n  \"external_costs\": {\n    \"model_tokens\": null,\n    \"model_wall_ns\": null,\n    \"discovery_wall_ns\": null\n  },\n  \"external_costs_complete\": false,\n  \"expected_invocations\": \"0\"\n}\n"
+        }
+      },
+      "bind": [
+        {
+          "pointer": "/artifact_profile",
+          "from": "selected.profiles.artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        }
+      ],
+      "required_before_next": [
+        "completed.result.artifact.sha256 equals the full frozen UTF-8 SHA of COST_POLICY.json",
+        "completed.result.byte_length equals its exact UTF-8 byte count; content_admitted_as_program=false and execution_authority_granted=false",
+        "retain the whole raw request and terminal response before using the returned artifact reference"
+      ]
+    },
+    {
+      "id": "R01",
+      "tool": "mcp__codex_apps__h_hia_context",
+      "args": {
+        "baseline_program": null,
+        "budget": {
+          "cost_policy": null,
+          "max_candidates": 1,
+          "max_memory_bytes": "268435456",
+          "max_model_tokens": 0,
+          "max_native_wall_ms": 10000,
+          "max_total_wall_ms": 1800000
+        },
+        "catalog_sha256": null,
+        "compiler_profile": null,
+        "objective": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/s7/context",
+        "target_profile": null,
+        "workload": null
+      },
+      "bind": [
+        {
+          "pointer": "/budget/cost_policy",
+          "from": "A06.completed.result.artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/compiler_profile",
+          "from": "selected.profiles.compiler"
+        },
+        {
+          "pointer": "/objective",
+          "from": "A05.completed.result.artifact"
+        },
+        {
+          "pointer": "/target_profile",
+          "from": "selected.profiles.target"
+        },
+        {
+          "pointer": "/workload",
+          "from": "A03.completed.result.artifact"
+        }
+      ],
+      "required_before_next": [
+        "complete all discovery/profile review and six input captures before creating this timed context",
+        "read context manifest; exact selected installation, budget, workload, objective, compiler and target; baseline_core_sha256=null",
+        "one context per component; do not replace an expired/rejected/unknown context within this plan"
+      ]
+    },
+    {
+      "id": "R02",
+      "tool": "mcp__codex_apps__h_hia_candidate",
+      "args": {
+        "catalog_sha256": null,
+        "change": {
+          "format": "hia-asm.v1",
+          "kind": "import",
+          "source": null
+        },
+        "context": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/s7/candidate"
+      },
+      "bind": [
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/change/source",
+          "from": "A01.completed.result.artifact"
+        },
+        {
+          "pointer": "/context",
+          "from": "R01.completed.result.context"
+        }
+      ],
+      "required_before_next": [
+        "core_admitted=true; no behavior or machine claim is inferred",
+        "read whole returned canonical Core and candidate diagnostics; compare schema v6, module/export, 4 u64 parameters, one u64 result, ordered operations, constants, SSA/block arguments and every edge/return against the unchanged assembly",
+        "record actual Core SHA from returned bytes; never substitute an authored predicted Core digest",
+        "retain source import request plus source artifact; if a source-map index is returned, read its pages and bind source/Core hashes; do not equate Core input_sha256 with assembly source SHA"
+      ]
+    },
+    {
+      "id": "R03",
+      "tool": "mcp__codex_apps__h_hia_verify",
+      "args": {
+        "catalog_sha256": null,
+        "context": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/s7/core-admission",
+        "candidate": null,
+        "base_program": null,
+        "validation_profile": null,
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission"
+        ]
+      },
+      "bind": [
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/context",
+          "from": "R01.completed.result.context"
+        },
+        {
+          "pointer": "/candidate",
+          "from": "R02.completed.result.candidate"
+        },
+        {
+          "pointer": "/validation_profile",
+          "from": "selected.profiles.validation"
+        }
+      ],
+      "required_before_next": [
+        "result.verification_receipt is the only admission receipt alias",
+        "whole receipt read: exact context/candidate/Core/installation/validation profile, one core_admission check with status proved and its explicit limited scope"
+      ]
+    },
+    {
+      "id": "R04",
+      "tool": "mcp__codex_apps__h_hia_emit",
+      "args": {
+        "backend_profile": null,
+        "candidate": null,
+        "catalog_sha256": null,
+        "codegen": {
+          "kind": "canonical",
+          "lowering_profile": null
+        },
+        "context": null,
+        "output_kind": "shared",
+        "request_key": "ndu-admission-fixed40-20261222-v1/s7/emit",
+        "verification_receipts": [
+          null
+        ]
+      },
+      "bind": [
+        {
+          "pointer": "/backend_profile",
+          "from": "selected.profiles.backend"
+        },
+        {
+          "pointer": "/candidate",
+          "from": "R02.completed.result.candidate"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/codegen/lowering_profile",
+          "from": "selected.profiles.lowering"
+        },
+        {
+          "pointer": "/context",
+          "from": "R01.completed.result.context"
+        },
+        {
+          "pointer": "/verification_receipts/0",
+          "from": "R03.completed.result.verification_receipt"
+        }
+      ],
+      "required_before_next": [
+        "one canonical emit only; returned result.native_artifact and result.build_receipt remain distinct",
+        "read full build receipt and retained object/final ELF; exact context, candidate/Core, installation, backend, target, codegen, one export ndu_s7_risk_row and scalar ABI",
+        "output_kind=shared; codegen_backend=hia-direct; no foreign buffers; no native entry invocation inferred from emit",
+        "object_artifact comes from the actual build receipt, never from a guessed URI or an inspection re-emission"
+      ]
+    },
+    {
+      "id": "R05",
+      "tool": "mcp__codex_apps__h_hia_verify",
+      "args": {
+        "catalog_sha256": null,
+        "context": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/s7/supplied-native-refinement",
+        "candidate": null,
+        "base_program": null,
+        "validation_profile": null,
+        "subject": {
+          "kind": "native_artifact",
+          "backend_profile": null,
+          "native_artifact": null,
+          "build_receipt": null
+        },
+        "claims": [
+          "lowering_refinement"
+        ]
+      },
+      "bind": [
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/context",
+          "from": "R01.completed.result.context"
+        },
+        {
+          "pointer": "/candidate",
+          "from": "R02.completed.result.candidate"
+        },
+        {
+          "pointer": "/validation_profile",
+          "from": "selected.profiles.validation"
+        },
+        {
+          "pointer": "/subject/backend_profile",
+          "from": "selected.profiles.backend"
+        },
+        {
+          "pointer": "/subject/native_artifact",
+          "from": "R04.completed.result.native_artifact"
+        },
+        {
+          "pointer": "/subject/build_receipt",
+          "from": "R04.completed.result.build_receipt"
+        }
+      ],
+      "required_before_next": [
+        "require exact supplied-byte Safe Core proof, status proved and deadline_met=true; unsupported/unknown/refuted stops this sequence",
+        "bind original canonical Core, retained object, final ELF, build receipt, entry symbol, checker closure, solver identity, all five ordered obligations and every retained query digest",
+        "one caller nonvacuity SAT and all four violation obligations UNSAT; raw validation complete/ok, full subject and explicit assumptions/unproved obligations retained",
+        "encoding_check and canonical_lowering are not substitutes; this plan does not request encoding_check because it re-emits"
+      ]
+    },
+    {
+      "id": "R06",
+      "tool": "mcp__codex_apps__h_hia_evaluate",
+      "args": {
+        "baseline_artifact": null,
+        "build_receipt": null,
+        "candidate_artifact": null,
+        "catalog_sha256": null,
+        "context": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/s7/fixed-table",
+        "verification_receipts": [
+          null,
+          null
+        ]
+      },
+      "bind": [
+        {
+          "pointer": "/baseline_artifact",
+          "from": "R04.completed.result.native_artifact"
+        },
+        {
+          "pointer": "/build_receipt",
+          "from": "R04.completed.result.build_receipt"
+        },
+        {
+          "pointer": "/candidate_artifact",
+          "from": "R04.completed.result.native_artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/context",
+          "from": "R01.completed.result.context"
+        },
+        {
+          "pointer": "/verification_receipts/0",
+          "from": "R03.completed.result.verification_receipt"
+        },
+        {
+          "pointer": "/verification_receipts/1",
+          "from": "R05.completed.result.verification_receipt"
+        }
+      ],
+      "required_before_next": [
+        "both baseline and candidate are the same exact emitted image and Core; no second candidate or emit",
+        "one evaluate; 24 distinct cases, baseline and candidate each execute them once in reference and once in native, warmup=0/repetitions=1",
+        "require unchanged, report_complete=true, planned_workload_complete=true, termination_confirmed=true, adopted=false",
+        "read measurements, both full reference reports and both full native reports, evaluation receipt and cost ledger; verify all ordered inputs and expected ordinary u64 returns, native mismatch=false, no traps",
+        "this unchanged self-comparison is qualification against independent frozen expected words, not an optimization or cost-improvement result"
+      ]
+    },
+    {
+      "id": "B01",
+      "tool": "mcp__codex_apps__h_hia_context",
+      "args": {
+        "baseline_program": null,
+        "budget": {
+          "cost_policy": null,
+          "max_candidates": 1,
+          "max_memory_bytes": "268435456",
+          "max_model_tokens": 0,
+          "max_native_wall_ms": 10000,
+          "max_total_wall_ms": 1800000
+        },
+        "catalog_sha256": null,
+        "compiler_profile": null,
+        "objective": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/budget/context",
+        "target_profile": null,
+        "workload": null
+      },
+      "bind": [
+        {
+          "pointer": "/budget/cost_policy",
+          "from": "A06.completed.result.artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/compiler_profile",
+          "from": "selected.profiles.compiler"
+        },
+        {
+          "pointer": "/objective",
+          "from": "A05.completed.result.artifact"
+        },
+        {
+          "pointer": "/target_profile",
+          "from": "selected.profiles.target"
+        },
+        {
+          "pointer": "/workload",
+          "from": "A04.completed.result.artifact"
+        }
+      ],
+      "required_before_next": [
+        "complete all discovery/profile review and six input captures before creating this timed context",
+        "read context manifest; exact selected installation, budget, workload, objective, compiler and target; baseline_core_sha256=null",
+        "one context per component; do not replace an expired/rejected/unknown context within this plan"
+      ]
+    },
+    {
+      "id": "B02",
+      "tool": "mcp__codex_apps__h_hia_candidate",
+      "args": {
+        "catalog_sha256": null,
+        "change": {
+          "format": "hia-asm.v1",
+          "kind": "import",
+          "source": null
+        },
+        "context": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/budget/candidate"
+      },
+      "bind": [
