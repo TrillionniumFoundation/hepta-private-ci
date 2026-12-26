@@ -17,9 +17,6 @@ use super::now;
 use super::require_timing;
 use super::wire;
 use crate::AgentdRootAuthorityPeer;
-use crate::CircuitTaskErrorV1;
-use crate::CircuitTaskSourceReadbackV1;
-use crate::PublishedCircuitCellOwnerV1;
 use crate::learning_owner_command_channel::original_owner_command_channel_v1;
 
 impl<C: AnchorWitnessStore, S: AnchorWitnessStore> OriginalCircuitLearningReadOwnerV1<C, S> {
@@ -105,42 +102,8 @@ impl<C: AnchorWitnessStore, S: AnchorWitnessStore> OriginalCircuitLearningReadOw
     }
 
     fn read_original_readiness(&self) -> Result<Option<Readback>, Error> {
-        self.require_task_input_current()?;
-        let coordinator = wire::decision(&self.context)?;
-        let selection =
-            PublishedCircuitCellOwnerV1::read_learning_selection(&self.cell, &coordinator)?;
-        self.require_original_selection(&selection)?;
-        let publication = CircuitTaskSourceReadbackV1::read_run_publication(
-            &self.source,
-            &self.identity,
-            &self.cell.task.source().scope.run_id,
-        );
-        let current = match publication {
-            Err(CircuitTaskErrorV1::ReconciliationRequired) => {
-                // Only original Missing/Pending maps here. This says nothing
-                // about whether an external effect already happened.
-                PublishedCircuitCellOwnerV1::snapshot(&self.cell, &self.cell.task.source().scope)
-                    .map_err(|_| Error::Binding("original C private state unavailable"))?;
-                None
-            }
-            Err(error) => return Err(Error::Source(error)),
-            Ok(before) => {
-                let current = self.read_original()?;
-                if current.source_publication != Some(before.publication_digest()) {
-                    return Err(Error::Binding("C publication changed across readiness"));
-                }
-                Some(current)
-            }
-        };
-        self.require_task_input_current()?;
-        if PublishedCircuitCellOwnerV1::read_learning_selection(&self.cell, &coordinator)?
-            != selection
-        {
-            return Err(Error::Binding(
-                "original Selection changed during readiness",
-            ));
-        }
-        self.require_task_input_current()?;
-        Ok(current)
+        // Use the same actual observation and all its before/after fences.
+        // Do not recursively perform a second complete read on the Ready path.
+        self.read_original_state(true)
     }
 }

@@ -21,6 +21,7 @@ use super::require_timing;
 use super::wire;
 use crate::AgentdIdentity;
 use crate::AgentdRootAuthorityPeer;
+use crate::CircuitTaskErrorV1;
 use crate::CircuitTaskSourceReadbackV1;
 use crate::PublishedCircuitCellOwnerV1;
 use crate::circuit_feature_task_digest_v1;
@@ -205,8 +206,16 @@ impl<C: AnchorWitnessStore, S: AnchorWitnessStore> OriginalCircuitLearningReadOw
     }
 
     fn read_original(&self) -> Result<Readback, Error> {
+        self.read_original_state(false)?
+            .ok_or(Error::Source(CircuitTaskErrorV1::ReconciliationRequired))
+    }
+
+    fn read_original_state(&self, allow_unresolved: bool) -> Result<Option<Readback>, Error> {
         #[cfg(test)]
-        let mut q24_trace = crate::learning_iteration_evidence_client::q24_stage_probe::Span::new("published_owner", self.context.prefix.receipts.len() as u64);
+        let mut q24_trace = crate::learning_iteration_evidence_client::q24_stage_probe::Span::new(
+            "published_owner",
+            self.context.prefix.receipts.len() as u64,
+        );
         self.require_task_input_current()?;
         #[cfg(test)]
         q24_trace.mark("input1");
@@ -226,24 +235,40 @@ impl<C: AnchorWitnessStore, S: AnchorWitnessStore> OriginalCircuitLearningReadOw
             circuit_feature_task_digest_v1(self.cell.task.definition(), self.cell.task.source())?;
         #[cfg(test)]
         q24_trace.mark("binding");
-        let (observation, source_publication) = match wire::mode(&self.context)? {
-            wire::Mode::Selection => (selection.clone(), None),
+        let current = match wire::mode(&self.context)? {
+            wire::Mode::Selection => Some((selection.clone(), None)),
             wire::Mode::NextUse => {
                 let before = self
                     .source
-                    .read_run_publication(&self.identity, &self.cell.task.source().scope.run_id)?;
-                let prefix =
-                    LearningIterationCoordinatorV1::from_snapshot(self.context.prefix.clone())?;
-                let observed =
-                    cell.read_learning_next_use(&prefix, &self.source, &self.identity)?;
-                if self
-                    .source
-                    .read_run_publication(&self.identity, &self.cell.task.source().scope.run_id)?
-                    != before
-                {
-                    return Err(Error::Binding("original C source changed during read"));
+                    .read_run_publication(&self.identity, &self.cell.task.source().scope.run_id);
+                match before {
+                    Err(CircuitTaskErrorV1::ReconciliationRequired) if allow_unresolved => {
+                        // Only the original Source's Missing/Pending result maps to NotReady.
+                        // The actual private Cell state must still be readable.
+                        PublishedCircuitCellOwnerV1::snapshot(
+                            &self.cell,
+                            &self.cell.task.source().scope,
+                        )
+                        .map_err(|_| Error::Binding("original C private state unavailable"))?;
+                        None
+                    }
+                    Err(error) => return Err(Error::Source(error)),
+                    Ok(before) => {
+                        let prefix = LearningIterationCoordinatorV1::from_snapshot(
+                            self.context.prefix.clone(),
+                        )?;
+                        let observed =
+                            cell.read_learning_next_use(&prefix, &self.source, &self.identity)?;
+                        if self.source.read_run_publication(
+                            &self.identity,
+                            &self.cell.task.source().scope.run_id,
+                        )? != before
+                        {
+                            return Err(Error::Binding("original C source changed during read"));
+                        }
+                        Some((observed, Some(before.publication_digest())))
+                    }
                 }
-                (observed, Some(before.publication_digest()))
             }
         };
         #[cfg(test)]
@@ -259,11 +284,11 @@ impl<C: AnchorWitnessStore, S: AnchorWitnessStore> OriginalCircuitLearningReadOw
         self.require_task_input_current()?;
         #[cfg(test)]
         q24_trace.mark("input3");
-        Ok(Readback {
+        Ok(current.map(|(observation, source_publication)| Readback {
             observation,
             publication,
             source_input,
             source_publication,
-        })
+        }))
     }
 }
