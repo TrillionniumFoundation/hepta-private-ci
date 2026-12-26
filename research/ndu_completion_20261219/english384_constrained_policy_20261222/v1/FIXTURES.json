@@ -238,3 +238,208 @@
           "expected": "-1/4"
         },
         {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "gain_pass"
+          ],
+          "expected": false
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "risk_pass"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "law_ids"
+          ],
+          "expected": [
+            "mu_A",
+            "mu_B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C06_resource_gate_is_independent",
+      "reason": "A quality improvement cannot waive one structural path's resource excess.",
+      "input": "{\"schema\":\"hepta.english384.constrained-family.input.v1\",\"mode\":\"deterministic_complete_family\",\"scope\":\"exact_finite_law\",\"family_id\":\"frozen_two_policy_family\",\"objective_id\":\"recursive_phi_fixed_v1\",\"required_objective_id\":\"recursive_phi_fixed_v1\",\"baseline_program_id\":\"cheap_LR_v1\",\"required_baseline_program_id\":\"cheap_LR_v1\",\"baseline_role\":\"original_cheap\",\"required_baseline_role\":\"original_cheap\",\"execution_scope\":\"closed_nominal\",\"information_profile\":\"complete_observable_history_programs\",\"gain_profile\":\"same_law_complete_episode_lower_bounds\",\"complete_bounds\":true,\"calibration_profile\":\"not_claimed\",\"risk_profile\":\"exact_paired_full_law\",\"policy_ids\":[\"baseline\",\"candidate\"],\"policy_program_ids\":[\"cheap_LR_v1\",\"candidate_v1\"],\"law_ids\":[\"mu_uniform\"],\"gain_lower\":[[\"0\",\"1/8\"]],\"risk_upper\":[[[\"0\",\"0\"],[\"-1/16\",\"0\"]]],\"resource\":{\"mode\":\"absolute_cap_B\",\"complete_structural_support\":true,\"coordinates\":[\"encoder\",\"task_reader\",\"critic_reader\",\"control\",\"preference\"],\"cap\":[\"4\",\"2\",\"24\",\"12\",\"2\"],\"upper_by_policy\":[[\"4\",\"2\",\"0\",\"0\",\"0\"],[\"4\",\"2\",\"25\",\"12\",\"2\"]]}}",
+      "checks": [
+        {
+          "path": [
+            "complete"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "selected_index"
+          ],
+          "expected": 0
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "gain_pass"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "risk_pass"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "absolute_cap_pass"
+          ],
+          "expected": false
+        },
+        {
+          "path": [
+            "result",
+            "mode_A_no_more_cost_certified"
+          ],
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "C07_exposed_calibration_is_not_fresh",
+      "reason": "Previously exposed diagnostics cannot satisfy the independent-population input profile.",
+      "input": "{\"schema\":\"hepta.english384.constrained-family.input.v1\",\"mode\":\"deterministic_complete_family\",\"scope\":\"independent_population\",\"family_id\":\"frozen_two_policy_family\",\"objective_id\":\"recursive_phi_fixed_v1\",\"required_objective_id\":\"recursive_phi_fixed_v1\",\"baseline_program_id\":\"cheap_LR_v1\",\"required_baseline_program_id\":\"cheap_LR_v1\",\"baseline_role\":\"original_cheap\",\"required_baseline_role\":\"original_cheap\",\"execution_scope\":\"failure_inclusive\",\"information_profile\":\"complete_observable_history_programs\",\"gain_profile\":\"same_law_complete_episode_lower_bounds\",\"complete_bounds\":true,\"calibration_profile\":\"exposed_diagnostic\",\"risk_profile\":\"simultaneous_paired_risk_upper\",\"policy_ids\":[\"baseline\",\"candidate\"],\"policy_program_ids\":[\"cheap_LR_v1\",\"candidate_v1\"],\"law_ids\":[\"mu_uniform\"],\"gain_lower\":[[\"0\",\"1/8\"]],\"risk_upper\":[[[\"0\",\"0\"],[\"-1/16\",\"0\"]]],\"resource\":{\"mode\":\"absolute_cap_B\",\"complete_structural_support\":true,\"coordinates\":[\"encoder\",\"task_reader\",\"critic_reader\",\"control\",\"preference\"],\"cap\":[\"4\",\"2\",\"24\",\"12\",\"2\"],\"upper_by_policy\":[[\"4\",\"2\",\"0\",\"0\",\"0\"],[\"4\",\"2\",\"24\",\"12\",\"2\"]]}}",
+      "checks": [
+        {
+          "path": [
+            "complete"
+          ],
+          "expected": false
+        },
+        {
+          "path": [
+            "first_error",
+            "message"
+          ],
+          "expected": "fresh_calibration_required"
+        },
+        {
+          "path": [
+            "phase"
+          ],
+          "expected": "admission"
+        },
+        {
+          "path": [
+            "result"
+          ],
+          "expected": null
+        },
+        {
+          "path": [
+            "prefix",
+            "length"
+          ],
+          "expected": 0
+        },
+        {
+          "path": [
+            "work",
+            "risk_cells"
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "id": "C08_convex_preference_not_accuracy_gain",
+      "reason": "Correlated versus anticorrelated errors keep both marginal risks at 1/2; fixed convex Phi values differ by 1/64.",
+      "input": "{\"schema\":\"hepta.english384.constrained-family.input.v1\",\"mode\":\"deterministic_complete_family\",\"scope\":\"exact_finite_law\",\"family_id\":\"frozen_two_policy_family\",\"objective_id\":\"recursive_phi_fixed_v1\",\"required_objective_id\":\"recursive_phi_fixed_v1\",\"baseline_program_id\":\"phi_one_refine_baseline_v1\",\"required_baseline_program_id\":\"phi_one_refine_baseline_v1\",\"baseline_role\":\"common_paid\",\"required_baseline_role\":\"common_paid\",\"execution_scope\":\"closed_nominal\",\"information_profile\":\"complete_observable_history_programs\",\"gain_profile\":\"same_law_complete_episode_lower_bounds\",\"complete_bounds\":true,\"calibration_profile\":\"not_claimed\",\"risk_profile\":\"exact_paired_full_law\",\"policy_ids\":[\"baseline\",\"candidate\"],\"policy_program_ids\":[\"phi_one_refine_baseline_v1\",\"phi_one_refine_candidate_v1\"],\"law_ids\":[\"mu_uniform\"],\"gain_lower\":[[\"0\",\"1/64\"]],\"risk_upper\":[[[\"0\",\"0\"],[\"0\",\"0\"]]],\"resource\":{\"mode\":\"absolute_cap_B\",\"complete_structural_support\":true,\"coordinates\":[\"encoder\",\"task_reader\",\"critic_reader\",\"control\",\"preference\"],\"cap\":[\"4\",\"2\",\"24\",\"12\",\"2\"],\"upper_by_policy\":[[\"3\",\"2\",\"16\",\"8\",\"1\"],[\"3\",\"2\",\"16\",\"8\",\"1\"]]}}",
+      "checks": [
+        {
+          "path": [
+            "complete"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "selected_index"
+          ],
+          "expected": 1
+        },
+        {
+          "path": [
+            "result",
+            "worst_same_law_gain_lower"
+          ],
+          "expected": "1/64"
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "risk_pass"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "absolute_cap_pass"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "scope"
+          ],
+          "expected": "exact_finite_law"
+        }
+      ]
+    }
+  ],
+  "qualification": {
+    "calls": 8,
+    "case_checks": 48,
+    "accounting_checks": 1,
+    "total_checks": 49,
+    "complete": 6,
+    "admission_rejected": 2,
+    "selected_candidates": 3,
+    "baseline_retained": 3
+  },
+  "expected_accounting": {
+    "laws": 7,
+    "policies": 13,
+    "gain_cells": 15,
+    "risk_cells": 30,
+    "resource_cells": 65,
+    "rational": 45,
+    "comparisons": 174,
+    "integer": 438,
+    "prefix_records": 40
+  },
+  "actual": null
+}
