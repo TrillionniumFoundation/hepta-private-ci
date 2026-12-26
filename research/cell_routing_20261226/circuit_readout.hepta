@@ -1,0 +1,130 @@
+hia-asm.v1 hepta.hia.program.v8 discrete_route_two_three_v1
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf,work:mutbuf)
+  n:usize = buffer.len(input)
+  lower:usize = const() {"value":42}
+  upper:usize = const() {"value":131112}
+  ok1:bool = compare.ge(n,lower)
+  ok2:bool = compare.le(n,upper)
+  whole:bool = bool.and(ok1,ok2)
+  branch whole shape(input,output,n) invalid()
+block shape(si:readbuf,so:mutbuf,sn:usize)
+  header:usize = const() {"value":40}
+  payload:usize = int.sub.wrap(sn,header)
+  length:u64 = int.cast(payload) {"mode":"wrap"}
+  unit:u64 = const() {"value":1}
+  bit:u64 = bit.and(length,unit)
+  none:u64 = const() {"value":0}
+  aligned:bool = compare.eq(bit,none)
+  count:u64 = int.shr.checked(length,unit)
+  needed:usize = int.cast(count) {"mode":"wrap"}
+  size:usize = buffer.len(so)
+  space:bool = compare.ge(size,needed)
+  sufficient:bool = bool.and(space,aligned)
+  branch sufficient channels(si,so,needed) invalid()
+block channels(ci:readbuf,co:mutbuf,cn:usize)
+  a0:usize = const() {"value":0}
+  a1:usize = const() {"value":1}
+  a2:usize = const() {"value":2}
+  a3:usize = const() {"value":3}
+  arity:u8 = buffer.load(ci,a0)
+  x:u8 = buffer.load(ci,a1)
+  y:u8 = buffer.load(ci,a2)
+  z:u8 = buffer.load(ci,a3)
+  two:u8 = const() {"value":2}
+  three:u8 = const() {"value":3}
+  width:u8 = const() {"value":8}
+  sm:bool = compare.eq(arity,two)
+  lg:bool = compare.eq(arity,three)
+  empty:bool = compare.eq(z,width)
+  used:bool = compare.lt(z,width)
+  small:bool = bool.and(sm,empty)
+  large:bool = bool.and(lg,used)
+  kind:bool = bool.or(small,large)
+  xy:bool = compare.lt(x,y)
+  yz:bool = compare.lt(y,z)
+  sorted:bool = bool.and(xy,yz)
+  valid:bool = bool.and(sorted,kind)
+  aa:u64 = int.cast(x) {"mode":"wrap"}
+  bb:u64 = int.cast(y) {"mode":"wrap"}
+  cc:u64 = int.cast(z) {"mode":"wrap"}
+  sa:u64 = int.add.wrap(aa,aa)
+  sb:u64 = int.add.wrap(bb,bb)
+  sc:u64 = int.add.wrap(cc,cc)
+  index:usize = const() {"value":4}
+  branch valid validate(ci,co,cn,sa,sb,sc,lg,index) invalid()
+block validate(vi:readbuf,vo:mutbuf,vn:usize,va:u64,vb:u64,vc:u64,vl:bool,vj:usize)
+  table:u8 = buffer.load(vi,vj)
+  boundary:usize = const() {"value":24}
+  always:bool = compare.lt(vj,boundary)
+  populated:bool = bool.or(always,vl)
+  bound:u8 = const() {"value":4}
+  zero:u8 = const() {"value":0}
+  within:bool = compare.lt(table,bound)
+  clear:bool = compare.eq(table,zero)
+  okay:bool = bool.and(populated,within)
+  accepted:bool = bool.or(okay,clear)
+  step:usize = const() {"value":1}
+  next:usize = int.add.wrap(vj,step)
+  branch accepted checked(vi,vo,vn,va,vb,vc,vl,next) invalid()
+block checked(ki:readbuf,ko:mutbuf,kn:usize,ka:u64,kb:u64,kc:u64,kl:bool,kj:usize)
+  end:usize = const() {"value":40}
+  done:bool = compare.eq(kj,end)
+  base:usize = const() {"value":0}
+  branch done sample(ki,ko,kn,ka,kb,kc,kl,end,base) validate(ki,ko,kn,ka,kb,kc,kl,kj)
+block sample(pi:readbuf,po:mutbuf,pn:usize,pa:u64,pb:u64,pc:u64,pl:bool,pp:usize,pr:usize)
+  one:usize = const() {"value":1}
+  high_at:usize = int.add.wrap(pp,one)
+  after:usize = int.add.wrap(high_at,one)
+  low:u8 = buffer.load(pi,pp)
+  high:u8 = buffer.load(pi,high_at)
+  l:u64 = int.cast(low) {"mode":"wrap"}
+  h:u64 = int.cast(high) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  shifted:u64 = int.shl.checked(h,bits)
+  word:u64 = bit.or(l,shifted)
+  pivot:usize = call(word,pa) {"function":"sensor"}
+  origin:usize = const() {"value":4}
+  select:usize = int.add.wrap(pivot,origin)
+  value:u8 = buffer.load(pi,select)
+  first_offset:usize = const() {"value":8}
+  first:u8 = call(pi,word,pb,first_offset,value) {"function":"move"}
+  branch pl second(pi,po,pn,pa,pb,pc,pl,after,pr,first,word) emit(pi,po,pn,pa,pb,pc,pl,after,pr,first)
+block second(ti:readbuf,to:mutbuf,tn:usize,ta:u64,tb:u64,tc:u64,tl:bool,tp:usize,tr:usize,tx:u8,tw:u64)
+  second_offset:usize = const() {"value":24}
+  both:u8 = call(ti,tw,tc,second_offset,tx) {"function":"move"}
+  jump emit(ti,to,tn,ta,tb,tc,tl,tp,tr,both)
+block emit(ei:readbuf,eo:mutbuf,en:usize,ea:u64,eb:u64,ec:u64,el:bool,ep:usize,er:usize,ev:u8)
+  _ = buffer.store(eo,er,ev)
+  delta:usize = const() {"value":1}
+  row:usize = int.add.wrap(er,delta)
+  last:bool = compare.eq(row,en)
+  branch last finish() sample(ei,eo,en,ea,eb,ec,el,ep,row)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block invalid()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+end
+
+fn sensor(word:u64,offset:u64) -> (usize) effects(trap) entry(start)
+block start(word:u64,offset:u64)
+  raw:u64 = int.shr.checked(word,offset)
+  mask:u64 = const() {"value":3}
+  chosen:u64 = bit.and(raw,mask)
+  value:usize = int.cast(chosen) {"mode":"wrap"}
+  ret(value)
+end
+
+fn move(input:readbuf,word:u64,offset:u64,base:usize,previous:u8) -> (u8) effects(read,trap) entry(start)
+block start(input:readbuf,word:u64,offset:u64,base:usize,previous:u8)
+  channel:usize = call(word,offset) {"function":"sensor"}
+  width:usize = const() {"value":4}
+  row:usize = int.mul.wrap(channel,width)
+  start_at:usize = int.add.wrap(base,row)
+  col:usize = int.cast(previous) {"mode":"wrap"}
+  at:usize = int.add.wrap(start_at,col)
+  value:u8 = buffer.load(input,at)
+  ret(value)
+end
