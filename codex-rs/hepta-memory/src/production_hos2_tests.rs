@@ -935,3 +935,6 @@ mod rollback_tests;
 
 #[path = "production_hos2_admission_tests.rs"]
 mod admission_tests;
+
+#[path = "production_hos2_proof_tests.rs"]
+mod proof_tests;

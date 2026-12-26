@@ -285,6 +285,10 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
         "cognitive_operation_pre_boundary_rejections_no_delete",
         "trigger",
     ),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_replace",
+        "trigger",
+    ),
     ("cognitive_local_outbox_hos2_delivery", "index"),
     ("cognitive_memory_cell_checkpoints", "table"),
     ("cognitive_memory_cell_checkpoints_no_update", "trigger"),
@@ -294,10 +298,10 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ("cognitive_memory_cell_heads_monotonic", "trigger"),
     ("memory_revisions_kind_predecessor", "trigger"),
 ];
-// Exact persisted definitions after migrations 0022/0023. The current 1..21
-// migrations remain unchanged; seven checkpoint/type objects extend the registry.
+// Exact persisted definitions after migration 0024. All migrations 1..23
+// remain unchanged; the new trigger prevents replacement of rejection proofs.
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "465eeb72ba75c01b76d811bc716ca52026fe0045c5f813f520d4be370f4bb37b";
+    "042c2282dad949d45c67f83503de88e7b1a9bb03c8c7f3be7f7db7d215aa0414";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
