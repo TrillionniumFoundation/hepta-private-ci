@@ -9,6 +9,7 @@ use crate::WireEnvelopeV2;
 use crate::WireError;
 use crate::WireV2Error;
 use crate::WireVersion;
+use crate::frame_header::FrameHeaderParseError;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum DecodedEnvelope {
@@ -82,6 +83,17 @@ pub(crate) fn read_frame_version(encoded: &[u8]) -> Result<WireVersion, DecodeFr
         1 => Ok(WireVersion::V1),
         2 => Ok(WireVersion::V2),
         other => Err(DecodeFrameError::Version(other)),
+    }
+}
+
+pub(crate) fn map_header_error(error: FrameHeaderParseError) -> DecodeFrameError {
+    match error {
+        FrameHeaderParseError::Truncated { .. } => DecodeFrameError::Truncated,
+        FrameHeaderParseError::Magic { .. } => DecodeFrameError::Magic,
+        FrameHeaderParseError::Version { actual, .. } => DecodeFrameError::Version(actual),
+        // A u32 payload length is representable on every production target.
+        // Retain the historical closed error surface for exotic narrower targets.
+        FrameHeaderParseError::PlatformLength { .. } => DecodeFrameError::Truncated,
     }
 }
 

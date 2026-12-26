@@ -93,3 +93,45 @@ fn future_version_numbers_are_advertised_but_not_invented() -> Result<(), Box<dy
     );
     Ok(())
 }
+
+#[test]
+fn known_version_capability_incoherence_rejects_at_constructor_and_decoder() {
+    assert_eq!(
+        NegotiationOffer::new_strict(vec![1], WireCapabilities::METADATA_BOUND_DIGEST),
+        Err(NegotiationError::IncoherentCapability {
+            capability: WireCapabilities::METADATA_BOUND_DIGEST.bits(),
+            minimum_version: WireVersion::V2.as_u16(),
+        })
+    );
+
+    let raw_v1_with_v2_capability: [u8; 18] = [
+        0x48, 0x50, 0x54, 0x4e, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x01, 0x00, 0x01,
+    ];
+    assert_eq!(
+        NegotiationOffer::decode_strict(&raw_v1_with_v2_capability),
+        Err(NegotiationError::IncoherentCapability {
+            capability: WireCapabilities::METADATA_BOUND_DIGEST.bits(),
+            minimum_version: WireVersion::V2.as_u16(),
+        })
+    );
+}
+
+#[test]
+fn coherent_v1_offer_preserves_explicit_downgrade_control() -> Result<(), Box<dyn Error>> {
+    let local = NegotiationOffer::current();
+    let remote = NegotiationOffer::new(
+        vec![1],
+        WireCapabilities::SCHEMA_ADMISSION.union(WireCapabilities::STREAM_DECODING),
+    )?;
+    assert!(matches!(
+        negotiate(&local, &remote, WireCapabilities::METADATA_BOUND_DIGEST),
+        Err(NegotiationError::MissingRequiredCapabilities { .. })
+    ));
+    assert_eq!(
+        negotiate(&local, &remote, WireCapabilities::NONE)?.version,
+        WireVersion::V1
+    );
+    Ok(())
+}
+
