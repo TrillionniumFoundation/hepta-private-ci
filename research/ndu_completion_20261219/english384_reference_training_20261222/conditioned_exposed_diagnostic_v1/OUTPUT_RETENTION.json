@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.english384.diagnostic-retention.v1",
+  "original_and_fit_inputs": "Read-only; never overwrite, remove, copy-as-substitute or regenerate an original member.",
+  "new_output": "/dev/shm/ndu-english384-critic-diagnostic-282018167c22-v1/run_v1",
+  "normal_members": [
+    "EPOCH_BEFORE.json",
+    "INPUT_ADMISSION.json",
+    "CAL_NEW_OUTPUTS.json",
+    "TEST_NEW_OUTPUTS.json",
+    "BASELINE_REPLAY_CHECKS.json",
+    "NEW_OUTPUT_COMMIT.json",
+    "CAL_DIAGNOSTIC.json",
+    "TEST_DIAGNOSTIC.json",
+    "COST_AND_SELECTOR.json",
+    "DIAGNOSTIC_BUNDLE.json",
+    "SCIENCE_STATE.json",
+    "EPOCH_OBSERVATIONS.json",
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json"
+  ],
+  "partial": "Keep every created prefix, partial rollout, held reservation, spent paid Emit and first error. No overwrite/retry/fill rows. final stdout/H can reject late errors independently of an already written RESULT.",
+  "transport": "Root alone, after original H terminal, may preserve exact full raw bytes + MF/H as immutable original artifacts; tmpfs pages remain until complete accepted transport. This source does not clean them.",
+  "actual_transport": null,
+  "diagnostic_result_is_not_adoption": true
+}

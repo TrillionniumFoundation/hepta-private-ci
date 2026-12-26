@@ -169,3 +169,78 @@ def admit_artifacts(records, raw_pins, actual, expected_freeze, old_records, sta
          and len(trace["iterations"]) == 200
          and all(x["iteration"] == i and x["complete"] is True and x["descent_passed"] == [True] * 4
                  for i, x in enumerate(trace["iterations"])), "fixed200 actual stable fit, not old oscillating fit")
+    model = records["CRITIC_Q24.json"]
+    need(model["schema"] == "hepta.english-pair.critic-q24.v1"
+         and model["utility_scale"] == 64
+         and model["normalized_value_clip_q24"] == [-Q24 // 16, Q24 // 16]
+         and model["training_result"] == dict(raw_pins["TRAIN_CRITIC.json"], name="TRAIN_CRITIC.json")
+         and model["preference"] == old_records["TRAINED_BUNDLE.json"]["artifacts"]["PREFERENCE_Q32.json"]
+         and model["teacher"] == old_records["TRAINED_BUNDLE.json"]["teacher_learned_P"],
+         "new critic/control with unchanged task/P/teacher provenance")
+    columns, bias = trace["weights_f64_le_columns"], trace["bias_f64_le"]
+    need(len(columns) == len(bias) == 4 and all(len(c) == 800 for c in columns),
+         "all800 weights and bias for each action")
+    identity = old_records["TRAINED_BUNDLE.json"]["identity"]
+    state["coefficient_words_checked"] = 0
+    state["typed_HEAD_checks"] = 0
+    for action, label in enumerate(ACTIONS):
+        values = []
+        for word in columns[action] + [bias[action]]:
+            need(type(word) is str and len(word) == 16
+                 and all(c in "0123456789abcdef" for c in word), "full actual coefficient word")
+            value = struct.unpack("<d", bytes.fromhex(word))[0]
+            need(math.isfinite(value), "finite actual fitted coefficient")
+            values.append(quantize(value, 24))
+            state["coefficient_words_checked"] += 1
+        need(model["heads_q24"][action] == [values[:384], values[384:768]]
+             and model["control"][action] == {"weights_q24": values[768:800], "bias_q24": values[800]}
+             and sum(map(abs, values[768:800])) <= Q24 // 2 and abs(values[800]) <= Q24 // 8,
+             "full current800/bias exact RNE and unchanged control bounds")
+        for side, side_label in enumerate(SIDES):
+            stem = "CRITIC_" + label + "_" + side_label
+            master, typed, export = (records[stem + "_" + k + ".json"] for k in ("MASTER", "HEAD", "EXPORT"))
+            provenance = master["provenance"]
+            need(master["schema"] == "hepta.english384.linear-master.v1"
+                 and master["role"] == "critic-" + label + "-" + side_label
+                 and master["weights_f64_le"] == columns[action][side * 384:(side + 1) * 384]
+                 and master["bias_f64_le"] == "0000000000000000"
+                 and provenance["training_source_sha256"] == FIT_FREEZE_PIN["sha256"]
+                 and provenance["training_result_sha256"] == raw_pins["TRAIN_CRITIC.json"]["sha256"]
+                 and provenance["numeric_epoch_sha256"] == raw_pins["EPOCH_BEFORE.json"]["sha256"]
+                 and all(provenance[k] == old_records["TRAINED_BUNDLE.json"]["provenance"][k]
+                         for k in ("dataset_manifest_sha256", "objective_sha256", "normalization_sha256")),
+                 "actual typed master provenance")
+            weights = values[side * 384:(side + 1) * 384]
+            expected_head = {"schema": "hepta.sequence-reader.head.v1",
+                "cell_id": "english-" + label + "-" + side_label, **identity,
+                "modality": "text", "attention": "causal", "query_q24": [0] * 384,
+                "key_q24": [0] * 384, "value_q24": weights, "local_q24": weights, "bias_q24": 0}
+            need(typed == expected_head and sum(map(abs, weights)) <= 3 * Q24
+                 and all(abs(w) <= Q24 for w in weights), "actual original typed HEAD equals executing critic")
+            need(export["schema"] == "hepta.english384.head-export.v1"
+                 and export["master"] == pin(canonical(master))
+                 and export["head"] == raw_pins[stem + "_HEAD.json"]
+                 and export["provenance"] == provenance and export["identity"] == identity
+                 and export["cell_id"] == typed["cell_id"] and export["dimension"] == 384
+                 and export["weights_f64_le"] == master["weights_f64_le"]
+                 and export["bias_f64_le"] == master["bias_f64_le"]
+                 and export["quantized_words"] == 385 and export["execution_authority"] is False,
+                 "complete actual MASTER/HEAD/EXPORT linkage")
+            state["typed_HEAD_checks"] += 1
+    certificate = records["CRITIC_QUANTIZATION_CERTIFICATE.json"]
+    need(certificate["schema"] == "hepta.english384.critic-quantization-certificate.v1"
+         and certificate["universal_utility_error_upper"] == ["201", "131072"]
+         and certificate["new_clip_or_tie_rule"] is False
+         and certificate["teacher_or_generalization_error_proved"] is False
+         and len(certificate["actions"]) == 4, "retained finite quantization bound only")
+    need(science["quantization_certificate"] == dict(raw_pins["CRITIC_QUANTIZATION_CERTIFICATE.json"],
+                                                    name="CRITIC_QUANTIZATION_CERTIFICATE.json")
+         and science["target_rounding_certificate"] == dict(raw_pins["TEACHER_F64_ROUNDING.json"],
+                                                            name="TEACHER_F64_ROUNDING.json")
+         and records["TEACHER_F64_ROUNDING.json"]["legal_values"] == 896,
+         "whole actual quantization and fit-target certificates retained")
+    state["fit_source_freeze"] = FIT_FREEZE_PIN
+    state["fit_quantization_certificate"] = raw_pins["CRITIC_QUANTIZATION_CERTIFICATE.json"]
+    state["fit_target_rounding_certificate"] = raw_pins["TEACHER_F64_ROUNDING.json"]
+    state["diagnostic_generalization_error_bound"] = None
+    return model

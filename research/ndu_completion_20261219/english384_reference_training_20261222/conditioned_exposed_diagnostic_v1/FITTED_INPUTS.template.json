@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.english384.diagnostic-fitted-inputs.v1",
+  "producer_root": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1/run_v1",
+  "producer_source_index": {
+    "name": "DELIVERY_INDEX.json",
+    "blob_sha": "435ab4d0833dd998b01818bc965472f4066b9920",
+    "bytes": 29726,
+    "sha256": "c4a48cb238306d13a322da39a651eaaa064a66bd1e2a18e8a3faf36a491f5087"
+  },
+  "producer_source_freeze": {
+    "bytes": 3448,
+    "sha256": "dfa6e998ed966e26091705a9dd35058ca39a4ba9e7c08caf805250573e3c7211"
+  },
+  "members": [
+    "EPOCH_BEFORE.json",
+    "OPERATOR_CHECKS.json",
+    "TRAIN_CRITIC.json",
+    "CRITIC_emit_left_MASTER.json",
+    "CRITIC_emit_left_HEAD.json",
+    "CRITIC_emit_left_EXPORT.json",
+    "CRITIC_emit_right_MASTER.json",
+    "CRITIC_emit_right_HEAD.json",
+    "CRITIC_emit_right_EXPORT.json",
+    "CRITIC_left_left_MASTER.json",
+    "CRITIC_left_left_HEAD.json",
+    "CRITIC_left_left_EXPORT.json",
+    "CRITIC_left_right_MASTER.json",
+    "CRITIC_left_right_HEAD.json",
+    "CRITIC_left_right_EXPORT.json",
+    "CRITIC_right_left_MASTER.json",
+    "CRITIC_right_left_HEAD.json",
+    "CRITIC_right_left_EXPORT.json",
+    "CRITIC_right_right_MASTER.json",
+    "CRITIC_right_right_HEAD.json",
+    "CRITIC_right_right_EXPORT.json",
+    "CRITIC_abstain_left_MASTER.json",
+    "CRITIC_abstain_left_HEAD.json",
+    "CRITIC_abstain_left_EXPORT.json",
+    "CRITIC_abstain_right_MASTER.json",
+    "CRITIC_abstain_right_HEAD.json",
+    "CRITIC_abstain_right_EXPORT.json",
+    "CRITIC_Q24.json",
+    "CRITIC_QUANTIZATION_CERTIFICATE.json",
+    "TEACHER_F64_ROUNDING.json",
+    "SCIENCE_STATE.json",
+    "EPOCH_OBSERVATIONS.json",
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json"
+  ],
+  "expected_members": 34,
+  "maximum_members_total_bytes": 268435456,
+  "read_policy": "Root-approved actual whole MF supplies every producer pin; first/last all34 full bytes and metadata must agree. The exact producer source freeze, four-output200-step trace and every typed MASTER/HEAD/EXPORT linkage are checked before any diagnostic trajectory.",
+  "actual": {
+    "accepted_by_Root": false,
+    "publication": null,
+    "source_publication": null,
+    "job_id": null,
+    "request_digest": null,
+    "authority_pin": null,
+    "manifest_pin": null,
+    "result_pin": null,
+    "H_STATUS": null,
+    "H_READ": null,
+    "ROOT_REVIEW": null
+  },
+  "embedded_record_contract": {
+    "H_STATUS": {
+      "pin": null,
+      "utf8": null
+    },
+    "H_READ": {
+      "pin": null,
+      "utf8": null
+    },
+    "ROOT_REVIEW": {
+      "pin": null,
+      "utf8": null
+    }
+  },
+  "scope": "No producer retry, no operator-case re-execution, no fit or model construction. Root must fill actual completed records; template is rejected."
+}

@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.english384.exposed-diagnostic-core-index.v1",
+  "source_only": true,
+  "actual_execution": false,
+  "dispatch_ready": false,
+  "core": [
+    {
+      "name": "diagnostic_fit_admission.py",
+      "blob_sha": "7bc34497fe6c0a913b62d04a81d31579cdb44bce",
+      "bytes": 16187,
+      "sha256": "a00adc5f7724ea9c6ba96677a404be2bc46d95a4c538d839a689b6c297b2d222"
+    },
+    {
+      "name": "diagnose_saved_critic.py",
+      "blob_sha": "a0d35be688839f931e802b4b1dc721efeae53b2c",
+      "bytes": 27859,
+      "sha256": "abf3d538f7cfa18f97f2e50a384fead14a0a34cd93303c6b6571c8d7165fd04b"
+    },
+    {
+      "name": "minilm_start.py",
+      "blob_sha": "eeb4f3d46793429f440cc12a85e566e2a65ab966",
+      "bytes": 39581,
+      "sha256": "37d06bd291a7522f45f0bfc2be8a63a3c7a52a67f80efd702927d79b548f9a9e"
+    },
+    {
+      "name": "ENTRY_DELTA.patch",
+      "blob_sha": "38fec9f71b5329d8e13ed7870b2e51362bc7f6d0",
+      "bytes": 18944,
+      "sha256": "be4b8f2752813b64ef5904baf4feb66ecf7b8e4e9f2a2a2c7eba1268d5935e5e"
+    },
+    {
+      "name": "SAVED_INPUTS.json",
+      "blob_sha": "b75f4024f9326b6cf6c625012853db16a966bc22",
+      "bytes": 152522,
+      "sha256": "90d69ff1f1014f290aa0b221c6a45519292f3aa04089413cace728812d8a5ceb"
+    },
+    {
+      "name": "FITTED_INPUTS.template.json",
+      "blob_sha": "1739487300c185b39e12cd7c64e7d306fb04e1ae",
+      "bytes": 2733,
+      "sha256": "ea5c117cd30575dfd177b444a1d927a11ed307d9cd60c2454ae1481188c31d15"
+    }
+  ],
+  "parent_entry": {
+    "name": "minilm_start.py",
+    "blob_sha": "8b6369e80ac6698449dad6fa0bc7efe8d665ea74",
+    "bytes": 36323,
+    "sha256": "03088e612302b82bdbd5dbd275f1bd20cfa1c1af85efbe0a1644dc0807a0477a"
+  },
+  "parent_index": {
+    "blob_sha": "435ab4d0833dd998b01818bc965472f4066b9920",
+    "bytes": 29726,
+    "sha256": "c4a48cb238306d13a322da39a651eaaa064a66bd1e2a18e8a3faf36a491f5087"
+  },
+  "unchanged_interfaces": [
+    {
+      "name": "english_pair_reference.py",
+      "blob_sha": "a9ff8ae53ab5f0810d46d86fa5069b03a964a2df",
+      "bytes": 22467,
+      "sha256": "26f0547bfcde1e753eaedac0296bc41064e480233918f0049734b923ee04810b"
+    },
+    {
+      "name": "english_pair_fit.py",
+      "blob_sha": "adef4898506466d96e14e4b4e5393aa9f29d66eb",
+      "bytes": 10797,
+      "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4"
+    },
+    {
+      "name": "english_pair_math.py",
+      "blob_sha": "b29f218ea73b73a065c147381ddf64ddbd823594",
+      "bytes": 7124,
+      "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c"
+    },
+    {
+      "name": "english384_head_export.py",
+      "blob_sha": "f60fdadfc5ea5aa283585f3f5026507b9ab64021",
+      "bytes": 5609,
+      "sha256": "f8a2af2bdbd4076b8436b1e68348be1b8f06533f6bfecb8e74ff28ba18072fc2"
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "blob_sha": "db297cedf0a4a0473e2170056358d78355ec0eba",
+      "bytes": 3448,
+      "sha256": "dfa6e998ed966e26091705a9dd35058ca39a4ba9e7c08caf805250573e3c7211"
+    }
+  ],
+  "entry_delta": {
+    "hunks": 16,
+    "added": 102,
+    "removed": 49,
+    "forward_reverse_exact": true
+  },
+  "scope": {
+    "old_source_rows": 64,
+    "new_saved_trajectories": 192,
+    "policies": [
+      "baseline",
+      "learned",
+      "P0"
+    ],
+    "source_rows_per_split": 32,
+    "original_saved_members": 401,
+    "original_saved_bytes": 5072520,
+    "new_fit_outputs": 34,
+    "new_fit_actual": null,
+    "model_constructors": 0,
+    "encoder_forwards": 0,
+    "all_fits": 0,
+    "teacher_rebuilds": 0,
+    "labels_first_parsed_after": "both new output tables and NEW_OUTPUT_COMMIT saved",
+    "prior_exposure": true,
+    "new_IID_claim": false,
+    "original_math_clip_tie_and_fees_unchanged": true,
+    "old_P0_semantics": "same explicit reset-to-zero f0 ablation; not a true-P nonzero-recursive ablation",
+    "P_steps": "actual recomputation of frozen original dynamics, not cached CAL/TEST P_STATES",
+    "physical_upper": {
+      "heads": 3456,
+      "projection_terms": 5308416,
+      "critic_decisions": 384,
+      "control_terms": 49152,
+      "preference_steps": 256,
+      "preference_terms": 16384,
+      "cached_serves": 768,
+      "coefficient_RNE_checks": 3204
+    }
+  },
+  "actual_old_diagnostic_sources": [
+    {
+      "role": "old_CAL_OUTPUTS",
+      "blob_sha": "27c7b18fdaf374f3d28a4b9f02f585c9bbf788a5",
+      "bytes": 134710,
+      "sha256": "16cc8d5595d8275154a087fab347234d75603509ffd0bea9aa252317510fc1b5"
+    },
+    {
+      "role": "actual/TEST_OUTPUTS.json",
+      "blob_sha": "08f56cfb3b33e8e27c84382f538c88095e411d0c",
+      "bytes": 133576,
+      "sha256": "c3aa1ed4fa7dd6bbf3ff95f0eb3556f02ed4c763c5a8045b4085121ace9d135b"
+    },
+    {
+      "role": "actual/CALIBRATION_ACQUISITION.json",
+      "blob_sha": "42bb158463a8840f8a2180387dc5df542e0a262b",
+      "bytes": 23636,
+      "sha256": "19e4186e0e51988b41f3aca1fbc8408d5368e17a3e11440601092f2df788c10c"
+    },
+    {
+      "role": "actual/CAL_COMPARISON.json",
+      "blob_sha": "681f156aaaca6b7541ab099a2383d0d4f459ce15",
+      "bytes": 17389,
+      "sha256": "956d5e36088f11bf83dca915b1702f88f340d911bda34099588f572657ac6a5d"
+    },
+    {
+      "role": "actual/TEST_COMPARISON.json",
+      "blob_sha": "a85a47118fef430ed42df48fbf2080d80a200866",
+      "bytes": 17485,
+      "sha256": "de351c59cfca6beb8c6e210f74afd37445cd66cef312b6f8ebf9a89868259c39"
+    }
+  ],
+  "prohibitions": [
+    "No H/host/ref execution by author",
+    "No fit/encoder/teacher rebuild",
+    "No UJI",
+    "No cal/test-driven policy selection",
+    "No Rust/Cell or natural-distribution claim"
+  ]
+}
