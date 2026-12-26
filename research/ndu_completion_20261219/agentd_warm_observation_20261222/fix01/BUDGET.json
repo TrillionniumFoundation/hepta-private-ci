@@ -42,3 +42,47 @@
     "all_evidence_readback": 100663296
   },
   "complete_successful_read_total": 1925385728,
+  "read_margin": 222097920,
+  "charges": {
+    "reads": "Every explicit controlled os.read call, including EOF calls; all actual bytes counted. proc read+1 overflow stops. Initial isolated source bootstrap charges actual bytes/calls plus conservative 8192 metadata/4096 open reservations.",
+    "metadata": "Every explicit stat/fstat/readlink/scandir/statvfs and output mkdir counted. Each scandir(fd) also reserves its duplicated directory handle in opens. Implicit interpreter/import/page-fault I/O is not mislabeled as fully instrumented application I/O.",
+    "writes": "Only new root/run_v1 ordinary create-only JSON. Every write actual bytes/calls, output fsync and directory fsync. Full immediate output readback is included.",
+    "shared_caps": "Directory, file, PID and fd maxima are separate ceilings. Their Cartesian maximum is not promised to finish within read-call/metadata/open/time limits. The first shared-cap failure stops and retains partial observations; limits never increase dynamically."
+  },
+  "output": {
+    "snapshots": 10,
+    "input_tables": 2,
+    "RESULT": 1,
+    "manifest": 1,
+    "single_record": 33554432,
+    "total": 100663296,
+    "source_bytes_not_copied": true,
+    "old_raw_outputs_not_duplicated": true,
+    "stdout_expected_upper": 32768,
+    "partial_rule": "If final output cannot be completed within its fixed caps, retain already-created evidence and the original first error plus late error and saved pins in stdout. This is not an observation pass."
+  },
+  "time": {
+    "all_work_start": "before bootstrap",
+    "H": 180,
+    "work": 150,
+    "final": 170,
+    "no_sleep": true,
+    "no_Cargo": true,
+    "uninterruptible_kernel_IO": "External H deadline still bounds the process; no stronger punctual return claim."
+  },
+  "memory": {
+    "H_cgroup_bytes": 1073741824,
+    "one_JSON_output": 33554432,
+    "target_metadata_max_files": 100000,
+    "streamed_source_and_cache_bytes": true,
+    "complete_working_set_not_premeasured": true
+  },
+  "future_warm": {
+    "same_old_12GiB_active_limit": true,
+    "free_reserve_bytes": 2147483648,
+    "headroom_only_sequential_observation": true,
+    "full_fresh_warm_scan_and_compiler_epoch_still_required": true,
+    "global_no_writer_proof": false
+  },
+  "actual": null
+}
