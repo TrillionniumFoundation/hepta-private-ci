@@ -53,24 +53,14 @@ use ledger_support::id;
 use ledger_support::sign;
 
 fn ledger() -> Result<
-    (
-        tempfile::TempDir,
-        ledger_support::Fixture,
-        Arc<Mutex<LedgerWriter>>,
-    ),
+    (ledger_support::Fixture, Arc<Mutex<LedgerWriter>>),
     Box<dyn Error>,
 > {
-    // Use a unique test directory: including the shared fixture module must
-    // not collide with its separate per-module serial in other native tests.
-    let directory = tempfile::tempdir()?;
-    let fixture = ledger_support::Fixture {
-        root: directory.path().join("factory-ledger"),
-    };
-    std::fs::create_dir(&fixture.root)?;
-    std::fs::File::create(fixture.root.join("ledger"))?;
-    std::fs::File::create(fixture.root.join("witness"))?;
+    // The shared fixture retains its unique directory and native handles for
+    // the lifetime of the actual Ledger writer used by these assembly controls.
+    let fixture = ledger_support::Fixture::new();
     let writer = fixture.writer();
-    Ok((directory, fixture, Arc::new(Mutex::new(writer))))
+    Ok((fixture, Arc::new(Mutex::new(writer))))
 }
 
 fn metadata(
@@ -160,7 +150,7 @@ async fn original_host_installs_fixed_policy_and_cannot_reset_owner_after_drop()
     // process-owner lock even after the first assembled owner is dropped.
     let cloned_host = Arc::new(config.production_writer_host().unwrap().as_ref().clone());
     let identity = config.identity().clone();
-    let (_directory, _ledger_fixture, ledger) = ledger()?;
+    let (_ledger_fixture, ledger) = ledger()?;
     let before = ledger.lock().unwrap().snapshot()?;
     let pins = metadata(&ledger)?;
     let (mut config, handle, inbox) = config
@@ -226,7 +216,7 @@ async fn unavailable_or_configured_owner_and_deadline_refuse_before_live_verifie
         if case != 0 {
             attach_production_operation_host(&mut config, inputs).await?;
         }
-        let (_directory, _ledger_fixture, ledger) = ledger()?;
+        let (_ledger_fixture, ledger) = ledger()?;
         let pins = metadata(&ledger)?;
         if case == 3 {
             let (installed, _handle, _inbox) = config
@@ -276,7 +266,7 @@ async fn assembly_rechecks_original_live_authority_before_claim() -> Result<(), 
         .verifier
         .reject_at_call
         .store(calls + 2, Ordering::SeqCst);
-    let (_directory, _ledger_fixture, ledger) = ledger()?;
+    let (_ledger_fixture, ledger) = ledger()?;
     let pins = metadata(&ledger)?;
     let result = config
         .with_original_terminal_learning_owners_v1(
