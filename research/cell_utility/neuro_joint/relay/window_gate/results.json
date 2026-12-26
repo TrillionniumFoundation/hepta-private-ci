@@ -1,0 +1,1275 @@
+{
+ "calls": 88560,
+ "gates": {
+  "largest": 38,
+  "max_brier_drift": 4.2897537858022083e-07,
+  "max_hit_drift": 2.220446049250313e-16,
+  "max_prefix": 0.019969428795395205,
+  "peak": 4,
+  "wins": {
+   "forward": {
+    "immediate": 1,
+    "partial": 1,
+    "reordered": 1,
+    "withheld": 3
+   },
+   "reverse": {
+    "immediate": 1,
+    "partial": 3,
+    "reordered": 1,
+    "withheld": 3
+   }
+  }
+ },
+ "identity": {
+  "core": "1f75efb5da03a5ec2b52a227b3152d0db3a944d34ae48227e4c4b26ba10bd109",
+  "hepta": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "image": "83de33e5cfc0ce321d5589e11032d0ec346f7421df0049d7674999a2d2f2ff58",
+  "inputs": "d4ccd6116840f8d2bf212c36c10921ab12be482850e8aadc3b3f4af01774fcd0",
+  "interpreted": 214,
+  "max_steps": 551,
+  "size": 13784,
+  "synthetic": 4278
+ },
+ "panels": {
+  "airline_claude": {
+   "forward": {
+    "immediate": {
+     "brier": 0.157607131785045,
+     "counts": {
+      "changed": 982,
+      "clipped": 565,
+      "fallback": 0,
+      "rows": 1056
+     },
+     "delta": 2.213454419752736e-11,
+     "final": -0.004531566808809601,
+     "hit": 0.7753852194836158,
+     "hit_delta": 2.220446049250313e-16,
+     "largest": 38,
+     "max_prefix": 0.011334638180822318,
+     "peak": 1,
+     "received": 17,
+     "reference": 0.1578736945385044,
+     "retired": 0,
+     "units": {
+      "balance": 6904935208007.0,
+      "debit": -1275435673794.0,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.1578230640376916,
+     "counts": {
+      "changed": 982,
+      "clipped": 756,
+      "fallback": 0,
+      "rows": 1056
+     },
+     "delta": 3.8468012386605466e-09,
+     "final": -0.0008607185138167066,
+     "hit": 0.775622029183341,
+     "hit_delta": 0.0,
+     "largest": 38,
+     "max_prefix": 0.008565468511586858,
+     "peak": 3,
+     "received": 12,
+     "reference": 0.1578736945385044,
+     "retired": 5,
+     "units": {
+      "balance": 869958496249.6666,
+      "debit": 102501617118.0,
+      "expired": 4657039420845.333,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.15767800113932884,
+     "counts": {
+      "changed": 982,
+      "clipped": 674,
+      "fallback": 0,
+      "rows": 1056
+     },
+     "delta": 2.3772208368466607e-09,
+     "final": -0.0033267877859839367,
+     "hit": 0.775622029183341,
+     "hit_delta": 0.0,
+     "largest": 38,
+     "max_prefix": 0.010189349136686487,
+     "peak": 3,
+     "received": 17,
+     "reference": 0.1578736945385044,
+     "retired": 0,
+     "units": {
+      "balance": 6565820060616.667,
+      "debit": -936320526403.6666,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.15787721024178022,
+     "counts": {
+      "changed": 982,
+      "clipped": 873,
+      "fallback": 0,
+      "rows": 1056
+     },
+     "delta": -7.431173390526347e-08,
+     "final": 5.9766955689728035e-05,
+     "hit": 0.775622029183341,
+     "hit_delta": 0.0,
+     "largest": 38,
+     "max_prefix": 0.004349420547603369,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.1578736945385044,
+     "retired": 17,
+     "units": {
+      "balance": 299784551.3333333,
+      "debit": 0.0,
+      "expired": 5629199749661.667,
+      "forfeit": 0.0
+     }
+    }
+   },
+   "reverse": {
+    "immediate": {
+     "brier": 0.15764703111013958,
+     "counts": {
+      "changed": 982,
+      "clipped": 473,
+      "fallback": 0,
+      "rows": 1056
+     },
+     "delta": 3.3652600150979595e-09,
+     "final": -0.003853278282201818,
+     "hit": 0.7733533922599726,
+     "hit_delta": 0.0,
+     "largest": 38,
+     "max_prefix": 0.005893290798925891,
+     "peak": 1,
+     "received": 17,
+     "reference": 0.15787369453850436,
+     "retired": 0,
+     "units": {
+      "balance": 6714013960777.333,
+      "debit": -1084514426564.3334,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.15745141177954666,
+     "counts": {
+      "changed": 982,
+      "clipped": 781,
+      "fallback": 0,
+      "rows": 1056
+     },
+     "delta": -3.9173644883483405e-10,
+     "final": -0.007178806902281458,
+     "hit": 0.7739880422552364,
+     "hit_delta": 1.1102230246251565e-16,
+     "largest": 38,
+     "max_prefix": -0.0021512668325368235,
+     "peak": 3,
+     "received": 12,
+     "reference": 0.15787369453850436,
+     "retired": 5,
+     "units": {
+      "balance": 871757630398.6666,
+      "debit": 994952477276.6666,
+      "expired": 3762789426537.6665,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.15751454973808052,
+     "counts": {
+      "changed": 982,
+      "clipped": 568,
+      "fallback": 0,
+      "rows": 1056
+     },
+     "delta": 6.65467236871109e-10,
+     "final": -0.006105461607205255,
+     "hit": 0.7723827217644671,
+     "hit_delta": 2.220446049250313e-16,
+     "largest": 38,
+     "max_prefix": 0.0014067634852262477,
+     "peak": 3,
+     "received": 17,
+     "reference": 0.15787369453850436,
+     "retired": 0,
+     "units": {
+      "balance": 7347947209730.667,
+      "debit": -1718447675517.6667,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.1573303129406193,
+     "counts": {
+      "changed": 982,
+      "clipped": 883,
+      "fallback": 0,
+      "rows": 1056
+     },
+     "delta": 2.1216127188417033e-09,
+     "final": -0.009237487164045651,
+     "hit": 0.7739880422552364,
+     "hit_delta": 1.1102230246251565e-16,
+     "largest": 38,
+     "max_prefix": -0.0021512668325368235,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.15787369453850436,
+     "retired": 17,
+     "units": {
+      "balance": 300231460.6666667,
+      "debit": 0.0,
+      "expired": 5629199302752.333,
+      "forfeit": 0.0
+     }
+    }
+   }
+  },
+  "airline_gpt": {
+   "forward": {
+    "immediate": {
+     "brier": 0.17174912045409682,
+     "counts": {
+      "changed": 950,
+      "clipped": 657,
+      "fallback": 0,
+      "rows": 1032
+     },
+     "delta": 3.1444354342546887e-09,
+     "final": 0.008538670078988925,
+     "hit": 0.7442376704651138,
+     "hit_delta": 0.0,
+     "largest": 32,
+     "max_prefix": 0.016381468647482248,
+     "peak": 1,
+     "received": 17,
+     "reference": 0.17124684574356808,
+     "retired": 0,
+     "units": {
+      "balance": 3225986929821.0,
+      "debit": 2403512604392.0,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.17166208218665827,
+     "counts": {
+      "changed": 950,
+      "clipped": 759,
+      "fallback": 0,
+      "rows": 1032
+     },
+     "delta": 9.213390605999905e-10,
+     "final": 0.007059019532533478,
+     "hit": 0.7433851555461027,
+     "hit_delta": 0.0,
+     "largest": 32,
+     "max_prefix": 0.010670446871400185,
+     "peak": 3,
+     "received": 12,
+     "reference": 0.17124684574356808,
+     "retired": 5,
+     "units": {
+      "balance": 1268509739239.6667,
+      "debit": 647518368552.3334,
+      "expired": 3713471426421.0,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.17171686268375522,
+     "counts": {
+      "changed": 950,
+      "clipped": 707,
+      "fallback": 0,
+      "rows": 1032
+     },
+     "delta": -2.900080731116361e-10,
+     "final": 0.007990287983181653,
+     "hit": 0.7448912652363556,
+     "hit_delta": 0.0,
+     "largest": 32,
+     "max_prefix": 0.014460458527584846,
+     "peak": 3,
+     "received": 17,
+     "reference": 0.17124684574356808,
+     "retired": 0,
+     "units": {
+      "balance": 3380342767468.0,
+      "debit": 2249156766745.0,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.17157540116367442,
+     "counts": {
+      "changed": 950,
+      "clipped": 860,
+      "fallback": 0,
+      "rows": 1032
+     },
+     "delta": -1.0291712038146272e-08,
+     "final": 0.005585442141807971,
+     "hit": 0.7414243712323773,
+     "hit_delta": 0.0,
+     "largest": 32,
+     "max_prefix": 0.006856475640623524,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.17124684574356808,
+     "retired": 17,
+     "units": {
+      "balance": 301933918.0,
+      "debit": 0.0,
+      "expired": 5629197600295.0,
+      "forfeit": 0.0
+     }
+    }
+   },
+   "reverse": {
+    "immediate": {
+     "brier": 0.17171247921873098,
+     "counts": {
+      "changed": 950,
+      "clipped": 505,
+      "fallback": 0,
+      "rows": 1032
+     },
+     "delta": -5.055866336700632e-09,
+     "final": 0.007915769077769644,
+     "hit": 0.7462743184576442,
+     "hit_delta": 0.0,
+     "largest": 32,
+     "max_prefix": 0.010682879955546856,
+     "peak": 1,
+     "received": 17,
+     "reference": 0.1712468457435681,
+     "retired": 0,
+     "units": {
+      "balance": 3401317974632.0,
+      "debit": 2228181559581.0,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.17113869450120592,
+     "counts": {
+      "changed": 950,
+      "clipped": 691,
+      "fallback": 0,
+      "rows": 1032
+     },
+     "delta": -4.461553126944295e-09,
+     "final": -0.001838571120157469,
+     "hit": 0.7424864627356452,
+     "hit_delta": 0.0,
+     "largest": 32,
+     "max_prefix": 0.002363855499703548,
+     "peak": 3,
+     "received": 12,
+     "reference": 0.1712468457435681,
+     "retired": 5,
+     "units": {
+      "balance": 919315775313.6666,
+      "debit": -284136625839.0,
+      "expired": 4994320384738.333,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.1715748298724643,
+     "counts": {
+      "changed": 950,
+      "clipped": 581,
+      "fallback": 0,
+      "rows": 1032
+     },
+     "delta": -4.026028843640006e-09,
+     "final": 0.005575730191235873,
+     "hit": 0.7440334220991008,
+     "hit_delta": 2.220446049250313e-16,
+     "largest": 32,
+     "max_prefix": 0.008951272427392718,
+     "peak": 3,
+     "received": 17,
+     "reference": 0.1712468457435681,
+     "retired": 0,
+     "units": {
+      "balance": 4059980365723.3335,
+      "debit": 1569519168489.6667,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.17059467331562225,
+     "counts": {
+      "changed": 950,
+      "clipped": 881,
+      "fallback": 0,
+      "rows": 1032
+     },
+     "delta": 2.6130370089916255e-09,
+     "final": -0.011086931275079088,
+     "hit": 0.7406535556597715,
+     "hit_delta": 1.1102230246251565e-16,
+     "largest": 32,
+     "max_prefix": -0.002715260982353243,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.1712468457435681,
+     "retired": 17,
+     "units": {
+      "balance": 287944747.0,
+      "debit": 0.0,
+      "expired": 5629211589466.0,
+      "forfeit": 0.0
+     }
+    }
+   }
+  },
+  "airline_o4": {
+   "forward": {
+    "immediate": {
+     "brier": 0.16298985482822603,
+     "counts": {
+      "changed": 896,
+      "clipped": 540,
+      "fallback": 0,
+      "rows": 993
+     },
+     "delta": -4.33217925421836e-09,
+     "final": 0.0058009111721295005,
+     "hit": 0.7461182096754015,
+     "hit_delta": 0.0,
+     "largest": 33,
+     "max_prefix": 0.012919434345279961,
+     "peak": 1,
+     "received": 17,
+     "reference": 0.16264862475927722,
+     "retired": 0,
+     "units": {
+      "balance": 3996602021570.6665,
+      "debit": 1632897512642.3333,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.16283698521320114,
+     "counts": {
+      "changed": 896,
+      "clipped": 650,
+      "fallback": 0,
+      "rows": 993
+     },
+     "delta": -1.9230794179314614e-09,
+     "final": 0.0032021277167062737,
+     "hit": 0.747180265298412,
+     "hit_delta": -2.220446049250313e-16,
+     "largest": 33,
+     "max_prefix": 0.008208760434196188,
+     "peak": 3,
+     "received": 12,
+     "reference": 0.16264862475927722,
+     "retired": 5,
+     "units": {
+      "balance": 1251152704460.6667,
+      "debit": 629100665368.3334,
+      "expired": 3749246164384.0,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.16293463944171663,
+     "counts": {
+      "changed": 896,
+      "clipped": 584,
+      "fallback": 0,
+      "rows": 993
+     },
+     "delta": -4.762638283750675e-09,
+     "final": 0.004862249601469515,
+     "hit": 0.7473065638049321,
+     "hit_delta": -1.1102230246251565e-16,
+     "largest": 33,
+     "max_prefix": 0.010461522319918506,
+     "peak": 3,
+     "received": 17,
+     "reference": 0.16264862475927722,
+     "retired": 0,
+     "units": {
+      "balance": 4260811765311.0,
+      "debit": 1368687768902.0,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.16260954387959387,
+     "counts": {
+      "changed": 896,
+      "clipped": 797,
+      "fallback": 0,
+      "rows": 993
+     },
+     "delta": -1.1862987203681286e-08,
+     "final": -0.0006643749546173273,
+     "hit": 0.7462889997012642,
+     "hit_delta": 0.0,
+     "largest": 33,
+     "max_prefix": 0.0022360698361456413,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.16264862475927722,
+     "retired": 17,
+     "units": {
+      "balance": 453297673.3333333,
+      "debit": 0.0,
+      "expired": 5629046236539.667,
+      "forfeit": 0.0
+     }
+    }
+   },
+   "reverse": {
+    "immediate": {
+     "brier": 0.1630535449008779,
+     "counts": {
+      "changed": 896,
+      "clipped": 518,
+      "fallback": 0,
+      "rows": 993
+     },
+     "delta": -4.4585774794381194e-09,
+     "final": 0.006883642407210617,
+     "hit": 0.749160773502279,
+     "hit_delta": -2.220446049250313e-16,
+     "largest": 33,
+     "max_prefix": 0.011040177382216054,
+     "peak": 1,
+     "received": 17,
+     "reference": 0.16264862475927722,
+     "retired": 0,
+     "units": {
+      "balance": 3691840272390.6665,
+      "debit": 1937659261822.3333,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.1625560282851651,
+     "counts": {
+      "changed": 896,
+      "clipped": 678,
+      "fallback": 0,
+      "rows": 993
+     },
+     "delta": -3.6815715198645904e-09,
+     "final": -0.0015741400599060286,
+     "hit": 0.7470010690407843,
+     "hit_delta": -2.220446049250313e-16,
+     "largest": 33,
+     "max_prefix": 0.0027775251595530005,
+     "peak": 3,
+     "received": 12,
+     "reference": 0.16264862475927722,
+     "retired": 5,
+     "units": {
+      "balance": 1065869094383.6666,
+      "debit": 628393033992.6666,
+      "expired": 3935237405836.6665,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.16287399301912642,
+     "counts": {
+      "changed": 896,
+      "clipped": 590,
+      "fallback": 0,
+      "rows": 993
+     },
+     "delta": -4.375988044147405e-09,
+     "final": 0.0038312604174356884,
+     "hit": 0.7482270666862193,
+     "hit_delta": -2.220446049250313e-16,
+     "largest": 33,
+     "max_prefix": 0.007620566364239928,
+     "peak": 3,
+     "received": 17,
+     "reference": 0.16264862475927722,
+     "retired": 0,
+     "units": {
+      "balance": 4551009421874.667,
+      "debit": 1078490112338.3334,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.16225894142796496,
+     "counts": {
+      "changed": 896,
+      "clipped": 797,
+      "fallback": 0,
+      "rows": 993
+     },
+     "delta": -6.233602078964395e-09,
+     "final": -0.006624616632308467,
+     "hit": 0.7477272854532754,
+     "hit_delta": -1.1102230246251565e-16,
+     "largest": 33,
+     "max_prefix": -0.002713763172783831,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.16264862475927722,
+     "retired": 17,
+     "units": {
+      "balance": 590203118.6666666,
+      "debit": 0.0,
+      "expired": 5628909331094.333,
+      "forfeit": 0.0
+     }
+    }
+   }
+  },
+  "retail_claude": {
+   "forward": {
+    "immediate": {
+     "brier": 0.15639215265664355,
+     "counts": {
+      "changed": 2297,
+      "clipped": 1731,
+      "fallback": 0,
+      "rows": 2625
+     },
+     "delta": -1.4526164771044847e-08,
+     "final": 0.01677236823604439,
+     "hit": 0.7630525326946449,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.01971740602572301,
+     "peak": 1,
+     "received": 38,
+     "reference": 0.15595077454516873,
+     "retired": 0,
+     "units": {
+      "balance": 908307751581.3334,
+      "debit": 4721191782631.667,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.1561525391880302,
+     "counts": {
+      "changed": 2297,
+      "clipped": 1895,
+      "fallback": 0,
+      "rows": 2625
+     },
+     "delta": -1.045791520049022e-08,
+     "final": 0.007667056428736072,
+     "hit": 0.7640885337306461,
+     "hit_delta": 1.1102230246251565e-16,
+     "largest": 37,
+     "max_prefix": 0.011455418209420195,
+     "peak": 3,
+     "received": 28,
+     "reference": 0.15595077454516873,
+     "retired": 10,
+     "units": {
+      "balance": 402525634168.0,
+      "debit": -1066318903597.6666,
+      "expired": 6293292803642.667,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.15632149790314995,
+     "counts": {
+      "changed": 2297,
+      "clipped": 1757,
+      "fallback": 0,
+      "rows": 2625
+     },
+     "delta": -1.2694889833797518e-08,
+     "final": 0.01408748760328562,
+     "hit": 0.7636617547911152,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.0192813390309371,
+     "peak": 3,
+     "received": 38,
+     "reference": 0.15595077454516873,
+     "retired": 0,
+     "units": {
+      "balance": 1664034465158.6667,
+      "debit": 3965465069054.3335,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.15590221724164177,
+     "counts": {
+      "changed": 1681,
+      "clipped": 1566,
+      "fallback": 616,
+      "rows": 2625
+     },
+     "delta": -1.6999276217233295e-07,
+     "final": -0.001845177534023527,
+     "hit": 0.7633931687693533,
+     "hit_delta": 2.220446049250313e-16,
+     "largest": 37,
+     "max_prefix": 0.00570754473371665,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.15595077454516873,
+     "retired": 38,
+     "units": {
+      "balance": 4122867.0,
+      "debit": 0.0,
+      "expired": 5629495411346.0,
+      "forfeit": 0.0
+     }
+    }
+   },
+   "reverse": {
+    "immediate": {
+     "brier": 0.15638922023955712,
+     "counts": {
+      "changed": 2297,
+      "clipped": 1716,
+      "fallback": 0,
+      "rows": 2625
+     },
+     "delta": -1.4249922519748992e-08,
+     "final": 0.01666093638675929,
+     "hit": 0.7618229817276746,
+     "hit_delta": -1.1102230246251565e-16,
+     "largest": 37,
+     "max_prefix": 0.019593893247338595,
+     "peak": 1,
+     "received": 38,
+     "reference": 0.1559507745451687,
+     "retired": 0,
+     "units": {
+      "balance": 939673028765.3334,
+      "debit": 4689826505447.667,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.1560727434675352,
+     "counts": {
+      "changed": 2297,
+      "clipped": 2002,
+      "fallback": 0,
+      "rows": 2625
+     },
+     "delta": -8.850883026489953e-09,
+     "final": 0.004634819049926583,
+     "hit": 0.7611918795614846,
+     "hit_delta": -2.220446049250313e-16,
+     "largest": 37,
+     "max_prefix": 0.009563797370171084,
+     "peak": 3,
+     "received": 28,
+     "reference": 0.1559507745451687,
+     "retired": 10,
+     "units": {
+      "balance": 151282282043.0,
+      "debit": 1108825874531.3333,
+      "expired": 4369391377638.6665,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.15630612715854597,
+     "counts": {
+      "changed": 2297,
+      "clipped": 1763,
+      "fallback": 0,
+      "rows": 2625
+     },
+     "delta": -1.2662009107877736e-08,
+     "final": 0.013503399308335703,
+     "hit": 0.7614805686775054,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.018149041412841058,
+     "peak": 3,
+     "received": 38,
+     "reference": 0.1559507745451687,
+     "retired": 0,
+     "units": {
+      "balance": 1828440704376.3333,
+      "debit": 3801058829836.6665,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.15601362569328991,
+     "counts": {
+      "changed": 1619,
+      "clipped": 1506,
+      "fallback": 678,
+      "rows": 2625
+     },
+     "delta": -4.2897537858022083e-07,
+     "final": 0.0023883436286051517,
+     "hit": 0.7630798855613327,
+     "hit_delta": -2.220446049250313e-16,
+     "largest": 37,
+     "max_prefix": 0.008542021481363894,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.1559507745451687,
+     "retired": 38,
+     "units": {
+      "balance": 5328134.0,
+      "debit": 0.0,
+      "expired": 5629494206079.0,
+      "forfeit": 0.0
+     }
+    }
+   }
+  },
+  "retail_gpt": {
+   "forward": {
+    "immediate": {
+     "brier": 0.15036580150351547,
+     "counts": {
+      "changed": 2357,
+      "clipped": 1991,
+      "fallback": 0,
+      "rows": 2640
+     },
+     "delta": -1.3157164746591121e-08,
+     "final": 0.018410370114873814,
+     "hit": 0.7853129315702656,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.019796731914213703,
+     "peak": 1,
+     "received": 38,
+     "reference": 0.14988131807943983,
+     "retired": 0,
+     "units": {
+      "balance": 447254526777.6667,
+      "debit": 5182245007435.333,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.15019438610568117,
+     "counts": {
+      "changed": 2357,
+      "clipped": 2117,
+      "fallback": 0,
+      "rows": 2640
+     },
+     "delta": -1.1062495253177929e-08,
+     "final": 0.01189658499717059,
+     "hit": 0.7851436487140022,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.015226692229702975,
+     "peak": 3,
+     "received": 28,
+     "reference": 0.14988131807943983,
+     "retired": 10,
+     "units": {
+      "balance": 95718185945.66667,
+      "debit": 1744243945397.0,
+      "expired": 3789537402870.3335,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.15028446284522456,
+     "counts": {
+      "changed": 2357,
+      "clipped": 1999,
+      "fallback": 0,
+      "rows": 2640
+     },
+     "delta": -1.2193448611919067e-08,
+     "final": 0.015319501099819393,
+     "hit": 0.7848512510531834,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.01859853469296311,
+     "peak": 3,
+     "received": 38,
+     "reference": 0.14988131807943983,
+     "retired": 0,
+     "units": {
+      "balance": 1317256810807.6667,
+      "debit": 4312242723405.3335,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.15012029534922944,
+     "counts": {
+      "changed": 1667,
+      "clipped": 1568,
+      "fallback": 690,
+      "rows": 2640
+     },
+     "delta": -2.665756679010034e-07,
+     "final": 0.009081136252005363,
+     "hit": 0.7847927715210198,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.009551685973849288,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.14988131807943983,
+     "retired": 38,
+     "units": {
+      "balance": 4356921.333333333,
+      "debit": 0.0,
+      "expired": 5629495177291.667,
+      "forfeit": 0.0
+     }
+    }
+   },
+   "reverse": {
+    "immediate": {
+     "brier": 0.15040079176920826,
+     "counts": {
+      "changed": 2357,
+      "clipped": 1887,
+      "fallback": 0,
+      "rows": 2640
+     },
+     "delta": -1.6632100308111575e-08,
+     "final": 0.019740000211198382,
+     "hit": 0.7856049381462163,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.019969428795395205,
+     "peak": 1,
+     "received": 38,
+     "reference": 0.14988131807943986,
+     "retired": 0,
+     "units": {
+      "balance": 72996926382.33333,
+      "debit": 5556502607830.667,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.1500644671104742,
+     "counts": {
+      "changed": 2357,
+      "clipped": 2107,
+      "fallback": 0,
+      "rows": 2640
+     },
+     "delta": -9.542982626342678e-09,
+     "final": 0.006959663179304091,
+     "hit": 0.7851645342612036,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.012270591109289321,
+     "peak": 3,
+     "received": 28,
+     "reference": 0.14988131807943986,
+     "retired": 10,
+     "units": {
+      "balance": 31663648138.666668,
+      "debit": 2084393121673.0,
+      "expired": 3513442764401.3335,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.15037105371028106,
+     "counts": {
+      "changed": 2357,
+      "clipped": 1865,
+      "fallback": 0,
+      "rows": 2640
+     },
+     "delta": -1.538324301275651e-08,
+     "final": 0.01860995397196688,
+     "hit": 0.7849292292661731,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.01972182490787841,
+     "peak": 3,
+     "received": 38,
+     "reference": 0.14988131807943986,
+     "retired": 0,
+     "units": {
+      "balance": 391076665251.6667,
+      "debit": 5238422868961.333,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.15006037375030087,
+     "counts": {
+      "changed": 1686,
+      "clipped": 1581,
+      "fallback": 671,
+      "rows": 2640
+     },
+     "delta": -3.699050679650817e-08,
+     "final": 0.006804115492718968,
+     "hit": 0.7851645342612036,
+     "hit_delta": 0.0,
+     "largest": 37,
+     "max_prefix": 0.010357802273323512,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.14988131807943986,
+     "retired": 38,
+     "units": {
+      "balance": 4747642.666666667,
+      "debit": 0.0,
+      "expired": 5629494786570.333,
+      "forfeit": 0.0
+     }
+    }
+   }
+  },
+  "retail_o4": {
+   "forward": {
+    "immediate": {
+     "brier": 0.13838360046246526,
+     "counts": {
+      "changed": 2415,
+      "clipped": 1939,
+      "fallback": 0,
+      "rows": 2724
+     },
+     "delta": -1.610726751977154e-08,
+     "final": 0.019730432853661804,
+     "hit": 0.8090264254676659,
+     "hit_delta": 0.0,
+     "largest": 33,
+     "max_prefix": 0.019846011253533656,
+     "peak": 1,
+     "received": 38,
+     "reference": 0.1378643785452636,
+     "retired": 0,
+     "units": {
+      "balance": 75692805103.33333,
+      "debit": 5553806729109.667,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.13798183167442948,
+     "counts": {
+      "changed": 2415,
+      "clipped": 2144,
+      "fallback": 0,
+      "rows": 2724
+     },
+     "delta": -9.811890522293254e-09,
+     "final": 0.00446321890830438,
+     "hit": 0.8090704318045784,
+     "hit_delta": -1.1102230246251565e-16,
+     "largest": 33,
+     "max_prefix": 0.007247685108371422,
+     "peak": 3,
+     "received": 28,
+     "reference": 0.1378643785452636,
+     "retired": 10,
+     "units": {
+      "balance": 19253215700.0,
+      "debit": 1930415616980.0,
+      "expired": 3679830701533.0,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.13835291736382285,
+     "counts": {
+      "changed": 2415,
+      "clipped": 1906,
+      "fallback": 0,
+      "rows": 2724
+     },
+     "delta": -1.4637526607463869e-08,
+     "final": 0.018564475105251704,
+     "hit": 0.8086890435513366,
+     "hit_delta": 0.0,
+     "largest": 33,
+     "max_prefix": 0.018866227296570226,
+     "peak": 3,
+     "received": 38,
+     "reference": 0.1378643785452636,
+     "retired": 0,
+     "units": {
+      "balance": 403880735182.0,
+      "debit": 5225618799031.0,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.13784137199030386,
+     "counts": {
+      "changed": 1802,
+      "clipped": 1687,
+      "fallback": 613,
+      "rows": 2724
+     },
+     "delta": -1.085875217798904e-07,
+     "final": -0.0008742490884717397,
+     "hit": 0.8090704318045784,
+     "hit_delta": -1.1102230246251565e-16,
+     "largest": 33,
+     "max_prefix": 0.002192764508360079,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.1378643785452636,
+     "retired": 38,
+     "units": {
+      "balance": 4337668.0,
+      "debit": 0.0,
+      "expired": 5629495196545.0,
+      "forfeit": 0.0
+     }
+    }
+   },
+   "reverse": {
+    "immediate": {
+     "brier": 0.13836614728436916,
+     "counts": {
+      "changed": 2415,
+      "clipped": 2095,
+      "fallback": 0,
+      "rows": 2724
+     },
+     "delta": -1.189687048874788e-08,
+     "final": 0.019067212086012305,
+     "hit": 0.8082990059573517,
+     "hit_delta": 0.0,
+     "largest": 33,
+     "max_prefix": 0.019873573261924685,
+     "peak": 1,
+     "received": 38,
+     "reference": 0.1378643785452636,
+     "retired": 0,
+     "units": {
+      "balance": 262372855231.66666,
+      "debit": 5367126678981.333,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "partial": {
+     "brier": 0.1382277258127836,
+     "counts": {
+      "changed": 2415,
+      "clipped": 2200,
+      "fallback": 0,
+      "rows": 2724
+     },
+     "delta": -1.080729533642355e-08,
+     "final": 0.013807196165759865,
+     "hit": 0.8076740059573516,
+     "hit_delta": 0.0,
+     "largest": 33,
+     "max_prefix": 0.016212173515157857,
+     "peak": 3,
+     "received": 28,
+     "reference": 0.1378643785452636,
+     "retired": 10,
+     "units": {
+      "balance": 36896238744.333336,
+      "debit": 2562192439518.0,
+      "expired": 3030410855950.6665,
+      "forfeit": 0.0
+     }
+    },
+    "reordered": {
+     "brier": 0.13832150366310475,
+     "counts": {
+      "changed": 2415,
+      "clipped": 2058,
+      "fallback": 0,
+      "rows": 2724
+     },
+     "delta": -1.2322891401739255e-08,
+     "final": 0.01737075447796267,
+     "hit": 0.8083757603433166,
+     "hit_delta": 0.0,
+     "largest": 33,
+     "max_prefix": 0.01914379859336306,
+     "peak": 3,
+     "received": 38,
+     "reference": 0.1378643785452636,
+     "retired": 0,
+     "units": {
+      "balance": 739883220948.6666,
+      "debit": 4889616313264.333,
+      "expired": 0.0,
+      "forfeit": 0.0
+     }
+    },
+    "withheld": {
+     "brier": 0.13817832272413003,
+     "counts": {
+      "changed": 1704,
+      "clipped": 1604,
+      "fallback": 711,
+      "rows": 2724
+     },
+     "delta": -2.121640473307096e-07,
+     "final": 0.011929878796923843,
+     "hit": 0.8083468528473038,
+     "hit_delta": 0.0,
+     "largest": 33,
+     "max_prefix": 0.013956877819329533,
+     "peak": 4,
+     "received": 0,
+     "reference": 0.1378643785452636,
+     "retired": 38,
+     "units": {
+      "balance": 5282593.0,
+      "debit": 0.0,
+      "expired": 5629494251620.0,
+      "forfeit": 0.0
+     }
+    }
+   }
+  }
+ },
+ "row_limit": 256,
+ "slot_bytes": 10259,
+ "slots": 4
+}
