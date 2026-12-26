@@ -1,0 +1,302 @@
+--- a/run_saved_stop_readout.py
++++ b/run_saved_dynamic.py
+@@ -1,6 +1,6 @@
+-"""One fixed saved-state stop-readout H; original byte reader/writer and NumPy Epoch.
+-Twelve synthetic cases, three stop-head fits and one risk-critic fit; no PEN forward,
+-child Owner, exp, log, archive extraction, old qualification replay or automatic retry.
++"""Saved-only two-stage PEN training H; original Reader/writer and NumPy Epoch.
++Eight frozen pure checks, B256 three ridge solves, cal128 and four fixed saved references.
++No PEN forward, child Owner, HEADS refit, UJI/test-shard read, exp/log or automatic retry.
+ """
+ from pathlib import Path
+ from hashlib import sha256
+@@ -12,9 +12,9 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-SOURCE = ROOT / "stop_readout_source_v1"
+-OUTPUT = ROOT / "stop_readout_run_v1"
+-AUTHORITY = ROOT / "AUTH_stop_readout_v1.json"
++SOURCE = ROOT / "dynamic_saved_source_v1"
++OUTPUT = ROOT / "dynamic_saved_run_v1"
++AUTHORITY = ROOT / "AUTH_dynamic_saved_v1.json"
+ START = time.monotonic()
+ LIMITS = dict(H_seconds=600, work_seconds=480, final_seconds=540,
+               memory_bytes=536870912, cpu_percent=100)
+@@ -22,16 +22,16 @@
+ SOURCE_NAMES = {
+     "bootstrap.py", "byte_inputs.py", "recovered_runtime.py", "pen_numpy_epoch.py",
+     "pen_pair_data.py", "pen_pair_transport.py", "pen_pair_critic.py", "pen_pair_verify.py",
+-    "pen_constrained_backoff.py", "pen_backoff_saved_inputs.py", "pen_backoff_saved.py",
+-    "pen_stop_readout.py", "pen_stop_readout_saved.py", "readout_cases.py",
+-    "run_saved_stop_readout.py", "PREREGISTRATION.json", "INPUTS.json",
++    "pen_constrained_backoff.py", "pen_backoff_saved_inputs.py", "pen_stop_readout.py",
++    "pen_dynamic_two_stage.py", "pen_dynamic_two_stage_checks.py", "pen_dynamic_saved.py",
++    "run_saved_dynamic.py", "DYNAMIC_CONTRACT.json", "INPUTS.json", "HEADS_BINDING.json",
+     "RECONCILIATION_ACCEPTED.json", "RUNTIME_BINDING.json", "EXECUTION_PLAN.json"}
+-OUTPUT_CAPS = {"QUALIFICATION.json":65536, "FAMILY.json":16384,
+-    "HEADS.bin":14168, "RISK.bin":17104, "FIT.json":1048576,
+-    "CALIBRATION.json":1048576, "SELECTION.json":16384, "TEST.json":2*1048576,
+-    "RESULT.json":6*1048576, "MANIFEST.json":65536}
++OUTPUT_CAPS = {"QUALIFICATION.json":65536, "FAMILY.json":16384, "PROJECTION.json":131072,
++    "STAGE64.bin":14552, "STAGE46.bin":14552, "STAGE44.bin":14552, "DYNAMIC.bin":43312,
++    "FIT.json":4194304, "CALIBRATION.json":2097152, "ADOPTION.json":65536,
++    "SAVED_PARITY.json":262144, "RESULT.json":12*1048576, "MANIFEST.json":65536}
+ READ_BYTES, READ_CALLS, READ_OPENS = 128*1048576, 4096, 192
+-WRITE_BYTES, WRITE_CALLS = 16*1048576, 16
++WRITE_BYTES, WRITE_CALLS = 32*1048576, 16
+ BOOT = dict(reads=0, requested_bytes=0, returned_bytes=0)
+ LAST = {}
+ 
+@@ -75,10 +75,10 @@
+ def main():
+     global LAST
+     need(len(sys.argv)==5 and sys.argv[1]=="--source-freeze-sha256"
+-         and sys.argv[3]=="--authority-sha256","fixed_stop_readout_arguments")
++         and sys.argv[3]=="--authority-sha256","fixed_dynamic_saved_arguments")
+     work,final=START+LIMITS["work_seconds"],START+LIMITS["final_seconds"]
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==sys.flags.dont_write_bytecode==1
+-         and Path(__file__).resolve()==SOURCE/"run_saved_stop_readout.py"
++         and Path(__file__).resolve()==SOURCE/"run_saved_dynamic.py"
+          and ROOT.resolve(strict=True)==ROOT and SOURCE.resolve(strict=True)==SOURCE
+          and not os.path.lexists(OUTPUT) and sys.pycache_prefix==str(OUTPUT/"pycache"),
+          "fixed_isolated_new_source_and_output")
+@@ -88,38 +88,39 @@
+          "Root_exact_freeze_and_AUTH_bytes")
+     freeze,auth=loads(freeze_raw),loads(auth_raw)
+     need(type(freeze) is dict and set(freeze)=={"schema","source_root","files"}
+-         and freeze["schema"]=="hepta.pen-pair.stop-readout-execution-freeze.v1"
++         and freeze["schema"]=="hepta.pen-dynamic.saved-execution-freeze.v1"
+          and freeze["source_root"]==str(SOURCE) and set(freeze["files"])==SOURCE_NAMES
+          and {p.name for p in SOURCE.iterdir()}==SOURCE_NAMES|{"SOURCE_FREEZE.json"},
+          "entire_fixed_flat_source_set")
+     need(set(auth)=={"schema","approved","source_publication","source_freeze","source_root",
+-                    "output_root","limits","runtime","reconciliation","input_spec"}
+-         and auth["schema"]=="hepta.pen-pair.stop-readout-authority.v1"
++                    "output_root","limits","runtime","reconciliation","input_spec","heads_binding"}
++         and auth["schema"]=="hepta.pen-dynamic.saved-authority.v1"
+          and auth["approved"] is True and auth["source_freeze"]==pin(freeze_raw)
+          and auth["source_root"]==str(SOURCE) and auth["output_root"]==str(OUTPUT)
+          and auth["limits"]==LIMITS and type(auth["source_publication"]) is str
+          and len(auth["source_publication"])==40
+          and set(auth["source_publication"])<=set("0123456789abcdef"),
+-         "Root_reviewed_single_fixed_readout_authority")
++         "Root_reviewed_single_fixed_dynamic_authority")
+     need(freeze["files"]["byte_inputs.py"]==BYTE_PIN
+          and pin(boot(SOURCE/"byte_inputs.py",65536))==BYTE_PIN,"original_byte_reader_bootstrap")
+     sys.path.insert(0,str(SOURCE))
+     bio=importlib.import_module("byte_inputs")
+     need(Path(bio.__file__).resolve()==SOURCE/"byte_inputs.py","frozen_reader_origin")
+     bio.READ_CAP,bio.READ_CALL_CAP,bio.WRITE_CAP=READ_BYTES,READ_CALLS,WRITE_BYTES
+-    record=dict(schema="hepta.pen-pair.stop-readout-execution-result.v1",execution_passed=False,
++    record=dict(schema="hepta.pen-dynamic.saved-execution-result.v1",execution_passed=False,
+         first_error=None,cleanup_errors=[],qualification={},consumer_work={},consumer=None,
+         entry=dict(source_freeze=pin(freeze_raw),authority=pin(auth_raw),
+             source_publication=auth["source_publication"],bootstrap_IO=BOOT),
+         sources_before={},sources_after={},runtime_inputs_before=[],runtime_inputs_after=[],
+-        saved_inputs_before=[],saved_inputs_after=[],numerical_epoch=None,
++        saved_inputs_before=[],saved_inputs_after=[],head_inputs_before=[],head_inputs_after=[],
++        output_after=[],numerical_epoch=None,
+         reads=dict(attempts=[],reserved_bytes=0),outputs=dict(attempts=[],reserved_bytes=0),
+         original_H_exit_code=1,original_quality_passed=False,whole_original_experiment_accepted=False,
+         new_model_calls=0,new_Owner_calls=0,new_fit_calls=0,new_exp_calls=0,new_log_calls=0,
+         new_native_candidate_executed=None,complete_physical_cost_passed=None,
+         independent_generalization_passed=None,automatic_replay_allowed=False)
+     LAST=record
+-    source_raw,visited,runtime_inputs={ },[],[]
++    source_raw,visited,runtime_inputs,head_inputs={ },[],[],[]
+     runtime=np=canon=None
+     consumer_work={}
+     output_identity=None
+@@ -151,7 +152,7 @@
+         need(stat.S_ISDIR(st.st_mode) and stamp(st)[:5]==output_identity,
+              "same_owned_output_directory")
+         book=record["outputs"]
+-        need(len(book["attempts"])<10 and not any(x["name"]==name for x in book["attempts"])
++        need(len(book["attempts"])<13 and not any(x["name"]==name for x in book["attempts"])
+              and book["reserved_bytes"]+len(raw)<=WRITE_BYTES
+              and bio.IO["write_calls"]<WRITE_CALLS,"fixed_create_only_output_account")
+         bio.check_time(deadline)
+@@ -175,12 +176,14 @@
+         inputs=loads(source_raw["INPUTS.json"])
+         accepted=loads(source_raw["RECONCILIATION_ACCEPTED.json"])
+         binding=loads(source_raw["RUNTIME_BINDING.json"])
+-        need(plan["schema"]=="hepta.pen-pair.stop-readout-execution-plan.v1"
++        heads_binding=loads(source_raw["HEADS_BINDING.json"])
++        need(plan["schema"]=="hepta.pen-dynamic.saved-execution-plan.v1"
+              and plan["source_root"]==str(SOURCE) and plan["output_root"]==str(OUTPUT)
+              and plan["limits"]==LIMITS and set(plan["source_names"])==SOURCE_NAMES
+              and plan["code_bindings"]=={n:freeze["files"][n] for n in SOURCE_NAMES if n.endswith(".py")}
+              and auth["input_spec"]==pin(source_raw["INPUTS.json"])
+-             and auth["runtime"]==binding and auth["reconciliation"]==accepted,
++             and auth["runtime"]==binding and auth["reconciliation"]==accepted
++             and auth["heads_binding"]==heads_binding,
+              "whole_fixed_plan_actual_input_and_prerequisite_join")
+         need(binding["profile"]["path"]==str(ROOT/"numpy_epoch_v1/RUNTIME_PROFILE.json")
+              and binding["publication"]=="0ca19d5f6ed08754322c48ac5f20bd1373b439ba",
+@@ -222,27 +225,42 @@
+         import tokenize
+         import traceback
+         import unittest
+-        import readout_cases
+-        import pen_stop_readout as readout_core
+-        import pen_stop_readout_saved as consumer
++        import pen_dynamic_two_stage_checks as cases
++        import pen_dynamic_two_stage as dynamic_core
++        import pen_dynamic_saved as consumer
+         from pen_constrained_backoff import canonical as canon
+         for name in plan["loaded_local_modules"]:
+             need(Path(sys.modules[name].__file__).resolve()==SOURCE/(name+".py"),
+                  "frozen_actual_module_path:"+name)
+         from pen_backoff_saved_inputs import ROOTS, CAPS
+-        need(pin(source_raw["PREREGISTRATION.json"])==plan["preregistration"] and
+-             plan["preregistration"]["sha256"]==readout_core.CONTRACT_SHA and
++        need(pin(source_raw["DYNAMIC_CONTRACT.json"])==plan["dynamic_contract"] and
++             plan["dynamic_contract"]["sha256"]==dynamic_core.CONTRACT_SHA and
+              all(OUTPUT_CAPS[n]==cap for n,cap in consumer.OUTPUT_CAPS.items()),
+-             "frozen_readout_family_and_output_contract")
++             "frozen_dynamic_family_and_output_contract")
+         need(inputs["roots"]==ROOTS and set(inputs["pins"])==set(CAPS)
+              and inputs["caps"]==CAPS and inputs["reconciliation_accepted"]==accepted,
+              "original_37_pin_reader_path_projection")
+         runtime.settings("before",np)
+         runtime.snapshot("before")
+-        phase="twelve_new_readout_cases"
+-        readout_cases.run_cases(checkpoint,record["qualification"])
++        phase="eight_frozen_dynamic_cases"
++        record["qualification"]=dict(started=True,returned=False,passed=False,result=None)
++        checkpoint();qualification=cases.run_checks();checkpoint()
++        record["qualification"].update(returned=True,result=qualification)
++        need(qualification["case_count"]==8 and qualification["passed"]==plan["pure_case_names"]
++             and qualification["fit_calls"]==qualification["new_model_calls"]==
++                 qualification["Owner_calls"]==0,"all_eight_fixed_dynamic_cases")
++        record["qualification"]["passed"]=True
+         save("QUALIFICATION.json",canon(record["qualification"]),work)
+-        need(record["qualification"]["passed"] is True,"all_twelve_new_readout_cases_pass")
++        phase="permanently_frozen_HEADS"
++        need(heads_binding["path"]==str(ROOT/"stop_readout_run_v1/HEADS.bin")
++             and heads_binding["pin"]==dict(bytes=14168,sha256=dynamic_core.HEAD_SHA)
++             and heads_binding["data_receipt_sha256"]==dynamic_core.DATA_SHA
++             and heads_binding["head_contract_sha256"]==
++                 "98ad135805ef847217c1343af8138694aa6c438fb91f610b13d4ee4fff319479",
++             "same_actual_trained_HEADS_not_new_head_fit")
++        head_raw,head_obs=read(Path(heads_binding["path"]),heads_binding["pin"],14168,work,
++                              purpose="HEADS_before")
++        head_inputs.append(head_obs);record["head_inputs_before"]=head_inputs
+         def read_saved(name,expected,cap):
+             part,member=name.split("/",1)
+             need(name in CAPS and expected==inputs["pins"][name] and cap==CAPS[name],
+@@ -251,12 +269,12 @@
+             visited.append(dict(name=name,**observed))
+             record["saved_inputs_before"]=visited
+             return raw,observed
+-        phase="saved_stop_readout_once"
++        phase="saved_dynamic_once"
+         def write_candidate(name,raw,cap):
+             need(name in consumer.OUTPUT_CAPS and cap==consumer.OUTPUT_CAPS[name],
+-                 "only_fixed_readout_output_callback")
++                 "only_fixed_dynamic_output_callback")
+             return save(name,raw,work)
+-        consumer.run_saved_stop_readout(read_saved,write_candidate,
++        consumer.run_saved_dynamic(read_saved,write_candidate,head_raw=head_raw,
+             input_pins=inputs["pins"],accepted_reconciliation=accepted,
+             checkpoint=checkpoint,work=consumer_work)
+         need(consumer_work["completed"] is True,"saved_consumer_returned_complete")
+@@ -271,6 +289,14 @@
+             need(obs=={k:item[k] for k in ("path","pin","metadata")},"same_actual_visited_input")
+         except BaseException as exc:
+             error(exc,"visited_input_after:"+item["name"],True)
++    for item in head_inputs:
++        try:
++            _,obs=read(Path(item["path"]),item["pin"],14168,final,
++                       keep=False,purpose="HEADS_after")
++            record["head_inputs_after"].append(obs)
++            need(obs==item,"same_complete_HEADS_after")
++        except BaseException as exc:
++            error(exc,"HEADS_after",True)
+     for item in runtime_inputs:
+         try:
+             _,obs=read(Path(item["path"]),item["pin"],item["pin"]["bytes"],final,
+@@ -292,6 +318,16 @@
+              "same_entire_flat_source_inventory_after")
+     except BaseException as exc:
+         error(exc,"source_inventory_after",True)
++    # Recheck only completed create-only outputs, including every stage, before RESULT.
++    for item in list(record["outputs"]["attempts"]):
++        if not item["complete"]: continue
++        try:
++            _,obs=read(OUTPUT/item["name"],item["pin"],OUTPUT_CAPS[item["name"]],final,
++                       keep=False,purpose="owned_output_after")
++            record["output_after"].append(dict(name=item["name"],**obs))
++            need(obs["metadata"]==item["metadata"],"same_complete_owned_output")
++        except BaseException as exc:
++            error(exc,"owned_output_after:"+item["name"],True)
+     if runtime is not None:
+         if runtime.obs["settings"].get("before",{}).get("complete") and np is not None:
+             try:
+@@ -303,13 +339,11 @@
+                 runtime.snapshot("after")
+             except BaseException as exc:
+                 error(exc,"complete_runtime_after",True)
+-    fit_entries=consumer_work.get("head_fit",{}).get("stops",[])
+-    risk_fit=consumer_work.get("risk_fit",{}).get("ridge",{})
+-    record["candidate_fit_attempts"]=sum(x.get("ridge",{}).get("attempts",0) for x in fit_entries)+risk_fit.get("attempts",0)
+-    record["candidate_fit_returns"]=sum(x.get("ridge",{}).get("returns",0) for x in fit_entries)+risk_fit.get("returns",0)
+-    record["qualification_solve_attempts"]=record["qualification"].get("synthetic_ridge_attempts",0)
+-    record["qualification_solve_returns"]=record["qualification"].get("synthetic_ridge_returns",0)
+-    record["new_fit_calls"]=record["candidate_fit_attempts"]+record["qualification_solve_attempts"]
++    fit_entries=consumer_work.get("fit_work",{}).get("fits",[])
++    record["candidate_fit_attempts"]=sum(x.get("ridge",{}).get("attempts",0) for x in fit_entries)
++    record["candidate_fit_returns"]=sum(x.get("ridge",{}).get("returns",0) for x in fit_entries)
++    record["qualification_solve_attempts"]=record["qualification_solve_returns"]=0
++    record["new_fit_calls"]=record["candidate_fit_attempts"]
+     record["byte_cleanup"]=snapshot(bio.CLEANUP)
+     if bio.CLEANUP:
+         error(ValueError("original_byte_reader_cleanup"),"byte_cleanup",True)
+@@ -322,7 +356,10 @@
+          record["first_error"] is not None or record["cleanup_errors"],"visited_input_closure")
+     successful=(record["first_error"] is None and not record["cleanup_errors"]
+         and record["qualification"].get("passed") is True and consumer_work.get("completed") is True
+-        and runtime is not None and runtime.obs["snapshots"].get("after",{}).get("complete") is True)
++        and runtime is not None and runtime.obs["snapshots"].get("after",{}).get("complete") is True
++        and record["head_inputs_after"]==record["head_inputs_before"]
++        and len(record["output_after"])==11
++        and record["candidate_fit_attempts"]==record["candidate_fit_returns"]==3)
+     record["execution_passed"]=successful
+     record["byte_IO_before_result"]=snapshot(bio.IO)
+     record["elapsed_before_result_seconds"]=time.monotonic()-START
+@@ -337,26 +374,27 @@
+         complete={r["name"]:dict(r["pin"]) for r in record["outputs"]["attempts"] if r["complete"]}
+         names={p.name for p in OUTPUT.iterdir()}
+         need(names=={r["name"] for r in record["outputs"]["attempts"]},"only_fixed_attempted_outputs")
+-        manifest=dict(schema="hepta.pen-pair.stop-readout-execution-manifest.v1",files=complete,
++        manifest=dict(schema="hepta.pen-dynamic.saved-execution-manifest.v1",files=complete,
+             execution_passed=successful,original_H_exit_code=1,original_quality_passed=False,
+             consumer_status=None if record["consumer"] is None else record["consumer"]["status"],
+-            exposed_test_quality_passed=None if record["consumer"] is None else
+-                record["consumer"].get("exposed_test_quality_passed"),
++            UJI_evaluation=None if record["consumer"] is None else
++                record["consumer"].get("UJI_evaluation"),
+             output_work_before_manifest=snapshot(record["outputs"]),
+             byte_IO_before_manifest=snapshot(bio.IO),automatic_replay_allowed=False)
+         manifest_pin=save("MANIFEST.json",encode(manifest),final)
+     summary=dict(execution_passed=successful,RESULT=result_pin,MANIFEST=manifest_pin,
+         consumer_status=None if record["consumer"] is None else record["consumer"]["status"],
+-        calibration_certified_improvement=None if record["consumer"] is None else
+-            record["consumer"].get("calibration_certified_improvement"),
+-        exposed_test_quality_passed=None if record["consumer"] is None else
+-            record["consumer"].get("exposed_test_quality_passed"),
++        calibration_adopted=None if record["consumer"] is None else
++            record["consumer"].get("calibration_adopted"),
++        UJI_evaluation=None if record["consumer"] is None else
++            record["consumer"].get("UJI_evaluation"),
+         actual_saved_reads=len(visited),test_shards_read=sum(x["name"].startswith("science/test_") for x in visited),
+         first_error=record["first_error"],cleanup_errors=record["cleanup_errors"],
+         final_byte_IO=dict(bio.IO),output_work=snapshot(record["outputs"]),
+         automatic_replay_allowed=False,elapsed_before_stdout_seconds=time.monotonic()-START)
+     if output_identity is None:
+         summary["partial_before_output"]=record
++    need(not bio.CLEANUP and time.monotonic()<final,"all_final_IO_closed_before_success")
+     raw=json.dumps(summary,sort_keys=True,allow_nan=False)
+     need(len(raw.encode())<=131072,"bounded_complete_summary")
+     print(raw,flush=True)
