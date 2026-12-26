@@ -142,3 +142,19 @@ by \(O(nd+n\log n+nq)\) scalar operations, where \(q\) is output dimension.
 # tools/hcsn/fixed_upper_stack_20261222/THEORY.md:227
 # matrix product E-transpose J E in the preserved formula
 Jacobian \(J_T=E^TJE\) is also block lower triangular, with diagonal
+
+# PR merge-tree source snapshots: exact mathematical variable lines.
+# Keep the recorded research bytes and all other spelling checks unchanged.
+
+# research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py
+    og,inh,ng=obj("interval_global"),obj("low_inherited"),obj("low_global")
+    need(lr["inherited"]==inh and q(inh["center_upper"])==center and q(inh["high_upper"])==rh
+         and q(inh["primary_upper"])==q(inh["previous_global_upper"])==primary and
+         inh["inherited_support_cover"]==cover,"new inherited bounds")
+
+# research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py
+    bu=E+du*du/(2*hnorm);su=upper_open and pu==hi
+    eu=bu>R2 or (bu==R2 and su)
+    assert bp>=bu,'adding PRICE constraints cannot decrease the closed minimum'
+     'unprotected_closed_single_row_minimum_squared':bu,'unprotected_minimum_is_strict_for_original_target':su,
+     'unprotected_necessary_relative_squared':bu/N,'unprotected_necessary_relative':sqrt80(bu/N),
