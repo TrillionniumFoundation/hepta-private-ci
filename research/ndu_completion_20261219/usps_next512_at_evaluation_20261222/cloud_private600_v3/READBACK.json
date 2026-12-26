@@ -634,3 +634,433 @@
       },
       {
         "name": "actual_slots_still_null",
+        "passed": true
+      },
+      {
+        "name": "expected_original_context",
+        "passed": true
+      },
+      {
+        "name": "unchanged_budget:original_science_bounds_unchanged",
+        "passed": true
+      },
+      {
+        "name": "unchanged_budget:stages",
+        "passed": true
+      },
+      {
+        "name": "unchanged_budget:qualification_extra",
+        "passed": true
+      },
+      {
+        "name": "unchanged_budget:process",
+        "passed": true
+      },
+      {
+        "name": "unchanged_budget:output",
+        "passed": true
+      },
+      {
+        "name": "unchanged_budget:original_owner_transport",
+        "passed": true
+      },
+      {
+        "name": "unchanged_budget:no_claims",
+        "passed": true
+      },
+      {
+        "name": "io_caps_unchanged",
+        "passed": true
+      },
+      {
+        "name": "transport_caps_unchanged",
+        "passed": true
+      },
+      {
+        "name": "exact_source_byte_increment",
+        "passed": true
+      },
+      {
+        "name": "all_patches_exact_recorded",
+        "passed": true
+      },
+      {
+        "name": "whole_operator_interface_pin",
+        "passed": true
+      }
+    ],
+    "metadata_delta": {
+      "hunks": 24,
+      "added": 575,
+      "removed": 160
+    },
+    "source_delta": {
+      "hunks": 12,
+      "added": 120,
+      "removed": 46
+    },
+    "payload_count_before_readback": 28,
+    "payload_bytes_before_readback": 875999,
+    "candidate_python_executed": false
+  },
+  "exact_source_deltas": [
+    {
+      "name": "cloud_packet.py",
+      "hunks": 4,
+      "added": 85,
+      "removed": 32,
+      "parent": {
+        "name": "cloud_packet.py",
+        "blob": "a95dd6d90638a15e691bbb5cc0e6c73e4f041b2a",
+        "bytes": 13882,
+        "sha256": "c2cf0d12f29a04eb49208c38f8bc435c8f05eb20c97c46fa3c6438720e78ef83",
+        "lines": 243
+      },
+      "candidate": {
+        "name": "cloud_packet.py",
+        "blob": "0b5f26c4bfa1b49ab76227ec921f9cafbf4b370a",
+        "bytes": 17101,
+        "sha256": "a75d52631a2e011cd79677cf7c831a6b50c60bcc5be22e0fa346fd03475b8a2a",
+        "lines": 296
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "cloud_admission.py",
+      "hunks": 2,
+      "added": 21,
+      "removed": 10,
+      "parent": {
+        "name": "cloud_admission.py",
+        "blob": "1e8a8c313a94b99f398ffc5b1734170a74a1379a",
+        "bytes": 10151,
+        "sha256": "9def0fde06fd2e55d37066b4ee258c5ba49fd5efbae493e4c4b86b336cc33534",
+        "lines": 169
+      },
+      "candidate": {
+        "name": "cloud_admission.py",
+        "blob": "b08737e5a813b2856d17033499ddbce64bb32852",
+        "bytes": 10812,
+        "sha256": "5d6a25cd1eac6d75e7692275e607e88340c2dfff1fabbfec4acb9ce28b72632f",
+        "lines": 180
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "cloud_work.py",
+      "hunks": 1,
+      "added": 4,
+      "removed": 0,
+      "parent": {
+        "name": "cloud_work.py",
+        "blob": "deb3f2f2decc8d1cf2667590948daf5dd0fc4a71",
+        "bytes": 14276,
+        "sha256": "68e039b05b86dba7d66357c7b44e7aad82de02f23fc1ebd8dabeb4f30336ba00",
+        "lines": 239
+      },
+      "candidate": {
+        "name": "cloud_work.py",
+        "blob": "51773f24e41a9ca94f38d3343c3bde3a2301a791",
+        "bytes": 14597,
+        "sha256": "0cc5a8567c80e27f140f63947fa90b5042cbde32ac7e8d32a90cfbf0bb5421ad",
+        "lines": 243
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "cloud_receive.py",
+      "hunks": 4,
+      "added": 8,
+      "removed": 2,
+      "parent": {
+        "name": "cloud_receive.py",
+        "blob": "854b516587ddef528409ab78601fcac97efa9eb9",
+        "bytes": 14491,
+        "sha256": "9efed454a73501404b94e645566855c87d39ef0f768fffa2681da93f56e3c4e1",
+        "lines": 224
+      },
+      "candidate": {
+        "name": "cloud_receive.py",
+        "blob": "64d96d24813e725ffb8eb021413f3a1847a20270",
+        "bytes": 14995,
+        "sha256": "44c2c3aed3ca5ebba970edef0e139b5c014c5acd05bc0865b036318bbb057a67",
+        "lines": 230
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "run_cloud.py",
+      "hunks": 1,
+      "added": 2,
+      "removed": 2,
+      "parent": {
+        "name": "run_cloud.py",
+        "blob": "5aa2d848b85677d56a6d836cc666c460b36b9c92",
+        "bytes": 76082,
+        "sha256": "01f648932efd7f15cb070d4ee8021b68e63a1e21af0830f168bcad010a8978e8",
+        "lines": 64
+      },
+      "candidate": {
+        "name": "run_cloud.py",
+        "blob": "f5c689cd1c658d67fce6b1753b1056d4be9d4862",
+        "bytes": 80517,
+        "sha256": "f73399464d79e065351915d50d3eaa6b2d7035098271accff1c09fedeb1531b2",
+        "lines": 64
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "exact_metadata_deltas": [
+    {
+      "name": "SOURCE_FREEZE.json",
+      "parent": {
+        "name": "SOURCE_FREEZE.json",
+        "blob": "fba4322690a278a86c3092a0c1b50834c3218cd2",
+        "bytes": 4585,
+        "sha256": "cfc37b32f7218ec5ded727b99ade2c4dc403f849972250aa59defef18ce88a53",
+        "lines": 1
+      },
+      "candidate": {
+        "name": "SOURCE_FREEZE.json",
+        "blob": "d0dae18851d5b87c50b733ba7bf6b7eabacfa383",
+        "bytes": 4585,
+        "sha256": "b507379e103b01673541177728b5eb6ce09fcd61d466d3f36ce3954dd91aa3ef",
+        "lines": 1
+      },
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "SOURCE_MAP.json",
+      "parent": {
+        "name": "SOURCE_MAP.json",
+        "blob": "f3e9e38927b3dc14da312f9acfdd159774f2bca0",
+        "bytes": 16761,
+        "sha256": "24545e68b5590ff13035e5edc22aff34c15a38b2d82a024590ec5fdb4a4e98a4",
+        "lines": 438
+      },
+      "candidate": {
+        "name": "SOURCE_MAP.json",
+        "blob": "89619a47f5ae4d44e1571686b60ff6388c8edd9b",
+        "bytes": 17906,
+        "sha256": "d54e366491ed09d51a4d993a3269117d3a45c6c4a2a4a29085f2363d8b5f14b5",
+        "lines": 469
+      },
+      "hunks": 7,
+      "added": 69,
+      "removed": 38,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "QUALIFICATION_PLAN.json",
+      "parent": {
+        "name": "QUALIFICATION_PLAN.json",
+        "blob": "23ca25d448dacfac0cb80094b840d4f36c942499",
+        "bytes": 4864,
+        "sha256": "cc9e6a88e6f9e36b4c47a44ca466f1d567a302dea5313794b25e44bdd328126f",
+        "lines": 152
+      },
+      "candidate": {
+        "name": "QUALIFICATION_PLAN.json",
+        "blob": "86b698e244bcefc9431bec85ba434a1582138ec1",
+        "bytes": 4943,
+        "sha256": "e511253b68cc0fc0209c6402d540f75d02d3dc25cb8219ea559260920c114318",
+        "lines": 152
+      },
+      "hunks": 2,
+      "added": 5,
+      "removed": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "AUTH.qualification.template.json",
+      "parent": {
+        "name": "AUTH.qualification.template.json",
+        "blob": "4cfbd9b146708e4f110f43bdb2519f38cb2f36c2",
+        "bytes": 2695,
+        "sha256": "6b3f34b66bcf8317feacd5998b06837d4b5577aa10799c1e949f7bf3b55f5f43",
+        "lines": 80
+      },
+      "candidate": {
+        "name": "AUTH.qualification.template.json",
+        "blob": "4bae17f867ffbcafb1e2fc5caf8b46941afa0893",
+        "bytes": 2885,
+        "sha256": "12a7648d8a637dde0e64b9532104a047be5cc49aa69077a1be95d541879b32cc",
+        "lines": 82
+      },
+      "hunks": 2,
+      "added": 7,
+      "removed": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "AUTH.group.template.json",
+      "parent": {
+        "name": "AUTH.group.template.json",
+        "blob": "db64a2fc83cbaf871ce4e4c727b4f67311c61161",
+        "bytes": 2699,
+        "sha256": "950e1ac60980662c04b617be177b0f3c15bffee6e962467f39bb842f36b7399d",
+        "lines": 82
+      },
+      "candidate": {
+        "name": "AUTH.group.template.json",
+        "blob": "994178b68dd406f09eb2ba581bd8f2a4e5afedc3",
+        "bytes": 2751,
+        "sha256": "26edb8c6893448ce6a3847a2fd675b319e17fa215b1237f3b78e166ec1d83053",
+        "lines": 84
+      },
+      "hunks": 2,
+      "added": 5,
+      "removed": 3,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "AUTH.fold.template.json",
+      "parent": {
+        "name": "AUTH.fold.template.json",
+        "blob": "5d9a4e542cd9f93642b9f7ed11d78211462530b8",
+        "bytes": 2743,
+        "sha256": "d4a51a5e6bd1b552af3c213b8c1f6e7bb12e886bbc595a168c42bd2fbc240560",
+        "lines": 82
+      },
+      "candidate": {
+        "name": "AUTH.fold.template.json",
+        "blob": "634e08ceb99745ef66ccb2c216e3a15b46683b6f",
+        "bytes": 2924,
+        "sha256": "9769456292f52459176b6d4046e3feb69d0b79f554c4f333ab1dd8deadc44e10",
+        "lines": 84
+      },
+      "hunks": 2,
+      "added": 7,
+      "removed": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "BUDGET.json",
+      "parent": {
+        "name": "BUDGET.json",
+        "blob": "7e6530ce56137e079dbfad386abc046375df448b",
+        "bytes": 11103,
+        "sha256": "ce8c4b6dd3c084aeb7433cec71bde0c1a4d9d7602b75565d48ca3110a16b5adf",
+        "lines": 328
+      },
+      "candidate": {
+        "name": "BUDGET.json",
+        "blob": "9a6a4a73b6b31ed5cd4eda4b20eb66e08549853e",
+        "bytes": 12337,
+        "sha256": "c13a80af51d1b8497e7d9d199ed71f96c01f6ba13167184d590b93ffa0c4292a",
+        "lines": 353
+      },
+      "hunks": 5,
+      "added": 32,
+      "removed": 7,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "REQUESTS.template.json",
+      "parent": {
+        "name": "REQUESTS.template.json",
+        "blob": "e44e6514a2ad6750b12d96a11ffdb447de609f12",
+        "bytes": 4490,
+        "sha256": "f4c3c112732d62a132c0fff5546dfd925f926d1ae20f5ec0df21b00da77d13f3",
+        "lines": 90
+      },
+      "candidate": {
+        "name": "REQUESTS.template.json",
+        "blob": "9e068499917c993923e1185b26931673109ed040",
+        "bytes": 13182,
+        "sha256": "3ee895e0582d7425e165ec53c70a0c32313727f3ff91dd59576cf87e80402898",
+        "lines": 375
+      },
+      "hunks": 1,
+      "added": 335,
+      "removed": 50,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "parent": {
+        "name": "SOURCE_BINDINGS.json",
+        "blob": "c76f048f8329b0fe829577cb55c94ef2625f6686",
+        "bytes": 15967,
+        "sha256": "ba64fb5b21a2395e03481d26b6c9eeef6216e7e19a07bbafb993751118db5dd4",
+        "lines": 374
+      },
+      "candidate": {
+        "name": "SOURCE_BINDINGS.json",
+        "blob": "6b030c4944210e235d3b8d0c19ed08a1fe952ab2",
+        "bytes": 19732,
+        "sha256": "662eaa832d40e213d58fb7a6a45cd8e989c531347a400d135e074ae1a439f4f9",
+        "lines": 474
+      },
+      "hunks": 1,
+      "added": 101,
+      "removed": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "SCOPE_ZH.md",
+      "parent": {
+        "name": "SCOPE_ZH.md",
+        "blob": "60038f1670bde57b66f76a21adb793e2e99be69b",
+        "bytes": 10690,
+        "sha256": "5f0bd9cff159477e8babdcf9f1909d192b7f80961c3b2cce78f877eba9a45cf4",
+        "lines": 57
+      },
+      "candidate": {
+        "name": "SCOPE_ZH.md",
+        "blob": "63b834b73b61015b110218b4612ebb99f6d27e45",
+        "bytes": 3665,
+        "sha256": "45bf2fe2287eee01dfc16d88c14d881376fc731ff8b75136eff49228b6bbdd59",
+        "lines": 25
+      },
+      "hunks": 1,
+      "added": 13,
+      "removed": 45,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "actual": {
+    "candidate_python": null,
+    "qualification40": null,
+    "cloud_epoch": null,
+    "original_plan": null,
+    "cloud_allocation": null,
+    "submit": null,
+    "groups64": null,
+    "fold": null
+  },
+  "not_performed": [
+    "candidate import or AST",
+    "model evaluation",
+    "H or process start",
+    "cloud allocation or submission",
+    "host write",
+    "ref update"
+  ],
+  "preserved": {
+    "parent_v2": "eb570377fca0ab54859e6e8c37223e58b5a09289",
+    "original_science32": true,
+    "qualification40_inventory": true,
+    "DATA_INPUTS_normal_ref": "1910699f2e7bc16b74f6cd2344e0a10bdd3de243",
+    "private600_caps": true,
+    "original_owner": true
+  }
+}
