@@ -141,3 +141,8 @@ saved bridge 的 full-history 组内同分数/同动作检查是必要条件，�
 
 这个结论不扩及 saved adapter、outer、实际依赖或生产收益。作者后来独立发现 named persist receipt 的三字段匹配问题并封 FIX01 6854225c；其数值 core/proof/quant 原字不变。本包不代替该接线独审。L2 是包围精确投影目标的可行 F64 近似，不赋予实际实现理想 PGD 的全部收敛率。
 
+## 9. 实现与失败规则
+
+入口 constrainedEnglishFamily(asciiJSON) 使用有界 BigInt 有理比较，最大 8 策略、4 law、2 输出、16 资源坐标。全部输入矩阵先读完整；某候选不满足质量或资源时保留其拒绝原因。身份/形状/算术预算错误返回 complete=false、first_error、已完成 prefix，且 result=null；不会把错误当“已证明家族不可行”或“baseline 安全”。
+
+49 检查包括每个案例 6 个独立字段断言及 1 个全体计量断言。未来唯一固定 driver 按 8 例顺序，先保存该次原始返回，再断言；遇首个意外立即停止，不换输入、不重试、不调用旧 credible 资格。调用方必须先完整核源码与 fixtures；本交付所有 actual 槽为空。

@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.english384.constrained-family.bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "intended_normal_prefix": "research/ndu_completion_20261219/english384_constrained_policy_20261222/v1",
+  "reads": [
+    {
+      "name": "nonzero_module",
+      "blob": "9eba7447c4560f59cad159891e8945fe5d06cea5",
+      "bytes": 19787,
+      "sha256": "2bf64a1468843cdce058c8e67af72011b636be8a611fd3147bee1e55f383e5fa",
+      "lines": 383,
+      "scope": "Frozen Phi/catalogue API; previously full-read, unchanged."
+    },
+    {
+      "name": "original_math",
+      "blob": "b29f218ea73b73a065c147381ddf64ddbd823594",
+      "bytes": 7124,
+      "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c",
+      "lines": 206,
+      "scope": "Original budget/feature/quantized arithmetic API; unchanged."
+    },
+    {
+      "name": "original_reference",
+      "blob": "8abad134ed560ec78db96633b4fb642aa1a1cd40",
+      "bytes": 22426,
+      "sha256": "30e58d013b306a4412aca397f26aec231fd7670d97a4e954b03317c787487a75",
+      "lines": 410,
+      "scope": "Original cheap/common-paid and selector context; no actual data read."
+    },
+    {
+      "name": "saved_bridge",
+      "blob": "4953784c3f23a693b508f1bba4ea1f4cdb40e0bb",
+      "bytes": 16206,
+      "sha256": "e94aa33b4fe90e07ca7fd2d9a98579b455b1f49449e8da9200b2be597fe4881b",
+      "lines": 310,
+      "scope": "Full source audit of finite fit preparation, Q32 actor/error/risk and common-paid baseline."
+    },
+    {
+      "name": "saved_bridge_proof",
+      "blob": "862498b705d26bca701b7e322a71f6864a66593a",
+      "bytes": 10766,
+      "sha256": "dcb64eb4630eb3a40345c58eeeb44964c6a938fb13871b7c36efefa6bcba4a54",
+      "lines": 124,
+      "scope": "Full proof read; baseline distinction retained."
+    },
+    {
+      "name": "credible_proof",
+      "blob": "8b4f53912fbbb591acee034da404b47b0c73375c",
+      "bytes": 26001,
+      "sha256": "9db08b40f4bb06bef35c04da642a060ccc58196cdbc59012fccafc226a9de9d1",
+      "lines": 215,
+      "scope": "Full simultaneous-risk, shared root-law and nodewise error/capital proof read."
+    },
+    {
+      "name": "credible_contract",
+      "blob": "7ddc318cfedbafe985a81472d4dce4ae3893350d",
+      "bytes": 6106,
+      "sha256": "7986d8dd14645286c30184428b12f806b1a298c761a943f907d27c2f2ebd13ae",
+      "lines": 108,
+      "scope": "Full original calibration/mixture contracts read."
+    },
+    {
+      "name": "credible_rule",
+      "blob": "a5d07537e86e4f2d376cbd003c2a844a68f9b47a",
+      "bytes": 15421,
+      "sha256": "a10e34b2b316509adbc8f2da4b0784a052edbdf74a88f5759fd3c331603ffb36",
+      "lines": 318,
+      "scope": "Full exact rule read; not invoked or copied into the new runtime."
+    },
+    {
+      "name": "stable_index",
+      "blob": "f7257f9242f38b19335d6cf5c5530991b441cc59",
+      "bytes": 9184,
+      "sha256": "2d75cd3e60f10dfc9812af0264b02e63cc912ac5b04df246042345f1d0b4d3a5",
+      "lines": 231,
+      "scope": "Read identity index; review limited to following three numerical sources."
+    },
+    {
+      "name": "stable_core",
+      "blob": "88fea676f01da443eaa4f05d80158474e028b721",
+      "bytes": 17566,
+      "sha256": "3079df6ee7e377b24decb72d1171482cf003c49161632e2e0e2104c3bad0f897",
+      "lines": 358,
+      "scope": "Full source read: Lipschitz trace, projections, actual objective gates; no execution."
+    },
+    {
+      "name": "stable_proof",
+      "blob": "b76aa1cc078ee38a8c423de28adc8708945dea49",
+      "bytes": 11365,
+      "sha256": "f59b3265ae6a12c67d422dd0cf963ab4e6799c7694d9e70621c53cdf6d42361a",
+      "lines": 103,
+      "scope": "Full proof read: ideal-vs-actual PGD and quantization limits."
+    },
+    {
+      "name": "stable_quant",
+      "blob": "38cabc3b01a09a63b7ddb1f730f31d1e479de2db",
+      "bytes": 4714,
+      "sha256": "9b71e446c2b52322a81e45ca922774c38178c7db178d7bbcf508437e50af33a3",
+      "lines": 86,
+      "scope": "Full quantization/selector source read. Saved adapter/outer excluded."
+    }
+  ],
+  "unchanged_sources": "No old Python, JS, numerical fitter, NDU operator, fixture or observed result is edited.",
+  "reuse": {
+    "credible_rule": "Same gain/risk matrix semantics; optional one-hot mixture request. No old rule call.",
+    "saved_bridge": "Only externally pinned outputs; no data opens or Q32 regeneration.",
+    "stable_fitter": "No replacement optimizer. Limited core/proof/quant review only."
+  },
+  "interface_units": {
+    "bridge_target_rows": "Q*/64 as decimal-string numerator/denominator pairs.",
+    "stable_fit_matrix": "Normalized F64 targets and original mask; fixed signature.",
+    "teacher_rounding_certificate": "Original unscaled Q* integer pairs; divides by64 internally. Do not pass bridge target_rows unchanged.",
+    "score_words": "Actual exported Q32 utility scores.",
+    "gain_and_risk": "G uses original fixed utility units; U is output-specific paired error difference.",
+    "current_f0_adapter": "Author confirms original unscaled FIT_TEACHER inputs; not bridge target_rows."
+  },
+  "audit_findings": [
+    {
+      "id": "B1",
+      "finding": "Bridge comparator is common-paid LR. Original-cheap same-nonzero-objective values remain missing and cannot be relabeled."
+    },
+    {
+      "id": "B2",
+      "finding": "Within-group score/action equality does not verify common800D model producer or Markov closure; actual provenance and full defects remain external."
+    },
+    {
+      "id": "B3",
+      "finding": "Recursive gain, each paired output risk and structural path resources require separate gates."
+    },
+    {
+      "id": "B4",
+      "finding": "Old bridge is nominal complete finite fit-law scope, not population/failure-inclusive adoption."
+    },
+    {
+      "id": "S1",
+      "finding": "No definite normal-path numerical blocker in reviewed stable core/proof/quant. No adapter, runtime or execution claim."
+    }
+  ],
+  "reported_but_not_read_here": [
+    {
+      "kind": "stable_adapter_fix",
+      "index": "6854225c84aaaae44f990d3aa7b5f9cef0ffa023",
+      "source": "runtime_hia message",
+      "independently_reviewed": false
+    },
+    {
+      "kind": "old_f0_calibration_diagnostic",
+      "normal_commit": "56d9db5236b40a1c8681d4afbfa27c10ba2e91ee",
+      "source": "Root message",
+      "claim": "learned/P0 all32 abstain; original-cheap errors4/32,5/32.",
+      "raw_data_read_by_this_task": false,
+      "used_to_choose_new_model_or_threshold": false
+    },
+    {
+      "kind": "old_nonzero_qualification",
+      "normal_commit": "efb2ad9f77ff39c1c3e81f0873e7c841e4d14cf4",
+      "source": "Root message",
+      "claim": "Original8/37 passed; not replayed.",
+      "executed_by_this_task": false
+    }
+  ],
+  "new_scope": "Mathematical selector and fixed unit cases only; no H/host/model/data/ref actions.",
+  "actual": null
+}
