@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.english384.recursive-qualification-delivery.v1",
+  "scope": "Single stdlib-only qualification of the original fixed8 cases and37 checks; source-only package, Root sole dispatcher.",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parent": {
+    "index": "c37cda70ba937db2650c1c99aa56c03a9fcd0212",
+    "freeze": "98f17662a680cac0896ec0e377fc51eb8de5be8f",
+    "normal_commit": "0b9a46a2ce36d960d500c8e3a8d6fd1ab1cff93e",
+    "prefix": "research/ndu_completion_20261219/english384_nonzero_recursive_20261222/v1"
+  },
+  "read_first": [
+    "RUNNER.py",
+    "STDIN.json",
+    "REQUEST.json",
+    "README_ZH.md",
+    "COLLECTOR_PLAN.json",
+    "WORK_BUDGET.json"
+  ],
+  "files": [
+    {
+      "name": "RUNNER.py",
+      "blob_sha": "07e0cfe50ac34de51c7bbc924e0574c631e393d0",
+      "bytes": 18440,
+      "sha256": "843c8312ddb19c9516eb401f7fe97bc4ef7a7bdf8006255e15b212cf24c2a117",
+      "lines": 398
+    },
+    {
+      "name": "STDIN.json",
+      "blob_sha": "7d418a5ae54960426838cee967a096c1a4a52e7d",
+      "bytes": 39092,
+      "sha256": "1ef86466fe4123203c981672cb21d8ac7925b47a0168ffa1c947e6434c63da5b",
+      "lines": 1
+    },
+    {
+      "name": "REQUEST.json",
+      "blob_sha": "2d31cfaedada0a9499f2ebf045683edd77e5dfad",
+      "bytes": 62437,
+      "sha256": "1a035aad63181bacec57f0f1a6c0636ba2d889961afed0f336c1896768c5a3d9",
+      "lines": 23
+    },
+    {
+      "name": "SOURCE_MAP.json",
+      "blob_sha": "15e895d0d826f2c6e1a68a12661b001ade034a98",
+      "bytes": 1895,
+      "sha256": "d9bbf60bc9f3bb48cefe2db1e30b781a547bcf3b20c49d1c9184c05537d0b729",
+      "lines": 46
+    },
+    {
+      "name": "WORK_BUDGET.json",
+      "blob_sha": "d7159c7bb547e2b70fec66f75aac5289e967900d",
+      "bytes": 3433,
+      "sha256": "8be96ca8f5fbe224a3951fb6e17f8ead6a8ba974c3a24b5e44b007934c43c0f5",
+      "lines": 95
+    },
+    {
+      "name": "README_ZH.md",
+      "blob_sha": "7f77c822b5d1807a6dd095e77c5c1812801735be",
+      "bytes": 4885,
+      "sha256": "860c42a627af5f16cab38fcdd6f667eae633671bccfd2e51360d9d65beb19903",
+      "lines": 43
+    },
+    {
+      "name": "TOOL_METADATA.json",
+      "blob_sha": "f46fb80fea61093b77ddd689dc616e1c203407ac",
+      "bytes": 5298,
+      "sha256": "74559314bcd2e193caf70266880a0ae841b19ff82b8a6d285ac657c2e2aba6e3",
+      "lines": 22
+    },
+    {
+      "name": "COLLECTOR_PLAN.json",
+      "blob_sha": "77d4c49d7af6225b273f20a73cd17a9d51755bf9",
+      "bytes": 3616,
+      "sha256": "1e04c4f7a077bd8e5ef7b0f531efdf8f3d70b42a27ff1fb6e81c3465a2a62993",
+      "lines": 115
+    },
+    {
+      "name": "STATIC_REVIEW.json",
+      "blob_sha": "b3dc67a026d1d209d2d6ef98774ecfcda304112b",
+      "bytes": 1855,
+      "sha256": "1b6177752421b7364dbd70b4bc2c3d8a673f36ba27253cadae2185621facec21",
+      "lines": 49
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "blob_sha": "e72997293a71881d26662cbe768c7155a9bb39a0",
+      "bytes": 3552,
+      "sha256": "275edabe2cd6ef1b9d35b1efe22da6d2e4168442e49e0ad62af06f84cd52a4f6",
+      "lines": 111
+    }
+  ],
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob_sha": "89f78b10ba6dc3a7b427bd682cdd8cec3ee73937",
+    "bytes": 2534,
+    "sha256": "36f2401979573239361f162eab0cd28af371eea36d06c9981d508623c138261c",
+    "lines": 79
+  },
+  "payload_count": 10,
+  "payload_bytes": 144503,
+  "original_source_count": 3,
+  "original_source_bytes": 36127,
+  "execution": {
+    "entry": "test_english_pair_recursive.run_fixed_checks",
+    "calls": 1,
+    "source_edits": 0,
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "required_version": "3.14.4",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "H_seconds": 60,
+    "requested_MemoryMax_bytes": 268435456,
+    "requested_CPUQuota_percent": 100,
+    "stdin_bytes": 39092,
+    "stdin_sha256": "1ef86466fe4123203c981672cb21d8ac7925b47a0168ffa1c947e6434c63da5b",
+    "stdout_cap": 1048576,
+    "new_directories": 0,
+    "new_nonstdio_file_writes": 0
+  },
+  "checks": {
+    "original_cases": 8,
+    "original_checks": 37,
+    "catalogue_attempts": 7,
+    "catalogue_complete": 4,
+    "catalogue_specified_reject": 3,
+    "compare_attempts": 3,
+    "compare_complete": 1,
+    "compare_specified_reject": 2,
+    "standalone_Phi_attempts": 14,
+    "standalone_Phi_returned": 12,
+    "standalone_Phi_specified_exceptions": 2,
+    "all_Phi_calls": 46,
+    "new_numeric_oracles": 0
+  },
+  "observation": {
+    "function_replacements": 0,
+    "exact_original_code_objects": 4,
+    "mechanism": "stdlib sys.settrace call/return/exception; original arguments, returned values and errors preserved",
+    "failure": "Original fixed driver stops at first unexpected failure. Complete observed prefix and original raw result retained where available; hard termination does not promise unflushed state."
+  },
+  "acceptance": "All original37 checks and exact count closure plus unchanged source first/last hashes, H exit0/terminal/complete/durable, dual EOF, complete stdout and empty stderr. A pre-close passed footer never overrides a late close/H failure.",
+  "runtime_scope": "Version/resource observations only; this wrapper does not claim full interpreter or stdlib binary/maps identity closure.",
+  "static_scope": "All source/request byte joins and wrapper lexical delimiters checked. No Python compile, candidate/fixture invocation, H, host operation, model, fit, old-test replay or normal-ref update was performed by the author.",
+  "actual": {
+    "H": null,
+    "qualification": null,
+    "stdout": null,
+    "stderr": null,
+    "root_review": null,
+    "publication": null
+  }
+}
