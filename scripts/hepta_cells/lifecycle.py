@@ -14,6 +14,7 @@ import time
 from typing import Callable
 
 from .population_owner import PopulationPolicy
+from .owner_control import OwnerControl
 
 from .component_types import (
     Budget as Budget,
@@ -36,7 +37,7 @@ from .component_types import (
 )
 
 
-class CellOwner:
+class CellOwner(OwnerControl):
     """SQLite state/journal owner for experiments; host callbacks are trusted.
 
     Budget reservations survive interruption. Readback and qualification ports
@@ -86,6 +87,12 @@ class CellOwner:
                 digest TEXT PRIMARY KEY, partition TEXT NOT NULL, snapshot TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS owner_settings(
                 singleton INTEGER PRIMARY KEY CHECK(singleton=1), limits TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS cancellations(
+                partition TEXT NOT NULL, request TEXT NOT NULL, identity TEXT NOT NULL,
+                PRIMARY KEY(partition,request));
+            CREATE TABLE IF NOT EXISTS migrations(
+                partition TEXT NOT NULL, operation TEXT NOT NULL, fingerprint TEXT NOT NULL,
+                receipt TEXT NOT NULL, PRIMARY KEY(partition,operation));
         """)
         self._begin()
         try:
