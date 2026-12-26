@@ -1,0 +1,82 @@
+hia-asm.v1 hepta.hia.program.v8 partial_credit
+exports(duty_factor,duty_term,duty_decide)
+fn duty_factor(q:u64,slot:u64) -> (u64) effects(trap) entry(entry)
+block entry(q:u64,slot:u64)
+  one:u64 = const() {"value":1}
+  last:u64 = const() {"value":3}
+  ok_q:bool = compare.le(q,one)
+  ok_s:bool = compare.le(slot,last)
+  ok:bool = bool.and(ok_q,ok_s)
+  branch ok choose(q,slot) invalid()
+block choose(proposal:u64,index:u64)
+  first:u64 = const() {"value":1}
+  second:u64 = const() {"value":2}
+  small:u64 = const() {"value":4}
+  total:u64 = const() {"value":7}
+  active:bool = compare.eq(proposal,first)
+  eval:bool = compare.eq(index,first)
+  use:bool = compare.eq(index,second)
+  eval_factor:u64 = select(active,total,small)
+  use_factor:u64 = int.add.checked(second,proposal)
+  other:u64 = select(use,use_factor,total)
+  out:u64 = select(eval,eval_factor,other)
+  ret(out)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn duty_term(total:u64,n:u64,scale:u64,coef:u64) -> (u64) effects(trap) entry(entry)
+block entry(total:u64,n:u64,scale:u64,coef:u64)
+  terms:u64 = const() {"value":128}
+  maxscale:u64 = const() {"value":2097152}
+  highest:u64 = const() {"value":7}
+  zero:u64 = const() {"value":0}
+  a:bool = compare.gt(n,zero)
+  b:bool = compare.le(n,terms)
+  c:bool = compare.gt(scale,zero)
+  d:bool = compare.le(scale,maxscale)
+  e:bool = compare.gt(coef,zero)
+  f:bool = compare.le(coef,highest)
+  count:bool = bool.and(a,b)
+  goodscale:bool = bool.and(c,d)
+  goodfactor:bool = bool.and(e,f)
+  group:bool = bool.and(count,goodscale)
+  ok:bool = bool.and(group,goodfactor)
+  branch ok test(total,n,scale,coef) invalid()
+block test(x:u64,m:u64,s:u64,k:u64)
+  unit:u64 = const() {"value":10000}
+  cap:u64 = int.mul.checked(m,unit)
+  valid:bool = compare.le(x,cap)
+  branch valid multiply(x,s,k) invalid()
+block multiply(sum:u64,multiplier:u64,factor:u64)
+  scaled:u64 = int.mul.checked(sum,multiplier)
+  value:u64 = int.mul.checked(scaled,factor)
+  ret(value)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn duty_decide(lo:u64,hi:u64,base_lo:u64,base_hi:u64) -> (u64) effects(trap) entry(entry)
+block entry(lo:u64,hi:u64,base_lo:u64,base_hi:u64)
+  cap:u64 = const() {"value":75161927680000}
+  x:bool = compare.le(lo,hi)
+  y:bool = compare.le(base_lo,base_hi)
+  u:bool = compare.le(hi,cap)
+  v:bool = compare.le(base_hi,cap)
+  ordered:bool = bool.and(x,y)
+  bounded:bool = bool.and(u,v)
+  ok:bool = bool.and(ordered,bounded)
+  branch ok compare(lo,hi,base_lo,base_hi) invalid()
+block compare(a:u64,b:u64,c:u64,d:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  ask:u64 = const() {"value":2}
+  wins:bool = compare.gt(a,d)
+  loses:bool = compare.le(b,c)
+  delay:u64 = select(loses,zero,ask)
+  result:u64 = select(wins,one,delay)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
