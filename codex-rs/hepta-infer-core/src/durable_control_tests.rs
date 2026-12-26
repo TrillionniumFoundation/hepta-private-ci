@@ -306,3 +306,7 @@ impl DurableInferenceControl {
 
 #[path = "ordinary_liability_tests.rs"]
 mod ordinary_liability;
+
+#[cfg(feature = "qualification-owned-file-read")]
+#[path = "durable_control_observation_tests.rs"]
+mod observation;
