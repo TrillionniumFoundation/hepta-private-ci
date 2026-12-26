@@ -1,0 +1,768 @@
+{
+ "pilot": {
+  "proof": {},
+  "dev": {
+   "feasible": {
+    "contradictions": [
+     {
+      "indices": [
+       32,
+       437
+      ],
+      "labels": [
+       9883,
+       273
+      ]
+     },
+     {
+      "indices": [
+       1008,
+       1021
+      ],
+      "labels": [
+       18542,
+       253
+      ]
+     }
+    ],
+    "edges": [
+     [
+      2,
+      27
+     ],
+     [
+      63,
+      63
+     ]
+    ],
+    "remove": [
+     2,
+     63
+    ],
+    "upper": 62
+   },
+   "variants": {
+    "template": {
+     "1": {
+      "main": 64,
+      "para": 0,
+      "near_loss": 0,
+      "same_loss": 1,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "16": {
+      "main": 16,
+      "para": 0,
+      "near_loss": 0,
+      "same_loss": 0,
+      "strict": 0,
+      "unregistered": 1,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "32": {
+      "main": 32,
+      "para": 0,
+      "near_loss": 1,
+      "same_loss": 0,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 1,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "64": {
+      "main": 64,
+      "para": 0,
+      "near_loss": 1,
+      "same_loss": 1,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 1,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ],
+      "lost": [],
+      "gained": [],
+      "foreign": [
+       437
+      ],
+      "overlapping_failure": [
+       437,
+       1021
+      ],
+      "count_lost_with_conflict": 0
+     }
+    },
+    "entity": {
+     "1": {
+      "main": 64,
+      "para": 128,
+      "near_loss": 1,
+      "same_loss": 192,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "16": {
+      "main": 16,
+      "para": 32,
+      "near_loss": 1,
+      "same_loss": 48,
+      "strict": 0,
+      "unregistered": 3,
+      "other_enabled": 1,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "32": {
+      "main": 32,
+      "para": 63,
+      "near_loss": 4,
+      "same_loss": 96,
+      "strict": 0,
+      "unregistered": 1,
+      "other_enabled": 3,
+      "order_difference": true,
+      "conflict": 1,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "64": {
+      "main": 63,
+      "para": 125,
+      "near_loss": 11,
+      "same_loss": 188,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 10,
+      "order_difference": true,
+      "conflict": 8,
+      "resolution": [
+       0,
+       0,
+       0
+      ],
+      "lost": [],
+      "gained": [],
+      "foreign": [
+       101,
+       247,
+       339,
+       437,
+       439,
+       467,
+       469,
+       533,
+       659,
+       684
+      ],
+      "overlapping_failure": [
+       437,
+       1021
+      ],
+      "count_lost_with_conflict": 0
+     }
+    },
+    "full": {
+     "1": {
+      "main": 64,
+      "para": 125,
+      "near_loss": 1,
+      "same_loss": 4,
+      "strict": 56,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       56,
+       56,
+       56
+      ]
+     },
+     "16": {
+      "main": 16,
+      "para": 32,
+      "near_loss": 0,
+      "same_loss": 0,
+      "strict": 16,
+      "unregistered": 2,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       16,
+       16,
+       16
+      ]
+     },
+     "32": {
+      "main": 32,
+      "para": 63,
+      "near_loss": 3,
+      "same_loss": 1,
+      "strict": 28,
+      "unregistered": 0,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       28,
+       28,
+       28
+      ]
+     },
+     "64": {
+      "main": 64,
+      "para": 125,
+      "near_loss": 3,
+      "same_loss": 4,
+      "strict": 55,
+      "unregistered": 0,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       55,
+       55,
+       55
+      ],
+      "lost": [
+       27
+      ],
+      "gained": [],
+      "foreign": [
+       437,
+       439
+      ],
+      "overlapping_failure": [
+       437,
+       1021
+      ],
+      "count_lost_with_conflict": 1
+     }
+    },
+    "half": {
+     "1": {
+      "main": 64,
+      "para": 114,
+      "near_loss": 1,
+      "same_loss": 6,
+      "strict": 44,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       44,
+       44,
+       44
+      ]
+     },
+     "16": {
+      "main": 16,
+      "para": 29,
+      "near_loss": 0,
+      "same_loss": 1,
+      "strict": 12,
+      "unregistered": 2,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       12,
+       12,
+       12
+      ]
+     },
+     "32": {
+      "main": 32,
+      "para": 57,
+      "near_loss": 3,
+      "same_loss": 2,
+      "strict": 21,
+      "unregistered": 0,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       21,
+       21,
+       21
+      ]
+     },
+     "64": {
+      "main": 64,
+      "para": 114,
+      "near_loss": 3,
+      "same_loss": 6,
+      "strict": 43,
+      "unregistered": 0,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       43,
+       43,
+       43
+      ],
+      "lost": [
+       27
+      ],
+      "gained": [],
+      "foreign": [
+       437,
+       439
+      ],
+      "overlapping_failure": [
+       437,
+       1021
+      ],
+      "count_lost_with_conflict": 1
+     }
+    }
+   }
+  },
+  "test": {
+   "feasible": {
+    "contradictions": [
+     {
+      "indices": [
+       631,
+       1520
+      ],
+      "labels": [
+       247,
+       23494
+      ]
+     },
+     {
+      "indices": [
+       1184,
+       1672
+      ],
+      "labels": [
+       16146,
+       253
+      ]
+     }
+    ],
+    "edges": [
+     [
+      39,
+      95
+     ],
+     [
+      74,
+      104
+     ]
+    ],
+    "remove": [
+     39,
+     74
+    ],
+    "upper": 126
+   },
+   "variants": {
+    "template": {
+     "1": {
+      "main": 128,
+      "para": 1,
+      "near_loss": 0,
+      "same_loss": 0,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "32": {
+      "main": 32,
+      "para": 0,
+      "near_loss": 0,
+      "same_loss": 0,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "64": {
+      "main": 64,
+      "para": 0,
+      "near_loss": 0,
+      "same_loss": 0,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "128": {
+      "main": 128,
+      "para": 1,
+      "near_loss": 2,
+      "same_loss": 0,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ],
+      "lost": [],
+      "gained": [],
+      "foreign": [
+       631,
+       1672
+      ],
+      "overlapping_failure": [
+       631,
+       1672
+      ],
+      "count_lost_with_conflict": 0
+     }
+    },
+    "entity": {
+     "1": {
+      "main": 128,
+      "para": 256,
+      "near_loss": 5,
+      "same_loss": 384,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "32": {
+      "main": 32,
+      "para": 64,
+      "near_loss": 3,
+      "same_loss": 96,
+      "strict": 0,
+      "unregistered": 4,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "64": {
+      "main": 64,
+      "para": 128,
+      "near_loss": 3,
+      "same_loss": 192,
+      "strict": 0,
+      "unregistered": 7,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       0,
+       0,
+       0
+      ]
+     },
+     "128": {
+      "main": 128,
+      "para": 253,
+      "near_loss": 16,
+      "same_loss": 382,
+      "strict": 0,
+      "unregistered": 0,
+      "other_enabled": 13,
+      "order_difference": true,
+      "conflict": 7,
+      "resolution": [
+       0,
+       0,
+       0
+      ],
+      "lost": [],
+      "gained": [],
+      "foreign": [
+       86,
+       323,
+       630,
+       631,
+       645,
+       648,
+       649,
+       1432,
+       1531,
+       1672,
+       1787,
+       1910,
+       1943
+      ],
+      "overlapping_failure": [
+       631,
+       1672
+      ],
+      "count_lost_with_conflict": 0
+     }
+    },
+    "full": {
+     "1": {
+      "main": 128,
+      "para": 245,
+      "near_loss": 5,
+      "same_loss": 5,
+      "strict": 110,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       110,
+       110,
+       110
+      ]
+     },
+     "32": {
+      "main": 32,
+      "para": 62,
+      "near_loss": 3,
+      "same_loss": 2,
+      "strict": 25,
+      "unregistered": 1,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       25,
+       25,
+       25
+      ]
+     },
+     "64": {
+      "main": 64,
+      "para": 120,
+      "near_loss": 3,
+      "same_loss": 3,
+      "strict": 51,
+      "unregistered": 3,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       51,
+       51,
+       51
+      ]
+     },
+     "128": {
+      "main": 128,
+      "para": 245,
+      "near_loss": 17,
+      "same_loss": 5,
+      "strict": 101,
+      "unregistered": 0,
+      "other_enabled": 12,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       101,
+       101,
+       101
+      ],
+      "lost": [
+       5,
+       20,
+       39,
+       40,
+       95,
+       104,
+       111,
+       119,
+       121
+      ],
+      "gained": [],
+      "foreign": [
+       86,
+       323,
+       630,
+       631,
+       645,
+       648,
+       649,
+       1531,
+       1672,
+       1787,
+       1910,
+       1943
+      ],
+      "overlapping_failure": [
+       631,
+       1672
+      ],
+      "count_lost_with_conflict": 2
+     }
+    },
+    "half": {
+     "1": {
+      "main": 128,
+      "para": 213,
+      "near_loss": 5,
+      "same_loss": 9,
+      "strict": 82,
+      "unregistered": 0,
+      "other_enabled": 0,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       82,
+       82,
+       82
+      ]
+     },
+     "32": {
+      "main": 32,
+      "para": 52,
+      "near_loss": 3,
+      "same_loss": 3,
+      "strict": 19,
+      "unregistered": 1,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       19,
+       19,
+       19
+      ]
+     },
+     "64": {
+      "main": 64,
+      "para": 105,
+      "near_loss": 3,
+      "same_loss": 4,
+      "strict": 42,
+      "unregistered": 3,
+      "other_enabled": 2,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       42,
+       42,
+       42
+      ]
+     },
+     "128": {
+      "main": 128,
+      "para": 213,
+      "near_loss": 17,
+      "same_loss": 9,
+      "strict": 74,
+      "unregistered": 0,
+      "other_enabled": 12,
+      "order_difference": false,
+      "conflict": 0,
+      "resolution": [
+       74,
+       74,
+       74
+      ],
+      "lost": [
+       5,
+       20,
+       39,
+       40,
+       95,
+       104,
+       119,
+       121
+      ],
+      "gained": [],
+      "foreign": [
+       86,
+       323,
+       630,
+       631,
+       645,
+       648,
+       649,
+       1531,
+       1672,
+       1787,
+       1910,
+       1943
+      ],
+      "overlapping_failure": [
+       631,
+       1672
+      ],
+      "count_lost_with_conflict": 2
+     }
+    }
+   }
+  }
+ }
+}
