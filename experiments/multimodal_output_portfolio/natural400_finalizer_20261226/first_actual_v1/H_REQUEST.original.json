@@ -1,0 +1,31 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/work/ndu-natural400-finalizer-29c21622-20261226-v1/frozen_source/execution/supervise.py",
+    "--commit",
+    "2b19580b690a29638448ddb9e43c3cbc1845f522",
+    "--executor-manifest",
+    "13ca985ddd0a6ec169c618c1655f402f92e3453074fa7a6b52d40551bbf3ca14",
+    "--publication",
+    "/home/qian-qi/work/ndu-natural400-finalizer-29c21622-20261226-v1/PUBLICATION.json",
+    "--output",
+    "/home/qian-qi/work/ndu-natural400-finalizer-29c21622-20261226-v1/first_finalizer_qualification_v1"
+  ],
+  "idempotency_key": "natural400-finalizer-only-first-29c21622-v1",
+  "timeout_seconds": 300,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 15,
+  "cwd": "/home/qian-qi/work/ndu-natural400-finalizer-29c21622-20261226-v1",
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}
