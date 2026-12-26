@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.approximate-ndu.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_directory": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/approximate_policy_improvement_v1",
+  "status": "all_sources_frozen_and_full_blob_readback_equal; new_checks_not_executed",
+  "manifest": {
+    "blob_sha": "ea8918ebba885b502f80ff9542d8df48c50cea32",
+    "bytes": 2986,
+    "sha256": "f0585c77f176e9ba7f0e0060beb7848d8452e61c98b2f3f4f1a0b15d413a256b",
+    "lines": 87,
+    "readback_equal": true
+  },
+  "payload_count": 6,
+  "payload_bytes": 58347,
+  "indexed_files": [
+    {
+      "name": "APPROXIMATE_POLICY_IMPROVEMENT_ZH.md",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/approximate_policy_improvement_v1/APPROXIMATE_POLICY_IMPROVEMENT_ZH.md",
+      "blob_sha": "1feb5b41d093161c56342078df817dc962b15a2b",
+      "bytes": 23559,
+      "sha256": "720d53fdd286112ce45723237dab52ca56be6fa904e9b58d58745e4a2f40f0e8",
+      "lines": 289,
+      "readback_equal": true
+    },
+    {
+      "name": "approximate_ndu_bounds_v1.js",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/approximate_policy_improvement_v1/approximate_ndu_bounds_v1.js",
+      "blob_sha": "e63c073c5dc941475501e6c9ea6d2492564b92f5",
+      "bytes": 3870,
+      "sha256": "763a22e4a8f81c2e6dddc195cd4f9917557368dd54cc27a30280493cdd2f196f",
+      "lines": 70,
+      "readback_equal": true
+    },
+    {
+      "name": "approximate_ndu_fixed_checks_v1.js",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/approximate_policy_improvement_v1/approximate_ndu_fixed_checks_v1.js",
+      "blob_sha": "6878a603c6c5ee8895d069017154a45e764d0ddc",
+      "bytes": 11917,
+      "sha256": "55d0b673707cb30b9083d53045ca68904f62f604887c7df2192455715ed6bcb9",
+      "lines": 160,
+      "readback_equal": true
+    },
+    {
+      "name": "FIXED_CHECK_PLAN.json",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/approximate_policy_improvement_v1/FIXED_CHECK_PLAN.json",
+      "blob_sha": "ecb3e60a39b5d100a04ae472461eff1e58c689f6",
+      "bytes": 8234,
+      "sha256": "5f9ff39f1f773e758c0f68bf21801a8b52361181d935df1d689d5732e8f5c588",
+      "lines": 249,
+      "readback_equal": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/approximate_policy_improvement_v1/SOURCE_BINDINGS.json",
+      "blob_sha": "07fc96bbb1a6aa3664b78178cce5ea1879ee26cc",
+      "bytes": 7262,
+      "sha256": "393d43d26801ce0c289ddb01df241fc2a0dce3931d97fd3df029ed8506866b4b",
+      "lines": 159,
+      "readback_equal": true
+    },
+    {
+      "name": "README_ZH.md",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/approximate_policy_improvement_v1/README_ZH.md",
+      "blob_sha": "96ed71ce72ab890b4563b99aad5b51614761fa46",
+      "bytes": 3505,
+      "sha256": "ab0ab46a594493619539e76ed52b5c6ff435c7f2513a4bd18d2a517750404655",
+      "lines": 48,
+      "readback_equal": true
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/approximate_policy_improvement_v1/SOURCE_MANIFEST.json",
+      "blob_sha": "ea8918ebba885b502f80ff9542d8df48c50cea32",
+      "bytes": 2986,
+      "sha256": "f0585c77f176e9ba7f0e0060beb7848d8452e61c98b2f3f4f1a0b15d413a256b",
+      "lines": 87,
+      "readback_equal": true
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "ndu_exact_arithmetic_v1.js",
+      "blob_sha": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f"
+    },
+    {
+      "name": "finite_ndu_control_v1.js",
+      "blob_sha": "f38cc5c357a99052ebf306d0df23a4a2c4f87f9e",
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa"
+    }
+  ],
+  "entry": "runApproxNduFixedChecksV1(makeNduRationalV1, makeFiniteNduControlV1, makeApproxNduBoundsV1)",
+  "fixed_check_expectation": {
+    "fixtures": 4,
+    "assertions": 74,
+    "api_calls_started": 14,
+    "api_calls_returned": 14,
+    "api_complete": 14,
+    "api_rejected": 0,
+    "actions": 14,
+    "atoms": 21,
+    "states": 0,
+    "policies": 0,
+    "neural_units": 0,
+    "q32_products": 0,
+    "model_evaluations": 0,
+    "training_updates": 0,
+    "old20_case_replays": 0,
+    "old42_assertion_replays": 0,
+    "note": "These are source-counted/hand-derived expectations, not an actual result."
+  },
+  "notable_proof_conditions": [
+    "Fixed true finite model and same certified feasible/composable conditional-budget catalogue.",
+    "True backup monotonicity independent of its Lipschitz bound; terminal errors initialize both recurrences.",
+    "Separate critic residual rho, same-menu argmax gap alpha, model/implementation defect eta.",
+    "Independent resource upper defect zeta must fit conditional margins and every true positive path budget.",
+    "Root nonrectangular uncertainty is not replaced by independently reselected conditional infima.",
+    "Cross-parameter improvement additionally requires a legal incumbent lift, fresh resource certificates and a model-epoch drift bound."
+  ],
+  "exact_source_load_bytes": 33954,
+  "compile_model_or_previous_checks_executed": false,
+  "new_actual": null,
+  "publication_groups": [
+    {
+      "name": "proof",
+      "files": [
+        "APPROXIMATE_POLICY_IMPROVEMENT_ZH.md"
+      ],
+      "actual_source_lines": 289
+    },
+    {
+      "name": "new_numeric_helpers_and_fixtures",
+      "files": [
+        "approximate_ndu_bounds_v1.js",
+        "approximate_ndu_fixed_checks_v1.js"
+      ],
+      "actual_source_lines": 230
+    },
+    {
+      "name": "fixed_plan_and_provenance",
+      "files": [
+        "FIXED_CHECK_PLAN.json",
+        "SOURCE_BINDINGS.json"
+      ],
+      "actual_source_lines": 408
+    },
+    {
+      "name": "readme_manifest_index",
+      "files": [
+        "README_ZH.md",
+        "SOURCE_MANIFEST.json",
+        "DELIVERY_INDEX.json"
+      ],
+      "line_bound": 499
+    }
+  ],
+  "no_new_framework": "The only execution is a future single pure-JS fixed call over two unchanged arithmetic/step sources plus two small new JS files. Root supplies any supervisor and saves actual separately."
+}
