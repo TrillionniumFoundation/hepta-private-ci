@@ -1,0 +1,193 @@
+{
+  "sources": {
+    "../../student/search/host.py": "e63ef1289bcc260f9b1155fcb1a08a4b0bf64f63c1b2e30e525f3fdee12c4862",
+    "../student_batches/selector.py": "c8281b0806fc0a00c7a726ad0f57da11344d8a36296fee4b3264098f02ecf419",
+    "../student_trigger/lock.json": "47cca37d636fa79d93b5e46e5756bcd8508a7fcff2b523a028310e7169b60cd9",
+    "../student_trigger/router.py": "2fde8d6578d4640dc827487ede2106e96e873d695f442fdd6ecd0d0f5d96eb2f",
+    "../student_trigger/train.py": "598a0959b977c4f58032fe8fa4c739b269d9623b9e67dcef96c626ffced45422",
+    "PLAN.md": "16ff0976ebccc9b08e949e9c24828962daac45ce2ca570001ff079de2e7a26fb",
+    "features.py": "beebf04acb0b6d2eabaf83474c503a8b435fa65a82bd42e6fa0b61fa6e3846c4",
+    "train.py": "f919d27aeb5007829dced1c02d3fbcefcfb62bcae345e75edd9e02ff8d984aa5"
+  },
+  "splits": {
+    "claude": {
+      "joint": {
+        "1101.tool.order.0": {
+          "actions": [
+            "first_unread",
+            "none"
+          ],
+          "fallback": "first_unread",
+          "flag": "u_reference",
+          "gain": "239/104052",
+          "support": [
+            37,
+            3
+          ]
+        }
+      },
+      "tool": {
+        "1101.tool.order.0": {
+          "actions": [
+            "first_unread",
+            "none"
+          ],
+          "fallback": "first_unread",
+          "flag": "t_mentions_read",
+          "gain": "239/104052",
+          "support": [
+            37,
+            3
+          ]
+        }
+      },
+      "user": {
+        "1101.tool.order.0": {
+          "actions": [
+            "first_unread",
+            "none"
+          ],
+          "fallback": "first_unread",
+          "flag": "u_reference",
+          "gain": "239/104052",
+          "support": [
+            37,
+            3
+          ]
+        }
+      }
+    },
+    "gpt": {
+      "joint": {
+        "1001.user.speech.1": {
+          "actions": [
+            "none",
+            "roster"
+          ],
+          "fallback": "none",
+          "flag": "u_multiple",
+          "gain": "32236351801/1792790126400",
+          "support": [
+            10,
+            18
+          ]
+        }
+      },
+      "tool": {},
+      "user": {
+        "1001.user.speech.1": {
+          "actions": [
+            "none",
+            "roster"
+          ],
+          "fallback": "none",
+          "flag": "u_multiple",
+          "gain": "32236351801/1792790126400",
+          "support": [
+            10,
+            18
+          ]
+        }
+      }
+    },
+    "o4": {
+      "joint": {
+        "1001.user.speech.1": {
+          "actions": [
+            "none",
+            "first"
+          ],
+          "fallback": "first",
+          "flag": "u_manage",
+          "gain": "5942137/1948132200",
+          "support": [
+            7,
+            20
+          ]
+        },
+        "1011.user.speech.1": {
+          "actions": [
+            "mentioned",
+            "none"
+          ],
+          "fallback": "last_mention",
+          "flag": "u_multiple",
+          "gain": "39953/13508880",
+          "support": [
+            10,
+            5
+          ]
+        },
+        "1101.tool.order.0": {
+          "actions": [
+            "first_unread",
+            "none"
+          ],
+          "fallback": "first_unread",
+          "flag": "u_recent_reference",
+          "gain": "74185609789/5768629482000",
+          "support": [
+            32,
+            16
+          ]
+        }
+      },
+      "tool": {
+        "1101.tool.order.0": {
+          "actions": [
+            "first_unread",
+            "none"
+          ],
+          "fallback": "first_unread",
+          "flag": "t_mentions_read",
+          "gain": "294979617137/24997394422000",
+          "support": [
+            32,
+            17
+          ]
+        }
+      },
+      "user": {
+        "1001.user.speech.1": {
+          "actions": [
+            "none",
+            "first"
+          ],
+          "fallback": "first",
+          "flag": "u_manage",
+          "gain": "5942137/1948132200",
+          "support": [
+            7,
+            20
+          ]
+        },
+        "1011.user.speech.1": {
+          "actions": [
+            "mentioned",
+            "none"
+          ],
+          "fallback": "last_mention",
+          "flag": "u_multiple",
+          "gain": "39953/13508880",
+          "support": [
+            10,
+            5
+          ]
+        },
+        "1101.tool.order.0": {
+          "actions": [
+            "first_unread",
+            "none"
+          ],
+          "fallback": "first_unread",
+          "flag": "u_recent_reference",
+          "gain": "74185609789/5768629482000",
+          "support": [
+            32,
+            16
+          ]
+        }
+      }
+    }
+  }
+}
