@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.cloud-auth-legal-recovery.original-interface-notes.v1",
+  "executed": false,
+  "actual": null,
+  "colab": {
+    "prerequisite": "Original user's normal OS SecretService collection unlocked through the legitimate interactive session; no automatic unlock implemented in reviewed helper",
+    "observe_account": {
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "args": [
+        "qiqian",
+        "manage",
+        "account"
+      ]
+    },
+    "observe_route": {
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "colab",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "600",
+        "--json"
+      ]
+    },
+    "explicit_oauth_if_needed": {
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "args": [
+        "qiqian",
+        "authorize"
+      ],
+      "interactive": true,
+      "still_requires_unlocked_keyring": true
+    }
+  },
+  "kaggle": {
+    "normal_observe": {
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "kaggle",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "600",
+        "--json"
+      ]
+    },
+    "current_ready": null,
+    "special_adoption": {
+      "account": "tomas",
+      "accelerator": "cpu",
+      "timeout_max": 120,
+      "private_input_manifest_allowed": false,
+      "per_request_signed_grant_required": true,
+      "current_task_compatible": false
+    }
+  },
+  "no_H_request_issued": true,
+  "no_state_or_credentials_mutation": true,
+  "cloud_v3_unchanged": true,
+  "ordinary_command_state_effect_caveat": "Existing Store/locks or official refresh can mutate their own state; commands are provider-read-only observations, not zero-local-write promises."
+}
