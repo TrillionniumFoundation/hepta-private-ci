@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE26.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/31b92f72e73cdffe0c56a73f07d9c2efb185b1e6/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE26.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9195f229919641bb665fd6fa8f1b0059dd8cf30b/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -52,6 +52,17 @@
 | 会调用是否等同于会选工具 | [工作流迁移](WORKFLOW.md)发现软保持在 128 行设置下降 17.39 个百分点。[调用代价](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/31b92f72e73cdffe0c56a73f07d9c2efb185b1e6/qualification/trajectory-useful-learning/circuit_transfer/WORKFLOW_PRICE.md)也不支持升级 |
 | 直接把历史加长是否足够 | [嵌套观察](ALIAS.md)中，完整可见历史同样本经验上限超过 99%，不同任务和教师之间精确复用为零 |
 | 什么连边有用 | [触发角色分派](ROLES.md)的固定 UT 将工作流 128 行首动作从 63.07% 提到 68.74%，删任务选边仅 64.12%。[分角色证据](ROLES_PARTS.md)与[计价复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/31b92f72e73cdffe0c56a73f07d9c2efb185b1e6/qualification/trajectory-useful-learning/circuit_transfer/ROLE.md)区分观察收益和选边收益 |
+
+## 在线学习、主动查询与通信
+
+| 进一步核查 | 证据和决定 |
+|---|---|
+| 三个 Rust 库的实际回归 | [补丁和逐项结果](JUST.md)两个 Linux 投影各 509 项通过，第二端放宽了时限。保留初次失败，未改生产代码 |
+| 任务计划和接口不同还能迁移吗 | [十二个模拟档案](MODE.md)的主设置固定分派总分领先，但两组彩信低于不调用 |
+| 得到反馈后怎样限制损失 | [历史门控](RESERVE.md)把每回合最坏前缀限制在 −0.4 模拟单位。[HIA 原生状态](LIVE.md)逐项核对 543,824 个建议。没跟随的标签也可能[另收费](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/13d78670ac90de863d77b55dcf9fb63f01e858c3/qualification/trajectory-useful-learning/circuit_transfer/RESERVE.md) |
+| 拒绝查询后看不到反馈怎么办 | [缺失反馈与实际终局](PAID.md)的 HIA 试验会付费抽查。主策略答对 4,916/5,280，低于校准对照。额外查证有[独立计价下界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/721a4db5b29fec375d4325c3945c92c58b19bbbe/qualification/trajectory-useful-learning/circuit_transfer/PAID.md) |
+| 一个邻居能否替代全读 | [四端实际交换](LINK.md)每套传输减少三分之二，四套总分均高于各自学习，只有两次高于全读。无票对照里换边 48 次也没有一次动作改变 |
+| 贡献估计更准是否足够 | [相同历史和改边重放](CREDIT.md)中估计误差下降 4.45%，四次都没能同时超过原选路和同带宽轮询 |
 
 ## 阻碍真实部署的证据缺口
 
