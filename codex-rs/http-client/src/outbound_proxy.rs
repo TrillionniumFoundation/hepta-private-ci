@@ -883,3 +883,7 @@ mod tests;
 #[cfg(test)]
 #[path = "restricted_request_tests.rs"]
 mod restricted_request_tests;
+
+#[cfg(test)]
+#[path = "restricted_tunnel_tests.rs"]
+mod restricted_tunnel_tests;
