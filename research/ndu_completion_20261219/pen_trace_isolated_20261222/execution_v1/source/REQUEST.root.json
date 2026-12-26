@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.pen-trace.isolated-root-request.v1",
+  "dispatchable": false,
+  "reason": "Root must publish the exact source, set only AUTH.approved and AUTH.source_publication, materialize all nine source files and approved AUTH, and fill its complete SHA below.",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1/run_pen_trace.py",
+      "--source-freeze-sha256",
+      "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11",
+      "--authority-sha256",
+      "ROOT_APPROVED_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-pen-trace-isolated-282018167c22-v1"
+  },
+  "source_freeze": {
+    "blob_sha": "c021d0896674c871e6a37b054a170a6debba4c44",
+    "bytes": 10450,
+    "sha256": "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11"
+  },
+  "actual": {
+    "job_id": null,
+    "request_digest": null,
+    "result": null,
+    "output_manifest": null,
+    "publication": null
+  },
+  "unknown_launch_rule": "Retain the exact request/key and unknown receipt; reconcile only the original operation through its supported interface. Do not mint a replacement key or replay a terminal job."
+}
