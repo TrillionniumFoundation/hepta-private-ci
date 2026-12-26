@@ -91,7 +91,7 @@ def session(stream,slot,ids,scorers,fault,transcript):
     return dict(steps=record,receipts=int(parts[3]))
 
 
-def serve(root,address,case):
+def serve(root,address,case,worker=Scorer):
     require(case in ("control","fault"),"case")
     public = json.loads((root/"assignment").read_bytes())
     ids = public["ids"]
@@ -99,7 +99,7 @@ def serve(root,address,case):
     transcript = sha256()
     logs = []
     with ExitStack() as stack:
-        scorers = {s:Scorer(root/s,public["pins"][s]) for s in STEPS}
+        scorers = {s:worker(root/s,public["pins"][s]) for s in STEPS}
         for peer in scorers.values():
             stack.callback(peer.close)
         server = stack.enter_context(socket.socket(socket.AF_UNIX))

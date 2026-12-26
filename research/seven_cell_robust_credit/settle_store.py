@@ -80,7 +80,7 @@ def prepare(archive,native,mode,root):
 
 
 class Store:
-    def __init__(self,folder,pin):
+    def __init__(self,folder,pin,reader=None):
         info = (folder/"questions").read_bytes()
         require(pin==token(info),"wrong assignment")
         _,phase,self.questions = json.loads(info)
@@ -89,16 +89,19 @@ class Store:
         self.db = connect(folder/"ledger")
         try:
             require(self.db.execute("SELECT pin FROM identity").fetchall()==[(pin,)],"ledger identity")
-            self.data = (folder/"current").open("rb")
-            self.audit = (folder/"physical").open("ab",buffering=0)
+            self.reader = reader
+            if reader is None:
+                self.data = (folder/"current").open("rb")
+                self.audit = (folder/"physical").open("ab",buffering=0)
         except Exception:
             self.db.close()
             raise
 
     def close(self):
         self.db.close()
-        self.data.close()
-        self.audit.close()
+        if self.reader is None:
+            self.data.close()
+            self.audit.close()
 
     def score(self,index,action,stop=""):
         require(type(index)==int and 0<=index<len(self.questions) and stop in ("",*CRASH),"scope")
@@ -126,10 +129,14 @@ class Store:
                 db.commit()
                 return [hit,"cached"]
             if flag:
-                y = WORD.unpack(os.pread(self.data.fileno(),WORD.size,index*WORD.size))[0]
+                if self.reader is None:
+                    y = WORD.unpack(os.pread(self.data.fileno(),WORD.size,index*WORD.size))[0]
+                else:
+                    y = self.reader(index,action)
                 require(token(WORD.pack(y))==digest and abs(x-y)==error,"response")
-                require(self.audit.write(READ.pack(index,y))==READ.size,"audit")
-                os.fsync(self.audit.fileno())
+                if self.reader is None:
+                    require(self.audit.write(READ.pack(index,y))==READ.size,"audit")
+                    os.fsync(self.audit.fileno())
             hit = int(flag==(error>PRICE))
             changed = db.execute("UPDATE settlement SET hit=?,paid=?,loss=? WHERE position=? AND hit IS NULL",
                                  (hit,flag,PRICE if flag else error,index))
@@ -145,8 +152,8 @@ class Store:
             raise
 
 
-def serve(folder,pin):
-    store = Store(folder,pin)
+def serve(folder,pin,reader=None):
+    store = Store(folder,pin,reader)
     try:
         for line in sys.stdin.buffer:
             seq,action,stop = json.loads(line)

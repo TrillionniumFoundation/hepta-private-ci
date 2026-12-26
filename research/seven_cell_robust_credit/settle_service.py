@@ -34,7 +34,7 @@ def fixture(address,mode,slot):
             require(call(f'R {slot} {word} {peer["receipts"]} 34 {hit}')==["recorded"],"replay footer")
 
 
-def trial(binary,archive,native,root,mode,case):
+def trial(binary,archive,native,root,mode,case,broker):
     subprocess.run([sys.executable,"-B","-S",HERE/"settle_store.py","prepare",archive,native,mode,root],
                    timeout=90,check=True)
     elapsed = []
@@ -43,7 +43,7 @@ def trial(binary,archive,native,root,mode,case):
         require(len(os.fsencode(address))<104,"short address")
         env = dict(os.environ,TMPDIR=temp,RUST_MIN_STACK="8388608",HEPTA_TEST_CACHE_SOCKET=str(address),
                    HEPTA_TEST_CACHE_DEFERRED="1")
-        peer = subprocess.Popen([sys.executable,"-B","-S",HERE/"settle_proxy.py",root,address,case],
+        peer = subprocess.Popen([sys.executable,"-B","-S",broker,root,address,case],
                                 stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env)
         try:
             require(peer.stderr.readline()==b"ready\n" and address.is_socket(),"ready")
@@ -78,13 +78,13 @@ def trial(binary,archive,native,root,mode,case):
                 receipt=sha256((root/"receipt").read_bytes()).hexdigest())
 
 
-def run(binary,archive,native,root):
+def run(binary,archive,native,root,broker=HERE/"settle_proxy.py"):
     root.mkdir()
     image = sha256(binary.read_bytes()).hexdigest() if binary is not None else None
     records = []
     for mode in ("clock","value"):
         for case in ("control","fault"):
-            record = trial(binary,archive,native,root/(mode+"-"+case),mode,case)
+            record = trial(binary,archive,native,root/(mode+"-"+case),mode,case,broker)
             records.append(record)
             print(mode,case,record["receipt"],flush=True,file=sys.stderr)
     if image:

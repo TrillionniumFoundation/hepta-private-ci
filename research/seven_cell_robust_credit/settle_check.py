@@ -16,7 +16,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def verify_run(root,log,ref,tables):
+def verify_run(root,log,ref,tables,separate):
     mode,case = log["mode"],log["case"]
     fault = case=="fault"
     intent = (1,8)
@@ -66,7 +66,7 @@ def verify_run(root,log,ref,tables):
                 rows.append((pos,prefix+word,correct,flag,20 if flag else abs(x-y)))
                 if flag:
                     reads.append((pos,y))
-                    if crash=="written":
+                    if crash=="written" and not separate:
                         reads.append((pos,y))
         check((db_path/"current").read_bytes()==responses)
         check((db_path/"questions").read_bytes()==wire([mode,phase,info]))
@@ -85,7 +85,7 @@ def verify_run(root,log,ref,tables):
         hits.append(sum(row[2] for row in rows))
         losses.append(sum(row[4] for row in rows))
     check([counts,paid,hits,losses]==[ref[k] for k in ["calls","reads","hits","loss"]])
-    check(physical==[paid[0]+8*int(fault),*paid[1:]] and cached==16*int(fault))
+    check(physical==[paid[0]+8*int(fault and not separate),*paid[1:]] and cached==16*int(fault))
     check(avoided_reads==int(fault)*(paid[1]//5+paid[2]))
     return dict(mode=mode,case=case,receipt=log["receipt"],transcript=ref["transcript"],
                 calls=counts,loss=losses,hits=hits,charged=paid,physical=physical,
@@ -94,7 +94,7 @@ def verify_run(root,log,ref,tables):
                 receipts=[v["receipts"] for v in state["logs"]])
 
 
-def audit(archive,root):
+def audit(archive,root,separate=False):
     raw,_ = source(archive,"washington")
     tables = [{tag(t):t for group in period for t in group} for period in raw]
     runs = json.loads((root/"runs").read_bytes())
@@ -106,7 +106,7 @@ def audit(archive,root):
         for j,case in enumerate(["control","fault"]):
             log = runs["runs"][i*2+j]
             check((log["mode"],log["case"])==(mode,case))
-            items.append(verify_run(root/(mode+"-"+case),log,ref,tables))
+            items.append(verify_run(root/(mode+"-"+case),log,ref,tables,separate))
     check(len(runs["runs"])==4)
     return items
 
