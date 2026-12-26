@@ -1,0 +1,198 @@
+hia-asm.v1 hepta.hia.program.v8 month_cells
+exports(month_buy,month_gate,month_gather,month_leave)
+fn month_gather(global:u64,local:u64) -> (u64) effects(trap) entry(entry)
+block entry(global:u64,local:u64)
+  small:u64 = const() {"value":127}
+  big:u64 = const() {"value":255}
+  short:u64 = const() {"value":7}
+  long:u64 = const() {"value":8}
+  none:u64 = const() {"value":0}
+  bound:u64 = const() {"value":12}
+  maximum:u64 = const() {"value":144}
+  cap:u64 = const() {"value":2048}
+  n:u64 = bit.and(global,big)
+  m:u64 = bit.and(local,small)
+  u:u64 = int.shr.checked(global,long)
+  v:u64 = int.shr.checked(local,short)
+  gmax:u64 = int.mul.checked(n,cap)
+  pmax:u64 = int.mul.checked(m,cap)
+  a:bool = compare.le(u,gmax)
+  b:bool = compare.le(v,pmax)
+  c:bool = compare.gt(m,none)
+  d:bool = compare.le(m,bound)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  states:bool = bool.and(ab,cd)
+  total:u64 = int.add.checked(n,m)
+  fits:bool = compare.le(total,maximum)
+  valid:bool = bool.and(states,fits)
+  branch valid apply(global,v,m) reject()
+block apply(held:u64,credit:u64,size:u64)
+  unit:u64 = const() {"value":256}
+  scaled:u64 = int.mul.checked(credit,unit)
+  extra:u64 = int.add.checked(scaled,size)
+  next:u64 = int.add.checked(held,extra)
+  ret(next)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn month_buy(global:u64,local:u64) -> (u64) effects(trap) entry(entry)
+block entry(global:u64,local:u64)
+  small:u64 = const() {"value":127}
+  big:u64 = const() {"value":255}
+  short:u64 = const() {"value":7}
+  long:u64 = const() {"value":8}
+  none:u64 = const() {"value":0}
+  bound:u64 = const() {"value":12}
+  maximum:u64 = const() {"value":144}
+  cap:u64 = const() {"value":2048}
+  n:u64 = bit.and(global,big)
+  m:u64 = bit.and(local,small)
+  u:u64 = int.shr.checked(global,long)
+  v:u64 = int.shr.checked(local,short)
+  gmax:u64 = int.mul.checked(n,cap)
+  pmax:u64 = int.mul.checked(m,cap)
+  a:bool = compare.le(u,gmax)
+  b:bool = compare.le(v,pmax)
+  c:bool = compare.gt(m,none)
+  d:bool = compare.le(m,bound)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  states:bool = bool.and(ab,cd)
+  other:u64 = const() {"value":22528}
+  rest:u64 = int.mul.checked(m,other)
+  high:u64 = int.add.checked(v,rest)
+  required:u64 = int.mul.checked(m,bound)
+  e:bool = compare.ge(u,v)
+  f:bool = compare.le(u,high)
+  g:bool = compare.eq(n,required)
+  h:bool = compare.le(n,maximum)
+  ef:bool = bool.and(e,f)
+  gh:bool = bool.and(g,h)
+  sample:bool = bool.and(ef,gh)
+  valid:bool = bool.and(states,sample)
+  branch valid apply(u,v,n,m) reject()
+block apply(all_sum:u64,local_sum:u64,all_count:u64,local_count:u64)
+  prior:u64 = const() {"value":4}
+  hurdle:u64 = const() {"value":1052}
+  cash:u64 = const() {"value":1088}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  mass:u64 = int.add.checked(local_count,prior)
+  product:u64 = int.mul.checked(mass,all_count)
+  right:u64 = int.mul.checked(product,hurdle)
+  local_part:u64 = int.mul.checked(local_sum,all_count)
+  global_part:u64 = int.mul.checked(all_sum,prior)
+  left:u64 = int.add.checked(local_part,global_part)
+  include:bool = compare.gt(left,right)
+  global_fee:u64 = int.mul.checked(all_count,cash)
+  local_fee:u64 = int.mul.checked(local_count,cash)
+  pooled:bool = compare.gt(all_sum,global_fee)
+  recent:bool = compare.gt(local_sum,local_fee)
+  first:u64 = select(include,one,zero)
+  second:u64 = select(pooled,two,zero)
+  third:u64 = select(recent,four,zero)
+  pair:u64 = int.add.checked(first,second)
+  choices:u64 = int.add.checked(pair,third)
+  ret(choices)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn month_leave(season:u64,linear:u64,part_s:u64,part_l:u64) -> (u64) effects(trap) entry(entry)
+block entry(season:u64,linear:u64,part_s:u64,part_l:u64)
+  lo:u64 = const() {"value":16384}
+  hi:u64 = const() {"value":114688}
+  start:u64 = const() {"value":53248}
+  stop:u64 = const() {"value":77824}
+  a:bool = compare.ge(season,lo)
+  b:bool = compare.le(season,hi)
+  c:bool = compare.ge(linear,lo)
+  d:bool = compare.le(linear,hi)
+  e:bool = compare.ge(part_s,start)
+  f:bool = compare.le(part_s,stop)
+  g:bool = compare.ge(part_l,start)
+  h:bool = compare.le(part_l,stop)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  gh:bool = bool.and(g,h)
+  whole:bool = bool.and(ab,cd)
+  cycle:bool = bool.and(ef,gh)
+  valid:bool = bool.and(whole,cycle)
+  branch valid apply(season,linear,part_s,part_l) reject()
+block apply(total_s:u64,total_l:u64,cycle_s:u64,cycle_l:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  unit:u64 = const() {"value":16}
+  center:u64 = const() {"value":65536}
+  bump_s:u64 = int.add.checked(total_s,center)
+  bump_l:u64 = int.add.checked(total_l,center)
+  rest_s:u64 = int.sub.checked(bump_s,cycle_s)
+  rest_l:u64 = int.sub.checked(bump_l,cycle_l)
+  all_win:bool = compare.gt(total_s,center)
+  all_score:u64 = select(all_win,total_s,center)
+  all_id:u64 = select(all_win,one,zero)
+  all_replace:bool = compare.gt(total_l,all_score)
+  all_best:u64 = select(all_replace,two,all_id)
+  all_partial:u64 = select(all_win,cycle_s,center)
+  all_slice:u64 = select(all_replace,cycle_l,all_partial)
+  out_win:bool = compare.gt(rest_s,center)
+  out_score:u64 = select(out_win,rest_s,center)
+  out_id:u64 = select(out_win,one,zero)
+  out_replace:bool = compare.gt(rest_l,out_score)
+  out_best:u64 = select(out_replace,two,out_id)
+  out_partial:u64 = select(out_win,cycle_s,center)
+  out_slice:u64 = select(out_replace,cycle_l,out_partial)
+  gap:u64 = int.sub.checked(all_slice,out_slice)
+  high:u64 = int.mul.checked(gap,unit)
+  selected:u64 = int.mul.checked(all_best,four)
+  order:u64 = int.add.checked(selected,out_best)
+  report:u64 = int.add.checked(high,order)
+  ret(report)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn month_gate(paid:u64,free:u64,gap:u64) -> (u64) effects(trap) entry(entry)
+block entry(paid:u64,free:u64,gap:u64)
+  lo:u64 = const() {"value":13312}
+  hi:u64 = const() {"value":111616}
+  baseline:u64 = const() {"value":49152}
+  limit:u64 = const() {"value":98304}
+  a:bool = compare.ge(paid,lo)
+  b:bool = compare.le(paid,hi)
+  c:bool = compare.le(free,baseline)
+  d:bool = compare.le(gap,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid apply(paid,free,gap) reject()
+block apply(raw_paid:u64,raw_free:u64,raw_gap:u64)
+  center:u64 = const() {"value":65536}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  target:u64 = int.add.checked(raw_free,center)
+  revised:u64 = int.add.checked(raw_paid,raw_gap)
+  twice:u64 = int.add.checked(revised,raw_paid)
+  both:u64 = int.add.checked(target,target)
+  before:bool = compare.gt(raw_paid,target)
+  partial:bool = compare.gt(twice,both)
+  after:bool = compare.gt(revised,target)
+  x:u64 = select(before,one,zero)
+  y:u64 = select(partial,two,zero)
+  z:u64 = select(after,four,zero)
+  xy:u64 = int.add.checked(x,y)
+  mask:u64 = int.add.checked(xy,z)
+  ret(mask)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
