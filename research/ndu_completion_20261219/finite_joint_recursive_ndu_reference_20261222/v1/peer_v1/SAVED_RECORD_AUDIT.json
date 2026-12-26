@@ -1,0 +1,281 @@
+{
+  "schema": "hepta.joint-exact-reference.independent-saved-audit.v1",
+  "method": "Parse and compare original saved JSON; no author API/entry/builder invocation",
+  "author_API_calls": 0,
+  "author_entry_calls": 0,
+  "fixture_builder_calls": 0,
+  "records": 19,
+  "matched_expected_checks": 110,
+  "complete_and_error_checks": 38,
+  "value_checks": 72,
+  "accepted": 15,
+  "rejected": 4,
+  "aggregate_work": {
+    "integer": 74581,
+    "rational": 11839,
+    "gcd": 11839,
+    "comparisons": 4380,
+    "guards": 24270,
+    "atoms": 76,
+    "policy_tables": 30,
+    "node_backups": 244,
+    "forward_steps": 117,
+    "error_nodes": 32,
+    "max_bits": 32
+  },
+  "cases": [
+    {
+      "id": "F01_joint_correlation",
+      "checks": 8,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F02_visible_coupling_P",
+      "checks": 8,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F03_visible_coupling_Q",
+      "checks": 6,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F04_early_late_order",
+      "checks": 12,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F05_root_nonrectangular",
+      "checks": 6,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F06_interleaved_paid_failure",
+      "checks": 8,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F07_both_paid_before_head",
+      "checks": 5,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F08_signed_negative_gain",
+      "checks": 7,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F09_positive_gain_and_conditional_J22",
+      "checks": 8,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F10_critic_residual",
+      "checks": 6,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F11_uniform_driver_defect",
+      "checks": 6,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F12_shared_policy_conflict",
+      "checks": 7,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F13_only_two_mu",
+      "checks": 4,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F14_interior_mu_changes_value",
+      "checks": 4,
+      "complete": true,
+      "error": null
+    },
+    {
+      "id": "F15_zero_probability_does_not_waive_budget",
+      "checks": 2,
+      "complete": false,
+      "error": "action_reserve"
+    },
+    {
+      "id": "F16_right_risk_not_joint_scalar",
+      "checks": 2,
+      "complete": false,
+      "error": "terminal_risk_capital"
+    },
+    {
+      "id": "F17_hidden_history_split_rejected",
+      "checks": 2,
+      "complete": false,
+      "error": "duplicate_observable_history"
+    },
+    {
+      "id": "F18_common_box_rejected",
+      "checks": 3,
+      "complete": false,
+      "error": "common_value_box"
+    },
+    {
+      "id": "F19_conditional_capital_allocation",
+      "checks": 6,
+      "complete": true,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "F01_joint_correlation",
+      "path": "complete",
+      "equal": true
+    },
+    {
+      "case": "F01_joint_correlation",
+      "path": "first_error.message",
+      "equal": true
+    },
+    {
+      "case": "F01_joint_correlation",
+      "path": "result.policy_count",
+      "equal": true
+    },
+    {
+      "case": "F01_joint_correlation",
+      "path": "result.attainable_value_vectors.0.values",
+      "equal": true
+    },
+    {
+      "case": "F01_joint_correlation",
+      "path": "result.attainable_value_vectors.1.values",
+      "equal": true
+    },
+    {
+      "case": "F01_joint_correlation",
+      "path": "result.restricted_gap",
+      "equal": true
+    },
+    {
+      "case": "F01_joint_correlation",
+      "path": "result.attainable_value_vectors.0.risk",
+      "equal": true
+    },
+    {
+      "case": "F01_joint_correlation",
+      "path": "result.attainable_value_vectors.1.risk",
+      "equal": true
+    },
+    {
+      "case": "F02_visible_coupling_P",
+      "path": "complete",
+      "equal": true
+    },
+    {
+      "case": "F02_visible_coupling_P",
+      "path": "first_error.message",
+      "equal": true
+    },
+    {
+      "case": "F02_visible_coupling_P",
+      "path": "result.policy_count",
+      "equal": true
+    },
+    {
+      "case": "F02_visible_coupling_P",
+      "path": "result.full_catalogue_best_serial",
+      "equal": true
+    },
+    {
+      "case": "F02_visible_coupling_P",
+      "path": "result.finite_mu_robust_value",
+      "equal": true
+    },
+    {
+      "case": "F02_visible_coupling_P",
+      "path": "result.restricted_best_value",
+      "equal": true
+    },
+    {
+      "case": "F02_visible_coupling_P",
+      "path": "result.restricted_gap",
+      "equal": true
+    },
+    {
+      "case": "F02_visible_coupling_P",
+      "path": "result.attainable_value_vectors.2.values",
+      "equal": true
+    },
+    {
+      "case": "F03_visible_coupling_Q",
+      "path": "complete",
+      "equal": true
+    },
+    {
+      "case": "F03_visible_coupling_Q",
+      "path": "first_error.message",
+      "equal": true
+    },
+    {
+      "case": "F03_visible_coupling_Q",
+      "path": "result.full_catalogue_best_serial",
+      "equal": true
+    },
+    {
+      "case": "F03_visible_coupling_Q",
+      "path": "result.finite_mu_robust_value",
+      "equal": true
+    },
+    {
+      "case": "F03_visible_coupling_Q",
+      "path": "result.attainable_value_vectors.1.values",
+      "equal": true
+    },
+    {
+      "case": "F03_visible_coupling_Q",
+      "path": "result.restricted_best_value",
+      "equal": true
+    },
+    {
+      "case": "F04_early_late_order",
+      "path": "complete",
+      "equal": true
+    },
+    {
+      "case": "F04_early_late_order",
+      "path": "first_error.message",
+      "equal": true
+    },
+    {
+      "case": "F04_early_late_order",
+      "path": "result.policy_count",
+      "equal": true
+    },
+    {
+      "case": "F04_early_late_order",
+      "path": "result.attainable_value_vectors.0.values",
+      "equal": true
+    },
+    {
+      "case": "F04_early_late_order",
+      "path": "result.attainable_value_vectors.1.values",
+      "equal": true
+    },
+    {
+      "case": "F04_early_late_order",
+      "path": "result.attainable_value_vectors.0.paths.1.state.clock",
+      "equal": true
