@@ -1,0 +1,191 @@
+{
+  "schema": "hepta.independent-pair256-parity-source-review.v1",
+  "reviewer": "ndu_theory_v2",
+  "candidate": {
+    "index": {
+      "blob_sha": "53caa16b35c7cec7a008eab4a647e7478ae724d7",
+      "bytes": 9473,
+      "sha256": "89f681d1a77776ec43e50ef883a8a5c77247393fdc796db10bff184ca2a13fe6"
+    },
+    "manifest": {
+      "blob_sha": "88c0f1e431b4596a315dcfe4b3e39fff80506a20",
+      "bytes": 4108,
+      "sha256": "b81b655746e91ca025bbb128a5da04d6789a68da10932f9a9837909610ac8375"
+    }
+  },
+  "outcome": {
+    "certain_source_blockers": [],
+    "code_change_requested": false,
+    "new_candidate_executed": false,
+    "host_or_H_calls": 0,
+    "model_calls": 0,
+    "ref_updates": 0,
+    "new_parity_actual": null
+  },
+  "reading": {
+    "objects": [
+      {
+        "name": "byte_inputs.py",
+        "blob": "389ef67adcc409a9b530bbafbed9be0b80ee73a5",
+        "bytes": 9535,
+        "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757",
+        "lines": 245,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "owned_command.py",
+        "blob": "6b52886a069e834bb7a76ec6302da90ab971b423",
+        "bytes": 10535,
+        "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+        "lines": 222,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "worker_checks.py",
+        "blob": "229e7805b9dfa31068c74f8c5165e7ddeb370e4d",
+        "bytes": 16322,
+        "sha256": "9ad1b7287c9fe7549724d2c851669ca2653a142705bc40c7d78a92bdf9e53758",
+        "lines": 275,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "pen_checks.py",
+        "blob": "e381ad5e9cbc7285b7966c44cd1691e1da14219c",
+        "bytes": 15013,
+        "sha256": "99c265b3bb71463f389e2a0a35b41ca7771488156bca5f44c867da7cddd380db",
+        "lines": 270,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "pen_prepare.py",
+        "blob": "8d69d5e2d7d77d6f942295617627e22a3b328f08",
+        "bytes": 16285,
+        "sha256": "79414f6be8fbaea4b4df20619903dbecab93c9fda8c93631b8803c2578a5b947",
+        "lines": 293,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "pen_readout_cases.py",
+        "blob": "35e0f53973df2e215e22e1c8f21a6af1817a320a",
+        "bytes": 10786,
+        "sha256": "6902c464921dbfe47fae1c085b2abb337789251b0177bafac677846f0720bb33",
+        "lines": 185,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "build_profile.py",
+        "blob": "6e6b62e24ac1bb67b50f9476056031d6167c3007",
+        "bytes": 1778,
+        "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e",
+        "lines": 35,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "pen_anchor48_cases.py",
+        "blob": "526faa8275300d5592b96be69c1094eabe4dfdee",
+        "bytes": 18213,
+        "sha256": "4e2efbcaa521923fa20b0910c871204a420d7869dfd2ca83b8eac2e9479d7ea3",
+        "lines": 280,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "run_anchor48_parity.py",
+        "blob": "437bcc48df2b8422248657f7a74e916c8366750a",
+        "bytes": 20915,
+        "sha256": "795eda502e6e76aed38fbe06b3ba5385d6db13c16af595c025b1d831c68ea86a",
+        "lines": 332,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "SAVED_PARITY_PAIR256.json",
+        "blob": "b4d51e3954405503f0f40702509efd381f8a2594",
+        "bytes": 6914,
+        "sha256": "d30373ed0e0a000b9b01670d13415b5f6a9fd5ea04845a3792c370edf93367d2",
+        "lines": 237,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "EXECUTION_PLAN.json",
+        "blob": "2ba9f551a2872d28d9ca68b7d072462d32805332",
+        "bytes": 10914,
+        "sha256": "06b9d1726e198b2e1d56a56210831bf5e79fee416cec76ac48bf741612e384c7",
+        "lines": 326,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "SOURCE_FREEZE.json",
+        "blob": "b701f3e6fb24f09c1317e10fd247dfeb5fbe92d1",
+        "bytes": 1711,
+        "sha256": "fa466ebe9f1c43613afab555902b33cfe56bc34c9e98bfad38ead82ad53569b0",
+        "lines": 50,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "AUTH.template.json",
+        "blob": "e94b99665912aaa64c408f38c326283219561cd6",
+        "bytes": 1040,
+        "sha256": "356066d482532a1a826f4a5a78874ffffa00777d507769461679013892cee823",
+        "lines": 33,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "REQUEST.template.json",
+        "blob": "6f14cc40ba3fb87112004ce1f9de295eb417b9b1",
+        "bytes": 667,
+        "sha256": "740f5d310cf1a4b4fd33fc37de46e892820fbc905c928fc67919327d53db5cbb",
+        "lines": 21,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "MATERIALIZATION_MAP.json",
+        "blob": "7cefe042716806e7284f1ffb96430aea8982ef6d",
+        "bytes": 5239,
+        "sha256": "5fa460ad147f08fd3a41906508df8e4c72b3e4a29b98e1a619dc30986d22a898",
+        "lines": 116,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "STATIC_REVIEW.json",
+        "blob": "ecb54f13f0ad338d649117f94f391093bd80e15c",
+        "bytes": 2904,
+        "sha256": "a42d6e1a6ba3a2d9261e435814f16a3d55c05def491a5dddc755fb93a34cdf58",
+        "lines": 123,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "EXECUTION_CONTRACT.md",
+        "blob": "957efa1e86927f9b0f69e4e785404982f342096f",
+        "bytes": 5437,
+        "sha256": "403ac14863c5a9508ab7f77301ca18d4de85350fe41e54c738dfcd216c407429",
+        "lines": 29,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "PARITY_ONLY_DELTA.patch",
+        "blob": "8361edf407507dce9908e9b0c1d453f09027dc34",
+        "bytes": 43485,
+        "sha256": "2672eb8cc3c4bd2646c1efed890a191f925122e34c3209cdf35a5fc849d96984",
+        "lines": 637,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "DELIVERY_INDEX.json",
+        "blob": "53caa16b35c7cec7a008eab4a647e7478ae724d7",
+        "bytes": 9473,
+        "sha256": "89f681d1a77776ec43e50ef883a8a5c77247393fdc796db10bff184ca2a13fe6",
+        "lines": 275,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "MANIFEST.json",
+        "blob": "88c0f1e431b4596a315dcfe4b3e39fff80506a20",
+        "bytes": 4108,
+        "sha256": "b81b655746e91ca025bbb128a5da04d6789a68da10932f9a9837909610ac8375",
+        "lines": 118,
+        "whole_utf8_read": true
+      },
+      {
+        "name": "parent/pen_anchor48_cases.py",
+        "blob": "588b4254ba95e077353980bf77f922fe5a0823c4",
+        "bytes": 20194,
+        "sha256": "5a51fca44bb806b8e6843e6c6a04f39c23bd1bf9d175b02acdb4f96ebaf25d4c",
