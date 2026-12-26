@@ -224,3 +224,399 @@
       "science_RESULT": {
         "bytes": 373560,
         "sha256": "6e5b807c2c8edde61f6d0026ae561cf5255734f0021eaed3c6bdb27b469a2c1d"
+      },
+      "science_MANIFEST": {
+        "bytes": 3317,
+        "sha256": "a4d20648befa91dff579fe57795797081c1d79bbf645f17cb8b23c7f98d9e1ce"
+      },
+      "teacher_receipt": {
+        "bytes": 2146,
+        "sha256": "889f1898ce463a906c484f79720462da99fb739ccf87460d21a2671ff0047dd0"
+      },
+      "test_receipt": {
+        "bytes": 2273,
+        "sha256": "d5d6a1b91c4ac449ed833050669711c586f92ebe6554b31eb62a3de4a5282f2d"
+      }
+    },
+    "archive_read_scope": "The successful independent pack H and Root whole archive acceptance are prerequisites. This H consumes its whole RESULT/MANIFEST and joins the five actually consumed original science files to its full before/after and archive-member pins; it does not decompress or reread all 38 originals."
+  },
+  "fixed_mechanism": {
+    "fit_pair_indices": [
+      0,
+      1
+    ],
+    "teacher_global_digit_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "prefix": "Eight alternating Refine(0),Refine(1) actions establish live Ready(4,4).",
+    "routes": [
+      {
+        "name": "LL",
+        "refines": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "graph": [
+          "44",
+          "64",
+          "84"
+        ],
+        "teacher_menu": 0
+      },
+      {
+        "name": "LR",
+        "refines": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "graph": [
+          "44",
+          "64",
+          "66"
+        ],
+        "teacher_menu": 1
+      },
+      {
+        "name": "RL",
+        "refines": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "graph": [
+          "44",
+          "46",
+          "66"
+        ],
+        "teacher_menu": 1
+      },
+      {
+        "name": "RR",
+        "refines": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "graph": [
+          "44",
+          "46",
+          "48"
+        ],
+        "teacher_menu": 2
+      }
+    ],
+    "suffix": "Emit(0),Emit(1) once each, after all twelve Refines.",
+    "portfolios": 8,
+    "child_begins": 16,
+    "point_refines": 96,
+    "paid_emits": 16,
+    "restored_sessions": 0,
+    "critic_calls": 0,
+    "new_teacher_forwards": 0,
+    "label_fields": 0,
+    "training_updates": 0,
+    "unchanged_experiment": {
+      "lambda": 1,
+      "actor_alpha": [
+        1,
+        8
+      ],
+      "fit_pairs": 512,
+      "calibration_pairs": 128,
+      "test_pairs": 256,
+      "menu": [
+        [
+          8,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          4,
+          8
+        ]
+      ]
+    }
+  },
+  "native_work": {
+    "per_route": {
+      "actions": 14,
+      "snapshots": 15,
+      "original_control": [
+        14,
+        14,
+        14,
+        2,
+        12,
+        2,
+        30,
+        0
+      ],
+      "operation_limit": [
+        24,
+        2,
+        288,
+        576,
+        576,
+        288,
+        288,
+        288,
+        288,
+        960,
+        48,
+        288,
+        288,
+        12,
+        1152
+      ]
+    },
+    "all_routes_operation_upper": [
+      192,
+      16,
+      2304,
+      4608,
+      4608,
+      2304,
+      2304,
+      2304,
+      2304,
+      7680,
+      384,
+      2304,
+      2304,
+      96,
+      9216
+    ],
+    "hit_slots": [
+      6,
+      7,
+      8
+    ],
+    "hit_rule": "These equal actual spike count, at most2304; other operation totals are exact on success.",
+    "observation_caps": {
+      "word_pairs": 50000,
+      "integer_pairs": 50000,
+      "boolean_gates": 10000,
+      "snapshot_attempts": 120,
+      "snapshot_returns": 120,
+      "teacher_points": 12,
+      "live_teacher_points": 64,
+      "commutation_points": 8
+    },
+    "normal_observation_counts": {
+      "word_pairs": 8808,
+      "integer_pairs": 22844,
+      "boolean_gates": 4722,
+      "snapshot_attempts": 120,
+      "snapshot_returns": 120,
+      "teacher_points": 12,
+      "live_teacher_points": 64,
+      "commutation_points": 8
+    },
+    "count_status": "Static loop arithmetic, not measured execution. Root compares actual counters.",
+    "model_load": {
+      "calls": 1,
+      "gain_checks": 48,
+      "original_gain_predicates": 48,
+      "extra_branch_audit_predicates": 48,
+      "softplus_exp_upper": 48,
+      "softplus_ln1p_upper": 48,
+      "actual_branch_counts": "Recorded from original model bytes.",
+      "other_loading_work_priced": false
+    },
+    "additional_observation_work": {
+      "external_views": 120,
+      "child_views_in_external_snapshots": 240,
+      "original_control_child_views": 240,
+      "teacher_rows_parsed": 4,
+      "teacher_finite_words": 1296,
+      "copy_hash_JSON": "Separate additional work; never included in the selected-model 15 vector.",
+      "machine_instruction_total": null
+    },
+    "io": {
+      "stdin_cap": 262144,
+      "stdin_read_cap": 262145,
+      "raw_teacher_rows_cap": 65536,
+      "line_cap_with_LF": 16384,
+      "snapshot_lines": 120,
+      "route_lines": 8,
+      "batch_lines": 1,
+      "normal_lines": 129,
+      "normal_stdout_cap": 2113536
+    },
+    "proposed_existing_owner_invocation": {
+      "child_wall_seconds": 60,
+      "stdout_cap": 4194304,
+      "stderr_cap": 65536,
+      "attempts": 1,
+      "automatic_replay": false,
+      "threads": 1
+    },
+    "owner_note": "These are prospective bounded Owner inputs, not new Owner code, a dispatched H, a measured hard timer or runtime performance.",
+    "physical_price": null,
+    "wall_completion_law": null
+  },
+  "comparison": {
+    "every_view": "Raw inputs, points, modes/stages/active_cell, absence of unpaid logits, paid outputs, each private15-vector, shared15-vector/held, exact action prefix and original control counters.",
+    "teacher_checkpoints": [
+      8,
+      10,
+      12,
+      14
+    ],
+    "teacher_child_checks": 64,
+    "word_rule": "Exact u32 equality of96 neural words, decay/model_delta; spikes and paid logits exact. No allclose.",
+    "private_paid_projection": "Ready.used+EMIT=teacher.Emitted.used; Ready.remaining=teacher.Emitted.remaining+EMIT, same private full_pass_limit. Never substitute a child balance for shared remaining.",
+    "commute_66": "LR/RL snapshot12 and14: compare child states/ledgers and global projected accounts/paid outputs; require and retain distinct admitted action histories.",
+    "missing_event_scope": "Original teacher has no serialized reset event arrays. This comparison does not certify chronological filtered-path or random-duration operator equality."
+  },
+  "build": {
+    "parent_helpers": {
+      "build": "5884fce5d65e0f656ff09101bb4a0861115b5d53",
+      "prepare": "3222643312cd1ab990c0a66bb807f4faf48b6a14",
+      "Owner": "6b52886a069e834bb7a76ec6302da90ab971b423",
+      "IO": "389ef67adcc409a9b530bbafbed9be0b80ee73a5"
+    },
+    "base_files": 183,
+    "base_bytes": 1987197,
+    "overlays": [
+      {
+        "path": "codex-rs/hepta-neuron/src/bin/pen_pair_support/continuation.rs",
+        "source_pin": {
+          "blob_sha": "29546b36f3c6e87860e393107909144acbdaa7e0",
+          "bytes": 22079,
+          "sha256": "d452b760d3d8b0f037f9268edeb9b19dc9de2bdfb7037ca0be6b092222f8fb4f",
+          "lines": 426
+        }
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/bin/pen_pair_support/mod.rs",
+        "source_pin": {
+          "blob_sha": "2ddd13c1767a1f73bc1ea48c8b16f37f98c30c03",
+          "bytes": 10020,
+          "sha256": "b364abc62cc89b6c042acd5def644dbb4c342583c562b0aa90464366b69384d2",
+          "lines": 235
+        }
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/bin/hepta-pen-pair-experiment.rs",
+        "source_pin": {
+          "blob_sha": "e32dacfbea1900683104954e02f2b5d38565f1ee",
+          "bytes": 17380,
+          "sha256": "71034f8d2a95f80c1319f864179d453f4efa69dee4a926c6f3ff50616702b5ba",
+          "lines": 312
+        }
+      }
+    ],
+    "final_files": 186,
+    "final_bytes": 2036676,
+    "old_production_source_overwrites": 0,
+    "crate": "codex-hepta-neuron",
+    "binary": "hepta-pen-pair-experiment",
+    "profile": "ci-test",
+    "target": "x86_64-unknown-linux-gnu",
+    "jobs": 1,
+    "default_features": true,
+    "offline": true,
+    "locked": true,
+    "root_Cargo": {
+      "bytes": 1767,
+      "sha256": "3cfaf8392eb85c9162b2c1e02e1c8e4a081f292596d5f0f066f7eac68a2cdc1a"
+    },
+    "Cargo_lock": {
+      "bytes": 5811,
+      "sha256": "817c3697cdb69e797a7780adec0e9b214e938bf56657f1b7ad7b3ab75de2cebc"
+    },
+    "source_bundles": 4,
+    "locked_registry_archives": 24,
+    "original_external_inputs": 31,
+    "external_bytes": 2326690,
+    "command_count": 2,
+    "compile_commands": 1,
+    "live_commands": 1,
+    "compile_seconds": 210,
+    "live_seconds": 60,
+    "no_run_tests": 0,
+    "wire_replay": 0,
+    "teacher_test_replay": 0,
+    "new_target": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/continuation8_run_v1/target",
+    "retained_executable": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/continuation8_run_v1/execution_artifacts/inference",
+    "retained_aggregate_cap": 16777216,
+    "exact_Cargo_alias_gate": "Inherited local same-target one link or observed exact two names. At first full read and final full read, same names/pins/full stamp; independent retained copy stays single-link 0755.",
+    "old_artifact_usage": "The prior build original/copy identities are provenance read from accepted original RESULT/MF. Its old Cargo target and old binary are not executed or modified."
+  },
+  "transport": {
+    "stdin_cap": 262144,
+    "normal_stdout_lines": 129,
+    "normal_stdout_bytes_upper": 2113536,
+    "live_stdout_limit": 4194304,
+    "live_stderr_limit": 65536,
+    "compile_stdout_limit": 16777216,
+    "compile_stderr_limit": 16777216,
+    "receipt_cap": 1048576,
+    "result_cap": 6291456,
+    "manifest_cap": 65536,
+    "metadata_files_cap": 32,
+    "metadata_bytes_cap": 100663296,
+    "mandatory_normal_manifest_members": 12,
+    "total_normal_outputs_with_manifest": 13,
+    "owner_receipt_join": "Use existing worker_checks full persisted JSON reload immediately on return. No mutable report object is kept as historical receipt. Final manifest rehashes original stdout/stderr/receipt/stdin, preserving actual closure and full byte identities.",
+    "parser": "No substitute model execution. Check fixed 129-record schedule, original request/data/model/teacher pins, native counters and paid Done state (original enum Complete). Keep full raw 120-state stdout for independent review.",
+    "additional_observer_cost": "Native fixed 8808/22844/4722 is not Python parser/hash cost. Per-command parse/hash/JSON/copy and IO are additional, bounded by fixed sizes and Reader/Owner limits. Physical price remains unknown."
+  },
+  "limits": {
+    "reader_bytes": 8589934592,
+    "reader_calls": 200000,
+    "python_write_bytes": 1073741824,
+    "new_owned_disk_bytes": 2147483648,
+    "Owner_stdout_read_reservation": 20971520,
+    "maximum_command_receipts": 2,
+    "maximum_parent_input_files": 12,
+    "original_cargo_link_helper_caps": {
+      "checks": 4,
+      "scans": 4,
+      "entries_per_scan": 4096,
+      "next_calls": 16388,
+      "explicit_lstats": 16432,
+      "explicit_canonical_calls": 16
+    },
+    "actual_normal_Cargo_link_checks": 2,
+    "original_disk_sample_cap": 96,
+    "archive_inflated_bytes": 134217728,
+    "archive_member_bytes": 16777216,
+    "archive_files": 10000,
+    "H_memory_meaning": "Requested H MemoryMax; not measured Python RSS, Cargo peak or a derived allocator bound.",
+    "performance_or_capacity_guaranteed": false
+  },
+  "failure": {
+    "before_compile": "All twelve source-of-data/provenance inputs and Root H0/H1/reconciliation claims are checked before creating the new compile/output root or starting a new Owner.",
+    "partial_owner": "The original Owner writes argv/stdin/raw stdout/stderr/receipt and closes the original child. No cancellation/retry/replay API is added.",
+    "native_prefix": "Only already flushed route prefix survives asynchronous termination; snapshots still in a current Rust route Vec are not claimed durable.",
+    "parser_failure": "Complete raw native stdout remains even when JSON/summary acceptance fails; parsed_record counter, collected snapshot pins/route summaries and first parse error stay in RESULT.",
+    "later_failure": "Source/compiler/vendor/config/original/copy/input after-check errors prevent passed. Earliest first_error and cleanup list retained. A late deadline/write/readback failure may leave only existing prefix and stdout failure; never overwrite or promote original science H1.",
+    "no_rollback": true,
+    "no_automatic_retry": true
+  },
+  "actual": {
+    "AUTH_approved": false,
+    "compile": null,
+    "live8": null,
+    "H": null,
+    "RESULT": null,
+    "MANIFEST": null,
+    "teacher_row_pins": null,
+    "quality_gain": null,
+    "complete_physical_cost": null
+  }
+}
