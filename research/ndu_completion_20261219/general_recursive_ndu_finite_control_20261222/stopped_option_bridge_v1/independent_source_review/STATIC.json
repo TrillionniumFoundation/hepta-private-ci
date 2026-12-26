@@ -107,3 +107,123 @@
     "posterior_ratios": 8,
     "checks": 64,
     "designated_rejections": 2,
+    "finite_api": 5
+  },
+  "plan_structural_expected_matches": true,
+  "finite_expected": {
+    "api": 5,
+    "complete": 4,
+    "rejected": 1,
+    "actions": 4,
+    "atoms": 6,
+    "neural_units": 0,
+    "q32_products": 0
+  },
+  "manual_counter_basis": {
+    "F1": {
+      "affine": 4,
+      "clock_multiplications": 14,
+      "weighted_atoms": 7,
+      "branch_gates": 2,
+      "finite_api": 3
+    },
+    "F2": {
+      "quadratic": 7,
+      "weighted_atoms": 14
+    },
+    "F3": {
+      "affine": 11,
+      "clock_multiplications": 17,
+      "weighted_atoms": 14,
+      "branch_gates": 4,
+      "policy_maps": 4,
+      "finite_api": 2
+    },
+    "F4": {
+      "weighted_atoms": 22,
+      "root_vertices": 4,
+      "posterior_ratios": 8
+    }
+  },
+  "expected_algebra_not_observed": {
+    "F1": {
+      "D": "3/4",
+      "R": "11/16",
+      "difference": "1/16"
+    },
+    "F2": {
+      "early": "2/3",
+      "late": "4/7",
+      "difference": "2/21",
+      "first_quarter": "8/15",
+      "closed_boundary": "2",
+      "late_terminal_jumps": [
+        "-1/2",
+        "1/2"
+      ],
+      "early_reveal_jumps": [
+        "-2/3",
+        "2/3"
+      ],
+      "both_jump_physical_means": "0"
+    },
+    "F3": {
+      "maps": [
+        "3/16",
+        "7/32",
+        "1/4",
+        "9/32"
+      ],
+      "legal": [
+        "EE",
+        "RE"
+      ],
+      "maximum": "1/4",
+      "expected_cost": "11/4",
+      "max_cost": "13/4",
+      "invalid_RR_time": "4",
+      "invalid_RR_cost": "17/4"
+    },
+    "F4": {
+      "root": "511/1024",
+      "conditional": "511/1026",
+      "difference": "511/525312",
+      "floor": "511/2048",
+      "pasted_minimum": "511/2052"
+    }
+  },
+  "actual_candidate_run": null,
+  "H": 0,
+  "host": 0,
+  "model": 0,
+  "old_qualification_replay": 0,
+  "ref_mutations": 0,
+  "source_revision": 2,
+  "fixture_patch": [
+    {
+      "name": "fixed_stopped_option_checks.js",
+      "forward": true,
+      "reverse": true,
+      "hunks": 2,
+      "added": 11,
+      "removed": 3
+    },
+    {
+      "name": "PLAN.json",
+      "forward": true,
+      "reverse": true,
+      "hunks": 3,
+      "added": 10,
+      "removed": 6
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "forward": true,
+      "reverse": true,
+      "hunks": 1,
+      "added": 12,
+      "removed": 1
+    }
+  ],
+  "final_index": "735941bc623d41ca85d25ed200afb8ca951a6021"
+}
