@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.native35.cli6-cache-successor-budget.v1",
+  "caps": {
+    "H_seconds": 600,
+    "memory_bytes": 8589934592,
+    "cpu_percent": 200,
+    "work_seconds": 540,
+    "final_seconds": 580,
+    "compile_seconds": 1500,
+    "list_seconds": 10,
+    "unit_group_seconds": 60,
+    "CLI_group_seconds": 180,
+    "compile_stream_bytes_each": 16777216,
+    "test_stream_bytes_each": 1048576,
+    "artifact_bytes_each": 536870912,
+    "artifact_bytes_total": 1073741824,
+    "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "write_bytes": 1073741824,
+    "metadata_bytes": 8388608,
+    "output_bytes": 1073741824,
+    "output_files": 256,
+    "disk_total_bytes": 21474836480,
+    "disk_active_bytes": 12884901888,
+    "bootstrap_bytes": 2097152,
+    "bootstrap_reads": 32,
+    "disk_free_reserve_bytes": 2147483648,
+    "disk_free_interval_ns": 1000000000,
+    "disk_free_sample_cap": 4096
+  },
+  "inherited_caps_byte_equal_to_old_approved_CLI6": true,
+  "workload": {
+    "Cargo": 0,
+    "source_overlay": 0,
+    "new_tests": 0,
+    "original_cli_cases": 6,
+    "old_unit29_not_replayed": true,
+    "owner_commands": 8,
+    "original_inventory_commands": 2,
+    "independent_exact_test_commands": 6,
+    "inventory_seconds_each": 10,
+    "group_shared_seconds": 180,
+    "groups": 2,
+    "each_process_upper_seconds": 180,
+    "global_work_seconds": 540,
+    "global_final_seconds": 580,
+    "per_command_stdout_bytes": 1048576,
+    "per_command_stderr_bytes": 1048576,
+    "maximum_all_test_stream_bytes": 16777216,
+    "failed_prior_CLI_replayed": false
+  },
+  "source": {
+    "runtime_payloads": 10,
+    "runtime_payload_bytes": 186833,
+    "native_with_freeze_files": 11,
+    "native_with_freeze_bytes": 194849,
+    "bootstrap_reads": 17,
+    "bootstrap_reads_cap": 32,
+    "bootstrap_bytes_cap": 2097152,
+    "external_static_files": 26,
+    "external_static_bytes_one_pass": 17540184,
+    "dynamic_unit29_files": 4,
+    "source_before_after_required": true,
+    "input_before_after_required": true,
+    "inherited_v5_failure_files": [
+      {
+        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/RESULT.json",
+        "bytes": 1383931,
+        "sha256": "c671ac9b88a7feed1d1327760da50d0e350a50dbefb0fc928f8224dbe2cbde23"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.stdout.bin",
+        "bytes": 3984,
+        "sha256": "ddd259e50ee05968d9ac83143d26800d28418f03a489a371ccf5b06b56fcd271"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.receipt.json",
+        "bytes": 25966,
+        "sha256": "480ff6ca2813331b4f81f9ad7f7e5fa2ba041b669bb7f96ba2a82395af153e46"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.argv.json",
+        "bytes": 654,
+        "sha256": "caf3d210be724dfe6156692ac7bb372ae6cf8bb35a22cc83d0f16e4d5a523681"
+      }
+    ],
+    "inherited_v5_failure_bytes_two_passes": 2829070,
+    "added_v6_failure_files": [
+      {
+        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/RESULT.json",
+        "bytes": 49350,
+        "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/COMPILER_BEFORE.json",
+        "bytes": 64682,
+        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/COMPILER_AFTER.json",
+        "bytes": 64682,
+        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/OUTPUT_MANIFEST.json",
+        "bytes": 527,
+        "sha256": "c54c6106935ac28c55754ed96eaab950e60ab2b1d7fc20a1565d62123256802d"
+      }
+    ],
+    "added_v6_failure_bytes_one_pass": 179241,
+    "added_v6_failure_bytes_two_passes": 358482,
+    "future_cache_recovery": {
+      "files": 2,
+      "max_bytes_each": 8388608,
+      "max_bytes_one_pass": 16777216,
+      "max_bytes_two_passes": 33554432,
+      "names_and_pins": null,
+      "complete_raw_and_metadata_two_passes": true,
+      "not_free": true
+    },
+    "added_fixed_plus_max_future_bytes_two_passes": 33912914,
+    "bootstrap_normal_known_bytes_excluding_AUTH": 305375,
+    "AUTH_bytes_cap": 65536,
+    "bootstrap_normal_max_bytes": 370911
+  },
+  "original_complete_reads": {
+    "tree_files": 10494,
+    "tree_bytes": 110737433,
+    "tree_full_passes": 2,
+    "tree_normal_bytes": 221474866,
+    "cache_files": 2268,
+    "cache_bytes": 343508292,
+    "cache_passes": 2,
+    "old_four_artifact_backups_bytes_each_pass": 546527462,
+    "old_four_artifact_backups_passes": 2,
+    "unchanged_three_artifacts": "Original artifact selector identities from actual unit29; read fully before and after six cases.",
+    "unchanged_CLI_bytes": 286754152,
+    "CLI_full_passes": 2,
+    "cache_fixed_alias_names": 10,
+    "cache_alias_payload_bytes_per_complete_pair_pass": 77310790,
+    "cache_manifest_plus_alias_bytes_per_complete_pair_pass": 420819082,
+    "cache_manifest_plus_alias_bytes_two_passes": 841638164,
+    "cache_alias_scope": "Additional alias payloads are charged by the unchanged original cache reader. The 343508292 number describes the 2268 manifest primaries, not these aliases. No reader algorithm was replaced."
+  },
+  "short_tmp": {
+    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
+    "create_only": true,
+    "mode": "0700",
+    "filesystem": "must equal counted RUN_ROOT",
+    "normal_observations": 14,
+    "maximum_observations": 20,
+    "maximum_entries_per_observation": 128,
+    "normal_directory_lstats": 58,
+    "normal_scandir_calls": 14,
+    "normal_directory_open_attempts": 2,
+    "normal_fsync_returns": 2,
+    "regular_content_bytes_created_by_runner": 0,
+    "child_temp_files": "Counted in the same active/aggregate disk caps; full strict admission/final scan. No runner rmtree/unlink.",
+    "active_socket_exception": {
+      "paths": "exact tempfile .tmp + six ASCII alphanumeric characters; fixed ctl/app key or cognitive-authority.sock",
+      "max_per_sample": 3,
+      "type": "Unix socket",
+      "uid": 1000,
+      "nlink": 1,
+      "size": 0,
+      "strict_scan_allows_socket": false,
+      "metadata_records_saved": true,
+      "metadata_or_external_writer_upper_bound_proved": false
