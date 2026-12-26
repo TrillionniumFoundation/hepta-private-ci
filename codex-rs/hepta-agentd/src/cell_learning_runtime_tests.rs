@@ -61,19 +61,41 @@ async fn cell_learning_observation_retains_actual_input_and_refuses_rebinding_wi
         Some(temp)
     };
     let input_owner = Arc::new(open(&input_root, &scope(&source)).unwrap());
+    // The live daemon admits each signed task at its original point in the
+    // learning pipeline. Keep the standalone retained capture gate in a
+    // separate fixture; installing only its capture owner on the live daemon
+    // would correctly require a complete canonical invocation composition.
+    let capture_fixture = Fixture::with_profile(ServingProfile::Development).await;
+    let capture_identity = capture_fixture.state.identity();
+    assert_eq!(&capture_identity.agent_id, &identity.agent_id);
+    assert_eq!(capture_identity.spawn_generation, identity.spawn_generation);
+    assert_ne!(capture_identity.home_root, identity.home_root);
+    assert_ne!(capture_identity.run_root, identity.run_root);
     assert!(
-        fixture
+        capture_fixture
+            .state
+            .objective_input_owner
+            .set(Arc::clone(&objectives))
+            .is_ok()
+    );
+    assert!(Arc::ptr_eq(
+        capture_fixture.state.objective_input_owner.get().unwrap(),
+        &objectives
+    ));
+    assert!(
+        capture_fixture
             .state
             .predecision_input_owner
             .set(Arc::clone(&input_owner))
             .is_ok()
     );
+    assert!(fixture.state.predecision_input_owner.get().is_none());
     let (run, mut request1) = policy_inputs(&source);
     request1.candidates[1].utility = FixedQ32::ZERO;
     request1.completeness.candidate_set_digest =
         canonical_candidate_set_digest_v1(&request1.candidates).unwrap();
     let request1 = pipeline::teacher::prepare(request1).unwrap();
-    let input = capture_input(&fixture.state, source.record(), &run, &request1)
+    let input = capture_input(&capture_fixture.state, source.record(), &run, &request1)
         .await
         .unwrap()
         .unwrap();

@@ -294,14 +294,14 @@ def evaluate():
         need(lr["arms"][i]==obj(name+"_certificate"),"low original result/arm identity")
     branches={v["name"]:v for v in old["branches"]}
     need(branches["secondary_above1"]["dual"]==obj("high_certificate"),"high branch linkage")
-    og,inh,ng=obj("interval_global"),obj("low_inherited"),obj("low_global")
+    og,inherited_bounds,ng=obj("interval_global"),obj("low_inherited"),obj("low_global")
     center,primary=q(old["center_upper"]),q(old["inherited_primary_upper"])
     need(primary>=center>=0 and q(og["upper"])==q(old["new_global_upper"])==primary and
          q(og["center_upper"])==center and og["all_inputs_after_verified"],"old upper linkage")
     need(q(branches["secondary_above1"]["upper"])==min(primary,rh),"old high cap")
-    need(lr["inherited"]==inh and q(inh["center_upper"])==center and q(inh["high_upper"])==rh
-         and q(inh["primary_upper"])==q(inh["previous_global_upper"])==primary and
-         inh["inherited_support_cover"]==cover,"new inherited bounds")
+    need(lr["inherited"]==inherited_bounds and q(inherited_bounds["center_upper"])==center and q(inherited_bounds["high_upper"])==rh
+         and q(inherited_bounds["primary_upper"])==q(inherited_bounds["previous_global_upper"])==primary and
+         inherited_bounds["inherited_support_cover"]==cover,"new inherited bounds")
     final=max(Z,center,rh)
     need(final==center and q(lr["new_global_upper"])==q(ng["upper"])==final and
          q(ng["inherited_center"])==center and q(ng["inherited_high"])==rh and

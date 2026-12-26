@@ -255,13 +255,25 @@ async fn admitted_state(
     Arc<AgentdState>,
     codex_hepta_cognitive_store::DurableCognitiveStore,
 ) {
-    let state = daemon.ready_state();
+    // Open admission only after the real cognitive store and retained owner
+    // are ready. ready_state() has already marked the app server ready, so it
+    // intentionally leaves general automation admission closed.
+    let state = Arc::new(ok(AgentdState::new(
+        daemon.identity.clone(),
+        daemon.registry.clone(),
+        /*event_capacity*/ 16,
+    )));
     ok(state.refresh_generation());
+    let (handle, owner, root) = ok(scheduler_tests::readiness_owner());
+    ok(state.attach_plasticity_runtime(handle));
+    ok(daemon.readiness_owners.lock()).push((owner, root));
     let cognitive =
         ok(codex_hepta_cognitive_store::DurableCognitiveStore::open(&daemon.identity.layout).await);
     ok(state.attach_cognitive_store(Arc::new(cognitive.clone())));
     ok(state.mark_runtime_prerequisites_ready());
+    assert!(!ok(state.automation_admission_ready()));
     ok(state.mark_app_server_ready());
+    assert!(ok(state.plasticity_admission_ready()));
     assert!(ok(state.automation_admission_ready()));
     (state, cognitive)
 }

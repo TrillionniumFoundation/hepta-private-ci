@@ -204,7 +204,7 @@ def main() -> int:
         program = work / "job_terminal_contract.exe"
         result["compile"] = command(
             [compiler, "/nologo", "/std:c++17", "/W4", "/WX", "/EHsc", "/O2", "/utf-8",
-             str(cpp), "/Fe:" + str(program), "/Fo:" + str(work / "probe.obj"),
+             str(cpp), "/Fe:" + str(program), "/Fo:" + str(work / "probe.obj"),  # codespell:ignore fo
              "/link", "/INCREMENTAL:NO"],
             work, evidence, "compile", 180,
         )
