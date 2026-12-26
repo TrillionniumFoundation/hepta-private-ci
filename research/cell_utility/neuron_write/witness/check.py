@@ -29,7 +29,7 @@ def relaxed(costs):
 
 
 @torch.no_grad()
-def check(folder,model,repo):
+def check(folder,model,repo,record=None):
     net,tok,*_ = load(model,repo)
     last = read(PARENT/"sealed.json")
     banks,history,patterns,table,stats = sample(folder,tok,last["seed"])
@@ -79,6 +79,8 @@ def check(folder,model,repo):
             x = raw[j].numpy()
             lam = propose(x,t)
             amount = certificate(x,t,lam)
+            if record is not None:
+                record(i,int(ids[j])//32,amount,x,fixed[j].numpy(),t)
             stats[i].append(amount)
             h.update(x.tobytes()+t.to_bytes(4,"little")+amount.to_bytes(8,"little"))
     banks = []
