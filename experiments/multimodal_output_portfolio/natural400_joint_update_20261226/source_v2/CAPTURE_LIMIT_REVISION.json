@@ -1,0 +1,52 @@
+{
+  "schema": "natural400.joint-training.capture-capacity-revision.v1",
+  "status": "Source-only private profile change; no qualification or training execution claimed",
+  "original_source": {
+    "packet": "987f1dccd86d9f7c2b358da915047f4ee52c4960",
+    "commit": "2f9a47404ce8076a1ac7924a3a02bbf9fb8a98e7",
+    "file": "n4_return_pack.py",
+    "bytes": 17404,
+    "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
+  },
+  "new_source": {
+    "file": "n4_return_pack.py",
+    "bytes": 17404,
+    "sha256": "8f4400536f34616907b887f296ab47abde0b8c7d47d9c44b60a9c4b0587f5f82"
+  },
+  "exact_code_change": {
+    "old": "MAX_CAPTURES = 32768",
+    "new": "MAX_CAPTURES = 65536"
+  },
+  "required_capture_lower_bounds": {
+    "explanation": "Every successful Meter.call preserves one complete return and one complete request, except q_step whose request words are bound in call_intent and parent rollout. This lower bound excludes all callback/snapshot captures.",
+    "phase_I": {
+      "planned_actual_calls": 28569,
+      "q_step_request_captures_omitted": 6400,
+      "request_return_captures": 50738
+    },
+    "phase_II": {
+      "additional_C0_reverse_calls": 40,
+      "additional_request_return_captures": 80,
+      "request_return_captures": 50818
+    },
+    "strict_old_cap_insufficiency": true
+  },
+  "new_limit": 65536,
+  "additional_captures": "All actual C0/bank/recovery callback snapshots, six new scalar-case returns, aggregate evidence, and checkpoints remain fully retained. The finite profile limit is still enforced; this arithmetic does not claim a universal capture upper bound.",
+  "unchanged": {
+    "writer_reader_format": true,
+    "raw_cap_bytes": 3221225472,
+    "one_frame_cap_bytes": 67108863,
+    "frame_count_cap": 200000,
+    "total_content_record_cap": 2000000,
+    "reader_total_file_cap_bytes": 3289382912,
+    "work_seconds": 1200,
+    "child_wait_seconds": 1560,
+    "outer_deadline_seconds": 1800,
+    "mathematical_kernels": true,
+    "training_matrix": true
+  },
+  "old_evidence": "Original 47/fullchain/pilot bytes and their limited qualifications remain unchanged. Their stored success is not a direct qualification of the new capture cardinality.",
+  "first_refusal": "Any new actual capacity or deadline refusal terminates this version with its paid prefix; no automatic widening or retry.",
+  "unexecuted_predecessor_packet": "91a152a23cab5e40b85e92ceaaa4e910bcb8f5c2"
+}

@@ -1,0 +1,66 @@
+--- a/science/n4_retention.py
++++ b/science/n4_retention.py
+@@ -14,7 +14,7 @@
+     CAPTURE, EVENT, FILE, MAX_CAPTURES, MAX_RECORDS, MAX_TOTAL_RECORDS,
+     FrameLog, admit_name, compact, content_key)
+ 
+-TAIL_EVENT_RESERVE = 1 << 20
++TAIL_EVENT_RESERVE = 64 << 20
+ 
+ 
+ def write_complete(path, raw):
+@@ -48,8 +48,8 @@
+ 
+ class Store:
+     def __init__(self, root, *, seconds=90.0, raw_cap=256 << 20):
+-        if type(raw_cap) is not int or not 1 <= raw_cap <= 3 << 30:
++        if type(raw_cap) is not int or not 1 <= raw_cap <= 5 << 30:
+-            raise ValueError("Declared raw cap must be between one byte and 3 GiB")
++            raise ValueError("Declared raw cap must be between one byte and 5 GiB")
+         if type(seconds) not in (int, float) or not 0 < seconds <= 3600:
+             raise ValueError("Positive bounded cooperative seconds required")
+         self.root = Path(root)
+--- a/science/n4_return_pack.py
++++ b/science/n4_return_pack.py
+@@ -24,7 +24,7 @@
+ MAX_FRAMES = 200000
+ MAX_META = 8 << 20
+ MAX_CAPTURE_META = 1 << 20
+-MAX_LOG = (3 << 30) + (64 << 20) + (1 << 20)
++MAX_LOG = (5 << 30) + (64 << 20) + (64 << 20)
+ FILE = "RETURNS.frames"
+ NAME = re.compile(r"[A-Za-z0-9_]+\Z")
+ HEX = re.compile(r"[0-9a-f]{64}\Z")
+--- a/science/natural400_runtime.py
++++ b/science/natural400_runtime.py
+@@ -10,7 +10,7 @@
+ 
+ THREADS=("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS")
+ LIMITS={"RLIMIT_CPU":[1470,1500],"RLIMIT_AS":[3221225472,3221225472],
+-        "RLIMIT_FSIZE":[4294967296,4294967296],"RLIMIT_CORE":[0,0]}
++        "RLIMIT_FSIZE":[6442450944,6442450944],"RLIMIT_CORE":[0,0]}
+ MAX_FILE=64<<20
+ MAX_ENVIRONMENT=256<<20
+ 
+--- a/science/run_first_training.py
++++ b/science/run_first_training.py
+@@ -155,7 +155,7 @@
+         try:write_json(out/"PROCESS.json",process)
+         except BaseException as e:report_error(errors,"process_retention",e)
+         try:
+-            archive=preserve(out,out.parent/(out.name+".original.zip"),4<<30)
++            archive=preserve(out,out.parent/(out.name+".original.zip"),6<<30)
+             errors.extend({"stage":"archive/"+x["stage"],"type":x["type"],"message":x["message"]}
+                           for x in archive["errors"])
+         except BaseException as e:
+--- a/execution/supervise.py
++++ b/execution/supervise.py
+@@ -200,7 +200,7 @@
+         try:write_json(root/"EXECUTION.json",execution)
+         except BaseException as e:report_error(errors,"execution_record",e)
+         try:
+-            archive=preserve(root,root.parent/(root.name+".original.zip"),8<<30)
++            archive=preserve(root,root.parent/(root.name+".original.zip"),12<<30)
+             errors.extend({"stage":"archive/"+x["stage"],"type":x["type"],"message":x["message"]}
+                           for x in archive["errors"])
+         except BaseException as e:

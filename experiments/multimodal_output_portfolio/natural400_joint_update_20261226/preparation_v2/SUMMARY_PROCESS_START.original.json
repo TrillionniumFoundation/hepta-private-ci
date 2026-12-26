@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import hashlib,json,os,pathlib\np=pathlib.Path(\"/home/qian-qi/work/ndu-natural400-joint-capacity-audit-29c21622-20261226-v1/RESULT.json\")\nraw=p.read_bytes()\nassert hashlib.sha256(raw).hexdigest()==\"131771781c970d88484ec611328c7a3d5f5b003bece5ff4bcab76b145dcbace9\"\nr=json.loads(raw);groups={}\nfor key,row in r[\"groups\"].items():\n parts=key.split(\":\")\n k=\":\".join((parts[0],parts[1],parts[-1]))\n g=groups.setdefault(k,{x:0 for x in row})\n for x,v in row.items():g[x]=max(g[x],v) if x.startswith(\"max_\") else g[x]+v\nsummary={k:r[k] for k in (\"original_frames\",\"byte_partition\",\"record_payload_by_kind\",\"by_kind\",\"complete_return_count\",\"complete_return_index_compact_bytes_at_failure\",\"max_actual_case_chars\",\"max_actual_phase_chars\",\"max_actual_operation_chars\",\"last_events\",\"read_wall_seconds\")}\nsummary[\"groups\"]=groups\nsummary[\"original_result_sha256\"]=hashlib.sha256(raw).hexdigest()\nsummary[\"source_imports\"]=summary[\"models\"]=summary[\"bank_reads\"]=0\nsummary[\"process\"]={k:v for k,v in r[\"process_control\"].items() if k in (\"status\",\"wall_seconds\",\"process_cpu_seconds\",\"user_seconds\",\"system_seconds\",\"finalization_errors\")}\nout=p.parent/\"SUMMARY.json\"\ndata=(json.dumps(summary,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode()\nwith out.open(\"xb\") as f:\n n=f.write(data)\n if n!=len(data):raise OSError(\"short summary\")\n f.flush();os.fsync(f.fileno())\nassert out.read_bytes()==data\nprint(json.dumps({\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"path\":str(out)}))\n"
+    ],
+    "created_unix_ms": 1798275766795,
+    "cwd": "/home/qian-qi/work",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b1969a0b-d253-2e0d0",
+    "idempotency_key": "ndu-natural400-joint-capacity-summary-29c21622-20261226-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b1969a0b-d253-2e0d0",
+    "request_digest": "344016440b4207d8d57523d81d76f87b53b20e7a6e5f1d8f0c963b44c5393a39",
+    "request_fingerprint": 3765033769984198616,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b1969a0b-d253-2e0d0"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b1969a0b-d253-2e0d0"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
