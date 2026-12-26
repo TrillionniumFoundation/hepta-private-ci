@@ -123,6 +123,14 @@ pub async fn prepare(
     let identity = config.identity().clone();
     let home = &identity.home_root;
     std::fs::set_permissions(home, std::fs::Permissions::from_mode(0o700))?;
+    // Validate every actual daemon socket before creating owner-bound fixture state.
+    for socket in [
+        identity.control_socket.clone(),
+        identity.app_server_socket.clone(),
+        home.join("memory-current.sock"),
+    ] {
+        std::os::unix::net::SocketAddr::from_pathname(&socket)?;
+    }
     let now = now_ms()?;
     let payload = SourceLeasePayload {
         schema: "hepta.memory-cell.source-lease.v1".into(),

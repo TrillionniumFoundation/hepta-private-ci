@@ -8,6 +8,7 @@ mod native_memory_process_ndu;
 #[path = "support/native_memory_process_objective.rs"]
 mod native_memory_process_objective;
 
+use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
@@ -44,7 +45,13 @@ fn root(label: &str) -> Result<PathBuf> {
     if let Some(root) = std::env::var_os("HEPTA_NATIVE_MEMORY_PROCESS_ROOT") {
         return Ok(PathBuf::from(root).join(label));
     }
-    let parent = tempfile::Builder::new().prefix("hm-cp-").tempdir()?.keep();
+    // Keep the complete owner-home socket path below the real Unix SUN_LEN bound.
+    // The retained per-test directory stays private; an explicit evidence root is unchanged.
+    let parent = tempfile::Builder::new()
+        .prefix("hm-cp-")
+        .permissions(std::fs::Permissions::from_mode(0o700))
+        .tempdir_in("/tmp")?
+        .keep();
     Ok(parent.join(label))
 }
 
