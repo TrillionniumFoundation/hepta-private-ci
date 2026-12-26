@@ -145,3 +145,81 @@ def prepare(plan, bundles, archive_inputs, output, deadline, work):
             name, path = row["path"], PurePosixPath(row["path"])
             bio.require(str(path) == name and not path.is_absolute() and len(path.parts) > 1 and
                         path.parts[0] == "codex-rs" and name not in members and
+                        all(x not in ("", ".", "..", ".git") for x in path.parts) and
+                        "\0" not in name and "\\" not in name and len(name.encode()) <= 1024,
+                        "safe_unique_fixed_source_path")
+            if row["encoding"] == "utf-8":
+                payload = row["content"].encode("utf-8")
+            else:
+                bio.require(row["encoding"] == "base64", "only_binary_fixture_base64")
+                payload = base64.b64decode(row["content"], validate=True)
+                bio.require(base64.b64encode(payload).decode("ascii") == row["content"],
+                            "canonical_fixture_base64")
+            bio.require(name in plan["workspace_after"] and len(payload) <= 1024 ** 2 and
+                        {**pin(payload), "mode": row["mode"]} == plan["workspace_after"][name],
+                        "complete_fixed_source_member_pin")
+            members[name] = (payload, row["mode"])
+            observed["files"] += 1
+            observed["bytes"] += len(payload)
+            bio.require(len(members) <= 183, "finite_source_member_count")
+        observed["complete"] = True
+    observed = {name: {**pin(raw), "mode": mode} for name, (raw, mode) in members.items()}
+    bio.require(observed == plan["workspace_after"] and len(observed) == 183 and
+                sum(p["bytes"] for p in observed.values()) == 1987197,
+                "complete_fixed_183_file_tree_before_writes")
+    lock = tomllib.loads(members["codex-rs/Cargo.lock"][0].decode("utf-8"))
+    registry = sorted((p["name"], p["version"], p["source"], p["checksum"])
+                      for p in lock["package"] if "source" in p)
+    expected_registry = sorted((r["name"], r["version"],
+        "registry+https://github.com/rust-lang/crates.io-index", r["pin"]["sha256"])
+        for r in plan["archives"])
+    bio.require(registry == expected_registry and len(registry) == 24,
+                "all_original_locked_registry_dependencies")
+    workspace, vendor, cargo_home = output / "workspace", output / "vendor", output / "cargo_home"
+    for path in (workspace, vendor, cargo_home, output / "target", output / "tmp"):
+        path.mkdir(mode=0o700)
+        work["directories_created"] += 1
+        sync_dir(path.parent)
+    for name in sorted(members):
+        raw, mode = members[name]
+        materialize(workspace / name, raw, mode, output, work, deadline)
+    work["workspace_after"] = bio.tree_identities(workspace, plan["workspace_after"], deadline)
+    bio.require(work["workspace_after"] == observed, "prepared_source_tree_complete")
+    vendor_expected = {}
+    for spec in plan["archives"]:
+        bio.check_time(deadline)
+        raw = archive_inputs[spec["path"]]
+        bio.require(pin(raw) == spec["pin"], "exact_original_locked_archive")
+        prefix = spec["name"] + "-" + spec["version"]
+        contents = unpack(raw, prefix, prefix, work, deadline)
+        manifest = tomllib.loads(contents[prefix + "/Cargo.toml"][0].decode("utf-8"))
+        bio.require(manifest["package"]["name"] == spec["name"] and
+                    manifest["package"]["version"] == spec["version"],
+                    "unpacked_locked_package_name_version")
+        sums = {}
+        for name, (payload, mode) in contents.items():
+            relative = PurePosixPath(name).relative_to(prefix).as_posix()
+            bio.require(relative != ".cargo-checksum.json", "no_archive_checksum_file_override")
+            vendor_expected[name] = materialize(vendor / name, payload, mode, output, work, deadline)
+            sums[relative] = sha256(payload).hexdigest()
+        checksum = (json.dumps({"package": spec["pin"]["sha256"], "files": sums},
+                              sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+        name = prefix + "/.cargo-checksum.json"
+        bio.require(len(checksum) <= 1024 ** 2, "directory_source_checksum_bound")
+        vendor_expected[name] = materialize(vendor / name, checksum, "100644", output, work, deadline)
+        work["vendor_packages"].append({"name": spec["name"], "version": spec["version"],
+            "archive": spec["pin"], "source_files": len(sums), "checksum_file": pin(checksum)})
+    work["vendor_before"] = bio.tree_identities(vendor, vendor_expected, deadline)
+    config = ('[net]\noffline = true\n[source.crates-io]\nreplace-with = "pen-locked-local"\n'
+        '[source.pen-locked-local]\ndirectory = ' + json.dumps(str(vendor)) + '\n').encode()
+    work["cargo_config"] = materialize(cargo_home / "config.toml", config,
+                                      "100644", output, work, deadline)
+    work["prepared"] = True
+    return workspace, vendor_expected, config
+
+
+def new_work():
+    return {"prepared": False, "directories_created": 0, "inflated_bytes": 0,
+        "payload_bytes": 0, "tar_members": 0, "regular_members": 0, "archives": [],
+        "writes": [], "vendor_packages": [], "source_bundles": [], "workspace_before": None,
+        "workspace_after": None, "vendor_before": None, "cargo_config": None}
