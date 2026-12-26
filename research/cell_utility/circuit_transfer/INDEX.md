@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE33.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0118e55f182ad7567ded92bb84aca1230e156144/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE35.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0118e55f182ad7567ded92bb84aca1230e156144/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -105,6 +105,8 @@
 [四设备实际分片计算](CALL_WIRE.md)重建 80 张路由表、9,719 个历史重试。撤掉一端可使多语言测试净分下降 10,698，也有端撤掉后反而提高。
 
 [十个候选保留两个](HUB.md)后最低净分保留约 98.15%，十种状态都少救回任务。简单强者排序选中同两位，单端缺席后有重试全集中到一位的情形。
+
+[风险阈值上界](UPDATE35.md)重跑主干两组数学资格计算。下一步按[预定容量和尾部计价](CAPACITY_PLAN.md)检查集中重试是否仍值得。
 
 ## 阻碍真实部署的证据缺口
 
