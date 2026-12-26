@@ -1,0 +1,259 @@
+{
+  "files": 503,
+  "revision": "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f",
+  "judgments": 51584,
+  "models_rerun": false,
+  "tests_per_family": 60,
+  "tasks": {
+    "math500": {
+      "problems": 500,
+      "samples": 2000,
+      "iid_95_family_radius_pp": 17.644517,
+      "runs": {
+        "unedited": {"auxiliary_shards":[0,0],"cut":1860,"loose":null,"mean_tokens":30868.43,"ok":158,"tokens":61736869},
+        "p10c": {"auxiliary_shards":[0,0],"cut":1745,"loose":null,"mean_tokens":30084.02,"ok":247,"tokens":60168043},
+        "p25c": {"auxiliary_shards":[0,0],"cut":1727,"loose":null,"mean_tokens":29658.54,"ok":282,"tokens":59317073},
+        "p50c": {"auxiliary_shards":[10,8],"cut":661,"loose":null,"mean_tokens":22037.15,"ok":962,"tokens":44074295}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,135],"cut_delta":-115,"cut_is_wrong_delta":[-140,245],"delta":89,"gain":[131,178],"item_holm":1.03472799e-05,"item_p":2.72296839e-07,"loss":[42,89],"min_changes_outside_cut_to_finish":1,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":4.45,"shard_holm":0.17578125,"shard_p":0.00390625,"up_tie_down":[87,384,29],"without_aux_if_different":{}},
+        "p25c-unedited": {"both_finish_gain":[0,140],"cut_delta":-133,"cut_is_wrong_delta":[-140,272],"delta":124,"gain":[149,198],"item_holm":2.35684509e-12,"item_p":5.61153592e-14,"loss":[25,74],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":6.2,"shard_holm":0.107421875,"shard_p":0.001953125,"up_tie_down":[98,381,21],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,140],"cut_delta":-1199,"cut_is_wrong_delta":[169,962],"delta":804,"gain":[804,814],"item_holm":8.74432274e-91,"item_p":1.53409171e-92,"loss":[0,10],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":40.2,"shard_holm":0.107421875,"shard_p":0.001953125,"up_tie_down":[306,194,0],"without_aux_if_different":{"cut_is_wrong_delta":[164,962]}},
+        "p25c-p10c": {"both_finish_gain":[0,181],"cut_delta":-18,"cut_is_wrong_delta":[-245,272],"delta":35,"gain":[114,189],"item_holm":1.0,"item_p":0.0645049421,"loss":[79,154],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":1.75,"shard_holm":0.515625,"shard_p":0.01171875,"up_tie_down":[75,363,62],"without_aux_if_different":{}},
+        "p50c-p10c": {"both_finish_gain":[0,255],"cut_delta":-1084,"cut_is_wrong_delta":[64,962],"delta":715,"gain":[718,751],"item_holm":2.32694221e-84,"item_p":4.23080402e-86,"loss":[3,36],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":35.75,"shard_holm":0.107421875,"shard_p":0.001953125,"up_tie_down":[298,199,3],"without_aux_if_different":{"cut_is_wrong_delta":[59,962]}},
+        "p50c-p25c": {"both_finish_gain":[0,273],"cut_delta":-1066,"cut_is_wrong_delta":[37,962],"delta":680,"gain":[680,716],"item_holm":7.03767639e-87,"item_p":1.25672793e-88,"loss":[0,36],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":34.0,"shard_holm":0.107421875,"shard_p":0.001953125,"up_tie_down":[293,207,0],"without_aux_if_different":{"cut_is_wrong_delta":[32,962]}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[0,140],"min_distinct_flips":270,"only_cut_to_finish_compatible":false},
+        "p10c+p50c": {"changed_among_source_finished":[0,140],"min_distinct_flips":849,"only_cut_to_finish_compatible":false},
+        "p25c+p50c": {"changed_among_source_finished":[0,140],"min_distinct_flips":829,"only_cut_to_finish_compatible":true},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[0,140],"min_distinct_flips":860,"only_cut_to_finish_compatible":false}
+      }
+    },
+    "gsm8k": {
+      "problems": 1319,
+      "samples": 2638,
+      "iid_95_family_radius_pp": 10.863565,
+      "runs": {
+        "unedited": {"auxiliary_shards":[4,4],"cut":2308,"loose":null,"mean_tokens":29288.65,"ok":365,"tokens":77263469},
+        "p10c": {"auxiliary_shards":[0,0],"cut":1921,"loose":null,"mean_tokens":26624.77,"ok":679,"tokens":70236148},
+        "p25c": {"auxiliary_shards":[0,0],"cut":1976,"loose":null,"mean_tokens":26782.01,"ok":661,"tokens":70650939},
+        "p50c": {"auxiliary_shards":[10,0],"cut":191,"loose":null,"mean_tokens":11993.4,"ok":1770,"tokens":31638577}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,330],"cut_delta":-387,"cut_is_wrong_delta":[-328,678],"delta":314,"gain":[439,532],"item_holm":7.73441658e-31,"item_p":1.61133679e-32,"loss":[125,218],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":11.902957,"shard_holm":0.107421875,"shard_p":0.001953125,"up_tie_down":[358,849,112],"without_aux_if_different":{}},
+        "p25c-unedited": {"both_finish_gain":[0,327],"cut_delta":-332,"cut_is_wrong_delta":[-328,647],"delta":296,"gain":[398,485],"item_holm":4.70099868e-33,"item_p":9.59387486e-35,"loss":[102,189],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":11.220622,"shard_holm":0.107421875,"shard_p":0.001953125,"up_tie_down":[338,884,97],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,330],"cut_delta":-2117,"cut_is_wrong_delta":[1251,1770],"delta":1405,"gain":[1409,1424],"item_holm":1.92785022e-266,"item_p":3.2130837e-268,"loss":[4,19],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":53.260045,"shard_holm":0.107421875,"shard_p":0.001953125,"up_tie_down":[916,399,4],"without_aux_if_different":{}},
+        "p25c-p10c": {"both_finish_gain":[0,411],"cut_delta":55,"cut_is_wrong_delta":[-678,647],"delta":-18,"gain":[288,411],"item_holm":1.0,"item_p":0.534939342,"loss":[306,429],"min_changes_outside_cut_to_finish":16,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":-0.682335,"shard_holm":1.0,"shard_p":0.599609375,"up_tie_down":[256,803,260],"without_aux_if_different":{}},
+        "p50c-p10c": {"both_finish_gain":[0,717],"cut_delta":-1730,"cut_is_wrong_delta":[901,1770],"delta":1091,"gain":[1111,1160],"item_holm":2.3211856e-208,"item_p":4.00204414e-210,"loss":[20,69],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":41.357089,"shard_holm":0.107421875,"shard_p":0.001953125,"up_tie_down":[795,504,20],"without_aux_if_different":{}},
+        "p50c-p25c": {"both_finish_gain":[0,662],"cut_delta":-1785,"cut_is_wrong_delta":[932,1770],"delta":1109,"gain":[1127,1167],"item_holm":2.76641279e-213,"item_p":4.68883525e-215,"loss":[18,58],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":42.039424,"shard_holm":0.107421875,"shard_p":0.001953125,"up_tie_down":[805,497,17],"without_aux_if_different":{}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[0,330],"min_distinct_flips":829,"only_cut_to_finish_compatible":true},
+        "p10c+p50c": {"changed_among_source_finished":[0,330],"min_distinct_flips":1554,"only_cut_to_finish_compatible":true},
+        "p25c+p50c": {"changed_among_source_finished":[0,330],"min_distinct_flips":1529,"only_cut_to_finish_compatible":true},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[0,330],"min_distinct_flips":1618,"only_cut_to_finish_compatible":true}
+      }
+    },
+    "amc23": {
+      "problems": 40,
+      "samples": 640,
+      "iid_95_family_radius_pp": 62.382787,
+      "runs": {
+        "unedited": {"auxiliary_shards":[4,4],"cut":637,"loose":51,"mean_tokens":32679.81,"ok":3,"tokens":20915078},
+        "p10c": {"auxiliary_shards":[4,4],"cut":633,"loose":51,"mean_tokens":32576.84,"ok":7,"tokens":20849177},
+        "p25c": {"auxiliary_shards":[4,4],"cut":633,"loose":72,"mean_tokens":32639.21,"ok":7,"tokens":20889097},
+        "p50c": {"auxiliary_shards":[4,4],"cut":323,"loose":182,"mean_tokens":27465.28,"ok":150,"tokens":17577781}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,2],"cut_delta":-4,"cut_is_wrong_delta":[-3,7],"delta":4,"gain":[5,7],"item_holm":1.0,"item_p":0.5,"loss":[1,3],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.625,"shard_holm":1.0,"shard_p":0.75,"up_tie_down":[3,36,1],"without_aux_if_different":{}},
+        "p25c-unedited": {"both_finish_gain":[0,2],"cut_delta":-4,"cut_is_wrong_delta":[-3,7],"delta":4,"gain":[6,7],"item_holm":1.0,"item_p":0.625,"loss":[2,3],"min_changes_outside_cut_to_finish":1,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":1,"pp":0.625,"shard_holm":1.0,"shard_p":0.5,"up_tie_down":[2,36,2],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,3],"cut_delta":-314,"cut_is_wrong_delta":[-3,150],"delta":147,"gain":[147,149],"item_holm":3.52859497e-05,"item_p":9.53674316e-07,"loss":[0,2],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":22.96875,"shard_holm":1.0,"shard_p":0.125,"up_tie_down":[21,19,0],"without_aux_if_different":{}},
+        "p25c-p10c": {"both_finish_gain":[0,2],"cut_delta":0,"cut_is_wrong_delta":[-7,7],"delta":0,"gain":[5,7],"item_holm":1.0,"item_p":1.0,"loss":[5,7],"min_changes_outside_cut_to_finish":5,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":5,"pp":0.0,"shard_holm":1.0,"shard_p":1.0,"up_tie_down":[2,35,3],"without_aux_if_different":{}},
+        "p50c-p10c": {"both_finish_gain":[0,7],"cut_delta":-310,"cut_is_wrong_delta":[-7,150],"delta":143,"gain":[143,147],"item_holm":3.52859497e-05,"item_p":9.53674316e-07,"loss":[0,4],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":22.34375,"shard_holm":1.0,"shard_p":0.125,"up_tie_down":[21,19,0],"without_aux_if_different":{}},
+        "p50c-p25c": {"both_finish_gain":[0,7],"cut_delta":-310,"cut_is_wrong_delta":[-7,150],"delta":143,"gain":[143,150],"item_holm":3.52859497e-05,"item_p":9.53674316e-07,"loss":[0,7],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":22.34375,"shard_holm":1.0,"shard_p":0.125,"up_tie_down":[21,19,0],"without_aux_if_different":{}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[0,3],"min_distinct_flips":12,"only_cut_to_finish_compatible":false},
+        "p10c+p50c": {"changed_among_source_finished":[0,3],"min_distinct_flips":148,"only_cut_to_finish_compatible":true},
+        "p25c+p50c": {"changed_among_source_finished":[0,3],"min_distinct_flips":149,"only_cut_to_finish_compatible":false},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[0,3],"min_distinct_flips":149,"only_cut_to_finish_compatible":false}
+      }
+    },
+    "minerva": {
+      "problems": 272,
+      "samples": 1088,
+      "iid_95_family_radius_pp": 23.922707,
+      "runs": {
+        "unedited": {"auxiliary_shards":[6,6],"cut":1068,"loose":81,"mean_tokens":32301.78,"ok":16,"tokens":35144332},
+        "p10c": {"auxiliary_shards":[6,6],"cut":1016,"loose":97,"mean_tokens":31661.54,"ok":42,"tokens":34447759},
+        "p25c": {"auxiliary_shards":[6,6],"cut":1040,"loose":122,"mean_tokens":31945.71,"ok":38,"tokens":34756936},
+        "p50c": {"auxiliary_shards":[6,6],"cut":281,"loose":297,"mean_tokens":22485.91,"ok":276,"tokens":24464675}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,17],"cut_delta":-52,"cut_is_wrong_delta":[-13,42],"delta":26,"gain":[32,36],"item_holm":0.0202971697,"item_p":0.000676572323,"loss":[6,10],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":2.389706,"shard_holm":1.0,"shard_p":0.03125,"up_tie_down":[22,244,6],"without_aux_if_different":{}},
+        "p25c-unedited": {"both_finish_gain":[0,18],"cut_delta":-28,"cut_is_wrong_delta":[-13,34],"delta":22,"gain":[30,38],"item_holm":0.183104992,"item_p":0.00832295418,"loss":[8,16],"min_changes_outside_cut_to_finish":4,"min_gains_outside_cut_to_finish":4,"min_losses_outside_cut_to_finish":0,"pp":2.022059,"shard_holm":1.0,"shard_p":0.125,"up_tie_down":[20,246,6],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,20],"cut_delta":-787,"cut_is_wrong_delta":[17,276],"delta":260,"gain":[261,261],"item_holm":3.04815854e-27,"item_p":6.6264316e-29,"loss":[1,1],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":23.897059,"shard_holm":1.0,"shard_p":0.03125,"up_tie_down":[98,173,1],"without_aux_if_different":{}},
+        "p25c-p10c": {"both_finish_gain":[0,32],"cut_delta":24,"cut_is_wrong_delta":[-42,34],"delta":-4,"gain":[22,36],"item_holm":1.0,"item_p":0.747932042,"loss":[26,40],"min_changes_outside_cut_to_finish":7,"min_gains_outside_cut_to_finish":1,"min_losses_outside_cut_to_finish":0,"pp":-0.367647,"shard_holm":1.0,"shard_p":0.75,"up_tie_down":[16,237,19],"without_aux_if_different":{}},
+        "p50c-p10c": {"both_finish_gain":[0,72],"cut_delta":-735,"cut_is_wrong_delta":[-12,276],"delta":234,"gain":[235,242],"item_holm":1.02185886e-25,"item_p":2.3224065e-27,"loss":[1,8],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":21.507353,"shard_holm":1.0,"shard_p":0.03125,"up_tie_down":[93,178,1],"without_aux_if_different":{}},
+        "p50c-p25c": {"both_finish_gain":[0,48],"cut_delta":-759,"cut_is_wrong_delta":[-4,276],"delta":238,"gain":[240,246],"item_holm":1.29713976e-25,"item_p":3.0166041e-27,"loss":[2,8],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":21.875,"shard_holm":1.0,"shard_p":0.03125,"up_tie_down":[96,175,1],"without_aux_if_different":{}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[0,20],"min_distinct_flips":62,"only_cut_to_finish_compatible":false},
+        "p10c+p50c": {"changed_among_source_finished":[0,20],"min_distinct_flips":268,"only_cut_to_finish_compatible":true},
+        "p25c+p50c": {"changed_among_source_finished":[0,20],"min_distinct_flips":271,"only_cut_to_finish_compatible":false},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[0,20],"min_distinct_flips":276,"only_cut_to_finish_compatible":false}
+      }
+    },
+    "olympiad": {
+      "problems": 674,
+      "samples": 2696,
+      "iid_95_family_radius_pp": 15.197244,
+      "runs": {
+        "unedited": {"auxiliary_shards":[12,12],"cut":2661,"loose":189,"mean_tokens":32484.69,"ok":36,"tokens":87578720},
+        "p10c": {"auxiliary_shards":[12,12],"cut":2624,"loose":233,"mean_tokens":32331.27,"ok":64,"tokens":87165103},
+        "p25c": {"auxiliary_shards":[12,12],"cut":2583,"loose":333,"mean_tokens":32033.88,"ok":106,"tokens":86363341},
+        "p50c": {"auxiliary_shards":[12,12],"cut":1259,"loose":703,"mean_tokens":26679.97,"ok":588,"tokens":71929196}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,32],"cut_delta":-37,"cut_is_wrong_delta":[-34,61],"delta":28,"gain":[44,58],"item_holm":0.0677662449,"item_p":0.00260639404,"loss":[16,30],"min_changes_outside_cut_to_finish":4,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":1.038576,"shard_holm":0.0546875,"shard_p":0.0009765625,"up_tie_down":[35,625,14],"without_aux_if_different":{"cut_is_wrong_delta":[-34,63]}},
+        "p25c-unedited": {"both_finish_gain":[0,31],"cut_delta":-78,"cut_is_wrong_delta":[-34,106],"delta":70,"gain":[80,91],"item_holm":1.39260923e-08,"item_p":3.48152307e-10,"loss":[10,21],"min_changes_outside_cut_to_finish":4,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":2.596439,"shard_holm":0.029296875,"shard_p":0.00048828125,"up_tie_down":[56,608,10],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,35],"cut_delta":-1402,"cut_is_wrong_delta":[-34,588],"delta":552,"gain":[552,555],"item_holm":1.60237706e-65,"item_p":2.96736492e-67,"loss":[0,3],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":20.474777,"shard_holm":0.029296875,"shard_p":0.00048828125,"up_tie_down":[222,452,0],"without_aux_if_different":{}},
+        "p25c-p10c": {"both_finish_gain":[0,58],"cut_delta":-41,"cut_is_wrong_delta":[-61,106],"delta":42,"gain":[70,91],"item_holm":0.0431676437,"item_p":0.00154170156,"loss":[28,49],"min_changes_outside_cut_to_finish":6,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":1.557864,"shard_holm":0.112304688,"shard_p":0.00244140625,"up_tie_down":[45,607,22],"without_aux_if_different":{"cut_is_wrong_delta":[-63,106]}},
+        "p50c-p10c": {"both_finish_gain":[0,72],"cut_delta":-1365,"cut_is_wrong_delta":[-61,588],"delta":524,"gain":[526,537],"item_holm":2.65593997e-63,"item_p":5.10757687e-65,"loss":[2,13],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":19.436202,"shard_holm":0.029296875,"shard_p":0.00048828125,"up_tie_down":[224,448,2],"without_aux_if_different":{"cut_is_wrong_delta":[-63,588]}},
+        "p50c-p25c": {"both_finish_gain":[0,113],"cut_delta":-1324,"cut_is_wrong_delta":[-106,588],"delta":482,"gain":[485,507],"item_holm":9.77520538e-58,"item_p":1.91670694e-59,"loss":[3,25],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":17.878338,"shard_holm":0.029296875,"shard_p":0.00048828125,"up_tie_down":[209,462,3],"without_aux_if_different":{}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[0,35],"min_distinct_flips":124,"only_cut_to_finish_compatible":false},
+        "p10c+p50c": {"changed_among_source_finished":[0,35],"min_distinct_flips":570,"only_cut_to_finish_compatible":false},
+        "p25c+p50c": {"changed_among_source_finished":[0,35],"min_distinct_flips":565,"only_cut_to_finish_compatible":false},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[0,35],"min_distinct_flips":578,"only_cut_to_finish_compatible":false}
+      }
+    },
+    "mmlupro1k": {
+      "problems": 1000,
+      "samples": 1000,
+      "iid_95_family_radius_pp": 12.476558,
+      "runs": {
+        "unedited": {"auxiliary_shards":[5,5],"cut":289,"loose":403,"mean_tokens":13705.7,"ok":403,"tokens":13705696},
+        "p10c": {"auxiliary_shards":[5,5],"cut":160,"loose":400,"mean_tokens":11840.78,"ok":400,"tokens":11840778},
+        "p25c": {"auxiliary_shards":[5,5],"cut":104,"loose":447,"mean_tokens":9935.44,"ok":447,"tokens":9935442},
+        "p50c": {"auxiliary_shards":[5,5],"cut":5,"loose":455,"mean_tokens":7558.8,"ok":455,"tokens":7558804}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,109],"cut_delta":-129,"cut_is_wrong_delta":[-163,286],"delta":-3,"gain":[109,109],"item_holm":1.0,"item_p":0.89301953,"loss":[112,112],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":-0.3,"shard_holm":1.0,"shard_p":1.0,"up_tie_down":[109,779,112],"without_aux_if_different":{}},
+        "p25c-unedited": {"both_finish_gain":[0,133],"cut_delta":-185,"cut_is_wrong_delta":[-60,333],"delta":44,"gain":[133,133],"item_holm":0.0912833229,"item_p":0.00380347179,"loss":[89,89],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":4.4,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[133,778,89],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,136],"cut_delta":-284,"cut_is_wrong_delta":[47,341],"delta":52,"gain":[136,136],"item_holm":0.0177539709,"item_p":0.000554811592,"loss":[84,84],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":5.2,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[136,780,84],"without_aux_if_different":{}},
+        "p25c-p10c": {"both_finish_gain":[0,133],"cut_delta":-56,"cut_is_wrong_delta":[-57,207],"delta":47,"gain":[133,133],"item_holm":0.049028773,"item_p":0.00181588048,"loss":[86,86],"min_changes_outside_cut_to_finish":59,"min_gains_outside_cut_to_finish":1,"min_losses_outside_cut_to_finish":0,"pp":4.7,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[133,781,86],"without_aux_if_different":{}},
+        "p50c-p10c": {"both_finish_gain":[0,132],"cut_delta":-155,"cut_is_wrong_delta":[50,215],"delta":55,"gain":[132,132],"item_holm":0.00571962455,"item_p":0.000173321956,"loss":[77,77],"min_changes_outside_cut_to_finish":49,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":5.5,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[132,791,77],"without_aux_if_different":{}},
+        "p50c-p25c": {"both_finish_gain":[13,98],"cut_delta":-99,"cut_is_wrong_delta":[3,112],"delta":8,"gain":[98,98],"item_holm":1.0,"item_p":0.609800398,"loss":[90,90],"min_changes_outside_cut_to_finish":84,"min_gains_outside_cut_to_finish":13,"min_losses_outside_cut_to_finish":7,"pp":0.8,"shard_holm":1.0,"shard_p":0.4375,"up_tie_down":[98,812,90],"without_aux_if_different":{}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[48,331],"min_distinct_flips":331,"only_cut_to_finish_compatible":false},
+        "p10c+p50c": {"changed_among_source_finished":[47,325],"min_distinct_flips":325,"only_cut_to_finish_compatible":false},
+        "p25c+p50c": {"changed_among_source_finished":[39,315],"min_distinct_flips":315,"only_cut_to_finish_compatible":false},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[103,392],"min_distinct_flips":392,"only_cut_to_finish_compatible":false}
+      }
+    },
+    "gpqa": {
+      "problems": 198,
+      "samples": 792,
+      "iid_95_family_radius_pp": 28.038978,
+      "runs": {
+        "unedited": {"auxiliary_shards":[4,4],"cut":471,"loose":180,"mean_tokens":23193.22,"ok":180,"tokens":18369028},
+        "p10c": {"auxiliary_shards":[4,4],"cut":371,"loose":233,"mean_tokens":22613.28,"ok":233,"tokens":17909720},
+        "p25c": {"auxiliary_shards":[4,4],"cut":192,"loose":238,"mean_tokens":16605.31,"ok":238,"tokens":13151403},
+        "p50c": {"auxiliary_shards":[4,4],"cut":19,"loose":290,"mean_tokens":12261.31,"ok":290,"tokens":9710955}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,180],"cut_delta":-100,"cut_is_wrong_delta":[-180,233],"delta":53,"gain":[111,180],"item_holm":0.0677662449,"item_p":0.00262946546,"loss":[58,127],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":6.691919,"shard_holm":1.0,"shard_p":0.25,"up_tie_down":[75,83,40],"without_aux_if_different":{}},
+        "p25c-unedited": {"both_finish_gain":[0,179],"cut_delta":-279,"cut_is_wrong_delta":[-126,238],"delta":58,"gain":[110,179],"item_holm":0.0182873439,"item_p":0.00058991432,"loss":[52,121],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":7.323232,"shard_holm":1.0,"shard_p":0.125,"up_tie_down":[71,83,44],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,217],"cut_delta":-452,"cut_is_wrong_delta":[91,290],"delta":110,"gain":[154,217],"item_holm":3.97588628e-07,"item_p":1.01945802e-08,"loss":[44,107],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":13.888889,"shard_holm":1.0,"shard_p":0.125,"up_tie_down":[89,74,35],"without_aux_if_different":{}},
+        "p25c-p10c": {"both_finish_gain":[0,168],"cut_delta":-179,"cut_is_wrong_delta":[-179,238],"delta":5,"gain":[85,168],"item_holm":1.0,"item_p":0.812735674,"loss":[80,163],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.631313,"shard_holm":1.0,"shard_p":0.875,"up_tie_down":[54,83,61],"without_aux_if_different":{}},
+        "p50c-p10c": {"both_finish_gain":[0,196],"cut_delta":-352,"cut_is_wrong_delta":[38,290],"delta":57,"gain":[116,196],"item_holm":0.0281430676,"item_p":0.000970450607,"loss":[59,139],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":7.19697,"shard_holm":1.0,"shard_p":0.25,"up_tie_down":[83,74,41],"without_aux_if_different":{}},
+        "p50c-p25c": {"both_finish_gain":[0,193],"cut_delta":-173,"cut_is_wrong_delta":[33,236],"delta":52,"gain":[118,193],"item_holm":0.125817266,"item_p":0.00547031592,"loss":[66,141],"min_changes_outside_cut_to_finish":7,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":6.565657,"shard_holm":1.0,"shard_p":0.25,"up_tie_down":[74,77,47],"without_aux_if_different":{}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[0,321],"min_distinct_flips":248,"only_cut_to_finish_compatible":true},
+        "p10c+p50c": {"changed_among_source_finished":[0,321],"min_distinct_flips":271,"only_cut_to_finish_compatible":true},
+        "p25c+p50c": {"changed_among_source_finished":[0,321],"min_distinct_flips":272,"only_cut_to_finish_compatible":true},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[0,321],"min_distinct_flips":317,"only_cut_to_finish_compatible":true}
+      }
+    },
+    "ifeval": {
+      "problems": 541,
+      "samples": 1082,
+      "iid_95_family_radius_pp": 16.962745,
+      "runs": {
+        "unedited": {"auxiliary_shards":[5,5],"cut":810,"loose":227,"mean_tokens":25296.21,"ok":227,"tokens":27370500},
+        "p10c": {"auxiliary_shards":[5,5],"cut":234,"loose":530,"mean_tokens":10054.0,"ok":530,"tokens":10878423},
+        "p25c": {"auxiliary_shards":[5,5],"cut":474,"loose":432,"mean_tokens":16446.85,"ok":432,"tokens":17795492},
+        "p50c": {"auxiliary_shards":[5,5],"cut":24,"loose":674,"mean_tokens":4240.58,"ok":674,"tokens":4588307}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,272],"cut_delta":-576,"cut_is_wrong_delta":[69,530],"delta":303,"gain":[348,390],"item_holm":3.43480455e-40,"item_p":6.86960909e-42,"loss":[45,87],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":28.003697,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[253,245,43],"without_aux_if_different":{}},
+        "p25c-unedited": {"both_finish_gain":[0,266],"cut_delta":-336,"cut_is_wrong_delta":[-213,432],"delta":205,"gain":[247,294],"item_holm":6.76237389e-27,"item_p":1.50274975e-28,"loss":[42,89],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":18.946396,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[199,302,40],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,272],"cut_delta":-786,"cut_is_wrong_delta":[423,674],"delta":447,"gain":[482,517],"item_holm":2.40309556e-65,"item_p":4.53414257e-67,"loss":[35,70],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":41.312384,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[327,182,32],"without_aux_if_different":{}},
+        "p25c-p10c": {"both_finish_gain":[0,164],"cut_delta":240,"cut_is_wrong_delta":[-516,136],"delta":-98,"gain":[108,164],"item_holm":6.58320326e-05,"item_p":1.93623625e-06,"loss":[206,262],"min_changes_outside_cut_to_finish":80,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":6,"pp":-9.057301,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[96,282,163],"without_aux_if_different":{}},
+        "p50c-p10c": {"both_finish_gain":[8,284],"cut_delta":-210,"cut_is_wrong_delta":[120,378],"delta":144,"gain":[232,284],"item_holm":1.20054169e-10,"item_p":2.92815047e-12,"loss":[88,140],"min_changes_outside_cut_to_finish":86,"min_gains_outside_cut_to_finish":14,"min_losses_outside_cut_to_finish":0,"pp":13.308688,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[180,281,80],"without_aux_if_different":{}},
+        "p50c-p25c": {"both_finish_gain":[0,350],"cut_delta":-450,"cut_is_wrong_delta":[218,660],"delta":242,"gain":[294,350],"item_holm":5.30528537e-29,"item_p":1.12878412e-30,"loss":[52,108],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":22.365989,"shard_holm":1.0,"shard_p":0.0625,"up_tie_down":[220,272,49],"without_aux_if_different":{}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[0,272],"min_distinct_flips":498,"only_cut_to_finish_compatible":true},
+        "p10c+p50c": {"changed_among_source_finished":[0,272],"min_distinct_flips":615,"only_cut_to_finish_compatible":true},
+        "p25c+p50c": {"changed_among_source_finished":[0,272],"min_distinct_flips":576,"only_cut_to_finish_compatible":true},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[0,272],"min_distinct_flips":653,"only_cut_to_finish_compatible":true}
+      }
+    },
+    "aime24": {
+      "problems": 30,
+      "samples": 480,
+      "iid_95_family_radius_pp": 72.033437,
+      "runs": {
+        "unedited": {"auxiliary_shards":[3,3],"cut":480,"loose":6,"mean_tokens":32768.0,"ok":0,"tokens":15728640},
+        "p10c": {"auxiliary_shards":[3,3],"cut":478,"loose":3,"mean_tokens":32701.4,"ok":0,"tokens":15696672},
+        "p25c": {"auxiliary_shards":[3,3],"cut":480,"loose":8,"mean_tokens":32768.0,"ok":0,"tokens":15728640},
+        "p50c": {"auxiliary_shards":[3,3],"cut":313,"loose":12,"mean_tokens":29259.0,"ok":3,"tokens":14044318}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,0],"cut_delta":-2,"cut_is_wrong_delta":[0,0],"delta":0,"gain":[0,0],"item_holm":1.0,"item_p":1.0,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.0,"shard_holm":1.0,"shard_p":1.0,"up_tie_down":[0,30,0],"without_aux_if_different":{}},
+        "p25c-unedited": {"both_finish_gain":[0,0],"cut_delta":0,"cut_is_wrong_delta":[0,0],"delta":0,"gain":[0,0],"item_holm":1.0,"item_p":1.0,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.0,"shard_holm":1.0,"shard_p":1.0,"up_tie_down":[0,30,0],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,0],"cut_delta":-167,"cut_is_wrong_delta":[0,3],"delta":3,"gain":[3,3],"item_holm":1.0,"item_p":0.5,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.625,"shard_holm":1.0,"shard_p":0.5,"up_tie_down":[2,28,0],"without_aux_if_different":{}},
+        "p25c-p10c": {"both_finish_gain":[0,0],"cut_delta":2,"cut_is_wrong_delta":[0,0],"delta":0,"gain":[0,0],"item_holm":1.0,"item_p":1.0,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.0,"shard_holm":1.0,"shard_p":1.0,"up_tie_down":[0,30,0],"without_aux_if_different":{}},
+        "p50c-p10c": {"both_finish_gain":[0,1],"cut_delta":-165,"cut_is_wrong_delta":[0,3],"delta":3,"gain":[3,3],"item_holm":1.0,"item_p":0.5,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.625,"shard_holm":1.0,"shard_p":0.5,"up_tie_down":[2,28,0],"without_aux_if_different":{}},
+        "p50c-p25c": {"both_finish_gain":[0,0],"cut_delta":-167,"cut_is_wrong_delta":[0,3],"delta":3,"gain":[3,3],"item_holm":1.0,"item_p":0.5,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.625,"shard_holm":1.0,"shard_p":0.5,"up_tie_down":[2,28,0],"without_aux_if_different":{}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[0,0],"min_distinct_flips":0,"only_cut_to_finish_compatible":true},
+        "p10c+p50c": {"changed_among_source_finished":[0,0],"min_distinct_flips":3,"only_cut_to_finish_compatible":true},
+        "p25c+p50c": {"changed_among_source_finished":[0,0],"min_distinct_flips":3,"only_cut_to_finish_compatible":true},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[0,0],"min_distinct_flips":3,"only_cut_to_finish_compatible":true}
+      }
+    },
+    "aime25": {
+      "problems": 30,
+      "samples": 480,
+      "iid_95_family_radius_pp": 72.033437,
+      "runs": {
+        "unedited": {"auxiliary_shards":[3,3],"cut":480,"loose":1,"mean_tokens":32768.0,"ok":0,"tokens":15728640},
+        "p10c": {"auxiliary_shards":[3,3],"cut":479,"loose":0,"mean_tokens":32760.81,"ok":0,"tokens":15725187},
+        "p25c": {"auxiliary_shards":[3,3],"cut":480,"loose":4,"mean_tokens":32768.0,"ok":0,"tokens":15728640},
+        "p50c": {"auxiliary_shards":[3,3],"cut":310,"loose":14,"mean_tokens":29408.04,"ok":11,"tokens":14115859}
+      },
+      "pairs": {
+        "p10c-unedited": {"both_finish_gain":[0,0],"cut_delta":-1,"cut_is_wrong_delta":[0,0],"delta":0,"gain":[0,0],"item_holm":1.0,"item_p":1.0,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.0,"shard_holm":1.0,"shard_p":1.0,"up_tie_down":[0,30,0],"without_aux_if_different":{}},
+        "p25c-unedited": {"both_finish_gain":[0,0],"cut_delta":0,"cut_is_wrong_delta":[0,0],"delta":0,"gain":[0,0],"item_holm":1.0,"item_p":1.0,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.0,"shard_holm":1.0,"shard_p":1.0,"up_tie_down":[0,30,0],"without_aux_if_different":{}},
+        "p50c-unedited": {"both_finish_gain":[0,0],"cut_delta":-170,"cut_is_wrong_delta":[0,11],"delta":11,"gain":[11,11],"item_holm":1.0,"item_p":0.125,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":2.291667,"shard_holm":1.0,"shard_p":0.25,"up_tie_down":[4,26,0],"without_aux_if_different":{}},
+        "p25c-p10c": {"both_finish_gain":[0,0],"cut_delta":1,"cut_is_wrong_delta":[0,0],"delta":0,"gain":[0,0],"item_holm":1.0,"item_p":1.0,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":0.0,"shard_holm":1.0,"shard_p":1.0,"up_tie_down":[0,30,0],"without_aux_if_different":{}},
+        "p50c-p10c": {"both_finish_gain":[0,1],"cut_delta":-169,"cut_is_wrong_delta":[0,11],"delta":11,"gain":[11,11],"item_holm":1.0,"item_p":0.125,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":2.291667,"shard_holm":1.0,"shard_p":0.25,"up_tie_down":[4,26,0],"without_aux_if_different":{}},
+        "p50c-p25c": {"both_finish_gain":[0,0],"cut_delta":-170,"cut_is_wrong_delta":[0,11],"delta":11,"gain":[11,11],"item_holm":1.0,"item_p":0.125,"loss":[0,0],"min_changes_outside_cut_to_finish":0,"min_gains_outside_cut_to_finish":0,"min_losses_outside_cut_to_finish":0,"pp":2.291667,"shard_holm":1.0,"shard_p":0.25,"up_tie_down":[4,26,0],"without_aux_if_different":{}}
+      },
+      "joint": {
+        "p10c+p25c": {"changed_among_source_finished":[0,0],"min_distinct_flips":0,"only_cut_to_finish_compatible":true},
+        "p10c+p50c": {"changed_among_source_finished":[0,0],"min_distinct_flips":11,"only_cut_to_finish_compatible":true},
+        "p25c+p50c": {"changed_among_source_finished":[0,0],"min_distinct_flips":11,"only_cut_to_finish_compatible":true},
+        "p10c+p25c+p50c": {"changed_among_source_finished":[0,0],"min_distinct_flips":11,"only_cut_to_finish_compatible":true}
+      }
+    }
+  }
+}
