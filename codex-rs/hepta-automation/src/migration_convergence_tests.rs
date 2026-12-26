@@ -363,3 +363,12 @@ fn symlinked_owner_root_is_rejected_before_sqlite_open() {
         Err(AutomationError::Invalid)
     ));
 }
+
+#[path = "migration_listing_convergence_tests.rs"]
+mod listing;
+
+#[path = "migration_bounded_lineage_tests.rs"]
+mod bounded_lineage;
+
+#[path = "migration_delivery_lineage_tests.rs"]
+mod delivery;

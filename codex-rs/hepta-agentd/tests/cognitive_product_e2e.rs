@@ -65,6 +65,9 @@ use wiremock::ResponseTemplate;
 use wiremock::matchers::method;
 use wiremock::matchers::path;
 
+#[path = "support/automation_listing_product.rs"]
+mod automation_listing_product;
+
 #[path = "support/cognitive_kg_scope_tests.rs"]
 mod kg_scope_tests;
 

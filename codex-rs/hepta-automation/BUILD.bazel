@@ -4,9 +4,15 @@ load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_r
 
 codex_rust_crate(
     name = "hepta-automation",
-    compile_data = glob(["migrations/**"]),
+    compile_data = glob([
+        "legacy_migrations/**",
+        "migrations/**",
+    ]),
     crate_name = "codex_hepta_automation",
-    integration_compile_data_extra = glob(["migrations/**"]),
+    integration_compile_data_extra = glob([
+        "legacy_migrations/**",
+        "migrations/**",
+    ]),
 )
 
 # Keep structural qualification out of the product library's feature set.
@@ -15,7 +21,10 @@ rust_library(
     name = "hepta-automation-taskflow-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = glob(["migrations/**"]),
+    compile_data = glob([
+        "legacy_migrations/**",
+        "migrations/**",
+    ]),
     crate_features = ["taskflow-structural-qualification"],
     crate_name = "codex_hepta_automation",
     crate_root = "src/lib.rs",
@@ -76,4 +85,14 @@ exports_files(
         "tests/automation.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+# Original Agentd owner-migration controls embed these SQL files at compile time.
+filegroup(
+    name = "migration-sql",
+    srcs = glob([
+        "legacy_migrations/*.sql",
+        "migrations/*.sql",
+    ]),
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
 )
