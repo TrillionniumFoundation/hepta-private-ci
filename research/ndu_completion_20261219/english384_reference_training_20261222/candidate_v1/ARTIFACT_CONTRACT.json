@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.english384.reference-artifacts.v1",
+  "status": "Schemas and exporter source frozen. All learned coefficients, native admission and actual outputs unknown.",
+  "implementation": {
+    "blob_sha": "f60fdadfc5ea5aa283585f3f5026507b9ab64021",
+    "bytes": 5609,
+    "sha256": "f8a2af2bdbd4076b8436b1e68348be1b8f06533f6bfecb8e74ff28ba18072fc2"
+  },
+  "master": {
+    "schema": "hepta.english384.linear-master.v1",
+    "exact_fields": [
+      "schema",
+      "role",
+      "weights_f64_le",
+      "bias_f64_le",
+      "provenance"
+    ],
+    "roles": [
+      "task",
+      "critic-emit-left",
+      "critic-emit-right",
+      "critic-left-left",
+      "critic-left-right",
+      "critic-right-left",
+      "critic-right-right",
+      "critic-abstain-left",
+      "critic-abstain-right"
+    ],
+    "weights": 384,
+    "format": "16 lowercase hex chars per finite IEEE754 binary64 little-endian word; signed zero preserved in master",
+    "bounds": "Exact dyadic sum(w_i^2)<=1/64, coordinate and bias absolute<=1/8; critic side bias must be zero.",
+    "provenance_fields": [
+      "dataset_manifest_sha256",
+      "training_source_sha256",
+      "training_result_sha256",
+      "objective_sha256",
+      "normalization_sha256",
+      "numeric_epoch_sha256"
+    ],
+    "provenance_semantics": "All six are actual full-byte nonzero SHA256 from the accepted run; the fit result is filled only after its completed fit record is written/read back. Hash linkage is not authorization."
+  },
+  "export": {
+    "head_schema": "hepta.sequence-reader.head.v1",
+    "unchanged_original_loader_format": true,
+    "dimension": 384,
+    "rows": 1,
+    "attention": "causal",
+    "modality": "text",
+    "parameters": "query=key=zeros;value=local=Q24_RNE(learned w);bias=Q24_RNE(learned bias)",
+    "identities_file": {
+      "blob_sha": "20ee1fb486d07560fe7b4dce3ebdce006357a665",
+      "bytes": 547,
+      "sha256": "151af94c6acef248b1ffeee4c1e0c57b3890a864519b7c635574d5cda53d24bc"
+    },
+    "all_identity_values_required": true,
+    "integer_weight_L1_max": 50331648,
+    "bias_abs_max": 2097152,
+    "quantizer": "Exact binary64.as_integer_ratio nearest integer ties-to-even; no coefficient saturation; exporter rejects exact bound failures.",
+    "native_parity": null,
+    "execution_authority": false,
+    "training_provenance_admitted_here": false
+  },
+  "counts": {
+    "task_heads": 2,
+    "critic_heads": 8,
+    "head_exports": 10,
+    "words_per_export": 385,
+    "total_quantized_words": 3850,
+    "task_master_files": 1,
+    "critic_master_files": 8,
+    "head_files": 10,
+    "export_receipt_files": 10,
+    "fit_records": 3,
+    "preference_artifact": 1,
+    "critic_control_artifact": 1,
+    "trained_artifact_members": 34
+  },
+  "reference_input": {
+    "full_feature_width": 384,
+    "input_abs_q24_max": 16777216,
+    "token_count": "1..127 on this task",
+    "full_dot_loops": 4,
+    "multiplications_per_head": 1536,
+    "no_zero_weight_loop_elision": true
+  },
+  "dyadic_error_bound": {
+    "statement": "For a fixed dyadic feature x with every |x_i|<=1, the implemented Q24 head differs from the exact real linear form represented by the binary64 master coefficients on that same x by at most (sum_i |x_i|+2)*2^-25 <=386*2^-25, provided the exact export/domain conditions hold.",
+    "components": [
+      "coefficient RNE error <=2^-25 each",
+      "bias RNE error <=2^-25",
+      "single dot-output RNE error <=2^-25"
+    ],
+    "clipping": "Master L2<=1/8 and |x_i|<=1 imply |w dot x|<=sqrt(384)/8<8. Exported integer L1<=3 and bias<=1/8 keep score in the original unclipped interval. Original kernel clamps still execute.",
+    "limits": "Not a bound from raw text or F64 embedding to true terminal utility. Feature quantization/model/teacher/critic errors are separate. Classification parity requires a corresponding score margin; native Rust equality remains a new unexecuted qualification. A separately rounded floating-point dot implementation has its own arithmetic error; this bound does not silently cover that error."
+  },
+  "preference": {
+    "schema": "hepta.english-pair.preference-q32.v1",
+    "shape": [
+      2,
+      32
+    ],
+    "biases": 2,
+    "format": "signed integer Q32",
+    "row_L1_max": "1/8",
+    "bias_abs_max": "1/16",
+    "drift_abs": "1/8",
+    "P_abs": 1,
+    "dt_us": 1000000,
+    "per_term_rounding": "Each Q32 weight times Q32 control is rounded ties-to-even separately, then bias/sums, drift clamp and P projection.",
+    "meaning": "Learned reconstructible effort/history representation; zero diffusion. Does not silently combine P with the384-dimensional X/H."
+  },
+  "critic": {
+    "schema": "hepta.english-pair.critic-q24.v1",
+    "input": "8 separate384-wide Reader-compatible side/action projections plus32 controls. No800-wide original Reader wire.",
+    "control_shape": [
+      4,
+      32
+    ],
+    "control_row_L1_max": "1/2",
+    "bias_abs": "1/8",
+    "action_order": [
+      "EmitPair",
+      "RefineLeft",
+      "RefineRight",
+      "Abstain"
+    ],
+    "utility_scale": 64,
+    "normalized_prediction_clip": [
+      "-1/16",
+      "1/16"
+    ],
+    "clips_counted": true,
+    "unavailable_action_mask": true,
+    "unique_maximum_or_abstain": true,
+    "current_Q_only": true,
+    "does_not_supply_complete_production_f_g_c_or_failure_kernel": true
+  },
+  "output_catalogue": {
+    "learned_bundle": "TRAINED_BUNDLE.json binds all34 learned artifacts plus both teacher records and source/model/epoch provenance. Frozen before calibration/test.",
+    "data_tables": "six original fixed owner/outcome JSONL and DATA_MANIFEST; renderer is deterministic and bounded.",
+    "encoder": "One intent, one full packet and one original partial observation for each successfully completed encode. A failed call can leave intent/partial without complete packet.",
+    "reference": "FIT_TASK_SCORES, both teachers, P states, fit/cal projection tables, CAL_OUTPUTS/COMPARISON, TEST_OUTPUTS/COMPARISON.",
+    "terminal": "SCIENCE_STATE, EPOCH_OBSERVATIONS, RESULT, OUTPUT_MANIFEST and final H stdout. Manifest is the application-created file set, not a claim about arbitrary external writer activity."
+  },
+  "first_error": "Any export/write/identity/domain failure stops new work, preserves the first error and partial files. No silent re-quantization, fallback head, skipped row, restored session, retry or new fit.",
+  "actual": {
+    "trained_heads": null,
+    "preference": null,
+    "critic": null,
+    "quality": null,
+    "native_parity": null,
+    "Cell_qualification": null,
+    "production_adoption": null
+  }
+}

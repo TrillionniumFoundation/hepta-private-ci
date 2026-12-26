@@ -102,3 +102,67 @@
     "total_head_upper": 5952,
     "projection_multiplies_per_head": 1536,
     "total_projection_multiplies_upper": 9142272,
+    "attention_pairs_upper": 5952,
+    "preference_updates_upper": 512,
+    "preference_multiplies_upper": 32768,
+    "drift_clip_upper": 1024,
+    "P_projection_upper": 1024,
+    "control_returns_upper": 1536,
+    "control_multiplies_upper": 49152,
+    "critic_value_clip_upper": 1536,
+    "typed_head_exports": 10,
+    "quantized_export_words": 3850,
+    "teacher_passes": 2,
+    "ready_rows_each": 320,
+    "legal_labels_each": 896,
+    "trajectories": 192,
+    "saved_calibration": 96,
+    "live_test": 96
+  },
+  "logical_episode_budget": {
+    "encoder": 4,
+    "task_reader": 2,
+    "critic_reader": 24,
+    "control": 12,
+    "preference": 2,
+    "invariant": "For each coordinate, used+held+remaining=limit with nonnegative integers. Reserve whole cost before its operation; retain held on incomplete return. Paid task reader cost settles before readout."
+  },
+  "runtime": {
+    "versions": {
+      "python": "3.14.4",
+      "numpy": "2.3.5",
+      "onnxruntime": "1.24.1",
+      "tokenizers": "0.22.1"
+    },
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "ORT_declared_threads": [
+      1,
+      1
+    ],
+    "observed_threads_or_physical_CPU_work": null,
+    "own_epoch_before_after_required": true,
+    "lazy_unknown_file_policy": "reject; no expansion from convenience assumptions"
+  },
+  "failures": {
+    "retry": 0,
+    "replacement_episode": 0,
+    "source_or_model_mutation": 0,
+    "first_hard_error": "Stop new scientific work; preserve all completed and partial files, actual prefix counters, first error and later errors; bounded finalization may also fail.",
+    "acceptance": "H0+final stdout+RESULT+complete OUTPUT_MANIFEST and every member, all cleanup/late-output errors empty; RESULT alone is insufficient."
+  },
+  "excluded": [
+    "network/download/install",
+    "Cargo/Rust/Cell/NativeGeneration",
+    "old13qualification replay",
+    "encoder finetuning",
+    "new HIA instructions/FFI",
+    "physical energy/billing certificate",
+    "IID population guarantee"
+  ]
+}
