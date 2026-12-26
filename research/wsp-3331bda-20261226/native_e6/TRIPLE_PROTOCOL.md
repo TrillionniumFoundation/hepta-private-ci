@@ -1,0 +1,5 @@
+# Follow-up with separate continuation biases
+
+The 512 calibration worlds from the shared-ray study are reused. The three bias reductions are now independent integer steps in [0, 23552] divided by 65536. Preserve every unsafe parent action and the first-argmax ordering of the winning continuation against the other legal continuations on the calibration rows. Maximize count of individually safe terminal switches, breaking ties toward the component-wise smallest solution. No test outcomes enter training.
+
+The selected vector is [3, 0, 1477] as recorded in envelope.json. Compare it with the original E6 and its own guarded version over a new draw of 2048 worlds using seed 510213756. Also retain the two unchanged controls from the previous study, comprising a guarded reduction of 23552 for all three biases and the decoder that needs no weight edit. Evaluate using the same conditional law replay. Report any unsafe parent-action change and any per-world mean decrease. Reject if either occurs, if either pooled tail worsens, if either objective fails to improve or if resource cost evidence is incomplete. Restore the original checkpoint after the isolated experiment.

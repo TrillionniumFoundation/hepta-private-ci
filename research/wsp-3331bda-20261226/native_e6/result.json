@@ -1,0 +1,280 @@
+{
+  "checks": {
+    "independent": {
+      "decoder_only": {
+        "fewer_calls": 587,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 1.172724654068758e-14
+      },
+      "e6": {
+        "fewer_calls": 0,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 0.0
+      },
+      "full": {
+        "fewer_calls": 950,
+        "mean_drop": 663,
+        "more_calls": 0,
+        "worst_mean_gain": -0.8010134570193063,
+        "worst_reward_cdf_excess": 0.4364725528897214
+      },
+      "guarded": {
+        "fewer_calls": 555,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 1.172724654068758e-14
+      },
+      "selected": {
+        "fewer_calls": 0,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 0.0
+      }
+    },
+    "learned": {
+      "decoder_only": {
+        "fewer_calls": 587,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 6.63313647615685e-14
+      },
+      "e6": {
+        "fewer_calls": 0,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 0.0
+      },
+      "full": {
+        "fewer_calls": 950,
+        "mean_drop": 632,
+        "more_calls": 0,
+        "worst_mean_gain": -0.7579618223910239,
+        "worst_reward_cdf_excess": 0.46589362336676293
+      },
+      "guarded": {
+        "fewer_calls": 555,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 6.63313647615685e-14
+      },
+      "selected": {
+        "fewer_calls": 0,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 0.0
+      }
+    }
+  },
+  "full_receipt": {
+    "actual_norm_squared": "1587/4096",
+    "base": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "changed_saved_coordinates": 3,
+    "editable_coordinates": 147,
+    "edited": {
+      "bytes": 162021,
+      "sha256": "20d5269c459094777e9c4d41d0514d376c2b9c05765abaabb5c2b8290ac846d8"
+    },
+    "evaluation_required": "original Actor on saved checkpoint; residual output shortcut is not the evaluation contract",
+    "mode": "existing_parameter_edit",
+    "parameter_arithmetic": "componentwise binary64 add for nonzero requests; zero requests preserve words; exact saved-word budget",
+    "protected_network_words": {
+      "bytes": 33416,
+      "sha256": "7b22a174296a16fd75843724be62ad4dea83dcad1e11320713e7b9320090efdd"
+    },
+    "protected_semantics": {
+      "bytes": 380711,
+      "sha256": "314aa7f7debaba4e5fd26f4e87a989bd3224cbef857da507e4fb5ba85a6efab0"
+    },
+    "radius_squared": "25/64",
+    "requested_norm_squared": "1587/4096"
+  },
+  "metrics": {
+    "independent": {
+      "decoder_only": {
+        "J": -0.2446491099032794,
+        "calls": 2.8995982335186232,
+        "delta": {
+          "J": 0.011277231856948872,
+          "calls": -0.37270727628528055,
+          "mean": 0.005204105530952283,
+          "pooled_CVaR95": -0.009384214252575074
+        },
+        "mean": 0.07929457301519315,
+        "pooled_CVaR95": 1.1797908023331454
+      },
+      "e6": {
+        "J": -0.25592634176022827,
+        "calls": 3.272305509803904,
+        "delta": {
+          "J": 0.0,
+          "calls": 0.0,
+          "mean": 0.0,
+          "pooled_CVaR95": 0.0
+        },
+        "mean": 0.07409046748424086,
+        "pooled_CVaR95": 1.1891750165857204
+      },
+      "full": {
+        "J": -0.26302826596837897,
+        "calls": 1.08672717158614,
+        "delta": {
+          "J": -0.007101924208150701,
+          "calls": -2.1855783382177636,
+          "mean": -0.07334554773317692,
+          "pooled_CVaR95": -0.1775513605713943
+        },
+        "mean": 0.0007449197510639488,
+        "pooled_CVaR95": 1.0116236560143261
+      },
+      "guarded": {
+        "J": -0.24556066775798838,
+        "calls": 2.918564848022392,
+        "delta": {
+          "J": 0.010365674002239894,
+          "calls": -0.353740661781512,
+          "mean": 0.0048579308369444685,
+          "pooled_CVaR95": -0.007881346189921201
+        },
+        "mean": 0.07894839832118533,
+        "pooled_CVaR95": 1.1812936703957992
+      },
+      "selected": {
+        "J": -0.25592634176022827,
+        "calls": 3.272305509803904,
+        "delta": {
+          "J": 0.0,
+          "calls": 0.0,
+          "mean": 0.0,
+          "pooled_CVaR95": 0.0
+        },
+        "mean": 0.07409046748424086,
+        "pooled_CVaR95": 1.1891750165857204
+      }
+    },
+    "learned": {
+      "decoder_only": {
+        "J": -0.13616015960300132,
+        "calls": 2.9001999399336422,
+        "delta": {
+          "J": 0.011157518751308382,
+          "calls": -0.37365028398131006,
+          "mean": 0.005216962740722808,
+          "pooled_CVaR95": -0.008816212683089963
+        },
+        "mean": 0.18728428277711337,
+        "pooled_CVaR95": 1.177769771923113
+      },
+      "e6": {
+        "J": -0.1473176783543097,
+        "calls": 3.2738502239149523,
+        "delta": {
+          "J": 0.0,
+          "calls": 0.0,
+          "mean": 0.0,
+          "pooled_CVaR95": 0.0
+        },
+        "mean": 0.18206732003639056,
+        "pooled_CVaR95": 1.186585984606203
+      },
+      "full": {
+        "J": -0.14362536687097538,
+        "calls": 1.0867245827706482,
+        "delta": {
+          "J": 0.0036923114833343207,
+          "calls": -2.187125641144304,
+          "mean": -0.06214107419645774,
+          "pooled_CVaR95": -0.1758485170733961
+        },
+        "mean": 0.11992624583993282,
+        "pooled_CVaR95": 1.010737467532807
+      },
+      "guarded": {
+        "J": -0.13703796409068686,
+        "calls": 2.9191885589798896,
+        "delta": {
+          "J": 0.010279714263622841,
+          "calls": -0.3546616649350627,
+          "mean": 0.0048717427941786795,
+          "pooled_CVaR95": -0.0074454192803741215
+        },
+        "mean": 0.18693906283056924,
+        "pooled_CVaR95": 1.179140565325829
+      },
+      "selected": {
+        "J": -0.1473176783543097,
+        "calls": 3.2738502239149523,
+        "delta": {
+          "J": 0.0,
+          "calls": 0.0,
+          "mean": 0.0,
+          "pooled_CVaR95": 0.0
+        },
+        "mean": 0.18206732003639056,
+        "pooled_CVaR95": 1.186585984606203
+      }
+    }
+  },
+  "policy_sha256": "4c515d126fb2c85d37d4b77c1712ea9f134ad073406a658c4618cbabf92a8b86",
+  "production_adopted": false,
+  "protocol_sha256": "02a65d4e70b8aca221ea3d5986e0e120e6257910e0c1737ba28cd68fca0cf53f",
+  "restored": true,
+  "score_cpu_seconds": 9.84496048,
+  "source_sha256": "daee82a5a9e4e669b01441081fa0e1295f6802adb9ea3a54d9af891462d66160",
+  "step": 0,
+  "test": [
+    981107352,
+    2048
+  ],
+  "test_check": {
+    "rows": 7207,
+    "safe": 1756
+  },
+  "train": [
+    391600723,
+    512
+  ],
+  "train_check": {
+    "rows": 1909,
+    "safe": 390
+  },
+  "training_receipt": {
+    "actual_norm_squared": "0",
+    "base": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "changed_saved_coordinates": 0,
+    "editable_coordinates": 147,
+    "edited": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "evaluation_required": "original Actor on saved checkpoint; residual output shortcut is not the evaluation contract",
+    "mode": "identity_noop",
+    "parameter_arithmetic": "componentwise binary64 add for nonzero requests; zero requests preserve words; exact saved-word budget",
+    "protected_network_words": {
+      "bytes": 33416,
+      "sha256": "7b22a174296a16fd75843724be62ad4dea83dcad1e11320713e7b9320090efdd"
+    },
+    "protected_semantics": {
+      "bytes": 380711,
+      "sha256": "314aa7f7debaba4e5fd26f4e87a989bd3224cbef857da507e4fb5ba85a6efab0"
+    },
+    "radius_squared": "25/64",
+    "requested_norm_squared": "0"
+  },
+  "wall_seconds": 15.833315076999952
+}
