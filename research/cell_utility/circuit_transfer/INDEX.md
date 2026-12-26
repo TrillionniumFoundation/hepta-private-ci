@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE22.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2abb375cbae1357064bcd50c1e280b880d183c52/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE23.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/42a44416854e307cce8103f65d2d2ccefb192ecd/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -25,10 +25,22 @@
 | 协作究竟省多少流量 | [同样压缩的集中对照](GATHER.md)比端侧 Q27 更省。[下行可选补充统计](MIX.md)沿树再省 24.03%，需多求解 62 次并额外开放 85 个接收端与来源对 |
 | 加入者能否按训练量获奖 | [归因](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2abb375cbae1357064bcd50c1e280b880d183c52/qualification/trajectory-useful-learning/circuit_transfer/COALITIONS.md)发现平均和边际异号。[序贯评估](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2abb375cbae1357064bcd50c1e280b880d183c52/qualification/trajectory-useful-learning/circuit_transfer/SEQUENTIAL.md)仍缺独立样本 |
 
+## 扩展、迁移和真实硬件复核
+
+| 问题 | 结果 |
+|---|---|
+| 多分片是否必然更好 | [3、6、12、24 端实验](GROW.md)与[独立复核](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9629c9472faf6a29811ce346e75cb7fdfe72012d/qualification/trajectory-useful-learning/circuit_transfer/GROWTH.md)。固定材料仅 2/8 折逐级不降，增加材料为 3/8 |
+| 分量优势去哪了 | [拆分](LOSS.md)定位到来源对齐与共享头。原来源对齐时 8/8 折领先同大小重排，换教师再合成后只有 2/8 折领先 |
+| 可以只靠当前回合过去的动作恢复吗 | [在线反馈](TRACK.md)更新投票从 60.08% 到 60.27%，需要约 9.15 倍读出。前三步固定选路降至 58.02% |
+| 保持与新来源都达标时谁更快 | [编译坐标扫描](SPEED.md)与[提前停止](CURVE.md)。固定步数给出错误印象，三遍门槛下 Adam 第 29 步 188 ms，直接三遍 377 ms |
+| 真实跨设备计算是否能复现 | [四台设备](FLEET.md)各自计数，再双机求解与本机核对。16 个共享或扣除模型共 16,120 个权重逐项相同。四台机器由同一操作者调度 |
+| 传输优化是否带来可结算价值 | [应用字节、重算与读取范围](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/42a44416854e307cce8103f65d2d2ccefb192ecd/qualification/trajectory-useful-learning/circuit_transfer/DELIVERY.md)需分别定价，转发权限不能由价格推导 |
+| 能否在另一类任务复现 | [电信双外留试验设计](TELE_PLAN.md)再分开模拟用户工具和助手动作 |
+
 ## 阻碍真实部署的证据缺口
 
 1. **采集和撤回**。尚无真实多方宿主的逐用途授权、删除回执、隐私预算或失联后的远程副本处置证据。矩阵和支持集合本身可能包含个人信息。
 2. **学生质量**。当前终局试验有明确的结构化输入和有限查询集合。开放任务需要独立拥有者的新数据、可比较服务结果、旧能力保持和同预算强基准。所有公开面板均已暴露。
-3. **跨端组织**。单机进程可验证部分训练和路由语义。需要按实际拥有者、未见任务、总算力分别扩展，加入断连和来源撤回，测每个新增节点的净贡献。无法从固定连接或计数自动推出基础模型。
+3. **跨端组织**。同一操作者已完成多设备数值复算。需要按实际拥有者、未见任务、总算力分别扩展，加入断连和来源撤回，测每个新增节点的净贡献。无法从固定连接或计数自动推出基础模型。
 4. **接受和结算**。节点原生执行接口不直接接受此类学生。目前没有新鲜挑战、独立消费、正式激活、链上支付或生产安装。旧源文件面板即使按最大匹配仍缺至少 29 个位置。该缺口只约束原面板。
-5. **发布范围**。两个研究分支从既有 e814 研究提交分出。本地 CPU、HIA 与 Python 结果无权替代全量 Rust 构建、多平台 CI 或真实设备验证。每节给出适用边界和复核步骤。
+5. **发布范围**。两个研究分支从既有 e814 研究提交分出。多台 CPU、HIA 与 Python 结果无权替代全量 Rust 构建、多平台 CI 或真实设备验证。每节给出适用边界和复核步骤。
