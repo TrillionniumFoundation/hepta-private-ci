@@ -693,3 +693,60 @@ def main():
                         success = False
                 RECORD["passed"] = success
                 RECORD["output_prefix"] = {name: dict(row) for name, row in CREATED.items()}
+                RECORD["cleanup_errors"] = list(CLEANUP)
+                RECORD["io_before_terminal_outputs"] = dict(IO)
+                RECORD["elapsed_seconds_before_terminal_outputs"] = time.monotonic() - STARTED
+                result = persist("RESULT.json", RECORD, FINAL)
+                members = {name: (row.get("final_observation") or row.get("actual"))["pin"]
+                    for name, row in CREATED.items()
+                    if row.get("final_observation") is not None or row.get("actual") is not None}
+                need(members.get("RESULT.json") == {k: result[k] for k in ("bytes", "sha256")},
+                     "terminal_result_full_pin")
+                if success:
+                    need(len(members) == len(CREATED) and all(row["complete"] for row in CREATED.values()),
+                         "complete_successful_terminal_member_set")
+                persist("OUTPUT_MANIFEST.json", {"schema": "hepta.english384.diagnostic-outputs.v1",
+                    "members": members, "incomplete_names": [name for name, row in CREATED.items()
+                        if not row["complete"]],
+                    "unobserved_names": [name for name in CREATED if name not in members],
+                    "result_requires_terminal_H0_and_stdout": True}, FINAL, 2 << 20)
+                need(not CLEANUP and IO["opens"] == IO["closes"], "no_late_close_or_open_fd")
+                clock(FINAL)
+                free_observe()
+            except BaseException as exc:
+                error(exc, late=True)
+                success = False
+        else:
+            success = False
+        RECORD["passed"] = success
+        summary = {"schema": "hepta.english384.diagnostic-summary.v1", "passed": success,
+            "first_error": RECORD["first_error"], "late_output_error": RECORD["late_output_error"],
+            "output": str(OUTPUT), "complete_outputs": sum(r["complete"] for r in CREATED.values()),
+            "actual_forward_attempts": RECORD["actual_forward_attempts"],
+            "actual_forward_returns": RECORD["actual_forward_returns"],
+            "constructor_returns": RECORD["model_load_returns"],
+            "task_fits": RECORD["science"].get("task_fits", 0),
+            "preference_fits": RECORD["science"].get("preference_fits", 0),
+            "critic_fits": RECORD["science"].get("critic_fits", 0),
+            "calibration_source_rows": RECORD["science"].get("calibration_source_rows", 0),
+            "test_source_rows": RECORD["science"].get("test_source_rows", 0),
+            "calibration_trajectory_returns": RECORD["science"].get("calibration_trajectory_returns", 0),
+            "test_trajectory_returns": RECORD["science"].get("test_trajectory_returns", 0),
+            "baseline_replay_checks": len(RECORD["science"].get("baseline_replay_checks", [])),
+            "saved_packet_validations": RECORD["science"].get("saved_packet_validations", 0),
+            "saved_duplicate_word_pairs": RECORD["science"].get("saved_duplicate_word_pairs", 0),
+            "physical_reference_work": RECORD["science"].get("reference_work", {}),
+            "quality": RECORD["science"].get("diagnostic_quality"),
+            "prior_calibration_and_test_exposed": True, "new_IID_evidence": False,
+            "reference_complete": RECORD["science"].get("complete") is True,
+            "Rust_or_Cell_executed": False, "qualification13_executed": False,
+            "production_adopted": False, "io_after_all_output_readbacks": dict(IO),
+            "cleanup_errors": list(CLEANUP),
+            "final_free_observation": RECORD["free_observations"][-1] if RECORD["free_observations"] else None,
+            "elapsed_seconds": time.monotonic() - STARTED}
+        print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
+    return 0 if success else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

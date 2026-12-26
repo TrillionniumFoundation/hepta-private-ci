@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.english384.diagnostic-request-template.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/shm/ndu-english384-critic-diagnostic-282018167c22-v1/run_v1/pycache",
+      "/dev/shm/ndu-english384-critic-diagnostic-282018167c22-v1/source_v1/minilm_start.py",
+      "--source-freeze-sha",
+      "d334517f2df9193d79dfb324c7ec6e52cb6a31dfd199664fab77ab4afb9bbf8b",
+      "--authority-sha",
+      null
+    ],
+    "cwd": "/dev/shm/ndu-english384-critic-diagnostic-282018167c22-v1",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 3221225472,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-english384-critic-diagnostic-282018167c22-v1"
+  },
+  "authority_path": "/dev/shm/ndu-english384-critic-diagnostic-282018167c22-v1/transport_v1/AUTH.diagnostic.json",
+  "source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob_sha": "28b4a5a98c699b04d3191b0feac2f08b4689094b",
+    "bytes": 3446,
+    "sha256": "d334517f2df9193d79dfb324c7ec6e52cb6a31dfd199664fab77ab4afb9bbf8b"
+  },
+  "required_actual": "Root alone fills accepted complete fit H/summary/Root-review/publications/authority and manifest/result pins, then five authority slots. Its canonical UTF8 SHA is args[9].",
+  "known_producer_dispatch": {
+    "source_publication": "67dd8dba974e64fd4f4364115ed6a4a186bdfa55",
+    "job_id": "1a2b491149e-d253-35b2f",
+    "request_digest": "1755a1e5943acd222067091d3b82c89fea3f83a65d1f411bfd2baeb9f58b9f37",
+    "acceptance": null
+  },
+  "materialization": "24 source files+approved AUTH only; run_v1 absent; no source regeneration, no old result overwrite.",
+  "science": {
+    "encoder_forwards": 0,
+    "constructors": 0,
+    "fits": 0,
+    "teacher_rebuilds": 0,
+    "saved_source_rows": 64,
+    "trajectories": 192,
+    "baseline_rechecks": 64,
+    "new_critic_policy_rows": 128,
+    "calibration_and_test_exposed": true,
+    "production_adopted": false
+  },
+  "actual_H": null,
+  "actual_result": null,
+  "actual_root_acceptance": null
+}
