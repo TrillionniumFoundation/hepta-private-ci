@@ -1,0 +1,215 @@
+{
+  "schema": "hepta.pen-joint-portfolio.source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_stack": {
+    "ancestor_commit": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+    "point_candidate_index": "1477295478a6829dcff3fc0633903ab320160ea8",
+    "point_manifest": "b7d1001f1c94ae115f80fd34311d206b5742138d",
+    "point_normal_commit": null,
+    "rule": "apply to these exact parent blobs; no moving-HEAD or whole-file overwrite of concurrent work"
+  },
+  "exact_parents": [
+    {
+      "name": "hcsn_pen_phase.rs",
+      "blob": "45fc2cc0a7a87c0fb432924fc91db4d07f08f9de",
+      "bytes": 17085,
+      "sha256": "119da84cb602480b789043c3df5db4834f80ec1211dfe100fcc6d28c0241a2aa",
+      "lines": 472,
+      "full_refetch_equal": true
+    },
+    {
+      "name": "lib.rs",
+      "blob": "e8cd197961006115d9cda369e1e65c130534013f",
+      "bytes": 17755,
+      "sha256": "d4db15da07868e148c13172b79d119ad3a3a4b0b4a88af9675b0b70683bb4377",
+      "lines": 469,
+      "full_refetch_equal": true
+    },
+    {
+      "name": "hcsn_pen_point.rs",
+      "blob": "b421c3b84f95dacabecfe573ca8bff83eb82b56d",
+      "bytes": 12984,
+      "sha256": "b1c35601c01eb891b5c7f8c92aff9681a73ff6498086d9c960d126b43dffc17b",
+      "lines": 318,
+      "full_refetch_equal": true
+    },
+    {
+      "name": "exact_rational.js",
+      "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102,
+      "full_refetch_equal": true
+    },
+    {
+      "name": "Cargo.toml",
+      "blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "lines": 23,
+      "full_refetch_equal": true
+    }
+  ],
+  "unchanged_binary_inputs": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    }
+  ],
+  "binary_read_scope": "complete bytes previously read at exact ancestor and pinned in point delivery; no new model evaluation",
+  "targets": [
+    {
+      "new_file": "hcsn_pen_portfolio.rs",
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio.rs"
+    },
+    {
+      "new_file": "hcsn_pen_portfolio_dp.rs",
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio_dp.rs"
+    },
+    {
+      "new_file": "hcsn_pen_portfolio_tests.rs",
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_portfolio.rs"
+    },
+    {
+      "hook_file": "hcsn_pen_phase.rs",
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "parent": "45fc2cc0a7a87c0fb432924fc91db4d07f08f9de",
+      "hunks": 1,
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "hook_file": "lib.rs",
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "parent": "e8cd197961006115d9cda369e1e65c130534013f",
+      "hunks": 1,
+      "added": 12,
+      "removed": 0
+    }
+  ],
+  "patch_static": [
+    {
+      "name": "hcsn_pen_phase.rs",
+      "hunks": 1,
+      "added": 3,
+      "removed": 0,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "lib.rs",
+      "hunks": 1,
+      "added": 12,
+      "removed": 0,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "original_behavior": {
+    "predict": "all original bytes retained",
+    "trace": "all original bytes retained",
+    "point": "complete blob b421c3b84f95dacabecfe573ca8bff83eb82b56d reused",
+    "old_exports": "all trace five and point eight retained",
+    "Cargo": "unchanged",
+    "lock": "unchanged",
+    "features": "no new feature or default change",
+    "dependencies": "no new dependencies"
+  },
+  "definition_sources": [
+    {
+      "name": "NDU_FBSDE_SPEC.md",
+      "blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "bytes": 32126,
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "scope": "previously fully read specification; assumptions remain conditional"
+    },
+    {
+      "name": "recursive.rs",
+      "blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "bytes": 5219,
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+      "scope": "fixed path Q32 fold, not used as this conditional optimizer"
+    },
+    {
+      "name": "internal NF source ECTA.tex",
+      "repository": "TrillionniumFoundation/hepta-papers",
+      "ref": "3ddf2f71bd0feb1100519ac10fa270805ed5ffb0",
+      "path": "papers/Neural_foundations__ECTA_/source/ECTA.tex",
+      "blob": "93e6a870384a0bad9b57ea091810ed4142ea1675",
+      "scope": "previously read internal definition, not SSRN abstract or current production completion"
+    }
+  ],
+  "prior_math": [
+    {
+      "name": "stopped option bridge",
+      "source_ref": "a5cf8a07703a993c5b2ae05c5368f73ab6fcb687",
+      "actual_ref": "5831f971882a1abd851f056bb004de94cd2ea25a",
+      "scope": "earlier four fixed cases; not rerun for this package"
+    },
+    {
+      "name": "conditional budgets",
+      "index": "75e5a6617b6c932efc24c1409ba915fa339cbd56",
+      "scope": "nonrectangular root constraints require allocations; not inherited as joint task hard pass"
+    },
+    {
+      "name": "point-option proof",
+      "blob": "d10d59cbdf217693f335be79ee103a490681ed30",
+      "scope": "source-only direct parent; paid sum/8 Emit and finite operation vector"
+    }
+  ],
+  "excluded_claims": [
+    "general neural global optimum",
+    "actual task value fit",
+    "multimodal coverage",
+    "heldout generalization",
+    "Brownian noise in fixed PEN forward",
+    "physical parallel freezing equivalence",
+    "source-only parent already compiled",
+    "unknown operation prices equal zero"
+  ],
+  "new_execution": {
+    "H": 0,
+    "Cargo": 0,
+    "model": 0,
+    "JS": 0,
+    "host_write": 0,
+    "ref_write": 0
+  },
+  "failure_prefix_revision": {
+    "precursor_core": "c4d01529d3d924e1443fdeac653e03b4f5d0da17",
+    "precursor_test": "1bb1acba91c98d0ecec25b8cada255a2b2d8ed55",
+    "final_core": "ac26a4f90343f55a19e6464cd8050efc78c16121",
+    "final_test": "77e83ce29c8834004b801d5013cafbdd1b3b5677",
+    "static": [
+      {
+        "name": "hcsn_pen_portfolio.rs",
+        "hunks": 1,
+        "added": 3,
+        "removed": 2,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "hcsn_pen_portfolio_tests.rs",
+        "hunks": 1,
+        "added": 1,
+        "removed": 0,
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ],
+    "scope": "only fatal-prefix retention; no execution of either source"
+  }
+}
