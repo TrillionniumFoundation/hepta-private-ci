@@ -1,0 +1,153 @@
+{
+  "actual_count_record_json_bytes_static_upper": 7185,
+  "additional_snapshots": 47,
+  "arithmetic_counts": {
+    "analytic_dot_attempted": 23,
+    "analytic_dot_completed": 23,
+    "analytic_joint_fsum_attempted": 1,
+    "analytic_joint_fsum_completed": 1,
+    "central_difference_attempted": 4,
+    "central_difference_completed": 4,
+    "critic_dot_attempted": 1800,
+    "critic_dot_completed": 1800,
+    "critic_fsum_attempted": 10,
+    "critic_fsum_completed": 10
+  },
+  "call_metadata_budget_per_frame": 9233,
+  "capture_cap": 32768,
+  "capture_reserve": 27861,
+  "complete_request_and_return_captures": 4856,
+  "expected_failed_tariff_calls": 4,
+  "failed_tariff_request_captures": 4,
+  "frame_cap": 200000,
+  "phase_calls": {
+    "dynamic": {
+      "actor": 189,
+      "composed_forward": 189,
+      "core_owner": 4,
+      "critic_build": 1,
+      "critic_evaluate": 9,
+      "head_owner": 4,
+      "initial_forward": 9,
+      "initial_owner": 4,
+      "input_forward": 9,
+      "input_owner": 4,
+      "kernel_forward": 90,
+      "q_rollout": 180,
+      "q_step": 2880,
+      "readout_forward": 189,
+      "tree_forward": 9
+    },
+    "dynamic_reverse": {
+      "head_pullback": 21,
+      "initial_pullback": 1,
+      "input_pullback": 1,
+      "kernel_pullback": 10,
+      "q_pullback": 20,
+      "readout_pullback": 21,
+      "tree_pullback": 1
+    },
+    "identity_refusal": {
+      "type_guard_cases": 1
+    },
+    "setup": {
+      "core_owner": 1,
+      "directions": 1,
+      "fixture_load": 1,
+      "head_owner": 2,
+      "initial_owner": 1,
+      "input_owner": 2,
+      "original_core_owner": 1
+    },
+    "static": {
+      "actor": 1,
+      "composed_forward": 1,
+      "critic_build": 1,
+      "critic_evaluate": 1,
+      "initial_forward": 1,
+      "input_forward": 1,
+      "readout_forward": 1,
+      "tree_forward": 1
+    },
+    "static_reverse": {
+      "head_pullback": 1,
+      "initial_pullback": 1,
+      "input_pullback": 1,
+      "readout_pullback": 1,
+      "tree_pullback": 1
+    },
+    "tariff_refusal": {
+      "uncalibrated_tariff": 4
+    }
+  },
+  "phase_key_count": 44,
+  "qstep_request_capture_elided": 2880,
+  "recording_change": {
+    "actual_recorded_durable_frontiers_separate": true,
+    "captures_unchanged": 4907,
+    "individual_tick_durability_claimed": false,
+    "new_frame_count": false,
+    "non_tick_call_intents_fused_into_complete_request_capture": 992,
+    "q_step_grouped_pure_intent_events": 2880,
+    "source_only_gate_until_actual_new_run": true,
+    "whole_file_checkpoint_before_typed_readback": 1
+  },
+  "schema": "hepta.initial-law.fulltree-call-capture-count-design.v4",
+  "scope": "Literal fixed source topology only. No model, numerical fixture, LP or stored-input arithmetic; no old local checks replayed. Failed-prefix observed counts remain separate and may be incomplete.",
+  "snapshot_groups": {
+    "analytic_prefix": 1,
+    "critic_scalar_prefix": 10,
+    "input_projection": 28,
+    "root_input_merge": 2,
+    "two_type_guard_module": 6
+  },
+  "source_only": true,
+  "storage": {
+    "allocation_scope": "Conservative per-shape allocation. Actual content-address reuse can lower bytes. Non-array typed nodes and frame metadata are separate.",
+    "commit_per_frame_semantics_inherited": false,
+    "content_array_allocation_bytes": {
+      "actor_forward": 389120,
+      "base_and_direction_parameters": 32898160,
+      "complete_raw_output_heads": 290867200,
+      "critic_bars": 18874368,
+      "embedding_trials_and_root_merges": 2097152,
+      "forward_steps": 23961600,
+      "four_joint_owner_words": 65796320,
+      "head_reverse": 143072512,
+      "initial_forward": 2048000,
+      "initial_reverse": 19796064,
+      "input_forward": 1024000,
+      "input_reverse": 298512,
+      "kernel_forward": 368640,
+      "npz_headers_and_bound_original_bytes": 8388608,
+      "physical_reverse": 181120,
+      "readout_forward": 1556480,
+      "two_complete_parameter_gradients": 32898160
+    },
+    "content_array_allocation_sum": 644516016,
+    "current_words_read_and_hashed_per_independent_array_snapshot": true,
+    "exact_content_hit_skips_duplicate_numpy_save_only": true,
+    "group_max_bytes": 8388608,
+    "group_max_frames": 32,
+    "group_timing_actual_only": true,
+    "hard_outer_zip_bytes": 3221225472,
+    "hard_recorder_admission_bytes": 1073741824,
+    "hard_science_zip_bytes": 1610612736,
+    "large_frame_rule": "One singleton up to original 64MiB-1; no extra frame or numerical call.",
+    "machine_enforced_boundary": "Before each new call raw bytes must be below 1 GiB. A returned capture is retained before next-call rejection and may add at most one MAX_PACK frame, followed by at most 1 MiB administrative tail. ZIP gates and normal terminal are independent.",
+    "maximum_failed_prefix_frames_file_bytes": 1141899263,
+    "maximum_one_frame_bytes": 67108863,
+    "metadata_planning_reserve_bytes": 201326592,
+    "minimum_free_bytes": 6442450944,
+    "planned_array_plus_metadata_budget": 845842608,
+    "post_cap_event_reserve_bytes": 1048576,
+    "prior_qualification_original_copies_outside_frame_count": true,
+    "reservation_is_not_a_proof_of_success": "The metadata reserve is a planning allocation, not a theorem for every Python/NumPy serialization. Actual raw/frame/archive gates remain authoritative; cap failure retains the paid prefix and is not retried.",
+    "same_frame_object_aliases_use_original_seen_reference": true
+  },
+  "success_call_serial_exact": 3919,
+  "success_captures_exact": 4907,
+  "success_events_exact": 2911,
+  "success_frames_exact": 7818,
+  "successful_calls": 3868
+}
