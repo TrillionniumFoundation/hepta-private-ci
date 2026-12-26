@@ -6,7 +6,6 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-import numpy as np
 
 CODE = "6a9375aa6425410c07a151aef27f3e44e9ed1023bb5cc5c25f14f4a9b3c99116"
 STOP, LIST, CREATE, GET, EDIT, RESOLVE, CLOSE = range(7)
@@ -56,6 +55,7 @@ class Scenario:
 
 def scenario(panel,index):
     need(panel in ("train","dev","id","short","long","retry") and index>=0,"panel")
+    import numpy as np
     channel = dict(train=0,dev=1,id=2,short=3,long=4,retry=4)[panel]
     gen = np.random.default_rng(np.random.SeedSequence([SEED,channel,index]))
     draw = lambda k:int(gen.integers(k))
@@ -129,6 +129,7 @@ class View:
         return out
 
     def features(self,choices):
+        import numpy as np
         x = np.zeros((len(choices),64),np.uint8)
         common = (1,self.loaded,bool(self.stale),0,0,0,0,0,0)
         for j,c in enumerate(choices):
