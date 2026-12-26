@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.fixed-at-profile.requests.v1",
+  "dispatch_count": 1,
+  "Root_only_dispatcher": true,
+  "actual": null,
+  "authorization": {
+    "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_at_fixed_profile_v1.json",
+    "template": {
+      "relative": "at_profile_execution_fix01/AUTH.template.json",
+      "blob_sha": "84821789b5de4d7c38459d7ea7c42a695d660364",
+      "bytes": 18482,
+      "sha256": "4b8dd157395764878aa096aa528de97bb7529d467b039534afd0da2573af7f28",
+      "lines": 438,
+      "full_readback": "full_equal"
+    },
+    "actual_pin": null
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_fixed_profile_run_v1/pycache",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_fixed_profile_source_v1/run_at_profile.py",
+      "--stage",
+      "at_fixed_profiles",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_at_fixed_profile_v1.json",
+      "--authorization-sha256",
+      "ROOT_FILL_ACTUAL_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "env": {
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-at-fixed-keep-omit-282018167c22-v1"
+  },
+  "before_dispatch": [
+    "Root normal-ref source readback/publication and actual AUTH SHA",
+    "create-only all39 source files with whole pins",
+    "fixed15 inputs native pin equality, including only accepted reward raw bytes at new input root"
+  ],
+  "no_candidate_execution_in_source_materialization": true,
+  "no_automatic_retry": true,
+  "qualification_and_full_law": "one request,27 gate then1080 fixed positive paths; no previous qualification or LP replay"
+}
