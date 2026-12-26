@@ -75,6 +75,9 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod agent_output;
 use agent_output::AgentOutput;
 
+#[path = "native_output.rs"]
+mod native_output;
+
 #[path = "native_turn_capture.rs"]
 mod capture;
 #[path = "native_run_control.rs"]
@@ -1797,30 +1800,27 @@ fn observe_event(
             let receipt = adapt_observed_event(&binding.intent, &binding.turn_id, observed)
                 .map_err(|error| format!("invalid App Server terminal witness: {error}"))?
                 .ok_or_else(|| "turn/completed did not produce terminal receipt".to_string())?;
-            let physical_boundary = match receipt.status {
+            let (status, physical_boundary) = match receipt.status {
                 AdapterStatus::Succeeded => {
-                    output.status = NativeRunStatus::Completed;
-                    NativeBoundaryStatus::Succeeded
+                    (NativeRunStatus::Completed, NativeBoundaryStatus::Succeeded)
                 }
-                AdapterStatus::Failed => {
-                    output.status = NativeRunStatus::Failed;
-                    NativeBoundaryStatus::Failed
-                }
-                AdapterStatus::Interrupted => {
-                    output.status = NativeRunStatus::Interrupted;
-                    NativeBoundaryStatus::Interrupted
-                }
+                AdapterStatus::Failed => (NativeRunStatus::Failed, NativeBoundaryStatus::Failed),
+                AdapterStatus::Interrupted => (
+                    NativeRunStatus::Interrupted,
+                    NativeBoundaryStatus::Interrupted,
+                ),
                 _ => return Err("nonterminal adapter status for turn/completed".to_string()),
             };
+            let correlation_digest = receipt
+                .correlation_digest
+                .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?
+                .to_string();
+            agent_output.complete_turn(&completed.turn.items, output)?;
+            output.status = status;
             if output.boundary_status == NativeBoundaryStatus::Indeterminate {
                 output.boundary_status = physical_boundary;
             }
-            output.codex_terminal_correlation_digest = Some(
-                receipt
-                    .correlation_digest
-                    .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?
-                    .to_string(),
-            );
+            output.codex_terminal_correlation_digest = Some(correlation_digest);
             if let Some(error) = &completed.turn.error {
                 output.stop_reason = Some(error.message.chars().take(1024).collect());
             }

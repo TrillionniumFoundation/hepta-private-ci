@@ -4,27 +4,17 @@
 use codex_app_server_protocol::ServerNotification;
 use codex_app_server_protocol::ThreadItem;
 
+#[cfg(test)]
 use super::MAX_OUTPUT_BYTES;
 use super::NativeRunOutput;
+use super::native_output::AgentMessageOutput;
 
-const MAX_OUTPUT_ITEMS: usize = 1024;
-const MAX_OUTPUT_ID_BYTES: usize = 64 * 1024;
+pub(super) const MAX_OUTPUT_ITEMS: usize = 1024;
+pub(super) const MAX_OUTPUT_ID_BYTES: usize = 64 * 1024;
 
 #[derive(Default)]
 pub(super) struct AgentOutput {
-    items: Vec<OutputItem>,
-    id_bytes: usize,
-}
-
-struct OutputItem {
-    id: String,
-    bytes: usize,
-    completed: bool,
-}
-
-enum Update {
-    Delta,
-    Completed,
+    messages: AgentMessageOutput,
 }
 
 impl AgentOutput {
@@ -33,69 +23,34 @@ impl AgentOutput {
         output: &mut NativeRunOutput,
         notification: &ServerNotification,
     ) -> Result<(), String> {
-        let (id, text, update) = match notification {
-            ServerNotification::AgentMessageDelta(delta)
-                if delta.thread_id == output.thread_id && delta.turn_id == output.turn_id =>
-            {
-                (&delta.item_id, &delta.delta, Update::Delta)
+        self.messages
+            .observe(notification, output)
+            .map_err(Self::current_error)
+    }
+
+    pub(super) fn complete_turn(
+        &mut self,
+        items: &[ThreadItem],
+        output: &mut NativeRunOutput,
+    ) -> Result<(), String> {
+        self.messages
+            .complete_turn(items, output)
+            .map_err(Self::current_error)
+    }
+
+    fn current_error(error: String) -> String {
+        match error.as_str() {
+            "completed agent message changed its text" => {
+                "completed agent message changed".to_string()
             }
-            ServerNotification::ItemCompleted(completed)
-                if completed.thread_id == output.thread_id
-                    && completed.turn_id == output.turn_id =>
-            {
-                let ThreadItem::AgentMessage { id, text, .. } = &completed.item else {
-                    return Ok(());
-                };
-                (id, text, Update::Completed)
+            "agent message delta followed its completed item" => {
+                "agent message delta followed completion".to_string()
             }
-            _ => return Ok(()),
-        };
-        let index = self.items.iter().position(|item| item.id == *id);
-        let start: usize = self.items[..index.unwrap_or(self.items.len())]
-            .iter()
-            .map(|item| item.bytes)
-            .sum();
-        let previous = index.map(|index| &self.items[index]);
-        let old_bytes = previous.map_or(/*default*/ 0, |item| item.bytes);
-        let end = start + old_bytes;
-        if previous.is_some_and(|item| item.completed) {
-            return match update {
-                Update::Completed if output.output.get(start..end) == Some(text.as_str()) => Ok(()),
-                Update::Completed => Err("completed agent message changed".to_string()),
-                Update::Delta => Err("agent message delta followed completion".to_string()),
-            };
+            "output message metadata limit exceeded" => {
+                "output item metadata limit exceeded".to_string()
+            }
+            _ => error,
         }
-        let new_bytes = match update {
-            Update::Delta => old_bytes.checked_add(text.len()),
-            Update::Completed => Some(text.len()),
-        }
-        .ok_or_else(|| "output byte limit exceeded".to_string())?;
-        if new_bytes > MAX_OUTPUT_BYTES.saturating_sub(output.output.len() - old_bytes) {
-            return Err("output byte limit exceeded".to_string());
-        }
-        if index.is_none()
-            && (self.items.len() >= MAX_OUTPUT_ITEMS
-                || id.len() > MAX_OUTPUT_ID_BYTES.saturating_sub(self.id_bytes))
-        {
-            return Err("output item metadata limit exceeded".to_string());
-        }
-        match update {
-            Update::Delta => output.output.insert_str(end, text),
-            Update::Completed => output.output.replace_range(start..end, text),
-        }
-        let completed = matches!(update, Update::Completed);
-        if let Some(index) = index {
-            self.items[index].bytes = new_bytes;
-            self.items[index].completed = completed;
-        } else {
-            self.items.push(OutputItem {
-                id: id.clone(),
-                bytes: new_bytes,
-                completed,
-            });
-            self.id_bytes += id.len();
-        }
-        Ok(())
     }
 }
 

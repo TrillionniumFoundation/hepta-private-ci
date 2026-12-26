@@ -7,7 +7,7 @@ use codex_app_server_protocol::ThreadItem;
 use super::MAX_OUTPUT_BYTES;
 use super::NativeRunOutput;
 
-const MAX_MESSAGE_ITEMS: usize = 1024;
+const MAX_MESSAGE_ITEMS: usize = super::agent_output::MAX_OUTPUT_ITEMS;
 
 #[derive(Clone)]
 struct AgentMessage {
@@ -26,6 +26,7 @@ enum Update<'a> {
 pub(super) struct AgentMessageOutput {
     items: Vec<AgentMessage>,
     metadata_bytes: usize,
+    id_bytes: usize,
     text_bytes: usize,
 }
 
@@ -131,6 +132,8 @@ impl AgentMessageOutput {
         let metadata_cost = size_of::<AgentMessage>().saturating_add(item_id.len());
         if index.is_none()
             && (self.items.len() >= MAX_MESSAGE_ITEMS
+                || item_id.len()
+                    > super::agent_output::MAX_OUTPUT_ID_BYTES.saturating_sub(self.id_bytes)
                 || metadata_cost > MAX_OUTPUT_BYTES.saturating_sub(self.metadata_bytes))
         {
             return Err("output message metadata limit exceeded".to_string());
@@ -139,6 +142,7 @@ impl AgentMessageOutput {
             Some(index) => index,
             None => {
                 self.metadata_bytes += metadata_cost;
+                self.id_bytes += item_id.len();
                 self.items.push(AgentMessage {
                     id: item_id.to_string(),
                     text: String::new(),

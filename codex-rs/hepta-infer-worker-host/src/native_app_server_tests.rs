@@ -50,7 +50,7 @@ fn observe_for_test(
     observe_event(output, agent_output, &observed(notification), &binding)
 }
 
-fn output() -> NativeRunOutput {
+pub(super) fn output() -> NativeRunOutput {
     NativeRunOutput {
         thread_id: "thread-a".to_string(),
         turn_id: "turn-a".to_string(),
@@ -1212,3 +1212,27 @@ mod cell_sample_tests;
 mod passive_source_tests;
 #[path = "native_original_material_tests.rs"]
 mod original_material_tests;
+
+#[test]
+fn completed_message_without_streamed_deltas_is_retained() {
+    use codex_app_server_protocol::ItemCompletedNotification;
+    use codex_app_server_protocol::ThreadItem;
+
+    let mut output = output();
+    let message = ServerNotification::ItemCompleted(ItemCompletedNotification {
+        item: ThreadItem::AgentMessage {
+            id: "item-1".to_string(),
+            text: "Completed response".to_string(),
+            phase: None,
+            memory_citation: None,
+            delivery: None,
+        },
+        thread_id: "thread-a".to_string(),
+        turn_id: "turn-a".to_string(),
+        completed_at_ms: 2,
+    });
+
+    assert!(!observe_for_test(&mut output, &mut AgentOutput::default(), message).unwrap());
+    assert!(!output.terminal_observed);
+    assert_eq!(output.output, "Completed response");
+}
