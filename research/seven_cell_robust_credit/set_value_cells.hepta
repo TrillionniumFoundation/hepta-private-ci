@@ -1,0 +1,74 @@
+hia-asm.v1 hepta.hia.program.v8 set_utility
+exports(set_value_term,set_value_length,set_value_admit)
+fn set_value_term(weight:u64,size:u64,gold:u64) -> (u64) effects(trap) entry(entry)
+block entry(weight:u64,size:u64,gold:u64)
+  cap:u64 = const() {"value":100663296}
+  limit:u64 = const() {"value":12}
+  none:u64 = const() {"value":0}
+  a:bool = compare.le(weight,cap)
+  b:bool = compare.le(size,limit)
+  c:bool = compare.le(gold,limit)
+  u:bool = compare.gt(size,none)
+  v:bool = compare.gt(gold,none)
+  bc:bool = bool.and(b,c)
+  positive:bool = bool.and(u,v)
+  bounded:bool = bool.and(a,bc)
+  ok:bool = bool.and(bounded,positive)
+  branch ok amount(weight,size,gold) invalid()
+block amount(mass:u64,k:u64,m:u64)
+  twice:u64 = const() {"value":10708457760}
+  den:u64 = int.add.checked(k,m)
+  unit:u64 = int.div.checked(twice,den)
+  result:u64 = int.mul.checked(mass,unit)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn set_value_length(total:u64,k:u64) -> (u64) effects(trap) entry(entry)
+block entry(total:u64,k:u64)
+  cap:u64 = const() {"value":538974326599188480}
+  limit:u64 = const() {"value":12}
+  a:bool = compare.le(total,cap)
+  b:bool = compare.le(k,limit)
+  valid:bool = bool.and(a,b)
+  branch valid rank(total,k,limit) invalid()
+block rank(v:u64,count:u64,width:u64)
+  stride:u64 = const() {"value":16}
+  reverse:u64 = int.sub.checked(width,count)
+  major:u64 = int.mul.checked(v,stride)
+  out:u64 = int.add.checked(major,reverse)
+  ret(out)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn set_value_admit(prior:u64,proposed:u64,n:u64,kept:u64) -> (u64) effects(trap) entry(entry)
+block entry(prior:u64,proposed:u64,n:u64,kept:u64)
+  cap:u64 = const() {"value":4096}
+  one:u64 = const() {"value":1}
+  a:bool = compare.le(n,cap)
+  b:bool = compare.ge(n,one)
+  c:bool = compare.le(kept,one)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok bound(prior,proposed,n,kept) invalid()
+block bound(x:u64,y:u64,num:u64,yes:u64)
+  price:u64 = const() {"value":10000}
+  hi:u64 = int.mul.checked(num,price)
+  u:bool = compare.le(x,hi)
+  v:bool = compare.le(y,hi)
+  pass:bool = bool.and(u,v)
+  branch pass compare(x,y,num,yes) invalid()
+block compare(base:u64,alt:u64,size:u64,ready:u64)
+  step:u64 = const() {"value":100}
+  zero:u64 = const() {"value":0}
+  gain:u64 = int.mul.checked(size,step)
+  minimum:u64 = int.add.checked(base,gain)
+  good:bool = compare.ge(alt,minimum)
+  result:u64 = select(good,ready,zero)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
