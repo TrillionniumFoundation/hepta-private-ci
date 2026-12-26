@@ -69,11 +69,10 @@ fn open_chain_file(path: &Path) -> Result<File, AgentdError> {
     use rustix::fs::Mode;
     use rustix::fs::OFlags;
 
-    if !path.is_absolute() {
-        return Err(invalid_chain_file());
-    }
-    let descriptor = rustix::fs::open(
-        path,
+    let (directory, name) = super::process_files::open_parent(path)?;
+    let descriptor = rustix::fs::openat(
+        &directory,
+        name.as_os_str(),
         OFlags::RDWR | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC,
         Mode::empty(),
     )

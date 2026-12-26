@@ -68,6 +68,7 @@ pub struct DecodedObjectiveFunctionV1 {
     canonical_bytes: Vec<u8>,
     protocol_digest: Digest32,
     revision: u64,
+    allowed_action_ids: Vec<StableId>,
 }
 
 impl DecodedObjectiveFunctionV1 {
@@ -85,6 +86,13 @@ impl DecodedObjectiveFunctionV1 {
     #[must_use]
     pub const fn revision(&self) -> u64 {
         self.revision
+    }
+
+    /// Action identities retained after strict canonical protocol validation.
+    /// Membership is evidence about this objective, never effect authority.
+    #[must_use]
+    pub fn allowed_action_ids(&self) -> &[StableId] {
+        &self.allowed_action_ids
     }
 }
 
@@ -523,10 +531,19 @@ pub fn decode_objective_function_v1(
     if canonical != input {
         return Err(ObjectiveFunctionV1Error::NonCanonicalEncoding);
     }
+    let allowed_action_ids = value
+        .allowed_action_classes
+        .iter()
+        .map(|action| {
+            StableId::new(action.id.clone())
+                .map_err(|_| ObjectiveFunctionV1Error::InvalidField("action.id"))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
     Ok(DecodedObjectiveFunctionV1 {
         protocol_digest: Digest32::of_bytes(&canonical),
         canonical_bytes: canonical,
         revision: value.revision,
+        allowed_action_ids,
     })
 }
 

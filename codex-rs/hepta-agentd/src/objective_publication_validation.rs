@@ -27,6 +27,7 @@ pub(crate) struct ObjectivePublicationValidationV1 {
     admission: RunStartAdmissionBindingV1,
     objective_digest: Digest32,
     objective_revision: u64,
+    allowed_action_ids: Vec<StableId>,
 }
 
 /// Integrity evidence only. In particular, this receipt conveys no authority.
@@ -60,7 +61,14 @@ impl ObjectivePublicationValidationV1 {
             admission: record.admission.clone(),
             objective_digest: record.snapshot.objective_digest,
             objective_revision: protocol.revision(),
+            allowed_action_ids: protocol.allowed_action_ids().to_vec(),
         })
+    }
+
+    /// The exact action set of the strictly decoded durable publication.
+    /// Reading it does not re-admit a source or grant dispatch authority.
+    pub(crate) fn allowed_action_ids(&self) -> &[StableId] {
+        &self.allowed_action_ids
     }
 
     pub(crate) fn validate_admission(

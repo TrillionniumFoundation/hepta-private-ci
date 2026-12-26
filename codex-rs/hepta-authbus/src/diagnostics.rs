@@ -170,7 +170,10 @@ pub(crate) struct OwnerDiagnostics(Mutex<AuthBusOwnerDiagnostics>);
 
 impl OwnerDiagnostics {
     pub(crate) fn with<R>(&self, f: impl FnOnce(&mut AuthBusOwnerDiagnostics) -> R) -> R {
-        let mut state = self.0.lock().unwrap_or_else(|poison| poison.into_inner());
+        let mut state = self
+            .0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         f(&mut state)
     }
 

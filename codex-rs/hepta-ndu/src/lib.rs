@@ -6,6 +6,14 @@
 //! receipt is never an operation, independent convergence certificate,
 //! selection, promotion, release or external effect. Durable projection storage
 //! remains activation-gated even when its source implementation is present.
+//!
+//! New integrations must select an explicit evaluation policy. The legacy
+//! compatibility export remains deprecated at the public crate boundary:
+//!
+//! ```compile_fail
+//! #![deny(deprecated)]
+//! use codex_hepta_ndu::evaluate_candidates;
+//! ```
 
 #![forbid(unsafe_code)]
 

@@ -1,6 +1,7 @@
 //! Real owner implementations; instrumentation is a separate delegating adapter.
 
 use super::*;
+use std::collections::BTreeSet;
 
 pub(super) struct AgentdOwnerPortsV1 {
     objective_envelope: Option<ObjectiveSourceEnvelopeV1>,
@@ -154,6 +155,11 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             "objective context",
         )?;
         let started = Instant::now();
+        let candidates = &self
+            .intuition_request
+            .as_ref()
+            .ok_or_else(|| Self::reject(input.stage, "objective candidate binding"))?
+            .candidates;
         #[cfg(any(unix, test))]
         if let Some(publication) = self.objective_publication.take() {
             use super::checkpointed_preparation::CheckpointedObjectiveValidationV1;
@@ -178,18 +184,39 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
                             "checkpointed objective authority",
                         ));
                     }
+                    if candidates.iter().any(|candidate| {
+                        !publication
+                            .allowed_action_ids()
+                            .contains(&candidate.candidate_id)
+                    }) {
+                        return Err(Self::reject(
+                            input.stage,
+                            "objective legal candidate binding",
+                        ));
+                    }
                     receipt.output_digest
                 }
                 #[cfg(unix)]
                 CheckpointedObjectiveValidationV1::AuthenticatedReplay {
                     run_id,
                     objective_digest,
+                    publication,
                 } => {
                     // The host authenticated the exact durable replay and its
                     // current proof/profile before creating the retained context.
                     // This stage consumes that publication, not a new source admission.
                     if run_id != input.run_id || objective_digest != input.objective_digest {
                         return Err(Self::reject(input.stage, "checkpointed replay binding"));
+                    }
+                    if candidates.iter().any(|candidate| {
+                        !publication
+                            .allowed_action_ids()
+                            .contains(&candidate.candidate_id)
+                    }) {
+                        return Err(Self::reject(
+                            input.stage,
+                            "objective legal candidate binding",
+                        ));
                     }
                     objective_digest
                 }
@@ -216,6 +243,18 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         {
             return Err(Self::reject(input.stage, "objective binding"));
         }
+        if candidates.iter().any(|candidate| {
+            !receipt
+                .objective
+                .legal_actions
+                .iter()
+                .any(|action| action.id == candidate.candidate_id)
+        }) {
+            return Err(Self::reject(
+                input.stage,
+                "objective legal candidate binding",
+            ));
+        }
         Self::receipt(
             input,
             "objective.compiler",
@@ -236,6 +275,20 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         if set.objective_digest != input.objective_digest {
             return Err(Self::reject(input.stage, "utility objective"));
         }
+        let expected = self
+            .intuition_request
+            .as_ref()
+            .ok_or_else(|| Self::reject(input.stage, "utility candidate binding"))?
+            .candidates
+            .iter()
+            .map(|candidate| candidate.candidate_id.clone())
+            .collect();
+        let actual = set
+            .contributions
+            .iter()
+            .map(|contribution| contribution.candidate_id.clone())
+            .collect();
+        validate_utility_universe(&expected, &actual)?;
         let profile = Self::take(&mut self.utility_profile, input.stage, "utility profile")?;
         let scalarization = Self::take(
             &mut self.utility_scalarization,
@@ -456,4 +509,21 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             CanonicalPortDecisionV1::Continue,
         )
     }
+}
+
+pub(super) fn validate_utility_universe(
+    expected: &BTreeSet<StableId>,
+    actual: &BTreeSet<StableId>,
+) -> Result<(), CanonicalPortFailureV1> {
+    if !expected.is_subset(actual)
+        || actual
+            .iter()
+            .any(|candidate| !expected.contains(candidate) && candidate.as_str() != "abstain")
+    {
+        return Err(AgentdOwnerPortsV1::reject(
+            CanonicalStageV1::UtilityEvaluated,
+            "utility candidate universe",
+        ));
+    }
+    Ok(())
 }

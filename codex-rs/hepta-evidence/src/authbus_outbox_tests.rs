@@ -859,3 +859,7 @@ mod profile_upgrade_tests;
 
 #[path = "authbus_diagnostics_tests.rs"]
 mod diagnostics_tests;
+
+#[cfg(unix)]
+#[path = "authbus_outbox_sealed_tests.rs"]
+mod sealed_issuer_tests;

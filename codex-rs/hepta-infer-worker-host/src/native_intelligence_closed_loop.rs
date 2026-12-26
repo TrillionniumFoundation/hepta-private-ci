@@ -14,7 +14,6 @@ use codex_hepta_agentd::AgentdIntelligencePhysicalRunV1;
 use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
 use codex_hepta_agentd::RunPhase;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
-use codex_hepta_types::Digest32;
 use tokio_util::sync::CancellationToken;
 
 #[path = "native_intelligence_control_owner.rs"]
@@ -157,14 +156,11 @@ impl NativeIntelligenceClosedLoopHostV1 {
                 }));
             }
         };
-        let mut bytes = b"hepta.runtime.codex.native-terminal.v1\0".to_vec();
-        bytes.extend_from_slice(&serde_json::to_vec(&output).map_err(|e| run.fail(e))?);
-        run.record_outcome(
-            phase,
-            Digest32::of_bytes(&bytes),
-            Arc::clone(&self.evidence),
-        )
-        .await
+        let provider_terminal_digest =
+            super::validation::native_provider_terminal_digest_v1(&output)
+                .map_err(|error| run.fail(error))?;
+        run.record_outcome(phase, provider_terminal_digest, Arc::clone(&self.evidence))
+            .await
     }
 }
 

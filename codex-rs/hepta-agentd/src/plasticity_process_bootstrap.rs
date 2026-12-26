@@ -6,11 +6,10 @@
 //! to a fresh bootstrap.
 
 use std::fs::File;
+#[cfg(not(unix))]
 use std::fs::OpenOptions;
 #[cfg(unix)]
 use std::os::unix::fs::MetadataExt;
-#[cfg(unix)]
-use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
@@ -68,6 +67,16 @@ use process_files::read_bounded;
 
 #[path = "plasticity_process_iteration.rs"]
 mod process_iteration;
+
+#[cfg(unix)]
+#[path = "plasticity_process_identity.rs"]
+mod process_identity;
+
+#[path = "plasticity_rollback_domain.rs"]
+mod rollback_domain;
+pub use rollback_domain::PlasticityPathIdentityV1;
+pub use rollback_domain::PlasticityRollbackDomainReceiptV1;
+pub use rollback_domain::verify_plasticity_rollback_domain_profile_v1;
 
 #[path = "neuron_chain_recovery.rs"]
 mod neuron_chain_recovery;
@@ -311,6 +320,9 @@ pub fn load_plasticity_process_bootstrap_v1(
         descriptor.neuron.segment_chain.as_deref(),
     )?;
     validate_process_path_separation(&descriptor, &neuron_segments)?;
+    #[cfg(unix)]
+    let identity_guard =
+        process_identity::ProcessIdentityGuard::capture(&descriptor, path, &neuron_segments)?;
     let iteration_journal =
         process_iteration::open_for_descriptor(&descriptor, path, &neuron_segments)?;
 
@@ -442,12 +454,15 @@ pub fn load_plasticity_process_bootstrap_v1(
         topology_writer,
         topology_anchor_store,
     )?;
-    match iteration_journal {
+    let bootstrap = match iteration_journal {
         Some(opened) => {
             bootstrap.with_iteration_journal(opened.journal, opened.scope, opened.fence)
         }
         None => Ok(bootstrap),
-    }
+    }?;
+    #[cfg(unix)]
+    identity_guard.verify()?;
+    Ok(bootstrap)
 }
 
 fn load_artifacts(
@@ -843,21 +858,61 @@ fn validate_distinct_registry_paths(descriptor: &RegistryDescriptorV1) -> Result
 }
 
 fn create_new_rw(path: &Path, label: &str) -> Result<File, AgentdError> {
-    if !path.is_absolute() {
-        return invalid(&format!("{label} path must be absolute"));
-    }
-    let parent = path
-        .parent()
-        .ok_or_else(|| AgentdError::Invalid(format!("{label} has no parent")))?;
-    let parent = parent.canonicalize()?;
-    if path.parent() != Some(parent.as_path()) {
-        return invalid(&format!("{label} parent must be canonical"));
-    }
-    let mut options = OpenOptions::new();
-    options.read(true).write(true).create_new(true);
+    process_files::validate_path(path)
+        .map_err(|error| AgentdError::Invalid(format!("{label}: {error}")))?;
     #[cfg(unix)]
-    options.mode(0o600);
-    options.open(path).map_err(Into::into)
+    {
+        use rustix::fs::AtFlags;
+        use rustix::fs::Mode;
+        use rustix::fs::OFlags;
+
+        let (directory, name) = process_files::open_parent(path)?;
+        let file = File::from(
+            rustix::fs::openat(
+                &directory,
+                name.as_os_str(),
+                OFlags::RDWR
+                    | OFlags::CREATE
+                    | OFlags::EXCL
+                    | OFlags::NOFOLLOW
+                    | OFlags::NONBLOCK
+                    | OFlags::CLOEXEC,
+                Mode::RUSR | Mode::WUSR,
+            )
+            .map_err(std::io::Error::from)?,
+        );
+        let metadata = file.metadata()?;
+        let identity = rustix::fs::fstat(&file).map_err(std::io::Error::from)?;
+        let entry = rustix::fs::statat(&directory, name.as_os_str(), AtFlags::SYMLINK_NOFOLLOW)
+            .map_err(std::io::Error::from)?;
+        if !metadata.is_file()
+            || metadata.nlink() != 1
+            || identity.st_dev != entry.st_dev
+            || identity.st_ino != entry.st_ino
+        {
+            return invalid(&format!("{label} changed identity during creation"));
+        }
+        // Publish the new directory entry; the owner still initializes and
+        // synchronizes its real header through this returned file handle.
+        directory.sync_all()?;
+        Ok(file)
+    }
+    #[cfg(not(unix))]
+    {
+        let parent = path
+            .parent()
+            .ok_or_else(|| AgentdError::Invalid(format!("{label} has no parent")))?;
+        let parent = parent.canonicalize()?;
+        if path.parent() != Some(parent.as_path()) {
+            return invalid(&format!("{label} parent must be canonical"));
+        }
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(path)
+            .map_err(Into::into)
+    }
 }
 
 fn verify_descriptor_bytes(

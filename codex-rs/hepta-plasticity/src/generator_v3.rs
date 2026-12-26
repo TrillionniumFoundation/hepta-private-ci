@@ -1162,3 +1162,7 @@ mod coverage_tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "generator_historical_properties_tests.rs"]
+mod historical_properties_tests;

@@ -49,6 +49,16 @@ pub(super) fn intelligence_terminal_phase(output: &NativeRunOutput) -> Result<Ag
     }
 }
 
+/// Bind the complete observed provider terminal without changing its identity.
+pub(super) fn native_provider_terminal_digest_v1(output: &NativeRunOutput) -> Result<Digest32> {
+    if !output.terminal_observed {
+        return Err("provider observation is not terminal".into());
+    }
+    let mut bytes = b"hepta.runtime.codex.native-terminal.v1\0".to_vec();
+    bytes.extend_from_slice(&serde_json::to_vec(output)?);
+    Ok(Digest32::of_bytes(&bytes))
+}
+
 pub(super) fn reconciled_turn<'a>(
     record: &NativeRunRecord,
     turns: &'a [Turn],

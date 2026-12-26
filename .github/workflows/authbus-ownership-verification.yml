@@ -25,19 +25,23 @@ on:
       - 'docs/modules/auth.authbus/**'
       - 'scripts/check-authbus-closed-world.py'
       - 'scripts/test_check_authbus_closed_world.py'
+      - 'scripts/authbus_verification_evidence.py'
+      - 'scripts/test_authbus_verification_evidence.py'
+      - 'codex-rs/hepta-agentd/src/objective_runtime.rs'
       - '.github/workflows/authbus-ownership-verification.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: authbus-ownership-${{ github.ref }}
-  cancel-in-progress: true
+  group: authbus-ownership-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: never
   RUST_BACKTRACE: 1
   PYTHONDONTWRITEBYTECODE: '1'
+  AUTHBUS_EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
 jobs:
   exact-source:
@@ -54,13 +58,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/authbus-evidence"
+          test "$(git rev-parse HEAD)" = "$AUTHBUS_EXPECTED_SOURCE_SHA"
           git rev-parse HEAD > "$RUNNER_TEMP/authbus-evidence/source-sha.txt"
           git rev-parse HEAD^{tree} > "$RUNNER_TEMP/authbus-evidence/source-tree.txt"
           # Record exact tracked identities; do not export unrelated source payloads.
-          git ls-files -s -- codex-rs/hepta-authbus codex-rs/hepta-authbus-p1-3-qualification codex-rs/hepta-evidence codex-rs/hepta-bao-adapter codex-rs/hepta-agentd/tests/kernel_evidence_product.rs codex-rs/Cargo.toml codex-rs/Cargo.lock codex-rs/rust-toolchain.toml docs/modules/auth.authbus scripts/check-authbus-closed-world.py scripts/test_check_authbus_closed_world.py > "$RUNNER_TEMP/authbus-evidence/inputs.index"
+          git ls-files -s -- codex-rs/hepta-authbus codex-rs/hepta-authbus-p1-3-qualification codex-rs/hepta-evidence codex-rs/hepta-bao-adapter codex-rs/hepta-agentd/tests/kernel_evidence_product.rs codex-rs/Cargo.toml codex-rs/Cargo.lock codex-rs/rust-toolchain.toml docs/modules/auth.authbus scripts/check-authbus-closed-world.py scripts/test_check_authbus_closed_world.py scripts/authbus_verification_evidence.py scripts/test_authbus_verification_evidence.py .github/workflows/authbus-ownership-verification.yml > "$RUNNER_TEMP/authbus-evidence/inputs.index"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: authbus-inputs-${{ github.sha }}
+          name: authbus-inputs-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/authbus-evidence/
           retention-days: 14
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
@@ -86,6 +91,7 @@ jobs:
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
       - name: Exact-source format and public-boundary inventory
+        id: format
         shell: bash
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
@@ -96,64 +102,133 @@ jobs:
           just --version >> "$RUNNER_TEMP/authbus-evidence/toolchain.txt"
           cargo nextest --version >> "$RUNNER_TEMP/authbus-evidence/toolchain.txt"
           uv --version >> "$RUNNER_TEMP/authbus-evidence/toolchain.txt"
-          python3 scripts/check-authbus-closed-world.py --check
-          python3 -m unittest scripts/test_check_authbus_closed_world.py
+          printf '%s\n' 'Exact-source formatter and public-boundary inventory' > "$RUNNER_TEMP/authbus-evidence/format.log"
+          python3 scripts/check-authbus-closed-world.py --check 2>&1 | tee -a "$RUNNER_TEMP/authbus-evidence/format.log"
+          python3 -m unittest scripts/test_check_authbus_closed_world.py 2>&1 | tee -a "$RUNNER_TEMP/authbus-evidence/format.log"
           base="$BASE_SHA"
           if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
             base="$(git rev-parse HEAD^)"
           fi
           git cat-file -e "$base^{commit}"
-          just fmt --base "$base" --check
+          just fmt --base "$base" --check 2>&1 | tee -a "$RUNNER_TEMP/authbus-evidence/format.log"
+      - name: Verification receipt regression tests
+        id: receipt_tests
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B scripts/test_authbus_verification_evidence.py -v 2>&1 | tee "$RUNNER_TEMP/authbus-evidence/receipt-tests.log"
       - name: AuthBus and qualification tests
+        id: authbus
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
           just test --locked -p codex-hepta-authbus -p codex-hepta-authbus-p1-3-qualification --all-targets 2>&1 | tee "$RUNNER_TEMP/authbus-evidence/authbus-tests.log"
+      - name: Retain AuthBus suite result immediately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authbus-authbus-suite-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/authbus-evidence/authbus-tests.log
+            ${{ runner.temp }}/authbus-evidence/format.log
+            ${{ runner.temp }}/authbus-evidence/receipt-tests.log
+            ${{ runner.temp }}/authbus-evidence/toolchain.txt
+          retention-days: 14
       - name: Evidence regression tests
+        id: evidence
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
           just test --locked -p codex-hepta-evidence --all-targets 2>&1 | tee "$RUNNER_TEMP/authbus-evidence/evidence-tests.log"
+      - name: Retain Evidence suite result immediately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authbus-evidence-suite-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/authbus-evidence/evidence-tests.log
+          retention-days: 14
       - name: Bao integration tests
+        id: bao
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
           just test --locked -p codex-hepta-bao-adapter --all-targets 2>&1 | tee "$RUNNER_TEMP/authbus-evidence/bao-tests.log"
+      - name: Retain Bao suite result immediately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authbus-bao-suite-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/authbus-evidence/bao-tests.log
+          retention-days: 14
       - name: Agentd signed-ingress integration
+        id: agentd
+        timeout-minutes: 20
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
           just test --locked -p codex-hepta-agentd --test kernel_evidence_product 2>&1 | tee "$RUNNER_TEMP/authbus-evidence/agentd-tests.log"
+      - name: Retain Agentd suite result immediately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authbus-agentd-suite-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/authbus-evidence/agentd-tests.log
+          retention-days: 14
       - name: Strict AuthBus lint
+        id: clippy
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
           cargo clippy --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-authbus --all-targets --all-features -- -D warnings 2>&1 | tee "$RUNNER_TEMP/authbus-evidence/authbus-clippy.log"
       - name: Full-owner-operation diagnostic workload
+        id: latency
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
           cargo build --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-authbus --example owner_latency
           /usr/bin/time -l "$CARGO_TARGET_DIR/debug/examples/owner_latency" 64 > "$RUNNER_TEMP/authbus-evidence/owner-latency.json" 2> "$RUNNER_TEMP/authbus-evidence/owner-peak-rss.txt"
+      - name: Retain lint and workload evidence immediately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authbus-core-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/authbus-evidence/authbus-clippy.log
+            ${{ runner.temp }}/authbus-evidence/owner-latency.json
+            ${{ runner.temp }}/authbus-evidence/owner-peak-rss.txt
+          retention-days: 14
       - name: Check unchanged tracked source
+        id: clean
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
-          git diff --check
-          git diff --exit-code
-          git diff --cached --exit-code
+          printf '%s\n' 'Checking tracked source and index' > "$RUNNER_TEMP/authbus-evidence/unchanged-source.log"
+          git diff --check 2>&1 | tee -a "$RUNNER_TEMP/authbus-evidence/unchanged-source.log"
+          git diff --exit-code 2>&1 | tee -a "$RUNNER_TEMP/authbus-evidence/unchanged-source.log"
+          git diff --cached --exit-code 2>&1 | tee -a "$RUNNER_TEMP/authbus-evidence/unchanged-source.log"
           test -z "$(git status --porcelain --untracked-files=all)"
+          printf '%s\n' 'Working tree and index unchanged; no untracked files.' | tee -a "$RUNNER_TEMP/authbus-evidence/unchanged-source.log"
+      - name: Bind observed results to exact-source receipt
+        if: always()
+        shell: bash
+        env:
+          AUTHBUS_STEPS_JSON: ${{ toJSON(steps) }}
+        run: python3 -B scripts/authbus_verification_evidence.py --directory "$RUNNER_TEMP/authbus-evidence"
       - name: Retain execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: authbus-execution-${{ github.sha }}
+          name: authbus-execution-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/authbus-evidence/
           retention-days: 14

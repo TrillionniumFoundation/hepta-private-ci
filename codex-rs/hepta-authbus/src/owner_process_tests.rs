@@ -139,6 +139,7 @@ async fn live_worker_retains_owner_after_original_handle_is_dropped() {
         AuthBusAuthorityOwner::open(&fixture.database, fixture.checkpoint.clone(), OWNER_ID).await,
         Err(AuthBusAuthorityError::WriterLeaseHeld)
     ));
+    probe(&fixture, /*expected_blocked*/ true);
     drop(worker);
     fixture
         .reopen()
@@ -146,6 +147,21 @@ async fn live_worker_retains_owner_after_original_handle_is_dropped() {
         .close()
         .await
         .expect("replacement close");
+    probe(&fixture, /*expected_blocked*/ false);
+}
+
+#[tokio::test]
+async fn retained_host_keeps_process_exclusion_until_closed_and_dropped() {
+    let fixture = Fixture::new();
+    let owner = fixture.bootstrap().await;
+    let retained = Arc::clone(&owner.host);
+    drop(owner);
+    // The lower-level host is private; retaining this existing capability
+    // must retain both current writer leases without reopening a public pool.
+    probe(&fixture, /*expected_blocked*/ true);
+    retained.close().await;
+    drop(retained);
+    probe(&fixture, /*expected_blocked*/ false);
 }
 
 #[tokio::test]

@@ -213,11 +213,21 @@ The current HPTITE02 journal rejects old HPTSIT01 and HPTITR01 files without
 conversion or truncation; historical HPTITF01 frames are not a current replay
 format. A process-generation change does not authorize a new journal fence.
 
-The Unix opener uses mode 0600 for creation and checks the same opened regular
-file, single link, canonical parent and separation from other bootstrap inputs.
-That creation mode is not a claim that reopening revalidates an owner/DACL
-policy. Keep enrolled parent directories stable for its lifetime; this opener is not a retained
-ancestor-handle API. Unsupported platforms retain their explicit rejection.
+The Unix opener walks every component of an absolute normalized path through
+retained no-follow directory handles. It creates new owner files with mode 0600
+and verifies the opened regular file, single link and exact entry in that same
+parent. The process bootstrap retains the initially observed parent and existing
+file handles until reconstruction finishes, rejects changed identities, and
+synchronizes mutable owner directories after their actual headers have been
+initialized. It never recreates missing acknowledged history. These checks do
+not reserve the path namespace for the owner's later lifetime; keep enrolled
+parent directories stable throughout that lifetime. Creation mode is not a
+claim that reopening revalidates an owner/DACL policy.
+
+The ordinary Windows leaf path retains its reparse-point checks and rejects
+multiple hard links, but it does not claim the Unix ancestor-handle guarantee.
+The protected terminal process opener and rollback-profile validator retain an
+explicit unsupported-platform result outside their supported Unix scope.
 Only a valid incomplete final frame may be repaired. Complete corrupt frames,
 invalid prefixes and acknowledged-history loss must remain available for
 operator reconciliation.
@@ -274,7 +284,7 @@ base/source parents; do not label a source checkout as that lane.
 PLASTICITY_EVIDENCE_DIR=$(mktemp -d)
 export PYTHONDONTWRITEBYTECODE=1
 python3 scripts/hepta_ci_exec.py \
-  --output "$PLASTICITY_EVIDENCE_DIR/contract.json" --minimum-tests 6 -- \
+  --output "$PLASTICITY_EVIDENCE_DIR/contract.json" --minimum-tests 9 -- \
   python3 -m unittest -v scripts.test_learning_plasticity_contract
 python3 scripts/hepta-learning-plasticity-status.py \
   --output "$PLASTICITY_EVIDENCE_DIR/status.json" \
@@ -322,3 +332,70 @@ queue/verification/append/anchor timing telemetry, an operator recovery drill an
 independent semantic/security review. Only the external acceptance and deployment
 authorities may change acceptance, activation or release state. Repository source
 coverage and the status artifact leave those decisions open.
+
+## 9. Review host enrollment and historical source mappings
+
+The current bootstrap also exports
+`verify_plasticity_rollback_domain_profile_v1`,
+`PlasticityPathIdentityV1` and `PlasticityRollbackDomainReceiptV1`. Supply the
+exact descriptor digest and a separately obtained expected profile digest:
+
+```rust,ignore
+let observation = verify_plasticity_rollback_domain_profile_v1(
+    descriptor_path,
+    expected_descriptor_digest,
+    profile_path,
+    expected_profile_digest,
+)?;
+```
+
+The profile schema is `hepta.agentd.plasticity-rollback-domain.v1`. It binds
+`descriptor_digest` and a unique `paths` entry for every selected logical input.
+Each entry declares `logical_name`, `device_id`, `mount_identity_digest` and
+`snapshot_identity_digest`. Duplicate, omitted or unexpected entries and unknown
+fields are rejected. The descriptor is bounded to 1 MiB and the profile to
+256 KiB. Both are read through the selected opened file with their supplied
+digests checked.
+
+The validator uses the current typed descriptor, including a single neuron
+journal or every member of its bounded segment chain and the optional terminal
+journal. Chain names are `neuron_journal:0`, `neuron_journal:1`, and so on.
+Existing/resumed registry and anchor paths must exist. Only explicitly new
+owners may be absent during this read-only observation; no owner is created.
+Unix device, inode, link count and retained-parent identities must match the
+opened entries and declared mount identity. Each registry/anchor pair requires
+different nonzero snapshot identities and distinct paths.
+
+A successful observation says these current identities agree with independently
+pinned enrollment evidence. Different strings in a locally invented profile are
+not a measurement of physically independent snapshots. Obtain that profile and
+its digest from the target-host qualification authority, retain its original
+evidence, and still perform the real owner's native reopen/anchor validation.
+The API neither initializes stores nor returns a runtime owner, acknowledgement,
+acceptance or deployment permission. The profile is an explicit read-only API;
+the ordinary bootstrap's identity checks do not silently manufacture this
+external qualification.
+
+| Historical operation name | Maintained source and behavior | Qualification boundary |
+| --- | --- | --- |
+| `generator_coverage_receipt` | `generator_v3.rs::build_generator_coverage_receipt_v1` binds concrete inventory, explained gaps, scales, grammar, artifact, window and owner frontier. Full numerical signal facts also bind through the generated set and authenticated request. | The old separate coverage file and its implicit-omission API are not restored. |
+| `generator_coverage_verification` | `generator_v3.rs::verify_generator_coverage_receipt_v1` checks the actual profile, generated set and receipt; registered historical property cases also check canonical permutations and digest changes. | Source tests do not establish model-search completeness or target-host execution. |
+| `control_engineering_iteration_coordinator` | `self_iteration.rs` freezes current bindings; `PlasticityRuntimeHandleV1::propose_self_iteration_parameter` and its topology counterpart use `plasticity_runtime_iteration.rs` and the existing owner. | Current replay reauthenticates and validates the retained product. It is not the retired product-free replay shortcut, and automatic production-caller adoption remains separate. |
+| `control_engineering_terminal_journal` | `control_engineering_terminal_journal.rs` retains HPTITE02, same-owner locking, exact idempotency, protected lengths and repair of only an incomplete final frame. | Historical journal formats are not converted or trusted as current receipts. |
+| `agentd_fair_plasticity_scheduler` | `plasticity_runtime.rs`, `plasticity_runtime_owner.rs` and their scheduler/limits modules retain separate bounded queues, shared byte/work budgets, current service checks and explicit uncertain cancellation. | Runtime metrics and source coverage do not substitute for the independent process and Lane F runs. |
+| `plasticity_rollback_domain_profile` | `plasticity_rollback_domain.rs` validates the separately pinned host profile; `plasticity_process_identity.rs` retains existing identities across bootstrap and `plasticity_process_files.rs` supplies the no-follow opens. | Physical rollback isolation, filesystem fault testing and operator approval still require external evidence. |
+
+This table supplies current semantic references for reviewing the historical
+map updates; it does not claim the old bot writer ran. The checked-in map's
+`sourceBase`, `sourceObjects` and `observedAtHead` retain their recorded
+provenance until a real clean-source migration is reviewed. Use the existing
+module-scoped commands in section 4 after publication, and review current
+operation names and source paths before accepting the generated diff. Do not
+replace current source paths with the historical wrapper names or relabel old
+observations as a verification of this candidate.
+
+The original frozen-source/merge qualification, final-process composition,
+queue/append/anchor timing telemetry, independent registry/anchor storage and
+operator recovery drill remain distinct obligations. Neither the new profile
+receipt nor the nine contract cases and twenty-one reporter regressions closes
+those obligations by itself.

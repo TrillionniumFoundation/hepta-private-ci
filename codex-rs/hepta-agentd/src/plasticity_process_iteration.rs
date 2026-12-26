@@ -32,8 +32,8 @@ pub(super) enum IterationJournalOpenModeV1 {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct IterationJournalDescriptorV1 {
-    mode: IterationJournalOpenModeV1,
-    path: PathBuf,
+    pub(super) mode: IterationJournalOpenModeV1,
+    pub(super) path: PathBuf,
     scope_digest: String,
     writer_fence: u64,
     maximum_records: usize,
@@ -161,27 +161,14 @@ fn open_exact_file(
     use rustix::fs::Mode;
     use rustix::fs::OFlags;
 
-    let parent = path.parent().ok_or_else(|| {
-        AgentdError::Invalid("plasticity iteration journal parent is absent".into())
-    })?;
-    let name = path.file_name().ok_or_else(|| {
-        AgentdError::Invalid("plasticity iteration journal name is invalid".into())
-    })?;
-    let directory = File::from(
-        rustix::fs::open(
-            parent,
-            OFlags::RDONLY | OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC,
-            Mode::empty(),
-        )
-        .map_err(std::io::Error::from)?,
-    );
+    let (directory, name) = super::process_files::open_parent(path)?;
     let flags = OFlags::RDWR | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC;
     let flags = match mode {
         IterationJournalOpenModeV1::BootstrapNew => flags | OFlags::CREATE | OFlags::EXCL,
         IterationJournalOpenModeV1::Reopen => flags,
     };
     let file = File::from(
-        rustix::fs::openat(&directory, name, flags, Mode::RUSR | Mode::WUSR)
+        rustix::fs::openat(&directory, name.as_os_str(), flags, Mode::RUSR | Mode::WUSR)
             .map_err(std::io::Error::from)?,
     );
     let metadata = file.metadata()?;
@@ -189,7 +176,7 @@ fn open_exact_file(
         return invalid("plasticity iteration journal must have one regular file identity");
     }
     let identity = rustix::fs::fstat(&file).map_err(std::io::Error::from)?;
-    let entry = rustix::fs::statat(&directory, name, AtFlags::SYMLINK_NOFOLLOW)
+    let entry = rustix::fs::statat(&directory, name.as_os_str(), AtFlags::SYMLINK_NOFOLLOW)
         .map_err(std::io::Error::from)?;
     if identity.st_dev != entry.st_dev || identity.st_ino != entry.st_ino {
         return invalid("plasticity iteration journal identity changed during open");

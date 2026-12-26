@@ -495,3 +495,82 @@ Ordinary authorized coding identifies the Git baseline, relevant contracts, owne
 The bootstrap source-location obligation remains implemented by `INTELLIGENCE-A0-Q0.63` in `codex-rs/hepta-intelligence`. The current candidate routes the named Agentd runner from authenticated `ObjectiveStart` through `AgentdState::start_canonical_intelligence`, binds the resulting envelope into the daemon-owned run/context lifecycle, and advertises the canonical capability only for that configured profile. The configured Decision route now includes exact durable recording, retained commit knowledge and proof-required recovery. Existing signed native-terminal owners handle Outcome facts; this does not restore the old volatile registry API. Exact physical App Server execution, selected-host composition and target-host qualification remain separate obligations; this source route alone is not deployment activation.
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml` and the Agentd process qualification, including package tests, all-target compilation, strict Clippy, formatting and deterministic merge qualification. Until exact-current-candidate receipts are terminal green, this guide claims source code presence only. It grants no production-writer, model/provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Objective action membership and bounded convergence qualification
+
+Every candidate submitted to the Objective owner must belong to the action set
+of the actual compiled Objective before NDU utility or later owner work can use
+it. Agreement among the caller's candidate lists is not sufficient. The default
+owner checks the compiler's legal actions. The intrinsic `abstain` action is
+accepted because it is part of that compiled set, not because a caller supplied
+a specially exempt name. Forbidden and undeclared actions are rejected at the
+`ObjectiveValidated` stage.
+
+The explicit checkpointed route retains the allowed action IDs from strict
+decoding of the signed canonical Objective protocol. Its existing admission-only
+validator still checks the same owner, profile, generation, fence, deadline and
+publication proof. Authenticated replay retains that same immutable publication
+object; it does not rereadmit source or repeat hard compilation. The decoded
+action-ID accessor is read-only membership evidence. It grants no execution
+authority and changes no wire bytes, digest domain, default deadline precision,
+retained descriptor or history contract.
+
+Physical progression still uses `CanonicalIntuitionAdmissionV2`. A selected
+result must match the prepared decision and attached run and must carry both
+the acknowledged append receipt and its production record identity. The old
+mutable acknowledged/indeterminate DTO is not a constructor for this opaque
+capability. The binding regression exercises a real prepared and attached
+result with clearly marked receipt fixtures; it does not authenticate those
+fixtures or invoke an effect. Existing actual append tests retain unknown
+commit knowledge and committed-but-unacknowledged recovery. The native terminal
+digest helper hashes the full terminal output under the original domain after
+the existing normalized terminal boundary check.
+
+The independent `.github/workflows/hepta-intelligence-control.yml` qualification
+retains the original read-only permissions, source-head and deterministic
+base-merge lanes, native prerequisites and 60-minute job limit. It uses the
+current pinned Rust toolchain and test tools and builds the current `codex`
+and `hepta-joint-propose` runtime helpers before package execution. The existing
+aggregate CI router, four shards and required statuses remain separate and
+unchanged. The qualification uses the repository's `just test` runner for the
+seven original package-test commands. It also tests the Objective package
+needed by the strict action-ID support and runs NDU doctests separately:
+nextest does not execute the legacy evaluator's compile-fail documentation.
+The Agentd qualification command keeps its explicit
+`qualification-legacy-learning-write` feature. Agentd all-target compilation
+and strict Clippy, including NDU, remain recorded commands.
+
+`TEST_TRACEABILITY.json.executionContract` lists the 31 current default
+regressions and the explicitly feature-gated legacy recording case. The status
+projector requires all twelve exact command records, their unchanged clean
+source identity and log digests, unique observed passes for every named case,
+and the NDU doctest result. It reads both nextest PASS rows and legacy libtest
+records; ignored, missing or ambiguously named cases do not satisfy a required
+case. This is a bounded execution projection. It preserves every current
+operation and truth field in the 61-operation implementation map and does not
+rewrite `observedAtHead` or `sourceObjects` to disguise a pending map migration.
+
+The utility port also checks the actual NDU contribution IDs against the legal
+candidate IDs already bound by preparation, before calling NDU. Every expected
+candidate must be present; the only additional intrinsic ID allowed is
+`abstain`. The original three membership predicates and a real-port negative
+case remain required. This does not replace NDU's existing profile, signature,
+owner, objective or contribution validation.
+
+The reporter's original thirty required test names now each have an explicit
+source disposition in `historicalRequiredTests`. Current retained tests and
+named API successors are mandatory named passes. The table separately records
+retired polling, deferral and mutable DTO interfaces, including the exact
+non-equivalent or absent old predicates. Neither a pending whole-package
+command nor a successful current projection claims that an absent historical
+test ran. The projection always leaves `allHistoricalNamesExecuted` false.
+
+The retired JSON schema and its former 53 default declarations are not claimed
+to be identical to the current map. The five regression names added by this
+convergence branch are mapped to the current real boundaries, including the
+typed physical admission successor. Existing current operation/test mappings
+remain in place. An artifact passing this explicit contract does not establish
+that every historical declaration ran, that all module requirements are closed,
+or that a real provider, target host, independent acceptance, activation or
+release has passed. Actual formatting, package execution and exact-candidate
+qualification evidence remain required for their respective claims.

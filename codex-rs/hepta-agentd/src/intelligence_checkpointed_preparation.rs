@@ -10,6 +10,7 @@ pub(super) enum CheckpointedObjectiveValidationV1 {
     AuthenticatedReplay {
         run_id: StableId,
         objective_digest: Digest32,
+        publication: crate::objective_publication_validation::ObjectivePublicationValidationV1,
     },
 }
 
@@ -104,6 +105,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             CheckpointedObjectiveValidationV1::AuthenticatedReplay {
                 run_id: record.snapshot.run_id.clone(),
                 objective_digest: record.snapshot.objective_digest,
+                publication,
             }
         } else {
             CheckpointedObjectiveValidationV1::CurrentAdmission(publication)

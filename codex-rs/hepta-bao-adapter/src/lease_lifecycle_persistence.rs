@@ -7,6 +7,8 @@ use std::io::Write;
 #[cfg(not(windows))]
 use std::path::Path;
 
+use super::LeaseOperationKindV1;
+use super::LeaseOperationStateV1;
 use super::LeaseOperationV1;
 use super::LeaseRegistryErrorV1;
 use super::MAX_METADATA_BYTES;
@@ -40,6 +42,12 @@ pub(super) fn validate_state(state: &StoredRegistryV1) -> Result<(), LeaseRegist
                 .is_some_and(|value| !identifier(value))
         {
             return Err(LeaseRegistryErrorV1::CorruptState);
+        }
+        match (operation.kind, operation.lease_id.as_ref()) {
+            (LeaseOperationKindV1::Issue, None) => {}
+            (LeaseOperationKindV1::Renew | LeaseOperationKindV1::Revoke, Some(lease_id))
+                if state.leases.contains_key(lease_id) => {}
+            _ => return Err(LeaseRegistryErrorV1::CorruptState),
         }
     }
     for (id, lease) in &state.leases {
@@ -110,7 +118,7 @@ pub(super) fn identifier(value: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b"_-.:/".contains(&b))
 }
 
-pub(super) fn restore_unknown_lease_state(
+pub(super) fn refresh_lease_uncertainty(
     state: &mut StoredRegistryV1,
     operation: &LeaseOperationV1,
 ) -> Result<(), LeaseRegistryErrorV1> {
@@ -123,9 +131,26 @@ pub(super) fn restore_unknown_lease_state(
         .ok_or(LeaseRegistryErrorV1::LeaseNotFound)?;
     if matches!(
         lease.state,
-        SecretLeaseStateV1::RenewUnknown | SecretLeaseStateV1::RevokeUnknown
+        SecretLeaseStateV1::Revoked | SecretLeaseStateV1::Expired
     ) {
-        lease.state = SecretLeaseStateV1::Active;
+        return Ok(());
     }
+    let mut uncertainty = SecretLeaseStateV1::Active;
+    for pending in state.operations.values() {
+        if pending.lease_id.as_ref() != Some(lease_id)
+            || pending.state != LeaseOperationStateV1::Unknown
+        {
+            continue;
+        }
+        match pending.kind {
+            LeaseOperationKindV1::Revoke => {
+                uncertainty = SecretLeaseStateV1::RevokeUnknown;
+                break;
+            }
+            LeaseOperationKindV1::Renew => uncertainty = SecretLeaseStateV1::RenewUnknown,
+            LeaseOperationKindV1::Issue => {}
+        }
+    }
+    lease.state = uncertainty;
     Ok(())
 }

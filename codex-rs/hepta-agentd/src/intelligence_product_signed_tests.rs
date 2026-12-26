@@ -137,3 +137,115 @@ async fn signed_input_cannot_install_host_trust_or_change_actual_context() {
         ))
     ));
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn objective_owner_rejects_forbidden_and_undeclared_candidates_before_utility() {
+    // Agreement between the supplied legal set, policy and NDU candidates does
+    // not extend the compiled Objective's allowed action classes.
+    for candidate in ["action.network", "action.not-declared"] {
+        let mut value = fixture();
+        value.request.legal_candidates.candidates[0].candidate_id = id(candidate);
+        value.inputs.intuition_request.candidates[0].candidate_id = id(candidate);
+        let intuition = &mut value.inputs.intuition_request;
+        intuition.completeness.candidate_set_digest =
+            canonical_candidate_set_digest_v1(&intuition.candidates)
+                .expect("changed candidate digest");
+        intuition.completeness.canonical_order_digest =
+            canonical_candidate_order_digest_v1(&intuition.candidates)
+                .expect("changed candidate order");
+        for contribution in &mut value.inputs.utility_contributions.contributions {
+            if contribution.candidate_id == id("action.read") {
+                contribution.candidate_id = id(candidate);
+            }
+        }
+        let directory = authority_test_directory().expect("private authority directory");
+        let path = directory.path().join("authority.json");
+        write_authority_file(
+            &path,
+            &value.owners,
+            value.request.snapshot.revocation_frontier_digest(),
+        );
+        let runner = fixture_runner(path, authority_verifier()).expect("runner");
+        // Current construction requires this retained guard; it is no longer
+        // an optional configuration checked by canonical_profile_ready().
+        assert!(runner.authority_rollback.current().is_ok());
+        let outcome = runner
+            .prepare(&product_test_coordinator(), value.request, value.inputs)
+            .await;
+        assert!(
+            matches!(
+                &outcome,
+                Err(AgentdIntelligenceProductError::Canonical(
+                    CanonicalIntelligenceError::PortFailure {
+                        stage: CanonicalStageV1::ObjectiveValidated,
+                        class: CanonicalPortFailureClassV1::Rejected,
+                        ..
+                    }
+                ))
+            ),
+            "candidate {candidate} must fail at its actual Objective owner: {outcome:?}"
+        );
+    }
+}
+
+#[path = "intelligence_physical_admission_tests.rs"]
+mod physical_admission;
+
+#[test]
+fn utility_universe_rejects_foreign_and_missing_candidates() {
+    use crate::intelligence_product::owner_ports::validate_utility_universe;
+
+    let ids = |values: &[&str]| values.iter().map(|value| id(value)).collect();
+    let expected = ids(&["action.a", "action.b"]);
+    assert!(
+        validate_utility_universe(&expected, &ids(&["action.a", "action.b", "abstain"])).is_ok()
+    );
+    assert!(
+        validate_utility_universe(&expected, &ids(&["action.a", "action.b", "foreign"])).is_err()
+    );
+    assert!(validate_utility_universe(&expected, &ids(&["action.a", "abstain"])).is_err());
+}
+
+#[test]
+fn utility_owner_rejects_foreign_and_missing_contributions_before_ndu() {
+    for variant in ["foreign", "missing"] {
+        let mut value = fixture();
+        match variant {
+            "foreign" => {
+                for contribution in &mut value.inputs.utility_contributions.contributions {
+                    if contribution.candidate_id == id("action.read") {
+                        contribution.candidate_id = id("foreign");
+                    }
+                }
+            }
+            "missing" => value
+                .inputs
+                .utility_contributions
+                .contributions
+                .retain(|contribution| contribution.candidate_id != id("action.read")),
+            _ => unreachable!(),
+        }
+        let input = CanonicalPortInputV1 {
+            run_id: value.request.run_id,
+            snapshot_digest: value.request.snapshot.digest(),
+            objective_digest: value.request.snapshot.objective_digest(),
+            candidate_set_digest: digest("utility-test-candidate-set"),
+            predecessor_digest: digest("utility-test-objective-output"),
+            budget_micros: 10_000_000,
+            stage: CanonicalStageV1::UtilityEvaluated,
+        };
+        let mut ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_session*/ None);
+        let failure = ports
+            .evaluate_utility(&input)
+            .expect_err("invalid utility universe");
+        assert_eq!(failure.class, CanonicalPortFailureClassV1::Rejected);
+        assert_eq!(
+            failure.evidence_digest,
+            AgentdOwnerPortsV1::reject(
+                CanonicalStageV1::UtilityEvaluated,
+                "utility candidate universe",
+            )
+            .evidence_digest,
+        );
+    }
+}

@@ -25,7 +25,7 @@ use persistence::PersistFailure;
 use persistence::identifier;
 #[cfg(not(windows))]
 use persistence::persist;
-use persistence::restore_unknown_lease_state;
+use persistence::refresh_lease_uncertainty;
 use persistence::validate_lease;
 use persistence::validate_state;
 
@@ -317,15 +317,9 @@ impl DurableLeaseRegistryV1 {
             return Err(LeaseRegistryErrorV1::InvalidTransition);
         }
         operation.state = LeaseOperationStateV1::Unknown;
-        if let Some(lease_id) = operation.lease_id.as_ref()
-            && let Some(lease) = next.leases.get_mut(lease_id)
-        {
-            lease.state = match operation.kind {
-                LeaseOperationKindV1::Renew => SecretLeaseStateV1::RenewUnknown,
-                LeaseOperationKindV1::Revoke => SecretLeaseStateV1::RevokeUnknown,
-                LeaseOperationKindV1::Issue => lease.state,
-            };
-        }
+        let operation = operation.clone();
+        // Preserve every unresolved operation and any terminal lease state.
+        refresh_lease_uncertainty(&mut next, &operation)?;
         self.commit(next)?;
         self.operation(operation_id)?
             .cloned()
@@ -384,6 +378,15 @@ impl DurableLeaseRegistryV1 {
                     .leases
                     .get_mut(&lease_id)
                     .ok_or(LeaseRegistryErrorV1::LeaseNotFound)?;
+                if !matches!(
+                    lease.state,
+                    SecretLeaseStateV1::Active | SecretLeaseStateV1::RenewUnknown
+                ) {
+                    return Err(LeaseRegistryErrorV1::InvalidTransition);
+                }
+                if observed_at_unix_ms < lease.issued_at_unix_ms {
+                    return Err(LeaseRegistryErrorV1::ObservationMismatch);
+                }
                 lease.expires_at_unix_ms = expires_at_unix_ms;
                 lease.renewable = renewable;
                 lease.provider_metadata_sha256 = provider_metadata_sha256;
@@ -391,7 +394,6 @@ impl DurableLeaseRegistryV1 {
                     .generation
                     .checked_add(1)
                     .ok_or(LeaseRegistryErrorV1::InvalidTransition)?;
-                lease.state = SecretLeaseStateV1::Active;
                 LeaseOperationStateV1::Applied
             }
             (
@@ -419,7 +421,6 @@ impl DurableLeaseRegistryV1 {
                 return self.mark_unknown(operation_id);
             }
             (_, ProviderLeaseObservationV1::Denied | ProviderLeaseObservationV1::NotApplied) => {
-                restore_unknown_lease_state(&mut next, &current)?;
                 LeaseOperationStateV1::Denied
             }
             _ => return Err(LeaseRegistryErrorV1::ObservationMismatch),
@@ -428,6 +429,9 @@ impl DurableLeaseRegistryV1 {
             .get_mut(operation_id)
             .ok_or(LeaseRegistryErrorV1::OperationNotFound)?
             .state = reconciled_state;
+        // Derive uncertainty after the observed operation leaves Unknown so a
+        // sibling renewal or revocation cannot be silently cleared.
+        refresh_lease_uncertainty(&mut next, &current)?;
         self.commit(next)?;
         self.operation(operation_id)?
             .cloned()
@@ -544,3 +548,7 @@ mod tests;
 #[cfg(test)]
 #[path = "lease_lifecycle_indeterminate_tests.rs"]
 mod indeterminate_tests;
+
+#[cfg(test)]
+#[path = "lease_lifecycle_recovery_tests.rs"]
+mod recovery_tests;

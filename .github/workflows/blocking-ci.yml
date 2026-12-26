@@ -87,7 +87,7 @@ jobs:
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --timeout-seconds 120 \
             --output "$RUNNER_TEMP/learning-plasticity-contract.json" \
-            --minimum-tests 27 -- \
+            --minimum-tests 30 -- \
             python3 -m unittest -v scripts.test_learning_plasticity_contract \
               scripts.test_learning_plasticity_status
       - name: Record expiring learning.plasticity contract observation

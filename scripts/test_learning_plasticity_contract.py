@@ -16,6 +16,12 @@ POLICY_SOURCE = ROOT / "codex-rs/hepta-plasticity/src/parameter_mutation_policy_
 GENERATOR_SOURCE = ROOT / "codex-rs/hepta-plasticity/src/generator_v3.rs"
 SELF_ITERATION_SOURCE = ROOT / "codex-rs/hepta-agentd/src/self_iteration.rs"
 
+CONTRACTS = ROOT / "docs/contracts/CONTRACTS.json"
+IMPLEMENTATION_MAP = ROOT / "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json"
+ITERATION_RUNTIME_SOURCE = (
+    ROOT / "codex-rs/hepta-agentd/src/plasticity_runtime_iteration.rs"
+)
+
 
 class MutationGrammarPlasticityContractTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -130,6 +136,96 @@ class MutationGrammarPlasticityContractTest(unittest.TestCase):
             r'\s*"frozen parameter iteration"\s*,?\s*\)\s*\)\s*;\s*\}'
         )
         self.assertRegex(function.group(0), binding)
+
+    def test_iteration_envelope_and_policy_map_keep_canonical_ownership(self) -> None:
+        contracts = json.loads(CONTRACTS.read_text(encoding="utf-8"))
+        envelopes = [
+            contract
+            for contract in contracts["contracts"]
+            if contract.get("id") == "IterationEnvelopeV1"
+        ]
+        self.assertEqual(len(envelopes), 1)
+        self.assertEqual(envelopes[0]["producer"], "control.engineering")
+
+        implementation = json.loads(IMPLEMENTATION_MAP.read_text(encoding="utf-8"))
+        policies = [
+            operation
+            for operation in implementation["operations"]
+            if operation.get("operation") == "parameter_mutation_policy"
+        ]
+        self.assertEqual(len(policies), 1)
+        self.assertEqual(
+            policies[0]["sourcePath"], POLICY_SOURCE.relative_to(ROOT).as_posix()
+        )
+        self.assertEqual(policies[0]["authority"], "none")
+
+    def test_coverage_receipt_keeps_inventory_frontier_and_distinct_terminals(
+        self,
+    ) -> None:
+        receipt = re.search(
+            r"pub struct GeneratorCoverageReceiptV1 \{([\s\S]*?)\n\}",
+            self.generator_source,
+        )
+        self.assertIsNotNone(receipt)
+        # The maintained V3 API uses concrete expected IDs and explained gaps.
+        # Its expected_parameter_set_digest replaces the old learnable-set name.
+        for field in (
+            "expected_parameter_set_digest",
+            "actual_signal_set_digest",
+            "scale_policy_digest",
+            "mutation_grammar_digest",
+            "owner_frontier_digest",
+        ):
+            with self.subTest(field=field):
+                self.assertRegex(receipt.group(1), rf"\bpub {field}:\s*Digest32,")
+        self.assertIn("pub terminal: GeneratorCoverageTerminalV1,", receipt.group(1))
+        terminal = re.search(
+            r"pub enum GeneratorCoverageTerminalV1 \{([\s\S]*?)\n\}",
+            self.generator_source,
+        )
+        self.assertIsNotNone(terminal)
+        for disposition in ("ZeroEligibleSignals", "PolicyDisabledUpdates"):
+            with self.subTest(disposition=disposition):
+                self.assertRegex(terminal.group(1), rf"(?m)^\s*{disposition},\s*$")
+
+    def test_iteration_journal_preflight_precedes_current_parameter_product(
+        self,
+    ) -> None:
+        source = ITERATION_RUNTIME_SOURCE.read_text(encoding="utf-8")
+        operation = re.search(
+            r"(?m)^impl RuntimeOperationV1 for SelfIterationParameterSubmissionV1 "
+            r"\{([\s\S]*?)^\}",
+            source,
+        )
+        self.assertIsNotNone(operation)
+        execute = re.search(
+            r"(?m)^    fn execute\b([\s\S]*?)^    \}",
+            operation.group(1),
+        )
+        self.assertIsNotNone(execute)
+        admission = re.search(
+            r"(?m)^\s*journal\.check_admission\(&admission\)\.map_err"
+            r"\(\|error\|\s*\{[\s\S]*?\}\)\?;",
+            execute.group(1),
+        )
+        self.assertIsNotNone(admission)
+        self.assertIn("JournalAdmissionRejected(error)", admission.group(0))
+        product = re.search(
+            r"(?m)^\s*let product = parameter_product\("
+            r"\s*self\.request\.clone\(\),\s*stores,\s*now,?\s*\)",
+            execute.group(1),
+        )
+        self.assertIsNotNone(product)
+        self.assertLess(admission.end(), product.start())
+
+        # An exact retry still enters current authentication and retained-product
+        # validation. This check does not promise a product-free or I/O-free replay.
+        helper = re.search(
+            r"(?m)^fn parameter_product\([\s\S]*?^\}",
+            source,
+        )
+        self.assertIsNotNone(helper)
+        self.assertRegex(helper.group(0), r"(?m)^\s*propose_agentd_plasticity_v1\(")
 
 
 if __name__ == "__main__":

@@ -316,3 +316,18 @@ fn reconciliation_rejects_mixed_prior_assignments_before_reusing_usage() -> Resu
     assert!(reconciled_turn(&unknown, &turns, TURN).is_ok());
     Ok(())
 }
+
+#[test]
+fn provider_terminal_digest_requires_terminal_observation_and_binds_full_output() {
+    let mut output = terminal();
+    output.terminal_observed = false;
+    assert!(native_provider_terminal_digest_v1(&output).is_err());
+
+    output.terminal_observed = true;
+    let original = native_provider_terminal_digest_v1(&output).expect("terminal digest");
+    assert!(!original.is_zero());
+
+    output.output.push_str(" changed");
+    let changed = native_provider_terminal_digest_v1(&output).expect("changed terminal digest");
+    assert_ne!(original, changed);
+}

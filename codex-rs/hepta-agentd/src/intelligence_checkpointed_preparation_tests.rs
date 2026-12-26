@@ -374,6 +374,8 @@ fn authenticated_replay_consumes_the_retained_identity_without_source_readmissio
             CheckpointedObjectiveValidationV1::AuthenticatedReplay {
                 run_id: record.snapshot.run_id.clone(),
                 objective_digest: record.snapshot.objective_digest,
+                publication: crate::objective_publication_validation::ObjectivePublicationValidationV1::from_checkpointed_run_start(&record)
+                    .expect("same retained publication"),
             },
         ));
     let receipt = ports
@@ -395,6 +397,8 @@ fn authenticated_replay_consumes_the_retained_identity_without_source_readmissio
                     } else {
                         record.snapshot.objective_digest
                     },
+                    publication: crate::objective_publication_validation::ObjectivePublicationValidationV1::from_checkpointed_run_start(&record)
+                        .expect("same retained publication"),
                 },
             ));
         assert!(
@@ -453,3 +457,6 @@ pub(crate) fn checkpointed_host_fixture(
         },
     )
 }
+
+#[path = "intelligence_objective_action_binding_tests.rs"]
+mod objective_action_binding;

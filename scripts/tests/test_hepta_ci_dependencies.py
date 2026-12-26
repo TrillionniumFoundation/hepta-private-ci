@@ -1029,7 +1029,12 @@ class RuntimeBinaryTests(unittest.TestCase):
     ):
         self.select("codex-hepta-agentd")
         with patch.dict(
-            "os.environ", {"HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex"}
+            "os.environ",
+            {
+                "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex",
+                "CARGO_BIN_EXE_hepta-joint-propose": "/unverified/old-helper",
+                "CARGO_BIN_EXE_hepta_joint_propose": "/unverified/other-helper",
+            },
         ):
             status, result = self.dispatch()
         self.assertEqual(status, 0)
@@ -1049,15 +1054,35 @@ class RuntimeBinaryTests(unittest.TestCase):
                     "--bin",
                     "codex",
                     "--message-format=json-render-diagnostics",
-                ]
+                ],
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
+                    "codex-hepta-infer-worker-host",
+                    "--bin",
+                    "hepta-joint-propose",
+                    "--message-format=json-render-diagnostics",
+                ],
             ],
         )
-        (artifact,) = result["runtime_binary_artifacts"]
+        artifact, joint_artifact = result["runtime_binary_artifacts"]
         self.assertEqual(artifact["target"], "codex")
         self.assertEqual(
             self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], artifact["path"]
         )
         self.assertEqual(self.test_environment["CARGO_BIN_EXE_codex"], artifact["path"])
+
+        self.assertEqual(
+            (joint_artifact["package"], joint_artifact["target"]),
+            ("codex-hepta-infer-worker-host", "hepta-joint-propose"),
+        )
+        self.assertTrue(Path(joint_artifact["path"]).is_file())
+        for name in ("hepta-joint-propose", "hepta_joint_propose"):
+            self.assertEqual(
+                self.test_environment[f"CARGO_BIN_EXE_{name}"], joint_artifact["path"]
+            )
 
     def test_arg0_shard_builds_and_binds_only_its_normal_main_fixture(self):
         self.select("codex-arg0")

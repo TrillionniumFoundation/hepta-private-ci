@@ -777,3 +777,13 @@ fn compatibility_projection_preserves_submillisecond_deadline_rejection() {
         ))
     ));
 }
+
+#[test]
+fn strict_decoded_action_ids_are_the_canonical_allowed_set() {
+    let decoded = decode_objective_function_v1(&bytes(&wire())).expect("strict decode");
+    assert_eq!(
+        decoded.allowed_action_ids(),
+        &[id("abstain"), id("action.read")]
+    );
+    assert!(!decoded.allowed_action_ids().contains(&id("action.network")));
+}
