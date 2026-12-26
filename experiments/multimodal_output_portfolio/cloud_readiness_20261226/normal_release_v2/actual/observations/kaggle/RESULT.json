@@ -1,0 +1,79 @@
+{
+  "account": "qiqian",
+  "actual_counts": {
+    "normal_cli_attempted": 1,
+    "normal_cli_returned": 1,
+    "normal_cli_started": 1
+  },
+  "error": null,
+  "interpretation": "Read original provider result; exit0 is not a readiness or capacity claim",
+  "normal_exit_code": 0,
+  "observation_complete": true,
+  "original_return": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-26T13:30:15.744321+00:00",
+          "observed_at": "2026-12-26T13:30:13.269997+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        }
+      ],
+      "elapsed_seconds": 2.475,
+      "observed_at": "2026-12-26T13:30:15.744524+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  },
+  "process": {
+    "actual_counts": {
+      "normal_cli_attempted": 1,
+      "normal_cli_returned": 1,
+      "normal_cli_started": 1
+    },
+    "command": [
+      "/home/qian-qi/.local/bin/hepta-compute",
+      "evaluate",
+      "--provider",
+      "kaggle",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "T4",
+      "--timeout",
+      "20",
+      "--json"
+    ],
+    "error": null,
+    "exit_code": 0,
+    "kill_sent": false,
+    "pid": 1305955,
+    "retries": 0,
+    "schema": "cloud-readiness-release.observation-process.v1",
+    "stderr": {
+      "bytes": 0,
+      "path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/observations/kaggle_v1/stderr.original"
+    },
+    "stdout": {
+      "bytes": 457,
+      "path": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/observations/kaggle_v1/stdout.original"
+    },
+    "timed_out": false,
+    "underlying_remote_effects": "unknown until normal returned evidence is read",
+    "wall_seconds": 2.677202499937266
+  },
+  "provider": "kaggle",
+  "ready_claim": null,
+  "retries": 0,
+  "schema": "cloud-readiness-release.observation.v1"
+}

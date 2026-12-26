@@ -1,0 +1,27 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/source/publish_candidate.py",
+    "--source-manifest-sha256",
+    "703fa21e2f6fdf0a95e973780b5fc97ce498d25b15b3548c5c2c99f9418aba8d",
+    "--qualification-controls",
+    "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2/ROOT_ACTUAL_OFFLINE26_CONTROLS.json",
+    "--qualification-controls-sha256",
+    "1384d5449b7ada4032119d30aa55606957df90457c869639ed3d53e985af2084",
+    "--candidate-result-sha256",
+    "105053080784ac296924ba0dbc5bf835fe5aa56ffff1f894d6eeab536baafff5"
+  ],
+  "cwd": "/home/qian-qi/.hepta-ndu-work/readiness-release-29c21622-v2",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "ndu-cloud-readiness-release-publish-29c21622-20261226-v2",
+  "timeout_seconds": 120,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 15
+}
