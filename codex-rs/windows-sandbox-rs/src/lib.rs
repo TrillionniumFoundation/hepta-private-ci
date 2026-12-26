@@ -75,6 +75,10 @@ mod legacy_admission;
 #[cfg(all(test, target_os = "windows"))]
 #[path = "legacy_admission_tests.rs"]
 mod legacy_admission_tests;
+#[cfg(all(test, target_os = "windows"))]
+mod legacy_readonly_unavailable_tests;
+#[cfg(all(test, target_os = "windows"))]
+mod legacy_workspace_unavailable_tests;
 #[cfg(target_os = "windows")]
 mod logging;
 #[cfg(target_os = "windows")]

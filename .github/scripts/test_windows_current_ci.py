@@ -559,5 +559,62 @@ class WindowsDescendantObservationTests(unittest.TestCase):
         observer.finish.assert_called_once_with()
 
 
+class DeclaredLegacyRefusalScopeTests(unittest.TestCase):
+    def fixture_root(self):
+        return Path(__file__).resolve().parents[2]
+
+    def test_default_partition_and_compiler_are_unchanged(self):
+        from windows_current_ci import DEFAULT_SCOPE, load_scope
+
+        manifest, groups, compiler = load_scope(self.fixture_root(), DEFAULT_SCOPE)
+        self.assertEqual(len(groups), 19)
+        self.assertEqual(sum(group["expectedTestCount"] for group in groups), 175)
+        self.assertEqual(compiler, "1.96.0")
+        self.assertIs(groups, manifest["groups"])
+
+    def test_all_fifteen_declared_cases_and_nonqualification_are_preserved(self):
+        from windows_current_ci import LEGACY_REFUSAL_SCOPE, load_scope
+
+        manifest, groups, compiler = load_scope(self.fixture_root(), LEGACY_REFUSAL_SCOPE)
+        self.assertEqual([group["expectedTestCount"] for group in groups], [3, 3, 7, 2])
+        self.assertEqual(
+            len({name for group in groups for name in group["requiredTests"]}), 15
+        )
+        self.assertEqual(compiler, "1.99.0")
+        self.assertTrue(manifest["scopeOnly"])
+        self.assertFalse(manifest["functionalWorkspaceQualification"])
+        self.assertFalse(manifest["functionalReadonlyQualification"])
+        self.assertEqual(len(manifest["testCorrespondence"]), 15)
+
+    def test_changed_case_filter_or_qualification_is_rejected(self):
+        from windows_current_ci import LEGACY_REFUSAL_SCOPE, load_scope
+
+        original = json.loads((self.fixture_root() / LEGACY_REFUSAL_SCOPE).read_text())
+        for mutation in ("case", "filter", "qualification"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                scope = json.loads(json.dumps(original))
+                if mutation == "case":
+                    scope["groups"][0]["requiredTests"][0] = "replacement"
+                elif mutation == "filter":
+                    scope["groups"][0]["filter"] = "all()"
+                else:
+                    scope["functionalReadonlyQualification"] = True
+                path = root / LEGACY_REFUSAL_SCOPE
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps(scope))
+                with self.assertRaisesRegex(ValueError, "scope.*changed"):
+                    load_scope(root, LEGACY_REFUSAL_SCOPE)
+
+    def test_unknown_profile_and_partial_shards_are_rejected(self):
+        from windows_current_ci import LEGACY_REFUSAL_SCOPE, load_scope
+
+        with self.assertRaisesRegex(ValueError, "unknown"):
+            load_scope(self.fixture_root(), "../other.json")
+        for shard in ("owners", "process"):
+            with self.subTest(shard=shard), self.assertRaisesRegex(ValueError, "cannot"):
+                load_scope(self.fixture_root(), LEGACY_REFUSAL_SCOPE, shard)
+
+
 if __name__ == "__main__":
     unittest.main()

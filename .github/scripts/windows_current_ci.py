@@ -19,6 +19,11 @@ from windows_process_observer import run_with_observation
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
 
+DEFAULT_SCOPE = ".github/fixtures/windows-current-ci-scope.json"
+LEGACY_REFUSAL_SCOPE = ".github/fixtures/windows-legacy-workspace-refusal-scope.json"
+LEGACY_REFUSAL_SCOPE_DIGEST = "83f747994be5ecf3628ca0f37643166fc1a0ee242f62ee5867164580abc53be9"
+
+
 SHARD_PACKAGES = {
     "owners": frozenset(
         {
@@ -76,6 +81,19 @@ def selected_groups(manifest: dict, shard: str | None = None) -> list[dict]:
     if shard not in SHARD_PACKAGES:
         raise ValueError("unknown original Windows shard")
     return [group for group in groups if group["package"] in SHARD_PACKAGES[shard]]
+
+
+def load_scope(root: Path, scope: str, shard: str | None = None) -> tuple:
+    if scope not in (DEFAULT_SCOPE, LEGACY_REFUSAL_SCOPE):
+        raise ValueError("unknown declared Windows scope")
+    if scope == LEGACY_REFUSAL_SCOPE and shard is not None:
+        raise ValueError("the original refusal scope cannot use a current-CI shard")
+    manifest = json.loads((root / scope).read_text())
+    if scope == DEFAULT_SCOPE:
+        return manifest, selected_groups(manifest, shard), "1.96.0"
+    if scope_digest(manifest) != LEGACY_REFUSAL_SCOPE_DIGEST:
+        raise ValueError("the original refusal scope and explicit successors changed")
+    return manifest, manifest["groups"], "1.99.0"
 
 
 def assess(group: dict, returncode: int, log: str) -> dict:
@@ -365,6 +383,9 @@ def main() -> int:
     parser.add_argument("--expected-head", required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--shard", choices=tuple(SHARD_PACKAGES))
+    parser.add_argument(
+        "--scope", choices=(DEFAULT_SCOPE, LEGACY_REFUSAL_SCOPE), default=DEFAULT_SCOPE
+    )
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     output = args.output.resolve()
@@ -379,14 +400,11 @@ def main() -> int:
         raise RuntimeError("source differs from the requested clean head")
     output.mkdir(parents=True, exist_ok=True)
     (output / "source-before.json").write_text(json.dumps(before, indent=2) + "\n")
+    manifest, groups, compiler_version = load_scope(root, args.scope, args.shard)
     compiler = subprocess.check_output(["rustc", "--version", "--verbose"], text=True)
     (output / "compiler.txt").write_text(compiler)
-    if not compiler.startswith("rustc 1.96.0 "):
-        raise RuntimeError("native compiler differs from Rust 1.96.0")
-    manifest = json.loads(
-        (root / ".github/fixtures/windows-current-ci-scope.json").read_text()
-    )
-    groups = selected_groups(manifest, args.shard)
+    if not compiler.startswith(f"rustc {compiler_version} "):
+        raise RuntimeError(f"native compiler differs from Rust {compiler_version}")
     workflow = {
         "runId": os.environ.get("GITHUB_RUN_ID"),
         "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
@@ -467,6 +485,13 @@ def main() -> int:
         "productionAuthorityGranted": False,
         "finalProductQualification": False,
     }
+    if args.scope == LEGACY_REFUSAL_SCOPE:
+        receipt.update(
+            scopePath=args.scope,
+            scopeOnly=True,
+            functionalWorkspaceQualification=False,
+            functionalReadonlyQualification=False,
+        )
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(receipt["status"], flush=True)
     return 0 if passed else 1

@@ -43,6 +43,16 @@ pub struct CreatedProcess {
     _desktop: LaunchDesktop,
 }
 
+#[cfg(test)]
+std::thread_local! {
+    static LAUNCH_ATTEMPTS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+#[cfg(test)]
+pub(crate) fn launch_attempts_on_current_thread() -> usize {
+    LAUNCH_ATTEMPTS.get()
+}
+
 /// Keeps the original prepared owners local with their exact process transport.
 /// This wrapper cannot release the transport or promote it to launch authority.
 pub(crate) struct PreparedCreatedProcess {
@@ -110,6 +120,8 @@ pub unsafe fn create_process_as_user(
     console_mode: ConsoleMode,
     use_private_desktop: bool,
 ) -> Result<CreatedProcess> {
+    #[cfg(test)]
+    LAUNCH_ATTEMPTS.set(LAUNCH_ATTEMPTS.get() + 1);
     let desktop = LaunchDesktop::prepare(h_token, use_private_desktop, logs_base_dir)?;
     let job = Arc::new(JobObject::create().context("create process job")?);
     let (transport, ()) = create_process_on_desktop(
@@ -142,6 +154,8 @@ pub(crate) unsafe fn create_process_as_user_prepared(
     stdio: Option<(HANDLE, HANDLE, HANDLE)>,
     console_mode: ConsoleMode,
 ) -> Result<PreparedCreatedProcess> {
+    #[cfg(test)]
+    LAUNCH_ATTEMPTS.set(LAUNCH_ATTEMPTS.get() + 1);
     let (owners, desktop, job) = context.into_parts()?;
     let h_token = owners.as_handle().as_raw_handle() as HANDLE;
     let (transport, owners) = create_process_on_desktop(
