@@ -30,6 +30,7 @@ mod terminal;
 #[path = "runtime_transaction.rs"]
 mod transaction;
 
+pub use prepared::PreparedNeuronTickV1;
 pub use shadow::NeuronShadowRuntime;
 pub use shadow::NeuronShadowRuntimeV1;
 

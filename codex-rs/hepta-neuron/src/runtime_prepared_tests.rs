@@ -76,7 +76,7 @@ fn prepare_has_no_durable_effect_and_commit_matches_actual_model_preview() {
     let mut runtime = start(&fixture, witness.clone());
     let before = checked(runtime.journal.snapshot_bytes());
     let mut control = FeatureControl::default();
-    let prepared = checked(runtime.prepare_model(
+    let prepared = checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(/*sequence*/ 1, Digest32::ZERO),
     ));
@@ -107,7 +107,7 @@ fn dropped_preparation_does_not_publish() {
     let mut runtime = start(&fixture, witness.clone());
     let before = checked(runtime.journal.snapshot_bytes());
     let mut control = FeatureControl::default();
-    drop(checked(runtime.prepare_model(
+    drop(checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(/*sequence*/ 1, Digest32::ZERO),
     )));
@@ -129,7 +129,7 @@ fn foreign_owner_and_competing_preparation_cannot_advance_state() {
     let mut a = start(&first, MemoryWitness::default());
     let mut b = start(&second, MemoryWitness::default());
     let mut control = FeatureControl::default();
-    let foreign = checked(a.prepare_model(
+    let foreign = checked(a.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(/*sequence*/ 1, Digest32::ZERO),
     ));
@@ -138,11 +138,11 @@ fn foreign_owner_and_competing_preparation_cannot_advance_state() {
         Err(NeuronRuntimeError::CheckpointMismatch)
     );
     assert_eq!(checked(b.current_anchor()), None);
-    let pending = checked(a.prepare_model(
+    let pending = checked(a.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(/*sequence*/ 1, Digest32::ZERO),
     ));
-    let competing = checked(a.prepare_model(
+    let competing = checked(a.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(/*sequence*/ 1, Digest32::ZERO),
     ));
@@ -165,12 +165,13 @@ fn invalid_request_or_witness_is_rejected_before_inference() {
     let mut control = FeatureControl::default();
     let bad = input(/*sequence*/ 2, Digest32::ZERO);
     assert!(matches!(
-        runtime.prepare_model(&mut InferenceControlModelPort::new(&mut control), bad),
+        runtime
+            .prepare_with_inference_control(&mut InferenceControlModelPort::new(&mut control), bad),
         Err(NeuronRuntimeError::InvalidInput)
     ));
     witness.fail_current.store(true, Ordering::SeqCst);
     assert!(matches!(
-        runtime.prepare_model(
+        runtime.prepare_with_inference_control(
             &mut InferenceControlModelPort::new(&mut control),
             input(/*sequence*/ 1, Digest32::ZERO)
         ),
@@ -191,14 +192,14 @@ fn bad_model_receipt_or_changed_witness_cannot_publish_preparation() {
         corrupt: true,
     };
     assert!(matches!(
-        runtime.prepare_model(
+        runtime.prepare_with_inference_control(
             &mut InferenceControlModelPort::new(&mut control),
             input(/*sequence*/ 1, Digest32::ZERO)
         ),
         Err(NeuronRuntimeError::Model(NeuronModelError::Rejected))
     ));
     control.corrupt = false;
-    let prepared = checked(runtime.prepare_model(
+    let prepared = checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(/*sequence*/ 1, Digest32::ZERO),
     ));
@@ -222,7 +223,7 @@ fn witness_after_commit_retains_existing_exact_input_reconciliation() {
     let mut runtime = start(&fixture, witness.clone());
     let mut control = FeatureControl::default();
     let tick = input(/*sequence*/ 1, Digest32::ZERO);
-    let prepared = checked(runtime.prepare_model(
+    let prepared = checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         tick.clone(),
     ));
@@ -238,7 +239,7 @@ fn witness_after_commit_retains_existing_exact_input_reconciliation() {
     assert_eq!(checked(witness.current()), None);
     let bytes = checked(runtime.journal.snapshot_bytes());
     assert!(matches!(
-        runtime.prepare_model(
+        runtime.prepare_with_inference_control(
             &mut InferenceControlModelPort::new(&mut control),
             input(/*sequence*/ 2, committed.checkpoint_digest)
         ),
@@ -261,7 +262,7 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
     let mut runtime = start(&fixture, witness.clone());
     let mut control = FeatureControl::default();
     let tick = input(/*sequence*/ 1, Digest32::ZERO);
-    let prepared = checked(runtime.prepare_model(
+    let prepared = checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         tick.clone(),
     ));
@@ -307,4 +308,174 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
     assert_eq!(witness.cas_calls.load(Ordering::SeqCst), 3);
     assert_eq!(control.calls, 1);
     assert_eq!(checked(runtime.journal.snapshot_bytes()), bytes);
+}
+
+#[test]
+fn public_preparation_keeps_terminal_publication_and_capacity_checks() {
+    let fixture = Fixture::new();
+    let witness = MemoryWitness::default();
+    let native = native_config();
+    let binding = checked(crate::NeuronRuntimeBindingV2::new(
+        native.clone(),
+        runtime_config(&native),
+    ));
+    let mut runtime = checked(NeuronRuntime::bootstrap_terminal_bound_v3(
+        fixture.file(),
+        fixture.named_file("binding"),
+        fixture.named_file("terminals"),
+        scope(),
+        /*max_records*/ 1,
+        binding,
+        witness.clone(),
+    ));
+    let before_j = checked(runtime.journal.snapshot_bytes());
+    let before_t = checked(
+        runtime
+            .terminals
+            .as_mut()
+            .expect("terminal owner")
+            .snapshot_bytes(),
+    );
+    let tick = input(/*sequence*/ 1, Digest32::ZERO);
+    let mut control = FeatureControl::default();
+    let prepared = checked(runtime.prepare_with_inference_control(
+        &mut InferenceControlModelPort::new(&mut control),
+        tick.clone(),
+    ));
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), before_j);
+    assert_eq!(
+        checked(
+            runtime
+                .terminals
+                .as_mut()
+                .expect("terminal owner")
+                .snapshot_bytes()
+        ),
+        before_t
+    );
+    assert_eq!(checked(witness.current()), None);
+    let output = checked(runtime.commit_prepared(prepared));
+    assert_eq!(
+        checked(runtime.query_terminal_result(&tick.tick_id, checked(tick.semantic_digest()))),
+        Some(output.clone())
+    );
+    assert_eq!(checked(witness.current()), checked(runtime.current_anchor()));
+    assert_ne!(checked(runtime.journal.snapshot_bytes()), before_j);
+    let committed_j = checked(runtime.journal.snapshot_bytes());
+    let committed_t = checked(
+        runtime
+            .terminals
+            .as_mut()
+            .expect("terminal owner")
+            .snapshot_bytes(),
+    );
+    assert_ne!(committed_t, before_t);
+    assert_eq!(
+        runtime
+            .prepare_with_inference_control(
+                &mut InferenceControlModelPort::new(&mut control),
+                input(/*sequence*/ 2, output.tick.checkpoint_after),
+            )
+            .err(),
+        Some(NeuronRuntimeError::Terminal(
+            crate::NeuronTerminalStoreErrorV1::Capacity
+        ))
+    );
+    assert_eq!(control.calls, 1);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), committed_j);
+    assert_eq!(
+        checked(
+            runtime
+                .terminals
+                .as_mut()
+                .expect("terminal owner")
+                .snapshot_bytes()
+        ),
+        committed_t
+    );
+}
+
+#[test]
+fn public_terminal_commit_keeps_exact_pending_tick_reconciliation() {
+    let fixture = Fixture::new();
+    let witness = MemoryWitness::default();
+    let native = native_config();
+    let binding = checked(crate::NeuronRuntimeBindingV2::new(
+        native.clone(),
+        runtime_config(&native),
+    ));
+    let mut runtime = checked(NeuronRuntime::bootstrap_terminal_bound_v3(
+        fixture.file(),
+        fixture.named_file("binding"),
+        fixture.named_file("terminals"),
+        scope(),
+        /*max_records*/ 16,
+        binding,
+        witness.clone(),
+    ));
+    let tick = input(/*sequence*/ 1, Digest32::ZERO);
+    let mut control = FeatureControl::default();
+    let prepared = checked(runtime.prepare_with_inference_control(
+        &mut InferenceControlModelPort::new(&mut control),
+        tick.clone(),
+    ));
+    witness.fail_next_compare_and_swap();
+    assert!(matches!(
+        runtime.commit_prepared(prepared),
+        Err(NeuronRuntimeError::WitnessAfterCommit {
+            error: WitnessStoreError::Unavailable,
+            ..
+        })
+    ));
+    let committed = checked(runtime.current_anchor()).expect("journal already committed");
+    assert_eq!(checked(witness.current()), None);
+    let committed_j = checked(runtime.journal.snapshot_bytes());
+    let committed_t = checked(
+        runtime
+            .terminals
+            .as_mut()
+            .expect("terminal owner")
+            .snapshot_bytes(),
+    );
+    assert_eq!(
+        runtime
+            .prepare_with_inference_control(
+                &mut InferenceControlModelPort::new(&mut control),
+                input(/*sequence*/ 2, committed.checkpoint_digest),
+            )
+            .err(),
+        Some(NeuronRuntimeError::PendingReconciliation)
+    );
+    let mut changed = tick.clone();
+    changed.ndu_snapshot_digest = Digest32::of_bytes(b"other NDU");
+    assert_eq!(
+        runtime.tick_with_inference_control(
+            &mut InferenceControlModelPort::new(&mut control),
+            changed,
+        ),
+        Err(NeuronRuntimeError::PendingReconciliation)
+    );
+    let output = checked(runtime.tick_with_inference_control(
+        &mut InferenceControlModelPort::new(&mut control),
+        tick.clone(),
+    ));
+    assert_eq!(output.tick.checkpoint_after, committed.checkpoint_digest);
+    assert_eq!(checked(witness.current()), Some(committed));
+    assert_eq!(
+        checked(runtime.query_terminal_result(&tick.tick_id, checked(tick.semantic_digest()))),
+        Some(output)
+    );
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), committed_j);
+    assert_eq!(
+        checked(
+            runtime
+                .terminals
+                .as_mut()
+                .expect("terminal owner")
+                .snapshot_bytes()
+        ),
+        committed_t
+    );
+    assert_eq!(control.calls, 1);
+    assert_eq!(witness.cas_calls.load(Ordering::SeqCst), 2);
 }
