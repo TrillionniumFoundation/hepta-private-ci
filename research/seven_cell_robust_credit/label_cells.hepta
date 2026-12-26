@@ -1,0 +1,22 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_label_rank
+exports(label_rank)
+fn label_rank(prob:u64,slope:u64,bias:u64) -> (u64) effects(trap) entry(entry)
+block entry(prob:u64,slope:u64,bias:u64)
+  unit:u64 = const() {"value":16777216}
+  amax:u64 = const() {"value":134217728}
+  bmax:u64 = const() {"value":268435456}
+  p:bool = compare.le(prob,unit)
+  a:bool = compare.le(slope,amax)
+  b:bool = compare.le(bias,bmax)
+  weights:bool = bool.and(a,b)
+  valid:bool = bool.and(p,weights)
+  branch valid rank(prob,slope,bias,unit) refuse()
+block rank(x:u64,y:u64,z:u64,m:u64)
+  xy:u64 = int.mul.checked(x,y)
+  add:u64 = int.mul.checked(z,m)
+  v:u64 = int.add.checked(xy,add)
+  ret(v)
+block refuse()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
