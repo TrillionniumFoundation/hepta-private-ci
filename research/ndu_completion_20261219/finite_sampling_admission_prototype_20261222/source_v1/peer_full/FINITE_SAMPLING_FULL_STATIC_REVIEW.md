@@ -126,3 +126,25 @@ C08 (1,1,0,0,0,0);
 C09 (1,4,4,12,12,0);
 C10 (1,4,4,12,12,2);
 C11 (1,1,0,3,1,0).
+
+Their hand-summed total is (11,22,16,63,57,6). The frozen two accepts and nine designated rejects are consistent. STATIC_CASE_AUDIT.json records each identity, input delta, expected first-error tuple and static justification. These are predictions, not actual test results.
+
+## 6. Work bounds and driver behavior
+
+A completed fixed four-row case requires at most160 rational constructions: 31 per row and36 outside the rows. The fixed rational pairs have at most7 Euclidean remainder steps per gcd. Thus a conservative hand bound is gcd_steps<=1120. Rational comparisons<=98, exports<=210, integer_ops<=2036 and checks<7000 are below the frozen caps. The largest possible checked intermediate magnitude for these fixed values is bounded by19 bits (the final denominator can be512*512). Rejecting cases stop at the listed prefixes. These calculations are static bounds; exact low-level counters remain to be returned by the actual run.
+
+The driver has five initial checks, 29 per case and four final checks, giving328 on its all-expected-return path. Serialization is 4*11+2+1=47, below48. It places the case record before calling the kernel and stores the actual return immediately. It then compares the entire ordered semantic projection and caps, all six exact structural counters, and ranges of all other counters. A designated rejection counts as a passed case only if that full prefix matches.
+
+The eleven expected semantic JSON strings total18112 characters; each is below32768. The bounded extra schema/work/caps/identity fields leave the fixed complete report well below262144. The report check precedes setting passed/complete: those two flags become shorter, and its last check increments327 to328 without increasing decimal width. The report cap is a completion gate, not a mechanism that truncates a failure prefix.
+
+The kernel catches its first failure, preserves completed rows/current row/confidence/composition already built, and leaves both completion flags false. The final flags are set only after all counted exports and the strict gain check. The driver similarly stops at the first unexpected mismatch and preserves the earlier actual returns. There is no retry, replacement case, or automatic cap expansion.
+
+## 7. Limits that remain explicit
+
+1. These eleven cases do not cover every parser/cap branch, the singleton branch, nonzero risk_rep_tv clipping, every negative-value combination, or maximum-width arithmetic. The full static review is not exhaustive testing or native/HIA qualification.
+2. No sampler or empirical confidence event was observed. The counts are synthetic frozen values. An accepted arithmetic output is conditional on external iid, complete-support, representation, operator, legal-lift and budget witnesses.
+3. The profile supports a small adjacent-layer catalogue and one scalar risk column. It does not establish a general DAG controller, continuous NDU solver, learned encoder sufficiency, all-risk feasibility or production global optimality.
+4. BigInt allocation and VM execution are not physical resource measurements. Independent operation caps can reject even if the dimension caps are respected.
+5. Root must invoke the exact pinned kernel/driver/input, preserve all actual counters and errors, and retain any mismatch without editing these expected outcomes.
+
+No source revision is requested by this review. Root can assess the unchanged frozen package for its separately authorized single qualification invocation; this report itself supplies no execution evidence.

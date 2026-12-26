@@ -1,0 +1,458 @@
+{
+  "schema": "hepta.review.finite-sampling.full-static-case-audit.v1",
+  "subject_index": "79d4cf4ed206a6628f020192c7e0179740b23219",
+  "review_status": "source_only_no_candidate_constructed_or_called",
+  "separation_from_prior_F1": {
+    "index": "5a216362dc75b04bce13c32710ada5e62aa99eef",
+    "report": "d32e4c7c29d9454af7f3fd0e0aee2c670605bd8d",
+    "old_scope_unchanged": true
+  },
+  "method": {
+    "full_source_static_inspection": true,
+    "manual_fraction_substitution": true,
+    "frozen_JSON_parsed_as_data": true,
+    "source_and_raw_input_hash_check": true,
+    "kernel_construction": false,
+    "kernel_execution": false,
+    "fixed_driver_execution": false,
+    "model_execution": false,
+    "H": false,
+    "host": false,
+    "ref_mutation": false
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "input_identity": {
+        "id": "C01",
+        "bytes": 2792,
+        "sha256": "11661fa354aa96267b4ca2ab43c0e1b1959286a760b7c065cbbed769ee447cfa",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [],
+      "static_predicted_accepted": true,
+      "static_predicted_first_error": null,
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 4,
+        "rows_completed": 4,
+        "counts_checked": 12,
+        "atoms_checked": 12,
+        "rank_steps": 2
+      },
+      "justification": "All rows pass. Delta0=5/32; Enew0=95/512; Eold0=45/256; gain=7/512.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C02",
+      "input_identity": {
+        "id": "C02",
+        "bytes": 2792,
+        "sha256": "7196a9a13ad6db137fe00e343c0abc17ed6e204355dd00fa6dc982592a1e03ec",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/rows/0/n",
+          "old": "986",
+          "new": "985"
+        },
+        {
+          "path": "/rows/0/counts/0/count",
+          "old": "986",
+          "new": "985"
+        }
+      ],
+      "static_predicted_accepted": false,
+      "static_predicted_first_error": {
+        "code": "ConfidenceSampleSize",
+        "stage": "row_confidence",
+        "row": "r0L",
+        "atom": null
+      },
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 1,
+        "rows_completed": 0,
+        "counts_checked": 3,
+        "atoms_checked": 0,
+        "rank_steps": 0
+      },
+      "justification": "n985 gives lhs19700<rhs19712. Preserve probability/confidence record; no atom budget yet.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C03",
+      "input_identity": {
+        "id": "C03",
+        "bytes": 2792,
+        "sha256": "9ac86e65991f016976d407ccd045e2ab487f7fa4b5d6a3925c47d608e6519f25",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/rows/0/atoms/1/cost",
+          "old": "1",
+          "new": "4"
+        }
+      ],
+      "static_predicted_accepted": false,
+      "static_predicted_first_error": {
+        "code": "PathBudget",
+        "stage": "structural_budget",
+        "row": "r0L",
+        "atom": "a1"
+      },
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 1,
+        "rows_completed": 0,
+        "counts_checked": 3,
+        "atoms_checked": 2,
+        "rank_steps": 0
+      },
+      "justification": "Zero-frequency a1 requires cost4+reserve1=5>remaining4. Preserve a0 and a1 budget records.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C04",
+      "input_identity": {
+        "id": "C04",
+        "bytes": 2793,
+        "sha256": "184ab747b17a72b8268785db1cc38d80238b3d8ea22d94bde00fa49db826d12f",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/rows/0/atoms/0/capital/1",
+          "old": "16",
+          "new": "64"
+        },
+        {
+          "path": "/rows/0/atoms/1/capital/0",
+          "old": "7",
+          "new": "31"
+        },
+        {
+          "path": "/rows/0/atoms/1/capital/1",
+          "old": "16",
+          "new": "64"
+        }
+      ],
+      "static_predicted_accepted": false,
+      "static_predicted_first_error": {
+        "code": "ConditionalRisk",
+        "stage": "conditional_risk",
+        "row": "r0L",
+        "atom": null
+      },
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 1,
+        "rows_completed": 0,
+        "counts_checked": 3,
+        "atoms_checked": 3,
+        "rank_steps": 0
+      },
+      "justification": "Mean=-1/64, span=1/2, buffer=1/32, upper=1/64, parent0; preserve risk/slack before refusal.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C05",
+      "input_identity": {
+        "id": "C05",
+        "bytes": 2793,
+        "sha256": "57d798347c143e7af0306219e7d623017de46ad65bb10d8dff869da60b5594a2",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/rows/0/atoms/0/capital/1",
+          "old": "16",
+          "new": "32"
+        },
+        {
+          "path": "/rows/0/atoms/1/capital/0",
+          "old": "7",
+          "new": "15"
+        },
+        {
+          "path": "/rows/0/atoms/1/capital/1",
+          "old": "16",
+          "new": "32"
+        }
+      ],
+      "static_predicted_accepted": true,
+      "static_predicted_first_error": null,
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 4,
+        "rows_completed": 4,
+        "counts_checked": 12,
+        "atoms_checked": 12,
+        "rank_steps": 2
+      },
+      "justification": "First risk mean=-1/32, buffer1/32 and upper0: equality accepted. Utility gain unchanged7/512.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C06",
+      "input_identity": {
+        "id": "C06",
+        "bytes": 2794,
+        "sha256": "03c6c7d1cb3a93582dc062150b92af5e324bddee9006dadd5541180c6ccc88a6",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/coverage",
+          "old": "bidirectional",
+          "new": "sound_lift_only"
+        }
+      ],
+      "static_predicted_accepted": false,
+      "static_predicted_first_error": {
+        "code": "FullCoverageRequired",
+        "stage": "catalogue",
+        "row": null,
+        "atom": null
+      },
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 0,
+        "rows_completed": 0,
+        "counts_checked": 0,
+        "atoms_checked": 0,
+        "rank_steps": 0
+      },
+      "justification": "sound_lift_only rejected before any row is entered.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C07",
+      "input_identity": {
+        "id": "C07",
+        "bytes": 2793,
+        "sha256": "9a5510708f6559750f4cc4693ddc1ed3a1395e1ece448a4503ba1a8cb6bd3f04",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/rows/0/alias_separation/0",
+          "old": "0",
+          "new": "1"
+        },
+        {
+          "path": "/rows/0/alias_separation/1",
+          "old": "1",
+          "new": "16"
+        }
+      ],
+      "static_predicted_accepted": false,
+      "static_predicted_first_error": {
+        "code": "AliasDefect",
+        "stage": "representation",
+        "row": "r0L",
+        "atom": null
+      },
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 1,
+        "rows_completed": 0,
+        "counts_checked": 3,
+        "atoms_checked": 3,
+        "rank_steps": 0
+      },
+      "justification": "2*d_rep=0<alias_separation1/16. Representation and complete structural budget prefix preserved.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C08",
+      "input_identity": {
+        "id": "C08",
+        "bytes": 2768,
+        "sha256": "0b0a3f081c3b33bef2374fd3f1641619d74db8e32b55a97dc0a7853dfbbc25f9",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/rows/0/counts/2",
+          "removed": true
+        }
+      ],
+      "static_predicted_accepted": false,
+      "static_predicted_first_error": {
+        "code": "CountsAtomSet",
+        "stage": "counts",
+        "row": "r0L",
+        "atom": null
+      },
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 1,
+        "rows_completed": 0,
+        "counts_checked": 0,
+        "atoms_checked": 0,
+        "rank_steps": 0
+      },
+      "justification": "Missing a2 count entry fails length gate; current_row has only id/rank/action and zero counts processed.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C09",
+      "input_identity": {
+        "id": "C09",
+        "bytes": 2793,
+        "sha256": "d5935a753c4a736e70c010ecf7bd2c0f556af5aae611501a82f89287f8f6d1b8",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/delta_budget/1",
+          "old": "64",
+          "new": "128"
+        }
+      ],
+      "static_predicted_accepted": false,
+      "static_predicted_first_error": {
+        "code": "ConfidenceAllocation",
+        "stage": "confidence_sum",
+        "row": null,
+        "atom": null
+      },
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 4,
+        "rows_completed": 4,
+        "counts_checked": 12,
+        "atoms_checked": 12,
+        "rank_steps": 0
+      },
+      "justification": "All four rows complete; sum1/64>budget1/128. Preserve confidence but no composition.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C10",
+      "input_identity": {
+        "id": "C10",
+        "bytes": 2796,
+        "sha256": "1e655a79240c6bb0e566b2dd8602bf2aadcb119787e2c85329017c17440392e8",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/candidate/estimate/0",
+          "old": "3",
+          "new": "185"
+        },
+        {
+          "path": "/candidate/estimate/1",
+          "old": "8",
+          "new": "512"
+        }
+      ],
+      "static_predicted_accepted": false,
+      "static_predicted_first_error": {
+        "code": "GainNotStrict",
+        "stage": "gain",
+        "row": null,
+        "atom": null
+      },
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 4,
+        "rows_completed": 4,
+        "counts_checked": 12,
+        "atoms_checked": 12,
+        "rank_steps": 2
+      },
+      "justification": "Estimate185/512 exactly equals Enew0+Eold0. Full composition preserved with gain0/1.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    },
+    {
+      "id": "C11",
+      "input_identity": {
+        "id": "C11",
+        "bytes": 2792,
+        "sha256": "e0afb1b625cb9fb64cd781fd9d1155f061b1eb90ab59a7677784a0c00dbe26e5",
+        "ASCII": true,
+        "identical_in_input_plan_bindings": true
+      },
+      "input_changes_from_C01": [
+        {
+          "path": "/rows/0/atoms/0/child_rank",
+          "old": 1,
+          "new": 2
+        }
+      ],
+      "static_predicted_accepted": false,
+      "static_predicted_first_error": {
+        "code": "NonAdjacentRank",
+        "stage": "structural_budget",
+        "row": "r0L",
+        "atom": "a0"
+      },
+      "static_predicted_structural_work": {
+        "parses": 1,
+        "rows_entered": 1,
+        "rows_completed": 0,
+        "counts_checked": 3,
+        "atoms_checked": 1,
+        "rank_steps": 0
+      },
+      "justification": "rank0/a0 child_rank2 rejected after first budget record; no layerwise composition.",
+      "static_comparison_with_frozen_semantics": "matches by full-source and frozen-object inspection",
+      "actual": null
+    }
+  ],
+  "static_totals": {
+    "cases": 11,
+    "accepted": 2,
+    "designated_rejected": 9,
+    "structural_work": {
+      "parses": 11,
+      "rows_entered": 22,
+      "rows_completed": 16,
+      "counts_checked": 63,
+      "atoms_checked": 57,
+      "rank_steps": 6
+    }
+  },
+  "static_fixed_normal_path_bounds": {
+    "description": "Hand bounds for these fixed inputs, not measured counters or a shape-cap completion guarantee.",
+    "kernel_rational_ops_upper": 160,
+    "gcd_steps_per_call_upper": 7,
+    "gcd_steps_upper": 1120,
+    "comparisons_upper": 98,
+    "exports_upper": 210,
+    "integer_ops_upper": 2036,
+    "checks_strict_upper": 7000,
+    "magnitude_bits_upper": 19,
+    "derivation": {
+      "rational": "4*31+36=160",
+      "gcd": "at most7 steps on each fixed normalized ratio; scaling both gcd arguments does not change its steps",
+      "integer_ops": "1120 gcd mods +320 reduction divs +348 other rational ops +196 comparison products +52 count/S7/budget ops",
+      "checks": "at most7 per rational and3 per gcd step plus bounded fixed parsing/structure and arithmetic checks"
+    },
+    "driver_checks": 328,
+    "driver_json_serializations": 47,
