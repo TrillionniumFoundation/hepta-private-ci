@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.uji2.root-acquisition-acceptance.v1",
+  "status": "OFFICIAL_ARCHIVE_IDENTITY_OBSERVED_AND_ACCEPTED_FOR_DATA_PREPARATION",
+  "H": {
+    "job_id": "1a2b293cdff-d253-2fc2b",
+    "request_digest": "f12ba038f8d9edd5670421da7a0d2a97f0b0236bb72f8148523942315749fd7f",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal": true,
+    "stdout_bytes": 1049,
+    "stderr_bytes": 0,
+    "dual_EOF": true
+  },
+  "source_publication": "1f69841ea7ba93fc3f8077114ae6063afbca1064",
+  "dispatch_publication": "e456ca21f9486c94b674dcf0a3ccc24a045c0185",
+  "source_before_after_equal": true,
+  "source_pin": {
+    "bytes": 16325,
+    "sha256": "b646b9c92bea457c92955edcc4dbbc4b633d2764d314a27cc50ea50541fbd73d"
+  },
+  "whole_Root_transport_and_SHA": {
+    "RESULT": {
+      "bytes": 3652,
+      "sha256": "23376e57ed1d5542ea5466af0ea0b9fe098d7e5867ac266b04c1da913251f25c"
+    },
+    "OFFICIAL_PAGE": {
+      "bytes": 93546,
+      "sha256": "6ff89df261b1a0497cf8730fa0512be707811199447bf4e1ccf27217282676c4"
+    },
+    "ZIP": {
+      "bytes": 2304811,
+      "sha256": "0881b522911b99d9922820289441b50fd3d307f71cd7f9cc70e86872424a5f90"
+    }
+  },
+  "archive_identity_kind": "observed identity from complete official HTTPS page-linked response; no preexisting independently expected ZIP pin",
+  "official_page": "https://archive.ics.uci.edu/dataset/177/uji%2Bpen%2Bcharacters%2Bversion%2B2",
+  "archive_url": "https://archive.ics.uci.edu/static/public/177/uji+pen+characters+version+2.zip",
+  "exact_two_members": {
+    "uji2.names": {
+      "bytes": 11793,
+      "sha256": "8db9c52ba48511134a6ca18c18e656e359af2d6b25a74505f46aa69901d75729"
+    },
+    "ujipenchars2.txt": {
+      "bytes": 7125974,
+      "sha256": "cc56f72f8477e763dd06a44746ba05a679e9232468aac93b3a7aad46a0300d61"
+    }
+  },
+  "member_verification": "Frozen executed acquisition source bounded expansion with exact names, sizes, CRC, EOF and full SHA; raw member payloads not separately extracted or evaluated by Root",
+  "elapsed_ns_before_RESULT": 22959159441,
+  "application_IO_after_RESULT": {
+    "expanded_bytes": 7137767,
+    "fsync_calls": 8,
+    "local_read_attempts": 5,
+    "local_read_calls": 5,
+    "local_requested_bytes": 2434664,
+    "local_reserved_bytes": 2434664,
+    "local_returned_bytes": 2434659,
+    "member_read_calls": 4,
+    "member_read_reservations": 4,
+    "member_requested_bytes": 7137771,
+    "member_reserved_bytes": 7137771,
+    "mkdir_calls": 2,
+    "network_attempts": 2,
+    "network_requested_bytes": 2621440,
+    "network_returned_bytes": 2398357,
+    "page_anchors": 32,
+    "page_reads": 3,
+    "write_attempts": 3,
+    "write_reserved_bytes": 2402009,
+    "write_returned_bytes": 2402009,
+    "zip_reads": 37
+  },
+  "converter_calls": 0,
+  "samples_selected": 0,
+  "model_calls": 0,
+  "fit_calls": 0,
+  "scientific_evaluation_authorized": false,
+  "next": "Fixed data-only full roster, preprocessing and collision audit; separately frozen fixed48 comparison required before external model evaluation.",
+  "scope": "Acquisition success is not conversion, data qualification, independence, calibration or generalization success."
+}
