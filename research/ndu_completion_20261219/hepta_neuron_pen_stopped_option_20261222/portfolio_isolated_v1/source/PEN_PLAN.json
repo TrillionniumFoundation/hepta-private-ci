@@ -1438,3 +1438,246 @@
     "dp_slots": 80,
     "dp_states": 72,
     "dp_terminals": 18,
+    "dp_backups": 104,
+    "dp_products": 28,
+    "dp_subtractions": 104,
+    "dp_halvings": 4,
+    "dp_value_comparisons": 50,
+    "original_model_loads": 2,
+    "projection_mutant_loads": 1,
+    "softplus_entries": 144,
+    "softplus_exp_upper": 144,
+    "softplus_ln1p_upper": 144,
+    "portfolio_start_calls": 5,
+    "portfolio_start_success": 3,
+    "portfolio_start_rejected": 2,
+    "portfolio_step_invocations": 46,
+    "portfolio_recorded_attempts": 45,
+    "portfolio_admitted": 7,
+    "portfolio_settled": 7,
+    "portfolio_internal_child_views": 20,
+    "portfolio_point_completed": 2,
+    "portfolio_partial_projection_points": 1,
+    "portfolio_heads": 4,
+    "paid_reference_begins": 4,
+    "paid_reference_completed_points": 2,
+    "paid_reference_heads": 4,
+    "total_child_begins": 10,
+    "total_completed_points": 4,
+    "total_partial_points": 1,
+    "total_heads": 8,
+    "exact_operation_counts_except_hit": [
+      10,
+      10,
+      97,
+      192,
+      192,
+      96,
+      null,
+      null,
+      null,
+      3840,
+      192,
+      97,
+      96,
+      4,
+      384
+    ],
+    "hit_ln_exp_expm1_upper_each": 96,
+    "old_predict_calls": 0,
+    "full_trace_calls": 0,
+    "label_reads_by_policy": 0,
+    "heads_in_DP": 0,
+    "source_only_not_measured": true,
+    "scope": "named numerical operations; control/IO/validation/load/hash and wall time are additional"
+  },
+  "scope": "Three fixed joint-portfolio tests only. Two paused PEN point processes with shared operation-vector accounting; original model/raw fixtures, no policy label read. Synthetic count-table utilities and exact affine recursion only. No original point/trace test replay; four explicitly paid point-session reference endpoints are part of the new second test. Real task utility and physical overhead/price remain unknown. Root separately runs the unchanged JS oracle and compares all forty integer rows after accepted native execution.",
+  "isolation_parent": {
+    "index": "2d14f0eb0d8b0f72e1dbd74c8360604c0edac394",
+    "source_publication": null,
+    "actual": null
+  },
+  "source_delta": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "before": {
+        "bytes": 17085,
+        "sha256": "119da84cb602480b789043c3df5db4834f80ec1211dfe100fcc6d28c0241a2aa",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 17146,
+        "sha256": "3c97712b113a92f68b16460d9ef28b1722cd220713483f4096c7e3e52475cf36",
+        "mode": "100644"
+      },
+      "source_blob": "440097e5b6f048dd55655eda80260fbd4a897c81"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio.rs",
+      "before": null,
+      "after": {
+        "bytes": 11860,
+        "sha256": "fa3a3f8c59795a2fff108af50872c39bccee7de77033a6208ed0d4f2497ac56b",
+        "mode": "100644"
+      },
+      "source_blob": "ac26a4f90343f55a19e6464cd8050efc78c16121"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio_dp.rs",
+      "before": null,
+      "after": {
+        "bytes": 7698,
+        "sha256": "d534c3f3387bb42d212c558c364d7f251ee86c3d096e0b090a0ad9300a5e3edf",
+        "mode": "100644"
+      },
+      "source_blob": "f9c5671c6a705e5f71a3a83cbf9b8b78639523d2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "before": {
+        "bytes": 17755,
+        "sha256": "d4db15da07868e148c13172b79d119ad3a3a4b0b4a88af9675b0b70683bb4377",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 18502,
+        "sha256": "ef526e1b62a3f3ec326a221d1866c6b8cf930035567210447d2f8bbe6428f855",
+        "mode": "100644"
+      },
+      "source_blob": "b5ef3fb1cf6f55b463bd58109987f987314d045a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_portfolio.rs",
+      "before": null,
+      "after": {
+        "bytes": 12172,
+        "sha256": "385a0eaea7b7fda6c814d6d110a7bbe5efdd6cf04ffbfdff87088fab46b0fcf9",
+        "mode": "100644"
+      },
+      "source_blob": "77e83ce29c8834004b801d5013cafbdd1b3b5677"
+    }
+  ],
+  "negative_models": {
+    "projection": {
+      "bytes": 10664,
+      "sha256": "e986f7a304a38b757172042d6a727d13170f107df199e388c32a1ef33d230c8b"
+    }
+  },
+  "portfolio_source_plan": {
+    "blob_sha": "0b484e44d3d75d59245a4114ba7cb63ff91de0f7",
+    "bytes": 11879,
+    "sha256": "f8c5a6159b15323cc9dbe1b41a2c94af5e2bdd867aa2e35fa8db5fc0c324b06e"
+  },
+  "point_parent": {
+    "output_root": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1",
+    "source_index": "1477295478a6829dcff3fc0633903ab320160ea8",
+    "runner_index": "2d14f0eb0d8b0f72e1dbd74c8360604c0edac394",
+    "source_freeze": {
+      "bytes": 10449,
+      "sha256": "24c4ea48709f58eb043a3289a157eaf0d491af9a4ce3eaf2067fbe1950b6bed7"
+    },
+    "exact_names": [
+      "point_full_eight_rows_preserve_words",
+      "point_early_emit_retains_prefix_and_stops_work",
+      "point_budget_rejections_and_failed_head_preserve_account"
+    ],
+    "lock_pin": {
+      "bytes": 5811,
+      "sha256": "817c3697cdb69e797a7780adec0e9b214e938bf56657f1b7ad7b3ab75de2cebc",
+      "mode": "100644"
+    },
+    "root_cargo_pin": {
+      "bytes": 1767,
+      "sha256": "3cfaf8392eb85c9162b2c1e02e1c8e4a081f292596d5f0f066f7eac68a2cdc1a",
+      "mode": "100644"
+    },
+    "future_result": null,
+    "future_manifest": null,
+    "future_authority": null,
+    "future_H": null,
+    "future_publication": null,
+    "actual_binding_location": "Only Root-approved AUTH.point_parent after full accepted original point execution. Five actual fields are null in this source template; admission rejects missing or non-success values.",
+    "full_files_consumed": [
+      "RESULT.json",
+      "OUTPUT_MANIFEST.json"
+    ],
+    "file_cap_each_bytes": 6291456,
+    "other_parent_outputs": "Root accepts original raw test/Owner evidence and source/compiler/artifact closure independently. This stage reads the two whole parent files and does not replay the original tests."
+  },
+  "output_records": {
+    "count": 3,
+    "line_bytes_cap": 65536,
+    "test_stdout_bytes_cap": 1048576,
+    "test_lines_cap": 256,
+    "schemas": [
+      "hepta.pen-portfolio.dp-rows.v1",
+      "hepta.pen-portfolio.real-prefix.v1",
+      "hepta.pen-portfolio.failure-prefix.v1"
+    ],
+    "dp_rows": 40,
+    "complete_action_words": 88,
+    "file": "PORTFOLIO_RECORDS.json",
+    "Root_JS_oracle_comparison": null,
+    "parser_scope": "structural completeness plus fixed word/prefix assertions, not a new DP oracle"
+  },
+  "independent_oracle": {
+    "source": {
+      "name": "pen_portfolio_exact_oracle.js",
+      "blob": "557ec98c00d0a8b81b949a15af91099d36b2c273",
+      "bytes": 4469,
+      "sha256": "e73f92862ad12480e15b0a2a7bb5653caf52306ffd6f920181d6cf4c4fe44a96",
+      "lines": 92
+    },
+    "arithmetic_blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+    "entry": "runPenPortfolioExactOracleV1(makeNduRationalV1)",
+    "comparison_source": "compare_pen_portfolio_rows.js",
+    "comparison_entry": "comparePenPortfolioRowsV1(rust_dp_record, fixed_js_oracle_result)",
+    "native_import_or_execution": false,
+    "work": {
+      "state_roots": 40,
+      "visits": 186,
+      "terminal_words": 88,
+      "backward_actions": 172,
+      "probe_backward_actions": 12,
+      "assertions": 15
+    },
+    "caps": {
+      "state_roots": 40,
+      "visits": 4096,
+      "terminal_words": 88,
+      "backward_actions": 352,
+      "probe_backward_actions": 12,
+      "assertions": 15,
+      "integer_ops": 200000,
+      "gcd_steps": 100000,
+      "rational_ops": 10000,
+      "comparisons": 2000,
+      "input_rationals": 128,
+      "states": 64,
+      "actions": 512,
+      "atoms": 512,
+      "policies": 128,
+      "integer_bits": 4096
+    },
+    "comparison_limits": {
+      "rows": 40,
+      "field_groups": 280,
+      "scalar_values": 320
+    },
+    "native_pass_is_JS_comparison": false,
+    "actual": null,
+    "comparison_pin": {
+      "name": "compare_pen_portfolio_rows.js",
+      "blob": "569e7673382c6fb844c0640d0db0e4ee244d7d26",
+      "bytes": 3267,
+      "sha256": "ddd49822baea23b2f288b38b9322391570b89aaaaee9605b092e870ec044bde4",
+      "lines": 58,
+      "complete_readback": true
+    },
+    "arithmetic_pin": {
+      "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f"
+    }
+  }
+}
