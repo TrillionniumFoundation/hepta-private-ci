@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v8 solvency_test
+exports(solvency_step)
+fn solvency_step(value:u64,signal:u64,den:u64,bound:u64) -> (u64) effects(trap) entry(entry)
+block entry(value:u64,signal:u64,den:u64,bound:u64)
+  floor:u64 = const() {"value":16777216}
+  limit:u64 = const() {"value":8796093022208}
+  lo:u64 = const() {"value":1920}
+  hi:u64 = const() {"value":65536}
+  end:u64 = const() {"value":4352}
+  a:bool = compare.ge(bound,floor)
+  b:bool = compare.le(bound,limit)
+  c:bool = compare.le(value,bound)
+  d:bool = compare.le(signal,end)
+  e:bool = compare.ge(den,lo)
+  f:bool = compare.le(den,hi)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abcd,ef)
+  branch valid confirm(value,signal,den,bound) invalid()
+block confirm(word:u64,gain:u64,q:u64,cap:u64)
+  offset:u64 = const() {"value":2176}
+  full:u64 = int.add.checked(q,gain)
+  allowed:bool = compare.ge(full,offset)
+  branch allowed update(word,full,q,offset,cap) invalid()
+block update(old:u64,total:u64,divisor:u64,bias:u64,threshold:u64)
+  factor:u64 = int.sub.checked(total,bias)
+  scaled:u64 = int.mul.checked(old,factor)
+  raw:u64 = int.div.checked(scaled,divisor)
+  hit:bool = compare.ge(raw,threshold)
+  previous:bool = compare.eq(old,threshold)
+  done:bool = bool.or(hit,previous)
+  out:u64 = select(done,threshold,raw)
+  ret(out)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
