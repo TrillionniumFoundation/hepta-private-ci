@@ -49,7 +49,19 @@ def measure(binary,archive,native,mode,strict,probe=None):
                 elapsed = now()-then
                 child = usage()-cpu
                 after = snapshot()
-                require(p.returncode==0 and b"1 passed" in p.stdout,f"slot {slot} exit {p.returncode}")
+                if p.returncode or b"1 passed" not in p.stdout:
+                    # Retain only a bounded classification; never expose host logs in receipts.
+                    import re
+                    err = p.stdout+b"\n"+p.stderr
+                    tags = [s for s in ("timed out","timeout","database","disk","permission denied",
+                                        "too many open files","stack overflow","no space left","panic",
+                                        "connection reset","broken pipe","assertion","deadline","not found")
+                            if s.encode() in err.lower()]
+                    where = re.findall(rb"([a-zA-Z0-9_]+\.rs:\d+:\d+)",err)
+                    print(json.dumps(dict(slot=slot,exit=p.returncode,sha=sha256(err).hexdigest(),
+                                          elapsed_ns=elapsed,completed=len(results),matches=tags,
+                                          locations=[z.decode() for z in where[:5]])),file=sys.stderr)
+                    raise ValueError(f"slot {slot} exit {p.returncode}")
                 def difference(k):
                     return after["cpu"][k]-before["cpu"][k] if "cpu" in before else None
                 results.append(dict(slot=slot,available_ns=elapsed,child_ns=child,scope_us=difference("usage_usec"),
