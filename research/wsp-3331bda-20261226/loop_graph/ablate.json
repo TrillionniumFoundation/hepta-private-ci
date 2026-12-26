@@ -1,0 +1,713 @@
+{
+  "seed": 301796851,
+  "source": {
+    "ablate.py": "347e8bdc0a5282452d929be3c8f03b93ddd282d4ff6dd72ec02bfaf0e11aee73",
+    "dense.py": "a4a49481aa514d67e08fbf6b2464aa78ad7450549a1bfad24b76c57690a19087",
+    "source.py": "56cfe0ba4ad35a28a8e344aa0cd8e8f341b5b295d62b2f23637792aa96f03838"
+  },
+  "tasks": {
+    "chains": {
+      "changes": {
+        "erase_address": {
+          "correct": 6,
+          "digest": "be41ff92410245bfc0ef516d4dc57c9d3125e5328545d09e2711c6831575d6c9",
+          "first_miss": {
+            "correct": 1,
+            "got": 9,
+            "index": 1
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ]
+        },
+        "erase_delta": {
+          "correct": 1,
+          "digest": "32a9b2ac0727e2fc0ecb6ce4b0327612f2f762b5594cf93e99f290622bb53a56",
+          "first_miss": {
+            "correct": 0,
+            "got": 7,
+            "index": 0
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ]
+        },
+        "erase_literal": {
+          "correct": 7,
+          "digest": "8a6d1f695edbb1cff338a9cb952b8cc444795e8e29ef2cfe8e2e7f7d90abeb66",
+          "first_miss": {
+            "correct": 1,
+            "got": 0,
+            "index": 1
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            14,
+            15,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ]
+        },
+        "erase_resolved": {
+          "correct": 6,
+          "digest": "c0f17be733e87a69acba2afd4b104aebaca60419ad08536307fcf9471090533a",
+          "first_miss": {
+            "correct": 1,
+            "got": 0,
+            "index": 1
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ]
+        },
+        "erase_value_read": {
+          "correct": 6,
+          "digest": "c0f17be733e87a69acba2afd4b104aebaca60419ad08536307fcf9471090533a",
+          "first_miss": {
+            "correct": 1,
+            "got": 0,
+            "index": 1
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ]
+        },
+        "half_delta": {
+          "correct": 1,
+          "digest": "b8b147e3ff3a4043b4d709a4c4d6563e9fbb889c6a3ad1ac22a7174abd3b097f",
+          "first_miss": {
+            "correct": 0,
+            "got": 3,
+            "index": 0
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ]
+        },
+        "reverse_delta": {
+          "correct": 0,
+          "digest": "b3e8426d8cbefdc652413c20d34a01b9c650d9754d5c006454cf660615231c2e",
+          "first_miss": {
+            "correct": 0,
+            "got": 14,
+            "index": 0
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "input_digest": "7167fe0ec8e43bea3afc32327a395add5f2fb45742e7f8009a60e43cb4166962",
+      "precision": {
+        "bf16": {
+          "correct": 13,
+          "digest": "a5b89f616f096a2e507be2346638353c8702ce093d0b6bffcab41e5c02a12a3d",
+          "first_miss": {
+            "correct": 32,
+            "got": 31,
+            "index": 7
+          },
+          "invalid_storage": false,
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            7,
+            9,
+            10,
+            13,
+            14,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ]
+        },
+        "f16": {
+          "correct": 0,
+          "digest": "b9c46b1f8f454869e6267877ad8bd658c716b3e0b045b224f19a48c74a5d0b21",
+          "first_miss": {
+            "correct": 0,
+            "got": null,
+            "index": 0
+          },
+          "invalid_storage": false,
+          "n": 24,
+          "nonfinite": 24,
+          "wrong_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        "f32": {
+          "correct": 24,
+          "digest": "65c90a041809c9b2853f1249cf8cf3aa9ecb5adf1f78186a3946014c716d2b68",
+          "first_miss": null,
+          "invalid_storage": false,
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": []
+        },
+        "f64": {
+          "correct": 24,
+          "digest": "65c90a041809c9b2853f1249cf8cf3aa9ecb5adf1f78186a3946014c716d2b68",
+          "first_miss": null,
+          "invalid_storage": false,
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": []
+        },
+        "store16": {
+          "correct": 12,
+          "digest": "4f7ecba719cb3e1b134f830d5c09981b24076403096a1f08b0aa6c9dbedfbd1d",
+          "first_miss": {
+            "correct": 99,
+            "got": 98,
+            "index": 2
+          },
+          "invalid_storage": false,
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            2,
+            6,
+            10,
+            11,
+            14,
+            15,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "reference": {
+        "correct": 24,
+        "digest": "65c90a041809c9b2853f1249cf8cf3aa9ecb5adf1f78186a3946014c716d2b68",
+        "first_miss": null,
+        "n": 24,
+        "nonfinite": 0,
+        "wrong_indices": []
+      }
+    },
+    "graph": {
+      "changes": {
+        "erase_address": {
+          "correct": 9,
+          "digest": "4dbd5cee98543f099ebf9441f700452c65c346c70a00e6ebfa932bfc350402f7",
+          "first_miss": {
+            "correct": 64,
+            "got": 1,
+            "index": 1
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            1,
+            4,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            22
+          ]
+        },
+        "erase_flag_read": {
+          "correct": 9,
+          "digest": "c08d894c7fb4706869fc5d8a479f1a53521a45ba6b7118b6c40225b13331eb14",
+          "first_miss": {
+            "correct": 1,
+            "got": 64,
+            "index": 0
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            16,
+            18,
+            19,
+            20,
+            22
+          ]
+        },
+        "erase_freeze": {
+          "correct": 9,
+          "digest": "02e61d643fdfbf13873a98c8b771eb06f88a9f07c353e5c06ced304abc47d89a",
+          "first_miss": {
+            "correct": 1,
+            "got": 0,
+            "index": 0
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            16,
+            18,
+            19,
+            20,
+            22
+          ]
+        },
+        "erase_increment": {
+          "correct": 24,
+          "digest": "b10c88e402909633909413245c24a6e089200cf2f83cb849c536f34918c8f83b",
+          "first_miss": null,
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": []
+        },
+        "erase_query_source": {
+          "correct": 9,
+          "digest": "2e4f4bae53bc8d4f3fca37f3eb437967fadf978b95e621bb9d8bc36e07dcf739",
+          "first_miss": {
+            "correct": 1,
+            "got": 64,
+            "index": 0
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            16,
+            18,
+            19,
+            20,
+            22
+          ]
+        },
+        "erase_reach_message": {
+          "correct": 9,
+          "digest": "c08d894c7fb4706869fc5d8a479f1a53521a45ba6b7118b6c40225b13331eb14",
+          "first_miss": {
+            "correct": 1,
+            "got": 64,
+            "index": 0
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            16,
+            18,
+            19,
+            20,
+            22
+          ]
+        },
+        "half_freeze": {
+          "correct": 9,
+          "digest": "cdb143f3798c680c866140fc5ddcea575e295ae02a93712224b040c108912e8a",
+          "first_miss": {
+            "correct": 1,
+            "got": 0,
+            "index": 0
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            16,
+            18,
+            19,
+            20,
+            22
+          ]
+        },
+        "reverse_freeze": {
+          "correct": 9,
+          "digest": "02e61d643fdfbf13873a98c8b771eb06f88a9f07c353e5c06ced304abc47d89a",
+          "first_miss": {
+            "correct": 1,
+            "got": 0,
+            "index": 0
+          },
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            16,
+            18,
+            19,
+            20,
+            22
+          ]
+        }
+      },
+      "input_digest": "614dd8bc95db5e2768f8525f4b3531cd855f350360344006e88a8c105fe4a216",
+      "precision": {
+        "bf16": {
+          "correct": 9,
+          "digest": "c08d894c7fb4706869fc5d8a479f1a53521a45ba6b7118b6c40225b13331eb14",
+          "first_miss": {
+            "correct": 1,
+            "got": 64,
+            "index": 0
+          },
+          "invalid_storage": false,
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            16,
+            18,
+            19,
+            20,
+            22
+          ]
+        },
+        "f16": {
+          "correct": 0,
+          "digest": "b9c46b1f8f454869e6267877ad8bd658c716b3e0b045b224f19a48c74a5d0b21",
+          "first_miss": {
+            "correct": 1,
+            "got": null,
+            "index": 0
+          },
+          "invalid_storage": true,
+          "n": 24,
+          "nonfinite": 24,
+          "wrong_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        "f32": {
+          "correct": 24,
+          "digest": "b10c88e402909633909413245c24a6e089200cf2f83cb849c536f34918c8f83b",
+          "first_miss": null,
+          "invalid_storage": false,
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": []
+        },
+        "f64": {
+          "correct": 24,
+          "digest": "b10c88e402909633909413245c24a6e089200cf2f83cb849c536f34918c8f83b",
+          "first_miss": null,
+          "invalid_storage": false,
+          "n": 24,
+          "nonfinite": 0,
+          "wrong_indices": []
+        },
+        "store16": {
+          "correct": 0,
+          "digest": "b9c46b1f8f454869e6267877ad8bd658c716b3e0b045b224f19a48c74a5d0b21",
+          "first_miss": {
+            "correct": 1,
+            "got": null,
+            "index": 0
+          },
+          "invalid_storage": true,
+          "n": 24,
+          "nonfinite": 24,
+          "wrong_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "reference": {
+        "correct": 24,
+        "digest": "b10c88e402909633909413245c24a6e089200cf2f83cb849c536f34918c8f83b",
+        "first_miss": null,
+        "n": 24,
+        "nonfinite": 0,
+        "wrong_indices": []
+      }
+    }
+  },
+  "verified": {
+    "networks/chains.json": "cd89ec83666160ff7349c7d42a49d068f13195deeb085aa727d2d2445cefc598",
+    "networks/chains.npz": "b0e3b3fd818b6b2d6311d6513cb70b6f9b93a459204e047fde54e0f53692f567",
+    "networks/graph.json": "1e300c3f5b86776b0c3ba2bf9fd2117e52c1ecbcb483c2b611c2f045b26f0244",
+    "networks/graph.npz": "f1eba36fb1a2cf1f628e386e6ee9782da36faf6045fbabba84956e1e4b0f2603",
+    "run.py": "60e7d08c0af32049b94c259d2c6ca1ee1986b5edefe8f9ba044756812b61c3af"
+  }
+}
