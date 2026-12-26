@@ -58,7 +58,7 @@ def checkpoint(root, name):
 
 def record(root, name, train, meta, const, law, cut):
     model, spec = checkpoint(root, name)
-    if spec["train"] != meta or spec["thresholds"] != cut:
+    if spec["train"] != json.loads(tr.dumps(meta)) or spec["thresholds"] != cut:
         raise ValueError("roster or data changed")
     arm = spec[name[-1]]
     hist = arm["history"]
@@ -127,7 +127,10 @@ def verified(root, bank, lockfile):
     ):
         raise ValueError("different lock or version")
     train, meta = read(root, bank, "train")
-    if lock["train"] != meta or rv.thresholds(train) != lock["cut"]:
+    if (
+        lock["train"] != json.loads(tr.dumps(meta))
+        or rv.thresholds(train) != lock["cut"]
+    ):
         raise ValueError("changed training inputs")
     for k, v in lock["rules"].items():
         model, spec = checkpoint(root, k)
