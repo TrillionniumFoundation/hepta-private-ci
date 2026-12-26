@@ -282,3 +282,6 @@ fn v2_process_loss_retains_original_input_and_uncertain_slot() {
 
 #[path = "native_prepared_input_v2_checkpoint_tests.rs"]
 mod compaction;
+
+#[path = "native_inline_checkpoint_tests.rs"]
+mod legacy_inline;

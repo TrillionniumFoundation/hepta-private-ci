@@ -95,6 +95,10 @@ pub(super) fn read(
             generation.replay_checkpoint(json)?;
         } else if let Some(json) = line.strip_prefix(generation::JOURNAL_PREFIX) {
             generation.replay(json)?;
+        } else if let Some(json) = line.strip_prefix(native::CHECKPOINT_PREFIX) {
+            native.replay_checkpoint(json)?;
+        } else if let Some(json) = line.strip_prefix(native::LEGACY_CHECKPOINT_PREFIX) {
+            native.replay_legacy_checkpoint(json)?;
         } else if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
             native.replay(json)?;
         } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {

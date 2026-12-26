@@ -17,6 +17,10 @@ pub use prepared_input_v2::NativeIntelligenceInputBindingV2;
 pub use prepared_input_v2::NativePreparedInputV2;
 pub use prepared_input_v2::NativeRunSnapshotV2;
 
+#[path = "native_checkpoint.rs"]
+mod checkpoint;
+use checkpoint::legacy_journal_lines;
+
 include!("native_control_v2_types.rs");
 include!("native_liability.rs");
 include!("native_control_v2_control_a.rs");

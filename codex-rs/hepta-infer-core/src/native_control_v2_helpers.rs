@@ -336,20 +336,6 @@ fn sha256_hex(domain: &[u8], payload: &[u8]) -> String {
     format!("{:x}", hash.finalize())
 }
 
-fn legacy_journal_lines(bytes: &[u8]) -> Result<Vec<u8>, Error> {
-    let mut output = Vec::new();
-    for line in bytes.split_inclusive(|byte| *byte == b'\n') {
-        if !line.ends_with(b"\n") {
-            return Err(Error::CorruptJournal("incomplete line"));
-        }
-        let content = &line[..line.len() - 1];
-        if !content.starts_with(JOURNAL_PREFIX.as_bytes()) {
-            output.extend_from_slice(line);
-        }
-    }
-    Ok(output)
-}
-
 fn absolute_parent(path: &Path) -> Result<PathBuf, Error> {
     let parent = path
         .parent()

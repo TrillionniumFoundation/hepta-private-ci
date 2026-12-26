@@ -28,6 +28,8 @@ use super::validate_digest;
 use super::validate_identity;
 
 pub(super) const JOURNAL_PREFIX: &str = "native-v1|";
+pub(super) const CHECKPOINT_PREFIX: &str = "native-checkpoint-v2|";
+pub(super) const LEGACY_CHECKPOINT_PREFIX: &str = "native-checkpoint-v1|";
 const CHECKPOINT_SCHEMA_VERSION: u32 = 1;
 const MAX_CHECKPOINT_BYTES: u64 = super::MAX_JOURNAL_BYTES;
 const COMPACTION_HEADROOM_BYTES: u64 = 2 * super::MAX_JOURNAL_LINE_BYTES as u64;
