@@ -1,0 +1,38 @@
+{
+  "schema": "hepta-visible-ce-budget-mathematical-revision-v2",
+  "status": "before_root_publication_static_revision_only",
+  "old_theory": {
+    "bytes": 23244,
+    "sha256": "404865f14cd97aaf54c4308863a8cd2e86a89ac8cdce558d1b47015eda4b4bcf"
+  },
+  "new_theory": {
+    "bytes": 24254,
+    "sha256": "5cf07d46cce5fbd3ea5ae628b5ce188282733a854bea12837f2734bc116e098d"
+  },
+  "old_manifest_sha256": "59217f36906d84d64687b87584f4d2197c4e5b0a703eec751add705cd4250b54",
+  "exact_replacements": [
+    {
+      "section": "6.3 tilted hidden-cost update",
+      "before": "若未来条件核由 \\((h,y)\\) 充分决定，当前费用也由 \\((h,a,y,e)\\) 决定，则观测 \\(e\\) 后以真实 \\(p_e>0\\) 归一的更新为",
+      "after": "令 \\(K(e\\mid h,a,y)=P(e\\mid h,a,y)\\)，当前费用由 \\((h,a,y,e)\\) 决定。还须明确要求加权条件分解\n\\[\n\\mathbb E[e^{\\eta C_{\\rm past}}\\mathbf1\\{e\\}\\mid h,y,a]\n=\\mathbb E[e^{\\eta C_{\\rm past}}\\mid h,y]K(e\\mid h,a,y).\n\\]\n这在 \\(C_{\\rm past}\\) 已由 \\((h,y)\\) 确定，或未来事件对未记录的过去费用随机性条件独立时成立；只有普通条件核 \\(K\\) 的存在本身不够。否则需要扩充隐藏状态或联合矩。满足该条件时，观测 \\(e\\) 后以真实 \\(p_e>0\\) 归一的更新为"
+    },
+    {
+      "section": "8.1 initial information and global budget",
+      "before": "给定策略的可行性仍是 \\(M_0\\le B\\)。对带松弛的预算证书，可使用非负 càdlàg class-D 超鞅 \\(Dq\\) 与终端条件支配；有界停止和可选抽样给出充分性。反向用(15)并按 stage247 的归一化有界填充法满足指定根预算。不能用未核可积性的局部超鞅或违反预算上下界的随意加常数代替。终端仍是条件指数矩，不要求隐藏评分在 \\(\\mathcal F_\\tau\\) 中可见。",
+      "after": "先以初始上下文揭示之前的平凡根 \\(\\mathcal F_0\\) 为起点，此时 \\(M_0=\\mathbb EZ\\) 是确定数，可行性是 \\(M_0\\le B\\)。若 \\(\\mathcal F_0\\) 已非平凡，则全局门是 \\(\\mathbb E M_0\\le B\\)，而逐样本要求 \\(M_0\\le B\\) a.s. 一般更强。与原全局门等价的初始分配是：允许选择 \\(\\mathcal F_0\\) 可测的 \\(B_0\\)，满足 \\(M_0\\le B_0\\) 和 \\(\\mathbb E B_0\\le B\\)，并置 \\(q_0=B_0/D_0\\)；必要性可直接取 \\(B_0=M_0\\)。这就是§3.2的可见上下文分配。给定一个已指定的 \\(B_0\\) 后，条件重启当然要求对应的条件门，而不能重新使用全局常数 \\(B\\)。\n\n对带松弛的预算证书，可使用非负 càdlàg class-D 超鞅 \\(Dq\\) 与终端条件支配；有界停止和可选抽样给出充分性。反向用(15)并按 stage247 的归一化有界填充法满足合法范围内的指定条件根预算。不能用未核可积性的局部超鞅或违反预算上下界的随意加常数代替。终端仍是条件指数矩，不要求隐藏评分在 \\(\\mathcal F_\\tau\\) 中可见。"
+    }
+  ],
+  "verification": "Each before-string occurs exactly once; applying only these two replacements produced the v2 text. No numeric/module/science execution.",
+  "unchanged_scope": [
+    "Finite-tree deterministic fee recursion and both feasibility directions",
+    "Stopping conditional moment and seven analytic counterexamples",
+    "Monotone/pasting/attainment Bellman hypotheses",
+    "Current main signal provenance and no-law-selector boundary"
+  ],
+  "other_document_changes": [
+    "Source audit appends the narrow findings and scope.",
+    "Bindings add the narrow consultation and v2 theory identity."
+  ],
+  "old_draft_preserved": true,
+  "scientific_runs": 0
+}

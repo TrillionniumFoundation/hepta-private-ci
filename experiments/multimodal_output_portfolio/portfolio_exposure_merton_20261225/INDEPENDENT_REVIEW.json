@@ -1,0 +1,90 @@
+{
+  "schema": "hepta-portfolio-exposure-merton-independent-static-review-v1",
+  "status": "no_blocking_mathematical_error_found_within_declared_conditions",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "inputs": [
+    {
+      "role": "theory",
+      "git_blob": "d3058db807b6af8b72fd9b6debadb4a14a6d4d1b",
+      "utf8_bytes": 17275,
+      "full_text_read": true
+    },
+    {
+      "role": "provenance",
+      "git_blob": "cfe7ebb71edf60fbeaff4d83d9dffb114ca4bd5f",
+      "utf8_bytes": 1587,
+      "full_text_read": true
+    }
+  ],
+  "source_review_scope": "Complete two supplied texts. Formula and stated-domain review; no new audit of the two upstream native_joint/allocation source files or their experimental originals is claimed.",
+  "checks": [
+    {
+      "topic": "Simultaneous fixed-law CE Hessian",
+      "result": "passed_static",
+      "evidence": "With deterministic convex C2 fee, bounded R or the stated differentiation domination, grad J=E_alpha[R]-grad c and Hess J=-eta Cov_alpha(R)-Hess c. Fee sign, mixed covariance entries, concavity, compact-set attainment and stated strict-curvature uniqueness are consistent. No independence between modalities was introduced."
+    },
+    {
+      "topic": "Categorical route",
+      "result": "passed_static",
+      "evidence": "Conditional action randomization independent of the full latent outcome vector gives M_route=sum alpha_m M_m. Maximizing -log(M)/eta is equivalent to a linear minimum, so a simplex vertex is available. The text correctly distinguishes history feedback, additional constraints, changed objectives and nonlinear NDU."
+    },
+    {
+      "topic": "Paired counterexample",
+      "result": "passed_static",
+      "evidence": "For R1=Y, R2=1-Y, fair Y, simultaneous half exposure is identically 1/2; independently routing one action remains fair binary. CE=1/2-log(cosh(eta/2))/eta for the pure/route cases. This is algebra, not an executed example."
+    },
+    {
+      "topic": "Time allocation versus exposure",
+      "result": "passed_static",
+      "evidence": "Independent time-changed component noise has sqrt(alpha_m) diffusion and alpha_m variance, unlike alpha-weighted simultaneous exposure's quadratic covariance. The text leaves shared-clock and coupled noise outside this illustration."
+    },
+    {
+      "topic": "Common-noise generator and quadratic terms",
+      "result": "passed_static",
+      "evidence": "Cross generator term alpha^T sigma Sigma_x^T V_xs has no extra 1/2. Expanding -A||Sigma_x^T V_x+V_s sigma^T alpha||^2 gives ell=V_s mu+sigma Sigma_x^T(V_xs-2 A V_s V_x) and H=(2 A V_s^2-V_ss)sigma sigma^T+V_s K. Dimensions and signs match."
+    },
+    {
+      "topic": "Positive definite/semidefinite/indefinite cases",
+      "result": "passed_static",
+      "evidence": "H positive definite gives the unique H^{-1}ell and the H-metric projection on any nonempty closed convex C by coercivity and strict concavity. Singular PSD has a finite unconstrained maximum exactly when ell lies in range(H), with nullspace flat directions; a nullspace linear component or a negative eigenvalue gives an unconstrained unbounded maximum. Compact constraints ensure existence but not convex-QP globality when H is indefinite."
+    },
+    {
+      "topic": "Sufficient curvature and affine constraints",
+      "result": "passed_static",
+      "evidence": "A>0, V_s>0, V_ss<=0 plus ker(sigma sigma^T) intersect ker(K)={0} is sufficient for positive definiteness. V_s>0 is an interpretation/monotone-wealth condition, not algebraically necessary for the inverse. Restriction to an affine subspace requires coordinate reduction, not inversion of a singular full matrix."
+    },
+    {
+      "topic": "Translation, discount and entropic special case",
+      "result": "passed_static",
+      "evidence": "Without compensating rho*s drift, -rho(s+v) obstructs unit translation, and positive kappa adds uncancelled cubic terms under the declared state-invariant coefficient contract. Deterministic rho(t), kappa=0 permits a'=rho*a, a(T)=1, hence a(t)=exp(-integral_t^T rho). At rho=kappa=0, eta=2A>0, the Ito transform produces dU=eta*r*U dt-eta*U*Z dW and the stated conditional CE, subject to the stated true-martingale/integrability conditions. The residual hedge term in (15) is retained."
+    },
+    {
+      "topic": "Budget, observation, control-class and BSDE domains",
+      "result": "passed_static",
+      "evidence": "An alpha-dependent resource/promise state adds drift/diffusion/cross terms and invalidates treating b and Sigma_x as uncontrolled without further derivation. Hidden task score is not an observable state. Local maximizers require admissible measurable selectors, closed-loop well-posedness and verification; shared neural parameters need not realize them. Unbounded Brownian wealth cannot inherit the earlier bounded-terminal S-infinity theorem, and the draft expressly declines that inference."
+    }
+  ],
+  "nonblocking_precision_notes": [
+    "For conditional routing, M_m should be read as E[exp(-eta X_m) | h], as the surrounding fixed-visible-history contract already requires.",
+    "A lower bound on exactly the same CE objective alone does not remove the simplex vertex optimum. The draft's fractional-optimum statement is a possibility under extra constraints or a distinct external gate, not a claim that every same-objective CE threshold forces mixing."
+  ],
+  "changes_required_for_declared_claims": [],
+  "prohibited_overclaims": [
+    "Universal multimodal mixture formula",
+    "A proven Hepta full400 diffusion limit",
+    "Global shared-parameter neural optimality",
+    "An implemented controller or machine qualification",
+    "Unbounded wealth covered by bounded-terminal BSDE theory",
+    "Current pure-HIA F64 full-model completion"
+  ],
+  "execution": {
+    "new_scientific_executions": 0,
+    "new_models": 0,
+    "new_solvers": 0,
+    "new_HIA_calls": 0,
+    "new_qualification": 0,
+    "new_ROG_connections": 0,
+    "operations": "Read two immutable Git blobs and create an independent review blob only."
+  },
+  "publication_scope": "Unattached immutable review blob; no tree/commit/ref mutation."
+}
