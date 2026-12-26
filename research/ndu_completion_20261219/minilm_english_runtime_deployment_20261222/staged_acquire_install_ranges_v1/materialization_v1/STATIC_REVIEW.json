@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.minilm.staged-materializer-static-review.v1",
+  "source_only": true,
+  "checks": [
+    {
+      "id": "fixed_16_embedded",
+      "passed": true,
+      "scope": "Source text identity, not Python execution."
+    },
+    {
+      "id": "all_source_pins",
+      "passed": true,
+      "scope": "All embedded source text hashes independently recomputed."
+    },
+    {
+      "id": "same_source_freeze",
+      "passed": true,
+      "scope": "Exact existing manifest, no regenerated science source."
+    },
+    {
+      "id": "native_map",
+      "passed": true,
+      "scope": "16 native mapping identities."
+    },
+    {
+      "id": "normal_directory_blob_join",
+      "passed": true,
+      "scope": "Directory metadata joins independent full blob reads and normal index."
+    },
+    {
+      "id": "AUTH_template_exact",
+      "passed": true,
+      "scope": "Original template remains unchanged."
+    },
+    {
+      "id": "unknown_authority_null",
+      "passed": true,
+      "scope": "Template cannot dispatch as approval."
+    },
+    {
+      "id": "request_source_exact",
+      "passed": true,
+      "scope": "Whole source is H arg4; config length/hash are the next two args."
+    },
+    {
+      "id": "request_budgets",
+      "passed": true,
+      "scope": "Materialization-only H limits, not acquisition limits."
