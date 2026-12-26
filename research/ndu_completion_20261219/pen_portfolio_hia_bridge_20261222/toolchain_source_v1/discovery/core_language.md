@@ -616,3 +616,216 @@ The direct LLVM emitter has separate per-version profiles for these targets:
 These targets admit primitive v1–v8 through the same standalone verification
 entry, including version-correct composite normalization. LP64D names the
 RISC-V ABI and does not introduce floating-point HIA operations. The checked
+source bridge in `hia_source_bridge.py` still admits only its x86-64/AArch64
+profiles; direct standalone RV64 support does not widen that bridge.
+
+Primitive v8 additionally emits on Linux x86-64. AArch64 and RV64 v8 emission
+explicitly rejects; the older target receipts do not establish returned-loan
+native behavior there. V8 borrowed returns remain private internal calls and
+do not create external C/C++ borrowed-result ABI contracts.
+
+The original finite AArch64 execution gate links the independently emitted
+object to a reviewed 4096-byte, one-live-allocation runtime and executes it
+with the pinned QEMU user-mode binary. That runtime's abort exits with code
+134; the host libc abort controls instead observe SIGABRT. Neither result is
+a physical board, DMA, interrupt, GPU or device-timing qualification. The
+separate Cortex-M4 reference/BSP gate continues to use the historical Rust
+path and is not evidence that standalone HIA supports a 32-bit word model or
+MMIO.
+
+The separate `composite_bulk` AArch64 profile uses eight fixed 4096-byte slots
+to exercise two simultaneous owners and their loans. It is an explicitly
+bounded test runtime, not a general heap implementation. Its qualifier executes
+both nominal and serialized/reloaded v6 inputs on the host and AArch64/QEMU,
+observes allocation/refusal/free counts, and runs wrong-result, missing-free
+and bounds-trap controls. These observations do not broaden the historical
+one-live-allocation profile or qualify physical devices.
+
+The independent RV64 qualifier uses a different finite runtime with 64
+4096-byte slots. It exercises scalar C entry/return conventions, actual
+allocator/memory imports, both nominal and normalized bulk-resource programs,
+and primitive-v7/composite-v2 chain fixtures under Linux userspace QEMU.
+This does not add arbitrary C function imports, callbacks, foreign owner
+descriptors or physical-device acceptance. Its target rules and finite
+execution denominator are in [HIA_RISCV64_LP64D.md](HIA_RISCV64_LP64D.md).
+
+Native publication regenerates the expected LLVM from the exact reverified
+core and target and compares it with the proposed IR. Rehashing changed LLVM
+does not admit it. Compiler invocation, output capture and artifact reads are
+bounded; artifact symbol/ELF inventories and actual tool digests are recorded.
+Publication creates a new file without replacing an existing path.
+
+| Layer | What is established | What remains outside it |
+| --- | --- | --- |
+| Static checker | Typed closed SSA, complete local linear flows, nonconflicting loan graph, effect coverage | Whole-language soundness theorem, frontend/backend refinement theorem |
+| Runtime checks | Integer overflow/division/shift/cast guards, byte bounds, fallible allocation | All program logic, termination, performance, operating-system isolation |
+| Native qualification | Actual finite outputs, aborts, allocation/refusal/cleanup traces, artifact inventory | Exhaustive input equivalence or all machine/optimizer behaviors |
+| External conditions | Allocators return fresh disjoint live regions or NULL; calloc initializes bytes, while malloc is used only when bytes cannot be observed; free accepts either family or NULL; platform ABI holds | Arbitrary foreign callers, malicious same-user artifact modification, device protocol correctness |
+
+The compiler and Python checker, LLVM/Clang, the native runtime, libc and the
+platform are part of the present trusted implementation. Foreign code has no
+privilege to forge a `buffer` in the standalone public ABI. Hash checks and
+no-replace publication do not defend against a malicious same-user process
+changing executable bytes after acceptance.
+
+## Agent operations and reproducible commands
+
+```sh
+python -m hepta hia verify examples/hia_program/counter.hia
+python -m hepta hia inspect examples/hia_program/counter.hia
+python -m hepta hia run examples/hia_program/counter.hia \
+  --function increment --arguments '[40]'
+python -m hepta hia build examples/hia_program/counter.hia \
+  --clang clang --output /tmp/counter.so
+python -m hepta hia patch examples/hia_program/counter.hia \
+  --request examples/hia_program/add_two.patch.json --output /tmp/counter-v2.hia
+python -m hepta hia lower examples/hia_program/benchmarks.hepta \
+  --module hia_benchmarks --output /tmp/kernels.hia
+python -m hepta hia lower examples/hia_migration/generic_owners.hepta \
+  --module hia_generic_owners --output /tmp/generic-owners.hia
+python -m hepta hia run /tmp/generic-owners.hia \
+  --function probe --arguments '[7,true]'
+python tools/qualify_hia_program.py --clang clang --output /tmp/hia-native.json
+python tools/qualify_hia_program_resources.py --output /tmp/hia-resources.json
+python -m hepta hia build examples/hia_program/counter.hia --clang clang \
+  --target aarch64-unknown-linux-gnu --kind object --output /tmp/counter-aarch64.o
+python tools/qualify_hia_program_aarch64.py --clang clang \
+  --linker /absolute/path/to/ld.lld --qemu-aarch64 /absolute/path/to/qemu-aarch64-static \
+  --output /tmp/hia-aarch64.json
+python tools/qualify_hia_program_perf.py --clang clang \
+  --rustc /absolute/path/to/rustc --output /tmp/hia-perf.json \
+  --artifact-directory /tmp/hia-perf-artifacts
+python -m hepta hia verify examples/hia_program/cooperative_task.hia
+python -m hepta hia run examples/hia_program/cooperative_task.hia \
+  --function task_case --arguments '[2]'
+python -m hepta hia normalize examples/hia_program/cooperative_task.hia \
+  --output /tmp/task-core.hia
+python -m hepta hia upgrade-v7 /tmp/task-core.hia \
+  --output /tmp/task-core-v7.hia --report /tmp/task-upgrade.json
+python -m hepta hia verify examples/hia_recursive_chain/core_v7.json
+python -m hepta hia normalize examples/hia_recursive_chain/composite_v2.json \
+  --output /tmp/chain-core-v7.hia
+python -m hepta hia build /tmp/chain-core-v7.hia --clang clang \
+  --target riscv64-unknown-linux-gnu --kind object --output /tmp/chain-riscv64.o
+python -m hepta hia import-cpp-project /absolute/path/to/compile_commands.json \
+  --clangxx clang++ --output /tmp/cpp-project.hia --report /tmp/cpp-capture.json
+python tools/qualify_hia_program_composite.py --clang clang \
+  --workdir /tmp/hia-composite-qualified
+```
+
+For the separate direct Linux AArch64 host mode, including its unchanged
+finite corpus and explicit refusal boundaries, see
+[Native AArch64 host qualification](HIA_AARCH64_NATIVE_HOST.md).
+
+Performance protocol `hepta.hia.program.perf.v3` builds in a fixed-length
+`/tmp/hepta-hia-perf-*` directory, independently of `TMPDIR` and the requested
+artifact retention parent. After the attempt, it copies the exact measured
+files, verifies both hashes, and records the original-to-retained path mapping.
+It never rebuilds a binary to stand in for a measured one. This corrects a
+measurement dependency: embedded generated Rust source paths can affect linked
+code placement when retention directories have different lengths. The build
+layout regression compares real Rust kernel and allocation-helper bytes and
+addresses across widely different retention paths. Whole ELF or whole `.text`
+bit identity is not promised: equal-length random source names can still alter
+string references in unrelated standard-library helpers. No Rust safety flags,
+workload, sample count, outlier rule or performance threshold changes with this
+retention policy. Retained receipts keep their original build paths; extraction
+does not turn a historical receipt into a new native execution.
+
+V3 also rotates the backend order by the group and each kernel's original
+index, independently of the rotated kernel position. Together with reversal
+on odd groups, each kernel uses all six backend permutations; over seven groups
+each backend occupies each position two or three times. The historical v1/v2
+double rotation left handwritten Rust in the middle for every constructor
+group. Historical records keep that limitation. The shared evaluator preserves
+the legacy default order; standalone HIA evaluation explicitly requires its
+own fixed v3 schedule. Correcting this order confound does not establish a
+physical cause for earlier timing variation or guarantee a future pass.
+
+Legacy envelopes can be imported using `hia import-executable` or
+`hia import-scalar`, both with `--source`. Scalar import additionally requires
+the exact `--project-sha256`. Those origin checks occur at conversion. The
+emitted HIA program subsequently verifies/runs/builds without the source.
+
+`hepta.hia.patch.v1` takes exactly `schema`, `expected_sha256`, and `edits`.
+At most 64 edits may add/replace a function, replace an operation by its
+function/block/index, or replace a terminator. Duplicate and overlapping edits
+reject. The expected digest prevents applying an edit to a different snapshot.
+The complete resulting module is reverified, including all callers, effects,
+control flow and resource obligations. Changed interfaces are reported.
+Successful patch validation establishes static validity, not preservation of
+behavior; task-specific independent tests still decide whether an edit is right.
+
+### Bounded agent editing views
+
+`hia edit-query` selects a value-producing operation by function, block and SSA
+output name. Its query binds the input/core hashes, the selected operation,
+the editable subset of `op`, `args`, `attrs`, and a deterministic context view.
+That view contains the function interface/effects, block inputs, direct
+consumers, and the transitive local producers of every displayed operation's
+inputs, together with the terminator and referenced callee signatures.
+The compact view preserves original instruction order.
+Output definitions are never editable through this interface.
+
+`hia edit-apply` reconstructs the entire query from the submitted source and
+requires exact equality before accepting a response of at most 16 KiB. It
+then uses the existing semantic patcher and rechecks the complete module with
+the public interface preserved. Stale or altered queries, unknown fields,
+duplicate JSON keys and newly invalid resource/effect flows reject. The compact
+text rendering is a model context view, not a second executable language or a
+way to bypass canonical Core validation.
+
+```sh
+python -m hepta hia edit-query /tmp/kernels.hia \
+  --function kernel --block entry --value answer --fields op \
+  --output /tmp/edit-query.json
+python -m hepta hia edit-apply /tmp/kernels.hia \
+  --query /tmp/edit-query.json --response /tmp/edit-response.json \
+  --output /tmp/revised-kernels.hia
+python -m hepta hia import-composite-v2 /tmp/legacy-nominal.hia \
+  --output /tmp/normalized-v6.hia --report /tmp/import-receipt.json
+```
+
+No language productivity advantage follows from this protocol's existence.
+Actual model trials must compare task success, wrong-but-valid edits, tokens,
+latency, tool/native-validation cost and later maintenance, with missing and
+failed attempts retained. Historical scripted fixture qualification and failed
+small-model pilots must not be counted as successful agent outcomes.
+
+`tools/qualify_hia_agent_gguf.py` executes the same frozen four-task, four-arm
+pilot using a hash-bound local GGUF model and an owned offline llama.cpp
+process. A private Unix socket and Linux peer credentials bind every response
+to that process. Actual native controls must execute, including buggy controls;
+a compilation failure cannot masquerade as a successful negative test. The
+plan is frozen before inference, full context fits the same response budget,
+and every attempted inference is counted. A timeout retains unknown token
+usage rather than treating it as zero. Generated responses, raw token IDs,
+native candidates and all errors are retained. These four single-site repairs
+measure a limited language/interface comparison; they cannot establish human
+maintenance effort or total development cost.
+
+`tools/qualify_hia_edit_study.py` adds a separately frozen eight-task,
+four-interface, two-model study. The HIA fixtures have two functions in one
+module; Rust fixtures have two source modules. This experiment does not count
+as HIA cross-module maintenance evidence. Both languages answer strict JSON
+for a predeclared edit site, then undergo native execution against an
+independent arithmetic oracle. All attempts and controls are retained.
+Model eligibility, interface comparison and general productivity are separate
+conclusions; the latter remains unestablished even if the finite comparison
+criteria pass. The plan also records that the full-versus-query comparison
+changes context and representation together.
+
+The integrated frozen-source run is `tools/qualify_hia_unified.py`. Its frozen
+plan identifies the exact regression, standalone resource/target, migration,
+historical-path, formal and performance gates selected by that implementation.
+Inspect that plan and each actual result; a registered ISA or target is not
+qualified merely by appearing in this document. The runner retains each
+command/log, refuses to count skipped tests as a complete pass, and compares
+source snapshots before/after. The performance protocol uses 63 samples and
+executes after the functional gates; the model study runs separately to avoid
+concurrent load.
+Its `full_seven_deliverables_complete` and historical
+`full_six_deliverables_complete` stay false while the documented general
+resource, migration, physical-target and agent-benefit obligations remain open.
+The same applies to `whole_project_blockers_closed`: integrating schema
+registries, documentation and finite gates cannot set it to true.
