@@ -45,3 +45,483 @@
    "original_resolve": {
      "publication": "257783989b138baacf071ccf99937a5c5899fcdc",
 @@ -50,9 +50,9 @@
+   "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+   "stages": {
+     "acquire": {
+-      "schema": "hepta.minilm.staged-deployment-result.v2",
++      "schema": "hepta.minilm.staged-deployment-result.v3",
+       "stage": "acquire",
+-      "output": "acquire_v1",
++      "output": "acquire_v2",
+       "commands": [
+         "fetch_01",
+         "fetch_02",
+@@ -84,7 +84,7 @@
+       "copy_prior_ORT_once": true,
+       "network_file_count": 25,
+       "network_payload_bytes": 56116969,
+-      "network_payload_sentinel_cap": 56116994,
++      "network_payload_sentinel_cap": 56117095,
+       "transfer_seconds_sum": 4254,
+       "Owner_seconds_sum": 5004,
+       "work_seconds": 5160,
+@@ -94,12 +94,16 @@
+       "cpu_quota_percent": 100,
+       "whole_inputs_after_required": true,
+       "installs": 0,
+-      "forwards": 0
++      "forwards": 0,
++      "primary_GETs": 126,
++      "HTTP_open_ceiling_with_redirects": 630,
++      "network_read_calls_per_file_cap": 512,
++      "network_read_calls_whole_cap": 12800
+     },
+     "install": {
+-      "schema": "hepta.minilm.staged-deployment-result.v2",
++      "schema": "hepta.minilm.staged-deployment-result.v3",
+       "stage": "install",
+-      "output": "install_v1",
++      "output": "install_v2",
+       "commands": [
+         "bootstrap_private_venv",
+         "offline_install_fixed_wheels",
+@@ -121,7 +125,7 @@
+     "observe": {
+       "schema": "hepta.minilm.current-runtime-observation-plan.v2",
+       "new_source_successor_required": true,
+-      "consumer": "success install v2 + separate prior ORT/acquire H and exact whole input closure; four current install Owners",
++      "consumer": "success install v3 + separate original ORT/acquire actual H and exact input closure; four current install Owners",
+       "Owner_count": 1,
+       "original_13_replayed": 0,
+       "forward_calls": 0,
+@@ -149,7 +153,9 @@
+       "url": "https://files.pythonhosted.org/packages/c8/f6/07ec185b90ec9d7217a00eeeed7383b73d7e709dae2a9a021b051542a708/numpy-2.3.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+       "sha256": "fffe29a1ef00883599d1dc2c51aa2e5d80afe49523c261a74933df395c15c520",
+       "transfer_seconds": 871,
+-      "owner_seconds": 901
++      "owner_seconds": 901,
++      "mode": "exact_206_ranges",
++      "primary_GETs": 32
+     },
+     {
+       "kind": "wheel",
+@@ -159,7 +165,9 @@
+       "url": "https://files.pythonhosted.org/packages/d0/c6/dc3a0db5a6766416c32c034286d7c2d406da1f498e4de04ab1b8959edd00/tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+       "sha256": "e2ef6063d7a84994129732b47e7915e8710f27f99f3a3260b8a38fc7ccd083f4",
+       "transfer_seconds": 219,
+-      "owner_seconds": 249
++      "owner_seconds": 249,
++      "mode": "exact_206_ranges",
++      "primary_GETs": 7
+     },
+     {
+       "kind": "wheel",
+@@ -169,7 +177,9 @@
+       "url": "https://files.pythonhosted.org/packages/ee/1b/00a78aa2e8fbd63f9af08c9c19e6deb3d5d66b4dda677a0f61654680ee89/flatbuffers-25.9.23-py2.py3-none-any.whl",
+       "sha256": "255538574d6cb6d0a79a17ec8bc0d30985913b87513a01cce8bcdb6b4c44d0e2",
+       "transfer_seconds": 62,
+-      "owner_seconds": 92
++      "owner_seconds": 92,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -179,7 +189,9 @@
+       "url": "https://files.pythonhosted.org/packages/20/12/38679034af332785aac8774540895e234f4d07f7545804097de4b666afd8/packaging-25.0-py3-none-any.whl",
+       "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+       "transfer_seconds": 64,
+-      "owner_seconds": 94
++      "owner_seconds": 94,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -189,7 +201,9 @@
+       "url": "https://files.pythonhosted.org/packages/1d/2a/3c5f05a4af06649547027d288747f68525755de692a26a7720dced3652c0/protobuf-6.33.1-cp39-abi3-manylinux2014_x86_64.whl",
+       "sha256": "8fd7d5e0eb08cd5b87fd3df49bc193f5cfd778701f47e11d127d0afc6c39f1d1",
+       "transfer_seconds": 76,
+-      "owner_seconds": 106
++      "owner_seconds": 106,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -199,7 +213,9 @@
+       "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+       "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+       "transfer_seconds": 368,
+-      "owner_seconds": 398
++      "owner_seconds": 398,
++      "mode": "exact_206_ranges",
++      "primary_GETs": 13
+     },
+     {
+       "kind": "wheel",
+@@ -209,7 +225,9 @@
+       "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+       "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+       "transfer_seconds": 87,
+-      "owner_seconds": 117
++      "owner_seconds": 117,
++      "mode": "exact_206_ranges",
++      "primary_GETs": 2
+     },
+     {
+       "kind": "wheel",
+@@ -219,7 +237,9 @@
+       "url": "https://files.pythonhosted.org/packages/cb/bd/1a875e0d592d447cbc02805fd3fe0f497714d6a2583f59d14fa9ebad96eb/huggingface_hub-0.36.0-py3-none-any.whl",
+       "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+       "transfer_seconds": 88,
+-      "owner_seconds": 118
++      "owner_seconds": 118,
++      "mode": "exact_206_ranges",
++      "primary_GETs": 2
+     },
+     {
+       "kind": "wheel",
+@@ -229,7 +249,9 @@
+       "url": "https://files.pythonhosted.org/packages/76/91/7216b27286936c16f5b4d0c530087e4a54eead683e6b0b73dd0c64844af6/filelock-3.20.0-py3-none-any.whl",
+       "sha256": "339b4732ffda5cd79b13f4e2711a31b0365ce445d95d243bb996273d072546a2",
+       "transfer_seconds": 61,
+-      "owner_seconds": 91
++      "owner_seconds": 91,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -239,7 +261,9 @@
+       "url": "https://files.pythonhosted.org/packages/eb/02/a6b21098b1d5d6249b7c5ab69dde30108a71e4e819d4a9778f1de1d5b70d/fsspec-2025.10.0-py3-none-any.whl",
+       "sha256": "7c7712353ae7d875407f97715f0e1ffcc21e33d5b24556cb1e090ae9409ec61d",
+       "transfer_seconds": 70,
+-      "owner_seconds": 100
++      "owner_seconds": 100,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -249,7 +273,9 @@
+       "url": "https://files.pythonhosted.org/packages/88/f9/16491d7ed2a919954993e48aa941b200f38040928474c9e85ea9e64222c3/pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+       "sha256": "c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5",
+       "transfer_seconds": 99,
+-      "owner_seconds": 129
++      "owner_seconds": 129,
++      "mode": "exact_206_ranges",
++      "primary_GETs": 2
+     },
+     {
+       "kind": "wheel",
+@@ -259,7 +285,9 @@
+       "url": "https://files.pythonhosted.org/packages/1e/db/4254e3eabe8020b458f1a747140d32277ec7a271daf1d235b70dc0b4e6e3/requests-2.32.5-py3-none-any.whl",
+       "sha256": "2462f94637a34fd532264295e186976db0f5d453d1cdd31473c85a6a161affb6",
+       "transfer_seconds": 64,
+-      "owner_seconds": 94
++      "owner_seconds": 94,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -269,7 +297,9 @@
+       "url": "https://files.pythonhosted.org/packages/d0/30/dc54f88dd4a2b5dc8a0279bdd7270e735851848b762aeb1c1184ed1f6b14/tqdm-4.67.1-py3-none-any.whl",
+       "sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2",
+       "transfer_seconds": 64,
+-      "owner_seconds": 94
++      "owner_seconds": 94,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -279,7 +309,9 @@
+       "url": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl",
+       "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+       "transfer_seconds": 63,
+-      "owner_seconds": 93
++      "owner_seconds": 93,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -289,7 +321,9 @@
+       "url": "https://files.pythonhosted.org/packages/9a/92/cf3ab0b652b082e66876d08da57fcc6fa2f0e6c70dfbbafbd470bb73eb47/hf_xet-1.2.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+       "sha256": "3651fd5bfe0281951b988c0facbe726aa5e347b103a675f49a3fa8144c7968fd",
+       "transfer_seconds": 223,
+-      "owner_seconds": 253
++      "owner_seconds": 253,
++      "mode": "exact_206_ranges",
++      "primary_GETs": 7
+     },
+     {
+       "kind": "wheel",
+@@ -299,7 +333,9 @@
+       "url": "https://files.pythonhosted.org/packages/0a/4c/925909008ed5a988ccbb72dcc897407e5d6d3bd72410d69e051fc0c14647/charset_normalizer-3.4.4-py3-none-any.whl",
+       "sha256": "7a32c560861a02ff789ad905a2fe94e3f840803362c84fecf1851cb4cf3dc37f",
+       "transfer_seconds": 63,
+-      "owner_seconds": 93
++      "owner_seconds": 93,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -309,7 +345,9 @@
+       "url": "https://files.pythonhosted.org/packages/0e/61/66938bbb5fc52dbdf84594873d5b51fb1f7c7794e9c0f5bd885f30bc507b/idna-3.11-py3-none-any.whl",
+       "sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea",
+       "transfer_seconds": 64,
+-      "owner_seconds": 94
++      "owner_seconds": 94,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -319,7 +357,9 @@
+       "url": "https://files.pythonhosted.org/packages/a7/c2/fe1e52489ae3122415c51f387e221dd0773709bad6c6cdaa599e8a2c5185/urllib3-2.5.0-py3-none-any.whl",
+       "sha256": "e6b01673c0fa6a13e374b50871808eb3bf7046c4b125b216f6bf1cc604cff0dc",
+       "transfer_seconds": 67,
+-      "owner_seconds": 97
++      "owner_seconds": 97,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "wheel",
+@@ -329,7 +369,9 @@
+       "url": "https://files.pythonhosted.org/packages/70/7d/9bc192684cea499815ff478dfcdc13835ddf401365057044fb721ec6bddb/certifi-2025.11.12-py3-none-any.whl",
+       "sha256": "97de8790030bbd5c2d96b7ec782fc2f7820ef8dba6db909ccf95449f2d062d4b",
+       "transfer_seconds": 68,
+-      "owner_seconds": 98
++      "owner_seconds": 98,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "model",
+@@ -339,7 +381,9 @@
+       "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json",
+       "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+       "transfer_seconds": 61,
+-      "owner_seconds": 91
++      "owner_seconds": 91,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "model",
+@@ -349,7 +393,9 @@
+       "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json",
+       "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+       "transfer_seconds": 61,
+-      "owner_seconds": 91
++      "owner_seconds": 91,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "model",
+@@ -359,7 +405,9 @@
+       "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_quint8_avx2.onnx",
+       "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+       "transfer_seconds": 1186,
+-      "owner_seconds": 1216
++      "owner_seconds": 1216,
++      "mode": "exact_206_ranges",
++      "primary_GETs": 44
+     },
+     {
+       "kind": "model",
+@@ -369,7 +417,9 @@
+       "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/special_tokens_map.json",
+       "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+       "transfer_seconds": 61,
+-      "owner_seconds": 91
++      "owner_seconds": 91,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "model",
+@@ -379,7 +429,9 @@
+       "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+       "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+       "transfer_seconds": 83,
+-      "owner_seconds": 113
++      "owner_seconds": 113,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     },
+     {
+       "kind": "model",
+@@ -389,7 +441,9 @@
+       "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json",
+       "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+       "transfer_seconds": 61,
+-      "owner_seconds": 91
++      "owner_seconds": 91,
++      "mode": "exact_200_whole",
++      "primary_GETs": 1
+     }
+   ],
+   "unchanged_guards": {
+@@ -406,7 +460,8 @@
+     "parent_read_bytes": 8589934592,
+     "parent_write_bytes": 1073741824,
+     "full_scan_cadence_seconds": 10,
+-    "continuous_free_guarantee": false
++    "continuous_free_guarantee": false,
++    "whole_file_time_caps": true
+   },
+   "explicit_count_change": {
+     "disk_sample_records_cap": {
+@@ -447,6 +502,60 @@
+     "accepted": false,
+     "preserved_read_only": true
+   },
+-  "predecessor_core": "1aa3d354c3f2191ec09b3a0fc0deebc7daad5dc0; not dispatchable because its originalORTv2 producer failed",
+-  "remaining_acquisition_boundary": "The original25 per-file HTTPS fetch kernel remains one attempt/file with fixed deadline, no range/retry added to these files. ORT segmentation does not guarantee their network completion."
++  "predecessor_core": "d177f2a096e4fd11d246bac930b874ba67e13cef retained frozen; no actual acquire/install has been admitted from it.",
++  "remaining_acquisition_boundary": "Every new object's Range capability remains unobserved. Support is checked by the first real requested interval and every subsequent interval, not inferred from ORT or host name. No extra probe requests are included.",
++  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2",
++  "authority_directory": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v2",
++  "range_protocol": {
++    "threshold_bytes": 524288,
++    "large_objects": 8,
++    "large_ranges": 109,
++    "small_whole_objects": 17,
++    "primary_GETs": 126,
++    "max_redirect_followups_each": 4,
++    "whole_HTTP_open_ceiling": 630,
++    "redirect_mode": "Only explicit301/302/303/307/308; reject implicit handler. Validate each target then close preceding redirect response. Recreate identical Range header and identity encoding on every hop.",
++    "large_response": "exact206 plus one Content-Range bytes start-end/frozen_total, optional exact singleContent-Length, identity/no encoding; exact body/EOF/fsync/close before next",
++    "small_response": "original one200 whole-file exact body, noContent-Range; same whole file pin",
++    "failure": "No200 large fallback, no request/file retry; stop all later spans/files and retain bounded raw record and prefix",
++    "actual_capability_of_new_URLs": null,
++    "normal_body_read_calls_if_filled_reads": 998,
++    "read_call_cap_per_file": 512,
++    "per_range_check_seconds": 60,
++    "deadline_rule": "min(original whole-file deadline, range-start+60s); socket<=10s is not an upper bound on entire urllib/HTTPResponse call. Original finite Owner process deadline is unchanged."
++  },
++  "additional_work": {
++    "per_range_SHA256_hash_bytes_complete_path": 56116969,
++    "data_fsync_calls": 126,
++    "extra_data_fsync_over_parent": 101,
++    "primary_GET_increase": 101,
++    "redirect_followup_cap_increase": 404,
++    "physical_IO_TLS_CPU_energy_price": null
++  },
++  "path_preservation": {
++    "retained": [
++      "source_v1",
++      "transport_v1",
++      "acquire_v1",
++      "install_v1"
++    ],
++    "new": [
++      "source_v2",
++      "transport_v2",
++      "acquire_v2",
++      "install_v2"
++    ],
++    "shared_new_data": [
++      "wheelhouse_v1",
++      "model_v1",
++      "venv_v1"
++    ],
++    "gate": "The three data directories must be absent when their creating stage begins. No overwrite/reuse of a failed or alternate staged candidate."
++  },
++  "fixed_request_table": {
++    "name": "FIXED_REQUESTS.json",
++    "blob": "2478c6f1bef5851d3dd2be7b2eafdfc9923c5829",
++    "bytes": 39618,
++    "sha256": "4ed53f69a1fca88978a197ff5e89185755e01c1bc42b3f6c1e35a72a484006ae"
++  }
+ }
+--- a/AUTH.acquire.template.json
++++ b/AUTH.acquire.template.json
+@@ -1,12 +1,12 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-authorization.v2",
++  "schema": "hepta.minilm.staged-deployment-authorization.v3",
+   "approved": false,
+   "stage": "acquire",
+-  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1",
+-  "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/acquire_v1",
++  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2",
++  "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/acquire_v2",
+   "source_freeze": {
+-    "bytes": 2289,
+-    "sha256": "555f1ddd337d8b4bd0b0af6f6969fe52dbbcfa4f31a48dddb2b6e5476d3290c2"
++    "bytes": 2290,
++    "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
+   },
+   "python_pin": {
+     "bytes": 7477160,
+@@ -66,9 +66,12 @@
+     "owner_attempts": 25,
+     "network_files": 25,
+     "network_payload_bytes": 56116969,
+-    "network_sentinel_bytes": 25,
++    "network_sentinel_bytes": 126,
+     "network_retries": 0,
+-    "numeric_forwards": 0
++    "numeric_forwards": 0,
++    "network_primary_requests": 126,
++    "network_http_attempts": 630,
++    "network_read_calls": 12800
+   },
+   "resolution": {
+     "accepted_by_Root": true,
+@@ -153,7 +156,7 @@
+       "fixed Owner15"
+     ],
+     "writes": [
+-      "acquire_v1",
++      "acquire_v2",
+       "wheelhouse_v1",
+       "model_v1"
+     ],
+@@ -161,8 +164,19 @@
+       "original deploy failure",
+       "original ORT v2 failure",
+       "ORT v3 source/outputs",
+-      "existing caches/environments"
++      "existing caches/environments",
++      "staged d177 source_v1/transport_v1/acquire_v1/install_v1"
+     ]
+   },
+-  "required_Root_review": "Keep approved=false until exact materialized source, whole prior successful H/summary/RESULT/MF/Root review and actual full files are independently accepted. An acquisition is not a numerical epoch."
++  "required_Root_review": "Keep approved=false until exact materialized source, whole prior successful H/summary/RESULT/MF/Root review and actual full files are independently accepted. An acquisition is not a numerical epoch.",
++  "range_contract": {
++    "large_objects": 8,
++    "large_ranges": 109,
++    "small_whole_objects": 17,
++    "main_GETs": 126,
++    "total_HTTP_open_ceiling": 630,
++    "retries": 0,
++    "large_200_fallback": false,
++    "capability_is_not_preclaimed": true
++  }
+ }
+--- a/AUTH.install.template.json
++++ b/AUTH.install.template.json
+@@ -1,12 +1,12 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-authorization.v2",
++  "schema": "hepta.minilm.staged-deployment-authorization.v3",
+   "approved": false,
+   "stage": "install",
+-  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1",
+-  "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v1",
++  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2",
++  "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v2",
+   "source_freeze": {
+-    "bytes": 2289,
+-    "sha256": "555f1ddd337d8b4bd0b0af6f6969fe52dbbcfa4f31a48dddb2b6e5476d3290c2"
++    "bytes": 2290,
++    "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
