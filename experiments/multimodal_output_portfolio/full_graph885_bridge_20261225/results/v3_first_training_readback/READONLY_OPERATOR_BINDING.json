@@ -1,0 +1,29 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args_prefix": [
+    "-I",
+    "-B",
+    "-c"
+  ],
+  "final_argument_source_file": "READONLY_READER.py",
+  "final_argument_source_sha256": "11f37114a5328f42755ee1986ae679cdf9869d88e98ee1131f4c87c66942e60c",
+  "cwd": "/home/qian-qi/work",
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "full885-v3-first-training-readonly-v1-29c21622",
+  "timeout_seconds": 300,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 3221225472,
+  "nice": 15,
+  "stdin_sha256": "87e4330a1008ec8d4bc69da7de57c9171e65054d8a16cbdfe706fb1b92be3517",
+  "stdin_bytes": 59702,
+  "stdin_fields_reference": "READONLY_REQUEST.original.json plus reader_source equal to READONLY_READER.py",
+  "actual_job": "1a2b0e7a8d2-d253-2cb98",
+  "actual_execution_count": 1
+}
