@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.at-hia.fixed-materializer.dispatch-intent.v1",
+  "host": "rog",
+  "idempotency_key": "ndu-at-hia-binding-fixed-stdin-v1-282018167c22",
+  "source_publication": "e43dba5f2097280d1694946e80cba26a1ddec847",
+  "scientific_source_publication": "444c9cfed0c261c3a0f28e62a5388e2872bfa14d",
+  "authority_publication": "2baa31c1c3e9476832bf1e4016af369485c83ccf",
+  "request": {
+    "blob_sha": "b0913637fcf8e93c6f7bacdec7759340e61d1475",
+    "bytes": 803203,
+    "sha256": "47f9f3761e269b03a2e7227a02238ce2dd00dc740b5e296b6b05de31d17c209e",
+    "exact_parameters": true
+  },
+  "source": {
+    "blob_sha": "3b7434d39f9beb0f0659ec1a8bbd1c7f3ca50ff8",
+    "bytes": 26113,
+    "sha256": "77c03688f625a2bbaa4968ae1bf24abf7cfcd93e447a6651335ca2c0bb74e63d"
+  },
+  "stdin": {
+    "bytes": 773692,
+    "sha256": "c1ace4081e1b22ce4369a05b9d99d6789ca3a486aaef247667ee7e58443c31d6"
+  },
+  "budget": {
+    "seconds": 120,
+    "work_seconds": 100,
+    "memory_bytes": 268435456,
+    "cpu_quota_percent": 100
+  },
+  "Root_review_complete": true,
+  "independent_review": {
+    "agent": "repository_audit_v3",
+    "source_lines": 337,
+    "full_payload_and_inputs_joined": true,
+    "normal_path_blocker_found": false,
+    "report_objects_pending": true
+  },
+  "operation": "Only create fixed 44 source files and approved AUTH after 15 complete input pins; no candidate execution.",
+  "approved": true,
+  "automatic_replay": false,
+  "terminal_failure_policy": "Preserve original job and full created prefix; exact same-key reconciliation only if first response is unknown."
+}
