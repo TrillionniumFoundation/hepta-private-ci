@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.q52-bridge.saved-transport-source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parent": {
+    "name": "transport_saved_english384.py",
+    "blob_sha": "d578995e8b5c092700ecb254d74968e5425dcb40",
+    "bytes": 30989,
+    "sha256": "2066556f922dc898294c19831bf6ac2f82655e2de0625b780b6a1434f1ca119b",
+    "full_text_reused_and_reviewed": true
+  },
+  "actual_original": {
+    "commit": "44d0868670fc72e60115245077822a18f31d27ef",
+    "prefix": "research/ndu_completion_20261219/hia_q52_joint_mass_20261222/projection_connection_v1/actual/original_run_v1/",
+    "files": [
+      {
+        "name": "MANIFEST.json",
+        "blob_sha": "379ec6351e514cb45cef855206e394810285d058",
+        "bytes": 3700,
+        "sha256": "c47ada5d2eb977cf3aeda0e360e6a0a654c20a017e3812ab8ea40a834f493704"
+      },
+      {
+        "name": "H_STATUS.json",
+        "blob_sha": "906a95819c0f04c32cc3e857a547905cf7ebf45a",
+        "bytes": 560,
+        "sha256": "cea78007332be0fb1c7cdae645d134512a013cdca01a90f773dea2cb7cf1c182"
+      },
+      {
+        "name": "H_READ.json",
+        "blob_sha": "e9df8e5218e30dfbe2d233ffd7e39f4febb83c65",
+        "bytes": 1774,
+        "sha256": "92062d24f010ac5d1525645ea03149e35e9d8adfd1cd84c4e7f3470d02cc9469"
+      },
+      {
+        "name": "ROOT_TERMINAL_REVIEW.json",
+        "blob_sha": "387bd5fdb8a7a69e128b9927a6e67d802531e452",
+        "bytes": 1031,
+        "sha256": "9228350b33b5a68ba3f8144ba5366cb373a686370cd8eed6725d19e1d4c674b0"
+      }
+    ],
+    "scope": "Full text of H_STATUS/H_READ/MANIFEST/ROOT_TERMINAL_REVIEW reviewed. These establish original terminal and exact transport membership, not this author's full review of the 16 output payloads."
+  },
+  "scientific_source": {
+    "commit": "f8cb944bfd7ab3d63b00652407281935a36c6422",
+    "prefix": "research/ndu_completion_20261219/hia_q52_joint_mass_20261222/projection_connection_v1/",
+    "index": {
+      "blob_sha": "187261823f91eb654a4336cfaa5a7cdb0b0b144a"
+    },
+    "reviewed": [
+      {
+        "name": "run_q52_connection.py",
+        "blob_sha": "64c023e7972a0bf9f74fa25284415adab38f5c08",
+        "bytes": 19049,
+        "sha256": "2875dfabf11c63902cd26491b43c2e5751e89805180f9f42f4ffe7739cf458ea"
+      },
+      {
+        "name": "connection_checks.py",
+        "blob_sha": "62c5406ef2d7019e080ccb8711e94f0096937fc4",
+        "bytes": 22269,
+        "sha256": "9d28b14e1fd96912e891570a48fe45234f2ea39956bc2ff60fb6b794e099e398"
+      }
+    ],
+    "source_line_use": {
+      "run_q52_connection": "Original creates commands/compiled/execution_artifacts/tmp/build_inputs; final inventory rejects symlink dirs, requires tmp empty, and writes the four-field output-manifest consumed here.",
+      "connection_checks": "Original output metadata order is dev/ino/mode/uid/gid/nlink/size/mtime_ns/ctime_ns; transport does not invoke original checks, Owner or execution methods."
+    }
+  },
+  "metadata_preservation": "ORIGINAL_MANIFEST.json is the original raw 3,700 B blob without parse/reserialize. Runtime uses Python unbounded ints for all nine metadata fields; source package budget uses only exact safe byte lengths and SHA strings.",
+  "authority": {
+    "future_root_fill": [
+      "approved",
+      "transport_source_publication"
+    ],
+    "original_H_and_MF_already_frozen": true,
+    "actual_transport": null
+  },
+  "prohibited_new_work": {
+    "H": 0,
+    "host": 0,
+    "model": 0,
+    "fit": 0,
+    "compiler": 0,
+    "Owner": 0,
+    "projection": 0,
+    "adapter": 0,
+    "FFI": 0,
+    "ordinary_ref_write": 0
+  },
+  "support_runtime": {
+    "executable": "/usr/bin/python3.14",
+    "version": "3.14.4",
+    "pin": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "inherited_from_reviewed_parent": true,
+    "whole_first_last_required_by_program": true,
+    "new_host_observation": false,
+    "full_stdlib_epoch_claim": false
+  }
+}
