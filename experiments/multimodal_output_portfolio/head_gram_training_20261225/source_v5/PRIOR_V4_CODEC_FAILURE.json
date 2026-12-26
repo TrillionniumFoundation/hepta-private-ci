@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.gram-codec-v4-first-failure.original-readback.v1",
+  "prior_commit": "0539a701bff67e7f99b3541cf2aa4fae9e227ce2",
+  "prior_source_manifest": "718c4dcb70de213e19a9f75be8e56329988c6b7ec938fec616d244adb64dc417",
+  "prior_executor_manifest": "7e8cf98dc6fd1ba9019057ea42d81ac77b0f42135123c61eff085de1c49b3bc7",
+  "actual_job": "1a2b09aa98b-d253-2c27a",
+  "actual_status": {
+    "at_unix_ms": 1798259256608,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b09aa98b-d253-2c27a",
+    "launch_nonce": "cd1a7d94827dc1aed44cc664ef4e2120",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 476,
+        "stored": 476
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "actual_streams": {
+    "audit_recorded": true,
+    "job_id": "1a2b09aa98b-d253-2c27a",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2261726368697665223a207b2261726368697665223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d686561642d6772616d2d747261696e696e672d32396332313632322d32303236313232352d76342f66697273745f636f6465635f71312e6f726967696e616c2e7a6970222c2022617263686976655f7265636f7264223a207b226279746573223a203331373435362c2022736861323536223a202234363135363930663864363738656537303032356339363463656462386434336232353731323634666465353937613732626136373930333537306536653834227d2c20226572726f7273223a205b5d2c20226d616e69666573745f6d656d62657273223a203134302c20227061727469616c5f66696c65735f6172655f72657461696e6564223a20747275652c20227061796c6f61645f66696c6573223a203133392c2022707265736572766174696f6e5f706173736564223a20747275652c202277697468696e5f66697865645f636170223a20747275657d2c20226572726f7273223a205b5d2c2022706173736564223a2066616c73652c2022726f6c65223a2022636f646563222c2022746f74616c5f77616c6c5f7365636f6e6473223a20302e333036303130323931393131363631367d0a",
+      "eof": true,
+      "next_offset": 476,
+      "offset": 0,
+      "size": 476,
+      "text": "{\"archive\": {\"archive\": \"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1.original.zip\", \"archive_record\": {\"bytes\": 317456, \"sha256\": \"4615690f8d678ee70025c964cedb8d43b2571264fde597a72ba67903570e6e84\"}, \"errors\": [], \"manifest_members\": 140, \"partial_files_are_retained\": true, \"payload_files\": 139, \"preservation_passed\": true, \"within_fixed_cap\": true}, \"errors\": [], \"passed\": false, \"role\": \"codec\", \"total_wall_seconds\": 0.3060102919116616}\n"
+    }
+  },
+  "archive": {
+    "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1.original.zip",
+    "bytes": 317456,
+    "sha256": "4615690f8d678ee70025c964cedb8d43b2571264fde597a72ba67903570e6e84"
+  },
+  "controls": [
+    {
+      "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/science/FAILURE.json",
+      "bytes": 694,
+      "sha256": "d86628955392dfe2918fc8c6713bc08035eb13988e98ff9b507f1cf0da450dd0",
+      "text": "{\n  \"message\": \"module 'zlib' has no attribute '__file__'\",\n  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/source/run_gram_codec.py\\\", line 41, in main\\n    env=environment();codec_env=environment_identity()\\n                                ~~~~~~~~~~~~~~~~~~~~^^\\n  File \\\"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/source/gt_frame_format.py\\\", line 71, in environment_identity\\n    path=Path(zlib.__file__).resolve()\\n              ^^^^^^^^^^^^^\\nAttributeError: module 'zlib' has no attribute '__file__'. Did you mean: '__name__'?\\n\",\n  \"type\": \"AttributeError\"\n}\n"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/science/PROCESS.json",
+      "bytes": 367,
+      "sha256": "09ee250cee82cf566db2c925558d280ec1161563752b766b739418b0d0e7ebff",
+      "text": "{\n  \"actual_authoritative_exit_zero_required\": true,\n  \"failure_type\": \"AttributeError\",\n  \"finalization_errors\": [],\n  \"role\": \"codec\",\n  \"status\": \"FAILED\",\n  \"usage\": [\n    0.046959,\n    0.013987999999999999,\n    30184,\n    0,\n    0,\n    0,\n    5337,\n    1,\n    0,\n    3856,\n    16,\n    0,\n    0,\n    0,\n    57,\n    3\n  ],\n  \"wall_seconds\": 0.059647165006026626\n}\n"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/EXECUTION.json",
+      "bytes": 911,
+      "sha256": "3ac0345d242f8a7d7a6437f1ec2a4cc6151b413a977d458e7c1d8f1755d2742d",
+      "text": "{\n  \"automatic_retry\": false,\n  \"child_returncode\": 1,\n  \"child_started\": true,\n  \"child_started_monotonic\": 1785977.633378974,\n  \"child_terminal\": true,\n  \"child_wait_wall_seconds\": 0.11422476707957685,\n  \"error\": {\n    \"message\": \"Unique child failed/timed out; this version is not retried\",\n    \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/source/execution/execute_once.py\\\", line 139, in main\\n    raise RuntimeError(\\\"Unique child failed/timed out; this version is not retried\\\")\\nRuntimeError: Unique child failed/timed out; this version is not retried\\n\",\n    \"type\": \"RuntimeError\"\n  },\n  \"parent_IO_and_scheduler_not_hard_realtime\": true,\n  \"pid\": 30211,\n  \"role\": \"codec\",\n  \"science_passed\": false,\n  \"scientific_counts_when_not_returned\": null,\n  \"timed_out\": false,\n  \"wall_before_archive_seconds\": 0.27709802705794573\n}\n"
+    },
+    {
+      "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v4/first_codec_q1/science/FILE_MANIFEST.json",
+      "bytes": 313,
+      "sha256": "03b9a71e6c44deaf0d7f451d2ba8d7d1183e9da314578bf3434d068882f8ced3",
+      "text": "{\n  \"files\": {\n    \"FAILURE.json\": {\n      \"bytes\": 694,\n      \"sha256\": \"d86628955392dfe2918fc8c6713bc08035eb13988e98ff9b507f1cf0da450dd0\"\n    },\n    \"PROCESS.json\": {\n      \"bytes\": 367,\n      \"sha256\": \"09ee250cee82cf566db2c925558d280ec1161563752b766b739418b0d0e7ebff\"\n    }\n  },\n  \"finalization_errors\": []\n}\n"
+    }
+  ],
+  "failure_scope": "environment_identity before run/cases, no ADMISSION/result/case files; only FAILURE and PROCESS in the complete science file manifest.",
+  "completed_codec_cases": 0,
+  "new_QP_solves": 0,
+  "new_models": 0,
+  "original_failure_preserved": true,
+  "v5_not_executed": true
+}
