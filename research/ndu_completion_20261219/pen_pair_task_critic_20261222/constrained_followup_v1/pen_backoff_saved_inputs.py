@@ -321,3 +321,51 @@ def check_reconciliation(values, reader, result, accepted):
         need(c["complete_phases"][i]==dict(phase=phase,rows=rows,reconstructed_stdout=observed),
              "reconciled_original_stream:"+phase)
         d=c["receipt_differences"][i]
+        need(d==dict(phase=phase,path=".disk_measurement.samples.length",original=1,
+             in_RESULT=2,appended_sample=result["disk"]["samples"][1]),
+             "only_known_live_list_difference:"+phase)
+
+def saved_rows(reader, phase, result, checker):
+    """Hash raw saved shards plus original raw footer; no JSON reserialization
+    substitutes for the original Owner stream identity.
+    """
+    need(phase in ("teacher","test"), "only_original_streams")
+    count,per,total = (16,80,1280) if phase=="teacher" else (8,128,1024)
+    record=result[phase];sink=record["sink"]
+    need(record["completed"] is True and sink["complete"] is True
+         and sink["first_error"] is None and sink["records"]==total
+         and len(sink["files"])==count, "accepted_original_stream")
+    digest=hashlib.sha256();size=0
+    for i in range(count):
+        name=f"{phase}_{i:02}.jsonl"
+        need(sink["files"][i]==dict(name=name,pin=reader.expected["science/"+name]),
+             "saved_shard_inventory")
+        raw=reader.read("science/"+name)
+        lines=raw.splitlines(keepends=True)
+        need(len(lines)==per and all(0<len(s)<=ROW_BYTES and s.endswith(b"\n")
+             and b"\r" not in s for s in lines), "exact_complete_native_shard_lines")
+        digest.update(raw);size+=len(raw)
+        for line in lines:
+            reader.checkpoint()
+            row=loads(line);reader.work["JSON_documents"]+=1
+            need(row.get("schema")=="hepta.pen-pair.native-row.v1"
+                 and row["phase"]==phase, "fixed_original_row_schema_and_phase")
+            yield row
+            reader.work[phase+"_rows"]+=1
+    encoded=sink["footer_raw_hex"]
+    need(type(encoded) is str and 0<len(encoded)<=2*ROW_BYTES and len(encoded)%2==0
+         and all(c in "0123456789abcdef" for c in encoded), "original_footer_hex")
+    tail=bytes.fromhex(encoded);obj=loads(tail)
+    reader.work["JSON_documents"]+=1
+    need(tail.endswith(b"\n") and obj==sink["footer"] and
+         obj["schema"]=="hepta.pen-pair.native-complete.v1"
+         and obj["records"]==total and obj["phase"]==phase and
+         obj["request_sha256"]==record["request"]["sha256"], "original_complete_footer")
+    digest.update(tail);size+=len(tail)
+    observed=dict(bytes=size,sha256=digest.hexdigest())
+    need(observed==sink["delivered_stdout_pin"] and
+         observed==dict(bytes=record["receipt"]["observed_bytes"]["stdout"],
+                        sha256=record["receipt"]["observed_sha256"]["stdout"]),
+         "all_saved_shards_plus_original_footer_equal_Owner_stdout")
+    footer(SimpleNamespace(footer=obj,finished=True),checker,reader.data_sha)
+    need(checker.work==record["partial_native_work"], "full_original_saved_validation_work")
