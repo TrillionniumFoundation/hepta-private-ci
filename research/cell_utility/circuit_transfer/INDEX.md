@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](REFRESH.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/ccb2b2978dd7ba8633848c70060c16b99326dff2/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE22.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2abb375cbae1357064bcd50c1e280b880d183c52/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -13,6 +13,17 @@
 | HIA 是否有用 | [Q24](NATIVE.md)、[融合](FUSED.md)、[原生控制](NATIVE_GRAPH.md) | 原生程序在实跑中选择下一项查询和停止。52,172 次调用核对一致。当前逐项接口较慢 |
 | 直接写权重能否替代 BP | [固定读出](WRITE.md)、[全部隐层](HIDDEN.md) | 固定小头直接解有适用范围。隐层直接更新取得新流增益，伴随旧流下降和更高时间成本 |
 | 有用工作如何证明 | [正确数和成本的精确定价](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/689dfd0c117cb8756d19d70f319355cb42aed477/qualification/trajectory-useful-learning/circuit_transfer/PRICE.md) | 校准对照与四来源图正确数相同，少 568 次查询。按独立、未曝光消费任务的净增益评估，旧材料不得再次算新挑战 |
+
+## 后续实验如何改变判断
+
+| 后续问题 | 结果和可复核范围 |
+|---|---|
+| 能在批准的模拟回调里实际运行 HIA 吗 | [端侧控制器](HOST.md)回放 51,493 条事件与两个对照一致。工作量相同的 Python 读出更快 |
+| 能保留旧动作并学习新源吗 | [首选保护和来源适配](MARGIN.md)能保持已知来源，使用一个头时的严格约束把可用改变量压到 1% 以下 |
+| 训练时连边，预测时只查自己有用吗 | [四端联立训练](LAPLACE.md)每阶段搜索 316 项。[独立复核](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/3c7a9a71b9809963aeaa3b9de85a75b3d1e6ebf3/qualification/trajectory-useful-learning/circuit_transfer/PEERS.md)八阶段均未通过全部质量对照 |
+| 换成邻居通信，如何检查数值 | [四进程树消元](TREE_WIRE.md)、[位宽](WIRE.md)、[能量残差证明](ENERGY.md)、[端侧证书](PEER.md)在 56 个调度覆盖 97,850 个重复判定位 |
+| 协作究竟省多少流量 | [同样压缩的集中对照](GATHER.md)比端侧 Q27 更省。[下行可选补充统计](MIX.md)沿树再省 24.03%，需多求解 62 次并额外开放 85 个接收端与来源对 |
+| 加入者能否按训练量获奖 | [归因](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2abb375cbae1357064bcd50c1e280b880d183c52/qualification/trajectory-useful-learning/circuit_transfer/COALITIONS.md)发现平均和边际异号。[序贯评估](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2abb375cbae1357064bcd50c1e280b880d183c52/qualification/trajectory-useful-learning/circuit_transfer/SEQUENTIAL.md)仍缺独立样本 |
 
 ## 阻碍真实部署的证据缺口
 
