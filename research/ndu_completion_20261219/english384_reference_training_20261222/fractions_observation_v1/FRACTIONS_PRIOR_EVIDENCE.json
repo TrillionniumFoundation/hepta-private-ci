@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.english384.prior-fractions-evidence-gap.v1",
+  "normal": "efb2ad9f77ff39c1c3e81f0873e7c841e4d14cf4",
+  "reads": [
+    {
+      "name": "H_STATUS.json",
+      "blob_sha": "21551ddb2f6ae816f6b050941fc37a4c170f5742",
+      "bytes": 566,
+      "sha256": "a31f0cb9da14986277772f90badc9d512b9aaf9c22ca79b07ec96da05aad1566"
+    },
+    {
+      "name": "ORIGINAL_RESULT.json",
+      "blob_sha": "7ed50d57f71db4c17d61682a13ab79225196b253",
+      "bytes": 37941,
+      "sha256": "43a99372dbda923fb205bf108412ec6fffba9125983b82707b57d846e6464059"
+    },
+    {
+      "name": "ROOT_REVIEW.json",
+      "blob_sha": "90112f37c7732f51d4b18b8081c5cecc114f3d58",
+      "bytes": 1021,
+      "sha256": "436cf3593d98ea516a9d60d7a327e33075aaed7c87a4ecfa6261981204ee7799"
+    },
+    {
+      "name": "STDOUT.jsonl",
+      "blob_sha": "16facec531fdba9075bb8b48c5066a05342130fc",
+      "bytes": 178173,
+      "sha256": "d849c5ea57dca9f79d7b7dfe4e20de5402738b621cdc0a5f2a014be2d3217354"
+    }
+  ],
+  "facts": {
+    "events": 65,
+    "full_stdout_bytes": 178173,
+    "original_8_cases_37_checks": true,
+    "actual_interpreter": "/usr/bin/python3.14",
+    "source_first_last_members": 3,
+    "model_calls": 0,
+    "fit_calls": 0
+  },
+  "missing": [
+    "Complete sys.modules file origins and hashes",
+    "/proc/self/maps with DSO identity",
+    "fractions/decimal/_decimal full pins",
+    "current venv-specific loaded closure"
+  ],
+  "conclusion": "The prior H0 does not fill the new runtime extension. Do not replay the qualifier. Observe the current accepted venv once using the separate reviewed fixed request.",
+  "static_only": true,
+  "host_calls": 0,
+  "science_calls": 0
+}

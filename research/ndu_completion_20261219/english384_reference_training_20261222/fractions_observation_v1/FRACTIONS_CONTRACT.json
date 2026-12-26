@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.english384.fractions-observation-contract.v1",
+  "purpose": "Observe only the exact public stdlib/DSO closure added by import fractions in the already accepted MiniLM venv. No Fraction arithmetic or science.",
+  "source": {
+    "name": "observe_fractions.py",
+    "blob_sha": "415ed89b5cbf2189e45cb92c03d64ac24bad2155",
+    "bytes": 14453,
+    "sha256": "d4a2792ee4331345e298d09f0761c575c8633904871a862ac2f74a70467af2ac"
+  },
+  "base_binding": {
+    "name": "NUMERIC_BINDING.json",
+    "blob_sha": "a2e4a5192f5c7033ec1729e1a48820d92182042f",
+    "bytes": 47926,
+    "sha256": "10ad19597036d648b8cfca414bda258329c6842c55dfd26fb2f6ef91d1e3d47c"
+  },
+  "old182_immutable": true,
+  "observed_scopes": [
+    "same interpreter full bytes and sys.prefix/version",
+    "sys.modules origins before, after import, and final; baseline origins preserved",
+    "/proc/self/maps raw bytes and actual mapped device/inode paths; before/after file delta",
+    "full streamed SHA256/bytes and nine-field metadata of each observed regular module/mapped/executable file",
+    "all preexisting observed files unchanged across import; newly seen files fully hashed twice after import"
+  ],
+  "extension_rule": "The exact observed_extension is only a candidate. Root must accept original H0, complete durable stdout, complete triple snapshot and no late output/close failure. Then it may bind the actual observed extra files; no discovery approves itself and no old182 row changes.",
+  "scope_limits": {
+    "whole182_read": false,
+    "only_loaded_union_hashed": true,
+    "preimport_pin_of_newly_loaded_file": null,
+    "unknown_production_runtime_extension": null
+  },
+  "budgets": {
+    "H_seconds": 60,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "read_requested_bytes": 536870912,
+    "read_calls": 8192,
+    "opens": 2048,
+    "observed_files_per_snapshot": 256,
+    "file_bytes": 67108864,
+    "module_entries": 512,
+    "maps_bytes_each": 1048576,
+    "maps_lines": 8192,
+    "stdin_bytes": 65536,
+    "stdout_bytes": 2097152,
+    "source_bytes_cap": 32768,
+    "non_stdio_writes": 0,
+    "subprocesses": 0,
+    "network": 0,
+    "model_imports": 0,
+    "model_constructors": 0,
+    "teacher": 0,
+    "fit": 0
+  },
+  "success": "original H0/full durable both EOF + exactly one complete stdout JSON + passed/complete true, import attempts=returns=1, all read fds closed, no errors; data alone never acceptance",
+  "failure": "No retry. Initial or partial snapshot retained in stdout when within cap. If output fails, bounded failure notice may follow a partial output and H must fail; no complete-record or extension acceptance claim.",
+  "storage": "Inline -c source and original binding stdin; no host path needs creation; only stdout writes.",
+  "future": {
+    "H": null,
+    "stdout": null,
+    "Root_review": null,
+    "extension_files": null
+  }
+}
