@@ -5,6 +5,9 @@
 mod authority_bundle;
 mod authority_signer;
 mod cell_split;
+mod cell_split_finalization;
+#[cfg(all(unix, feature = "cell-split-supervisor-port"))]
+mod cell_split_supervisor_runtime_port;
 mod control;
 mod control_admission;
 mod daemon;
@@ -95,6 +98,12 @@ pub use cell_split::CellSplitRouteCutoverReceiptV1;
 pub use cell_split::CellSplitSnapshotReceiptV1;
 pub use cell_split::CellSplitStateMigrationOwnerV1;
 pub use cell_split::FileCellSplitArtifactCasV1;
+pub use cell_split_finalization::CellSplitFinalizationAuthorityV1;
+pub use cell_split_finalization::CellSplitFinalizationBindingV1;
+pub use cell_split_finalization::CellSplitFinalizationErrorV1;
+pub use cell_split_finalization::CellSplitSupervisorJournalFinalizerV1;
+#[cfg(all(unix, feature = "cell-split-supervisor-port"))]
+pub use cell_split_supervisor_runtime_port::CellSplitSupervisorJournalRuntimePortV1;
 pub use daemon::PRODUCTION_AUTHORITY_FEATURE_ENABLED;
 pub use daemon::run_supervisord;
 #[cfg(all(feature = "qualification", unix))]

@@ -254,6 +254,7 @@ pub enum ControlOwnerErrorV1 {
     WriterUnavailable,
     StaleWriter,
     BackendReceiptMismatch,
+    ClockRegressed,
 }
 
 impl fmt::Display for ControlOwnerErrorV1 {
@@ -1175,6 +1176,10 @@ fn control_test_directory_at(prefix: &str, tick: u128) -> PathBuf {
         }
     }
 }
+
+#[path = "control_owner_wal.rs"]
+mod wal;
+pub use wal::IncrementalControlRoleWalV2;
 
 #[cfg(test)]
 mod tests {
