@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.pen-pair.stop-readout-request.v1",
+  "dispatch_ready": false,
+  "source_freeze": {
+    "bytes": 3009,
+    "sha256": "b13c33adb4814a590506ee15160844ae00a27547043e50bf15bba15639e795a5"
+  },
+  "authority_template": {
+    "bytes": 3307,
+    "sha256": "04396e00dc6c7a5f1f7c5c212494d22481df3971b582750cc45813786dc04271",
+    "blob_sha": "e25b66d31119ee5fe91003b68702aabcbcd52892",
+    "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_stop_readout_v1.json"
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_run_v1/pycache",
+      "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_source_v1/run_saved_stop_readout.py",
+      "--source-freeze-sha256",
+      "b13c33adb4814a590506ee15160844ae00a27547043e50bf15bba15639e795a5",
+      "--authority-sha256",
+      "ROOT_APPROVED_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "idempotency_key": "ndu-pen-pair-saved-stop-readout-282018167c22-v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100
+  },
+  "Root_allowed_changes": [
+    "AUTH.approved true after full review",
+    "AUTH.source_publication actual new normal commit",
+    "request authority SHA exact approved AUTH SHA only"
+  ],
+  "no_profile_replacement": true,
+  "no_input_pin_replacement": true,
+  "no_source_mutation": true,
+  "automatic_restart": false,
+  "actual": null,
+  "no_neuron_model_Owner_exp_log": true,
+  "new_candidate_fits": 4,
+  "qualification_synthetic_solve": 1,
+  "old_16_backoff_not_repeated": true
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.pen-pair.stop-readout-budget.v1",
+  "limits": {
+    "H_seconds": 600,
+    "work_seconds": 480,
+    "final_seconds": 540,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100
+  },
+  "observed_sufficiency": false,
+  "source": {
+    "files": 21,
+    "bytes": 214396,
+    "Python_files": 15,
+    "unchanged_Python_files": 11,
+    "source_and_AUTH_snapshot_files": 22,
+    "AUTH_cap": 65536
+  },
+  "normal_full_branch": {
+    "fixed_actual_inputs": 37,
+    "input_payload_bytes": 19707891,
+    "first_and_final_scientific_file_reads": 74,
+    "source_AUTH_first_and_final_file_reads": 44,
+    "runtime_profile_first_and_final_file_reads": 2,
+    "output_complete_readbacks": 10,
+    "ordinary_file_opens": 130,
+    "ordinary_full_block_read_calls_upper": 266,
+    "ordinary_full_block_requested_bytes_upper": 50686842
+  },
+  "calibration_rejected_branch": {
+    "fixed_actual_inputs": 29,
+    "test_shard_reads": 0,
+    "ordinary_file_opens": 113,
+    "ordinary_full_block_read_calls_upper": 231,
+    "candidate_fits": 4,
+    "original_cal_and_labels_exposure_preserved": true
+  },
+  "fixed_qualification": {
+    "groups": 12,
+    "expected_ValueError_rejections": 15,
+    "synthetic_ridge_calls": 1,
+    "synthetic_shape": {
+      "rows": 2,
+      "features": 1,
+      "targets": 1
+    },
+    "candidate_fits": 0,
+    "model": 0,
+    "exp": 0,
+    "head_predictions": 4,
+    "feature_calls": 5,
+    "risk_predictions": 1,
+    "controller_calls": 2,
+    "quality_gate_calls": 2,
+    "quality_vertex_rows": 8,
+    "quality_coefficient_terms": 24,
+    "quality_error_terms": 16,
+    "not_executed": true
+  },
+  "candidate": {
+    "new_neuron_sessions": 0,
+    "old_sessions_replayed": 0,
+    "new_native_Owner_commands": 0,
+    "new_exp": 0,
+    "new_log": 0,
+    "decoder_ridge_solves": 3,
+    "risk_ridge_solves": 1,
+    "training_labels": {
+      "decoder_digits": 512,
+      "risk_pairs": 256,
+      "disjoint": true
+    },
+    "normal_equation_terms": {
+      "head": 4440576,
+      "risk": 9980416,
+      "total": 14420992
+    },
+    "residual_terms": {
+      "head": 72030,
+      "risk": 335241,
+      "total": 407271
+    },
+    "feature_calls_upper": 5376,
+    "feature_F32_divisions_upper": 129024,
+    "feature_F32_to_F64_upper": 258048,
+    "head_predictions_upper": 3840,
+    "head_F64_multiplies_upper": 1843200,
+    "head_F64_additions_upper": 1843200,
+    "head_class_comparisons_upper": 34560,
+    "risk_predictions_upper": 384,
+    "risk_inference_F32_to_F64_upper": 73728,
+    "risk_F64_multiplies_upper": 663552,
+    "risk_F64_additions_upper": 663552,
+    "risk_training_F32_to_F64": 49152,
+    "normalization_and_reduction": "mean/std and matrix/array operations separately present; logical terms do not claim exact BLAS CPU instructions",
+    "saved_original_head_class_comparisons_upper": 52992,
+    "old_test_critic_references_upper": 256,
+    "old_test_reference_scalar_arithmetic_upper": 393216,
+    "same_mu_gates_upper": 5,
+    "vertices_upper": 768,
+    "coefficient_terms_upper": 2304,
+    "error_terms_upper": 1536,
+    "original_operation_delta_terms_upper": 5760
+  },
+  "input_caps": {
+    "returned_bytes": 134217728,
+    "read_calls": 4096,
+    "per_read_block_bytes": 1048576,
+    "finite_total_requested_bytes_from_call_cap": 4294967296,
+    "logical_file_reservation": 134217728,
+    "entry_file_attempts": 192,
+    "explanation": "Existing byte_inputs counts returned bytes; full expected-file+EOF reservations are not a short-read total requested-byte claim."
+  },
+  "epoch": {
+    "unchanged": true,
+    "bytes_cap": 2147483648,
+    "calls_cap": 16384,
+    "opens_cap": 4100,
+    "file_union_cap": 2048,
+    "module_cap": 4096,
+    "Reader_shards": 8,
+    "each_shard_files": 512
+  },
+  "bootstrap": {
+    "reads": 3,
+    "requested_bytes_cap": 196611,
+    "deadline_seconds": 30
+  },
+  "outputs": {
+    "member_caps": {
+      "QUALIFICATION.json": 65536,
+      "FAMILY.json": 16384,
+      "HEADS.bin": 14168,
+      "RISK.bin": 17104,
+      "FIT.json": 1048576,
+      "CALIBRATION.json": 1048576,
+      "SELECTION.json": 16384,
+      "TEST.json": 2097152,
+      "RESULT.json": 6291456,
+      "MANIFEST.json": 65536
+    },
+    "sum_member_caps": 10680872,
+    "total_write_cap": 16777216,
+    "file_attempt_cap": 10,
+    "write_call_cap": 16,
+    "normal_writes": 10,
+    "reject_cal_writes": 9,
+    "source_plus_member_cap": 10895268,
+    "source_plus_write_cap": 16991612,
+    "free_space_observed": null,
+    "artifact_bytes": 31272
+  },
+  "difference_from_parent": {
