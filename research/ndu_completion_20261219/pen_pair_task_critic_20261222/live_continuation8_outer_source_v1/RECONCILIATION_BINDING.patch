@@ -1,0 +1,109 @@
+--- a/pen_continuation_live.py
++++ b/pen_continuation_live.py
+@@ -20,7 +20,9 @@
+  "compile_manifest":(BUILD/"MANIFEST.json",65536),"science_result":(SCIENCE/"RESULT.json",6*1024**2),
+  "science_manifest":(SCIENCE/"MANIFEST.json",65536),"teacher_shard":(SCIENCE/"teacher_00.jsonl",80*16384),
+  "teacher_receipt":(SCIENCE/"commands/teacher.receipt.json",1048576),
+- "test_receipt":(SCIENCE/"commands/test.receipt.json",1048576)}
++ "test_receipt":(SCIENCE/"commands/test.receipt.json",1048576),
++ "reconciliation":(ROOT/"receipt_reconciliation_v1/RESULT.json",1048576),
++ "reconciliation_manifest":(ROOT/"receipt_reconciliation_v1/MANIFEST.json",65536)}
+ WIRE_NAMES=tuple("wire_tests::"+n for n in (
+     "fixed_teacher_shape_is_admitted_without_forward","label_field_is_not_an_inference_input",
+     "missing_teacher_row_is_rejected","outside_raw_coordinate_domain_is_rejected",
+@@ -53,20 +55,18 @@
+         bio.require(raw[p:p+1]==b",","fixed_following_fit_pair_exists");p+=1
+     return pairs
+ def admit(specs,reconciliation,deadline,observed,record):
+-    bio.require(set(specs)==set(INPUTS)|{"reconciliation"},"only_fixed_live8_parent_inputs")
++    bio.require(set(specs)==set(INPUTS),"only_fixed_live8_parent_inputs")
+     bio.require(type(reconciliation) is dict and set(reconciliation)=={
+         "accepted","publication","original_science_exit_code","quality_passed","all_fixed_work_returned",
+-        "only_receipt_snapshot_alias","no_science_replay","input"} and reconciliation["accepted"] is True
++        "only_receipt_snapshot_alias","no_science_replay","input","manifest","archive"} and reconciliation["accepted"] is True
+         and type(reconciliation["original_science_exit_code"]) is int
+         and reconciliation["original_science_exit_code"]==1 and reconciliation["quality_passed"] is False
+         and reconciliation["all_fixed_work_returned"] is True and reconciliation["only_receipt_snapshot_alias"] is True
+         and reconciliation["no_science_replay"] is True and reconciliation["input"]==specs["reconciliation"]
++        and reconciliation["manifest"]==specs["reconciliation_manifest"]
+         and type(reconciliation["publication"]) is str and len(reconciliation["publication"])==40
+         and set(reconciliation["publication"])<=set("0123456789abcdef"),"Root_accepted_independent_readonly_reconciliation")
+-    rr=Path(specs["reconciliation"]["path"])
+-    bio.require(rr.is_absolute() and rr.is_relative_to(ROOT) and rr.name=="RECONCILIATION.json"
+-        and rr not in {p for p,_ in INPUTS.values()},"one_Root_bound_reconciliation_file_in_original_task")
+-    locations=dict(INPUTS);locations["reconciliation"]=(rr,1048576);raws={}
++    locations=dict(INPUTS);raws={}
+     for name,(path,cap) in locations.items():
+         bio.require(type(specs[name]) is dict and set(specs[name])=={"path","pin"}
+             and specs[name]["path"]==str(path),"exact_parent_path:"+name)
+@@ -75,6 +75,39 @@
+         bio.require(p==specs[name]["pin"],"whole_parent_pin:"+name)
+         if name in DATA_PINS: bio.require(p==DATA_PINS[name],"unchanged_fixed_data:"+name)
+         raws[name]=raw
++    pack=json.loads(raws["reconciliation"]);pm=json.loads(raws["reconciliation_manifest"])
++    q=pack["qualification"];rec=pack["reconciliation"]
++    bio.require(pack["schema"]=="hepta.pen-pair.receipt-pack-result.v1" and pack["passed"] is True
++        and pack["first_error"] is None and not pack["cleanup_errors"] and not pack["byte_cleanup"]
++        and pack["original_H_exit_code"]==1 and pack["original_quality_passed"] is False
++        and pack["whole_experiment_accepted"] is False
++        and all(pack[k]==0 for k in ("new_model_calls","new_Owner_calls","new_fit_calls","new_exp_calls"))
++        and q["passed"] is True and q["first_error"] is None and q["attempted"]==q["complete"]
++        and len(q["complete"])==len(set(q["complete"]))==6
++        and q["report_started"]==q["report_calls"]==8,"actual_readonly_snapshot_qualification")
++    bio.require(rec["schema"]=="hepta.pen-pair.saved-reconciliation.v1" and rec["reconciled"] is True
++        and rec["original_H_exit_code"]==1 and rec["original_quality_passed"] is False
++        and rec["whole_experiment_accepted"] is False and rec["automatic_model_replay"] is False
++        and len(rec["complete_files"])==len(set(rec["complete_files"]))==38
++        and set(rec["complete_files"])==set(pack["original_before"])
++        and len(rec["complete_phases"])==2 and len(pack["original_before"])==38
++        and pack["original_before"]==pack["original_after"]
++        and pack["source_before"]==pack["source_after"] and len(pack["source_before"])==13
++        and pack["source_before"][str(ROOT/"receipt_reconciliation_source_v1/SOURCE_FREEZE.json")]["pin"]==
++            dict(bytes=1720,sha256="a665a33fd57f780b4bad27330d27c137bec1fecefb070e8995cd5a2ba9a38bb6")
++        and pack["runtime_before"]==pack["runtime_after"] and pack["runtime_before"] is not None
++        and set(pack["archive_members"])==set(pack["original_before"])|
++            {"_provenance/ORIGINAL_H_STATUS.json","_provenance/ORIGINAL_ROOT_PREFIX_SCOPE.json"}
++        and len(pack["archive_members"])==40 and pack["archive_uncompressed"]["bytes"]==19599360
++        and pack["archive"]==reconciliation["archive"]
++        and pm["schema"]=="hepta.pen-pair.receipt-pack-manifest.v1" and pm["passed"] is True
++        and pm["original_H_exit_code"]==1 and pm["original_quality_passed"] is False
++        and pm["files"]=={"RESULT.json":specs["reconciliation"]["pin"],
++                          "ORIGINALS.tar.gz":reconciliation["archive"]},"accepted_whole_original_archive_provenance")
++    for name in ("science_result","science_manifest","teacher_shard","teacher_receipt","test_receipt"):
++        relative=str(Path(specs[name]["path"]).relative_to(SCIENCE))
++        bio.require(pack["original_before"][relative]["pin"]==specs[name]["pin"]
++            and pack["archive_members"][relative]==specs[name]["pin"],"same_consumed_originals_as_reconciliation")
+     dm=json.loads(raws["data_manifest"]);cm=json.loads(raws["compile_manifest"])
+     c=json.loads(raws["compile_result"]);sm=json.loads(raws["science_manifest"]);r=json.loads(raws["science_result"])
+     bio.require(dm["schema"]=="hepta.pen-pair.data-manifest.v1" and dm["model_sha256"]==MODEL_PIN["sha256"]
+@@ -112,8 +145,11 @@
+     for phase in ("teacher","test"):
+         q=json.loads(raws[phase+"_receipt"]);closed_owner(q)
+         old=r[phase];sink=old["sink"]
++        joined=[x for x in rec["complete_phases"] if x["phase"]==phase]
+         bio.require(old["completed"] is True and sink["complete"] is True and sink["first_error"] is None
+             and sink["phase"]==phase and sink["records"]==(1280 if phase=="teacher" else 1024)
++            and len(joined)==1 and joined[0]["rows"]==sink["records"]
++            and joined[0]["reconstructed_stdout"]==sink["delivered_stdout_pin"]
+             and q["argv"]==[old_binary["path"],"--stdin-sha256",old["request"]["sha256"]]
+             and q["stdout_is_materialized_blob_stream"] is True
+             and sink["delivered_stdout_pin"]==dict(bytes=q["observed_bytes"]["stdout"],sha256=q["observed_sha256"]["stdout"])
+--- a/run_continuation8.py
++++ b/run_continuation8.py
+@@ -93,10 +93,15 @@
+     result=dict(passed=False,first_error=None);LAST_RESULT=result;extra=[]
+     try:
+         need(sys.executable=="/usr/bin/python3.14","fixed_stdlib_compile_interpreter")
+-        need(set(auth["prerequisites"])=={"data_H","compile_H","original_science_H","reconciliation"},
++        need(set(auth["prerequisites"])=={"data_H","compile_H","original_science_H","reconciliation_H","reconciliation"},
+              "fixed_real_parent_and_readonly_reconciliation_scope")
+         closed(auth["prerequisites"]["data_H"],0);closed(auth["prerequisites"]["compile_H"],0)
+         closed(auth["prerequisites"]["original_science_H"],1)
++        closed(auth["prerequisites"]["reconciliation_H"],0)
++        need(auth["prerequisites"]["original_science_H"]["job_id"]=="1a2b1adfb7d-d253-2e25b" and
++             auth["prerequisites"]["original_science_H"]["request_digest"]==
++             "321e0030d25e71a3a54f5214d6a6ac8dafb7c55dba56f1502ac66f15c278462a",
++             "exact_original_failed_scientific_H")
+         need(auth["prerequisites"]["data_H"]==plan["accepted_parents"]["data_H"],
+              "same_fixed_accepted_data_H")
+         import pen_continuation_build

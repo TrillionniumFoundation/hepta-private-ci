@@ -384,3 +384,160 @@
 +        record["parent_admission"]={"accepted":False}
 +        admitted=pen_continuation_live.admit(auth["inputs"],auth["prerequisites"]["reconciliation"],
 +            work,extra,record["parent_admission"])
++        base=json.loads(source_raw["BASE_PEN_PLAN.json"])
++        result=pen_continuation_build.compile_stage(SOURCE,out,base,source_raw,admitted,work,final,result)
+     except BaseException as exc:
+         record["entry_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+     for path,item in list(before.items())+[(r["path"],r) for r in extra]:
+@@ -196,99 +127,61 @@
+     record["extra_inputs_before"]=extra
+     if bio.CLEANUP:
+         record["entry_cleanup"].append(dict(stage="original_byte_reader_cleanup",errors=list(bio.CLEANUP)))
+-    if phase=="science" and out.exists():
+-        try:
+-            command_root=out/"commands";commands={}
+-            need(command_root.resolve(strict=True)==command_root and command_root.is_dir(),
+-                 "same_original_Owner_command_directory")
+-            names={p+"."+s for p in ("teacher","test") for s in
+-                   ("argv.json","stdin.bin","stderr.bin","receipt.json")}
+-            total=0
+-            for path in sorted(command_root.iterdir()):
+-                need(path.name in names,"no_unlisted_Owner_output")
+-                cap=(262144 if path.name.endswith(".stdin.bin") else 65536 if path.name.endswith(".stderr.bin")
+-                     else 1048576 if path.name.endswith(".receipt.json") else 8192)
+-                p,raw,meta=bio.read_file(path,final,cap,keep=True);total+=len(raw)
+-                need(total<=4*1024**2,"four_MiB_Owner_original_files")
+-                commands[path.name]=dict(pin=p,metadata=meta)
+-                if path.name.endswith(".receipt.json"):
+-                    owner_record=json.loads(raw);phase_name=path.name.split(".")[0]
+-                    if result.get(phase_name,{}).get("receipt") is not None:
+-                        need(owner_record==result[phase_name]["receipt"],"actual_Owner_receipt_full_join")
+-                    commands[path.name]["original_receipt"]=owner_record
+-            record["command_files"]=commands
+-            if result.get("completed") is True:
+-                need(set(commands)==names,"all_eight_Owner_files_retained")
+-        except BaseException as exc:
+-            record["entry_cleanup"].append(dict(stage="Owner_output_inventory",type=type(exc).__name__,message=str(exc)[:2000]))
+     result["entry"]=record
+-    stage_pass=(result.get("completed") is True if phase=="science" else result.get("passed") is True)
+-    stage_pass=stage_pass and record["entry_error"] is None and not record["entry_cleanup"] and not bio.CLEANUP
+-    if phase=="science":
+-        import pen_pair_transport as transport
+-        result["completed"]=stage_pass
+-        work_book=result.get("output_work",transport.new_output_work())
+-        if out.exists():
+-            raw=transport.canonical_bytes(result)
+-            rp=transport.save(out,"RESULT.json",raw,6*1024**2,final,work_book)
+-            files={r["name"]:r["pin"] for r in work_book["attempts"] if r["complete"]}
+-            manifest=dict(schema="hepta.pen-pair.science-manifest.v1",files=files,
+-                command_files={n:r["pin"] for n,r in record.get("command_files",{}).items()},
+-                completed=stage_pass,quality_passed=result.get("quality_passed"))
+-            transport.save(out,"MANIFEST.json",transport.canonical_bytes(manifest),65536,final,work_book)
+-        else: rp=None
+-    elif phase=="build":
+-        result["passed"]=stage_pass
+-        if out.exists():
+-            raw=(json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+-            need(len(raw)<=6*1024**2,"compile_result_cap");bio.write_new(out/"RESULT.json",raw)
+-            need(bio.raw_file(out/"RESULT.json",final,len(raw))==raw,"compile_RESULT_full_readback")
+-            files={}
+-            for path in sorted(out.iterdir()):
+-                if path.is_dir() and not path.is_symlink():
+-                    if path.name=="execution_artifacts":
+-                        for child in sorted(path.iterdir()):
+-                            need(child.name in pen_pair_build.ARTIFACT_NAMES,"fixed_retained_manifest_member")
+-                            p,_,meta=bio.read_file(child,final,pen_pair_build.ARTIFACT_COPY_CAP)
+-                            observed=dict(path=str(child),pin=p,metadata=meta)
+-                            need(observed==result["execution_artifacts_after"][child.name],
+-                                 "retained_manifest_metadata_full_join")
+-                            files["execution_artifacts/"+child.name]=p
+-                        need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,
+-                             "compile_evidence_includes_retained_artifacts")
+-                        continue
+-                    need(path.name in {"workspace","vendor","cargo_home","target","tmp"},"only_owned_build_directories")
++    stage_pass=result.get("passed") is True and record["entry_error"] is None and not record["entry_cleanup"] and not bio.CLEANUP
++    result["passed"]=stage_pass
++    result["original_science_quality_passed"]=record.get("parent_admission",{}).get("original_quality_passed")
++    result["new_quality_gain"]=None
++    if out.exists():
++        raw=(json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
++        need(len(raw)<=6*1024**2,"continuation_result_cap");bio.write_new(out/"RESULT.json",raw)
++        need(bio.raw_file(out/"RESULT.json",final,len(raw))==raw,"continuation_RESULT_full_readback")
++        files={}
++        command_names={n+"."+s for n in ("compile_continuation_binary","live_continuation8")
++            for s in ("argv.json","stdin.bin","stdout.bin","stderr.bin","receipt.json")}
++        for path in sorted(out.iterdir()):
++            if path.is_dir() and not path.is_symlink():
++                if path.name=="execution_artifacts":
++                    for child in sorted(path.iterdir()):
++                        need(child.name in pen_continuation_build.ARTIFACT_NAMES,"fixed_retained_manifest_member")
++                        p,_,meta=bio.read_file(child,final,pen_continuation_build.ARTIFACT_COPY_CAP)
++                        observed=dict(path=str(child),pin=p,metadata=meta)
++                        need(observed==result["execution_artifacts_after"][child.name],
++                             "retained_manifest_metadata_full_join")
++                        files["execution_artifacts/"+child.name]=p
++                    need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,
++                         "evidence_includes_retained_artifact")
+                     continue
+-                files[path.name]=bio.file_identity(path,final,32*1024**2)
+-                need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,"compile_evidence_cap")
+-            manifest=(json.dumps(dict(schema="hepta.pen-pair.compile-manifest.v1",files=files),
+-                                 sort_keys=True,separators=(",",":"))+"\n").encode()
+-            bio.write_new(out/"MANIFEST.json",manifest)
+-            need(bio.raw_file(out/"MANIFEST.json",final,65536)==manifest,"compile_manifest_readback")
+-            rp=pin(raw)
+-        else: rp=None
+-    else:
+-        # DATA_RESULT is immutable. ENTRY_RESULT preserves all source-after/partial errors.
+-        if out.exists():
+-            raw=(json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+-            need(len(raw)<=1048576,"data_entry_result_cap")
+-            bio.write_new(out/"ENTRY_RESULT.json",raw)
+-            need(bio.raw_file(out/"ENTRY_RESULT.json",final,len(raw))==raw,"data_entry_result_readback")
+-            files={}
+-            allowed={"INFERENCE.json","LABELS.json","DATA_RECEIPT.json","DATA_RESULT.json",
+-                     "DATA_MANIFEST.json","ENTRY_RESULT.json"}
+-            for path in sorted(out.iterdir()):
+-                need(path.name in allowed,"only_fixed_data_stage_files")
+-                files[path.name]=bio.file_identity(path,final,1048576)
+-            mr=(json.dumps(dict(schema="hepta.pen-pair.data-entry-manifest.v1",
+-                files=files,passed=stage_pass),sort_keys=True,separators=(",",":"))+"\n").encode()
+-            need(len(mr)<=65536,"data_entry_manifest_cap")
+-            bio.write_new(out/"ENTRY_MANIFEST.json",mr)
+-            need(bio.raw_file(out/"ENTRY_MANIFEST.json",final,len(mr))==mr,"data_entry_manifest_readback")
+-            rp=pin(raw)
+-        else: rp=None
++                need(path.name in {"workspace","vendor","cargo_home","target","tmp"},"only_owned_build_directories")
++                continue
++            need(path.name in command_names|{"RESULT.json"},"only_two_original_owner_prefixes_and_result")
++            cap=(6*1024**2 if path.name=="RESULT.json" else 262144 if path.name.endswith(".stdin.bin")
++                else 8192 if path.name.endswith(".argv.json") else 1048576 if path.name.endswith(".receipt.json")
++                else 16*1024**2 if path.name.startswith("compile_continuation_binary.") else 4*1024**2)
++            files[path.name]=bio.file_identity(path,final,cap)
++            need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,"continuation_evidence_cap")
++        if stage_pass:
++            need(set(files)==command_names|{"RESULT.json","execution_artifacts/inference"},
++                 "all_twelve_original_outputs_retained")
++            need(files["live_continuation8.stdin.bin"]==result["live"]["request"]
++                and files["compile_continuation_binary.stdin.bin"]==pin(b""),"whole_original_stdin_after_join")
++            for item in result["commands"]:
++                name=item["name"]
++                for key in ("stdout","stderr","receipt"):
++                    need(files[name+"."+key+(".json" if key=="receipt" else ".bin")]==item[key+"_pin"],
++                         "actual_Owner_full_pin_join")
++        manifest=(json.dumps(dict(schema="hepta.pen-continuation.manifest.v1",files=files,
++            mechanism_passed=stage_pass,original_science_quality_passed=result["original_science_quality_passed"],
++            original_science_exit_code=record.get("parent_admission",{}).get("original_science_exit_code"),
++            new_quality_gain=None),sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
++        need(len(manifest)<=65536,"continuation_manifest_cap")
++        bio.write_new(out/"MANIFEST.json",manifest)
++        need(bio.raw_file(out/"MANIFEST.json",final,65536)==manifest,"continuation_manifest_readback")
++        rp=pin(raw)
++    else: rp=None
++    need(not bio.CLEANUP,"no_late_reader_or_writer_cleanup")
+     summary=json.dumps(dict(passed=stage_pass,phase=phase,RESULT=rp,entry=record,
+-        science_quality_passed=result.get("quality_passed"),automatic_replay_allowed=False,
++        original_science_quality_passed=result.get("original_science_quality_passed"),new_quality_gain=None,automatic_replay_allowed=False,
+         elapsed_before_stdout_seconds=time.monotonic()-START,
+         partial_before_output=result if not out.exists() else None),sort_keys=True,allow_nan=False)
+     need(len(summary.encode())<=1048576,"entry_stdout_one_MiB")
