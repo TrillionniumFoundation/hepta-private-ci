@@ -184,3 +184,12 @@ def build_catalog(policies, public, old_mean_group, *, work, deadline):
 def resolved_image(catalog, original_mean_group, table, leaf_index):
     need(catalog["schema"] == "hepta.shared-TI.catalog.v1" and catalog["profile"] == PROFILE
          and table in TABLES and type(leaf_index) is int and 0 <= leaf_index < 320
+         and catalog["identity"] == original_mean_group["identity"]
+         and catalog["index"] == original_mean_group["index"], "complete_shared_column_identity")
+    old = original_mean_group["law"]["leaves"][leaf_index]
+    if old["route"] != "TI":
+        return old["image_hex"]
+    j = old["refined_token"]
+    cell = catalog["cells"][j]
+    need(cell["token"] == j, "fixed_visible_cell")
+    return cell["images"][suffix_choice(table, j)]

@@ -1,0 +1,72 @@
+"""Finite graph and bookkeeping for the frozen v2 single-path arithmetic."""
+import math
+import time
+from single_path_support import CAPS, ORDER, Q32, Q52, need
+
+CALL_CAP, NODE_CAP, FRONTIER_CAP = 320, 141, 461
+AUX_CAPS = dict(operations=5000, frontier_enqueues=461, frontier_pops=461,
+    prefix_steps_reserved=4096, node_observations=1280, node_records=141,
+    word_checks_reserved=160000, image_exports=20480, result_leaves=320,
+    mass_multiplications_reserved=1280, mass_shifts_reserved=320,
+    integer_ops_reserved=1000000)
+NETWORK_CAPS = {name: CALL_CAP * value for name, value in CAPS.items()}
+MASS_DENOMINATOR = Q52 ** 4
+
+
+def new_law_work():
+    return dict(schema="hepta.canonical-single-path-law.work.v1", started=False,
+        completed=False, policy=None, calls_started=0, calls_returned=0,
+        network_reserved={k: 0 for k in CAPS},
+        network_attempted={k: 0 for k in CAPS},
+        network_returned={k: 0 for k in CAPS}, network_events=0,
+        aux_attempted={k: 0 for k in AUX_CAPS},
+        aux_returned={k: 0 for k in AUX_CAPS}, active_aux=None,
+        active_call=None, calls=[], first_error=None, secondary_errors=[],
+        compiler_totals=dict(integer_boundary_count=0, integer_divisions=0,
+                             ratio_conversions=0, completed_records=0),
+        compiler_max=dict(largest_weight_bits=0, total_weight_bits=0),
+        zero_mass_leaves=None, positive_mass_leaves=None,
+        reverse_calls=0, full_tree_calls=0, training_updates=0,
+        random_draws=0, physical_cost=None, decoder_cost=None,
+        source_and_data_admission="caller_obligation",
+        prefix_caching=False)
+
+
+def remember_error(work, error):
+    row = dict(type=type(error).__name__, message=str(error)[:1000])
+    if work["first_error"] is None:
+        work["first_error"] = row
+    else:
+        need(len(work["secondary_errors"]) < 4, "secondary_error_cap")
+        work["secondary_errors"].append(row)
+
+
+class Aux:
+    """Reservation units are upper bounds for named bounded blocks, not CPU ticks."""
+    def __init__(self, work, deadline):
+        need(type(work) is dict and work == new_law_work(), "fresh_law_work")
+        need(type(deadline) in (int, float) and math.isfinite(deadline)
+             and time.monotonic() < deadline, "law_deadline")
+        self.work, self.deadline = work, deadline
+        work["started"] = True
+
+    def run(self, name, charges, function):
+        need(time.monotonic() < self.deadline, "law_deadline")
+        charges = dict(charges)
+        charges["operations"] = charges.get("operations", 0) + 1
+        need(all(k in AUX_CAPS and type(n) is int and n >= 0
+                 for k, n in charges.items()), "law_charge_layout")
+        need(all(self.work["aux_attempted"][k] + n <= AUX_CAPS[k]
+                 for k, n in charges.items()), "law_aux_cap")
+        self.work["active_aux"] = dict(name=name, charges=charges)
+        for k, n in charges.items():
+            self.work["aux_attempted"][k] += n
+        value = function()
+        for k, n in charges.items():
+            self.work["aux_returned"][k] += n
+        self.work["active_aux"] = None
+        need(time.monotonic() < self.deadline, "law_deadline")
+        return value
+
+
+def node_spec(prefix):
