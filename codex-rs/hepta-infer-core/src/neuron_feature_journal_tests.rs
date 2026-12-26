@@ -389,8 +389,13 @@ fn prefix_compaction_preserves_full_feature_facts_without_extra_artifacts() {
         assert_eq!(receipt.reserved_headroom_bytes, reserved);
         assert!(owned_journal_bytes(&mut control).ends_with(&original[offset..]));
         assert_eq!(
-            checked(fs::read_dir(fixture.0.parent().expect("fixture parent"))).count(),
-            1
+            checked(fs::read_dir(fixture.0.parent().expect("fixture parent")))
+                .map(|entry| checked(entry).path())
+                .collect::<std::collections::BTreeSet<_>>(),
+            std::collections::BTreeSet::from([
+                fixture.0.clone(),
+                fixture.0.with_file_name("control.writer.lock"),
+            ])
         );
         assert_eq!(
             checked(control.neuron_feature_record(&req)),

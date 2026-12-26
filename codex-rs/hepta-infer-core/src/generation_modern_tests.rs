@@ -87,7 +87,18 @@ fn owned_descriptor_refuses_native_maintenance_of_a_replaced_label() -> Result<(
         b"diagnostic label is not the owned journal"
     );
     assert!(!control.poisoned);
-    assert_eq!(fs::read_dir(&fixture.0)?.count(), 2);
+    let mut lock_name = fixture.path().as_os_str().to_os_string();
+    lock_name.push(".writer.lock");
+    assert_eq!(
+        fs::read_dir(&fixture.0)?
+            .map(|entry| entry.map(|entry| entry.path()))
+            .collect::<Result<std::collections::BTreeSet<_>, _>>()?,
+        std::collections::BTreeSet::from([
+            fixture.path().to_path_buf(),
+            std::path::PathBuf::from(lock_name),
+            moved,
+        ]),
+    );
     Ok(())
 }
 

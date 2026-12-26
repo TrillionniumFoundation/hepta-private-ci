@@ -298,8 +298,11 @@ fn completion_history_refuses_native_only_compaction_before_any_artifact() {
         assert_eq!(
             checked(fs::read_dir(fixture.0.parent().expect("fixture directory")))
                 .map(|entry| checked(entry).file_name())
-                .collect::<Vec<_>>(),
-            vec![std::ffi::OsString::from("control")]
+                .collect::<std::collections::BTreeSet<_>>(),
+            std::collections::BTreeSet::from([
+                std::ffi::OsString::from("control"),
+                std::ffi::OsString::from("control.writer.lock"),
+            ])
         );
     }
 }

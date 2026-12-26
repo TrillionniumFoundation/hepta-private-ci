@@ -250,6 +250,9 @@ pub struct DurableInferenceControl {
     file: File,
     // An owned descriptor's diagnostic label grants no directory-entry replacement.
     owns_path: bool,
+    // A normal pathname owner retains this stable lock across inode replacement.
+    // Descriptor-only and production namespace owners retain their current contracts.
+    _writer_lock: Option<File>,
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
     generation: generation::GenerationJournal,
@@ -268,12 +271,15 @@ pub struct DurableInferenceControl {
     production_owner: Option<production::ProductionJournalOwner>,
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 impl Drop for DurableInferenceControl {
     fn drop(&mut self) {
         // A fork can temporarily retain the open file description. Release
         // the journal lease when this owner ends, not when the last copy closes.
         let _ = self.file.unlock();
+        if let Some(writer_lock) = &self._writer_lock {
+            let _ = writer_lock.unlock();
+        }
     }
 }
 
@@ -293,8 +299,25 @@ impl DurableInferenceControl {
             use std::os::unix::fs::OpenOptionsExt;
             options.mode(0o600);
         }
+        #[cfg(unix)]
+        {
+            let parent = path
+                .parent()
+                .filter(|parent| !parent.as_os_str().is_empty())
+                .unwrap_or_else(|| Path::new("."));
+            File::open(parent)?.sync_all()?;
+        }
+        let mut lock_path = path.as_os_str().to_os_string();
+        lock_path.push(".writer.lock");
+        let writer_lock = options.open(PathBuf::from(lock_path))?;
+        writer_lock.try_lock().map_err(|error| match error {
+            std::fs::TryLockError::WouldBlock => Error::WriterUnavailable,
+            std::fs::TryLockError::Error(error) => Error::from(error),
+        })?;
+        // Open the data inode only after the stable path ownership lock is held.
         let file = options.open(&path)?;
-        let control = Self::replay_file(file, &path, capacity, /*owns_path*/ true)?;
+        let mut control = Self::replay_file(file, &path, capacity, /*owns_path*/ true)?;
+        control._writer_lock = Some(writer_lock);
         #[cfg(unix)]
         {
             let parent = path
@@ -359,6 +382,7 @@ impl DurableInferenceControl {
             path,
             file,
             owns_path,
+            _writer_lock: None,
             records,
             native,
             generation,

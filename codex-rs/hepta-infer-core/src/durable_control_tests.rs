@@ -289,3 +289,6 @@ fn held_journal_observation_preserves_physical_bytes_cursor_and_lock() {
     drop(contender);
     fs::remove_file(path).expect("cleanup");
 }
+
+#[path = "durable_control_writer_lock_tests.rs"]
+mod writer_lock;

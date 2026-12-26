@@ -415,8 +415,12 @@ fn source_replacement_is_rejected_and_the_retained_owner_is_fenced() {
     );
     assert_eq!(control.append("\n"), Err(Error::WriterUnavailable));
     assert_eq!(
-        directory_files(fixture.0.parent().expect("fixture directory")).len(),
-        2
+        directory_files(fixture.0.parent().expect("fixture directory")),
+        vec![
+            fixture.0.clone(),
+            fixture.0.with_file_name("control.writer.lock"),
+            moved,
+        ],
     );
 }
 
@@ -458,8 +462,11 @@ fn same_length_valid_source_drift_is_rejected_without_repair() {
     assert_eq!(checked(held_journal_bytes(&control.file)), changed);
     assert_eq!(control.append("\n"), Err(Error::WriterUnavailable));
     assert_eq!(
-        directory_files(fixture.0.parent().expect("fixture directory")).len(),
-        1
+        directory_files(fixture.0.parent().expect("fixture directory")),
+        vec![
+            fixture.0.clone(),
+            fixture.0.with_file_name("control.writer.lock"),
+        ],
     );
 }
 
@@ -492,8 +499,11 @@ fn dependent_history_does_not_grant_a_descriptor_owner_path_replacement() {
     assert_eq!(checked(held_journal_bytes(&control.file)), bytes);
     assert!(!control.poisoned);
     assert_eq!(
-        directory_files(fixture.0.parent().expect("fixture directory")).len(),
-        1
+        directory_files(fixture.0.parent().expect("fixture directory")),
+        vec![
+            fixture.0.clone(),
+            fixture.0.with_file_name("control.writer.lock"),
+        ],
     );
 }
 
