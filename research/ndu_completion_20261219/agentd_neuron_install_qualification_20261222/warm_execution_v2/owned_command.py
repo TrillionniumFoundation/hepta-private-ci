@@ -222,3 +222,156 @@ def run(command, cwd, env, logroot, name, deadline, stdout_limit,
             else:
                 eof[key] = True
                 selector.unregister(item.fileobj)
+                item.fileobj.close()
+
+    try:
+        require(free_check is None or callable(free_check), "optional_free_space_check_callable")
+        require((last_disk_sample is None and carried_source is None) or
+                (type(last_disk_sample) is int and 0 <= last_disk_sample <= time.monotonic_ns() and
+                 type(carried_source) is dict and carried_source.get("complete") is True and
+                 carried_source.get("completed_ns") == last_disk_sample and
+                 carried_source.get("root") == str(disk_root)), "completed_disk_clock_identity")
+        for key in counts:
+            if key != "stdout" or sink is None:
+                logs[key] = (logroot / (name + "." + key + ".bin")).open("xb")
+        if free_check is not None:
+            free_check(deadline, "owner_before_spawn", force=True)
+        subreaper.enter(deadline)
+        with input_path.open("rb") as input_stream:
+            child = subprocess.Popen(command, cwd=str(cwd), env=env, stdin=input_stream,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+        for key, stream in (("stdout", child.stdout), ("stderr", child.stderr)):
+            os.set_blocking(stream.fileno(), False)
+            selector.register(stream, selectors.EVENT_READ, key)
+        while selector.get_map() or child.poll() is None:
+            check_time(deadline)
+            if free_check is not None:
+                free_check(deadline, "owner_poll")
+            now = time.monotonic()
+            sample_start = time.monotonic_ns()
+            if disk_root is not None and (last_disk_sample is None or
+                    sample_start - last_disk_sample >= DISK_INTERVAL_NS):
+                gap = None if last_disk_sample is None else sample_start - last_disk_sample
+                if gap is not None:
+                    prior_gap = disk_sampling["minimum_start_gap_ns"]
+                    disk_sampling["minimum_start_gap_ns"] = gap if prior_gap is None else min(gap, prior_gap)
+                sample = {"started_ns": sample_start, "finished_ns": None,
+                    "deadline": deadline, "bytes": None, "first_error": None}
+                disk_sampling["attempted"] += 1
+                disk_sampling["last"] = sample
+                try:
+                    size = owned_bytes(disk_root) if disk_measure is None else disk_measure.sample(
+                        disk_root, deadline=deadline, strict=False)
+                    disk_sampling["returned"] += 1
+                    sample["bytes"] = size
+                    disk_peak_sampled = max(disk_peak_sampled, size)
+                    require(size <= disk_limit, "owned_disk_sample_limit")
+                    disk_sampling["accepted"] += 1
+                except BaseException as exc:
+                    sample["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+                    raise
+                finally:
+                    last_disk_sample = time.monotonic_ns()
+                    sample["finished_ns"] = last_disk_sample
+                    disk_sampling["wall_ns"] += last_disk_sample - sample_start
+            now = time.monotonic()
+            check_time(deadline)
+            drain_once(min(0.1, max(0.0, deadline - now)), True)
+        child.wait(timeout=max(0.001, deadline - time.monotonic()))
+        waited = True
+        require(child.returncode == 0, "child_exit_nonzero")
+        require(all(eof.values()), "child_both_eof")
+        natural_deadline = min(deadline, time.monotonic() + SUBREAPER_GRACE_SECONDS)
+        pulse = None if free_check is None else lambda: free_check(deadline, "owner_group_wait")
+        require(subreaper.settle(child.pid, natural_deadline, "natural", pulse),
+                "child_group_not_empty")
+        if sink is not None:
+            sink.finish()
+        if free_check is not None:
+            free_check(deadline, "owner_after_success", force=True)
+        check_time(deadline)
+    except BaseException as exc:
+        first = {"type": type(exc).__name__, "message": str(exc)}
+    finally:
+        if child is not None:
+            try:
+                if not group_absent(child.pid):
+                    os.killpg(child.pid, signal.SIGKILL)
+                close_deadline = time.monotonic() + 5
+                while selector.get_map() and time.monotonic() < close_deadline:
+                    try:
+                        drain_once(min(0.1, max(0.0, close_deadline - time.monotonic())), False)
+                    except BaseException as exc:
+                        if cleanup is None:
+                            cleanup = {"type": type(exc).__name__, "message": str(exc)}
+                if not waited:
+                    child.wait(timeout=max(0.001, close_deadline - time.monotonic()))
+                    waited = True
+                try:
+                    os.waitpid(child.pid, os.WNOHANG)
+                except ChildProcessError:
+                    echild = True
+                absent = subreaper.settle(child.pid, close_deadline, "cleanup")
+                require(absent, "child_group_cleanup_incomplete")
+            except BaseException as exc:
+                cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        try:
+            subreaper.leave()
+        except BaseException as exc:
+            cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        for item in list(selector.get_map().values()):
+            try:
+                item.fileobj.close()
+            except BaseException as exc:
+                cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        try:
+            selector.close()
+        except BaseException as exc:
+            cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        if sink is not None:
+            try:
+                sink.close()
+            except BaseException as exc:
+                cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        for key, stream in logs.items():
+            try:
+                stream.flush()
+                os.fsync(stream.fileno())
+                stream.close()
+            except BaseException as exc:
+                cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        report = {"schema": "ndu.owner.cargo-build-command.v3", "argv": command,
+            "returncode": None if child is None else child.returncode,
+            "started": child is not None, "wait_returned": waited, "waitpid_ECHILD": echild,
+            "process_group_absent": absent, "eof": eof, "observed_bytes": counts,
+            "observed_sha256": {k: v.hexdigest() for k, v in hashes.items()},
+            "retained_log_bytes": kept, "stdout_is_materialized_blob_stream": sink is not None,
+            "first_error": first, "cleanup_error": cleanup,
+            "elapsed_ns_before_receipt": time.monotonic_ns() - started,
+            "owned_disk_peak_sampled_bytes": disk_peak_sampled if disk_sampling["returned"] else None,
+            "disk_sampling": disk_sampling,
+            "free_space_sampling": {"enabled": free_check is not None,
+                "meter_attempts_before": free_attempts_before,
+                "meter_attempts_after": getattr(disk_measure, "free_attempted", None)},
+            "owner_successor": "hepta.native35.linux-subreaper.v1",
+            "owner_parent_sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d",
+            "linux_subreaper": subreaper.record,
+            "latest_complete_disk_sample_source": getattr(disk_measure, "last_completed_source", None),
+            "disk_measurement": None if disk_measure is None else disk_measure.report(),
+            "original_owner_sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
+            "passed": child is not None and child.returncode == 0 and all(eof.values())
+                      and waited and echild and absent and first is None and cleanup is None
+                      and subreaper.enabled and subreaper.record["restored"]
+                      and subreaper.record["phases"].get("natural", {}).get("complete") is True}
+        try:
+            write_json(logroot / (name + ".receipt.json"), report)
+        except BaseException as exc:
+            import json
+            raise RuntimeError(json.dumps({"first_error": first, "command_report": report,
+                "receipt_write_error": {"type": type(exc).__name__, "message": str(exc)}})) from exc
+    require(report["passed"], "owned_command_failed:" + name)
+    check_time(deadline)
+    if sink is None:
+        outputs["stdout"] = (logroot / (name + ".stdout.bin")).read_bytes()
+    outputs["receipt"] = report
+    return outputs
