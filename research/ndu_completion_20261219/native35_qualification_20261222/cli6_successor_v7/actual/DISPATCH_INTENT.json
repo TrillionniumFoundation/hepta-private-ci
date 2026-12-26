@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.root.cli7.actual-dispatch-intent.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7/run_native35.py",
+      "--stage",
+      "cli6",
+      "--source-freeze-sha256",
+      "b08b1c7ac4cf07bf6e2f13aaec4d2e180f95736c2c4897fd731bade01af86972",
+      "--authority-sha256",
+      "6f03530d595b0705f9fe335517e7c672907449b81ed126c1d70c2070ff6b0633"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-native35-cli6-282018167c22-v7"
+  },
+  "prerequisites": {
+    "source_publication": "5daae7bd7017208c98353356a3c89fa0b9bed6e7",
+    "authority_publication": "bfb067be5188bbda58032d6f2e4c726db2a38975",
+    "materialization_publication": "6f42fcc5e3295ba391fd808291eb809af867c63d",
+    "all_source_and_authority_full_readback": true,
+    "actual_cache_repair_publication": "5404ce2b7de7b0ba93befb97074ba5b52642d8e6",
+    "source_semantic_and_independent_review": true,
+    "original_six_cases_only": true,
+    "zero_Cargo_and_overlay": true
+  },
+  "logical_invocations": 1,
+  "actual": null,
+  "no_automatic_retry": true
+}
