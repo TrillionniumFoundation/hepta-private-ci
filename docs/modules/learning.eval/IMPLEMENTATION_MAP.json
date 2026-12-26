@@ -34,7 +34,7 @@
       "designOperation": "estimate_ope",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "c56e00ce43fb4be8b63061518aecbb6a73c6ad88"
+      "sourceBlob": "bd8af1e997d7b5af6555d4cb6ae1ae1348f2e3bf"
     },
     {
       "operation": "estimate_cluster_intervals",
@@ -54,7 +54,7 @@
           "symbol": "estimate_ope"
         }
       ],
-      "sourceBlob": "b3381c9e11e5ec1fa980ba39a7574df999a2555f"
+      "sourceBlob": "4654b64387b579cab80028248dd636343cc317c5"
     },
     {
       "operation": "estimate_sequential",
@@ -69,7 +69,7 @@
       "designOperation": "estimate_sequential",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "47ab8a04745c0842c37974e1f8f302082d356398"
+      "sourceBlob": "5958224fddb05e5f756a43e37af446795168e6c4"
     },
     {
       "operation": "evaluate_temporal_holdout",
@@ -93,7 +93,7 @@
           "symbol": "estimate_cluster_intervals"
         }
       ],
-      "sourceBlob": "da30fb5cfcd900c22fd6fc9edba1ace52aef50c4"
+      "sourceBlob": "9fdd80d8ef7a9c57e4743edddda298cfc7c652f9"
     },
     {
       "operation": "freeze_product_evaluation_plan_v1",
@@ -113,7 +113,7 @@
           "symbol": "freeze_cross_fold_plan_v2"
         }
       ],
-      "sourceBlob": "92a3bfecd6884d6601f7181be10ad8ed05619857"
+      "sourceBlob": "abe63782342ab56bc0d2a91d7187e4d9c9d21fac"
     },
     {
       "operation": "ProductEvaluationRunnerV1::evaluate_temporal_comparison",
@@ -141,7 +141,7 @@
           "symbol": "evaluate_temporal_holdout"
         }
       ],
-      "sourceBlob": "92a3bfecd6884d6601f7181be10ad8ed05619857"
+      "sourceBlob": "abe63782342ab56bc0d2a91d7187e4d9c9d21fac"
     },
     {
       "operation": "ProductEvaluationRunnerV1::qualify_and_persist",
@@ -169,7 +169,7 @@
           "symbol": "ProductQualificationEvidenceSinkV1::persist"
         }
       ],
-      "sourceBlob": "92a3bfecd6884d6601f7181be10ad8ed05619857"
+      "sourceBlob": "abe63782342ab56bc0d2a91d7187e4d9c9d21fac"
     },
     {
       "operation": "FencedFinalHoldoutOwnerV1::consume",
@@ -189,7 +189,7 @@
           "symbol": "FinalHoldoutCasStoreV1::compare_and_swap"
         }
       ],
-      "sourceBlob": "db51eb605e6a82b04415ffa1526626e8ce6f50de"
+      "sourceBlob": "b21d43cbdd9fdbc95b60a7ea7951aa547338a88e"
     },
     {
       "operation": "LockedFileFinalHoldoutCasStoreV1",
@@ -271,7 +271,7 @@
       "designOperation": "estimate_ope_strict_support_v3",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "d5be2564efe3b5b0dd5873e61d12f73e4f3ac280"
+      "sourceBlob": "eaeef8ed0225e01e197b39561121f80b6acb3124"
     },
     {
       "operation": "estimate_cluster_intervals_strict_support_v3",
@@ -287,7 +287,7 @@
       "designOperation": "estimate_cluster_intervals_strict_support_v3",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "ab9b77e0af7115cec7bd03a96ccb3120e2b4bcda"
+      "sourceBlob": "5754509bc1d44d1ee1f880c2101e287e78acf8bf"
     },
     {
       "operation": "estimate_sequential_strict_support_v2",
@@ -303,7 +303,7 @@
       "designOperation": "estimate_sequential_strict_support_v2",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "b032046fc5071abcf76c4908c381df57946c451e"
+      "sourceBlob": "6d8cfb14c88a33b0ce70665f73babf6bcaab4b63"
     },
     {
       "operation": "ProductEvaluationRunnerV1::evaluate_temporal_comparison_strict_support_v3",
@@ -434,7 +434,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-intelligence-eval",
-      "object": "19b60ededcbe9faeddf48433d87d1b373b0273bb"
+      "object": "1f696f70d9f0861fdfc14de3df7e35b21f551593"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/closure_tests.rs",
@@ -442,7 +442,7 @@
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
-      "object": "db51eb605e6a82b04415ffa1526626e8ce6f50de"
+      "object": "b21d43cbdd9fdbc95b60a7ea7951aa547338a88e"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
@@ -470,15 +470,23 @@
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/ope.rs",
-      "object": "c56e00ce43fb4be8b63061518aecbb6a73c6ad88"
+      "object": "bd8af1e997d7b5af6555d4cb6ae1ae1348f2e3bf"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence.rs",
-      "object": "b3381c9e11e5ec1fa980ba39a7574df999a2555f"
+      "object": "4654b64387b579cab80028248dd636343cc317c5"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence_strict_support.rs",
+      "object": "5754509bc1d44d1ee1f880c2101e287e78acf8bf"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence_tests.rs",
       "object": "50d35f65931eeea7b3d69d4ef9e7b49ff6d2e4e3"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/ope_strict_support.rs",
+      "object": "eaeef8ed0225e01e197b39561121f80b6acb3124"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/ope_tests.rs",
@@ -486,15 +494,35 @@
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
-      "object": "92a3bfecd6884d6601f7181be10ad8ed05619857"
+      "object": "abe63782342ab56bc0d2a91d7187e4d9c9d21fac"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_retained_execution.rs",
+      "object": "7fc782d673dff0066c28d276edad681a35341df9"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_retention.rs",
+      "object": "93929febf9e4afbf30939064dd66bed6cfa7611a"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_retention_tests.rs",
+      "object": "db8f7da3113b08f2f24b7f5b5d13ae8c6790d64f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_strict_support_tests.rs",
+      "object": "d2cb37c5bc5c18f907e3930fe1be1b235a47ae11"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
-      "object": "09459c22eb45896408ff5f7ac5b8ba28ea1c3b13"
+      "object": "afa9c1ba1d62307ec50243d926d5af032e07529a"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/sequential.rs",
-      "object": "47ab8a04745c0842c37974e1f8f302082d356398"
+      "object": "5958224fddb05e5f756a43e37af446795168e6c4"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/sequential_strict_support.rs",
+      "object": "6d8cfb14c88a33b0ce70665f73babf6bcaab4b63"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/sequential_tests.rs",
@@ -506,7 +534,7 @@
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation.rs",
-      "object": "da30fb5cfcd900c22fd6fc9edba1ace52aef50c4"
+      "object": "9fdd80d8ef7a9c57e4743edddda298cfc7c652f9"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation_tests.rs",
@@ -515,6 +543,18 @@
     {
       "path": "codex-rs/hepta-intelligence-eval/src/temporal_fold.rs",
       "object": "90873c75e04cccc7fcd82d06432dbbe91d1e1c81"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/tests/propensity_support.rs",
+      "object": "81b7c21671771c5495ddec02930a095f49a81924"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/tests/sequential_strict_intermediate_range.rs",
+      "object": "b3d1da74bf8bb11a8ed9d082e01f315fb55b021d"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/tests/snips_precision.rs",
+      "object": "e8b702a741b13a653e0966ea8b3ffb3ea11e78c6"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
@@ -536,8 +576,8 @@
   "mappingSourceIdentityMode": "exact_blob",
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "39b437f40c960f41679b96da75d0f581276e1b4b",
-    "tree": "030080727d5920d9c4006ecc95a14c10d9dea7e7"
+    "commit": "dfdbf058b2fe94a26d93b0368d934eb2f0347f0d",
+    "tree": "b8653e6583aec4cfec9b601aa05cd76ea988461e"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
