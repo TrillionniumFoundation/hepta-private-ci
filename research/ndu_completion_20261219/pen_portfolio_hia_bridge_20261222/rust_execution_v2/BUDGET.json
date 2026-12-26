@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.pen-hia.outer-budget.v1",
+  "status": "source_only_not_actual",
+  "limits": {
+    "H_seconds": 600,
+    "work_seconds": 540,
+    "final_seconds": 580,
+    "memory_bytes": 8589934592,
+    "cpu_percent": 200,
+    "compile_seconds": 420,
+    "list_seconds": 10,
+    "test_seconds_each": 30,
+    "compile_stream_bytes_each": 16777216,
+    "test_stream_bytes_each": 1048576,
+    "owner_commands": 6,
+    "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "python_write_bytes": 1073741824,
+    "controlled_metadata_bytes": 8388608,
+    "new_owned_disk_bytes": 2147483648,
+    "artifact_bytes": 536870912,
+    "archive_inflated_bytes": 134217728,
+    "archive_member_bytes": 16777216,
+    "archive_files": 10000
+  },
+  "original_owner": {
+    "blob_sha": "6b52886a069e834bb7a76ec6302da90ab971b423",
+    "bytes": 10535,
+    "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+    "changed": false,
+    "commands": 6,
+    "close_gate": "Original returncode/wait/ECHILD/process-group-absent/dual-EOF/receipt and stream full pins remain mandatory."
+  },
+  "time": {
+    "H_seconds": 600,
+    "work_seconds": 540,
+    "final_seconds": 580,
+    "compile_max": 420,
+    "list_max": 10,
+    "exact_each_max": 30,
+    "exact_count": 4,
+    "sum_individual_max": 550,
+    "shared_work_deadline": 540,
+    "meaning": "Each Owner deadline=min(shared, command maximum); summing individual caps is not an extra 10 seconds. No guarantee of completion under load."
+  },
+  "metadata": {
+    "caps": {
+      "Owner_metadata_reserved": 6684672,
+      "preparation": 786432,

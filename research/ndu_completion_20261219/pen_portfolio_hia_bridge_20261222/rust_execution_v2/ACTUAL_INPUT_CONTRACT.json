@@ -1,0 +1,223 @@
+{
+  "schema": "hepta.pen-hia.actual-input-contract.v1",
+  "status": "source_only_five_retentions_fixed_second_context_operations_unknown",
+  "accepted_template": "HIA_ACCEPTED.template.json",
+  "inputs": {
+    "accepted": {
+      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/transport_v2/HIA_ACCEPTED.json",
+      "cap_bytes": 1048576
+    },
+    "ELF": {
+      "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/libpen_portfolio_select_v1.so",
+      "cap_bytes": 262144
+    },
+    "dynamic_loader": {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "cap_bytes": 1048576
+    },
+    "fixed_runtime": {
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+        "bytes": 2190608,
+        "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+      },
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+        "bytes": 1198376,
+        "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+      },
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+        "bytes": 187120,
+        "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+      }
+    }
+  },
+  "field_sources": {
+    "request": "Exact original typed args, including complete five retained UTF-8 source texts and all actual prior references. No placeholder or guessed hia URI.",
+    "operation": "The original accepted operation object: host/job_id/report_artifact/request_sha256, unchanged.",
+    "report": "Complete JSON decoded from the fully retained original stdout: hia-agent-worker-report-v1. Keep response.result checks including all assumptions and unproved obligations; do not reduce these to booleans.",
+    "Root_terminal": "Explicit Root normalization of the full original process status/read observations. It is an attestation already accepted by Root, not a new host query or Python proof of durable transport.",
+    "origin": "One final normal publication in AUTH.hia.publication must contain all ten original report paths. Sequences1–5 are the unchanged WORKER_REPORT.json files first published at ab190cee0c95786a977a15b23a99777ebe32984a; hia_binding additionally compares their full report objects, original operation identities and original raw-file pins/paths to the fixed plan. Sequences6–10 are the five genuinely new v2 operations. Root retains full raw transport; normalization never creates a replacement original report.",
+    "elf": "Actual shared native_artifact bytes from new operation9, verified by new operation10. Root creates only the previously fixed source_v1/libpen_portfolio_select_v1.so path required by the unmodified Rust loader. The Python source_v2 directory does not change that compiled-in path. Never replace an existing ELF.",
+    "loader": "Fresh actual whole-file SHA/size for the exact canonical ROG ld-linux path. No old host inference; the three other named libc/libm/libgcc pins remain the accepted current compiler epoch."
+  },
+  "Root_terminal_exact_keys": [
+    "host",
+    "job_id",
+    "request_sha256",
+    "exit_code",
+    "complete",
+    "durable",
+    "terminal",
+    "stdout_eof",
+    "stderr_eof",
+    "cancelled",
+    "timed_out",
+    "stream_errors",
+    "truncated"
+  ],
+  "Root_terminal_required": {
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "cancelled": false,
+    "timed_out": false,
+    "stream_errors": [],
+    "truncated": false
+  },
+  "origin_exact_keys": [
+    "publication",
+    "path",
+    "pin"
+  ],
+  "origin_pin_max_bytes": 4194304,
+  "response_aliases": {
+    "6": "report.response.result.context",
+    "7": "report.response.result.candidate",
+    "8": "report.response.result.verification_receipt",
+    "10": "report.response.result.verification_receipt",
+    "1-5": "report.response.result.artifact",
+    "9 native": "report.response.result.native_artifact",
+    "9 build.receipt": "report.response.result.build_receipt"
+  },
+  "accepted_order": [
+    {
+      "sequence": 1,
+      "tool": "h_hia_artifact",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-assembly"
+    },
+    {
+      "sequence": 2,
+      "tool": "h_hia_artifact",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-authored_core"
+    },
+    {
+      "sequence": 3,
+      "tool": "h_hia_artifact",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-workload"
+    },
+    {
+      "sequence": 4,
+      "tool": "h_hia_artifact",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-objective"
+    },
+    {
+      "sequence": 5,
+      "tool": "h_hia_artifact",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-cost_policy"
+    },
+    {
+      "sequence": 6,
+      "tool": "h_hia_context",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-context"
+    },
+    {
+      "sequence": 7,
+      "tool": "h_hia_candidate",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-candidate"
+    },
+    {
+      "sequence": 8,
+      "tool": "h_hia_verify",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-verify-core"
+    },
+    {
+      "sequence": 9,
+      "tool": "h_hia_emit",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-emit"
+    },
+    {
+      "sequence": 10,
+      "tool": "h_hia_verify",
+      "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-verify-native"
+    }
+  ],
+  "cycle_rule": "Keep the original five completed retentions and expired v1 context/candidate/rejected Core verification. Execute only new v2 operations6–10 under the separately frozen1800000ms orchestration context; no retention or failed identity is repeated. After all five new operations complete, publish one final commit containing all ten raw report files and all original transport; only then assemble HIA_ACCEPTED, fill four AUTH.hia actual slots and authorize this distinct Rust stage.",
+  "semantics": {
+    "HIA_mutations_in_runner": 0,
+    "HIA_evaluate_in_runner": 0,
+    "old_618_replayed": false,
+    "old_native80_replayed": false,
+    "new_native_FFI_if_complete": 80,
+    "original_claims_not_execution_authority": true,
+    "new_FFI_actual": null,
+    "global_safety_proved": false,
+    "physical_price": null
+  },
+  "failure": "Any unknown, nonproved, incomplete, mismatched, missing or oversized member stops before workspace preparation/Cargo. Preserve the original request/key and unknown chain. Never borrow earlier at_q52 references.",
+  "complete_raw_origin_read_by_this_runner": false,
+  "scope": "This is an explicit provenance projection. Root independently validates and publishes the complete original transport; this runner additionally validates every full worker report, exact request/source/link, and current local ELF/runtime before and after.",
+  "context_successor": {
+    "epoch": 2,
+    "reused_sequences": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "new_call_sequences": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "retained_publication": "ab190cee0c95786a977a15b23a99777ebe32984a",
+    "previous_rejection": {
+      "publication": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1",
+      "root_review": {
+        "blob_sha": "3089972a0aab0f6a872073552e650899f7e7de82",
+        "bytes": 2070,
+        "sha256": "eed82effef0ca42a27d07adbd219038ae4d619d8fc26e9926670bdcaafc2db5e",
+        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_rejection_ROOT.json",
+        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
+      },
+      "worker_report": {
+        "blob_sha": "49adfc80b193027a9d8ed106f7fc78968fa02d57",
+        "bytes": 812,
+        "sha256": "6e0ea69ac933deeced4c0ef1074876694ef0c9ce58a78866720ef6b0b5ba155f",
+        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_report.json",
+        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
+      },
+      "response_status": "rejected",
+      "error": {
+        "code": "E_HIA_BUDGET",
+        "details_artifact": null,
+        "message": "context total wall budget has expired",
+        "phase": "context",
+        "retry_action": "correct_input"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2b18fab84-d253-2e08b",
+        "report_artifact": null,
+        "request_sha256": "66b9ab594d43faebc0d73dbe42c130155a684939576a9c83a1ad61a7f2703a1a"
+      },
+      "previous_max_total_wall_ms": 300000,
+      "core_equivalence_proved": false,
+      "new_native_evaluations": 0
+    },
+    "previous_context": {
+      "id": "ctx-9c3f63e805c049f283a15c68bf441c0b",
+      "sha256": "7fd2fd4928630763bd3ff3bae87a040770a4bbbb6c12dbec2af148bfd6dfa295"
+    },
+    "previous_candidate": {
+      "id": "a-ddc09dde4b8d4f1ca8a60118d5d2fa71",
+      "sha256": "aad5d5e63ece7479c198e202abbc55208636706dc6d1cd166a32fbcbb41279d8",
+      "uri": "hia://artifacts/35affb95604146e99c77d3432415ec0b"
+    },
+    "budget": {
+      "max_candidates": 1,
+      "max_memory_bytes": "268435456",
+      "max_model_tokens": 0,
+      "max_native_wall_ms": 60000,
+      "max_total_wall_ms": 1800000,
+      "cost_policy": {
+        "$bind": "retained.cost_policy"
+      }
+    },
+    "publication_rule": "AUTH.hia.publication is one final normal commit that contains the exact unchanged five old report paths and all five newly completed operation files. Each origin is read at that final commit. It does not change the original publication or report bytes."
+  }
+}
