@@ -346,3 +346,393 @@
 -                preparation["old_tree_after"] = actual
 -                need(actual == preparation["old_tree_before"], "original_source_full_metadata_unchanged")
 -            close_check("original_source_after", original_tree_after)
+-        if cache_manifest is not None and inputs_module is not None and inputs_module.CACHE_PASSES:
+-            close_check("original_cache_after", lambda: inputs_module.cache_snapshot(cache_manifest, FINAL))
+-        if preparation is not None and preparation["workspace_complete"]:
+-            def workspace_after():
+-                bio.tree_identities(OUTPUT / "workspace", expected_tree, FINAL)
+-                preparation["workspace_after_complete"] = True
+-            close_check("independent_workspace_after", workspace_after)
+-        if preparation is not None and preparation["private_cache_before"] is not None and \
+-                preparation["private_cache_before"]["complete"]:
+-            def cache_after():
+-                preparation["private_cache_after"] = {"complete": False, "files": {}, "bytes": 0}
+-                prep_module.private_cache_snapshot(OUTPUT / "cargo_home", cache_files, pairs,
+-                    preparation["private_cache_before"], preparation["private_cache_after"], FINAL)
+-            close_check("private_fixed_cache_after", cache_after)
++        if runtime is not None:
++            close_check("Owner7_runtime_after", lambda: warm.runtime(runtime["files"], "AFTER"))
++        if files is not None:
++            for kind in ("SOURCE", "CACHE", "TARGET", "TMP"):
++                if kind + "_BEFORE" in warm.FRESH and warm.FRESH[kind + "_BEFORE"].get("complete"):
++                    close_check("warm_" + kind.lower() + "_after",
++                                lambda kind=kind: warm.snapshot(kind, "AFTER"))
+         if result.get("ancestor_configs_before") is not None:
+             def configs_after():
+                 actual = ancestor_configs(workspace, files, FINAL)
+                 result["ancestor_configs_after"] = actual
+                 need(actual == result["ancestor_configs_before"], "same_complete_ancestor_config_gate")
+             close_check("configuration_after", configs_after)
+-        if test_module is not None and test_module.OBSERVED["artifact"] is not None:
+-            artifact = test_module.OBSERVED["artifact"]
+-            result["artifact_before"] = artifact
+-            def artifact_after():
+-                actual, _, metadata = bio.read_file(artifact["path"], FINAL, artifact["pin"]["bytes"])
+-                result["artifact_after"] = {"path": artifact["path"], "pin": actual, "metadata": metadata}
+-                need(actual == artifact["pin"] and metadata == artifact["metadata"],
+-                     "actual_executed_artifact_unchanged")
+-            close_check("artifact_after", artifact_after)
+-        close_check("python_cleanup", lambda: need(not bio.CLEANUP, "all_python_closes"))
+-    if preparation is not None:
+-        result["preparation_summary"] = {k: preparation[k] for k in (
+-            "prepared", "source_admission_complete", "active", "directories_created",
+-            "source_files_copied", "source_bytes_copied", "cache_files_copied", "cache_bytes_copied",
+-            "old_tree_before", "old_tree_after", "workspace_complete", "workspace_after_complete")}
+-        result["preparation_summary"].update(write_attempts=len(preparation["writes"]),
+-            complete_writes=sum(row["complete"] is True for row in preparation["writes"]),
+-            last_write=None if not preparation["writes"] else preparation["writes"][-1])
+-        close_check("save_preparation", lambda: result.update(preparation=put("PREPARATION.json", preparation)))
++        if "old_run_top_before" in warm.STATE:
++            close_check("retained_old_run_top", warm.old_top_after)
++        close_check("full_inputs_after", warm.inputs_after)
++        if test_module is not None and test_module.OBSERVED["artifact_preservation"] is not None:
++            result["artifact_before"] = test_module.OBSERVED["artifact"]
++            def artifact_after(which, field):
++                result[field] = test_module.artifact_final(which, FINAL)
++            close_check("original_artifact_after", lambda: artifact_after("source", "artifact_after"))
++            close_check("execution_artifact_after", lambda: artifact_after("copy", "execution_artifact_after"))
++        close_check("python_cleanup", lambda: need(not bio.CLEANUP and not warm.io.CLEANUP,
++                                                   "all_python_closes"))
++        warm.STATE["last_file"] = warm.io.LAST_FILE
++        warm.STATE["IO"] = dict(warm.io.COUNTS)
++        warm.STATE["cleanup_errors"] = list(warm.io.CLEANUP)
++        result["inputs_before"], result["inputs_after"] = warm.BEFORE, warm.AFTER
++        close_check("save_warm_after", lambda: result.update(warm_after=put("WARM_AFTER.json", warm.STATE)))
++    if meter is not None:
++        close_check("final_complete_disk_scan", lambda: meter.sample(ROOT, FINAL, strict=True))
++        close_check("final_free_reserve", lambda: meter.check_free(FINAL, "final_before_RESULT", force=True))
+     result["tests"] = None if test_module is None else test_module.OBSERVED
+     result["commands"] = [] if checks is None else checks.OBSERVED
+     result["owned_stdout_reservations"] = [] if checks is None else checks.RESERVATIONS
+-    result["cache_snapshots"] = [] if inputs_module is None else inputs_module.CACHE_PASSES
+     result["passed_cases"] = 0 if test_module is None else sum(
+         row["passed"] is True for row in test_module.OBSERVED["cases"])
+     result["passed"] = result["passed"] and result["first_error"] is None and result["passed_cases"] == 8
+@@ -406,6 +433,11 @@
+     result["original_owner_stream_write_reservation_bytes"] = OWNER_STREAM_WRITE_RESERVED
+     result["IO_before_RESULT"] = None if bio is None else dict(bio.IO)
+     result["bootstrap_IO"] = BOOT
++    result["warm_reader_IO"] = None if warm is None else dict(warm.io.COUNTS)
++    result["combined_read_budget"] = {"bytes": LIMITS["read_bytes"], "calls": LIMITS["read_calls"],
++        "reader_reserved_bytes": 0 if warm is None else warm.READ_RESERVE,
++        "reader_reserved_calls": 0 if warm is None else warm.CALL_RESERVE,
++        "scope": "explicit ordinary reads plus original Owner stdout reservations; not all OS imports"}
+     result["python_cleanup"] = [] if bio is None else list(bio.CLEANUP)
+     result["disk"] = None if meter is None else meter.report()
+     result["wall_ns_before_RESULT"] = int((time.monotonic() - START) * 1000000000)
+@@ -415,13 +447,16 @@
+     if bio is not None:
+         actual = bio.raw_file(OUTPUT / "RESULT.json", FINAL, 12 * 1024 ** 2)
+         need(actual == frozen and json.loads(actual) == snapshot, "whole_result_bytes_and_snapshot")
+-        outputs = {}
+-        json_bytes = 0
++        outputs, json_bytes = {}, 0
+         for path in sorted(OUTPUT.iterdir()):
+             bio.check_time(FINAL)
+             if path.is_dir() and not path.is_symlink():
+-                need(path.name in ("workspace", "cargo_home", "target", "tmp"),
+-                     "only_declared_generated_directories")
++                need(path.name == "execution_artifacts", "only_declared_artifact_copy_directory")
++                row = None if test_module is None else test_module.OBSERVED["artifact_preservation"]
++                need(row is not None, "declared_artifact_preservation_state")
++                expected_names = {Path(row["copy_path"]).name} if row["copy_created"] else set()
++                need({p.name for p in path.iterdir()} == expected_names,
++                     "exact_preserved_artifact_name_set")
+                 continue
+             need(not path.is_symlink(), "ordinary_evidence_file")
+             outputs[path.name] = bio.file_identity(path, FINAL, 32 * 1024 ** 2)
+@@ -430,16 +465,20 @@
+             need(len(outputs) < LIMITS["evidence_files"] and
+                  sum(p["bytes"] for p in outputs.values()) <= LIMITS["evidence_bytes"],
+                  "retained_evidence_output_count_and_bytes")
++        preserved = None if test_module is None else test_module.OBSERVED["artifact_preservation"]
+         manifest = put("OUTPUT_MANIFEST.json", {"files": outputs,
+-            "generated_trees": {"workspace": "SOURCE_TREE.json",
+-                "cargo_home": "PREPARATION.json/private_cache_before and private_cache_after",
+-                "target": "RESULT.json/artifact_before"},
+-            "target_other_files": "disk-sampled build outputs retained; not all content-hashed"})
++            "execution_artifact": preserved,
++            "reused_generated_trees": {"workspace": str(RETAINED / "workspace"),
++                "cargo_home": str(RETAINED / "cargo_home"), "target": str(RETAINED / "target"),
++                "tmp": str(RETAINED / "tmp")},
++            "target_other_files": "full metadata observations and disk sampling; not all content-hashed"})
+         need(json_bytes + manifest["bytes"] <= LIMITS["controlled_metadata_bytes"] and
+              bio.file_identity(OUTPUT / "OUTPUT_MANIFEST.json", FINAL, 12 * 1024 ** 2) == manifest and
+              sum(p["bytes"] for p in outputs.values()) + manifest["bytes"] <= LIMITS["evidence_bytes"],
+              "complete_evidence_manifest_and_metadata_budget")
+-        meter.sample(OUTPUT, FINAL, strict=True)
++        if meter is not None:
++            meter.sample(ROOT, FINAL, strict=True)
++            meter.check_free(FINAL, "final_after_manifest", force=True)
+     print(json.dumps({"passed": snapshot["passed"], "passed_cases": snapshot["passed_cases"],
+         "RESULT": result_pin, "first_error": snapshot["first_error"]}, sort_keys=True), flush=True)
+     return 0 if snapshot["passed"] else 1
+--- a/agentd_checks.py
++++ b/agentd_checks.py
+@@ -1,4 +1,4 @@
+-"""Original command Owner, one real Agentd lib artifact, inventory and eight exact cases."""
++"""Warm original Agentd build; independent artifact preservation and the same eight exact cases."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -20,7 +20,7 @@
+     "neuron_runtime::task::tests::neuron_owner_full_queue_has_no_hidden_retry_and_shutdown_joins",
+ )
+ OBSERVED = {"compile": "not_run", "listing": "not_run", "artifact": None,
+-    "actual_list_names": [], "cases": [{"name": n, "status": "not_run",
++    "actual_list_names": [], "artifact_preservation": None, "cases": [{"name": n, "status": "not_run",
+     "passed": False, "first_error": None} for n in NAMES]}
+ GIB = 1024 ** 3
+ FREE_RESERVE, FREE_INTERVAL_NS, FREE_SAMPLE_CAP = 2 * GIB, 1000000000, 4096
+@@ -31,8 +31,9 @@
+     last_completed_ns = None
+     last_completed_source = None
+ 
+-    def __init__(self, output):
+-        self.assets = Path(output)
++    def __init__(self, root):
++        self.assets = Path(root)
++        self.active_target = self.assets / "run_v1/target"
+         self.samples, self.licenses = [], {}
+         self.free_attempted = self.free_accepted = self.free_statvfs_calls = 0
+         self.free_statvfs_returns = self.free_lstat_calls = 0
+@@ -102,18 +103,18 @@
+         remaining = self.aggregate_limit - row["bytes"]
+         self.headroom = {"admitted": False, "current_bytes": row["bytes"],
+             "remaining_bytes": remaining, "reserve_bytes": FREE_RESERVE, "free": None}
+-        observed = self.check_free(deadline, "before_independent_copy", force=True)
++        observed = self.check_free(deadline, "before_warm_build", force=True)
+         self.headroom["free"] = observed
+         bio.require(observed["free_bytes"] >= remaining + FREE_RESERVE,
+-                    "independent_growth_plus_2GiB_headroom")
++                    "same_task_remaining_growth_plus_2GiB_headroom")
+         self.headroom["admitted"] = True
+ 
+     def license(self, path, st, deadline):
+         name = path.relative_to(self.assets).as_posix()
+         allowed = {
+-            "workspace/codex-rs/vendor/bubblewrap/LICENSE":
++            "run_v1/workspace/codex-rs/vendor/bubblewrap/LICENSE":
+                 ("COPYING", 25383, "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c"),
+-            "cargo_home/git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE":
++            "run_v1/cargo_home/git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE":
+                 ("../LICENSE", 16725, "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"),
+         }
+         bio.require(name in allowed and st.st_nlink == 1, "only_two_fixed_owned_license_links")
+@@ -142,7 +143,7 @@
+         self.samples.append(row)
+         def onerror(exc):
+             if isinstance(exc, FileNotFoundError) and not strict and exc.filename and \
+-                    Path(exc.filename).is_relative_to(self.assets / "target"):
++                    Path(exc.filename).is_relative_to(self.active_target):
+                 row["transient_absent"] += 1
+                 return
+             raise exc
+@@ -157,7 +158,7 @@
+                     try:
+                         st = p.lstat()
+                     except FileNotFoundError:
+-                        bio.require(not strict and p.is_relative_to(self.assets / "target"),
++                        bio.require(not strict and p.is_relative_to(self.active_target),
+                                     "only_active_target_transient_directory")
+                         row["transient_absent"] += 1
+                         continue
+@@ -169,7 +170,7 @@
+                     try:
+                         st = p.lstat()
+                     except FileNotFoundError:
+-                        bio.require(not strict and p.is_relative_to(self.assets / "target"),
++                        bio.require(not strict and p.is_relative_to(self.active_target),
+                                     "only_active_target_transient_file")
+                         row["transient_absent"] += 1
+                         continue
+@@ -191,8 +192,13 @@
+             raise
+ 
+     def report(self):
+-        return {"scope": "only new independent Agentd output/workspace/private cache/target/tmp",
+-            "old_workspace_target_cache_writes_requested": False,
++        return {"scope": "whole original Agentd task root, including old evidence, reused generated state and new run_v2",
++            "old_workspace_target_cache_writes_requested": True,
++            "workspace_writes_authorized": False,
++            "active_generated_paths": ["run_v1/cargo_home", "run_v1/target", "run_v1/tmp"],
++            "full_tree_cadence_ns": 60000000000,
++            "free_interval_is_a_throttle_not_a_sampling_guarantee": True,
++            "unbounded_external_writer_and_observation_gaps_remain": True,
+             "sampled_not_continuous_OS_disk_enforcement": True,
+             "logical_path_bytes_count_hardlinks_each_time": True,
+             "aggregate_limit": self.aggregate_limit, "samples": self.samples,
+@@ -206,7 +212,24 @@
+                 "first_error": self.free_first_error, "wall_ns": self.free_wall_ns}}
+ 
+ 
+-def select(stdout, workspace, target, deadline):
++def sync_directory(path):
++    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    primary = None
++    try:
++        os.fsync(fd)
++    except BaseException as exc:
++        primary = exc
++        raise
++    finally:
++        try:
++            os.close(fd)
++        except BaseException as exc:
++            bio.CLEANUP.append({"type": type(exc).__name__, "message": str(exc)})
++            if primary is None:
++                raise
++
++
++def select(stdout, workspace, target, output, deadline, meter):
+     rows, finished = [], []
+     lines = stdout.splitlines()
+     bio.require(len(lines) <= 20000, "bounded_cargo_json_lines")
+@@ -233,12 +256,94 @@
+     path = Path(rows[0]["executable"])
+     bio.require(str(path) in rows[0]["filenames"] and path.resolve(strict=True) == path and
+         path.is_relative_to(target) and os.access(path, os.X_OK), "new_target_actual_executable")
+-    actual, _, metadata = bio.read_file(path, deadline, 512 * 1024 ** 2)
++    cap = 512 * 1024 ** 2
++    before = path.lstat()
++    bio.require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
++                not before.st_mode & 0o7000 and 0 < before.st_size <= cap,
++                "bounded_ordinary_compiler_artifact")
++    meter.sample(meter.assets, deadline, strict=True)
++    bio.require(meter.last_completed_source["bytes"] + before.st_size <= meter.aggregate_limit,
++                "artifact_copy_inside_same_12GiB_cap")
++    free = meter.check_free(deadline, "before_artifact_preservation", force=True)
++    bio.require(free["free_bytes"] >= before.st_size + FREE_RESERVE,
++                "artifact_copy_plus_free_reserve")
++    destination = output / "execution_artifacts"
++    row = {"source_path": str(path), "copy_path": str(destination / path.name),
++           "cap_bytes": cap, "source_pin": None, "source_metadata": None,
++           "copy_pin": None, "copy_metadata": None, "copy_created": False,
++           "complete": False, "first_error": None, "source_after": None, "copy_after": None,
++           "source_read_is_copy_read": True, "execution_uses_independent_copy": True}
++    OBSERVED["artifact_preservation"] = row
++    destination.mkdir(mode=0o700)
++    sync_directory(output)
++    copy = Path(row["copy_path"])
++    stream = None
++    primary = None
++    try:
++        fd = os.open(copy, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
++        row["copy_created"] = True
++        try:
++            stream = os.fdopen(fd, "wb")
++        except BaseException:
++            try:
++                os.close(fd)
++            except BaseException as exc:
++                bio.CLEANUP.append({"type": type(exc).__name__, "message": str(exc)})
++            raise
++        actual, _, metadata = bio.read_file(path, deadline, cap, dest=stream)
++        row.update(source_pin=actual, source_metadata=metadata)
++        bio.require(metadata == list(bio.stamp(before)), "source_same_as_reserved_artifact")
++        stream.flush()
++        os.fchmod(stream.fileno(), stat.S_IMODE(before.st_mode))
++        os.fsync(stream.fileno())
++    except BaseException as exc:
++        primary = exc
++        row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
++        raise
++    finally:
++        if stream is not None:
++            bio.close_one(stream, primary)
++    sync_directory(destination)
++    # This is the second full artifact read; source hashing was combined with copying.
++    copied, _, copied_metadata = bio.read_file(copy, deadline, cap)
++    row.update(copy_pin=copied, copy_metadata=copied_metadata)
++    bio.require(copied == actual and copied_metadata[:2] != metadata[:2] and
++                copied_metadata[5] == 1 and copied_metadata[3] == os.geteuid() and
++                stat.S_IMODE(copied_metadata[2]) == stat.S_IMODE(metadata[2]),
++                "independent_single_link_exact_artifact_copy")
++    row["complete"] = True
++    meter.sample(meter.assets, deadline, strict=True)
+     return {"path": str(path), "pin": actual, "metadata": metadata,
+-            "compiler_artifact": rows[0], "build_finished": finished[0]}
++            "execution_path": str(copy), "execution_pin": copied,
++            "execution_metadata": copied_metadata, "compiler_artifact": rows[0],
++            "build_finished": finished[0]}
+ 
+ 
+-def run(plan, workspace, output, env, compiler, deadline, meter):
++def artifact_metadata(artifact, deadline):
++    for path_key, metadata_key in (("path", "metadata"),
++                                   ("execution_path", "execution_metadata")):
++        bio.check_time(deadline)
++        path = Path(artifact[path_key])
++        bio.require(path.resolve(strict=True) == path and
++                    list(bio.stamp(path.lstat())) == artifact[metadata_key],
++                    "same_artifact_metadata_between_Owner_commands")
++
++
++def artifact_final(which, deadline):
++    row = OBSERVED["artifact_preservation"]
++    if row is None or (which == "source" and row["source_pin"] is None) or \
++            (which == "copy" and not row["copy_created"]):
++        return None
++    path = Path(row[which + "_path"])
++    actual, _, metadata = bio.read_file(path, deadline, row["cap_bytes"])
++    value = {"path": str(path), "pin": actual, "metadata": metadata}
++    row[which + "_after"] = value
++    bio.require(actual == row[which + "_pin"] and metadata == row[which + "_metadata"],
++                "preserved_" + which + "_full_bytes_and_metadata_after")
++    return value
++
++
++def run(plan, workspace, output, target, env, compiler, deadline, meter):
+     argv = [str(Path(compiler["toolchain"]) / "bin/cargo"), "test", "--offline", "--locked",
+         "--manifest-path", str(workspace / "codex-rs/Cargo.toml"), "-p", "codex-hepta-agentd",
+         "--lib", "--no-run", "--profile", "ci-test", "--target", "x86_64-unknown-linux-gnu",
+@@ -248,11 +353,13 @@
+     OBSERVED["compile"] = "started"
+     streams, _ = checks.command(argv, workspace / "codex-rs", env, output,
+         "compile_real_agentd_lib", deadline, 1500, 16 * 1024 ** 2, meter)
+-    artifact = select(streams["stdout"], workspace, output / "target", deadline)
++    artifact = select(streams["stdout"], workspace, target, output, deadline, meter)
+     OBSERVED.update(compile="completed", artifact=artifact)
+     OBSERVED["listing"] = "started"
+-    streams, _ = checks.command([artifact["path"], "--list"], workspace / "codex-rs", env,
++    artifact_metadata(artifact, deadline)
++    streams, _ = checks.command([artifact["execution_path"], "--list"], workspace / "codex-rs", env,
+         output, "agentd_lib_list", deadline, 10, 1024 ** 2, meter)
++    artifact_metadata(artifact, deadline)
+     text = streams["stdout"].decode("utf-8")
+     names = [line[:-6] for line in text.splitlines() if line.endswith(": test")]
+     OBSERVED["actual_list_names"] = names
+@@ -264,9 +371,11 @@
+     for index, row in enumerate(OBSERVED["cases"]):
+         row["status"] = "started"
+         try:
+-            streams, item = checks.command([artifact["path"], row["name"], "--exact",
++            artifact_metadata(artifact, deadline)
++            streams, item = checks.command([artifact["execution_path"], row["name"], "--exact",
+                 "--nocapture", "--test-threads=1"], workspace / "codex-rs", env, output,
+                 "agentd_case" + str(index + 1), deadline, 30, 1024 ** 2, meter)
++            artifact_metadata(artifact, deadline)
+             text = streams["stdout"].decode("utf-8")
+             actual = re.findall(r"(?m)^test ([^\r\n]+) \.\.\.\s*ok$", text)
+             row["actual_names"] = actual
+--- a/owned_command.py
++++ b/owned_command.py
+@@ -13,7 +13,7 @@
+ 
+ from byte_inputs import check_time, require, write_json, write_new
+ 
+-DISK_INTERVAL_NS = 10_000_000_000
++DISK_INTERVAL_NS = 60_000_000_000
+ 
+ SUBREAPER_GRACE_SECONDS = 5.0
+ SUBREAPER_POLL_SECONDS = 0.01
