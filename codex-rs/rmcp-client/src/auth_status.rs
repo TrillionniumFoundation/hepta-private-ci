@@ -316,6 +316,7 @@ fn normalize_scopes(scopes_supported: Option<Vec<String>>) -> Option<Vec<String>
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::oauth_fixture_capability::fixture_http_client;
     use axum::Json;
     use axum::Router;
     use axum::http::StatusCode;
@@ -368,6 +369,15 @@ mod tests {
     }
 
     impl HttpClient for RecordingHttpClient {
+        fn http_request_stream_restricted(
+            &self,
+            params: codex_exec_server::HttpRequestRestrictedParams,
+        ) -> BoxFuture<'_, Result<(HttpRequestResponse, HttpResponseBodyStream), ExecServerError>>
+        {
+            assert!(!params.configured_resource_origin.is_empty());
+            self.http_request_stream(params.request)
+        }
+
         fn http_request(
             &self,
             _params: HttpRequestParams,
@@ -876,12 +886,23 @@ mod tests {
             url: format!("http://{address}/mcp"),
             handle,
         };
+        let mut authorization_metadata_url = url::Url::parse(&authorization_server.url)
+            .expect("authorization fixture URL should parse");
+        authorization_metadata_url.set_path("/.well-known/oauth-authorization-server/mcp");
+        let http_client = fixture_http_client(
+            &resource_server.url,
+            &[
+                ("GET", resource_server.url.clone()),
+                ("GET", resource_metadata_url),
+                ("GET", authorization_metadata_url.to_string()),
+            ],
+        );
 
         let discovery = discover_streamable_http_oauth(
             &resource_server.url,
             /*http_headers*/ None,
             /*env_http_headers*/ None,
-            test_http_client(),
+            http_client,
             OAuthDiscoveryTimeout::LOCAL,
             StreamableHttpRedirectMode::Legacy,
         )
