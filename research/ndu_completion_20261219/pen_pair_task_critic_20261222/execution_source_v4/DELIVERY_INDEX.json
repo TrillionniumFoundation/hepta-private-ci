@@ -529,3 +529,222 @@
         "job_id": "1a2b13457a7-d253-2d53f",
         "request_digest": "d921e67a1f02e74b27d97f391f453a45b39ec0a3964c39213b3a9d3d42cd445e",
         "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal_confirmed": true,
+        "stdout_eof": true,
+        "stderr_eof": true,
+        "cancelled": false,
+        "timed_out": false
+      },
+      "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1",
+      "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+      "manifest": {
+        "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/DATA_MANIFEST.json",
+        "pin": {
+          "bytes": 678,
+          "sha256": "ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75"
+        }
+      },
+      "files": {
+        "DATA_RECEIPT.json": {
+          "bytes": 208980,
+          "sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85"
+        },
+        "DATA_RESULT.json": {
+          "bytes": 1180,
+          "sha256": "d4cb46200d6752483ae096f6f0c33cb00f5896d117bad542401484e27c39fb65"
+        },
+        "INFERENCE.json": {
+          "bytes": 89831,
+          "sha256": "e1bc03bfca52b5fdbc0b468490214cd9e1d56f760f4fc08ef9146fbbbe53d96b"
+        },
+        "LABELS.json": {
+          "bytes": 5435,
+          "sha256": "4a19ff6b2399afd865ac4f300840012f49933b213271ff4d171e6fd92817b687"
+        }
+      },
+      "Root_review": {
+        "blob_sha": "d3bf5b7a21759a135563628b2f471e60f8d0ffdb",
+        "bytes": 5825,
+        "sha256": "fdd74c13469cbfcffe12cc43a22c9cf7f500d84b17d60688918cb604f69a2747",
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/data_actual_v1/ROOT_REVIEW.json",
+        "ref": "4859a5202773a46abf2224fa6bfa193d5556d764",
+        "read_full": true
+      },
+      "H_STATUS": {
+        "blob_sha": "b39607b78e62888db2951d9ae97a67644bb01a09",
+        "bytes": 564,
+        "sha256": "892946f85dc1de7dabc688b9011c24ab27448ee353e996c7f821932a975b2ccf",
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/data_actual_v1/H_STATUS.json",
+        "ref": "4859a5202773a46abf2224fa6bfa193d5556d764",
+        "read_full": true
+      },
+      "DATA_MANIFEST": {
+        "blob_sha": "2aa99893ecb92a85e8154f3d904cd83d4db9d1e9",
+        "bytes": 678,
+        "sha256": "ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75",
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/data_actual_v1/DATA_MANIFEST.json",
+        "ref": "4859a5202773a46abf2224fa6bfa193d5556d764",
+        "read_full": true
+      },
+      "scope": "Original fixed archive admission, label/input joins and immutable split only. No model, fit or output-portfolio quality evaluation.",
+      "model_calls": 0,
+      "replayed": false,
+      "full_data_arrays_read_in_this_revision": false,
+      "all_arrays_were_accepted_by_Root": true
+    }
+  },
+  "budget": {
+    "parent_index": "187d48dfdceb4cfbfddfef66f3b73b7dab4e2a29",
+    "reason": "Observed post-Cargo link count 2; local exact same-target alias gate at retain and artifact_after. Original Reader/Owner/scientific Rust remain byte-identical.",
+    "runtime_source_bytes_delta": 5865,
+    "plan_bytes_delta": 7758,
+    "native_payload_bytes_delta": 13623,
+    "source_first_last_full_read_delta_bytes": 27246,
+    "native_members": 32,
+    "native_bytes": 2493967,
+    "joined_workspace_files": 185,
+    "joined_workspace_bytes": 2008492,
+    "new_checks_cap": 4,
+    "new_scandir_attempts_cap": 4,
+    "direct_deps_entries_per_scan": 4096,
+    "next_attempts_including_EOF_or_overflow_sentinel_cap": 16388,
+    "explicit_lstat_attempts_cap": 16432,
+    "explicit_canonical_calls_cap": 16,
+    "accepted_normal_explicit_lstat_upper": 16416,
+    "explicit_metadata_derivation": "Per check <=4096 entry lstats +3 initial selected/directories +1 fixed-main probe +2 final names +2 final directories =4104; four <=16416. The enforced cap is4*(4096+12)=16432. Path.resolve internal syscalls and old Reader metadata calls are not included in this explicit helper count.",
+    "entry_iteration_derivation": "Four scans each have <=4096 admissible entries and at most one next() for EOF or rejected overflow; failed returned overflow is counted before its lstat, so <=16388 next calls. Single-link checks do not scan.",
+    "original_full_read_passes": 4,
+    "additional_original_artifact_payload_reads": 0,
+    "additional_source_payload_files": 0,
+    "additional_full_disk_walks": 0,
+    "additional_directory_writes": 0,
+    "additional_model_or_exp_calls": 0,
+    "preserved_read_write_caps": {
+      "read_bytes": 8589934592,
+      "read_calls": 200000,
+      "python_write_bytes": 1073741824
+    },
+    "preserved_output_caps": {
+      "artifact_copies": 16777216,
+      "RESULT": 6291456,
+      "evidence": 100663296,
+      "whole_build_root": 2147483648
+    },
+    "diagnostic_bytes": "Counters, at most two names, full inode stamps and first error are retained per check; no complete deps inventory is retained. Actual JSON growth is charged under the existing6 MiB RESULT. The normal98,664,448 B evidence upper already reserves the full6 MiB RESULT, so it and the1,998,848 B margin stay unchanged.",
+    "build_python_write_upper": 261105068,
+    "build_python_write_margin": 812636756,
+    "helper_syscalls_are_not_free": true,
+    "additional_physical_time_or_RSS": null,
+    "profile_limits_unchanged": true,
+    "old_data_replay": false,
+    "actual_new_build": null,
+    "actual_new_science": null,
+    "no_bound_claim": "The previous successful Cargo13.531520471 s occurred in a failed qualification H. It neither proves the new cold build fits its cap nor proves a completed qualified artifact pair."
+  },
+  "unchanged": [
+    "27 native members, including byte_inputs/Owner/checks/runtime/bundles and original Rust sources",
+    "185 joined Rust workspace files /2008492 B and24 lock archives",
+    "exact8 wire names/4 Owner commands and0 model during build",
+    "fixed data split/model/teacher/test/fit/menus/exp/quality/math",
+    "separate executable copy independent inode/nlink1/0755/full readback+fsync+final+manifest",
+    "all existing time, memory, output, read/write and disk caps"
+  ],
+  "boundaries": [
+    "Original v3 failed retention stored no source pin/metadata; later file_info nlink2 is not retroactively assigned to it.",
+    "Original Cargo JSON names one executable. A second name must be established in the new bounded owned target observation.",
+    "Two equal inode names with nlink2 prove the observed two-directory-entry count, not atomic CAS or global exclusion of outside writers.",
+    "All metadata scans have nonzero actual cost and can fail the same bounded time/resource limits.",
+    "No new compile/wire/model/fit/science acceptance or improvement is claimed."
+  ],
+  "previous_preserved": {
+    "source_v3": {
+      "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/DELIVERY_INDEX.json",
+      "blob_sha": "187d48dfdceb4cfbfddfef66f3b73b7dab4e2a29",
+      "bytes": 36670,
+      "sha256": "c065d7ee79e5b6c2635e2150486428ee7942473711e183cdff16bb4dd401003f",
+      "lines": 811,
+      "full_readback": true
+    },
+    "E0282_failure": "e193f18d8da0b858c665580c44e91712baa233ce",
+    "Cargo_success_retention_failure": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+    "data_success": "4859a5202773a46abf2224fa6bfa193d5556d764",
+    "full_failure_evidence": [
+      {
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/ROOT_REVIEW.json",
+        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+        "blob_sha": "6a9855de7019fa9a49ebe688128e136fffaf0bc0",
+        "bytes": 3634,
+        "sha256": "8d55a2a9d41d5e8315d2a5f6e00aaba001973d1052c1a07d3876b169c2feeb99",
+        "read_full": true
+      },
+      {
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/MANIFEST.json",
+        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+        "blob_sha": "f4f9f00fe5a19ef7b395ef561dcda057c88def78",
+        "bytes": 782,
+        "sha256": "91409a4ad9e45cda8e055610215a7f278e7b251147cf0c4a3d93cb2a79bcf173",
+        "read_full": true
+      },
+      {
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/compile_pair_binary.stdout.bin",
+        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+        "blob_sha": "c33ce42be40d574c2d9e93eae5384edba2798de8",
+        "bytes": 32012,
+        "sha256": "6c8a9486ac10def3958a89f18335257dc59904a8d6e034db593c6678f3eeebb2",
+        "read_full": true
+      }
+    ]
+  },
+  "readback": {
+    "new_immutable_blobs_full_remote": true,
+    "all_49_payloads_full_cached_byte_SHA": true,
+    "static_checks": 142,
+    "source_and_metadata_patches_reverse_exact": true
+  },
+  "peer_review": {
+    "requested_from": "ndu_theory_v2",
+    "status": "pending; no peer acceptance asserted here"
+  },
+  "execution": {
+    "H_calls": 0,
+    "host_writes": 0,
+    "Python_imports": 0,
+    "Cargo_calls": 0,
+    "model_calls": 0,
+    "refs_written": 0
+  },
+  "source_freeze": {
+    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/SOURCE_FREEZE.json",
+    "blob_sha": "f464cadfebe78bfd5c5da766a7fa2510a08deaa9",
+    "bytes": 4511,
+    "sha256": "31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c",
+    "lines": 130,
+    "full_readback": true
+  },
+  "materialization_map": {
+    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/MATERIALIZATION_MAP.json",
+    "blob_sha": "73535647cee524682e5172f2ec6751d9bfcf8c88",
+    "bytes": 13418,
+    "sha256": "dd9ce0b089a18b696c9748390a9c894851b5788c99b12cfba3ab4ea7a2077681",
+    "lines": 329,
+    "full_readback": true
+  },
+  "requests": {
+    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/REQUESTS.template.json",
+    "blob_sha": "f8135c2912af7613d401a9f30cb67d944e53290d",
+    "bytes": 4280,
+    "sha256": "c09f5825c636b6e1122746ade741d813acfbc496bf706d20baf7c94850ef9932",
+    "lines": 119,
+    "full_readback": true
+  },
+  "artifact_interface": {
+    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/ARTIFACT_INTERFACE.json",
+    "blob_sha": "de424700818ed3f6b9b6f92460f1660b8db350aa",
+    "bytes": 11036,
+    "sha256": "c018aea67146aa4899866185251c39e6a3f578b1d83ac7d780428f98dc06392e",
+    "lines": 249,
+    "full_readback": true
+  }
+}
