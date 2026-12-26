@@ -42,3 +42,17 @@
 - [Chain e814](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/428c912e5ef95f53b3475158be56f861d7c8c4a1/qualification/trajectory-useful-learning/public_fit_next.md)将路径与对象联查扩展到 304,988 组，已分类组合没有变化。按乐观上界仍缺 29/60 个位置。
 
 本目录的[独立账户约束复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6eca5e6d48dbd72bf3b44ea3f36c2c9ed3bdef2f/qualification/cell-routing-20261226/FRONTIER.md)表明即使给出任意共同混合概率，23 个既有策略在逐账户无退步约束下最多仍是文字规则的 203/284。下一步检验能否在决策前识别适用情形。
+
+## 13:21 UTC 主线变动及本地复算
+
+[Hepta 两笔追加](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/da9e4800954dba524804a4e5ad93ca60c29af66e...f18f3635228b79e35f3406f5dd4fa98581dc9a39)共 42 个新增文件，没有改名、删除或覆盖旧文件。原清单 20,263 个文件据此增至 20,305。新增 12 个 Python 文件 2,157 行、三个 Markdown 文件 250 行，另含 24 份 JSON、两份许可证与一份补丁。每份文件均核对 Git 对象。[新增清单](main_delta_files.json) · [复算程序](main_delta.py) · [重跑记录](main_delta.json)。Chain 主线仍为 660e56dd。本研究分支的原始基线保留不动。
+
+- [权重编辑的策略约束](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d41e7663870ad0cdebbdacc98a1d11986b31911c/research/wsp_continuation_20261226_e044/root_theory/SAFE_ACTION_WEIGHT_EDITING.zh.md)固定基线在全局混合分布的风险阈值，再按候选实际到达的状态累加优势，给出原目标改进的充分条件。复跑两个小图的 81 和 64 对策略，满足给定条件的分别为 47 和 38 对，其中严格成立的分别为 26 和 18 对。只在旧策略访问过的状态约束更新可能漏掉新路线。
+- [同一目标下的误差比较](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f18f3635228b79e35f3406f5dd4fa98581dc9a39/research/wsp_continuation_20261226_e044/root_theory/HINGE_QP_DUAL.zh.md)对带半径限制的平方铰链目标给出可复核下界。3,328 对原始与对偶值以及三个紧界例子本机重算相符。有限惩罚下，训练目标的下界不保证所有实际动作满足约束。
+- [LoopedWSP 预填充](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f18f3635228b79e35f3406f5dd4fa98581dc9a39/research/wsp_continuation_20261226_e044/literature/looped_prefill/README.zh.md)从[固定官方版本](https://github.com/mbzuai-oryx/LoopedWSP/tree/8b97f86fd85db7d6cb9da4a80ef93d75098a9b17/weights/networks)另取 checker、hanoi、parity 三份权重，按协议摘要核对，未转发权重。重跑 11 项算子例子、6 项输入拒绝以及 8 个案例 40 次生成，生成标识一致，40 次对齐读出逐位相等。剔除运行环境和运行收据，其余结果与主线公开记录完全一致。计数仅限给定输入。训练、梯度、Actor 调用均为零。
+
+复算使用 Linux、Python 3.12、NumPy，HEPTA_NEW 指向新提交的检出目录，NETWORKS 指向三份已核对的官方输入所在目录。下列命令在临时目录中执行固定的上游数值检查，保留其资源边界。
+
+~~~sh
+python3 -B main_delta.py "$HEPTA_NEW" "$NETWORKS" | cmp - main_delta.json
+~~~
