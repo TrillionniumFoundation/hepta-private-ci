@@ -1,0 +1,17 @@
+--- a/byte_inputs.py
++++ b/byte_inputs.py
+@@ -1,4 +1,4 @@
+-"""Original file gates; ROOT retains v2 inputs, SOURCE names the build-only successor."""
++"""Original file gates reused for fixed MiniLM dependency deployment."""
+ from hashlib import sha1, sha256
+ from pathlib import Path, PurePosixPath
+ import json
+@@ -7,7 +7,7 @@
+ import stat
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-mm384-282018-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1")
+ SOURCE = ROOT / "source_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")

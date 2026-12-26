@@ -7,3 +7,55 @@
       "stage": "resolve",
       "actual_H": null,
       "source_freeze": {
+        "bytes": 2015,
+        "sha256": "1e02e5c0fb9a60fb44e1e347c519ac584555ba214c8a35de837a42bad8cc57fb"
+      },
+      "typed_request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1/source_v1/run_minilm_deploy.py",
+          "--stage",
+          "resolve",
+          "--auth-sha256",
+          "{APPROVED_AUTH_SHA256}"
+        ],
+        "timeout_seconds": 300,
+        "memory_max_bytes": 536870912,
+        "cpu_quota_percent": 100,
+        "idempotency_key": "ndu-minilm-english-runtime-282018167c22-v1-resolve"
+      },
+      "launch_rule": "One exact identity only; unknown launch reconciles original identity via supported contract, never a new key/replay. A terminal failed prefix is retained and not overwritten."
+    },
+    {
+      "stage": "deploy",
+      "actual_H": null,
+      "source_freeze": {
+        "bytes": 2015,
+        "sha256": "1e02e5c0fb9a60fb44e1e347c519ac584555ba214c8a35de837a42bad8cc57fb"
+      },
+      "typed_request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1/source_v1/run_minilm_deploy.py",
+          "--stage",
+          "deploy",
+          "--auth-sha256",
+          "{APPROVED_AUTH_SHA256}"
+        ],
+        "timeout_seconds": 900,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "idempotency_key": "ndu-minilm-english-runtime-282018167c22-v1-deploy"
+      },
+      "launch_rule": "One exact identity only; unknown launch reconciles original identity via supported contract, never a new key/replay. A terminal failed prefix is retained and not overwritten."
+    }
+  ]
+}

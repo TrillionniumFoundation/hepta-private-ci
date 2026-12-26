@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.minilm.deployment-author-static.v1",
+  "scope": "Source/structural verification only; no Python parser/import/compile/execute, no download/installation.",
+  "checks": [
+    {
+      "name": "11_fixed_source_complete",
+      "passed": true
+    },
+    {
+      "name": "all_sources_in_freeze",
+      "passed": true
+    },
+    {
+      "name": "all_sources_in_map",
+      "passed": true
+    },
+    {
+      "name": "20_unique_fixed_wheels",
+      "passed": true
+    },
+    {
+      "name": "20_exact_lock",
+      "passed": true
+    },
+    {
+      "name": "19_graph_edges20nodes",
+      "passed": true
+    },
+    {
+      "name": "English6_fullpins",
+      "passed": true
+    },
+    {
+      "name": "two_auth_unapproved",
+      "passed": true
+    },
+    {
+      "name": "actual_ABI_pin",
+      "passed": true
+    },
+    {
+      "name": "same_freeze_two_auth",
+      "passed": true
+    },
+    {
+      "name": "two_requests_nondispatchable",
+      "passed": true
+    },
+    {
+      "name": "fixed13files110586",
+      "passed": true
+    },
+    {
+      "name": "Owner_full_original",
+      "passed": true
+    },
+    {
+      "name": "byte_parent2hunk",
+      "passed": true
+    }
+  ],
+  "source_reads": {
+    "count": 11,
+    "bytes": 107289,
+    "full_first_last_equal": true
+  },
+  "parent_delta": {
+    "hunks": 2,
+    "added": 2,
+    "removed": 2,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "parent": {
+      "blob": "93e1a1aa5d33713f5a4a52fdd0cc19d1a64a960a",
+      "bytes": 9423,
+      "sha256": "fa61766d5ea167c7484cb80610479e443194007b29abe05c039a40d370a394c8"
+    },
+    "child": {
+      "bytes": 9429,
+      "sha256": "51f2bc75c02d96977ce9989c25a0947e35428b815a0e82152bad4aba3381d30a"
+    },
+    "Owner_unchanged": {
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+    }
+  },
+  "API_review": {
+    "Owner_run_positional_and_keywords_match": true,
+    "disk_sample_deadline_strict_signature_matches": true,
+    "disk_check_free_deadline_reason_force_matches": true,
+    "source_inputs_20_19_6_join": true,
+    "ABI_actual_source_H_projection": true,
+    "late_receipt_error_preserves_primary": true,
+    "late_output_close_failure_cannot_exit_success": true,
+    "actual_owner_launch_not_inferred_from_attempt_flag": true
+  },
+  "future": {
+    "resolution_H": null,
+    "resolution_exact_urls_and_lengths": null,
+    "downloaded_wheel_METADATA": null,
+    "local_pip_source_review": null,
+    "venv_actual": null,
+    "numeric_epoch": null,
+    "scientific_13_Owners": null
+  },
+  "known_limits": [
+    "Rounded PyPI sizes are not accepted lengths.",
+    "No global writer absence/continuous disk-free observation claim.",
+    "Installer internal I/O is outside parent explicit read/write counters.",
+    "Pre-import bootstrap structural maximum770MiB; accepted source107289B, AUTH+freeze separately bounded.4MiB source total acceptance is not a pre-read reservation.",
+    "No scientific success follows deployment."
+  ]
+}
