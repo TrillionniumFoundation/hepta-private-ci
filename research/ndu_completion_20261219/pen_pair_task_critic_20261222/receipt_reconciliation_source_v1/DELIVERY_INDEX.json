@@ -253,3 +253,124 @@
       "relative": "pen_meter_snapshot_v1/MATERIALIZATION_MAP.json",
       "blob_sha": "eff2ccc3b6decba16af9cbee993478b35aaf558e",
       "bytes": 5461,
+      "sha256": "9774b59c658d111a7c36eb4fd7dd7e79bee2e55ef16ad370e3cac42c34b4cf60",
+      "lines": 114,
+      "full_readback": true
+    },
+    "METER_SNAPSHOT.patch": {
+      "relative": "pen_meter_snapshot_v1/METER_SNAPSHOT.patch",
+      "blob_sha": "36cfcd567c88c8d60ad5e6aff251915be2601720",
+      "bytes": 740,
+      "sha256": "0051b31be93ece0b60ea4aa85349d135dec138d2c2d89844c7741037d590597d",
+      "lines": 17,
+      "full_readback": true
+    },
+    "DIAGNOSIS_ZH.md": {
+      "relative": "pen_meter_snapshot_v1/DIAGNOSIS_ZH.md",
+      "blob_sha": "6b16ba6bbd06bc6a3c66fc50da2a3f2584b9125b",
+      "bytes": 4655,
+      "sha256": "79f9794461fd4a94ca7ed27a60be782a247dd43480ac740b1244822b376584b5",
+      "lines": 31,
+      "full_readback": true
+    },
+    "READ_SCOPE.json": {
+      "relative": "pen_meter_snapshot_v1/READ_SCOPE.json",
+      "blob_sha": "9d76fcdc08587ecb37122d6982b0d8068a14a33a",
+      "bytes": 6770,
+      "sha256": "0a5512c99cdd179760580a347faf091f51baad9e715ab184b3a56eb523b837e7",
+      "lines": 221,
+      "full_readback": true
+    },
+    "CONSUMER_INTERFACE.json": {
+      "relative": "pen_meter_snapshot_v1/CONSUMER_INTERFACE.json",
+      "blob_sha": "67fe8d3668517dbfbff6e413868ce4dab372a89c",
+      "bytes": 2578,
+      "sha256": "46b32e71af99af94bf368d91cc62533010efd8ced1cf7b0aea01943312148b86",
+      "lines": 51,
+      "full_readback": true
+    },
+    "STATIC_CHECKS.json": {
+      "relative": "pen_meter_snapshot_v1/STATIC_CHECKS.json",
+      "blob_sha": "e6ef9149027ba617d54c703705749d5b72375a09",
+      "bytes": 3028,
+      "sha256": "4894b4aa0694744341c03142172329fae4bd0fd9a6b5b0926b130ccc938b2fbd",
+      "lines": 108,
+      "full_readback": true
+    }
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_v1",
+  "authority_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_receipt_reconciliation_v1.json",
+  "requested_limits": {
+    "H_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100,
+    "read_bytes": 100663296,
+    "read_calls": 256,
+    "read_opens": 128,
+    "write_bytes": 33554432,
+    "write_calls": 4,
+    "archive_bytes": 25165824,
+    "result_bytes": 1048576,
+    "manifest_bytes": 65536
+  },
+  "original": {
+    "publication": "ecc891fb6f40b240c5f437f3d458370053d4f251",
+    "quality_publication": "ecc0fceb7bf7c64b37788bc76e6046df90f62bdd",
+    "H": "1a2b1adfb7d-d253-2e25b",
+    "exit_code": 1,
+    "quality_passed": false,
+    "whole_experiment_accepted": false,
+    "first_error": null,
+    "known_entry_cleanup": "actual_Owner_receipt_full_join"
+  },
+  "delivered": {
+    "snapshot_patch": "one hunk +3/-1, exact forward/reverse",
+    "snapshot_cases": 6,
+    "report_invocations_expected": 8,
+    "native_originals": 38,
+    "native_original_bytes": 19559544,
+    "archive_members": 40,
+    "raw_USTAR_bytes": 19599360,
+    "compression": "gzip.compress level6/mtime0, complete decompression and raw-member verification",
+    "new_model_calls": 0,
+    "new_Owner_calls": 0,
+    "new_fit_calls": 0,
+    "new_exp_calls": 0,
+    "new_actual": null
+  },
+  "ready_scope": "All source byte bindings are complete. Root still must normal-publish, approve AUTH, materialize exact twelve files plus AUTH, and dispatch/accept the one new support H. This index does not preapprove or prefill actual success.",
+  "superseded_source_only_drafts": {
+    "packager": [
+      "71d2e968d761d57341d188f17932beaa284850ef",
+      "972d9ee0e813648564563f605f5f4b49d9ce0982",
+      "54c7e7475a8cbe9c10a627c099644023ebb8b2fe"
+    ],
+    "input_spec": [
+      "269e5eeade07e191c24f158c9129d68b7c1145f5"
+    ],
+    "case_counter": [
+      "9880989f24f0e3dd2a363ea230b1d3ebd01018bd"
+    ],
+    "reason": "Final Root-requested deterministic gzip, combined bootstrap/read budgets, bounded source/output ownership checks and current FIT/QUALITY Git-read provenance. All were unexecuted drafts; original scientific H/source/results remain untouched."
+  },
+  "review_scope": {
+    "full_original_source_and_small_evidence_files": 14,
+    "bytes": 651861,
+    "payload_final_full_readback": 20,
+    "payload_bytes": 134037,
+    "candidate_execution": 0,
+    "host_operations": 0,
+    "H": 0,
+    "model": 0,
+    "ref_mutations": 0
+  },
+  "Root_next_steps": [
+    "Review code/core schemas and fixed budget; preserve original H1 and negative QUALITY.",
+    "Normal-publish this source, fill only AUTH.approved/source_publication, freeze approved AUTH and exact request SHA.",
+    "Materialize fixed source+AUTH create-only. Run only the one new request, no old experiment or old eight-case replay.",
+    "Require H/EOF/final RESULT/MF and actual gzip pin; archive all originals even though scientific QUALITY remains false."
+  ]
+}
