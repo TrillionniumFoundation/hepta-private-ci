@@ -592,3 +592,46 @@ diff --git a/run_anchor48.py b/run_anchor48_parity.py
 -                else 16*1024**2 if path.name.startswith(("compile_anchor48_binary.","compile_anchor48_tests."))
 -                else 1024**2)
 -            files[path.name]=bio.file_identity(path,final,cap)
+-            need(len(files)<=64 and sum(p["bytes"] for p in files.values())<=96*1024**2,"anchor48_evidence_cap")
+-        if stage_pass:
+-            need(set(files)==command_names|checkpoint_names|{"RESULT.json",
+-                "execution_artifacts/inference","execution_artifacts/wire_tests"},
+-                "all_fiftyone_outputs_retained")
+-            need(all(files[n+".stdin.bin"]==pin(b"") for n in names[:-1])
+-                and files["anchor48_parity.stdin.bin"]==result["qualification"]["parity"]["stdin_pin"],
+-                "seven_empty_stdin_and_one_actual_trained_packet")
+-            for item in result["commands"]:
+-                name=item["name"]
+-                need(pin((json.dumps(item["receipt"],sort_keys=True,separators=(",",":"),
+-                    allow_nan=False)+"\n").encode())==item["receipt_pin"],"immutable_returned_receipt_snapshot")
+-                for key in ("stdout","stderr","receipt"):
+-                    need(files[name+"."+key+(".json" if key=="receipt" else ".bin")]==item[key+"_pin"],
+-                         "actual_Owner_full_pin_join")
+-        manifest=(json.dumps(dict(schema="hepta.pen-anchor48.manifest.v1",files=files,
+-            mechanism_passed=stage_pass,original_science_quality_passed=result["original_science_quality_passed"],
+-            original_science_exit_code=record.get("parent_admission",{}).get("original_science_exit_code"),
+-            new_quality_gain=None),sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+-        need(len(manifest)<=65536,"anchor48_manifest_cap")
+-        bio.write_new(out/"MANIFEST.json",manifest)
+-        need(bio.raw_file(out/"MANIFEST.json",final,65536)==manifest,"anchor48_manifest_readback")
+-        rp=pin(raw)
+-    else: rp=None
+-    need(not bio.CLEANUP,"no_late_reader_or_writer_cleanup")
+-    summary=json.dumps(dict(passed=stage_pass,phase=phase,RESULT=rp,entry=record,
+-        original_science_quality_passed=result.get("original_science_quality_passed"),new_quality_gain=None,automatic_replay_allowed=False,
+-        elapsed_before_stdout_seconds=time.monotonic()-START,
+-        partial_before_output=result if not out.exists() else None),sort_keys=True,allow_nan=False)
+-    need(len(summary.encode())<=1048576,"entry_stdout_one_MiB")
+-    print(summary,flush=True)
+-    return 0 if stage_pass else 1
+ if __name__=="__main__":
+     try: raise SystemExit(main())
+     except Exception as exc:
++        print(json.dumps(dict(passed=False,late_error=dict(type=type(exc).__name__,message=str(exc)[:2000]),
++            first_error=LAST_RESULT.get("first_error"),automatic_replay_allowed=False),sort_keys=True),flush=True)
+-        print(json.dumps(dict(passed=False,late_error=dict(type=type(exc).__name__,
+-            message=str(exc)[:2000]),first_error=LAST_RESULT.get("first_error"),
+-            entry_error=LAST_RESULT.get("entry",{}).get("entry_error"),
+-            phase=LAST_RESULT.get("phase"),output_work=LAST_RESULT.get("output_work"),
+-            automatic_replay_allowed=False),sort_keys=True),flush=True)
+         raise SystemExit(1)
