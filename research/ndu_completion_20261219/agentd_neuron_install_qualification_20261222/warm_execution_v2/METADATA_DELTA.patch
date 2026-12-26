@@ -88,3 +88,412 @@
 +      "bytes": 7617,
 +      "sha256": "0f788d0bd3a5250a81f45fa2788f9004445565327f904f6d2cd4b0b40c279b13"
      }
+   },
+-  "source_bundle": {
+-    "bytes": 164672,
+-    "sha256": "14104e1f04bbaa86dbf1e5a57395d5d22f4ab8aea7d5f8eaf346dfb1624855cc"
++  "failed_actual_publication": "4f9d3ab5a93027bcc8c20094d8726b2d13cd2ba8",
++  "retained_failure": {
++    "RESULT": {
++      "bytes": 1301346,
++      "sha256": "fb4e0ee1657fe99d65e4d44c6ad7ad21179c667b3786e67538b8017ca5773962"
++    },
++    "OUTPUT_MANIFEST": {
++      "bytes": 1466,
++      "sha256": "5b43e54de9753aa72ed2ed0a50959070a251f21da8b6ee1ccedc0972074db931"
++    },
++    "job": "1a2b0e9a25c-d253-2cbe5",
++    "passed_cases": 0,
++    "Cargo_calls": 1,
++    "compile_returncode": -9,
++    "compile_first_error": "absolute_deadline",
++    "historical_process_group_absent": false,
++    "historical_PID": null,
++    "historical_PGID": null,
++    "outputs_rewritten": false
+   },
+-  "bundle_paths": [
+-    "codex-rs/hepta-agentd/src/config.rs",
+-    "codex-rs/hepta-agentd/src/lib.rs",
+-    "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+-    "codex-rs/hepta-agentd/src/neuron_runtime_task.rs",
+-    "codex-rs/hepta-agentd/src/neuron_runtime_task_fixture.rs",
+-    "codex-rs/hepta-agentd/src/neuron_runtime_task_tests.rs",
+-    "codex-rs/hepta-agentd/src/runtime.rs",
+-    "codex-rs/hepta-infer-worker-host/src/lib.rs",
+-    "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+-    "codex-rs/hepta-neuron/src/lib.rs",
+-    "codex-rs/hepta-neuron/tests/hcsn_pen_trace.rs"
+-  ],
+   "names": [
+     "neuron_runtime::task::tests::neuron_owner_config_default_disabled_and_explicit_identity_is_exact",
+     "neuron_runtime::task::tests::neuron_owner_config_rejects_duplicate_and_out_of_range_queue",
+@@ -151,41 +177,16 @@
+     "1",
+     "--message-format=json"
+   ],
+-  "source_tree": {
+-    "git_selection": "all codex-rs blobs, root .cargo/config.toml, docs/modules/MODULES.json at the fixed published commit",
+-    "files": 10492,
+-    "bytes": 110705193,
+-    "copy_from_actual": 10481,
+-    "source_bundle": 11,
+-    "git_blob_check_on_every_new_destination": true,
+-    "original_source_files": 10494,
+-    "original_source_bytes": 110737433,
+-    "omit_from_new_copy": [
+-      "codex-rs/hepta-infer-worker-host/src/audio_owner_driver.rs",
+-      "codex-rs/hepta-infer-worker-host/src/audio_owner_driver_tests.rs",
+-      "codex-rs/hepta-infer-worker-host/src/audio_owner_io.rs",
+-      "codex-rs/hepta-infer-worker-host/src/audio_text_artifact.rs",
+-      "codex-rs/hepta-infer-worker-host/src/audio_text_completion.rs",
+-      "codex-rs/hepta-infer-worker-host/src/audio_text_completion_tests.rs"
+-    ]
+-  },
+-  "cache": {
+-    "manifest_source": "fixed original v1 complete manifest; same whole payload pins copied from the actual v6 cache",
+-    "files": 2268,
+-    "bytes": 343508292,
+-    "registry_archives": 1087,
+-    "original_ten_pair_rule_retained": true,
+-    "new_cache_hardlinks_created_by_installer": false,
+-    "GETs": 0,
+-    "old_source_writes": 0
+-  },
+   "commands": {
+     "compile": 1,
+     "full_list": 1,
+     "exact_case_runs": 8,
+     "maximum": 10,
+     "first_failure_stops_later_cases": true,
+-    "original_Owner_unchanged": true,
++    "default_features": [
++      "default",
++      "production-cognitive-write"
++    ],
+     "closed_requirements": [
+       "returncode 0",
+       "passed true",
+@@ -196,14 +197,129 @@
+       "process_group_absent",
+       "both complete EOF",
+       "stored and returned streams/receipt exact"
+-    ]
++    ],
++    "old_command_wrapper_unchanged": true,
++    "Owner_changed_to_qualified_subeaper_with_only_cadence60_delta": true,
++    "original_7_qualification_is_not_new_cadence_execution": true
+   },
++  "source_tree": {
++    "files": 10492,
++    "bytes": 110705193,
++    "source_commit": "eed3f9e1e63c775135294da4c539c4361befa3c0",
++    "baseline_full_SOURCE_TREE": {
++      "bytes": 1787972,
++      "sha256": "0c3dd10508673bec2470179f7f6d21294ac9b35487c753c32c48c9b2eabb3c60"
++    },
++    "fresh_inventory_and_content_before": true,
++    "fresh_inventory_and_content_after": true,
++    "source_copy_calls": 0,
++    "overlays": 0,
++    "lock_sha256": "71937635d074a715049bac1a4bbbfd042423414f91c2652e0d758849739dd756"
++  },
++  "cache": {
++    "files": 2268,
++    "bytes": 343508292,
++    "possible_fixed_aliases": 10,
++    "alias_bytes_upper": 77310790,
++    "original_nonpair_metadata_unchanged": true,
++    "pair_same_inode_nlink2_or_single_original_rule": true,
++    "all_fixed_payload_full_hash_before_after": true,
++    "generated_extra_names_metadata_only": true,
++    "cold_copy_calls": 0,
++    "GETs": 0
++  },
++  "observation_prerequisite": {
++    "source_index": "d647b0e6d288bf004433b4c79765b00c20c0f7b3",
++    "source_freeze": {
++      "bytes": 2710,
++      "sha256": "28850211d385484898dff4c057a67fd0d1107746393c5ff3cf9b3157673270ea"
++    },
++    "source_root": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1",
++    "output_root": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/run_v1",
++    "complete_outputs": 13,
++    "maximum_outputs_bytes": 100663296,
++    "complete_H_envelope": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/transport_v2/OBSERVATION_RECEIPTS.json",
++    "receipt_bytes_max": 1048576,
++    "result_bytes_max": 1048576,
++    "manifest_bytes_max": 131072,
++    "requires_successful_observation_and_explicit_Root_authority": true,
++    "fresh_all_four_inventories_must_equal_actual_observation_after": true,
++    "bounded_process_sample_before_Cargo_and_after": true,
++    "no_global_writer_absence_proof": true,
++    "old_missing_PID_is_not_invented": true,
++    "source_observer_late_cleanup_FIX01_required": true
++  },
++  "artifact_preservation": {
++    "maximum_bytes": 536870912,
++    "source": "sole original Cargo compiler-artifact executable",
++    "destination": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v2/execution_artifacts/<actual original executable basename>",
++    "source_copy_calls": 1,
++    "independent_single_link_file": true,
++    "full_read_sequence": [
++      "source full hash combined with copy",
++      "copy full readback",
++      "source full final hash",
++      "copy full final hash"
++    ],
++    "between_commands": "metadata comparison of original and copy",
++    "execution_from_copy": true,
++    "no_Cargo_target_lifetime_guarantee": true,
++    "other_dynamic_dependencies_not_copied": true,
++    "partial_copy_preserved_and_rejected": true,
++    "copy_separate_from_96MiB_evidence_cap": true,
++    "copy_inside_same_12GiB_disk_and_1GiB_Python_write_cap": true
++  },
++  "owner": {
++    "qualified_blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
++    "warm_blob": "37b64cc5c94a59545e26512266be3d6e9e81901d",
++    "exact_parent_patch": "718bfac9b76696c1fa1b4be2872af567b85b60a6",
++    "delta": "DISK_INTERVAL_NS 10_000_000_000 to 60_000_000_000 only",
++    "qualification_actual": "5dcdc3a2695f03572fd4bc51749ad7dd140c5674",
++    "qualification_RESULT": {
++      "bytes": 6776,
++      "sha256": "546991e69f86eada0cacdccb4da703a49ac57c61b10af40ed655da2a5ac49e87"
++    },
++    "runtime_file_count": 15,
++    "runtime_full_before_after": true,
++    "close_reap_wait_drain_function_bodies_unchanged": true
++  },
++  "sampling": {
++    "root": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1",
++    "all_old_evidence_plus_reused_generated_plus_new_output_counted": true,
++    "aggregate_bytes": 12884901888,
++    "full_tree_cadence_ns": 60000000000,
++    "free_check_throttle_ns": 1000000000,
++    "free_reserve_bytes": 2147483648,
++    "admission": "F >= (12GiB - A) + 2GiB using this H's complete strict scan",
++    "copy_admission": "A + artifact_size <= 12GiB and F >= artifact_size + 2GiB",
++    "final_complete_scan_before_RESULT_and_after_manifest": true,
++    "maximum_observation_gap_bound": null,
++    "external_writers_not_reserved_or_excluded": true,
++    "continuous_disk_enforcement": false,
++    "original_107_completed_108_attempted_scans_and_deadline_failure_preserved": true
++  },
++  "read_reservations": {
++    "ordinary_observer_bytes": 1610612736,
++    "ordinary_observer_calls": 80000,
++    "compiler_artifact_command_bytes": 6979321856,
++    "compiler_artifact_command_calls": 120000,
++    "process_subset_bytes": 67108864,
++    "process_subset_calls": 20000,
++    "bootstrap_original_caps": {
++      "calls": 32,
++      "bytes": 4194304,
++      "file_bytes": 1048576
++    },
++    "all_reservations_sum_to_original_caps": true,
++    "IO_scope": "Explicit ordinary file and proc reads, plus reserved original Owner stdout return reads; not every kernel loader/import read."
++  },
+   "expected_outputs": {
+     "files": [
+       "COMPILER_BEFORE.json",
+       "COMPILER_AFTER.json",
+       "SOURCE_TREE.json",
+-      "PREPARATION.json",
++      "WARM_ADMISSION.json",
++      "WARM_AFTER.json",
+       "RESULT.json",
+       "OUTPUT_MANIFEST.json"
+     ],
+@@ -226,15 +342,10 @@
+       ".stderr.bin",
+       ".receipt.json"
+     ],
+-    "late_failure": "FINALIZATION_FAILED.json; create-only and first error retained",
+-    "generated_directories": [
+-      "workspace",
+-      "cargo_home",
+-      "target",
+-      "tmp"
+-    ],
+-    "normal_evidence_members": 56,
++    "normal_evidence_members": 57,
+     "late_failure_additional_member_maximum": 1,
++    "late_failure": "FINALIZATION_FAILED.json; first error retained, nonzero terminal",
++    "execution_artifact_files_maximum": 1,
+     "no_automatic_cleanup_or_retry": true
+   },
+   "scope": {
+@@ -264,8 +375,11 @@
+       "Only the listed compiler/native input epoch is authenticated; this is not a hermetic OS proof."
+     ]
+   },
+-  "time_statement": "Finite proposed limits; cold full-crate compile runtime and peak storage/memory have not been measured for this new independent target. No completion guarantee; preserve any cap failure.",
+-  "actual_H": null,
+-  "actual_artifact": null,
+-  "actual_tests": null
++  "time_statement": "Original 1800/1680/1760 and compile1500/list10/eight30 budgets remain. Warm cache reuse is attempted only after current checks; cache hit, compilation duration, artifact size and successful cases remain unknown. A 60s scan throttle and 1s cheap-free throttle are not a maximum observation-gap guarantee.",
++  "actual": {
++    "observation": null,
++    "H": null,
++    "artifact": null,
++    "eight_cases": null
++  }
+ }
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -1,54 +1,80 @@
+ {
+-  "schema": "hepta.agentd-neuron.qualification-freeze.v1",
++  "schema": "hepta.agentd-neuron.warm-freeze.v2",
++  "source_only": true,
+   "paths": {
+     "root": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/source_v1",
+-    "output_root": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/transport_v1/AUTH.json",
++    "source_root": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/source_v2",
++    "output_root": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v2",
++    "authority": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/transport_v2/AUTH.json",
++    "retained_source": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/source_v1",
++    "retained_output": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1",
+     "workspace": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/workspace",
+     "cargo_home": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/cargo_home",
+     "target": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/target",
+     "tmp": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/tmp",
++    "execution_artifacts": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v2/execution_artifacts",
+     "original_runtime_source": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1",
+-    "original_workspace": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+-    "original_cache": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home"
++    "observer_source": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1",
++    "observation_receipts": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/transport_v2/OBSERVATION_RECEIPTS.json"
+   },
++  "limits": {
++    "H_seconds": 1800,
++    "work_seconds": 1680,
++    "final_seconds": 1760,
++    "memory_bytes": 8589934592,
++    "cpu_percent": 200,
++    "compile_seconds": 1500,
++    "list_seconds": 10,
++    "test_seconds_each": 30,
++    "compile_stream_bytes_each": 16777216,
++    "test_stream_bytes_each": 1048576,
++    "owner_commands": 10,
++    "read_bytes": 8589934592,
++    "read_calls": 200000,
++    "python_write_bytes": 1073741824,
++    "controlled_metadata_bytes": 33554432,
++    "new_owned_disk_bytes": 12884901888,
++    "free_reserve_bytes": 2147483648,
++    "artifact_bytes": 536870912,
++    "evidence_files": 64,
++    "evidence_bytes": 100663296,
++    "source_copy_files": 10492,
++    "source_copy_bytes": 110705193,
++    "cache_copy_files": 2268,
++    "cache_copy_bytes": 343508292
++  },
+   "files": {
+-    "AGENTD_PLAN.json": {
+-      "bytes": 11415,
+-      "sha256": "eb5ba902f64732c5612dd74bd50333d557df77426432e72133a2794a225839fc"
+-    },
+-    "SOURCE_BUNDLE.json": {
+-      "bytes": 164672,
+-      "sha256": "14104e1f04bbaa86dbf1e5a57395d5d22f4ab8aea7d5f8eaf346dfb1624855cc"
++    "run_agentd_neuron.py": {
++      "bytes": 29845,
++      "sha256": "339b7b7f495c49cd7d8a0e74ce134daab4633e3d473a30bb1e9322daa122dc48"
+     },
+-    "SOURCE_MAP_01.json": {
+-      "bytes": 602141,
+-      "sha256": "32620a6369b9e1e2598ee6a04b35f8d9332b4d1480d3724c490f10c10900e775"
++    "agentd_warm.py": {
++      "bytes": 17682,
++      "sha256": "2cb89a8605c1f611a8e2ed2c7e47ade8b9d4b7e300855cf5010464d4aca6d39e"
+     },
+-    "SOURCE_MAP_02.json": {
+-      "bytes": 583941,
+-      "sha256": "e9175e3af6518612f9f62a1d9f12e572cd9cef22a6c755508827e8a45c102b64"
++    "agentd_checks.py": {
++      "bytes": 21467,
++      "sha256": "2be53384d0544d486dc5afdf47c28e13f29dd3e74f80867d08705e363a070294"
+     },
+-    "SOURCE_MAP_03.json": {
+-      "bytes": 606622,
+-      "sha256": "766f4a195dd47f45a3f13061e00cf2edd5d3601c9fcb1bf6cc1e0cb13f6fdfc1"
++    "owned_command.py": {
++      "bytes": 18154,
++      "sha256": "a41289b932d1b8e72a9c40c071e42591404a5c3741f524f8017c1d37d0de9b97"
+     },
+-    "SOURCE_MAP_04.json": {
+-      "bytes": 635898,
+-      "sha256": "d0424692fba9cafde4651509ec38c3c220dfbca3854607f773d5b93e81987626"
++    "AGENTD_WARM_PLAN.json": {
++      "bytes": 17258,
++      "sha256": "0df118f485e1a2f93510eea55bb912886050aecdeb9cf6590879a2a9a489b824"
+     },
+-    "agentd_checks.py": {
+-      "bytes": 16276,
+-      "sha256": "aa596e57716fee78ddb37bf73723fd134183dc865a7ed16ac8844106ff2d62f9"
++    "OWNER_RUNTIME.json": {
++      "bytes": 9335,
++      "sha256": "bf861b3fc9cf42f4ac9d87eef28c576f39ad802bca6bc1017192040b0a29de4b"
+     },
+-    "agentd_prepare.py": {
+-      "bytes": 15943,
+-      "sha256": "4fe2294db30307fc605bfcc23632cdea49f6c009f6a1bc4c2fa3f86a196d31fe"
++    "OWNER7_QUALIFICATION.json": {
++      "bytes": 6776,
++      "sha256": "546991e69f86eada0cacdccb4da703a49ac57c61b10af40ed655da2a5ac49e87"
+     },
+-    "run_agentd_neuron.py": {
+-      "bytes": 26977,
+-      "sha256": "1c060629cf7af5a761111572519e0e25e889d88fe5fa1f1727c51290dd482c6f"
++    "FAILED_H.json": {
++      "bytes": 13354,
++      "sha256": "441aa1830693214b4ccb16e565c410344878726c36cb9cd2c64710027ef82164"
+     }
+   },
+   "external_files": {
+@@ -95,11 +121,34 @@
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1/dependency_run_v1/CACHE_MANIFEST.json": {
+       "bytes": 378211,
+       "sha256": "d762324f374a96e8388cac45540c7e2ce79ec11e7de7a0d16f657a33139c50c1"
++    },
++    "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/source_v1/SOURCE_FREEZE.json": {
++      "bytes": 5378,
++      "sha256": "31fc7ee2b5952fd2de72d6ecec189f25d777eceeafb55735629765f49ba1b490"
++    },
++    "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/SOURCE_FREEZE.json": {
++      "bytes": 2710,
++      "sha256": "28850211d385484898dff4c057a67fd0d1107746393c5ff3cf9b3157673270ea"
++    },
++    "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_agentd.py": {
++      "bytes": 34044,
++      "sha256": "d087fcc49114cff02d483ddd25529f02a67e53af85e0fd6e3b808a304dd1abb9"
++    },
++    "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_io.py": {
++      "bytes": 11903,
++      "sha256": "9cd52c543183da1f318a1aa70b124cd444c090af0eba813b230dfab9b98f689d"
++    },
++    "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_process.py": {
++      "bytes": 8028,
++      "sha256": "65c2138c26407b6c414f6aa61ba7b96c1218d06796867a9afb2db458a934566b"
++    },
++    "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/OBSERVATION_PLAN.json": {
++      "bytes": 7617,
++      "sha256": "0f788d0bd3a5250a81f45fa2788f9004445565327f904f6d2cd4b0b40c279b13"
+     }
+   },
++  "source_payload_bytes": 133871,
+   "source_commit": "eed3f9e1e63c775135294da4c539c4361befa3c0",
+-  "source_payload_count": 9,
+-  "source_payload_bytes": 2663885,
+-  "original_Owner_and_original_byte_gates_unchanged": true,
+-  "actual_H": null
++  "actual_observation": null,
++  "actual_warm_H": null
+ }
