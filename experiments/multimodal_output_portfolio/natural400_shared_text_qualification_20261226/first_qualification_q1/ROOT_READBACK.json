@@ -1,0 +1,217 @@
+{
+  "schema": "shared-text.pure8.root-actual-readback.v1",
+  "job": "1a2b1fb1f5a-d253-2ebc1",
+  "source_commit": "2ce700672101a223e5ce7bff91a6f57239b91ff5",
+  "checks": {
+    "normal": true,
+    "source": true,
+    "groups": true,
+    "matrix": true,
+    "named": true,
+    "records": true,
+    "process": true,
+    "execution": true,
+    "child_archive": true,
+    "outer_archive": true,
+    "scope": true
+  },
+  "result_identity": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-shared-text-qualification-29c21622-20261226-v1/first_qualification_q1/science/RESULT.json",
+    "sha256": "7497d2facba56f1b1de81ef4197c317723c3fed07fa6cea3eb23ebf95fbf9644",
+    "size": 70843,
+    "version": "66306:32768800:70843:1798282356765327641:1798282356765327641"
+  },
+  "actual_counts": {
+    "bank_reads": 0,
+    "candidate_stage_returns": 76,
+    "exception_types": {
+      "CandidateFailure": 2,
+      "RetainerFault": 1,
+      "ValueError": 2
+    },
+    "groups": 8,
+    "new_models": 0,
+    "normal_reference_calls": 3,
+    "old_qualification_replays": 0,
+    "public_refusals": {
+      "exact": 2,
+      "rounded": 1,
+      "work": 2
+    },
+    "public_requests": {
+      "exact": 6,
+      "reference": 3,
+      "rounded": 5,
+      "work": 2
+    },
+    "public_returns": {
+      "exact": 4,
+      "reference": 3,
+      "rounded": 4
+    }
+  },
+  "named_arithmetic": {
+    "attempted": 405223,
+    "completed": 405222,
+    "not_total_FLOPs": true
+  },
+  "records": {
+    "count": 119,
+    "bytes": 4809272
+  },
+  "work_seconds": 1.2858841910492629,
+  "total_seconds": 1.7792743099853396,
+  "archive": {
+    "archive": "/home/qian-qi/work/ndu-shared-text-qualification-29c21622-20261226-v1/first_qualification_q1.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 10187106,
+      "sha256": "a4382e415e6cd1a746ae806872d00430702c775238b736ceeb158a6c12142003"
+    },
+    "archive_verification_does_not_read_entire_large_members_into_memory": true,
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "manifest_members": 163,
+    "partial_files_are_retained": true,
+    "payload_files": 162,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "group_checks": [
+    {
+      "name": "P01_full_rank_distinct_labels_and_layout",
+      "checks": {
+        "all1598_converted_words": true,
+        "all1598_exact_parameters_match_closed_form": true,
+        "all752_exact_logits": true,
+        "all8_positive_margins": true,
+        "exact_alpha": true,
+        "exact_status": true,
+        "explicit_named_work_bounds": true,
+        "independent_converted_logits": true,
+        "not_model_source_authentication": true,
+        "original_box": true,
+        "real16plus1_ASCII94_layout": true,
+        "unadopted_only": true
+      },
+      "passed": true
+    },
+    {
+      "name": "P02_original_box_requires_common_scaling",
+      "checks": {
+        "all1598_converted_words": true,
+        "all1598_exact_parameters_match_closed_form": true,
+        "all752_exact_logits": true,
+        "all8_positive_margins": true,
+        "common_scale_hits_original_box": true,
+        "exact_alpha": true,
+        "exact_status": true,
+        "explicit_named_work_bounds": true,
+        "independent_converted_logits": true,
+        "not_model_source_authentication": true,
+        "original_box": true,
+        "real16plus1_ASCII94_layout": true,
+        "unadopted_only": true
+      },
+      "passed": true
+    },
+    {
+      "name": "P03_non_dyadic_parameter_conversion",
+      "checks": {
+        "all1598_converted_words": true,
+        "all1598_exact_parameters_match_closed_form": true,
+        "all752_exact_logits": true,
+        "all8_positive_margins": true,
+        "exact_alpha": true,
+        "exact_status": true,
+        "explicit_named_work_bounds": true,
+        "independent_converted_logits": true,
+        "non_dyadic_margin_exact_formula": true,
+        "not_model_source_authentication": true,
+        "original_box": true,
+        "real16plus1_ASCII94_layout": true,
+        "unadopted_only": true
+      },
+      "passed": true
+    },
+    {
+      "name": "P04_rank_deficient_but_labels_feasible",
+      "checks": {
+        "construction_nonadoption": true,
+        "exact_rank_one_fixture": true,
+        "known_feasible_constant_label": true,
+        "no_owner_or_model": true,
+        "not_false_classification_infeasibility": true
+      },
+      "passed": true
+    },
+    {
+      "name": "P05_positive_real_margin_rounds_to_zero",
+      "checks": {
+        "all1598_converted_values_zero": true,
+        "all8_margins_zero": true,
+        "all_conversions_paid": true,
+        "collapse_reported": true,
+        "genuine_positive_exact_input_margin": true,
+        "negative_and_positive_zero_counts": true,
+        "no_adoption": true,
+        "signed_zero_words_preserved": true
+      },
+      "passed": true
+    },
+    {
+      "name": "R06_arithmetic_and_result_bit_limits",
+      "checks": {
+        "all_paid_quota_returns_preserved": true,
+        "bit_expected_type": true,
+        "oversized_result_really_computed": true,
+        "quota_attempt_before_refusal": true,
+        "quota_expected_type": true
+      },
+      "passed": true
+    },
+    {
+      "name": "R07_retainer_exception_keeps_original_prefix",
+      "checks": {
+        "both_received_returns_preserved": true,
+        "failing_callback_not_marked_returned": true,
+        "gram_computation_paid": true,
+        "no_later_stage": true,
+        "original_callback_exception_propagates": true
+      },
+      "passed": true
+    },
+    {
+      "name": "R08_forged_witness_and_boolean_label",
+      "checks": {
+        "actual_complete_witness_check_paid": true,
+        "boolean_label_rejected": true,
+        "forged_complete_witness_rejected": true,
+        "invalid_input_original_saved": true,
+        "invalid_label_no_named_arithmetic": true
+      },
+      "passed": true
+    }
+  ],
+  "scope": {
+    "new_models": 0,
+    "new_bank_reads": 0,
+    "new_eval_reads": 0,
+    "old_qualification_replay": false,
+    "actual_current_rank_proven": false,
+    "actual_BLAS_validated": false,
+    "actual_owner_adopted": false
+  },
+  "prior_static_status": "UNKNOWN; separate static-recovery succeeded and actual first qualification now succeeded."
+}
