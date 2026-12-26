@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.full885.v2.root-source-review.v1",
+  "source_manifest": "c0717866a4927851fc741f32d57443da53e2be7ef1909dbd9575c26a70c2dfd3",
+  "executor_manifest": "c2bcb9d7d4c208aa45f8795df4b6d9f45f44a9d2c3fe397ebecdb16208c9f848",
+  "core_unchanged": [
+    "fg_parameters.py",
+    "fg_dependencies.py",
+    "fg_retention.py",
+    "fg_engine.py",
+    "fg_cohorts.py",
+    "vendor/external_objective.py",
+    "vendor/external_adjoint.py",
+    "vendor/counting.py",
+    "UPSTREAM_BINDING.json"
+  ],
+  "changed_members_reviewed": [
+    "fg_step.py",
+    "fg_qualification.py",
+    "PROTOCOL.json",
+    "README_ZH.md",
+    "METHODS_ZH.md",
+    "SOURCE_PROVENANCE.json",
+    "REPRODUCE.md",
+    "execution/PLAN_FIXED.json",
+    "execution/EXECUTOR_MANIFEST.json",
+    "fg_inputs.py",
+    "fg_scientific_stage.py",
+    "fg_control_cases.py",
+    "fg_stage_io.py",
+    "fg_success_gate.py",
+    "run_bridge_stage.py",
+    "execution/execute_stage.py",
+    "ENVIRONMENT_LOCK.observed.json",
+    "V2_REVISION_ZH.md",
+    "SOURCE_MANIFEST.json"
+  ],
+  "static_job": "1a2b0aa9e96-d253-2c498",
+  "static_exit": 0,
+  "static_files": 106,
+  "static_ast_files": 77,
+  "upstream_closure_files": 78,
+  "scientific_graphs_run": 0,
+  "qualification_plan": {
+    "graphs": 43,
+    "directional_checks": 36,
+    "complete_reverse": 3
+  },
+  "training_plan": {
+    "all_parameter_words": 885,
+    "maximum_iterations": 16,
+    "actual_trials_each_entered_iteration": 3,
+    "stop_at_first_no_accept": true,
+    "steps": [
+      0.5,
+      0.25,
+      0.125
+    ],
+    "fixed_baseline": "independent Emit3",
+    "first_phase": "external CE feasibility restoration",
+    "second_phase": "fixed-function recursive NDU improvement under external CE gate"
+  },
+  "utility_function": "same frozen state-dependent C0 for every candidate; driver_raw controls the physical QVI held input",
+  "scope": "Two already exposed synthetic development contexts. No natural modality or held-out performance claim. Numerical admission remains pending actual qualification."
+}

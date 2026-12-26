@@ -1,0 +1,115 @@
+{
+  "automatic_retry": false,
+  "codec_qualification_manifest": "68f95fbdc98f6f5c3a512fe4da4359d6ebdc7c43a3f1a41a85dd4c0cea72af0a",
+  "command": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_training_q1/source/run_gram_training.py",
+    "--role",
+    "train",
+    "--output",
+    "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_training_q1/science",
+    "--source-manifest",
+    "a2c03c179a305aa602fb6d48f5c5e99d8920f1eba8b682c7e571af494674a079",
+    "--source-commit",
+    "bc7f36941ebe8a88064d1452a32eeacc0b08a8c8",
+    "--head-archive",
+    "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_training_q1/inputs/head_archive.original.zip",
+    "--gram-archive",
+    "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_training_q1/inputs/gram_archive.original.zip",
+    "--prior-serialization-outer",
+    "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_training_q1/inherited_v3_serialization",
+    "--prior-assembly-outer",
+    "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_training_q1/inherited_v3_assembly",
+    "--codec-root",
+    "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_training_q1/codec_input",
+    "--codec-manifest",
+    "68f95fbdc98f6f5c3a512fe4da4359d6ebdc7c43a3f1a41a85dd4c0cea72af0a"
+  ],
+  "deadline_monotonic": 1787294.105382504,
+  "deployment": "explicit local ROG CPU, not cloud",
+  "entry_monotonic": 1786694.105382504,
+  "executor_manifest": "8e8b394311cef1e00c212bb48fbaebcb28cf52d620bdb245b8adf29513b9b616",
+  "inherited_v3_inputs": {
+    "assembly": {
+      "outer_manifest": "8c1e9764b0e09be5d2852a13ad606595bb7656875c0afc5adbb752b17c8eaae7",
+      "payloads": 886,
+      "science_manifest": "cf5234029b3c7bf0bfd9d22d7a0ef7bacf31cc275cf79e94cce4c86ff9f8ab4b"
+    },
+    "serialization": {
+      "outer_manifest": "7271b6a2bdb0cbe5abf1913a93106b9079bc5f7929389b1a1e7cbd6b67fa745f",
+      "payloads": 201,
+      "science_manifest": "361c55a5c4592f0f5ef9fd54122cdb374fc8cfea9686806b8d45be6060658b1e"
+    }
+  },
+  "no_old_qualification_replays": true,
+  "original_inputs": {
+    "gram_archive": {
+      "bytes": 512138,
+      "sha256": "abf6b8af99e4217aec1f612be55d887d52992a1403d946140a5a95b1f076a547"
+    },
+    "head_archive": {
+      "bytes": 5186264,
+      "sha256": "44b59690996c1c63005b026c9598d6103d87d6661c7cf9ea2c057fdc6c2fa8c8"
+    }
+  },
+  "policy": {
+    "all_alpha_forward_attempts_charged": true,
+    "alpha_exact": [
+      "1/2",
+      "1/4",
+      "1/8"
+    ],
+    "archive_cap_bytes": 536870912,
+    "candidate_evaluations": 96,
+    "child_limits": {
+      "AS": [
+        2147483648,
+        2147483648
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        540,
+        550
+      ],
+      "FSIZE": [
+        67108864,
+        67108864
+      ],
+      "NOFILE": [
+        64,
+        64
+      ]
+    },
+    "child_wait_seconds": 570,
+    "complete_gradients": true,
+    "cooperative_seconds": 560,
+    "gain_threshold": 1e-12,
+    "gate": "unchanged original F64 external CE >= 0.5069809708285984; while infeasible maximize CE, after feasible maximize NDU among feasible candidates",
+    "gradient_calls": 32,
+    "gradient_normalization": "none",
+    "initial_heads": "separate restored anchor copies, no optimizer state inherited",
+    "operator_timeout_seconds": 900,
+    "outer_deadline_seconds": 600,
+    "qp_columns_per_step": 42,
+    "schedule": [
+      "query16",
+      "static16"
+    ],
+    "selection_union": "old retained five plus new Gram query/static final = seven",
+    "total_consumer_columns": 1344,
+    "total_qps": 1344
+  },
+  "publication": {
+    "bytes": 22652,
+    "sha256": "e87de8b7bce6458a7dfe089549f83349a9dd42717cdc13cd03429d47eb98e9b8"
+  },
+  "role": "train",
+  "source_commit": "bc7f36941ebe8a88064d1452a32eeacc0b08a8c8",
+  "source_manifest": "a2c03c179a305aa602fb6d48f5c5e99d8920f1eba8b682c7e571af494674a079",
+  "source_snapshot_checked": true
+}

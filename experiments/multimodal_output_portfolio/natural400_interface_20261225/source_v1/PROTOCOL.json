@@ -1,0 +1,337 @@
+{
+  "schema": "hepta.natural400.interface-protocol.v1",
+  "role": "one synthetic NumPy reference qualification; no training or natural-data study",
+  "original_root_packet": "30816b315d40fb688b4c1d1271c356a9b4be082d",
+  "unchanged_modules": {
+    "natural400_common.py": {
+      "bytes": 1156,
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+    },
+    "natural400_input.py": {
+      "bytes": 4190,
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    "natural400_readout.py": {
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    "qvi_batch.py": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    }
+  },
+  "fixed_batch": 2,
+  "embedding_shape": [
+    2,
+    4,
+    768
+  ],
+  "input_parameter_words": 12409,
+  "stem_shape": [
+    4,
+    4,
+    768
+  ],
+  "fusion_shape": [
+    5,
+    20
+  ],
+  "input_output_shape": [
+    2,
+    5
+  ],
+  "body_parameter_words": 76,
+  "initial_adapter_shape": [
+    8,
+    6
+  ],
+  "per_observation_state_words": 400,
+  "readout_output_shape": [
+    2,
+    16
+  ],
+  "depth": 16,
+  "case_names": [
+    "input_stem_w",
+    "input_stem_b",
+    "input_fusion_w",
+    "input_fusion_b",
+    "input_embedding",
+    "input_missing",
+    "readout_boundary",
+    "readout_active_zero_sum",
+    "readout_age_zero_sum",
+    "readout_escape_compensated",
+    "chain_body",
+    "chain_adapter",
+    "chain_stem_w",
+    "chain_fusion_w",
+    "chain_embedding",
+    "input_f32",
+    "input_shape",
+    "missing_range",
+    "embedding_norm",
+    "input_nonfinite",
+    "target_keyword",
+    "changed_weights",
+    "changed_tape",
+    "replaced_owner",
+    "mass_defect",
+    "negative_mass",
+    "boundary",
+    "replaced_readout_state"
+  ],
+  "directional_checks": {
+    "input": [
+      "stem_w",
+      "stem_b",
+      "fusion_w",
+      "fusion_b",
+      "embedding",
+      "missing"
+    ],
+    "readout": [
+      "boundary",
+      "active_zero_sum",
+      "age_zero_sum",
+      "escape_compensated"
+    ],
+    "full400_chain": [
+      "body",
+      "adapter",
+      "stem_w",
+      "fusion_w",
+      "embedding"
+    ],
+    "h": 0.0001220703125,
+    "h_exact": "2^-13",
+    "atol": 1e-8,
+    "rtol": 0.00002,
+    "tolerance": "atol + rtol * max(abs(analytic), abs(central_difference))",
+    "embedding_path": "row-wise unit-norm retraction of the original N by 4 by 768 words along the fixed tangent",
+    "finite_set_only": true
+  },
+  "explicit_refusal_names": [
+    "input_f32",
+    "input_shape",
+    "missing_range",
+    "embedding_norm",
+    "input_nonfinite",
+    "target_keyword",
+    "changed_weights",
+    "changed_tape",
+    "replaced_owner",
+    "mass_defect",
+    "negative_mass",
+    "boundary",
+    "replaced_readout_state"
+  ],
+  "expected_actual_counts_on_complete_success": {
+    "calls": {
+      "positive:input_weights": {
+        "requested": 13,
+        "attempted": 13,
+        "returned": 13,
+        "failed": 0
+      },
+      "positive:input_forward": {
+        "requested": 24,
+        "attempted": 24,
+        "returned": 24,
+        "failed": 0
+      },
+      "positive:input_pullback": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0
+      },
+      "positive:readout_state_words": {
+        "requested": 20,
+        "attempted": 20,
+        "returned": 20,
+        "failed": 0
+      },
+      "positive:readout_forward": {
+        "requested": 20,
+        "attempted": 20,
+        "returned": 20,
+        "failed": 0
+      },
+      "positive:readout_pullback": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0
+      },
+      "positive:qvi_rollout": {
+        "requested": 11,
+        "attempted": 11,
+        "returned": 11,
+        "failed": 0
+      },
+      "positive:qvi_initial_state": {
+        "requested": 11,
+        "attempted": 11,
+        "returned": 11,
+        "failed": 0
+      },
+      "positive:qvi_step": {
+        "requested": 176,
+        "attempted": 176,
+        "returned": 176,
+        "failed": 0
+      },
+      "positive:qvi_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "positive:qvi_initial_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "rejection:input_forward": {
+        "requested": 7,
+        "attempted": 7,
+        "returned": 0,
+        "failed": 7
+      },
+      "rejection:input_pullback": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 0,
+        "failed": 2
+      },
+      "rejection:readout_state_words": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 0,
+        "failed": 3
+      },
+      "rejection:readout_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 0,
+        "failed": 1
+      },
+      "rejection_setup:input_weights": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "rejection_setup:readout_state_words": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      }
+    },
+    "arithmetic": {
+      "objective_dot_attempted": 30,
+      "objective_dot_completed": 30,
+      "analytic_dot_attempted": 27,
+      "analytic_dot_completed": 27
+    },
+    "logging_errors": []
+  },
+  "count_semantics": {
+    "calls": "requested precedes admission/persistence; attempted increments immediately before each called function; returned immediately after actual return; failed only for an actual raised invocation",
+    "nested_qvi": "The unchanged module's initial_state and step globals are temporarily wrapped by the observer; each wrapper calls the captured original exactly once and restores it in finally. No physical formula or source byte is replaced.",
+    "step": "176 actual batched step calls at batch N=2. 352 sample-ticks and 2816 cell-ticks are derived products, not independent spy counters.",
+    "pullback": "1 complete 16-step pullback plus 1 sole initial_pullback; 2 input and 2 readout pullbacks include standalone and chained checks.",
+    "dot": "30 objective reductions and 27 analytic component reductions, not floating operation counts.",
+    "setup": "Import and fixture-build attempted/returned states are separate; module-level constant initialization is not a hidden extra rollout.",
+    "failed_prefix": "Null denotes an unavailable observation. Incomplete stored work is not replaced by the planned matrix."
+  },
+  "resources": {
+    "work_seconds": 105,
+    "child_wait_seconds": 120,
+    "outer_deadline_seconds": 150,
+    "operator_timeout_seconds": 180,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 1073741824,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        100,
+        105
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        67108864,
+        67108864
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "recorder_raw_cap_bytes": 67108864,
+    "recorder_file_cap": 4096,
+    "one_array_cap_bytes": 16777216,
+    "science_zip_cap_bytes": 67108864,
+    "outer_zip_cap_bytes": 134217728,
+    "one_source_member_cap_bytes": 262144,
+    "complete_science_source_cap_bytes": 1048576
+  },
+  "environment": {
+    "lock": "ENVIRONMENT_LOCK.json",
+    "python": "/usr/bin/python3.14",
+    "outer_flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "child_flags": [
+      "-I",
+      "-B"
+    ],
+    "child_no_site": false,
+    "thread_variables": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS"
+    ],
+    "thread_values": "1",
+    "bytecode_environment": "PYTHONDONTWRITEBYTECODE=1",
+    "affinity": "lowest currently permitted CPU, singleton; actual before/after recorded",
+    "installation_mutations": 0
+  },
+  "input_scope": {
+    "fixtures": "All fixed sines, directions, cotangents and parameters are source-defined; no RNG and no old files accepted.",
+    "targets": "No supervised/hidden target is read or passed. A sole forbidden keyword target=None tests signature rejection. The old QVI Step.target field is its internally computed moving-boundary target, not an observed label.",
+    "missing": "Fixed continuous synthetic fractions in [0,1]; no raw-media masking claim."
+  },
+  "identity_scope": {
+    "owner": "Content hash seals, not Python object identity, secret authentication, or uniqueness across equal-word owners.",
+    "negative": "Different valid content owner/state cannot consume an old tape; deliberately damaged weight/tape words retain the old seal and are refused.",
+    "same_word_instances": "No claim of refusal for distinct objects with equal contents."
+  },
+  "derivative_scope": "Directional real-arithmetic chain checked against fixed F64 central differences; neither a global IEEE derivative theorem nor full-coordinate verification.",
+  "readout_scope": "Affine 400-to-16 feature map consumes all four arrays but is lossy, not an invertible state encoding.",
+  "retention": "Create-only complete NPZ bytes and immediate immutable JSON events; actual returns, F64 words and errors precede assertions. Partial writes remain. Primary errors and secondary retention failures are separate. Full archives include all failure prefixes and source snapshots.",
+  "timing_scope": "Instrumented qualification wall/CPU; includes retained trace/event IO and nested wrappers. No hardware latency or throughput claim.",
+  "authority": "Only a real immutable publication receipt plus explicit root authorization permits the first run; this protocol is not a passed receipt.",
+  "retry_policy": "First failure stops this source version. Unknown operator state is observed only under its original job/key. No automatic rerun, new name, changed seed, shorter length or tolerance update.",
+  "forbidden_new_work": [
+    "old bank reads",
+    "raw media",
+    "foundation encoder execution",
+    "codec",
+    "parameter update",
+    "NDU/CE training objective",
+    "learned policy",
+    "Rust execution",
+    "HIA execution",
+    "cloud allocation"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.full885.v2.independent-metadata-readback.v1",
+  "static_member_count": 106,
+  "all_member_sha256_bytes_match": true,
+  "source_members": 28,
+  "unchanged_closure_members": 78,
+  "ast_without_import": 77,
+  "environment_differences": [
+    {
+      "field": "HEPTA_RUNTIME_JOB_ID",
+      "old": "1a2b09cffc8-d253-2c2c1",
+      "current": "1a2b0aa9e96-d253-2c498"
+    },
+    {
+      "field": "executor_manifest_sha256",
+      "old": "f2fb87f3492260056ef851275eb3f1d7872642e3e051652686ec32fc2022f220",
+      "current": "c2bcb9d7d4c208aa45f8795df4b6d9f45f44a9d2c3fe397ebecdb16208c9f848"
+    },
+    {
+      "field": "source_manifest_sha256",
+      "old": "916d11714855aeef65cd60291af54c122ace067f6e12955263a715ac2a50e354",
+      "current": "c0717866a4927851fc741f32d57443da53e2be7ef1909dbd9575c26a70c2dfd3"
+    }
+  ],
+  "same": [
+    "fg_parameters.py",
+    "fg_dependencies.py",
+    "fg_retention.py",
+    "fg_engine.py",
+    "fg_cohorts.py",
+    "vendor/external_objective.py",
+    "vendor/external_adjoint.py",
+    "vendor/counting.py",
+    "UPSTREAM_BINDING.json"
+  ],
+  "changed": [
+    "fg_step.py",
+    "fg_qualification.py",
+    "PROTOCOL.json",
+    "README_ZH.md",
+    "METHODS_ZH.md",
+    "SOURCE_PROVENANCE.json",
+    "REPRODUCE.md",
+    "execution/PLAN_FIXED.json",
+    "execution/EXECUTOR_MANIFEST.json",
+    "SOURCE_MANIFEST.json"
+  ],
+  "added": [
+    "fg_inputs.py",
+    "fg_scientific_stage.py",
+    "fg_control_cases.py",
+    "fg_stage_io.py",
+    "fg_success_gate.py",
+    "run_bridge_stage.py",
+    "execution/execute_stage.py",
+    "ENVIRONMENT_LOCK.observed.json",
+    "V2_REVISION_ZH.md"
+  ],
+  "removed": [
+    "run_bridge_qualification.py",
+    "execution/execute_once.py"
+  ],
+  "scientific_calls": 0,
+  "qualification_runs": 0,
+  "training_runs": 0
+}

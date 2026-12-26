@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.natural400.interface-executor-plan.v1",
+  "source_manifest": "fa1dc5145277d750d45b72c94be2019b6f47005dda25f789d06f25213c4a7d01",
+  "python": "/usr/bin/python3.14",
+  "resources": {
+    "work_seconds": 105,
+    "child_wait_seconds": 120,
+    "outer_deadline_seconds": 150,
+    "operator_timeout_seconds": 180,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 1073741824,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        100,
+        105
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        67108864,
+        67108864
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "recorder_raw_cap_bytes": 67108864,
+    "recorder_file_cap": 4096,
+    "one_array_cap_bytes": 16777216,
+    "science_zip_cap_bytes": 67108864,
+    "outer_zip_cap_bytes": 134217728,
+    "one_source_member_cap_bytes": 262144,
+    "complete_science_source_cap_bytes": 1048576
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "case_names": [
+    "input_stem_w",
+    "input_stem_b",
+    "input_fusion_w",
+    "input_fusion_b",
+    "input_embedding",
+    "input_missing",
+    "readout_boundary",
+    "readout_active_zero_sum",
+    "readout_age_zero_sum",
+    "readout_escape_compensated",
+    "chain_body",
+    "chain_adapter",
+    "chain_stem_w",
+    "chain_fusion_w",
+    "chain_embedding",
+    "input_f32",
+    "input_shape",
+    "missing_range",
+    "embedding_norm",
+    "input_nonfinite",
+    "target_keyword",
+    "changed_weights",
+    "changed_tape",
+    "replaced_owner",
+    "mass_defect",
+    "negative_mass",
+    "boundary",
+    "replaced_readout_state"
+  ],
+  "expected_actual_counts": {
+    "calls": {
+      "positive:input_weights": {
+        "requested": 13,
+        "attempted": 13,
+        "returned": 13,
+        "failed": 0
+      },
+      "positive:input_forward": {
+        "requested": 24,
+        "attempted": 24,
+        "returned": 24,
+        "failed": 0
+      },
+      "positive:input_pullback": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0
+      },
+      "positive:readout_state_words": {
+        "requested": 20,
+        "attempted": 20,
+        "returned": 20,
+        "failed": 0
+      },
+      "positive:readout_forward": {
+        "requested": 20,
+        "attempted": 20,
+        "returned": 20,
+        "failed": 0
+      },
+      "positive:readout_pullback": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 2,
+        "failed": 0
+      },
+      "positive:qvi_rollout": {
+        "requested": 11,
+        "attempted": 11,
+        "returned": 11,
+        "failed": 0
+      },
+      "positive:qvi_initial_state": {
+        "requested": 11,
+        "attempted": 11,
+        "returned": 11,
+        "failed": 0
+      },
+      "positive:qvi_step": {
+        "requested": 176,
+        "attempted": 176,
+        "returned": 176,
+        "failed": 0
+      },
+      "positive:qvi_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "positive:qvi_initial_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "rejection:input_forward": {
+        "requested": 7,
+        "attempted": 7,
+        "returned": 0,
+        "failed": 7
+      },
+      "rejection:input_pullback": {
+        "requested": 2,
+        "attempted": 2,
+        "returned": 0,
+        "failed": 2
+      },
+      "rejection:readout_state_words": {
+        "requested": 3,
+        "attempted": 3,
+        "returned": 0,
+        "failed": 3
+      },
+      "rejection:readout_pullback": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 0,
+        "failed": 1
+      },
+      "rejection_setup:input_weights": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      },
+      "rejection_setup:readout_state_words": {
+        "requested": 1,
+        "attempted": 1,
+        "returned": 1,
+        "failed": 0
+      }
+    },
+    "arithmetic": {
+      "objective_dot_attempted": 30,
+      "objective_dot_completed": 30,
+      "analytic_dot_attempted": 27,
+      "analytic_dot_completed": 27
+    },
+    "logging_errors": []
+  },
+  "operator_key": "natural400-interface-28-first-29c21622-20261225-v1",
+  "output_name": "first_qualification_v1",
+  "input_paths_accepted": [],
+  "automatic_retry": false,
+  "prerequisite": "Complete actual Git publication receipt plus root first-run authorization"
+}
