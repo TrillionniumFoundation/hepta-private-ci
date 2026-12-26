@@ -160,3 +160,6 @@ fn rust_python_live_v2_session_negotiates_and_loads_typed_payload() -> Result<()
     ));
     Ok(())
 }
+
+#[path = "support/cross_runtime_wire_bidirectional.rs"]
+mod original_bidirectional;

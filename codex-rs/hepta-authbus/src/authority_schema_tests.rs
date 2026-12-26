@@ -44,6 +44,14 @@ async fn missing_and_replaced_authority_triggers_fail_closed_on_reopen() {
                 .execute(&mut *mutation)
                 .await
                 .unwrap();
+            let remaining: i64 = sqlx::query_scalar(
+                "SELECT COUNT(*) FROM sqlite_schema WHERE type = 'trigger' AND name = ?",
+            )
+            .bind(&name)
+            .fetch_one(&mut *mutation)
+            .await
+            .unwrap();
+            assert_eq!(remaining, 0, "trigger {name} remained after DROP");
             if replace {
                 sqlx::query(sqlx::AssertSqlSafe(format!(
                     "CREATE TRIGGER {quoted_name} AFTER UPDATE ON {quoted_table} BEGIN SELECT 1; END"
