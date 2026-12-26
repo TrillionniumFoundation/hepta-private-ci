@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.wsp.resource-readiness.v1",
+  "job_id": "1a2b0c09d39-d253-2c763",
+  "observed_at": "2026-12-26T05:09:25.989929+00:00",
+  "read_only_provider_assessment": true,
+  "source": "installed hepta-compute evaluate",
+  "elapsed_seconds": 22.395,
+  "ready_candidates": [
+    {
+      "provider": "colab",
+      "account": "tomas",
+      "resource": {
+        "accelerator": "cpu",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "active_runtime_count": 0,
+      "profile_binding_ready": true
+    }
+  ],
+  "observations": [
+    {
+      "provider": "kaggle",
+      "account": "qiqian",
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "kaggle",
+      "account": "sunfo",
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "kaggle",
+      "account": "tomas",
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "colab",
+      "account": "qiqian",
+      "ready": false,
+      "authenticated": true,
+      "blockers": [
+        "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+      ]
+    },
+    {
+      "provider": "colab",
+      "account": "sunfo",
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "ACCOUNT_OR_REQUEST_BUSY"
+      ]
+    },
+    {
+      "provider": "colab",
+      "account": "tomas",
+      "ready": true,
+      "authenticated": true,
+      "blockers": []
+    }
+  ],
+  "allocation_performed": false,
+  "scientific_calls": 0,
+  "quota_is_allocation_guarantee": false
+}
