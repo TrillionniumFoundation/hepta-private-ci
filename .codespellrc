@@ -3,5 +3,6 @@
 skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new
 check-hidden = true
 # The R19 artifact manifest binds this exact quotation in ERRATA.json.
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)
+# Keep encoded literals and these exact upstream/error quotations byte-for-byte.
+ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|(?:base64\.b64decode\('|PAYLOAD_BASE64 = '|"stdin": ")[A-Za-z0-9+/]{128,}={0,2}['"]|【44†bknyaz】 commited on 2 days ago|remote hel(?=\\")
 ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness

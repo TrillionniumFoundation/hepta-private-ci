@@ -1,5 +1,9 @@
 use super::*;
+use pretty_assertions::assert_eq;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -38,6 +42,19 @@ impl Drop for Fixture {
     fn drop(&mut self) {
         let _ = std::fs::remove_file(&self.0);
     }
+}
+
+// Windows rejects a separate handle while this journal owns its file lock.
+// Read through that same handle and restore its cursor before the next append.
+fn journal_bytes(mut file: &std::fs::File) -> Vec<u8> {
+    let position = file.stream_position().expect("owner file position");
+    file.rewind().expect("rewind owner file");
+    let mut bytes = Vec::new();
+    let read = file.read_to_end(&mut bytes);
+    file.seek(SeekFrom::Start(position))
+        .expect("restore owner file position");
+    read.expect("read owner file");
+    bytes
 }
 
 fn d(name: &str) -> Digest32 {
@@ -96,7 +113,7 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
     );
     assert_eq!(writer.completed_execution_count(), 2);
     assert!(writer.contains_committed_plan(legacy.plan_digest));
-    let bytes = std::fs::read(&fixture.0).expect("bytes");
+    let bytes = journal_bytes(&writer.file);
     drop(writer);
     let writer = fixture.open();
     assert_eq!(
@@ -112,7 +129,7 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
         expected_dispatched
     );
     assert_eq!(writer.recorded_sequence(), 3);
-    assert_eq!(std::fs::read(&fixture.0).expect("bytes"), bytes);
+    assert_eq!(journal_bytes(&writer.file), bytes);
 }
 
 #[test]
