@@ -129,6 +129,7 @@ def fetch(local, ids, depth=0):
                 REPOSITORY,
                 "--stdin",
             ],
+            check=False,
             input=b"\n".join(ids) + b"\n",
         )
         if not result.returncode:
