@@ -101,7 +101,10 @@ def trial(base, rows, y, n, kind):
             mistakes=failed,
         )
     return dict(
-        conflict=conflict, order_dependent=info["first"] != info["last"], info=info
+        conflict=conflict,
+        order_dependent=any(q and y[q[0]] != y[q[-1]] for q in options),
+        order_positions=sum(1 for q in options if q and y[q[0]] != y[q[-1]]),
+        info=info,
     )
 
 
@@ -130,6 +133,7 @@ def summarize(base, block, groups):
                 unregistered=a["unregistered"],
                 other_enabled=a["extras"],
                 order_difference=run["order_dependent"],
+                order_positions=run["order_positions"],
                 conflict=run["conflict"],
                 resolution=[
                     run["info"][p]["strict"] for p in ("abstain", "first", "last")

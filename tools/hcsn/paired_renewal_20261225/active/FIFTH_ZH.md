@@ -6,6 +6,8 @@
 
 [main 6d5a8bf](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/6d5a8bf82d759059b71fd3bceec0faa4602bfeb6) 全部 19164 个文件和链接共 323326804 字节。与上次相比 research 目录新增 246 个、改动 2 个文件。按既有规则，路径命中 1238 个，仅内容命中 32 个。匹配条目的路径与 Git 对象联合指纹和上次完全相同。
 
+按既有路径和类型对跨头相关源文件去重后，扫描了 [14961 个对象](fifth_across.json)，共 126494479 字节。7943 个 Python 对象中 7941 个通过语法解析。其余两个与上次是相同对象，一处缩进异常、一处语法错误。这个数字不表示已对每份实现运行测试。
+
 ## 独立分支已经解决了什么
 
 [独立研究头 61c6697](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/61c66971f670a31ff1c34cbeb8bd6af2b9824b0c/tools/hcsn) 有 223 处变化。以下从其三个实验的原始行记录重新配对、计算均值及误差。没有重新运行独立分支的训练，计时均来自各自的原始设备。
