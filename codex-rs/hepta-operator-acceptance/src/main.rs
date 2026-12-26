@@ -27,10 +27,10 @@ fn run(arguments: Vec<OsString>) -> Result<(), String> {
     if arguments.get(1).and_then(|value| value.to_str()) == Some("cell-split-execution") {
         return run_cell_split_execution_command(&arguments);
     }
+    verify_formal_entrypoint()?;
     if arguments.get(1).and_then(|value| value.to_str()) == Some("target-host-evidence") {
         return run_target_host_evidence(&arguments);
     }
-    verify_formal_entrypoint()?;
     let command = arguments
         .get(1)
         .and_then(|value| value.to_str())

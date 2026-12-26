@@ -1,5 +1,17 @@
 # DecisionCell target-host evidence
 
+All binary modes below first pass the current formal-entrypoint environment
+check. The restored ingestion mode does not bypass that check. Canonical
+prime-order key checks and strict Ed25519 verification remain in place.
+Trust-policy and evidence inputs use current bounded readers; durable store
+writes keep private-file, verified readback and directory-sync requirements.
+
+The restored local-file runtime provides repository qualification. It consumes
+caller-supplied witness and resource values; its multiple writes are not one
+transaction across artifact, route and effect owners. Neither these files nor
+the unsigned runner payload independently prove external completion. Actual
+operations and independent observation remain with their production owners.
+
 `CellSplitTargetHostHarnessV1` is a source simulation fixture. It is useful for
 negative-path tests, but its reports cannot qualify a production target host.
 Production qualification uses the signed envelope implemented in
@@ -76,12 +88,18 @@ base64. Private keys never belong in the policy file. The embedded public keys
 inside the evidence envelope are checked against this policy and are not
 trusted on their own.
 
+The external SHA-256 pin comes from the deployment owner's independent policy
+approval. The command validates that pin against the bounded private policy
+bytes before reading the evidence input. It does not derive its own trust pin
+from the policy file or the evidence envelope.
+
 Verify an evidence file without storing it:
 
 ```text
 hepta-operator-acceptance target-host-evidence verify \
   /absolute/path/target-host-evidence.json \
-  /absolute/path/target-host-trust-policy.json
+  /absolute/path/target-host-trust-policy.json \
+  <externally-pinned-policy-sha256>
 ```
 
 `ingest` is an alias for `verify`. Evidence can also be streamed over stdin:
@@ -89,7 +107,8 @@ hepta-operator-acceptance target-host-evidence verify \
 ```text
 cat /absolute/path/target-host-evidence.json | \
   hepta-operator-acceptance target-host-evidence ingest - \
-  /absolute/path/target-host-trust-policy.json
+  /absolute/path/target-host-trust-policy.json \
+  <externally-pinned-policy-sha256>
 ```
 
 Verify and durably store the exact canonical signed envelope:
@@ -98,13 +117,17 @@ Verify and durably store the exact canonical signed envelope:
 hepta-operator-acceptance target-host-evidence store \
   /absolute/path/target-host-evidence.json \
   /absolute/path/target-host-trust-policy.json \
+  <externally-pinned-policy-sha256> \
   /absolute/path/verified-target-host-evidence.json
 ```
 
 The command first verifies the complete lifecycle, signatures, hash chain,
-resource measurements, and trust policy. It then performs a private atomic
-replace and reopens the stored bytes during the write path. A failed
-verification never writes a production receipt. The command does not create
+resource measurements, and trust policy. It then publishes the canonical signed
+envelope through the current private create-only writer and its file/directory
+synchronization checks. An existing path is accepted only when its bounded
+private readback equals those exact canonical bytes; different evidence must
+use a new witness path. A failed verification never writes a production receipt.
+The command does not create
 host or observer signatures, infer hardware counters, execute CNS cutover,
 simulate power loss, or convert a source-simulation report into production
 evidence. The JSON printed on success is the verifier-issued

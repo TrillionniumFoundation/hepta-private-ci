@@ -174,6 +174,34 @@ expect_failure sidecar_outside_acceptance_parent "$acceptance_bin" prepare \
   "$qualification_root" "$product_root" "$trust_dir" "$allowed_signers" /nonexistent 0
 record formal_environment_and_root_guards PASS
 
+# Each evidence CLI role must reject at the formal boundary before input I/O.
+evidence_guard_pin=0000000000000000000000000000000000000000000000000000000000000000
+evidence_guard_input="$trust_dir/target-host-formal-input-must-not-exist.json"
+evidence_guard_policy="$trust_dir/target-host-formal-policy-must-not-exist.json"
+evidence_guard_store="$trust_dir/target-host-formal-store-must-not-exist.json"
+for evidence_guard_mode in verify ingest store; do
+  evidence_guard_args=(
+    target-host-evidence "$evidence_guard_mode"
+    "$evidence_guard_input" "$evidence_guard_policy" "$evidence_guard_pin"
+  )
+  if [[ "$evidence_guard_mode" == store ]]; then
+    evidence_guard_args+=("$evidence_guard_store")
+  fi
+  set +e
+  evidence_guard_output=$(env -u HEPTA_LANE "$acceptance_bin" "${evidence_guard_args[@]}" 2>&1)
+  evidence_guard_rc=$?
+  set -e
+  [[ $evidence_guard_rc -ne 0 &&
+     "$evidence_guard_output" == "operator acceptance rejected: formal operator acceptance requires exact HEPTA_LANE from hepta-ssd-run" ]] || {
+    record "target_host_evidence_${evidence_guard_mode}_formal_guard" FAIL "$evidence_guard_output"
+    exit 1
+  }
+  [[ ! -e "$evidence_guard_input" && ! -L "$evidence_guard_input" ]]
+  [[ ! -e "$evidence_guard_policy" && ! -L "$evidence_guard_policy" ]]
+  [[ ! -e "$evidence_guard_store" && ! -L "$evidence_guard_store" ]]
+  record "target_host_evidence_${evidence_guard_mode}_formal_guard" PASS
+done
+
 # Primary valid test-only ceremony and location-bound stored receipt.
 write_policy "$primary_store" primary-policy
 primary_policy=$current_policy

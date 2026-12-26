@@ -1,5 +1,16 @@
 # DecisionCell target-host qualification harness
 
+Persisting or reopening this harness report uses the current bounded
+private-file helpers. The caller supplies the private directory and exclusive
+writer ownership; a completed local write does not establish a host operation.
+
+`LocalCellSplitTargetHostRuntimeV1` is a separate repository qualification
+implementation. It writes local artifact, route, rollback and tombstone files
+and consumes caller-supplied witness/resource data. It does not implement
+physical power-loss observation or an independently observed production CNS
+cutover. The current `ProductionTargetHostRuntimeV1` and its typed external
+owner interfaces remain separate and unchanged.
+
 `CellSplitTargetHostHarnessV1` is a deterministic source qualification
 harness. It exercises the lifecycle edges that a real target host must later
 prove:
