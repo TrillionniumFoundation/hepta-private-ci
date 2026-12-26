@@ -197,3 +197,483 @@
      "root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
 -    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2",
 +    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3",
+     "tree": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+     "cache": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+-    "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_run_v2",
+-    "authority": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_finite_recursive26_v2/AUTH.json",
+-    "parent_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6",
++    "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_run_v3",
++    "authority": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_finite_recursive26_v3/AUTH.json",
++    "parent_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7",
+     "unit29": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5",
+-    "cli6": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6",
++    "cli6": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7",
+     "unit_parent_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+-    "short_tmp": "/home/qian-qi/.cache/n35c6-282018167c22-v1"
++    "short_tmp": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
++    "retained_short_tmp": "/home/qian-qi/.cache/n35c6-282018167c22-v1"
+   },
+   "parents": {
+     "v16": {
+--- a/REQUESTS.json
++++ b/REQUESTS.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.native26.requests.v1",
++  "schema": "hepta.native26.cli7-successor-requests.v1",
+   "source_only": true,
+   "dispatchable": false,
+   "automatic_dispatch": false,
+@@ -10,18 +10,29 @@
+       "sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+     },
+     "cli6_source_freeze": {
+-      "bytes": 7100,
+-      "sha256": "41c01dcf0b3c0923f900070d3476a4a8e0af9766036adfd9a2919f005f2dd0bf"
++      "bytes": 8016,
++      "sha256": "b08b1c7ac4cf07bf6e2f13aaec4d2e180f95736c2c4897fd731bade01af86972"
+     },
+     "unit29_actual_binding": null,
+     "cli6_actual_binding": null,
+-    "accepted_parent_tree": null
++    "accepted_parent_tree": null,
++    "cache_inventory_and_repair_from_actual_CLI7": null,
++    "failed_CLI6_v6_preserved": {
++      "commit": "9b5004288985f81155f23b6a9c472babdf3a42fc",
++      "result": {
++        "bytes": 49350,
++        "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8"
++      },
++      "passed": false,
++      "Owner_calls": 0,
++      "Cargo_calls": 0
++    }
+   },
+   "order": [
+-    "Do not dispatch before exact CLI6 v6 actual success. Retain existing unit29 success and all historical failures.",
+-    "Root verifies complete prior raw results/tree/compiler artifacts, two distinct source freezes and 9+8 closed Owner commands; then fills only five null actual slots and approved=true.",
+-    "Root publishes/materializes these eight fixed source files create-only, fully reads back, and writes/reads back the one approved authority.",
+-    "One bounded finite26 H. No new CLI, old35/40 rerun, retry, source rollback or cache repair."
++    "Do not dispatch before fixed CLI7 actual success. Preserve actual unit29 success and historical CLI6 v5/v6 failures; the frozen repair source is not actual repair success.",
++    "Root verifies complete prior raw results/tree/compiler artifacts, both pinned source freezes, 9+8 closed Owner commands, exact CLI7 cache-recovery originals and Root review. Only then fill the five null actual slots and approved=true.",
++    "Root publishes/materializes these eight fixed source files create-only, reads each back fully, and writes/reads back approved authority. New source/output/transport paths are v3; both short roots are existing, read-only and must remain empty.",
++    "One bounded finite26 H. Original eight Rust files and three hook hunks only; no new CLI/Native35/old40 run, cache repair, dependency fetch, source rollback or automatic retry."
+   ],
+   "requests": [
+     {
+@@ -35,19 +46,19 @@
+           "-I",
+           "-S",
+           "-B",
+-          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2/run_native26.py",
++          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/run_native26.py",
+           "--stage",
+           "finite26",
+           "--source-freeze-sha256",
+-          "fc7e5b7755a4ed13972182b714e7c67551ac3cf033ef3b5374cd309c31fcd6b7",
++          "aee7af6516eadb628757d3c42bf7854ed13a2869f953119f9cf6be7e815e856f",
+           "--authority-sha256",
+           "<ROOT_APPROVED_AUTH_SHA256>"
+         ],
+-        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2",
++        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3",
+         "timeout_seconds": 1800,
+         "memory_max_bytes": 8589934592,
+         "cpu_quota_percent": 200,
+-        "idempotency_key": "ndu-native35-finite-recursive26-282018167c22-v2"
++        "idempotency_key": "ndu-native35-finite-recursive26-282018167c22-v3"
+       }
+     }
+   ]
+--- a/MATERIALIZATION_MAP.json
++++ b/MATERIALIZATION_MAP.json
+@@ -1,79 +1,79 @@
+ {
+-  "schema": "hepta.native26.cli6-successor-materialization-map.v1",
++  "schema": "hepta.native26.cli7-successor-materialization-map.v1",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "status": "source_only_not_dispatchable",
+-  "destination_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2",
++  "destination_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3",
+   "create_only": true,
+   "files": [
+     {
+       "relative": "run_native26.py",
+-      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2/run_native26.py",
+-      "blob_sha": "61fb6b1d2baaa2d42804d06ff6127c074803c138",
+-      "bytes": 52830,
+-      "sha256": "cba637a1640649aca261eb7cb213781027b2a5471adeb06d964d4ffd88148571",
++      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/run_native26.py",
++      "blob_sha": "bd83a884e8a38a9c6b2dc7dee27daa97f1f8812b",
++      "bytes": 61941,
++      "sha256": "363b8feb7a62be84df880a68d91935a51bd02b2e41f23d17e69b113683e684f9",
+       "new_or_changed": true,
+       "origin_index": null
+     },
+     {
+       "relative": "native26_install.py",
+-      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2/native26_install.py",
++      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/native26_install.py",
+       "blob_sha": "9499c4b8bc6560e448526f0bd4fcf6a6d753227c",
+       "bytes": 7980,
+       "sha256": "7f49fcdedfccfe59235486bd667f2044916f1fbfa9a32bd0bc382ce9f9de30a2",
+       "new_or_changed": false,
+-      "origin_index": "597a6ac073aef211d68332abad2b64ea3060d5d1"
++      "origin_index": "9ab501fc4a81ace9a3ca480f81c18ddf9abe2dc6"
+     },
+     {
+       "relative": "native26_tests.py",
+-      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2/native26_tests.py",
++      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/native26_tests.py",
+       "blob_sha": "558db6025187ae9b69d8517fa6ec1ba75fd8183f",
+       "bytes": 9939,
+       "sha256": "b9555be53c29b3ff303d4890c17d09eed623673848b11533ffa9c58e5d5cd512",
+       "new_or_changed": false,
+-      "origin_index": "597a6ac073aef211d68332abad2b64ea3060d5d1"
++      "origin_index": "9ab501fc4a81ace9a3ca480f81c18ddf9abe2dc6"
+     },
+     {
+       "relative": "SOURCE_TARGET_MAP.json",
+-      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2/SOURCE_TARGET_MAP.json",
++      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/SOURCE_TARGET_MAP.json",
+       "blob_sha": "409a6743f39287078f31331ab6f3badd3897d45f",
+       "bytes": 7224,
+       "sha256": "6cf74b72d53d2278a4f093374add316cdd99a75b8ba041f9c9cedcb054af9a4a",
+       "new_or_changed": false,
+-      "origin_index": "597a6ac073aef211d68332abad2b64ea3060d5d1"
++      "origin_index": "9ab501fc4a81ace9a3ca480f81c18ddf9abe2dc6"
+     },
+     {
+       "relative": "SOURCE_CANDIDATES.json",
+-      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2/SOURCE_CANDIDATES.json",
++      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/SOURCE_CANDIDATES.json",
+       "blob_sha": "2ff9c3bfd91a6662384d70286b1cedc248609e97",
+       "bytes": 89989,
+       "sha256": "8916645d8f493719e293b65afa43282ba354a715776d8d663d828b227d348d9c",
+       "new_or_changed": false,
+-      "origin_index": "597a6ac073aef211d68332abad2b64ea3060d5d1"
++      "origin_index": "9ab501fc4a81ace9a3ca480f81c18ddf9abe2dc6"
+     },
+     {
+       "relative": "TEST_PLAN.json",
+-      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2/TEST_PLAN.json",
++      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/TEST_PLAN.json",
+       "blob_sha": "8448b51990087b3bb73405bbdecf79e4683786a7",
+       "bytes": 6029,
+       "sha256": "13a25e58dd03557abb8decd214cffc02f4e4b20b8231508b28841c2defcf0a50",
+       "new_or_changed": false,
+-      "origin_index": "597a6ac073aef211d68332abad2b64ea3060d5d1"
++      "origin_index": "9ab501fc4a81ace9a3ca480f81c18ddf9abe2dc6"
+     },
+     {
+       "relative": "EXECUTION_PLAN.json",
+-      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2/EXECUTION_PLAN.json",
+-      "blob_sha": "d8ddc6804456585cc54cd3de36fac2f6abf3f550",
+-      "bytes": 9044,
+-      "sha256": "c59250a3576c9b7578066e3adc9cfa04e6b5a1fa9df02b5857c25dcbb5315279",
++      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/EXECUTION_PLAN.json",
++      "blob_sha": "781666266fa7f01d2d32fdc9c61d39d1dacf1292",
++      "bytes": 10234,
++      "sha256": "e310df6b608ea11cac63c7c16ffb538e94a9aaffd6d81e582c4d7a0615a6f940",
+       "new_or_changed": true,
+       "origin_index": null
+     },
+     {
+       "relative": "SOURCE_FREEZE.json",
+-      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2/SOURCE_FREEZE.json",
+-      "blob_sha": "749b3e81b00ac73f7aaa6dbe345a1e8394e4b2cb",
+-      "bytes": 8572,
+-      "sha256": "fc7e5b7755a4ed13972182b714e7c67551ac3cf033ef3b5374cd309c31fcd6b7",
++      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/SOURCE_FREEZE.json",
++      "blob_sha": "f6e4db7f0831a7329c4bef0cebd716d7a04519c9",
++      "bytes": 9489,
++      "sha256": "aee7af6516eadb628757d3c42bf7854ed13a2869f953119f9cf6be7e815e856f",
+       "new_or_changed": true,
+       "origin_index": null
+     }
+@@ -175,37 +175,53 @@
+       "bytes": 5977,
+       "sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+     },
+-    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6/owned_command.py": {
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7/owned_command.py": {
+       "bytes": 11465,
+       "sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d"
+     },
+-    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6/native35_disk.py": {
+-      "bytes": 21983,
+-      "sha256": "090991aef198b454262caa5f46c8775ec1056daf6fa6a046714a84f2050059f1"
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7/native35_disk.py": {
++      "bytes": 22888,
++      "sha256": "30d5e754b7df68ed3f7e8e1adf640246ab41f9725327e50981824ad8c7c0b486"
+     },
+-    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6/native35_proc.py": {
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7/native35_proc.py": {
+       "bytes": 10139,
+       "sha256": "8dae83824fa108e7151044d662dfba22ca81a49446760d08f40fcc69c6636f89"
+     },
+-    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6/native35_tests.py": {
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7/native35_tests.py": {
+       "bytes": 20637,
+       "sha256": "ff6be5bb1d304f81621c6165d8c5bbc180f66722252964c81eb137a321d22803"
+     },
+-    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6/TEST_PLAN.json": {
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7/TEST_PLAN.json": {
+       "bytes": 28565,
+-      "sha256": "97d0a49a114ee73700d082c13f0261d1f860cf398e6e5ed5bfc841ecb43dc11b"
++      "sha256": "d0fc218e2079300200d21121052532f828b6816b757871a148fa8400cd5b3862"
+     },
+-    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6/SOURCE_FREEZE.json": {
+-      "bytes": 7100,
+-      "sha256": "41c01dcf0b3c0923f900070d3476a4a8e0af9766036adfd9a2919f005f2dd0bf"
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7/SOURCE_FREEZE.json": {
++      "bytes": 8016,
++      "sha256": "b08b1c7ac4cf07bf6e2f13aaec4d2e180f95736c2c4897fd731bade01af86972"
+     },
+-    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6/native_cli6.py": {
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7/native_cli6.py": {
+       "bytes": 13541,
+-      "sha256": "e1b6a37bbbc4a4f47e756c8a71bc90f8159212a8f8a062a91834aad4ad6a15b7"
++      "sha256": "85a66fa133ed28adc1276af25f0590ab98388996013ad40454988e1528391b2b"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/RESULT.json": {
++      "bytes": 49350,
++      "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/COMPILER_BEFORE.json": {
++      "bytes": 64682,
++      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/COMPILER_AFTER.json": {
++      "bytes": 64682,
++      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/OUTPUT_MANIFEST.json": {
++      "bytes": 527,
++      "sha256": "c54c6106935ac28c55754ed96eaab950e60ab2b1d7fc20a1565d62123256802d"
+     }
+   },
+   "required_original_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+-  "required_CLI6_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6",
++  "required_CLI6_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7",
+   "future_dynamic_inputs": {
+     "unit29": {
+       "result": null,
+@@ -218,11 +234,22 @@
+     }
+   },
+   "source_files": 8,
+-  "source_bytes": 191607,
++  "source_bytes": 202825,
+   "new_or_changed": 3,
+   "unchanged_reuse": 5,
+-  "authority_destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_finite_recursive26_v2/AUTH.json",
+-  "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_run_v2",
+-  "short_tmp": "existing CLI6 directory; read-only and must be empty; not materialized",
+-  "actual_materialization": null
++  "authority_destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_finite_recursive26_v3/AUTH.json",
++  "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_run_v3",
++  "short_tmp": {
++    "active": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
++    "retained": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
++    "rule": "Existing CLI7 and failed CLI6 v6 directories; empty, read-only; neither created or used for Native26 output."
++  },
++  "actual_materialization": null,
++  "future_recovery_inputs": {
++    "from": "actual CLI7 RESULT.cache_recovery.binding",
++    "count": 2,
++    "pins": null,
++    "closed_H": null,
++    "root_reviewed_publication": null
++  }
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.native26.cli6-successor-budget.v1",
++  "schema": "hepta.native26.cli7-successor-budget.v1",
+   "source_only": true,
+   "actual": null,
+   "caps": {
+@@ -31,28 +31,37 @@
+   },
+   "bootstrap": {
+     "native_files": 8,
+-    "native_bytes": 191607,
++    "native_bytes": 202825,
+     "source_payloads": 7,
+-    "source_payload_bytes": 183035,
++    "source_payload_bytes": 193336,
+     "fixed_external_module_reads": 9,
+-    "fixed_external_module_bytes": 174750,
++    "fixed_external_module_bytes": 175655,
+     "normal_before_reads": 18,
+-    "normal_before_bytes_excluding_authority": 366357,
+-    "AUTH_template_bytes": 3016,
++    "normal_before_bytes_excluding_authority": 378480,
++    "AUTH_template_bytes": 3088,
+     "approved_authority_bytes": null,
+     "cap_reads": 32,
+     "cap_bytes": 2097152
+   },
+   "external_evidence": {
+-    "fixed_files": 31,
+-    "fixed_bytes_per_pass": 16151266,
++    "fixed_files": 35,
++    "fixed_bytes_per_pass": 16332328,
+     "fixed_passes": 2,
+-    "dynamic_files": 7,
+-    "dynamic_description": "unit29 v5 RESULT/tree and two compiler snapshots; CLI6 v6 RESULT and two compiler snapshots. Root binding has five null actual slots.",
++    "dynamic_files": 9,
++    "dynamic_description": "Unit29 v5 RESULT/tree and two compiler snapshots; CLI7 RESULT and two compiler snapshots; exact inventory and repair originals carried by actual CLI7 cache_recovery.binding. All five authority slots remain null.",
+     "dynamic_pin_limit_each_bytes": 8388608,
+     "dynamic_passes": 2,
+     "actual_pins": null,
+-    "parent_results_not_duplicated_in_new_result": true
++    "parent_results_not_duplicated_in_new_result": true,
++    "delta_from_v2": {
++      "fixed_files_added": 4,
++      "fixed_bytes_per_pass": 181062,
++      "fixed_two_pass_bytes": 362124,
++      "dynamic_files_added": 2,
++      "dynamic_two_pass_upper_bytes": 33554432,
++      "actual_added_bytes": null,
++      "unmodified_global_caps": true
++    }
+   },
+   "overlay": {
+     "new_files": 8,
+@@ -130,8 +139,8 @@
+       "entries_per_pass": 8192,
+       "cgroup_bytes_per_pid": 16384,
+       "cwd_bytes_per_pid": 8192,
+-      "bound_units": 24,
+-      "retained_cwd_roots": 24,
++      "bound_units": 27,
++      "retained_cwd_roots": 26,
+       "unreadable_same_uid_cwd_remains_unknown": true,
+       "global_absence_proof": false
+     },
+@@ -166,21 +175,39 @@
+     "active_roots": [
+       "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
+-      "/home/qian-qi/.cache/n35c6-282018167c22-v1"
++      "/home/qian-qi/.cache/n35c6-282018167c22-v2"
+     ],
+     "active_limit_bytes": 12884901888,
+     "aggregate_limit_bytes": 21474836480,
+     "admission": "Fresh strict full sample A; G=12GiB-A>=0; fresh usable F=f_bavail*f_frsize must be >=G+2GiB.",
+-    "monitor": "Exact v5 Owner and CLI6 v6 meter; unchanged 1s cheap-free,2GiB reserve,4096 samples,10s full-scan cadence,600 full-scan attempt cap",
++    "monitor": "Exact v5 Owner and CLI7 meter; unchanged 1s cheap-free, 2GiB reserve, 4096 samples, 10s full-scan cadence, 600 full-scan attempt cap",
+     "exclusive_free_guarantee": false,
+     "external_writer_or_filesystem_metadata_bound": false,
+     "hard_realtime_close_bound": false,
+-    "reused_CLI6_22_roots": true
++    "reused_CLI7_23_roots": true,
++    "retained_short_root": {
++      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
++      "strict_empty": true,
++      "identity": [
++        66306,
++        47633450,
++        16832,
++        1000,
++        1000
++      ],
++      "source": "Pinned failed CLI6 v6 RESULT; same exact identity is enforced by the unchanged CLI7 meter."
++    },
++    "root_partition": {
++      "assets": 1,
++      "retained": 19,
++      "active": 3,
++      "total": 23
++    }
+   },
+   "scope": "Python IO counters do not account for all child Cargo/rustc/test filesystem IO or certify whole-host resource exclusivity. Original elapsed/H/cgroup/disk/pipe/closure gates still decide.",
+   "failure": "Stop on first failure. Preserve original roots/results, two source backups, every attempted/verified target, actual Owner argv/streams/receipt, partial case names, and late cleanup errors. No rollback, recursive deletion or replay.",
+   "closed_short_directory": {
+-    "source": "Actual future CLI6 identity",
++    "source": "Actual future successful CLI7 short v2 identity; strict meter also covers the fixed old v1 retained directory.",
+     "observations": 2,
+     "explicit_lstat_attempts": 4,
+     "scandir_attempts": 2,
+@@ -192,11 +219,14 @@
+     "not_a_proof_of_no_external_writer": true
+   },
+   "prerequisite_delta": {
+-    "old_single_source_freeze_replaced_by_two_pinned_freezes": true,
+-    "old_expected_CLI_commands": 4,
+-    "new_expected_CLI_commands": 8,
++    "parent_revision_from": "CLI6 v6 failed, zero Owner/Cargo/tests",
++    "parent_revision_to": "CLI7 future actual success, two inventories and six exact processes",
++    "expected_unit29_commands": 9,
++    "expected_CLI7_commands": 8,
+     "new_CLI_commands_executed_by_Native26": 0,
+     "original_26_names_and_3_new_commands_unchanged": true,
+-    "old_failure_reclassified": false
++    "old_failure_reclassified": false,
++    "full_recovery_originals_reconsumed": true,
++    "limits_changed": false
+   }
+ }
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,20 +1,31 @@
+-# Native26 对 CLI6 v6 的最小后继
++# Native26 接续真实 CLI7 的限定适配
+ 
+-本包以 Native26 597a6ac073aef211d68332abad2b64ea3060d5d1 为父，仅更新前件准入、当前根与支持清单。原 26 测试名、finite-recursive-v1 默认关闭、八个 Rust 新文件、两个 hook 文件中的三个插入 hunk、+74512 字节、三命令和所有数值帽不变。旧冻结包保留。
++本包以 Native26 v2 索引 9ab501fc4a81ace9a3ca480f81c18ddf9abe2dc6 为父。它只改变前件消费和对应路径、固定 pin、磁盘根与只读账。原 v2、失败 CLI6 v5/v6 和已冻结 CLI7 全部保留。作者没有执行 Python、Cargo、H、宿主文件操作或 Git ref 写入。
+ 
+-## 两个明确前件
+-unit29 固定 source_v5，freeze SHA c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7，原九个 Owner 命令和 29 项实际成功。该结果已有真实正常提交 3ab66ce49fce3ad8085eea7074eb9ecaf5b4af8d，但本包五个 authority 绑定槽仍留空，由 Root 在前件齐全时一次填入。
++## 必须先有两份真实成功
+ 
+-CLI6 改接 source_cli6_v6，freeze SHA 41c01dcf0b3c0923f900070d3476a4a8e0af9766036adfd9a2919f005f2dd0bf，必须是两 inventory 加六独立 --exact Owner 进程真实成功。准入逐项核八个完整名称、argv、每组三个原测试名、每个已闭合 receipt、原三个 lib-test 与 CLI bytes。它必须保留原 failed cli6_v5 的三失败/三未尝试，不能把两者的 source-freeze 混为同一值。当前没有本后继 CLI6 成功回执，不能派发 Native26。
++Unit29 仍用 source_v5、unit29_v5 和原九条 Owner 命令；其成功已由 Root 保存，但本 AUTH 的 result/tree/H 三槽仍为 null。CLI 阶段仍名 cli6，本次必须来自 source_cli6_v7、cli6_v7 的成功原件：两次原 inventory、六个独立 --exact Owner 进程，原六名、argv、shared 180 秒组预算、默认三产物和固定 CLI SHA 完整相接。CLI 的 result/H 两槽同样为 null。两份 stage 的 complete、passed、源码和输入首末、compiler、全 cache、全树及九加八条闭合收据全部逐项消费；源码获批不代表测试通过。
+ 
+-## 唯一代码适配
+-run_native26.py 的父准入显式区分两套 source 根/freezes。使用 CLI6 v6 的固定 runtime 依赖：原 v5 Owner、proc、tests 都是相同字节；meter 是已披露的新 22-root 版本。原 v5 的六个支持前件仍完整读取，新增七个固定 CLI6 文件首末读取，总静态外源从 24 增至 31。动态前件仍七文件；没有把完整 parent RESULT 重复嵌入新输出。
++CLI6 v6 是 0 Owner、0 Cargo、0 测试的 single_new_cache_file 准入失败；原失败 RESULT、两份 compiler 和输出 manifest 四件共 179241 B 加入本包静态外源。CLI7 返回的 retained_cli6_v6 必须逐字段等于从这四件重建的摘要，v5 的原三失败/三未尝试检查也保留。没有把后来的 14、17 或 45 链接观测倒填到失败瞬间。
+ 
+-短目录是先前 CLI6 创建且真实收尾为空的目录。本包不创建、不写、不删除该目录。只按 CLI6 完整 identity 对现态做空目录/0700/UID/GID/规范路径核验，并在收尾核完整 metadata 未变；原 strict meter 也覆盖它。目录仍属于 12 GiB active 与 20 GiB aggregate。两个 bounded 目录观察正常显式 lstat 四次/scandir 两次，发现第一残留条目即记录并拒绝。这不证明全局没有 writer。
++## 缓存修复证据只读消费
+ 
+-其余安装与执行复用原 Native26：先全树验证 10494 文件/110737433 B，再备份两个精确 hook 父并唯一追加原八文件与三个插入，成为 10502/110811945；一个真实 NDU feature lib-test Cargo no-run，然后原精确 26-name list/run。所有原 default-artifact 必须首末相同，新 feature 产物必须独立。没有旧 35/40 重跑、CLI 调用、依赖下载、缓存修复或新的命令 Owner。
++本包逐字复用 CLI7 的 retained_cli6_cache_failure 与 cache_recovery_binding 两函数。后者从已成功且固定 pin 的 CLI7 RESULT 取得 inventory/repair 的路径、整文件 pin、成功且双 EOF 的 H 身份及 Root-reviewed publication；两文件在本次准入和收尾均完整读取。原 inventory 必须仍是完整 2278 名、2268 primary 加 10 alias、所有原字节 pin、同次稳定 metadata。repair 的成功语义沿 CLI7 已明确的 Root 审核契约，不把源码或 manifest 当成功，不自行合成未来结果。cache_recovery 完整摘要必须与 CLI7 保存值相同。当前修复源码索引 9481a373… 只是来源；本包不修复缓存。
+ 
+-## 新根和预算
+-source=finite_recursive26_source_v2，output=finite_recursive26_run_v2，AUTH=transport_finite_recursive26_v2/AUTH.json。它们属于原 Native35 根，create-only；旧 v1 和所有旧结果保持。H1800、work1680、final1760、compile1500、list10、run60 秒，8 GiB/CPU200，read8 GiB、write1 GiB、metadata8 MiB、disk20/12 GiB、2 GiB free reserve 均原值。固定支持源增加的字节与读取数见 BUDGET；其帽不是完成保证。
++这两新动态文件每件仍受原 8 MiB evidence 上限，所有读取计入既有 8 GiB / 200000 调用账。原 live cache_snapshot 在 Native26 安装/编译前后继续全读 2268 primary，并保持普通 1-link 与固定 pair 2-link 原门；任何再变化均失败。成功修复一次不承诺 Cargo 以后不会创建链接。
+ 
+-完整包可审阅但不可派发：approved=false，unit result/tree/H 与 CLI result/H 五槽全 null，实际执行也全 null。Root 是唯一 H/host/ref 操作者；作者只生成 immutable blobs 和全文回读。
++## 两个短目录、23 根
++
++现活动短目录为 /home/qian-qi/.cache/n35c6-282018167c22-v2，身份来自未来成功 CLI7；本包只做原 bounded 空目录和完整 metadata 前后核查，不创建、使用或删除它。旧 /home/qian-qi/.cache/n35c6-282018167c22-v1 按原失败身份 [66306,47633450,16832,1000,1000] 留存，固定 CLI7 meter 每次 strict scan 要求完全空。
++
++直接使用 CLI7 已冻结 meter：1 assets + 19 retained + 3 active = 23 根，20 GiB 合计 / 12 GiB active、2 GiB free reserve、1 秒 cheap-free、4096 次采样、原全目录采样节律不改。修复目录位于既有 Native35 根内，没有增加账外根。旧短目录是 retained，不能与新的 active 目录混计。/proc 固定已知单元增加失败 v6 与实际 inventory/repair 三项，总 27；诊断根总 26。它们不是未知 writer 排除证明。
++
++## 原 26 执行块完全不动
++
++native26_install.py、native26_tests.py、SOURCE_TARGET_MAP.json、SOURCE_CANDIDATES.json、TEST_PLAN.json 五件逐字复用。八个 Rust 新文件、Cargo/lib 两目标三 hunk、+74512 B、默认关闭 feature finite-recursive-v1、26 个完整测试名及三条 Owner 命令全部不改。先全树 10494 / 110737433 B，唯一有界安装后 10502 / 110811945 B；一个 cargo test --locked --offline -p codex-hepta-ndu --lib --no-run --features finite-recursive-v1，再原 list26 / run26。新 feature 产物与三份默认产物路径分离，三默认产物首末相同；原失败收尾原字保留。没有旧 35/40、模型、训练、JS20 重放或依赖下载。
++
++source、output、AUTH 分别迁移至 finite_recursive26_source_v3、finite_recursive26_run_v3、transport_finite_recursive26_v3/AUTH.json。H1800 / work1680 / final1760 / compile1500 / list10 / run60、8 GiB MemoryMax 请求、CPU200、8 GiB 读、1 GiB 写、8 MiB JSON metadata 等帽保持。MemoryMax 是请求上限而非实际 RSS；全局帽不保证所有分项最大值能同时完成。新增静态外源四件以及复用 pin 差使每遍增加 181062 B；两份 recovery 动态证据的两遍额外预约上界 33554432 B。完整算式见 BUDGET。
++
++## 授权和失败
++
++approved=false；五个 actual 槽全部 null，新 H/result/产物/测试也全 null。只有 Root 核完完整 CLI7 成功和其 repair closure 后可填实际并派发。原正常安装与命令及收尾块与父源逐字相同，发现任一准入、IO、时间、资源、子进程或晚期身份错误即保留 first_error、所有已发生费用和部分输出，passed=false；不自动重试、回滚或清理旧结果。新 Native26 从未运行，不因此补称 Rust 已编译或 26 项通过。
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.native26.cli6-successor-source-bindings.v1",
++  "schema": "hepta.native26.cli7-successor-source-bindings.v1",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "original_Native26": {
+     "index": "597a6ac073aef211d68332abad2b64ea3060d5d1",
+@@ -13,31 +13,44 @@
+     "Rust_core": "986b3a7047681f007a8632c45df685ddb79a863b"
+   },
