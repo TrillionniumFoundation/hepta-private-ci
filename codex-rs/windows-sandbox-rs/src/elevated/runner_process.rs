@@ -159,6 +159,9 @@ pub use custody::reconcile_runner_cleanup;
 #[path = "runner_pipe_read.rs"]
 mod pipe_read;
 
+#[path = "runner_capture_control.rs"]
+mod capture_control;
+
 #[cfg(test)]
 #[path = "runner_process_tests.rs"]
 mod tests;

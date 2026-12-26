@@ -433,6 +433,20 @@ fn connect_pipe_with_timeout(
     }
 }
 
+fn create_runner_pipes(
+    pipe_in_name: &str,
+    pipe_out_name: &str,
+    sandbox_username: &str,
+) -> std::io::Result<(OwnedHandle, OwnedHandle)> {
+    let pipe_in = create_named_pipe(pipe_in_name, PIPE_ACCESS_OUTBOUND, sandbox_username)?;
+    // create_named_pipe returns a new, valid server HANDLE owned by this call.
+    let pipe_in = unsafe { OwnedHandle::from_raw_handle(pipe_in as _) };
+    let pipe_out = create_named_pipe(pipe_out_name, PIPE_ACCESS_INBOUND, sandbox_username)?;
+    // The first owner is already live if this second creation fails.
+    let pipe_out = unsafe { OwnedHandle::from_raw_handle(pipe_out as _) };
+    Ok((pipe_in, pipe_out))
+}
+
 pub(crate) fn spawn_runner_transport(
     codex_home: &Path,
     cwd: &Path,
@@ -471,12 +485,8 @@ pub(crate) fn spawn_runner_transport(
     )?;
     let managed_source = ManagedAccountSource::select(codex_home, sandbox_creds)?;
     let (pipe_in_name, pipe_out_name) = pipe_pair();
-    let h_pipe_in =
-        create_named_pipe(&pipe_in_name, PIPE_ACCESS_OUTBOUND, &sandbox_creds.username)?;
-    let h_pipe_in = unsafe { OwnedHandle::from_raw_handle(h_pipe_in as _) };
-    let h_pipe_out =
-        create_named_pipe(&pipe_out_name, PIPE_ACCESS_INBOUND, &sandbox_creds.username)?;
-    let h_pipe_out = unsafe { OwnedHandle::from_raw_handle(h_pipe_out as _) };
+    let (h_pipe_in, h_pipe_out) =
+        create_runner_pipes(&pipe_in_name, &pipe_out_name, &sandbox_creds.username)?;
 
     let runner_exe = find_runner_exe(codex_home, log_dir);
     let runner_cmdline = runner_exe
@@ -858,3 +868,7 @@ mod tests {
     }
 
 }
+
+#[cfg(test)]
+#[path = "runner_client_pipe_ownership_tests.rs"]
+mod pipe_ownership_tests;

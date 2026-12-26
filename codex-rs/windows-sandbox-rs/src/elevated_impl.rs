@@ -208,13 +208,13 @@ mod windows_impl {
                 },
             )?;
             let (pipe_write, mut pipe_read, mut runner_process) = transport.into_parts()?;
-            // The sole reader observes cancellation without a separate blocking
-            // control writer. Failure cleanup retains the exact broker handle;
-            // its private job keeps the original kill-on-close/preserve policy.
+            runner_process.retain_capture_control(pipe_write)?;
+            // Cancellation sends the original Terminate frame once. Output and
+            // native exit remain separate observations of the same broker.
             let mut stdout = Vec::new();
             let mut stderr = Vec::new();
             let result = loop {
-                let msg = match runner_process.read_frame(&mut pipe_read, || {
+                let msg = match runner_process.read_capture_frame(&mut pipe_read, || {
                     cancellation
                         .as_ref()
                         .is_some_and(super::super::WindowsSandboxCancellationToken::is_cancelled)
@@ -247,15 +247,13 @@ mod windows_impl {
             };
             let result = result
                 .and_then(|(exit_code, timed_out)| {
-                    runner_process.wait_for_exit(exit_code, || {
-                        cancellation.as_ref().is_some_and(
-                            super::super::WindowsSandboxCancellationToken::is_cancelled,
-                        )
-                    })?;
+                    // An Exit frame ends control requests, but is not itself
+                    // native completion. Keep the original deadline, including
+                    // any earlier cancellation deadline, until this HANDLE exits.
+                    runner_process.wait_for_exit(exit_code, || false)?;
                     Ok((exit_code, timed_out))
                 })
                 .map_err(|error| runner_process.reconcile_failure(error));
-            drop(pipe_write);
             let (exit_code, timed_out) = result?;
 
             if exit_code == 0 {

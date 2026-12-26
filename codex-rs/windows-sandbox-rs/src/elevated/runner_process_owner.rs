@@ -23,6 +23,7 @@ pub(crate) struct RunnerProcessOwner {
     custody: Option<Arc<RunnerCustody>>,
     failed: bool,
     managed_base: Option<FreshManagedRunnerBase>,
+    capture_control: Option<super::capture_control::CaptureControl>,
 }
 
 impl RunnerProcessOwner {
@@ -34,6 +35,7 @@ impl RunnerProcessOwner {
             custody: None,
             failed: false,
             managed_base: None,
+            capture_control: None,
         }
     }
 
@@ -46,6 +48,7 @@ impl RunnerProcessOwner {
             custody: Some(custody),
             failed: false,
             managed_base: None,
+            capture_control: None,
         }
     }
 
@@ -108,6 +111,43 @@ impl RunnerProcessOwner {
             bail!("runner command deadline was not armed");
         }
         super::pipe_read::read_frame(pipe, self.process.deadline, cancelled)
+    }
+
+    /// The capture transport has one control writer. Keep its original File in
+    /// this owner so a partial termination frame can never be sent on a new pipe.
+    pub(crate) fn retain_capture_control(&mut self, pipe: File) -> Result<()> {
+        anyhow::ensure!(self.process.armed, "runner command deadline was not armed");
+        anyhow::ensure!(
+            self.capture_control.is_none(),
+            "runner capture control was already retained"
+        );
+        self.capture_control = Some(super::capture_control::CaptureControl::new(pipe));
+        Ok(())
+    }
+
+    /// A capture cancellation requests termination; it does not supply an exit
+    /// result. The original decoder and the same native process observer still
+    /// have to establish the command result within the first absolute budget.
+    pub(crate) fn read_capture_frame(
+        &mut self,
+        pipe: &mut File,
+        cancelled: impl Fn() -> bool,
+    ) -> Result<Option<crate::ipc_framed::FramedMessage>> {
+        anyhow::ensure!(self.process.armed, "runner command deadline was not armed");
+        let process = &mut self.process;
+        let control = self
+            .capture_control
+            .as_mut()
+            .context("runner capture control was not retained")?;
+        let result = super::pipe_read::read_frame_with_control(pipe, process.deadline, || {
+            if !control.requested() && cancelled() {
+                let deadline = process.observation_end().map_err(std::io::Error::other)?;
+                control.request(deadline)?;
+            }
+            control.poll()
+        });
+        self.publish_custody();
+        result
     }
 
     /// Preserve the original error even if cleanup observes native termination.
@@ -189,3 +229,7 @@ mod job_tests;
 #[cfg(test)]
 #[path = "runner_custody_tests.rs"]
 mod custody_tests;
+
+#[cfg(test)]
+#[path = "runner_capture_cancellation_tests.rs"]
+mod capture_cancellation_tests;

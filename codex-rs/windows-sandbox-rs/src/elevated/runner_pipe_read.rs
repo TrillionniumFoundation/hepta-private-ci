@@ -19,26 +19,40 @@ pub(super) fn read_frame(
     deadline: Option<Instant>,
     cancelled: impl Fn() -> bool,
 ) -> Result<Option<FramedMessage>> {
+    read_frame_with_control(pipe, deadline, || {
+        if cancelled() {
+            // read_exact retries Interrupted, so cancellation must remain a
+            // terminal I/O error while preserving unknown process state.
+            Err(io::Error::other("runner output observation cancelled"))
+        } else {
+            Ok(())
+        }
+    })
+}
+
+/// Poll the capture's sole control writer while retaining partial frame bytes in
+/// this same decoder. The callback does not restart or re-read an output frame.
+pub(super) fn read_frame_with_control(
+    pipe: &mut File,
+    deadline: Option<Instant>,
+    poll_control: impl FnMut() -> io::Result<()>,
+) -> Result<Option<FramedMessage>> {
     crate::ipc_framed::read_frame(InterruptiblePipe {
         pipe,
         deadline,
-        cancelled,
+        poll_control,
     })
 }
 
 struct InterruptiblePipe<'a, F> {
     pipe: &'a mut File,
     deadline: Option<Instant>,
-    cancelled: F,
+    poll_control: F,
 }
 
-impl<F: Fn() -> bool> InterruptiblePipe<'_, F> {
-    fn check(&self) -> io::Result<()> {
-        if (self.cancelled)() {
-            // read_exact retries Interrupted, so cancellation must use a
-            // terminal I/O error kind while preserving unknown process state.
-            return Err(io::Error::other("runner output observation cancelled"));
-        }
+impl<F: FnMut() -> io::Result<()>> InterruptiblePipe<'_, F> {
+    fn check(&mut self) -> io::Result<()> {
+        (self.poll_control)()?;
         if self.deadline.is_some_and(|end| Instant::now() >= end) {
             return Err(io::Error::new(
                 io::ErrorKind::TimedOut,
@@ -49,7 +63,7 @@ impl<F: Fn() -> bool> InterruptiblePipe<'_, F> {
     }
 }
 
-impl<F: Fn() -> bool> Read for InterruptiblePipe<'_, F> {
+impl<F: FnMut() -> io::Result<()>> Read for InterruptiblePipe<'_, F> {
     fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
         if buffer.is_empty() {
             return Ok(0);
