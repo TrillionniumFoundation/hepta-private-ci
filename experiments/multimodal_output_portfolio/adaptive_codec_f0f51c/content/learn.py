@@ -44,14 +44,17 @@ def batch(data, index):
     return {k: t[index if k == "x" else index % n] for k, t in data.items()}
 
 
-def schedule(seed):
+def schedule(seed, recordings=720):
     # Two displacements of the same recording remain in the same mini-batch.
     random = torch.Generator().manual_seed(seed + 59200)
     rows = torch.cat(
-        [torch.randperm(720, generator=random) for _ in range(STEPS // 15 + 1)]
+        [
+            torch.randperm(recordings, generator=random)
+            for _ in range(STEPS * (BATCH // 2) // recordings + 1)
+        ]
     )
     for piece in rows[: STEPS * (BATCH // 2)].view(STEPS, BATCH // 2):
-        yield torch.cat((piece, piece + 720))
+        yield torch.cat((piece, piece + recordings))
 
 
 def restore(weight, arm, seed, digest):
@@ -75,7 +78,7 @@ def train(arm, seed, data, digest, dest):
     model = Joint(arm, seed)
     opt = torch.optim.AdamW(model.parameters(), lr=RATE, weight_decay=0.002)
     log = []
-    for k, idx in enumerate(schedule(seed)):
+    for k, idx in enumerate(schedule(seed, len(data["label"]))):
         part = batch(data, idx)
         opt.zero_grad(set_to_none=True)
         r, c, pred = model(part["x"])

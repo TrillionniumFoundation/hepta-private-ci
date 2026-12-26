@@ -5,7 +5,6 @@ from functools import lru_cache
 
 import numpy as np
 from calibrate import Model, fit
-
 from portfolio import BUDGETS, COST, GRANTS, MASK, MENU, ROUNDING, at, columns, select
 
 N = len(MENU)
@@ -82,8 +81,13 @@ class Controller:
         return out, order
 
 
-def learn(data):
-    fold = (data.group - 1) // 2
+def learn(data, *, fold=None):
+    if fold is None:
+        fold = (data.group - 1) // 2
+    if fold.shape != data.group.shape or any(
+        np.unique(fold[data.group == g]).size != 1 for g in np.unique(data.group)
+    ):
+        raise ValueError("each speaker must belong to one fold")
     if not np.array_equal(np.unique(fold), np.arange(6)):
         raise ValueError("six training folds required")
     blocks = tuple(range(6))
