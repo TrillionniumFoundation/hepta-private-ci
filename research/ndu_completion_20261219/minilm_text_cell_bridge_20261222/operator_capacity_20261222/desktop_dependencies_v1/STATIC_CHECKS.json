@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.minilm13.desktop-dependency-static-checks.v1",
+  "method": "Full source reading and deterministic data/byte joins only; no Python parse/compile/exec, no host/H, no model or package import.",
+  "checks": {
+    "source_bytes_pin": true,
+    "request_exact_source": true,
+    "request_exact_stdin": true,
+    "request_input_length": true,
+    "request_input_SHA": true,
+    "raw_profile_unchanged": true,
+    "raw_profile_pin": true,
+    "fixed_hash_count": true,
+    "exact_expected_bytes": true,
+    "allowed_size_sum": true,
+    "runtime_metadata_count": true,
+    "model_metadata_count": true,
+    "explicit_15_roots": true,
+    "supervisor_caps": true,
+    "scientific_state_unfilled": true,
+    "previous_bridge_transport_untouched": true
+  },
+  "source_semantics": [
+    "Component-wise directory FD opens forbid symlink parents, with explicit close errors retained.",
+    "Full file reads compute length, SHA256 and Git blob SHA1; fixed path and opened fd metadata are compared before/after.",
+    "Later final metadata check is distinct from full content hashing; no second whole read is claimed.",
+    "New host metadata is recorded separately, never substituted into original profile evidence.",
+    "Unknown/different/missing file statuses do not themselves mean procedural failure or qualification failure.",
+    "Only sysconfig package paths inspected; package file existence does not attest versions or full closures.",
+    "No source/cache directory inventory: three fingerprints per each of two known copies are early reuse candidates only.",
+    "Output qualification_ready is null and numeric_epoch_accepted false on all successful observation paths.",
+    "No credentials, auth stores, provider refresh, routes, downloads, shell, compiler or old H reconciliation are touched."
+  ],
+  "pending": {
+    "Root_review": null,
+    "inventory_H": null,
+    "actual_result": null,
+    "new_compiler_profile": null,
+    "new_numeric_epoch": null,
+    "full_source_cache_reuse": null,
+    "original13_execution": null
+  }
+}
