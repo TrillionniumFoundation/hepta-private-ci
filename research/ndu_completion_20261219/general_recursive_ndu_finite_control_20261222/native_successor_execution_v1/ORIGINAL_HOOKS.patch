@@ -1,0 +1,64 @@
+--- a/codex-rs/hepta-ndu/Cargo.toml
++++ b/codex-rs/hepta-ndu/Cargo.toml
+@@ -10,6 +10,10 @@
+ path = "src/lib.rs"
+ doctest = false
+ 
++[features]
++# Explicit opt-in; the existing defaults and utility enum are unchanged.
++finite-recursive-v1 = []
++
+ [lints]
+ workspace = true
+ 
+--- a/codex-rs/hepta-ndu/src/lib.rs
++++ b/codex-rs/hepta-ndu/src/lib.rs
+@@ -18,6 +18,8 @@
+ mod evaluator;
+ mod feedback_generation;
+ mod feedback_generation_protocol;
++#[cfg(feature = "finite-recursive-v1")]
++mod finite_recursive;
+ mod fixed;
+ mod generation_completion;
+ mod generation_continuation_input;
+@@ -77,6 +79,39 @@
+ pub use feedback_generation::FeedbackPhaseV1;
+ pub use feedback_generation::FeedbackSnapshotV1;
+ pub use feedback_generation_protocol::run_feedback_generation_protocol;
++#[cfg(feature = "finite-recursive-v1")]
++pub use finite_recursive::{
++    FINITE_NDU_COMPONENT_LIMIT_V1,
++    FINITE_NDU_MAX_ACTIONS_V1,
++    FINITE_NDU_MAX_ATOMS_V1,
++    FINITE_NDU_MAX_STATES_V1,
++    FiniteNduActionV1,
++    FiniteNduAtomV1,
++    FiniteNduBoundsV1,
++    FiniteNduCheckV1,
++    FiniteNduContinuationV1,
++    FiniteNduDriverV1,
++    FiniteNduEnumerationV1,
++    FiniteNduErrorV1,
++    FiniteNduInformationV1,
++    FiniteNduLimitsV1,
++    FiniteNduModelV1,
++    FiniteNduNoiseV1,
++    FiniteNduProgressV1,
++    FiniteNduRationalV1,
++    FiniteNduReluV1,
++    FiniteNduRepresentationV1,
++    FiniteNduRunV1,
++    FiniteNduScopeV1,
++    FiniteNduSolutionV1,
++    FiniteNduStateV1,
++    FiniteNduStateValueV1,
++    FiniteNduStepV1,
++    FiniteNduValueV1,
++    FiniteNduWorkV1,
++    evaluate_finite_ndu_step_v1,
++    solve_finite_ndu_v1,
++};
+ pub use fixed::mul_q32_ties_even;
+ pub use generation_completion::GenerationCompletionEvidenceV1;
+ pub use generation_completion::GenerationCompletionModelV1;
