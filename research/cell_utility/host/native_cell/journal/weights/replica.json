@@ -1,0 +1,283 @@
+{
+  "arms": {
+    "D": {
+      "fixed_d": {
+        "background_miss": 0,
+        "completed": 32,
+        "one": 20,
+        "predict_ns": 43071456,
+        "reads": 44,
+        "tasks": 32,
+        "taught_miss": 12,
+        "whole_ns": 1184962630
+      },
+      "frozen": {
+        "background_miss": 8,
+        "completed": 32,
+        "one": 12,
+        "predict_ns": 252779088,
+        "reads": 52,
+        "tasks": 32,
+        "taught_miss": 12,
+        "whole_ns": 1037402659
+      },
+      "partitioned": {
+        "background_miss": 8,
+        "completed": 32,
+        "one": 24,
+        "predict_ns": 26535760,
+        "reads": 40,
+        "tasks": 32,
+        "taught_miss": 0,
+        "whole_ns": 590636307
+      },
+      "pooled": {
+        "background_miss": 4,
+        "completed": 32,
+        "one": 22,
+        "predict_ns": 19922463,
+        "reads": 42,
+        "tasks": 32,
+        "taught_miss": 6,
+        "whole_ns": 693430787
+      },
+      "protected": {
+        "background_miss": 8,
+        "completed": 32,
+        "one": 24,
+        "predict_ns": 271128312,
+        "reads": 40,
+        "tasks": 32,
+        "taught_miss": 0,
+        "whole_ns": 1386053956
+      },
+      "table": {
+        "background_miss": 8,
+        "completed": 32,
+        "one": 24,
+        "predict_ns": 41204688,
+        "reads": 40,
+        "tasks": 32,
+        "taught_miss": 0,
+        "whole_ns": 623127832
+      },
+      "unprotected": {
+        "background_miss": 4,
+        "completed": 32,
+        "one": 28,
+        "predict_ns": 207235707,
+        "reads": 36,
+        "tasks": 32,
+        "taught_miss": 0,
+        "whole_ns": 1782136138
+      }
+    },
+    "S": {
+      "fixed_d": {
+        "background_miss": 8,
+        "completed": 32,
+        "one": 12,
+        "predict_ns": 27721213,
+        "reads": 52,
+        "tasks": 32,
+        "taught_miss": 12,
+        "whole_ns": 746999785
+      },
+      "frozen": {
+        "background_miss": 0,
+        "completed": 32,
+        "one": 20,
+        "predict_ns": 210494292,
+        "reads": 44,
+        "tasks": 32,
+        "taught_miss": 12,
+        "whole_ns": 845599137
+      },
+      "partitioned": {
+        "background_miss": 0,
+        "completed": 32,
+        "one": 32,
+        "predict_ns": 34988744,
+        "reads": 32,
+        "tasks": 32,
+        "taught_miss": 0,
+        "whole_ns": 552533021
+      },
+      "pooled": {
+        "background_miss": 4,
+        "completed": 32,
+        "one": 22,
+        "predict_ns": 21790733,
+        "reads": 42,
+        "tasks": 32,
+        "taught_miss": 6,
+        "whole_ns": 634592266
+      },
+      "protected": {
+        "background_miss": 0,
+        "completed": 32,
+        "one": 32,
+        "predict_ns": 241823334,
+        "reads": 32,
+        "tasks": 32,
+        "taught_miss": 0,
+        "whole_ns": 1338476855
+      },
+      "table": {
+        "background_miss": 0,
+        "completed": 32,
+        "one": 32,
+        "predict_ns": 21301828,
+        "reads": 32,
+        "tasks": 32,
+        "taught_miss": 0,
+        "whole_ns": 892810721
+      },
+      "unprotected": {
+        "background_miss": 4,
+        "completed": 32,
+        "one": 28,
+        "predict_ns": 236935991,
+        "reads": 36,
+        "tasks": 32,
+        "taught_miss": 0,
+        "whole_ns": 873575000
+      }
+    }
+  },
+  "lifecycle": {
+    "native": {
+      "edit_ns": 22467372,
+      "edit_processes": 4,
+      "edit_received": 736,
+      "edit_sent": 724,
+      "read_ns": 23902931,
+      "read_processes": 7,
+      "read_received": 275,
+      "read_sent": 5971,
+      "rebuild_ns": 9898189,
+      "rebuild_processes": 3,
+      "rebuild_received": 552,
+      "rebuild_sent": 549,
+      "receipt_ns": 2493759,
+      "receipt_processes": 1,
+      "receipt_received": 40,
+      "receipt_sent": 853,
+      "refused_ns": 16350014,
+      "refused_processes": 4,
+      "refused_received": 0,
+      "refused_sent": 3408,
+      "validate_ns": 133633427,
+      "validate_processes": 36,
+      "validate_received": 1430,
+      "validate_sent": 30708
+    },
+    "reads": [
+      2,
+      1,
+      2,
+      1
+    ],
+    "restart": {
+      "native": {
+        "read_ns": 11368671,
+        "read_processes": 4,
+        "read_received": 159,
+        "read_sent": 3412
+      },
+      "ns": 667316105,
+      "received": 203,
+      "sent": 437
+    },
+    "restart_matches": true,
+    "restored_after_retrain": true,
+    "retained_byte_equal": true,
+    "stale_or_withdrawn_applied": 0,
+    "swapped_or_invalid_rejected": 4,
+    "words_changed_once": 1
+  },
+  "lifecycle_ns": 2111965040,
+  "program_bytes": 643352,
+  "sdk": "0.28.0",
+  "totals": {
+    "partitioned": {
+      "bytes": 127704,
+      "from_cell": 5792,
+      "hits": 0,
+      "inferred": 80,
+      "rust_ns": 251472433,
+      "rust_processes": 32,
+      "to_cell": 3512
+    },
+    "pooled": {
+      "bytes": 87220,
+      "from_cell": 1451,
+      "hits": 0,
+      "inferred": 56,
+      "rust_ns": 52281939,
+      "rust_processes": 8,
+      "to_cell": 896
+    },
+    "prepare": {
+      "changed_words": 12,
+      "manifest_bytes": 3864,
+      "rebuild_and_loose_ns": 114182055,
+      "unprotected_changed_zero_action": 4,
+      "unprotected_changed_zero_output": 7,
+      "weights_bytes": 448
+    },
+    "restart": {
+      "ns": 13345809304,
+      "received": 1624,
+      "sent": 3520
+    },
+    "restart_native": {
+      "read_ns": 240364912,
+      "read_processes": 32,
+      "read_received": 1268,
+      "read_sent": 27296
+    },
+    "teacher_native": {
+      "from_teacher": 2196,
+      "teacher_ns": 170892103,
+      "teacher_processes": 24,
+      "to_teacher": 384
+    },
+    "teaching": {
+      "calls": 36,
+      "tasks": 24,
+      "wall_ns": 6036401459
+    },
+    "weights_native": {
+      "edit_ns": 167578934,
+      "edit_processes": 24,
+      "edit_received": 4344,
+      "edit_sent": 4356,
+      "frozen_read_ns": 406162276,
+      "frozen_read_processes": 64,
+      "frozen_read_received": 2560,
+      "frozen_read_sent": 54592,
+      "joint_ns": 67022802,
+      "joint_processes": 8,
+      "joint_received": 1467,
+      "joint_sent": 1556,
+      "read_ns": 379390965,
+      "read_processes": 64,
+      "read_received": 2536,
+      "read_sent": 54592,
+      "unprotected_ns": 43407652,
+      "unprotected_processes": 8,
+      "unprotected_read_ns": 386964431,
+      "unprotected_read_processes": 64,
+      "unprotected_read_received": 2492,
+      "unprotected_read_sent": 54672,
+      "unprotected_received": 1476,
+      "unprotected_sent": 1564,
+      "validate_ns": 1382607811,
+      "validate_processes": 128,
+      "validate_received": 5096,
+      "validate_sent": 109184
+    }
+  },
+  "whole_ns": 36524315150
+}
