@@ -4,7 +4,9 @@
 use super::*;
 use codex_hepta_agentd::AgentdTerminalDatasetV1;
 use codex_hepta_agentd::AgentdTerminalFitV1;
+use codex_hepta_agentd::AgentdTerminalHeadV1;
 use codex_hepta_agentd::AgentdTerminalPairV1;
+use codex_hepta_agentd::AgentdTerminalParentV1;
 use codex_hepta_agentd::AgentdTerminalProbeV1;
 use codex_hepta_agentd::DecisionReplayBindingV1;
 use codex_hepta_agentd::SharedTerminalRuntimeHandleV1;
@@ -144,6 +146,38 @@ fn persist(path: &Path, bytes: &[u8]) -> TestResult<Digest32> {
 }
 
 impl Fit {
+    async fn begin_models(
+        &self,
+        previous: Option<&Fit>,
+        runs: [&str; 2],
+        payload: &[u8],
+    ) -> TestResult<AgentdTerminalPairV1> {
+        let bytes;
+        let baseline = match previous {
+            None => AgentdTerminalParentV1::Constant(fixture::id("abstain")),
+            Some(fit) => {
+                bytes = std::fs::read(fit.storage.path().join("candidate"))?;
+                AgentdTerminalParentV1::Learned(AgentdTerminalHeadV1 {
+                    fitted: fit.fitted.as_ref().ok_or("parent")?,
+                    profile: &fit.profile,
+                    payload: &bytes,
+                })
+            }
+        };
+        Ok(AgentdTerminalPairV1::open_models(
+            &self.handle,
+            self.pending.as_ref().ok_or("evaluation not dispatched")?,
+            AgentdTerminalHeadV1 {
+                fitted: self.fitted.as_ref().ok_or("candidate")?,
+                profile: &self.profile,
+                payload,
+            },
+            baseline,
+            runs.map(|name| fixture::id(&format!("{name}.episode"))),
+        )
+        .await?)
+    }
+
     async fn begin_pair(
         &self,
         left: (&str, &str),
@@ -525,7 +559,11 @@ fn test_request(scenario: Scenario) -> LearningIterationRequestV1 {
     request.budget.maximum_dataset_bytes = 65_536;
     request.budget.maximum_artifact_bytes = 65_536;
     request.budget.maximum_training_milliseconds = 5_000;
-    request.evaluation_profile = fixture::digest("paired-exact-score-strict-win-v1");
+    request.evaluation_profile = if matches!(scenario, Scenario::Stable) {
+        fixture::digest("paired-exact-score-strict-win-v1")
+    } else {
+        AgentdTerminalPairV1::model_evaluation_profile()
+    };
     request.selected_bundle.components.heads = fixture::digest("constant-abstain");
     request.selected_artifact_digest = request.selected_bundle.components.heads;
     request
@@ -637,8 +675,33 @@ async fn exercise(scenario: Scenario) -> TestResult<()> {
             .await
             .is_err()
     );
-    let window = ports.begin_pair(left, right).await?;
-    let wrong_action = ports.begin_pair(("b-proposal", "abstain"), right).await?;
+    let window = if matches!(scenario, Scenario::Stable) {
+        let window = ports.begin_pair(left, right).await?;
+        let wrong = ports.begin_pair(("b-proposal", "abstain"), right).await?;
+        (window, Some(wrong))
+    } else {
+        let bytes = std::fs::read(ports.storage.path().join("candidate"))?;
+        let runs = [left.0, right.0];
+        assert!(ports.begin_pair(left, right).await.is_err());
+        assert!(ports.begin_models(None, runs, &bytes[1..]).await.is_err());
+        assert!(
+            ports
+                .begin_models(Some(&ports), runs, &bytes)
+                .await
+                .is_err()
+        );
+        assert!(
+            ports
+                .begin_models(None, [left.0, left.0], &bytes)
+                .await
+                .is_err()
+        );
+        let bound = ports.begin_models(None, runs, &bytes).await?;
+        let (a, b) = bound.actions();
+        assert_eq!((a.as_str(), b.as_str()), (candidate_action, "abstain"));
+        (bound, None)
+    };
+    let (window, wrong_action) = window;
     let b1 = trial(
         &mut host,
         &mut control,
@@ -651,9 +714,11 @@ async fn exercise(scenario: Scenario) -> TestResult<()> {
     let b2 = trial(&mut host, &mut control, &server, "b-parent", "abstain", key).await?;
     assert!(window.read_back(&b2, &b1).await.is_err());
     assert!(window.read_back(&b1, &b1).await.is_err());
-    assert!(wrong_action.read_back(&b1, &b2).await.is_err());
-    let late = ports.begin_pair(left, right).await?;
-    assert!(late.read_back(&b1, &b2).await.is_err());
+    if let Some(wrong_action) = wrong_action {
+        assert!(wrong_action.read_back(&b1, &b2).await.is_err());
+        let late = ports.begin_pair(left, right).await?;
+        assert!(late.read_back(&b1, &b2).await.is_err());
+    }
     let mut changed = b1.clone();
     changed.intent.outcome.value = Some(FixedQ32::from_raw(7));
     assert!(window.read_back(&changed, &b2).await.is_err());

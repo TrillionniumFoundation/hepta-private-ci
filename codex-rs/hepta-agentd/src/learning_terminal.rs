@@ -27,6 +27,10 @@ use crate::SignedDecisionReplayBindingV1;
 
 const INVALID: Error = Error::Binding("terminal learning operation");
 
+#[path = "learning_heads.rs"]
+mod heads;
+pub use heads::AgentdTerminalHeadV1;
+pub use heads::AgentdTerminalParentV1;
 #[path = "learning_pair.rs"]
 mod pair;
 pub use pair::AgentdTerminalPairV1;

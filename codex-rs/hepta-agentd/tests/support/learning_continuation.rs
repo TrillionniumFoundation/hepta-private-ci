@@ -168,9 +168,24 @@ pub(super) async fn second_round(
             (i64::from(hits) * FixedQ32::ONE.raw() + i64::from(count / 2)) / i64::from(count)
         );
     }
-    let window = ports
-        .begin_pair(("b2-proposal", proposal), ("b2-parent", parent_action))
-        .await?;
+    let window = if matches!(scenario, Scenario::Stable) {
+        ports
+            .begin_pair(("b2-proposal", proposal), ("b2-parent", parent_action))
+            .await?
+    } else {
+        let bytes = std::fs::read(ports.storage.path().join("candidate"))?;
+        let runs = ["b2-proposal", "b2-parent"];
+        let learned = selected != &done.request.selected_bundle;
+        let right = learned.then_some(previous);
+        let wrong = (!learned).then_some(previous);
+        assert!(ports.begin_models(wrong, runs, &bytes).await.is_err());
+        let swapped = std::fs::read(previous.storage.path().join("candidate"))?;
+        assert!(ports.begin_models(right, runs, &swapped).await.is_err());
+        let bound = ports.begin_models(right, runs, &bytes).await?;
+        let (a, b) = bound.actions();
+        assert_eq!((a.as_str(), b.as_str()), (proposal, parent_action));
+        bound
+    };
     let left = trial(
         host,
         control,

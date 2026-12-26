@@ -57,6 +57,30 @@ impl AgentdTerminalPairV1 {
         proposal: AgentdTerminalProbeV1,
         incumbent: AgentdTerminalProbeV1,
     ) -> Result<Self, Error> {
+        Self::bind(
+            terminal,
+            frozen,
+            profile,
+            proposal,
+            incumbent,
+            Digest32::of_bytes(b"paired-exact-score-strict-win-v1"),
+        )
+        .await
+    }
+
+    #[must_use]
+    pub fn actions(&self) -> (&StableId, &StableId) {
+        (&self.proposal.action, &self.incumbent.action)
+    }
+
+    pub(super) async fn bind(
+        terminal: &SharedTerminalRuntimeHandleV1,
+        frozen: &Snapshot,
+        profile: &TerminalCellProfileV1,
+        proposal: AgentdTerminalProbeV1,
+        incumbent: AgentdTerminalProbeV1,
+        expected: Digest32,
+    ) -> Result<Self, Error> {
         require_stage(frozen, Stage::Evaluation)?;
         let request = &frozen.request;
         let Observation::Training { candidate, .. } =
@@ -65,7 +89,7 @@ impl AgentdTerminalPairV1 {
             return Err(INVALID);
         };
         let lineage = candidate.training_lineage.as_ref().ok_or(INVALID)?;
-        if request.evaluation_profile != Digest32::of_bytes(b"paired-exact-score-strict-win-v1")
+        if request.evaluation_profile != expected
             || lineage.update_rule != terminal_fit_rule_v1(profile)?
             || profile.objective_digest != request.envelope.objective_digest
             || proposal.run == incumbent.run
