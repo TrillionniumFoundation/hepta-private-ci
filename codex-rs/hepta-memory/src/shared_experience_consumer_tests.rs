@@ -1116,4 +1116,245 @@ mod managed {
         managed.close().await;
         Ok(())
     }
+    #[tokio::test]
+    async fn managed_composed_replay_preserves_current_and_original_generation() -> TestResult {
+        let managed = Managed::new().await?;
+        let second = Fixture::new(/*owner*/ 2, /*count*/ 1).await?;
+        let fixture = &managed.fixture;
+        let current = managed.checkpoint.observed_current_receipt().await?;
+        let mutations = managed.peer.mutations.load(Ordering::SeqCst);
+        let result = crate::with_shared_replay_pair_v1(
+            &fixture.consumer,
+            [&fixture.purpose, &second.purpose],
+            [fixture.batch(), second.batch()],
+            budget(),
+            |left, right| -> Result<_, E> {
+                left.check_source_current(
+                    fixture.store.owner_agent_id(),
+                    fixture.uses[0].policy_id(),
+                )?;
+                right.check_current()?;
+                Ok((collect(left)?, collect(right)?))
+            },
+        )
+        .await?;
+        result.source_postcheck?;
+        let observed = result.outcome?;
+        assert_eq!(observed.0[0].0, fixture.uses[0]);
+        assert_eq!(observed.1[0].0, second.uses[0]);
+        assert_eq!(managed.peer.mutations.load(Ordering::SeqCst), mutations);
+        assert_eq!(managed.checkpoint.observed_current_receipt().await?, current);
+        assert!(!fixture.store.commit_gate.commit_allowed());
+        assert!(!fixture.store.commit_gate.is_fenced());
+
+        let entered = crate::with_shared_replay_pair_v1(
+            &fixture.consumer,
+            [&fixture.purpose, &second.purpose],
+            [fixture.batch(), second.batch()],
+            budget(),
+            |left, right| -> Result<_, E> {
+                left.check_current()?;
+                right.check_current()?;
+                drop(fixture.store.commit_gate.transition_attempt());
+                assert!(matches!(
+                    left.check_source_current(
+                        fixture.store.owner_agent_id(),
+                        fixture.uses[0].policy_id(),
+                    ),
+                    Err(E::Unavailable(_))
+                ));
+                right.check_source_current(
+                    second.store.owner_agent_id(),
+                    second.uses[0].policy_id(),
+                )?;
+                Ok("entered paired work is retained")
+            },
+        )
+        .await?;
+        assert_eq!(entered.outcome?, "entered paired work is retained");
+        assert!(matches!(entered.source_postcheck, Err(E::Unavailable(_))));
+        assert!(matches!(
+            crate::with_shared_replay_pair_v1(
+                &fixture.consumer,
+                [&fixture.purpose, &second.purpose],
+                [fixture.batch(), second.batch()],
+                budget(),
+                |_, _| panic!("fenced original pair entered again"),
+            )
+            .await,
+            Err(E::Unavailable(_))
+        ));
+        assert_eq!(managed.peer.mutations.load(Ordering::SeqCst), mutations);
+        second.store.close().await;
+        managed.close().await;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn managed_composed_origins_keep_metadata_separate_and_fenced() -> TestResult {
+        let mut managed = Managed::new().await?;
+        {
+            let fixture = &mut managed.fixture;
+            let purpose = SharedExperiencePurposeV1::Replay {
+                parameter_scope: "managed-original-source".into(),
+                artifact_consumer: fixture.store.owner_agent_id().clone(),
+            };
+            let original = &fixture.uses[0];
+            let usage = fixture
+                .store
+                .grant_shared_experience(
+                    &fixture.access,
+                    &SharedExperienceGrantV1 {
+                        memory_id: original.memory().id.memory_id.clone(),
+                        memory_revision: original.memory().id.revision,
+                        consumer: fixture.consumer.clone(),
+                        purpose: purpose.clone(),
+                        expires_at_unix_seconds: original.expires_at_unix_seconds(),
+                    },
+                    /*expected_revision*/ 0,
+                )
+                .await?;
+            fixture.purpose = purpose;
+            fixture.uses = vec![usage];
+        }
+        managed.writer.acknowledge_current().await?;
+        let fixture = &managed.fixture;
+        let current = managed.checkpoint.observed_current_receipt().await?;
+        let mutations = managed.peer.mutations.load(Ordering::SeqCst);
+        let snapshot = with_shared_replay_sources_v1(
+            &fixture.consumer,
+            &fixture.purpose,
+            &[fixture.batch()],
+            budget(),
+            SharedReplayConsumerEntryV1::snapshot_origin,
+        )
+        .await?;
+        snapshot.source_postcheck?;
+        let origin = snapshot.outcome?;
+        let second = Fixture::new(/*owner*/ 2, /*count*/ 1).await?;
+        let original = || crate::SharedOriginOwnerV1 {
+            store: &fixture.store,
+            access: &fixture.access,
+            origin: &origin,
+        };
+
+        let one = crate::with_current_shared_origin_metadata_v1(
+            &fixture.store,
+            &fixture.access,
+            &origin,
+            budget(),
+            |metadata| {
+                assert_eq!(metadata.origin(), &origin);
+                metadata.check_current()
+            },
+        )
+        .await?;
+        one.outcome?;
+        one.metadata_postcheck?;
+
+        let all = crate::with_current_shared_origins_metadata_v1(
+            &fixture.consumer,
+            &[original()],
+            budget(),
+            |metadata| {
+                metadata
+                    .iter()
+                    .try_for_each(crate::CurrentSharedOriginMetadataV1::check_current)
+            },
+        )
+        .await?;
+        all.outcome?;
+        for postcheck in all.metadata_postchecks {
+            postcheck?;
+        }
+        all.release_postcheck?;
+
+        let pair = crate::with_shared_origin_replay_pair_v1(
+            &second.consumer,
+            &second.purpose,
+            original(),
+            second.batch(),
+            budget(),
+            |metadata, replay| {
+                metadata.check_current()?;
+                replay.check_current()
+            },
+        )
+        .await?;
+        pair.outcome?;
+        pair.origin_postcheck?;
+        pair.replay_postcheck?;
+        pair.release_postcheck?;
+
+        let combined = crate::with_shared_origins_replay_v1(
+            &second.consumer,
+            &second.purpose,
+            &[original()],
+            second.batch(),
+            budget(),
+            |metadata, replay| {
+                metadata[0].check_current()?;
+                replay.check_current()
+            },
+        )
+        .await?;
+        combined.outcome?;
+        for postcheck in combined.origin_postchecks {
+            postcheck?;
+        }
+        combined.replay_postcheck?;
+        combined.release_postcheck?;
+        assert_eq!(managed.peer.mutations.load(Ordering::SeqCst), mutations);
+        assert_eq!(managed.checkpoint.observed_current_receipt().await?, current);
+        assert!(!fixture.store.commit_gate.commit_allowed());
+        assert!(!fixture.store.commit_gate.is_fenced());
+
+        let entered = crate::with_shared_origins_replay_v1(
+            &second.consumer,
+            &second.purpose,
+            &[original()],
+            second.batch(),
+            budget(),
+            |metadata, replay| -> Result<_, E> {
+                metadata[0].check_current()?;
+                replay.check_current()?;
+                drop(fixture.store.commit_gate.transition_attempt());
+                assert!(matches!(
+                    metadata[0].check_current(),
+                    Err(E::Unavailable(_))
+                ));
+                replay.check_current()?;
+                Ok("entered origin and Replay work is retained")
+            },
+        )
+        .await?;
+        assert_eq!(entered.outcome?, "entered origin and Replay work is retained");
+        assert_eq!(entered.origin_postchecks.len(), 1);
+        assert!(matches!(
+            entered.origin_postchecks.first(),
+            Some(Err(E::Unavailable(_)))
+        ));
+        entered.replay_postcheck?;
+        entered.release_postcheck?;
+        assert!(matches!(
+            crate::with_current_shared_origin_metadata_v1(
+                &fixture.store,
+                &fixture.access,
+                &origin,
+                budget(),
+                |_| panic!("fenced historical metadata entered again"),
+            )
+            .await,
+            Err(E::Unavailable(_))
+        ));
+        assert_eq!(managed.peer.mutations.load(Ordering::SeqCst), mutations);
+        second.store.close().await;
+        managed.close().await;
+        Ok(())
+    }
+
 }
+
+#[cfg(unix)]
+#[path = "shared_experience_consumer_pair_tests.rs"]
+mod paired;

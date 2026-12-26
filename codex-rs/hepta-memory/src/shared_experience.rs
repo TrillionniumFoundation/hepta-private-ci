@@ -24,6 +24,13 @@ use crate::StableMemoryId;
 use crate::cognitive_store::unavailable;
 use crate::framing::frame_part;
 
+#[path = "shared_experience_origin.rs"]
+mod origin;
+pub use origin::CurrentSharedOriginMetadataV1;
+pub use origin::SharedOriginMetadataOutcomeV1;
+pub use origin::SharedReplayOriginV1;
+pub use origin::with_current_shared_origin_metadata_v1;
+
 #[path = "shared_experience_consumer.rs"]
 mod consumer;
 pub use consumer::SharedReplayConsumerBudgetV1;
@@ -32,6 +39,23 @@ pub use consumer::SharedReplayConsumerOutcomeV1;
 pub use consumer::SharedReplayOwnerV1;
 pub use consumer::SharedReplaySourceEvidenceV1;
 pub use consumer::with_shared_replay_sources_v1;
+
+#[cfg(unix)]
+pub use consumer::SharedOriginOwnerV1;
+#[cfg(unix)]
+pub use consumer::SharedOriginReplayOutcomeV1;
+#[cfg(unix)]
+pub use consumer::SharedOriginsReplayOutcomeV1;
+#[cfg(unix)]
+pub use consumer::with_shared_origin_replay_pair_v1;
+#[cfg(unix)]
+pub use consumer::with_shared_origins_replay_v1;
+#[cfg(unix)]
+pub use consumer::with_shared_replay_pair_v1;
+#[cfg(unix)]
+pub use origin::SharedOriginsMetadataOutcomeV1;
+#[cfg(unix)]
+pub use origin::with_current_shared_origins_metadata_v1;
 
 const MAX_POLICY_IDENTITIES: i64 = 4096;
 const MAX_POLICY_REVISIONS: i64 = 1024;
