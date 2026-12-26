@@ -2,7 +2,34 @@
 
 **可以把生成建模为从初值出发、受信息和资源约束的随机控制过程。** 当前证据支持在小型、有限菜单上联合优化内容和交付。还没有证明这种训练能普遍胜过监督训练，或 Hepta 的物理演化优于参数量接近的直接循环。对真实请求，优先保住随时可交付的初稿，再判断一次新增观测或局部修订能带来多少净收益。
 
-## 已经跑通的最小闭环
+## 从训练到下一任务，怎样判断是否值得采用
+
+**建议保留强监督生成器，把额外观测和局部改写交给可单独替换的控制器。** 先按题型配置预算，允许付费后在不同输出头间改选。控制器、生成权重、定价数据和效用偏好应各有自己的对照。仅凭整套系统相对立即停止的分数，无法确定哪一个环节带来了提升。
+
+GRID 的输入包括文字问题、前 0.8 秒声音、视频和同一录制中的静帧。每条交付由接收器解码为一句含目标词的文字、32×32 静帧、0.6 秒单声道 PCM 和 15 帧小视频。文字只有两种问法，每种四个可答词。图像与视频有关联，音频分衡量频带误差。尚未验证独立任意图文、语音可懂度或开放词汇长视频生成。所有人物重抽都把一个人的题目放在一起，同 12 人换录制不能当作新增独立用户。
+
+| 要区分的作用 | 实证结果 | 可核对记录 |
+|---|---|---|
+| 付费观测的分配 | 首批将声音给颜色题，J 比立即交付高 0.002026，比同总额均匀购买高 0.001037。固定题型规则就得到相同分派 | [方案](grid/TRIAL_ZH.md)、[主结果](grid/evaluation/RESULTS_ZH.md)、[真实服务](grid/evaluation/LIVE_ZH.md) |
+| 递归训练与强监督 | 相同初值、相同分派时，递归版本两批分别低约 0.000051、0.000095。384 次训练更新中，按硬选词复算有 95 次下降 | [跨机重训](grid/training/ENDPOINTS_ZH.md)、[复测](grid/revision/RESULTS_ZH.md)、[交付](grid/revision/DELIVERY_ZH.md) |
+| 编辑文字末层 | 改动 520 个参数的普通拟合已获得大部分增益，递归加权相对它低 0.00000303。缺失录制会影响有些判定 | [增益拆分](grid/credit/RESULTS_ZH.md)、[缺失界](grid/credit/MISSING_ZH.md)、[实付](grid/credit/SERVICE_ZH.md) |
+| 训练后是否真的使用 | 隔离宿主在 B 上选出 3 个普通再拟合，另 3 个递归加权候选保留父模型。六条均恢复并用于 C。C 上获选者与父模型各答对 430、433 次，共同分母 576 | [宿主](grid/iteration/HOST_ZH.md)、[独立 B](grid/iteration/EXAM_ZH.md)、[C 与签名复核](grid/iteration/RESULTS_ZH.md)、[选择敏感性](grid/iteration/SENSITIVITY_ZH.md) |
+| 新任务 A 的边际贡献 | 与只用历史重新拟合相比，加入 A 的两项估计均未通过。历史再拟合的全部改善不能归给新经验 | [第五批成对复核](grid/feedback2/EFFECT_ZH.md) |
+| 购买后多看一个信号 | 第五批联合信号没胜过单独参考词变化。第六批 D 较强静态 S 高 0.000094，区间仍跨零。换历史估价产生的变化更大 | [可见历史与联合求解](grid/feedback2/METHOD_ZH.md)、[第五批](grid/feedback2/RESULTS_ZH.md)、[第六批](grid/feedback2/REPEAT_ZH.md)、[分支支持](grid/feedback2/GUARD_ZH.md) |
+| 风险偏好会不会改变动作 | 合并估价时，全部 24 个问题在二次风险强度 0 到 2 上可以保持原选择。一般递增凹偏好中，11 个问题无需限制边际比率。另有可构造的严格改进 | [二次区间](grid/feedback2/QUADRATIC_ZH.md)、[精确边际界](grid/feedback2/MARGINALS_ZH.md)、[替代偏好](grid/feedback2/RAMP_FIT_ZH.md) |
+
+列中 J 差只在同一行约定的任务和费用下相减。第一批只对新增观测收费。后续控制实验对购买和修改均收费，单题最多两份，购买失败仍付费并停止。字母 S 在文字训练表示普通再拟合，在控制器比较表示静态分派。查看[单独复算入口](grid/feedback2/PORTABLE_ZH.md)即可在没有原媒体的环境里复核按人重抽和筛选。
+
+## HIA 已经承担的工作
+
+- [源码重建](grid/native/REBUILD_ZH.md)和[双信号分派](grid/feedback2/HIA_ZH.md)覆盖规则编号、余额、到货、失败、后续动作与停止。443,016 个枚举输入都与独立解释相符。限额下的 16 客户端小试只包含普通短请求。
+- [文字区间门](grid/credit/WORDS_ZH.md)允许在无法区分时回退。单样本含打包的中位耗时 9.464 微秒，NumPy 为 1.636 微秒。看重的是可核查的边界，当前[实测](grid/credit/COST_ZH.md)不支持以此替换批量数值实现来提速。
+- [第五批](grid/feedback2/LIVE_ZH.md)与[第六批](grid/feedback2/REPEAT_LIVE_ZH.md)真实交付分别为 36,600 和 27,450 条。每次只走一条付费路径，冷读没有新增扣费或渲染。神经训练、媒体编码、账本事务与服务凭据仍有宿主依赖。
+- [独立供应进程与第二笔支付](grid/feedback2/SETTLEMENT_ZH.md)测试提交前后退出、回复丢失和并发重试。两个本地数据库各自保存提交，恢复后 112 个文件均与正常路径相符。
+
+[阅读清单](reading_index_v1.json)给出截至 [8c22e271](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8c22e2717d5802cfe1a673a6fc532e4dd6d57747) 的 102 项入口文件版本，含 101 份说明和一个复核程序。全部从远端按提交回读并核验 Git 对象标识，共 411,184 字节。后续结果按各自提交单列。
+
+## 初值、字节分配与早期闭环
 
 文字指令、声音、静帧和视频变化共同初始化八个边界。视觉内容和物理状态可以在固定的 64 字节里共同定价。真实录制上的[初值试验](continuation/RESULTS_ZH.md)说明，可见参考图带来相当大的影响。[相同预算](continuation/memory/RESULTS_ZH.md)下粗糙编码会在同一套背景上失去优势。用[整数位数分配](continuation/memory/rate/RESULTS_ZH.md)和[有偿格式选择](continuation/memory/hybrid/RESULTS_ZH.md)及[机会损失界](continuation/memory/hybrid/bound/RESULTS_ZH.md)后，相对把 64 字节全给八个边界的对照，IEO 和 RAVDESS 的 J 分别增加 0.013795、0.014733。这两套演员已在其他问题上使用过。
 
@@ -56,10 +83,10 @@
 
 1. 保留强监督初稿和逐项交付义务。先部署于可逆的研究通道，用相同文件、相同费用定义和独立评价判断改动。核对内容不变时节省的真实计算与仅减少的计费格数。
 2. 将 HIA 用于可独立检查的计算和调度，保留主机持有预算、可见性和最终交付责任。紧凑的分派程序可以先于模型执行。原生验证仍需绑定输入语义、机器码和模型树清单。HIA 不自动解决分布变化、训练梯度或概率校准。
-3. 分开检查连续代理、实际文件、模型采用和恢复后使用。现有[组件边界](recourse/scope/SCOPE_ZH.md)不能直接把整套生成器更新当成可采纳的单组件更新。普通任务的独立评估、正确拒绝、冷恢复、并发时限和开放词汇长序列质量尚需独立证据。
+3. 分开检查连续代理、实际文件、模型采用和恢复后使用。现有[组件边界](recourse/scope/SCOPE_ZH.md)不能直接把整套生成器更新当成可采纳的单组件更新。隔离研究宿主已有评估、拒绝、采用和冷恢复记录。生产 Agentd 的身份、普通任务接入、独立授权、跨机持久性与开放词汇长序列质量仍待验证。
 
 ## 较早试验与增量审计
 
 - [确定性修复](DOMINANCE_ZH.md)、[RAVDESS](speech/RESULTS_ZH.md)、[共享生成器](content/shared/RESULTS_ZH.md)、[两句 CREMA-D](external/RESULTS_ZH.md)和[端到端更新](envelope/RESULTS_ZH.md)说明哪些改进未能迁移。
 - [合成动态控制](allocation_tree/GUARDED_ZH.md)、[T4 上的组合试验](allocation_tree/COLAB_ZH.md)、[信息分区](formation/RESULTS_ZH.md)和[有限混合](recourse/mixture/PRIVATE_ZH.md)用于分离信息时机、费用与随机化。
-- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)、[WSP 20](recourse/MAIN20_ZH.md)、[WSP 21](recourse/MAIN21_ZH.md)、[WSP 22](recourse/MAIN22_ZH.md)、[WSP 23](recourse/MAIN23_ZH.md)、[WSP 24](recourse/MAIN24_ZH.md)、[WSP 25](recourse/MAIN25_ZH.md)和[WSP 26](recourse/MAIN26_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
+- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)、[WSP 20](recourse/MAIN20_ZH.md)、[WSP 21](recourse/MAIN21_ZH.md)、[WSP 22](recourse/MAIN22_ZH.md)、[WSP 23](recourse/MAIN23_ZH.md)、[WSP 24](recourse/MAIN24_ZH.md)、[WSP 25](recourse/MAIN25_ZH.md)、[WSP 26](recourse/MAIN26_ZH.md)、[10:48 分支内容快照](HEADS_1048_ZH.md)、[两批主线增量](recourse/MAIN_1558_ZH.md)和[20:25 分支复查](recourse/HEADS_2025_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
