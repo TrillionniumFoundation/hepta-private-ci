@@ -1,0 +1,3451 @@
+{
+  "streams": {
+    "claude": {
+      "512": {
+        "combined": {
+          "events": 950,
+          "first_ns": 355845910,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 140221759,
+              "logical": 296,
+              "syscw": 1498,
+              "tx": 148,
+              "wchar": 389192
+            },
+            "E0": {
+              "count": 16,
+              "cpu": 2647423,
+              "logical": 32,
+              "syscw": 160,
+              "tx": 16,
+              "wchar": 41408
+            },
+            "E0K": {
+              "count": 10,
+              "cpu": 4659352,
+              "logical": 4506,
+              "syscw": 272,
+              "tx": 10,
+              "wchar": 69240
+            },
+            "E1": {
+              "count": 95,
+              "cpu": 64836684,
+              "logical": 478,
+              "syscw": 2280,
+              "tx": 190,
+              "wchar": 589760
+            },
+            "E1K": {
+              "count": 27,
+              "cpu": 23102080,
+              "logical": 12231,
+              "syscw": 999,
+              "tx": 54,
+              "wchar": 255888
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 628674,
+              "logical": 62,
+              "syscw": 24,
+              "tx": 2,
+              "wchar": 6208
+            },
+            "M1": {
+              "count": 948,
+              "cpu": 629724523,
+              "logical": 5688,
+              "syscw": 22762,
+              "tx": 1896,
+              "wchar": 5888272
+            },
+            "M2": {
+              "count": 2,
+              "cpu": 1563063,
+              "logical": 18,
+              "syscw": 68,
+              "tx": 6,
+              "wchar": 17592
+            },
+            "R0": {
+              "count": 904,
+              "cpu": 232518795,
+              "logical": 2712,
+              "syscw": 9209,
+              "tx": 904,
+              "wchar": 2397632
+            },
+            "R1": {
+              "count": 46,
+              "cpu": 31777173,
+              "logical": 281,
+              "syscw": 1110,
+              "tx": 92,
+              "wchar": 287624
+            }
+          },
+          "inputs": 2197,
+          "restart_ns": {
+            "64": 191907744,
+            "127": 225442514,
+            "148": 212340593
+          },
+          "retained": {
+            "checkpoint": 466,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 184,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 5,
+                "journal_mode": "delete",
+                "longest": 550,
+                "overflow": 1,
+                "page_count": 12,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 160,
+            "reader_bytes": 2560,
+            "retained": 8704,
+            "sender_bytes": 6144,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 4948078,
+            "syscw": 191,
+            "wchar": 52248,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 170,
+          "work": {
+            "reader": {
+              "ack": 3422,
+              "cancelled_write_bytes": 0,
+              "columns": 648,
+              "commits": 1121,
+              "cpu": 581062149,
+              "db_syscw": 11210,
+              "db_wchar": 2901148,
+              "head": 19205,
+              "logical": 34299,
+              "methods": 2832,
+              "reports": 8840,
+              "syscw": 12331,
+              "transactions": 1121,
+              "wchar": 2907925,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 3422,
+              "cancelled_write_bytes": 0,
+              "cpu": 1131679526,
+              "db_syscw": 38382,
+              "db_wchar": 9942816,
+              "intents": 6301,
+              "logical": 26304,
+              "retry_cpu": 173177,
+              "snapshot_size": 16581,
+              "snapshots": 37,
+              "syscw": 41711,
+              "transactions": 3318,
+              "wall": 1895247251,
+              "wchar": 10017921,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 109
+        },
+        "separate": {
+          "events": 950,
+          "first_ns": 181100142,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 56849919,
+              "logical": 296,
+              "syscw": 2978,
+              "tx": 296,
+              "wchar": 772216
+            },
+            "E0": {
+              "count": 16,
+              "cpu": 6316126,
+              "logical": 32,
+              "syscw": 320,
+              "tx": 32,
+              "wchar": 82816
+            },
+            "E0K": {
+              "count": 10,
+              "cpu": 6244397,
+              "logical": 4506,
+              "syscw": 372,
+              "tx": 20,
+              "wchar": 95120
+            },
+            "E1": {
+              "count": 95,
+              "cpu": 66085959,
+              "logical": 478,
+              "syscw": 2850,
+              "tx": 285,
+              "wchar": 737580
+            },
+            "E1K": {
+              "count": 27,
+              "cpu": 29462226,
+              "logical": 12231,
+              "syscw": 1266,
+              "tx": 81,
+              "wchar": 325244
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 999485,
+              "logical": 62,
+              "syscw": 30,
+              "tx": 3,
+              "wchar": 7764
+            },
+            "M1": {
+              "count": 948,
+              "cpu": 789512863,
+              "logical": 5688,
+              "syscw": 28450,
+              "tx": 2844,
+              "wchar": 7363360
+            },
+            "M2": {
+              "count": 2,
+              "cpu": 1987974,
+              "logical": 18,
+              "syscw": 80,
+              "tx": 8,
+              "wchar": 20704
+            },
+            "R0": {
+              "count": 904,
+              "cpu": 409181230,
+              "logical": 2712,
+              "syscw": 18249,
+              "tx": 1808,
+              "wchar": 4737184
+            },
+            "R1": {
+              "count": 46,
+              "cpu": 50613051,
+              "logical": 281,
+              "syscw": 1386,
+              "tx": 138,
+              "wchar": 359200
+            }
+          },
+          "inputs": 2197,
+          "restart_ns": {
+            "64": 201554947,
+            "127": 262158156,
+            "148": 209360001
+          },
+          "retained": {
+            "checkpoint": 466,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 184,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 5,
+                "journal_mode": "delete",
+                "longest": 550,
+                "overflow": 1,
+                "page_count": 12,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 160,
+            "reader_bytes": 2560,
+            "retained": 8704,
+            "sender_bytes": 6144,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 7850968,
+            "syscw": 191,
+            "wchar": 52248,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 170,
+          "work": {
+            "reader": {
+              "ack": 3422,
+              "cancelled_write_bytes": 0,
+              "columns": 648,
+              "commits": 1121,
+              "cpu": 612395696,
+              "db_syscw": 11210,
+              "db_wchar": 2901148,
+              "head": 19205,
+              "logical": 34299,
+              "methods": 2832,
+              "reports": 8840,
+              "syscw": 12331,
+              "transactions": 1121,
+              "wchar": 2907925,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 3422,
+              "cancelled_write_bytes": 0,
+              "cpu": 1417253230,
+              "db_syscw": 55981,
+              "db_wchar": 14501188,
+              "intents": 6301,
+              "logical": 26304,
+              "retry_cpu": 90415,
+              "snapshot_size": 16581,
+              "snapshots": 37,
+              "syscw": 59310,
+              "transactions": 5515,
+              "wall": 2326305114,
+              "wchar": 14576293,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 109
+        }
+      },
+      "4096": {
+        "combined": {
+          "events": 950,
+          "first_ns": 284956922,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 36738012,
+              "logical": 296,
+              "syscw": 1480,
+              "tx": 148,
+              "wchar": 2504752
+            },
+            "E0": {
+              "count": 16,
+              "cpu": 3030605,
+              "logical": 32,
+              "syscw": 160,
+              "tx": 16,
+              "wchar": 270784
+            },
+            "E0K": {
+              "count": 10,
+              "cpu": 3817312,
+              "logical": 4506,
+              "syscw": 180,
+              "tx": 10,
+              "wchar": 333240
+            },
+            "E1": {
+              "count": 95,
+              "cpu": 59446314,
+              "logical": 478,
+              "syscw": 2280,
+              "tx": 190,
+              "wchar": 3994560
+            },
+            "E1K": {
+              "count": 27,
+              "cpu": 27699676,
+              "logical": 12231,
+              "syscw": 756,
+              "tx": 54,
+              "wchar": 1356696
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 835402,
+              "logical": 62,
+              "syscw": 24,
+              "tx": 2,
+              "wchar": 42048
+            },
+            "M1": {
+              "count": 948,
+              "cpu": 626865728,
+              "logical": 5688,
+              "syscw": 22752,
+              "tx": 1896,
+              "wchar": 39861504
+            },
+            "M2": {
+              "count": 2,
+              "cpu": 2037047,
+              "logical": 18,
+              "syscw": 68,
+              "tx": 6,
+              "wchar": 117944
+            },
+            "R0": {
+              "count": 904,
+              "cpu": 293449849,
+              "logical": 2712,
+              "syscw": 9040,
+              "tx": 904,
+              "wchar": 15299296
+            },
+            "R1": {
+              "count": 46,
+              "cpu": 32343817,
+              "logical": 281,
+              "syscw": 1104,
+              "tx": 92,
+              "wchar": 1934208
+            }
+          },
+          "inputs": 2197,
+          "restart_ns": {
+            "64": 261331788,
+            "127": 256521616,
+            "148": 325939760
+          },
+          "retained": {
+            "checkpoint": 466,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 184,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 550,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 160,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 4401908,
+            "syscw": 149,
+            "wchar": 245192,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 170,
+          "work": {
+            "reader": {
+              "ack": 3422,
+              "cancelled_write_bytes": 0,
+              "columns": 648,
+              "commits": 1121,
+              "cpu": 591328302,
+              "db_syscw": 11210,
+              "db_wchar": 18971804,
+              "head": 19205,
+              "logical": 34299,
+              "methods": 2832,
+              "reports": 8840,
+              "syscw": 12331,
+              "transactions": 1121,
+              "wchar": 18978581,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 3422,
+              "cancelled_write_bytes": 0,
+              "cpu": 1086263762,
+              "db_syscw": 37844,
+              "db_wchar": 65715032,
+              "intents": 6301,
+              "logical": 26304,
+              "retry_cpu": 110534,
+              "snapshot_size": 16581,
+              "snapshots": 37,
+              "syscw": 41173,
+              "transactions": 3318,
+              "wall": 1804131382,
+              "wchar": 65790137,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 109
+        },
+        "separate": {
+          "events": 950,
+          "first_ns": 206913250,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 64007759,
+              "logical": 296,
+              "syscw": 2960,
+              "tx": 296,
+              "wchar": 5009504
+            },
+            "E0": {
+              "count": 16,
+              "cpu": 14022276,
+              "logical": 32,
+              "syscw": 320,
+              "tx": 32,
+              "wchar": 541568
+            },
+            "E0K": {
+              "count": 10,
+              "cpu": 5896047,
+              "logical": 4506,
+              "syscw": 280,
+              "tx": 20,
+              "wchar": 502480
+            },
+            "E1": {
+              "count": 95,
+              "cpu": 89397437,
+              "logical": 478,
+              "syscw": 2850,
+              "tx": 285,
+              "wchar": 4823340
+            },
+            "E1K": {
+              "count": 27,
+              "cpu": 31250268,
+              "logical": 12231,
+              "syscw": 1026,
+              "tx": 81,
+              "wchar": 1813644
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 1151251,
+              "logical": 62,
+              "syscw": 30,
+              "tx": 3,
+              "wchar": 50772
+            },
+            "M1": {
+              "count": 948,
+              "cpu": 920865445,
+              "logical": 5688,
+              "syscw": 28440,
+              "tx": 2844,
+              "wchar": 48131856
+            },
+            "M2": {
+              "count": 2,
+              "cpu": 2600284,
+              "logical": 18,
+              "syscw": 80,
+              "tx": 8,
+              "wchar": 135392
+            },
+            "R0": {
+              "count": 904,
+              "cpu": 440925893,
+              "logical": 2712,
+              "syscw": 18080,
+              "tx": 1808,
+              "wchar": 30598592
+            },
+            "R1": {
+              "count": 46,
+              "cpu": 56720900,
+              "logical": 281,
+              "syscw": 1380,
+              "tx": 138,
+              "wchar": 2335512
+            }
+          },
+          "inputs": 2197,
+          "restart_ns": {
+            "64": 261516856,
+            "127": 409171611,
+            "148": 230239333
+          },
+          "retained": {
+            "checkpoint": 466,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 184,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 550,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 160,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 8045317,
+            "syscw": 149,
+            "wchar": 245192,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 170,
+          "work": {
+            "reader": {
+              "ack": 3422,
+              "cancelled_write_bytes": 0,
+              "columns": 648,
+              "commits": 1121,
+              "cpu": 797582092,
+              "db_syscw": 11210,
+              "db_wchar": 18971804,
+              "head": 19205,
+              "logical": 34299,
+              "methods": 2832,
+              "reports": 8840,
+              "syscw": 12331,
+              "transactions": 1121,
+              "wchar": 18978581,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 3422,
+              "cancelled_write_bytes": 0,
+              "cpu": 1626837560,
+              "db_syscw": 55446,
+              "db_wchar": 93942660,
+              "intents": 6301,
+              "logical": 26304,
+              "retry_cpu": 129672,
+              "snapshot_size": 16581,
+              "snapshots": 37,
+              "syscw": 58775,
+              "transactions": 5515,
+              "wall": 2665897733,
+              "wchar": 94017765,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 109
+        }
+      }
+    },
+    "gpt": {
+      "512": {
+        "combined": {
+          "events": 893,
+          "first_ns": 197022911,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 30300867,
+              "logical": 296,
+              "syscw": 1516,
+              "tx": 148,
+              "wchar": 395360
+            },
+            "E0": {
+              "count": 12,
+              "cpu": 2248653,
+              "logical": 24,
+              "syscw": 120,
+              "tx": 12,
+              "wchar": 31056
+            },
+            "E0K": {
+              "count": 5,
+              "cpu": 3176168,
+              "logical": 2313,
+              "syscw": 130,
+              "tx": 5,
+              "wchar": 33580
+            },
+            "E1": {
+              "count": 99,
+              "cpu": 54413635,
+              "logical": 499,
+              "syscw": 2376,
+              "tx": 198,
+              "wchar": 614592
+            },
+            "E1K": {
+              "count": 32,
+              "cpu": 27317334,
+              "logical": 15153,
+              "syscw": 1146,
+              "tx": 64,
+              "wchar": 296688
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 468346,
+              "logical": 62,
+              "syscw": 24,
+              "tx": 2,
+              "wchar": 6208
+            },
+            "M1": {
+              "count": 819,
+              "cpu": 464769123,
+              "logical": 4968,
+              "syscw": 19674,
+              "tx": 1638,
+              "wchar": 5090520
+            },
+            "M2": {
+              "count": 52,
+              "cpu": 41680821,
+              "logical": 491,
+              "syscw": 1774,
+              "tx": 156,
+              "wchar": 459448
+            },
+            "R0": {
+              "count": 852,
+              "cpu": 204607527,
+              "logical": 2578,
+              "syscw": 8618,
+              "tx": 852,
+              "wchar": 2238896
+            },
+            "R1": {
+              "count": 19,
+              "cpu": 9668175,
+              "logical": 119,
+              "syscw": 462,
+              "tx": 38,
+              "wchar": 120008
+            }
+          },
+          "inputs": 2039,
+          "restart_ns": {
+            "64": 188443740,
+            "127": 365120946,
+            "148": 190512699
+          },
+          "retained": {
+            "checkpoint": 485,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 198,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 6,
+                "journal_mode": "delete",
+                "longest": 569,
+                "overflow": 1,
+                "page_count": 13,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 174,
+            "reader_bytes": 2560,
+            "retained": 9216,
+            "sender_bytes": 6656,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 4774328,
+            "syscw": 191,
+            "wchar": 52248,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 202,
+          "work": {
+            "reader": {
+              "ack": 3318,
+              "cancelled_write_bytes": 0,
+              "columns": 609,
+              "commits": 1074,
+              "cpu": 480857992,
+              "db_syscw": 10740,
+              "db_wchar": 2779512,
+              "head": 17840,
+              "logical": 37414,
+              "methods": 5752,
+              "reports": 10504,
+              "syscw": 11814,
+              "transactions": 1074,
+              "wchar": 2786013,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 3318,
+              "cancelled_write_bytes": 0,
+              "cpu": 838650649,
+              "db_syscw": 35840,
+              "db_wchar": 9286356,
+              "intents": 5893,
+              "logical": 26503,
+              "retry_cpu": 119238,
+              "snapshot_size": 17292,
+              "snapshots": 37,
+              "syscw": 38964,
+              "transactions": 3113,
+              "wall": 1429619564,
+              "wchar": 9356462,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 160
+        },
+        "separate": {
+          "events": 893,
+          "first_ns": 210524419,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 43215239,
+              "logical": 296,
+              "syscw": 2996,
+              "tx": 296,
+              "wchar": 778384
+            },
+            "E0": {
+              "count": 12,
+              "cpu": 3784731,
+              "logical": 24,
+              "syscw": 240,
+              "tx": 24,
+              "wchar": 62112
+            },
+            "E0K": {
+              "count": 5,
+              "cpu": 7356060,
+              "logical": 2313,
+              "syscw": 180,
+              "tx": 10,
+              "wchar": 46520
+            },
+            "E1": {
+              "count": 99,
+              "cpu": 57328096,
+              "logical": 499,
+              "syscw": 2970,
+              "tx": 297,
+              "wchar": 768636
+            },
+            "E1K": {
+              "count": 32,
+              "cpu": 31057094,
+              "logical": 15153,
+              "syscw": 1469,
+              "tx": 96,
+              "wchar": 381040
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 1186353,
+              "logical": 62,
+              "syscw": 30,
+              "tx": 3,
+              "wchar": 7764
+            },
+            "M1": {
+              "count": 819,
+              "cpu": 633789256,
+              "logical": 4968,
+              "syscw": 24588,
+              "tx": 2457,
+              "wchar": 6364884
+            },
+            "M2": {
+              "count": 52,
+              "cpu": 56929699,
+              "logical": 491,
+              "syscw": 2086,
+              "tx": 208,
+              "wchar": 540360
+            },
+            "R0": {
+              "count": 852,
+              "cpu": 399154918,
+              "logical": 2578,
+              "syscw": 17138,
+              "tx": 1704,
+              "wchar": 4443872
+            },
+            "R1": {
+              "count": 19,
+              "cpu": 15296949,
+              "logical": 119,
+              "syscw": 576,
+              "tx": 57,
+              "wchar": 149572
+            }
+          },
+          "inputs": 2039,
+          "restart_ns": {
+            "64": 347619653,
+            "127": 231681723,
+            "148": 264612852
+          },
+          "retained": {
+            "checkpoint": 485,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 198,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 6,
+                "journal_mode": "delete",
+                "longest": 569,
+                "overflow": 1,
+                "page_count": 13,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 174,
+            "reader_bytes": 2560,
+            "retained": 9216,
+            "sender_bytes": 6656,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 10980995,
+            "syscw": 191,
+            "wchar": 52248,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 202,
+          "work": {
+            "reader": {
+              "ack": 3318,
+              "cancelled_write_bytes": 0,
+              "columns": 609,
+              "commits": 1074,
+              "cpu": 527311621,
+              "db_syscw": 10740,
+              "db_wchar": 2779512,
+              "head": 17840,
+              "logical": 37414,
+              "methods": 5752,
+              "reports": 10504,
+              "syscw": 11814,
+              "transactions": 1074,
+              "wchar": 2786013,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 3318,
+              "cancelled_write_bytes": 0,
+              "cpu": 1249098395,
+              "db_syscw": 52273,
+              "db_wchar": 13543144,
+              "intents": 5893,
+              "logical": 26503,
+              "retry_cpu": 111495,
+              "snapshot_size": 17292,
+              "snapshots": 37,
+              "syscw": 55397,
+              "transactions": 5152,
+              "wall": 1902328816,
+              "wchar": 13613250,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 160
+        }
+      },
+      "4096": {
+        "combined": {
+          "events": 893,
+          "first_ns": 233047631,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 32113554,
+              "logical": 296,
+              "syscw": 1480,
+              "tx": 148,
+              "wchar": 2504752
+            },
+            "E0": {
+              "count": 12,
+              "cpu": 2468928,
+              "logical": 24,
+              "syscw": 120,
+              "tx": 12,
+              "wchar": 203088
+            },
+            "E0K": {
+              "count": 5,
+              "cpu": 2136555,
+              "logical": 2313,
+              "syscw": 90,
+              "tx": 5,
+              "wchar": 166620
+            },
+            "E1": {
+              "count": 99,
+              "cpu": 67785644,
+              "logical": 499,
+              "syscw": 2376,
+              "tx": 198,
+              "wchar": 4162752
+            },
+            "E1K": {
+              "count": 32,
+              "cpu": 28329317,
+              "logical": 15153,
+              "syscw": 896,
+              "tx": 64,
+              "wchar": 1607936
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 2131106,
+              "logical": 62,
+              "syscw": 24,
+              "tx": 2,
+              "wchar": 42048
+            },
+            "M1": {
+              "count": 819,
+              "cpu": 433401137,
+              "logical": 4968,
+              "syscw": 19656,
+              "tx": 1638,
+              "wchar": 34437312
+            },
+            "M2": {
+              "count": 52,
+              "cpu": 46529400,
+              "logical": 491,
+              "syscw": 1768,
+              "tx": 156,
+              "wchar": 3066544
+            },
+            "R0": {
+              "count": 852,
+              "cpu": 216328186,
+              "logical": 2578,
+              "syscw": 8520,
+              "tx": 852,
+              "wchar": 14419248
+            },
+            "R1": {
+              "count": 19,
+              "cpu": 10595769,
+              "logical": 119,
+              "syscw": 456,
+              "tx": 38,
+              "wchar": 798912
+            }
+          },
+          "inputs": 2039,
+          "restart_ns": {
+            "64": 362938440,
+            "127": 247036964,
+            "148": 208002013
+          },
+          "retained": {
+            "checkpoint": 485,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 198,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 569,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 174,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 3530296,
+            "syscw": 149,
+            "wchar": 245192,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 202,
+          "work": {
+            "reader": {
+              "ack": 3318,
+              "cancelled_write_bytes": 0,
+              "columns": 609,
+              "commits": 1074,
+              "cpu": 471328314,
+              "db_syscw": 10740,
+              "db_wchar": 18176376,
+              "head": 17840,
+              "logical": 37414,
+              "methods": 5752,
+              "reports": 10504,
+              "syscw": 11814,
+              "transactions": 1074,
+              "wchar": 18182877,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 3318,
+              "cancelled_write_bytes": 0,
+              "cpu": 841819596,
+              "db_syscw": 35386,
+              "db_wchar": 61409212,
+              "intents": 5893,
+              "logical": 26503,
+              "retry_cpu": 149552,
+              "snapshot_size": 17292,
+              "snapshots": 37,
+              "syscw": 38510,
+              "transactions": 3113,
+              "wall": 1437048812,
+              "wchar": 61479318,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 160
+        },
+        "separate": {
+          "events": 893,
+          "first_ns": 185011247,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 58345787,
+              "logical": 296,
+              "syscw": 2960,
+              "tx": 296,
+              "wchar": 5009504
+            },
+            "E0": {
+              "count": 12,
+              "cpu": 3362319,
+              "logical": 24,
+              "syscw": 240,
+              "tx": 24,
+              "wchar": 406176
+            },
+            "E0K": {
+              "count": 5,
+              "cpu": 2507866,
+              "logical": 2313,
+              "syscw": 140,
+              "tx": 10,
+              "wchar": 251240
+            },
+            "E1": {
+              "count": 99,
+              "cpu": 96148005,
+              "logical": 499,
+              "syscw": 2970,
+              "tx": 297,
+              "wchar": 5026428
+            },
+            "E1K": {
+              "count": 32,
+              "cpu": 43432540,
+              "logical": 15153,
+              "syscw": 1216,
+              "tx": 96,
+              "wchar": 2149504
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 703976,
+              "logical": 62,
+              "syscw": 30,
+              "tx": 3,
+              "wchar": 50772
+            },
+            "M1": {
+              "count": 819,
+              "cpu": 710843025,
+              "logical": 4968,
+              "syscw": 24570,
+              "tx": 2457,
+              "wchar": 41582268
+            },
+            "M2": {
+              "count": 52,
+              "cpu": 68195727,
+              "logical": 491,
+              "syscw": 2080,
+              "tx": 208,
+              "wchar": 3520192
+            },
+            "R0": {
+              "count": 852,
+              "cpu": 502176812,
+              "logical": 2578,
+              "syscw": 17040,
+              "tx": 1704,
+              "wchar": 28838496
+            },
+            "R1": {
+              "count": 19,
+              "cpu": 14160244,
+              "logical": 119,
+              "syscw": 570,
+              "tx": 57,
+              "wchar": 964668
+            }
+          },
+          "inputs": 2039,
+          "restart_ns": {
+            "64": 233319988,
+            "127": 670547686,
+            "148": 202768839
+          },
+          "retained": {
+            "checkpoint": 485,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 198,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 569,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 174,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 3598604,
+            "syscw": 149,
+            "wchar": 245192,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 202,
+          "work": {
+            "reader": {
+              "ack": 3318,
+              "cancelled_write_bytes": 0,
+              "columns": 609,
+              "commits": 1074,
+              "cpu": 629295550,
+              "db_syscw": 10740,
+              "db_wchar": 18176376,
+              "head": 17840,
+              "logical": 37414,
+              "methods": 5752,
+              "reports": 10504,
+              "syscw": 11814,
+              "transactions": 1074,
+              "wchar": 18182877,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 3318,
+              "cancelled_write_bytes": 0,
+              "cpu": 1499876301,
+              "db_syscw": 51816,
+              "db_wchar": 87799248,
+              "intents": 5893,
+              "logical": 26503,
+              "retry_cpu": 93739,
+              "snapshot_size": 17292,
+              "snapshots": 37,
+              "syscw": 54940,
+              "transactions": 5152,
+              "wall": 2373294161,
+              "wchar": 87869354,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 160
+        }
+      }
+    },
+    "mini": {
+      "512": {
+        "combined": {
+          "events": 2301,
+          "first_ns": 338583918,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 46727135,
+              "logical": 296,
+              "syscw": 1480,
+              "tx": 148,
+              "wchar": 383024
+            },
+            "E0": {
+              "count": 7,
+              "cpu": 1148345,
+              "logical": 14,
+              "syscw": 70,
+              "tx": 7,
+              "wchar": 18116
+            },
+            "E0K": {
+              "count": 2,
+              "cpu": 964713,
+              "logical": 1046,
+              "syscw": 52,
+              "tx": 2,
+              "wchar": 13432
+            },
+            "E1": {
+              "count": 104,
+              "cpu": 73313938,
+              "logical": 527,
+              "syscw": 2507,
+              "tx": 208,
+              "wchar": 649232
+            },
+            "E1K": {
+              "count": 35,
+              "cpu": 35156690,
+              "logical": 17622,
+              "syscw": 1361,
+              "tx": 70,
+              "wchar": 343824
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 959686,
+              "logical": 62,
+              "syscw": 24,
+              "tx": 2,
+              "wchar": 6208
+            },
+            "M1": {
+              "count": 1407,
+              "cpu": 1021012592,
+              "logical": 9069,
+              "syscw": 34094,
+              "tx": 2814,
+              "wchar": 8842640
+            },
+            "M2": {
+              "count": 661,
+              "cpu": 925285882,
+              "logical": 6061,
+              "syscw": 22641,
+              "tx": 1983,
+              "wchar": 5870196
+            },
+            "R0": {
+              "count": 2043,
+              "cpu": 612978555,
+              "logical": 6361,
+              "syscw": 20641,
+              "tx": 2043,
+              "wchar": 5354676
+            },
+            "R1": {
+              "count": 25,
+              "cpu": 22138464,
+              "logical": 159,
+              "syscw": 606,
+              "tx": 50,
+              "wchar": 157256
+            }
+          },
+          "inputs": 4433,
+          "restart_ns": {
+            "64": 478714548,
+            "127": 324773241,
+            "148": 706143249
+          },
+          "retained": {
+            "checkpoint": 526,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 221,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 19,
+                "journal_mode": "delete",
+                "longest": 610,
+                "overflow": 1,
+                "page_count": 26,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 197,
+            "reader_bytes": 2560,
+            "retained": 15872,
+            "sender_bytes": 13312,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 5295922,
+            "syscw": 191,
+            "wchar": 52248,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 825,
+          "work": {
+            "reader": {
+              "ack": 9021,
+              "cancelled_write_bytes": 0,
+              "columns": 1787,
+              "commits": 2894,
+              "cpu": 1789713693,
+              "db_syscw": 28940,
+              "db_wchar": 7489672,
+              "head": 45735,
+              "logical": 120109,
+              "methods": 22453,
+              "reports": 42900,
+              "syscw": 31834,
+              "transactions": 2894,
+              "wchar": 7507115,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 9021,
+              "cancelled_write_bytes": 0,
+              "cpu": 2739686000,
+              "db_syscw": 83476,
+              "db_wchar": 21638604,
+              "intents": 13708,
+              "logical": 41217,
+              "retry_cpu": 325293,
+              "snapshot_size": 18488,
+              "snapshots": 37,
+              "syscw": 90814,
+              "transactions": 7327,
+              "wall": 5570467448,
+              "wchar": 21796768,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 365
+        },
+        "separate": {
+          "events": 2301,
+          "first_ns": 887915648,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 96448541,
+              "logical": 296,
+              "syscw": 2960,
+              "tx": 296,
+              "wchar": 766048
+            },
+            "E0": {
+              "count": 7,
+              "cpu": 102139561,
+              "logical": 14,
+              "syscw": 140,
+              "tx": 14,
+              "wchar": 36232
+            },
+            "E0K": {
+              "count": 2,
+              "cpu": 2104527,
+              "logical": 1046,
+              "syscw": 72,
+              "tx": 4,
+              "wchar": 18608
+            },
+            "E1": {
+              "count": 104,
+              "cpu": 173358067,
+              "logical": 527,
+              "syscw": 3131,
+              "tx": 312,
+              "wchar": 811056
+            },
+            "E1K": {
+              "count": 35,
+              "cpu": 180199318,
+              "logical": 17622,
+              "syscw": 1624,
+              "tx": 105,
+              "wchar": 419324
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 2733001,
+              "logical": 62,
+              "syscw": 30,
+              "tx": 3,
+              "wchar": 7764
+            },
+            "M1": {
+              "count": 1407,
+              "cpu": 2594597717,
+              "logical": 9069,
+              "syscw": 42536,
+              "tx": 4221,
+              "wchar": 11031932
+            },
+            "M2": {
+              "count": 661,
+              "cpu": 1752540008,
+              "logical": 6061,
+              "syscw": 26607,
+              "tx": 2644,
+              "wchar": 6898712
+            },
+            "R0": {
+              "count": 2043,
+              "cpu": 2227330159,
+              "logical": 6361,
+              "syscw": 41071,
+              "tx": 4086,
+              "wchar": 10641960
+            },
+            "R1": {
+              "count": 25,
+              "cpu": 80788138,
+              "logical": 159,
+              "syscw": 756,
+              "tx": 75,
+              "wchar": 196156
+            }
+          },
+          "inputs": 4433,
+          "restart_ns": {
+            "64": 373435545,
+            "127": 235527176,
+            "148": 379403577
+          },
+          "retained": {
+            "checkpoint": 526,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 221,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 19,
+                "journal_mode": "delete",
+                "longest": 610,
+                "overflow": 1,
+                "page_count": 26,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 197,
+            "reader_bytes": 2560,
+            "retained": 15872,
+            "sender_bytes": 13312,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 4535039,
+            "syscw": 191,
+            "wchar": 52248,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 825,
+          "work": {
+            "reader": {
+              "ack": 9021,
+              "cancelled_write_bytes": 0,
+              "columns": 1787,
+              "commits": 2894,
+              "cpu": 3400833315,
+              "db_syscw": 28940,
+              "db_wchar": 7489672,
+              "head": 45735,
+              "logical": 120109,
+              "methods": 22453,
+              "reports": 42900,
+              "syscw": 31834,
+              "transactions": 2894,
+              "wchar": 7507115,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 9021,
+              "cancelled_write_bytes": 0,
+              "cpu": 7212239037,
+              "db_syscw": 118927,
+              "db_wchar": 30827792,
+              "intents": 13708,
+              "logical": 41217,
+              "retry_cpu": 255409,
+              "snapshot_size": 18488,
+              "snapshots": 37,
+              "syscw": 126265,
+              "transactions": 11760,
+              "wall": 13025724858,
+              "wchar": 30985956,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 365
+        }
+      },
+      "4096": {
+        "combined": {
+          "events": 2301,
+          "first_ns": 266983867,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 50975732,
+              "logical": 296,
+              "syscw": 1480,
+              "tx": 148,
+              "wchar": 2504752
+            },
+            "E0": {
+              "count": 7,
+              "cpu": 1355735,
+              "logical": 14,
+              "syscw": 70,
+              "tx": 7,
+              "wchar": 118468
+            },
+            "E0K": {
+              "count": 2,
+              "cpu": 974117,
+              "logical": 1046,
+              "syscw": 36,
+              "tx": 2,
+              "wchar": 66648
+            },
+            "E1": {
+              "count": 104,
+              "cpu": 89317226,
+              "logical": 527,
+              "syscw": 2496,
+              "tx": 208,
+              "wchar": 4372992
+            },
+            "E1K": {
+              "count": 35,
+              "cpu": 65425514,
+              "logical": 17622,
+              "syscw": 994,
+              "tx": 70,
+              "wchar": 1783288
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 1900093,
+              "logical": 62,
+              "syscw": 24,
+              "tx": 2,
+              "wchar": 42048
+            },
+            "M1": {
+              "count": 1407,
+              "cpu": 1205837991,
+              "logical": 9069,
+              "syscw": 33768,
+              "tx": 2814,
+              "wchar": 59161536
+            },
+            "M2": {
+              "count": 661,
+              "cpu": 1015647002,
+              "logical": 6061,
+              "syscw": 22474,
+              "tx": 1983,
+              "wchar": 38980492
+            },
+            "R0": {
+              "count": 2043,
+              "cpu": 910924841,
+              "logical": 6361,
+              "syscw": 20437,
+              "tx": 2043,
+              "wchar": 34596220
+            },
+            "R1": {
+              "count": 25,
+              "cpu": 31017246,
+              "logical": 159,
+              "syscw": 600,
+              "tx": 50,
+              "wchar": 1051200
+            }
+          },
+          "inputs": 4433,
+          "restart_ns": {
+            "64": 469102617,
+            "127": 778671647,
+            "148": 891634835
+          },
+          "retained": {
+            "checkpoint": 526,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 221,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 2,
+                "journal_mode": "delete",
+                "longest": 610,
+                "overflow": 0,
+                "page_count": 7,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 197,
+            "reader_bytes": 16384,
+            "retained": 45056,
+            "sender_bytes": 28672,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 12433628,
+            "syscw": 149,
+            "wchar": 245192,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 825,
+          "work": {
+            "reader": {
+              "ack": 9021,
+              "cancelled_write_bytes": 0,
+              "columns": 1787,
+              "commits": 2894,
+              "cpu": 2051726573,
+              "db_syscw": 28940,
+              "db_wchar": 48978056,
+              "head": 45735,
+              "logical": 120109,
+              "methods": 22453,
+              "reports": 42900,
+              "syscw": 31834,
+              "transactions": 2894,
+              "wchar": 48995499,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 9021,
+              "cancelled_write_bytes": 0,
+              "cpu": 3373375497,
+              "db_syscw": 82379,
+              "db_wchar": 142677644,
+              "intents": 13708,
+              "logical": 41217,
+              "retry_cpu": 162622,
+              "snapshot_size": 18488,
+              "snapshots": 37,
+              "syscw": 89717,
+              "transactions": 7327,
+              "wall": 6323429553,
+              "wchar": 142835808,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 365
+        },
+        "separate": {
+          "events": 2301,
+          "first_ns": 475471215,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 73810374,
+              "logical": 296,
+              "syscw": 2960,
+              "tx": 296,
+              "wchar": 5009504
+            },
+            "E0": {
+              "count": 7,
+              "cpu": 3954548,
+              "logical": 14,
+              "syscw": 140,
+              "tx": 14,
+              "wchar": 236936
+            },
+            "E0K": {
+              "count": 2,
+              "cpu": 1961304,
+              "logical": 1046,
+              "syscw": 56,
+              "tx": 4,
+              "wchar": 100496
+            },
+            "E1": {
+              "count": 104,
+              "cpu": 102169937,
+              "logical": 527,
+              "syscw": 3120,
+              "tx": 312,
+              "wchar": 5280288
+            },
+            "E1K": {
+              "count": 35,
+              "cpu": 48511818,
+              "logical": 17622,
+              "syscw": 1344,
+              "tx": 105,
+              "wchar": 2375628
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 3317680,
+              "logical": 62,
+              "syscw": 30,
+              "tx": 3,
+              "wchar": 50772
+            },
+            "M1": {
+              "count": 1407,
+              "cpu": 1665890746,
+              "logical": 9069,
+              "syscw": 42210,
+              "tx": 4221,
+              "wchar": 71436204
+            },
+            "M2": {
+              "count": 661,
+              "cpu": 1340444816,
+              "logical": 6061,
+              "syscw": 26440,
+              "tx": 2644,
+              "wchar": 44747056
+            },
+            "R0": {
+              "count": 2043,
+              "cpu": 1324498298,
+              "logical": 6361,
+              "syscw": 40867,
+              "tx": 4086,
+              "wchar": 69171952
+            },
+            "R1": {
+              "count": 25,
+              "cpu": 23900913,
+              "logical": 159,
+              "syscw": 750,
+              "tx": 75,
+              "wchar": 1269300
+            }
+          },
+          "inputs": 4433,
+          "restart_ns": {
+            "64": 453830340,
+            "127": 403025578,
+            "148": 448886172
+          },
+          "retained": {
+            "checkpoint": 526,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 221,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 2,
+                "journal_mode": "delete",
+                "longest": 610,
+                "overflow": 0,
+                "page_count": 7,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 197,
+            "reader_bytes": 16384,
+            "retained": 45056,
+            "sender_bytes": 28672,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 6968451,
+            "syscw": 149,
+            "wchar": 245192,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 825,
+          "work": {
+            "reader": {
+              "ack": 9021,
+              "cancelled_write_bytes": 0,
+              "columns": 1787,
+              "commits": 2894,
+              "cpu": 2016438544,
+              "db_syscw": 28940,
+              "db_wchar": 48978056,
+              "head": 45735,
+              "logical": 120109,
+              "methods": 22453,
+              "reports": 42900,
+              "syscw": 31834,
+              "transactions": 2894,
+              "wchar": 48995499,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 9021,
+              "cancelled_write_bytes": 0,
+              "cpu": 4588460434,
+              "db_syscw": 117917,
+              "db_wchar": 199678136,
+              "intents": 13708,
+              "logical": 41217,
+              "retry_cpu": 221810,
+              "snapshot_size": 18488,
+              "snapshots": 37,
+              "syscw": 125255,
+              "transactions": 11760,
+              "wall": 8130046389,
+              "wchar": 199836300,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 365
+        }
+      }
+    },
+    "o4": {
+      "512": {
+        "combined": {
+          "events": 1331,
+          "first_ns": 767661972,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 56097306,
+              "logical": 296,
+              "syscw": 1509,
+              "tx": 148,
+              "wchar": 392792
+            },
+            "E0": {
+              "count": 15,
+              "cpu": 4207212,
+              "logical": 30,
+              "syscw": 150,
+              "tx": 15,
+              "wchar": 38820
+            },
+            "E1": {
+              "count": 96,
+              "cpu": 170996798,
+              "logical": 490,
+              "syscw": 2310,
+              "tx": 192,
+              "wchar": 598024
+            },
+            "E1K": {
+              "count": 37,
+              "cpu": 84799510,
+              "logical": 19355,
+              "syscw": 1407,
+              "tx": 74,
+              "wchar": 357248
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 1178260,
+              "logical": 62,
+              "syscw": 24,
+              "tx": 2,
+              "wchar": 6208
+            },
+            "M1": {
+              "count": 1312,
+              "cpu": 1373964825,
+              "logical": 7872,
+              "syscw": 31556,
+              "tx": 2624,
+              "wchar": 8168536
+            },
+            "M2": {
+              "count": 19,
+              "cpu": 28036277,
+              "logical": 171,
+              "syscw": 646,
+              "tx": 57,
+              "wchar": 167124
+            },
+            "R0": {
+              "count": 1238,
+              "cpu": 519026927,
+              "logical": 3714,
+              "syscw": 12605,
+              "tx": 1238,
+              "wchar": 3279520
+            },
+            "R1": {
+              "count": 93,
+              "cpu": 107216592,
+              "logical": 583,
+              "syscw": 2256,
+              "tx": 186,
+              "wchar": 585568
+            }
+          },
+          "inputs": 2959,
+          "restart_ns": {
+            "64": 676128438,
+            "127": 1061279344,
+            "148": 301564260
+          },
+          "retained": {
+            "checkpoint": 551,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 257,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 6,
+                "journal_mode": "delete",
+                "longest": 635,
+                "overflow": 1,
+                "page_count": 13,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 233,
+            "reader_bytes": 2560,
+            "retained": 9216,
+            "sender_bytes": 6656,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 4517991,
+            "syscw": 191,
+            "wchar": 52248,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 245,
+          "work": {
+            "reader": {
+              "ack": 4817,
+              "cancelled_write_bytes": 0,
+              "columns": 790,
+              "commits": 1577,
+              "cpu": 1457324941,
+              "db_syscw": 15770,
+              "db_wchar": 4081276,
+              "head": 27096,
+              "logical": 53529,
+              "methods": 8876,
+              "reports": 12740,
+              "syscw": 17347,
+              "transactions": 1577,
+              "wchar": 4090789,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 4817,
+              "cancelled_write_bytes": 0,
+              "cpu": 2345523707,
+              "db_syscw": 52463,
+              "db_wchar": 13593840,
+              "intents": 8587,
+              "logical": 32573,
+              "retry_cpu": 152266,
+              "snapshot_size": 19169,
+              "snapshots": 37,
+              "syscw": 57010,
+              "transactions": 4536,
+              "wall": 4540221215,
+              "wchar": 13695630,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 175
+        },
+        "separate": {
+          "events": 1331,
+          "first_ns": 243377616,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 77953275,
+              "logical": 296,
+              "syscw": 2989,
+              "tx": 296,
+              "wchar": 775816
+            },
+            "E0": {
+              "count": 15,
+              "cpu": 12263231,
+              "logical": 30,
+              "syscw": 300,
+              "tx": 30,
+              "wchar": 77640
+            },
+            "E1": {
+              "count": 96,
+              "cpu": 135372005,
+              "logical": 490,
+              "syscw": 2886,
+              "tx": 288,
+              "wchar": 747400
+            },
+            "E1K": {
+              "count": 37,
+              "cpu": 97236122,
+              "logical": 19355,
+              "syscw": 1741,
+              "tx": 111,
+              "wchar": 447780
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 1309705,
+              "logical": 62,
+              "syscw": 30,
+              "tx": 3,
+              "wchar": 7764
+            },
+            "M1": {
+              "count": 1312,
+              "cpu": 2055498138,
+              "logical": 7872,
+              "syscw": 39428,
+              "tx": 3936,
+              "wchar": 10210008
+            },
+            "M2": {
+              "count": 19,
+              "cpu": 30487055,
+              "logical": 171,
+              "syscw": 760,
+              "tx": 76,
+              "wchar": 196688
+            },
+            "R0": {
+              "count": 1238,
+              "cpu": 887259128,
+              "logical": 3714,
+              "syscw": 24985,
+              "tx": 2476,
+              "wchar": 6483464
+            },
+            "R1": {
+              "count": 93,
+              "cpu": 133475032,
+              "logical": 583,
+              "syscw": 2814,
+              "tx": 279,
+              "wchar": 730276
+            }
+          },
+          "inputs": 2959,
+          "restart_ns": {
+            "64": 254930856,
+            "127": 482791553,
+            "148": 336806545
+          },
+          "retained": {
+            "checkpoint": 551,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 257,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 6,
+                "journal_mode": "delete",
+                "longest": 635,
+                "overflow": 1,
+                "page_count": 13,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 233,
+            "reader_bytes": 2560,
+            "retained": 9216,
+            "sender_bytes": 6656,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 3832448,
+            "syscw": 191,
+            "wchar": 52248,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 245,
+          "work": {
+            "reader": {
+              "ack": 4817,
+              "cancelled_write_bytes": 0,
+              "columns": 790,
+              "commits": 1577,
+              "cpu": 1613300082,
+              "db_syscw": 15770,
+              "db_wchar": 4081276,
+              "head": 27096,
+              "logical": 53529,
+              "methods": 8876,
+              "reports": 12740,
+              "syscw": 17347,
+              "transactions": 1577,
+              "wchar": 4090789,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 4817,
+              "cancelled_write_bytes": 0,
+              "cpu": 3430853691,
+              "db_syscw": 75933,
+              "db_wchar": 19676836,
+              "intents": 8587,
+              "logical": 32573,
+              "retry_cpu": 164986,
+              "snapshot_size": 19169,
+              "snapshots": 37,
+              "syscw": 80480,
+              "transactions": 7495,
+              "wall": 6132046849,
+              "wchar": 19778626,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 175
+        }
+      },
+      "4096": {
+        "combined": {
+          "events": 1331,
+          "first_ns": 839631277,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 41715694,
+              "logical": 296,
+              "syscw": 1480,
+              "tx": 148,
+              "wchar": 2504752
+            },
+            "E0": {
+              "count": 15,
+              "cpu": 5489575,
+              "logical": 30,
+              "syscw": 150,
+              "tx": 15,
+              "wchar": 253860
+            },
+            "E1": {
+              "count": 96,
+              "cpu": 95826701,
+              "logical": 490,
+              "syscw": 2304,
+              "tx": 192,
+              "wchar": 4036608
+            },
+            "E1K": {
+              "count": 37,
+              "cpu": 59781440,
+              "logical": 19355,
+              "syscw": 1036,
+              "tx": 74,
+              "wchar": 1859176
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 1327993,
+              "logical": 62,
+              "syscw": 24,
+              "tx": 2,
+              "wchar": 42048
+            },
+            "M1": {
+              "count": 1312,
+              "cpu": 1511371416,
+              "logical": 7872,
+              "syscw": 31488,
+              "tx": 2624,
+              "wchar": 55166976
+            },
+            "M2": {
+              "count": 19,
+              "cpu": 45166611,
+              "logical": 171,
+              "syscw": 646,
+              "tx": 57,
+              "wchar": 1120468
+            },
+            "R0": {
+              "count": 1238,
+              "cpu": 482969827,
+              "logical": 3714,
+              "syscw": 12380,
+              "tx": 1238,
+              "wchar": 20951912
+            },
+            "R1": {
+              "count": 93,
+              "cpu": 132803833,
+              "logical": 583,
+              "syscw": 2232,
+              "tx": 186,
+              "wchar": 3910464
+            }
+          },
+          "inputs": 2959,
+          "restart_ns": {
+            "64": 413068363,
+            "127": 322827337,
+            "148": 725449383
+          },
+          "retained": {
+            "checkpoint": 551,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 257,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 635,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 233,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 3887673,
+            "syscw": 149,
+            "wchar": 245192,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 245,
+          "work": {
+            "reader": {
+              "ack": 4817,
+              "cancelled_write_bytes": 0,
+              "columns": 790,
+              "commits": 1577,
+              "cpu": 1437224717,
+              "db_syscw": 15770,
+              "db_wchar": 26689148,
+              "head": 27096,
+              "logical": 53529,
+              "methods": 8876,
+              "reports": 12740,
+              "syscw": 17347,
+              "transactions": 1577,
+              "wchar": 26698661,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 4817,
+              "cancelled_write_bytes": 0,
+              "cpu": 2376453090,
+              "db_syscw": 51740,
+              "db_wchar": 89846264,
+              "intents": 8587,
+              "logical": 32573,
+              "retry_cpu": 128362,
+              "snapshot_size": 19169,
+              "snapshots": 37,
+              "syscw": 56287,
+              "transactions": 4536,
+              "wall": 4220646393,
+              "wchar": 89948054,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 175
+        },
+        "separate": {
+          "events": 1331,
+          "first_ns": 229595764,
+          "groups": {
+            "B0": {
+              "count": 148,
+              "cpu": 71259049,
+              "logical": 296,
+              "syscw": 2960,
+              "tx": 296,
+              "wchar": 5009504
+            },
+            "E0": {
+              "count": 15,
+              "cpu": 3508132,
+              "logical": 30,
+              "syscw": 300,
+              "tx": 30,
+              "wchar": 507720
+            },
+            "E1": {
+              "count": 96,
+              "cpu": 81120320,
+              "logical": 490,
+              "syscw": 2880,
+              "tx": 288,
+              "wchar": 4874112
+            },
+            "E1K": {
+              "count": 37,
+              "cpu": 50317019,
+              "logical": 19355,
+              "syscw": 1406,
+              "tx": 111,
+              "wchar": 2485364
+            },
+            "F1": {
+              "count": 1,
+              "cpu": 3835309,
+              "logical": 62,
+              "syscw": 30,
+              "tx": 3,
+              "wchar": 50772
+            },
+            "M1": {
+              "count": 1312,
+              "cpu": 1259765629,
+              "logical": 7872,
+              "syscw": 39360,
+              "tx": 3936,
+              "wchar": 66612864
+            },
+            "M2": {
+              "count": 19,
+              "cpu": 26467755,
+              "logical": 171,
+              "syscw": 760,
+              "tx": 76,
+              "wchar": 1286224
+            },
+            "R0": {
+              "count": 1238,
+              "cpu": 693793911,
+              "logical": 3714,
+              "syscw": 24760,
+              "tx": 2476,
+              "wchar": 41903824
+            },
+            "R1": {
+              "count": 93,
+              "cpu": 115509688,
+              "logical": 583,
+              "syscw": 2790,
+              "tx": 279,
+              "wchar": 4721796
+            }
+          },
+          "inputs": 2959,
+          "restart_ns": {
+            "64": 241466590,
+            "127": 203599952,
+            "148": 263150334
+          },
+          "retained": {
+            "checkpoint": 551,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 257,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 635,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 233,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 62
+          },
+          "setup": {
+            "cancelled_write_bytes": 0,
+            "elapsed_ns": 7637700,
+            "syscw": 149,
+            "wchar": 245192,
+            "write_bytes": 0
+          },
+          "trials": 148,
+          "windows": 245,
+          "work": {
+            "reader": {
+              "ack": 4817,
+              "cancelled_write_bytes": 0,
+              "columns": 790,
+              "commits": 1577,
+              "cpu": 1039563385,
+              "db_syscw": 15770,
+              "db_wchar": 26689148,
+              "head": 27096,
+              "logical": 53529,
+              "methods": 8876,
+              "reports": 12740,
+              "syscw": 17347,
+              "transactions": 1577,
+              "wchar": 26698661,
+              "write_bytes": 0
+            },
+            "sender": {
+              "acks": 4817,
+              "cancelled_write_bytes": 0,
+              "cpu": 2305576812,
+              "db_syscw": 75246,
+              "db_wchar": 127452180,
+              "intents": 8587,
+              "logical": 32573,
+              "retry_cpu": 62492,
+              "snapshot_size": 19169,
+              "snapshots": 37,
+              "syscw": 79793,
+              "transactions": 7495,
+              "wall": 3676423658,
+              "wchar": 127553970,
+              "write_bytes": 0
+            }
+          },
+          "wrong": 175
+        }
+      }
+    }
+  },
+  "synthetic": {
+    "512": {
+      "combined": {
+        "controls": {
+          "before": {
+            "checkpoint": 336,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 144,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 417,
+                "overflow": 0,
+                "page_count": 6,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 121,
+            "reader_bytes": 2560,
+            "retained": 5632,
+            "sender_bytes": 3072,
+            "tail": 78
+          },
+          "cleared": {
+            "checkpoint": 0,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 6,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 0,
+            "reader_bytes": 2560,
+            "retained": 5632,
+            "sender_bytes": 3072,
+            "tail": 0
+          },
+          "partial": {
+            "checkpoint": 0,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 144,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 6,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 121,
+            "reader_bytes": 2560,
+            "retained": 5632,
+            "sender_bytes": 3072,
+            "tail": 0
+          },
+          "refused": {
+            "disabled": true,
+            "incompatible": true,
+            "mismatched_checkpoint": true,
+            "old": true,
+            "reader_ahead": true,
+            "reader_behind": true
+          }
+        },
+        "cuts": {
+          "after_commit": {
+            "confirmed": 8,
+            "duplicate": 0,
+            "elapsed_ns": 269585806,
+            "returned": 0,
+            "reused": 0,
+            "saved": 0,
+            "sent": 0,
+            "trial": 8
+          },
+          "after_output": {
+            "confirmed": 0,
+            "duplicate": 0,
+            "elapsed_ns": 194815265,
+            "returned": 0,
+            "reused": 1,
+            "saved": 0,
+            "sent": 0,
+            "trial": 0
+          },
+          "before_commit": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 635524177,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          },
+          "before_local": {
+            "confirmed": 7,
+            "duplicate": 0,
+            "elapsed_ns": 547196729,
+            "returned": 0,
+            "reused": 6,
+            "saved": 0,
+            "sent": 0,
+            "trial": 4
+          },
+          "end_receipt": {
+            "confirmed": 9,
+            "duplicate": 1,
+            "elapsed_ns": 499651314,
+            "returned": 53,
+            "reused": 2,
+            "saved": 1,
+            "sent": 5,
+            "trial": 8
+          },
+          "first_ack": {
+            "confirmed": 1,
+            "duplicate": 0,
+            "elapsed_ns": 463245736,
+            "returned": 2,
+            "reused": 2,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "intent": {
+            "confirmed": 0,
+            "duplicate": 0,
+            "elapsed_ns": 235462015,
+            "returned": 2,
+            "reused": 0,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "reader_ack": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 206505136,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          },
+          "second_staged": {
+            "confirmed": 1,
+            "duplicate": 1,
+            "elapsed_ns": 205407383,
+            "returned": 2,
+            "reused": 2,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "staged": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 223600884,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          }
+        }
+      },
+      "separate": {
+        "controls": {
+          "before": {
+            "checkpoint": 336,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 144,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 417,
+                "overflow": 0,
+                "page_count": 6,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 121,
+            "reader_bytes": 2560,
+            "retained": 5632,
+            "sender_bytes": 3072,
+            "tail": 78
+          },
+          "cleared": {
+            "checkpoint": 0,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 6,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 0,
+            "reader_bytes": 2560,
+            "retained": 5632,
+            "sender_bytes": 3072,
+            "tail": 0
+          },
+          "partial": {
+            "checkpoint": 0,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 144,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 512,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 6,
+                "page_size": 512,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 121,
+            "reader_bytes": 2560,
+            "retained": 5632,
+            "sender_bytes": 3072,
+            "tail": 0
+          },
+          "refused": {
+            "disabled": true,
+            "incompatible": true,
+            "mismatched_checkpoint": true,
+            "old": true,
+            "reader_ahead": true,
+            "reader_behind": true
+          }
+        },
+        "cuts": {
+          "after_commit": {
+            "confirmed": 8,
+            "duplicate": 0,
+            "elapsed_ns": 428891727,
+            "returned": 0,
+            "reused": 0,
+            "saved": 0,
+            "sent": 0,
+            "trial": 8
+          },
+          "after_output": {
+            "confirmed": 0,
+            "duplicate": 0,
+            "elapsed_ns": 530330931,
+            "returned": 0,
+            "reused": 1,
+            "saved": 0,
+            "sent": 0,
+            "trial": 0
+          },
+          "before_commit": {
+            "confirmed": 8,
+            "duplicate": 0,
+            "elapsed_ns": 232571563,
+            "returned": 0,
+            "reused": 8,
+            "saved": 1,
+            "sent": 0,
+            "trial": 4
+          },
+          "before_local": {
+            "confirmed": 7,
+            "duplicate": 0,
+            "elapsed_ns": 324163253,
+            "returned": 0,
+            "reused": 6,
+            "saved": 1,
+            "sent": 0,
+            "trial": 4
+          },
+          "end_receipt": {
+            "confirmed": 9,
+            "duplicate": 1,
+            "elapsed_ns": 591702681,
+            "returned": 53,
+            "reused": 2,
+            "saved": 1,
+            "sent": 5,
+            "trial": 8
+          },
+          "first_ack": {
+            "confirmed": 1,
+            "duplicate": 0,
+            "elapsed_ns": 256483927,
+            "returned": 2,
+            "reused": 2,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "intent": {
+            "confirmed": 0,
+            "duplicate": 0,
+            "elapsed_ns": 422297973,
+            "returned": 2,
+            "reused": 0,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "reader_ack": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 240960577,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          },
+          "second_staged": {
+            "confirmed": 1,
+            "duplicate": 1,
+            "elapsed_ns": 378589167,
+            "returned": 2,
+            "reused": 2,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "staged": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 211867509,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          }
+        }
+      }
+    },
+    "4096": {
+      "combined": {
+        "controls": {
+          "before": {
+            "checkpoint": 336,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 144,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 417,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 121,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 78
+          },
+          "cleared": {
+            "checkpoint": 0,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 0,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 0
+          },
+          "partial": {
+            "checkpoint": 0,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 144,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 121,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 0
+          },
+          "refused": {
+            "disabled": true,
+            "incompatible": true,
+            "mismatched_checkpoint": true,
+            "old": true,
+            "reader_ahead": true,
+            "reader_behind": true
+          }
+        },
+        "cuts": {
+          "after_commit": {
+            "confirmed": 8,
+            "duplicate": 0,
+            "elapsed_ns": 262105933,
+            "returned": 0,
+            "reused": 0,
+            "saved": 0,
+            "sent": 0,
+            "trial": 8
+          },
+          "after_output": {
+            "confirmed": 0,
+            "duplicate": 0,
+            "elapsed_ns": 225685569,
+            "returned": 0,
+            "reused": 1,
+            "saved": 0,
+            "sent": 0,
+            "trial": 0
+          },
+          "before_commit": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 231186831,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          },
+          "before_local": {
+            "confirmed": 7,
+            "duplicate": 0,
+            "elapsed_ns": 183484199,
+            "returned": 0,
+            "reused": 6,
+            "saved": 0,
+            "sent": 0,
+            "trial": 4
+          },
+          "end_receipt": {
+            "confirmed": 9,
+            "duplicate": 1,
+            "elapsed_ns": 178324603,
+            "returned": 53,
+            "reused": 2,
+            "saved": 1,
+            "sent": 5,
+            "trial": 8
+          },
+          "first_ack": {
+            "confirmed": 1,
+            "duplicate": 0,
+            "elapsed_ns": 319736882,
+            "returned": 2,
+            "reused": 2,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "intent": {
+            "confirmed": 0,
+            "duplicate": 0,
+            "elapsed_ns": 257048799,
+            "returned": 2,
+            "reused": 0,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "reader_ack": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 196193492,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          },
+          "second_staged": {
+            "confirmed": 1,
+            "duplicate": 1,
+            "elapsed_ns": 261808206,
+            "returned": 2,
+            "reused": 2,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "staged": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 259835160,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          }
+        }
+      },
+      "separate": {
+        "controls": {
+          "before": {
+            "checkpoint": 336,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 144,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 417,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 121,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 78
+          },
+          "cleared": {
+            "checkpoint": 0,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 0,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 0
+          },
+          "partial": {
+            "checkpoint": 0,
+            "layout": {
+              "reader": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 144,
+                "overflow": 0,
+                "page_count": 4,
+                "page_size": 4096,
+                "synchronous": 2
+              },
+              "sender": {
+                "freelist_count": 0,
+                "journal_mode": "delete",
+                "longest": 87,
+                "overflow": 0,
+                "page_count": 5,
+                "page_size": 4096,
+                "synchronous": 2
+              }
+            },
+            "reader_body": 121,
+            "reader_bytes": 16384,
+            "retained": 36864,
+            "sender_bytes": 20480,
+            "tail": 0
+          },
+          "refused": {
+            "disabled": true,
+            "incompatible": true,
+            "mismatched_checkpoint": true,
+            "old": true,
+            "reader_ahead": true,
+            "reader_behind": true
+          }
+        },
+        "cuts": {
+          "after_commit": {
+            "confirmed": 8,
+            "duplicate": 0,
+            "elapsed_ns": 895494928,
+            "returned": 0,
+            "reused": 0,
+            "saved": 0,
+            "sent": 0,
+            "trial": 8
+          },
+          "after_output": {
+            "confirmed": 0,
+            "duplicate": 0,
+            "elapsed_ns": 249484027,
+            "returned": 0,
+            "reused": 1,
+            "saved": 0,
+            "sent": 0,
+            "trial": 0
+          },
+          "before_commit": {
+            "confirmed": 8,
+            "duplicate": 0,
+            "elapsed_ns": 334810219,
+            "returned": 0,
+            "reused": 8,
+            "saved": 1,
+            "sent": 0,
+            "trial": 4
+          },
+          "before_local": {
+            "confirmed": 7,
+            "duplicate": 0,
+            "elapsed_ns": 325010545,
+            "returned": 0,
+            "reused": 6,
+            "saved": 1,
+            "sent": 0,
+            "trial": 4
+          },
+          "end_receipt": {
+            "confirmed": 9,
+            "duplicate": 1,
+            "elapsed_ns": 447197069,
+            "returned": 53,
+            "reused": 2,
+            "saved": 1,
+            "sent": 5,
+            "trial": 8
+          },
+          "first_ack": {
+            "confirmed": 1,
+            "duplicate": 0,
+            "elapsed_ns": 237053112,
+            "returned": 2,
+            "reused": 2,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "intent": {
+            "confirmed": 0,
+            "duplicate": 0,
+            "elapsed_ns": 210713592,
+            "returned": 2,
+            "reused": 0,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "reader_ack": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 196581399,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          },
+          "second_staged": {
+            "confirmed": 1,
+            "duplicate": 1,
+            "elapsed_ns": 426658317,
+            "returned": 2,
+            "reused": 2,
+            "saved": 1,
+            "sent": 6,
+            "trial": 0
+          },
+          "staged": {
+            "confirmed": 8,
+            "duplicate": 1,
+            "elapsed_ns": 1217545801,
+            "returned": 2,
+            "reused": 7,
+            "saved": 1,
+            "sent": 6,
+            "trial": 4
+          }
+        }
+      }
+    }
+  },
+  "wall_ns": 170402453511
+}
