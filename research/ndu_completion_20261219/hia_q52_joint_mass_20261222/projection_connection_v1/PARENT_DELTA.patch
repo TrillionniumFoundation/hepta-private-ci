@@ -1,0 +1,480 @@
+--- a/byte_inputs.py
++++ b/byte_inputs.py
+@@ -7,7 +7,7 @@
+ import stat
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1")
+ SOURCE = ROOT / "source_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+--- a/q52_start.py
++++ b/q52_start.py
+@@ -8,7 +8,7 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1")
+ SOURCE = ROOT/"source_v1"
+ OBS = {"opens": 0, "requested_bytes": 0, "returned_bytes": 0, "files": {}}
+ 
+@@ -52,7 +52,7 @@
+     raw, freeze_pin = read(SOURCE/"SOURCE_FREEZE.json", 65536)
+     need(freeze_pin["sha256"] == freeze_sha, "Root_selected_freeze")
+     freeze = json.loads(raw)
+-    need(freeze["schema"] == "hepta.q52-native.source-freeze.v1"
++    need(freeze["schema"] == "hepta.q52-connect.source-freeze.v1"
+          and freeze["source_root"] == str(SOURCE) and len(freeze["files"]) <= 32,
+          "fixed_Q52_source")
+     actual = list(SOURCE.iterdir())
+@@ -70,7 +70,7 @@
+     need(pin["sha256"] == auth_sha, "Root_selected_AUTH")
+     OBS["compile_only_source_names"] = syntax
+     sys.path.insert(0, str(SOURCE))
+-    module = importlib.import_module("run_q52_native")
++    module = importlib.import_module("run_q52_connection")
+     return module.main(freeze, freeze_pin, auth_sha, OBS)
+ 
+ 
+@@ -78,7 +78,7 @@
+     try:
+         status = main()
+     except BaseException as exc:
+-        print(json.dumps({"schema": "hepta.q52-native.bootstrap-failure.v1",
++        print(json.dumps({"schema": "hepta.q52-connect.bootstrap-failure.v1",
+             "first_error": {"type": type(exc).__name__, "message": str(exc)},
+             "bootstrap": OBS, "candidate_started_by_bootstrap": False},
+             sort_keys=True, separators=(",", ":"), allow_nan=False))
+--- a/run_q52_native.py
++++ b/run_q52_connection.py
+@@ -1,4 +1,4 @@
+-"""One isolated rustc and one 24-call harness, using original Owner7/byte/profile gates."""
++"""One rustc and one saved-Receipt/adapter/HIA harness; no projection or old experiment rerun."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -9,7 +9,7 @@
+ import byte_inputs as bio
+ import build_profile
+ import worker_checks as checks
+-import q52_checks
++import connection_checks
+ from q52_disk import WorkerDisk
+ from byte_inputs import ROOT, SOURCE, require
+ 
+@@ -19,12 +19,12 @@
+ LIMITS = {"H_seconds": 300, "work_seconds": 240, "final_seconds": 285,
+           "memory_bytes": 1073741824, "cpu_percent": 100,
+           "rustc_seconds": 120, "harness_seconds": 30, "Owner_commands": 2}
+-RUSTC_ARGS = [str(TOOLCHAIN/"bin/rustc"), str(SOURCE/"q52_harness.rs"),
+-    "--crate-name", "hepta_q52_native_fixed", "--crate-type", "bin", "--edition=2021",
++RUSTC_ARGS = [str(TOOLCHAIN/"bin/rustc"), str(SOURCE/"q52_connection_harness.rs"),
++    "--crate-name", "hepta_q52_connection_fixed", "--crate-type", "bin", "--edition=2021",
+     "--target", "x86_64-unknown-linux-gnu", "--emit=link",
+     "-C", "opt-level=0", "-C", "debuginfo=0", "-C", "overflow-checks=yes",
+     "-C", "panic=unwind", "-C", "linker=/usr/bin/x86_64-linux-gnu-gcc-13",
+-    "--error-format=json", "-o", str(OUT/"compiled/q52_harness")]
++    "--error-format=json", "-o", str(OUT/"compiled/q52_connection")]
+ 
+ 
+ def error(record, exc, where):
+@@ -39,7 +39,7 @@
+     actual, raw, meta = bio.read_file(path, deadline, cap, keep=True)
+     if pin is not None:
+         require(actual == pin, "whole_JSON_pin:" + str(path))
+-    return q52_checks.decode(raw), {"pin": actual, "metadata": meta}
++    return connection_checks.decode(raw), {"pin": actual, "metadata": meta}
+ 
+ 
+ def put_json(path, value, deadline, cap):
+@@ -90,8 +90,8 @@
+ 
+ 
+ def retain(deadline, record):
+-    original = OUT/"compiled/q52_harness"
+-    destination = OUT/"execution_artifacts/q52_harness"
++    original = OUT/"compiled/q52_connection"
++    destination = OUT/"execution_artifacts/q52_connection"
+     record.update(original_path=str(original), original_pin=None,
+                   original_metadata=None, retained=None, retained_attempt=str(destination))
+     before = original.lstat()
+@@ -146,17 +146,23 @@
+     return members
+ 
+ 
++
++def hia_copy_after(row, deadline):
++    pin, _, meta = bio.read_file(row["path"], deadline, 13728)
++    require(pin == row["pin"] == connection_checks.ELF_PIN
++            and meta == row["metadata"], "embedded_and_loaded_ELF_copy_first_last")
++
+ def main(freeze, freeze_pin, auth_sha, bootstrap):
+     started = time.monotonic()
+     work, final = started + LIMITS["work_seconds"], started + LIMITS["final_seconds"]
+-    record = {"schema": "hepta.q52-native.qualification-result.v1", "passed": False,
++    record = {"schema": "hepta.q52-connect.qualification-result.v1", "passed": False,
+         "first_error": None, "cleanup_errors": [], "source_freeze": freeze_pin,
+         "bootstrap": bootstrap, "limits": LIMITS, "source_before": {}, "source_after": {},
+         "owner_runtime_before": {}, "owner_runtime_after": {}, "compiler_before": None,
+         "compiler_after": None, "compiler_profile_raw_pin": None, "adapter": {},
+         "comparison": {}, "artifact": {}, "commands": checks.OBSERVED,
+-        "actual_native_calls": None, "actuals": {"H": None}, "no_retry": True,
+-        "JS_candidate_calls": 0, "oracle_calls": 0, "model_calls": 0,
++        "actual_native_calls": None, "hia_admission": {}, "hia_copy": {}, "actuals": {"H": None}, "no_retry": True,
++        "JS_candidate_calls": 0, "oracle_calls": 0, "model_calls": 0, "projection_reruns": 0,
+         "PEN_UJI_reads": 0, "Cargo_calls": 0, "training_calls": 0}
+     created, auth_pin, meter = False, None, None
+     try:
+@@ -168,9 +174,9 @@
+         auth_pin = auth_row["pin"]
+         record["AUTH"] = auth_row
+         require(auth_pin["sha256"] == auth_sha and
+-                auth["schema"] == "hepta.q52-native.AUTH.v1" and
++                auth["schema"] == "hepta.q52-connect.AUTH.v1" and
+                 auth["approved"] is auth["source_review_complete"] is
+-                auth["materialization_complete"] is True and
++                auth["materialization_complete"] is auth["hia_binding_review_complete"] is True and
+                 auth["source_root"] == str(SOURCE) and auth["output_root"] == str(OUT) and
+                 auth["source_freeze"] == freeze_pin and auth["limits"] == LIMITS and
+                 auth["compiler_profile"] == PROFILE_PIN and
+@@ -179,13 +185,13 @@
+                 all(c in "0123456789abcdef" for c in auth["source_publication"]) and
+                 auth["source_publication"] != "0"*40, "Root_approved_exact_request")
+         source_snapshot(freeze, freeze_pin, work, record["source_before"])
+-        local = ("run_q52_native", "q52_checks", "q52_disk", "byte_inputs",
++        local = ("run_q52_connection", "connection_checks", "q52_disk", "byte_inputs",
+                  "worker_checks", "owned_command", "build_profile")
+         require(all(Path(sys.modules[n].__file__).resolve(strict=True) == SOURCE/(n+".py")
+                     for n in local), "actual_frozen_module_paths")
+         OUT.mkdir(mode=0o700)
+         created = True
+-        for name in ("commands", "compiled", "execution_artifacts", "tmp"):
++        for name in ("commands", "compiled", "execution_artifacts", "tmp", "build_inputs"):
+             (OUT/name).mkdir(mode=0o700)
+         sync_dir(OUT)
+         sync_dir(ROOT)
+@@ -199,27 +205,59 @@
+         meter = WorkerDisk(final)
+         meter.check_free(work, "admission", force=True)
+         meter.sample(ROOT, work, strict=True)
+-        fixtures, _ = read_json(SOURCE/"F64_WORD_FIXTURES.json", work, cap=65536)
+-        original_input, _ = read_json(SOURCE/"ACTUAL_INPUT.json", work, cap=65536)
+-        saved, _ = read_json(SOURCE/"ACTUAL_RESULT.json", work)
+-        _, case_raw, _ = bio.read_file(SOURCE/"native_cases.rs", work, 65536, keep=True)
+-        typed = q52_checks.prepare(fixtures, original_input, saved, case_raw, record["adapter"])
++        require(auth["hia_actual_publication"] == "1aa484805fa95b276aa2a3a3322f6c3b5644676f",
++                "fixed_HIA_actual_publication")
++        hia, hia_raw = {}, {}
++        for name in ("BUILD_RECEIPT", "NATIVE_VERIFICATION", "EVALUATION",
++                     "MEASUREMENTS", "NATIVE_OUTPUT_BINDING"):
++            filename = "HIA_" + name + ".json"
++            _, raw, _ = bio.read_file(SOURCE/filename, work, 131072, keep=True)
++            hia_raw[filename] = raw
++            hia[name] = connection_checks.decode(raw)
++        connection_checks.hia_admission(hia["BUILD_RECEIPT"], hia["NATIVE_VERIFICATION"],
++            hia["EVALUATION"], hia["MEASUREMENTS"], hia["NATIVE_OUTPUT_BINDING"],
++            hia_raw, record["hia_admission"])
++        actual, ELF_raw, meta = bio.read_file(SOURCE/"actual_hia.so", work, 13728, keep=True)
++        require(actual == connection_checks.ELF_PIN and ELF_raw[:6] == b"\x7fELF\x02\x01"
++                and int.from_bytes(ELF_raw[16:18], "little") == 3
++                and int.from_bytes(ELF_raw[18:20], "little") == 62, "actual_HIA_ELF_copy_input")
++        destination = OUT/"build_inputs/libq52_four_mass.so"
++        bio.write_new(destination, ELF_raw)
++        copied, copied_raw, copied_meta = bio.read_file(destination, work, 13728, keep=True)
++        require(copied == actual and copied_raw == ELF_raw and copied_meta[:2] != meta[:2]
++                and copied_meta[5] == 1, "independent_actual_HIA_ELF_copy")
++        record["hia_copy"] = {"path": str(destination), "pin": copied, "metadata": copied_meta}
++        saved = {}
++        for name in ("NATIVE24_RESULT.json", "NATIVE24_MANIFEST.json", "NATIVE24_RECEIPT.json",
++                     "NATIVE24_H_STATUS.json", "NATIVE24_ROOT_REVIEW.json"):
++            saved[name], _ = read_json(SOURCE/name, work, cap=2 << 20)
++        _, saved_raw, _ = bio.read_file(SOURCE/"SAVED_NATIVE24.stdout", work, 131072, keep=True)
++        _, case_raw, _ = bio.read_file(SOURCE/"saved_receipts.rs", work, 262144, keep=True)
++        typed = connection_checks.prepare(saved_raw, saved["NATIVE24_RESULT.json"],
++            saved["NATIVE24_MANIFEST.json"], saved["NATIVE24_RECEIPT.json"],
++            saved["NATIVE24_H_STATUS.json"], saved["NATIVE24_ROOT_REVIEW.json"],
++            case_raw, record["adapter"])
+         record["adapter_output"] = put_json(OUT/"ADAPTER.json", record["adapter"], work, 65536)
+         env = {"PATH": str(TOOLCHAIN/"bin")+":/usr/bin:/bin", "LANG": "C.UTF-8",
+-               "LC_ALL": "C.UTF-8", "TMPDIR": str(OUT/"tmp"), "RUST_BACKTRACE": "0"}
++               "LC_ALL": "C.UTF-8", "TMPDIR": str(OUT/"tmp"), "RUST_BACKTRACE": "0",
++               "LD_PRELOAD": "", "LD_LIBRARY_PATH": ""}
+         logs = OUT/"commands"
+-        checks.command(RUSTC_ARGS, SOURCE, env, logs, "rustc_exact_q52", work,
++        checks.command(RUSTC_ARGS, SOURCE, env, logs, "rustc_q52_connection", work,
+                        LIMITS["rustc_seconds"], 1 << 20, meter)
+         retain(work, record["artifact"])
++        hia_copy_after(record["hia_copy"], work)
+         streams, _ = checks.command([record["artifact"]["retained"]["path"]], SOURCE,
+-            env, logs, "native24", work, LIMITS["harness_seconds"], 512 << 10, meter)
+-        q52_checks.compare(streams["stdout"], typed, saved, record["comparison"])
+-        record["actual_native_calls"] = {"started": 24, "returned": 24, "completed": 19,
+-            "expected_rejected": 5, "wire_only_cases": 2, "wire_only_native_calls": 0}
++            env, logs, "connect24", work, LIMITS["harness_seconds"], 1 << 20, meter)
++        connection_checks.compare(streams["stdout"], typed, record["comparison"],
++            str(OUT/"build_inputs/libq52_four_mass.so"), record["artifact"]["retained"]["path"])
++        require(streams["stderr"] == b"", "connection_harness_stderr_empty")
++        record["actual_native_calls"] = {"adapter_started": 24, "adapter_returned": 24,
++            "accepted": 19, "expected_rejected": 5, "FFI_started": 19, "FFI_returned": 19,
++            "projection_reruns": 0, "old_wire_replays": 0, "mock_callbacks": 0}
+         require(len(checks.OBSERVED) == 2 and all(x["complete"] for x in checks.OBSERVED),
+                 "exactly_two_closed_owners")
+         record["command_inputs"] = {}
+-        for name in ("rustc_exact_q52", "native24"):
++        for name in ("rustc_q52_connection", "connect24"):
+             argv_record, argv_pin = read_json(logs/(name+".argv.json"), work, cap=65536)
+             empty_pin, _, empty_meta = bio.read_file(logs/(name+".stdin.bin"), work, 0)
+             require(argv_record["stdin_bytes"] == 0 and
+@@ -234,6 +272,8 @@
+         actions = []
+         if record["artifact"].get("retained") is not None:
+             actions.append(("executables_after", lambda: artifacts_after(record["artifact"], final)))
++        if record["hia_copy"]:
++            actions.append(("HIA_copy_after", lambda: hia_copy_after(record["hia_copy"], final)))
+         if record["owner_runtime_before"]:
+             actions.append(("Owner_runtime_after",
+                             lambda: runtime_snapshot(final, record["owner_runtime_after"])))
+@@ -275,6 +315,7 @@
+         record["elapsed_seconds_before_outputs"] = time.monotonic()-started
+         record["passed"] = (record["first_error"] is None and not record["cleanup_errors"] and
+             record["adapter"].get("complete") is True and
++            record["hia_admission"].get("complete") is True and
+             record["comparison"].get("complete") is True and
+             len(checks.OBSERVED) == 2 and all(x["complete"] for x in checks.OBSERVED))
+         if created:
+@@ -283,7 +324,7 @@
+                     record["comparison"], final, 1 << 20)
+                 members = inventory(final)
+                 members["RESULT.json"] = put_json(OUT/"RESULT.json", record, final, 2 << 20)
+-                manifest = {"schema": "hepta.q52-native.output-manifest.v1",
++                manifest = {"schema": "hepta.q52-connect.output-manifest.v1",
+                     "members": members, "result_passed_before_manifest": record["passed"],
+                     "H_terminal_and_all_members_required": True}
+                 put_json(OUT/"MANIFEST.json", manifest, final, 65536)
+@@ -293,13 +334,13 @@
+                 record["passed"] = False
+                 try:
+                     put_json(OUT/"FINALIZATION_FAILED.json",
+-                        {"schema": "hepta.q52-native.finalization-failure.v1",
++                        {"schema": "hepta.q52-connect.finalization-failure.v1",
+                          "first_error": record["first_error"],
+                          "cleanup_errors": record["cleanup_errors"]},
+                         final, 65536)
+                 except BaseException:
+                     pass
+-        terminal = {"schema": "hepta.q52-native.outer-terminal.v1",
++        terminal = {"schema": "hepta.q52-connect.outer-terminal.v1",
+             "passed": record["passed"], "first_error": record["first_error"],
+             "cleanup_errors": record["cleanup_errors"], "commands": len(checks.OBSERVED),
+             "actual_native_calls": record["actual_native_calls"],
+--- a/q52_checks.py
++++ b/connection_checks.py
+@@ -1,239 +1,369 @@
+-"""Fixed saved-result comparison only. Never calls a JS/Python projection or an oracle."""
++"""Saved Rust receipts -> unchanged adapter -> actual HIA; no projection/oracle calls."""
++from hashlib import sha256
+ import json
+ import re
+ from byte_inputs import require
+ 
+-HEX64 = re.compile(r"^[0-9a-f]{16}$")
+-DEC = re.compile(r"^(0|[1-9][0-9]*)$")
+-CORE_BLOB = "7731c5f071d09e0790e736f38504d6e1ee09573b"
+-FIXTURE_SHA = "9dfd11fada3ae6a82262a954c7aa0e4d732704a4d657657b90f7518aa72bb266"
+-NATIVE_ERRORS = {"score_bound": "ScoreBound", "nonfinite_score": "NonFinite",
+-                 "work_budget": "WorkBudget"}
+-WORK_FIELDS = ("limb_visits", "limb_limit", "additions", "negations", "comparisons",
+-               "shifts", "small_divisions", "hamilton_increments", "decode_returns")
++ELF_PIN = {"bytes": 13728, "sha256": "2da032e886cf3b5a34dc0629cfd7bcbc2805a4278084bddab633fae59e038c7d"}
++SAVED_PIN = {"bytes": 102607, "sha256": "c96f115863c12c724ba0d1e51ecb657835c3e48a6841a4e89b941220763cc32b"}
++HEX64 = re.compile(r"[0-9a-f]{16}")
++COUNTS = {"completed": 19, "expected_rejected": 5, "returned": 24, "started": 24,
++          "wire_only_cases": 2, "wire_only_native_calls": 0}
++FIELDS = ("limb_visits", "limb_limit", "additions", "negations", "comparisons",
++          "shifts", "small_divisions", "hamilton_increments", "decode_returns")
+ 
+ 
+ def decode(raw):
+     def pairs(items):
+-        out = {}
++        result = {}
+         for key, value in items:
+-            require(key not in out, "duplicate_JSON_key")
+-            out[key] = value
+-        return out
++            require(key not in result, "duplicate_JSON_key")
++            result[key] = value
++        return result
+     def constant(value):
+         raise ValueError("nonfinite_JSON:" + value)
+     return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
+ 
+ 
+-def gate(record, ok, name):
+-    record["checks_attempted"] += 1
+-    require(ok, name)
+-    record["checks_passed"] += 1
++def pin(raw):
++    return {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+ 
+ 
+-def wire_words(value):
+-    if (type(value) is not list or len(value) != 4 or
+-            not all(type(x) is str and HEX64.fullmatch(x) for x in value)):
+-        raise ValueError("four_canonical_u64_words")
+-    return [int(x, 16) for x in value]
++def gate(report, ok, name):
++    report["checks_attempted"] += 1
++    require(ok, name)
++    report["checks_passed"] += 1
+ 
+ 
+-def render_cases(cases):
+-    rows = []
+-    for case in cases:
+-        inp = case["input"]
+-        data = []
+-        for word in inp["words"]:
+-            raw = bytes.fromhex(word)[::-1]
+-            data.append("[" + ", ".join("0x%02x" % b for b in raw) + "]")
+-        error = case["expected"]["error"]
+-        rust_error = "None" if error is None else "Some(Reject::%s)" % NATIVE_ERRORS[error]
+-        limit = 0 if case["id"] == "C26_budget_prefix" else 8192
+-        rows.append('    Case { id: "%s", source_case: %d, bytes: [%s], words: [%s], '
+-                    'limb_limit: %d, expected_error: %s },' % (
+-            case["id"], int(case["id"][1:3]), ", ".join(data),
+-            ", ".join('"' + w + '"' for w in inp["words"]), limit, rust_error))
+-    return ("// Exact frozen C01..C23,C26 inputs; C24/C25 are outer-only, not representable here.\n"
+-            "// Source bit words are serialized as eight original little-endian bytes without F64 conversion.\n"
+-            "const CASES: [Case; 24] = [\n" + "\n".join(rows) + "\n];\n").encode()
++def render(rows):
++    def seq(a):
++        return "[" + ", ".join(a) + "]"
++    def option(x, function):
++        return "None" if x is None else "Some(" + function(x) + ")"
++    def word(x):
++        require(type(x) is str and HEX64.fullmatch(x), "saved_exact_u64_word")
++        return "0x" + x + "u64"
++    def limbs(a):
++        require(type(a) is list and len(a) == 18, "saved_eighteen_limbs")
++        return seq([word(x) for x in a])
++    def order(a):
++        require(type(a) is list and len(a) == 4 and sorted(a) == [0, 1, 2, 3],
++                "saved_order")
++        return seq([str(x) + "u8" for x in a])
++    def dec(x):
++        require(type(x) is str and re.fullmatch(r"0|[1-9][0-9]*", x)
++                and int(x) <= (1 << 64)-1, "saved_u64_decimal")
++        return x + "u64"
++    def receipt(r):
++        w, p = r["work"], r["prefix"]
++        require(set(w) == set(FIELDS) and
++                all(type(w[k]) is int and 0 <= w[k] <= 8192 for k in FIELDS),
++                "saved_Rust_work")
++        out = option(r["output"], lambda x: "Output { counts: " +
++            seq([dec(v) for v in x["counts"]]) + ", rho: " + str(x["rho"]) +
++            "u8, active_mask: " + str(x["active_mask"]) + "u8 }")
++        return f"""Receipt {{
++            input_words: {seq([word(x) for x in r["input_words"]])}, complete: {str(r["complete"]).lower()},
++            first_error: {option(r["first_error"], lambda x: "Reject::" + x)}, phase: Phase::{r["phase"]},
++            work: Work {{ {", ".join(k + ": " + str(w[k]) + "u32" for k in FIELDS)} }},
++            prefix: Prefix {{
++                decoded: {seq([option(x, limbs) for x in p["decoded"]])},
++                order: {option(p["order"], order)},
++                active_tests: {seq([option(x, lambda v: str(v).lower()) for x in p["active_tests"]])},
++                rho: {p["rho"]}u8,
++                numerators: {seq([option(x, limbs) for x in p["numerators"]])},
++                floors: {seq([option(x, dec) for x in p["floors"]])},
++                remainders: {seq([option(x, limbs) for x in p["remainders"]])},
++                remainder_order: {option(p["remainder_order"], order)}
++            }},
++            output: {out}
++        }}"""
++    text = (
++        "// Fixed projection receipts from accepted Rust24 stdout, no projection execution.\n"
++        "// Source 89283f3f00a65eecc5d9627f77445ea53d43155d; 102607 B; "
++        "c96f115863c12c724ba0d1e51ecb657835c3e48a6841a4e89b941220763cc32b.\n"
++        "// Every integer/word/prefix field is retained. C24/C25 never had typed Rust receipts.\n"
++        "const CASES: [Case; 24] = [\n")
++    text += "\n".join('    Case { id: "' + row["id"] + '", source_case: ' +
++        str(row["source_case"]) + "u8, projection: " + receipt(row["receipt"]) + " },"
++        for row in rows)
++    return (text + "\n];\n").encode()
+ 
+ 
+-def prepare(fixtures, original_input, saved, case_source, record):
+-    record.update(schema="hepta.q52-native.adapter-admission.v1", complete=False,
+-                  checks_attempted=0, checks_passed=0, typed=[], wire_rejected=[],
+-                  native_calls=0, JS_calls=0, reference_calls=0, first_error=None)
++def prepare(raw, result, manifest, owner, status, review, cases_source, report):
++    report.update(schema="hepta.q52-connect.saved-admission.v1", complete=False,
++        checks_attempted=0, checks_passed=0, first_error=None,
++        saved_receipts=[], old_projection_replays=0, old_wire_replays=0)
+     try:
+-        gate(record, fixtures["schema"] == "hepta.exact-f64-simplex-q52.fixtures.v1"
+-             and fixtures["case_count"] == len(fixtures["cases"]) == 26, "original_26_fixture_table")
+-        gate(record, original_input["fixtures"] == fixtures and
+-             original_input["binding"]["Rust_blob"] == CORE_BLOB and
+-             original_input["binding"]["fixtures_sha256"] == FIXTURE_SHA and
+-             saved["binding"] == original_input["binding"], "original_execution_input_join")
+-        gate(record, saved["passed"] is True and saved["first_error"] is None
+-             and saved["candidate_started"] == saved["candidate_returned"] == 26
+-             and saved["checks"] == 275 and len(saved["records"]) == 26,
+-             "accepted_original_single_JS_result_only_read")
+-        typed = []
+-        for case, old in zip(fixtures["cases"], saved["records"]):
+-            gate(record, case["id"] == old["id"], "fixed_case_order")
+-            words = case["input"]["words"]
+-            try:
+-                wire_words(words)
+-            except ValueError as exc:
+-                gate(record, case["id"] in ("C24_shape", "C25_word_format")
+-                     and str(exc) == "four_canonical_u64_words"
+-                     and case["expected"]["error"] == old["candidate"]["first_error"]["message"]
+-                     == "four_canonical_u64_words", "two_outer_wire_rejections")
+-                record["wire_rejected"].append({"id": case["id"], "input": case["input"],
+-                    "first_error": str(exc), "native_attempts": 0, "native_returns": 0})
+-                continue
+-            gate(record, case["id"] not in ("C24_shape", "C25_word_format")
+-                 and old["candidate"]["prefix"]["words"] == words, "typed_original_bit_words")
+-            gate(record, old["candidate"]["complete"] is case["expected"]["complete"]
+-                 and old["candidate"]["counts"] == case["expected"]["counts"]
+-                 and old["oracle"]["complete"] is case["expected"]["oracle_complete"],
+-                 "frozen_expected_matches_original_saved_result")
+-            if case["expected"]["complete"]:
+-                gate(record, old["oracle"]["counts"] == old["candidate"]["counts"]
+-                     and old["candidate"]["prefix"]["rho"] == case["expected"]["rho"],
+-                     "original_success_oracle_and_manual_counts")
+-            else:
+-                gate(record, old["candidate"]["first_error"]["message"] == case["expected"]["error"],
+-                     "original_expected_rejection")
+-            typed.append(case)
+-            record["typed"].append({"id": case["id"], "input_words": words,
+-                "input_le_hex": b"".join(bytes.fromhex(w)[::-1] for w in words).hex(),
+-                "JS_step_limit": case["input"]["step_limit"],
+-                "Rust_limb_limit": 0 if case["id"] == "C26_budget_prefix" else 8192,
+-                "expected_native_error": NATIVE_ERRORS.get(case["expected"]["error"])})
+-        gate(record, len(typed) == 24 and [x["id"] for x in record["wire_rejected"]] ==
+-             ["C24_shape", "C25_word_format"], "24_native_two_outer_no_extra_cases")
+-        gate(record, case_source == render_cases(typed), "exact_frozen_native_table_byte_render")
+-        record["complete"] = True
+-        return typed
++        gate(report, pin(raw) == SAVED_PIN and raw.endswith(b"\n"), "whole_original_stdout")
++        lines = [decode(line) for line in raw.splitlines()]
++        gate(report, len(lines) == 50 and lines[0] ==
++            {"schema": "hepta.q52-native.start.v1", "typed_cases": 24,
++             "wire_only_cases": 2, "endianness": "little", "core_float_operations": 0,
++             "core_source": "7731c5f071d09e0790e736f38504d6e1ee09573b"},
++            "original_saved_start")
++        gate(report, result["passed"] is True and result["first_error"] is None
++             and result["cleanup_errors"] == [] and result["actual_native_calls"] == COUNTS
++             and result["comparison"]["complete"] is True
++             and result["comparison"]["parsed_lines"] == lines, "original_whole_result_join")
++        gate(report, review["schema"] == "hepta.root.exact-f64-q52-native-actual-review.v1"
++             and review["passed"] is review["root_review_complete"] is True
++             and review["actual_calls"] == COUNTS and review["first_error"] is None
++             and review["cleanup_errors"] == [], "original_Root_accepted_scope")
++        gate(report, status["job_id"] == review["H"]["id"] == "1a2b401d5a0-d253-33bfc"
++             and status["exit_code"] == 0 and all(status[k] is True for k in
