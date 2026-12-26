@@ -1,0 +1,177 @@
+{
+  "archive": "d4cc1a5a06147705fb59e32234568bcbf663406e36eb47c081dafe64ad8f77d2",
+  "bytes": 9023720,
+  "files": {
+    "kernel.cc": "a7f135346799b6a7ce51406063bb84b8413efb1351374e546caf476b399ccc0b",
+    "native.py": "20cce50adc188fb33c6eff8a0ee1de36a10e88521e08257564135f924cc5342e",
+    "numeric.py": "7dcb3d2a127cd8ebe94141bcd8ceb7cd0917d441516669e48e73e7f72677d81a",
+    "stream.json": "a46472a25dcb5fc48e1d5c22564b9a90c140c115aec2ee7f68626d407d4fae5c",
+    "test_native.py": "e3879ff8569bb6c5c551bb3a8865c488f6d2054a7a420ef9318b6d442516d62f"
+  },
+  "library": {
+    "binary": "59d8fa99a3534ed5037c0351b526fd8307b7d12551be22dd7c5dbf26fabd4e6e",
+    "blas": "libscipy_openblas-6cdc3b4a.so",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c++20",
+      "-Wextra",
+      "-Wall",
+      "-Werror",
+      "-O3",
+      "-ffp-contract=off",
+      "-fPIC",
+      "-shared"
+    ],
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "source": "a7f135346799b6a7ce51406063bb84b8413efb1351374e546caf476b399ccc0b",
+    "threads": 1
+  },
+  "methods": {
+    "accelerated": {
+      "active": 254,
+      "boot": [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "boot_recovery": 0,
+      "distinct": 126,
+      "fallthrough": {
+        "0": 198,
+        "1": 56
+      },
+      "first_pass": {
+        "0": 56,
+        "5": 198
+      },
+      "matvec": 520192,
+      "preconditioners": 0,
+      "primary_codes": {
+        "0": 198,
+        "104": 1072
+      },
+      "resets": 0,
+      "target": "997f9970b72d605ee3cd88623019a52a36d946a7cd3d8bc99f712f2b39d9f982",
+      "trace": "dc7ede901dbe2cd01f27c2ad2bdb154ed2ae1dba6a8f3281e35586dd5dd151de"
+    },
+    "cg": {
+      "active": 254,
+      "boot": [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "boot_recovery": 0,
+      "distinct": 126,
+      "fallthrough": {
+        "0": 254
+      },
+      "first_pass": {
+        "3": 254
+      },
+      "matvec": 32512,
+      "preconditioners": 0,
+      "primary_codes": {
+        "0": 254,
+        "104": 508
+      },
+      "resets": 0,
+      "target": "997f9970b72d605ee3cd88623019a52a36d946a7cd3d8bc99f712f2b39d9f982",
+      "trace": "de9c2616c00ec063fb125c874a0e8a7ffb0459eb144e0984c20bcd9d31dfd9dd"
+    },
+    "chol": {
+      "active": 254,
+      "boot": [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "boot_recovery": 0,
+      "distinct": 126,
+      "fallthrough": {
+        "0": 254
+      },
+      "first_pass": {
+        "1": 254
+      },
+      "matvec": 0,
+      "preconditioners": 0,
+      "primary_codes": {
+        "0": 254
+      },
+      "resets": 0,
+      "target": "997f9970b72d605ee3cd88623019a52a36d946a7cd3d8bc99f712f2b39d9f982",
+      "trace": "37f4f1490efaea0fe51bd63788bcfd019769f61c97a543ddf5dd3ff38586ba97"
+    },
+    "initial_chol_cg": {
+      "active": 254,
+      "boot": [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "boot_recovery": 0,
+      "distinct": 126,
+      "fallthrough": {
+        "0": 254
+      },
+      "first_pass": {
+        "1": 2,
+        "2": 251,
+        "3": 1
+      },
+      "matvec": 8022,
+      "preconditioners": 7768,
+      "primary_codes": {
+        "0": 254,
+        "104": 253
+      },
+      "resets": 0,
+      "target": "997f9970b72d605ee3cd88623019a52a36d946a7cd3d8bc99f712f2b39d9f982",
+      "trace": "2521a5469c98d3fdb0f796f1b555b4f23ea577d3aba5105dd41f6dc99b1ba320"
+    },
+    "woodbury": {
+      "active": 254,
+      "boot": [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "boot_recovery": 0,
+      "distinct": 126,
+      "fallthrough": {
+        "0": 247,
+        "1": 7
+      },
+      "first_pass": {
+        "0": 7,
+        "1": 247
+      },
+      "matvec": 0,
+      "preconditioners": 0,
+      "primary_codes": {
+        "0": 247,
+        "104": 7
+      },
+      "resets": 7,
+      "target": "997f9970b72d605ee3cd88623019a52a36d946a7cd3d8bc99f712f2b39d9f982",
+      "trace": "db9ebbdf3c9e96d530e61066080605b27fd94837a9b2221848081003b940bc8d"
+    }
+  }
+}
