@@ -1,0 +1,117 @@
+hia-asm.v1 hepta.hia.program.v9 flight_close_active_v1
+fn replay(frame:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,result:mutbuf)
+  n:usize = buffer.len(frame)
+  m:usize = buffer.len(result)
+  pair:usize = const() {"value":16}
+  triple:usize = const() {"value":24}
+  maximum:usize = const() {"value":384}
+  rows:usize = int.div.checked(m,pair)
+  enough:bool = compare.le(rows,maximum)
+  actual:usize = int.mul.wrap(rows,pair)
+  payload:usize = int.mul.wrap(rows,triple)
+  bytes_in:usize = int.add.wrap(pair,payload)
+  good_in:bool = compare.eq(n,bytes_in)
+  good_out:bool = compare.eq(m,actual)
+  both:bool = bool.and(good_in,good_out)
+  shaped:bool = bool.and(both,enough)
+  branch shaped params(frame,result) malformed()
+block params(a:readbuf,b:mutbuf)
+  start:usize = const() {"value":0}
+  next:usize = const() {"value":8}
+  method:u64 = buffer.load.u64.le(a,start)
+  date:u64 = buffer.load.u64.le(a,next)
+  one:u64 = const() {"value":1}
+  twelve:u64 = const() {"value":12}
+  proper:bool = compare.le(method,one)
+  lower:bool = compare.le(one,date)
+  upper:bool = compare.le(date,twelve)
+  range:bool = bool.and(lower,upper)
+  acceptable:bool = bool.and(proper,range)
+  first:usize = const() {"value":16}
+  no_prev:u64 = const() {"value":0}
+  branch acceptable initial(a,b,method,date,first,no_prev) invalid()
+block initial(incoming:readbuf,buffer:mutbuf,meth:u64,tdate:u64,ofs:usize,nokey:u64)
+  full_size:usize = buffer.len(incoming)
+  is_empty:bool = compare.eq(full_size,ofs)
+  branch is_empty success() validate(incoming,buffer,meth,tdate,ofs,nokey)
+block validate(src:readbuf,dst:mutbuf,kind:u64,day:u64,pos:usize,prev:u64)
+  step:usize = const() {"value":8}
+  offset1:usize = int.add.wrap(pos,step)
+  offset2:usize = int.add.wrap(offset1,step)
+  key:u64 = buffer.load.u64.le(src,pos)
+  shift:u64 = const() {"value":4}
+  bits:u64 = const() {"value":15}
+  bound:u64 = const() {"value":384}
+  slot:u64 = int.shr.checked(key,shift)
+  cnt:u64 = bit.and(key,bits)
+  next_key:bool = compare.lt(prev,slot)
+  valid_key:bool = compare.le(slot,bound)
+  ordered:bool = bool.and(next_key,valid_key)
+  amount:u64 = buffer.load.u64.le(src,offset1)
+  target:u64 = buffer.load.u64.le(src,offset2)
+  earlier:bool = compare.lt(cnt,day)
+  max:u64 = const() {"value":4294967294}
+  missing:u64 = const() {"value":4294967295}
+  cap:u64 = int.mul.wrap(cnt,max)
+  fare_ok:bool = compare.lt(target,missing)
+  total_ok:bool = compare.le(amount,cap)
+  match:bool = bool.and(fare_ok,total_ok)
+  shape:bool = bool.and(earlier,match)
+  allowed:bool = bool.and(shape,ordered)
+  following:usize = int.add.wrap(offset2,step)
+  branch allowed progress(src,dst,kind,day,following,slot) invalid()
+block progress(input:readbuf,output:mutbuf,tag:u64,today:u64,more:usize,prior_key:u64)
+  at_end:usize = buffer.len(input)
+  complete:bool = compare.eq(more,at_end)
+  begin:usize = const() {"value":16}
+  empty:usize = const() {"value":0}
+  branch complete load(input,output,tag,begin,empty) validate(input,output,tag,today,more,prior_key)
+block load(old:readbuf,fresh:mutbuf,mode:u64,p:usize,q:usize)
+  stride:usize = const() {"value":8}
+  ip:usize = int.add.wrap(p,stride)
+  jp:usize = int.add.wrap(ip,stride)
+  count:u64 = buffer.load.u64.le(old,p)
+  value:u64 = buffer.load.u64.le(old,ip)
+  label:u64 = buffer.load.u64.le(old,jp)
+  after:usize = int.add.wrap(jp,stride)
+  jump estimate(old,fresh,mode,after,q,count,value,label)
+block estimate(u:readbuf,v:mutbuf,op:u64,h:usize,k:usize,seen:u64,sum:u64,y:u64)
+  unit:u64 = const() {"value":1}
+  mask:u64 = const() {"value":15}
+  current_count:u64 = bit.and(seen,mask)
+  next_count:u64 = int.add.wrap(current_count,unit)
+  present:bool = compare.le(unit,current_count)
+  slow:bool = compare.eq(op,unit)
+  mature:bool = bool.and(present,slow)
+  added:u64 = int.add.wrap(seen,unit)
+  branch mature gradient(u,v,op,h,k,current_count,sum,y,added,next_count) direct(u,v,op,h,k,sum,y,added)
+block gradient(w:readbuf,z:mutbuf,bp:u64,l:usize,j:usize,weight:u64,acc:u64,ticket:u64,grown:u64,plain:u64)
+  weighted:u64 = int.mul.wrap(plain,acc)
+  scaled:u64 = int.mul.wrap(weight,ticket)
+  plus:u64 = int.add.wrap(weighted,scaled)
+  numerator:u64 = int.sub.wrap(plus,acc)
+  fitted:u64 = int.div.checked(numerator,weight)
+  jump store(w,z,bp,l,j,grown,fitted)
+block direct(din:readbuf,dout:mutbuf,rule:u64,index:usize,place:usize,prior:u64,current:u64,total:u64)
+  new:u64 = int.add.wrap(prior,current)
+  jump store(din,dout,rule,index,place,total,new)
+block store(r:readbuf,s:mutbuf,algo:u64,i:usize,o:usize,tally:u64,pred:u64)
+  bytes:usize = const() {"value":8}
+  second:usize = int.add.wrap(o,bytes)
+  _ = buffer.store.u64.le(s,o,tally)
+  _ = buffer.store.u64.le(s,second,pred)
+  write:usize = int.add.wrap(second,bytes)
+  end:usize = buffer.len(s)
+  done:bool = compare.eq(write,end)
+  branch done success() load(r,s,algo,i,write)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block invalid()
+  wrong:u32 = const() {"value":101}
+  ret(wrong)
+block malformed()
+  error:u32 = const() {"value":100}
+  ret(error)
+end
