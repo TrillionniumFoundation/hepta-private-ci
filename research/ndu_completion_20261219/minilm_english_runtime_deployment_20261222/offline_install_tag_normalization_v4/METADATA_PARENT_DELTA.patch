@@ -22,3 +22,483 @@
 +      "bytes": 14462,
 +      "sha256": "a9efb040d6cc8ebb2ef0c00879b13f161fb09d35fe8f7e9497bea4cbb019fe07"
      },
+     "deploy_support.py": {
+       "bytes": 11019,
+@@ -24,7 +24,7 @@
+     },
+     "byte_inputs.py": {
+       "bytes": 9429,
+-      "sha256": "7184de7a540fd43cf6af790043bfd662cf6c7e6fd736ea3248ce09fbd5b081cf"
++      "sha256": "073716a496d093c13d4bea3eeb1940d7d7c8345db66d6ef7e5823971076e558f"
+     },
+     "owned_command.py": {
+       "bytes": 18154,
+@@ -69,6 +69,14 @@
+     "REDIRECT_OBSERVATION.json": {
+       "bytes": 3821,
+       "sha256": "7fe119b89b063a6e27feef721034b2fe06e0988c660fc196ac194f7d409e42aa"
++    },
++    "ACQUISITION_SOURCE_FREEZE.json": {
++      "bytes": 2594,
++      "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
++    },
++    "FAILED_INSTALL_BINDING.json": {
++      "bytes": 2713,
++      "sha256": "9d9ac17c45a9ec74b8714b6d03efe2e849035fd2e3e0f57a10f700833c3b279b"
+     }
+   }
+ }
+--- a/producer/AUTH.install.template.json
++++ b/producer/AUTH.install.template.json
+@@ -2,11 +2,11 @@
+   "schema": "hepta.minilm.continued-deployment-authorization.v1",
+   "approved": false,
+   "stage": "install",
+-  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3",
+-  "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3",
++  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v4",
++  "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v4",
+   "source_freeze": {
+-    "bytes": 2594,
+-    "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
++    "bytes": 2893,
++    "sha256": "85f168e3bd8174d4003f981695c38409168e27dbb1ef08afe13cb2186713d37e"
+   },
+   "python_pin": {
+     "bytes": 7477160,
+@@ -168,10 +168,11 @@
+       "original v1 source/resolve/ABI/bootstrap",
+       "closed segmented ORT v3 full original MF and source",
+       "failed source_v2/transport_v2/acquire_v2/wheelhouse_v1/model_v1 including empty ONNX",
+-      "the one fixed redacted302 observation"
++      "the one fixed redacted302 observation",
++      "source_v3/acquire_v3/transport_v3 complete original acquisition and failed install_v3"
+     ],
+     "writes": [
+-      "install_v3",
++      "install_v4",
+       "venv_v1"
+     ],
+     "no_rewrite": [
+@@ -181,7 +182,7 @@
+       "all retained H1 evidence"
+     ]
+   },
+-  "required_Root_review": "Root must approve this exact source/freeze and fixed-origin addition. The raw one302 observation is metadata only and did not authorize a download; the original failed target remains unknown. Current acquire has four Owners and cannot be relabelled as the old25-stage success. Future continuation/install results remain null.",
++  "required_Root_review": "Approve exact v4 source/freeze and tag normalization only. Copy all inherited context fields from the actual old install AUTH (9278 bytes /9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33), including nonnull original ORT and continuation Root_review. Existing acquire H0 is retained; old install H1 stays failed. New v4 H/result/manifest remain null. No acquisition or numerical inference is authorized.",
+   "range_contract": {
+     "large_objects": 1,
+     "large_ranges": 44,
+@@ -193,7 +194,9 @@
+     "capability_is_not_preclaimed": true,
+     "new_hostname": "us.aws.cdn.hf.co",
+     "new_hostname_scope": "index22 original fixed ONNX URL only",
+-    "other_three_original_origins_unchanged": true
++    "other_three_original_origins_unchanged": true,
++    "current_stage_network_requests": 0,
++    "meaning": "Historical acquisition contract only; the v4 argument gate admits install exclusively."
+   },
+   "previous_failed_acquisition": {
+     "accepted_by_Root": true,
+@@ -258,12 +261,101 @@
+     "selected_exact_host": "us.aws.cdn.hf.co"
+   },
+   "continuation_acquisition": {
+-    "accepted_by_Root": false,
+-    "H": null,
+-    "manifest_pin": null,
+-    "result_pin": null,
+-    "publication": null,
++    "accepted_by_Root": true,
++    "H": {
++      "cancelled": false,
++      "complete": true,
++      "durable": true,
++      "exit_code": 0,
++      "job_id": "1a2b35cfa8e-d253-31d52",
++      "request_digest": "62c6543e5f0b6609e816773c104534beef2a5844a6925d10e211aa781b23cb3e",
++      "stderr_eof": true,
++      "stdout_eof": true,
++      "terminal": true,
++      "timed_out": false
++    },
++    "manifest_pin": {
++      "bytes": 3252,
++      "sha256": "e7a62c77eca60d3c0b1f215278e0a4e836cdfe561a0beecd87d56eb5c008dd5a"
++    },
++    "result_pin": {
++      "bytes": 288945,
++      "sha256": "5e2bdf919e9302f780273d56dd7d9fa6abfb285b8157c080d0a169bf0898a218"
++    },
++    "publication": "57bd78abaf9ce06d0299c7f5983f7fa74e9e89ce",
+     "Root_review": null,
+-    "acquired_inputs_pin": null
++    "acquired_inputs_pin": {
++      "bytes": 39085,
++      "sha256": "5b14cdb7d040d3571ef477e13b71710a973e4dd7569f510738c96f75d2877480"
++    }
++  },
++  "previous_install_failure": {
++    "schema": "hepta.minilm.retained-install-failure.v1",
++    "accepted_by_Root": true,
++    "H": {
++      "job_id": "1a2b36e2c91-d253-320bf",
++      "request_digest": "2dcb9e8b9a33da150a98abed26f12357f0febc65306a150bb177e9ef84885d96",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "cancelled": false,
++      "timed_out": false
++    },
++    "publication": "18012fbb5b1c56f82fcef99283df4b85ab7e8217",
++    "prefix": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_continuation_v3/install_v1/actual/",
++    "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3",
++    "authorization": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v3/AUTH.install.json",
++    "result_pin": {
++      "bytes": 717510,
++      "sha256": "2c072b3d64d279398e3917bd4f43cd4d9986b44939e82c7f909d799a2fadeff0"
++    },
++    "manifest_pin": {
++      "bytes": 304,
++      "sha256": "482ee6d025d119caf1dcd0c58bcdfc7f2d15915240db70bb875b85f236462c14"
++    },
++    "resolved_inputs_pin": {
++      "bytes": 7934,
++      "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
++    },
++    "auth_pin": {
++      "bytes": 9278,
++      "sha256": "9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33"
++    },
++    "acquisition_source_freeze": {
++      "bytes": 2594,
++      "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
++    },
++    "first_error": {
++      "message": "actual_filename_wheel_tag_compatibility",
++      "type": "RuntimeError"
++    },
++    "commands": 0,
++    "install_completed": false,
++    "numeric_forward_calls": 0,
++    "Root_review": {
++      "name": "ROOT_REVIEW.json",
++      "blob": "84a07f09bebe218a48304a40f00029cb87776c31",
++      "bytes": 2865,
++      "sha256": "3d673b747e5305d019d686a2496a4a66e4c0a3edddc1a1d90576c5a43a5c3d60",
++      "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_continuation_v3/install_v1/actual/ROOT_REVIEW.json",
++      "ref": "18012fbb5b1c56f82fcef99283df4b85ab7e8217"
++    },
++    "original_H_status": {
++      "name": "ORIGINAL_H_STATUS.json",
++      "blob": "7bc9845eb46eb68eea21df81a68e2bba112d175a",
++      "bytes": 557,
++      "sha256": "e508d30273777d0ab0a96af486cde006672bece6299d1b7ef6f5bf44c241cdbb"
++    },
++    "original_H_read": {
++      "name": "ORIGINAL_H_READ.json",
++      "blob": "718cfc4da0a090a1c64af088eca722e708b3e4cc",
++      "bytes": 880,
++      "sha256": "fe16e9e76b4865dc33a493514da339e52c6e1481bd0b13d5ea4d20c65d9ffbc8"
++    },
++    "venv_absence": "Not inferred from the old H. New live lexists(venv_v1)==false is mandatory before wheel work and again immediately before bootstrap.",
++    "old_artifacts_after": null
+   }
+ }
+--- a/producer/BUDGET.json
++++ b/producer/BUDGET.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "hepta.minilm.continued-deployment-budget.v1",
+-  "scope": "Each new acquire/install invocation is separate. Original failed22 remains H1; original21 completed fetches and prior ORT are reverified/copied, never replayed.",
++  "schema": "hepta.minilm.offline-install-v4-budget.v1",
++  "scope": "One new offline install only; no acquisition, import of numerical libraries, model, observer, or scientific qualification.",
+   "limits": {
+-    "source_files": 17,
+-    "source_bytes": 177739,
++    "source_files": 19,
++    "source_bytes": 193036,
+     "source_freeze_cap": 1048576,
+     "authorization_cap": 1048576,
+     "metadata_file_cap": 33554432,
+@@ -22,129 +22,16 @@
+     "wheel_entries_total_including_bootstrap_pip": 20000,
+     "wheel_member_bytes": 536870912,
+     "wheel_header_member_bytes": 8388608,
+-    "https_redirects_each": 4,
+-    "network_socket_timeout_seconds": 10,
+     "network_retries": 0,
+     "source_accepted_total_cap": 4194304,
+     "boot_per_source_read_cap": 33554432,
+     "boot_source_count_cap": 24,
+     "boot_read_structural_max_bytes": 807403520,
+-    "source_freeze_bytes": 2594,
++    "source_freeze_bytes": 2893,
+     "disk_sample_records": 640,
+     "prior_unique_files": 384,
+     "prior_unique_bytes": 134217728
+   },
+-  "acquire": {
+-    "host_seconds": 5400,
+-    "work_seconds": 5160,
+-    "final_seconds": 5320,
+-    "memory_max_bytes": 1073741824,
+-    "cpu_quota_percent": 100,
+-    "parent_read_bytes": 8589934592,
+-    "parent_read_calls": 200000,
+-    "parent_write_bytes": 1073741824,
+-    "root_disk_bytes": 2147483648,
+-    "free_reserve_bytes": 2147483648,
+-    "disk_sample_records": 640,
+-    "owner_attempts": 4,
+-    "network_files": 4,
+-    "network_payload_bytes": 23513498,
+-    "network_sentinel_bytes": 47,
+-    "network_retries": 0,
+-    "numeric_forwards": 0,
+-    "Owner_names": [
+-      "fetch_22",
+-      "fetch_23",
+-      "fetch_24",
+-      "fetch_25"
+-    ],
+-    "transfer_rule": "ceil(exact_bytes/20480)+60 network seconds; unchanged Owner gets an additional30s to close",
+-    "network": {
+-      "fixed_new_GETs": 47,
+-      "redirect_followups_each_maximum": 4,
+-      "redirect_followups_maximum": 188,
+-      "total_http_open_attempts_maximum": 235,
+-      "retries": 0,
+-      "payload_exact_bytes": 23513498,
+-      "overrun_sentinels_maximum": 47,
+-      "body_cap_with_sentinels": 23513545,
+-      "socket_timeout_seconds": 10,
+-      "whole4_deadlines_sum": 1391,
+-      "whole4_Owner_maxima_sum": 1511,
+-      "remaining_models_bytes": 23513498,
+-      "large_objects": 1,
+-      "large_ranges": 44,
+-      "small_whole_files": 3,
+-      "read_calls_per_file_cap": 512,
+-      "read_calls_whole_cap": 2048,
+-      "filled_read_calls_complete_path": 409,
+-      "new_host_scope": "Only original ONNX index22; other three keep original allowlist.",
+-      "objects": [
+-        {
+-          "index": 22,
+-          "name": "onnx/model_quint8_avx2.onnx",
+-          "bytes": 23046789,
+-          "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+-          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_quint8_avx2.onnx",
+-          "mode": "fixed_ranges",
+-          "GETs": 44,
+-          "transfer_seconds": 1186,
+-          "Owner_seconds": 1216,
+-          "filled_read_calls": 396
+-        },
+-        {
+-          "index": 23,
+-          "name": "special_tokens_map.json",
+-          "bytes": 112,
+-          "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+-          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/special_tokens_map.json",
+-          "mode": "whole",
+-          "GETs": 1,
+-          "transfer_seconds": 61,
+-          "Owner_seconds": 91,
+-          "filled_read_calls": 2
+-        },
+-        {
+-          "index": 24,
+-          "name": "tokenizer.json",
+-          "bytes": 466247,
+-          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+-          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+-          "mode": "whole",
+-          "GETs": 1,
+-          "transfer_seconds": 83,
+-          "Owner_seconds": 113,
+-          "filled_read_calls": 9
+-        },
+-        {
+-          "index": 25,
+-          "name": "tokenizer_config.json",
+-          "bytes": 350,
+-          "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+-          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json",
+-          "mode": "whole",
+-          "GETs": 1,
+-          "transfer_seconds": 61,
+-          "Owner_seconds": 91,
+-          "filled_read_calls": 2
+-        }
+-      ],
+-      "selected_observed_host": "us.aws.cdn.hf.co"
+-    },
+-    "current_output_streams": {
+-      "each_stdout": 65536,
+-      "each_stderr": 1048576
+-    },
+-    "prior_ORT_copy_bytes": 17097531,
+-    "all27_artifact_bytes": 73216651,
+-    "installed_bytes": 0,
+-    "network_primary_requests": 47,
+-    "network_http_attempts": 235,
+-    "network_read_calls": 2048,
+-    "reused_full_objects": 22,
+-    "reused_full_object_bytes": 49701002,
+-    "copied_old_successful_fetches": 21
+-  },
+   "install": {
+     "host_seconds": 900,
+     "work_seconds": 780,
+@@ -197,9 +84,10 @@
+     ],
+     "network_requests": 0,
+     "unchanged_offline_block": {
+-      "original_argv_order_flags_and_caps": true,
+-      "only_find_links_path_change": "wheelhouse_v1 -> wheelhouse_v2",
++      "original_order_flags_owner_caps": true,
++      "changed_paths": "SOURCE source_v3->source_v4 and output install_v3->install_v4 only; wheelhouse_v2/model_v2/venv_v1 unchanged",
+       "new_invocations": 4,
++      "network": 0,
+       "compiled_or_model_forwards": 0,
+       "actual": null
+     },
+@@ -212,72 +100,150 @@
+     "network_http_attempts": 0,
+     "network_read_calls": 0
+   },
++  "added_history": {
++    "original_prior_unique_files": 226,
++    "original_prior_unique_bytes": 73261114,
++    "extra_unique_files": 21,
++    "extra_unique_bytes": 911538,
++    "fixed_prior_unique_files": 247,
++    "fixed_prior_unique_bytes": 74172652,
++    "extra_unique_full_before_after_bytes": 1823076,
++    "extra_duplicate_redirect_read_bytes": 3821,
++    "source_v3_extra_read_bytes": 180333,
++    "failed_install_four_files_bytes": 735026,
++    "details": {
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/run_minilm_continued.py": {
++        "bytes": 67447,
++        "sha256": "2763a1661a62505ca51debb0b44d07a90626a89681c8b7ab399db09a37cfc659"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/deploy_network.py": {
++        "bytes": 14518,
++        "sha256": "8c4a5096ec4a1f3602a0c0e89be0a760f68414d9fd49b996f54fd80ccaf73faf"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/deploy_wheels.py": {
++        "bytes": 12494,
++        "sha256": "377c33ad9a002fd8b078cc47a7394ff5571e2293d49485bfa00eda7e42e0ec42"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/deploy_support.py": {
++        "bytes": 11019,
++        "sha256": "35ab623ee3fe104eebaf014db39b5045bc208022223c55a8cdb1e4f33e30085b"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/inspect_minilm_install.py": {
++        "bytes": 2862,
++        "sha256": "2173bb95d9f8e8b8a0ee8ce3dfd91199d5e4618054c05761628aece32e2c5224"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/byte_inputs.py": {
++        "bytes": 9429,
++        "sha256": "7184de7a540fd43cf6af790043bfd662cf6c7e6fd736ea3248ce09fbd5b081cf"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/owned_command.py": {
++        "bytes": 18154,
++        "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/WHEEL_INPUTS.json": {
++        "bytes": 10065,
++        "sha256": "382045b7e492235024ed9553d51503525b71720a6ce1a43a3c84aeab8850d6d6"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/DEPENDENCY_GRAPH.json": {
++        "bytes": 7240,
++        "sha256": "28faa1449231b3ccb35d1169e839b58c118712b1cfe4dad33499a6dbf7d8fae3"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/requirements-cp314.lock": {
++        "bytes": 2140,
++        "sha256": "a31d47bfa8735b02cbd4b12cae78d9d175bdc4ce859766d345de2ca0e3600a7c"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/MODEL_SOURCE.json": {
++        "bytes": 2151,
++        "sha256": "2babe368a9319399ed0e0ffc884b69c193d95630cecea7dcb980f6542c6a1279"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/LEGACY_SOURCE_FREEZE.json": {
++        "bytes": 2015,
++        "sha256": "1e02e5c0fb9a60fb44e1e347c519ac584555ba214c8a35de837a42bad8cc57fb"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/ORT_SOURCE_FREEZE.json": {
++        "bytes": 1288,
++        "sha256": "0096d18273a4a09130b7151f349854d5e04c5e66f2b6fedd6e38baec24ae4137"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/OWNER_RUNTIME.json": {
++        "bytes": 2872,
++        "sha256": "e431ef23efff8d98952aa55bbd588cdc3a6f5e7f4a7dcc0f351173d591d303f9"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/RESOLVED_INPUTS.original.json": {
++        "bytes": 7934,
++        "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/FAILED_STAGE_SOURCE_FREEZE.json": {
++        "bytes": 2290,
++        "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3/SOURCE_FREEZE.json": {
++        "bytes": 2594,
++        "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3/RESULT.json": {
++        "bytes": 717510,
++        "sha256": "2c072b3d64d279398e3917bd4f43cd4d9986b44939e82c7f909d799a2fadeff0"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3/OUTPUT_MANIFEST.json": {
++        "bytes": 304,
++        "sha256": "482ee6d025d119caf1dcd0c58bcdfc7f2d15915240db70bb875b85f236462c14"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3/RESOLVED_INPUTS.json": {
++        "bytes": 7934,
++        "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
++      },
++      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v3/AUTH.install.json": {
++        "bytes": 9278,
++        "sha256": "9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33"
++      }
++    },
++    "nanosecond_metadata": "Consumed as exact Python integers from original raw JSON; JavaScript did not reserialize original metadata."
++  },
++  "tag_normalization": {
++    "fixed_wheels": 20,
++    "bootstrap_pip": 1,
++    "raw_headers_per_archive_max": 128,
++    "raw_header_chars_max": 256,
++    "atomic_products_per_archive_max": 256,
++    "max_all_atomic_products": 5376,
++    "current_runtime_tags_max": 4096,
++    "actual_archives_atomic_filename_tags": 27,
++    "actual_sys_tags": null,
++    "extra_owners": 0,
++    "extra_ordinary_input_files": 0,
++    "tag_diagnostic_rows_max": 21,
++    "finite_set_operations": "All raw compressed headers are validated before expansion. Exact atomic equality then actual ABI/platform intersection; malformed/empty/oversize or incompatible input fails."
++  },
++  "artifact_failure_after": {
++    "files": 27,
++    "bytes": 73216651,
++    "when": "Only if artifacts_before was complete and artifacts_after has not yet been populated. Charged under unchanged shared parent read meter and final deadline; errors append cleanup_errors without replacing first_error."
++  },
+   "coverage": {
+     "parent_IO": "Original shared8GiB/200000 parent meter includes input/output rereads, current runtime and archive bytes. Every read reservation is enforced; an exhausted shared cap fails without completing remaining work. No claim that independent per-file maxima can all be realized simultaneously.",
+-    "boot": "Before imports the17 fixed payloads,2594B freeze and Root-approved AUTH are full-read. Accepted source177739B; same <=24*32MiB+2MiB malformed-freeze structural read bound and accepted4MiB cap.",
++    "boot": "19 fixed payloads193036B plus freeze2893B and approvedAUTH. Whole sources before imports and after; count<=24/accepted4MiB and original malformed-source structural caps remain unchanged.",
+     "zip": "Original wheel expansion meter separately caps1GiB/20000entries and member/header sizes; complete CRC/RECORD graph admission occurs only at install.",
+-    "network": "Original ONNX44-range transfer plus three small whole responses. At most47 main GET and235 HTTP opens; zero automatic retry. Same Range is preserved at every explicit redirect; full original SHA is mandatory. Only index22 adds us.aws.cdn.hf.co HTTPS443, supported by one actually observed302 and official CDN lists. Other three original allowlists unchanged. New actual206 capability remains untested. Segment/file deadlines are checked; socket10s is not a whole DNS/urllib/HTTPResponse.read wall bound. Original Owner/H deadlines bound the process separately.",
++    "network": "Exactly0 reachable acquisition or HTTP calls. Original acquisition functions remain frozen parent text, but top argument gate requires install and no acquisition branch can be selected.",
+     "installer": "venv/pip transitive kernel IO is not represented as parent Python reads; it remains constrained by Owner/H time,1GiB memory and sampled2GiB owned disk.",
+     "disk": "Original full scan10s cadence and throttled cheap-free checks only when invoked; no continuous1s or exclusive-free guarantee. Record actual maximum gap and require initial growth+2GiB reserve and final complete scan.",
+-    "failure": "OldH1 remainsfailed. Current firstfailure stops later four names and retains outputs/prefix; no rollback/deletion/automatic retry. Old0B ONNX is not copied or admitted. H0 + complete terminal summary + fullMF are jointly required, including late close/write failures.",
+-    "read_identity": "All134 failed MF members + original15 sources/freeze/failedAUTH,22 reusable complete objects and0B failedmodel undergo full read/hash/metadata before copies; each copied original is reread, newcopy fully readback, all prior inputs reread after. Raw3821B actual302 is a frozen input. Python parses exact nanosecond integers from原件; template never regenerates them. Normal Rootreview pins are provenance, not additional host rereads."
