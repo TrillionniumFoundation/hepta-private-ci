@@ -1,0 +1,238 @@
+{
+  "schema": "hepta.root.pnps-fpenv-actual-review.v2",
+  "passed": true,
+  "source_publication": "a2917be61d8013056f0189f9360edcd9970eaeae",
+  "approval_publication": "7e071843085ca55954cd02d1c4be4dfb58613843",
+  "materialization_publication": "bec4c48653fd7a090f243f30c5c88d74f5158a8a",
+  "H": {
+    "job_id": "1a2b2644857-d253-2f6e3",
+    "request_digest": "d11618627dde0f6a4254067a000a0c612606b8b8a677f05feff7181d91072fe8",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_bytes": 15567,
+    "stderr_bytes": 0,
+    "dual_eof": true
+  },
+  "whole_result_pin": {
+    "bytes": 968274,
+    "sha256": "0a634cfc60d56e313ba76d799cc4af4471f34b0164df7a070b77c8f5e587743d"
+  },
+  "manifest_pin": {
+    "bytes": 6174,
+    "sha256": "50407d8349702955a44624f3d0f81386829de92d12db5ca062a68e163ad1f5ba"
+  },
+  "ELF": {
+    "bytes": 3013608,
+    "sha256": "27daf19b08929a5fce173723138fa5d2dc59661d6981757a109c8464f82f1b59"
+  },
+  "sources_and_parent_inputs_unchanged": 23,
+  "compiler_before_after_full_equal": true,
+  "configs_before_after_equal": 16,
+  "external_inputs_before_after_equal": 31,
+  "workspace_exact": 192,
+  "workspace_bytes": 2101739,
+  "workspace_before_after_equal": true,
+  "retained_original_streams": 50,
+  "raw_manifest_members": 52,
+  "commands": [
+    {
+      "name": "compile_pnps8_tests",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 20222901305,
+      "stdout_bytes": 36732,
+      "stderr_bytes": 1413
+    },
+    {
+      "name": "pnps8_list",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 26800425,
+      "stdout_bytes": 1218,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "pnps8_case1",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 26191992,
+      "stdout_bytes": 1308,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "pnps8_case2",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 9710972,
+      "stdout_bytes": 1750,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "pnps8_case3",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 21518994,
+      "stdout_bytes": 2696,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "pnps8_case4",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 10310448,
+      "stdout_bytes": 2578,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "pnps8_case5",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 26539564,
+      "stdout_bytes": 1486,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "pnps8_case6",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 27703892,
+      "stdout_bytes": 5531,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "pnps8_case7",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 54555192,
+      "stdout_bytes": 1124,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "pnps8_case8",
+      "returncode": 0,
+      "dual_eof": true,
+      "wait_ECHILD_group_absent": true,
+      "elapsed_ns": 185808741,
+      "stdout_bytes": 1151,
+      "stderr_bytes": 0
+    }
+  ],
+  "record_review": {
+    "schema": "hepta.root.retained-pnps-fenv-record-review.v1",
+    "case_count": 8,
+    "json_records": 33,
+    "word_rows": 17,
+    "bit_pairs": 192,
+    "per_case_pairs": [
+      1,
+      12,
+      30,
+      27,
+      2,
+      120,
+      0,
+      0
+    ],
+    "fenv_endpoints": 16,
+    "fegetround_calls": 16,
+    "gettid_calls": 16,
+    "stmxcsr_calls": 16,
+    "raw_stdout_record_content_and_pins_equal": true,
+    "all_observed_controls_compatible": true,
+    "thread_observations": [
+      {
+        "case": "policy::stop_readout::tests::pnps_wire_links_original_fit_and_all_parameter_domains",
+        "tid": 1200443,
+        "before": 8064,
+        "after": 8098,
+        "cumulative_samples": 2
+      },
+      {
+        "case": "policy::stop_readout::tests::pnps_feature_words_preserve_sum8_subnormal_ties_and_negative_zero",
+        "tid": 1200465,
+        "before": 8064,
+        "after": 8114,
+        "cumulative_samples": 2
+      },
+      {
+        "case": "policy::stop_readout::tests::pnps_three_heads_use_each_block_separate_arithmetic_and_lowest_tie",
+        "tid": 1200496,
+        "before": 8064,
+        "after": 8096,
+        "cumulative_samples": 2
+      },
+      {
+        "case": "policy::stop_readout::tests::pnps_risk_uses_nine_rows_per_output_feasibility_and_lowest_tie",
+        "tid": 1200510,
+        "before": 8064,
+        "after": 8096,
+        "cumulative_samples": 2
+      },
+      {
+        "case": "policy::stop_readout::tests::pnps_nonfma_overflow_and_reservation_failure_keep_prefix",
+        "tid": 1200512,
+        "before": 8064,
+        "after": 8104,
+        "cumulative_samples": 2
+      },
+      {
+        "case": "policy::stop_readout::tests::pnps_live_original_paid_pair_all_three_routes",
+        "tid": 1200515,
+        "before": 8064,
+        "after": 8112,
+        "cumulative_samples": 2
+      },
+      {
+        "case": "policy::stop_readout::tests::pnps_live_readout_failure_keeps_first_paid_emit",
+        "tid": 1200518,
+        "before": 8064,
+        "after": 8096,
+        "cumulative_samples": 2
+      },
+      {
+        "case": "policy::stop_readout::tests::pnps_packet_boundary_and_output_are_fixed_no_label_or_id",
+        "tid": 1200521,
+        "before": 8064,
+        "after": 8064,
+        "cumulative_samples": 2
+      }
+    ],
+    "scope": "Qualification records only; trained HEADS parity and quality gain remain unmeasured."
+  },
+  "observed_IO": {
+    "read_bytes": 1522543479,
+    "read_calls": 9945,
+    "write_bytes": 18441321,
+    "write_calls": 1292
+  },
+  "sampled_disk_peak_bytes": 131239474,
+  "elapsed_before_stdout_seconds": 49.417281181085855,
+  "scope": {
+    "mechanism_passed": true,
+    "original_science_quality_passed": false,
+    "new_quality_gain": null,
+    "trained_weight_parity": null,
+    "calibration_authority": null,
+    "physical_price": null,
+    "old_science_or_live8_or_wire8_replayed": false,
+    "FENV_interval_stability_from_endpoints": false,
+    "HIA_port_qualified": false
+  },
+  "review_notes": [
+    "source_after is the union of 19 source/AUTH inputs and four prior actual inputs; all full pins and metadata match",
+    "FENV work is cumulative: before=1, after=2; total actual observations=16",
+    "original_owner_sha256 in receipts is the inherited historical provenance field; the running owner source was separately bound by full input identity",
+    "All retained bytes were independently read with pinned versions and whole SHA256; failures in transport did not replay qualification."
+  ]
+}

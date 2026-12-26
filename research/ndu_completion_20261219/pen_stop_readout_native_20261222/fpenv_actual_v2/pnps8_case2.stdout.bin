@@ -1,0 +1,10 @@
+
+running 1 test
+test policy::stop_readout::tests::pnps_feature_words_preserve_sum8_subnormal_ties_and_negative_zero ... {"body_started":false,"first_error":null,"label":"pnps_feature_words_preserve_sum8_subnormal_ties_and_negative_zero","phase":"before","physical_price":null,"schema":"hepta.pen-stop-readout.fpenv.v1","snapshot":{"compatible":true,"control":8064,"daz":0,"exception_masks":8064,"fe_round":0,"ftz":0,"linux_tid":1200465,"mxcsr":8064,"round":0,"sticky_status":0},"work":{"fegetround_calls":1,"gettid_calls":1,"samples":1,"stmxcsr_calls":1}}
+{"actual":["3f800000","80000000","00000000","00000002","80000002","7dffffff","40000000","80000000"],"equal":true,"expected":["3f800000","80000000","00000000","00000002","80000002","7dffffff","40000000","80000000"],"label":"sum8_f32","schema":"hepta.pen-stop-readout.word-comparison.v1","width":32}
+{"actual":["3ff0000000000000","8000000000000000","4000000000000000","8000000000000000"],"equal":true,"expected":["3ff0000000000000","8000000000000000","4000000000000000","8000000000000000"],"label":"sum8_f64","schema":"hepta.pen-stop-readout.word-comparison.v1","width":64}
+{"body_complete":true,"body_started":true,"first_error":null,"label":"pnps_feature_words_preserve_sum8_subnormal_ties_and_negative_zero","phase":"after","physical_price":null,"same_controls":true,"same_tid":true,"schema":"hepta.pen-stop-readout.fpenv.v1","snapshot":{"compatible":true,"control":8064,"daz":0,"exception_masks":8064,"fe_round":0,"ftz":0,"linux_tid":1200465,"mxcsr":8114,"round":0,"sticky_status":50},"sticky_status_changed":true,"work":{"fegetround_calls":2,"gettid_calls":2,"samples":2,"stmxcsr_calls":2}}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s
+
