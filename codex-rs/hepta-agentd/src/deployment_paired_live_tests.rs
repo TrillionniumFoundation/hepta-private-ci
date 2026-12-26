@@ -80,7 +80,9 @@ fn original() -> (
         .unwrap();
     let message = codex_hepta_authbus::SignedMessage {
         claims: crate::authbus_text_claims(&identity.agent_id, &ingress).unwrap(),
-        signature: crate::authbus_trust::hex_bytes(&ingress.signature_hex).unwrap(),
+        signature: codex_hepta_authbus::AuthBusSignature::Ed25519(
+            crate::authbus_trust::hex_bytes(&ingress.signature_hex).unwrap(),
+        ),
     };
     f.registration.request.original.delivery_id = message.delivery_id();
     let (enrollment, effect, _) = f.registration.bindings(&f.writer).unwrap();
