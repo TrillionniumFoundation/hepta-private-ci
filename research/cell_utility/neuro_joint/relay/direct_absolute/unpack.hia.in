@@ -1,0 +1,66 @@
+block init(it:readbuf,idata:readbuf,io:mutbuf,iz:u64,ib:u64)
+  nil:usize = const() {"value":0}
+  modes:u64 = buffer.load.u64.le(idata,nil)
+  jump readnext(it,idata,io,iz,ib,modes)
+block readnext(rt:readbuf,rd:readbuf,ro:mutbuf,ri:u64,rb:u64,rm:u64)
+  one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  five:u64 = const() {"value":5}
+  seven:u64 = const() {"value":7}
+  eight:u64 = const() {"value":8}
+  fifteen:u64 = const() {"value":15}
+  byte:u64 = const() {"value":255}
+  group:u64 = int.shr.checked(ri,five)
+  selectpos:u64 = int.shl.checked(group,one)
+  selected:u64 = int.shr.checked(rm,selectpos)
+  k:u64 = bit.and(selected,three)
+  direct:bool = compare.eq(k,three)
+  ptr:u64 = int.shr.checked(rb,three)
+  offset:u64 = bit.and(rb,seven)
+  addr:usize = int.cast(ptr) {"mode":"wrap"}
+  blob:u64 = buffer.load.u64.le(rd,addr)
+  word:u64 = int.shr.checked(blob,offset)
+  hi:u64 = int.shr.checked(word,eight)
+  lookup:usize = const() {"value":640}
+@ZEROES@
+  over:bool = compare.eq(lowcount,eight)
+  extended:u64 = int.add.wrap(eight,highcount)
+  run:u64 = select(over,extended,lowcount)
+  prefix:u64 = int.add.wrap(run,one)
+  rem_width:u64 = int.shl.checked(one,k)
+  mask:u64 = int.sub.wrap(rem_width,one)
+  rest:u64 = int.shr.checked(word,prefix)
+  bottom:u64 = bit.and(rest,mask)
+  top:u64 = int.shl.checked(run,k)
+  rice:u64 = bit.or(top,bottom)
+  rice_width:u64 = int.add.wrap(prefix,k)
+  plain:u64 = bit.and(word,fifteen)
+  z:u64 = select(direct,plain,rice)
+  width:u64 = select(direct,four,rice_width)
+  next:u64 = int.add.wrap(rb,width)
+  endbits:u64 = const() {"value":1040}
+  valid1:bool = compare.lt(z,fifteen)
+  valid2:bool = compare.le(next,endbits)
+  accept:bool = bool.and(valid1,valid2)
+  branch accept install(rt,rd,ro,ri,next,rm,z) bad()
+block install(nt:readbuf,nd:readbuf,no:mutbuf,ni:u64,nb:u64,nm:u64,nz:u64)
+  inverse:usize = const() {"value":896}
+  izero:usize = int.cast(nz) {"mode":"wrap"}
+  at:usize = int.add.wrap(inverse,izero)
+  digit:u8 = buffer.load(nt,at)
+  single:u64 = const() {"value":1}
+  index:u64 = int.shr.checked(ni,single)
+  pos:usize = int.cast(index) {"mode":"wrap"}
+  high:u64 = bit.and(ni,single)
+  two:u64 = const() {"value":2}
+  shift:u64 = int.shl.checked(high,two)
+  shift8:u8 = int.cast(shift) {"mode":"wrap"}
+  old:u8 = buffer.load(no,pos)
+  placed:u8 = int.shl.checked(digit,shift8)
+  result8:u8 = bit.or(old,placed)
+  _ = buffer.store(no,pos,result8)
+  advance:u64 = int.add.wrap(ni,single)
+  last:u64 = const() {"value":256}
+  finished:bool = compare.eq(advance,last)
+  branch finished done(nb) readnext(nt,nd,no,advance,nb,nm)

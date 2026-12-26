@@ -1,0 +1,28 @@
+fn @NAME@(table:readbuf,meta:readbuf,data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(table:readbuf,meta:readbuf,data:readbuf,out:mutbuf)
+  tl:usize = buffer.len(table)
+  ml:usize = buffer.len(meta)
+  dl:usize = buffer.len(data)
+  ol:usize = buffer.len(out)
+  t0:usize = const() {"value":911}
+  m0:usize = const() {"value":8}
+  d0:usize = const() {"value":@INPUT@}
+  o0:usize = const() {"value":@OUTPUT@}
+  t1:bool = compare.eq(tl,t0)
+  m1:bool = compare.eq(ml,m0)
+  d1:bool = compare.eq(dl,d0)
+  o1:bool = compare.eq(ol,o0)
+  ctrl:bool = bool.and(t1,m1)
+  shape:bool = bool.and(d1,o1)
+  ok:bool = bool.and(ctrl,shape)
+  zero:u64 = const() {"value":0}
+  start:u64 = const() {"value":16}
+  branch ok @BEGIN@ bad()
+@BODY@
+block done(units:u64)
+  result:u32 = int.cast(units) {"mode":"wrap"}
+  ret(result)
+block bad()
+  error:u32 = const() {"value":0}
+  ret(error)
+end
