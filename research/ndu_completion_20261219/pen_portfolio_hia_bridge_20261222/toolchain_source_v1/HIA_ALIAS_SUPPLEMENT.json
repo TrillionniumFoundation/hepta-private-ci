@@ -100,3 +100,128 @@
       "sequence": 9,
       "bind_response_as": "build.native_artifact",
       "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "native_artifact"
+      ],
+      "additional": [
+        {
+          "bind_response_as": "build.receipt",
+          "path": [
+            "report",
+            "response",
+            "result",
+            "build_receipt"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 10,
+      "bind_response_as": "native_verification",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "verification_receipt"
+      ]
+    }
+  ],
+  "guards": [
+    "Require original operation terminal/complete success and preserved exact request identity before extraction.",
+    "Require report.complete=true and the retained matching catalog/backend/worker/profile identities.",
+    "Require the projected value is the complete returned artifact/context/candidate reference object. Copy it unchanged; do not derive URI, ID or SHA.",
+    "At step 9 bind two independent names: build.native_artifact and build.receipt. The latter comes from result.build_receipt, never result.receipt.",
+    "Step 8 core_verification and step 10 native_verification each use result.verification_receipt, not the full response.",
+    "If any path is absent, ambiguous or malformed, stop. There is no fallback path."
+  ],
+  "old_complete_evidence": [
+    {
+      "sequence": 1,
+      "blob_sha": "c1b0a85577ab0605c10f7e8a7906db3e43e4ca7e",
+      "bytes": 5954,
+      "sha256": "aa1c3f2b073b80bd81ffa68882e8eb1bc3daa239463fde7c070fb093a5bff9b2",
+      "lines": 1
+    },
+    {
+      "sequence": 2,
+      "blob_sha": "1df33827f6d6f2761e1f9a319ff79999b975c81f",
+      "bytes": 6180,
+      "sha256": "26a22f15327ebc26e92b3e1a9270b4a2db57c2f855167c3bc666dd3ebf1f3d32",
+      "lines": 1
+    },
+    {
+      "sequence": 3,
+      "blob_sha": "d30d525e7f540e8d2ef06a3b8d056f2858621205",
+      "bytes": 6180,
+      "sha256": "48bd16f1abee6e8174d925c107829fd6e442ec71e7bc7057351b3ec6d17856cb",
+      "lines": 1
+    },
+    {
+      "sequence": 4,
+      "blob_sha": "f7ef97d1a31deea1c4cfad1e96fbb9e0383ec8b5",
+      "bytes": 6176,
+      "sha256": "a32428968ccf03fab3a7130cd507077c7162dce2fc8b4d2e0034880f6fbbbb57",
+      "lines": 1
+    },
+    {
+      "sequence": 5,
+      "blob_sha": "806f2c683c7598fb41625e7afdafeec70be75279",
+      "bytes": 6176,
+      "sha256": "ffd8ff55de97eda4f296ee976a605dcd76f8e37232c1c57c3362934b95d2a8f2",
+      "lines": 1
+    },
+    {
+      "sequence": 6,
+      "blob_sha": "65a9b12f2e470c11889e924114fb79fb194739a6",
+      "bytes": 7855,
+      "sha256": "4409ab580f38f05976d75ad0e1fa14fa84931bb2717aa9a19cb406474b6224bf",
+      "lines": 1
+    },
+    {
+      "sequence": 7,
+      "blob_sha": "5ee7fb9adb884e8a79727501aa830858fe76290f",
+      "bytes": 6999,
+      "sha256": "18cfdaf4e8b1b9e85027f68cff767b0df0307b2cbe661b1f9c819731c587d360",
+      "lines": 1
+    },
+    {
+      "sequence": 8,
+      "blob_sha": "4b12de4ea008f5e0c264bc595b0cc6d7116925e3",
+      "bytes": 38269,
+      "sha256": "97e5e95120ea76512d8fcf4f7560a8288842987d1cacf1ef78ce68bcc2be307e",
+      "lines": 1
+    },
+    {
+      "sequence": 9,
+      "blob_sha": "cbbf052d13e9df8a4787dc004302757db1231872",
+      "bytes": 9083,
+      "sha256": "e27aee82191301a41281c0439bff7f38541f95a3fe7243b4159cc0cc0242f32f",
+      "lines": 1
+    },
+    {
+      "sequence": 10,
+      "blob_sha": "a60798f9dac10035f14f70e5b6b2cc575257ea3e",
+      "bytes": 56382,
+      "sha256": "4af387488ae39b963366c43b835e72cc944d214f87e3056002cb13babf002bcc",
+      "lines": 1
+    }
+  ],
+  "actual_bindings": {
+    "retained.assembly": null,
+    "retained.authored_core": null,
+    "retained.workload": null,
+    "retained.objective": null,
+    "retained.cost_policy": null,
+    "context": null,
+    "candidate": null,
+    "core_verification": null,
+    "build.native_artifact": null,
+    "build.receipt": null,
+    "native_verification": null
+  },
+  "no_new_HIA_execution": true
+}
