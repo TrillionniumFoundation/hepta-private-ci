@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.pen-dynamic.failure-diagnostic.sources.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "actual_publication": "302516f78b3cc9cb4deabade12fa734b3e8a6047",
+  "actual_prefix": "research/ndu_completion_20261219/pen_dynamic_portfolio_20261222/saved_training_v1/training_v1/actual/",
+  "original_H": {
+    "id": "1a2b374abe7-d253-321ff",
+    "digest": "80d94c62b42ee61692a36bd7f9031d0db0eae66d7171b18a5a106ce697686816",
+    "reported_exit_code": 0,
+    "calibration_adopted": false,
+    "status": "cal_rejected_parked"
+  },
+  "inputs": [
+    {
+      "name": "FIT",
+      "blob": "f63f2aa7480e81a5ebe094b9da92f9ace6ab2795",
+      "bytes": 479347,
+      "sha256": "9b342118586a19b4416895e4c206f944b36cf8b5081bd166b4802256f2dfed7d"
+    },
+    {
+      "name": "CAL",
+      "blob": "c4f324a65a3a2a92d0d92c4cffac05799691f0ca",
+      "bytes": 385838,
+      "sha256": "e0616a4a1e0ef198cfcc3c88e30a3f1b9270a2dc8001b9b44eabecf3d98d213e"
+    },
+    {
+      "name": "RESULT",
+      "blob": "954b4c8263a6d714debf9266672c83def237018b",
+      "bytes": 1272356,
+      "sha256": "a5c9c046e14133f42d8955edaf34ebfd98cb5b8c70e235b6f271bd1e11eb2877"
+    },
+    {
+      "name": "ALLOWED_PROJECTION",
+      "blob": "dc00892aacba587c431e0b6f6a2be6f7b7b2bf53",
+      "bytes": 62100,
+      "sha256": "098562723c37a5dc0a139a274d9528a9670dd4a95d8604d098d2e42d52931375",
+      "publication": "bfff7990e6c80cda0201bea51be9b26f5feeb94b"
+    },
+    {
+      "name": "SOURCE_INDEX",
+      "blob": "736be524ac0c51b17a0a9cb9b647625c0cffa861",
+      "bytes": 13715,
+      "sha256": "51bb87c82735307a5560aabf76231943bfdda26cfa7f005978f023476a4d62e4"
+    }
+  ],
+  "sources": [
+    {
+      "name": "pen_dynamic_two_stage.py",
+      "blob": "1b0eb6ff65297982399f4208f3c212cf58c91c4a",
+      "bytes": 17178,
+      "sha256": "9dd9859abf5c474b592a408c6478baeeecf794f36b423d06dc5b3169c1d80149"
+    },
+    {
+      "name": "pen_dynamic_saved.py",
+      "blob": "7cc4d86eb6b8949371699ebc496444c699f1206a",
+      "bytes": 16562,
+      "sha256": "1c125c84ab81a88e1d14e5179a4d90245af90c83e481f03ab5362b30777f3c4d"
+    },
+    {
+      "name": "pen_pair_critic.py",
+      "blob": "6c241e3130bb28a6cd6ced4d7a377ed2a72f62ad",
+      "bytes": 9561,
+      "sha256": "8cbf8428709121cb9d7758079b1f7c04ec4577b225c2d426311d61aed8eba69f"
+    },
+    {
+      "name": "pen_stop_readout.py",
+      "blob": "17510ca6f2fbea0499da40fd286ee8f97a16bfb0",
+      "bytes": 15341,
+      "sha256": "4dd9cf9667c6950813cdf0d2b105cca1222dec04dbe626283ce4fde663fa41ea"
+    },
+    {
+      "name": "pen_constrained_backoff.py",
+      "blob": "bf08e33166929c42cb980e983518fd22f1d3eaaa",
+      "bytes": 7351,
+      "sha256": "755cab2634c98b515d69de5cc95bd47f8cd896025e50c509e90deea746359606"
+    },
+    {
+      "name": "DYNAMIC_CONTRACT.json",
+      "blob": "106760a8b903b149ced23cce5abed8c47d4b3a26",
+      "bytes": 10208,
+      "sha256": "32bbbb944d24bdf17050dd7d3b71c931c21a71e109e41cd9d5076885dd8216fd"
+    },
+    {
+      "name": "ARTIFACT_INTERFACE.json",
+      "blob": "8a691d0f4d951ac6e47845898616ce652a49dc14",
+      "bytes": 8815,
+      "sha256": "d2d748db25044a6cfa795692a00f4b2d62ea06ca511846258bfdb5d2e0c2adb5"
+    }
+  ],
+  "allowed_projection": {
+    "publication": "bfff7990e6c80cda0201bea51be9b26f5feeb94b",
+    "B_pairs": [
+      256,
+      512
+    ],
+    "B_digits": [
+      512,
+      1024
+    ],
+    "cal_pairs": [
+      512,
+      640
+    ],
+    "cal_digits": [
+      1024,
+      1280
+    ],
+    "whole_LABELS_fetched_by_this_diagnostic": false,
+    "original_whole_LABELS_historically_contains_exposed_test": true
+  },
+  "semantic_scope": {
+    "full_source": [
+      "pen_dynamic_two_stage.py",
+      "pen_dynamic_saved.py",
+      "pen_pair_critic.py",
+      "pen_constrained_backoff.py",
+      "DYNAMIC_CONTRACT.json"
+    ],
+    "selected_source": [
+      "pen_stop_readout.py: fixed feature, ridge and source constants"
+    ],
+    "input_scope": "All listed JSON bytes were fetched and SHA-256 checked; analysis covers the fields named in diagnose_saved_dynamic.js, not every unrelated runtime field.",
+    "not_read": [
+      "UJI inputs or labels",
+      "exposed-test shards or label field",
+      "unvisited CAL node predictions (not saved)",
+      "root44 B predictions (not saved)",
+      "new actual stage coefficients or native model"
+    ]
+  },
+  "calculations": {
+    "execution_environment": "pure functions.exec JavaScript over already verified saved JSON",
+    "exact": "BigInt rational operations on saved IEEE-754 words and inherited exp160 endpoints",
+    "descriptive_float": "Head-score margins only; no acceptance based on these summaries",
+    "new_fit": 0,
+    "new_model": 0,
+    "new_Owner": 0,
+    "new_H": 0,
+    "new_exp": 0,
+    "new_log": 0,
+    "new_candidate_routing": 0,
+    "normal_ref_writes": 0
+  },
+  "root_independent_recheck_not_input": {
+    "publication": "49c99f7a0f93dcd5252d2821e8febbec3f79b465",
+    "blob": "3353f028f438feb8843e096d98b770a83e20111d",
+    "bytes": 23472,
+    "sha256": "51f783987ce279d7c587467a8d35e12dbecfd9675d5d9c51979a27a09a3be536",
+    "scope": "Parent message only; not fetched or used as the diagnostic input"
+  }
+}
