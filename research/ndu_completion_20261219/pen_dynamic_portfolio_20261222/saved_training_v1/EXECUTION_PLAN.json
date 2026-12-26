@@ -172,3 +172,382 @@
     "input_spec": {
       "bytes": 8535,
       "sha256": "c5cb8a89224e931642c264d5ab1dbbd6379a93f1c1aee29acede16aac51383b0"
+    },
+    "input_count": 37,
+    "actual_saved_reads_on_complete": 29,
+    "original_metadata_reads": 13,
+    "teacher_shards": 16,
+    "teacher_rows": 1280,
+    "original_test_shards_read": 0,
+    "UJI_inputs_or_labels_read": 0,
+    "historical_exposure": "Whole original LABELS, INFERENCE and QUALITY metadata include previously exposed cal/test material. Only B labels/features cross the new fit API; no new test shard or UJI source is read.",
+    "decoder_training_used_now": 0,
+    "permanent_HEADS_from_original_A": {
+      "pairs": [
+        0,
+        256
+      ],
+      "digits": [
+        0,
+        512
+      ],
+      "refit": false
+    },
+    "training_B": {
+      "pairs": [
+        256,
+        512
+      ],
+      "digits": [
+        512,
+        1024
+      ],
+      "raw_shape": [
+        256,
+        2,
+        16
+      ],
+      "state_shape": [
+        256,
+        2,
+        3,
+        96
+      ],
+      "old_class_shape": [
+        256,
+        2,
+        3
+      ],
+      "labels_shape": [
+        256,
+        2
+      ]
+    },
+    "cal": {
+      "pairs": [
+        512,
+        640
+      ],
+      "digits": [
+        1024,
+        1280
+      ],
+      "size": 128,
+      "historically_exposed": true,
+      "fit_calls": 0
+    },
+    "reference": {
+      "pairs": [
+        256,
+        257,
+        258,
+        259
+      ],
+      "digits": [
+        512,
+        520
+      ],
+      "source": "teacher_06.jsonl rows32..39 (80 rows per shard)",
+      "new_label_selection": false,
+      "new_model_or_head_prediction": 0
+    },
+    "state_order": [
+      "voltage",
+      "filtered",
+      "sum",
+      "last"
+    ],
+    "stop_order": [
+      4,
+      6,
+      8
+    ],
+    "projection_scope": "All four arrays are paid Teacher observations; stop4 equals original common_four. They are offline numerical features, not a restored Ready session or a proved sufficient Markov state."
+  },
+  "fit_contract": {
+    "candidate_count": 1,
+    "head_refits": 0,
+    "stages": [
+      64,
+      46,
+      44
+    ],
+    "ridge_solves": 3,
+    "rows_each": 256,
+    "feature_width": 224,
+    "matrix": [
+      225,
+      225
+    ],
+    "RHS": 6,
+    "lambda": 1,
+    "intercept_penalty": 0,
+    "normalization": "B-only population standard deviation, floor1e-6",
+    "training_dtype": "original NumPy2.3.5 binary64/observed BLAS; residual finite recorded, not an exact-solve theorem",
+    "deployment_prediction": "frozen F64 parameters, sequential separate multiply/add, exact stage-dependent features and unchanged right-tie selector",
+    "suffixes_permanently_frozen_before_root_targets": true,
+    "root_refits": 0,
+    "cal_parameter_search": false,
+    "risk_is_confidence_upper_bound": false,
+    "native_live_or_HIA_execution": null,
+    "full_physical_cost_acceptance": null
+  },
+  "freeze_outputs": [
+    {
+      "name": "STAGE64.bin",
+      "bytes": 14552
+    },
+    {
+      "name": "STAGE46.bin",
+      "bytes": 14552
+    },
+    {
+      "name": "STAGE44.bin",
+      "bytes": 14552
+    },
+    {
+      "name": "DYNAMIC.bin",
+      "bytes": 43312
+    }
+  ],
+  "calibration": {
+    "candidate_count": 1,
+    "static_family": [
+      0,
+      1,
+      2
+    ],
+    "minimum_robust_upper_selection": true,
+    "criteria": "both output error support <=0 and strict same-mu joint moment upper <0 against both frozen cal static comparator and matched hybrid48",
+    "epsilon": "1/512",
+    "vertices_per_gate": 128,
+    "gates": 4,
+    "original_exp_atoms_reused": 2,
+    "new_exp_or_log": 0,
+    "original_negative_quality_unchanged": true,
+    "population_confidence": null
+  },
+  "normal_scientific_counts": {
+    "fit": {
+      "B_pairs": 256,
+      "head_predictions": 1024,
+      "stage_feature_rows": 768,
+      "suffix_predictions": 512,
+      "ridge_solves": 3,
+      "mean_calls": 3,
+      "std_calls": 3,
+      "normal_equation_dot_terms_reserved": 39916800,
+      "residual_dot_terms_reserved": 911250,
+      "normalization_fit_coordinates": 172032,
+      "artifact_bytes_written": 86968
+    },
+    "cal": {
+      "pairs": 128,
+      "head_predictions": 512,
+      "stage_feature_rows": 256,
+      "critic_predictions": 256,
+      "gate_calls": 4,
+      "gate_vertices": 512,
+      "gate_atom_terms": 1536,
+      "gate_error_terms": 1024
+    },
+    "reference": {
+      "fixed_B_pairs": [
+        256,
+        257,
+        258,
+        259
+      ],
+      "digits": [
+        512,
+        520
+      ],
+      "teacher_location": "teacher_06 rows32..39",
+      "critic_predictions": 8,
+      "stage_features": 8,
+      "new_heads": 0,
+      "head_words": "reuse complete fit head records and original teacher stop8 words",
+      "label_reads_for_reference": 0
+    },
+    "combined_arithmetic": {
+      "feature_rows": 1032,
+      "raw_u8_to_F64": 33024,
+      "state_F32_to_F64": 198144,
+      "critic_predictions": 776,
+      "critic_subtractions": 173824,
+      "critic_divisions": 173824,
+      "critic_multiplies": 1042944,
+      "critic_additions": 1042944,
+      "critic_clip_slots": 9312,
+      "critic_risk_comparisons": 1552,
+      "critic_moment_comparisons": 776,
+      "head_predictions": 1536,
+      "head_F32_divisions": 36864,
+      "head_F32_to_F64": 73728,
+      "head_subtractions": 73728,
+      "head_divisions": 73728,
+      "head_multiplies": 737280,
+      "head_additions": 737280,
+      "head_class_comparisons": 13824
+    },
+    "block_writes": [
+      {
+        "name": "STAGE64.bin",
+        "bytes": 14552
+      },
+      {
+        "name": "STAGE46.bin",
+        "bytes": 14552
+      },
+      {
+        "name": "STAGE44.bin",
+        "bytes": 14552
+      },
+      {
+        "name": "DYNAMIC.bin",
+        "bytes": 43312
+      }
+    ]
+  },
+  "extra_wrapper_work": {
+    "original_teacher_saved_argmax_comparisons": 34560,
+    "original_native_comparisons_verified": 34560,
+    "duplicate_reference_JSON_documents": 8,
+    "reference_serialization_raw_widen": 256,
+    "reference_serialization_state_widen": 1536,
+    "reference_F64_words_packed": 1792,
+    "reference_head_records_reused_upper": 16,
+    "reference_F32_div8_integer_transforms_upper": 384,
+    "reference_head_feature_words_copied_upper": 768,
+    "projection_array_payload_hashes": 12,
+    "new_model_calls": 0,
+    "new_Owner_calls": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0
+  },
+  "io": {
+    "ordinary_READ_CAP": 134217728,
+    "ordinary_READ_CALL_CAP": 4096,
+    "entry_file_attempt_cap": 192,
+    "source_member_cap": 1048576,
+    "AUTH_cap": 65536,
+    "freeze_cap": 65536,
+    "profile_cap": 262144,
+    "HEADS_cap": 14168,
+    "bootstrap": {
+      "reads": 3,
+      "requested_bytes_cap": 196611,
+      "deadline_seconds": 30
+    },
+    "epoch": {
+      "unchanged": true,
+      "bytes_cap": 2147483648,
+      "calls_cap": 16384,
+      "opens_cap": 4100,
+      "file_union_cap": 2048,
+      "module_cap": 4096,
+      "Reader_shards": 8,
+      "each_shard_files": 512
+    },
+    "outputs": {
+      "caps": {
+        "QUALIFICATION.json": 65536,
+        "FAMILY.json": 16384,
+        "PROJECTION.json": 131072,
+        "STAGE64.bin": 14552,
+        "STAGE46.bin": 14552,
+        "STAGE44.bin": 14552,
+        "DYNAMIC.bin": 43312,
+        "FIT.json": 4194304,
+        "CALIBRATION.json": 2097152,
+        "ADOPTION.json": 65536,
+        "SAVED_PARITY.json": 262144,
+        "RESULT.json": 12582912,
+        "MANIFEST.json": 65536
+      },
+      "file_attempt_cap": 13,
+      "total_WRITE_CAP": 33554432,
+      "write_call_cap": 16,
+      "stdout_cap": 131072,
+      "directory_mode": "0700",
+      "file_mode": "0600",
+      "fsync_and_whole_readback": "original byte_inputs.write_new; full original read_file exact raw equality; all 11 completed scientific/case outputs rechecked before RESULT"
+    },
+    "normal_entry_opens_upper": 132,
+    "normal_read_calls_upper": 283,
+    "source_all_members_size_upper": 524288,
+    "partial_failure": "First error and attempted/returned numerical and I/O prefixes retained; no retry, overwrite, source mutation or expanded limit. Hard kill may prevent tail; never invent completion."
+  },
+  "prerequisite_evidence": {
+    "runtime_publication": "0ca19d5f6ed08754322c48ac5f20bd1373b439ba",
+    "reconciliation": {
+      "publication": "09b8d148ba24ffdeb92530a4bbefe520a3a14cf7",
+      "Root_review": {
+        "bytes": 3853,
+        "sha256": "393f9b25aed1bd9cb5aface616b6642a274cd0c2399f33055b88c108cdf87f97"
+      },
+      "H": {
+        "job_id": "1a2b1d54a3a-d253-2e6c2",
+        "request_digest": "d91b61c95dc282f206f3b42addebb295c84a2a88ab9156c66094375dc2f09eaa",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal_confirmed": true,
+        "stdout_eof": true,
+        "stderr_eof": true,
+        "timed_out": false,
+        "cancelled": false
+      },
+      "RESULT": {
+        "bytes": 35849,
+        "sha256": "cee284ed8808ec1ff2f17bb6d1eb60c2cd86762cfd4a45f2bd756ed904239489"
+      },
+      "MANIFEST": {
+        "bytes": 353,
+        "sha256": "384417c21b2809397ff902bf2e8e4a18abf6ed6ff4f6800e55f300b86f0cfecc"
+      }
+    },
+    "archive_publication": "366a017cde6eef0e14e9d3dd466332042042a7e8",
+    "archive_used_by_this_run": false,
+    "original_science_publication": "ecc891fb6f40b240c5f437f3d458370053d4f251",
+    "original_quality_publication": "ecc0fceb7bf7c64b37788bc76e6046df90f62bdd",
+    "HEADS": {
+      "schema": "hepta.pen-dynamic.actual-heads-binding.v1",
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_run_v1/HEADS.bin",
+      "pin": {
+        "bytes": 14168,
+        "sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27"
+      },
+      "data_receipt_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+      "head_contract_sha256": "98ad135805ef847217c1343af8138694aa6c438fb91f610b13d4ee4fff319479",
+      "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+      "provenance": {
+        "blob_sha": "47485a8a0aa21bb7af26b384b573da802ffba0bc",
+        "ref": "3dccf541",
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/stop_readout_actual_v1/HEADS.bin",
+        "bytes": 14168,
+        "sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27",
+        "full_encoded_readback": true
+      },
+      "use": "permanently frozen original three stop heads; no refit; only stop4/6 used, stop8 keeps original paid F32 head",
+      "original_failed_calibration_unchanged": true,
+      "head_identity_does_not_imply_dynamic_quality": true,
+      "current_full_HEADS_metadata": null
+    }
+  },
+  "actual": {
+    "H": null,
+    "qualification": null,
+    "stages": null,
+    "dynamic": null,
+    "fit": null,
+    "calibration": null,
+    "saved_parity": null,
+    "execution_passed": null,
+    "calibration_adopted": null,
+    "native": null,
+    "UJI": null
+  },
+  "limits_are_new_bounds_not_observed_adequacy": true,
+  "automatic_replay": false
+}
