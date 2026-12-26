@@ -195,13 +195,21 @@ def accounting():
                    marginal=1e-5, price=0.05, n=adam["dialogues"])
     line = frontier(rows, wire, pricing["audit"], pricing["per_mb"])
     pre = line["intercept"] + pricing["withdrawal"] * line["slope"] + pricing["validation"]
+    # A rectangular sensitivity set, not a joint confidence interval.
+    observed_pre = []
+    for row in rows:
+        t, w = changes(row, wire, pricing["audit"], pricing["per_mb"])
+        observed_pre.append(t + pricing["withdrawal"] * w + pricing["validation"])
     scenarios = {}
     for rho in (0, 0.5, 1):
-        def evaluate(d):
-            return economics(d, pricing["n"], pre, pricing["fixed"], pricing["marginal"],
+        def evaluate(d, cost=pre):
+            return economics(d, pricing["n"], cost, pricing["fixed"], pricing["marginal"],
                              rho, pricing["price"])
+        effects = adam["descriptive_95"]
+        rectangle = [evaluate(d, cost)["net"] for d in effects for cost in observed_pre]
         scenarios[str(rho)] = dict(**evaluate(adam["gain"]),
-                                   net_effect_only=[evaluate(d)["net"] for d in adam["descriptive_95"]])
+                                   net_effect_only=[evaluate(d)["net"] for d in effects],
+                                   net_effect_and_clock_range=[min(rectangle), max(rectangle)])
     setup = dict(bytes=out["setup"], ns=clock["setup"], read_ns=clock["read_ns"])
     return dict(inputs=DIGESTS, observed_gains=gains_by_ref, paired_runs=len(rows), seconds=seconds,
                 setup_shared=setup, bytes=wire, paired_full_difference_s=full,
