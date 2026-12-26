@@ -260,7 +260,7 @@ impl FrozenQ24ProjectionStemV4 {
 
     /// Physically performs a bounded, fixed-weight Q24 CPU forward. This is not
     /// a mock return value. A failing source never increments the forward meter.
-    fn encode(
+    pub(crate) fn encode(
         &mut self,
         input: &StemSourceSequenceV4,
         now_ms: u64,
