@@ -103,7 +103,7 @@ pub fn evaluate_joint_action_table_controlled_v1(
     target: &FrozenJointEntropicTargetV1,
     control: &WorkControlV1,
 ) -> Result<JointEntropicActionTableV1, JointActionTableError> {
-    control.checkpoint(0)?;
+    control.checkpoint(/*completed_operations*/ 0)?;
     if actions.is_empty() {
         return Err(JointActionTableError::EmptyActions);
     }
@@ -119,7 +119,7 @@ pub fn evaluate_joint_action_table_controlled_v1(
 
     let mut structural_work_units = 0_u64;
     for action in actions {
-        control.checkpoint(0)?;
+        control.checkpoint(/*completed_operations*/ 0)?;
         let prediction = predict_joint_transition(model, state, action)
             .map_err(JointActionTableError::WorldModel)?;
         let atom_count =
@@ -128,7 +128,7 @@ pub fn evaluate_joint_action_table_controlled_v1(
             .checked_mul(3)
             .and_then(|action_work| structural_work_units.checked_add(action_work))
             .ok_or(JointActionTableError::Arithmetic)?;
-        control.checkpoint(0)?;
+        control.checkpoint(/*completed_operations*/ 0)?;
     }
     control.checkpoint(structural_work_units)?;
 

@@ -77,7 +77,7 @@ pub fn fit_joint_transition_model(
     dataset_digest: Digest32,
     samples: Vec<WorldModelSampleV1>,
 ) -> Result<JointWorldModelV1, WorldModelError> {
-    fit(model_id, dataset_digest, samples, None)
+    fit(model_id, dataset_digest, samples, /*control*/ None)
 }
 
 /// Same bounded fit with host deadline/cancellation and sample+group work units.
@@ -96,7 +96,7 @@ fn fit(
     mut samples: Vec<WorldModelSampleV1>,
     control: Option<&WorkControlV1>,
 ) -> Result<JointWorldModelV1, WorldModelError> {
-    checkpoint(control, 0)?;
+    checkpoint(control, /*completed*/ 0)?;
     if dataset_digest.is_zero() {
         return Err(WorldModelError::EmptyDigest("joint-world-model dataset"));
     }
