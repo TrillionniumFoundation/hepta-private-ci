@@ -1,0 +1,952 @@
+{
+  "schema": "hcsn.softmax.summary.v1",
+  "head_pairs": 324,
+  "heads": 648,
+  "failed_reconstructions": 0,
+  "all_primary_hits_match": true,
+  "maximum_support_mass_error": 5.551115123125783e-16,
+  "support_probability_argmax_mismatches": 0,
+  "minimum_support_probability": 0.036973300690236376,
+  "protected_maximum_logit_drift": 9.488937413593135e-15,
+  "protected_maximum_probability_drift": 5.828670879282072e-16,
+  "protected_maximum_floating_excess_over_real_bound": 0.0,
+  "maximum_raw_support_interval_violation": 0.6795561933279722,
+  "maximum_decoded_support_interval_violation": 0.6973374594240513,
+  "decoded_support_interval_violations_over_1e_10": 648,
+  "all": {
+    "before": {
+      "query": {
+        "exposures": 287064,
+        "hits": 181500,
+        "mean_nll": 2.638532611809294,
+        "mean_brier": 0.9055544261026918,
+        "maximum_mass_error": 4.440892098500626e-16,
+        "minimum_probability": 0.031173764909882738,
+        "probability_argmax_mismatches": 0
+      },
+      "older": {
+        "exposures": 414288,
+        "hits": 236628,
+        "mean_nll": 2.664123992383467,
+        "mean_brier": 0.9091758026664924,
+        "maximum_mass_error": 4.440892098500626e-16,
+        "minimum_probability": 0.031173764909882738,
+        "probability_argmax_mismatches": 0
+      }
+    },
+    "target_only": {
+      "query": {
+        "exposures": 287064,
+        "hits": 245049,
+        "mean_nll": 2.5255648280754848,
+        "mean_brier": 0.8887963703027965,
+        "maximum_mass_error": 6.661338147750939e-16,
+        "minimum_probability": 0.0284087339957864,
+        "probability_argmax_mismatches": 0
+      },
+      "older": {
+        "exposures": 414288,
+        "hits": 240745,
+        "mean_nll": 2.661613977371405,
+        "mean_brier": 0.9088268869659952,
+        "maximum_mass_error": 6.661338147750939e-16,
+        "minimum_probability": 0.026711711010793573,
+        "probability_argmax_mismatches": 0
+      }
+    },
+    "strict_output": {
+      "query": {
+        "exposures": 287064,
+        "hits": 241546,
+        "mean_nll": 2.573190806279317,
+        "mean_brier": 0.896302348132181,
+        "maximum_mass_error": 5.551115123125783e-16,
+        "minimum_probability": 0.029809987820068537,
+        "probability_argmax_mismatches": 0
+      },
+      "older": {
+        "exposures": 414288,
+        "hits": 236805,
+        "mean_nll": 2.686805516693851,
+        "mean_brier": 0.9124148484728569,
+        "maximum_mass_error": 5.551115123125783e-16,
+        "minimum_probability": 0.02761686115225578,
+        "probability_argmax_mismatches": 0
+      }
+    }
+  },
+  "paired": {
+    "query": {
+      "hits": {
+        "strict_better": 25,
+        "same": 7,
+        "strict_worse": 292,
+        "minimum_delta": -49,
+        "maximum_delta": 6
+      },
+      "mean_nll": {
+        "strict_better": 0,
+        "same": 0,
+        "strict_worse": 324,
+        "minimum_delta": 0.015528001152877557,
+        "maximum_delta": 0.08609142846435036
+      },
+      "mean_brier": {
+        "strict_better": 0,
+        "same": 0,
+        "strict_worse": 324,
+        "minimum_delta": 0.0020291786334264428,
+        "maximum_delta": 0.014974307596978598
+      }
+    },
+    "older": {
+      "hits": {
+        "strict_better": 85,
+        "same": 4,
+        "strict_worse": 235,
+        "minimum_delta": -70,
+        "maximum_delta": 22
+      },
+      "mean_nll": {
+        "strict_better": 0,
+        "same": 0,
+        "strict_worse": 324,
+        "minimum_delta": 0.0026399290869068004,
+        "maximum_delta": 0.05995076570641489
+      },
+      "mean_brier": {
+        "strict_better": 0,
+        "same": 0,
+        "strict_worse": 324,
+        "minimum_delta": 0.0003780993867056326,
+        "maximum_delta": 0.00867156006760339
+      }
+    }
+  },
+  "panels": [
+    {
+      "protected": false,
+      "level": "physical12",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 21041,
+            "mean_nll": 2.510463564768732,
+            "mean_brier": 0.8866659282569488,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.0284087339957864,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19609,
+            "mean_nll": 2.67109921953756,
+            "mean_brier": 0.9102526811934223,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.028303330014594518,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 20841,
+            "mean_nll": 2.5543412790547593,
+            "mean_brier": 0.8936744243486893,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.029809987820068537,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19084,
+            "mean_nll": 2.7009380177300595,
+            "mean_brier": 0.9144423425255701,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.028289865260124218,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": false,
+      "level": "physical16",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 21165,
+            "mean_nll": 2.483600831499472,
+            "mean_brier": 0.882153407442425,
+            "maximum_mass_error": 6.661338147750939e-16,
+            "minimum_probability": 0.0285500405401651,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19408,
+            "mean_nll": 2.662806245219783,
+            "mean_brier": 0.9089895186145414,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.026796478312920164,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 20920,
+            "mean_nll": 2.535437598399196,
+            "mean_brier": 0.8906623248858934,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.02987121643791886,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 18878,
+            "mean_nll": 2.6962574834018573,
+            "mean_brier": 0.9137467604013099,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.027667534998213228,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": false,
+      "level": "physical20",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 21176,
+            "mean_nll": 2.4821436649146817,
+            "mean_brier": 0.8819044557336613,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.02856313916252032,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19384,
+            "mean_nll": 2.6624578573762654,
+            "mean_brier": 0.9089345717749806,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.02672010218245864,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 20927,
+            "mean_nll": 2.534458509009944,
+            "mean_brier": 0.8905044001917481,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.02987380995998976,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 18860,
+            "mean_nll": 2.6960729701319295,
+            "mean_brier": 0.9137184041380464,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.02762403135860077,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": false,
+      "level": "direct12",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 21175,
+            "mean_nll": 2.482107429490141,
+            "mean_brier": 0.881898265702865,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.028563972466962864,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19383,
+            "mean_nll": 2.6624677080086796,
+            "mean_brier": 0.9089357919600015,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.026715687259246796,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 20927,
+            "mean_nll": 2.534441496153091,
+            "mean_brier": 0.8905017704859645,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.029871670548108624,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 18862,
+            "mean_nll": 2.696079572640447,
+            "mean_brier": 0.9137193481716395,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.02761978157672666,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": false,
+      "level": "direct16",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 21175,
+            "mean_nll": 2.482067752312167,
+            "mean_brier": 0.8818913405123375,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.028566262174864483,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19380,
+            "mean_nll": 2.6624902489597044,
+            "mean_brier": 0.9089388792912109,
+            "maximum_mass_error": 6.661338147750939e-16,
+            "minimum_probability": 0.026711991252195276,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 20926,
+            "mean_nll": 2.534395485121816,
+            "mean_brier": 0.8904943483325998,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.02987261172204652,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 18856,
+            "mean_nll": 2.696077414643884,
+            "mean_brier": 0.9137189415608471,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.02761701702698373,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": false,
+      "level": "direct20",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 21176,
+            "mean_nll": 2.4820652524216595,
+            "mean_brier": 0.8818909054695766,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.02856632460097857,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19380,
+            "mean_nll": 2.6624917244914696,
+            "mean_brier": 0.9089390782925694,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.026711711010793573,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 20927,
+            "mean_nll": 2.5343928306658263,
+            "mean_brier": 0.8904939251916165,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.02987257631519251,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 18856,
+            "mean_nll": 2.696077359611673,
+            "mean_brier": 0.9137189272011511,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.02761686115225578,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": true,
+      "level": "physical12",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19518,
+            "mean_nll": 2.574387940193903,
+            "mean_brier": 0.8964684109714288,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031175302241786464,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20699,
+            "mean_nll": 2.6612614588465613,
+            "mean_brier": 0.9087841900483006,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.029813944042122797,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19184,
+            "mean_nll": 2.6155418229984053,
+            "mean_brier": 0.9025890526465178,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.03151895978531916,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20581,
+            "mean_nll": 2.677839224786672,
+            "mean_brier": 0.9111508892731068,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.03052116190883086,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": true,
+      "level": "physical16",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19718,
+            "mean_nll": 2.5625485207540795,
+            "mean_brier": 0.8946246426648244,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.031134126401588982,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20703,
+            "mean_nll": 2.6589472141970965,
+            "mean_brier": 0.9084429264319102,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.02945014294712147,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19370,
+            "mean_nll": 2.607448275029448,
+            "mean_brier": 0.9013990266238668,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031587680219317994,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20564,
+            "mean_nll": 2.6765166744801463,
+            "mean_brier": 0.9109599421305083,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.030297205371551793,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": true,
+      "level": "physical20",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19724,
+            "mean_nll": 2.5618745436283943,
+            "mean_brier": 0.8945188616193448,
+            "maximum_mass_error": 6.661338147750939e-16,
+            "minimum_probability": 0.031125911409297463,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20699,
+            "mean_nll": 2.6588339826389045,
+            "mean_brier": 0.9084258940154871,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.029419526422614615,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19380,
+            "mean_nll": 2.6069800000224252,
+            "mean_brier": 0.9013303412654247,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031594726278702565,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20567,
+            "mean_nll": 2.6764526543094584,
+            "mean_brier": 0.9109507602493325,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.030287833829362933,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": true,
+      "level": "direct12",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19727,
+            "mean_nll": 2.5618560981246334,
+            "mean_brier": 0.894516032563034,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031123679428544434,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20700,
+            "mean_nll": 2.6588358246659975,
+            "mean_brier": 0.9084261601452913,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.029418768269484318,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19382,
+            "mean_nll": 2.6069664821134166,
+            "mean_brier": 0.9013284652840526,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031594576390512524,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20565,
+            "mean_nll": 2.676453109704639,
+            "mean_brier": 0.910950834684535,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.03028609703407882,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": true,
+      "level": "direct16",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19727,
+            "mean_nll": 2.561831907889716,
+            "mean_brier": 0.8945122132217995,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031124896778666797,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20700,
+            "mean_nll": 2.658838045548027,
+            "mean_brier": 0.9084264660251163,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.029420226571967596,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19381,
+            "mean_nll": 2.606943598662185,
+            "mean_brier": 0.9013251425330927,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0315945441471735,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20566,
+            "mean_nll": 2.676450904990424,
+            "mean_brier": 0.910950522341433,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.030284511732421898,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    },
+    {
+      "protected": true,
+      "level": "direct20",
+      "methods": {
+        "before": {
+          "query": {
+            "exposures": 23922,
+            "hits": 15125,
+            "mean_nll": 2.638532611809294,
+            "mean_brier": 0.9055544261026918,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 19719,
+            "mean_nll": 2.664123992383467,
+            "mean_brier": 0.9091758026664924,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031173764909882738,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "target_only": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19727,
+            "mean_nll": 2.561830430908239,
+            "mean_brier": 0.8945119794753124,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.031124900772276573,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20700,
+            "mean_nll": 2.658838198966811,
+            "mean_brier": 0.9084264857991099,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.02942031063286002,
+            "probability_argmax_mismatches": 0
+          }
+        },
+        "strict_output": {
+          "query": {
+            "exposures": 23922,
+            "hits": 19381,
+            "mean_nll": 2.606942298121294,
+            "mean_brier": 0.9013249557967058,
+            "maximum_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.03159453529532139,
+            "probability_argmax_mismatches": 0
+          },
+          "older": {
+            "exposures": 34524,
+            "hits": 20566,
+            "mean_nll": 2.676450813895021,
+            "mean_brier": 0.910950508996803,
+            "maximum_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.030284398760023177,
+            "probability_argmax_mismatches": 0
+          }
+        }
+      }
+    }
+  ],
+  "cost_coverage": {
+    "resumed": true,
+    "completed_prefix_pairs": 313,
+    "resumed_pairs": 11,
+    "cost_and_wall_scope": "this invocation only",
+    "recorded_reconstruction_seconds_all_completed_heads": 142.55488806401536,
+    "original_wall_seconds": null,
+    "original_uncommitted_work_seconds": null,
+    "complete_lifetime_clock": false,
+    "interruption_receipt": "evidence/interruption.json"
+  },
+  "continuation_cost": {
+    "factors": 0.10667797299993254,
+    "reconstruction": 8.326913685002182,
+    "decoder": 0.02328781500182231,
+    "label_evaluation": 0.007936690999486018,
+    "head_forward": 0.23378838799908408
+  },
+  "continuation_wall_seconds": 9.638217988000179,
+  "temperature": 1.0,
+  "scope": {
+    "query_calibration": false,
+    "new_training": false,
+    "classifier_decision": "original logit argmax",
+    "complete_primary_head_bytes_previously_saved": false,
+    "matched_primary_counts_required": true,
+    "raw_linear_minimax_guarantee_transferred_to_softmax": false,
+    "physical_interval_guarantee_for_decoded_probability": false,
+    "production_adoption": false
+  },
+  "duplicate_exposures": true,
+  "result_sha256": "5843e08d8f5392a19202d59d7eee785eb4c5cdcaebd2f2312a6338c8ace0ec0f"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "hcsn.softmax.interruption.v1",
+  "completed_head_pairs": 313,
+  "completed_heads": 626,
+  "records_sha256": "332f3034853f93865167027240167218e1000abfb2e900d054032989a193d63d",
+  "heads_shape": [
+    324,
+    2,
+    960,
+    20
+  ],
+  "private_heads_path": "/tmp/hcsn-strict-eff61133a936/softmax-v1/heads_paired.npy",
+  "heads_before_resume_sha256": "2f8f2091f5fc5e68b1342bc1ecaa07578caeb7e0762cfda55f3d62564afebe26",
+  "source_sha256": {
+    "decoder.py": "d2229cfaecd698c06123007c4223051f87229bbd9997196375d9a485b1187dda",
+    "check.py": "fb439bd47c75d2a09f2bebb9ad110c892bc66b1d3510672e9560d1ebf506102b",
+    "replay.py": "95b98c24f1ae293393e693be911ef62dd90e8c57b50ad7a9f383f6affe5b9a2f",
+    "THEOREM_ZH.md": "3518c4d10740af6f4e236309e5210bb23a3372958cadb2a5a0831dfb94419d95",
+    "PROTOCOL_ZH.md": "f9e8992948ec6484850abdb80b09324d042b2ed3743c0f6b3f198ca89b751a72",
+    "CHECKS.json": "7985baffc70d360b0da9eed4ed04364e1011b7324ecac978ae285d9a3626e4a5"
+  },
+  "original_aggregate_clock_available": false,
+  "known_cost_fields": [
+    "reconstruction_seconds_per_completed_head"
+  ],
+  "unrecoverable_cost_fields": [
+    "original_full_wall",
+    "factors",
+    "forward",
+    "decoder",
+    "label_evaluation",
+    "partially_completed_next_pair"
+  ],
+  "resume_policy": "Verify every committed pair and cached weight SHA; resume only missing pairs; retain incomplete original cost coverage."
+}
