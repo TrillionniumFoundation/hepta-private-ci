@@ -60,11 +60,11 @@ def aggregate(rows):
     return t
 
 
-def run(panels,locks):
+def run(panels,locks,splitter=splits):
     out = {}
     seen = defaultdict(set)
     coll = defaultdict(list)
-    for key,g,p,train,b,held in splits(panels):
+    for key,g,p,train,b,held in splitter(panels):
         lock = locks[key][g]
         require(fit(p,train)==lock,"graph changed")
         require(not set(held).intersection(seen[key]),"test duplicated")

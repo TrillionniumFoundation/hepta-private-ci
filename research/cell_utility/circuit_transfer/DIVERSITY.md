@@ -1,5 +1,7 @@
 # 选择互补的失败转交对象，能跨任务复用吗
 
+> **数据更正** 本页为未核对上游百分比前的原始回放，包含三份逐题与汇总冲突的完整档案。下表只用于追溯，不用于判断迁移方向和效果。见[冲突清单和剔除方案](VERIFIED_PLAN.md)。
+
 **预定的双向迁移没有通过。** 从 Verified 到 Multilingual，学到的图比直接用训练总命中最多的其他配置救回 50 次，但多出 4,180 次模型调用。反向少救回 4 次，少 4,309 次调用。保留各目标被选择的次数后，只有前一方向仍有正的具体连边收益。
 
 [数据和规则](DIVERSITY_PLAN.md) · [55 张图在评分前冻结](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d8ac97754c89a3e32ac1003bffe2dd5dac4f2f11) · [拟合与精确概率](diversity_graph.py) · [评分](diversity_eval.py) · [总计](diversity_result.json)

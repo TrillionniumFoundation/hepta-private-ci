@@ -8,11 +8,11 @@ import sys
 from diversity_data import HERE, PAIR, inspect, digest, require
 
 
-def splits(panels):
-    for source in PAIR:
-        target, = (k for k in PAIR if k!=source)
-        a = panels[source].subset(PAIR[source])
-        b = panels[target].subset(PAIR[target])
+def splits(panels,pair=PAIR):
+    for source in pair:
+        target, = (k for k in pair if k!=source)
+        a = panels[source].subset(pair[source])
+        b = panels[target].subset(pair[target])
         yield "transfer_"+target, "all", a, tuple(range(len(a.tasks))), b, tuple(range(len(b.tasks)))
     for name,p in panels.items():
         groups = [k.rsplit("-",1)[0] for k in p.tasks]
@@ -54,9 +54,9 @@ def fit(p,train):
                 input_sha256=digest([[p.tasks[i] for i in train],bits]))
 
 
-def plan(panels):
+def plan(panels,splitter=splits):
     out = {}
-    for key,g,p,train,_,_ in splits(panels):
+    for key,g,p,train,_,_ in splitter(panels):
         out.setdefault(key,{})[g] = fit(p,train)
     return out
 
