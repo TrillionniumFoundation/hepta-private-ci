@@ -1,0 +1,35 @@
+{
+  "status": "NOT_LAUNCHED_SOURCE_ONLY",
+  "root_must_replace_actual_commit_and_publication_after_full_freeze": true,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-conditional-route-qualification-29c21622-20261226-v1/execution/supervise.py",
+      "--commit",
+      "ROOT_ACTUAL_40_HEX_COMMIT_REQUIRED",
+      "--executor-manifest",
+      "c053cceed922b8cf0a0e139142c5553c25a65b65859c5dd90321456f5339c60e",
+      "--publication",
+      "ROOT_ACTUAL_PUBLICATION_RECEIPT_ABSOLUTE_PATH_REQUIRED",
+      "--output",
+      "/home/qian-qi/work/ndu-conditional-route-qualification-29c21622-20261226-v1/first_qualification_q1"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-conditional-route-qualification-29c21622-20261226-v1",
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "ndu-conditional-route-pure14-first-29c21622-20261226-v1",
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15
+  }
+}
