@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.pen-pair.backoff-execution-plan.v1",
+  "status": "source-only; one Root-approved H, no implicit dispatch",
+  "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/backoff_source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/backoff_run_v1",
+  "authority_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_backoff_v1.json",
+  "limits": {
+    "H_seconds": 300,
+    "work_seconds": 220,
+    "final_seconds": 270,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100
+  },
+  "source_names": [
+    "EXECUTION_PLAN.json",
+    "INPUTS.json",
+    "RECONCILIATION_ACCEPTED.json",
+    "RUNTIME_BINDING.json",
+    "backoff_cases.py",
+    "bootstrap.py",
+    "byte_inputs.py",
+    "pen_backoff_saved.py",
+    "pen_backoff_saved_inputs.py",
+    "pen_constrained_backoff.py",
+    "pen_numpy_epoch.py",
+    "pen_pair_critic.py",
+    "pen_pair_data.py",
+    "pen_pair_transport.py",
+    "pen_pair_verify.py",
+    "recovered_runtime.py",
+    "run_saved_backoff.py"
+  ],
+  "code_bindings": {
+    "pen_constrained_backoff.py": {
+      "bytes": 7351,
+      "sha256": "755cab2634c98b515d69de5cc95bd47f8cd896025e50c509e90deea746359606"
+    },
+    "pen_backoff_saved_inputs.py": {
+      "bytes": 21606,
+      "sha256": "a1ddb9bc21230c7c7e9b133fb9f7fa09d23700e81c1c2c85816144e867107485"
+    },
+    "pen_backoff_saved.py": {
+      "bytes": 11738,
+      "sha256": "f160b3c5b2bf8e2833e04251c4081799748bd1c0e6ec564fbce4f507b6d38090"
+    },
+    "backoff_cases.py": {
+      "bytes": 6608,
+      "sha256": "805b91fb0a54977d09122fa11f2a1c59819b656ab57a15073db453688a7aaa27"
+    },
+    "pen_pair_critic.py": {
+      "bytes": 9561,
+      "sha256": "8cbf8428709121cb9d7758079b1f7c04ec4577b225c2d426311d61aed8eba69f"
+    },
+    "pen_pair_verify.py": {
+      "bytes": 7123,
+      "sha256": "8494f5faad4d4d9f37526ccbc4368d877ac67b311866ac5967e7d269591e31ca"
+    },
+    "pen_pair_data.py": {
+      "bytes": 6471,
+      "sha256": "d5880f22b60ac69efce5b1ef3bba325c18bf99efa1694611603b6d42a1fd8a37"
+    },
+    "pen_pair_transport.py": {
+      "bytes": 10110,
+      "sha256": "ad9cadc83964396e2c737737ae1cbc695ba608ddff59b3c710de928399987588"
+    },
+    "byte_inputs.py": {
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757"
+    },
+    "bootstrap.py": {
+      "bytes": 3560,
+      "sha256": "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b"
+    },
+    "pen_numpy_epoch.py": {
+      "bytes": 22698,
+      "sha256": "c250a2f6bba00796cd41cbd29c4e4a49df873f49d82c29f515d32a0ffb6926cd"
+    },
+    "recovered_runtime.py": {
+      "bytes": 11678,
+      "sha256": "93abf140d802ba69e19d37690175f7b171811b0acb3b37582ec8f97004bf4ef6"
+    },
+    "run_saved_backoff.py": {
+      "bytes": 19853,
+      "sha256": "8ec65be1af6eed322d0cafc58db2ec884bcfdabc17dc8670ae4ea8187a3ed3c9"
+    }
+  },
+  "loaded_local_modules": [
+    "backoff_cases",
+    "bootstrap",
+    "byte_inputs",
+    "pen_backoff_saved",
+    "pen_backoff_saved_inputs",
+    "pen_constrained_backoff",
+    "pen_numpy_epoch",
+    "pen_pair_critic",
+    "pen_pair_data",
+    "pen_pair_transport",
+    "pen_pair_verify",
+    "recovered_runtime"
+  ],
+  "scientific_parent": {
+    "index": "0c19f9c3a84e30f97569278b2974f78991405c36",
+    "manifest": "3b5b70bf1b18165682e92906b1308974c35c13b5",
+    "unchanged_code_files": 9,
+    "unchanged_code_bytes": 90103,
+    "unchanged_candidate_family": 16,
+    "new_pure_cases": 8,
+    "new_scientific_qualification_repeats": 0,
+    "body_changed": false,
+    "parent_plan_blob": "f62053986d619733127400c55a4abe0a003c3996"
+  },
+  "native_or_model": {
+    "owner_child_commands": 0,
+    "new_model_calls": 0,
+    "new_fit_calls": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0,
+    "new_native_candidate_calls": 0,
+    "parameter_updates": 0
+  },
+  "order": [
+    "Isolated startup and exact source/AUTH before helper import; full 17 files plus freeze/AUTH and source inventory.",
+    "Create new output 0700; rehash accepted original NumPy profile; original critical preflight before NumPy import.",
+    "Load all local helpers and unittest/traceback helpers; before settings then entire loaded modules/maps/files snapshot.",
+    "Exactly 8 new backoff cases, save/fsync/full-read QUALIFICATION; no old cases.",
+    "Original consumer: create-only/fsync/full-read FAMILY before first data callback; 13 metadata then 16 teacher shards.",
+    "All 16 calibration gates and fixed selection; create-only/fsync/full-read SELECTION before any test shard.",
+    "No calibration improvement: 0 test shards. Otherwise original 8 test shards once and one selected rule; no rule retuning.",
+    "Read back only completed visited data reads; source/Auth/profile complete first-last; settings and full loaded snapshot after.",
+    "Detached RESULT snapshot; create-only/fsync/full-read RESULT and then MANIFEST. H exit/status/EOF/summary mandatory for final acceptance."
+  ],
+  "io": {
+    "ordinary_reader": "unchanged byte_inputs.py; limits narrowed at entry, no change to its gates",
+    "ordinary_READ_CAP": 134217728,
+    "ordinary_READ_CALL_CAP": 4096,
+    "entry_file_read_attempt_cap": 192,
+    "source_member_cap": 1048576,
+    "source_freeze_cap": 65536,
+    "AUTH_cap": 65536,
+    "runtime_profile_cap": 262144,
+    "bootstrap": {
+      "reads": 3,
+      "bytes_cap": 196608,
+      "deadline_seconds": 30,
+      "inside_H": true
+    },
+    "epoch": {
+      "unchanged": true,
+      "bytes_cap": 2147483648,
+      "calls_cap": 16384,
+      "opens_cap": 4100,
+      "file_union_cap": 2048,
+      "module_cap": 4096,
+      "Reader_shards": 8,
+      "each_shard_files": 512
+    },
+    "outputs": {
+      "caps": {
+        "QUALIFICATION.json": 65536,
+        "FAMILY.json": 16384,
+        "SELECTION.json": 16384,
+        "RESULT.json": 6291456,
+        "MANIFEST.json": 65536
+      },
+      "file_attempts": 5,
+      "aggregate_WRITE_CAP": 8388608,
+      "byte_writer_call_cap": 8,
+      "stdout_cap": 131072,
+      "modes": {
+        "directory": "0700",
+        "file": "0600"
+      },
+      "fsync": "original bio.write_new flush/fsync/parent fsync; complete SHA+metadata+raw readback",
+      "result_scope": "Output accounting is an explicit before-RESULT snapshot; manifest adds verified RESULT, stdout adds verified manifest. No self-hash cycle or mutable live receipt equality."
+    },
+    "source_materialization": "Root create-only fixed flat 18 files including SOURCE_FREEZE; no installer H supplied by this package",
+    "no_unvisited_test_read": "INPUTS lists and contains pins, but entry never lstat/open pre-validates unvisited test files; finalization iterates visited only",
+    "output_space_required": {
+      "scientific_output_cap": 8388608,
+      "source_extra": "exact map sum; separate from output",
+      "observed_free_space": null
+    },
+    "counts_not_claimed": "Path resolution and metadata system calls, Python imports and CPU instructions are additional; no claim they have zero physical cost."
+  },
+  "saved_core_bounds": {
+    "quality_gates": 17,
+    "vertices": 2304,
+    "coefficient_terms": 6912,
+    "error_terms": 4608,
+    "controller_choices": 2304,
+    "score_words_decoded": 1152,
+    "old_score_reference_calls": 384,
+    "new_candidate_score_calls": 0,
+    "old_reference_scalar_arithmetic_upper": 589824,
+    "old_reference_argmin_comparisons": 768,
+    "word_conversion_and_validation": "additional, explicitly retained by original reference; not called zero",
+    "saved_logit_comparisons": 52992,
+    "old_count_comparisons": 2048,
+    "operation_delta_terms": 3840,
+    "f64_dyadic_difference_bits_upper": 2099,
+    "exp_interval_denominator_bits": 160,
+    "counters_are_not_all_Python_or_gcd_instructions": true,
+    "new_certified_exp": 0,
+    "new_ordinary_exp": 0,
+    "new_log": 0,
+    "new_ridge": 0,
+    "new_neural_forward": 0,
+    "new_neural_backward": 0,
+    "new_Owner": 0,
+    "new_native_actor": 0
+  },
+  "prerequisite_evidence": {
+    "runtime_publication": "0ca19d5f6ed08754322c48ac5f20bd1373b439ba",
+    "reconciliation": {
+      "publication": "09b8d148ba24ffdeb92530a4bbefe520a3a14cf7",
+      "Root_review": {
+        "bytes": 3853,
+        "sha256": "393f9b25aed1bd9cb5aface616b6642a274cd0c2399f33055b88c108cdf87f97"
+      },
+      "H": {
+        "job_id": "1a2b1d54a3a-d253-2e6c2",
+        "request_digest": "d91b61c95dc282f206f3b42addebb295c84a2a88ab9156c66094375dc2f09eaa",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal_confirmed": true,
+        "stdout_eof": true,
+        "stderr_eof": true,
+        "timed_out": false,
+        "cancelled": false
+      },
+      "RESULT": {
+        "bytes": 35849,
+        "sha256": "cee284ed8808ec1ff2f17bb6d1eb60c2cd86762cfd4a45f2bd756ed904239489"
+      },
+      "MANIFEST": {
+        "bytes": 353,
+        "sha256": "384417c21b2809397ff902bf2e8e4a18abf6ed6ff4f6800e55f300b86f0cfecc"
+      }
+    },
+    "archive_publication": "366a017cde6eef0e14e9d3dd466332042042a7e8",
+    "archive_used_by_this_run": false,
+    "original_science_publication": "ecc891fb6f40b240c5f437f3d458370053d4f251",
+    "original_quality_publication": "ecc0fceb7bf7c64b37788bc76e6046df90f62bdd"
+  },
+  "failure": {
+    "first_error_retained": true,
+    "partial_work_retained": true,
+    "create_only_no_overwrite": true,
+    "automatic_replay": false,
+    "after_failed_first_read": "Record incomplete attempt; do not invent initial metadata or reread it as a successful original observation.",
+    "failed_runtime_before": "No consumer; save partial observed epoch. At most one after attempt when before completed.",
+    "late_RESULT_or_MANIFEST_failure": "H1 and bounded late error remain authoritative even if earlier RESULT.execution_passed was true.",
+    "negative_candidate_quality": "A complete negative result is execution-pass only; no scientific gain or deployment eligibility is inferred.",
+    "old_H1_and_negative_quality_kept": true
+  },
+  "wall_time_sufficiency_proven": false,
+  "memory_sufficiency_observed": false,
+  "actual": {
+    "H": null,
+    "qualification": null,
+    "consumer": null,
+    "family": null,
+    "selection": null,
+    "execution_passed": null
+  }
+}
