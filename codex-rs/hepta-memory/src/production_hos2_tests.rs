@@ -938,3 +938,6 @@ mod admission_tests;
 
 #[path = "production_hos2_proof_tests.rs"]
 mod proof_tests;
+
+#[path = "production_hos2_observation_current_tests.rs"]
+mod observation_current_tests;

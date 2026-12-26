@@ -84,6 +84,7 @@ impl ProductionDurableWriter {
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         settlement.acknowledge();
         self.verify_authority().await?;
+        self.retirement_live_check()?;
         retained
     }
 
@@ -118,6 +119,8 @@ impl ProductionDurableWriter {
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         settlement.acknowledge();
+        self.verify_authority().await?;
+        self.retirement_live_check()?;
         next
     }
 

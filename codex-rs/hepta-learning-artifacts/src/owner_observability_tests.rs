@@ -117,3 +117,32 @@ fn current_typed_failures_drive_actionable_counters() {
     assert_eq!(snapshot.capacity_rejections, 1);
     assert_eq!(snapshot.persistence_unknown_events, 1);
 }
+
+#[test]
+fn clock_failures_keep_existing_diagnostic_classes_and_metric_semantics() {
+    let metrics = ArtifactOwnerOperationalMetricsV1::default();
+    let before = metrics.snapshot(/*now*/ 20);
+    let unavailable = LearningArtifactOwnerServiceError::ClockUnavailable;
+    assert_eq!(
+        unavailable.failure_class(),
+        ArtifactOwnerFailureClassV1::NotReady
+    );
+    assert_eq!(unavailable.stable_code(), "not_ready");
+    metrics.observe_failure(unavailable.failure_class(), /*now*/ 20);
+    assert_eq!(metrics.snapshot(/*now*/ 20), before);
+
+    let regression = LearningArtifactOwnerServiceError::ClockRegression;
+    assert_eq!(
+        regression.failure_class(),
+        LearningArtifactOwnerServiceError::NonMonotonicTime.failure_class()
+    );
+    assert_eq!(
+        regression.failure_class(),
+        ArtifactOwnerFailureClassV1::IdentityConflict
+    );
+    assert_eq!(regression.stable_code(), "identity_conflict");
+    metrics.observe_failure(regression.failure_class(), /*now*/ 20);
+    let mut expected = before;
+    expected.identity_conflicts = 1;
+    assert_eq!(metrics.snapshot(/*now*/ 20), expected);
+}

@@ -59,6 +59,8 @@ impl LearningArtifactOwnerServiceError {
                 ArtifactOwnerFailureClassV1::PersistenceUnknown
             }
             Self::InvalidConfiguration => ArtifactOwnerFailureClassV1::InvalidConfiguration,
+            Self::ClockUnavailable => ArtifactOwnerFailureClassV1::NotReady,
+            Self::ClockRegression => ArtifactOwnerFailureClassV1::IdentityConflict,
             Self::WithdrawalFrontierConflict => ArtifactOwnerFailureClassV1::WithdrawalFrontier,
             Self::RecoveryConflict | Self::RecoveryRequired(_) => {
                 ArtifactOwnerFailureClassV1::RecoveryRequired

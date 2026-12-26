@@ -336,8 +336,10 @@ impl CognitiveStore {
         request: &SharedExperienceGrantV1,
         expected_revision: u64,
     ) -> Result<SharedExperienceUseV1, CognitiveStoreError> {
-        let prepared = self.prepare_shared_experience_grant(request)?;
+        self.prepare_shared_experience_grant(request)?;
         let mut tx = self.begin_write_transaction().await?;
+        // Revalidate the same absolute expiry after the actual writer wait.
+        let prepared = self.prepare_shared_experience_grant(request)?;
         let granted = self
             .grant_prepared_shared_experience_tx(
                 &mut tx,
@@ -563,3 +565,7 @@ mod control;
 #[cfg(test)]
 #[path = "shared_experience_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "shared_experience_acquisition_tests.rs"]
+mod acquisition_tests;

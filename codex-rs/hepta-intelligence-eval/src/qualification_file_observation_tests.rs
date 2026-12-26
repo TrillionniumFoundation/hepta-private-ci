@@ -28,21 +28,16 @@ impl TestFile {
         )))
     }
 
-    fn create(&self, readable: bool) -> File {
+    fn create(&self, readable: bool) -> std::io::Result<File> {
         OpenOptions::new()
             .read(readable)
             .write(true)
             .create_new(true)
             .open(&self.0)
-            .unwrap()
     }
 
-    fn contender(&self) -> File {
-        OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(&self.0)
-            .unwrap()
+    fn contender(&self) -> std::io::Result<File> {
+        OpenOptions::new().read(true).write(true).open(&self.0)
     }
 }
 
@@ -53,16 +48,17 @@ impl Drop for TestFile {
 }
 
 #[test]
-fn original_handle_bytes_detect_equal_length_changes_and_retain_lock_and_cursor() {
+fn original_handle_bytes_detect_equal_length_changes_and_retain_lock_and_cursor()
+-> Result<(), Box<dyn std::error::Error>> {
     let path = TestFile::new();
-    let mut owner = path.create(/*readable*/ true);
+    let mut owner = path.create(/*readable*/ true)?;
     owner.try_lock().unwrap();
     owner.write_all(b"first").unwrap();
     owner.seek(SeekFrom::Start(2)).unwrap();
     let before = read(&mut owner, /*maximum_bytes*/ 32).unwrap();
     assert_eq!(before, b"first");
     assert_eq!(owner.stream_position().unwrap(), 2);
-    let contender = path.contender();
+    let contender = path.contender()?;
     assert!(matches!(
         contender.try_lock(),
         Err(TryLockError::WouldBlock)
@@ -82,12 +78,14 @@ fn original_handle_bytes_detect_equal_length_changes_and_retain_lock_and_cursor(
         contender.try_lock(),
         Err(TryLockError::WouldBlock)
     ));
+    Ok(())
 }
 
 #[test]
-fn bounded_original_handle_reads_restore_cursor_after_io_error() {
+fn bounded_original_handle_reads_restore_cursor_after_io_error()
+-> Result<(), Box<dyn std::error::Error>> {
     let path = TestFile::new();
-    let mut owner = path.create(/*readable*/ false);
+    let mut owner = path.create(/*readable*/ false)?;
     owner.try_lock().unwrap();
     owner.write_all(b"first").unwrap();
     owner.seek(SeekFrom::Start(2)).unwrap();
@@ -103,9 +101,10 @@ fn bounded_original_handle_reads_restore_cursor_after_io_error() {
         Err(ObservationError::Io(_))
     ));
     assert_eq!(owner.stream_position().unwrap(), 2);
-    let contender = path.contender();
+    let contender = path.contender()?;
     assert!(matches!(
         contender.try_lock(),
         Err(TryLockError::WouldBlock)
     ));
+    Ok(())
 }

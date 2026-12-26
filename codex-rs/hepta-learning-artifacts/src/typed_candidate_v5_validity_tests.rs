@@ -1,5 +1,6 @@
 //! The restored generic reader uses the current opaque view's original clock window.
 use super::*;
+use pretty_assertions::assert_eq;
 use std::cell::Cell;
 
 #[test]

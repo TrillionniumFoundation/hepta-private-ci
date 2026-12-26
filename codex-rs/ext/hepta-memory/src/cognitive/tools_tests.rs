@@ -20,7 +20,9 @@ async fn test_runtime(directive: &str) -> (TempDir, Arc<CognitiveStore>, ExactDi
     let temp = tempfile::tempdir().expect("tempdir");
     let fleet_root = temp.path().join("fleet");
     #[cfg(windows)]
-    drop(codex_utils_path::open_private_state_directory(&fleet_root).expect("private fleet root"));
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+        .expect("private fixture fleet root");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet_root).expect("fleet root");
     let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000211").expect("agent id");
     let layout = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root"))
