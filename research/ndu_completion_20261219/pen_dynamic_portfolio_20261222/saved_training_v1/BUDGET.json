@@ -1,0 +1,199 @@
+{
+  "schema": "hepta.pen-dynamic.saved-budget.v1",
+  "all_actual": null,
+  "limits": {
+    "H_seconds": 600,
+    "work_seconds": 480,
+    "final_seconds": 540,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100
+  },
+  "unchanged_caps": {
+    "ordinary_read_bytes": 134217728,
+    "ordinary_read_calls": 4096,
+    "ordinary_entry_file_attempts": 192,
+    "runtime_read_bytes": 2147483648,
+    "runtime_read_calls": 16384,
+    "runtime_opens": 4100,
+    "bootstrap_reads": 3,
+    "bootstrap_requested_bytes": 196611,
+    "stdout": 131072,
+    "write_calls": 16
+  },
+  "changed_output_caps": {
+    "parent_total_write": 16777216,
+    "new_total_write": 33554432,
+    "parent_max_outputs": 10,
+    "new_max_outputs": 13,
+    "parent_RESULT": 6291456,
+    "new_RESULT": 12582912,
+    "reason": "three independent stage binaries, complete dynamic bundle, fit/cal/ref numerical prefixes and output rechecks; no science result inferred",
+    "per_file": {
+      "QUALIFICATION.json": 65536,
+      "FAMILY.json": 16384,
+      "PROJECTION.json": 131072,
+      "STAGE64.bin": 14552,
+      "STAGE46.bin": 14552,
+      "STAGE44.bin": 14552,
+      "DYNAMIC.bin": 43312,
+      "FIT.json": 4194304,
+      "CALIBRATION.json": 2097152,
+      "ADOPTION.json": 65536,
+      "SAVED_PARITY.json": 262144,
+      "RESULT.json": 12582912,
+      "MANIFEST.json": 65536
+    },
+    "sum_of_all_file_caps": 19567544,
+    "remaining_under_write_cap": 13986888
+  },
+  "normal_original_reader_account": {
+    "source21_bytes": 229253,
+    "source_freeze_bytes": 3156,
+    "AUTH_bytes_bound": 65536,
+    "profile_bytes": 15097,
+    "HEADS_bytes": 14168,
+    "saved_visited_files": 29,
+    "saved_bytes_once": 13401302,
+    "old_test_files_opened": 0,
+    "source_and_AUTH_before_after_opens": 46,
+    "profile_before_after_opens": 2,
+    "HEADS_before_after_opens": 2,
+    "saved_before_after_opens": 58,
+    "immediate_output_readbacks": 13,
+    "pre_RESULT_completed_output_rechecks": 11,
+    "total_opens": 132,
+    "full_chunk_plus_EOF_read_calls_upper": 283,
+    "reserved_request_bytes_upper": 53943796,
+    "read_byte_cap_slack": 80273932,
+    "actual_short_reads": "unchanged original read loop and4096 hard call cap; incomplete/shortEOF rejects",
+    "close_and_fsync": "every successful writer flush+fsync+close and parentfsync+close; original read before/after fd+path metadata; any lateerror H1"
+  },
+  "runtime_account": {
+    "unchanged": true,
+    "bytes_cap": 2147483648,
+    "calls_cap": 16384,
+    "opens_cap": 4100,
+    "file_union_cap": 2048,
+    "module_cap": 4096,
+    "Reader_shards": 8,
+    "each_shard_files": 512,
+    "separate_from_ordinary": true,
+    "complete_total_read_hard_caps_bytes": 2281897987,
+    "no_claim_that_files_or_maps_are_physically_free": true
+  },
+  "numerical_normal_path": {
+    "fit": {
+      "B_pairs": 256,
+      "head_predictions": 1024,
+      "stage_feature_rows": 768,
+      "suffix_predictions": 512,
+      "ridge_solves": 3,
+      "mean_calls": 3,
+      "std_calls": 3,
+      "normal_equation_dot_terms_reserved": 39916800,
+      "residual_dot_terms_reserved": 911250,
+      "normalization_fit_coordinates": 172032,
+      "artifact_bytes_written": 86968
+    },
+    "cal": {
+      "pairs": 128,
+      "head_predictions": 512,
+      "stage_feature_rows": 256,
+      "critic_predictions": 256,
+      "gate_calls": 4,
+      "gate_vertices": 512,
+      "gate_atom_terms": 1536,
+      "gate_error_terms": 1024
+    },
+    "reference": {
+      "fixed_B_pairs": [
+        256,
+        257,
+        258,
+        259
+      ],
+      "digits": [
+        512,
+        520
+      ],
+      "teacher_location": "teacher_06 rows32..39",
+      "critic_predictions": 8,
+      "stage_features": 8,
+      "new_heads": 0,
+      "head_words": "reuse complete fit head records and original teacher stop8 words",
+      "label_reads_for_reference": 0
+    },
+    "combined_arithmetic": {
+      "feature_rows": 1032,
+      "raw_u8_to_F64": 33024,
+      "state_F32_to_F64": 198144,
+      "critic_predictions": 776,
+      "critic_subtractions": 173824,
+      "critic_divisions": 173824,
+      "critic_multiplies": 1042944,
+      "critic_additions": 1042944,
+      "critic_clip_slots": 9312,
+      "critic_risk_comparisons": 1552,
+      "critic_moment_comparisons": 776,
+      "head_predictions": 1536,
+      "head_F32_divisions": 36864,
+      "head_F32_to_F64": 73728,
+      "head_subtractions": 73728,
+      "head_divisions": 73728,
+      "head_multiplies": 737280,
+      "head_additions": 737280,
+      "head_class_comparisons": 13824
+    },
+    "block_writes": [
+      {
+        "name": "STAGE64.bin",
+        "bytes": 14552
+      },
+      {
+        "name": "STAGE46.bin",
+        "bytes": 14552
+      },
+      {
+        "name": "STAGE44.bin",
+        "bytes": 14552
+      },
+      {
+        "name": "DYNAMIC.bin",
+        "bytes": 43312
+      }
+    ]
+  },
+  "extra_wrapper_work": {
+    "original_teacher_saved_argmax_comparisons": 34560,
+    "original_native_comparisons_verified": 34560,
+    "duplicate_reference_JSON_documents": 8,
+    "reference_serialization_raw_widen": 256,
+    "reference_serialization_state_widen": 1536,
+    "reference_F64_words_packed": 1792,
+    "reference_head_records_reused_upper": 16,
+    "reference_F32_div8_integer_transforms_upper": 384,
+    "reference_head_feature_words_copied_upper": 768,
+    "projection_array_payload_hashes": 12,
+    "new_model_calls": 0,
+    "new_Owner_calls": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0
+  },
+  "memory_design": {
+    "projected_state_bytes": 1474560,
+    "projected_logit_bytes": 153600,
+    "projected_operation_bytes": 460800,
+    "raw_bytes": 20480,
+    "old_class_bytes": 3840,
+    "three_feature_matrices_bytes": 1376256,
+    "one_gram_bytes": 405000,
+    "max_serialized_output_file_bytes": 12582912,
+    "not_full_memory_proof": "Python objects/NumPy/BLAS/loaded runtime and failure-prefix serialization additional;512MiB is a hard proposed cap, not observed sufficiency"
+  },
+  "hard_timeout": "600s overall,480s work,540s tail gate; potentially blocking solve may end only under outer H; no invented returned count or retry",
+  "physical_price": null,
+  "energy": null,
+  "wall_observed": null,
+  "free_space_observed": null,
+  "source_only": true
+}
