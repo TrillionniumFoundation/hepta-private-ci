@@ -518,3 +518,162 @@ diff --git a/run_uji200.py b/run_uji200.py
 -    close("inputs_after",lambda:after_inputs(result["inputs_before"],result["inputs_after"]))
 -    close("parity_inputs_after",lambda:after_inputs(result["parity_inputs_before"],result["parity_inputs_after"]))
      if parent is not None:
++        def compiler_after():
+-        def profile_after():
+             current=build_profile.snapshot(final);result["compiler"]["after"]=current
++            need(result["compiler"].get("before") is not None and current==result["compiler"]["before"],
++                "whole_original_compiler_runtime_unchanged")
++        close("compiler_after",compiler_after)
+-            need(current==result["compiler"]["before"],"complete_runtime_first_last")
+-        close("compiler_after",profile_after)
+         def workspace_after():
++            result["workspace_after"]=bio.tree_identities(workspace,parent["workspace_before"],final)
+-            result["workspace_after"]=bio.tree_identities(PARENT/"workspace",parent["workspace_before"],final)
+             need(result["workspace_after"]==result["workspace_before"],"whole_original_workspace_unchanged")
+         close("workspace_after",workspace_after)
++        def prior_checkpoints_after():
++            current=anchor.checkpoint_files(inputs.PARITY_ROOT,final)
++            result["admission"]["parity"]["checkpoint_files_after"]=current
++            need(current==result["admission"]["parity"]["checkpoint_files"],"accepted_parity_checkpoint_unchanged")
++        close("prior_checkpoints_after",prior_checkpoints_after)
++    if runtime_before is not None:
++        def runtime_after():
++            current=runtime.runtime_snapshot(bio,final);result["runtime_after"]=current
++            need(current==runtime_before,"all_loaded_stdlib_files_and_mappings_unchanged")
++            result["runtime_unchanged"]=True
++        close("runtime_after",runtime_after)
++    close("runtime_observation_output",lambda:save("RUNTIME.json",
++        dict(before=result["runtime_before"],after=result["runtime_after"],
++            unchanged=result["runtime_unchanged"],proc_IO=dict(runtime.PROC)),
++        GLOBAL_CAPS["RUNTIME.json"],final))
++    result["output_inventory_before_result"]={}
++    close("output_inventory",lambda:output_inventory(bio,anchor,result,final,
++        result["completed"],result["output_inventory_before_result"]))
++    close("disk_after",lambda:meter.sample(OUTPUT,final,strict=True))
++    result.update(commands=[summary_command(x) for x in checks.OBSERVED],
++        stdout_reservations=list(checks.RESERVATIONS),IO=dict(bio.IO),
++        reader_cap_after_owner_reservations=bio.READ_CAP,python_cleanup=list(bio.CLEANUP),
++        disk=meter.report(),bootstrap=dict(BOOT),runtime_proc_IO=dict(runtime.PROC))
++    result["passed"]=(result["completed"] and result["first_error"] is None and
++        not result["cleanup_errors"] and not bio.CLEANUP and result["runtime_unchanged"])
++    result["quality_passed"]=(result["score"].get("quality") or {}).get("quality_passed")
++    result["declared_mechanism_resource_gates_passed"]=result["passed"]
++    result["original_Owner_attempts"]=len(checks.OBSERVED)
++    result["complete_parsed_native_pairs"]=sum(r.get("summary") is not None for r in result["execution"].get("rows",[]))
++    result["unknown_native_work_prefix"]=(len(checks.OBSERVED)!=result["complete_parsed_native_pairs"])
++    result["native_counts_if_all_complete"]=(dict(portfolios=200,begins=400,points=2400,
++        paid_original_Emit=400,new_head_attempts=sum(r["summary"]["optional_started"]
++            for r in result["execution"]["rows"]),risk_calls=0,fit_calls=0)
++        if result["completed"] else None)
++    result["scientific_status"]=("quality_failed" if result["passed"] and result["quality_passed"] is False
++        else "pending_Root_actual_acceptance" if result["passed"] else "mechanism_or_resource_failed")
++    data=score.canonical(result);need(len(data)<=GLOBAL_CAPS["RESULT.json"],"bounded_full_failure_inclusive_RESULT")
++    bio.write_new(OUTPUT/"RESULT.json",data)
++    actual,back,meta=bio.read_file(OUTPUT/"RESULT.json",final,len(data),keep=True)
++    need(back==data and actual==pin(data) and stat.S_IMODE(meta[2])==0o600,"RESULT_fsync_full_readback")
++    final_inventory={}
++    output_inventory(bio,anchor,result,final,result["completed"],final_inventory)
++    before=result["output_inventory_before_result"]
++    need(final_inventory["complete"] is True and (not before.get("complete") or
++        {k:v for k,v in final_inventory["files"].items() if k!="RESULT.json"}==before["files"]),
++        "all_raw_output_evidence_stable_through_RESULT")
++    files={k:v["pin"] for k,v in final_inventory["files"].items()}
+-        def checkpoints_before_after():
+-            current=cases.checkpoint_files(PARENT,final)
+-            need(current==result["parent_admission"]["checkpoint_files"],"original_checkpoint_first_last")
+-            result["parent_admission"]["checkpoint_files_after"]=current
+-        close("original_checkpoints_after",checkpoints_before_after)
+-    def new_checkpoints_after():
+-        current=cases.checkpoint_files(out,final);result["checkpoint_files_after"]=current
+-        if result["qualification"].get("complete") is True:
+-            need(current==result["qualification"]["checkpoint_files"],"new_checkpoint_full_join")
+-    close("new_checkpoints_after",new_checkpoints_after)
+-    def tmp_after():
+-        p=out/"tmp"
+-        if p.exists():
+-            need(p.resolve(strict=True)==p and p.is_dir() and not list(p.iterdir()),"new_private_tmp_empty")
+-    close("tmp_after",tmp_after)
+-    close("disk_after",lambda:meter.sample(out,final,strict=True))
+-    result.update(commands=list(checks.OBSERVED),stdout_reservations=list(checks.RESERVATIONS),
+-        IO=dict(bio.IO),python_cleanup=list(bio.CLEANUP),disk=meter.report(),
+-        source_publication=auth["source_publication"],source_freeze=pin(fr),authority=pin(ar))
+-    result["passed"]=result["passed"] and not result["cleanup_errors"] and not bio.CLEANUP
+-    data=canonical(result);need(len(data)<=6*1024**2,"parity_result_cap")
+-    bio.write_new(out/"RESULT.json",data)
+-    need(bio.raw_file(out/"RESULT.json",final,len(data))==data,"RESULT_full_fsync_readback")
+-    files={};allowed={"anchor48_parity."+tail for tail in
+-        ("argv.json","stdin.bin","stdout.bin","stderr.bin","receipt.json")}|{"RESULT.json"}
+-    observed_checkpoints=cases.checkpoint_files(out,final)
+-    need(observed_checkpoints==result["checkpoint_files_after"],"checkpoint_manifest_full_join")
+-    for p in sorted(out.iterdir()):
+-        if p.is_dir() and not p.is_symlink():
+-            need(p.name in ("tmp","anchor48_parity"),"only_fixed_new_subdirectories")
+-            if p.name=="tmp":need(not list(p.iterdir()),"empty_tmp_manifest")
+-            continue
+-        need(p.name in allowed,"only_one_command_and_result")
+-        cap=(6*1024**2 if p.name=="RESULT.json" else 262144 if p.name.endswith(".stdin.bin")
+-            else 8192 if p.name.endswith(".argv.json") else 1024**2)
+-        files[p.name]=bio.file_identity(p,final,cap)
+-    for name,item in observed_checkpoints.items():
+-        need(name in {"anchor48_parity/BASELINE.pending.json","anchor48_parity/BASELINE.json"},
+-            "fixed_two_baseline_names")
+-        files[name]=item["pin"]
+-    need(len(files)<=8 and sum(p["bytes"] for p in files.values())<=10*1024**2,"bounded_parity_evidence")
+     if result["passed"]:
++        expected=set(GLOBAL_CAPS)-{"MANIFEST.json"}
++        for i in range(200):
++            prefix=f"rows/{i:03d}/";command=f"uji200_{i:03d}."
++            expected|={prefix+command+k for k in TAIL_CAPS}|{prefix+"ROW.json",
++                prefix+"anchor48_parity/BASELINE.pending.json",prefix+"anchor48_parity/BASELINE.json"}
++        need(set(files)==expected and len(files)==1606,"all_200_times_eight_plus_six_global_members")
++    manifest=dict(schema="hepta.uji200.manifest.v1",files=files,mechanism_passed=result["passed"],
++        quality_passed=result["quality_passed"],declared_mechanism_resource_gates_passed=result["passed"],
++        finite_empirical_B_acceptance=None,Root_actual_acceptance_required=True,
++        original_H_exit_code=1,original_quality_passed=False,compile_calls=0,old_test_replays=0,
++        fit_calls=0,new_exp_calls=0,risk_calls=0,automatic_replay_allowed=False,
++        inventory_work=final_inventory["work"],final_controlled_IO_before_manifest=dict(bio.IO))
++    mf=canonical(manifest);need(len(mf)<=GLOBAL_CAPS["MANIFEST.json"] and
++        sum(x["bytes"] for x in files.values())+len(mf)<=EVIDENCE_CAP,"manifest_and_all_logical_evidence_cap")
++    bio.write_new(OUTPUT/"MANIFEST.json",mf)
++    need(bio.raw_file(OUTPUT/"MANIFEST.json",final,len(mf))==mf,"MANIFEST_fsync_full_readback")
++    need(not bio.CLEANUP,"no_late_IO_close_error")
++    summary=dict(passed=result["passed"],quality_passed=result["quality_passed"],
++        RESULT=pin(data),MANIFEST=pin(mf),original_Owner_attempts=len(checks.OBSERVED),
++        input_read_attempts=len(result["input_reads"]),
++        sensitive_UJI_reads=result["admission"].get("sensitive_read_attempts",[]),
++        first_error=result["first_error"],cleanup_errors=result["cleanup_errors"],
++        original_H_exit_code=1,original_quality_passed=False,new_exp_calls=0,risk_calls=0,
++        Root_actual_acceptance_required=True,automatic_replay_allowed=False,
++        elapsed_seconds=time.monotonic()-START)
++    text=json.dumps(summary,sort_keys=True,allow_nan=False)
++    need(len(text.encode())<=65536,"bounded_public_summary");print(text,flush=True)
+-        need(set(files)==allowed|{"anchor48_parity/BASELINE.pending.json","anchor48_parity/BASELINE.json"},
+-            "all_eight_parity_outputs")
+-        c=checks.OBSERVED[0]
+-        need(pin(canonical(c["receipt"]))==c["receipt_pin"] and
+-            files["anchor48_parity.stdin.bin"]==result["qualification"]["parity"]["stdin_pin"],
+-            "immutable_owner_receipt_and_actual_packet")
+-        for key in ("stdout","stderr","receipt"):
+-            need(files["anchor48_parity."+key+(".json" if key=="receipt" else ".bin")]==c[key+"_pin"],
+-                "full_original_Owner_evidence")
+-    mf=canonical(dict(schema="hepta.pen-anchor48.parity-manifest.v2",files=files,
+-        mechanism_passed=result["passed"],original_H_exit_code=1,original_quality_passed=False,
+-        new_compile_calls=0,old_test_replays=0,new_exact_cases=0,new_quality_gain=None))
+-    need(len(mf)<=65536,"small_fixed_manifest")
+-    bio.write_new(out/"MANIFEST.json",mf)
+-    need(bio.raw_file(out/"MANIFEST.json",final,len(mf))==mf,"manifest_full_readback")
+-    need(not bio.CLEANUP,"no_late_IO_cleanup")
+-    print(json.dumps(dict(passed=result["passed"],RESULT=pin(data),MANIFEST=pin(mf),
+-        original_H_exit_code=1,original_quality_passed=False,new_commands=len(checks.OBSERVED),
+-        automatic_replay_allowed=False,elapsed_seconds=time.monotonic()-START),sort_keys=True),flush=True)
+     return 0 if result["passed"] else 1
++
+ if __name__=="__main__":
++    try:raise SystemExit(main())
+-    try: raise SystemExit(main())
+     except Exception as exc:
+         print(json.dumps(dict(passed=False,late_error=dict(type=type(exc).__name__,message=str(exc)[:2000]),
++            first_error=LAST.get("first_error"),original_quality_passed=False,
++            automatic_replay_allowed=False),sort_keys=True),flush=True)
+-            first_error=LAST_RESULT.get("first_error"),automatic_replay_allowed=False),sort_keys=True),flush=True)
+         raise SystemExit(1)
