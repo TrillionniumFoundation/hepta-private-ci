@@ -186,6 +186,7 @@ impl<'a> Network<'a> {
     }
 }
 
+#[cfg(not(shared_portfolio))]
 fn main() -> Outcome<()> {
     let mut input = io::BufReader::new(io::stdin().lock());
     let mut output = io::BufWriter::new(io::stdout().lock());
@@ -242,3 +243,6 @@ fn main() -> Outcome<()> {
     }
     Ok(())
 }
+
+#[cfg(shared_portfolio)]
+include!("shared/session.rs");
