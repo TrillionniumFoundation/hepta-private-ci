@@ -1,0 +1,199 @@
+{
+  "schema": "hepta.native35.headroom-budget.v1",
+  "actual_failed_parent": {
+    "passed": false,
+    "passed_cases": 0,
+    "install_writes": 54,
+    "install_written_bytes": 719819,
+    "commands": 1,
+    "returncode": 101,
+    "whole_tree": {
+      "files": 10494,
+      "bytes": 110737394
+    },
+    "backup_bytes": 546527462,
+    "IO_before_result": {
+      "read_bytes": 3752266513,
+      "read_calls": 78654,
+      "write_bytes": 549562589,
+      "write_calls": 604
+    }
+  },
+  "minimal_source_delta": {
+    "Rust_targets_written": 1,
+    "Rust_candidate_bytes": 13597,
+    "source_backup_bytes": 13558,
+    "normal_source_write_bytes": 27155,
+    "tree_files_before": 10494,
+    "tree_files_after": 10494,
+    "tree_bytes_before": 110737394,
+    "tree_bytes_after": 110737433,
+    "old_artifact_copy_writes": 0,
+    "old_65_overlay_replayed": false
+  },
+  "fixed_reader_changes": {
+    "external_files_before": 16,
+    "external_files_after": 18,
+    "added_before_after_bytes": 6174784,
+    "added_files": [
+      "unit29_v3/RESULT.json",
+      "unit29_v3/SOURCE_TREE.json"
+    ],
+    "four_backup_bytes_each_pass": 546527462,
+    "four_backup_before_after_bytes": 1093054924,
+    "backup_files_each_pass": 4,
+    "metadata_before_after_required": true
+  },
+  "bootstrap": {
+    "source_payloads": 9,
+    "source_payload_bytes": 149574,
+    "native_with_freeze_files": 10,
+    "native_with_freeze_bytes": 155551,
+    "before_reads": 16,
+    "cap_bytes": 2097152,
+    "cap_reads": 32,
+    "authority_template_approved": false,
+    "actual_authority_bytes_unknown": true,
+    "before_read_count_delta": 0,
+    "old_owner_bootstrap_replaced_by_new_owner": true,
+    "old_owner_still_external_before_after": true,
+    "source_plus_freeze_byte_delta": 18976,
+    "bootstrap_byte_delta_before_authority": 8441
+  },
+  "complete_tree_reads": {
+    "unit29": 3,
+    "unit29_normal_bytes": 332212260,
+    "cli6": 2,
+    "cli6_normal_bytes": 221474866,
+    "description": "unit29: full current tree before replacement, complete replacement tree before Cargo, full after tree; CLI6: same successful unit tree before and after."
+  },
+  "artifacts": {
+    "old_four_backups": "Four complete reads before and four after, pin+fresh metadata equality. No old target inode is treated as the old artifact.",
+    "new_three": "Original select_three_lib_tests then original test-stage before/after identity; each <=512 MiB, total <=1 GiB. No new artifact-copy directory.",
+    "CLI": "Only CLI6 reads the fixed 286754152-byte executable before/after; --version does not establish AppServer compatibility."
+  },
+  "child_commands": {
+    "unit29": 9,
+    "unit29_breakdown": "One original three-package Cargo --lib --no-run, four original list and four original run.",
+    "cli6": 4,
+    "cli6_breakdown": "Two original CLI groups, each one list and one run; zero Cargo."
+  },
+  "count_scope": "The 8 GiB read/200000 calls/1 GiB write limits are the existing Python byte_inputs meter, not a claim that all child-process filesystem IO is measured by Python.",
+  "output_inventory": {
+    "normal_base_members_unit29_before_manifest": 50,
+    "normal_base_members_cli6_before_manifest": 23,
+    "normal_base_member_detail": "Unit: 45 command argv/stdin/stdout/stderr/receipt files + two compiler snapshots + SOURCE_TREE + one source backup + RESULT; manifest is 51st. CLI: 20 command files + two compiler snapshots + RESULT; manifest is 24th. Any test temp residue is additionally inventoried under the unchanged cap.",
+    "file_cap": 256,
+    "payload_cap_bytes": 1073741824,
+    "json_metadata_cap_bytes": 8388608
+  },
+  "failure": "First error and partial command/repair flags remain. Output roots are create-only; no automatic rerun, rollback or rmtree. Failure to satisfy any read, metadata, disk, time, close, source or artifact gate is retained.",
+  "caps_do_not_guarantee_completion": true,
+  "actual_new_unit29": null,
+  "actual_new_cli6": null,
+  "caps": {
+    "unit29": {
+      "H_seconds": 1800,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200,
+      "work_seconds": 1680,
+      "final_seconds": 1760,
+      "compile_seconds": 1500,
+      "list_seconds": 10,
+      "unit_group_seconds": 60,
+      "CLI_group_seconds": 180,
+      "compile_stream_bytes_each": 16777216,
+      "test_stream_bytes_each": 1048576,
+      "artifact_bytes_each": 536870912,
+      "artifact_bytes_total": 1073741824,
+      "read_bytes": 8589934592,
+      "read_calls": 200000,
+      "write_bytes": 1073741824,
+      "metadata_bytes": 8388608,
+      "output_bytes": 1073741824,
+      "output_files": 256,
+      "disk_total_bytes": 21474836480,
+      "disk_active_bytes": 12884901888,
+      "bootstrap_bytes": 2097152,
+      "bootstrap_reads": 32,
+      "disk_free_reserve_bytes": 2147483648,
+      "disk_free_interval_ns": 1000000000,
+      "disk_free_sample_cap": 4096
+    },
+    "cli6": {
+      "H_seconds": 600,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200,
+      "work_seconds": 540,
+      "final_seconds": 580,
+      "compile_seconds": 1500,
+      "list_seconds": 10,
+      "unit_group_seconds": 60,
+      "CLI_group_seconds": 180,
+      "compile_stream_bytes_each": 16777216,
+      "test_stream_bytes_each": 1048576,
+      "artifact_bytes_each": 536870912,
+      "artifact_bytes_total": 1073741824,
+      "read_bytes": 8589934592,
+      "read_calls": 200000,
+      "write_bytes": 1073741824,
+      "metadata_bytes": 8388608,
+      "output_bytes": 1073741824,
+      "output_files": 256,
+      "disk_total_bytes": 21474836480,
+      "disk_active_bytes": 12884901888,
+      "bootstrap_bytes": 2097152,
+      "bootstrap_reads": 32,
+      "disk_free_reserve_bytes": 2147483648,
+      "disk_free_interval_ns": 1000000000,
+      "disk_free_sample_cap": 4096
+    }
+  },
+  "headroom": {
+    "old_fixed_free_gate_bytes": 12884901888,
+    "new_active_limit_L_bytes": 12884901888,
+    "new_reserve_bytes": 2147483648,
+    "A": "This H's newly completed strict full 21-root sample, not a saved measurement",
+    "G": "L-A; require nonnegative",
+    "F": "Fresh usable free from f_bavail*f_frsize on the active filesystem",
+    "gate": "F >= G+reserve",
+    "full_scan_limit": 600,
+    "full_scan_interval_ns": 10000000000,
+    "free_interval_ns": 1000000000,
+    "free_sample_cap": 4096,
+    "statvfs_attempt_cap": 4096,
+    "added_lstat_cap": 8192,
+    "added_payload_file_read_bytes": 0,
+    "added_payload_file_writes": 0,
+    "free_monitor_summary": "Fixed fields/minimum/latest/first-error/counts and actual maximum gap. No array of all samples.",
+    "source_delta_and_observation_summary_within_original_caps": true,
+    "allocation_metadata_external_writer_bound": false,
+    "exclusive_free_reservation": false,
+    "hard_realtime_reaction_bound": false
+  },
+  "owner": {
+    "parent_blob_sha": "6b52886a069e834bb7a76ec6302da90ab971b423",
+    "parent_sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+    "candidate": {
+      "blob_sha": "add9c9520cfbf54fa8cacab0e5a03dda94cb9120",
+      "bytes": 11465,
+      "sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d"
+    },
+    "new_optional_hook": true,
+    "close_chain_byte_equal": true,
+    "popen_count_unchanged": 1,
+    "old_v16_source_untouched": true
+  },
+  "retained_v4_failure": {
+    "result": {
+      "bytes": 1255569,
+      "sha256": "6546f8005ac50bb78228d63d3300a992617c51b52dd6032e7050e3fb581e45e4"
+    },
+    "facts_source": "Root complete reception; not a new author actual read",
+    "first_error": "original_minimum_free_disk",
+    "owner_calls": 0,
+    "cargo_calls": 0,
+    "workspace_writes": 0,
+    "fixture_plus39_still_not_installed": true
+  }
+}

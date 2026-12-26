@@ -1,0 +1,137 @@
+--- a/owned_command.py
++++ b/owned_command.py
+@@ -1,4 +1,4 @@
+-"""Original owned lifecycle; deadline-aware, completion-spaced full disk samples."""
++"""Original owned lifecycle with an optional sampled free-space check; close chain unchanged."""
+ from hashlib import sha256
+ from pathlib import Path
+ import errno
+@@ -58,6 +58,8 @@
+     selector = selectors.DefaultSelector()
+     last_disk_sample = getattr(disk_measure, "last_completed_ns", None)
+     carried_source = getattr(disk_measure, "last_completed_source", None)
++    free_check = getattr(disk_measure, "check_free", None)
++    free_attempts_before = getattr(disk_measure, "free_attempted", None)
+     disk_peak_sampled = 0
+     disk_sampling = {"interval_ns": DISK_INTERVAL_NS, "clock": "monotonic_ns",
+         "interval_origin": "completion_of_same_meter_full_sample",
+@@ -94,6 +96,7 @@
+                 item.fileobj.close()
+ 
+     try:
++        require(free_check is None or callable(free_check), "optional_free_space_check_callable")
+         require((last_disk_sample is None and carried_source is None) or
+                 (type(last_disk_sample) is int and 0 <= last_disk_sample <= time.monotonic_ns() and
+                  type(carried_source) is dict and carried_source.get("complete") is True and
+@@ -102,6 +105,8 @@
+         for key in counts:
+             if key != "stdout" or sink is None:
+                 logs[key] = (logroot / (name + "." + key + ".bin")).open("xb")
++        if free_check is not None:
++            free_check(deadline, "owner_before_spawn", force=True)
+         with input_path.open("rb") as input_stream:
+             child = subprocess.Popen(command, cwd=str(cwd), env=env, stdin=input_stream,
+                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+@@ -110,6 +115,8 @@
+             selector.register(stream, selectors.EVENT_READ, key)
+         while selector.get_map() or child.poll() is None:
+             check_time(deadline)
++            if free_check is not None:
++                free_check(deadline, "owner_poll")
+             now = time.monotonic()
+             sample_start = time.monotonic_ns()
+             if disk_root is not None and (last_disk_sample is None or
+@@ -147,6 +154,8 @@
+         require(group_absent(child.pid), "child_group_not_empty")
+         if sink is not None:
+             sink.finish()
++        if free_check is not None:
++            free_check(deadline, "owner_after_success", force=True)
+         check_time(deadline)
+     except BaseException as exc:
+         first = {"type": type(exc).__name__, "message": str(exc)}
+@@ -203,6 +212,11 @@
+             "elapsed_ns_before_receipt": time.monotonic_ns() - started,
+             "owned_disk_peak_sampled_bytes": disk_peak_sampled if disk_sampling["returned"] else None,
+             "disk_sampling": disk_sampling,
++            "free_space_sampling": {"enabled": free_check is not None,
++                "meter_attempts_before": free_attempts_before,
++                "meter_attempts_after": getattr(disk_measure, "free_attempted", None)},
++            "owner_successor": "hepta.native35.free-space-hook.v1",
++            "owner_parent_sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+             "latest_complete_disk_sample_source": getattr(disk_measure, "last_completed_source", None),
+             "disk_measurement": None if disk_measure is None else disk_measure.report(),
+             "original_owner_sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
+--- a/native35_disk.py
++++ b/native35_disk.py
+@@ -1,4 +1,4 @@
+-"""Twenty-one complete roots; both OOM outputs retained, same active and aggregate disk caps."""
++"""Same twenty-one roots and size caps; measured headroom plus sampled usable-free floor."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -13,7 +13,9 @@
+ GIB = 1024 ** 3
+ AGGREGATE_LIMIT = 20 * GIB
+ NEW_ROOT_LIMIT = 12 * GIB
+-MINIMUM_FREE = 12 * GIB
++FREE_RESERVE = 2 * GIB
++FREE_INTERVAL_NS = 1_000_000_000
++FREE_SAMPLE_CAP = 4096
+ RETAINED_ROOTS = {
+     "retained_failed_v1": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1"),
+     "retained_failed_v2": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+@@ -41,16 +43,30 @@
+ LICENSE_PIN = {"bytes": 16725, "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"}
+ 
+ 
++class FreeObservedCargoDisk(CargoDisk):
++    """Reuse the original old-assets walker and its close/error handling."""
++    def __init__(self, old_link, old_target, deadline, free_check):
++        self.free_check = free_check
++        super().__init__(old_link, old_target, deadline)
++
++    def open_dir(self, name, parent=None):
++        self.free_check(self.active_deadline, "old_assets_open")
++        return super().open_dir(name, parent)
++
++    def lstat(self, name, fd):
++        self.free_check(self.active_deadline, "old_assets_lstat")
++        return super().lstat(name, fd)
++
++
+ class WorkerDisk:
+     aggregate_limit = AGGREGATE_LIMIT
+-    minimum_free = MINIMUM_FREE
+ 
+     def __init__(self, old_link, old_target, deadline):
+         roots = [*RETAINED_ROOTS.values(), *ACTIVE_ROOTS.values()]
+         require(all(a != b and not a.is_relative_to(b) and not b.is_relative_to(a)
+                     for i, a in enumerate(roots) for b in roots[i + 1:]),
+                 "distinct_preserved_and_new_roots")
+-        self.base = CargoDisk(old_link, old_target, deadline)
++        self.base = FreeObservedCargoDisk(old_link, old_target, deadline, self.check_free)
+         self.assets = self.base.report()["root"]
+         self.deadline = deadline
+         self.license_identities = {}
+@@ -59,7 +75,86 @@
+         self.peak = 0
+         self.samples_attempted = self.samples_completed = self.sample_wall_ns = 0
+         self.last_completed_ns = self.last_completed_source = None
++        self.free_attempted = self.free_accepted = self.free_statvfs_calls = 0
++        self.free_statvfs_returns = self.free_lstat_calls = 0
++        self.free_last = self.free_root_identity = self.free_first_error = None
++        self.free_completed_ns = self.free_minimum_bytes = self.free_max_gap_ns = None
++        self.free_wall_ns = 0
++        self.headroom = None
+ 
++    def check_free(self, deadline, source, force=False):
++        check_time(deadline)
++        require(self.free_first_error is None, "free_space_prior_failure")
++        now = time.monotonic_ns()
++        if not force and self.free_completed_ns is not None and now - self.free_completed_ns < FREE_INTERVAL_NS:
++            return None
++        row = {"source": source, "forced": force, "started_ns": now, "finished_ns": None,
++               "free_bytes": None, "bavail": None, "frsize": None, "accepted": False, "first_error": None}
++        self.free_last = row
++        try:
