@@ -43,14 +43,14 @@ pub(super) struct DirectoryGuard {
     identity: DirectoryIdentity,
 }
 
-#[derive(Debug, Eq, PartialEq)]
+#[derive(Debug)]
 struct DirectoryIdentity {
-    volume: u64,
-    index: u64,
+    custody: PrivateStateSnapshot,
 }
 
 impl DirectoryIdentity {
     fn capture(file: &File) -> Result<Self, AcceptanceError> {
+        let custody = private_state_directory_snapshot(file)?;
         let information = winapi_util::file::information(file)?;
         let attributes = information.file_attributes();
         if attributes & FILE_ATTRIBUTE_DIRECTORY == 0
@@ -58,10 +58,7 @@ impl DirectoryIdentity {
         {
             return Err(invalid("sidecar parent must be a retained real directory"));
         }
-        Ok(Self {
-            volume: information.volume_serial_number(),
-            index: information.file_index(),
-        })
+        Ok(Self { custody })
     }
 }
 
@@ -73,7 +70,6 @@ impl DirectoryGuard {
         } else {
             open_existing_private_state_directory(path)?
         };
-        private_state_directory_snapshot(&file)?;
         let identity = DirectoryIdentity::capture(&file)?;
         require_non_impersonating_thread()?;
         Ok(Self {
@@ -87,10 +83,11 @@ impl DirectoryGuard {
         require_non_impersonating_thread()?;
         // Recheck owner/DACL and both real handle identities. Directory mutation
         // timestamps may legitimately change when publishing a child.
-        private_state_directory_snapshot(&self.file)?;
+        let retained = DirectoryIdentity::capture(&self.file)?;
         let current = open_existing_private_state_directory(&self.path)?;
-        if DirectoryIdentity::capture(&self.file)? != self.identity
-            || DirectoryIdentity::capture(&current)? != self.identity
+        let current = DirectoryIdentity::capture(&current)?;
+        if !retained.custody.same_file_identity(&self.identity.custody)
+            || !current.custody.same_file_identity(&self.identity.custody)
         {
             return Err(invalid("sidecar parent changed its retained identity"));
         }

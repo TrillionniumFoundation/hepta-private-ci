@@ -30,6 +30,7 @@ use windows_sys::Win32::Security::DACL_SECURITY_INFORMATION;
 use windows_sys::Win32::Security::GetSecurityDescriptorLength;
 use windows_sys::Win32::Security::IsValidSecurityDescriptor;
 use windows_sys::Win32::Security::OWNER_SECURITY_INFORMATION;
+use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_DIRECTORY;
 use windows_sys::Win32::Storage::FileSystem::FILE_BASIC_INFO;
 use windows_sys::Win32::Storage::FileSystem::FILE_DISPOSITION_INFO;
 use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
@@ -63,6 +64,18 @@ pub struct PrivateStateSnapshot {
     written: i64,
     changed: i64,
     descriptor: Vec<u8>,
+}
+
+impl PrivateStateSnapshot {
+    /// Compares the stable volume, complete 128-bit file ID and object kind.
+    /// This does not establish unchanged content or security. Callers must
+    /// obtain a fresh validated snapshot at each use.
+    pub fn same_file_identity(&self, other: &Self) -> bool {
+        self.volume == other.volume
+            && self.file_id == other.file_id
+            && (self.attributes & FILE_ATTRIBUTE_DIRECTORY)
+                == (other.attributes & FILE_ATTRIBUTE_DIRECTORY)
+    }
 }
 
 /// Retain an existing private directory with the write right needed for a real
@@ -239,6 +252,9 @@ fn snapshot(file: &File, kind: HandleKind) -> io::Result<PrivateStateSnapshot> {
         {
             return Err(io::Error::last_os_error());
         }
+    }
+    if (basic.FileAttributes & FILE_ATTRIBUTE_DIRECTORY != 0) != (standard.Directory != 0) {
+        return Err(unsafe_state("recovery object has inconsistent file kind"));
     }
     if standard.DeletePending != 0 || standard.EndOfFile < 0 {
         return Err(unsafe_state(

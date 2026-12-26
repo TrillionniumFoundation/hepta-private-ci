@@ -216,3 +216,37 @@ fn a_changed_but_still_private_dacl_changes_the_snapshot() -> io::Result<()> {
     assert_ne!(before, after);
     Ok(())
 }
+
+#[test]
+fn identity_uses_every_file_id_byte_and_kind_but_not_mutation_metadata() -> io::Result<()> {
+    let temporary = tempfile::tempdir()?;
+    let directory = open_private_state_directory(&temporary.path().join("private"))?;
+    let original = private_state_directory_snapshot(&directory)?;
+    let current = private_state_directory_snapshot(&directory)?;
+    assert!(original.same_file_identity(&current));
+
+    for byte in 0..16 {
+        let mut changed = original.clone();
+        changed.file_id[byte] ^= 1;
+        assert!(
+            !original.same_file_identity(&changed),
+            "all 128 identity bits participate; byte {byte}"
+        );
+    }
+    let mut changed_volume = original.clone();
+    changed_volume.volume ^= 1;
+    assert!(!original.same_file_identity(&changed_volume));
+    let mut changed_kind = original.clone();
+    changed_kind.attributes ^= FILE_ATTRIBUTE_DIRECTORY;
+    assert!(!original.same_file_identity(&changed_kind));
+
+    // Identity is deliberately not a content/security observation. The existing
+    // full snapshot equality and native validation keep that separate contract.
+    let mut changed_metadata = original.clone();
+    changed_metadata.written = changed_metadata.written.wrapping_add(1);
+    changed_metadata.changed = changed_metadata.changed.wrapping_add(1);
+    changed_metadata.descriptor.push(0);
+    assert!(original.same_file_identity(&changed_metadata));
+    assert_ne!(original, changed_metadata);
+    Ok(())
+}

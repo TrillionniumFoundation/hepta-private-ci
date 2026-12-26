@@ -243,3 +243,23 @@ fn native_publication_error_is_propagated_without_replacing_destination() {
         .expect("exactly one owned staging object remains");
     assert_eq!(secure_read(retained_staging, 64).unwrap(), b"replacement");
 }
+
+#[test]
+fn retained_full_parent_identity_survives_actual_child_publication() {
+    let temporary = private_tempdir("full parent identity across publication");
+    let parent =
+        DirectoryGuard::open(temporary.path(), /*writable*/ false).expect("retain private parent");
+    let path = temporary.path().join("assessment");
+    write_private_new(&path, b"first").expect("create through actual private owner");
+    parent
+        .verify()
+        .expect("child creation preserves the retained directory identity");
+    let staging = temporary.path().join("assessment.next");
+    crate::durable::write_private_atomic_replace(&path, &staging, b"second")
+        .expect("replace through actual private owner");
+    parent
+        .verify()
+        .expect("child replacement preserves the retained directory identity");
+    assert_eq!(secure_read(&path, /*max_bytes*/ 64).unwrap(), b"second");
+    assert!(!staging.exists());
+}
