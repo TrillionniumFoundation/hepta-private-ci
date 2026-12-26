@@ -147,7 +147,9 @@ class TeleReplay(Replay):
     def __init__(self, study, stories, target):
         rows, bounds = [], []
         for t in study.blocks[2]:
-            for trial in range(4):
+            trials = [num for task, num in stories[target] if task == t]
+            require(sorted(trials) == list(range(4)), "complete trials")
+            for trial in trials:
                 start = len(rows)
                 rows.extend(stories[target][t, trial])
                 bounds.append(slice(start, len(rows)))

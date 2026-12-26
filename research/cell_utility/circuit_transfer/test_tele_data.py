@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 
-from tele_data import ACTIONS, CUES, TOPICS, combo, pad, partition, project
+from tele_data import ACTIONS, CUES, TOPICS, TeleReplay, TeleStudy, combo, pad, partition, project
 from track import path
 
 
@@ -64,3 +64,17 @@ class TeleData(unittest.TestCase):
             self.assertEqual({k[0] for k in blocks[2]}, {t})
             self.assertFalse(blocks[0] & blocks[1])
         self.assertEqual(combo("[mms_issue]a|b[PERSONA:A]"), combo("[mms_issue]b|a[PERSONA:B]"))
+
+    def test_non_numeric_trial_order(self):
+        ordered = [2, 1, 3, 0]
+        records = {}
+        for trial in ordered:
+            item = episode([user("yes"), assistant()])
+            item["trial"] = trial
+            records["q", trial] = list(project(item, "test"))
+        rows = [v[0] for v in records.values()]
+        study = TeleStudy("telecom", ([], [], ["q"]), {"q": 1}, {"test": {"q": rows}}, {})
+        self.assertEqual(TeleReplay(study, {"test": records}, "test").rows, rows)
+        records.pop(("q", 3))
+        with self.assertRaisesRegex(ValueError, "complete trials"):
+            TeleReplay(study, {"test": records}, "test")
