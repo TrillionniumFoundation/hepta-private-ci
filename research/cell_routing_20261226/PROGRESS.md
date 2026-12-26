@@ -259,3 +259,7 @@ Hepta 仍为 26eb2d63，Chain 仍为 660e56dd。相邻研究分支的[八方 Sha
 ## 18:27 UTC 中途检查
 
 主线仍是 Hepta 26eb2d63、Chain 660e56dd。[相邻分支新快照](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/8575e96cbc500ed6062a01fdc7ab1668f8b8327e)报告 434 个头中有 5 个变化，增加 193 对路径与对象后，仍只能匹配 31/60 个独立项，扣除旧快照后新增为零。[另一组预先规则](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0cbb449cdc07f6573c1d0782a91a8390f027fc43)把 15 个来源的两阶段读数和去一端结果交给 HIA。[相邻原生管道](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ab294fdea0d615a59b5c46d9d610260c4ef45ac9)报告两轮各 576 对中 HIA 各有 382 对快于 Python，配对中位数仍慢于 C。面向预先填满的管道，未计等待生产、完整训练和真实宿主授权。上述为相邻分支的报告。
+
+## 18:45 UTC 六个候选仍未合并
+
+两条主线未变。[最新六个检查快照](checks29.json)中，Hepta #8811 与 #8795 仍有 5 与 4 项失败。#8806 和 #8809 有新头，分别有 9 和 87 项排队。Chain #1107 仍有 33 项失败，#1118 与上次同一提交，当前有 6 项失败、109 项排队、26 项执行中。相邻研究对[19 个策略的历史信号](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a0d93b3aa610567c255824cb89293afb5268b958/qualification/trajectory-useful-learning/history_signal.md)指出，若不知道批次评价使用哪种历史，随机选择可降低最坏期望损失。在单位误调、漏调、整段失败价格且错目标计两份时，两种历史下的机会损失为 352 与 360。该计算使用已有汇总，信号可靠度为假设，不能声称能在运行前识别未来评价方式。
