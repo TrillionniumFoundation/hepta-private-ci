@@ -1,0 +1,14 @@
+--- a/FAILURE_ANCHORED_NDU_ZH.md
++++ b/FAILURE_ANCHORED_NDU_ZH.md
+@@ -194,7 +194,10 @@
+ 当质量门只评分r时，(F1)成立而费用是独立门。若真实utility为V=r-cost，令C0为两条耦合路径共同完成baseline阶段的实际utility单位费用，重新定义m0=exp[-η(r0-C0)]、Δ=exp[-η(r1-C0)]-m0及m_pre=m0+1_SΔ。此处Δ已含C0，不能不经重加权就沿用质量-only的U。对额外utility单位费用K≥0，则
+ \[
+ m_A=e^{ηK}m_{\rm pre},\quad
+-\Delta M_A=1_S\Delta+(e^{ηK}-1)m_{\rm pre}. \tag{F19}
++m_A-m0=1_S\Delta+(e^{ηK}-1)m_{\rm pre}. \tag{F19}
++\]
++\[
++\Delta M_A(\mu)=E_\mu[1_S\Delta+(e^{ηK}-1)m_{\rm pre}]. \tag{F19a}
+ \]
+ 若0<m_pre≤Mbar、K≤Kbar，可再加 (e^{ηKbar}-1)Mbar；否则须用实际同law期望上包。cost未知不能置0。即使K只依赖输入、两方案都有共同成本，跨根entropic聚合也会重加权，未必仍在原μ集合。
+ 

@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.anchored-failure.contract.v1",
+  "status": "source-only",
+  "task": {
+    "eta": "5",
+    "reward": "(correctL+correctR)/2",
+    "root_mu": "fixed whole-trajectory convex family",
+    "baseline": "original complete paid pair",
+    "candidate": "frozen new left plus original right"
+  },
+  "assumptions": [
+    "same input/label assessment and decoder identity",
+    "all declared fallback branches actually return the complete baseline pair",
+    "optional success need not be independent of error improvement",
+    "unreturnable failures remain explicit and scored",
+    "additional costs remain explicit and separately constrained"
+  ],
+  "quality": {
+    "delta": "dL*(1-t)*t^(1-eR), t=exp(-5/2)",
+    "failure_loss": "B_mu=E_mu[1_F*(-delta)+]",
+    "moment_gate": "U_mu+B_mu<0 for every original root vertex",
+    "left_gate": "Uleft_mu+P_mu(F,dL=-1)<=0",
+    "right_gate": "returned-right equality or explicit actual failure risk; no unknown positive excess at zero margin",
+    "CE_lower": "(-U_mu-B_mu)/5 only for quality reward in [0,1]"
+  },
+  "root_failure_bound": "(1-eps)*mean(f_i)+eps*max(f_i)",
+  "cardinality_bound": "ideal_mu_delta + sum k largest positive mu_i*(-delta_i)",
+  "recursive": {
+    "gate": "true ideal gain lower g minus same-Gamma transported terminal/driver/boundary downside >0",
+    "L2": "a<=L>=0, bounded D/gamma/intensities and finite nonnegative J slopes give C2*sqrt(P(F)) bound",
+    "linear_probability": "only with proved pathwise Gamma bound",
+    "natural_resets": "included in full transformed driver",
+    "risk_resources": "independent positive-branch feasibility and conditional budget commitments"
+  },
+  "scope": {
+    "physical_cost_unknown_is_zero": false,
+    "population_guarantee": false,
+    "new_model_runs": 0,
+    "new_candidate_runs": 0,
+    "old_gates_changed": false
+  }
+}

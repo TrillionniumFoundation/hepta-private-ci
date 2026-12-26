@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.anchored-failure.finite-check-plan.v1",
+  "executed": false,
+  "arithmetic": "exact rational; symbolic common positive t*(1-t); no new exp/log",
+  "cases": [
+    {
+      "id": "C1_selection_reversal",
+      "n": 3,
+      "eps": "1/512",
+      "dL": [
+        -1,
+        -1,
+        1
+      ],
+      "success": [
+        0,
+        0,
+        1
+      ],
+      "right_error": [
+        0,
+        0,
+        0
+      ],
+      "expected_normalized": {
+        "ideal_uniform": "-1/3",
+        "actual_uniform": "1/3",
+        "ideal_root_support": "-127/384",
+        "actual_root_support": "257/768",
+        "right": "0"
+      }
+    },
+    {
+      "id": "C2_certified_budget",
+      "U": "-1/8",
+      "U_left": "-1/4",
+      "failure_bound_each_mu": "1/16",
+      "right_anchor": true,
+      "expected": {
+        "moment_upper": "-1/16",
+        "left_upper": "-3/16",
+        "same_mu_CE_lower": "1/80",
+        "physical_acceptance": "not supplied"
+      }
+    },
+    {
+      "id": "C3_transport_density",
+      "p": [
+        "1/2",
+        "1/2"
+      ],
+      "Gamma": [
+        "2",
+        "0"
+      ],
+      "failure": [
+        1,
+        0
+      ],
+      "downside": [
+        1,
+        0
+      ],
+      "expected": {
+        "E_Gamma": "1",
+        "P_failure": "1/2",
+        "weighted_loss": "1",
+        "E_Gamma_squared": "2"
+      }
+    }
+  ],
+  "implementation_requirement": "Root reviews any future executable source and its finite work caps before a single run; this artifact contains fixed inputs/expected arithmetic only.",
+  "old_experiments_replayed": false
+}
