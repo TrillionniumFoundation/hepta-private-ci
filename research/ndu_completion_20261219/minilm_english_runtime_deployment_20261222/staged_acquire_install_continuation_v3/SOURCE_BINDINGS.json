@@ -1038,3 +1038,142 @@
           },
           "hunks": 2,
           "added": 9,
+          "removed": 6,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "EXECUTION_PLAN.json",
+          "parent_key": "staged_continuation/observer_meta/EXECUTION_PLAN.json",
+          "parent": {
+            "bytes": 5887,
+            "sha256": "ac417dce7aa70022cf468935fc20e107a7ad0bb88b3ba3f3442667bc85acb208"
+          },
+          "candidate": {
+            "bytes": 6110,
+            "sha256": "4af98e3b5cee7f95ef537e817799fa7c3f90ba2d84518fc0bb2d741e99e7d838"
+          },
+          "hunks": 4,
+          "added": 19,
+          "removed": 15,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ]
+    },
+    {
+      "scope": "writer_v3",
+      "patch": {
+        "name": "METADATA_PARENT_DELTA.patch",
+        "blob": "8dcb7f70ff72ffefb917ce429c734589d9531081",
+        "bytes": 93874,
+        "sha256": "73126880f7c46df517365653390566ddc55daa2a413749a2053ea8fb1760a85b"
+      },
+      "files": [
+        {
+          "name": "CONFIG.template.json",
+          "parent_key": "install_auth/candidate/CONFIG.template.json",
+          "parent": {
+            "bytes": 16801,
+            "sha256": "6fe7c1b32ef479fdd709e615e71f00dd637e48bcb7fd19b91686ee70645a8f80"
+          },
+          "candidate": {
+            "bytes": 24306,
+            "sha256": "3c22e0b5ce6db4697031853b507e61ffc53efc9f1d88f795640fd8f409fd1abc"
+          },
+          "hunks": 1,
+          "added": 5,
+          "removed": 5,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "EXECUTION_PLAN.json",
+          "parent_key": "install_auth/candidate/EXECUTION_PLAN.json",
+          "parent": {
+            "bytes": 7288,
+            "sha256": "928278f71deef1cbe47e4a52c115f40075df32b5786be081428d6e056a33a2d9"
+          },
+          "candidate": {
+            "bytes": 7711,
+            "sha256": "140ad03ba5cb03932592a800ee5869de02e5beb9807a788079bf78cdcb8dacc4"
+          },
+          "hunks": 3,
+          "added": 32,
+          "removed": 29,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "REQUEST.template.json",
+          "parent_key": "install_auth/candidate/REQUEST.template.json",
+          "parent": {
+            "bytes": 22413,
+            "sha256": "7cdf1f74b9067c031e9d3c1fcc73071ce5d3f395a0265a6356851232c8e9996b"
+          },
+          "candidate": {
+            "bytes": 22992,
+            "sha256": "7595c801564071b92cfcb05b8924a3db7a4e49136e76ddd9124e3f90a09c464c"
+          },
+          "hunks": 5,
+          "added": 7,
+          "removed": 6,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ]
+    }
+  ],
+  "pre_observation_predecessors_retained": [
+    {
+      "scope": "pre_observation_None_host",
+      "name": "run_minilm_continued.py",
+      "blob": "2d7b5dd8181f781e2bfc205686a7a0e49d1c6582",
+      "bytes": 66366,
+      "sha256": "dc770a6b110e6e0ca45bed57ed737dd5af5091bfbda47e8f9eb7d2bf663abc76"
+    },
+    {
+      "scope": "pre_observation_None_host",
+      "name": "deploy_network.py",
+      "blob": "d511fd3d048b4a845371509cc530ee80174e4ad7",
+      "bytes": 14489,
+      "sha256": "fe38e28f6550a22714e3967b25b50aac66c5c6c70095ab5021016d55cc87cfb3"
+    },
+    {
+      "scope": "pre_observation_None_host",
+      "name": "SOURCE_PARENT_DELTA.patch",
+      "blob": "1d8ff7431cbd0a8f3c9e18bcddfb14f33171a0c4",
+      "bytes": 48424,
+      "sha256": "7e2875de88770db6b3984bd7d6f0e79fbb45ef0e833bac500e645bd8190d5ad1"
+    },
+    {
+      "scope": "pre_observation_None_host",
+      "name": "SOURCE_FREEZE.json",
+      "blob": "bda10537d642928716d11cd3f7ca45ec48caeb45",
+      "bytes": 2448,
+      "sha256": "9f76bf5cc38a0523b7786436465f4c466f1d23d4feaf3cd1389b2ad541504a19"
+    },
+    {
+      "scope": "pre_observation_None_host",
+      "name": "AUTH.acquire.template.json",
+      "blob": "656c6309af27fe55b093cb8fd09a70ce424104ee",
+      "bytes": 8776,
+      "sha256": "d6bb917eb0e17346e7debdf07759681ed80098419c3af90110594ba91958cb1a"
+    },
+    {
+      "scope": "pre_observation_None_host",
+      "name": "AUTH.install.template.json",
+      "blob": "34d05d2679faf19a918dd15adf4777319f7dbc06",
+      "bytes": 8914,
+      "sha256": "9698bbc856f4ae0a5d5696bf00e394f4b0dc454add3ae5c01dbdef3137ec0350"
+    }
+  ],
+  "actual_unknown": {
+    "new_Hs": null,
+    "new_full_network_objects": null,
+    "installed_runtime": null,
+    "current_catalog": null,
+    "scientific13": null
+  },
+  "author_limits": "Only fullsource/knownraw JSON reading, deterministicstring diff/hash and immutableblobstorage; no candidateexecution/import/AST/H/download/ref."
+}
