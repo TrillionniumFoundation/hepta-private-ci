@@ -96,3 +96,231 @@
 +         all(r["complete"] is True and r["first_error"] is None and not r["remaining_entries"]
 +             and r["metadata_before"] == r["metadata_after"] for r in short["observations"]),
 +         "retained_cli6_v6_created_empty_short_root")
++    return {"result": expected["RESULT.json"], "manifest":
++        EXTERNAL[str(CACHE_FAILURE_OUTPUT / "OUTPUT_MANIFEST.json")],
++        "passed": False, "passed_cases": 0, "Cargo_calls": 0, "Owner_calls": 0,
++        "first_error": failed["first_error"], "cleanup_errors": failed["cleanup_errors"],
++        "cache_prefix": first, "short_root_identity": short["identity"],
++        "failed_pack_metadata_saved": False, "current_nlink_not_backfilled": True,
++        "original_H": {"job_id": "1a2b00cf71e-d253-2b20f",
++            "request_digest": "80a00bd50fd8a10949b7e834e45b3a090e033bbbde227ceff37ddebc88fb1e58",
++            "exit_code": 1, "historical_failure_preserved": True}}
++
++
++def cache_recovery_binding(binding, cache_manifest, raw, evidence):
++    need(type(binding) is dict and set(binding) ==
++         {"inventory", "repair", "publication_commit", "root_reviewed_success"} and
++         binding["root_reviewed_success"] is True and
++         type(binding["publication_commit"]) is str and len(binding["publication_commit"]) == 40 and
++         set(binding["publication_commit"]) <= set("0123456789abcdef"),
++         "Root_reviewed_actual_cache_recovery_required")
++    documents, seen = {}, set(raw)
++    for role in ("inventory", "repair"):
++        row = binding[role]
++        need(type(row) is dict and set(row) == {"path", "pin", "H"} and
++             type(row["path"]) is str and len(row["path"]) <= 4096 and
++             Path(row["path"]).is_absolute() and row["path"] not in seen and
++             Path(row["path"]) != SOURCE and
++             not any(Path(row["path"]).is_relative_to(p) for p in (SOURCE, OUTPUT, TREE, CACHE,
++                                                                  SHORT_TMP, RETAINED_SHORT_TMP)),
++             "two_distinct_readonly_recovery_evidence_paths")
++        closed_h(row["H"])
++        seen.add(row["path"])
++        documents[role] = json.loads(evidence(Path(row["path"]), row["pin"]))
++        need(type(documents[role]) is dict, "recovery_original_JSON_object")
++    inventory = documents["inventory"]
++    need(inventory["schema"] == "hepta.native35.cache2268.inventory.v1" and
++         inventory["inventory_complete"] is True and inventory["first_error"] is None and
++         inventory["errors"] == [] and len(inventory["files"]) == 2278 and
++         inventory["manifest_projection"] == {"source": str(V16_OUTPUT / "RESULT.json"),
++             "field": "new_cache_checks[-1].files", "manifest_files": 2268,
++             "manifest_bytes": 343508292, "extra_fixed_aliases": 10, "alias_bytes": 77310790,
++             "all_distinct_names": 2278, "all_payload_bytes": 420819082},
++         "actual_complete_original_2268_plus_ten_alias_inventory")
++    pairs = json.loads(raw[str(OLD_SOURCE / "CACHE_LINK_PAIRS.json")])["pairs"]
++    expected = dict(cache_manifest["files"])
++    expected.update((p["alias"], p["pin"]) for p in pairs)
++    observed = {}
++    for row in inventory["files"]:
++        name = row["relative"]
++        need(name in expected and name not in observed and row["expected_pin"] == row["actual_pin"] ==
++             expected[name] and row["stable"] is row["pin_matches"] is row["final_metadata_equal"] is True,
++             "complete_inventory_all_original_content_pins")
++        observed[name] = row["actual_pin"]
++    need(observed == expected, "complete_inventory_exact_names")
++    # Root binds the successful repair's full original bytes and closed H. Its future
++    # schema is not invented here; the unchanged live cache guard is still mandatory.
++    return {"binding": binding, "inventory_complete": True,
++        "inventory_original_cache_gate": inventory["cache_original_gate_passes_now"],
++        "inventory_fixed_pair_integrity": inventory["fixed_pair_integrity_now"],
++        "repair_full_original_pin_bound": True, "repair_schema_semantics":
++            "Root reviewed actual success; no invented machine parser for a future schema",
++        "live_original_guard_still_required": True}
++
++
+ def environment(profile):
+     toolchain = Path(profile["toolchain"])
+     env = {"PATH": str(toolchain / "bin") + ":/usr/bin:/bin", "LANG": "C.UTF-8",
+@@ -445,7 +551,7 @@
+         "CLI_AppServer_fixed_tests_passed": None, "headroom_admission": None,
+         "disk_policy": "hepta.native35.remaining-growth-free-reserve.v1", "Owner_successor_pin": None,
+         "CLI_successor": "hepta.native35.cli6-short-tmp-exact.v1", "retained_cli6_v5": None,
+-        "short_tmp": None}
++        "short_tmp": None, "retained_cli6_v6": None, "cache_recovery": None}
+     LAST_RESULT = result
+     expected_inputs, before_raw = dict(EXTERNAL), {}
+     expected_profile = freeze = authority = cache_manifest = current_tree = meter = None
+@@ -472,7 +578,8 @@
+              sha256(auth_raw).hexdigest() == sys.argv[6], "Root_fixed_freeze_authority")
+         freeze, authority = json.loads(freeze_raw), json.loads(auth_raw)
+         roots = {"root": str(ROOT), "source_root": str(SOURCE), "tree": str(TREE),
+-                 "target": str(TARGET), "cache": str(CACHE), "short_tmp": str(SHORT_TMP)}
++                 "target": str(TARGET), "cache": str(CACHE), "short_tmp": str(SHORT_TMP),
++                 "retained_short_tmp": str(RETAINED_SHORT_TMP)}
+         paths = {**roots, "output_root": str(OUTPUT), "authority": str(AUTH_PATH)}
+         parents = {name: EXTERNAL[str(path / "RESULT.json")] for name, path in
+                    (("v16", V16_OUTPUT), ("C01", C01_OUTPUT), ("remaining33", REMAINING_OUTPUT),
+@@ -481,7 +588,7 @@
+              freeze["roots"] == roots and freeze["external_files"] == EXTERNAL and
+              set(freeze["files"]) == RUNTIME_NAMES, "complete_fixed_native_source_closure")
+         need(set(authority) == {"schema", "approved", "source_freeze_sha256", "stage", "paths",
+-             "parents", "unit29", "Cargo_allowed", "source_overlay_allowed", "limits"} and
++             "parents", "unit29", "cache_recovery", "Cargo_allowed", "source_overlay_allowed", "limits"} and
+              authority["schema"] == "hepta.native35.cli6-single-process-authority.v1" and authority["approved"] is True and
+              authority["source_freeze_sha256"] == sys.argv[4] and authority["stage"] == STAGE and
+              authority["paths"] == paths and authority["parents"] == parents and
+@@ -508,6 +615,10 @@
+               disk.ACTIVE_ROOTS == {"warm_v6": TREE.parent, "new_native35": ROOT,
+                                     "cli_short_tmp": SHORT_TMP},
+               "fixed_optional_free_monitor_and_short_tmp_wiring")
++        need(disk.RETAINED_CLI6_SHORT_ROOT == RETAINED_SHORT_TMP and
++             disk.RETAINED_ROOTS["retained_cli6_v6_short_tmp"] == RETAINED_SHORT_TMP and
++             len(disk.RETAINED_ROOTS) == 19 and len(disk.ACTIVE_ROOTS) == 3,
++             "exact_twenty_three_counted_roots")
+         result["Owner_successor_pin"] = freeze["files"]["owned_command.py"]
+         need(bio.SOURCE == OLD_SOURCE and inputs.TREE == TREE and inputs.CACHE == CACHE and
+              disk.RUN_ROOT == ROOT and install.FAILED_OUTPUT == FAILED_OUTPUT and
+@@ -523,12 +634,18 @@
+         result["parents"] = {"pins": parents, "old_v16_passed": False,
+             "separate_observed_case_counts": [6, 1, 33], "old_compile_receipt": parent["commands"][1]["receipt_pin"],
+             "remaining33_separate_actual": True}
++        result["retained_cli6_v6"] = retained_cli6_cache_failure(before_raw, expected_profile, cache_manifest)
++        result["cache_recovery"] = cache_recovery_binding(authority["cache_recovery"],
++            cache_manifest, before_raw, evidence)
+         failed = retained_native29_failure(before_raw, parents)
+         result["retained_native29_v3"] = failed_summary(failed)
+         install.bind_backups(failed, old_artifacts, WORK)
+         proc.UNITS += ("hepta-runtime-job-1a2af8d6cf7-d253-2a541.service",)
+-        proc.ROOTS += (FAILED_OUTPUT, FAILED_CLI_OUTPUT, SHORT_TMP)
+-        proc.UNITS += ("hepta-runtime-job-1a2afd8a2ca-d253-2ad64.service",)
++        proc.ROOTS += (FAILED_OUTPUT, FAILED_CLI_OUTPUT, CACHE_FAILURE_OUTPUT, RETAINED_SHORT_TMP, SHORT_TMP)
++        proc.UNITS += ("hepta-runtime-job-1a2afd8a2ca-d253-2ad64.service",
++                       "hepta-runtime-job-1a2b00cf71e-d253-2b20f.service")
++        proc.UNITS += tuple("hepta-runtime-job-" + authority["cache_recovery"][role]["H"]["job_id"] +
++                            ".service" for role in ("inventory", "repair"))
+         prior = json.loads(before_raw[str(PRIOR)])
+         need(prior["passed"] is True and prior["first_error"] is None and
+              prior["source_tree_before"] == prior["source_tree_after"], "fixed_original_disk_link_source")
+--- a/native35_disk.py
++++ b/native35_disk.py
+@@ -1,4 +1,4 @@
+-"""Same caps over twenty-two roots, including the short owned CLI socket namespace."""
++"""Same caps over twenty-three roots, including the short owned CLI socket namespace."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -36,8 +36,11 @@
+     "retained_C01": Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1"),
+     "retained_remaining33": Path("/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1"),
+     "retained_cache_repair": Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"),
++    "retained_cli6_v6_short_tmp": Path("/home/qian-qi/.cache/n35c6-282018167c22-v1"),
+ }
+-SHORT_TMP_ROOT = Path("/home/qian-qi/.cache/n35c6-282018167c22-v1")
++RETAINED_CLI6_SHORT_ROOT = Path("/home/qian-qi/.cache/n35c6-282018167c22-v1")
++RETAINED_CLI6_SHORT_IDENTITY = (66306, 47633450, 16832, 1000, 1000)
++SHORT_TMP_ROOT = Path("/home/qian-qi/.cache/n35c6-282018167c22-v2")
+ ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_native35": RUN_ROOT, "cli_short_tmp": SHORT_TMP_ROOT}
+ SOCKET_RELATIVE = re.compile(
+     r"\.tmp[A-Za-z0-9]{6}/(?:agent/fleet/run/aaghu64s7r56mdd2v36p3hkrmcm\.(?:ctl|app)"
+@@ -189,6 +192,12 @@
+         digest = sha256()
+         root_before = root.lstat()
+         require(stat.S_ISDIR(root_before.st_mode), "ordinary_owned_root")
++        if label == "retained_cli6_v6_short_tmp":
++            row["retained_original_identity"] = list(RETAINED_CLI6_SHORT_IDENTITY)
++            require(root == RETAINED_CLI6_SHORT_ROOT and strict and
++                    (root_before.st_dev, root_before.st_ino, root_before.st_mode,
++                     root_before.st_uid, root_before.st_gid) == RETAINED_CLI6_SHORT_IDENTITY,
++                    "same_original_cli6_v6_short_root_identity")
+ 
+         def add_identity(relative, st):
+             encoded = json.dumps([relative, list(stamp(st))],
+@@ -267,11 +276,14 @@
+                                 "warm_v6_plus_new_native35_and_short_tmp_12GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
+-                    require(total <= AGGREGATE_LIMIT, "all_twenty_two_roots_20GiB")
++                    require(total <= AGGREGATE_LIMIT, "all_twenty_three_roots_20GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+                 require(stamp(root_before) == stamp(root.lstat()), "closed_root_metadata")
++            if label == "retained_cli6_v6_short_tmp":
++                require(row["entries"] == row["bytes"] == 0 and row["directories"] == 1,
++                        "retained_cli6_v6_short_root_still_completely_empty")
+             row["metadata_sha256"] = digest.hexdigest()
+             if label in RETAINED_ROOTS:
+                 identity = {"bytes": row["bytes"], "entries": row["entries"],
+@@ -295,7 +307,7 @@
+     def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
+         require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
+-                "same_twenty_two_root_meter_sample_cap")
++                "same_twenty_three_root_meter_sample_cap")
+         self.samples_attempted += 1
+         started = time.monotonic_ns()
+         self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+@@ -325,10 +337,10 @@
+             self.last_completed_source = {"root": str(root), "complete": True,
+                 "sample": self.samples_attempted, "started_ns": started,
+                 "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
+-                "old_assets_bytes": old, "twenty_two_roots": [str(root),
++                "old_assets_bytes": old, "twenty_three_roots": [str(root),
+                     *(str(v) for v in RETAINED_ROOTS.values()),
+                     *(str(v) for v in ACTIVE_ROOTS.values())],
+-                "scope": "complete twenty_two-root observation, sampled not atomic"}
++                "scope": "complete twenty_three-root observation, sampled not atomic"}
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+@@ -342,7 +354,7 @@
+         return self.sample(root)
+ 
+     def report(self):
+-        return {"schema": "hepta.native35.aggregate-disk-meter.v3", "sampled_not_atomic": True,
++        return {"schema": "hepta.native35.aggregate-disk-meter.v4", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+                 "active_v6_plus_new_native35_and_short_tmp_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "headroom_admission": self.headroom,
+--- a/native_cli6.py
++++ b/native_cli6.py
+@@ -10,7 +10,7 @@
+ import worker_checks as checks
+ import native35_tests as original
+ 
+-SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v1")
++SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v2")
+ RUN_ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
+ SOCKET_KEY = "aaghu64s7r56mdd2v36p3hkrmcm"
+ TMP_STATE = {"path": str(SHORT_TMP), "created": False, "identity": None, "observations": [],
+--- a/TEST_PLAN.json
++++ b/TEST_PLAN.json
+@@ -451,7 +451,7 @@
+     "requires_actual_unit_stage": true,
+     "required_env": {
+       "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/.npm-global/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+-      "TMPDIR": "/home/qian-qi/.cache/n35c6-282018167c22-v1"
++      "TMPDIR": "/home/qian-qi/.cache/n35c6-282018167c22-v2"
+     },
+     "command_names": [
+       "worker_original_cli3_list",
