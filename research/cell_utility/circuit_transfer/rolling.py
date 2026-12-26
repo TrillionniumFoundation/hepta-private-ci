@@ -131,6 +131,20 @@ class Online:
         x = f.select(f.design(packets,self.map),"CT")
         return tuple(self.labels[j] for j in (x@self.q).argmax(1))
 
+    def _estimate(self,active,a,h,x,y):
+        steps = 0
+        if self.kind=="recursive":
+            if len(x):
+                self.p,self.w = recursive(self.p,self.w,x,y)
+            w = self.w[active]
+            q,norm = attempt(a,h,w)
+        elif self.kind=="direct":
+            w = chol(a,h)
+            q,norm = attempt(a,h,w)
+        else:
+            w,q,norm,steps = iterative(self.kind,a,h,self.w[active])
+        return w,q,norm,steps
+
     def update(self,seq,packets):
         require(type(seq) is int and seq==self.clock and self.rows+len(packets)<=65536,"sequence")
         new_labels = [r.event.name for r in packets]
@@ -159,17 +173,7 @@ class Online:
         a.flat[::len(a)+1] += 4
         h = self.h[active]
         start = process_time_ns()
-        steps = 0
-        if self.kind=="recursive":
-            if len(x):
-                self.p,self.w = recursive(self.p,self.w,x,y)
-            w = self.w[active]
-            q,norm = attempt(a,h,w)
-        elif self.kind=="direct":
-            w = chol(a,h)
-            q,norm = attempt(a,h,w)
-        else:
-            w,q,norm,steps = iterative(self.kind,a,h,self.w[active])
+        w,q,norm,steps = self._estimate(active,a,h,x,y)
         retry = q is None
         if retry:
             w = chol(a,h)
