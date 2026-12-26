@@ -161,3 +161,136 @@ def private_manifest(files, paths, owning_task, license_name):
         need(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,119}", name)
              and type(raw) is bytes and 0 < len(raw) < FILE_CAP
              and Path(paths[name]).is_absolute(), "private_manifest_member")
+        rows.append(dict(name=name, path=paths[name], **pin(raw)))
+    total = sum(row["bytes"] for row in rows)
+    need(total <= PRIVATE_CAP, "actual_complete_private_input_capacity")
+    return canonical(dict(schema="hepta-private-input-manifest-v1", owning_task=owning_task,
+        is_private=True, license_name=license_name, total_bytes=total, files=rows), 128 << 10)
+
+
+def provider_key(task):
+    need(type(task) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", task),
+         "fixed_original_router_task_id")
+    return "hc-" + hashlib.sha256(task.encode("utf-8")).hexdigest()[:40]
+
+
+def _approved_route(auth_raw, source_freeze_raw):
+    from cloud_admission import routing_identity, valid_pin
+    auth, freeze = unique(auth_raw), unique(source_freeze_raw)
+    identity = routing_identity(auth)
+    need(pin(source_freeze_raw)["sha256"] == auth["source_freeze_sha256"]
+         and freeze["schema"] == "hepta.usps-cloud.complete-source-freeze.v1",
+         "approved_complete_source_freeze")
+    entry = valid_pin(freeze["entry"])
+    wanted = dict(auth["input_pins"], **{"CLOUD_AUTH.json": pin(auth_raw)})
+    need(0 < entry["bytes"] <= 262144 and 1 <= len(wanted) <= 16
+         and all(0 < valid_pin(value)["bytes"] < FILE_CAP for value in wanted.values())
+         and sum(value["bytes"] for value in wanted.values()) <= PRIVATE_CAP,
+         "actual_source_and_whole_private_capacity")
+    return auth, identity, entry, wanted
+
+
+def original_plan_command(auth_raw, account, paths, source_freeze_raw):
+    """Build argv only; the original installed router owns planning and every effect."""
+    auth, identity, _entry, _wanted = _approved_route(auth_raw, source_freeze_raw)
+    need(type(account) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", account)
+         and set(paths) == {"code", "manifest"}
+         and all(Path(v).is_absolute() and ".." not in Path(v).parts for v in paths.values()),
+         "fixed_original_plan_arguments")
+    args = ["plan", "--request-id", identity["owning_task"], "--provider", "colab",
+            "--account", account, "--accelerator", "cpu", "--timeout", "600",
+            "--source", paths["code"], "--private-input-manifest", paths["manifest"],
+            "--colab-resource-profile", "private-ml-cpu600-as16g-art96m-v1",
+            "--colab-private-inputs-cpu600-v1"]
+    for name in ARTIFACTS[:-2]:
+        args += ["--artifact", name]
+    return dict(executable="/home/qian-qi/.local/bin/hepta-compute", args=args,
+                expected_identity=identity, expected_account_identity=auth["account_identity_sha256"],
+                performs_cloud_allocation=False, automatic_retry=False)
+
+
+def original_commands(record, auth_raw, account, source_freeze_raw, manifest_raw, job_id=None):
+    """Validate an actual original plan. No direct allocate/submit/run alternative."""
+    auth, identity, entry, wanted = _approved_route(auth_raw, source_freeze_raw)
+    task, key = identity["owning_task"], identity["provider_request_id"]
+    need(type(record) is dict and record.get("provider") == "colab"
+         and record.get("account") == account and record.get("request_id") == task
+         and record.get("provider_request_id") == record.get("provision_key") == key
+         and record.get("account_identity_sha256") == auth["account_identity_sha256"]
+         and type(record.get("intent")) is dict, "actual_original_router_identity")
+    intent = record["intent"]
+    raw_intent = json.dumps(intent, ensure_ascii=False, sort_keys=True,
+                            separators=(",", ":"), allow_nan=False).encode("utf-8")
+    need(pin(raw_intent)["sha256"] == record["digest"]
+         and intent["source_sha256"] == entry["sha256"]
+         and intent["requested_provider"] == "colab" and intent["requested_account"] == account
+         and intent["accelerator"] == "cpu" and intent["timeout"] == 600
+         and intent["artifacts"] == sorted(ARTIFACTS)
+         and intent["private_input_manifest_sha256"] == pin(manifest_raw)["sha256"]
+         and intent["private_input_files"] ==
+             [dict(name=name, **wanted[name]) for name in sorted(wanted)]
+         and intent["private_input_total_bytes"] == sum(v["bytes"] for v in wanted.values()),
+         "original_router_full_intent_and_private_input_binding")
+    original_root = Path("/home/qian-qi/.local/state/hepta-compute/jobs") / hashlib.sha256(task.encode()).hexdigest()
+    need(record["source"] == str(original_root/"source.py")
+         and record["private_input_manifest"] == str(original_root/"private-input-manifest.json"),
+         "original_router_frozen_paths")
+    context_from_router(record)
+    prefix = [account, "--provision-key", key, "run"]
+    result = dict(executable="/home/qian-qi/.local/bin/hepta-compute",
+        execute=["execute", "--request-id", task], inspect=["inspect", "--request-id", task],
+        collect=["collect", "--request-id", task, "--max-bytes", "100663296"],
+        provider_executable="/home/qian-qi/.local/bin/hepta-colab-account",
+        inspect_key=prefix+["inspect-key", "--key", key],
+        original_context_path=str(original_root/"colab-private-context.json"),
+        identity=identity, automatic_retry=False, direct_submit=None, direct_run=None,
+        status=None, fetch=None, effect_owner="original hepta-compute Router.execute")
+    if job_id is not None:
+        need(type(job_id) is str and re.fullmatch(r"[A-Za-z0-9-]{1,128}", job_id)
+             and record.get("adapter_job_id") == job_id, "actual_original_job_id")
+        result.update(status=prefix+["status", "--job-id", job_id],
+            fetch=[prefix+["fetch", "--job-id", job_id, "--artifact", name,
+                           "--destination", "<Root-create-only-path>"]
+                   for name in ("stdout", "stderr", *ARTIFACTS)])
+    return result
+
+
+def pack_data(original_raw, cohort_raw, receipt_raw, result_raw, manifest_raw, plan_raw, deadline):
+    """Pure fixed ZIP construction; use only original raw bytes, not reconstructed arrays."""
+    plan = unique(plan_raw)
+    need(type(original_raw) is dict and set(original_raw) == set(plan["weight_inputs"])
+         and len(original_raw) == 8, "all_eight_original_private_inputs")
+    members = {role + ".npz": raw for role, raw in original_raw.items()}
+    members.update({"COHORT.npz": cohort_raw, "COHORT_RECEIPT.json": receipt_raw,
+                    "PREP_RESULT.json": result_raw, "PREP_MANIFEST.json": manifest_raw,
+                    "INPUT_PLAN.json": plan_raw})
+    expected = {name: pin(raw) for name, raw in members.items()}
+    target = io.BytesIO()
+    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_STORED, allowZip64=False) as archive:
+        for name in sorted(members):
+            need(time.monotonic() < deadline, "data_packet_deadline")
+            item = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            item.create_system = 3
+            item.external_attr = (stat.S_IFREG | 0o600) << 16
+            archive.writestr(item, members[name])
+    raw = target.getvalue()
+    decoded, _ = data_members(raw, expected, deadline)
+    need(decoded == members, "data_packet_complete_roundtrip")
+    return raw, expected
+
+
+def context_from_router(record):
+    """Validation projection only; Router.execute alone writes the original context."""
+    intent = record["intent"]
+    value = dict(intent["colab_private_input_protocol"])
+    value.update(router_binding={"task_id":record["request_id"], "intent_sha256":record["digest"],
+        "account_identity_sha256":record["account_identity_sha256"]},
+        manifest_sha256=intent["private_input_manifest_sha256"],
+        files=intent["private_input_files"], total_bytes=intent["private_input_total_bytes"])
+    need(set(value) == {"schema", "router_binding", "manifest_sha256", "files", "total_bytes",
+                        "archive", "process_profile", "protocol_sha256"}
+         and value["schema"] == "hepta-colab-private-inputs-cpu600-v1"
+         and value["protocol_sha256"] == "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9"
+         and intent["colab_resource_profile"] == "private-ml-cpu600-as16g-art96m-v1",
+         "exact_existing_private600_context")
+    return canonical(value, 32768)[:-1]  # Original protocol canonical JSON has no terminal LF.
