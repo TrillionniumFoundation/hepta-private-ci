@@ -43,3 +43,17 @@
 ~~~sh
 python3 -B source_scan.py "$HEPTA" hepta rust | cmp - hepta_rust.json
 ~~~
+
+## 加入全部 Python 与 Markdown
+
+[扩展清单](hepta_sources.json)在同一固定提交上逐件核对六类文件共 11,275 个路径，134,279,403 字节，3,373,177 行。新增 Python 2,352 份，1,920 个不同对象，469,567 行。Markdown 1,684 份，1,641 个不同对象，152,944 行。原来的包表和 Rust、HIA 词形命中子集逐项相同。这里的全量只针对复算脚本选定的文件类别。没有逐行审阅全部代码，也没有将其余文件归类为已验收。
+
+在 33 个预选标识符中，未在 Python 或 HIA 发现同名标识符。该结果不能排除进程调用、别名、绑定层或外部提供者。沿文档找到三处对上线有直接影响的约定。
+
+- [Lane E 流程](../../docs/lane-e/END_TO_END_LEARNING_SEQUENCE.md)区分待定、截尾和终局。没有观测到终局时保留待定，以零代替会改变收益分布。采集端还需要保留选择概率和可选集合。
+- [共享终局验收](../../qualification/shared-terminal-owner-20261129/INDEPENDENT_REVIEW.zh-CN.md)分离已发布操作的历史核对、当前来源许可与真实执行。恢复一份旧收据不授予重新使用的权限。
+- [发布映射](../../codex-rs/hepta-learning-artifacts/NATIVE_MAPPING.md)将宿主和库的工作分开。每个实验应标明哪个进程保存真实快照，哪个组件能代表消费者重新打开同一版本。
+
+~~~sh
+python3 -B source_scan.py "$HEPTA" hepta full | cmp - hepta_sources.json
+~~~

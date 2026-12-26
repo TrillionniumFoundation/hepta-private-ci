@@ -1,0 +1,238 @@
+{
+  "window": "2026-12-26T12:48Z to 12:49Z",
+  "projects": [
+    {
+      "heads": [
+        {
+          "ref": "main",
+          "sha": "da9e4800954dba524804a4e5ad93ca60c29af66e"
+        },
+        {
+          "ref": "research/cell-circuit-utility-20261226-e175",
+          "sha": "efdb28140c2c1cec27af125a1f0b8044e18222df"
+        },
+        {
+          "ref": "research/cell-utility-20261224-e814",
+          "sha": "3152a268abbc7085ed0605f519cc3ad4fca28daa"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 8811,
+          "head": "3706286ebd1124fded2dfcca9e8a0bf988dc5d69",
+          "total": 47,
+          "returned": 47,
+          "distinct": 47,
+          "base": "research/seven-cell-credit-transfer-20261224-083a",
+          "open": true,
+          "merged": false,
+          "states": {
+            "failure": 5,
+            "success": 21,
+            "skipped": 5,
+            "cancelled": 16
+          },
+          "failed": [
+            "CI required",
+            "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc",
+            "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 3/4",
+            "Blob size policy / Blob size policy",
+            "Codespell / Check for spelling errors"
+          ],
+          "workflows": 3,
+          "workflowStates": {
+            "success": 2,
+            "failure": 1
+          },
+          "failedWorkflows": [
+            "blocking-ci"
+          ]
+        },
+        {
+          "id": 8795,
+          "head": "77db76adc3fde321d5b21cd4d3daac2f619e5225",
+          "total": 47,
+          "returned": 47,
+          "distinct": 47,
+          "base": "fix/cell-canary-and-biomimetic-contract-fcf2",
+          "open": true,
+          "merged": false,
+          "states": {
+            "failure": 4,
+            "success": 27,
+            "skipped": 5,
+            "cancelled": 11
+          },
+          "failed": [
+            "CI required",
+            "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc",
+            "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 3/4",
+            "Bazel / Bazel clippy on windows-latest for x86_64-pc-windows-msvc"
+          ],
+          "workflows": 3,
+          "workflowStates": {
+            "success": 2,
+            "failure": 1
+          },
+          "failedWorkflows": [
+            "blocking-ci"
+          ]
+        },
+        {
+          "id": 8806,
+          "head": "cf0d27632b75dac4bd31b7f0f85fa2c0ce13f1a5",
+          "total": 41,
+          "returned": 41,
+          "distinct": 41,
+          "base": "main",
+          "open": true,
+          "merged": false,
+          "states": {
+            "skipped": 2,
+            "queued": 38,
+            "success": 1
+          },
+          "failed": [],
+          "workflows": 4,
+          "workflowStates": {
+            "queued": 3,
+            "cancelled": 1
+          },
+          "failedWorkflows": []
+        },
+        {
+          "id": 8809,
+          "head": "e3e6382c09815bbe327582a8608e3d49dddd2d95",
+          "total": 87,
+          "returned": 87,
+          "distinct": 87,
+          "base": "main",
+          "open": true,
+          "merged": false,
+          "states": {
+            "queued": 87
+          },
+          "failed": [],
+          "workflows": 64,
+          "workflowStates": {
+            "pending": 8,
+            "queued": 56
+          },
+          "failedWorkflows": []
+        }
+      ],
+      "repo": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "heads": [
+        {
+          "ref": "main",
+          "sha": "660e56ddb933c9a30740599d86ea932d07dc6f5e"
+        },
+        {
+          "ref": "feature/chain-cell-independent-utility-20261226-e175",
+          "sha": "a213e3f9a52eadcb970b9b68b7422d3dd21b8d0e"
+        },
+        {
+          "ref": "feature/chain-cell-utility-20261224-e814",
+          "sha": "428c912e5ef95f53b3475158be56f861d7c8c4a1"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1107,
+          "head": "f1c354e86cd016b27ef607189ad21142ce8a0ef1",
+          "total": 136,
+          "returned": 136,
+          "distinct": 136,
+          "base": "main",
+          "open": true,
+          "merged": false,
+          "states": {
+            "success": 98,
+            "skipped": 3,
+            "cancelled": 2,
+            "failure": 33
+          },
+          "failed": [
+            "W1 fresh challenge service (x64, prospective-merge)",
+            "W1 fresh challenge service (x64, head)",
+            "W1 QROM current closure (head, x64)",
+            "W1 QROM current V2 (prospective-merge, x64)",
+            "W1 QROM current V2 (head, x64)",
+            "Original budget controls (pool-scan-before)",
+            "W1 QROM current closure (prospective-merge, x64)",
+            "Original budget controls (pool-before-v2)",
+            "protocol-contract",
+            "fuzz-smoke",
+            "external-evidence-contract",
+            "repository-truth",
+            "cross-arch-cost (arm64)",
+            "cross-arch-cost (x64)",
+            "Original budget controls (budget-before-v2)",
+            "prospective-merge (repository-truth)",
+            "prospective-merge (fuzz-smoke)",
+            "prospective-merge (external-evidence-contract)",
+            "prospective-merge (protocol-contract)",
+            "native priorities (ubuntu-24.04, head, service-model)",
+            "native priorities (ubuntu-24.04, prospective-merge, service-model)",
+            "native priorities (ubuntu-24.04, head, history)",
+            "native priorities (ubuntu-24.04-arm, prospective-merge, service-model)",
+            "native priorities (ubuntu-24.04, prospective-merge, history)",
+            "next architecture (ubuntu-24.04, prospective-merge)",
+            "next architecture (ubuntu-24.04, head)",
+            "next architecture (ubuntu-24.04-arm, head)",
+            "PQ network and witness (ubuntu-24.04, prospective-merge)",
+            "PQ network and witness (ubuntu-24.04-arm, prospective-merge)",
+            "PQ network and witness (ubuntu-24.04-arm, head)",
+            "PQ network and witness (ubuntu-24.04, head)",
+            "next architecture (ubuntu-24.04-arm, prospective-merge)",
+            "retained-pressure-failure"
+          ],
+          "workflows": 20,
+          "workflowStates": {
+            "success": 11,
+            "cancelled": 1,
+            "failure": 8
+          },
+          "failedWorkflows": [
+            "PoN next architecture exact-source observations",
+            "PoN PQ network and rollback witness",
+            "PoN original budget component controls",
+            "PoN W1 work security observations",
+            "PoN W1 QROM closure observations",
+            "PoN W1 QROM implementation observations",
+            "trnm-required-baseline",
+            "PoN priority acceptance"
+          ]
+        },
+        {
+          "id": 1118,
+          "head": "800125f7ef772c33ad41270e190828332d40fea5",
+          "total": 69,
+          "returned": 69,
+          "distinct": 69,
+          "base": "main",
+          "open": true,
+          "merged": false,
+          "states": {
+            "neutral": 1,
+            "skipped": 1,
+            "queued": 61,
+            "success": 5,
+            "in_progress": 1
+          },
+          "failed": [],
+          "workflows": 32,
+          "workflowStates": {
+            "queued": 12,
+            "pending": 19,
+            "in_progress": 1
+          },
+          "failedWorkflows": []
+        }
+      ],
+      "repo": "TrillionniumFoundation/Trillionnium-Chain"
+    }
+  ]
+}
