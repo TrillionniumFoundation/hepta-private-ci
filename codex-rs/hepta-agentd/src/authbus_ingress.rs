@@ -86,6 +86,58 @@ impl TextIngress {
         })
     }
 
+    /// Runtime callers retain the same already admitted evidence pool through
+    /// their final task-join and explicit close barrier.
+    pub(crate) async fn open_with_admitted_store(
+        identity: &AgentdIdentity,
+        trust_file: PathBuf,
+        checkpoint_file: PathBuf,
+        evidence: HeptaEvidenceStore,
+    ) -> Result<Self, AgentdError> {
+        TextTrust::load(&trust_file, identity)?;
+        if evidence.path()
+            != identity
+                .home_root
+                .join(codex_hepta_evidence::EVIDENCE_DATABASE_LINEAGE)
+        {
+            return Err(invalid(
+                "admitted evidence store belongs to another Agent home",
+            ));
+        }
+        let (checkpoint, external) = ReplayCheckpointFile::open(checkpoint_file, identity)?;
+        match evidence
+            .authbus_restore_checkpoint()
+            .await
+            .map_err(|error| invalid(&error.to_string()))?
+        {
+            None => evidence
+                .initialize_authbus_restore_checkpoint(external)
+                .await
+                .map_err(|error| invalid(&error.to_string()))?,
+            Some(_) => {
+                if let Some(pending) = evidence
+                    .reconcile_authbus_restore_checkpoint(external)
+                    .await
+                    .map_err(|error| invalid(&error.to_string()))?
+                {
+                    checkpoint.replace(external, pending)?;
+                    evidence
+                        .advance_authbus_restore_checkpoint(external.generation, pending)
+                        .await
+                        .map_err(|error| invalid(&error.to_string()))?;
+                }
+            }
+        }
+        Ok(Self {
+            ack_changed: tokio::sync::Notify::new(),
+            evidence,
+            trust_file,
+            checkpoint,
+            subject: subject(&identity.agent_id)?,
+            scope: scope(&identity.agent_id),
+        })
+    }
+
     pub fn trust(&self, state: &AgentdState) -> Result<TextTrust, AgentdError> {
         TextTrust::load(&self.trust_file, state.identity())
     }

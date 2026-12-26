@@ -66,6 +66,15 @@ impl EvidenceHost {
         Ok(Self { store, trust_file })
     }
 
+    pub(crate) fn from_admitted_store(
+        identity: &AgentdIdentity,
+        trust_file: PathBuf,
+        store: HeptaEvidenceStore,
+    ) -> Result<Self, AgentdError> {
+        EvidenceTrust::load(&trust_file, identity)?;
+        Ok(Self { store, trust_file })
+    }
+
     fn trust(&self, state: &AgentdState) -> Result<EvidenceTrust, AgentdError> {
         EvidenceTrust::load(&self.trust_file, state.identity())
     }

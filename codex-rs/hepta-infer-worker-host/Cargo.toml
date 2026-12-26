@@ -34,10 +34,17 @@ path = "src/bin/test_final_use_issuer.rs"
 name = "hepta-granite-v3-shadow"
 path = "src/bin/hepta-granite-v3-shadow.rs"
 
+[[bin]]
+name = "hepta-neural-agentd"
+path = "src/bin/hepta-neural-agentd.rs"
+
 [lints]
 workspace = true
 
 [dependencies]
+anyhow = { workspace = true }
+codex-arg0 = { workspace = true }
+codex-utils-home-dir = { workspace = true }
 codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-app-server-client = { workspace = true }
@@ -63,7 +70,6 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
-anyhow = { workspace = true }
 codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
 codex-hepta-objective = { path = "../hepta-objective" }
 codex-hepta-prompt-optimizer = { path = "../hepta-prompt-optimizer" }
@@ -73,8 +79,6 @@ codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-evidence = { path = "../hepta-evidence" }
 codex-hepta-infer-core = { path = "../hepta-infer-core", features = ["qualification-owned-file-read"] }
-codex-arg0 = { workspace = true }
-codex-utils-home-dir = { workspace = true }
 codex-hepta-fleet = { workspace = true }
 pretty_assertions = { workspace = true }
 codex-hepta-paths = { path = "../hepta-paths" }

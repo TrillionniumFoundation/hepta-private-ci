@@ -115,6 +115,7 @@ mod dev_native_record_host;
 mod error;
 mod event_buffer;
 mod evidence_frontier;
+mod evidence_frontier_v4;
 mod evidence_host;
 mod evidence_trust;
 #[cfg(target_os = "linux")]
@@ -622,6 +623,10 @@ pub use error::AgentdError;
 use event_buffer::EventBuffer;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
+pub use evidence_frontier_v4::EvidenceRecoveryFrontierV4;
+pub use evidence_frontier_v4::evidence_recovery_frontier_v4_signing_bytes;
+pub use evidence_frontier_v4::preflight_evidence_recovery;
+pub use evidence_frontier_v4::preflight_evidence_recovery_paths;
 pub use evidence_host::kernel_evidence_claims;
 #[cfg(target_os = "linux")]
 pub use final_use_issuer::AgentdFinalUseIssuerError;
@@ -883,6 +888,7 @@ pub use root_production_inputs::RootGenerationPublicationConnectionV1;
 #[cfg(target_os = "linux")]
 pub use root_production_inputs::receive_root_production_inputs;
 pub use runtime::run;
+pub use runtime::run_with_evidence_recovery_v4;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
 pub use shared_terminal_source_binding::DecisionReplayBindingErrorV1;

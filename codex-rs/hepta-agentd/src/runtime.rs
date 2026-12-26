@@ -73,11 +73,53 @@ async fn run_composed(
     run_composed_with_shutdown(config, arg0_paths, shutdown_signal(), memory_bootstrap).await
 }
 
+/// Run the explicit V4 checkpoint profile with the original provider-inclusive
+/// snapshot admission and close barrier. The default run entry is unchanged.
+pub async fn run_with_evidence_recovery_v4(config: AgentdConfig, arg0_paths: Arg0DispatchPaths) -> Result<(), AgentdError> {
+    // Governance opens this same evidence lineage even without API/AuthBus flags.
+    // Admit the independently approved image before any bootstrap owner opens.
+    let recovered_evidence_store =
+        crate::evidence_frontier_v4::load_evidence_recovery_for_config(&config)?
+            .open(config.identity())
+            .await?;
+    let result =
+        run_composed_with_admitted_store(
+            config,
+            arg0_paths,
+            shutdown_signal(),
+            /*memory_bootstrap*/ None,
+            Some(recovered_evidence_store.clone()),
+        )
+            .await;
+    // Preserve the original runtime error while closing the exact admitted
+    // pool on every Result path, including fallible composition before tasks.
+    // The inner runtime retains its original shutdown and clean-join barriers.
+    recovered_evidence_store.close().await;
+    result
+}
+
 async fn run_composed_with_shutdown(
+    config: AgentdConfig,
+    arg0_paths: Arg0DispatchPaths,
+    shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
+    memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
+) -> Result<(), AgentdError> {
+    run_composed_with_admitted_store(
+        config,
+        arg0_paths,
+        shutdown,
+        memory_bootstrap,
+        /*recovered_evidence_store*/ None,
+    )
+    .await
+}
+
+async fn run_composed_with_admitted_store(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
     shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
     mut memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
+    recovered_evidence_store: Option<codex_hepta_evidence::HeptaEvidenceStore>,
 ) -> Result<(), AgentdError> {
     config.require_intelligence_composition()?;
     #[cfg(target_os = "linux")]
@@ -390,8 +432,20 @@ async fn run_composed_with_shutdown(
     match (trust_file, checkpoint_file) {
         (Some(trust), Some(checkpoint)) => {
             state.refresh_generation()?;
-            let host =
-                crate::authbus_ingress::TextIngress::open(&identity, trust, checkpoint).await?;
+            let host = match recovered_evidence_store.as_ref() {
+                Some(store) => {
+                    crate::authbus_ingress::TextIngress::open_with_admitted_store(
+                        &identity,
+                        trust,
+                        checkpoint,
+                        store.clone(),
+                    )
+                    .await?
+                }
+                None => {
+                    crate::authbus_ingress::TextIngress::open(&identity, trust, checkpoint).await?
+                }
+            };
             state.refresh_generation()?;
             state
                 .authbus
@@ -408,14 +462,28 @@ async fn run_composed_with_shutdown(
     }
     if let Some(path) = evidence_trust_file {
         state.refresh_generation()?;
-        let host =
-            crate::evidence_host::EvidenceHost::open(&identity, path, evidence_recovery_frontier)
-                .await?;
+        let host = match recovered_evidence_store.as_ref() {
+            Some(store) => {
+                crate::evidence_host::EvidenceHost::from_admitted_store(
+                    &identity,
+                    path,
+                    store.clone(),
+                )?
+            }
+            None => {
+                crate::evidence_host::EvidenceHost::open(
+                    &identity,
+                    path,
+                    evidence_recovery_frontier,
+                )
+                .await?
+            }
+        };
         state.refresh_generation()?;
         state.evidence.set(Arc::new(host)).map_err(|_| {
             AgentdError::Protocol("kernel evidence host already attached".to_string())
         })?;
-    } else if evidence_recovery_frontier.is_some() {
+    } else if evidence_recovery_frontier.is_some() && recovered_evidence_store.is_none() {
         return Err(AgentdError::Invalid(
             "kernel evidence recovery frontier requires --evidence-trust-file".to_string(),
         ));

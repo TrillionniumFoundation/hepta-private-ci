@@ -859,7 +859,7 @@ async fn load_effect_intent_in_transaction(
     row.map(|row| decode_effect_intent_row(&row)).transpose()
 }
 
-fn decode_effect_intent_row(
+pub(super) fn decode_effect_intent_row(
     row: &sqlx::sqlite::SqliteRow,
 ) -> Result<StoredProviderEffectIntent, EvidenceError> {
     let payload_json: String = row.get("payload_json");
@@ -883,7 +883,7 @@ fn decode_effect_intent_row(
     })
 }
 
-fn decode_effect_ack_row(
+pub(super) fn decode_effect_ack_row(
     row: &sqlx::sqlite::SqliteRow,
     intent: &ProviderEffectIntent,
 ) -> Result<StoredProviderEffectAck, EvidenceError> {
@@ -925,7 +925,7 @@ fn decode_effect_ack_row(
     })
 }
 
-fn decode_effect_uncertainty_row(
+pub(super) fn decode_effect_uncertainty_row(
     row: &sqlx::sqlite::SqliteRow,
     intent: &ProviderEffectIntent,
 ) -> Result<StoredProviderEffectUncertainty, EvidenceError> {
