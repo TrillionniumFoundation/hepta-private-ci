@@ -1,0 +1,185 @@
+{
+  "schema": "hepta.pen-stopped-option.fixed-plan.v1",
+  "status": "source_only_uncompiled_unexecuted",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_ref": "5831f971882a1abd851f056bb004de94cd2ea25a",
+  "observed_main": "e97eadd75d6da5222614c97b18b021cb025544c8",
+  "candidate_files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "blob": "f9a036c86f0ab703979a9f076ac8b0a18f9348cd",
+      "parent": "74946f3a54486a8d9f191001baa418d0e1bd1ea7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "blob": "5f33b90b3991e8b3667ec14b675d37d77a9b018d",
+      "parent": "833bb5df9806311b591454f68d9612ceff8d728d",
+      "apply": "five exports only; never whole-file overwrite"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_trace.rs",
+      "blob": "4d61ce61e8cbd80da7b3b8c7720d9fb1f2cb3a7e",
+      "parent": null
+    }
+  ],
+  "fixed_inputs": [
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    }
+  ],
+  "row_ids": [
+    0,
+    1,
+    24,
+    512,
+    1313,
+    1790,
+    2048,
+    3497
+  ],
+  "selection": "unchanged pre-existing eight-row fixture; no new label or outcome selection",
+  "source_changes": {
+    "core_hunks": 2,
+    "core_added": 255,
+    "core_removed": 0,
+    "new_test_lines": 163,
+    "old_predict_bytes_unchanged": 7863,
+    "trace_observation_blocks": 19,
+    "erase_projection_exact": true
+  },
+  "rust": {
+    "crate": "codex-hepta-neuron",
+    "integration_target": "hcsn_pen_trace",
+    "features": "unchanged crate defaults; no new Cargo dependency, feature or lock edit",
+    "compile_argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-neuron",
+      "--test",
+      "hcsn_pen_trace",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "binary": null,
+    "isolated_source_root": null,
+    "isolated_target_root": null,
+    "compiler_epoch": null,
+    "actual_auth": null,
+    "inventory_argv": [
+      "<verified-test-binary>",
+      "--list"
+    ],
+    "exact_names": [
+      "real_eight_rows_preserve_native_words_and_complete_state",
+      "invalid_input_preserves_original_error_and_zero_model_work",
+      "failed_decoder_keeps_completed_cells_and_attempted_logits"
+    ],
+    "run_each_argv": [
+      "<verified-test-binary>",
+      "<exact-name>",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "gates": [
+      "inventory exact three names, zero empty filter acceptance",
+      "source and model/input byte identities",
+      "eight original/traced pairs: all ten logits.to_bits, class and spike_count exact",
+      "192-cell state chain and native branch, 48-feature boundary, operator counts",
+      "three original/traced early-rejection pairs, zero model work",
+      "head-only overflow preserves Readout enum, all completed cells and attempted nonfinite u32 words"
+    ],
+    "compile_budget": null,
+    "test_owner_budget": null,
+    "budget_note": "Concrete Owner/compile/runtime/disk request requires Root-selected idle epoch. Not a dispatch template and not permission to change an active native workspace.",
+    "work": {
+      "model_loads": 3,
+      "softplus_entries": 144,
+      "softplus_exp_upper": 144,
+      "softplus_ln1p_upper": 144,
+      "forward_complete_attempts": 18,
+      "forward_success": 16,
+      "forward_expected_decoder_error": 2,
+      "input_early_rejections": 6,
+      "original_calls": 12,
+      "traced_calls": 12,
+      "actual_trained_rows_full_forward": 16,
+      "negative_mutated_model_full_forward": 2,
+      "forward_cells": 3456,
+      "normalized_coordinates": 288,
+      "projection_fma": 3456,
+      "table_fma": 6912,
+      "readout_fma": 8640,
+      "sigmoid_exp": 6912,
+      "shape_exp": 3456,
+      "decay_f64_exp": 18,
+      "hit_total": "2*(sum eight real-row hits + head-failure-row hits), measured not prefilled",
+      "hit_total_upper": 3456,
+      "hit_ln_each": 1,
+      "hit_exp_each": 1,
+      "hit_expm1_each": 1,
+      "trace_records": 9,
+      "trace_cells": 1728,
+      "validation_f32_additions": 1728,
+      "validation_f32_divisions": 216,
+      "exported_f32_words_upper": 23228,
+      "unknown": [
+        "remaining scalar operations",
+        "allocation, copy, serialization and I/O cost",
+        "full physical prices and wall duration",
+        "model-clock to physical-clock conversion",
+        "assertion/word-conversion operation total beyond the explicitly counted numerical validation operations"
+      ],
+      "exported_f32_word_count_basis": "JSON occurrences: 8*(2390+192)+(2380+192), includes model_duration_word; excludes repeated assertion to_bits work, which is not priced as zero"
+    },
+    "output": {
+      "trace_lines": 9,
+      "successful_fold_inputs": 8,
+      "failed_trace_retained": 1,
+      "per_trace_json_bytes_bound": 65536,
+      "trace_stdout_bytes_bound": 589824,
+      "harness_stdout_allowance": 16384,
+      "stdout_suggested_cap": 1048576,
+      "all_floats": "u32 to_bits; never NaN/Inf JSON numbers"
+    }
+  },
+  "coefficient_followup": {
+    "source_blob": "0fd1045be7a21cbd2e135701b90cac71a8e22e2c",
+    "arithmetic_blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+    "entry": "makePenStoppedAffineV1(makeNduRationalV1).fold(successful_native_trace, null)",
+    "invocations": 8,
+    "only_after_real_rust_admission": true,
+    "trace_actual_manifest": null,
+    "terminal_utility": null,
+    "running_rate": null,
+    "hit_debit": null,
+    "value_expected": null,
+    "affine_profile": "deterministic native schedule lift, F=r-y, additive declared reset debit; symbolic coefficients by default",
+    "model_delta": "13421773/67108864",
+    "model_total": "13421773/8388608",
+    "physical_time": null,
+    "clock_projection_grid": "18446744073709551616",
+    "taylor_lower_degree": 25,
+    "taylor_upper_degree": 24,
+    "per_call_caps": {
+      "integer_ops": 2000000,
+      "gcd_steps": 1000000,
+      "rational_ops": 250000,
+      "comparisons": 30000,
+      "input_rationals": 32,
+      "max_integer_bits": 4096,
+      "words": 4096,
+      "word_equalities": 1200,
+      "cells": 192,
