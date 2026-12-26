@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.pen-trace-independent-source-checks.v1",
+  "core": {
+    "rows": [
+      {
+        "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+        "hunks": 1,
+        "added": 250,
+        "removed": 0,
+        "forward_equal": true,
+        "reverse_equal": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "hunks": 1,
+        "added": 5,
+        "removed": 0,
+        "forward_equal": true,
+        "reverse_equal": true
+      }
+    ],
+    "blocks": 19,
+    "original_prefix_unchanged": true,
+    "erased_exact": true
+  },
+  "parent_prefix_bytes": 7863,
+  "trace_blocks_erased": 19,
+  "original_arithmetic_body_exact": true,
+  "candidate_execution": false,
+  "test_inventory": [
+    "real_eight_rows_preserve_native_words_and_complete_state",
+    "invalid_input_preserves_original_error_and_zero_model_work",
+    "failed_decoder_keeps_completed_cells_and_attempted_logits"
+  ],
+  "fixed_row_ids": [
+    0,
+    1,
+    24,
+    512,
+    1313,
+    1790,
+    2048,
+    3497
+  ],
+  "fixtures": {
+    "model": {
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    "rows": {
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    }
+  },
+  "static_test_work": {
+    "original_predict_calls": 12,
+    "traced_predict_calls": 12,
+    "full_original_forwards": 9,
+    "full_traced_forwards": 9,
+    "input_rejected_before_model_ops_each_method": 3,
+    "traced_success_expected": 8,
+    "traced_decoder_failure_expected": 1,
+    "model_loads": 3,
+    "gain_softplus_calls": 144,
+    "gain_softplus_exp_ln1p_actual_branches": "Each at most144; exact branch count not observed",
+    "full_cell_updates": 3456,
+    "projection_fma": 3456,
+    "table_fma": 6912,
+    "readout_fma": 8640,
+    "total_selected_fma": 19008,
+    "decay_f64_exp_expressions": 18,
+    "sigmoid_exp_expressions": 6912,
+    "shape_exp_expressions": 3456,
+    "hit_ln_expm1_exp_each_upper": 3456,
+    "trace_completed_cell_records": 1728,
+    "trace_normalized_rows": 72,
+    "trace_vec_reserve_calls": 18,
+    "trace_vec_pushes": 1800,
+    "invariant_f32_additions": 1728,
+    "invariant_f32_divisions": 216,
+    "trace_JSON_output_lines": 9
+  },
+  "failure_boundaries": {
+    "input": "Both original errors happen before traced raw copy/reserve/counters/model arithmetic",
+    "projection_or_signal": "The source retains completed-cell prefix, active_cell and precharged selected operator counters; these two branches have no dedicated test in this3-test source",
+    "decoder": "192 cells and attempted_logits remain; Arithmetic result is preserved; original separate negative model pin is printed",
+    "abort_or_allocation": "No guarantee of Result/trace return; original Owner remains necessary"
+  },
+  "cost_scope": [
+    "All old predict and traced forwards in qualification must both be charged",
+    "Trace memory writes/allocations/counter increments and serialization/stdout/hash costs are additional; not a complete physical MAC or time tariff",
+    "Source counts of exp/FMA expressions are not measured assembly or library-call counts",
+    "Input/weight fixtures and old source are not changed",
+    "No proof of all-model/all-platform bitwise equivalence from eight rows"
+  ],
+  "review_status": "Complete narrow source/proof/interface/plan review; no compilation, model, JS candidate, old qualification or host execution",
+  "final_package": {
+    "index": {
+      "name": "DELIVERY_INDEX.json",
+      "blob_sha": "cde669c0d5c14de42d472e9f0344520db825a55e",
+      "bytes": 7522,
+      "sha256": "7f1c84f3d0979980566b7f51a0fa9f9876e1effa75fd58e96636dcb85b2a5d8f"
+    },
+    "proof": {
+      "name": "FINAL_PROOF_ZH.md",
+      "blob_sha": "7bda3f25cb63d1054b13317dfa4fb29b2062f294",
+      "bytes": 18697,
+      "sha256": "79c1d803eaf2614455766e7b388d71912493aedc79aaa1122f4531ce991202dc"
+    },
+    "plan": {
+      "name": "TEST_PLAN.json",
+      "blob_sha": "8dbedf7738b85bdff8dd18b516ce9aea815df774",
+      "bytes": 7486,
+      "sha256": "d61e5b2d16874f63223ba268ec44407c387ed71a9fab08ae169a80fa47b3a087"
+    },
+    "all_original_core_and_test_pins_unchanged": true
+  },
+  "fixed_binary_inputs_full_read": true,
+  "affine_RAW_exact_original_rows": true,
+  "exported_F32_words_upper": 23228,
+  "exported_word_bound_includes_9_model_duration_words": true,
+  "proof_interface": {
+    "native_affine_schedule": "r + D*(V-r) - k*K",
+    "event_times": "(point+1)*delta - exact_F32_remainder",
+    "clock_word": "0x3e4ccccd",
+    "delta": "13421773/67108864",
+    "T": "13421773/8388608",
+    "event_domain_checked": true,
+    "default_utility_value": null,
+    "ideal_ODE_equivalence": false,
+    "physical_admission": null,
+    "endpoint_counterexample_checked_symbolically": true,
+    "correctness_not_from_self_consistent_JSON": true
+  },
+  "followup_static_bounds": {
+    "events_each": 192,
+    "exp_brackets_each": 386,
+    "taylor_terms_each": 9650,
+    "taylor_terms_aggregate": 77200,
+    "finite_word_visits_upper": 2581,
+    "word_equalities_upper": 1010,
+    "original_integer_bit_cap": 4096,
+    "candidate_executed": false
+  }
+}
