@@ -55,3 +55,13 @@ class Recurrent(TestCase):
             f,r = [weights(combine(group)) for group in (parts,parts[::-1])]
             for a,c in zip(f,r,strict=True):
                 np.testing.assert_array_equal(a,c)
+
+    def test_canonical_export(self):
+        import json
+        from unittest.mock import patch
+        from . import recurrent as r
+        with patch.object(r,"collect",return_value=(None,None)), \
+             patch.object(r,"run",return_value=({},{})):
+            a,b = r.experiment(None)
+        self.assertEqual(set(json.loads(json.dumps(b,sort_keys=True))),{"shared","41","83","127"})
+        self.assertEqual(len(json.loads(json.dumps(a,sort_keys=True))),3)

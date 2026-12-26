@@ -210,7 +210,7 @@ def experiment(root):
     (prior,blocks),shared = measured(lambda:collect(root))
     all_rows,clocks = {},dict(shared=shared)
     for seed in SEEDS:
-        all_rows[seed],clocks[seed] = run(prior,blocks,seed)
+        all_rows[seed],clocks[str(seed)] = run(prior,blocks,seed)
         print("checked",seed,file=sys.stderr,flush=True)
     return all_rows,clocks
 
