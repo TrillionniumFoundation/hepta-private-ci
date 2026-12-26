@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.credible-policy-rule.contract.v1",
+  "status": "source_only_not_executed",
+  "original_results_unchanged": true,
+  "task": "Frozen complete-policy risk calibration, one shared root-law mixture, and finite recursive error/capital envelopes.",
+  "primary_method": {
+    "M": "At most 7 nonbaseline frozen complete policies plus exact baseline column 0.",
+    "J": "1..4 outputs",
+    "K": "1..4 explicitly identified root laws",
+    "calibration": "Conditionally on training, fixed-n independent complete policy-outcome vectors.",
+    "compressed_records": "1..1024 RLE groups of identical complete vectors; multiplicities represent independently acquired units, never duplicated copies.",
+    "units": "1..65536; subject/cluster independence must be established outside this arithmetic core.",
+    "densities": "Frozen known dmu_k/drho in [0,B_k], E_rho W=1, rational 1<=B_k<=16; no self-normalization.",
+    "bound": "theta<=clip[-1,1](mean(W*D)+r); baseline exact 0.",
+    "tail": "M*J*K*2^(-q)<=delta_R, 1<=q<=64; 5*n*r^2>=7*q*B_k^2.",
+    "radius": "Upward exact BigInt square-root on grid 2^(-g), 0<=g<=24.",
+    "simultaneous": "All columns/laws/outputs on one event; arbitrary data-dependent shared nonnegative simplex weights require no extra weight-net union.",
+    "no_improvement": "Observed zero is not structural equality. Positive nonnegative risk-bound columns must get zero weight on that gate.",
+    "seed": "Independent early-public seed, explicitly affine zero-flow entry for NDU value linearity; actual sampler/cost/failure not implemented.",
+    "quality": "All same-law risk sums<=0 AND all same-law complete-Episode gain lower bounds>0.",
+    "gain_sources": "Must be independently valid deterministic or simultaneous probabilistic certificates; no terminal-only shortcut for general recursive NDU.",
+    "total_failure_probability": "Unconditional P(false acceptance)<=delta_R+delta_V; not conditional-on-acceptance coverage."
+  },
+  "execution": {
+    "entry": "crediblePortfolioRule(boundedAsciiJSON)",
+    "integrated_kind": "calibrated_selection computes risk bounds itself and passes them to mixture; caller cannot override its U matrix.",
+    "standalone_mixture": "Mathematical checker for an externally authenticated simultaneous U/G matrix; not a provenance verifier or LP solver.",
+    "methods": [
+      "risk",
+      "calibrated_selection",
+      "mixture",
+      "kernel_tv",
+      "value",
+      "capital"
+    ],
+    "input_cap_bytes": 2097152,
+    "input_integer_bits": 256,
+    "guarded_integer_bits": 4096,
+    "guards": 8000000,
+    "rational": 2000000,
+    "integer": 16000000,
+    "gcd": 16000000,
+    "comparisons": 2000000,
+    "prefix_records": 128,
+    "no_operations": [
+      "imports",
+      "filesystem",
+      "network",
+      "clock",
+      "random",
+      "model",
+      "training",
+      "old oracle",
+      "Rust",
+      "HIA",
+      "H",
+      "host"
+    ],
+    "failure": "First error, phase, work and completed prefix retained; no automatic retry or false infeasibility/optimality conclusion.",
+    "counters": "Explicit helper counts only; not all V8 primitive instructions, physical I/O or observed wall time."
+  },
+  "recursive_value": {
+    "graph": "1..64 nodes in child-index topological order, strict rank increase but edges may skip ranks.",
+    "scope": "One fixed root-law id per evaluation; all nodes use that law's conditional joint operator.",
+    "box": "Common invariant [0,1]; L, local defect/residual and terminal error supplied as independently proved nonnegative rational bounds<=16.",
+    "recurrence": "E_h=residual_h+defect_h+L_h*max_actual_child E_c.",
+    "gain": "u_m-u_0-E_m-E_0 for the same law; unit gain may be safely clipped upward to -1.",
+    "law_error": "Complete conditional joint transition/operator uniform over the entire value box, including time, paid/failure and boundary semantics.",
+    "generic_z_jump": "Needs a separate full operator law-sensitivity and covariance/representation bound; the branch-expectation TV formula is not automatic.",
+    "inference": "Computed envelope arithmetic does not prove supplied model/encoder/box/residual inputs."
+  },
+  "capital": {
+    "reference": "One common rho; each mu_k appears through the same terminal density W_k. Terminal assessment is revealed only after policy actions end.",
+    "range": "[0,B_k], not silently canonical [0,1] risk.",
+    "recurrence": "min(B_k, empirical mean child capital + TV radius * child-capital span).",
+    "event": "Complete exact observable-history graph, terminal domination and simultaneous uniform true-kernel TV event.",
+    "zero_count": "d>1 and n=0 -> epsilon=1. Zero frequency atoms retained.",
+    "kernel_tail": "(2^d-2)*exp(-2*n*epsilon^2); exact sufficient 20*n*epsilon^2>=7*(d+q).",
+    "resource_boundary": "Physical pathwise support/paid/completion checks include structural zero-frequency/zero-mass branches and remain independent.",
+    "comparison": "Does not infer new-risk<=baseline from comparing two upper bounds.",
+    "initial_capital": "If X0 is already public, C0(X0) may be random; the aggregate root gate does not impose a pointwise fixed cap."
+  },
+  "data_isolation": {
+    "old_CAL_PEN_UJI_test_reads": 0,
+    "new_data_available": false,
+    "new_calibration_pin": null,
+    "new_test_pin": null,
+    "new_policy_freeze": null,
+    "prohibited": "No relabeling old exposed calibration/internal gate/UJI/test as independent, no post-cal new policy columns or retuned thresholds.",
+    "partial_logs": "Rejected by the complete-vector route; off-policy propensity/coverage/weight contracts are not implemented."
+  },
+  "fixed_qualification": {
+    "public_calls": 16,
+    "internal_formula_branches": 17,
+    "expected_checks": 111,
+    "complete": 12,
+    "rejected": 4,
+    "actual": null
+  },
+  "future_acceptance": {
+    "data_and_policy_identity": null,
+    "complete_execution_and_resource_admission": null,
+    "actual_sampler_and_affine_seed_contract": null,
+    "gain_certificate": null,
+    "calibration_run": null,
+    "quality_or_deployment_claim": false
+  }
+}
