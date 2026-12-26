@@ -1,0 +1,84 @@
+hia-asm.v1 hepta.hia.program.v9 flight_share_v1
+fn reciprocal(mask:u64) -> (u64) effects(trap) entry(entry)
+block entry(mask:u64)
+  z:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  m1:u64 = const() {"value":85}
+  m2:u64 = const() {"value":51}
+  m4:u64 = const() {"value":15}
+  x1:u64 = bit.and(mask,m1)
+  s1:u64 = int.shr.checked(mask,one)
+  y1:u64 = bit.and(s1,m1)
+  t1:u64 = int.add.wrap(x1,y1)
+  x2:u64 = bit.and(t1,m2)
+  s2:u64 = int.shr.checked(t1,two)
+  y2:u64 = bit.and(s2,m2)
+  t2:u64 = int.add.wrap(x2,y2)
+  s4:u64 = int.shr.checked(t2,four)
+  t4:u64 = int.add.wrap(t2,s4)
+  count:u64 = bit.and(t4,m4)
+  empty:bool = compare.eq(count,z)
+  denominator:u64 = select(empty,one,count)
+  orders:u64 = const() {"value":40320}
+  unit:u64 = int.div.checked(orders,denominator)
+  ret(unit)
+end
+fn decide(frame:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,result:mutbuf)
+  n:usize = buffer.len(frame)
+  z:usize = buffer.len(result)
+  wanted:usize = const() {"value":16}
+  output_size:usize = const() {"value":64}
+  in_ok:bool = compare.eq(n,wanted)
+  out_ok:bool = compare.eq(z,output_size)
+  ok:bool = bool.and(in_ok,out_ok)
+  branch ok masks(frame,result) bad()
+block masks(x:readbuf,y:mutbuf)
+  first:usize = const() {"value":0}
+  second:usize = const() {"value":8}
+  a:u64 = buffer.load.u64.le(x,first)
+  b:u64 = buffer.load.u64.le(x,second)
+  union_set:u64 = bit.or(a,b)
+  common:u64 = bit.and(a,b)
+  zero:u64 = const() {"value":0}
+  limit:u64 = const() {"value":256}
+  nonempty:bool = compare.ne(a,zero)
+  disjoint:bool = compare.eq(common,zero)
+  bounds:bool = compare.lt(union_set,limit)
+  both:bool = bool.and(nonempty,disjoint)
+  valid:bool = bool.and(both,bounds)
+  branch valid divide(y,a,b,union_set) invalid()
+block divide(out:mutbuf,good:u64,blocking:u64,both_masks:u64)
+  positive:u64 = call(both_masks) {"function":"reciprocal"}
+  cost:u64 = call(blocking) {"function":"reciprocal"}
+  negative:u64 = int.sub.wrap(positive,cost)
+  low:u64 = const() {"value":1}
+  start:usize = const() {"value":0}
+  jump player(out,good,blocking,positive,negative,low,start)
+block player(dest:mutbuf,yes:u64,no:u64,plus:u64,minus:u64,flag:u64,offset:usize)
+  pos:u64 = bit.and(yes,flag)
+  neg:u64 = bit.and(no,flag)
+  none:u64 = const() {"value":0}
+  is_pos:bool = compare.ne(pos,none)
+  is_neg:bool = compare.ne(neg,none)
+  other:u64 = select(is_neg,minus,none)
+  value:u64 = select(is_pos,plus,other)
+  _ = buffer.store.u64.le(dest,offset,value)
+  step:usize = const() {"value":8}
+  stop:usize = const() {"value":64}
+  next:usize = int.add.wrap(offset,step)
+  dbl:u64 = int.add.wrap(flag,flag)
+  done:bool = compare.eq(next,stop)
+  branch done finish() player(dest,yes,no,plus,minus,dbl,next)
+block finish()
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  failure:u32 = const() {"value":100}
+  ret(failure)
+block invalid()
+  wrong:u32 = const() {"value":101}
+  ret(wrong)
+end
