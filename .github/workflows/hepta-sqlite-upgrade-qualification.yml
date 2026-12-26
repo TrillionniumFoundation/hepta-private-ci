@@ -1,0 +1,188 @@
+name: Hepta SQLite upgrade lock and compatibility qualification
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/hepta-sqlite-upgrade-qualification.yml"
+      - "codex-rs/Cargo.toml"
+      - "codex-rs/Cargo.lock"
+      - "codex-rs/third_party/sqlx-sqlite-0.9.0/**"
+      - "codex-rs/third_party/matrix-sdk-sqlite-0.20.1/**"
+      - "codex-rs/state/**"
+      - "codex-rs/hepta-matrix-store/**"
+      - "codex-rs/hepta-matrix-sdk/**"
+      - "codex-rs/rust-toolchain.toml"
+      - "MODULE.bazel*"
+      - ".bazel*"
+      - "justfile"
+      - ".github/actions/prepare-bazel-ci/**"
+      - ".github/scripts/run-bazel-ci.sh"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-sqlite-upgrade-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    name: Qualify committed SQLite 0.39.1 graph and real consumers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment:
+      name: bazel
+      deployment: false
+    steps:
+      - name: Checkout exact source proposal
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f
+        with:
+          toolchain: 1.99.0
+      - uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+          cache-scope: sqlite-upgrade
+      - name: Verify committed locks and bundled single-link graph
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          evidence="$RUNNER_TEMP/hepta-sqlite-upgrade"
+          mkdir -p "$evidence"
+          git rev-parse HEAD > "$evidence/source-head.txt"
+          rustc -Vv > "$evidence/rustc.txt"
+          cargo --version > "$evidence/cargo.txt"
+          python3 - <<'PY'
+          import hashlib, io, json, pathlib, stat, subprocess, tarfile, urllib.request
+          root = pathlib.Path("codex-rs/third_party/sqlx-sqlite-0.9.0")
+          record = json.loads((root / "HEPTA-PROVENANCE.json").read_text())
+          archive = record["upstream_archive"]
+          assert record["selected_root"] == root.as_posix()
+          assert archive["url"] == "https://static.crates.io/crates/sqlx-sqlite/sqlx-sqlite-0.9.0.crate"
+          assert archive["sha256"] == "488e99c397a62007e4229aec669a179816339afc6d2620ca6fa420dbee2e982c"
+          with urllib.request.urlopen(archive["url"], timeout=30) as response:
+              raw = response.read(archive["bytes"] + 1)
+          assert len(raw) == archive["bytes"] == 93440
+          assert hashlib.sha256(raw).hexdigest() == archive["sha256"]
+          upstream = {}
+          with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as package:
+              for member in package.getmembers():
+                  if member.isdir():
+                      continue
+                  assert member.isfile() and member.name.startswith(archive["member_prefix"]), member.name
+                  name = member.name.removeprefix(archive["member_prefix"])
+                  assert name and not pathlib.PurePosixPath(name).is_absolute() and ".." not in pathlib.PurePosixPath(name).parts
+                  assert name not in upstream, name
+                  with package.extractfile(member) as source:
+                      upstream[name] = hashlib.sha256(source.read()).hexdigest()
+          assert len(upstream) == archive["file_count"] == 57
+          assert upstream == record["upstream_file_sha256"]
+          assert set(record["original_branch_file_sha256"]) == set(upstream)
+          selected = record["selected_file_sha256"]
+          assert len(selected) == record["selected_source_file_count"] == 58
+          assert set(selected) == set(upstream) | {"src/options/lifetime.rs"}
+          assert set(record["selected_file_mode"]) == set(selected)
+          assert record["metadata_only_files"] == ["HEPTA-PROVENANCE.json"]
+          tracked = {}
+          for entry in subprocess.check_output(["git", "ls-files", "--stage", "-z", "--", str(root)]).split(b"\0"):
+              if not entry:
+                  continue
+              metadata, path = entry.split(b"\t", 1)
+              mode, _, stage = metadata.decode().split()
+              assert stage == "0"
+              name = pathlib.PurePosixPath(path.decode()).relative_to(root.as_posix()).as_posix()
+              tracked[name] = mode
+          assert set(tracked) == set(selected) | {"HEPTA-PROVENANCE.json"}, sorted(set(tracked) ^ set(selected) ^ {"HEPTA-PROVENANCE.json"})
+          for name, expected in selected.items():
+              path = root / name
+              assert stat.S_ISREG(path.lstat().st_mode) and not path.is_symlink(), name
+              assert tracked[name] == record["selected_file_mode"][name] == "100644", name
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, name
+          PY
+          cargo tree --locked --manifest-path codex-rs/Cargo.toml -e features -i libsqlite3-sys 2>&1 | tee "$evidence/cargo-update.log"
+          cargo metadata --locked --manifest-path codex-rs/Cargo.toml --format-version 1 > "$evidence/dependency-metadata.json"
+          cp codex-rs/Cargo.lock "$evidence/Cargo.lock"
+          cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-operations --lib 2>&1 | tee "$evidence/operations-check.log"
+          just bazel-lock-update 2>&1 | tee "$evidence/bazel-lock-update.log"
+          cp MODULE.bazel.lock "$evidence/MODULE.bazel.lock"
+          just bazel-lock-check 2>&1 | tee "$evidence/bazel-lock-check.log"
+          git diff --binary -- codex-rs/Cargo.lock MODULE.bazel.lock > "$evidence/locks.patch"
+          git diff --check
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, tomllib
+          evidence = pathlib.Path(os.environ["RUNNER_TEMP"]) / "hepta-sqlite-upgrade"
+          packages = tomllib.loads(pathlib.Path("codex-rs/Cargo.lock").read_text())["package"]
+          versions = [p["version"] for p in packages if p["name"] == "libsqlite3-sys"]
+          assert versions == ["0.39.1"], versions
+          assert [p["version"] for p in packages if p["name"] == "rusqlite"] == ["0.41.1"]
+          assert [p["version"] for p in packages if p["name"] == "matrix-sdk-sqlite"] == ["0.20.1"]
+          assert len([p for p in packages if p["name"] == "sqlx-sqlite" and "source" not in p]) == 1
+          metadata = json.loads((evidence / "dependency-metadata.json").read_text())
+          sqlite_links = [p for p in metadata["packages"] if p.get("links") == "sqlite3"]
+          assert len(sqlite_links) == 1, sqlite_links
+          assert sqlite_links[0]["name"] == "libsqlite3-sys"
+          assert sqlite_links[0]["version"] == "0.39.1"
+          by_id = {p["id"]: p for p in metadata["packages"]}
+          expected_bindgen = {"0.72.1": "2.0.117", "0.73.0": "3.0.3"}
+          actual_bindgen = [p for p in metadata["packages"] if p["name"] == "bindgen"]
+          assert {p["version"] for p in actual_bindgen} == set(expected_bindgen)
+          for bindgen in actual_bindgen:
+              bindgen_node = next(n for n in metadata["resolve"]["nodes"] if n["id"] == bindgen["id"])
+              syn = [by_id[d["pkg"]] for d in bindgen_node["deps"] if d["name"] == "syn"]
+              assert len(syn) == 1 and syn[0]["version"] == expected_bindgen[bindgen["version"]], syn
+          features = next(n["features"] for n in metadata["resolve"]["nodes"] if n["id"] == sqlite_links[0]["id"])
+          assert "bundled" in features, features
+          assert not any("sqlcipher" in f for f in features), features
+          changed = subprocess.check_output(["git", "diff", "--name-only"], text=True).splitlines()
+          assert changed == [], changed
+          postimages = {}
+          for name in ["Cargo.lock", "MODULE.bazel.lock"]:
+              data = (evidence / name).read_bytes()
+              postimages[name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+          (evidence / "source-and-locks.json").write_text(json.dumps({
+              "source_head": os.environ["EXPECTED_HEAD"],
+              "libsqlite3_sys_versions": versions,
+              "committed_locks": postimages,
+              "source_changes": changed,
+              "qualification_scope": "accepted current Cargo graph and committed Bazel lock; zero regenerated drift required",
+          }, indent=2) + "\n")
+          PY
+      - name: Compile and clippy real SQLx and Matrix consumers
+        shell: bash
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        run: |
+          set -euo pipefail
+          ./.github/scripts/run-bazel-ci.sh --print-failed-action-summary -- \
+            build --config=clippy -- \
+            //codex-rs/state:state \
+            //codex-rs/hepta-matrix-store:hepta-matrix-store \
+            //codex-rs/hepta-matrix-sdk:hepta-matrix-sdk \
+            2>&1 | tee "$RUNNER_TEMP/hepta-sqlite-upgrade/compile.log"
+      - name: Run unchanged SQLx and Matrix package tests
+        shell: bash
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        run: |
+          set -euo pipefail
+          ./.github/scripts/run-bazel-ci.sh --print-failed-action-summary --print-failed-test-logs -- \
+            test --test_output=all --nocache_test_results -- \
+            //codex-rs/state/... \
+            //codex-rs/hepta-matrix-store/... \
+            //codex-rs/hepta-matrix-sdk/... \
+            2>&1 | tee "$RUNNER_TEMP/hepta-sqlite-upgrade/tests.log"
+      - name: Preserve source-bound postimages and native evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hepta-sqlite-upgrade-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/hepta-sqlite-upgrade
+            ${{ runner.temp }}/bazel-execution-logs
+          if-no-files-found: error
