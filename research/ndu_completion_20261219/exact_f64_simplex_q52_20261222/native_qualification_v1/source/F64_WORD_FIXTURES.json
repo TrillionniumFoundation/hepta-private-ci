@@ -612,3 +612,103 @@
         "rho": null,
         "extra": []
       }
+    },
+    {
+      "id": "C24_shape",
+      "input": {
+        "schema": "hepta.exact-f64-simplex-q52.input.v1",
+        "words": [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        "step_limit": 4096
+      },
+      "expected": {
+        "complete": false,
+        "error": "four_canonical_u64_words",
+        "oracle_complete": false,
+        "counts": null,
+        "rho": null,
+        "extra": []
+      }
+    },
+    {
+      "id": "C25_word_format",
+      "input": {
+        "schema": "hepta.exact-f64-simplex-q52.input.v1",
+        "words": [
+          "0",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        "step_limit": 4096
+      },
+      "expected": {
+        "complete": false,
+        "error": "four_canonical_u64_words",
+        "oracle_complete": false,
+        "counts": null,
+        "rho": null,
+        "extra": []
+      }
+    },
+    {
+      "id": "C26_budget_prefix",
+      "input": {
+        "schema": "hepta.exact-f64-simplex-q52.input.v1",
+        "words": [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        "step_limit": 0
+      },
+      "expected": {
+        "complete": false,
+        "error": "work_budget",
+        "oracle_complete": true,
+        "counts": null,
+        "rho": null,
+        "extra": [
+          {
+            "path": [
+              "phase"
+            ],
+            "equals": "decode"
+          },
+          {
+            "path": [
+              "prefix",
+              "decoded"
+            ],
+            "equals": []
+          },
+          {
+            "path": [
+              "work",
+              "decode_attempts"
+            ],
+            "equals": 1
+          },
+          {
+            "path": [
+              "work",
+              "decode_returns"
+            ],
+            "equals": 0
+          },
+          {
+            "path": [
+              "work",
+              "steps"
+            ],
+            "equals": 0
+          }
+        ]
+      }
+    }
+  ]
+}
