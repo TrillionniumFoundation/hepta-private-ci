@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.natural400.rb.source_handoff.v1",
+  "proposed_git_directory": "experiments/multimodal_output_portfolio/natural400_boundary_rb_qualification_20261226",
+  "status": "COMPLETE_SOURCE_CANDIDATE_AST_ONLY_NO_SCIENTIFIC_EXECUTION",
+  "source_manifest_sha256": "336eb5177a2e131b0c96709342e69cf1d14ab77a5fff7c10d4ad9dbbdb6b3cac",
+  "executor_manifest_sha256": "c2204f8281edcfbd5f0c967e781dc6a456779d338629b74b2e9085a5c30197e1",
+  "fixed_cases": 21,
+  "original_scorer_cases": 18,
+  "gaussian_groups": 3,
+  "fd_comparisons": 12,
+  "planned_named_math_returns": 2926,
+  "actual_static_python_files": 10,
+  "actual_candidate_imports": 0,
+  "actual_scientific_calls": 0,
+  "old_scorer_byte_identical": true,
+  "old_scorer_publication": "b255f148986fb7f6eb6d4b26dc18ac5780b60d29",
+  "files": {
+    "execution/execute_once.py": {
+      "bytes": 11123,
+      "sha256": "94ad3c4c9dbbb8d04900864742d99c7690f445ed41b010c5db8859e97ff50823"
+    },
+    "execution/EXECUTOR_MANIFEST.json": {
+      "bytes": 394,
+      "sha256": "c2204f8281edcfbd5f0c967e781dc6a456779d338629b74b2e9085a5c30197e1"
+    },
+    "execution/PLAN.json": {
+      "bytes": 1705,
+      "sha256": "65d6f3f879d39234e011c7495c5fbe9c5b3a76a486f487c38b0fdcd362bcbee7"
+    },
+    "preparation/FIRST_RUN_TEMPLATE.txt": {
+      "bytes": 446,
+      "sha256": "f470e7fd111b38570057c979f6d6f2c68dd8c4e4959559ea837b5b96d46e95d7"
+    },
+    "preparation/STATIC_PREPARATION.json": {
+      "bytes": 4848,
+      "sha256": "98eb7ba5b645e987dec0d6ea2ff6c9f9b91151dacbbea1fad8ff442678e720a8"
+    },
+    "source/backend_identity.py": {
+      "bytes": 2321,
+      "sha256": "0a78bccfbe96eee697e136990a50536a511b75fd6d4d146a9bc3c8fb72778c94"
+    },
+    "source/boundary_counterfactual.py": {
+      "bytes": 8210,
+      "sha256": "aa81aa9cf0908d12faa474b9cc80bec466e6839d90bceff84192eaa6c7c89b92"
+    },
+    "source/cdf_reference.py": {
+      "bytes": 3602,
+      "sha256": "a3eec9b5e67857491350a3d62abe7fa7c9cc0eff94bf353e5d1ea351ec721a69"
+    },
+    "source/exact_reference.py": {
+      "bytes": 3200,
+      "sha256": "0400937297e60a9a1f5ccae3f0241ce7d440ad1e79870f32de2a6004a69f6bf4"
+    },
+    "source/gaussian_boundary.py": {
+      "bytes": 6319,
+      "sha256": "49d73b901ecb5a3dc323726305eba98ec8ee38f87656cc1ff1df4fc15b946f49"
+    },
+    "source/MATHEMATICS_ZH.md": {
+      "bytes": 6859,
+      "sha256": "69034f64a45ce5004da52d6279a8958d7e44c1c5a4dcc1c2bca4e109611842bf"
+    },
+    "source/PCM_WORK_NOTE_ZH.md": {
+      "bytes": 2516,
+      "sha256": "555239a74c85399f5bbc8744717f7e1c0f53ed9e2d5e0ce0841276ba0ff992e6"
+    },
+    "source/PROTOCOL.json": {
+      "bytes": 14507,
+      "sha256": "c20a616f88d2fb9b6522e9ba9bc7fc9440a09b554ace4ae0b55795b40dd5a77c"
+    },
+    "source/PROVENANCE.json": {
+      "bytes": 2061,
+      "sha256": "2b0781dc93de1809d98c0f58c6b0256037b551bf1a2abbea337109b4618399d2"
+    },
+    "source/qualified_io.py": {
+      "bytes": 5576,
+      "sha256": "1d8f839c9b76391cc98ce1c26ae5796cf32e1c608e8cf565b08b4d40a399a840"
+    },
+    "source/qualify_cases.py": {
+      "bytes": 22263,
+      "sha256": "ad21b6b6099a025520c70c542ea0df2850761ea4f4ed1e838c2cd35a70afb3b8"
+    },
+    "source/rb_fixtures.py": {
+      "bytes": 4152,
+      "sha256": "4024b9154297a417ff5c2ff53434ddff0ea1c4c7ee615188ea430928490320b4"
+    },
+    "source/README.md": {
+      "bytes": 1680,
+      "sha256": "9bed293bb6bd780fa0d2472d2c4f649c487e6cf979189f86698e74adf2d7d6e4"
+    },
+    "source/run_qualification.py": {
+      "bytes": 5744,
+      "sha256": "38de6b61294cf41ada311beec4310996aa97fd8aa9074227f3631059c7f94c89"
+    },
+    "source/SOURCE_MANIFEST.json": {
+      "bytes": 2058,
+      "sha256": "336eb5177a2e131b0c96709342e69cf1d14ab77a5fff7c10d4ad9dbbdb6b3cac"
+    }
+  },
+  "instructions": "Root review and immutable publication before any execution. CLI requires actual publication commit; no process has been started. Preserve first outcomes and all failures.",
+  "limitations": [
+    "Ordinary F64 ideal-Gaussian approximation; no machine outward or actual-IEEE-threshold proof.",
+    "No whole-root finite-MC unbiasedness or parameter-gradient covariance guarantee.",
+    "No full PCM 65534-by-8000 evaluation, model, RNG or media payload codec calls.",
+    "Static local Python is preparation only and not a claim of the later qualified runtime."
+  ]
+}

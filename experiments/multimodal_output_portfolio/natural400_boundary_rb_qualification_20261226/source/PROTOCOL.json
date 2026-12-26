@@ -1,0 +1,391 @@
+{
+  "schema": "hepta.natural400.rb.qualification_protocol.v1",
+  "status": "complete_source_candidate_not_executed",
+  "original_rb_publication": "b255f148986fb7f6eb6d4b26dc18ac5780b60d29",
+  "original_scorer_packet": "6b90499d951ab5576b43c32a751997b63419765e",
+  "original_scorer_sha256": "aa81aa9cf0908d12faa474b9cc80bec466e6839d90bceff84192eaa6c7c89b92",
+  "original_scorer_byte_identical": true,
+  "roles": [
+    "qualify"
+  ],
+  "matrix": {
+    "original_approved_scorer_cases": [
+      {
+        "id": "P01_rgb_full_sse",
+        "kind": "positive",
+        "call": "numeric_table",
+        "mode": 1,
+        "fixture": "3072 values. target[i]=(19*i+7)%256. values equals target except indices17=128,18=99,41=0; missing=(17,18,41), selected17.",
+        "codes": [
+          0,
+          1,
+          127,
+          254,
+          255
+        ],
+        "other_quality": "(text=3/4,audio=1/2,video=7/8)",
+        "reference": "For each code reconstruct full integer output, independently sum all3072 squared errors, then direct original joint formula."
+      },
+      {
+        "id": "P02_pcm_asymmetric_endpoints",
+        "kind": "positive",
+        "call": "numeric_table",
+        "mode": 2,
+        "fixture": "16000 values. target all0 except index3=-32768,index7=1234. values equals target except3=-32767,7=-2345; missing=(3,7), selected3.",
+        "codes": [
+          -32767,
+          -32766,
+          32766,
+          32767
+        ],
+        "other_quality": "all three equal1",
+        "reference": "Full16000 SSE per code; final adjacent pair has exact |Delta SSE|=131069=2*65535-1 and attains the5/8 joint jump coefficient."
+      },
+      {
+        "id": "P03_video_full_sse",
+        "kind": "positive",
+        "call": "numeric_table",
+        "mode": 3,
+        "fixture": "12288 values. target[i]=(13*i+5)%256. values equals target except0=200,12287=17; missing=(0,12287), selected12287.",
+        "codes": [
+          0,
+          1,
+          127,
+          254,
+          255
+        ],
+        "other_quality": "(text=3/4,image=7/8,audio=1)",
+        "reference": "Independent complete12288 SSE and joint quality."
+      },
+      {
+        "id": "P04_min_switch",
+        "kind": "positive",
+        "call": "numeric_table",
+        "mode": 1,
+        "fixture": "3072 allzero target; values allzero except index0=2; missing=(0), selected0. D=3072*255^2.",
+        "codes": [
+          0,
+          1,
+          2
+        ],
+        "other_quality": "text=1-1/D,audio=1,video=1",
+        "reference": "Exact q relative to other-quality minimum: above, equality, below; checks both1/8 and5/8 slopes and continuous min coupling."
+      },
+      {
+        "id": "P05_text_alignment",
+        "kind": "positive",
+        "call": "text_table",
+        "mode": 0,
+        "fixture": "values ASCII abc, target bca, missing=(0,1,2), selected1",
+        "codes": [
+          97,
+          98,
+          99
+        ],
+        "other_quality": "all three equal1",
+        "reference": "Enumerate all63 monotone insertion/deletion/match-substitution alignments for each3-byte pair; baseline plus3 candidates. No positional-Hamming substitution."
+      },
+      {
+        "id": "P06_text_utf8_visible_copy",
+        "kind": "positive",
+        "call": "text_table",
+        "mode": 0,
+        "fixture": "values bytes(195,169,97), target bytes(195,169,98), missing=(2), selected2",
+        "codes": [
+          33,
+          97,
+          98
+        ],
+        "other_quality": "all three equal1",
+        "reference": "Exact3-byte denominator and63-alignment oracle; copied two-byte UTF-8 prefix retained."
+      },
+      {
+        "id": "P07_rgb_nominal_thresholds",
+        "kind": "positive",
+        "call": "numeric_table",
+        "mode": 1,
+        "fixture": "3072 zero values/target, missing=(0), selected0; other qualities1.",
+        "codes": [
+          0,
+          1,
+          127,
+          128,
+          254,
+          255
+        ],
+        "boundary_queries": "k=0,127,254; exact t=(k+1/2)/127.5-1, h=2/255, query t-h/4 and t+h/4. Also query -1-h/8,-1+h/8,1-h/8,1+h/8.",
+        "reference": "10 exact rational clip/nearest-bin queries; table jumps match legal adjacent codes. Saturation does not create extra jumps at+-1. This is explicitly nominal-real, not actual F64 multiplication."
+      },
+      {
+        "id": "P08_pcm_nominal_thresholds",
+        "kind": "positive",
+        "call": "numeric_table",
+        "mode": 2,
+        "fixture": "16000 zero values/target, missing=(0), selected0; other qualities1.",
+        "codes": [
+          -32767,
+          -32766,
+          -1,
+          0,
+          1,
+          32766,
+          32767
+        ],
+        "boundary_queries": "k=-32767,-1,0,32766; exact t=(k+1/2)/32767, h=1/32767, query t-h/4 and t+h/4. Also -1-h/8,-1+h/8,1-h/8,1+h/8.",
+        "reference": "12 exact rational quantizer queries; legal endpoint set remains[-32767,32767]."
+      },
+      {
+        "id": "P09_ascii_winner_boundary",
+        "kind": "positive",
+        "call": "text_table",
+        "mode": 0,
+        "fixture": "values and target ASCII AAA, missing=(1), selected1; other qualities1.",
+        "codes": [
+          33,
+          70,
+          71
+        ],
+        "boundary_queries": "94 exact logits indexed33..126. Initially char70=3/2,char71=1/2,all others0. Forj=33, set j around max_other=3/2 by -1/4,0,+1/4. Forj=70, set j around max_other=1/2 by -1/4,0,+1/4.",
+        "reference": "6 full94-logit winner queries with smallest-index tie convention; each conditional two-code quality jump matches the one text table. No softmax or argmax differentiation."
+      },
+      {
+        "id": "P10_joint_law_and_fee",
+        "kind": "positive",
+        "calls": {
+          "numeric_table": 2,
+          "finite_target_inputs": 3
+        },
+        "fixture": "Image background allzero except index0=128; missing=(0),selected0. TargetA allzero; TargetB allzero except0=255. Same background across both atoms.",
+        "codes": [
+          0,
+          1,
+          255
+        ],
+        "probabilities": [
+          "1/3",
+          "2/3"
+        ],
+        "other_quality_by_target": [
+          "text=1,audio=1,video=1",
+          "text=1/2,audio=3/4,video=1"
+        ],
+        "fee_calls": [
+          "0",
+          "1/1000",
+          "1/1000 with paired target/probability permutation"
+        ],
+        "reference": "Independent completeSSE for each atom/code and exact joint quality. Compare weighted gross and every per-target net reward. Retain a formal weighted exponent list to exclude exp-of-mean; no exp evaluation. Fee translates each reward; paired atom permutation preserves the formal moment measure."
+      },
+      {
+        "id": "R01_illegal_pcm_code",
+        "kind": "refusal",
+        "call": "numeric_table",
+        "fixture": "Reuse admitted P02 input, request code-32768 at missing index; no source-output-range relaxation."
+      },
+      {
+        "id": "R02_visible_index",
+        "kind": "refusal",
+        "call": "numeric_table",
+        "fixture": "Reuse P01, select index0 outside its missing tuple."
+      },
+      {
+        "id": "R03_quality_mismatch",
+        "kind": "refusal",
+        "call": "numeric_table",
+        "fixture": "Reuse P01 but subtract1/100 from only its otherwise valid baseline image quality.",
+        "cost_note": "Source reaches its full3072-sample SSE before rejecting. Returned successful-work fields do not exist; retain request, exception and actual CPU, and label3072 only as source-derived expected work, not an observed zero."
+      },
+      {
+        "id": "R04_invalid_utf8",
+        "kind": "refusal",
+        "call": "text_table",
+        "fixture": "Replace P06 values with(195,40,97), retaining legal integer extents; first UTF-8 admission decode raises."
+      },
+      {
+        "id": "R05_probability_type",
+        "kind": "refusal",
+        "call": "finite_target_inputs",
+        "fixture": "Reuse P10 tables with probabilities(1.0,Fraction(0)); reject non-Fraction input."
+      },
+      {
+        "id": "R06_probability_sum",
+        "kind": "refusal",
+        "call": "finite_target_inputs",
+        "fixture": "Reuse P10 tables with exact probabilities(1/3,1/3)."
+      },
+      {
+        "id": "R07_mixed_mode_background",
+        "kind": "refusal",
+        "call": "finite_target_inputs",
+        "fixture": "Reuse P10 tables but replace one table mode_background_exact selected index with1; matching codes are insufficient."
+      },
+      {
+        "id": "R08_negative_fee",
+        "kind": "refusal",
+        "call": "finite_target_inputs",
+        "fixture": "Reuse P10 exact tables/law with fee=-1/1000."
+      }
+    ],
+    "gaussian_cases": [
+      {
+        "id": "G01",
+        "meaning": "Image full255 boundaries, two joint-target atoms, quality and moment",
+        "codes": "0..255",
+        "exact_thresholds": "(2k+1)/255-1 for k0..254",
+        "references": "Independent full3072-output SSE per target/code followed by Gaussian-CDF partition expectation."
+      },
+      {
+        "id": "G02",
+        "meaning": "One conditional ASCII winner boundary, quality and moment",
+        "variable_character": 33,
+        "best_other": 70,
+        "threshold": "1/2",
+        "references": "Two text targets AFA/AGA with weights1/3,2/3; exhaustive3-byte alignments then two-bin Gaussian-CDF expectation."
+      },
+      {
+        "id": "G03",
+        "meaning": "Antithetic other-logit backgrounds, quality and moment",
+        "plus": {
+          "best_other": 70,
+          "threshold": "3/4"
+        },
+        "minus": {
+          "best_other": 71,
+          "threshold": "1/2"
+        },
+        "construction": "other char70 mean1/4 noise_offset+1/2; char71 mean0 noise_offset-1/2; all other means-1 and offsets0. No random draw. The qualifier constructs all94 exact logit values for both signs and separately checks both maxima before using their F64 thresholds.",
+        "references": "Equal average of the two independently evaluated CDF partition expectations; never a fixed-epsilon hard-score finite difference."
+      }
+    ],
+    "total_cases": 21,
+    "refusals": 8,
+    "gaussian_fd_scalar_comparisons": 12
+  },
+  "fixed_numerics": {
+    "mean": "1/8",
+    "sigma": "3/8",
+    "finite_difference_steps": [
+      "2^-12",
+      "2^-13"
+    ],
+    "absolute_tolerance": 2e-8,
+    "relative_tolerance": 0.00002,
+    "criterion": "abs(analytic-FD)<=ATOL+RTOL*max(abs(analytic),abs(FD))",
+    "cdf_mass_sum_tolerance": 2e-13,
+    "eta": 4,
+    "gaussian_fixture_fee": "1/1000",
+    "ideal_real_grid_converted_to_f64_explicitly": true,
+    "normal_backend": "Observed standard math.exp/erfc/sqrt/fsum; builtin or extension Math ModuleSpec, executable and optional module file identities retained.",
+    "outward_claim": false,
+    "literal_ieee_unbiasedness_claim": false,
+    "finite_mc_root_unbiasedness_claim": false,
+    "gaussian_sampling": false,
+    "full_pcm_gradient": false
+  },
+  "expected_counts": {
+    "candidate_attempts": {
+      "numeric_table": 13,
+      "text_table": 6,
+      "finite_target_inputs": 9
+    },
+    "candidate_returns": {
+      "numeric_table": 10,
+      "text_table": 5,
+      "finite_target_inputs": 5
+    },
+    "candidate_errors": {
+      "numeric_table": 3,
+      "text_table": 1,
+      "finite_target_inputs": 4
+    },
+    "returned_counterfactual_rows": 563,
+    "exact_reference": {
+      "numeric_baseline_calls": 10,
+      "numeric_baseline_samples": 65792,
+      "numeric_candidate_calls": 548,
+      "numeric_candidate_samples": 1871744,
+      "edit_calls": 20,
+      "complete_alignment_paths": 1260
+    },
+    "named_math": {
+      "sqrt_density": 1,
+      "sqrt_cdf": 1,
+      "moment_exp": 518,
+      "reference_moment_exp": 518,
+      "density_exp": 258,
+      "cdf_erfc": 1032,
+      "score_fsum": 259,
+      "reference_score_fsum": 259,
+      "boundary_fsum": 8,
+      "cdf_mass_fsum": 16,
+      "cdf_value_fsum": 32,
+      "cdf_mixture_fsum": 24,
+      "total_math_returns": 2926
+    },
+    "auxiliary": {
+      "fixture_build": 1,
+      "score_columns": 2,
+      "independent_bin_scores": 2,
+      "conditional": 4,
+      "antithetic": 1,
+      "cdf_mixture": 12
+    },
+    "successful_source_sse_samples": 65792,
+    "successful_source_edit_calls": 20,
+    "successful_source_edit_cells": 180,
+    "successful_source_weighted_target_terms": 536,
+    "successful_source_target_net_subtractions": 536,
+    "nominal_real_boundary_queries": 22,
+    "ascii_winner_queries": 6,
+    "successful_utf8_admission_decodes": 10,
+    "source_derived_extra_failed_first_utf8_decode": 1,
+    "source_derived_R03_sse_samples_before_failure": 3072,
+    "old_head_25": 0,
+    "old_core_39": 0,
+    "model_calls": 0,
+    "rng_calls": 0,
+    "media_payload_compositions": 0,
+    "media_payload_decodes": 0,
+    "gaussian_other_winner_queries": 2
+  },
+  "runtime": {
+    "one_process": true,
+    "retry": 0,
+    "cooperative_seconds": 50,
+    "child_cpu_soft_hard": [
+      40,
+      45
+    ],
+    "child_address_space_bytes": 268435456,
+    "child_file_size_bytes": 33554432,
+    "wait_seconds_after_popen": 60,
+    "outer_operator_timeout_seconds": 90,
+    "outer_operator_cpu_percent": 100,
+    "outer_operator_memory_bytes": 536870912,
+    "nice": 15,
+    "thread_environment_all_one": true,
+    "retained_json_cap_bytes": 16777216,
+    "single_json_record_cap_bytes": 2097152,
+    "control_reserve_bytes": 131072,
+    "archive_post_creation_cap_bytes": 33554432
+  },
+  "retention": {
+    "complete_source_snapshot_before_child": true,
+    "preimport_full_manifest_and_members": true,
+    "candidate_request_and_return_before_assert": true,
+    "independent_reference_actual_inputs_and_returns_saved": true,
+    "every_named_math_request_return_error_saved_before_finite_gate": true,
+    "short_writes_explicitly_handled": true,
+    "original_failure_prefix_kept": true,
+    "actual_process_exit_and_complete_archive_required": true,
+    "first_failure_no_retry": true
+  },
+  "limits": {
+    "target_provenance": "Declared integer/mask/quality fixtures, not actual Memory-factory episode authentication.",
+    "score_source": "Exact integer/Fraction scoring arithmetic; other target/modalities admitted by fixture contract.",
+    "all_fraction_primitive_instructions_counted": false,
+    "math_module_identity_not_transitive_native_accuracy_proof": true,
+    "no_training_or_actual_hard_acceptance": true,
+    "no_parameter_gradient_variance_guarantee": true
+  }
+}
