@@ -146,6 +146,16 @@ async fn failed_terminal_persistence_never_acks_and_reopened_writer_retries_exac
     .await?;
     let (payload, identity, target) = fixture()?;
     let operation = prepare(&writer, payload, &identity).await?;
+    assert_eq!(
+        writer.retained_notes_terminal_receipt(&operation).await?,
+        None
+    );
+    assert!(
+        writer
+            .retained_notes_terminal_receipt("absent-original-operation")
+            .await
+            .is_err()
+    );
     assert!(
         writer
             .retire_notes_receipt(&target, &operation)
@@ -179,7 +189,18 @@ async fn failed_terminal_persistence_never_acks_and_reopened_writer_retries_exac
     assert_eq!(target.retirements.load(Ordering::SeqCst), 1);
     let persisted: String = sqlx::query_scalar("SELECT payload_json FROM cognitive_local_events WHERE lease_id = ? AND occurrence_key = ? AND event_kind = 'reconcile_committed'")
         .bind(LEASE).bind(&operation).fetch_one(&store.pool).await?;
+    let retained_request = writer
+        .reconciliation_request(&operation, &identity.destination_id())
+        .await?;
+    let persisted =
+        terminal_journal::committed_terminal_observation(&retained_request, &persisted)?.receipt;
     assert_eq!(persisted, target.receipt);
+    let anchor_before_observation = writer.recovery_anchor().await?;
+    assert_eq!(
+        writer.retained_notes_terminal_receipt(&operation).await?,
+        Some(target.receipt.clone())
+    );
+    assert_eq!(writer.recovery_anchor().await?, anchor_before_observation);
     drop(writer);
     store.close().await;
     let reopened_store = CognitiveStore::open(&layout).await?;
@@ -198,6 +219,12 @@ async fn failed_terminal_persistence_never_acks_and_reopened_writer_retries_exac
         0
     );
     assert_eq!(target.retirements.load(Ordering::SeqCst), 2);
+    let reopened_anchor = reopened.recovery_anchor().await?;
+    assert_eq!(
+        reopened.retained_notes_terminal_receipt(&operation).await?,
+        Some(target.receipt.clone())
+    );
+    assert_eq!(reopened.recovery_anchor().await?, reopened_anchor);
     assert_eq!(
         target.observations.load(Ordering::SeqCst),
         2,
@@ -277,7 +304,12 @@ async fn inherited_notes_settlement_preserves_complete_receipt_under_successor_f
         )
         .await?;
     let (persisted, generation): (String, i64) = sqlx::query_as("SELECT payload_json, generation FROM cognitive_local_events WHERE lease_id = ? AND occurrence_key = ? AND event_kind = 'reconcile_committed'")
-        .bind(LEASE).bind(operation).fetch_one(&store.pool).await?;
+        .bind(LEASE).bind(&operation).fetch_one(&store.pool).await?;
+    let retained_request = successor
+        .reconciliation_request(&operation, &identity.destination_id())
+        .await?;
+    let persisted =
+        terminal_journal::committed_terminal_observation(&retained_request, &persisted)?.receipt;
     assert_eq!(persisted, target.receipt);
     assert_eq!(generation, 2);
     Ok(())
@@ -327,6 +359,23 @@ async fn generic_terminal_outcomes_cannot_replace_notes_application_evidence() -
         writer
             .reconcile(&operation, LocalReconcileOutcome::StillIndeterminate)
             .await?;
+        for outcome in [
+            LocalReconcileOutcome::Committed,
+            LocalReconcileOutcome::Rejected,
+        ] {
+            let structured = writer
+                .lease
+                .reconcile_with_payload(
+                    operation.clone(),
+                    outcome,
+                    "unverified structured terminal observation".to_string(),
+                )
+                .await;
+            assert!(matches!(
+                structured,
+                Err(LocalLeaseOutboxError::AccessDenied(_))
+            ));
+        }
         let result = match route {
             "reconcile_committed" => {
                 writer
@@ -366,6 +415,15 @@ async fn generic_terminal_outcomes_cannot_replace_notes_application_evidence() -
         .bind(&operation)
         .fetch_optional(&store.pool)
         .await?;
+        let retained_request = writer
+            .reconciliation_request(&operation, &identity.destination_id())
+            .await?;
+        let persisted = persisted
+            .map(|payload| {
+                terminal_journal::committed_terminal_observation(&retained_request, &payload)
+                    .map(|retained| retained.receipt)
+            })
+            .transpose()?;
         observed.push((
             route,
             denied,
@@ -394,3 +452,11 @@ mod close_tests;
 #[cfg(unix)]
 #[path = "production_notes_writer_crash_tests.rs"]
 mod process_crash_tests;
+
+#[path = "production_notes_golden_owner_tests.rs"]
+mod golden_owner;
+#[path = "production_notes_terminal_compatibility_tests.rs"]
+mod terminal_compatibility;
+
+#[path = "production_notes_original_owner_tests.rs"]
+mod original_owner_regressions;

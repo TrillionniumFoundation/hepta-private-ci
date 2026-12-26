@@ -1,6 +1,7 @@
 use super::super::test_support::request;
 use super::*;
 use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 #[test]
 fn exact_original_utf8_and_whitespace_survive_structural_projection() {
@@ -346,4 +347,123 @@ fn callback_navigation_is_exclusive_and_malformed_references_fail_closed() {
         ObjectiveSenderRequest::from_original(original.original, origin),
         Err(ObjectiveSenderInputError::Identity)
     ));
+}
+
+// These are structural storage controls, not issuer authentication or credit execution.
+fn ingress_with_frozen_credit(
+    original: &ObjectiveSenderRequest,
+) -> Result<Envelope, serde_json::Error> {
+    use codex_hepta_agent_protocol::frozen_credit::FrozenCreditBatchV1;
+    use codex_hepta_agent_protocol::frozen_credit::FrozenCreditRow;
+    use codex_hepta_agent_protocol::frozen_credit::FrozenCreditSplit;
+
+    let mut envelope: Envelope = serde_json::from_str(&original.original)?;
+    envelope.body.frozen_credit_v1 = Some(FrozenCreditBatchV1 {
+        cutoff_sequence: 2,
+        global_training_count: 1,
+        rows: vec![FrozenCreditRow {
+            action_id: "credit.row".to_string(),
+            source_receipt_digest: "66".repeat(/*n*/ 32),
+            feedback_receipt_digest: "77".repeat(/*n*/ 32),
+            action_sequence: 1,
+            feedback_sequence: 2,
+            split: FrozenCreditSplit::Training,
+            signed_drive_q24: [0, 0],
+            probability_q24: [0, 0],
+            observed_group: 1,
+        }],
+    });
+    Ok(envelope)
+}
+
+#[test]
+fn current_typed_credit_field_is_retained_and_fully_hashed() {
+    let original = request();
+    let legacy: Envelope = serde_json::from_str(&original.original).unwrap();
+    assert!(legacy.body.frozen_credit_v1.is_none());
+    let legacy_body = serde_json::to_vec(&legacy.body).unwrap();
+    assert!(
+        !String::from_utf8(legacy_body.clone())
+            .unwrap()
+            .contains(/*pat*/ "frozen_credit_v1")
+    );
+    assert_eq!(
+        Sha256Digest::for_bytes(&legacy_body),
+        original.identity.signed_body_sha256
+    );
+
+    let envelope = ingress_with_frozen_credit(&original).unwrap();
+    let canonical = serde_json::to_vec(&envelope.body).unwrap();
+    let raw = serde_json::to_string(&envelope).unwrap();
+    let retained =
+        ObjectiveSenderRequest::from_original(raw.clone(), original.origin.clone()).unwrap();
+    assert_eq!(retained.exact_original(), raw.as_bytes());
+    assert_eq!(
+        retained.identity.signed_body_sha256,
+        Sha256Digest::for_bytes(&canonical)
+    );
+    assert_ne!(
+        retained.identity.signed_body_sha256,
+        original.identity.signed_body_sha256
+    );
+
+    let mut changed = envelope;
+    changed.body.frozen_credit_v1.as_mut().unwrap().rows[0].observed_group = 2;
+    let changed_body = serde_json::to_vec(&changed.body).unwrap();
+    let changed = ObjectiveSenderRequest::from_original(
+        serde_json::to_string(&changed).unwrap(),
+        original.origin,
+    )
+    .unwrap();
+    assert_ne!(
+        changed.identity.signed_body_sha256,
+        retained.identity.signed_body_sha256
+    );
+    assert_eq!(
+        changed.identity.signed_body_sha256,
+        Sha256Digest::for_bytes(&changed_body)
+    );
+}
+
+#[test]
+fn current_typed_credit_rejects_unknown_duplicate_and_malformed_nested_fields() {
+    let original = request();
+    let envelope = ingress_with_frozen_credit(&original).unwrap();
+    let valid = serde_json::to_string(&envelope).unwrap();
+    assert!(ObjectiveSenderRequest::from_original(valid.clone(), original.origin.clone()).is_ok());
+    for changed in [
+        valid.replacen(
+            /*from*/ "\"cutoff_sequence\":2",
+            /*to*/ "\"unknown_credit\":true,\"cutoff_sequence\":2",
+            /*count*/ 1,
+        ),
+        valid.replacen(
+            /*from*/ "\"cutoff_sequence\":2",
+            /*to*/ "\"cutoff_sequence\":2,\"cutoff_sequence\":2",
+            /*count*/ 1,
+        ),
+        valid.replacen(
+            /*from*/ "\"action_id\":\"credit.row\"",
+            /*to*/ "\"unknown_row\":true,\"action_id\":\"credit.row\"",
+            /*count*/ 1,
+        ),
+        valid.replacen(
+            /*from*/ "\"signed_drive_q24\":[0,0]",
+            /*to*/ "\"signed_drive_q24\":[0]",
+            /*count*/ 1,
+        ),
+        valid.replacen(
+            /*from*/ "\"split\":\"training\"",
+            /*to*/ "\"split\":\"other\"",
+            /*count*/ 1,
+        ),
+        valid.replacen(
+            /*from*/ "\"global_training_count\":1,",
+            /*to*/ "",
+            /*count*/ 1,
+        ),
+    ] {
+        assert_ne!(changed, valid);
+        assert!(ObjectiveSenderRequest::from_original(changed, original.origin.clone()).is_err());
+    }
 }

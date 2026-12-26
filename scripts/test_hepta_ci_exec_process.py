@@ -209,6 +209,73 @@ os._exit({exit_code})
         self.assertEqual(self.log.read_bytes(), b"cannot waive cleanup\n")
 
 
+class BoundedCleanupStateTests(unittest.TestCase):
+    """Controlled process states only: no child or real group signal is used."""
+
+    def cleanup_failure(self, signal_error, reap_error):
+        events = []
+        child = Mock()
+        child.pid = 4242
+        child.returncode = None
+        child.stdout.fileno.return_value = 123
+
+        def signal_group(pid, sig):
+            self.assertEqual((pid, sig), (child.pid, signal.SIGKILL))
+            events.append("signal")
+            if signal_error is not None:
+                raise signal_error
+
+        def reap(*, timeout):
+            self.assertEqual(timeout, 1.0)
+            events.append("reap")
+            if reap_error is not None:
+                raise reap_error
+            child.returncode = 0
+            return 0
+
+        child.wait.side_effect = reap
+        with tempfile.TemporaryDirectory() as temporary:
+            log = Path(temporary) / "controlled.log"
+            with (
+                patch.object(executor.subprocess, "Popen", return_value=child),
+                patch.object(executor.os, "set_blocking"),
+                patch.object(executor.selectors, "DefaultSelector"),
+                patch.object(executor.os, "killpg", side_effect=signal_group),
+                patch.object(
+                    executor, "_darwin_only_exited_leader", return_value=False
+                ),
+                patch.object(executor.time, "monotonic", side_effect=[0.0, 1.0]),
+                patch.object(executor.os, "fsync", wraps=os.fsync) as sync,
+            ):
+                with self.assertRaises(type(signal_error or reap_error)) as raised:
+                    executor.execute_logged(
+                        ["controlled-child"], log, timeout_seconds=0.5
+                    )
+            self.assertEqual(events, ["signal", "reap"])
+            child.poll.assert_not_called()
+            child.stdout.close.assert_called_once()
+            sync.assert_called_once()
+            self.assertEqual(log.read_bytes(), b"")
+        return raised.exception
+
+    def test_denial_remains_primary_when_live_leader_reap_times_out(self):
+        denial = PermissionError("controlled group refusal")
+        timeout = subprocess.TimeoutExpired(["controlled-child"], 1.0)
+        error = self.cleanup_failure(denial, timeout)
+        self.assertIs(error, denial)
+        self.assertIs(error.__cause__, timeout)
+
+    def test_successful_signal_does_not_waive_incomplete_reaping(self):
+        timeout = subprocess.TimeoutExpired(["controlled-child"], 1.0)
+        error = self.cleanup_failure(None, timeout)
+        self.assertIs(error, timeout)
+
+    def test_denial_remains_failure_after_completed_reaping(self):
+        denial = PermissionError("controlled group refusal")
+        error = self.cleanup_failure(denial, None)
+        self.assertIs(error, denial)
+
+
 class DarwinOwnedExitDecisionTests(unittest.TestCase):
     def setUp(self):
         self.child = subprocess.Popen(

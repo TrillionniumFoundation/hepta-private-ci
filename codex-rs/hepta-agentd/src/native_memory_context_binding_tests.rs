@@ -130,7 +130,7 @@ async fn proof_replacement_refuses_before_source_admission_and_decoder() {
         },
         proof: proof("run:one", b"incarnation one"),
     };
-    let owner = AgentdNativeMemoryShadowOwner::open(
+    let owner = super::tests::open_managed(
         binding(&f),
         files(f.temp.path(), NativeMemoryShadowStartV1::Bootstrap),
         profile(&f.config),

@@ -55,6 +55,8 @@ async fn pretrained_current_factory_executes_one_exact_decoder_and_fences_delive
         .registration
         .attach(&f.current.objective.state, Arc::clone(&f.writer), &runtime)
         .unwrap();
+    let _tasks = super::current_tests::managed_tasks(&f.registration, &runtime)
+        .expect("required native factory worker");
     let host = f.registration.host().unwrap();
     let mut query = f
         .current

@@ -10,7 +10,10 @@ use codex_hepta_memory::MemoryCellKeyV1;
 use codex_hepta_memory::MemoryCellQueryV1;
 use codex_hepta_memory::MemoryCellSourceClaimV1;
 use codex_hepta_ndu::NduAuthenticatedOwnerV1;
+use tokio::sync::oneshot;
 use tokio_util::sync::CancellationToken;
+
+use crate::native_memory_factory_lifecycle::NativeMemoryFactoryLifecycle;
 use tokio_util::sync::DropGuard;
 
 use crate::AgentdNativeMemoryCell;
@@ -40,6 +43,7 @@ pub struct AgentdNativeMemoryRegistrationV1 {
 pub struct AgentdNativeMemoryHostV1 {
     context: Arc<AgentdNativeMemoryContextHostV1>,
     writer: Arc<AgentdProductionWriterHost>,
+    pub(crate) lifecycle: Arc<NativeMemoryFactoryLifecycle>,
 }
 
 /// One source and pinned decoder supplied by the embedding host. The factory
@@ -74,6 +78,15 @@ impl AgentdNativeMemoryRegistrationV1 {
         Ok(Arc::clone(host))
     }
 
+    // Internal lifecycle access remains available after cancellation so the
+    // daemon can require a real owner acknowledgement after RuntimeTasks exits.
+    pub(crate) fn lifecycle(&self) -> Result<Arc<NativeMemoryFactoryLifecycle>, NativeMemoryError> {
+        self.host
+            .get()
+            .map(|host| Arc::clone(&host.lifecycle))
+            .ok_or_else(|| reject("native memory runtime is not installed"))
+    }
+
     /// The returned guard belongs to the daemon's run future, not to an external
     /// handle. Dropping or cancelling that runtime closes every factory child.
     pub(crate) fn attach(
@@ -102,8 +115,13 @@ impl AgentdNativeMemoryRegistrationV1 {
             Arc::clone(&self.clock),
             cancellation,
         )?;
+        let lifecycle = NativeMemoryFactoryLifecycle::new(context.cancellation.clone());
         self.host
-            .set(Arc::new(AgentdNativeMemoryHostV1 { context, writer }))
+            .set(Arc::new(AgentdNativeMemoryHostV1 {
+                context,
+                writer,
+                lifecycle,
+            }))
             .map_err(|_| reject("native memory registration was already installed"))?;
         Ok(lifetime)
     }
@@ -139,23 +157,57 @@ impl AgentdNativeMemoryHostV1 {
                 "prepared read or source key differs from the live factory",
             ));
         }
+        let mut permit = self.lifecycle.acquire_enrollment()?;
         let query = prepared.query().clone();
-        let context = prepared.authorize(signed_grant)?;
-        let cancellation = self.context.cancellation.child_token();
-        let pending = cancellation.clone().drop_guard();
-        let cell = AgentdNativeMemoryCell::from_registered_source(
-            self.writer.writer(),
-            source,
-            &query,
-            cancellation,
-        )
-        .await?;
-        let owner = cell.open_shadow(files, profile, context, &query).await?;
-        if self.context.cancellation.is_cancelled() {
-            return Err(reject("native memory runtime closed during enrollment"));
-        }
-        pending.disarm();
-        Ok(owner)
+        let host_context = Arc::clone(&self.context);
+        let writer = Arc::clone(&self.writer);
+        let lifecycle = Arc::clone(&self.lifecycle);
+        let signed_grant = signed_grant.clone();
+        let (sender, receiver) = oneshot::channel();
+        permit.begin_admission();
+        self.lifecycle.submit_enrollment(permit, async move {
+            let result = async {
+                let context = prepared.authorize(&signed_grant)?;
+                let cancellation = host_context.cancellation.child_token();
+                let pending = cancellation.clone().drop_guard();
+                let cell = AgentdNativeMemoryCell::from_registered_source(
+                    writer.writer(),
+                    source,
+                    &query,
+                    cancellation,
+                )
+                .await?;
+                let owner = cell.open_shadow(files, profile, context, &query).await?;
+                if host_context.cancellation.is_cancelled() {
+                    return Err(reject("native memory runtime closed during enrollment"));
+                }
+                lifecycle.register_owner(owner.clone())?;
+                pending.disarm();
+                Ok(owner)
+            }
+            .await;
+            let unknown = matches!(
+                &result,
+                Err(NativeMemoryError::Indeterminate(_))
+                    | Err(NativeMemoryError::Model(
+                        codex_hepta_neuron::NeuronModelError::Indeterminate
+                    ))
+            );
+            let _ = sender.send(result);
+            if unknown {
+                Err(crate::AgentdError::Protocol(
+                    "native Memory enrollment did not reach a confirmed terminal outcome"
+                        .to_string(),
+                ))
+            } else {
+                Ok(())
+            }
+        })?;
+        receiver.await.map_err(|error| {
+            NativeMemoryError::Indeterminate(format!(
+                "native Memory enrollment result was not delivered: {error}"
+            ))
+        })?
     }
 }
 

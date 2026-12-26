@@ -273,6 +273,8 @@ def execute_logged(
     success. This owner must be its direct child's sole reaper. Escaped sessions
     require an external sandbox and are not claimed to be terminated. Signals,
     scheduling, reaping and filesystem I/O are not hard real-time guarantees.
+    Reaping has a separate one-second grace. Denied or incomplete cleanup
+    raises instead of returning a successful execution record.
     """
     if (
         not command
@@ -372,6 +374,7 @@ def execute_logged(
             # Never poll/wait before the final group signal. A successful leader
             # may leave descendants that closed the pipe but still mutate source
             # or consume resources after a supposedly completed observation.
+            signal_error = None
             try:
                 try:
                     os.killpg(process.pid, signal.SIGKILL)
@@ -380,9 +383,21 @@ def execute_logged(
                 except PermissionError:
                     if not _darwin_only_exited_leader(process):
                         raise
+            except BaseException as error:
+                signal_error = error
             finally:
                 try:
-                    process.wait()
+                    try:
+                        # A denied signal does not establish child exit. Bound
+                        # reaping separately from the command deadline, even
+                        # after SIGKILL; incomplete cleanup cannot pass.
+                        process.wait(timeout=1.0)
+                    except BaseException as reap_error:
+                        if signal_error is not None:
+                            raise signal_error from reap_error
+                        raise
+                    if signal_error is not None:
+                        raise signal_error
                 finally:
                     process.stdout.close()
                     stream.flush()

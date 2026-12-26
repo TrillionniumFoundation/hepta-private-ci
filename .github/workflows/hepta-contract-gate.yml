@@ -21,15 +21,29 @@ jobs:
     name: Validate canonical branch and contract metadata
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Retain source-head validation and the original prospective-merge validation.
+        checkout: ${{ fromJSON(github.event_name == 'pull_request' && '["source","merge"]' || '["source"]') }}
     env:
-      CHECKOUT_EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      CHECKOUT_EXPECTED_SHA: ${{ matrix.checkout == 'source' && github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ env.CHECKOUT_EXPECTED_SHA }}
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
+      - name: Fetch exact contract qualification history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$CHECKOUT_EXPECTED_SHA"
+          python3 scripts/hepta_ci_history.py --full-history --with-blobs --commit "$CHECKOUT_EXPECTED_SHA"
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$CHECKOUT_EXPECTED_SHA"
       - name: Validate branch policy
         shell: bash
         run: |

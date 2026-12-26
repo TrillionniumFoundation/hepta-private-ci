@@ -10,9 +10,9 @@ use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
 use tokio::io::AsyncReadExt;
 
+use super::super::execute;
 use super::communicate;
 use super::custody::ProcessCustody;
-use super::execute;
 use super::pipes::Pipes;
 
 fn worker_fixture(

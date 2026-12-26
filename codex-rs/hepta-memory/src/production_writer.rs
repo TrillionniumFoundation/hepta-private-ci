@@ -210,8 +210,11 @@ mod notes_read_fence;
 
 #[path = "production_reconciliation_cursor.rs"]
 mod reconciliation_cursor;
+pub(crate) use reconciliation_cursor::ReconciliationCursor;
 #[path = "production_terminal_journal.rs"]
 mod terminal_journal;
+pub(crate) use terminal_journal::committed_terminal_observation_for_binding;
+pub(crate) use terminal_journal::is_typed_terminal_observation;
 
 use terminal_journal::TerminalObservation;
 
@@ -1170,6 +1173,22 @@ impl ProductionDurableWriter {
     where
         T: FinalUseProductionOutboxTarget + ?Sized,
     {
+        self.reconcile_target_batch_with_cursor_and_notes_retirement(
+            target, limit, cursor, /*notes_retirement_operation*/ None,
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_target_batch_with_cursor_and_notes_retirement<T>(
+        &self,
+        target: &T,
+        limit: usize,
+        cursor: &reconciliation_cursor::ReconciliationCursor,
+        notes_retirement_operation: Option<&str>,
+    ) -> Result<usize, ProductionWriterError>
+    where
+        T: FinalUseProductionOutboxTarget + ?Sized,
+    {
         if target.destination_id() == crate::HOS2_DESTINATION_V1 {
             return self
                 .reconcile_hos2_target_batch(target, limit, cursor)
@@ -1265,8 +1284,14 @@ impl ProductionDurableWriter {
                 ProductionTerminalObservation::Unavailable { .. } => {}
             }
         }
-        // Failure retains source terminality and permits a later exact ACK.
-        let _ = self.retry_notes_retirement(target).await;
+        // A failed ACK retains the durable source terminal result for a later retry.
+        // Explicit old-Notes recovery attempts only its selected receipt once;
+        // ordinary targets keep the existing destination-latest selection.
+        if let Some(operation_id) = notes_retirement_operation {
+            let _ = self.retire_notes_receipt(target, operation_id).await;
+        } else {
+            let _ = self.retry_notes_retirement(target).await;
+        }
         let _ = self.retry_calculator_retirement(target).await;
         Ok(reconciled)
     }

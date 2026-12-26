@@ -20,6 +20,7 @@ use codex_hepta_types::StableId;
 use serde::Serialize;
 
 use crate::native_memory_process;
+use crate::native_memory_process::NativeMemoryProcessTerminal;
 use crate::native_memory_tick_binding::NativeTickBindingV1;
 use crate::native_memory_types::*;
 
@@ -33,6 +34,7 @@ pub(crate) struct NativeMemoryModelPort {
     execution: Option<NativeMemoryExecutionV1>,
     attempted: bool,
     failure: Option<String>,
+    terminal: NativeMemoryProcessTerminal,
     dispatches: Arc<AtomicU64>,
     cancellation: tokio_util::sync::CancellationToken,
 }
@@ -94,6 +96,7 @@ impl NativeMemoryModelPort {
             execution: None,
             attempted: false,
             failure: None,
+            terminal: NativeMemoryProcessTerminal::NotStarted,
             dispatches,
             cancellation,
         })
@@ -131,6 +134,9 @@ impl NativeMemoryModelPort {
     pub(crate) fn failure(&self) -> Option<&str> {
         self.failure.as_deref()
     }
+    pub(crate) fn terminal_certainty(&self) -> NativeMemoryProcessTerminal {
+        self.terminal
+    }
     pub(crate) fn take_execution(&mut self) -> Result<NativeMemoryExecutionV1, NativeMemoryError> {
         self.execution
             .take()
@@ -139,6 +145,33 @@ impl NativeMemoryModelPort {
 }
 
 impl NativeMemoryModelPort {
+    fn worker_request<'a>(
+        &'a self,
+        request: &'a NeuronModelRequestV1,
+        question: &'a str,
+    ) -> WorkerRequest<'a> {
+        WorkerRequest {
+            schema: if self.tick_binding.is_some() {
+                "hepta.memory-cell.native-request.v2"
+            } else {
+                "hepta.memory-cell.native-request.v1"
+            },
+            repo: &self.config.repo,
+            model: &self.config.model,
+            checkpoint: &self.config.checkpoint,
+            scope: &self.config.scope,
+            source_root: self.admission.binding().source_content_sha256.as_str(),
+            rank: self.config.rank,
+            seed: self.config.seed,
+            pins: &self.config.pins,
+            question,
+            query_digest: self.admission.binding().query_digest.to_string(),
+            source_binding_digest: self.admission.binding().binding_digest.to_string(),
+            neuron_request: request.into(),
+            tick_binding: self.tick_binding.as_ref(),
+        }
+    }
+
     fn execute_checked(
         &mut self,
         request: &NeuronModelRequestV1,
@@ -162,26 +195,7 @@ impl NativeMemoryModelPort {
             .key
             .question()
             .map_err(|e| reject(e.to_string()))?;
-        let wire = WorkerRequest {
-            schema: if self.tick_binding.is_some() {
-                "hepta.memory-cell.native-request.v2"
-            } else {
-                "hepta.memory-cell.native-request.v1"
-            },
-            repo: &self.config.repo,
-            model: &self.config.model,
-            checkpoint: &self.config.checkpoint,
-            scope: &self.config.scope,
-            source_root: self.admission.binding().source_content_sha256.as_str(),
-            rank: self.config.rank,
-            seed: self.config.seed,
-            pins: &self.config.pins,
-            question: &question,
-            query_digest: self.admission.binding().query_digest.to_string(),
-            source_binding_digest: self.admission.binding().binding_digest.to_string(),
-            neuron_request: request.into(),
-            tick_binding: self.tick_binding.as_ref(),
-        };
+        let wire = self.worker_request(request, &question);
         let input = serde_json::to_vec(&wire).map_err(|e| reject(e.to_string()))?;
         let request_digest = Digest32::of_bytes(&input).to_string();
         // Reject an already stale context before setup, then retain the spent
@@ -197,7 +211,12 @@ impl NativeMemoryModelPort {
                 }
                 self.dispatches.fetch_add(1, Ordering::SeqCst);
                 Ok(())
+            })
+            .map_err(|error| {
+                self.terminal = error.terminal;
+                error.message
             })?;
+        self.terminal = NativeMemoryProcessTerminal::Joined;
         let execution: NativeMemoryExecutionV1 =
             serde_json::from_slice(&output).map_err(|e| reject(e.to_string()))?;
         verify_execution(&self.config, &self.admission, &request_digest, &execution)
@@ -312,7 +331,11 @@ impl NativeMemoryModelPort {
         self.execute_checked(request, current_guard)
             .map_err(|error| {
                 self.failure = Some(error);
-                NeuronModelError::Rejected
+                match self.terminal {
+                    NativeMemoryProcessTerminal::Unconfirmed => NeuronModelError::Indeterminate,
+                    NativeMemoryProcessTerminal::NotStarted
+                    | NativeMemoryProcessTerminal::Joined => NeuronModelError::Rejected,
+                }
             })
     }
 }
@@ -339,3 +362,7 @@ mod tests;
 #[cfg(test)]
 #[path = "native_memory_tick_binding_tests.rs"]
 mod tick_binding_tests;
+
+#[cfg(test)]
+#[path = "native_memory_tick_interop_positive_tests.rs"]
+mod tick_interop_positive_tests;

@@ -832,3 +832,6 @@ mod original_commit_fences;
 #[cfg(feature = "qualification-owned-file-read")]
 #[path = "native_usage_tests.rs"]
 mod usage;
+
+#[path = "native_growth_tests.rs"]
+mod growth;

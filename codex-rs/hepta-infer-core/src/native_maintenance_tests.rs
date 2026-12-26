@@ -423,3 +423,6 @@ pub(super) fn fill_admissible_bytes(control: &mut DurableInferenceControl) {
         control.journal_bytes
     );
 }
+
+#[path = "native_checkpoint_reference_validation_tests.rs"]
+mod reference_validation;

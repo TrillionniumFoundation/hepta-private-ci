@@ -9,6 +9,7 @@
 use std::collections::BTreeMap;
 use std::fmt;
 use std::sync::Arc;
+use std::sync::atomic::AtomicUsize;
 use std::time::Duration;
 
 #[cfg(target_os = "linux")]
@@ -57,6 +58,11 @@ mod protected_host;
 
 #[path = "production_writer_reconcile.rs"]
 mod reconcile;
+
+#[path = "production_writer_lifecycle.rs"]
+mod lifecycle;
+#[path = "production_writer_recovery.rs"]
+mod recovery;
 
 #[cfg(target_os = "linux")]
 #[path = "production_terminal_owner.rs"]
@@ -285,6 +291,9 @@ pub struct AgentdProductionWriterHost {
     cognitive_runtime: codex_hepta_memory::CognitiveRuntime,
     mutation: Option<Arc<ProductionCognitiveMutationCapability>>,
     recovered_source_anchor: Option<CognitiveRecoveryAnchor>,
+    // Shared by host clones so one unresolved destination cannot monopolize
+    // every bounded observation pass.
+    reconcile_cursor: Arc<AtomicUsize>,
     #[cfg(target_os = "linux")]
     terminal_owner_claimed: Arc<std::sync::atomic::AtomicBool>,
 }
@@ -346,6 +355,7 @@ impl AgentdProductionWriterHost {
     ) -> Result<Self, AgentdError> {
         let lease_id = lease_id.into();
         let spawn_generation = config.identity().spawn_generation;
+        let verifier = config.retain_production_verifier(verifier);
         verifier
             .verify_sender_process_binding(
                 &authority,
@@ -388,46 +398,57 @@ impl AgentdProductionWriterHost {
     ) -> Result<Self, AgentdError> {
         let spawn_generation = config.identity().spawn_generation;
         let verifier = config.retain_production_verifier(verifier);
-        // Retain the actual recovered cut before acquiring the writer lease.
-        let recovered_source_anchor = store.recovery_anchor().await.map_err(|error| {
-            AgentdError::Protocol(format!("observe recovered cognitive store: {error}"))
-        })?;
-        let runtime_store = store.clone();
-        let writer = Arc::new(
-            ProductionDurableWriter::open_with_live_verifier(
-                store,
-                authority,
-                Arc::clone(&verifier),
-                lease_id,
-                lease_generation,
-            )
-            .await?,
-        );
-        verifier
-            .verify_sender_process_binding(
-                writer.authority(),
-                writer.owner_agent_id(),
-                writer.lease_id(),
-                writer.generation(),
+        let close_on_error = store.clone();
+        let result = async {
+            // Retain the actual recovered cut before acquiring the writer lease.
+            let recovered_source_anchor = store.recovery_anchor().await.map_err(|error| {
+                AgentdError::Protocol(format!("observe recovered cognitive store: {error}"))
+            })?;
+            let runtime_store = store.clone();
+            let writer = Arc::new(
+                ProductionDurableWriter::open_with_live_verifier(
+                    store,
+                    authority,
+                    Arc::clone(&verifier),
+                    lease_id,
+                    lease_generation,
+                )
+                .await?,
+            );
+            verifier
+                .verify_sender_process_binding(
+                    writer.authority(),
+                    writer.owner_agent_id(),
+                    writer.lease_id(),
+                    writer.generation(),
+                    spawn_generation,
+                )
+                .map_err(AgentdError::GenerationFenced)?;
+            let mutation = Arc::new(writer.cognitive_mutation_capability()?);
+            Ok(Self {
                 spawn_generation,
-            )
-            .map_err(AgentdError::GenerationFenced)?;
-        let mutation = Arc::new(writer.cognitive_mutation_capability()?);
-        Ok(Self {
-            spawn_generation,
-            writer,
-            cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
-                runtime_store,
-            )),
-            mutation: Some(mutation),
-            recovered_source_anchor: Some(recovered_source_anchor),
-            #[cfg(target_os = "linux")]
-            terminal_owner_claimed: Arc::new(std::sync::atomic::AtomicBool::default()),
-            dispatchers: BTreeMap::new(),
-            grants: None,
-            previous_notes: None,
-            previous_calculator: None,
-        })
+                writer,
+                cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
+                    runtime_store,
+                )),
+                mutation: Some(mutation),
+                recovered_source_anchor: Some(recovered_source_anchor),
+                #[cfg(target_os = "linux")]
+                terminal_owner_claimed: Arc::new(std::sync::atomic::AtomicBool::default()),
+                dispatchers: BTreeMap::new(),
+                grants: None,
+                previous_notes: None,
+                previous_calculator: None,
+                reconcile_cursor: Arc::new(AtomicUsize::new(/*v*/ 0)),
+            })
+        }
+        .await;
+        if result.is_err() {
+            // Keep the retained verifier and original Registry File alive
+            // until the same recovered pool acknowledges its actual close.
+            close_on_error.close().await;
+        }
+        result
     }
 
     /// Qualification-only compatibility seam around an already-open store.
@@ -456,6 +477,7 @@ impl AgentdProductionWriterHost {
             grants: None,
             previous_notes: None,
             previous_calculator: None,
+            reconcile_cursor: Arc::new(AtomicUsize::new(/*v*/ 0)),
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
                 runtime_store,
             )),

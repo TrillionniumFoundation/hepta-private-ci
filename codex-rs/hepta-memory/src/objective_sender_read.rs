@@ -56,11 +56,15 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             .begin()
             .await
             .map_err(unavailable)?;
+        self.writer
+            .sender_observation_transaction(&mut transaction)
+            .await?;
         let requests =
             store::retained_owner_requests(&mut transaction, self.writer.owner_agent_id()).await?;
         transaction.rollback().await.map_err(unavailable)?;
         self.verify_process_binding()?;
-        self.writer.verify_authority().await?;
+        self.writer.sender_observation_authority().await?;
+        self.verify_process_binding()?;
         Ok(requests)
     }
 
@@ -82,6 +86,9 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             .begin()
             .await
             .map_err(unavailable)?;
+        self.writer
+            .sender_observation_transaction(&mut transaction)
+            .await?;
         store::require_request(&mut transaction, &request).await?;
         transaction.rollback().await.map_err(unavailable)?;
         self.verify_process_binding()?;
@@ -118,6 +125,9 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             .begin()
             .await
             .map_err(unavailable)?;
+        self.writer
+            .sender_observation_transaction(&mut transaction)
+            .await?;
         let mut requests =
             store::retained_page(&mut transaction, self.writer.owner_agent_id(), &after).await?;
         let next = if requests.len() > 16 {
@@ -179,6 +189,9 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             .begin()
             .await
             .map_err(unavailable)?;
+        self.writer
+            .sender_observation_transaction(&mut transaction)
+            .await?;
         let request =
             store::retained_request_for_run(&mut transaction, self.writer.owner_agent_id(), run_id)
                 .await?;
@@ -201,6 +214,9 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             .begin()
             .await
             .map_err(unavailable)?;
+        self.writer
+            .sender_observation_transaction(&mut transaction)
+            .await?;
         store::require_request(&mut transaction, &ticket.request).await?;
         let snapshot = store::snapshot(&mut transaction, &ticket.request).await?;
         transaction.rollback().await.map_err(unavailable)?;

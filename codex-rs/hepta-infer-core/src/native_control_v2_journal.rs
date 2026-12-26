@@ -397,7 +397,12 @@ impl NativeJournal {
             if id != &record.request.request_id {
                 return Err(Error::CorruptJournal("native checkpoint request key"));
             }
-            validate_checkpoint_record(record)?;
+            checkpoint::validate_checkpoint_record(
+                record,
+                checkpoint
+                    .maximum_in_flight
+                    .ok_or(Error::CorruptJournal("native checkpoint limit"))?,
+            )?;
             if record.state != NativeReservationState::Released {
                 in_flight_count = in_flight_count
                     .checked_add(1)
@@ -434,7 +439,12 @@ impl NativeJournal {
             {
                 return Err(Error::CorruptJournal("native NDU checkpoint owner binding"));
             }
-            validate_checkpoint_record(owner)?;
+            checkpoint::validate_checkpoint_record(
+                owner,
+                checkpoint
+                    .maximum_in_flight
+                    .ok_or(Error::CorruptJournal("native checkpoint limit"))?,
+            )?;
             ndu_evidence::require_dispatch(owner)?;
             ndu_evidence::validate_body(&saved.evidence)?;
             if saved.evidence.owner_record_digest

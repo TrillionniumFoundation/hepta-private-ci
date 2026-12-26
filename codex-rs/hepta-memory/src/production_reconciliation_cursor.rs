@@ -26,7 +26,7 @@ struct Scope {
 }
 
 #[derive(Default)]
-pub(super) struct ReconciliationCursor {
+pub(crate) struct ReconciliationCursor {
     scope: Mutex<Arc<Option<Scope>>>,
 }
 

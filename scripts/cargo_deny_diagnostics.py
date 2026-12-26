@@ -21,7 +21,7 @@ import urllib.request
 
 
 VERSION = "0.19.0"
-RUST_VERSION = "1.96.0"
+RUST_VERSION = "1.99.0"
 ARCHIVE_SHA256 = "0e8c2aa59128612c90d9e09c02204e912f29a5b8d9a64671b94608cbe09e064f"
 ARCHIVE_URL = (
     "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.0/"
@@ -35,6 +35,7 @@ ARGUMENTS = [
     "--locked",
     "--all-features",
     "check",
+    "--hide-inclusion-graph",
     "--config",
     "./codex-rs/deny.toml",
 ]

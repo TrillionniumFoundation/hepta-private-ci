@@ -197,6 +197,8 @@ pub struct NativeMemoryExecutionV1 {
 
 #[derive(Debug, thiserror::Error)]
 pub enum NativeMemoryError {
+    #[error("native memory terminal outcome is indeterminate: {0}")]
+    Indeterminate(String),
     #[error("native memory rejected: {0}")]
     Rejected(String),
     #[error(transparent)]

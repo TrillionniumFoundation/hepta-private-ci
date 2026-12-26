@@ -25,13 +25,15 @@ use pipes::Pipes;
 
 use codex_hepta_types::Digest32;
 
+use super::NativeMemoryProcessTerminal;
 use crate::native_memory_types::NativeMemoryModelConfigV1;
 
-pub(crate) fn execute(
+pub(super) fn execute_tracked(
     config: &NativeMemoryModelConfigV1,
     input: Vec<u8>,
     cancellation: &tokio_util::sync::CancellationToken,
     before_spawn: impl FnOnce() -> Result<(), String>,
+    terminal: &mut NativeMemoryProcessTerminal,
 ) -> Result<Vec<u8>, String> {
     let worker = config
         .repo
@@ -94,6 +96,7 @@ pub(crate) fn execute(
     if Instant::now() >= deadline {
         return Err("worker deadline expired before spawn".to_string());
     }
+    *terminal = NativeMemoryProcessTerminal::Unconfirmed;
     let pid = custody.spawn(&mut command)?;
     // Command owns its original Stdio handles. Close those parent copies now;
     // only the real child and its descendants may retain the child endpoints.
@@ -113,6 +116,12 @@ pub(crate) fn execute(
     }
     if let Some(error) = cleanup.error {
         io.failure.get_or_insert(error);
+    }
+    // All parent pipe handles have been closed by communicate. Only an
+    // observed exit of this retained child, with no outstanding custody,
+    // supplies terminal certainty; a timeout or kill request never does.
+    if io.status.is_some() && !cleanup.pending && !custody.wait_failed {
+        *terminal = NativeMemoryProcessTerminal::Joined;
     }
     let output = io.output;
     let errors = io.errors;

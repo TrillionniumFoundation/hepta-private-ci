@@ -1,5 +1,7 @@
 //! Original-owner Objective request retention. No effect outbox or second owner.
 
+use super::PRODUCTION_DURABLE_WRITER_JOURNAL_MODE;
+use super::PRODUCTION_DURABLE_WRITER_SYNCHRONOUS_FULL;
 use super::ProductionDurableWriter;
 use super::ProductionWriterError;
 use crate::CognitiveRecoveryAnchor;
@@ -197,6 +199,52 @@ impl ProductionDurableWriter {
         Ok(sender)
     }
 
+    // Read the same durable owner and complete current lease chains without a
+    // coordinated writer checkout. This never publishes Dirty or rearms a
+    // fenced generation; only mutation entry points require an open gate.
+    async fn sender_observation_authority(&self) -> Result<(), ProductionWriterError> {
+        self.sender_live_check()?;
+        let mut transaction = self
+            .store
+            .observation_pool()
+            .begin()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        self.sender_observation_transaction(&mut transaction)
+            .await?;
+        transaction
+            .rollback()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        self.sender_live_check()
+    }
+
+    async fn sender_observation_transaction(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+    ) -> Result<(), ProductionWriterError> {
+        self.sender_live_check()?;
+        let journal_mode: String = sqlx::query_scalar("PRAGMA journal_mode")
+            .fetch_one(&mut **transaction)
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        let synchronous: i64 = sqlx::query_scalar("PRAGMA synchronous")
+            .fetch_one(&mut **transaction)
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        if !journal_mode.eq_ignore_ascii_case(PRODUCTION_DURABLE_WRITER_JOURNAL_MODE)
+            || synchronous != PRODUCTION_DURABLE_WRITER_SYNCHRONOUS_FULL
+        {
+            return Err(ProductionWriterError::Durability(format!(
+                "required journal_mode=WAL and synchronous=FULL, observed mode={journal_mode:?} synchronous={synchronous}"
+            )));
+        }
+        self.lease
+            .verify_current_in_transaction(transaction)
+            .await?;
+        self.sender_live_check()
+    }
+
     fn sender_live_check(&self) -> Result<(), ProductionWriterError> {
         Sha256Digest::parse(self.authority.grant_digest.as_str()).map_err(|_| {
             ProductionWriterError::Invalid(
@@ -219,6 +267,10 @@ impl ProductionDurableWriter {
         let lease = self
             .lease
             .require_current_transaction(transaction)
+            .await
+            .map_err(ProductionWriterError::from)?;
+        self.lease
+            .verify_current_in_transaction(transaction)
             .await
             .map_err(ProductionWriterError::from)?;
         self.sender_live_check()?;
@@ -352,7 +404,13 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             .compare_exchange(UNUSED, STARTED, Ordering::SeqCst, Ordering::SeqCst)
             .map_err(|_| ObjectiveSenderError::SendPermissionUnavailable)?;
         self.writer.verify_current_authority().await?;
+        self.writer.sender_observation_authority().await?;
         self.verify_process_binding()?;
+        self.writer
+            .store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)?;
         Ok(())
     }
 
@@ -588,3 +646,15 @@ mod generation_tests;
 #[cfg(test)]
 #[path = "objective_sender_gate_tests.rs"]
 mod gate_tests;
+
+#[cfg(test)]
+#[path = "objective_sender_retained_read_tests.rs"]
+mod retained_read_tests;
+
+#[cfg(test)]
+#[path = "objective_sender_send_boundary_tests.rs"]
+mod send_boundary_tests;
+
+#[cfg(test)]
+#[path = "objective_sender_owner_snapshot_tests.rs"]
+mod owner_snapshot_tests;

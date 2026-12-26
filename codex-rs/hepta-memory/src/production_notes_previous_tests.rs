@@ -170,6 +170,16 @@ async fn notes_explicit_previous_source_reopens_and_retires_without_discovery() 
     assert_eq!(channel.acknowledgements.load(Ordering::SeqCst), 2);
     let events: Vec<String> = sqlx::query_scalar("SELECT payload_json FROM cognitive_local_events WHERE occurrence_key = ? AND event_kind = 'reconcile_committed'")
         .bind(&operation).fetch_all(&reopened.pool).await?;
+    let retained_request = writer
+        .reconciliation_request(&operation, recovery.destination_id())
+        .await?;
+    let events = events
+        .into_iter()
+        .map(|payload| {
+            terminal_journal::committed_terminal_observation(&retained_request, &payload)
+                .map(|retained| retained.receipt)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
     assert_eq!(events, vec![channel.receipt.clone()]);
     Ok(())
 }
@@ -321,6 +331,16 @@ async fn notes_objective_previous_receipt_recovers_original_owner_and_retires_wi
     );
     assert_eq!(channel.acknowledgements.load(Ordering::SeqCst), 2);
     let events: Vec<String> = sqlx::query_scalar("SELECT payload_json FROM cognitive_local_events WHERE occurrence_key = ? AND event_kind = 'reconcile_committed'").bind(&operation).fetch_all(&reopened_store.pool).await?;
+    let retained_request = writer
+        .reconciliation_request(&operation, recovery.destination_id())
+        .await?;
+    let events = events
+        .into_iter()
+        .map(|payload| {
+            terminal_journal::committed_terminal_observation(&retained_request, &payload)
+                .map(|retained| retained.receipt)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
     assert_eq!(events, vec![channel.receipt.clone()]);
     Ok(())
 }
@@ -407,5 +427,126 @@ async fn notes_objective_previous_receipt_refuses_mismatched_discovery_and_unexe
             .is_none()
     );
     assert_eq!(store.recovery_anchor().await?, anchor);
+    Ok(())
+}
+
+#[tokio::test]
+async fn selected_older_notes_receipt_is_reacknowledged_after_a_later_terminal() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d16")?;
+    let layout = crate::cognitive_test_support::layout(&temp, &owner);
+    let store = CognitiveStore::open(&layout).await?;
+    let writer = ProductionDurableWriter::open_with_live_verifier(
+        store.clone(),
+        source(&owner, /*epoch*/ 1)?,
+        Arc::new(Verifier),
+        LEASE,
+        /*generation*/ 1,
+    )
+    .await?;
+    let (payload, identity, first) = fixture()?;
+    first.lose_first_ack.store(/*val*/ false, Ordering::SeqCst);
+    let operation = prepare(&writer, payload.clone(), &identity).await?;
+    assert_eq!(writer.reconcile_target_batch(&first, /*limit*/ 1).await?, 1);
+    assert_eq!(first.retirements.load(Ordering::SeqCst), 1);
+
+    // A later source terminal does not invalidate the exact older recovery
+    // capability. Application replies here remain explicit fixture evidence.
+    let mut request: Value = serde_json::from_str(&payload)?;
+    request["operation_id"] = json!("later-notes-terminal");
+    request["expected_revision"] = json!(1);
+    request["text"] = json!("later retained Notes text");
+    let later_payload = serde_json::to_string(&request)?;
+    let later = Observer {
+        destination: identity.destination_id(),
+        receipt: serde_json::to_string(&json!({
+            "schema_version":1,"target":identity,"operation_id":"later-notes-terminal",
+            "payload_sha256":Sha256Digest::for_bytes(later_payload.as_bytes()).as_str(),
+            "result":{"status":"applied","previous_revision":1,"revision":2,
+                "text_sha256":Sha256Digest::for_bytes(b"later retained Notes text").as_str()}
+        }))?,
+        observations: AtomicUsize::new(/*v*/ 0),
+        retirements: AtomicUsize::new(/*v*/ 0),
+        lose_first_ack: AtomicBool::new(/*v*/ false),
+    };
+    let later_operation = prepare(&writer, later_payload, &identity).await?;
+    assert_eq!(writer.reconcile_target_batch(&later, /*limit*/ 1).await?, 1);
+    assert_eq!(
+        writer.status(&later_operation).await?,
+        LocalOutcomeState::Committed
+    );
+    let (_, channel) = channel(None)?;
+    let recovery = writer
+        .notes_recovery_target_for_retained_operation(identity, &operation, channel.clone())
+        .await?;
+    let before = store.recovery_anchor().await?;
+    assert_eq!(recovery.reconcile(&writer, /*limit*/ 1).await?, 0);
+    assert_eq!(channel.queries.load(Ordering::SeqCst), 1);
+    assert_eq!(channel.acknowledgements.load(Ordering::SeqCst), 1);
+    assert_eq!(recovery.reconcile(&writer, /*limit*/ 1).await?, 0);
+    assert_eq!(channel.queries.load(Ordering::SeqCst), 2);
+    assert_eq!(channel.acknowledgements.load(Ordering::SeqCst), 2);
+    assert_eq!(
+        writer.status(&operation).await?,
+        LocalOutcomeState::Committed
+    );
+    assert_eq!(store.recovery_anchor().await?, before);
+    assert_eq!(later.observations.load(Ordering::SeqCst), 1);
+    assert_eq!(later.retirements.load(Ordering::SeqCst), 1);
+    drop(recovery);
+    drop(writer);
+    store.close().await;
+    Ok(())
+}
+
+#[tokio::test]
+async fn selected_notes_recovery_progress_survives_an_unavailable_earlier_row() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d17")?;
+    let layout = crate::cognitive_test_support::layout(&temp, &owner);
+    let store = CognitiveStore::open(&layout).await?;
+    let writer = ProductionDurableWriter::open_with_live_verifier(
+        store.clone(),
+        source(&owner, /*epoch*/ 1)?,
+        Arc::new(Verifier),
+        LEASE,
+        /*generation*/ 1,
+    )
+    .await?;
+    let (payload, identity, _) = fixture()?;
+    let mut earlier: Value = serde_json::from_str(&payload)?;
+    earlier["operation_id"] = json!("a-unavailable-notes-operation");
+    let earlier_operation = prepare(&writer, serde_json::to_string(&earlier)?, &identity).await?;
+    let selected = prepare(&writer, payload, &identity).await?;
+    let (_, channel) = channel(None)?;
+    let recovery = writer
+        .notes_recovery_target_for_retained_operation(identity, &selected, channel.clone())
+        .await?;
+
+    // Each real batch is still bounded to one discovery. The selected target
+    // must retain progress when the earlier row belongs to another operation.
+    let before = store.recovery_anchor().await?;
+    assert_eq!(recovery.reconcile(&writer, /*limit*/ 1).await?, 0);
+    assert_eq!(channel.queries.load(Ordering::SeqCst), 0);
+    assert_eq!(store.recovery_anchor().await?, before);
+    assert_eq!(recovery.reconcile(&writer, /*limit*/ 1).await?, 1);
+    assert_eq!(channel.queries.load(Ordering::SeqCst), 2);
+    assert_eq!(channel.acknowledgements.load(Ordering::SeqCst), 1);
+    assert_eq!(
+        writer.status(&selected).await?,
+        LocalOutcomeState::Committed
+    );
+    assert_eq!(
+        writer.status(&earlier_operation).await?,
+        LocalOutcomeState::Indeterminate
+    );
+    let terminal = store.recovery_anchor().await?;
+    assert_eq!(recovery.reconcile(&writer, /*limit*/ 1).await?, 0);
+    assert_eq!(channel.queries.load(Ordering::SeqCst), 3);
+    assert_eq!(channel.acknowledgements.load(Ordering::SeqCst), 2);
+    assert_eq!(store.recovery_anchor().await?, terminal);
+    drop(recovery);
+    drop(writer);
+    store.close().await;
     Ok(())
 }

@@ -345,10 +345,13 @@ async fn run_with_admitted_evidence_store(
             .set(desktop)
             .map_err(|_| AgentdError::Invalid("Desktop Objective already attached".into()))?;
     }
-    if let Some(cell) = native_memory_cell {
-        state.native_memory_cell.set(cell).map_err(|_| {
-            AgentdError::Invalid("native memory owner already attached".to_string())
-        })?;
+    if let Some(cell) = native_memory_cell.as_ref() {
+        state
+            .native_memory_cell
+            .set(Arc::clone(cell))
+            .map_err(|_| {
+                AgentdError::Invalid("native memory owner already attached".to_string())
+            })?;
     }
     let plasticity_runtime =
         crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, plasticity_bootstrap)?;
@@ -619,6 +622,7 @@ async fn run_with_admitted_evidence_store(
     let memory_ready = memory_bootstrap::startup_readiness_gate_v1();
     let cancellation = CancellationToken::new();
     let _native_memory_registration_lifetime = native_memory_registration
+        .as_ref()
         .map(|registration| {
             let writer = production_writer_host.as_ref().ok_or_else(|| {
                 AgentdError::Invalid("native memory recovered writer is unavailable".to_string())
@@ -628,6 +632,22 @@ async fn run_with_admitted_evidence_store(
                 .map_err(|error| AgentdError::Protocol(error.to_string()))
         })
         .transpose()?;
+    let native_memory_factory = native_memory_registration
+        .as_ref()
+        .map(|registration| {
+            registration
+                .lifecycle()
+                .map_err(|error| AgentdError::Protocol(error.to_string()))
+        })
+        .transpose()?;
+    if let Some(factory) = native_memory_factory.as_ref() {
+        state
+            .native_memory_factory
+            .set(Arc::clone(factory))
+            .map_err(|_| {
+                AgentdError::Protocol("native Memory factory already attached".to_string())
+            })?;
+    }
     #[cfg(target_os = "linux")]
     let native_memory_control = native_memory_process_host
         .map(|host| {
@@ -673,6 +693,18 @@ async fn run_with_admitted_evidence_store(
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
     let app_completion = state.app_server_drain_handle();
     let startup: Result<(), AgentdError> = async {
+        if let Some(factory) = native_memory_factory.as_ref() {
+            tasks.spawn_required(
+                "native-memory-factory",
+                factory.prepare_worker(cancellation.clone())?,
+            )?;
+        }
+        if let Some(cell) = native_memory_cell.as_ref() {
+            tasks.spawn_required(
+                "native-memory-owner",
+                cell.lifecycle.prepare_worker(cancellation.clone())?,
+            )?;
+        }
         if let Some(mut bootstrap) = memory_bootstrap {
             bootstrap.preflight(state.as_ref()).await?;
             bootstrap.attach(&mut tasks, memory_ready.clone())?;
@@ -895,7 +927,20 @@ async fn run_with_admitted_evidence_store(
     }
     .await;
     if let Err(error) = startup {
+        if let Some(factory) = native_memory_factory.as_ref() {
+            factory.begin_shutdown();
+        }
+        if let Some(cell) = native_memory_cell.as_ref() {
+            cell.lifecycle.begin_shutdown();
+        }
         tasks.shutdown().await;
+        if let Some(cell) = native_memory_cell.as_ref() {
+            // Preserve the startup failure; no generic task abort supplies an ack.
+            let _ = cell.confirm_shutdown();
+        }
+        if let Some(factory) = native_memory_factory.as_ref() {
+            let _ = factory.require_shutdown_acknowledged();
+        }
         if !app_completion.completed() {
             return Err(AgentdError::Protocol(format!(
                 "embedded App Server cleanup did not complete after startup failure; clean handoff unavailable; original startup error: {error}"
@@ -906,6 +951,12 @@ async fn run_with_admitted_evidence_store(
     if memory_attached {
         if let Err(error) = state.refresh_generation() {
             tasks.shutdown().await;
+            if let Some(cell) = native_memory_cell.as_ref() {
+                let _ = cell.confirm_shutdown();
+            }
+            if let Some(factory) = native_memory_factory.as_ref() {
+                let _ = factory.require_shutdown_acknowledged();
+            }
             return Err(error);
         }
         // Only the fully registered, still-current host releases this gate.
@@ -924,6 +975,12 @@ async fn run_with_admitted_evidence_store(
                 "embedded App Server source capture did not join all owned tasks; clean handoff unavailable".into(),
             ));
         }
+        if let Some(cell) = native_memory_cell.as_ref() {
+            cell.confirm_shutdown()?;
+        }
+        if let Some(factory) = native_memory_factory.as_ref() {
+            factory.require_shutdown_acknowledged()?;
+        }
         let closed = close.close_after_drain(drained)?;
         return capture.capture_after_close(closed).await;
     }
@@ -934,12 +991,19 @@ async fn run_with_admitted_evidence_store(
             drain_runtime(state).await
         })
         .await;
+    // Required task cancellation/abort alone cannot acknowledge owner shutdown.
+    let native_shutdown = native_memory_cell
+        .as_ref()
+        .map_or(Ok(()), |cell| cell.confirm_shutdown());
+    let factory_shutdown = native_memory_factory
+        .as_ref()
+        .map_or(Ok(()), |factory| factory.require_shutdown_acknowledged());
     if !app_completion.completed() {
         return Err(AgentdError::Protocol(format!(
             "embedded App Server shutdown did not join all owned tasks; clean handoff unavailable; original runtime result: {result:?}"
         )));
     }
-    result
+    result.and(native_shutdown).and(factory_shutdown)
 }
 
 fn require_cognitive_retrieval_context_for_mode(
@@ -1168,6 +1232,12 @@ async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> 
 
 pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
     state.mark_draining()?;
+    let native_memory = state.native_memory_cell.get();
+    let native_factory = state.native_memory_factory.get();
+    let native_drained = || {
+        native_memory.is_none_or(|cell| cell.lifecycle.is_drained())
+            && native_factory.is_none_or(|factory| factory.is_drained())
+    };
     let drain_deadline = Instant::now() + RUN_DRAIN_GRACE;
     loop {
         state.expire_run_deadlines()?;
@@ -1176,6 +1246,7 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
             && state.circuit_task_drain_blockers().await? == 0
             && state.episodic_import_drain_clear()
             && state.terminal_native_drain_blockers() == 0
+            && native_drained()
         {
             return Ok(());
         }
@@ -1185,6 +1256,12 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
         sleep(RUN_DRAIN_POLL_INTERVAL).await;
     }
 
+    if let Some(cell) = native_memory {
+        cell.lifecycle.begin_shutdown();
+    }
+    if let Some(factory) = native_factory {
+        factory.begin_shutdown();
+    }
     state.mark_unresolved_runs_indeterminate("shutdown_drain_timeout")?;
     let reconcile_deadline = Instant::now() + RUN_RECONCILE_GRACE;
     loop {
@@ -1193,6 +1270,7 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
             && state.circuit_task_drain_blockers().await? == 0
             && state.episodic_import_drain_clear()
             && state.terminal_native_drain_blockers() == 0
+            && native_drained()
         {
             return Ok(());
         }
@@ -1213,11 +1291,13 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
         && circuit_blockers == 0
         && episodic_settled
         && terminal_blockers == 0
+        && native_drained()
     {
         Ok(())
     } else {
         Err(AgentdError::Protocol(format!(
-            "agentd shutdown left {unresolved} indeterminate run(s), {generation_blockers} generation service blocker(s), {circuit_blockers} Circuit blocker(s) and {episodic_pending} pending episodic import(s) (episodic settled: {episodic_settled}), and {terminal_blockers} terminal native worker(s); owner recovery is required"
+            "agentd shutdown left {unresolved} indeterminate run(s), {generation_blockers} generation service blocker(s), {circuit_blockers} Circuit blocker(s) and {episodic_pending} pending episodic import(s) (episodic settled: {episodic_settled}), and {terminal_blockers} terminal native worker(s), with native Memory drained: {}; owner recovery is required",
+            native_drained()
         )))
     }
 }

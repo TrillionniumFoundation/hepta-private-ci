@@ -20,6 +20,7 @@ impl NativeMemoryContextAuthorityV1 for Context {
 }
 
 pub(super) fn binding(f: &Fixture) -> NativeShadowHostBinding {
+    let cancellation = tokio_util::sync::CancellationToken::new();
     NativeShadowHostBinding {
         writer: Arc::clone(&f.writer),
         access: f.access.clone(),
@@ -27,9 +28,52 @@ pub(super) fn binding(f: &Fixture) -> NativeShadowHostBinding {
         claim: f.claim.clone(),
         model: f.config.clone(),
         dispatches: Arc::new(AtomicU64::new(0)),
-        capacity: Arc::new(Semaphore::new(1)),
-        cancellation: tokio_util::sync::CancellationToken::new(),
+        lifecycle: Arc::new(NativeMemoryLifecycle::new(cancellation.clone())),
+        cancellation,
     }
+}
+
+pub(super) struct ManagedTestOwner<C> {
+    owner: Arc<AgentdNativeMemoryShadowOwner<C>>,
+    // Dropping this test fixture cancels and aborts its task host. It does not
+    // certify graceful shutdown; only the separate positive controls do so.
+    _tasks: crate::RuntimeTasks,
+}
+
+impl<C> std::ops::Deref for ManagedTestOwner<C> {
+    type Target = Arc<AgentdNativeMemoryShadowOwner<C>>;
+    fn deref(&self) -> &Self::Target {
+        &self.owner
+    }
+}
+
+pub(super) async fn open_managed<C: NativeMemoryContextAuthorityV1 + 'static>(
+    host: NativeShadowHostBinding,
+    files: NativeMemoryShadowFilesV1,
+    profile: NativeMemoryShadowProfileV1,
+    context: C,
+) -> Result<ManagedTestOwner<C>, NativeMemoryError> {
+    let cancellation = tokio_util::sync::CancellationToken::new();
+    let factory = crate::native_memory_factory_lifecycle::NativeMemoryFactoryLifecycle::new(
+        cancellation.child_token(),
+    );
+    let mut tasks = crate::RuntimeTasks::new(
+        cancellation.clone(),
+        std::time::Duration::from_secs(/*secs*/ 3),
+    )
+    .map_err(reject)?;
+    tasks
+        .spawn_required(
+            "native-memory-test-factory",
+            factory.prepare_worker(cancellation).map_err(reject)?,
+        )
+        .map_err(reject)?;
+    let owner = AgentdNativeMemoryShadowOwner::open(host, files, profile, context).await?;
+    factory.register_owner(owner.clone())?;
+    Ok(ManagedTestOwner {
+        owner,
+        _tasks: tasks,
+    })
 }
 
 #[tokio::test]
@@ -51,7 +95,7 @@ async fn shadow_delivery_is_immutable_owner_bound_and_late_withdrawal_closes_own
             body_generation: None,
             modulator_digest: None,
         });
-        let owner_a = AgentdNativeMemoryShadowOwner::open(
+        let owner_a = open_managed(
             binding(&f),
             files(a.path(), NativeMemoryShadowStartV1::Bootstrap),
             profile(&f.config),
@@ -61,7 +105,7 @@ async fn shadow_delivery_is_immutable_owner_bound_and_late_withdrawal_closes_own
         .unwrap();
         let mut other_profile = profile(&f.config);
         other_profile.cell_id = StableId::new("memory:other-cell").unwrap();
-        let owner_b = AgentdNativeMemoryShadowOwner::open(
+        let owner_b = open_managed(
             binding(&f),
             files(b.path(), NativeMemoryShadowStartV1::Bootstrap),
             other_profile,

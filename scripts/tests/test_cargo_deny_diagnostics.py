@@ -43,8 +43,8 @@ class DiagnosticEvidenceTests(unittest.TestCase):
                 "binary_version": "cargo-deny 0.19.0",
                 "binary_sha256": "4" * 64,
                 "release_archive_sha256": diagnostic.ARCHIVE_SHA256,
-                "cargo": "cargo 1.96.0 (test-build)",
-                "rustc": "rustc 1.96.0 (test-build)",
+                "cargo": "cargo 1.99.0 (test-build)",
+                "rustc": "rustc 1.99.0 (test-build)",
             },
         )
         self.log(b"\x1b[31merror\x1b[0m: a dependency was rejected\n", code=7)

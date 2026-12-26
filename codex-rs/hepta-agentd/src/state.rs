@@ -43,8 +43,6 @@ mod notes_organ;
 
 #[path = "state_control.rs"]
 mod control;
-#[path = "state_terminal_learning.rs"]
-mod terminal_learning;
 #[path = "state_generation_read.rs"]
 mod generation_read;
 #[path = "state_intelligence_observability.rs"]
@@ -56,6 +54,8 @@ mod objective_current;
 #[cfg(unix)]
 #[path = "registered_software_runtime.rs"]
 mod registered_software;
+#[path = "state_terminal_learning.rs"]
+mod terminal_learning;
 
 pub(crate) use objective_current::CurrentObjectiveReadV1;
 
@@ -136,6 +136,9 @@ pub(crate) struct AgentdState {
     pub(crate) automation_effect:
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
     pub(crate) native_memory_cell: std::sync::OnceLock<Arc<crate::AgentdNativeMemoryCell>>,
+    pub(crate) native_memory_factory: std::sync::OnceLock<
+        Arc<crate::native_memory_factory_lifecycle::NativeMemoryFactoryLifecycle>,
+    >,
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) predecision_input_owner:
         std::sync::OnceLock<Arc<crate::AgentdPredecisionInputOwnerV1>>,
@@ -365,6 +368,7 @@ impl AgentdState {
             #[cfg(unix)]
             checkpointed_objective_runtime: std::sync::OnceLock::new(),
             native_memory_cell: std::sync::OnceLock::new(),
+            native_memory_factory: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
             predecision_input_owner: std::sync::OnceLock::new(),
             cell_learning_observation_owner: std::sync::OnceLock::new(),
@@ -771,6 +775,12 @@ impl AgentdState {
         }
         drop(runtime);
         if draining {
+            if let Some(factory) = self.native_memory_factory.get() {
+                factory.begin_drain();
+            }
+            if let Some(cell) = self.native_memory_cell.get() {
+                cell.lifecycle.begin_drain();
+            }
             self.close_neuron_generation_admission()?;
         }
         Ok(GenerationObservationOutcome::Applied)
@@ -864,8 +874,11 @@ impl AgentdState {
     }
 
     pub(crate) fn mark_draining(&self) -> Result<(), AgentdError> {
+        if let Some(factory) = self.native_memory_factory.get() {
+            factory.begin_drain();
+        }
         if let Some(cell) = self.native_memory_cell.get() {
-            cell.cancellation.cancel();
+            cell.lifecycle.begin_drain();
         }
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
         self.close_terminal_native_admission();
@@ -938,7 +951,15 @@ impl AgentdState {
                 && generation_blockers == 0
                 && self.episodic_import_drain_clear()
                 && self.circuit_task_pending_count() == 0
-                && self.terminal_native_drain_blockers() == 0,
+                && self.terminal_native_drain_blockers() == 0
+                && self
+                    .native_memory_factory
+                    .get()
+                    .is_none_or(|factory| factory.is_drained())
+                && self
+                    .native_memory_cell
+                    .get()
+                    .is_none_or(|cell| cell.lifecycle.is_drained()),
             lifecycle: runtime.lifecycle,
             fenced: runtime.fenced,
         })
@@ -947,6 +968,9 @@ impl AgentdState {
     pub(crate) fn mark_fenced(&self) {
         self.close_terminal_native_admission();
         crate::control::record_generation_failure();
+        if let Some(factory) = self.native_memory_factory.get() {
+            factory.begin_shutdown();
+        }
         if let Some(cell) = self.native_memory_cell.get() {
             cell.cancellation.cancel();
         }
@@ -1599,3 +1623,7 @@ pub(crate) fn checkpointed_objective_test_fixture()
 #[cfg(unix)]
 #[path = "state_checkpointed_intelligence.rs"]
 mod checkpointed_intelligence;
+
+#[cfg(test)]
+#[path = "state_native_memory_drain_tests.rs"]
+mod native_memory_drain_tests;

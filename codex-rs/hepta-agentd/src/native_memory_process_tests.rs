@@ -119,7 +119,11 @@ fn native_memory_current_guard_runs_after_setup_and_refuses_child_spawn() {
         },
     );
     assert_eq!(
-        result,
+        result.as_ref().unwrap_err().terminal,
+        super::NativeMemoryProcessTerminal::NotStarted
+    );
+    assert_eq!(
+        result.map_err(|error| error.message),
         Err("fixture current owner changed before spawn".to_string())
     );
     assert!(entered.get());
@@ -143,7 +147,14 @@ fn native_memory_cancellation_during_final_guard_refuses_child_spawn() {
         Ok(())
     });
     assert!(entered.get());
-    assert_eq!(result, Err("native owner is closed".to_string()));
+    assert_eq!(
+        result.as_ref().unwrap_err().terminal,
+        super::NativeMemoryProcessTerminal::NotStarted
+    );
+    assert_eq!(
+        result.map_err(|error| error.message),
+        Err("native owner is closed".to_string())
+    );
     assert!(!directory.join("process.json").exists());
 }
 

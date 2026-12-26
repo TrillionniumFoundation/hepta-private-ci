@@ -266,6 +266,29 @@ pub(super) fn registered_source(f: &FactoryFixture) -> NativeMemorySourceConfigV
     }
 }
 
+pub(super) fn managed_tasks(
+    registration: &AgentdNativeMemoryRegistrationV1,
+    cancellation: &CancellationToken,
+) -> Result<crate::RuntimeTasks, String> {
+    let factory = registration
+        .lifecycle()
+        .map_err(|error| error.to_string())?;
+    let mut tasks = crate::RuntimeTasks::new(
+        cancellation.clone(),
+        std::time::Duration::from_secs(/*secs*/ 3),
+    )
+    .map_err(|error| error.to_string())?;
+    tasks
+        .spawn_required(
+            "native-memory-test-factory",
+            factory
+                .prepare_worker(cancellation.clone())
+                .map_err(|error| error.to_string())?,
+        )
+        .map_err(|error| error.to_string())?;
+    Ok(tasks)
+}
+
 #[tokio::test]
 async fn installation_requires_no_admitted_run_and_runtime_drop_closes_live_factory_children() {
     let f = factory_fixture()
@@ -304,6 +327,7 @@ async fn installation_requires_no_admitted_run_and_runtime_drop_closes_live_fact
         .registration
         .attach(state, Arc::clone(&f.writer), &runtime)
         .unwrap();
+    let _tasks = managed_tasks(&f.registration, &runtime).expect("required native factory worker");
     let host = f.registration.host().unwrap();
     let mut query = f
         .current
@@ -334,12 +358,15 @@ async fn installation_requires_no_admitted_run_and_runtime_drop_closes_live_fact
         )
         .await
         .unwrap();
+    assert!(!runtime.is_cancelled());
     drop(lifetime);
     assert!(f.registration.host().is_err());
     assert!(host.prepare_read("run.current", query.clone()).is_err());
     assert!(owner.read(query).await.is_err());
     assert!(state.checked_current_objective("run.current").is_ok());
-    assert!(!runtime.is_cancelled());
+    // A required factory lifetime ending now propagates to the host.
+    runtime.cancelled().await;
+    assert!(runtime.is_cancelled());
 }
 
 #[tokio::test]
@@ -353,6 +380,7 @@ async fn factory_rejects_foreign_preparation_and_key_before_spending_grant() {
         .registration
         .attach(state, Arc::clone(&f.writer), &runtime)
         .unwrap();
+    let _tasks = managed_tasks(&f.registration, &runtime).expect("required native factory worker");
     let host = f.registration.host().unwrap();
     let mut query = f
         .current

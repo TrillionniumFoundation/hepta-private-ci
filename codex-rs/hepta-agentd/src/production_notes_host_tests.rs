@@ -515,3 +515,8 @@ mod literal_prepare_tests;
 
 #[path = "desktop_prepare_deadline_tests.rs"]
 mod desktop_prepare_deadline_tests;
+
+#[path = "production_notes_fairness_tests.rs"]
+mod fairness;
+#[path = "production_writer_lifecycle_tests.rs"]
+mod writer_lifecycle;

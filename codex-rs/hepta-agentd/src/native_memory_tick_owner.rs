@@ -34,7 +34,10 @@ use codex_hepta_types::StableId;
 use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::atomic::AtomicU64;
-use tokio::sync::Semaphore;
+use tokio::sync::oneshot;
+
+use crate::native_memory::lifecycle::NativeMemoryLifecycle;
+use crate::native_memory_factory_lifecycle::ManagedNativeMemoryOwner;
 
 /// The host must read its actual objective/NDU authority. No source hash,
 /// fixture context, or user prompt is substituted when this provider is absent.
@@ -79,7 +82,7 @@ pub(crate) struct NativeShadowHostBinding {
     pub claim: MemoryCellSourceClaimV1,
     pub model: NativeMemoryModelConfigV1,
     pub dispatches: Arc<AtomicU64>,
-    pub capacity: Arc<Semaphore>,
+    pub lifecycle: Arc<NativeMemoryLifecycle>,
     pub cancellation: tokio_util::sync::CancellationToken,
 }
 
@@ -238,159 +241,200 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
         if query.key != self.host.key || self.host.cancellation.is_cancelled() {
             return Err(reject("closed owner or unknown typed key"));
         }
-        let permit = Arc::clone(&self.host.capacity)
-            .try_acquire_owned()
-            .map_err(reject)?;
+        let mut permit = self.host.lifecycle.acquire()?;
+        let (sender, receiver) = oneshot::channel();
         let owner = Arc::clone(self);
-        let handle = tokio::runtime::Handle::current();
-        let (result, _permit) = tokio::task::spawn_blocking(move || {
-            let mut state = owner.state.lock().map_err(reject)?;
-            if state.failed {
-                return Err(reject("shadow owner requires explicit recovery"));
+        permit.begin_admission();
+        self.host.lifecycle.submit(permit, async move {
+            // The required worker owns this future even if its external caller
+            // stops awaiting the reply. Awaiting the blocking handle is mandatory.
+            let blocking_owner = Arc::clone(&owner);
+            let handle = tokio::runtime::Handle::current();
+            let result = async {
+                let result = tokio::task::spawn_blocking(move || {
+                    blocking_owner.read_blocking(query, handle)
+                })
+                .await
+                .map_err(|error| {
+                    NativeMemoryError::Indeterminate(format!(
+                        "native shadow work did not join: {error}"
+                    ))
+                })??;
+                owner.revalidate_delivery(&result).await?;
+                Ok(result)
             }
-            state.context.validate_query(&query)?;
-            if let Some(pending) = &state.pending
-                && pending.admission.query() != &query
-            {
-                return Err(reject(
-                    "pending witness requires the original admitted query",
-                ));
+            .await;
+            let unknown = matches!(
+                &result,
+                Err(NativeMemoryError::Indeterminate(_))
+                    | Err(NativeMemoryError::Model(
+                        codex_hepta_neuron::NeuronModelError::Indeterminate
+                    ))
+            );
+            let _ = sender.send(result);
+            if unknown {
+                Err(crate::AgentdError::Protocol(
+                    "native shadow execution has no confirmed terminal outcome".to_string(),
+                ))
+            } else {
+                Ok(())
             }
-            // Any incomplete operation other than a retained witness retry
-            // stops this runtime. SQLite and the sparse journal are not one ACID transaction.
-            state.failed = true;
-            let current = state.context.current()?;
-            if state.context.binding() != owner.context_binding.as_ref() {
-                return Err(reject(
-                    "current owner binding differs from enrolled journal",
-                ));
-            }
-            if current.subject_id != owner.subject || current.objective_digest != owner.objective {
-                return Err(reject(
-                    "live subject/objective differs from enrolled journal",
-                ));
-            }
-            let mut job = match state.pending.take() {
-                Some(job) => job,
-                None => {
-                    let admission =
-                        Arc::new(handle.block_on(owner.host.writer.admit_memory_cell(
-                            &owner.host.access,
-                            &query,
-                            &owner.host.claim,
-                        ))?);
-                    let actual_namespace = source_namespace(
-                        admission.binding(),
-                        owner.host.writer.owner_agent_id().as_str(),
-                        &owner.subject,
-                        &owner.cell_id,
-                        &owner.host.model,
-                        owner.profile_digest,
-                        owner.context_binding.as_ref(),
-                    )?;
-                    if actual_namespace != owner.namespace {
-                        return Err(reject(
-                            "source/profile namespace changed; fresh generation required",
-                        ));
-                    }
-                    let anchor = state.runtime.current_anchor().map_err(reject)?;
-                    let features = query_features(&query.key.question()?).map_err(reject)?;
-                    let input = NeuronTickInputV1 {
-                        tick_id: query.request_id.clone(),
-                        subject_id: current.subject_id.clone(),
-                        logical_sequence: anchor.map_or(1, |a| a.sequence.saturating_add(1)),
-                        monotonic_time_micros: current.monotonic_time_micros,
-                        checkpoint_digest: anchor.map_or(Digest32::ZERO, |a| a.checkpoint_digest),
-                        input_feature_digest: canonical_feature_vector_digest_v1(&features),
-                        feature_vector_q24: features,
-                        objective_digest: current.objective_digest,
-                        ndu_snapshot_digest: current.ndu_snapshot_digest,
-                        body_generation: current.body_generation,
-                        modulator_digest: current.modulator_digest,
-                    };
-                    let mut model = NativeMemoryModelPort::new(
-                        Arc::clone(&owner.host.writer),
-                        Arc::clone(&admission),
-                        owner.host.model.clone(),
-                        handle.clone(),
-                        Arc::clone(&owner.host.dispatches),
-                        owner.host.cancellation.clone(),
-                    )?;
-                    model.bind_tick(
-                        &input,
-                        &state.runtime.model_request(&input).map_err(reject)?,
-                    )?;
-                    PendingRead {
-                        admission,
-                        input,
-                        model,
-                    }
-                }
-            };
-            if !current.matches(&job.input) {
-                return Err(reject("live context changed before witness reconciliation"));
-            }
-            handle.block_on(owner.host.writer.revalidate_memory_cell(&job.admission))?;
-            let tick = {
-                let ShadowState {
-                    runtime, context, ..
-                } = &mut *state;
-                let mut model = NativeCurrentModel {
-                    inner: &mut job.model,
-                    context,
-                    input: &job.input,
-                    binding: owner.context_binding.as_ref(),
-                };
-                runtime.tick_shadow(&mut model, job.input.clone())
-            };
-            let observation = match tick {
-                Ok(output) => output,
-                Err(error @ NeuronRuntimeError::WitnessAfterCommit { .. }) => {
-                    state.pending = Some(job);
-                    state.failed = false;
-                    return Err(reject(error));
-                }
-                Err(error) => return Err(reject(error)),
-            };
-            if !state.context.current()?.matches(&job.input)
-                || state.context.binding() != owner.context_binding.as_ref()
-            {
-                return Err(reject("live context changed during model execution"));
-            }
-            let execution = job.model.take_execution()?;
-            let execution_bytes = serde_json::to_vec(&execution).map_err(reject)?;
-            let source = handle.block_on(
-                owner
-                    .host
-                    .writer
-                    .finish_memory_cell(&job.admission, Digest32::of_bytes(&execution_bytes)),
-            )?;
-            handle.block_on(
-                owner
-                    .host
-                    .writer
-                    .revalidate_memory_cell_source(&job.admission),
-            )?;
-            state.failed = false;
-            Ok((
-                NativeMemoryShadowReadV1 {
-                    observation,
-                    execution,
-                    source,
-                    namespace: owner.namespace,
-                    admission: job.admission,
-                    input: job.input,
-                    context_binding: owner.context_binding.clone(),
-                },
-                permit,
+        })?;
+        let result = receiver.await.map_err(|error| {
+            NativeMemoryError::Indeterminate(format!(
+                "native shadow owner did not deliver a terminal result: {error}"
             ))
-        })
-        .await
-        .map_err(reject)??;
-        // Check again after asynchronous handoff. A completed nonce remains
-        // spent even when current-source delivery is now refused.
+        })??;
+        // Revalidate after the external asynchronous handoff as well as in
+        // the retained worker. A completed nonce stays spent on refusal.
         self.revalidate_delivery(&result).await?;
         Ok(result)
+    }
+
+    fn read_blocking(
+        self: &Arc<Self>,
+        query: MemoryCellQueryV1,
+        handle: tokio::runtime::Handle,
+    ) -> Result<NativeMemoryShadowReadV1, NativeMemoryError> {
+        let owner = self;
+        let mut state = owner.state.lock().map_err(reject)?;
+        if state.failed {
+            return Err(reject("shadow owner requires explicit recovery"));
+        }
+        state.context.validate_query(&query)?;
+        if let Some(pending) = &state.pending
+            && pending.admission.query() != &query
+        {
+            return Err(reject(
+                "pending witness requires the original admitted query",
+            ));
+        }
+        // Any incomplete operation other than a retained witness retry
+        // stops this runtime. SQLite and the sparse journal are not one ACID transaction.
+        state.failed = true;
+        let current = state.context.current()?;
+        if state.context.binding() != owner.context_binding.as_ref() {
+            return Err(reject(
+                "current owner binding differs from enrolled journal",
+            ));
+        }
+        if current.subject_id != owner.subject || current.objective_digest != owner.objective {
+            return Err(reject(
+                "live subject/objective differs from enrolled journal",
+            ));
+        }
+        let mut job = match state.pending.take() {
+            Some(job) => job,
+            None => {
+                let admission = Arc::new(handle.block_on(owner.host.writer.admit_memory_cell(
+                    &owner.host.access,
+                    &query,
+                    &owner.host.claim,
+                ))?);
+                let actual_namespace = source_namespace(
+                    admission.binding(),
+                    owner.host.writer.owner_agent_id().as_str(),
+                    &owner.subject,
+                    &owner.cell_id,
+                    &owner.host.model,
+                    owner.profile_digest,
+                    owner.context_binding.as_ref(),
+                )?;
+                if actual_namespace != owner.namespace {
+                    return Err(reject(
+                        "source/profile namespace changed; fresh generation required",
+                    ));
+                }
+                let anchor = state.runtime.current_anchor().map_err(reject)?;
+                let features = query_features(&query.key.question()?).map_err(reject)?;
+                let input = NeuronTickInputV1 {
+                    tick_id: query.request_id.clone(),
+                    subject_id: current.subject_id.clone(),
+                    logical_sequence: anchor.map_or(1, |a| a.sequence.saturating_add(1)),
+                    monotonic_time_micros: current.monotonic_time_micros,
+                    checkpoint_digest: anchor.map_or(Digest32::ZERO, |a| a.checkpoint_digest),
+                    input_feature_digest: canonical_feature_vector_digest_v1(&features),
+                    feature_vector_q24: features,
+                    objective_digest: current.objective_digest,
+                    ndu_snapshot_digest: current.ndu_snapshot_digest,
+                    body_generation: current.body_generation,
+                    modulator_digest: current.modulator_digest,
+                };
+                let mut model = NativeMemoryModelPort::new(
+                    Arc::clone(&owner.host.writer),
+                    Arc::clone(&admission),
+                    owner.host.model.clone(),
+                    handle.clone(),
+                    Arc::clone(&owner.host.dispatches),
+                    owner.host.cancellation.clone(),
+                )?;
+                model.bind_tick(
+                    &input,
+                    &state.runtime.model_request(&input).map_err(reject)?,
+                )?;
+                PendingRead {
+                    admission,
+                    input,
+                    model,
+                }
+            }
+        };
+        if !current.matches(&job.input) {
+            return Err(reject("live context changed before witness reconciliation"));
+        }
+        handle.block_on(owner.host.writer.revalidate_memory_cell(&job.admission))?;
+        let tick = {
+            let ShadowState {
+                runtime, context, ..
+            } = &mut *state;
+            let mut model = NativeCurrentModel {
+                inner: &mut job.model,
+                context,
+                input: &job.input,
+                binding: owner.context_binding.as_ref(),
+            };
+            runtime.tick_shadow(&mut model, job.input.clone())
+        };
+        let observation = match tick {
+            Ok(output) => output,
+            Err(error @ NeuronRuntimeError::WitnessAfterCommit { .. }) => {
+                state.pending = Some(job);
+                state.failed = false;
+                return Err(reject(error));
+            }
+            Err(error) => {
+                return Err(job.model.terminal_certainty().rejection(error.to_string()));
+            }
+        };
+        if !state.context.current()?.matches(&job.input)
+            || state.context.binding() != owner.context_binding.as_ref()
+        {
+            return Err(reject("live context changed during model execution"));
+        }
+        let execution = job.model.take_execution()?;
+        let execution_bytes = serde_json::to_vec(&execution).map_err(reject)?;
+        let source = handle.block_on(
+            owner
+                .host
+                .writer
+                .finish_memory_cell(&job.admission, Digest32::of_bytes(&execution_bytes)),
+        )?;
+        handle.block_on(
+            owner
+                .host
+                .writer
+                .revalidate_memory_cell_source(&job.admission),
+        )?;
+        state.failed = false;
+        Ok(NativeMemoryShadowReadV1 {
+            observation,
+            execution,
+            source,
+            namespace: owner.namespace,
+            admission: job.admission,
+            input: job.input,
+            context_binding: owner.context_binding.clone(),
+        })
     }
 
     pub async fn revalidate_delivery(
@@ -439,6 +483,35 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
             }
         }
         checked
+    }
+}
+
+impl<C: NativeMemoryContextAuthorityV1 + 'static> ManagedNativeMemoryOwner
+    for AgentdNativeMemoryShadowOwner<C>
+{
+    fn lifecycle(&self) -> &NativeMemoryLifecycle {
+        &self.host.lifecycle
+    }
+
+    fn is_reconciled(&self) -> bool {
+        self.state
+            .try_lock()
+            .is_ok_and(|state| state.pending.is_none() && !state.failed)
+    }
+
+    fn require_reconciled(&self) -> Result<(), crate::AgentdError> {
+        let state = self.state.try_lock().map_err(|_| {
+            crate::AgentdError::Protocol(
+                "native shadow journal reconciliation could not be observed".to_string(),
+            )
+        })?;
+        if state.pending.is_some() || state.failed {
+            return Err(crate::AgentdError::Protocol(
+                "native shadow owner retains a pending witness or requires explicit recovery"
+                    .to_string(),
+            ));
+        }
+        Ok(())
     }
 }
 

@@ -22,13 +22,16 @@ use codex_hepta_memory::ProductionDurableWriter;
 use codex_hepta_neuron::NeuronModelPort;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
-use tokio::sync::Semaphore;
 
 #[cfg(feature = "qualification-cognitive-write")]
 use crate::AgentdProductionWriterHost;
 use crate::native_memory_model::NativeMemoryModelPort;
 use crate::native_memory_types::NativeMemoryError;
 use crate::native_memory_types::NativeMemoryModelConfigV1;
+
+#[path = "native_memory_lifecycle.rs"]
+pub(crate) mod lifecycle;
+use lifecycle::NativeMemoryLifecycle;
 
 pub struct AgentdNativeMemoryCell {
     pub(crate) writer: Arc<ProductionDurableWriter>,
@@ -37,9 +40,52 @@ pub struct AgentdNativeMemoryCell {
     claim: MemoryCellSourceClaimV1,
     config: NativeMemoryModelConfigV1,
     jobs: Mutex<BTreeMap<String, (MemoryCellQueryV1, MemoryCellReadSnapshot)>>,
-    capacity: Arc<Semaphore>,
+    pub(crate) lifecycle: Arc<NativeMemoryLifecycle>,
     dispatches: Arc<AtomicU64>,
     pub(crate) cancellation: tokio_util::sync::CancellationToken,
+}
+
+struct NativeMemoryCompletion {
+    owner: Arc<AgentdNativeMemoryCell>,
+    invocation_id: String,
+}
+
+impl Drop for NativeMemoryCompletion {
+    fn drop(&mut self) {
+        if let Ok(mut jobs) = self.owner.jobs.lock()
+            && let Some((_, record)) = jobs.get_mut(&self.invocation_id)
+            && record.state == MemoryCellReadState::Running
+        {
+            record.state = MemoryCellReadState::Indeterminate;
+            record.refusal = Some(
+                "owner work stopped without a terminal outcome; no automatic replay".to_string(),
+            );
+        }
+    }
+}
+
+fn complete_native_memory_record(
+    record: &mut MemoryCellReadSnapshot,
+    result: Result<MemoryCellReadSnapshot, NativeMemoryError>,
+) -> Result<(), crate::AgentdError> {
+    match result {
+        Ok(completed) => *record = completed,
+        Err(error) => {
+            let unconfirmed = matches!(&error, NativeMemoryError::Indeterminate(_));
+            record.state = if unconfirmed {
+                MemoryCellReadState::Indeterminate
+            } else {
+                MemoryCellReadState::Rejected
+            };
+            record.refusal = Some(error.to_string().chars().take(/*n*/ 2048).collect());
+            if unconfirmed {
+                return Err(crate::AgentdError::Protocol(
+                    "native Memory execution has no confirmed terminal outcome".to_string(),
+                ));
+            }
+        }
+    }
+    Ok(())
 }
 
 #[cfg(feature = "qualification-cognitive-write")]
@@ -108,7 +154,7 @@ impl AgentdNativeMemoryCell {
         let mut bytes = Vec::new();
         std::fs::File::open(path)
             .map_err(|e| NativeMemoryError::Rejected(e.to_string()))?
-            .take(256 * 1024 + 1)
+            .take(/*limit*/ 256 * 1024 + 1)
             .read_to_end(&mut bytes)
             .map_err(|e| NativeMemoryError::Rejected(e.to_string()))?;
         if bytes.len() > 256 * 1024
@@ -135,8 +181,8 @@ impl AgentdNativeMemoryCell {
             claim,
             config,
             jobs: Mutex::new(BTreeMap::new()),
-            capacity: Arc::new(Semaphore::new(1)),
-            dispatches: Arc::new(AtomicU64::new(0)),
+            lifecycle: Arc::new(NativeMemoryLifecycle::new(cancellation.clone())),
+            dispatches: Arc::new(AtomicU64::new(/*v*/ 0)),
             cancellation,
         }))
     }
@@ -179,7 +225,7 @@ impl AgentdNativeMemoryCell {
             claim: self.claim.clone(),
             model: self.config.clone(),
             dispatches: Arc::clone(&self.dispatches),
-            capacity: Arc::clone(&self.capacity),
+            lifecycle: Arc::clone(&self.lifecycle),
             cancellation: self.cancellation.clone(),
         }
     }
@@ -188,6 +234,24 @@ impl AgentdNativeMemoryCell {
     /// It is a cost counter, not proof that every attempt completed inference.
     pub fn backend_dispatch_attempts(&self) -> u64 {
         self.dispatches.load(Ordering::SeqCst)
+    }
+
+    pub(crate) fn confirm_shutdown(&self) -> Result<(), crate::AgentdError> {
+        let outcome = self.lifecycle.require_shutdown_acknowledged();
+        if outcome.is_err()
+            && let Ok(mut jobs) = self.jobs.lock()
+        {
+            for (_, record) in jobs.values_mut() {
+                if record.state == MemoryCellReadState::Running {
+                    record.state = MemoryCellReadState::Indeterminate;
+                    record.refusal = Some(
+                        "native owner shutdown was not acknowledged; owner reconciliation is required"
+                            .to_string(),
+                    );
+                }
+            }
+        }
+        outcome
     }
 
     pub(crate) async fn start(
@@ -217,11 +281,7 @@ impl AgentdNativeMemoryCell {
                 "unknown typed source key".to_string(),
             ));
         }
-        let permit = self
-            .capacity
-            .clone()
-            .try_acquire_owned()
-            .map_err(|_| NativeMemoryError::Rejected("native reader busy".to_string()))?;
+        let mut permit = self.lifecycle.acquire()?;
         if self
             .jobs
             .lock()
@@ -233,11 +293,20 @@ impl AgentdNativeMemoryCell {
                 "bounded job history full".to_string(),
             ));
         }
-        let admission = Arc::new(
-            self.writer
-                .admit_memory_cell(&self.access, &query, &self.claim)
-                .await?,
-        );
+        permit.begin_admission();
+        let admission = match self
+            .writer
+            .admit_memory_cell(&self.access, &query, &self.claim)
+            .await
+        {
+            Ok(admission) => Arc::new(admission),
+            Err(error) => {
+                // The call finished without dispatch. Its durable owner's
+                // refusal/spent-admission semantics remain unchanged.
+                permit.completed();
+                return Err(error.into());
+            }
+        };
         let snapshot = MemoryCellReadSnapshot {
             invocation_id: ingress.invocation_id.clone(),
             state: MemoryCellReadState::Running,
@@ -252,21 +321,21 @@ impl AgentdNativeMemoryCell {
             .map_err(|_| NativeMemoryError::Rejected("job owner poisoned".to_string()))?
             .insert(ingress.invocation_id.clone(), (query, snapshot.clone()));
         let owner = Arc::clone(self);
-        tokio::spawn(async move {
+        let completion = NativeMemoryCompletion {
+            owner: Arc::clone(self),
+            invocation_id: ingress.invocation_id.clone(),
+        };
+        self.lifecycle.submit(permit, async move {
+            let _completion = completion;
             let result = owner.execute(admission).await;
-            if let Ok(mut jobs) = owner.jobs.lock()
-                && let Some((_, record)) = jobs.get_mut(&ingress.invocation_id)
-            {
-                match result {
-                    Ok(completed) => *record = completed,
-                    Err(error) => {
-                        record.state = MemoryCellReadState::Rejected;
-                        record.refusal = Some(error.to_string().chars().take(2048).collect());
-                    }
-                }
-            }
-            drop(permit);
-        });
+            let mut jobs = owner.jobs.lock().map_err(|_| {
+                crate::AgentdError::Protocol("native Memory job owner poisoned".to_string())
+            })?;
+            let (_, record) = jobs.get_mut(&ingress.invocation_id).ok_or_else(|| {
+                crate::AgentdError::Protocol("native Memory job identity was lost".to_string())
+            })?;
+            complete_native_memory_record(record, result)
+        })?;
         Ok(snapshot)
     }
 
@@ -286,7 +355,7 @@ impl AgentdNativeMemoryCell {
             let request = model.request();
             // Call the actual pre-existing trait boundary, not a fixture port.
             let output = NeuronModelPort::execute(&mut model, &request).map_err(|error| {
-                NativeMemoryError::Rejected(
+                model.terminal_certainty().rejection(
                     model
                         .failure()
                         .unwrap_or("native model rejected")
@@ -301,7 +370,9 @@ impl AgentdNativeMemoryCell {
             model.take_execution()
         })
         .await
-        .map_err(|e| NativeMemoryError::Rejected(format!("model task did not complete: {e}")))??;
+        .map_err(|e| {
+            NativeMemoryError::Indeterminate(format!("model task did not complete: {e}"))
+        })??;
         let json = serde_json::to_string(&execution)
             .map_err(|e| NativeMemoryError::Rejected(e.to_string()))?;
         if self.cancellation.is_cancelled() {

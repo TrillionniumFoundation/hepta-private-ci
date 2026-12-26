@@ -106,6 +106,20 @@ async fn lost_target_ack_remains_pending_until_exact_metadata_reack() {
     .fetch_one(fixture.store.observation_pool())
     .await
     .unwrap();
+    // Decode the retained envelope against the same original operation before
+    // comparing the exact Notes application receipt.
+    let request = fixture
+        .writer
+        .reconciliation_request(&operation, target.destination_id())
+        .await
+        .unwrap();
+    let retained = crate::production_writer::terminal_journal::committed_terminal_observation(
+        &request,
+        &original_terminal,
+    )
+    .unwrap();
+    assert_eq!(retained.operation_digest, request.operation_digest);
+    let original_terminal = retained.receipt;
     assert_eq!(original_terminal, target.observer.receipt);
     let protected = fixture.peer.receipt.lock().unwrap().clone();
     let cut = fixture.store.recovery_anchor().await.unwrap();

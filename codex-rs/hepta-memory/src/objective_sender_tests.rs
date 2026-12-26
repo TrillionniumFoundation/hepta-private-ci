@@ -6,6 +6,7 @@ use codex_hepta_contracts::Sha256Digest;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 use sqlx::sqlite::SqliteConnection;
 
 async fn independent_writer_connection(store: &CognitiveStore) -> SqliteConnection {
@@ -429,6 +430,7 @@ async fn snapshot_acknowledged_does_not_promote_a_committed_observation_without_
             sender.retain_before_send(request()).await,
             Err(ObjectiveSenderError::AlreadyRetained)
         ));
+        assert!(fixture.writer.checkpoint_fenced());
     }
 }
 
@@ -647,6 +649,8 @@ async fn failed_mismatched_or_revoked_final_checkpoint_leaves_unknown_not_a_new_
             Err(ObjectiveSenderError::AlreadyRetained)
         ));
         let recovered = fresh_facade.recover_pending(request()).await.unwrap();
+        assert!(fresh_facade.snapshot_acknowledged(&recovered).await.is_ok());
+        assert!(fixture.writer.checkpoint_fenced());
         assert!(matches!(
             fresh_facade.mark_send_started(&recovered).await,
             Err(ObjectiveSenderError::SendPermissionUnavailable)
@@ -706,6 +710,7 @@ async fn timeout_and_cancelled_checkpoint_future_release_lock_but_keep_durable_f
         fixture.sender().retain_before_send(request()).await,
         Err(ObjectiveSenderError::AlreadyRetained)
     ));
+    assert!(fixture.sender().recover_pending(request()).await.is_ok());
 
     let fixture = Fixture::new().await;
     *fixture.checkpoint.mode.lock().unwrap() = CheckpointMode::Hold;
@@ -718,6 +723,7 @@ async fn timeout_and_cancelled_checkpoint_future_release_lock_but_keep_durable_f
         fixture.sender().retain_before_send(request()).await,
         Err(ObjectiveSenderError::AlreadyRetained)
     ));
+    assert!(fixture.sender().recover_pending(request()).await.is_ok());
 }
 
 #[tokio::test]
@@ -773,6 +779,16 @@ async fn observations_and_local_cancellation_are_durable_and_never_rearm() {
     *fixture.checkpoint.mode.lock().unwrap() = CheckpointMode::Accept;
     sender.retain_local_cancellation(&ticket).await.unwrap();
     assert!(sender.snapshot(&ticket).await.unwrap().locally_cancelled);
+    let before = fixture.store.recovery_anchor().await.unwrap();
+    assert!(
+        sender
+            .snapshot_acknowledged(&ticket)
+            .await
+            .unwrap()
+            .locally_cancelled
+    );
+    assert_eq!(fixture.store.recovery_anchor().await.unwrap(), before);
+    assert!(fixture.writer.checkpoint_fenced());
     assert!(matches!(
         sender.retain_observation(&ticket, &distinct).await,
         Err(ObjectiveSenderError::ObservationConflict)

@@ -30,6 +30,7 @@ impl AgentdProductionWriterHost {
         checkpoint: AgentdProtectedCheckpointInputs<T>,
     ) -> Result<(Self, Arc<ProtectedCognitiveCheckpoint<T>>), AgentdError> {
         let lease_id = lease_id.into();
+        let verifier = config.retain_production_verifier(verifier);
         let binding = CognitiveCheckpointWriterBinding {
             lease_id: lease_id.clone(),
             generation: lease_generation,

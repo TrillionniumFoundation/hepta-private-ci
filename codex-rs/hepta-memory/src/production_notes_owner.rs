@@ -59,80 +59,32 @@ impl ProductionDurableWriter {
         &self,
         operation_id: &str,
     ) -> Result<Option<String>, ProductionWriterError> {
-        let retained = self
+        let original = self
             .retained_operation(operation_id)
             .await?
             .ok_or_else(|| {
-                ProductionWriterError::Invalid("Notes observation has no original operation".into())
+                ProductionWriterError::Invalid(
+                    "Notes observation has no original operation".to_string(),
+                )
             })?;
-        if !crate::production_notes::is_notes_topic(&retained.topic) {
+        if !crate::production_notes::is_notes_topic(&original.topic) {
             return Err(ProductionWriterError::Invalid(
-                "not a Notes operation".into(),
+                "not a Notes operation".to_string(),
             ));
         }
-        if !matches!(
-            retained.state,
-            LocalOutcomeState::Committed | LocalOutcomeState::Rejected
-        ) {
+        let Some((request, expected, receipt)) = self
+            .retained_application_terminal_observation(operation_id, &original.topic)
+            .await?
+        else {
             return Ok(None);
-        }
-        let row: Option<(String, String, String)> = sqlx::query_as(
-            "SELECT event_kind, payload_json, payload_sha256 FROM cognitive_local_events
-             WHERE lease_id = ? AND occurrence_key = ? AND event_kind IN ('reconcile_committed', 'reconcile_rejected') ORDER BY event_sequence DESC LIMIT 1",
-        )
-        .bind(self.lease_id())
-        .bind(operation_id)
-        .fetch_optional(self.store.observation_pool())
-        .await
-        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        let Some((kind, receipt, digest)) = row else {
-            let fenced: i64 = sqlx::query_scalar(
-                "SELECT COUNT(*) FROM cognitive_local_events
-                 WHERE lease_id = ? AND occurrence_key = ?
-                   AND event_kind = 'notes_fence_excluded'",
-            )
-            .bind(self.lease_id())
-            .bind(operation_id)
-            .fetch_one(self.store.observation_pool())
-            .await
-            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-            if retained.state == LocalOutcomeState::Rejected && fenced == 1 {
-                self.verify_authority().await?;
-                return Ok(None);
-            }
-            return Err(ProductionWriterError::Invalid(
-                "original terminal event disappeared".into(),
-            ));
         };
-        if Sha256Digest::for_bytes(receipt.as_bytes()).as_str() != digest {
-            return Err(ProductionWriterError::Invalid(
-                "terminal event digest mismatch".into(),
-            ));
-        }
-        let expected = match (retained.state, kind.as_str()) {
-            (LocalOutcomeState::Committed, "reconcile_committed") => {
-                LocalReconcileOutcome::Committed
-            }
-            (LocalOutcomeState::Rejected, "reconcile_rejected") => LocalReconcileOutcome::Rejected,
-            _ => return Ok(None),
-        };
-        if expected == LocalReconcileOutcome::Rejected
-            && self
-                .lease
-                .has_retained_notes_pre_entry_rejection(operation_id, &receipt)
-                .await?
-        {
-            self.verify_authority().await?;
-            return Ok(None);
-        }
-        let checked = NotesTerminalReceipt::from_json(&retained.payload_json, &receipt)
+        let checked = NotesTerminalReceipt::from_json(&request.payload_json, &receipt)
             .map_err(ProductionWriterError::Invalid)?;
         if checked.outcome() != expected {
             return Err(ProductionWriterError::Invalid(
-                "terminal disposition mismatch".into(),
+                "terminal disposition mismatch".to_string(),
             ));
         }
-        self.verify_authority().await?;
         Ok(Some(receipt))
     }
 
@@ -172,39 +124,10 @@ impl ProductionDurableWriter {
                 "Notes fence source states do not permit original settlement".to_string(),
             ));
         }
-        let (event_id, receipt, receipt_digest, event_digest): (String, String, String, String) =
-            sqlx::query_as(
-                "SELECT event_id, payload_json, payload_sha256, event_sha256
-             FROM cognitive_local_events
-             WHERE lease_id = ? AND occurrence_key = ?
-               AND event_kind = 'reconcile_committed'
-             LIMIT 1",
-            )
-            .bind(self.lease_id())
-            .bind(cancellation_operation_id)
-            .fetch_optional(self.store.observation_pool())
-            .await
-            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?
-            .ok_or_else(|| {
-                ProductionWriterError::Invalid("committed Notes fence event is absent".to_string())
-            })?;
-        if Sha256Digest::for_bytes(receipt.as_bytes()).as_str() != receipt_digest {
-            return Err(ProductionWriterError::Invalid(
-                "committed Notes fence event digest mismatch".to_string(),
-            ));
-        }
-        let event_digest =
-            Sha256Digest::parse(&event_digest).map_err(ProductionWriterError::Invalid)?;
-        let proof = crate::production_notes::NotesFenceProof::from_committed_event(
-            original_operation_id,
-            &original.payload_json,
-            cancellation_operation_id,
-            &cancellation.payload_json,
-            &event_id,
-            &event_digest,
-            &receipt,
-        )
-        .map_err(ProductionWriterError::Invalid)?;
+        let proof = self
+            .lease
+            .observe_notes_fence_proof(original_operation_id, cancellation_operation_id)
+            .await?;
         self.verify_authority().await?;
         Ok(self
             .lease
@@ -232,9 +155,23 @@ impl ProductionDurableWriter {
                 "Notes disposition differs from terminal evidence".to_string(),
             ));
         }
+        let observation = match expected {
+            LocalReconcileOutcome::Committed => TerminalObservation::Committed {
+                receipt: receipt.as_str(),
+            },
+            LocalReconcileOutcome::Rejected => TerminalObservation::NotApplied {
+                reason: receipt.as_str(),
+            },
+            LocalReconcileOutcome::StillIndeterminate => {
+                return Err(ProductionWriterError::Invalid(
+                    "Notes terminal evidence is not an unknown observation".to_string(),
+                ));
+            }
+        };
+        let (_, payload) = terminal_journal::encode_terminal_observation(request, observation)?;
         Ok(self
             .lease
-            .reconcile_notes_terminal(&request.occurrence_key, &receipt)
+            .reconcile_notes_terminal(&request.occurrence_key, &receipt, &payload)
             .await?
             .into())
     }
@@ -249,7 +186,7 @@ impl ProductionDurableWriter {
     ) -> Result<(), ProductionWriterError> {
         self.verify_authority().await?;
         self.lease.verify_current().await?;
-        let request = self
+        let mut request = self
             .reconciliation_request(operation_id, target.destination_id())
             .await?;
         if !crate::production_notes::is_notes_topic(&request.topic) {
@@ -270,13 +207,24 @@ impl ProductionDurableWriter {
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         let settlement = attempt;
         let retired = async {
+            self.lease
+                .verify_current_in_transaction(&mut transaction)
+                .await?;
             let (kind, receipt, digest): (String, String, String) = sqlx::query_as(
-                "SELECT event_kind, payload_json, payload_sha256 FROM cognitive_local_events
-                 WHERE lease_id = ? AND occurrence_key = ? AND event_kind = 'reconcile_committed'
-                 ORDER BY event_sequence DESC LIMIT 1",
+                "SELECT e.event_kind, e.payload_json, e.payload_sha256
+                 FROM cognitive_local_events e
+                 JOIN cognitive_operation_ledger o
+                   ON o.lease_id = e.lease_id AND o.operation_id = e.occurrence_key
+                 WHERE e.lease_id = ? AND e.occurrence_key = ?
+                   AND o.destination_id = ? AND o.semantic_sha256 = ? AND o.payload_sha256 = ?
+                   AND e.event_kind = 'reconcile_committed'
+                 ORDER BY e.event_sequence DESC LIMIT 1",
             )
             .bind(self.lease_id())
             .bind(operation_id)
+            .bind(request.operation_destination_id.as_str())
+            .bind(request.operation_semantic_sha256.as_str())
+            .bind(request.payload_sha256.as_str())
             .fetch_optional(&mut *transaction)
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?
@@ -290,6 +238,14 @@ impl ProductionDurableWriter {
                     "Notes terminal receipt is not durably committed".to_string(),
                 ));
             }
+            let receipt = if terminal_journal::is_typed_terminal_observation(&receipt)? {
+                let retained =
+                    terminal_journal::committed_terminal_observation(&request, &receipt)?;
+                request.operation_digest = retained.operation_digest;
+                retained.receipt
+            } else {
+                receipt
+            };
             let checked = NotesTerminalReceipt::from_json(&request.payload_json, &receipt)
                 .map_err(ProductionWriterError::Invalid)?;
             if checked.outcome() != LocalReconcileOutcome::Committed {
@@ -340,16 +296,34 @@ impl ProductionDurableWriter {
     async fn retire_unmanaged_notes_receipt<T: FinalUseProductionOutboxTarget + ?Sized>(
         &self,
         target: &T,
-        request: ProductionDispatchRequest,
+        mut request: ProductionDispatchRequest,
     ) -> Result<(), ProductionWriterError> {
         let operation_id = &request.occurrence_key;
+        let mut transaction = self
+            .store
+            .observation_pool()
+            .begin()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        self.lease
+            .verify_current_in_transaction(&mut transaction)
+            .await?;
         let (kind, receipt, digest): (String, String, String) = sqlx::query_as(
-            "SELECT event_kind, payload_json, payload_sha256 FROM cognitive_local_events
-             WHERE lease_id = ? AND occurrence_key = ? ORDER BY event_sequence DESC LIMIT 1",
+            "SELECT e.event_kind, e.payload_json, e.payload_sha256
+             FROM cognitive_local_events e
+             JOIN cognitive_operation_ledger o
+               ON o.lease_id = e.lease_id AND o.operation_id = e.occurrence_key
+             WHERE e.lease_id = ? AND e.occurrence_key = ?
+               AND o.destination_id = ? AND o.semantic_sha256 = ? AND o.payload_sha256 = ?
+               AND e.event_kind = 'reconcile_committed'
+             ORDER BY e.event_sequence DESC LIMIT 1",
         )
         .bind(self.lease_id())
         .bind(operation_id)
-        .fetch_optional(self.store.observation_pool())
+        .bind(request.operation_destination_id.as_str())
+        .bind(request.operation_semantic_sha256.as_str())
+        .bind(request.payload_sha256.as_str())
+        .fetch_optional(&mut *transaction)
         .await
         .map_err(|error| ProductionWriterError::Durability(error.to_string()))?
         .ok_or_else(|| {
@@ -362,6 +336,13 @@ impl ProductionDurableWriter {
                 "Notes terminal receipt is not durably committed".to_string(),
             ));
         }
+        let receipt = if terminal_journal::is_typed_terminal_observation(&receipt)? {
+            let retained = terminal_journal::committed_terminal_observation(&request, &receipt)?;
+            request.operation_digest = retained.operation_digest;
+            retained.receipt
+        } else {
+            receipt
+        };
         let checked = NotesTerminalReceipt::from_json(&request.payload_json, &receipt)
             .map_err(ProductionWriterError::Invalid)?;
         if checked.outcome() != LocalReconcileOutcome::Committed {
@@ -369,6 +350,10 @@ impl ProductionDurableWriter {
                 "Notes terminal event is not applied".to_string(),
             ));
         }
+        transaction
+            .rollback()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         self.verify_authority().await?;
         let permit = NotesRetirementPermit { request, receipt };
         // Recheck the original verifier after all SQLite awaits and immediately

@@ -2,6 +2,7 @@
 //! No new history, caller-supplied sequence, receipt or permission is created.
 
 use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 
 use codex_hepta_contracts::Sha256Digest;
 
@@ -57,24 +58,28 @@ impl ProductionDurableWriter {
         drop(acquisition);
         let settlement = acquisition_attempt;
         let checked = async {
-            self.lease.require_current_transaction(&mut transaction).await?;
+            self.lease.verify_current_in_transaction(&mut transaction).await?;
             let mut cursor = (String::new(), 0_i64);
             let mut seen = BTreeMap::new();
+            let mut verified_leases = BTreeSet::new();
             let mut count = 0_usize;
             loop {
-                let rows: Vec<(String, i64, String, String, String, String, String)> = sqlx::query_as(
+                let rows: Vec<(String, i64, String, String, String, String, String, Option<String>, Option<String>, Option<String>)> = sqlx::query_as(
                     "SELECT e.lease_id, e.event_sequence, e.occurrence_key,
-                            b.payload_json, b.payload_sha256, e.payload_json, e.payload_sha256
+                            b.payload_json, b.payload_sha256, e.payload_json, e.payload_sha256,
+                            o.destination_id, o.semantic_sha256, o.payload_sha256
                      FROM cognitive_local_events e
-                     JOIN cognitive_operation_ledger o
+                     LEFT JOIN cognitive_operation_ledger o
                        ON o.lease_id = e.lease_id AND o.operation_id = e.occurrence_key
                      JOIN cognitive_local_outbox b
                        ON b.lease_id = e.lease_id AND b.occurrence_key = e.occurrence_key
-                     WHERE o.destination_id = ? AND b.topic IN (?, ?)
+                     WHERE (o.destination_id = ? OR json_extract(b.payload_json, '$.destination_id') = ?)
+                       AND b.topic IN (?, ?)
                        AND e.event_kind = 'reconcile_committed'
                        AND (e.lease_id > ? OR (e.lease_id = ? AND e.event_sequence > ?))
                      ORDER BY e.lease_id, e.event_sequence LIMIT ?",
                 )
+                .bind(document.target.destination_id())
                 .bind(document.target.destination_id())
                 .bind(crate::NOTES_REPLACE_TOPIC_V1)
                 .bind(crate::NOTES_FENCE_TOPIC_V1)
@@ -90,10 +95,30 @@ impl ProductionDurableWriter {
                         "Notes read floor history exceeds its bounded scan; observation unavailable".into(),
                     ));
                 }
-                for (lease, sequence, operation, payload, payload_digest, receipt, receipt_digest) in rows {
-                    cursor = (lease, sequence);
+                for (lease, sequence, operation, payload, payload_digest, event_payload, event_digest, destination, semantic, operation_payload) in rows {
+                    cursor = (lease.clone(), sequence);
+                    if verified_leases.insert(lease.clone()) {
+                        self.lease.verify_notes_history_lease_in_transaction(
+                            &mut transaction, &lease,
+                        ).await?;
+                        self.retirement_live_check()?;
+                    }
+                    let (Some(destination), Some(semantic), Some(operation_payload)) =
+                        (destination, semantic, operation_payload)
+                    else {
+                        return Err(ProductionWriterError::Invalid(
+                            "Notes read floor selected original operation is absent".into(),
+                        ));
+                    };
+                    if destination != document.target.destination_id()
+                        || operation_payload != payload_digest
+                    {
+                        return Err(ProductionWriterError::Invalid(
+                            "Notes read floor selected operation differs from its original payload".into(),
+                        ));
+                    }
                     if Sha256Digest::for_bytes(payload.as_bytes()).as_str() != payload_digest
-                        || Sha256Digest::for_bytes(receipt.as_bytes()).as_str() != receipt_digest
+                        || Sha256Digest::for_bytes(event_payload.as_bytes()).as_str() != event_digest
                     {
                         return Err(ProductionWriterError::Invalid(
                             "Notes read floor original request or receipt digest mismatch".into(),
@@ -106,6 +131,17 @@ impl ProductionDurableWriter {
                             "Notes read floor operation differs from its original journal".into(),
                         ));
                     }
+                    let semantic = Sha256Digest::parse(&semantic)
+                        .map_err(ProductionWriterError::Invalid)?;
+                    let payload_sha256 = Sha256Digest::parse(&operation_payload)
+                        .map_err(ProductionWriterError::Invalid)?;
+                    let receipt = if crate::production_writer::is_typed_terminal_observation(&event_payload)? {
+                        crate::production_writer::committed_terminal_observation_for_binding(
+                            &lease, &operation, &destination, &semantic, &payload_sha256, &event_payload,
+                        )?.receipt
+                    } else {
+                        event_payload
+                    };
                     let terminal = NotesTerminalReceipt::from_json(&payload, &receipt)
                         .map_err(ProductionWriterError::Invalid)?;
                     if terminal.outcome() != LocalReconcileOutcome::Committed {
@@ -135,7 +171,7 @@ impl ProductionDurableWriter {
                     "Notes document regresses the original owner's committed read floor".into(),
                 ));
             }
-            self.lease.require_current_transaction(&mut transaction).await?;
+            self.lease.verify_current_in_transaction(&mut transaction).await?;
             Ok(())
         }.await;
         let mut pending = Box::pin(transaction.rollback());
@@ -146,6 +182,7 @@ impl ProductionDurableWriter {
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         rollback_attempt.acknowledge();
         self.verify_authority().await?;
+        self.verify_observation_live_authority()?;
         checked
     }
 }
