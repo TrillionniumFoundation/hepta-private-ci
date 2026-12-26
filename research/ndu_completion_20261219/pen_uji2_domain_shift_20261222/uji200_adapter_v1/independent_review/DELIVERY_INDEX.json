@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.uji200.independent-peer-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "recommended_repository_prefix": "research/ndu_completion_20261219/pen_uji2_domain_shift_20261222/uji200_adapter_independent_review_v1/",
+  "scope": "Independent complete new adapter/contract review; reused helpers only on the actual invocation chain; no execution",
+  "verdict": "No new definite normal-path source blocker identified in this limited review; unchanged frozen candidate recommended",
+  "reviewed_input": {
+    "index": {
+      "blob_sha": "1219ee4c83a723a8d9beee1bcef0d0c0e92cd0e9",
+      "bytes": 16661,
+      "sha256": "dfc7ee3abab2d537a59504b4075d053fd9d3d767e946be0d1a7deaed94dcee46"
+    },
+    "manifest": {
+      "blob_sha": "b5f571f6371ac8ab2715c5c188c6abf3d6543971",
+      "bytes": 6488,
+      "sha256": "58caccbc30daed4834364ae097550b35828ebada88934427169539e339cc89d5"
+    },
+    "payloads": 28,
+    "payload_bytes": 372660,
+    "native_files": 18,
+    "native_bytes": 249435
+  },
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob_sha": "29266fa09de429f64975a569d49257c37c0a9370",
+    "bytes": 1025,
+    "sha256": "0196385b2d5c1ee776e34e18b883bdac3838ac3ddf5d4fa2dfd16ba1d38a8426"
+  },
+  "files": [
+    {
+      "name": "REVIEW.md",
+      "blob_sha": "a1b3435b31f390c22b91b2a107ea9ec891196a66",
+      "bytes": 13536,
+      "sha256": "042610532983a100a6c74ba26b0c7a3a27ec0acbcb6b321964b8d7d920857397"
+    },
+    {
+      "name": "STATIC.json",
+      "blob_sha": "8404e422de82d7f2a3876fc9213ed53279a8fffc",
+      "bytes": 7764,
+      "sha256": "da746ab4a47c5ecd8aa209d4cadc2e1cf8330cbc510c89f82355a53ab28352c9"
+    },
+    {
+      "name": "READS.json",
+      "blob_sha": "f9a637c98b17b8e3348d84acf989bafe609f984a",
+      "bytes": 15611,
+      "sha256": "2371293596048e0e1d86f083f5479025c2498ef4c1293eb34f55e4aeb1c6709b"
+    }
+  ],
+  "read_scope": {
+    "objects": 37,
+    "bytes_each_complete_pass": 638896,
+    "first_last_full_text_equal": true,
+    "new_core_complete_lines": {
+      "run_uji200": 409,
+      "calls": 241,
+      "score": 145,
+      "inputs": 174
+    },
+    "patches": 3,
+    "targets": 6,
+    "hunks": 11,
+    "added": 911,
+    "removed": 274,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "saved_data_payload_SHA_joins": 400,
+    "saved_pairs": 200,
+    "saved_writers": 20
+  },
+  "important_boundaries": [
+    "Delayed reads cover LABELS/COLLISIONS/PEN_INVENTORY complete files; prior RESULT collision summary is already read for admission, not used for filtering.",
+    "Corrected parity actual and new UJI200 actual remain null. Data-only observed success is not model/quality qualification.",
+    "Optional fallback must be real, paid and persisted; hard failure stops without replacement or changed denominator.",
+    "Original same-mu gate and two accepted exp160 atoms; no new exp/log, model or threshold search in scoring.",
+    "Mode B remains local mechanism/declared-cap observation; no Mode A, generalization or external delivery inference.",
+    "A late RESULT/MF/IO failure rejects whole-stage acceptance even if an earlier RESULT was written with passed=true."
+  ],
+  "candidate_patch_requested": false,
+  "execution": {
+    "Python_AST_import": 0,
