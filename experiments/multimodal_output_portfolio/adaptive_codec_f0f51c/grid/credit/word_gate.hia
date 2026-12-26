@@ -1,0 +1,128 @@
+hia-asm.v2 hepta.hia.program.v8 word_intervals
+fn word_gate(src:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(*)
+  n:usize = buffer.len(src)
+  layout:usize = const 1296
+  sized:bool = compare.eq(n,layout)
+  head:u32 = const 0
+  base:usize = const 256
+  first:usize = const 0
+  init:i64 = const 0
+  radius:i64 = const 4325408
+  branch sized dot(src,head,base,first,init,radius,head,init,init,init) reject()
+block reject()
+  bad:u32 = const 65535
+  ret(bad)
+block dot(data:readbuf,row:u32,at:usize,x:usize,total:i64,error:i64,leader:u32,lower:i64,upper:i64,other:i64)
+  maxword:u32 = const 268435456
+  shift:i64 = const 134217728
+  scale:i64 = const 4194304
+  end:usize = const 256
+  bias:bool = compare.eq(x,end)
+  aOffset0:usize = const 0
+  aAddress0:usize = int.add.checked(x,aOffset0)
+  aByte0:u8 = buffer.load(data,aAddress0)
+  aValue0:u32 = int.cast(aByte0) {"mode":"checked"}
+  aOffset1:usize = const 1
+  aAddress1:usize = int.add.checked(x,aOffset1)
+  aByte1:u8 = buffer.load(data,aAddress1)
+  aValue1:u32 = int.cast(aByte1) {"mode":"checked"}
+  aBits1:u32 = const 8
+  aHigh1:u32 = int.shl.checked(aValue1,aBits1)
+  aJoined1:u32 = bit.or(aValue0,aHigh1)
+  aOffset2:usize = const 2
+  aAddress2:usize = int.add.checked(x,aOffset2)
+  aByte2:u8 = buffer.load(data,aAddress2)
+  aValue2:u32 = int.cast(aByte2) {"mode":"checked"}
+  aBits2:u32 = const 16
+  aHigh2:u32 = int.shl.checked(aValue2,aBits2)
+  aJoined2:u32 = bit.or(aJoined1,aHigh2)
+  aOffset3:usize = const 3
+  aAddress3:usize = int.add.checked(x,aOffset3)
+  aByte3:u8 = buffer.load(data,aAddress3)
+  aValue3:u32 = int.cast(aByte3) {"mode":"checked"}
+  aBits3:u32 = const 24
+  aHigh3:u32 = int.shl.checked(aValue3,aBits3)
+  aJoined3:u32 = bit.or(aJoined2,aHigh3)
+  aFits:bool = compare.le(aJoined3,maxword)
+  aLong:i64 = int.cast(aJoined3) {"mode":"checked"}
+  aSigned:i64 = int.sub.checked(aLong,shift)
+  bOffset0:usize = const 0
+  bAddress0:usize = int.add.checked(at,bOffset0)
+  bByte0:u8 = buffer.load(data,bAddress0)
+  bValue0:u32 = int.cast(bByte0) {"mode":"checked"}
+  bOffset1:usize = const 1
+  bAddress1:usize = int.add.checked(at,bOffset1)
+  bByte1:u8 = buffer.load(data,bAddress1)
+  bValue1:u32 = int.cast(bByte1) {"mode":"checked"}
+  bBits1:u32 = const 8
+  bHigh1:u32 = int.shl.checked(bValue1,bBits1)
+  bJoined1:u32 = bit.or(bValue0,bHigh1)
+  bOffset2:usize = const 2
+  bAddress2:usize = int.add.checked(at,bOffset2)
+  bByte2:u8 = buffer.load(data,bAddress2)
+  bValue2:u32 = int.cast(bByte2) {"mode":"checked"}
+  bBits2:u32 = const 16
+  bHigh2:u32 = int.shl.checked(bValue2,bBits2)
+  bJoined2:u32 = bit.or(bJoined1,bHigh2)
+  bOffset3:usize = const 3
+  bAddress3:usize = int.add.checked(at,bOffset3)
+  bByte3:u8 = buffer.load(data,bAddress3)
+  bValue3:u32 = int.cast(bByte3) {"mode":"checked"}
+  bBits3:u32 = const 24
+  bHigh3:u32 = int.shl.checked(bValue3,bBits3)
+  bJoined3:u32 = bit.or(bJoined2,bHigh3)
+  bFits:bool = compare.le(bJoined3,maxword)
+  bLong:i64 = int.cast(bJoined3) {"mode":"checked"}
+  bSigned:i64 = int.sub.checked(bLong,shift)
+  good:bool = bool.and(aFits,bFits)
+  z:i64 = select(bias,scale,aSigned)
+  branch good accumulate(data,row,at,x,total,error,leader,lower,upper,other,bias,z,bSigned) reject()
+block accumulate(buffer:readbuf,k:u32,addr:usize,index:usize,sum:i64,r:i64,best:u32,low:i64,high:i64,rival:i64,last:bool,v:i64,w:i64)
+  zero:i64 = const 0
+  vneg:bool = compare.lt(v,zero)
+  wneg:bool = compare.lt(w,zero)
+  nv:i64 = int.sub.checked(zero,v)
+  nw:i64 = int.sub.checked(zero,w)
+  va:i64 = select(vneg,nv,v)
+  wa:i64 = select(wneg,nw,w)
+  norm:i64 = int.add.checked(va,wa)
+  amount:i64 = select(last,zero,norm)
+  eps:i64 = int.add.checked(r,amount)
+  prod:i64 = int.mul.checked(v,w)
+  nextSum:i64 = int.add.checked(sum,prod)
+  jump:usize = const 4
+  nextAddress:usize = int.add.checked(addr,jump)
+  nextIndex:usize = int.add.checked(index,jump)
+  branch last rank(buffer,k,nextAddress,nextSum,eps,best,low,high,rival) dot(buffer,k,nextAddress,nextIndex,nextSum,eps,best,low,high,rival)
+block rank(buf:readbuf,j:u32,position:usize,score:i64,slack:i64,previous:u32,lo:i64,hi:i64,comp:i64)
+  twice:i64 = int.add.checked(score,score)
+  left:i64 = int.sub.checked(twice,slack)
+  right:i64 = int.add.checked(twice,slack)
+  start:u32 = const 0
+  firstRow:bool = compare.eq(j,start)
+  ahead:bool = compare.lt(lo,left)
+  wins:bool = bool.or(firstRow,ahead)
+  winner:u32 = select(wins,j,previous)
+  minWin:i64 = select(wins,left,lo)
+  maxWin:i64 = select(wins,right,hi)
+  contender:i64 = select(wins,hi,right)
+  more:bool = compare.lt(comp,contender)
+  maxOther:i64 = select(more,contender,comp)
+  minus:i64 = const 1
+  empty:i64 = int.sub.checked(left,minus)
+  nextOther:i64 = select(firstRow,empty,maxOther)
+  one:u32 = const 1
+  count:u32 = const 4
+  nextRow:u32 = int.add.checked(j,one)
+  repeat:bool = compare.lt(nextRow,count)
+  restart:usize = const 0
+  clear:i64 = const 0
+  budget:i64 = const 4325408
+  branch repeat dot(buf,nextRow,position,restart,clear,budget,winner,minWin,maxWin,nextOther) conclude(winner,minWin,nextOther)
+block conclude(choice:u32,cert:i64,runner:i64)
+  ok:bool = compare.lt(runner,cert)
+  uncertain:u32 = const 4
+  verdict:u32 = select(ok,choice,uncertain)
+  ret(verdict)
+end
