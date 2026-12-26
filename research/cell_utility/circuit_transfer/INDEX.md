@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE35.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0118e55f182ad7567ded92bb84aca1230e156144/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE38.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bbada8de1d1c3df656d134094933691908bd10cb/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -109,6 +109,8 @@
 [风险阈值上界](UPDATE35.md)重跑主干两组数学资格计算。下一步按[预定容量和尾部计价](CAPACITY_PLAN.md)检查集中重试是否仍值得。
 
 [每端接单上限四分之一](CAPACITY.md)时，十个候选都能接单的风险方案两次都胜过均值，两次都输给仅两位接单的方案。Verified 还低于停止。
+
+[主线 v6 和保护方向复算](UPDATE38.md)中，直接解相对 Head-Adam 的三个非零拟合阶段缩短为约 61%，五组最后均回退到原 E6。新方向算术执行通过 14/14 项，未训练新模型。
 
 ## 阻碍真实部署的证据缺口
 
