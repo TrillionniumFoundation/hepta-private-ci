@@ -38,7 +38,7 @@ def identifier(raw):
     check(type(raw) is bytes and len(raw)==32)
 
 
-def project(text):
+def project(text,*,top_only=False):
     check(type(text) is str and 0<len(text)<=LIMIT)
     try:
         payload = text.encode("utf8")
@@ -51,6 +51,8 @@ def project(text):
         key = (h<<9)|y
         highest[key] += 1
         h = key&CONTEXT
+    if top_only:
+        return highest
     delta = [Counter() for _ in MASK]
     for key,n in highest.items():
         y = key&511
@@ -85,7 +87,12 @@ def predict(tables,delta):
 
 class Answers:
     """One private workspace. Never combine independent users without separate permission."""
-    def __init__(self,clock=time.monotonic_ns):
+    def __init__(self,clock=time.monotonic_ns,*,estimator="mixture"):
+        check(type(estimator) is str and estimator in ("mixture","continuation"))
+        self._index = None
+        if estimator=="continuation":
+            from .continuation import Continuation
+            self._index = Continuation()
         self._clock = clock
         self._last = -1
         self._grants = {}
@@ -97,7 +104,9 @@ class Answers:
     def _drop(self,permit):
         source,purpose,_ = self._grants.pop(permit)
         if purpose==LEARN_ANSWER:
-            self._tables.pop(source,None)
+            data = self._tables.pop(source,None)
+            if data is not None and self._index is not None:
+                self._index.remove(data)
         self._revision += 1
 
     def _sweep(self):
@@ -159,17 +168,23 @@ class Answers:
         with self._lock:
             start = self._validate(source,event,learn,score)
         # The trusted host must approve the exact value. Never call a loader while holding the lock.
-        delta = project(load())
+        delta = project(load(),top_only=self._index is not None)
         with self._lock:
             check(start==self._validate(source,event,learn,score))
-            bits = predict(tuple(self._tables.values()),delta) if score is not None else None
+            bits = None
+            if score is not None:
+                bits = (predict(tuple(self._tables.values()),delta) if self._index is None
+                        else self._index.score(delta))
             if cancelled is not None:
                 check(type(cancelled) is Event and not cancelled.is_set())
             check(start==self._validate(source,event,learn,score))
             if learn is not None:
-                table = self._tables.setdefault(source,[Counter() for _ in MASK])
-                for a,b in zip(table,delta,strict=True):
-                    a.update(b)
+                if self._index is not None:
+                    self._index.apply(self._tables.setdefault(source,Counter()),delta)
+                else:
+                    table = self._tables.setdefault(source,[Counter() for _ in MASK])
+                    for a,b in zip(table,delta,strict=True):
+                        a.update(b)
                 self._seen.add(event)
                 self._revision += 1
             return Receipt("learned" if learn is not None else "observed",start,self._revision,bits)

@@ -73,3 +73,17 @@ class Combined(IsolatedAsyncioTestCase):
         r = await self.simulate(token_hex(32),allowed=False)
         self.assertEqual((r.structure,r.answer),('learned','skipped'))
         self.assertFalse(self.answers._tables)
+
+    async def test_continuation_with_two_tools(self):
+        key = answer_source(self.source)
+        self.answers = Answers(estimator='continuation')
+        self.permit = self.answers.grant(key,LEARN_ANSWER,approved=True,ttl_seconds=60)
+        result = await self.simulate(token_hex(32))
+        self.assertEqual((result.structure,result.answer),('learned','learned'))
+        self.assertIsNone(result.receipt.bits_per_symbol)
+        self.assertEqual(sum(self.answers._index.counts[5].values()),len(fixture.ANSWER.encode())+1)
+        self.assertEqual(self.answers.withdraw(key),1)
+        self.assertFalse(any(self.answers._index.counts))
+        self.assertTrue(self.host._store._read()[2].any())
+        self.assertEqual(self.host.withdraw(self.source),1)
+        self.assertFalse(self.host._store._read()[2].any())
