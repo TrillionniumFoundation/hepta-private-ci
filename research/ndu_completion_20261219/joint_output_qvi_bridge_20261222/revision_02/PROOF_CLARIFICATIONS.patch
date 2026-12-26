@@ -1,0 +1,37 @@
+--- a/HJB_QVI_BRIDGE_ZH.md
++++ b/HJB_QVI_BRIDGE_ZH.md
+@@ -185,7 +185,7 @@
+ 0≤J'_r≤L_{J,r}，λ_r≥0，h≥0，以及
+ h[L_y^-+L_z max_j||C^{-1}m_j||
+            +Σ_r λ_r(1+Γ_r)]≤1，                 (15)
+-则(13)逐坐标非减。λ=0的mark移除，不用0除法；h=0无回归更新并返回即时continuation。有限ReLU逐分段/相邻斜率验证，不只采样critic点。
++则(13)逐坐标非减。λ=0的mark移除，不用0除法；本继续backup取h>0，零时边界单列为M，不从退化C反推z。有限ReLU逐分段/相邻斜率验证，不只采样critic点。
+ 
+ 证明：(15)使(14)各项非负；对任意有序两向量沿连接线积分。分段线性折点以连续性拼接。正插值、动作max、保序Emit/forced map不破坏此性质。□
+ 固定clip也保序，但只有已证有效盒内不触clip时才保持目标(11)；否则可能对应另一obstacle/projection问题。
+@@ -224,9 +224,9 @@
+ 
+ ## 9. 可验证误差范围与近似策略界
+ 
+-不预设未知smoothness rate。设真参考v为固定合同的值，离散目录与真实可行目录已经共同lift绑定。对每个真实Refine option、整个所需continuation域，提供
+-|v_node−F_h(v_children)|≤h ε_node
+-或直接提供对应Bellman局部defect；terminal误差ε_T，Emit/forced-map误差δ_e，边界遗漏误差β_e。模式有至多N个零时边界，实际段时间总长≤T。
++不预设未知smoothness rate。设真参考v为固定合同的值，离散目录与真实可行目录已经共同lift绑定。令B_a为同一目录的真实停止backup、Bhat_a为数值backup；对每个Refine及整个所需continuation域，提供
++|B_a(y)−Bhat_a(y)|≤h ε_node。
++这比较同一动作的两个算子，不要求最优v等于每个次优动作的值。terminal误差为ε_T，Emit/forced-map误差为δ_e，边界遗漏误差为β_e。若直接比较连续v与离散Bellman，则须另给|v−max_a Bhat_a(v_children)|的局部defect，涵盖动作hold/干预时机差，不能仅靠内部PDE截断项替代。模式有至多N个零时边界，实际段时间总长≤T。
+ 数值算子保序、常数界≤1+hL_eff，边界Lipschitz≤L_J。单步误差为
+ E(node)≤max{
+  h ε_node+(1+hL_eff)max_child E,
+@@ -288,10 +288,10 @@
+ 
+ ### 11.3 改进推出外部NDU改进的充分界
+ 
+-在同一forward/policy/状态及同一可行菜单上，若校准profile与J0之间整域terminal误差≤ε_G、driver误差≤ε_f、每次boundary误差≤ε_J，比较/稳定条件成立，则引理A和(18)给
++在同一forward/policy/状态及同一可行菜单上，若校准profile与J0之间整域terminal误差≤ε_G、完整变换driver F̃误差≤ε_f、总数≤N的可预测Emit/forced边界每次误差≤ε_J，比较/稳定条件成立，则引理A和(18)给
+ |U^{policy}_{calibrated}−U^{policy}_{J0}|
+ ≤exp(L_eff T)max(1,L_J)^N[ε_G+T ε_f+N ε_J]。       (20)
+-若forward或generator改变，另加已证stopped-operator/lift误差；不将未知漂移置0。
++自然Poisson reset误差不按确定N次计数：同λ/R且原f误差≤ε_raw、各自然J误差≤ε_r时，可把ε_raw+Σ_r λ_r(1+Γ_r)ε_r计入完整F̃误差。λ/R、forward或generator改变另记stopped-operator/lift误差；未知漂移不置0。
+ 
+ 设完整数值评价报告新旧policy差D̂，外部根误差分别E_new/E_old；则
+ U_{J0}^{new}−U_{J0}^{old}≥D̂−E_new−E_old。         (21)

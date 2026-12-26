@@ -1,0 +1,337 @@
+{
+  "schema": "hepta.ndu.joint-qvi-source-bindings.v2",
+  "scope": "read-only source and primary-literature analysis; all new mathematical reference code unexecuted",
+  "internal_sources": [
+    {
+      "key": "NF",
+      "repository": "TrillionniumFoundation/hepta-papers",
+      "ref": "3ddf2f71bd0feb1100519ac10fa270805ed5ffb0",
+      "path": "papers/Neural_foundations__ECTA_/source/ECTA.tex",
+      "blob": "93e6a870384a0bad9b57ea091810ed4142ea1675",
+      "bytes": 189729,
+      "sha256": "6072ca24cd854e6131bfbf2df45fc1c1907cd2ae0411f5b53fa932b6143d1234",
+      "semantic_scope": "NDU_def and related definition lines 535-605; fully-coupled appendix 1115-1182; internal revision, not asserted identical to initial SSRN manuscript",
+      "finding": "declared original driver y-only; general z-dependent profile is a separate declared extension"
+    },
+    {
+      "key": "UPA",
+      "repository": "TrillionniumFoundation/hepta-papers",
+      "ref": "647bd8d8ae1b0e4c81b46b47c919ce00dc27e19a",
+      "path": "papers/Universal_Preference_Approximation/source/main.tex",
+      "blob": "d8ee80c6ddb25d64d4d7edeb3ed6f13d159665b8",
+      "bytes": 54041,
+      "sha256": "9cedfbd461d325b8252cb8cf6f12d2c6142d232c4067032b75131fbc045fd747",
+      "semantic_scope": "definition 133-182; one-step 201-269; approximation assumptions 399-458",
+      "finding": "additive control objective and declared approximation assumptions do not imply arbitrary recursive QVI convergence"
+    },
+    {
+      "key": "SPEC",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "bytes": 32126,
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "semantic_scope": "complete state and FBSDE/conditional covariance contract, notably 51-88",
+      "finding": "z, representation and conditional covariance must be supplied explicitly"
+    },
+    {
+      "key": "Q32",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "bytes": 5219,
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "semantic_scope": "complete 143-line original source",
+      "finding": "given-path projected reverse fold, not a conditional control solver"
+    },
+    {
+      "key": "Q32_DOC",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "7d706fac79df55512ce6af6af6012c05e6d99a3b",
+      "bytes": 2544,
+      "sha256": "597430b09d42df8f7b9d1fff3c1aecb146acebc75107f833adccf36673dcdc7b",
+      "semantic_scope": "complete 40-line recursive utility document"
+    },
+    {
+      "key": "STOP",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "cadfdbdbff148ae84c26b043cfb9eb3f1efcfb54",
+      "bytes": 24674,
+      "sha256": "e9ba1773aedb33acdd779e2cde96b96b42b3e797d0565d4902f4ae6592b2dfe5",
+      "semantic_scope": "accepted bounded-terminal stopped-operator bridge; complete proof used as prior theorem"
+    },
+    {
+      "key": "FINITE",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "97445b8e5bf430b83ab6fe966c68ff7f89651e66",
+      "bytes": 16567,
+      "sha256": "686d712ca6e7807c5b8142841ec4cc1fc1d07d75d8019efb73587c6c90eea63b",
+      "semantic_scope": "finite conditional-law comparison and regression proof; no claim old kernel contains a general jump hook"
+    },
+    {
+      "key": "BUDGET",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "1ae6f0c09df6af5d8196b511666b96aefee5d2fd",
+      "bytes": 15588,
+      "sha256": "30661a71dc30ad7eae5f585c7eaf7a9d7fd91330be890d3cb5e582b15fa32136",
+      "semantic_scope": "conditional promises and nonrectangular root constraints"
+    },
+    {
+      "key": "POINT",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "d10d59cbdf217693f335be79ee103a490681ed30",
+      "bytes": 15724,
+      "sha256": "29927c8bf9c24e30bfd9505c8222b752595585ef75cbd5b9c5146d9feae7c5d8",
+      "lines": 112,
+      "semantic_scope": "complete paid point/Emit proof; actual fixed-point work, not a vanishing-h family"
+    },
+    {
+      "key": "PORTFOLIO",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "42b52f33bba985b3be1a6f1c8798de263a776e1a",
+      "bytes": 18925,
+      "sha256": "d11440e34abe05b692b5d800df615927742d4d2433803079ed978f7e6690f00f",
+      "lines": 140,
+      "semantic_scope": "joint paused state, fixed synthetic count utility and exact finite oracle"
+    },
+    {
+      "key": "APPROX",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "1feb5b41d093161c56342078df817dc962b15a2b",
+      "semantic_scope": "previous accepted finite critic/model/argmax error theorem, not newly executed"
+    },
+    {
+      "key": "TWOSCALE",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "e5f20a0fb99006a8e8e2efed5bc2493d12e44390",
+      "semantic_scope": "previous accepted fixed-objective generator-lift/model-drift separation"
+    },
+    {
+      "key": "METHOD_REV2",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "e8730714c5499a9f621cc3be0172f0afa9cd1b13",
+      "proof_blob": "f5b1638f74d9f4cc9451854a1a04fd8f6a46c15d",
+      "root_lexical_contract_blob": "3192790df5f1f6e770d614f82a4620f239f78a0e",
+      "semantic_scope": "continuous Brownian entropic transform limited to a complete representation; orthogonal component not confused with positive moment N"
+    }
+  ],
+  "primary_literature": [
+    {
+      "key": "ABL",
+      "authors": [
+        "Parsiad Azimzadeh",
+        "Erhan Bayraktar",
+        "George Labahn"
+      ],
+      "title": "Convergence of implicit schemes for Hamilton-Jacobi-Bellman quasi-variational inequalities",
+      "publication": "SIAM Journal on Control and Optimization 56(6), 2018, 3994-4016",
+      "doi": "10.1137/18M1171965",
+      "url": "https://cs.uwaterloo.ca/~glabahn/Papers/HJB-Inequalities.pdf",
+      "access": "author-hosted full paper retrieved",
+      "semantic_scope": "section 3, nonlocal consistency and Theorem 4; section 4 assumptions",
+      "limitation": "not importing additive payoff / state-boundary assumptions into arbitrary recursive utility"
+    },
+    {
+      "key": "BS",
+      "authors": [
+        "Guy Barles",
+        "Panagiotis E. Souganidis"
+      ],
+      "title": "Convergence of approximation schemes for fully nonlinear second order equations",
+      "publication": "Asymptotic Analysis 4(3), 1991, 271-283",
+      "doi": "10.3233/ASY-1991-4305",
+      "url": "https://journals.sagepub.com/doi/10.3233/ASY-1991-4305",
+      "access": "official metadata/abstract previously read; full text not obtained; later direct open failed",
+      "semantic_scope": "bibliographic and general monotone/stable/consistent/comparison framework only"
+    },
+    {
+      "key": "SE",
+      "author": "Roland C. Seydel",
+      "title": "General existence and uniqueness of viscosity solutions for impulse control of jump-diffusions",
+      "url": "https://arxiv.org/pdf/1101.0172",
+      "access": "author preprint full PDF retrieved; header states arXiv v1 30 Dec 2010 and document version 21 May 2018",
+      "semantic_scope": "process/QVI setup and stated conditions in sections 2/4",
+      "limitation": "additive objective and separately stated boundary/comparison assumptions; no wholesale proof audit or direct transfer to arbitrary nonlinear driver"
+    },
+    {
+      "key": "KH",
+      "author": "Idris Kharroubi",
+      "title": "Comparison Theorem for Brownian Multidimensional BSDEs via Jump Processes",
+      "year": 2011,
+      "url": "https://www.ceremade.dauphine.fr/~idris/Publications/K10-CRM.pdf",
+      "access": "author manuscript retrieved earlier; later reopen not consistently available",
+      "semantic_scope": "jump comparison condition in section 3; scalar finite-mark result in this package is proved directly"
+    },
+    {
+      "key": "ROYER",
+      "title": "Backward stochastic differential equations with jumps and related non-linear expectations",
+      "year": 2006,
+      "doi": "10.1016/j.spa.2006.02.009",
+      "access": "full text not obtained",
+      "used_as_full_proof_source": false
+    }
+  ],
+  "published_evidence_status": {
+    "provenance": "normal refs reported by Root or retained from completed earlier task; new proof does not claim to rerun them",
+    "point_actual": "018d7da4bdcc4b325e676ea1e879537b76c50a59",
+    "point_observed": {
+      "originals": 29,
+      "bytes": 884738,
+      "root_checks": 35,
+      "owner_commands": 5,
+      "tests": 3
+    },
+    "joint_count_js_actual": "afd15ec5ee5519ae1fc864301c030e931c9d7f42",
+    "joint_count_js_result": {
+      "bytes": 5687,
+      "sha256": "98489fca66f32f789b97a2091c101ced71fcd96e26e2bff551aeba20b445c648",
+      "states": 40,
+      "words": 88,
+      "scope": "synthetic count utility"
+    },
+    "joint_proof": "daa6911ea8439a3623599d3424ead50fc478dbe8",
+    "joint_production": "8017ce6505a18eede6cd6fe98d5eb8057b5fbd27",
+    "joint_tests": "d9a409b22c37ec20c807f451c846113dfac2bb89",
+    "joint_rust_accepted": null,
+    "new_witness_actual": null,
+    "real_task_calibration": null
+  },
+  "peer_scope": {
+    "existing_jump_formula_check": "repository_audit_v3 pure-symbolic confirmation of derivative and centered row-sum conditions; not new source execution or full independent package review",
+    "data_provenance_owner": "repository_audit_v3",
+    "new_full_peer_review": null
+  },
+  "proof_revision": {
+    "parent_delivery": {
+      "name": "DELIVERY_INDEX.json",
+      "blob": "cd53df9435bd7a275fada6b6766084e756e7fc85",
+      "bytes": 7186,
+      "sha256": "eb6396939e536f7e582dd5659a2fe5cbf1575856a3fab16116c32acd088de4b2",
+      "lines": 181
+    },
+    "parent_proof": {
+      "name": "HJB_QVI_BRIDGE_ZH.md",
+      "blob": "44250aa433a83a7a64934a793fa7daa4e71734cc",
+      "bytes": 30612,
+      "sha256": "eb2e0f5ad565d28b9af0997be01a0f3a8f497ef12cafaa165df073ef7e42af18",
+      "lines": 321
+    },
+    "current": {
+      "name": "HJB_QVI_BRIDGE_ZH.md",
+      "blob": "1882887590b861696479db730d31b6d06d659adf",
+      "bytes": 34606,
+      "sha256": "140c5f12d084b7fd74a966b4044fb39163618fb1d362365bd959d393fb11c6f9",
+      "lines": 339
+    },
+    "contract": {
+      "name": "TRAIN_INFER_CONTRACT.json",
+      "blob": "18c4972e2dfa8f724a73b081b69560d6e722ddd3",
+      "bytes": 12124,
+      "sha256": "6881acfbfff61bf1b2329d8732b44f3aa42da2fe2c86f92dcdb1420a283cf33f",
+      "lines": 214
+    },
+    "patch": {
+      "name": "REVIEW_FIX.patch",
+      "blob": "2cf768bcf345c97356202abaff9cb239de7e2ee0",
+      "bytes": 20499,
+      "sha256": "3bbe386ca9f8d7db8542b8d66331e7a0f24234649f5ee3fa03b85ded2243e4c1",
+      "lines": 196
+    },
+    "response": {
+      "name": "REVIEW_RESPONSE_ZH.md",
+      "blob": "4c1642a8282c967dafe49878346035e309918936",
+      "bytes": 3930,
+      "sha256": "de94519abd5d36648f4a7a0fe463e711f75371ebcf2aa16da1f23091fdb5551e",
+      "lines": 39
+    },
+    "superseded_unexecuted_review_draft": {
+      "name": "HJB_QVI_BRIDGE_ZH.md",
+      "blob": "55f1ee4a2d25370bca770aa3e434fd7254d1a4d6",
+      "bytes": 34183,
+      "sha256": "d07b28ff18626f7c82d6a1fa16e53466f419a4bea1a31a31c3cc49d42dc6dd7e",
+      "lines": 334
+    },
+    "static_diff": [
+      {
+        "name": "HJB_QVI_BRIDGE_ZH.md",
+        "hunks": 6,
+        "added": 41,
+        "removed": 23,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "TRAIN_INFER_CONTRACT.json",
+        "hunks": 5,
+        "added": 37,
+        "removed": 6,
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ],
+    "review_findings": [
+      "F1 natural-J error already present in parent final proof",
+      "F2 beta/head-J/time factors repaired",
+      "F3 exclusive success/forced terminal repaired",
+      "R5 separate-sup random-time condition replaced by a joint same-Gamma inequality"
+    ],
+    "arithmetic_code_and_fixed_plan": "unchanged immutable parents; no candidate execution",
+    "final_peer_supplement": "pending separate reviewer report; not fabricated as passed"
+  },
+  "no_actions": [
+    "H",
+    "host writes",
+    "Git refs",
+    "candidate function execution",
+    "PEN/model calls",
+    "training",
+    "HIA",
+    "old qualification replay"
+  ],
+  "initial_source_clarifications": {
+    "immutable_predecessor": {
+      "blob": "6ab25abacadff91de9ecb69264bb6003133d6068",
+      "bytes": 30098,
+      "sha256": "dbd8097e661bbcf4c3a3bf56caaf895b30fdbf95d352a48f1c6d8f1486169a51",
+      "lines": 321
+    },
+    "current": {
+      "name": "HJB_QVI_BRIDGE_ZH.md",
+      "blob": "44250aa433a83a7a64934a793fa7daa4e71734cc",
+      "bytes": 30612,
+      "sha256": "eb2e0f5ad565d28b9af0997be01a0f3a8f497ef12cafaa165df073ef7e42af18",
+      "lines": 321
+    },
+    "patch": {
+      "name": "PROOF_CLARIFICATIONS.patch",
+      "blob": "8e43f568bf55ff6f5f02af3fe8744f7bda9661b6",
+      "bytes": 3426,
+      "sha256": "9c45a93b93b52cc7b64f36084671ed67c0f8bb5c246a00cc786d0e5f0c80becb",
+      "lines": 37
+    },
+    "changes": [
+      "h>0 covariance-regression continue step; zero-time boundaries separate",
+      "same-action operator-error contract; separate continuous-vs-discrete Bellman/menu timing defect",
+      "natural Poisson reset uncertainty enters the transformed driver; finite N applies only to predictable boundary/Emit events"
+    ],
+    "preserved_intermediate": {
+      "name": "HJB_QVI_BRIDGE_ZH.md",
+      "blob": "0cc07ae307599cb7bda29fd2da8ccd046087ceae",
+      "bytes": 30404,
+      "sha256": "4b078443a09e2f2fe5aeb57531c327dfb9fa7d7dd410e7364371c2e678ed3780",
+      "lines": 321
+    },
+    "static_verification": {
+      "method": "static exact unified patch application only; no candidate code invocation",
+      "forward_equal": true,
+      "reverse_equal": true,
+      "hunks": 3,
+      "added": 6,
+      "removed": 6
+    }
+  },
+  "external_peer_followup": {
+    "data_plan_index": "fe14af323eb54e43d86aa2058db774abcc13e4f8",
+    "status": "received pointer only in this revision; no true-label/utility/physical-price slots filled from an unread artifact"
+  }
+}
