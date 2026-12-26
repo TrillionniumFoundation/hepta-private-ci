@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.root.exact-dispatch-intent.v1",
+  "operation": "Fixed HIA scalar binding in original two-context keep/omit generation",
+  "source_publication": "a38532bdf31e1b756cf5bb02ad761929d08f1cb1",
+  "approval_publication": "8dd8b83d28a59e53166720cde323add11addaa9d",
+  "request_publication": "b3524e69d25d77e685ac579b36463a27976262ff",
+  "request_path": "research/ndu_completion_20261219/at_q52_hia_control_20261222/generator_binding_v2/REQUEST.approved.json",
+  "accepted_materialization": "f82079f2eab2ebbf3cc37a2dc3c00ffb18b48393",
+  "materialization_H": {
+    "id": "1a2b0410f16-d253-2b739",
+    "request_digest": "da66f22631aa92e3847a18da54881bcbef2ed95fcc2339077d0240d9e56d763c",
+    "reused": false,
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_run_v2/pycache",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_source_v2/run_at_hia.py",
+      "--stage",
+      "at_hia_profiles",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_at_hia_binding_v2.json",
+      "--authorization-sha256",
+      "5d6d0ede5ccf61733731c1a8398849bb91868915f03c8e4050aa1da9d8454c33"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "env": {
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-at-HIA-keep-omit-282018167c22-v2"
+  },
+  "expected_bounded_calls": {
+    "pure_host_rejections": 8,
+    "generation_attempts": 1107,
+    "generation_returns": 1102,
+    "specified_generation_rejections": 5,
+    "HIA_export_calls": 618,
+    "new_reward_exp": 1,
+    "reward_factor_products": 300
+  },
+  "prior_failed_H_retained": "1a2b020e2b5-d253-2b40b",
+  "actual_H": null,
+  "automatic_retry": false
+}
