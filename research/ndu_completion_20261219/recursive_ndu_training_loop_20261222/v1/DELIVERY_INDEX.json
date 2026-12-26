@@ -41,3 +41,230 @@
       "lines": 242
     },
     {
+      "filename": "fixed_training_entry.js",
+      "blob": "a4e43f5e9c73013e988143fee0a83a602337d800",
+      "bytes": 4277,
+      "sha256": "289e5f4ce7432974a1a15558d5f9bd617a2791db636a109ed5fb0cf96afc1101",
+      "lines": 77
+    },
+    {
+      "filename": "FIXTURES.json",
+      "blob": "4b1580a9a4a1e232f899b283dcf643241b903a1d",
+      "bytes": 20555,
+      "sha256": "f8e6ff812b7f673fe794c1f33498301b177a9ed692492bcdec5ba7d6efea99be",
+      "lines": 766
+    }
+  ],
+  "support": [
+    {
+      "filename": "QP_CENTER_FIX.patch",
+      "blob": "c0b1966bdfece161c700c251cf424b476cde0ede",
+      "bytes": 2817,
+      "sha256": "7acd90891392b90fc1b8f45d45f39f540fd3ddad65663e426e5c2076ec82f151",
+      "lines": 24
+    },
+    {
+      "filename": "WORK_BUDGET.json",
+      "blob": "c25e79d922fe28e27dea23e73ff16f45cc3c0d6a",
+      "bytes": 3098,
+      "sha256": "036d9252bb7226b3091bfcdb8067a570f93bcee0fd6115e1ae8960be93d0112b",
+      "lines": 83
+    },
+    {
+      "filename": "EXECUTION_PLAN.json",
+      "blob": "ae7987bbe62a72940f4f9ff8dced0c4db8675e00",
+      "bytes": 4201,
+      "sha256": "4edeccfff637194e027429f7b57f1de623b166af3daa993aeb41fa5cb36f44a6",
+      "lines": 117
+    },
+    {
+      "filename": "SOURCE_BINDINGS.json",
+      "blob": "f51d0aba2b8d4d64e9ba1feea705807cfae0c3cb",
+      "bytes": 7425,
+      "sha256": "e6f98323cea1c76ea0a6d0c1a39ab6cc03b010d4039d9f9dee6279a9c29b8d29",
+      "lines": 212
+    }
+  ],
+  "primary_repository_definition": {
+    "blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+    "main": "26eb2d635916be55600fdd1c47cc4d07d24e2805"
+  },
+  "completed_mathematics": [
+    "Separate q joint law, w allocation/policy weights, endogenous P and conditional risk capital C.",
+    "Separate encoder/forward/P coefficients, fixed external utility, critic and actor learning roles.",
+    "Same-feasible-class continuous regret bound 2 exp(LT) epsilon_T + integral exp(Lt)(2 rho + alpha + 2 eta) dt.",
+    "Finite predictable impulse extension counts positive-duration paid-head end maps and full positive transport.",
+    "Nodewise finite DAG model/critic/actor error and same-mu gain bounds; full policy lift, not only local action names.",
+    "Independent risk capital/TV buffer and complete paid/budget/failed-outcome contract.",
+    "Concave quadratic allocation QP/KKT under explicit assumptions. Unadjusted simplex center g/kappa only under stated A=kappa I or A=kappa I+c11^T subclass."
+  ],
+  "fixed_new_entry": {
+    "calls": 1,
+    "api_calls": 5,
+    "explicit_checks": 43,
+    "expected_complete": 3,
+    "expected_specified_rejects": 2,
+    "expected_accepted_updates": 1,
+    "function": "runFixedRecursiveTraining(recursiveTrainingProfile, fixturesText)",
+    "core_function": "recursiveTrainingProfile(inputText)",
+    "full_inputs": "FIXTURES.json stores exact ASCII input_text and hand-calculated nested expected fields.",
+    "actual": null
+  },
+  "exact_hand_expectations": {
+    "evaluation_counterexample": {
+      "evaluation_residuals": "0 for baseline",
+      "optimality_gaps": [
+        "2079/4096",
+        "14663/32768"
+      ]
+    },
+    "one_critic_step": {
+      "loss_before": "451/16384",
+      "loss_on_frozen_targets_after": "0",
+      "recomputed_root_residual": "2215/65536"
+    },
+    "one_actor_step": {
+      "centered_targets": [
+        "-2079/8192",
+        "2079/8192"
+      ],
+      "selector_gap_after": "0",
+      "certified_same_mu_gains": [
+        "14417/32768",
+        "2513/32768"
+      ],
+      "true_same_mu_gains": [
+        "2079/4096",
+        "14663/32768"
+      ],
+      "risks": [
+        "-1",
+        "0"
+      ]
+    },
+    "no_actor_control": {
+      "certified_same_mu_gains": [
+        "-2215/32768",
+        "-12583/32768"
+      ],
+      "true_gains": [
+        "0",
+        "0"
+      ],
+      "baseline_retained": true
+    },
+    "prefit_rejects": [
+      "state_interface_exact",
+      "fixed_external_objective"
+    ]
+  },
+  "expected_structural_totals": {
+    "programs": 9,
+    "state_events": 54,
+    "refines": 6,
+    "emits": 12,
+    "terminal_atoms": 36,
+    "risk_terms": 72,
+    "capital_checks": 72,
+    "phi_calls": 48,
+    "critic_updates": 6,
+    "actor_updates": 2,
+    "bound_rows": 4
+  },
+  "correction": {
+    "patch": {
+      "filename": "QP_CENTER_FIX.patch",
+      "blob": "c0b1966bdfece161c700c251cf424b476cde0ede",
+      "bytes": 2817,
+      "sha256": "7acd90891392b90fc1b8f45d45f39f540fd3ddad65663e426e5c2076ec82f151",
+      "lines": 24
+    },
+    "exact_check": {
+      "hunks": 2,
+      "added": 4,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "retained_predecessors": {
+      "proof": {
+        "filename": "TRAINING_LOOP_VERIFICATION_ZH.md",
+        "blob": "5ebf72114607d67a026a7adffdb06fcf960fbb0e",
+        "bytes": 29545,
+        "sha256": "6c6064ae33077c255443d977a089ed299bc5476ed88404866b921e92f328b918",
+        "lines": 307
+      },
+      "contract": {
+        "filename": "CONTRACT.json",
+        "blob": "e544694afd3961282cc789fabff167248f4d7f71",
+        "bytes": 9586,
+        "sha256": "6bf60d1a4c30021be5f0d003e2a937bb0f0c22d6aed8173c0b1104f0d29fc0fe",
+        "lines": 295
+      },
+      "plan": {
+        "filename": "EXECUTION_PLAN.json",
+        "blob": "6c982da99fa38547c76c7887acff7ae57ca78d07",
+        "bytes": 3853,
+        "sha256": "77b392aedbfb2708577ef8c22d2ab5a478e7c591bea6ed80cb6405a755fe0bfa",
+        "lines": 106
+      },
+      "bindings": {
+        "filename": "SOURCE_BINDINGS.json",
+        "blob": "5859476d6ae2c06e2a7198723229d45e05e3e7af",
+        "bytes": 5104,
+        "sha256": "b1219f2055cffbeacd2fde013f52169796db81aca8247d1c04e94d08a5b81db2",
+        "lines": 148
+      },
+      "freeze": {
+        "filename": "SOURCE_FREEZE.json",
+        "blob": "9dabdc0aabe0a06f7c5d12083b12ccb095cff3b8",
+        "bytes": 3002,
+        "sha256": "e2f7972210f26d255c358b06badaa2a26501978889ba9b5f708d10f8abf6da4e",
+        "lines": 101
+      },
+      "manifest": {
+        "filename": "MANIFEST.json",
+        "blob": "558d099f4e64b69f8400b19ef0048647d753f26d",
+        "bytes": 2655,
+        "sha256": "52ad135a80ac006d3a2f61c34415f4c6db076552042e898ed48494e885906565",
+        "lines": 81
+      }
+    },
+    "core_unchanged": true,
+    "driver_unchanged": true,
+    "fixtures_unchanged": true,
+    "additional_calls": 0
+  },
+  "full_payload_readback": {
+    "payloads": 11,
+    "bytes": 103012,
+    "all_byte_equal": true
+  },
+  "author_actions": {
+    "candidate_calls": 0,
+    "driver_calls": 0,
+    "syntax_parse_only": true,
+    "model_calls": 0,
+    "host": 0,
+    "H": 0,
+    "HIA": 0,
+    "Rust": 0,
+    "normal_ref_mutations": 0
+  },
+  "actual": null,
+  "independent_full_source_peer": null,
+  "not_claimed": [
+    "Global neural-parameter optimum",
+    "Actual external quality gain",
+    "Empirical model calibration",
+    "Continuous numerical solver",
+    "Infinite convex-mu solution",
+    "HIA execution",
+    "Equal total physical cost",
+    "A fitting loss or policy-evaluation BSDE residual alone proves optimality"
+  ],
+  "previous_profiles": {
+    "dynamic_P_7_81": "Unmodified and not called here; Root reported normal213f5a583f1b7df6beb0b222c56b0235f758a8bd.",
+    "risk_8_98": "Unmodified and not called here."
+  }
+}
