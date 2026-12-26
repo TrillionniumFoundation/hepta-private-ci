@@ -1,0 +1,119 @@
+// Only a local decision over previously authorized event indices.
+const MAX: u64 = 512;
+const SLOTS: u64 = $slots;
+const FIRST: u64 = MAX + 2 - SLOTS;
+const ERROR: u64 = u64::MAX;
+const ALPHABET: [[u64; 5]; 2] = [[0,1,2,3,6], [0,2,3,4,6]];
+const WEIGHTS: [[i64; 5]; 2] = [$pre, $post];
+const GOAL: [i64; 2] = [$pre_goal, $post_goal];
+
+const fn table() -> [[u64; 518]; 6] {
+    let mut c = [[0u64; 518]; 6];
+    let mut n = 0;
+    while n <= 517 {
+        c[0][n] = 1;
+        let mut k = 1;
+        while k <= 5 && k <= n {
+            c[k][n] = c[k][n-1] + c[k-1][n-1];
+            k += 1;
+        }
+        n += 1;
+    }
+    c
+}
+
+static C: [[u64; 518]; 6] = table();
+type Histogram = [u64; 5];
+
+fn pack(mode: usize, h: &Histogram, t: u64) -> u64 {
+    let mut rank = 0;
+    let mut x = 0;
+    for j in 0..5 {
+        x += h[j] as usize;
+        rank += C[j+1][x];
+        x += 1;
+    }
+    let slot = if t == 0 { 0 } else { t + 1 - FIRST };
+    ((rank * SLOTS + slot) << 1) | mode as u64
+}
+
+fn unrank(mut rank: u64) -> Option<Histogram> {
+    if rank >= C[5][517] { return None; }
+    let mut counts = [0; 5];
+    let mut high = 517;
+    for j in (1..=5).rev() {
+        let mut lo = j-1;
+        let mut hi = high;
+        while hi > lo+1 {
+            let mid = (lo+hi)/2;
+            if C[j][mid] <= rank { lo = mid; } else { hi = mid; }
+        }
+        rank -= C[j][lo];
+        if j < 5 { counts[j] = (high-lo-1) as u64; }
+        high = lo;
+    }
+    if rank != 0 { return None; }
+    counts[0] = high as u64;
+    Some(counts)
+}
+
+fn top(h: &Histogram, w: &[i64; 5], mut n: u64, reverse: bool) -> i64 {
+    let mut total = 0;
+    for j in 0..4 {
+        let id = if reverse { 3-j } else { j };
+        let take = n.min(h[id]);
+        total += take as i64*w[id];
+        n -= take;
+    }
+    total
+}
+
+fn valid(mode: usize, h: &Histogram, t: u64) -> bool {
+    let w = &WEIGHTS[mode];
+    let goal = GOAL[mode];
+    let positive: u64 = h[..4].iter().sum();
+    if t == 0 {
+        return top(h,w,positive,false) + h[4] as i64*w[4] <= goal;
+    }
+    if t > positive + h[4] { return false; }
+    for k in t.saturating_sub(positive)..=h[4].min(t-1) {
+        let level = goal - k as i64*w[4];
+        if top(h,w,t-k,false) <= level { return false; }
+        if top(h,w,t-k-1,true) <= level { return true; }
+    }
+    false
+}
+
+fn restore(mode: usize, state: u64) -> Option<(Histogram,u64)> {
+    if mode >= 2 || state & 1 != mode as u64 { return None; }
+    let slot = (state >> 1) % SLOTS;
+    let t = if slot == 0 { 0 } else { slot + FIRST - 1 };
+    let h = unrank((state >> 1) / SLOTS)?;
+    if valid(mode,&h,t) { Some((h,t)) } else { None }
+}
+
+#[no_mangle]
+pub extern "C" fn verify(mode: u64, state: u64) -> u64 {
+    if mode >= 2 { return ERROR; }
+    match restore(mode as usize,state) {
+        None => ERROR,
+        Some((h,t)) => pack(mode as usize,&h,t),
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn advance(mode: u64, state: u64, ordinal: u64, code: u64) -> u64 {
+    if mode >= 2 || ordinal > MAX || ordinal == 0 { return ERROR; }
+    let m = mode as usize;
+    let Some((mut h,t)) = restore(m,state) else { return ERROR; };
+    let Some(j) = ALPHABET[m].iter().position(|&x| x == code) else { return ERROR; };
+    h[j] += 1;
+    if h.iter().sum::<u64>() != ordinal { return ERROR; }
+    let mut score = 0;
+    for k in 0..5 { score += h[k] as i64*WEIGHTS[m][k]; }
+    if score <= GOAL[m] && score + ordinal as i64 > GOAL[m] { return ERROR; }
+    let hit = score > GOAL[m];
+    let first = if t == 0 && hit { ordinal } else { t };
+    if first != 0 && first < FIRST { return ERROR; }
+    pack(m,&h,first) | ((hit as u64) << 48)
+}
