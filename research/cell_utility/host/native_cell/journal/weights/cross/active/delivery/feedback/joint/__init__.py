@@ -1,0 +1,1 @@
+"""Business receipts, with optional separately authorized terminal updates on the same frame."""
