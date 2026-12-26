@@ -1,0 +1,455 @@
+{
+  "code": {
+    "evidence_kernel.json": "d8b100387b76bef1b98e5382e77b913e9b0e958b3c4855118270fdb75e4132e6",
+    "station_controller.py": "3b7cc9f2772eb3c1c216aa024f0bbd8c5aed2d88083b250022b5a1afdfd943b4",
+    "station_data.py": "0b60918089f1825914ba52864a733733e92b1302c1d047c0adc15b934615e23a",
+    "station_fit.py": "9dcea63d9a0f671a1acbd7d6b97a6335b39268745a3972c35b01ae58f09aee71",
+    "station_kernel.json": "8868c5539360a6f74fdfd7042775bd6f0ea033d3fe871de9ac5c02f5f8e6b99b",
+    "station_online.py": "25cf71432765e652b3778928185c8160f511f5f32c00bf36f40a203d6aadcae9",
+    "station_validate.json": "26f85ad6d92ba3feaaaa97f4b1cf3011ebe7eeb3f1d9b89cc60557cf64c74bc4",
+    "station_validate.py": "5dd8a6727c8e2289a0f33fb885cfba30df72f2478d30488908e1effe37e815b4",
+    "traffic_judge.py": "bc394f8de680f393a2adf498f6df92ebc3d9df581bad82fc1dc6240be9460fea",
+    "traffic_policy.py": "8960c03d5494715bd8a1785f5199a8026e182c4d37ca848d6647015b6ad38725",
+    "traffic_stream.py": "1e3aaea5c0adc66f601f293a5d06691e842a85c880626315da1767ce7559cd2b",
+    "year_data.py": "a0e284be4541ce5f340aa74947ff23e79164fe7c1a32e79a6da79c2e6d37188a",
+    "year_kernel.json": "eef6798fb28ffe65d39ed6d6d2d4b5765a8f4c1d74a4fc779c60fc3c3a857ec7"
+  },
+  "mode": "realTraffic",
+  "plan": "9b8852844e3a098ac688d02f238c73c66d05944154fe1db5a15200db17d56c76",
+  "rows": [
+    {
+      "meta": {
+        "clock": {
+          "distinct": 161,
+          "equal": 0,
+          "off_mode": 909,
+          "reversed": 0
+        },
+        "label": "TravelTime_387.csv",
+        "oid": "4dce2024b3549f279af18026065c1ece04987890"
+      },
+      "trial": {
+        "arms": [
+          0,
+          49010,
+          60421,
+          57089,
+          59111,
+          67642,
+          67537,
+          52685
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          79,
+          0,
+          0
+        ],
+        "cut": 1000,
+        "init": [
+          0,
+          34722,
+          30705,
+          33268,
+          31564,
+          35445,
+          33576,
+          23452
+        ],
+        "issued": "4f981905fc62487ea1a24f898974aa3088f3c72df3d5030235adc1ffb8a622d3",
+        "n": 2500,
+        "original": 64396,
+        "parent": "slow",
+        "relative": [
+          -1765,
+          0,
+          0
+        ],
+        "settled": 1499,
+        "source": "ad3872364c4a08479344849c35f4db805c8ce0d6a0965d1166c64d5d9d8dd2cc",
+        "states": "8e2c7ae88c3186b28787fc1e5092c88ea8bfd07697e406726e068496fcc46765",
+        "worst": [
+          -1765,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 170,
+          "equal": 0,
+          "off_mode": 1372,
+          "reversed": 0
+        },
+        "label": "TravelTime_451.csv",
+        "oid": "bd26288979e11844c928162765cf4f333ff352e1"
+      },
+      "trial": {
+        "arms": [
+          0,
+          19702,
+          36156,
+          30446,
+          29913,
+          30666,
+          31053,
+          24032
+        ],
+        "blocks": [
+          13,
+          0,
+          0
+        ],
+        "changes": [
+          177,
+          22,
+          1
+        ],
+        "cut": 864,
+        "init": [
+          0,
+          10498,
+          17147,
+          18351,
+          14072,
+          10259,
+          15064,
+          12671
+        ],
+        "issued": "9dbc38767dea421cce60dab7ca8688cdd4d1e16bae5ac56cfd4a1bd8e65763ae",
+        "n": 2162,
+        "original": 28475,
+        "parent": "recent",
+        "relative": [
+          1138,
+          -366,
+          -431
+        ],
+        "settled": 1297,
+        "source": "869f574d045686125c59b7e49099a0248687e195ba373ba4c3fbed65c416a874",
+        "states": "beb13280c5988dcdd817e89c06f3d753ba2cedf62377b75a35820b2071daff83",
+        "worst": [
+          -2856,
+          -366,
+          -431
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 40,
+          "equal": 0,
+          "off_mode": 625,
+          "reversed": 0
+        },
+        "label": "occupancy_6005.csv",
+        "oid": "5f9fa59b7cb2830f206bbc2f4daa27e8e72fe710"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -84744,
+          -61680,
+          -52233,
+          -58691,
+          -46001,
+          -52823,
+          -11745
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          466,
+          5,
+          5
+        ],
+        "cut": 952,
+        "init": [
+          0,
+          -42147,
+          -33196,
+          -30741,
+          -35169,
+          -26579,
+          -29956,
+          888
+        ],
+        "issued": "535e720e6563e4deff7df379fcdd5532c9fa48f32dfa87d220af0625ed10d22f",
+        "n": 2380,
+        "original": -15088,
+        "parent": "season",
+        "relative": [
+          10816,
+          -831,
+          -831
+        ],
+        "settled": 1427,
+        "source": "10fccd645aff1c3f710e777cd9eecc9a09d11a27b6bd8b6d7ba7e287c20d2de9",
+        "states": "ad322df5b14b934da8d4da3a51d02bf033555cf7a0b9da97a19ac1e72ada1e62",
+        "worst": [
+          -614,
+          -831,
+          -831
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 41,
+          "equal": 1,
+          "off_mode": 590,
+          "reversed": 0
+        },
+        "label": "occupancy_t4013.csv",
+        "oid": "0f2387f7f79a9966254f8e89de5c6824ebcec08c"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -87526,
+          -69171,
+          -68939,
+          -63484,
+          -51508,
+          -52767,
+          -19262
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          18,
+          0,
+          0
+        ],
+        "cut": 1000,
+        "init": [
+          0,
+          -50853,
+          -44533,
+          -43367,
+          -42059,
+          -40409,
+          -42025,
+          -6684
+        ],
+        "issued": "1bf2e8d3827cd235ecb9bb038694ee2f687acd7f5e13295ac7f84187ca62fc15",
+        "n": 2500,
+        "original": -3639,
+        "parent": "skip",
+        "relative": [
+          -425,
+          0,
+          0
+        ],
+        "settled": 1499,
+        "source": "66ee12a01f322531645b296e1872c6a0f57d6eb8e652bda8b6162c96d5e0b350",
+        "states": "f306004d66a5575a82be53a81dd4ade9ea792878753d60853a77fe97ef43bd7e",
+        "worst": [
+          -425,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 42,
+          "equal": 0,
+          "off_mode": 677,
+          "reversed": 0
+        },
+        "label": "speed_6005.csv",
+        "oid": "c16e9787e760c972400cbfeb0b9d0109a4600f57"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -78932,
+          -66904,
+          -62567,
+          -55054,
+          -32072,
+          -33412,
+          -6558
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          1,
+          0,
+          0
+        ],
+        "cut": 1000,
+        "init": [
+          0,
+          -49051,
+          -42809,
+          -42723,
+          -37038,
+          -29467,
+          -32900,
+          -8511
+        ],
+        "issued": "b3147da547d3a6137d7a658ef735f7fb8a676a5c548c573d5c8092b57aae31e4",
+        "n": 2500,
+        "original": -3049,
+        "parent": "skip",
+        "relative": [
+          248,
+          0,
+          0
+        ],
+        "settled": 1499,
+        "source": "67363d1d0f5a0881022cd8449476506b4a0885ecdae212788c2416aa30551176",
+        "states": "e55036d0e1e8060ebbed00c77e358908b566a059c55055f44656b5b3a32e0b7b",
+        "worst": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 49,
+          "equal": 0,
+          "off_mode": 391,
+          "reversed": 0
+        },
+        "label": "speed_7578.csv",
+        "oid": "8acfcfc06c24c1d67297b3c965ede5e75770365b"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -37664,
+          -25198,
+          -25474,
+          -28800,
+          -28010,
+          -29544,
+          -9790
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          2,
+          0,
+          0
+        ],
+        "cut": 450,
+        "init": [
+          0,
+          -12090,
+          -10594,
+          -11086,
+          -9838,
+          -8286,
+          -9976,
+          -104
+        ],
+        "issued": "a3bb5576241749dd3f97d805cd4ad89fad9c199f872c41af2c476ecb0f669d1d",
+        "n": 1127,
+        "original": -3646,
+        "parent": "skip",
+        "relative": [
+          -1120,
+          0,
+          0
+        ],
+        "settled": 676,
+        "source": "3a1aef3b7fefae20baa32c32e975c1ab0be1a337d0897d14efc0ca151181cef9",
+        "states": "1fd221638f11cbe44516494c5abcae9395c1df47c351d643effac5040fe99467",
+        "worst": [
+          -1120,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "meta": {
+        "clock": {
+          "distinct": 42,
+          "equal": 1,
+          "off_mode": 591,
+          "reversed": 0
+        },
+        "label": "speed_t4013.csv",
+        "oid": "07b3d64d9ee9256807b3a25252b9c59368cb1f16"
+      },
+      "trial": {
+        "arms": [
+          0,
+          -79374,
+          -65264,
+          -61066,
+          -55692,
+          -36690,
+          -41932,
+          -11450
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "changes": [
+          123,
+          0,
+          0
+        ],
+        "cut": 998,
+        "init": [
+          0,
+          -57366,
+          -49970,
+          -48660,
+          -43396,
+          -36690,
+          -39328,
+          -7788
+        ],
+        "issued": "1e39d701255003fb0fdc4af6853bb061199aa10c53e135693e8af54b2de2c3ca",
+        "n": 2495,
+        "original": -3388,
+        "parent": "skip",
+        "relative": [
+          -2366,
+          0,
+          0
+        ],
+        "settled": 1496,
+        "source": "f1faf9c7fd7e802f241747013f9f9d0eacb308d6c021f2b4356950492f422147",
+        "states": "53449f5506cefd8225f374fedea66b456c18a23fb9e537135b05b619cc2d7fd6",
+        "worst": [
+          -2366,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
