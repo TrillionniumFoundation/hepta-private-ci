@@ -81,3 +81,190 @@
 +    result, child = values["RESULT.json"], values["numeric/RESULT.json"]
 +    require(result["schema"] == "hepta.minilm.current-runtime-observation-result.v4"
 +        and result["passed"] is True and result["observation_complete"] is True
++        and result["numeric_epoch_admitted"] is False and result["first_error"] is None
++        and not result["cleanup_errors"] and not result["python_cleanup"]
++        and result["future_scientific_13_completed"] is False
++        and result["forward_calls"] == result["network_requests"] == result["install_calls"] == 0
++        and result["auth_pin"] == OBSERVER_AUTH and result["source_freeze"] == OBSERVER_FREEZE,
++        "closed_observation_is_not_scientific_qualification")
++    for stem in ("source", "Owner_runtime", "deployment", "installed", "model"):
++        require(result[stem+"_before"] is not None
++            and result[stem+"_before"] == result[stem+"_after"],
++            "complete_observer_before_after:" + stem)
++    require(result["deployment_before"]["result"]["pin"] == INSTALL_RESULT
++        and result["deployment_before"]["manifest"]["pin"] == INSTALL_MANIFEST
++        and result["deployment_before"]["root_review"]["pin"] == INSTALL_REVIEW,
++        "same_actual_v4_install_and_original_review")
++    source_pins = dict(freeze["files"], **{"SOURCE_FREEZE.json": OBSERVER_FREEZE})
++    require(len(source_pins) == 17 and set(result["source_before"]) == set(source_pins)
++        and all(result["source_before"][name]["pin"] == pin for name, pin in source_pins.items()),
++        "all_seventeen_observer_sources")
++    child_manifest = values["numeric/OUTPUT_MANIFEST.json"]
++    require(child_manifest["schema"] == "hepta.minilm.runtime-observation-child-manifest.v1"
++        and set(child_manifest["files"]) == {"RESULT.json", "LOADED_EPOCH.json",
++                                           "NUMERIC_BINDING.candidate.json"}
++        and all(pin == manifest["files"]["numeric/"+name]
++                for name, pin in child_manifest["files"].items())
++        and result["numeric"] == {"result_pin": selected["numeric_result"],
++            "manifest_pin": selected["numeric_manifest"], "outputs": child_manifest["files"],
++            "observation_complete": True}, "exact_nested_observer_manifest")
++    require(child["schema"] == "hepta.minilm.zero-forward-runtime-observation.v1"
++        and child["observation_complete"] is True and child["numeric_epoch_admitted"] is False
++        and child["first_error"] is None and not child["cleanup_errors"] and not child["python_cleanup"]
++        and child["constructor_attempts"] == child["constructor_returns"] == 1
++        and child["tokenizer_load_attempt_bounds"] == child["session_load_attempt_bounds"] == [1, 1]
++        and child["forward_attempts"] == child["forward_returns"] == child["tokenizer_encode_calls"] == 0,
++        "one_observed_load_zero_forward")
++    for stem in ("source", "deployment", "model"):
++        require(child[stem+"_before"] == child[stem+"_after"] == result[stem+"_before"],
++                "same_parent_child_observation_inputs:" + stem)
++    require(child["cpu_before"]["capabilities"] == child["cpu_after"]["capabilities"],
++            "stable_observed_CPU_capabilities")
++    for role, relative in (("parent_epoch", "PARENT_LOADED_EPOCH.json"),
++                           ("numeric_epoch", "numeric/LOADED_EPOCH.json")):
++        epoch = values[relative]
++        require(epoch["historical_epoch_reused"] is False and not epoch["cleanup_errors"]
++            and all(not row["cleanup_errors"] for row in epoch["readers"])
++            and set(epoch["snapshots"]) == {"before", "after"}, "closed_observed_epoch:" + role)
++        before, after = epoch["snapshots"]["before"], epoch["snapshots"]["after"]
++        require(before["complete"] is True and after["complete"] is True
++            and before["error"] is None and after["error"] is None
++            and before["files"] == after["files"] and before["modules"] == after["modules"]
++            and before["maps"]["files"] == after["maps"]["files"]
++            and before["maps"]["kernel_executable"] == after["maps"]["kernel_executable"],
++            "same_whole_observed_loaded_epoch:" + role)
++        for snap in (before, after):
++            require(snap["maps_after"]["files"] == snap["maps"]["files"]
++                and snap["maps_after"]["kernel_executable"] == snap["maps"]["kernel_executable"]
++                and all(row["before"] == row["after"] for row in snap["files"].values()),
++                "stable_each_observed_snapshot:" + role)
++    require(result["parent_epoch"] == {"pin": selected["parent_epoch"], "complete": True}
++        and child["epoch"] == {"pin": selected["numeric_epoch"], "complete": True,
++                               "historical_epoch_reused": False}
++        and child["candidate_binding"] == {"pin": selected["candidate"], "actual": False},
++        "full_epoch_and_candidate_pins")
++    candidate = values["numeric/NUMERIC_BINDING.candidate.json"]
++    runtime = candidate["runtime"]
++    deployment = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2")
++    venv, site = deployment/"venv_v1", deployment/"venv_v1/lib/python3.14/site-packages"
++    origins = child["module_origins"]
++    files = {name: row["pin"] for name, row in
++             values["numeric/LOADED_EPOCH.json"]["snapshots"]["before"]["files"].items()
++             if OBSERVER_SOURCE not in Path(name).parents and Path(name) != OBSERVER_SOURCE}
++    require(candidate["schema"] == "hepta.minilm.inputs-and-current-epoch.v1"
++        and candidate["actual"] is False and candidate["observation_H"] is None
++        and candidate["observation_record_pin"] is None
++        and candidate["model_directory"] == str(deployment/"model_v2")
++        and candidate["model_files"] == {name: row["pin"]
++            for name, row in result["model_before"].items()}
++        and len(candidate["model_files"]) == 7
++        and candidate["cpu_capabilities"] == child["cpu_before"]["capabilities"],
++        "unchanged_observed_English_input_projection")
++    require(runtime["schema"] == "hepta.minilm.current-runtime-binding.v1"
++        and runtime["actual"] is False and runtime["python"]["executable"] == str(venv/"bin/python")
++        and runtime["python"]["prefix"] == runtime["python"]["exec_prefix"] == str(venv)
++        and type(runtime["python"]["version"]) is str and runtime["python"]["version"]
++        and runtime["site"] == str(site)
++        and runtime["allowed_roots"] == [str(venv), "/usr/lib", "/usr/bin", str(SOURCE), str(TREE)]
++        and runtime["files"] == files and 1 <= len(files) and len(files)+26 <= 2048
++        and runtime["aliases"] == {}
++        and runtime["versions"] == {"numpy": "2.3.5", "onnxruntime": "1.24.1", "tokenizers": "0.22.1"}
++        and runtime["available_providers"] == child["available_providers"]
++        and runtime["module_origins"] == origins and set(origins) == {"numpy", "onnxruntime", "tokenizers"}
++        and all(site in Path(name).parents for name in origins.values())
++        and runtime["critical"] == sorted(set([str(venv/"bin/python")]+list(origins.values())))
++        and all(name in files for name in runtime["critical"]),
++        "exact_current_observed_runtime_catalog_not_new_epoch_pass")
++    encoder = child["encoder"]
++    require(encoder["identity"] == {"source_sha256":
++        "ab195e4569a99b0c8b0c6764e09f8abbe657acd0516159055b8e15fad0cdace9",
++        "dimension": 384, "pooling": "masked-mean-l2", "native_batch": 1, "max_tokens": 128}
++        and encoder["digest"] == "8c9ab4a8c2402315d9720099f7e72559da6af12ea1440b030029ef3cd9ab75d2"
++        and encoder["native_batch"] == encoder["intra_op_num_threads"] == encoder["inter_op_num_threads"] == 1,
++        "original_observed_constructor_profile")
++    prefix = "commands/" + OBSERVER_NAME
++    receipt = values[prefix+".receipt.json"]
++    argv = [str(venv/"bin/python"), "-I", "-S", "-B", "-X",
++            "pycache_prefix="+str(OBSERVER_OUTPUT/"numeric/pycache"),
++            str(OBSERVER_SOURCE/"observe_start.py"), "--stage", "numeric",
++            "--auth-sha256", OBSERVER_AUTH["sha256"]]
++    require(result["commands"] == [{"name": OBSERVER_NAME, "attempted": True, "argv": argv,
++        "receipt": receipt, "receipt_pin": selected["owner_receipt"]}]
++        and values[prefix+".argv.json"] == {"argv": argv, "cwd": str(OBSERVER_SOURCE),
++            "stdin_bytes": 0, "stdin_sha256": sha256(b"").hexdigest(),
++            "environment_values_not_published": True}
++        and raw[prefix+".stdin.bin"] == b"", "exact_original_observer_Owner_invocation")
++    require(receipt["schema"] == "ndu.owner.cargo-build-command.v3" and receipt["argv"] == argv
++        and receipt["started"] is True and receipt["passed"] is True and receipt["returncode"] == 0
++        and receipt["wait_returned"] is True and receipt["waitpid_ECHILD"] is True
++        and receipt["process_group_absent"] is True
++        and receipt["eof"] == {"stdout": True, "stderr": True}
++        and receipt["first_error"] is None and receipt["cleanup_error"] is None
++        and receipt["stdout_is_materialized_blob_stream"] is False
++        and receipt["linux_subreaper"]["restored"] is True
++        and receipt["linux_subreaper"]["phases"]["natural"]["complete"] is True,
++        "actual_original_observer_Owner_fully_closed")
++    for stream, cap in (("stdout", 65536), ("stderr", 4 << 20)):
++        pin = manifest["files"][prefix+"."+stream+".bin"]
++        require(pin["bytes"] <= cap and receipt["observed_bytes"][stream] ==
++            receipt["retained_log_bytes"][stream] == pin["bytes"]
++            and receipt["observed_sha256"][stream] == pin["sha256"],
++            "full_observer_Owner_stream:" + stream)
++    summary = decode(raw[prefix+".stdout.bin"])
++    require(summary["observation_complete"] is True and summary["numeric_epoch_admitted"] is False
++        and summary["first_error"] is None and summary["late_output_error"] is None
++        and not summary["cleanup_errors"] and not summary["python_cleanup"]
++        and summary["constructor_attempts"] == summary["constructor_returns"] == 1
++        and summary["forward_attempts"] == summary["forward_returns"] == 0,
++        "actual_observer_child_terminal_summary")
++    binding, row = read_json(ROOT/"NUMERIC_BINDING.actual.json", deadline,
++                             auth["numeric_binding"], 4 << 20)
++    observed["inputs"]["numeric_binding"] = row
++    expected = decode(raw["numeric/NUMERIC_BINDING.candidate.json"])
++    expected["actual"] = expected["runtime"]["actual"] = True
++    expected["observation_H"] = selected["H"]
++    expected["observation_record_pin"] = selected["result"]
++    require(binding == expected, "only_four_Root_accepted_candidate_field_fills")
++    observed["complete"] = True
++    return binding
++
++
+ def integration_stage(auth, freeze, freeze_pin, auth_sha, record, output, env, deadline, meter):
+     artifact = accepted_build(auth, deadline, record)
+-    binding, binding_row = read_json(ROOT/"NUMERIC_BINDING.actual.json", deadline,
+-                                     auth["numeric_binding"], 4 << 20)
+-    require(binding["actual"] is True, "actual_numeric_binding")
++    binding = observer_snapshot(auth, deadline, record["observer_before"])
+     interpreter = binding["runtime"]["python"]["executable"]
+     require(Path(interpreter).is_absolute(), "explicit_observed_numeric_interpreter")
+     # The numerical child owns the unchanged ReaderBook's 2 GiB reservation;
+@@ -196,7 +419,8 @@
+         "source_freeze": freeze_pin, "bootstrap": bootstrap, "source_before": {}, "source_after": {},
+         "tree_before": {}, "tree_after": {}, "cache_before": {}, "cache_after": {},
+         "owner_runtime_before": {}, "owner_runtime_after": {},
+-        "compiler_before": None, "compiler_after": None, "artifact": None}
++        "compiler_before": None, "compiler_after": None, "artifact": None,
++        "observer_before": {}, "observer_after": {}}
+     auth = tree = cache = None
+     auth_pin = None
+     meter = None
+@@ -249,6 +473,8 @@
+             ("tree", lambda: tree_snapshot(tree, final, record["tree_after"]) if tree else None),
+             ("cache", lambda: cache_snapshot(cache, final, record["cache_after"]) if cache else None),
+             ("source", lambda: source_snapshot(freeze, freeze_pin, final, record["source_after"])),
++            ("observer", lambda: observer_snapshot(auth, final, record["observer_after"])
++                if mode == "integration" and record["observer_before"] else None),
+             ("disk", lambda: meter.sample(ROOT, final, strict=True) if meter else None)):
+             try:
+                 action()
+@@ -259,6 +485,10 @@
+                 and record["owner_runtime_before"] == record["owner_runtime_after"]
+                 and record["compiler_before"] == record["compiler_after"]
+                 and record["tree_before"] == record["tree_after"], "all_fixed_boundary_identities")
++            if mode == "integration":
++                require(record["observer_before"].get("complete") is True
++                    and record["observer_before"] == record["observer_after"],
++                    "complete_observer_evidence_and_selected_binding_before_after")
+             if cache is not None:
+                 pairs, _ = read_json(SOURCE/"CACHE_LINK_PAIRS.json", final)
+                 exception = {r["primary"] for r in pairs["pairs"]}
