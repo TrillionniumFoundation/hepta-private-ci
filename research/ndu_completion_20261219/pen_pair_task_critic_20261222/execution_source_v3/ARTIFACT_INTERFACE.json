@@ -190,3 +190,45 @@
       "inputs_after",
       "output_work",
       "work_summary",
+      "quality_passed",
+      "entry"
+    ],
+    "partial_scope": "parsed receipt prefix plus retained failed raw row; original Owner observations may include further drained stdout",
+    "actual_pins": null
+  },
+  "new_model_execution_for_consumers": false,
+  "scope": "Fixed existing experiment artifacts only; a future rank update requires its own source review and actual execution. No consumer may change this frozen policy/split/acceptance.",
+  "compile": {
+    "schema": "hepta.pen-pair.compile-result.v1",
+    "result_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/RESULT.json",
+    "manifest_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/MANIFEST.json",
+    "original_artifacts": "artifacts[name] preserves Cargo path, full pin, metadata, compiler_artifact and build_finished; artifacts_after[name] rechecks those originals.",
+    "retained_artifacts": "artifacts[name].execution_artifact and execution_artifacts_after[name] identify the separate copy and exact full pin/metadata; artifact_retention retains reservations, attempts and partial failures.",
+    "names": [
+      "inference",
+      "wire_tests"
+    ],
+    "paths": {
+      "inference": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts/inference",
+      "wire_tests": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts/wire_tests"
+    },
+    "manifest_members": [
+      "execution_artifacts/inference",
+      "execution_artifacts/wire_tests"
+    ],
+    "aggregate_bytes_cap": 16777216,
+    "required": "passed=true, complete source/compiler/vendor/original/copy first-last checks, two complete retained attempts, all four original Owner commands closed and all eight tests passed. Root still accepts the full H/EOF/RESULT/MANIFEST independently.",
+    "science_source": "Only the retained inference path/pin from the same new source-freeze build; the native target path is evidence, not the execution dependency.",
+    "actual_pins": null
+  },
+  "current_source_freeze": {
+    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/SOURCE_FREEZE.json",
+    "blob_sha": "d0dc3b1d68791c7db93c9ef832eb80ecf56d10d3",
+    "bytes": 4511,
+    "sha256": "1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb",
+    "lines": 130,
+    "full_readback": true
+  },
+  "science_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v2",
+  "native_type_annotation_change": "The two existing error-returning policy closures now explicitly return Result<(), String>; serialized scientific field names and operation/order contracts are unchanged."
+}
