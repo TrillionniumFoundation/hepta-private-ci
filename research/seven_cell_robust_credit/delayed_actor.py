@@ -129,15 +129,15 @@ def step(d,index,stamp,x,bit,score):
     return actions
 
 
-def run(native,retain,source,pin,dest):
+def run(native,retain,source,pin,dest,read_state=load,decide=step):
     handles = []
     try:
-        d = load(source.read_bytes(),pin)
+        d = read_state(source.read_bytes(),pin)
         bit = mapped(native,LOCK,"delayed",handles)["delayed_read"]
         score = mapped(retain,RET,"retention",handles)["retention_score"]
         for line in sys.stdin.buffer:
             i,t,x = json.loads(line)
-            actions = step(d,i,t,x,bit,score)
+            actions = decide(d,i,t,x,bit,score)
             print(sha256(line).hexdigest(),*actions,flush=True)
         data = encoded(d)
         with dest.open("xb") as fd:

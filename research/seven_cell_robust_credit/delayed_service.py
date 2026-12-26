@@ -35,8 +35,8 @@ def prepare(archive,city,root):
     return len(queries),size
 
 
-def execute(root,native,retention,n,split,tag,change=False):
-    paid = dict.fromkeys(NAMES,0)
+def execute(root,native,retention,n,split,tag,change=False,*,program="delayed_actor.py",names=NAMES,reader=load):
+    paid = dict.fromkeys(names,0)
     src = root/"start"
     trace = root/tag
     state = pin(src)
@@ -47,7 +47,7 @@ def execute(root,native,retention,n,split,tag,change=False):
         for endpoint in split:
             require(begin<endpoint<=n,"order")
             dst = root/f"{tag}.{endpoint}"
-            argv = [sys.executable,"-B","-S",HERE/"delayed_actor.py",native,retention,src,state,dst]
+            argv = [sys.executable,"-B","-S",HERE/program,native,retention,src,state,dst]
             with subprocess.Popen(argv,cwd=HERE,stdin=subprocess.PIPE,stdout=subprocess.PIPE) as actor:
                 try:
                     for i in range(begin,endpoint):
@@ -59,7 +59,7 @@ def execute(root,native,retention,n,split,tag,change=False):
                         token,*acts = actor.stdout.readline().decode().split()
                         require(token==sha256(line).hexdigest() and set(acts)<={"0","1"},"response")
                         values = []
-                        for name,a in zip(NAMES,acts,strict=True):
+                        for name,a in zip(names,acts,strict=True):
                             y = None
                             if a=="1":
                                 y = refresh(hidden.fileno(),i)
@@ -72,7 +72,7 @@ def execute(root,native,retention,n,split,tag,change=False):
                     actor.stdin.close()
                 state = actor.stdout.readline().decode().strip()
                 require(not actor.stdout.read() and actor.wait()==0,"actor exit")
-            v = load(dst.read_bytes(),state)
+            v = reader(dst.read_bytes(),state)
             require(v["index"]==endpoint and v["queue"],"live pending")
             marks.append(dict(index=endpoint,state=state,size=dst.stat().st_size,pending=len(v["queue"]),
                               peak=v["peak"],settled=v["settled"],expired=v["expired"]))
@@ -82,14 +82,14 @@ def execute(root,native,retention,n,split,tag,change=False):
     return paid,marks,pin(trace)
 
 
-def play(archive,city,root,native,retention):
+def play(archive,city,root,native,retention,**kwargs):
     n,hours = prepare(archive,city,root)
-    warm,a,first = execute(root,native,retention,n,[n],"continuous")
-    cold,b,second = execute(root,native,retention,n,[n//2,n],"resumed")
+    warm,a,first = execute(root,native,retention,n,[n],"continuous",**kwargs)
+    cold,b,second = execute(root,native,retention,n,[n//2,n],"resumed",**kwargs)
     require(warm==cold and a[-1]==b[-1] and first==second and
             (root/"continuous").read_bytes()==(root/"resumed").read_bytes(),"replay")
     # Fault control only. Manipulate billed answers, with the visible stream fixed.
-    other,c,third = execute(root,native,retention,n,[n],"altered",True)
+    other,c,third = execute(root,native,retention,n,[n],"altered",True,**kwargs)
     require(warm==other and first!=third and c==a,"billing isolation")
     with (root/"continuous").open("rb") as good,(root/"altered").open("rb") as changed:
         for j,(x,y) in enumerate(zip(good,changed,strict=True)):
