@@ -17,3 +17,36 @@
 1. 按旧、新配置分别编译同一目标。若旧构建产物不同，分别报告旧测量，重新计时。通过完整测量必须使用匹配的任务分配、付费结果和全部回执。
 2. 主比较为缓存值分区。另用原日历分区检验对新分配的适用性。每个分区从八个实例逐一新开进程。首个正式计时单独保留，每轮耗时不大于四秒且八轮真实结果完整才通过该分区，两分区均达到才报告本次同时通过。另报告总 CPU、内存和任务峰值。
 3. 如果通过，再按反顺序进行一次验证。如果未通过，保留失败并对新配置作时间分解。不能用调小训练量、取消签收、减少进程、修改实际输出或提高配额补齐时限。任何结果都不等于实际通用大模型或同时到达的外部服务已经达标。
+
+## 两个依赖的常规编译优化
+
+**仍然都是 0/8 及时。** [复算脚本](deferred_compare.py)核对二进制摘要、已发布的分配与交互摘要、17 个动作、读取和命中、限额、各轮耗时、组 CPU 以及八条路径各 20 个区间的分段和。两台主机得到相同的[复算表](deferred_compare.json)。实际计时仅在 ROG 上执行。每次正式试验均产生完整的原始回执。CPU 合计取每轮启动前到退出后的组计数差求和，包含共同运行的评分方。整批时间还包括准备等费用。
+
+| 分区和程序 | 八轮耗时范围，秒 | 八轮组 CPU 合计，秒 | 整批，秒 | 峰值字节 | 任务峰值 |
+|---|---:|---:|---:|---:|---:|
+| [缓存值原版](deferred_value_strict.json) | 11.997–12.581 | 24.414 | 98.306 | 516,493,312 | 83 |
+| [缓存值两项优化](deferred_fast_value.json) | 9.183–12.561 | 21.291 | 87.716 | 516,177,920 | 73 |
+| [日历原版](deferred_clock_strict.json) | 12.678–13.584 | 25.860 | 104.012 | 516,812,800 | 86 |
+| [日历两项优化](deferred_fast_clock.json) | 8.901–9.917 | 18.449 | 75.826 | 516,251,648 | 65 |
+
+[构建记录](deferred_builds.json)中两个配置各观察到 1,202 项 Cargo 构建产物，重建数分别为 5、89，用时分别为 72.20、149.19 秒。原版与首次计时的二进制摘要相同。构建耗时含等待共享资源，部分计时与其他核的编译重叠，并未进行随机化交换，不能用本表归因全部耗时差。[新增分段](deferred_fast_timing.json)里 A 和剩余九次 B 分别占 9.793 和 10.362 CPU 秒。仅这两段的合计就超过八轮四秒在四分之一 CPU 下的名义预算 8 CPU 秒。恢复确认这一段只占 0.467 CPU 秒。
+
+## 全程序优化的下一轮约定
+
+采用[已有的 signedcheck 配置](INTENT_LOAD.md)，测试目标换成 learning_runtime。编译已开始，此处登记在完整程序产出和运行前。保留 dev 调试断言、溢出检查和全部动作，使用 opt-level 2、16 个代码生成单元，禁用增量和调试信息。先缓存值、后日历，再反序日历、缓存值，各八轮。四批都逐轮满足相同四秒和完整回执才计本项通过。任一批失败，额外测量缓存值的分段时间，保留第一次和复测的全部记录。这里的四秒只用于一条串行学习路径。
+
+在[原测试环境](DEFERRED.md)中指定相同的缓存包、开发 CLI、工作盘和线程栈。常规优化构建示例和测量方式如下。原版去掉两项配置。整版按上面链接替换构建配置。进入研究目录后用实际输出路径设置 BIN，选取 clock 或 value。重复时保存到新文件。
+
+~~~bash
+cargo --config 'profile.test.package."curve25519-dalek".opt-level=3' \
+  --config 'profile.test.package."ed25519-dalek".opt-level=3' \
+  test --locked --offline --no-run -p codex-hepta-agentd --test learning_runtime --jobs 2 --message-format=json
+cd "$TREE/research/seven_cell_robust_credit"
+cpu=$(python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
+systemd-run --user --scope --quiet -p CPUQuota=25% -p MemoryMax=2147483648 \
+  -p MemorySwapMax=0 -p TasksMax=256 -- taskset --cpu-list "$cpu" \
+  /usr/bin/python3 -B -S deferred_meter.py "$BIN" "$Z" "$D/sensor" "$mode" strict
+python3 -B -S deferred_compare.py | cmp - deferred_compare.json
+~~~
+
+分段计时将 deferred_meter.py 换为 deferred_timing.py，按 value 运行并去掉最后的 strict 参数。
