@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.english384.recursive-finite-work.v1",
+  "status": "source-derived logical bounds, not measured physical cost or runtime",
+  "single_catalogue": {
+    "N": [
+      1,
+      64
+    ],
+    "histories": 5,
+    "maximum_depth": 2,
+    "legal_targets_per_atom": 14,
+    "feature_words": 98304,
+    "feature_vectors": 256,
+    "texts": 256,
+    "text_characters_each_max": 4096,
+    "groups_max": 320,
+    "Ready_rows": 320,
+    "terminal_emit_atom_evaluations": 320,
+    "terminal_abstain_group_evaluations_max": 320,
+    "refine_atoms": 256,
+    "phi_attempts": 256,
+    "risk_atom_visits": 1152,
+    "target_slots": 896,
+    "boundary_constructions_max": 640,
+    "common_identity": {
+      "calls": 1,
+      "accepted_canonical_bytes_max": 16777216
+    },
+    "caps": {
+      "guards": 200000,
+      "rational_ops": 200000,
+      "phi_calls": 256,
+      "groups": 320,
+      "terminal_atoms": 320,
+      "refine_atoms": 256,
+      "risk_atoms": 1152,
+      "feature_words": 98304,
+      "target_slots": 896,
+      "identity_bytes": 16777216,
+      "identity_hashes": 1
+    },
+    "core_reduced_fraction_bits": 8192,
+    "core_precheck_intermediate_bits": "at most16385 for two previously admitted fractions; exact operations happen before reduced-size check",
+    "adapter_decimal_chars_max": 2500,
+    "adapter_raw_integer_bits_max": 8305,
+    "adapter_difference_intermediate_bits_max": 16611,
+    "interpretation": "logical Fraction calls/visits, not internal GCD/bit-operation counts or full Python VM work",
+    "JSON": "canonical identity is constructed after dimension/string validation;16MiB accepted-byte check is not a preallocation memory guard",
+    "operations_not_measured": [
+      "Python allocation/GC",
+      "stdlib import/I/O",
+      "dictionary/tuple hashing",
+      "SHA implementation work",
+      "physical latency",
+      "energy",
+      "money"
+    ]
+  },
+  "fixed_check_plan": {
+    "closed_atoms": 2,
+    "cases": 8,
+    "checks": 37,
+    "catalogue_calls": 7,
+    "complete_catalogues": 4,
+    "rejected_catalogues": 3,
+    "comparisons": 3,
+    "complete_comparisons": 1,
+    "rejected_comparisons": 2,
+    "standalone_phi_attempts": 14,
+    "standalone_phi_returns": 12,
+    "standalone_phi_rejections": 2,
+    "complete_catalogue_totals": {
+      "terminal_atoms": 40,
+      "refine_atoms": 32,
+      "phi_calls": 32,
+      "risk_atoms": 144,
+      "target_slots": 112
+    },
+    "all_catalogue_feature_words_expected": 18048,
+    "all_catalogue_groups_expected": 40,
+    "no_measured_result": true
+  },
+  "future_critic_fit_only": {
+    "updates": 200,
+    "matrix_products": 400,
+    "logical_dense_multiplication_terms": "200*2*320*800*4 =409600000",
+    "new_task_or_P_fits": 0,
+    "actual": null,
+    "warning": "This future reuse is outside the pure module/check workload; requires separately approved actual runtime and saved parent artifacts."
+  },
+  "failure": {
+    "return_complete_false": true,
+    "preserve": "phase, first error, counters, already completed groups/teacher prefixes",
+    "no_retry": true,
+    "no_rollback": true,
+    "no_success_after_error": true
+  },
+  "actual": {
+    "wall_time": null,
+    "RSS": null,
+    "physics_price": null,
+    "Python_compile": null,
+    "checks": null
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schema": "hepta.english384.recursive-source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "frozen_parent": {
+    "name": "CORE_INDEX.json",
+    "blob_sha": "5ee437e8294a95509ce62a5b2cb0add24f0513a7",
+    "bytes": 5237,
+    "sha256": "f40c451a1cb792f57c70540cb2cc70e178b5de9c64ce5c337e77b673a7ab0669",
+    "lines": 132
+  },
+  "full_parent_reads": [
+    {
+      "name": "english_pair_math.py",
+      "blob_sha": "b29f218ea73b73a065c147381ddf64ddbd823594",
+      "bytes": 7124,
+      "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c",
+      "full_read": true,
+      "functions": [
+        {
+          "name": "terminal_utility",
+          "line": 197
+        },
+        {
+          "name": "nominal_budget",
+          "line": 182
+        },
+        {
+          "name": "controls",
+          "line": 161
+        },
+        {
+          "name": "head",
+          "line": 95
+        },
+        {
+          "name": "legal",
+          "line": 156
+        },
+        {
+          "name": "reserve",
+          "line": 136
+        },
+        {
+          "name": "settle",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "name": "english_pair_fit.py",
+      "blob_sha": "adef4898506466d96e14e4b4e5393aa9f29d66eb",
+      "bytes": 10797,
+      "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4",
+      "full_read": true,
+      "functions": [
+        {
+          "name": "teacher",
+          "line": 12
+        },
+        {
+          "name": "critic_scores",
+          "line": 218
+        },
+        {
+          "name": "preference_step",
+          "line": 155
+        },
+        {
+          "name": "all_preferences",
+          "line": 179
+        },
+        {
+          "name": "fit_matrix",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "name": "english_pair_reference.py",
+      "blob_sha": "8abad134ed560ec78db96633b4fb642aa1a1cd40",
+      "bytes": 22426,
+      "sha256": "30e58d013b306a4412aca397f26aec231fd7670d97a4e954b03317c787487a75",
+      "full_read": true,
+      "functions": [
+        {
+          "name": "critic_fit",
+          "line": 125
+        },
+        {
+          "name": "rollout",
+          "line": 184
+        },
+        {
+          "name": "compare",
+          "line": 287
+        },
+        {
+          "name": "run_experiment",
+          "line": 325
+        },
+        {
+          "name": "features",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "name": "REFERENCE_OBJECTIVE.json",
+      "blob_sha": "8cf34e9b59c83703c00c8568462180bcebb2eb43",
+      "bytes": 2365,
+      "sha256": "0cb9b96034008a1347e0e353e25c5856567b167012b3a2a46b31eb6ac5af7b8f",
+      "full_read": true,
+      "functions": []
+    },
+    {
+      "name": "NORMALIZATION.json",
+      "blob_sha": "4630cb3779f55d82ee2f17c7c521ab7562836edf",
+      "bytes": 3295,
+      "sha256": "4835097e3c90849f464d9f8b396255270664173f3b67b2700fdf31b3e3f11017",
+      "full_read": true,
+      "functions": []
+    },
+    {
+      "name": "DATA_SPEC.json",
+      "blob_sha": "bbfc38c40dfcd8497eb91316bb9e05e862eb4268",
+      "bytes": 8236,
+      "sha256": "8f249f97b02ed9fc3121c9fc521ed399f9f6c57536764f9c1fd7abe211b486d0",
+      "full_read": true,
+      "functions": []
+    }
+  ],
+  "exact_import_dependency": {
+    "name": "english_pair_math.py",
+    "blob_sha": "b29f218ea73b73a065c147381ddf64ddbd823594",
+    "bytes": 7124,
+    "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c",
+    "full_read": true,
+    "functions": [
+      {
+        "name": "terminal_utility",
+        "line": 197
+      },
+      {
+        "name": "nominal_budget",
+        "line": 182
+      },
+      {
+        "name": "controls",
+        "line": 161
+      },
+      {
+        "name": "head",
+        "line": 95
+      },
+      {
+        "name": "legal",
+        "line": 156
+      },
+      {
+        "name": "reserve",
+        "line": 136
+      },
+      {
+        "name": "settle",
+        "line": 147
+      }
+    ]
+  },
+  "old_frozen_behavior": {
+    "teacher": "conditional expectation only, same-P q equality belongs to old f0 experiment",
+    "mean_comparison": "compare reports mean terminal G, not recursive root U",
+    "representation": "old P0 keep_P0 changes true state; successor masks only input coordinates",
+    "online_state": "old actor sees current two384+32; successor teacher retains whole observation history",
+    "fees": "all original terminal coefficients retained; common-scored baseline is explicitly different from cheap original baseline"
+  },
+  "new_additions": [
+    "english_pair_recursive.py",
+    "test_english_pair_recursive.py"
+  ],
+  "parent_source_modifications": [],
+  "prospective_caller_changes_only": [
+    "new teacher call and exact target tuple adapter",
+    "new objective artifact pin/name",
+    "new mask-P controls at actor only",
+    "exact same-law complete-policy comparison"

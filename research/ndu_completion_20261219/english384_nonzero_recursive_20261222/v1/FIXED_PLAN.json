@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.english384.recursive-fixed-plan.v1",
+  "status": "preexecution source-only; no authorization to invoke models/training or old tests",
+  "entry": "test_english_pair_recursive.run_fixed_checks()",
+  "import_closure": [
+    "fractions from actual Python standard library",
+    "original english_pair_math.py b29f218ea73b73a065c147381ddf64ddbd823594",
+    "new english_pair_recursive.py"
+  ],
+  "steps": [
+    "Root full source/readback review",
+    "compile the three Python sources only if/when separately run, no pyc persistence",
+    "load exact reviewed modules in an isolated Root-controlled context",
+    "invoke run_fixed_checks once",
+    "retain full original result incl failures/counters",
+    "stop on any unexpected result; no edited replay"
+  ],
+  "expected": {
+    "cases": 8,
+    "explicit_checks": 37,
+    "catalogue_calls": 7,
+    "catalogue_complete": 4,
+    "catalogue_specified_reject": 3,
+    "comparison_calls": 3,
+    "comparison_complete": 1,
+    "comparison_specified_reject": 2,
+    "isolated_phi_attempts": 14,
+    "isolated_phi_returns": 12,
+    "isolated_phi_reject": 2
+  },
+  "closed_fixture": {
+    "atoms": [
+      "a",
+      "b"
+    ],
+    "uniform_mass": "1/2",
+    "texts": {
+      "initial": [
+        "left hidden",
+        "right zero"
+      ],
+      "full_a": [
+        "left zero",
+        "right zero"
+      ],
+      "full_b": [
+        "left one",
+        "right zero"
+      ]
+    },
+    "labels": {
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        1,
+        0
+      ]
+    },
+    "feature_words": "All384 zeros except b,left,full first coordinate1; same fixed shared task head possible",
+    "scores": {
+      "a": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "b": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "true_P": "zero table for this closed toy, except the explicitly rejected cross-system comparison",
+    "policies": [
+      "all Emit",
+      "root Left then Emit",
+      "full observable-history physical oracle"
+    ]
+  },
+  "hand_expected": [
+    {
+      "case": "C1",
+      "Phi_minus1": "-67/64",
+      "endpoints": [
+        "-4",
+        "0"
+      ],
+      "f0": "-1"
+    },
+    {
+      "case": "C2",
+      "early": "-33/32",
+      "late": "-67/64",
+      "reveal_gap": "1/64",
+      "correlated": "-17951/16384",
+      "anticorrelated": "-18207/16384",
+      "joint_gap": "1/64"
+    },
+    {
+      "case": "C3",
+      "positive_P": "-1069/1024",
+      "negative_P": "-1075/1024",
+      "mask": "only coordinates1/2; true P unchanged"
+    },
+    {
+      "case": "C4",
+      "root": "-109862535/1073741824",
+      "risk": [
+        "0",
+        "0"
+      ],
+      "mean_G": "-395/4096",
+      "groups": 8,
+      "work": [
+        10,
+        8,
+        8,
+        28,
+        3072
+      ]
+    },
+    {
+      "case": "C5",
+      "baseline": "-2313/4096",
+      "gain": "496476537/1073741824",
+      "risk_delta": [
+        "-1/2",
+        "0"
+      ],
+      "mean_G_gain": "959/2048",
+      "production_adoption": false,
+      "physical_gate": null
+    },
+    {
+      "case": "C6",
+      "reject": [
+        "policy may use only the observed group",
+        "shared task head is a function of visible full384"
+      ]
+    },
+    {
+      "case": "C7",
+      "reject": "same common_input_pin required",
+      "meaning": "changed real P is not actor representation masking"
+    },
+    {
+      "case": "C8",
+      "reject": [
+        "invariant continuation box",
+        "bounded P2",
+        "failure-inclusive production law not supplied",
+        "same mode required"
+      ]
+    }
+  ],
+  "not_run": [
+    "old Python384 qualification",
+    "model",
+    "task/P fit",
+    "critic fit",
+    "PEN/UJI",
+    "test data",
+    "Rust/HIA"
+  ],
+  "actual": {
+    "syntax": null,
+    "invocation": null,
+    "result": null,
+    "success": null
+  }
+}
