@@ -1879,3 +1879,6 @@ fn batch_claim_uses_one_frontier_transition_and_fences_uncertain_append() {
 
 #[path = "final_use_nonce_tests.rs"]
 mod nonce_tests;
+
+#[path = "final_use_effect_witness_tests.rs"]
+mod effect_witness;

@@ -52,11 +52,18 @@ pub mod material;
 #[path = "native_control.rs"]
 pub mod native;
 
+#[path = "neuron_feature_dispatch_journal.rs"]
+pub mod feature;
+#[path = "neuron_feature_readback.rs"]
+mod feature_readback;
+#[path = "neuron_feature_journal.rs"]
+mod feature_request;
 #[path = "native_candidate_completion.rs"]
 pub mod native_candidate;
-#[path = "neuron_feature_journal.rs"]
-mod neuron;
-pub use neuron::NeuronFeatureJournalRecordV1;
+#[path = "neuron_control.rs"]
+pub mod neuron;
+pub use feature_readback::NeuronFeatureRecordQuery;
+pub use feature_request::NeuronFeatureJournalRecordV1;
 
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -214,6 +221,7 @@ pub enum Error {
     StaleRevision,
     ReservationMismatch,
     AssignmentMismatch,
+    FeatureContract,
     UsageExceeded,
     TerminalObservationMissing,
     CorruptJournal(&'static str),
@@ -246,7 +254,9 @@ pub struct DurableInferenceControl {
     native: native::NativeJournal,
     generation: generation::GenerationJournal,
     capture: capture::NativeCaptureJournal,
-    neuron: neuron::NeuronFeatureJournal,
+    neuron: feature_request::NeuronFeatureJournal,
+    neuron_dispatch: neuron::NeuronJournal,
+    features: feature::NeuronFeatureJournal,
     material: material::NativeTurnMaterialJournal,
     local_candidate: local_candidate::LocalCandidateJournalV1,
     native_candidate: native_candidate::NativeCandidateJournalV1,
@@ -330,6 +340,8 @@ impl DurableInferenceControl {
             generation,
             capture,
             neuron,
+            neuron_dispatch,
+            features,
             material,
             local_candidate,
             native_candidate,
@@ -352,6 +364,8 @@ impl DurableInferenceControl {
             generation,
             capture,
             neuron,
+            neuron_dispatch,
+            features,
             material,
             local_candidate,
             native_candidate,
@@ -378,10 +392,17 @@ impl DurableInferenceControl {
         }
         if self.native.records.contains_key(&request.request_id)
             || self.generation.records.contains_key(&request.request_id)
+            || self
+                .neuron_dispatch
+                .records
+                .contains_key(&request.request_id)
         {
             return Err(Error::Conflict);
         }
-        if self.records.len() + self.native.records.len() + self.generation.records.len()
+        if self.records.len()
+            + self.native.records.len()
+            + self.generation.records.len()
+            + self.neuron_dispatch.records.len()
             >= self.capacity
         {
             return Err(Error::CapacityExceeded);
@@ -399,6 +420,13 @@ impl DurableInferenceControl {
     ) -> Result<ControlReceipt, Error> {
         validate_identity(request_id, "request")?;
         validate_reservation(now_ms, &reservation)?;
+        if self
+            .neuron_dispatch
+            .reservation_owners
+            .contains_key(&reservation.reservation_id)
+        {
+            return Err(Error::Conflict);
+        }
         let record = self.records.get(request_id).ok_or(Error::RequestNotFound)?;
         if record.revision != expected_revision {
             return Err(Error::StaleRevision);
@@ -549,6 +577,10 @@ impl DurableInferenceControl {
         // request; submit still performs global capacity/namespace admission.
         // Invalid transitions and uncertain append leave all live records intact.
         let request_id = event.request_id().to_string();
+        if let Event::Settle { observation, .. } = &event {
+            self.features
+                .validate_settlement(&request_id, observation, &self.neuron.records)?;
+        }
         let mut staged = BTreeMap::new();
         if let Some(previous) = self.records.get(&request_id) {
             staged.insert(request_id.clone(), previous.clone());
@@ -596,6 +628,8 @@ impl DurableInferenceControl {
             .checked_add(self.capture.pending_response_bytes())
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron_dispatch.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.features.pending_response_bytes()))
             .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
@@ -687,6 +721,8 @@ impl DurableInferenceControl {
             generation_reserved,
             native_reserved,
             self.neuron.pending_receipt_bytes(),
+            self.neuron_dispatch.pending_completion_bytes(),
+            self.features.pending_response_bytes(),
             self.local_candidate.pending_commit_bytes(),
             self.native_candidate.pending_commit_bytes(),
         )
@@ -701,6 +737,8 @@ impl DurableInferenceControl {
         generation_reserved: u64,
         native_reserved: u64,
         pending_neuron_bytes: u64,
+        pending_neuron_dispatch_bytes: u64,
+        pending_feature_dispatch_bytes: u64,
         pending_local_candidate_bytes: u64,
         pending_native_candidate_bytes: u64,
     ) -> Result<(), Error> {
@@ -718,6 +756,8 @@ impl DurableInferenceControl {
             generation_reserved,
             native_reserved,
             pending_neuron_bytes,
+            pending_neuron_dispatch_bytes,
+            pending_feature_dispatch_bytes,
             pending_local_candidate_bytes,
             pending_native_candidate_bytes,
         )? {

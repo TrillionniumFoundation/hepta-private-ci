@@ -56,6 +56,13 @@ pub(super) struct Observed {
 }
 
 impl Event {
+    pub(super) fn request_id(&self) -> &str {
+        match self {
+            Self::Begin { frozen } => &frozen.request_id,
+            Self::Observation { request_id, .. } => request_id,
+        }
+    }
+
     pub(super) fn begin(record: &NeuronFeatureJournalRecordV1) -> Self {
         let r = &record.request;
         let t = &record.runtime;

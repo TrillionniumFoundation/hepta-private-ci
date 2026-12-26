@@ -138,6 +138,13 @@ impl DurableInferenceControl {
             && self.material.records == replayed.material.records
             && self.material.pending_completion_bytes()
                 == replayed.material.pending_completion_bytes()
+            && self.neuron_dispatch.records == replayed.neuron_dispatch.records
+            && self.neuron_dispatch.reservation_owners
+                == replayed.neuron_dispatch.reservation_owners
+            && self.neuron_dispatch.pending_completion_bytes()
+                == replayed.neuron_dispatch.pending_completion_bytes()
+            && self.features.records == replayed.features.records
+            && self.features.pending_response_bytes() == replayed.features.pending_response_bytes()
             && self.neuron.records == replayed.neuron.records
             && self.neuron.pending_receipt_bytes() == replayed.neuron.pending_receipt_bytes()
             && self.local_candidate == replayed.local_candidate

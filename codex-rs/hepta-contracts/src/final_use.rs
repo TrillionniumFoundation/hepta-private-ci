@@ -27,6 +27,8 @@ use sha2::Sha256;
 mod claim;
 #[path = "final_use_controlled.rs"]
 mod controlled;
+#[path = "final_use_effect_witness.rs"]
+mod effect_witness;
 #[path = "final_use_live_owner.rs"]
 mod live_owner;
 #[path = "final_use_pq.rs"]
@@ -45,6 +47,7 @@ pub use store::RootFinalUseObserverV1;
 pub use controlled::FinalUseControlEnvelopeV1;
 pub use controlled::FinalUseControlProfileV1;
 use controlled::VerifiedControlV1;
+pub use effect_witness::effect_final_use_with_witness;
 
 const MAX_CLAIMS: usize = 1_048_576;
 const MAX_BATCH_CLAIMS: usize = 256;

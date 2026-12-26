@@ -121,7 +121,10 @@ impl DurableInferenceControl {
         if let Some(record) = self.generation_record(&binding)? {
             return Ok((record.clone(), None));
         }
-        if self.records.len() + self.native.records.len() + self.generation.records.len()
+        if self.records.len()
+            + self.native.records.len()
+            + self.generation.records.len()
+            + self.neuron_dispatch.records.len()
             >= self.capacity
         {
             return Err(Error::CapacityExceeded);
@@ -246,6 +249,10 @@ impl DurableInferenceControl {
         validate_binding(binding)?;
         if self.records.contains_key(&binding.request_id)
             || self.native.records.contains_key(&binding.request_id)
+            || self
+                .neuron_dispatch
+                .records
+                .contains_key(&binding.request_id)
         {
             return Err(Error::Conflict);
         }

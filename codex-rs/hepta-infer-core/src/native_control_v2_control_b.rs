@@ -382,6 +382,9 @@ impl DurableInferenceControl {
         // Refuse before opening or creating any maintenance artifact.
         if !self.capture.records.is_empty()
             || !self.material.records.is_empty()
+            || !self.neuron.records.is_empty()
+            || !self.neuron_dispatch.records.is_empty()
+            || !self.features.records.is_empty()
             || !self.native_candidate.records.is_empty()
             || (scope == NativeCompactionScope::NativeOnly
                 && !self.local_candidate.records.is_empty())

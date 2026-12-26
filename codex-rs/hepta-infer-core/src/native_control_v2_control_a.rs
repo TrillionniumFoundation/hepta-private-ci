@@ -45,6 +45,10 @@ impl DurableInferenceControl {
             .is_some_and(|limit| limit != maximum_in_flight)
             || self.records.contains_key(&request.request_id)
             || self.generation.records.contains_key(&request.request_id)
+            || self
+                .neuron_dispatch
+                .records
+                .contains_key(&request.request_id)
         {
             return Err(Error::Conflict);
         }
@@ -53,14 +57,16 @@ impl DurableInferenceControl {
                 && !matches!(
                     (&record.prepared_input_v2, &input),
                     (Some(original), Some(retry)) if original != retry
-                )
-            {
+                ) {
                 Ok(record.clone())
             } else {
                 Err(Error::Conflict)
             };
         }
-        if self.records.len() + self.native.records.len() + self.generation.records.len()
+        if self.records.len()
+            + self.native.records.len()
+            + self.generation.records.len()
+            + self.neuron_dispatch.records.len()
             >= self.capacity
         {
             return Err(Error::CapacityExceeded);

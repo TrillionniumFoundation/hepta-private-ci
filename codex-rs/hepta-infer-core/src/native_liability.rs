@@ -62,6 +62,8 @@ impl DurableInferenceControl {
             .checked_add(self.capture.pending_response_bytes())
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron_dispatch.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.features.pending_response_bytes()))
             .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
@@ -74,6 +76,8 @@ impl DurableInferenceControl {
             .checked_add(self.capture.pending_response_bytes())
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron_dispatch.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.features.pending_response_bytes()))
             .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(self.native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
@@ -106,6 +110,8 @@ impl DurableInferenceControl {
             generation_reserved,
             native_reserved,
             self.neuron.pending_receipt_bytes(),
+            self.neuron_dispatch.pending_completion_bytes(),
+            self.features.pending_response_bytes(),
             self.local_candidate.pending_commit_bytes(),
             self.native_candidate.pending_commit_bytes(),
         )
@@ -120,6 +126,8 @@ impl DurableInferenceControl {
         generation_reserved: u64,
         native_reserved: u64,
         pending_neuron_bytes: u64,
+        pending_neuron_dispatch_bytes: u64,
+        pending_feature_dispatch_bytes: u64,
         pending_local_candidate_bytes: u64,
         pending_native_candidate_bytes: u64,
     ) -> Result<bool, Error> {
@@ -138,6 +146,8 @@ impl DurableInferenceControl {
             .and_then(|bytes| bytes.checked_add(pending_material_bytes))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .and_then(|bytes| bytes.checked_add(pending_neuron_bytes))
+            .and_then(|bytes| bytes.checked_add(pending_neuron_dispatch_bytes))
+            .and_then(|bytes| bytes.checked_add(pending_feature_dispatch_bytes))
             .and_then(|bytes| bytes.checked_add(pending_local_candidate_bytes))
             .and_then(|bytes| bytes.checked_add(pending_native_candidate_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
@@ -157,6 +167,8 @@ impl DurableInferenceControl {
             self.generation.reserved_bytes()?,
             self.native.required_headroom_bytes()?,
             self.neuron.pending_receipt_bytes(),
+            self.neuron_dispatch.pending_completion_bytes(),
+            self.features.pending_response_bytes(),
             self.local_candidate.pending_commit_bytes(),
             self.native_candidate.pending_commit_bytes(),
         ];
@@ -166,6 +178,8 @@ impl DurableInferenceControl {
             generation_reserved,
             native_reserved,
             pending_neuron_bytes,
+            pending_neuron_dispatch_bytes,
+            pending_feature_dispatch_bytes,
             pending_local_candidate_bytes,
             pending_native_candidate_bytes,
         ];

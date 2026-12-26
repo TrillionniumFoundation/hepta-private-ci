@@ -806,3 +806,10 @@ fn owned_descriptor_replay_sync_does_not_reopen_its_diagnostic_path() {
 
 #[path = "neuron_feature_request_retention_tests.rs"]
 mod request_retention_tests;
+
+#[path = "neuron_feature_profile_union_tests.rs"]
+mod profile_union;
+
+#[cfg(unix)]
+#[path = "neuron_dedicated_owner_tests.rs"]
+mod dedicated_owner;

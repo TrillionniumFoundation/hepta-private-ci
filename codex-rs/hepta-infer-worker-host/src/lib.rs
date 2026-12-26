@@ -35,7 +35,9 @@ pub mod final_use_grant_courier;
 #[cfg(feature = "experimental-local-model")]
 pub mod local_model;
 pub mod native_app_server;
+pub mod neuron_feature_intent;
 pub mod neuron_microbatch;
+pub mod neuron_worker_control;
 mod ordinary_cpu_owner;
 mod ordinary_cpu_registration;
 mod ordinary_cpu_target;

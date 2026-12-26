@@ -9,6 +9,8 @@ impl DurableInferenceControl {
             .pending_response_bytes()
             .saturating_add(self.material.pending_completion_bytes())
             .saturating_add(self.neuron.pending_receipt_bytes())
+            .saturating_add(self.neuron_dispatch.pending_completion_bytes())
+            .saturating_add(self.features.pending_response_bytes())
             .saturating_add(self.local_candidate.pending_commit_bytes())
             .saturating_add(self.native_candidate.pending_commit_bytes())
             .saturating_add(self.generation.reserved_bytes().unwrap_or(u64::MAX))
@@ -44,6 +46,8 @@ impl DurableInferenceControl {
         if !self.capture.records.is_empty()
             || !self.material.records.is_empty()
             || !self.neuron.records.is_empty()
+            || !self.neuron_dispatch.records.is_empty()
+            || !self.features.records.is_empty()
             || !self.native_candidate.records.is_empty()
         {
             return self.compact_dependent_journal();

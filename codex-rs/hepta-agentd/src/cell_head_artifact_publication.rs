@@ -442,8 +442,8 @@ impl PublishedCellHeadArtifactV1 {
         if model.binding() != &self.candidate.binding {
             return Err(Error::Binding("published CellHead interpretation"));
         }
-        let mut cache = RevalidatingCandidate::new(loaded);
-        cache.with_current(current, now, |_| ())?;
+        let mut candidate = RevalidatingCandidate::new(loaded);
+        candidate.with_current(current, now, |_| ())?;
         check_source()?;
         if let Some(pin) = exact_current_head {
             let now = clock.now_unix_ms()? / 1000;
@@ -454,13 +454,13 @@ impl PublishedCellHeadArtifactV1 {
                     "derived publication final load CURRENT pin differs",
                 ));
             }
-            cache.with_current(current, now, |_| ())?;
+            candidate.with_current(current, now, |_| ())?;
             check_source()?;
         }
         Ok(CellHeadPublishedShadowV1 {
             published: self,
             model,
-            cache: Some(cache),
+            cache: Some(candidate),
             attempted_executions: 0,
             attempted_parent_reads: 0,
         })

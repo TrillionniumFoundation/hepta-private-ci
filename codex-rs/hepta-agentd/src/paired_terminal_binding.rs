@@ -279,13 +279,13 @@ impl AgentdTerminalLearningOwnerV1 {
         anchored_snapshot(&ledger, plan.training.budget.maximum_ledger_records)?;
         let now = projected_now(now, started);
         check_deadline(&plan.training, now)?;
-        let dataset = ledger
-            .freeze_dataset(
-                plan.training.dataset_plan.clone(),
-                &plan.training.dataset_evidence,
-                now,
-            )
-            .map_err(owner_error)?;
+        let dataset = LedgerWriter::freeze_dataset(
+            &ledger,
+            plan.training.dataset_plan.clone(),
+            &plan.training.dataset_evidence,
+            now,
+        )
+        .map_err(owner_error)?;
         if dataset.snapshot.dataset_digest != plan.training.expected_dataset_digest
             || dataset.snapshot.source_record_digests.len()
                 > plan.training.budget.maximum_dataset_records as usize
@@ -304,9 +304,8 @@ impl AgentdTerminalLearningOwnerV1 {
             return Err(TerminalLearningErrorV1::InvalidRequest);
         }
         let mut episodes = [None, None, None, None];
-        for record in ledger
-            .read_dataset_records(&dataset, now)
-            .map_err(owner_error)?
+        for record in
+            LedgerWriter::read_dataset_records(&ledger, &dataset, now).map_err(owner_error)?
         {
             let episode = match &record.event {
                 LedgerEvent::AuthenticatedDecisionV2(value) => {

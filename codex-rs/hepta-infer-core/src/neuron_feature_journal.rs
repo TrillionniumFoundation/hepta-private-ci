@@ -20,7 +20,7 @@ use std::collections::BTreeMap;
 mod codec;
 use codec::Event;
 pub(super) const JOURNAL_PREFIX: &str = "neuron-feature-v1|";
-const MAX_EVENT_BYTES: usize = 64 * 1024;
+pub(super) const MAX_EVENT_BYTES: usize = 64 * 1024;
 
 /// Full frozen model request and selected runtime, with an optional terminal
 /// receipt. None means unresolved, never proof that native work did not run.
@@ -47,7 +47,7 @@ impl DurableInferenceControl {
         request: NeuronFeatureRequestV1,
         runtime: NeuronModelRuntimeTupleV1,
     ) -> Result<(), Error> {
-        self.require_neuron_writer()?;
+        self.require_feature_request_writer()?;
         let owner = self
             .records
             .get(request.request_id.as_str())
@@ -80,7 +80,7 @@ impl DurableInferenceControl {
         runtime: NeuronModelRuntimeTupleV1,
         observation: NeuronFeatureObservationV1,
     ) -> Result<NeuronFeatureReceiptV1, Error> {
-        self.require_neuron_writer()?;
+        self.require_feature_request_writer()?;
         let record = self
             .neuron_feature_record(request)?
             .ok_or(Error::RequestNotFound)?;
@@ -105,12 +105,19 @@ impl DurableInferenceControl {
 
     /// Read only, including after process restart. An exact request is required;
     /// no latest model selection, inference, grant, or journal append occurs.
-    pub fn neuron_feature_record(
+    pub fn neuron_feature_request_record(
         &self,
         request: &NeuronFeatureRequestV1,
     ) -> Result<Option<&NeuronFeatureJournalRecordV1>, Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
+        }
+        if self
+            .features
+            .records
+            .contains_key(request.request_id.as_str())
+        {
+            return Err(Error::Conflict);
         }
         let Some(record) = self.neuron.records.get(request.request_id.as_str()) else {
             return Ok(None);
@@ -121,7 +128,7 @@ impl DurableInferenceControl {
         Ok(Some(record))
     }
 
-    fn require_neuron_writer(&self) -> Result<(), Error> {
+    fn require_feature_request_writer(&self) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -144,7 +151,7 @@ impl DurableInferenceControl {
             return Err(Error::CapacityExceeded);
         }
         let mut next = self.neuron.clone();
-        next.apply(event, &self.records)?;
+        next.apply(event, &self.records, &self.features.records)?;
         self.append_with_complete_liabilities(
             &encoded,
             self.capture.pending_response_bytes(),
@@ -152,6 +159,8 @@ impl DurableInferenceControl {
             self.generation.reserved_bytes()?,
             self.native.required_headroom_bytes()?,
             next.pending_receipt_bytes(),
+            self.neuron_dispatch.pending_completion_bytes(),
+            self.features.pending_response_bytes(),
             self.local_candidate.pending_commit_bytes(),
             self.native_candidate.pending_commit_bytes(),
         )?;
@@ -173,20 +182,25 @@ impl NeuronFeatureJournal {
         &mut self,
         json: &str,
         owners: &BTreeMap<String, RequestRecord>,
+        dispatches: &BTreeMap<String, super::feature::NeuronFeatureRecordV1>,
     ) -> Result<(), Error> {
         if json.len() > MAX_EVENT_BYTES - JOURNAL_PREFIX.len() - 1 {
             return Err(Error::CapacityExceeded);
         }
         let event =
             serde_json::from_str(json).map_err(|_| Error::CorruptJournal("neuron decode"))?;
-        self.apply(event, owners)
+        self.apply(event, owners, dispatches)
     }
 
     fn apply(
         &mut self,
         event: Event,
         owners: &BTreeMap<String, RequestRecord>,
+        dispatches: &BTreeMap<String, super::feature::NeuronFeatureRecordV1>,
     ) -> Result<(), Error> {
+        if dispatches.contains_key(event.request_id()) {
+            return Err(Error::Conflict);
+        }
         match event {
             Event::Begin { frozen } => {
                 let record = frozen.decode()?;

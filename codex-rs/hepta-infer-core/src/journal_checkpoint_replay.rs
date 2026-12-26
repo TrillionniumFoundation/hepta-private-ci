@@ -13,7 +13,9 @@ pub(super) struct ReplayState {
     pub(super) native: native::NativeJournal,
     pub(super) generation: generation::GenerationJournal,
     pub(super) capture: capture::NativeCaptureJournal,
-    pub(super) neuron: neuron::NeuronFeatureJournal,
+    pub(super) neuron: feature_request::NeuronFeatureJournal,
+    pub(super) neuron_dispatch: neuron::NeuronJournal,
+    pub(super) features: feature::NeuronFeatureJournal,
     pub(super) material: material::NativeTurnMaterialJournal,
     pub(super) local_candidate: local_candidate::LocalCandidateJournalV1,
     pub(super) native_candidate: native_candidate::NativeCandidateJournalV1,
@@ -33,7 +35,9 @@ pub(super) fn read(
     let mut native = native::NativeJournal::default();
     let mut generation = generation::GenerationJournal::default();
     let mut capture = capture::NativeCaptureJournal::default();
-    let mut neuron = neuron::NeuronFeatureJournal::default();
+    let mut neuron = feature_request::NeuronFeatureJournal::default();
+    let mut neuron_dispatch = neuron::NeuronJournal::default();
+    let mut features = feature::NeuronFeatureJournal::default();
     let mut material = material::NativeTurnMaterialJournal::default();
     let mut local_candidate = local_candidate::LocalCandidateJournalV1::default();
     let mut native_candidate = native_candidate::NativeCandidateJournalV1::default();
@@ -73,7 +77,7 @@ pub(super) fn read(
             && dependency_cut.is_none()
             && (line.starts_with(capture::JOURNAL_PREFIX)
                 || line.starts_with(material::JOURNAL_PREFIX)
-                || line.starts_with(neuron::JOURNAL_PREFIX)
+                || line.starts_with(feature_request::JOURNAL_PREFIX)
                 || line.starts_with(local_candidate::JOURNAL_PREFIX)
                 || line.starts_with(native_candidate::JOURNAL_PREFIX))
         {
@@ -103,8 +107,39 @@ pub(super) fn read(
             native.replay(json)?;
         } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
             capture.replay(json, &native.records)?;
-        } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
-            neuron.replay(json, &records)?;
+        } else if let Some(json) = line.strip_prefix(feature_request::JOURNAL_PREFIX) {
+            if json.len()
+                > feature_request::MAX_EVENT_BYTES - feature_request::JOURNAL_PREFIX.len() - 1
+            {
+                return Err(Error::CapacityExceeded);
+            }
+            #[derive(Deserialize)]
+            struct FeatureFormat {
+                kind: Option<String>,
+                frozen: Option<serde::de::IgnoredAny>,
+            }
+            let format: FeatureFormat =
+                serde_json::from_str(json).map_err(|_| Error::CorruptJournal("feature format"))?;
+            if format.kind.as_deref() == Some("observation")
+                || (format.kind.as_deref() == Some("begin") && format.frozen.is_some())
+            {
+                neuron.replay(json, &records, &features.records)?;
+            } else if format.kind.is_some() {
+                features.replay(json, &records, &neuron.records)?;
+            } else {
+                if json.len() as u64 + feature_request::JOURNAL_PREFIX.len() as u64 + 1
+                    > neuron::MAX_FRAME_BYTES
+                {
+                    return Err(Error::CapacityExceeded);
+                }
+                let id = neuron_dispatch.replay(json)?;
+                if records.contains_key(&id)
+                    || native.records.contains_key(&id)
+                    || generation.records.contains_key(&id)
+                {
+                    return Err(Error::Conflict);
+                }
+            }
         } else if let Some(json) = line.strip_prefix(material::JOURNAL_PREFIX) {
             material.replay(json, &native.records)?;
         } else if let Some(json) = line.strip_prefix(local_candidate::JOURNAL_PREFIX) {
@@ -113,12 +148,25 @@ pub(super) fn read(
             native_candidate.replay(json, &native.records)?;
         } else {
             let event = decode_event(line)?;
+            if let Event::Settle {
+                request_id,
+                observation,
+                ..
+            } = &event
+            {
+                features.validate_settlement(request_id, observation, &neuron.records)?;
+            }
             apply_event(&mut records, &event, /*replay*/ true)?;
             local_candidate.observe_source(&event);
         }
-        if records.len() + native.records.len() + generation.records.len() > capacity
+        if records.len()
+            + native.records.len()
+            + generation.records.len()
+            + neuron_dispatch.records.len()
+            > capacity
             || capture.records.len() > capacity
             || neuron.records.len() > capacity
+            || features.records.len() > capacity
             || material.records.len() > capacity
             || local_candidate.records.len() > capacity
             || native_candidate.records.len() > capacity
@@ -130,6 +178,8 @@ pub(super) fn read(
             .pending_response_bytes()
             .checked_add(material.pending_completion_bytes())
             .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(neuron_dispatch.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(features.pending_response_bytes()))
             .and_then(|bytes| bytes.checked_add(local_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(native_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
@@ -153,6 +203,18 @@ pub(super) fn read(
             .records
             .keys()
             .any(|id| generation.records.contains_key(id))
+        || neuron_dispatch.records.keys().any(|id| {
+            records.contains_key(id)
+                || native.records.contains_key(id)
+                || generation.records.contains_key(id)
+        })
+        || records.values().any(|record| {
+            record.reservation.as_ref().is_some_and(|reservation| {
+                neuron_dispatch
+                    .reservation_owners
+                    .contains_key(&reservation.reservation_id)
+            })
+        })
     {
         return Err(Error::CapacityExceeded);
     }
@@ -161,6 +223,8 @@ pub(super) fn read(
         .pending_response_bytes()
         .checked_add(material.pending_completion_bytes())
         .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
+        .and_then(|bytes| bytes.checked_add(neuron_dispatch.pending_completion_bytes()))
+        .and_then(|bytes| bytes.checked_add(features.pending_response_bytes()))
         .and_then(|bytes| bytes.checked_add(local_candidate.pending_commit_bytes()))
         .and_then(|bytes| bytes.checked_add(native_candidate.pending_commit_bytes()))
         .and_then(|bytes| bytes.checked_add(generation_reserved))
@@ -178,6 +242,8 @@ pub(super) fn read(
         generation,
         capture,
         neuron,
+        neuron_dispatch,
+        features,
         material,
         local_candidate,
         native_candidate,

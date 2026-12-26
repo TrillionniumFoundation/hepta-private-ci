@@ -97,6 +97,7 @@ required_boundary_ids = [
   "cell_q24_original_source_receipt_readback_experience",
   "cell_q24_original_source_receipt_attest_dataset",
   "cell_q24_original_source_receipt_readback_dataset",
+  "final_use_effect_witness",
 ]
 
 [[boundary]]
@@ -299,8 +300,15 @@ id = "final_use_dispatch_witness"
 symbol = "dispatch_final_use_with_witness"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn dispatch_final_use_with_witness", "VerifiedUseTokenWitnessV1", "DispatchEntry"]
-product_callers = ["codex-rs/hepta-agentd/src/neuron_generation_current.rs", "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs", "codex-rs/hepta-agentd/src/registered_software_runtime.rs"]
-caller_markers = ["dispatch_final_use_with_witness", "claim_final_use"]
+product_callers = [
+  "codex-rs/hepta-agentd/src/neuron_generation_current.rs",
+  "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs",
+  "codex-rs/hepta-agentd/src/registered_software_runtime.rs",
+  "codex-rs/hepta-infer-worker-host/src/neuron_feature_intent.rs",
+]
+caller_markers = [
+  "dispatch_final_use_with_witness",
+]
 
 [[boundary]]
 id = "final_use_dispatch_raw"
@@ -488,7 +496,28 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs", "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs", "codex-rs/hepta-agentd/src/deployment_issuer_root.rs", "codex-rs/hepta-agentd/src/deployment_writer.rs", "codex-rs/hepta-agentd/src/deployment_writer_rotate.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs", "codex-rs/hepta-agentd/src/deployment_paired.rs"]
+product_callers = [
+  "codex-rs/hepta-fleet/src/authority_port.rs",
+  "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs",
+  "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs",
+  "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs",
+  "codex-rs/hepta-agentd/src/deployment_issuer_root.rs",
+  "codex-rs/hepta-agentd/src/deployment_writer.rs",
+  "codex-rs/hepta-agentd/src/deployment_writer_rotate.rs",
+  "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs",
+  "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs",
+  "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs",
+  "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs",
+  "codex-rs/hepta-agentd/src/deployment_paired.rs",
+  "codex-rs/hepta-agentd/src/cell_head_dual_model_update_lease.rs",
+  "codex-rs/hepta-agentd/src/cognitive_current_cut_aggregate.rs",
+  "codex-rs/hepta-agentd/src/cognitive_current_cut_dual_next_use.rs",
+  "codex-rs/hepta-agentd/src/cognitive_current_cut_dual_publication_types.rs",
+  "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_preparation.rs",
+  "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_use.rs",
+  "codex-rs/hepta-agentd/src/cognitive_current_cut_three_source.rs",
+  "codex-rs/hepta-agentd/src/deployment_paired_consumer.rs",
+]
 caller_markers = [".verify_use("]
 
 [[boundary]]
@@ -1354,6 +1383,7 @@ product_callers = [
   "codex-rs/hepta-agentd/src/circuit_original_evaluation_provider_read.rs",
   "codex-rs/hepta-agentd/src/circuit_original_evaluation_cohort_readback.rs",
   "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+  "codex-rs/hepta-agentd/src/paired_terminal_binding.rs",
 ]
 caller_markers = []
 
@@ -1365,7 +1395,26 @@ definition_path = "codex-rs/hepta-learning-ledger/src/production.rs"
 definition_markers = [
   "pub fn read_dataset_records(",
 ]
-product_callers = ["codex-rs/hepta-agentd/src/shared_terminal_cell.rs", "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs", "codex-rs/hepta-agentd/src/cell_q24_profile_dataset.rs", "codex-rs/hepta-agentd/src/cell_q24_source_receipt_derivation.rs", "codex-rs/hepta-agentd/src/cell_q24_dataset.rs", "codex-rs/hepta-agentd/src/cell_q24_material_receipt_binding.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs", "codex-rs/hepta-agentd/src/circuit_on_policy_evaluation_read.rs", "codex-rs/hepta-agentd/src/circuit_on_policy_evaluation_readback.rs", "codex-rs/hepta-agentd/src/circuit_original_evaluation_provider_read.rs", "codex-rs/hepta-agentd/src/circuit_original_evaluation_cohort_readback.rs", "codex-rs/hepta-agentd/src/cell_q24_dataset_materializer.rs", "codex-rs/hepta-learning-ledger/src/feedback_projection.rs", "codex-rs/hepta-bellman-operator/src/owner_terminal.rs", "codex-rs/hepta-bellman-operator/src/memory_training.rs", "codex-rs/hepta-agentd/src/shared_dense_source.rs", "codex-rs/hepta-learning-ledger/src/reserved_dataset.rs"]
+product_callers = [
+  "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+  "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+  "codex-rs/hepta-agentd/src/cell_q24_profile_dataset.rs",
+  "codex-rs/hepta-agentd/src/cell_q24_source_receipt_derivation.rs",
+  "codex-rs/hepta-agentd/src/cell_q24_dataset.rs",
+  "codex-rs/hepta-agentd/src/cell_q24_material_receipt_binding.rs",
+  "codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs",
+  "codex-rs/hepta-agentd/src/circuit_on_policy_evaluation_read.rs",
+  "codex-rs/hepta-agentd/src/circuit_on_policy_evaluation_readback.rs",
+  "codex-rs/hepta-agentd/src/circuit_original_evaluation_provider_read.rs",
+  "codex-rs/hepta-agentd/src/circuit_original_evaluation_cohort_readback.rs",
+  "codex-rs/hepta-agentd/src/cell_q24_dataset_materializer.rs",
+  "codex-rs/hepta-learning-ledger/src/feedback_projection.rs",
+  "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+  "codex-rs/hepta-bellman-operator/src/memory_training.rs",
+  "codex-rs/hepta-agentd/src/shared_dense_source.rs",
+  "codex-rs/hepta-learning-ledger/src/reserved_dataset.rs",
+  "codex-rs/hepta-agentd/src/paired_terminal_binding.rs",
+]
 caller_markers = []
 
 [[boundary]]
@@ -2720,12 +2769,18 @@ required_function_order = [
 
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/neuron_generation_current.rs"
-required = ["self.store.replace"]
+required = [
+  "self.store.replace",
+  "claim_final_use",
+]
 forbidden = []
 
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs"
-required = ["self.store.replace"]
+required = [
+  "self.store.replace",
+  "claim_final_use",
+]
 forbidden = []
 
 [[protected_file]]
@@ -2782,11 +2837,11 @@ sequence = ["SharedState::open(authority, path)?", "shared.refresh()?", "thread:
 
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/deployment_paired.rs"
-required = ["let verifier = self.registry.verifier();", "with_pinned_issuer_paired_dispatch_boundary", "fn bindings("]
+required = ["let verifier = self.registry.verifier();", "with_pinned_issuer_paired_dispatch_boundary", "fn bindings(", "\"hepta.paired-learning.preparation-scope.v1\"", "\"runtime.hepta.paired_enrollment.v1\"", "\"hepta.paired-enrollment.registration.v1\""]
 forbidden = ["AllowVerifier", "permit_all"]
 [[protected_file.required_function_order]]
 function = "fn bindings("
-sequence = ["writer.validate()?", "self.request.original.validate()", "r.original.study != p.study", "r.original.expected_principal != p.principal_id", "r.materials != p.frozen_materials", "self.original_route.agent_id != writer.registered_agent_id", "self.permission_revision != writer.authority_lease.revision", "!(1..=10_000).contains(&self.effect_lifetime_ms)", "match r.original.usage", "if operation != r.operation", "let enrollment = AuthorityLeaseBinding", "let effect = AuthorityLeaseBinding", "Ok((enrollment, effect, policy))"]
+sequence = ["writer.validate()?", "self.request.original.validate()", "r.original.study != p.study", "r.original.expected_principal != p.principal_id", "r.materials != p.frozen_materials", "self.original_route.agent_id != writer.registered_agent_id", "self.permission_revision != writer.authority_lease.revision", "!(1..=10_000).contains(&self.effect_lifetime_ms)", "match r.original.usage", "if operation != r.operation", "let enrollment = Self::enrollment_binding_for(p)?", "let scope = enrollment.scope_sha256", "let effect = AuthorityLeaseBinding", "Ok((enrollment, effect, policy))"]
 [[protected_file.required_function_order]]
 function = "fn from_registered("
 sequence = ["libc::geteuid()", "!= 0", "return Err(", "Self::open(issuer, registry, writer, registration)"]
@@ -2796,6 +2851,9 @@ sequence = ["registration.bindings(&writer)?", ".read_lease(&registration.enroll
 [[protected_file.required_function_order]]
 function = "fn inspect("
 sequence = ["let pinned = self\n            .issuer\n            .lease\n            .as_ref()", "let verifier = self.registry.verifier()", ".verify_use(&lease.lease_id, lease.revision, &lease.binding)", ".with_pinned_issuer_paired_dispatch_boundary(", "pinned.identity()", "token(&self.writer.authority_lease)?", "token(&self.effect)?", "token(&self.enrollment)?", "writer != &self.writer.authority_lease", "effect != &self.effect", "enrollment != &self.enrollment", "effect.expires_at_unix_ms > issuer.expires_at_unix_ms", ".issuer\n                        .request_lock\n                        .lock()", ".load(STATE_OWNER)", "routes != vec![&self.policy]", "self.issuer.retained_writer_authorization(&self.writer)? != self.proof", "now < entered_now", "now >= self.registration.human_expires_at_ms", "inspection.verify(self, &state, now)?", "now >= self.registration.human_expires_at_ms", "Ok(PairedRootObservation"]
+[[protected_file.required_function_order]]
+function = "fn enrollment_binding_for("
+sequence = ["let scope = Digest32::of_bytes(&serde_json::to_vec(&(", "p.study.to_string()", "p.enrollment.to_string()", "p.principal_id.as_str()", "Ok(AuthorityLeaseBinding", "principal_id: p.principal_id.clone()", "operation_class:", "destination_id: crate::paired_preparation::DESTINATION.into()", "scope_sha256: scope", "payload_sha256: Digest32::of_bytes(&serde_json::to_vec(&(", "p.study.to_string()", "p.enrollment.to_string()", "p.frozen_materials.to_string()", "p.principal_id.as_str()", "p.policy_generation.get()"]
 
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/deployment_paired_live.rs"
@@ -2843,3 +2901,109 @@ sequence = ["self.revalidate_reserved_dataset_authority_v1(receipt, now)?", "sel
 [[protected_file.required_function_order]]
 function = "fn require_reserved_dataset_witness("
 sequence = ["validate_witness_state(", "self.backend.core()?.records()", "self.backend.frontier()?", "self.witness.frontier()?", "!= 0", "ProductionLedgerError::WitnessLag"]
+
+[[boundary]]
+id = "final_use_effect_witness"
+symbol = "effect_final_use_with_witness"
+definition_path = "codex-rs/hepta-contracts/src/final_use_effect_witness.rs"
+definition_markers = ["pub fn effect_final_use_with_witness<T>", "authority.0.ensure_current_effect_state(state)?", "token.validate_entry(&state.head, authority.now_unix_ms()?)?", "VerifiedUseTokenWitnessV1", "active_dispatches", "ActiveDispatchGuard"]
+product_callers = ["codex-rs/hepta-infer-worker-host/src/neuron_feature_dispatch.rs"]
+caller_markers = ["token: VerifiedUseToken", "intent\n        .require_current(owner)", "assignment.require_ndu", "record_neuron_feature_dispatch_with_abort", "run_bound_neuron_feature_metered"]
+
+[[protected_file]]
+path = "codex-rs/hepta-infer-worker-host/src/neuron_feature_intent.rs"
+required = ["pub fn prepare_neuron_feature_intent(", "token: VerifiedUseToken", "plan.require_current(owner)?", "neuron.feature.worker.v1", "dispatch_final_use_with_witness", "reference.binding_sha256 != self.expected_binding_sha256", "witness.authority_epoch != context.authority_epoch", "record_neuron_feature_dispatch"]
+forbidden = ["FinalUseAuthority::open", "SigningKey", ".claim(", ".claim_controlled(", ".run_neuron", ".execute("]
+
+[[protected_file]]
+path = "codex-rs/hepta-infer-worker-host/src/neuron_feature_dispatch.rs"
+required = ["effect_final_use_with_witness", "owner.revalidate_current_projection(projection)?", "context.ndu_snapshot_digest != projection.digest().to_string()", "worker\n        .check_neuron_feature_assignment", "record_neuron_feature_dispatch_with_abort", "driver_entered = true", "drop(abort.take())", "worker.fence_neuron_feature_worker()", "mark_neuron_feature_indeterminate", "observed_usage_units: None"]
+forbidden = ["FinalUseAuthority::open", "SigningKey", ".claim(", ".claim_controlled(", ".settle(", "unwrap_or(0)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_dual_model_update_lease.rs"
+required = ["self.check_owner(usage.owners())?", "binding(usage.owners(), usage.inputs(), usage.digest())?", "owners.update_owner_id.as_str() != self.verifier.owner_id()", "owners.update_authorization_id != self.lease_id", ".verify_use(self.lease_id.as_str(), self.revision, &binding)", "observe(usage, token.lease())", "with_verified_use(token, &binding, || consume(observation))", "hepta.cell-head-training.strict-dual-source.model-update.scope.v1"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "AuthorityLeaseRegistry::open", "LeaseVerifiedUseToken {"]
+[[protected_file.required_function_order]]
+function = "fn read_model_update("
+sequence = ["self.check_owner(usage.owners())?", "binding(usage.owners(), usage.inputs(), usage.digest())?", ".verify_use(self.lease_id.as_str(), self.revision, &binding)", "observe(usage, token.lease())"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_aggregate.rs"
+required = ["verifier.owner_id() != owner.registry_owner", ".verify_use(self.lease_id.as_str(), self.revision, binding)", "with_verified_use(token, binding, || ())", "origin\n        .require_shape()", "request.successor_work_digest.is_zero()", "request.required_current_head.is_zero()", "request.consumer_agent != owner.owner_agent", "request.consumer_workspace != owner.consumer_workspace", "sources.require_owner_consumer(&owner.owner_agent, &consumer)?", "cell.head.aggregate-parent-use.v1", "self.metadata[i].origin() != sources", "self.leases[i].check(&self.verifiers[i], owner, &self.bindings[i])?"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "AuthorityLeaseRegistry::open", "LeaseVerifiedUseToken {"]
+[[protected_file.required_function_order]]
+function = "fn token("
+sequence = ["verifier.owner_id() != owner.registry_owner", "return Err(", ".verify_use(self.lease_id.as_str(), self.revision, binding)"]
+[[protected_file.required_function_order]]
+function = "fn check_current("
+sequence = ["metadata.check_current()?", "(self.current)()", "self.origin.domains()", "self.metadata[i].origin() != sources", "self.leases[i].check(&self.verifiers[i], owner, &self.bindings[i])?", "metadata.check_current()?"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_dual_next_use.rs"
+required = ["(1..=30_000_000).contains(&replay.budget.maximum_elapsed_micros)", "let deadline = started + Duration::from_micros(replay.budget.maximum_elapsed_micros)", "material.published.source.owner != self.dual_publication_owner()?", "self.authority.original_registry_verifier()", "self.with_dual_replay_until(replay, deadline", "source.publication_origin()? != material.published.source.sources", "verifier.owner_id() != material.published.source.owner.registry_owner", ".verify_use(lease.lease_id.as_str(), lease.revision, &binding)", "with_verified_use(token, &binding", "source.check_current()?", "check_purpose()?", "check_artifact()?", "material.journal.admit(", "let attempt = model.execute(material.request)", "material.journal.record(&attempt)", "storage.is_ok()", "attempt.outcome.is_ok()", "source_postcheck.is_ok()", "artifact_postcheck.is_ok()", "purpose_postcheck.is_ok()", "value.scope_exit = scope_exit"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "AuthorityLeaseRegistry::open", "LeaseVerifiedUseToken {"]
+required_order = [["material.published.source.owner != self.dual_publication_owner()?", "self.authority.original_registry_verifier()", "self.with_dual_replay_until(replay, deadline", "source.publication_origin()? != material.published.source.sources", "source.check_current()?", "check_purpose()?", "check_artifact()?", "let token = verifier", ".with_verified_use(token, &binding", "material.published.load_current_model(", "material.journal.admit(", "let attempt = model.execute(material.request)", "material.journal.record(&attempt)", "storage.is_ok()", "Some(consume(&attempt))", "value.scope_exit = scope_exit"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_dual_publication_types.rs"
+required = ["verifier.owner_id() != preview.source.owner.registry_owner", ".verify_use(self.lease_id.as_str(), self.revision, binding)", "preview.candidate.require_request(request)?", "preview.source.completion_identity != preview.candidate.completion_identity()?.into_array()", "preview.source.digest()? != preview.candidate.source_root", "request.expected_registry_predecessor_head.is_zero()", "cell.head.publish.strict-dual-source.action-only.v1", "self.replay.check_current()?", "self.replay.require_training_use(completed.usage())?", "completed.outcome().model_entry.as_ref().ok() != Some(&observed)", "publication_operation_digest(request)? != self.operation"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "AuthorityLeaseRegistry::open", "LeaseVerifiedUseToken {"]
+[[protected_file.required_function_order]]
+function = "fn token("
+sequence = ["verifier.owner_id() != preview.source.owner.registry_owner", "return Err(", ".verify_use(self.lease_id.as_str(), self.revision, binding)"]
+[[protected_file.required_function_order]]
+function = "fn check_current("
+sequence = ["self.replay.check_current()?", ".token(self.verifier, self.preview, self.binding)?", ".with_verified_use(token, self.binding, || ())", "self.replay.check_current()?"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_preparation.rs"
+required = ["verifier.owner_id() != origin.owner.registry_owner", "&preparation_binding(origin, request)?", "request.preparation_digest.is_zero()", "request.required_current_head.is_zero()", "request.consumer_agent != origin.owner.owner_agent", "request.consumer_workspace != origin.owner.consumer_workspace", "(1..=16 * 1024 * 1024).contains(&request.budget.maximum_content_bytes)", "(1..=30_000_000).contains(&request.budget.maximum_elapsed_micros)", "origin.sources.require_owner_consumer(", "cell.head.prepare-successor.v1", "origin.owner != self.parent_use_owner()?", "self.authority.original_registry_verifier()", "with_current_shared_origin_metadata_v1(", "self.metadata.check_current()?", "(self.current)()?", "lease.check_current(verifier, origin, request)"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "AuthorityLeaseRegistry::open", "LeaseVerifiedUseToken {"]
+[[protected_file.required_function_order]]
+function = "fn token("
+sequence = ["verifier.owner_id() != origin.owner.registry_owner", "return Err(", ".verify_use(", "&preparation_binding(origin, request)?"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_use.rs"
+required = ["verifier.owner_id() != origin.owner.registry_owner", "&binding(origin, request)?", "request.successor_work_digest.is_zero()", "request.required_current_head.is_zero()", "request.consumer_agent != origin.owner.owner_agent", "request.consumer_workspace != origin.owner.consumer_workspace", ".require_owner_consumer(&origin.owner.owner_agent, &consumer)?", "cell.head.derived-parent-use.v1", "origin.owner != self.parent_use_owner()?", "self.authority.original_registry_verifier()", "with_current_shared_origin_metadata_v1(", "self.metadata.check_current()?", "(self.current)()?", "self.metadata.origin() != &self.origin.sources", "lease.check_current(&verifier, origin, request)"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "AuthorityLeaseRegistry::open", "LeaseVerifiedUseToken {"]
+[[protected_file.required_function_order]]
+function = "fn token("
+sequence = ["verifier.owner_id() != origin.owner.registry_owner", "return Err(", ".verify_use(", "&binding(origin, request)?"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_three_source.rs"
+required = ["verifier.owner_id() != owner.registry_owner", ".verify_use(self.lease_id.as_str(), self.revision, binding)", "with_verified_use(token, binding, || ())", "origin\n        .require_shape()", "request.successor_work_digest.is_zero()", "request.required_current_head.is_zero()", "request.consumer_agent != owner.owner_agent", "request.consumer_workspace != owner.consumer_workspace", "sources.require_owner_consumer(&owner.owner_agent, &consumer)?", "cell.head.three-source-parent-use.v1", "Ok([make(0)?, make(1)?, make(2)?])", "self.metadata[i].origin() != sources", "self.leases[i].check(&self.verifiers[i], owner, &self.bindings[i])?"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "AuthorityLeaseRegistry::open", "LeaseVerifiedUseToken {"]
+[[protected_file.required_function_order]]
+function = "fn token("
+sequence = ["verifier.owner_id() != owner.registry_owner", "return Err(", ".verify_use(self.lease_id.as_str(), self.revision, binding)"]
+[[protected_file.required_function_order]]
+function = "fn check_current("
+sequence = ["metadata.check_current()?", "(self.current)()", "self.origin.domains()", "self.metadata[i].origin() != sources", "self.leases[i].check(&self.verifiers[i], owner, &self.bindings[i])?", "metadata.check_current()?"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_paired_consumer.rs"
+required = ["request.verify_registered(&self.registration, &self.writer, &self.proof)?", "self.registry.verifier()", ".verify_use(&lease.lease_id, lease.revision, &lease.binding)", ".with_pinned_issuer_paired_dispatch_boundary(", "writer != &self.writer.authority_lease", "effect != &self.effect", "enrollment != &self.enrollment", "effect.expires_at_unix_ms > issuer.expires_at_unix_ms", "peer.recheck_original_exchange()", "self.issuer.retained_writer_authorization(&self.writer)?", "inspection.verify(self, state, floor)?", "after_peer < now", "after_peer >= request.ingress().expires_at_ms", "self.retain_material_entry(&state, semantic, now)?", "materials.read_after_entry(peer.deadline()", "self.commit_material_read(&retained, semantic)?", "encoded.len() > FRAME_BOUND", "check(&committed, now)"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "AuthorityLeaseRegistry::open", "LeaseVerifiedUseToken {"]
+[[protected_file.required_function_order]]
+function = "fn read_fixed_training_once("
+sequence = ["request.verify_registered(&self.registration, &self.writer, &self.proof)?", "self.registry.verifier()", ".with_pinned_issuer_paired_dispatch_boundary(", "writer != &self.writer.authority_lease", "effect != &self.effect", "enrollment != &self.enrollment", ".request_lock", "peer.recheck_original_exchange()", "self.issuer.retained_writer_authorization(&self.writer)?", "inspection.verify(self, state, floor)?", "after_peer < now", "after_peer >= request.ingress().expires_at_ms", "self.retain_material_entry(&state, semantic, now)?", "materials.read_after_entry(peer.deadline()", "self.commit_material_read(&retained, semantic)?", "encoded.len() > FRAME_BOUND", "check(&committed, now)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/paired_terminal_binding.rs"
+required = ["Arc::ptr_eq(&self.ledger, &prepared.ledger)", "Arc::ptr_eq(&self.replay, &prepared.replay)", "Arc::ptr_eq(&self.jobs, &prepared.jobs)", "Arc::ptr_eq(&self.compute, &prepared.compute)", "evidence.issued_at < prepared.prepared_at", "LearningEvidenceRoleV1::Evaluator", "verified.principal() != &prepared.dataset.producer", "anchored_snapshot(&ledger, plan.training.budget.maximum_ledger_records)?", "LedgerWriter::freeze_dataset(", "LedgerWriter::read_dataset_records(", "dataset.snapshot.dataset_digest != plan.training.expected_dataset_digest", "plan.training.budget.maximum_dataset_records as usize", "expected.into_iter().collect::<BTreeSet<_>>().len() != 4", "episodes[0] == episodes[2]", "freeze_terminal_cell_from_owner_v1(&ledger, &dataset, plan.training.profile.clone(), now)", "training.training_samples != 2"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "LedgerWriter::open"]
+[[protected_file.required_function_order]]
+function = "fn paired_context("
+sequence = ["check_deadline(&plan.training, now)?", ".training_source(&plan.training.source_policy_id)", "plan.training.expected_source_support_digest.to_string()", "self.ledger.try_lock()", "anchored_snapshot(&ledger, plan.training.budget.maximum_ledger_records)?", "let now = projected_now(now, started)", "check_deadline(&plan.training, now)?", "LedgerWriter::freeze_dataset(", "dataset.snapshot.dataset_digest != plan.training.expected_dataset_digest", "plan.training.budget.maximum_dataset_records as usize", "expected.into_iter().collect::<BTreeSet<_>>().len() != 4", "LedgerWriter::read_dataset_records(", "episodes.iter().any(Option::is_none)", "freeze_terminal_cell_from_owner_v1(&ledger, &dataset, plan.training.profile.clone(), now)"]
+[[protected_file.required_function_order]]
+function = "fn consume_paired_original_v1("
+sequence = ["tokio::time::Instant::now() >= prepared.end", "Arc::ptr_eq(&self.ledger, &prepared.ledger)", "Arc::ptr_eq(&self.compute, &prepared.compute)", "evidence.issued_at < prepared.prepared_at", "self.verify_pair_signature(&prepared, &evidence, now)?", "self.revalidate_pair(&prepared, now).await?", ".train_until(", "self.revalidate_pair(&prepared, projected_now(now, started))", "self.verify_pair_signature(&prepared, &evidence, projected_now(now, started))", "training.training_samples != 2"]
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_effect_witness.rs"
+required = ["pub fn effect_final_use_with_witness<T>(", "VerifiedUseTokenWitnessV1::final_use(", "!Arc::ptr_eq(&authority.0, &token.owner) || &token.grant.binding != expected", "authority.0.ensure_current_effect_state(state)?", "token.validate_entry(&state.head, authority.now_unix_ms()?)?", "VerifiedUseBoundaryV1::DispatchEntry", "final_use_binding_witness_sha256(expected)?", "ActiveDispatchGuard", "owner: Arc::clone(&authority.0)", "Ok((result, witness))"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey", "FinalUseAuthority::open", "unsafe", "spawn"]
+required_order = [["!Arc::ptr_eq(&authority.0, &token.owner) || &token.grant.binding != expected", ".state\n        .lock()", "authority.0.ensure_current_effect_state(state)?", "token.validate_entry(&state.head, authority.now_unix_ms()?)?", "VerifiedUseTokenWitnessV1::final_use(", "final_use_binding_witness_sha256(expected)?", ".active_dispatches", ".fetch_add(", "Ordering::AcqRel", "drop(state)", "ActiveDispatchGuard", "consumer(&witness)", "drop(guard)", "Ok((result, witness))"]]

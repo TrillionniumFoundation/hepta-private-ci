@@ -74,9 +74,9 @@ pub use authority_host_issuer_transport::HostAuthorityPeerChannel;
 #[cfg(target_os = "linux")]
 pub use authority_host_issuer_transport::HostAuthorityPeerCurrent;
 #[cfg(target_os = "linux")]
-pub use authority_host_issuer_transport::HostAuthorityPeerResponse;
-#[cfg(target_os = "linux")]
 pub use authority_host_issuer_transport::HostAuthorityPeerPolicy;
+#[cfg(target_os = "linux")]
+pub use authority_host_issuer_transport::HostAuthorityPeerResponse;
 #[cfg(target_os = "linux")]
 pub use authority_host_issuer_transport::HostIssuerPeer;
 #[cfg(target_os = "linux")]
@@ -124,6 +124,7 @@ pub use final_use::deliver_final_use;
 pub use final_use::deliver_final_use_with_witness;
 pub use final_use::dispatch_final_use;
 pub use final_use::dispatch_final_use_with_witness;
+pub use final_use::effect_final_use_with_witness;
 pub use final_use_control::FinalUseApproval;
 pub use final_use_control::FinalUseApprovalVerifier;
 pub use final_use_control::FinalUseControlError;

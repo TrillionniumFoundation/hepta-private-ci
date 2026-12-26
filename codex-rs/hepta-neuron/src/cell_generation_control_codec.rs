@@ -180,7 +180,8 @@ pub(super) fn control_error(error: ControlError) -> CellGenerationErrorV2 {
     match error {
         ControlError::InvalidIdentity(_)
         | ControlError::InvalidDigest(_)
-        | ControlError::InvalidTokens => CellGenerationErrorV2::InvalidBinding,
+        | ControlError::InvalidTokens
+        | ControlError::FeatureContract => CellGenerationErrorV2::InvalidBinding,
         ControlError::InvalidTime => CellGenerationErrorV2::Deadline,
         ControlError::CapacityExceeded
         | ControlError::UsageExceeded
