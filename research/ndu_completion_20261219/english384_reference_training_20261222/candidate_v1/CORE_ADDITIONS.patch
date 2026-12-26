@@ -1923,3 +1923,483 @@ new file mode 100644
 +        self.assertEqual(head["local_q24"], head["value_q24"])
 +        self.assertEqual(head["query_q24"], [0] * 384)
 +        self.assertEqual(head["key_q24"], [0] * 384)
++        self.assertEqual(json.loads(report)["quantized_words"], 385)
++
++    def test_each_nonfinite_master_rejected(self):
++        for value in (float("nan"), float("inf"), -float("inf")):
++            item = master()
++            item["weights_f64_le"][0] = hexword(value)
++            with self.assertRaises(ValueError):
++                export_head(item, identities(), "task-left")
++
++    def test_short_and_long_width_rejected(self):
++        for count in (383, 385):
++            with self.assertRaises(ValueError):
++                export_head(master([hexword(0.0)] * count), identities(), "task-left")
++
++    def test_coordinate_valid_but_exact_l2_invalid_rejected(self):
++        item = master()
++        item["weights_f64_le"][:2] = [hexword(0.125), hexword(0.125)]
++        with self.assertRaises(ValueError):
++            export_head(item, identities(), "task-left")
++
++    def test_zero_identity_and_extra_master_field_rejected(self):
++        ids = identities()
++        ids["encoder_digest"] = "0" * 64
++        with self.assertRaises(ValueError):
++            export_head(master(), ids, "task-left")
++        item = copy.deepcopy(master())
++        item["self_granted_authority"] = True
++        with self.assertRaises(ValueError):
++            export_head(item, identities(), "task-left")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/source/DATA_SPEC.json b/source/DATA_SPEC.json
+new file mode 100644
+--- /dev/null
++++ b/source/DATA_SPEC.json
+@@ -0,0 +1,301 @@
++{
++  "schema": "hepta.english-paired-records.data-proposal.v1",
++  "status": "new controlled synthetic benchmark proposal, not executed or adopted",
++  "objective": "Two outputs give the final recorded open/closed state of the two named gates. Outcome labels come from the explicit final-record state transition, never model outputs.",
++  "label_encoding": {
++    "0": "closed",
++    "1": "open"
++  },
++  "world_rows": [
++    {
++      "case": 0,
++      "initial": [
++        0,
++        0
++      ],
++      "flip": [
++        0,
++        0
++      ],
++      "terminal": [
++        0,
++        0
++      ]
++    },
++    {
++      "case": 1,
++      "initial": [
++        0,
++        1
++      ],
++      "flip": [
++        0,
++        0
++      ],
++      "terminal": [
++        0,
++        1
++      ]
++    },
++    {
++      "case": 2,
++      "initial": [
++        1,
++        0
++      ],
++      "flip": [
++        0,
++        0
++      ],
++      "terminal": [
++        1,
++        0
++      ]
++    },
++    {
++      "case": 3,
++      "initial": [
++        1,
++        1
++      ],
++      "flip": [
++        0,
++        0
++      ],
++      "terminal": [
++        1,
++        1
++      ]
++    },
++    {
++      "case": 4,
++      "initial": [
++        0,
++        0
++      ],
++      "flip": [
++        1,
++        1
++      ],
++      "terminal": [
++        1,
++        1
++      ]
++    },
++    {
++      "case": 5,
++      "initial": [
++        0,
++        1
++      ],
++      "flip": [
++        0,
++        1
++      ],
++      "terminal": [
++        0,
++        0
++      ]
++    },
++    {
++      "case": 6,
++      "initial": [
++        1,
++        0
++      ],
++      "flip": [
++        0,
++        0
++      ],
++      "terminal": [
++        1,
++        0
++      ]
++    },
++    {
++      "case": 7,
++      "initial": [
++        1,
++        1
++      ],
++      "flip": [
++        1,
++        0
++      ],
++      "terminal": [
++        0,
++        1
++      ]
++    }
++  ],
++  "family_fields": [
++    "id",
++    "split",
++    "left_entity",
++    "right_entity",
++    "prefix_template",
++    "continuation_template"
++  ],
++  "families": [
++    [
++      "fit-00",
++      "fit",
++      "cedar",
++      "maple",
++      "The first log says the {entity} gate is {state}. A later entry is available. Is the gate open in the final log?",
++      "The final entry says the {entity} gate is {state}."
++    ],
++    [
++      "fit-01",
++      "fit",
++      "oak",
++      "birch",
++      "An initial note lists the {entity} gate as {state}. One later update has not been read. Does the final record say it is open?",
++      "The later update lists the {entity} gate as {state}."
++    ],
++    [
++      "fit-02",
++      "fit",
++      "pine",
++      "elm",
++      "The opening record calls the {entity} gate {state}. A final note follows. At the end, is the gate open?",
++      "The final note calls the {entity} gate {state}."
++    ],
++    [
++      "fit-03",
++      "fit",
++      "willow",
++      "ash",
++      "At first, the {entity} gate is recorded as {state}. There is one subsequent entry. Is its final recorded state open?",
++      "In the subsequent entry, the {entity} gate is recorded as {state}."
++    ],
++    [
++      "fit-04",
++      "fit",
++      "juniper",
++      "hazel",
++      "The first entry for the {entity} gate says {state}. Another entry will settle its final state. Is that final state open?",
++      "The last entry for the {entity} gate says {state}."
++    ],
++    [
++      "fit-05",
++      "fit",
++      "alder",
++      "beech",
++      "Initially the log marks the {entity} gate {state}. Read the later entry if needed. Does the final log mark it open?",
++      "The later entry marks the {entity} gate {state}."
++    ],
++    [
++      "fit-06",
++      "fit",
++      "spruce",
++      "larch",
++      "The earliest report describes the {entity} gate as {state}. There is a later report. Is it open in the latest report?",
++      "The latest report describes the {entity} gate as {state}."
++    ],
++    [
++      "fit-07",
++      "fit",
++      "cypress",
++      "poplar",
++      "A first status entry puts the {entity} gate at {state}. One final status entry remains. Is the final status open?",
++      "The final status entry puts the {entity} gate at {state}."
++    ],
++    [
++      "cal-00",
++      "calibration",
++      "ivy",
++      "fern",
++      "The starting entry says {state} for the {entity} gate. A closing entry is available. Is the gate open according to the closing entry?",
++      "The closing entry says {state} for the {entity} gate."
++    ],
++    [
++      "cal-01",
++      "calibration",
++      "moss",
++      "reed",
++      "The {entity} gate has an initial record of {state}. It also has a final record. Does its final record indicate open?",
++      "Its final record indicates that the {entity} gate is {state}."
++    ],
++    [
++      "cal-02",
++      "calibration",
++      "heather",
++      "gorse",
++      "The beginning of the log describes a {state} {entity} gate. There is one ending entry. At the end of the log, is this gate open?",
++      "The ending entry describes the {entity} gate as {state}."
++    ],
++    [
++      "cal-03",
++      "calibration",
++      "laurel",
++      "myrtle",
++      "The first status note for the {entity} gate reads {state}. A later status note is available. Is it open in the last note?",
++      "The last status note for the {entity} gate reads {state}."
++    ],
++    [
++      "test-00",
++      "test",
++      "acacia",
++      "magnolia",
++      "The first ledger line records {state} for the {entity} gate. There is a second and final line. According to that final line, is the gate open?",
++      "The final ledger line records {state} for the {entity} gate."
++    ],
++    [
++      "test-01",
++      "test",
++      "sequoia",
++      "redwood",
++      "The early record has the {entity} gate {state}. A later record replaces its status. Is the gate open in the later record?",
++      "The replacement record has the {entity} gate {state}."
++    ],
++    [
++      "test-02",
++      "test",
++      "sycamore",
++      "tamarisk",
++      "The initial report for the {entity} gate is {state}. A final report determines the requested answer. Does the final report place the gate in the open state?",
++      "The final report places the {entity} gate in the {state} state."
++    ],
++    [
++      "test-03",
++      "test",
++      "banyan",
++      "baobab",
++      "The {entity} gate is {state} in the first entry. The last entry has not yet been read. Is the gate open in that last entry?",
++      "The last entry states that the {entity} gate is {state}."
++    ]
++  ],
++  "construction": {
++    "episode_id": "family.id + '/' + case as two decimal digits",
++    "sides": "left=0,right=1",
++    "prefix": "Fill entity and initial state in prefix_template",
++    "full": "prefix + one ASCII space + filled continuation_template with terminal state",
++    "terminal_rule": "terminal[side] = initial[side] XOR flip[side], independently checked before source publication",
++    "label_file": "Separate outcome-only table; not imported by runtime policy, critic, preference adapter or driver",
++    "teacher_storage": "Fit/calibration acquisition may encode all four texts. Runtime held test never receives unselected continuation features.",
++    "controller_features": "Only currently returned admitted 384-word packets plus declared current P, budget, masks and history; no episode/family/case ID, suffix hash/text, label, prediction from an unperformed action or teacher row."
++  },
++  "counts": {
++    "families": 16,
++    "world_rows_per_family": 8,
++    "episodes": 128,
++    "fit": 64,
++    "calibration": 32,
++    "test": 32,
++    "outputs_per_episode": 2
++  },
++  "split_rule": "First eight fixed families fit, next four calibration, last four test. No resplit after outputs. All correlated trajectories and equal public-prefix world alternatives remain in their same family split.",
++  "limitations": [
++    "This is a deliberately finite synthetic semantic task; labels have been designed, not independent real-world outcomes.",
++    "Different template/entity groups are a preregistered controlled split, not proof of population independence or broad English generalization.",
++    "The two occurrences of initial [1,0] intentionally have identical final states; their equal public transcript must not be separated using hidden case IDs."
++  ],
++  "actual": {
++    "rendered_dataset": null,
++    "dataset_manifest": null,
++    "model_calls": 0,
++    "trained_artifacts": null,
++    "results": null
++  }
++}
+diff --git a/source/REFERENCE_OBJECTIVE.json b/source/REFERENCE_OBJECTIVE.json
+new file mode 100644
+--- /dev/null
++++ b/source/REFERENCE_OBJECTIVE.json
+@@ -0,0 +1,53 @@
++{
++  "schema": "hepta.english-pair.fixed-reference-objective.v1",
++  "status": "proposed immutable finite reference task; Root selects this exact pin before any scientific execution",
++  "task": "Return the final recorded open/closed state of each named gate; same independent labels and same root law for all compared policies.",
++  "subject": "one Episode per two-output problem",
++  "labels": {
++    "closed": 0,
++    "open": 1
++  },
++  "utility_formula": "minus(error_left + error_right + encoder_attempts/32 + paid_task_readers/1024 + critic_decisions/4096 + preference_attempts/4096)",
++  "abstain": {
++    "outputs": [
++      null,
++      null
++    ],
++    "error_left": 1,
++    "error_right": 1,
++    "paid_task_readers": 0
++  },
++  "costs": {
++    "encoder_attempts": {
++      "numerator": 1,
++      "denominator": 32
++    },
++    "paid_task_readers": {
++      "numerator": 1,
++      "denominator": 1024
++    },
++    "critic_decisions": {
++      "numerator": 1,
++      "denominator": 4096
++    },
++    "preference_attempts": {
++      "numerator": 1,
++      "denominator": 4096
++    }
++  },
++  "critic_scale": {
++    "numerator": 64,
++    "denominator": 1
++  },
++  "preference_gain_scale": {
++    "numerator": 1,
++    "denominator": 1
++  },
++  "teacher_law": "uniform fixed fit rows, conditioned across the entire root support on full selected visible text, ordered history, exact budgets/clock/paid/P; optimize after conditioning",
++  "teacher_failure_scope": "nominal successful finite catalogue only. Unknown environmental failure law is not fitted or assumed zero for production; an actual hard failure stops the reference run and retains its prefix.",
++  "preferences": "Two distinct bounded Q32 evidence-effort state coordinates; this reference external utility and legal class are P-independent conditional on full history. P may assist an approximate critic but no intrinsic-P value gain is implied.",
++  "comparison": "Fixed maximum-evidence baseline, learned-P candidate, and same candidate with computed drift recorded but effective P kept at P0; no selected policy after test.",
++  "scope": "These explicit abstract costs do not price physical Transformer MAC, latency, energy, money or training amortization. Those observations remain separate/unknown. This reference objective does not replace any already registered production J.",
++  "root_selection": null,
++  "production_adoption": false
++}
+diff --git a/source/HEAD_IDENTITIES.json b/source/HEAD_IDENTITIES.json
+new file mode 100644
+--- /dev/null
++++ b/source/HEAD_IDENTITIES.json
+@@ -0,0 +1,8 @@
++{
++  "encoder_digest": "8c9ab4a8c2402315d9720099f7e72559da6af12ea1440b030029ef3cd9ab75d2",
++  "tokenizer_digest": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
++  "normalizer_digest": "b8c2650a1205aacdbcb4306f3e810bad06c4edfd967925406c1c5332d5213786",
++  "quantization_digest": "3b4a7c2bf8341a66cb5b9929b63f674ed5b00342a10c9791a0511e2e47429adf",
++  "preprocessing_digest": "92fc0e971f990c54cf671a021dc6d66d3eac257ec8bc11948e984e73479288fd",
++  "adapter_digest": "ee9ab1c892cffa61926ba2f255350b728841e48473becfdda48876a94b8970b0"
++}
+diff --git a/source/NORMALIZATION.json b/source/NORMALIZATION.json
+new file mode 100644
+--- /dev/null
++++ b/source/NORMALIZATION.json
+@@ -0,0 +1,83 @@
++{
++  "schema": "hepta.english384.reference-normalization.v1",
++  "raw_text": "Exact fixed DATA_SPEC English text; never an outcome/ID substituted as an encoder feature",
++  "normalization": "Original NFKC; casefold; syntactic date removal; collapse whitespace; no entity/slot arguments",
++  "model": "Pinned English MiniLM-L6, original full384 output. Native batch1, mask mean then L2, max128; this task rejects observed token count >=128.",
++  "feature": "All384 original RNE Q24 coordinates, no projection/truncation/hash/lexical bypass; each abs <=1",
++  "task_targets": "terminal final-state label 0 -> -1/16, 1 -> +1/16; fit only",
++  "typed_head_ids": {
++    "encoder_digest": "8c9ab4a8c2402315d9720099f7e72559da6af12ea1440b030029ef3cd9ab75d2",
++    "tokenizer_digest": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
++    "normalizer_digest": "b8c2650a1205aacdbcb4306f3e810bad06c4edfd967925406c1c5332d5213786",
++    "quantization_digest": "3b4a7c2bf8341a66cb5b9929b63f674ed5b00342a10c9791a0511e2e47429adf",
++    "preprocessing_digest": "92fc0e971f990c54cf671a021dc6d66d3eac257ec8bc11948e984e73479288fd",
++    "adapter_digest": "ee9ab1c892cffa61926ba2f255350b728841e48473becfdda48876a94b8970b0"
++  },
++  "coefficient_quantization": "Exact F64.as_integer_ratio then RNE Q24 (heads) or Q32 (preference); original LE words and every exported Q24 error retained",
++  "preference": {
++    "dimension": 2,
++    "initial_q32": [
++      0,
++      0
++    ],
++    "bounds_q32": [
++      "-4294967296",
++      "4294967296"
++    ],
++    "logical_dt_us": 1000000,
++    "time_unit": "one declared second per refinement",
++    "drift_abs_max": "1/8",
++    "diffusion": "zero",
++    "inputs": "32 explicit current controls; separate from full384 X. This restricted learned drift summarizes public effort/history/P; it is not a newly observed preference label."
++  },
++  "critic": {
++    "utility_scale": "64",
++    "training_target_range": "[-1/16,1/16]; reject, never clip targets",
++    "prediction_clip": "[-1/16,1/16] normalized Q24; clips counted, physical J and true labels unchanged",
++    "tie": "explicit reference abstain",
++    "control_order": [
++      "one",
++      "Pleft",
++      "Pright",
++      "refinedLeft",
++      "refinedRight",
++      "historyLR",
++      "historyRL",
++      "lastLeft",
++      "lastRight",
++      "outputLeftPresent",
++      "outputRightPresent",
++      "paidLeft",
++      "paidRight",
++      "refinementDepth/2",
++      "criticDecisions/3",
++      "refinementDepth/4",
++      "encoderRemaining/4",
++      "encoderUsed/4",
++      "encoderHeld/4",
++      "taskRemaining/2",
++      "taskUsed/2",
++      "taskHeld/2",
++      "criticRemaining/24",
++      "criticUsed/24",
++      "criticHeld/24",
++      "legalEmit",
++      "legalRefineLeft",
