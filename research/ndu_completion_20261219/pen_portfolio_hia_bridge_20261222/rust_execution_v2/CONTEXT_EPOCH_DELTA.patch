@@ -1,0 +1,89 @@
+--- a/run_pen_hia.py
++++ b/run_pen_hia.py
+@@ -9,9 +9,9 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1")
+-SOURCE = ROOT / "source_v1"
+-OUTPUT = ROOT / "run_v1"
+-AUTH_PATH = ROOT / "transport_v1/AUTH.json"
++SOURCE = ROOT / "source_v2"
++OUTPUT = ROOT / "run_v2"
++AUTH_PATH = ROOT / "transport_v2/AUTH.json"
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ PARENT_PORTFOLIO = Path("/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1/run_v1")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+--- a/hia_binding.py
++++ b/hia_binding.py
+@@ -5,9 +5,9 @@
+ import byte_inputs as bio
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1")
+-SOURCE = ROOT / "source_v1"
+-ACCEPTED = ROOT / "transport_v1/HIA_ACCEPTED.json"
+-ELF = SOURCE / "libpen_portfolio_select_v1.so"
++SOURCE = ROOT / "source_v2"
++ACCEPTED = ROOT / "transport_v2/HIA_ACCEPTED.json"
++ELF = ROOT / "source_v1/libpen_portfolio_select_v1.so"
+ LOADER = "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+ INSTALLATION = {
+     "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+@@ -122,6 +122,9 @@
+         data["schema"] == "hepta.pen-hia.accepted-original-reports.v1" and
+         type(data["operations"]) is list and len(data["operations"]) == len(templates) == 10,
+         "ten_complete_original_HIA_operations")
++    epoch = plan["hia_context_epoch"]
++    bio.require(epoch["epoch"] == 2 and len(epoch["retained_operations"]) == 5,
++        "fixed_second_context_with_five_retained_operations")
+     aliases, seen_jobs, summaries = {}, set(), []
+     for expected, row in zip(templates, data["operations"]):
+         bio.check_time(deadline)
+@@ -163,6 +166,10 @@
+             "full_original_worker_report_identity")
+         value, i = report["response"]["result"], row["sequence"]
+         if i <= 5:
++            saved = epoch["retained_operations"][i - 1]
++            bio.require(operation == saved["operation"] and report == saved["report"] and
++                origin["path"] == saved["origin_path"] and origin["pin"] == saved["origin_pin"],
++                "reuse_five_exact_completed_retentions_without_new_calls")
+             ref = reference(value["artifact"])
+             expected_pin = plan["hia_source_pins"][expected["args_template"]["source"]["text"]["$full_utf8_blob"]]
+             bio.require(ref["sha256"] == expected_pin["sha256"] and value["byte_length"] ==
+@@ -175,11 +182,15 @@
+                 value["compiler_profile"] == row["request"]["compiler_profile"] and
+                 value["target_profile"] == row["request"]["target_profile"], "actual_original_context")
+             aliases["context"] = reference(value["context"], context=True)
++            bio.require(aliases["context"]["id"] != epoch["previous_context"]["id"],
++                "new_context_does_not_replay_expired_context")
+             aliases["target_profile"] = value["target_profile"]
+         elif i == 7:
+             bio.require(value["core_admitted"] is True and value["adopted"] is False and
+                 value["behavior_equivalence_proved"] is False, "actual_imported_candidate")
+             aliases["candidate"] = reference(value["candidate"])
++            bio.require(aliases["candidate"]["id"] != epoch["previous_candidate"]["id"],
++                "new_candidate_belongs_to_second_context_chain")
+         elif i in (8, 10):
+             aliases["core_verification" if i == 8 else "native_verification"] = \
+                 proof(value, row["request"], aliases, i == 10)
+@@ -200,6 +211,10 @@
+         "accepted_exact_shared_x86_64_ELF")
+     result["hia_admission"] = {"admitted": True, "accepted_input": authority["hia"]["accepted_input"],
+         "publication": authority["hia"]["publication"], "operations": summaries, "aliases": aliases,
++        "context_epoch": {"epoch": 2, "retained_publication": epoch["retained_publication"],
++            "previous_rejection": epoch["previous_rejection"],
++            "reused_retention_count": 5, "new_context_operation_count": 5,
++            "new_context_budget": data["operations"][5]["request"]["budget"]},
+         "elf": authority["hia"]["elf"], "runtime": {
+             LOADER: authority["hia"]["loader"], **plan["runtime_fixed"]},
+         "scope": "Full ten worker reports checked; original transport/terminal evidence independently read by Root. No new HIA call or proof execution here.",
+--- a/HIA_REQUEST_TEMPLATES.json
++++ b/HIA_REQUEST_TEMPLATES.json
+@@ -123,7 +123,7 @@
+           "max_memory_bytes": "268435456",
+           "max_model_tokens": 0,
+           "max_native_wall_ms": 60000,
+-          "max_total_wall_ms": 300000,
++          "max_total_wall_ms": 1800000,
+           "cost_policy": {
+             "$bind": "retained.cost_policy"
+           }

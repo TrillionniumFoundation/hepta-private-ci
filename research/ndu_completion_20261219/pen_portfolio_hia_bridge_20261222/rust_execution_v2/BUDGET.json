@@ -47,3 +47,295 @@
     "caps": {
       "Owner_metadata_reserved": 6684672,
       "preparation": 786432,
+      "compiler_snapshots": 129364,
+      "source_manifest": 65536,
+      "case_records": 262144,
+      "RESULT_without_case_records": 131072,
+      "ELF_and_runtime_summary": 65536,
+      "manifest_inventory": 65536,
+      "finalization_failure_reserve": 65536
+    },
+    "total_reserved": 8255828,
+    "remaining": 132780,
+    "records_storage": "One parsed HIA_RECORDS file, summary/pin only in RESULT, plus original Owner streams. Do not double-embed full records or old actual files.",
+    "single_JSON_write_cap": 6291456,
+    "evidence_file_cap": 64,
+    "evidence_bytes_cap": 67108864,
+    "raw_stream_bytes_cap": 44040192,
+    "evidence_failure": "All gates remain live on late finalization, full source/compiler/vendor/artifact observations and file close failures. No claimed success from a pre-finalization RESULT."
+  },
+  "native": {
+    "per_ELF_bytes_cap": 262144,
+    "processes_loading_ELF": 3,
+    "load_attempts": 3,
+    "returned_loads_expected": 3,
+    "symbol_lookups_expected": 3,
+    "whole_ELF_read_passes": 9,
+    "read_requested_formula": "9*(N+1)",
+    "maximum_requested_ELF_bytes": 2359305,
+    "maximum_read_calls_total": 96,
+    "fd_close_attempts_expected": 3,
+    "dlclose_calls": 0,
+    "returned_ffi": 80,
+    "ffi_case_counts": [
+      70,
+      0,
+      9,
+      1
+    ],
+    "per_process_FFI_cap": 128,
+    "stdout_intents": 80,
+    "root_build_proof_budget": "Separate fixed HIA toolchain operation. No build/proof/evaluation is performed or charged as completed by this source package.",
+    "unknown": [
+      "physical FFI price",
+      "dynamic-loader CPU and allocations",
+      "machine instruction duration",
+      "syscall latency",
+      "runtime identity until new before/after evidence"
+    ]
+  },
+  "science": {
+    "source_only_not_actual": true,
+    "model_loads": 3,
+    "softplus_entries": 144,
+    "softplus_exp_upper": 144,
+    "softplus_ln1p_upper": 144,
+    "original_child_begins": 26,
+    "completed_points": 6,
+    "partial_points": 1,
+    "paid_heads": 12,
+    "head_linear_MAC": 5760,
+    "old_predict_calls": 0,
+    "full_trace_calls": 0,
+    "training": 0,
+    "reverse_mode": 0,
+    "label_reads_by_policy": 0,
+    "output_vectors_computed_by_original_heads": 12,
+    "operation_counts_except_hit": [
+      14,
+      26,
+      145,
+      288,
+      288,
+      144,
+      null,
+      null,
+      null,
+      5760,
+      288,
+      145,
+      144,
+      6,
+      576
+    ],
+    "hit_ln_exp_expm1_upper_each": 144,
+    "exact_operation_coordinate_order": "Original HcsnPenOpsV1/portfolio fifteen-coordinate order; hit-sensitive values remain actual observations.",
+    "DP_solves": 4,
+    "DP_profiles": [
+      1,
+      2,
+      3,
+      1
+    ],
+    "DP_input_words": 344,
+    "DP_slots": 64,
+    "DP_states": 56,
+    "DP_terminals": 14,
+    "DP_backups": 80,
+    "DP_products": 22,
+    "DP_subtractions": 80,
+    "DP_halvings": 4,
+    "DP_comparisons": 38,
+    "budget_predicate_calls": 130,
+    "budget_predicate_coordinates": 1920,
+    "adapter_callback_started": 16,
+    "adapter_callback_returned": 15,
+    "adapter_callback_errors": 1,
+    "adapter_return_checks": 14,
+    "adapter_owner_started": 10,
+    "adapter_owner_returned": 10,
+    "reference_steps": 9,
+    "extra_closed_step_rejection": 1,
+    "original_step_invocations": 20,
+    "original_admitted_steps": 19,
+    "adapter_position_reads": 16,
+    "reference_position_reads": 9,
+    "synthetic_callback_faults": 6
+  },
+  "control": {
+    "HIA_ops_per_call": 46,
+    "total_HIA_operation_slots_for_80_calls": 3680,
+    "meaning": "Declared Core instruction count, not measured native instruction count or elapsed work.",
+    "adapter_full_budget_words_per_snapshot": 45,
+    "log_record_cap": 40,
+    "budget_predicate_coordinate_loop": 15,
+    "score_candidates_per_attempt": 4,
+    "ABI_words_per_callback": 5,
+    "FFI_and_callback_counters_separate": true,
+    "additional": "Original validation, state copies/views, fixture SHA, DP input/table copies, callbacks, formatting, JSON, allocation, read/stat/canonicalization and close calls remain additional work. Recorded named primitive vectors are not a total physical cost certificate.",
+    "Python_validation": "Up to80 independent unsigned reference comparisons, 87 bounded JSON parses, ordered tuple and 15-vector/log comparisons; complete JSON formatting/hash/read/stat/canonicalization costs remain additional."
+  },
+  "read_accounting": {
+    "source_bytes": 2286008,
+    "one_input_sweep_cap": 12729986,
+    "profile_per_endpoint": 727040806,
+    "terms": [
+      {
+        "scope": "bootstrap",
+        "bytes": 4194304
+      },
+      {
+        "scope": "all_51_full_input_roles_twice",
+        "bytes": 25459972
+      },
+      {
+        "scope": "two_full_original_compiler_snapshots",
+        "bytes": 1454081612
+      },
+      {
+        "scope": "workspace_materialize_full_tree_before_after",
+        "bytes": 6065856
+      },
+      {
+        "scope": "vendor_materialize_full_tree_before_after",
+        "bytes": 478150656
+      },
+      {
+        "scope": "two_config_reads",
+        "bytes": 2097152
+      },
+      {
+        "scope": "all_original_Owner_streams_in_checks",
+        "bytes": 44040192
+      },
+      {
+        "scope": "six_original_Owner_receipts",
+        "bytes": 6291456
+      },
+      {
+        "scope": "original_Owner_returned_stdout_reservations",
+        "bytes": 22020096
+      },
+      {
+        "scope": "selected_artifact_two_full_reads",
+        "bytes": 1073741824
+      },
+      {
+        "scope": "one_full_evidence_inventory",
+        "bytes": 67108864
+      },
+      {
+        "scope": "RESULT_and_manifest_readback_caps",
+        "bytes": 196608
+      },
+      {
+        "scope": "new_native_ELF_fd_read_reservations",
+        "bytes": 2359305
+      },
+      {
+        "scope": "remaining_EOF_and_fixed_small_read_margin",
+        "bytes": 1048576
+      }
+    ],
+    "normal_controlled_read_upper_bytes": 3186856473,
+    "cap": 8589934592,
+    "remaining": 5403078119,
+    "calls": {
+      "regular_complete_block_read_bound": 65224,
+      "explicit_hard_cap": 200000,
+      "short_read_note": "The normal-count calculation assumes ordinary complete block reads. Short reads are not retried beyond the original remaining 200000-call gate; exhaustion remains a failure.",
+      "bootstrap_reserved": 32,
+      "Owner_stdout_calls_reserved": 6,
+      "native_calls_reserved": 96
+    },
+    "scope": "Controlled explicit file/stream reads and declared Rust fd reads. Includes original returned stdout, bootstrap, full input/hash endpoints, compiler objects/manifests, vendor/workspace/artifact and final inventory. Not a total kernel/Cargo/dynamic-loader paging or physical I/O certificate.",
+    "normal_bounds": [
+      "Source/authority/freeze are fixed and byte-complete; freeze/AUTH each conservatively bounded by bootstrap1MiB.",
+      "24 archive inflated payload<=128MiB plus at most24 checksum files each<=1MiB; count bound10024. Normal tree bounds are tighter, but the larger bound is retained here.",
+      "Compiler per endpoint727040806 includes637943421 unique objects,89083605 fixed/manifests,13780 TOOL_PLAN; no omission of duplicated fixed-tool reads.",
+      "Each selected artifact read<=512MiB; both endpoints reserved independently.",
+      "Explicit native reads are reserved before each of the3 FFI processes from the same8GiB/200000 controlled-read limits. Actual bytes/calls staynull unless a complete ledger was read.",
+      "Original Owner stdout-return bytes are reserved by unchanged worker_checks.command. Six unmetered Python stdout read operations and actual bootstrap calls are additionally reserved from the200000 call limit."
+    ],
+    "failure": "The same live caps stop short reads, changed/oversized files, or partial observations; no error path receives a larger cap. Complete error-finalization is conditional on remaining bounded resources; otherwise preserve prefix and emit nonzero late failure. The normal bound is not a guarantee against arbitrary concurrent mutation.",
+    "dynamic_library_paging": null
+  },
+  "disk": {
+    "root": "Only new isolated run_v2 workspace/vendor/cargo_home/target/tmp/evidence",
+    "new_bytes_cap": 2147483648,
+    "source_and_approved_ELF_outside_meter": "Fixed source_v2 and transport_v2 files, plus the one unchanged compiled-in source_v1 ELF pathname, are complete inventoried inputs. The ELF must be newly created from the second-context proved artifact; no existing file is overwritten.",
+    "sampling": "Reuse original bounded full-scan meter and strict before/after, not a continuous no-overshoot guarantee.",
+    "old_tree_or_target_mutation": false
+  },
+  "workspace": {
+    "parent_files": 183,
+    "parent_bytes": 1987197,
+    "new_files": 186,
+    "new_bytes": 2021952,
+    "net_bytes": 34755,
+    "full_changed_file_bytes": 60955,
+    "new_native_sources": 10,
+    "source_input_bytes": 2286008,
+    "source_freeze_bytes": 12756,
+    "old_tree_or_cache_writes": false
+  },
+  "output": {
+    "original_owner_files": 30,
+    "compiler_snapshots": 2,
+    "preparation": 1,
+    "full_HIA_admission": 1,
+    "records": 1,
+    "result": 1,
+    "manifest": 1,
+    "normal_files": 37,
+    "optional_final_failure": 1,
+    "cap_files": 64,
+    "raw_stream_caps": 44040192,
+    "controlled_metadata_cap": 8388608,
+    "evidence_cap": 67108864,
+    "parsed_records_once_cap": 262144,
+    "scalar_records": 70,
+    "native_ledger_records": 3,
+    "case_records": 4,
+    "FFI_intent_records": 80,
+    "record_total": 87,
+    "actual_model_counter_dump": null,
+    "actual_FFI_elapsed": null,
+    "physical_price": null
+  },
+  "actual": {
+    "new_ELF": null,
+    "new_HIA_machine_result": null,
+    "Rust_build": null,
+    "four_exact": null,
+    "resource_observation": null
+  },
+  "qualifications_not_replayed": [
+    "Original portfolio3",
+    "Original point3",
+    "Original trace3",
+    "Old at_q5280",
+    "Old generator618",
+    "Any previous Owner qualification"
+  ],
+  "reserved_vs_actual": "Reserved bytes/time/calls are upper bounds, not expenditures. Failure prefixes and unknown post-interruption work remain distinct from observed completed ledgers.",
+  "context_epoch_delta": {
+    "source_payload_bytes": 13961,
+    "explicit_endpoint_read_bytes": 27922,
+    "conservative_normal_block_calls": 6,
+    "metadata_cap_changed": false,
+    "Rust_or_Owner_limits_changed": false,
+    "HIA_budget_field": "max_total_wall_ms",
+    "previous_HIA_total_wall_ms": 300000,
+    "new_HIA_total_wall_ms": 1800000,
+    "remaining_HIA_budget": {
+      "max_native_wall_ms": 60000,
+      "max_memory_bytes": "268435456",
+      "max_candidates": 1,
+      "max_model_tokens": 0
+    },
+    "new_HIA_calls": 5,
+    "reused_retentions": 5,
+    "extra_semantics": "Five bounded full-report/operation/origin comparisons, context/candidate identity exclusions and small provenance serialization. No new model, training, FFI, Owner or Rust case. The additional comparison/serialization CPU has no physical-price claim."
+  }
+}
