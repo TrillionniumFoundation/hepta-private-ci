@@ -592,6 +592,7 @@ impl ChatWorkspace {
                 && value.binding.presentation_epoch == self.presentation_epoch
                 && value.phase == crate::objective_ui::ObjectiveUiPhase::Prepared
                 && value.binding.matches_draft(&self.draft().text)
+                && self.draft().status != ComposeStatus::InputLimit
                 && !self.composing
         })
     }

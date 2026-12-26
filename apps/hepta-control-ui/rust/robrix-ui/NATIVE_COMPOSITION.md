@@ -75,6 +75,15 @@ preview/commit/cancel events. They verify this publication boundary and editor
 state preservation; physical IME and platform focus acceptance remain separate
 window tests.
 
+Without `native-ime-sdk`, the unchanged-text full-state commit is handled after
+the SDK ends preedit, even when it emits no separate Changed action. The actual
+RoomScreen requires the same live input, focus and room identity before and
+after dispatch. With `native-ime-sdk`, the existing typed edit outcomes retain
+their scope token, sequence and before-state checks; raw full-state replacement
+is refused. These are separate packet contracts, not interchangeable input
+routes. The Web bridge keeps the owner's accepted or rolled-back state for
+trailing input from the same completed composition.
+
 The host's advertised chat availability is bound to the exact rendered room.
 Original Send/Stop widgets emit typed intents after IME dispatch; the receiver
 revalidates the room and capability before queuing host work. The host must still
