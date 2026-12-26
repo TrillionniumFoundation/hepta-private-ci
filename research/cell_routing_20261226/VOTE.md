@@ -21,3 +21,5 @@
 ~~~sh
 python3 -B vote_gate.py "$TAU" "$RETAIL" "$work/matches" "$ORIGIN" "$HEPTA" "$work/hia" "$PROBE"
 ~~~
+
+[后续四位查表](TABLE.md)对同一批输入进一步分解预计算、打包和数值运行。
