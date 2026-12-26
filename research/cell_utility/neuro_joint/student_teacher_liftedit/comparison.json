@@ -1,0 +1,698 @@
+{
+  "methods": [
+    "before",
+    "sparse",
+    "ridge",
+    "grad_ridge",
+    "grad_margin",
+    "cyclic"
+  ],
+  "repetitions": 7,
+  "results": {
+    "air_0": {
+      "before": {
+        "changed": 0,
+        "dense_bytes": 340,
+        "failed": 12,
+        "hits": {
+          "1": 132,
+          "2": 132,
+          "3": 132
+        },
+        "model": "fd342af7b1c0b28223d30bbf7c185a89bd8b9bf60eb08e5490df3be07748c13d",
+        "net": {
+          "1": "243/800",
+          "2": "227/800",
+          "3": "211/800"
+        },
+        "optimizer": {},
+        "patch_bytes": 0,
+        "predictions": "7c2f80660e7e9b75f320564208429350c406d3ef128f382a29d5fb0116b7e22d",
+        "radius": 0
+      },
+      "cyclic": {
+        "changed": 21,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "eb6de88d0b74daa238d0c9b7c4dd5e48f0fae1f80430d3cb1697124eab4c7173",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "passes": 11,
+          "updates": 21
+        },
+        "patch_bytes": 105,
+        "predictions": "138ba5f5455be42bd46ee6b279140e7e57095b04f8f9b2d4d65a8d1545ae2e15",
+        "radius": 10
+      },
+      "grad_margin": {
+        "changed": 32,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "e658c225f7f1ff5fb0cd5aaadffc869eeface93ffe2918554f3f0a6077e9cbcc",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 13,
+          "converged": true,
+          "iterations": 9
+        },
+        "patch_bytes": 160,
+        "predictions": "138ba5f5455be42bd46ee6b279140e7e57095b04f8f9b2d4d65a8d1545ae2e15",
+        "radius": 11
+      },
+      "grad_ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "cdfabc5d7b6cb5d809bb6177a0870c4b068125914bc17da1719dc746fdfee883",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 271,
+          "converged": true,
+          "iterations": 238
+        },
+        "patch_bytes": 220,
+        "predictions": "47e2af715cfec18b49b6c609fbbcbe57c6e63986ba96a20a5238f8b5980f9cce",
+        "radius": 9335405
+      },
+      "ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "88db2fcd1db5621b051f7e06197bb65017939f41a02dda5389f2e653d679941c",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "solves": 1
+        },
+        "patch_bytes": 220,
+        "predictions": "47e2af715cfec18b49b6c609fbbcbe57c6e63986ba96a20a5238f8b5980f9cce",
+        "radius": 9335404
+      },
+      "sparse": {
+        "changed": 3,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "717193e55b79a3d6d9d18460ce7906a8dceb7cfb19b755d45d78e57e535a23c7",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "radius": 1
+        },
+        "patch_bytes": 15,
+        "predictions": "138ba5f5455be42bd46ee6b279140e7e57095b04f8f9b2d4d65a8d1545ae2e15",
+        "radius": 1
+      }
+    },
+    "air_4": {
+      "before": {
+        "changed": 0,
+        "dense_bytes": 340,
+        "failed": 5,
+        "hits": {
+          "1": 132,
+          "2": 212,
+          "3": 192
+        },
+        "model": "4535d7beb2750e287c29f143649c8d140477d9c2a33dea550fadfeeb4d51bf68",
+        "net": {
+          "1": "243/800",
+          "2": "1181/2400",
+          "3": "21/50"
+        },
+        "optimizer": {},
+        "patch_bytes": 0,
+        "predictions": "2d7750a275fd84719eb5a401a6e8e7d098ed6e6cad4ee90aa257b468b58a43b5",
+        "radius": 0
+      },
+      "cyclic": {
+        "changed": 26,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "56cef3120d7990388b21600dace9387dfc7045c74fd462ba108a08243afa7939",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "passes": 8,
+          "updates": 17
+        },
+        "patch_bytes": 130,
+        "predictions": "b9c5cad7bc30802c648065c18eb1f4a0c54fefd5b25093598853385b7913277c",
+        "radius": 229807
+      },
+      "grad_margin": {
+        "changed": 26,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "3576adf07c45910fbbfaac1b0b8b76548a0034c00662e15690469e2bf07a3e76",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 9,
+          "converged": true,
+          "iterations": 7
+        },
+        "patch_bytes": 130,
+        "predictions": "b9c5cad7bc30802c648065c18eb1f4a0c54fefd5b25093598853385b7913277c",
+        "radius": 242249
+      },
+      "grad_ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "a45c749b86118131ce24d0ec7c56b31a73ae2ad5c3d3e046e15c2e9da3694fda",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 265,
+          "converged": true,
+          "iterations": 236
+        },
+        "patch_bytes": 220,
+        "predictions": "dc9612a0cb4e6b3c415f4bbbefaff7c8b5d74399d8fc8e0ffc975f42825f657a",
+        "radius": 6312305
+      },
+      "ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "aa963c11c147996be9e97986a68e5669a6b65d144bab5a50761bef549d767a50",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "solves": 1
+        },
+        "patch_bytes": 220,
+        "predictions": "dc9612a0cb4e6b3c415f4bbbefaff7c8b5d74399d8fc8e0ffc975f42825f657a",
+        "radius": 6312307
+      },
+      "sparse": {
+        "changed": 2,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "b8bf894cbe9ebcbe1fbf91857532807bcfe282deaeac662fa6508fc99d0861e9",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "radius": 3256245
+        },
+        "patch_bytes": 10,
+        "predictions": "b9c5cad7bc30802c648065c18eb1f4a0c54fefd5b25093598853385b7913277c",
+        "radius": 3256245
+      }
+    },
+    "anchor_4": {
+      "before": {
+        "changed": 0,
+        "dense_bytes": 340,
+        "failed": 6,
+        "hits": {
+          "1": 132,
+          "2": 164,
+          "3": 192
+        },
+        "model": "888a6a0b21b05e61b234e9a5156a8099bead78ad8f30b34fe16f4fb1918dfe60",
+        "net": {
+          "1": "243/800",
+          "2": "881/2400",
+          "3": "21/50"
+        },
+        "optimizer": {},
+        "patch_bytes": 0,
+        "predictions": "74a74e780f34b675fb04345fbec218abd8170c7cce1cc218104101f337f850a5",
+        "radius": 0
+      },
+      "cyclic": {
+        "changed": 26,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "1caf330b26a87da4445a99de47db45340e778e2d77f2789b59e51f2d680cf2b9",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "passes": 8,
+          "updates": 17
+        },
+        "patch_bytes": 130,
+        "predictions": "b9c5cad7bc30802c648065c18eb1f4a0c54fefd5b25093598853385b7913277c",
+        "radius": 595362
+      },
+      "grad_margin": {
+        "changed": 26,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "e40afb26a331ede2c4083a9937d6c21f5874a6c27d8ebefe8d2f94d9c698c219",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 7,
+          "converged": true,
+          "iterations": 5
+        },
+        "patch_bytes": 130,
+        "predictions": "b9c5cad7bc30802c648065c18eb1f4a0c54fefd5b25093598853385b7913277c",
+        "radius": 599362
+      },
+      "grad_ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "a13a9e80fe355dccbdb3eb4b290c76ed823e917aab1309a069a3be134156ab3c",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 286,
+          "converged": true,
+          "iterations": 254
+        },
+        "patch_bytes": 220,
+        "predictions": "dc9612a0cb4e6b3c415f4bbbefaff7c8b5d74399d8fc8e0ffc975f42825f657a",
+        "radius": 8855113
+      },
+      "ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "5268747a72b4a40c79e502d64445283ed8caa53dbf165d263ebb152f5356d133",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "solves": 1
+        },
+        "patch_bytes": 220,
+        "predictions": "dc9612a0cb4e6b3c415f4bbbefaff7c8b5d74399d8fc8e0ffc975f42825f657a",
+        "radius": 8855112
+      },
+      "sparse": {
+        "changed": 2,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "27d350c704e144a4c274586ec1999b0c502016292d9cd69ed875517efaa4100b",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "radius": 4078119
+        },
+        "patch_bytes": 10,
+        "predictions": "138ba5f5455be42bd46ee6b279140e7e57095b04f8f9b2d4d65a8d1545ae2e15",
+        "radius": 4078119
+      }
+    },
+    "pooled_4": {
+      "before": {
+        "changed": 0,
+        "dense_bytes": 340,
+        "failed": 5,
+        "hits": {
+          "1": 132,
+          "2": 156,
+          "3": 168
+        },
+        "model": "3d8d78f4dec7c6b6214371beee8db4380174a8608d1848c489ed703b45aaa063",
+        "net": {
+          "1": "243/800",
+          "2": "277/800",
+          "3": "143/400"
+        },
+        "optimizer": {},
+        "patch_bytes": 0,
+        "predictions": "1329b09fe55227bf35508e24180a202e0022c10bef1566169eb56ccb1c761735",
+        "radius": 0
+      },
+      "cyclic": {
+        "changed": 31,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "c5d334f4e1bf9314b55b2d7d959eeeeb9d4e5f012ad4097909aa25f11e89e023",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "passes": 8,
+          "updates": 18
+        },
+        "patch_bytes": 155,
+        "predictions": "138ba5f5455be42bd46ee6b279140e7e57095b04f8f9b2d4d65a8d1545ae2e15",
+        "radius": 436947
+      },
+      "grad_margin": {
+        "changed": 31,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "a34734a791c89242ea3c5683edd272db4c176f062298fbeb1cf0671e75ef3ef3",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 10,
+          "converged": true,
+          "iterations": 8
+        },
+        "patch_bytes": 155,
+        "predictions": "138ba5f5455be42bd46ee6b279140e7e57095b04f8f9b2d4d65a8d1545ae2e15",
+        "radius": 430823
+      },
+      "grad_ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "16499b3dd8eb7f0bc29e391309277067ad5cd8b1c3546313161ca5a82207afbb",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 279,
+          "converged": true,
+          "iterations": 244
+        },
+        "patch_bytes": 220,
+        "predictions": "dc9612a0cb4e6b3c415f4bbbefaff7c8b5d74399d8fc8e0ffc975f42825f657a",
+        "radius": 7244367
+      },
+      "ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "0feacbe7957e2b940295a5140c4003492aeb254411a033931b1f6429b4021dd9",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "solves": 1
+        },
+        "patch_bytes": 220,
+        "predictions": "dc9612a0cb4e6b3c415f4bbbefaff7c8b5d74399d8fc8e0ffc975f42825f657a",
+        "radius": 7244367
+      },
+      "sparse": {
+        "changed": 3,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "600feef5dbcbe3c0c24f903bc52cadabed9667c6073210ed17f0ca320dec39ba",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "radius": 4909375
+        },
+        "patch_bytes": 15,
+        "predictions": "138ba5f5455be42bd46ee6b279140e7e57095b04f8f9b2d4d65a8d1545ae2e15",
+        "radius": 4909375
+      }
+    },
+    "retail": {
+      "before": {
+        "changed": 0,
+        "dense_bytes": 340,
+        "failed": 2,
+        "hits": {
+          "1": 132,
+          "2": 172,
+          "3": 216
+        },
+        "model": "0366a1b11bd1c30b133a02553cc6e2c57bcd763640a0c332ef2425e6c5c51a54",
+        "net": {
+          "1": "243/800",
+          "2": "931/2400",
+          "3": "193/400"
+        },
+        "optimizer": {},
+        "patch_bytes": 0,
+        "predictions": "0b447c31d733a324249fb4a21ea6924280e5e61b1382f401642ae8a753fa5fed",
+        "radius": 0
+      },
+      "cyclic": {
+        "changed": 23,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "68c8c60dd68b79547a6a0c55b856c53384c7a861f590b7cad053e1983e2155d1",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "passes": 7,
+          "updates": 14
+        },
+        "patch_bytes": 115,
+        "predictions": "b9c5cad7bc30802c648065c18eb1f4a0c54fefd5b25093598853385b7913277c",
+        "radius": 370260
+      },
+      "grad_margin": {
+        "changed": 23,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "e5a5f7fd19166c38f0482925e35967939adc129b63e14d4c4488200c20510c88",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 8,
+          "converged": true,
+          "iterations": 6
+        },
+        "patch_bytes": 115,
+        "predictions": "b9c5cad7bc30802c648065c18eb1f4a0c54fefd5b25093598853385b7913277c",
+        "radius": 366190
+      },
+      "grad_ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "0d885efa5d8e01d1361aa959e2a1b16efc589135b50218c825c3bd1370c7a2d3",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "calls": 302,
+          "converged": true,
+          "iterations": 272
+        },
+        "patch_bytes": 220,
+        "predictions": "47e2af715cfec18b49b6c609fbbcbe57c6e63986ba96a20a5238f8b5980f9cce",
+        "radius": 8743363
+      },
+      "ridge": {
+        "changed": 44,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "04fae0dd6a9c7a9ba7487618900a76e9a9870dd0ec3c3a42de29aa10964116f3",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "solves": 1
+        },
+        "patch_bytes": 220,
+        "predictions": "47e2af715cfec18b49b6c609fbbcbe57c6e63986ba96a20a5238f8b5980f9cce",
+        "radius": 8743361
+      },
+      "sparse": {
+        "changed": 1,
+        "dense_bytes": 340,
+        "failed": 0,
+        "hits": {
+          "1": 132,
+          "2": 220,
+          "3": 264
+        },
+        "model": "5c61a0ab885965eee9301798ca60a3986dce10b8b1c8d3a653f39257d3db89d7",
+        "net": {
+          "1": "243/800",
+          "2": "1231/2400",
+          "3": "243/400"
+        },
+        "optimizer": {
+          "radius": 2927322
+        },
+        "patch_bytes": 5,
+        "predictions": "138ba5f5455be42bd46ee6b279140e7e57095b04f8f9b2d4d65a8d1545ae2e15",
+        "radius": 2927322
+      }
+    }
+  }
+}
