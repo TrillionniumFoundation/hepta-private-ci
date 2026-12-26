@@ -158,3 +158,8 @@ def collect_context(book, groups, reward):
         for name, attempted in book[key]["attempted"].items():
             need(type(attempted) is int and 0 <= book[key]["returned"][name] <= attempted
                  <= book[key]["reserved"][name], "global_actual_within_pre_reserved")
+    if all(g["status"] == "law_complete" for g in groups) and len(groups) == 3:
+        n = book["context_slots_reserved"]
+        need(book["path_calls_started"] <= n * PER_CONTEXT_CALLS
+             and book["network"]["returned"]["linear_mac"] <= n * PER_CONTEXT_MAC,
+             "fixed_route_exact_upper_bounds")
