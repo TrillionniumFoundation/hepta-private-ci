@@ -1,0 +1,17 @@
+--- a/pen_checks.py
++++ b/pen_checks.py
+@@ -85,11 +85,13 @@
+             raise
+ 
+     def report(self):
++        # Owner receipts must keep the value observed before any later sample.
++        samples = json.loads(json.dumps(self.samples, allow_nan=False))
+         return {"scope": "new independent PEN joint portfolio output, workspace, local vendor and target only",
+             "old_workspace_target_cache_writes_requested": False,
+             "logical_path_bytes_count_hardlinks_each_time": True,
+-            "aggregate_limit": self.aggregate_limit, "samples": self.samples}
++            "aggregate_limit": self.aggregate_limit, "samples": samples}
+ 
+ 
+ def select(stdout, workspace, target, deadline):
+     rows, finished = [], []

@@ -288,3 +288,45 @@
     },
     "commands/test.stdin.bin": {
       "pin": {
+        "bytes": 89074,
+        "sha256": "0665a9cde718807ced18d18fc7003b3c4e9068812c65dbb3a363c0fae350ae5b"
+      },
+      "provenance": "Expected pin from original RESULT request and original receipt argv; native file must be verified by packager"
+    },
+    "commands/test.stderr.bin": {
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "provenance": "Expected original Owner observed/retained stderr pin; native file must be verified by packager"
+    },
+    "commands/test.argv.json": {
+      "pin": {
+        "bytes": 432,
+        "sha256": "3dce33ca71fd0f74a002ac7624b05446e41d2c72b23cbb3d4683dcf9d4f32679"
+      },
+      "provenance": "Expected byte pin reconstructed from the frozen original Owner write_json (sorted keys, compact JSON+LF), actual receipt argv and actual RESULT request; native equality still required"
+    }
+  },
+  "provenance_files": {
+    "ORIGINAL_H_STATUS.json": {
+      "bytes": 561,
+      "sha256": "338bc0373a2331b5b92027cf6c18fdb6f901864f6391c3d265f6742f1439967f"
+    },
+    "ORIGINAL_ROOT_PREFIX_SCOPE.json": {
+      "bytes": 1765,
+      "sha256": "69be30550481d5047f169735a94f544d8d764856471b1ba66e546fe5c8fefb8f"
+    }
+  },
+  "original_source_freeze": {
+    "bytes": 3375,
+    "sha256": "b4f02b0a14b4f713d2644601a4d805cc6d400fa4c0ae086b077aa99d797c21cf"
+  },
+  "expected_manifest_files": 29,
+  "native_input_files": 38,
+  "native_input_bytes": 19559544,
+  "archive_members": 40,
+  "schema_scope": "Exactly this already failed H; all original bytes retained. No reinterpretation of negative quality or original completion.",
+  "actual_packager": null,
+  "original_quality_publication": "ecc0fceb7bf7c64b37788bc76e6046df90f62bdd"
+}

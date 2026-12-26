@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.pen-receipt-pack-request.v1",
+  "dispatch_ready": false,
+  "source_freeze": {
+    "relative": "pen_meter_snapshot_v1/SOURCE_FREEZE.json",
+    "blob_sha": "b8e385aa2a016f782fd7ff03ec7bea63f0f46660",
+    "bytes": 1720,
+    "sha256": "a665a33fd57f780b4bad27330d27c137bec1fecefb070e8995cd5a2ba9a38bb6",
+    "lines": 50,
+    "full_readback": true
+  },
+  "AUTH_template": {
+    "relative": "pen_meter_snapshot_v1/AUTH.template.json",
+    "blob_sha": "7b731ca1c9064ff40431e69b70c7bee9e561f6aa",
+    "bytes": 1084,
+    "sha256": "b4b22db491117109496f354c188fbad449b6eebd7e6fe2253eccd434d9d9b2a1",
+    "lines": 31,
+    "full_readback": true
+  },
+  "actual": null,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_source_v1/pack_saved_pen.py",
+      "--source-freeze-sha256",
+      "a665a33fd57f780b4bad27330d27c137bec1fecefb070e8995cd5a2ba9a38bb6",
+      "--authority-sha256",
+      "ROOT_APPROVED_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "idempotency_key": "ndu-pen-pair-receipt-reconcile-282018167c22-v1",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100
+  },
+  "Root_template_changes_only": [
+    "AUTH.approved false→true after review",
+    "AUTH.source_publication null→actual normal source ref",
+    "request args authority SHA→complete approved AUTH SHA"
+  ],
+  "preconditions": [
+    "Exact twelve source files plus approved AUTH fully materialized create-only; no candidate import during materialization.",
+    "Original 38 files remain in the fixed science_numpy_v1 path; output directory absent.",
+    "No previous start of this logical support request. Unknown dispatch is reconciled by its original identity, not a new job/key."
+  ],
+  "failure": "Keep original experiment H1 and negative quality. New support failure retains prefix; no automatic retry or science replay."
+}

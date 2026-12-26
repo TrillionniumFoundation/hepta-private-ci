@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.pen-pair.receipt-pack-plan.v1",
+  "status": "source_only_not_executed",
+  "roots": {
+    "input": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1",
+    "source": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_source_v1",
+    "output": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_v1",
+    "authority": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_receipt_reconciliation_v1.json"
+  },
+  "original": {
+    "publication": "ecc891fb6f40b240c5f437f3d458370053d4f251",
+    "quality_publication": "ecc0fceb7bf7c64b37788bc76e6046df90f62bdd",
+    "job": "1a2b1adfb7d-d253-2e25b",
+    "request_digest": "321e0030d25e71a3a54f5214d6a6ac8dafb7c55dba56f1502ac66f15c278462a",
+    "exit_code": 1,
+    "quality_passed": false,
+    "entry_cleanup": "actual_Owner_receipt_full_join",
+    "source_freeze": {
+      "bytes": 3375,
+      "sha256": "b4f02b0a14b4f713d2644601a4d805cc6d400fa4c0ae086b077aa99d797c21cf"
+    }
+  },
+  "source_files": [
+    "pack_saved_pen.py",
+    "receipt_reconcile.py",
+    "meter_snapshot_cases.py",
+    "pen_checks.py",
+    "byte_inputs.py",
+    "worker_checks.py",
+    "owned_command.py",
+    "ORIGINAL_INPUTS.json",
+    "ORIGINAL_H_STATUS.json",
+    "ORIGINAL_ROOT_PREFIX_SCOPE.json",
+    "PLAN.json"
+  ],
+  "sequence": [
+    "Authenticate exact SOURCE_FREEZE/AUTH/original reader; full source and system interpreter reads. No NumPy/Torch/model import.",
+    "Six new pure Meter.report cases, eight report calls; no old eight-case replay or Meter.sample/Owner/model calls.",
+    "Two-pass complete bytes/SHA/metadata for exactly 38 original files; first pass precedes output mkdir.",
+    "Verify original H1, QUALITY=false, 29 MF members, completed work, and two original closed Owner receipts. Temporary comparison may append only the exact saved final sample; original bytes are not rewritten.",
+    "Validate 16 teacher shards/1280 rows and eight test shards/1024 rows, joining their original raw footer to the original Owner stdout length/SHA.",
+    "Create deterministic USTAR from 38 raw originals plus two provenance files. gzip.compress level6/mtime0 once; decompress once; verify raw tar equality and every one of 40 members.",
+    "Create new output once; write/readback ORIGINALS.tar.gz. Re-read source/AUTH/Python and original 38 bytes/metadata, plus original directory inventory.",
+    "Write/readback new RESULT and MANIFEST. Any finalization failure remains H1, even if an earlier RESULT/MANIFEST exists."
+  ],
+  "inputs": {
+    "native_files": 38,
+    "native_bytes": 19559544,
+    "manifest_members": 29,
+    "Owner_files": 8,
+    "provenance_files": 2,
+    "provenance_bytes": 2326,
+    "source_payloads": 11,
+    "source_freeze_and_AUTH_extra": true,
+    "argv_pin_scope": "Two argv byte pins are expected reconstructions from actual arguments and original write_json. This H must verify the native files; no prior native observation is asserted."
+  },
+  "qualification": {
+    "cases": 6,
+    "report_started_expected": 8,
+    "report_returned_expected": 8,
+    "filesystem_calls": 0,
+    "Meter_sample_calls": 0,
+    "Owner_calls": 0,
+    "model_calls": 0,
+    "old_cases_replayed": 0,
+    "actual": null
+  },
+  "limits": {
+    "H_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100,
+    "read_bytes": 100663296,
+    "read_calls": 256,
+    "read_opens": 128,
+    "write_bytes": 33554432,
+    "write_calls": 4,
+    "archive_bytes": 25165824,
+    "result_bytes": 1048576,
+    "manifest_bytes": 65536
+  },
+  "budget": {
+    "exact_raw_USTAR_bytes": 19599360,
+    "compressed_bytes": null,
+    "compression_calls": 1,
+    "decompression_calls": 1,
+    "native_read_passes": 2,
+    "exact_native_read_bytes": 39119088,
+    "interpreter_read_passes": 2,
+    "exact_interpreter_read_bytes": 14954320,
+    "normal_managed_read_opens": 107,
+    "bootstrap_read_opens": 3,
+    "normal_combined_read_opens": 110,
+    "normal_combined_read_calls_upper": 250,
+    "usual_complete_reads_with_compressed_archive_at_most_19MiB_upper": 245,
+    "conservative_returned_read_bound": 82204736,
+    "bound_formula": "2*(13*65536)+2*7477160+2*19559544+25165824+1048576+65536+(2*65536+16384)",
+    "combined_returned_read_cap": 100663296,
+    "logical_read_request_bound": 268435456,
+    "read_counter_scope": "At most 256 logical stream.read requests, each <=1MiB. Returned-byte cap includes bootstrap; OS syscalls and interpreter import I/O are not these counters.",
+    "directory_enumerations": 5,
+    "normal_directory_entries": 90,
+    "normal_output_files": 3,
+    "normal_write_calls": 3,
+    "normal_file_fsyncs": 3,
+    "normal_directory_fsyncs": 4,
+    "max_output_payload_bytes": 26279936,
+    "source_payload_each_at_most": 65536,
+    "freeze_and_AUTH_each_at_most": 65536,
+    "memory_scope": "~19.56MB original raw bytes, bounded gzip/tar and full readback copies, one native row decoded at a time, stdlib and small reports. 512MiB is a fixed proposal, not an observed success.",
+    "time_scope": "120/90/110s is one bounded new support job; no timing or resource success is prefilled."
+  },
+  "runtime": {
+    "python": "/usr/bin/python3.14",
+    "pin": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "origin": "Original actual numerical_epoch.preflight; full current first/last read still mandatory.",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "numeric_epoch_claim": false,
+    "full_loaded_stdlib_closure_claim": false
+  },
+  "outputs": {
+    "create_only": true,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "files": {
+      "ORIGINALS.tar.gz": {
+        "cap": 25165824,
+        "expected_compressed_bytes": null,
+        "raw_USTAR_bytes": 19599360
+      },
+      "RESULT.json": {
+        "cap": 1048576
+      },
+      "MANIFEST.json": {
+        "cap": 65536
+      }
+    },
+    "preserve_failure_prefix": true,
+    "overwrite": false,
+    "automatic_retry": false,
+    "delete_or_rollback": false
+  },
+  "acceptance": {
+    "new_H_exit0_and_complete_EOF": true,
+    "new_RESULT_and_manifest_passed": true,
+    "original_H_stays_exit1": true,
+    "original_QUALITY_stays_false": true,
+    "scientific_experiment_accepted": false,
+    "actual": null,
+    "semantic_model_revalidation": false
+  },
+  "no_new_science": {
+    "model_calls": 0,
+    "Owner_calls": 0,
+    "fit_calls": 0,
+    "exp_calls": 0,
+    "original_file_writes": 0
+  },
+  "authority": "Root alone publishes/materializes and approves one fixed support H. Only approved/source_publication and exact approved AUTH SHA are template slots; source, data, limits and original negative result stay fixed."
+}
