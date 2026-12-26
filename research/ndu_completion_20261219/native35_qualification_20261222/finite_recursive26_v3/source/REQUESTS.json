@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.native26.cli7-successor-requests.v1",
+  "source_only": true,
+  "dispatchable": false,
+  "automatic_dispatch": false,
+  "actual": null,
+  "prerequisites": {
+    "unit29_source_freeze": {
+      "bytes": 5977,
+      "sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+    },
+    "cli6_source_freeze": {
+      "bytes": 8016,
+      "sha256": "b08b1c7ac4cf07bf6e2f13aaec4d2e180f95736c2c4897fd731bade01af86972"
+    },
+    "unit29_actual_binding": null,
+    "cli6_actual_binding": null,
+    "accepted_parent_tree": null,
+    "cache_inventory_and_repair_from_actual_CLI7": null,
+    "failed_CLI6_v6_preserved": {
+      "commit": "9b5004288985f81155f23b6a9c472babdf3a42fc",
+      "result": {
+        "bytes": 49350,
+        "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8"
+      },
+      "passed": false,
+      "Owner_calls": 0,
+      "Cargo_calls": 0
+    }
+  },
+  "order": [
+    "Do not dispatch before fixed CLI7 actual success. Preserve actual unit29 success and historical CLI6 v5/v6 failures; the frozen repair source is not actual repair success.",
+    "Root verifies complete prior raw results/tree/compiler artifacts, both pinned source freezes, 9+8 closed Owner commands, exact CLI7 cache-recovery originals and Root review. Only then fill the five null actual slots and approved=true.",
+    "Root publishes/materializes these eight fixed source files create-only, reads each back fully, and writes/reads back approved authority. New source/output/transport paths are v3; both short roots are existing, read-only and must remain empty.",
+    "One bounded finite26 H. Original eight Rust files and three hook hunks only; no new CLI/Native35/old40 run, cache repair, dependency fetch, source rollback or automatic retry."
+  ],
+  "requests": [
+    {
+      "stage": "finite26",
+      "authority_template": "AUTH.template.json",
+      "approved_authority_sha256": null,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3/run_native26.py",
+          "--stage",
+          "finite26",
+          "--source-freeze-sha256",
+          "aee7af6516eadb628757d3c42bf7854ed13a2869f953119f9cf6be7e815e856f",
+          "--authority-sha256",
+          "<ROOT_APPROVED_AUTH_SHA256>"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3",
+        "timeout_seconds": 1800,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200,
+        "idempotency_key": "ndu-native35-finite-recursive26-282018167c22-v3"
+      }
+    }
+  ]
+}
