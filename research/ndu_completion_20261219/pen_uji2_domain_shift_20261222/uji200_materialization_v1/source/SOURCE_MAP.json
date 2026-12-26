@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.uji200.materializer-source-map.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "purpose": "Create exactly the unchanged frozen UJI200 source plus one separately Root-approved authority; no payload execution.",
+  "root": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1",
+  "source": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1",
+  "authority": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/AUTH_fixed48_v1.json",
+  "receipt": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/MATERIALIZATION_UJI200_v1.json",
+  "must_remain_absent": [
+    "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_run_v1"
+  ],
+  "existing_root_required": true,
+  "original_adapter_index": {
+    "blob_sha": "1219ee4c83a723a8d9beee1bcef0d0c0e92cd0e9",
+    "bytes": 16661,
+    "sha256": "dfc7ee3abab2d537a59504b4075d053fd9d3d767e946be0d1a7deaed94dcee46"
+  },
+  "materializer": {
+    "blob_sha": "d8538d82fdfc38dd769ab78f51569d7692bac0f2",
+    "bytes": 17770,
+    "sha256": "ed8de11d0687d9631808f53a06e106ab9bc00be86d257314958921f3ed5fe9f0"
+  },
+  "config_template": {
+    "blob_sha": "ff3103eeef3a02bfb1b45c5fe738f4b9ab7601e2",
+    "bytes": 269230,
+    "sha256": "5e0670e33c2198a464ab3e337f0639bee4d55738f3da7d19fa5d4ddbac17d6d4"
+  },
+  "exact_parent": {
+    "blob_sha": "73715cb94b17af0f07d998dfd78f150f7020c660",
+    "bytes": 16318,
+    "sha256": "9b426487f4fe7bc08fb811e13676fdd9e6f6f5f715597bc3e1da45826715f745",
+    "parent_name": "materialize_minilm_staged.py",
+    "patch_path": "materialize_uji200.py",
+    "delta": {
+      "blob_sha": "790e3eef28977e10954fe4e8876ee5a2253579cd",
+      "bytes": 15646,
+      "sha256": "6f634243e988d04eb4d92c644a1d31a9116eabe102efd135052100ac84fc15e1"
+    },
+    "hunks": 12,
+    "added": 83,
+    "removed": 65,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "uji_ancestor": {
+    "blob_sha": "8df140351edd477292c5737d50a5e7f77ea6249a",
+    "bytes": 9915,
+    "sha256": "5d5b8614d71d0e79e6fb2767b36f2b3c0d76374c25f1ac3920dc73c563112a6f",
+    "normal_ref": "ba36a7010234e2efea041bba66efa06269f624ef",
+    "relation": "Original bounded UJI create-only lineage; the exact patch in this package uses the more recent 73715c parent above."
+  },
+  "frozen_sources": [
+    {
+      "name": "byte_inputs.py",
+      "blob_sha": "389ef67adcc409a9b530bbafbed9be0b80ee73a5",
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/byte_inputs.py"
+    },
+    {
+      "name": "owned_command.py",
+      "blob_sha": "6b52886a069e834bb7a76ec6302da90ab971b423",
+      "bytes": 10535,
+      "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/owned_command.py"
+    },
+    {
+      "name": "pen_prepare.py",
+      "blob_sha": "8d69d5e2d7d77d6f942295617627e22a3b328f08",
+      "bytes": 16285,
+      "sha256": "79414f6be8fbaea4b4df20619903dbecab93c9fda8c93631b8803c2578a5b947",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/pen_prepare.py"
+    },
+    {
+      "name": "pen_readout_cases.py",
+      "blob_sha": "35e0f53973df2e215e22e1c8f21a6af1817a320a",
+      "bytes": 10786,
+      "sha256": "6902c464921dbfe47fae1c085b2abb337789251b0177bafac677846f0720bb33",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/pen_readout_cases.py"
+    },
+    {
+      "name": "build_profile.py",
+      "blob_sha": "6e6b62e24ac1bb67b50f9476056031d6167c3007",
+      "bytes": 1778,
+      "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/build_profile.py"
+    },
+    {
+      "name": "pen_anchor48_cases.py",
+      "blob_sha": "526faa8275300d5592b96be69c1094eabe4dfdee",
+      "bytes": 18213,
+      "sha256": "4e2efbcaa521923fa20b0910c871204a420d7869dfd2ca83b8eac2e9479d7ea3",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/pen_anchor48_cases.py"
+    },
+    {
+      "name": "pen_constrained_backoff.py",
+      "blob_sha": "bf08e33166929c42cb980e983518fd22f1d3eaaa",
+      "bytes": 7351,
+      "sha256": "755cab2634c98b515d69de5cc95bd47f8cd896025e50c509e90deea746359606",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/pen_constrained_backoff.py"
+    },
+    {
+      "name": "run_uji_data.py",
+      "blob_sha": "042aed9457434acb5a3f78d6863b89165181ad33",
+      "bytes": 20248,
+      "sha256": "9f596636f09d275be362202df40c27c19ffd0abaea37e9f7928e730b0ce167fa",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/run_uji_data.py"
+    },
+    {
+      "name": "pen_uji200_calls.py",
+      "blob_sha": "c41a9704c319c34b5fd7ea8fed72b644b406b267",
+      "bytes": 15787,
+      "sha256": "77d202febec17401b67c3876ec350ac66c9a4b6362032b2727023748d77f8544",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/pen_uji200_calls.py"
+    },
+    {
+      "name": "pen_uji200_score.py",
+      "blob_sha": "8fa60ab42002d4c02fe30f2f38a58fdac9a303ba",
+      "bytes": 9857,
+      "sha256": "e020b284c2f95288a82dfb220d18743a5c1087ab409ab0541b9c971a9624e0ec",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/pen_uji200_score.py"
+    },
+    {
+      "name": "pen_uji200_inputs.py",
+      "blob_sha": "cf17f1f9bc206592dfa4167fc6aefff6a0b6429c",
+      "bytes": 12446,
+      "sha256": "d249e3b926fda504ae8bee8f6098dc41492e5ef349b14412778ec982f5959787",
+      "native_path": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1/fixed48_source_v1/pen_uji200_inputs.py"
+    },
+    {
+      "name": "worker_checks.py",
+      "blob_sha": "4680959cf1c0527ae9fb55c1f57279d9c41568fc",
+      "bytes": 16334,
+      "sha256": "4fcf1eaf99de8db5d107d43a1887a75092f1287ff8a7e8e2306f9ad1bd584435",

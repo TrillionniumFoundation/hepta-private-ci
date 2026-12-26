@@ -1,0 +1,275 @@
+--- a/materialize_uji200.py
++++ b/materialize_uji200.py
+@@ -1,12 +1,13 @@
+-"""Create only the fixed staged MiniLM source and approved acquire authority."""
++"""Create only the frozen UJI200 source and Root-approved comparison authority."""
+ import sys, os, stat, time, json, hashlib
+ 
+-ROOT = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2"
+-SOURCE_COMMIT = "d53c5c004ca264c8bfbb430912f2db272bf0f404"
+-FREEZE_PIN = {"bytes": 2290, "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"}
+-TEMPLATE_PIN = {"bytes": 6292, "sha256": "457d51886b8d0ed04b11308dc49437748406fc940d88208f1f217b543f66dece"}
+-RECEIPT = "MATERIALIZATION_STAGED_v2.json"
+-OUTPUTS = {"acquire_v2", "install_v2", "wheelhouse_v1", "model_v1", "venv_v1"}
++ROOT = "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1"
++SOURCE_NAME = "fixed48_source_v1"
++AUTH_NAME = "AUTH_fixed48_v1.json"
++FREEZE_PIN = {"bytes": 2049, "sha256": "7659a94995a21d2ae02af4e5a383fda542af02db38c0b831ede4e448d273024f"}
++TEMPLATE_PIN = {"bytes": 702, "sha256": "a9b809d373e22abbf5c57d2da2a03379fd4a673ed2f64f33bfd269c6d421ccbc"}
++RECEIPT = "MATERIALIZATION_UJI200_v1.json"
++OUTPUTS = {"fixed48_run_v1"}
+ START = time.monotonic()
+ DEADLINE = START + 30
+ FD, CLEANUP, WRITES, FINAL, WRITE_PREFIX = {}, [], {}, {}, []
+@@ -51,11 +52,11 @@
+ def remember(error):
+     global FIRST
+     if FIRST is None:
+-        FIRST = {"type": type(error).__name__, "message": str(error)}
++        FIRST = {"type": type(error).__name__, "message": str(error)[:2000]}
+ 
+ def open_fd(key, path, flags, mode=0o600, directory=None):
+     tick()
+-    need(key not in FD and IO["opens"] < 128, "descriptor_budget")
++    need(key not in FD and len(FD) < 16 and IO["opens"] < 128, "descriptor_budget")
+     IO["opens"] += 1
+     fd = os.open(path, flags | os.O_NOFOLLOW, mode, dir_fd=directory)
+     FD[key] = fd
+@@ -67,7 +68,7 @@
+         try:
+             os.close(fd)
+         except BaseException as error:
+-            CLEANUP.append({"key": key, "type": type(error).__name__, "message": str(error)})
++            CLEANUP.append({"key": key, "type": type(error).__name__, "message": str(error)[:2000]})
+ 
+ def metadata(fd=None, directory=None, name=None):
+     tick()
+@@ -102,7 +103,7 @@
+ 
+ def request_read(count):
+     tick()
+-    need(0 <= count and IO["read_requested"] + count <= 1048576
++    need(0 <= count and IO["read_requested"] + count <= 2097152
+          and IO["read_calls"] < 4096, "materialization_read_budget")
+     IO["read_requested"] += count
+     IO["read_calls"] += 1
+@@ -171,7 +172,7 @@
+ 
+ def verify_old_root(include_receipt=False):
+     global AFTER
+-    additions = {"source_v2", "transport_v2"} | ({RECEIPT} if include_receipt else set())
++    additions = {SOURCE_NAME, AUTH_NAME} | ({RECEIPT} if include_receipt else set())
+     need(names(FD["root"]) == set(INITIAL) | additions, "only_fixed_root_additions")
+     for name, expected in NEW_DIR_IDENTITIES.items():
+         need(stamp(metadata(directory=FD["root"], name=name))[:5] == expected,
+@@ -183,12 +184,13 @@
+ 
+ def preflight():
+     global CFG, CONFIG_PIN
+-    need(__debug__ and sys.flags.isolated == sys.flags.no_site ==
+-         sys.flags.dont_write_bytecode == 1, "isolated_materializer")
++    need(sys.executable == "/usr/bin/python3.14" and __debug__ and
++         sys.flags.isolated == sys.flags.no_site == sys.flags.dont_write_bytecode == 1,
++         "isolated_fixed_materializer")
+     need(len(sys.argv) == 3 and sys.argv[1].isdigit() and hexword(sys.argv[2], 64),
+          "exact_configuration_arguments")
+     size = int(sys.argv[1])
+-    need(1 <= size <= 393216, "bounded_configuration")
++    need(1 <= size <= 524288, "bounded_configuration")
+     request_read(size + 1)
+     raw_cfg = sys.stdin.buffer.read(size + 1)
+     IO["read_bytes"] += len(raw_cfg)
+@@ -197,78 +199,94 @@
+     parsed = parse(raw_cfg)
+     need(type(parsed) is dict, "configuration_object")
+     CFG = parsed
+-    need(CFG["schema"] == "hepta.minilm.staged-materialization-config.v1"
++    need(set(CFG) == {"schema", "materialization_approved", "root", "source_publication",
++                     "approval_publication", "rows", "authority_template", "authority"}
++         and CFG["schema"] == "hepta.uji200.materialization-config.v1"
+          and CFG["materialization_approved"] is True and CFG["root"] == ROOT
+-         and CFG["source_publication"] == SOURCE_COMMIT
++         and hexword(CFG["source_publication"], 40)
+          and hexword(CFG["approval_publication"], 40), "exact_Root_configuration")
+     rows = CFG["rows"]
+-    need(type(rows) is list and len(rows) == 16, "fixed_sixteen_sources")
++    need(type(rows) is list and len(rows) == 18, "fixed_eighteen_sources")
+     values, expected = {}, set()
+     for row in rows:
++        need(type(row) is dict and set(row) == {"directory", "name", "pin", "content"},
++             "fixed_source_row_schema")
+         name = row["name"]
+         need(type(name) is str and name not in ("", ".", "..") and "/" not in name
+-             and "\\" not in name and row["directory"] == "source_v2" and name not in expected,
++             and "\\" not in name and "\x00" not in name and row["directory"] == SOURCE_NAME
++             and name not in expected and type(row["content"]) is str,
+              "flat_unique_source_member")
+         raw = row["content"].encode("utf-8", errors="strict")
+         need(pin(raw) == row["pin"], "embedded_source_bytes:" + name)
+-        values["source_v2/" + name] = raw
++        values[SOURCE_NAME + "/" + name] = raw
+         expected.add(name)
+-    need(sum(len(raw) for raw in values.values()) == 148370, "fixed_source_bytes")
+-    need(pin(values["source_v2/SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact_frozen_manifest")
+-    freeze = parse(values["source_v2/SOURCE_FREEZE.json"])
+-    need(freeze["schema"] == "hepta.minilm.staged-deployment-source-freeze.v3"
+-         and freeze["source"] == ROOT + "/source_v2"
++    need(sum(len(raw) for raw in values.values()) == 249435, "fixed_source_bytes")
++    need(pin(values[SOURCE_NAME + "/SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact_frozen_manifest")
++    freeze = parse(values[SOURCE_NAME + "/SOURCE_FREEZE.json"])
++    need(freeze["schema"] == "hepta.uji200.source-freeze.v1"
++         and freeze["source_root"] == ROOT + "/" + SOURCE_NAME
+          and set(freeze["files"]) == expected - {"SOURCE_FREEZE.json"}, "exact_freeze_inventory")
+     for name, expected_pin in freeze["files"].items():
+-        need(pin(values["source_v2/" + name]) == expected_pin, "source_freeze_join:" + name)
++        need(pin(values[SOURCE_NAME + "/" + name]) == expected_pin, "source_freeze_join:" + name)
+     template_raw = CFG["authority_template"].encode("utf-8")
+     need(pin(template_raw) == TEMPLATE_PIN, "original_authority_template")
+     template = parse(template_raw)
+     authority = CFG["authority"]
+-    need(authority["directory"] == "transport_v2" and authority["name"] == "AUTH.acquire.json"
++    need(type(authority) is dict and set(authority) == {"directory", "name", "pin", "content"}
++         and authority["directory"] == "root" and authority["name"] == AUTH_NAME
+          and type(authority["content"]) is str, "exact_authority_target")
+     auth_raw = authority["content"].encode("utf-8", errors="strict")
+     need(1 <= len(auth_raw) <= 65536 and pin(auth_raw) == authority["pin"], "approved_authority_bytes")
+     auth = parse(auth_raw)
+-    need(auth["approved"] is True and all(auth.get(key) == value for key, value in template.items()
+-         if key not in {"approved", "ort_acquisition"}), "unchanged_stage_authority_contract")
+-    binding = auth["ort_acquisition"]
+-    need(type(binding) is dict and binding["accepted_by_Root"] is True
+-         and hexword(binding["publication"], 40) and type(binding["Root_review"]) is dict,
+-         "actual_ORT_Root_binding")
+-    prior = binding["H"]
+-    need(type(prior) is dict and type(prior["job_id"]) is str and prior["job_id"]
+-         and hexword(prior["request_digest"], 64) and prior["exit_code"] == 0
+-         and all(prior.get(key) is True for key in ("complete", "durable", "terminal")),
+-         "closed_actual_ORT_H")
+-    for key in ("manifest_pin", "result_pin"):
+-        item = binding[key]
+-        need(type(item) is dict and type(item["bytes"]) is int and item["bytes"] > 0
+-             and hexword(item["sha256"], 64), "actual_ORT_original_pin:" + key)
+-    values["transport_v2/AUTH.acquire.json"] = auth_raw
++    mutable = {"approved", "source_publication", "data_results_review_complete",
++               "parity_results_review_complete", "prerequisites"}
++    need(type(auth) is dict and set(auth) == set(template) and
++         all(auth[key] == value for key, value in template.items() if key not in mutable)
++         and auth["approved"] is auth["data_results_review_complete"] is
++             auth["parity_results_review_complete"] is True
++         and auth["source_publication"] == CFG["source_publication"],
++         "unchanged_UJI200_authority_contract")
++    need(type(auth["prerequisites"]) is dict and set(auth["prerequisites"]) == {"data", "parity"},
++         "two_actual_Root_prerequisites")
++    for stage, result_cap in (("data", 2 * 1024**2), ("parity", 6 * 1024**2)):
++        binding = auth["prerequisites"][stage]
++        need(type(binding) is dict and set(binding) == {"publication", "H", "RESULT", "MANIFEST"}
++             and hexword(binding["publication"], 40), "actual_prior_publication:" + stage)
++        prior = binding["H"]
++        need(type(prior) is dict and set(prior) == {"job_id", "request_digest", "exit_code",
++             "complete", "durable", "terminal_confirmed", "stdout_eof", "stderr_eof", "timed_out", "cancelled"}
++             and type(prior["job_id"]) is str and 1 <= len(prior["job_id"]) <= 128
++             and hexword(prior["request_digest"], 64)
++             and type(prior["exit_code"]) is int and prior["exit_code"] == 0
++             and all(prior[key] is True for key in
++                 ("complete", "durable", "terminal_confirmed", "stdout_eof", "stderr_eof"))
++             and prior["timed_out"] is prior["cancelled"] is False, "closed_actual_prior_H:" + stage)
++        for name, cap in (("RESULT", result_cap), ("MANIFEST", 65536)):
++            item = binding[name]
++            need(type(item) is dict and set(item) == {"bytes", "sha256"}
++                 and type(item["bytes"]) is int and 0 < item["bytes"] <= cap
++                 and hexword(item["sha256"], 64), "actual_prior_whole_pin:" + stage + ":" + name)
++    values["root/" + AUTH_NAME] = auth_raw
+     return values, expected, authority
+ 
++
+ def main():
+     global INITIAL, ROOT_CREATED
+     values, expected, authority = preflight()
++    os.umask(0o077)
+     parent = open_fd("ancestor0", "/", os.O_RDONLY | os.O_DIRECTORY)
+     for number, part in enumerate(os.path.dirname(ROOT).strip("/").split("/"), 1):
+         key = "parent" if number == 3 else "ancestor" + str(number)
+         parent = open_fd(key, part, os.O_RDONLY | os.O_DIRECTORY, directory=parent)
+-    try:
+-        s = metadata(directory=parent, name=os.path.basename(ROOT))
+-    except FileNotFoundError:
+-        tick()
+-        os.mkdir(os.path.basename(ROOT), 0o700, dir_fd=parent)
+-        ROOT_CREATED = True
+-    else:
+-        need(stat.S_ISDIR(s.st_mode) and s.st_uid == os.geteuid(), "ordinary_existing_owned_root")
++    s = metadata(directory=parent, name=os.path.basename(ROOT))
++    need(stat.S_ISDIR(s.st_mode) and s.st_uid == os.geteuid(), "ordinary_existing_owned_root")
+     root = open_fd("root", os.path.basename(ROOT), os.O_RDONLY | os.O_DIRECTORY, directory=parent)
++    need(stamp(metadata(fd=root)) == stamp(s), "opened_existing_root_identity")
+     INITIAL = top_inventory(root)
+     need(len(INITIAL) <= 61, "bounded_previous_root_inventory")
+-    need(not set(INITIAL) & (OUTPUTS | {"source_v2", "transport_v2", RECEIPT}),
++    need(not set(INITIAL) & (OUTPUTS | {SOURCE_NAME, AUTH_NAME, RECEIPT}),
+          "create_only_source_authority_and_absent_runner_outputs")
+-    for directory in ("source_v2", "transport_v2"):
++    for directory in (SOURCE_NAME,):
+         tick()
+         os.mkdir(directory, 0o700, dir_fd=root)
+         fd = open_fd(directory, directory, os.O_RDONLY | os.O_DIRECTORY, directory=root)
+@@ -283,10 +301,8 @@
+         raw, meta = read_file(FD[directory], name, row["pin"])
+         need(raw == values[key], "first_full_readback:" + key)
+         WRITES[key] = {"pin": row["pin"], "metadata": meta, "complete": True}
+-    need(names(FD["source_v2"]) == expected and
+-         names(FD["transport_v2"]) == {"AUTH.acquire.json"}, "exact_new_directory_inventory")
+-    sync(FD["source_v2"])
+-    sync(FD["transport_v2"])
++    need(names(FD[SOURCE_NAME]) == expected, "exact_new_directory_inventory")
++    sync(FD[SOURCE_NAME])
+     for row in rows:
+         directory, name = row["directory"], row["name"]
+         key = directory + "/" + name
+@@ -296,7 +312,7 @@
+     verify_old_root()
+     sync(root)
+     sync(parent)
+-    for key in ("source_v2", "transport_v2"):
++    for key in (SOURCE_NAME,):
+         close(key)
+     need(not CLEANUP, "materialization_close_error")
+ 
+@@ -312,10 +328,10 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("materialization_cleanup_errors"))
+ 
+-result = {"schema": "hepta.minilm.staged-source-materialization.v1",
+-          "complete": FIRST is None and len(WRITES) == 17 and FINAL == WRITES and not CLEANUP,
+-          "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/source_v2",
+-          "authority": ROOT + "/transport_v2/AUTH.acquire.json", "config_pin": CONFIG_PIN,
++result = {"schema": "hepta.uji200.source-materialization.v1",
++          "complete": FIRST is None and len(WRITES) == 19 and FINAL == WRITES and not CLEANUP,
++          "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/" + SOURCE_NAME,
++          "authority": ROOT + "/" + AUTH_NAME, "config_pin": CONFIG_PIN,
+           "source_publication": CFG.get("source_publication"),
+           "approval_publication": CFG.get("approval_publication"), "source_freeze": FREEZE_PIN,
+           "old_top_level_before": INITIAL, "old_top_level_after": AFTER,
+@@ -338,7 +354,7 @@
+         verify_old_root(include_receipt=True)
+         final_inventory_complete = True
+ except BaseException as error:
+-    receipt_error = {"type": type(error).__name__, "message": str(error)}
++    receipt_error = {"type": type(error).__name__, "message": str(error)[:2000]}
+     remember(error)
+ finally:
+     for key in list(FD):
+@@ -346,10 +362,12 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("late_materialization_cleanup_errors"))
+ ok = result["complete"] and final_inventory_complete and FIRST is None and not CLEANUP and receipt_error is None
+-summary = {"schema": "hepta.minilm.staged-materialization-summary.v1", "complete": ok,
++summary = {"schema": "hepta.uji200.materialization-summary.v1", "complete": ok,
+            "receipt": ROOT + "/" + RECEIPT, "receipt_pin": receipt_pin,
+            "first_error": FIRST, "receipt_error": receipt_error, "cleanup_errors": CLEANUP,
+            "final_inventory_complete": final_inventory_complete, "IO": IO,
+            "written_prefix": WRITE_PREFIX, "elapsed_seconds": time.monotonic() - START}
+-print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
++summary_raw = json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False)
++need(len(summary_raw.encode("utf-8")) <= 65536, "bounded_final_summary")
++print(summary_raw, flush=True)
+ sys.exit(0 if ok else 1)
