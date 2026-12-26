@@ -132,7 +132,7 @@ impl FreshManagedRunnerBase {
             let mut retained = preparation
                 .lock()
                 .map_err(|_| anyhow::anyhow!("managed capture preparation poisoned"))?;
-            let (source, birth) = retained.resources.claim()?;
+            let (source, birth) = RetainedRunnerCapture::claim(&mut retained.resources)?;
             source.revalidate()?;
             let [initial, current] = birth.readback()?;
             initial.validate(source.user_sid(), source.group_sid())?;
