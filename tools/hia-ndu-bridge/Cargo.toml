@@ -19,3 +19,6 @@ serde_json = "1"
 lto = "thin"
 codegen-units = 1
 strip = true
+
+[patch.crates-io]
+getrandom = { path = "../../codex-rs/third_party/getrandom-0.2.17" }
