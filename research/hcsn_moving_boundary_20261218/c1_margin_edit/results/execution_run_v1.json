@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.hcsn.c1-margin-edit.execution.v1",
+  "started_utc": "2026-12-18T08:40:49.102782+00:00",
+  "finished_utc": "2026-12-18T08:40:50.579324+00:00",
+  "command": [
+    "/workspace/scratch/db834df99332/.venv-hcsn/bin/python",
+    "-B",
+    "research/hcsn_moving_boundary_20261218/c1_margin_edit/qualify.py",
+    "--source-commit",
+    "dde61c3c68213bd643e02ee45c5eb230c0425a14",
+    "--output",
+    "research/hcsn_moving_boundary_20261218/c1_margin_edit/results/run_v1"
+  ],
+  "exit_code": 0,
+  "process_wall_seconds": 1.476560709000296,
+  "stdout": "{\"stage\": \"curve_flat\", \"passed\": true, \"seconds\": 0.2264618959998188}\n{\"stage\": \"curve_hump\", \"passed\": true, \"seconds\": 0.1632564719993752}\n{\"stage\": \"curve_alternating\", \"passed\": true, \"seconds\": 0.16102872200008278}\n{\"stage\": \"affine_reference\", \"passed\": true, \"seconds\": 0.02261421699950006}\n{\"stage\": \"near_contact\", \"passed\": true, \"seconds\": 0.05657435100056318}\n{\"stage\": \"shared_constraints_and_failures\", \"passed\": true, \"seconds\": 0.0022517110000990215}\n{\"passed\": true, \"source_unchanged\": true, \"body_seconds\": 0.6485167370001363}\n",
+  "stderr": "",
+  "timing_interpretation": "Single shared-host correctness run; includes process startup/imports, not a speed comparison."
+}

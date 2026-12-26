@@ -213,3 +213,95 @@ fn finite_complete_tables_and_order_independent_ties() -> Result<(), PortfolioEr
     assert_eq!(owner, base);
     Ok(())
 }
+
+#[test]
+fn adaptive_owner_consumes_bellman_tables_after_each_observation() -> Result<(), Box<dyn Error>> {
+    use codex_hepta_ndu::OutputActionV1::Emit;
+    use codex_hepta_ndu::OutputActionV1::Refine;
+    use codex_hepta_ndu::OutputBranchV1;
+    use codex_hepta_ndu::OutputOfferV1;
+    use codex_hepta_ndu::OutputProblemV1;
+    use codex_hepta_ndu::OutputStateV1;
+    use codex_hepta_ndu::solve_output_portfolio_v1;
+
+    let settings = config(PolicyV1::Adaptive);
+    let mut nodes = Vec::new();
+    for (node, utility) in [0.4, 0.3, 0.35, 0.1, 1.0, 0.9].into_iter().enumerate() {
+        let mut offers = vec![OutputOfferV1 {
+            action: Emit(15),
+            cost_macs: settings.decoder_macs.iter().sum(),
+            utility,
+            branches: Vec::new(),
+        }];
+        for (i, cost_macs) in settings.refine_macs.into_iter().enumerate() {
+            let successors: &[usize] = match (node, i) {
+                (0, 0) => &[1, 2],
+                (1, 1) => &[4],
+                (2, 3) => &[5],
+                _ => &[3],
+            };
+            offers.push(OutputOfferV1 {
+                action: Refine(1 << i),
+                cost_macs,
+                utility: -0.05,
+                branches: successors
+                    .iter()
+                    .map(|&successor| OutputBranchV1 {
+                        successor,
+                        weight: 1,
+                    })
+                    .collect(),
+            });
+        }
+        nodes.push(offers);
+    }
+    let problem = OutputProblemV1 {
+        initial: OutputStateV1 {
+            node: 0,
+            remaining_macs: settings.budget_macs - settings.init_macs,
+            remaining_refinements: settings.max_refinements,
+        },
+        required_mask: 15,
+        gamma: 1.0,
+        discount: 1.0,
+        nodes,
+    };
+    let plan = solve_output_portfolio_v1(&problem)?;
+    for (successors, expected) in [
+        ([1_usize, 4], ModalityV1::Audio),
+        ([2, 5], ModalityV1::Video),
+    ] {
+        let mut owner = SessionV1::new(settings.clone())?;
+        let mut state = problem.initial;
+        for (successor, modality) in successors.into_iter().zip([ModalityV1::Text, expected]) {
+            let d = plan.decision(state).ok_or(PortfolioError::InvalidTable)?;
+            let q = [Emit(15), Refine(1), Refine(2), Refine(4), Refine(8)].map(|a| d.q_values[&a]);
+            let selected = choose(&mut owner, q)?;
+            assert_eq!(
+                selected,
+                ActionValueV1 {
+                    action: ActionV1::Refine(modality),
+                    cost_macs: d.cost_macs,
+                    value: d.value,
+                }
+            );
+            let s = owner.snapshot();
+            let mut hashes = s.latent_digests;
+            hashes[modality as usize] = Digest32::of_bytes(&successor.to_be_bytes());
+            owner.confirm_refinement(s.session_id, s.version, modality, hashes)?;
+            state = plan.observe(state, successor)?;
+            assert_eq!(owner.snapshot().remaining_macs, state.remaining_macs);
+        }
+        let d = plan.decision(state).ok_or(PortfolioError::InvalidTable)?;
+        assert_eq!(d.q_values.len(), 1);
+        let selected = choose(&mut owner, [d.value, 0.0, 0.0, 0.0, 0.0])?;
+        assert_eq!(selected.action, ActionV1::Emit);
+        let s = owner.snapshot();
+        owner.confirm_emission(s.session_id, s.version, s.joint_digest(), s.latent_digests)?;
+        assert_eq!(
+            (owner.snapshot().phase, owner.snapshot().remaining_macs),
+            (PhaseV1::Sealed, 0)
+        );
+    }
+    Ok(())
+}

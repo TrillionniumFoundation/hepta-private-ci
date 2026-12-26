@@ -1,0 +1,16 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,sys\nroot=Path('/home/alex/work/wsp-r22-msp-bw01-core-ef7f2d66edc9-v1/evaluation')\nsource=(root/'download_evaluation.py').read_bytes()\nif hashlib.sha256(source).hexdigest()!='b8ff9b45ee1a7cc49c5d07c4b685d448f82cd06e26486761961c4754e235ca26':raise RuntimeError('evaluation program identity')\nif hashlib.sha256((root/'SOURCE_LOCK.json').read_bytes()).hexdigest()!='88c38b4ca8fcd43e1f9c088338c99e6726c7e878a66678734173a38434b927b3':raise RuntimeError('evaluation lock identity')\nsys.argv=[str(root/'download_evaluation.py'),'88c38b4ca8fcd43e1f9c088338c99e6726c7e878a66678734173a38434b927b3']\nexec(compile(source,str(root/'download_evaluation.py'),'exec'),{'__name__':'__main__','__file__':str(root/'download_evaluation.py')})\n"
+  ],
+  "cpu_quota_percent": 50,
+  "cwd": "/home/alex/work/wsp-r22-msp-bw01-core-ef7f2d66edc9-v1/evaluation",
+  "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+  "host": "pocket4",
+  "idempotency_key": "wsp-r22-msp-bw01-eval-intake-ef7f2d66edc9-v1",
+  "memory_max_bytes": 536870912,
+  "nice": 19,
+  "timeout_seconds": 120
+}

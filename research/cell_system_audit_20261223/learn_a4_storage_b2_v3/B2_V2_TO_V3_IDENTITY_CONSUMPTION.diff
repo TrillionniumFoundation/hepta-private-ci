@@ -1,0 +1,128 @@
+--- B2_V2/source/feature_native.py
++++ B2_V3/source/feature_native.py
+@@ -14,8 +14,9 @@
+     head_pin: dict
+     head: dict
+ 
+-def parent_from_original(input_pin, qualification_pin, references):
+-    facts = original_invocation(input_pin, qualification_pin, references["a2_retained_checker"])
++def parent_from_original(input_pin, qualification_pin, references, *, capacity_config):
++    facts = original_invocation(input_pin, qualification_pin, references["a2_retained_checker"],
++                                capacity_config=capacity_config)
+     inv = facts["invocation"]
+     require(inv["mode"] in ("owned_chunk", "owner_head_readback")
+             and inv["phase"] in ("validation_parent", "next_use")
+--- B2_V2/source/generation_optimizer.py
++++ B2_V3/source/generation_optimizer.py
+@@ -29,7 +29,7 @@
+ 
+ def _parent_from_costed_original(session, generation, parent_pin, parent_a2, profile_pin, modules):
+     facts = original_invocation(parent_a2["input"], session.config["a2_qualification"],
+-                                modules["a2_retained_checker"])
++                                modules["a2_retained_checker"], capacity_config=session.config)
+     inv, record = facts["invocation"], parent_a2["cost"]["cost_record"]
+     require(inv["unit_id"] == session.identity and inv["arm"] == session.arm
+             and inv["seed"] == session.seed and inv["learning_generation"] == generation
+@@ -95,7 +95,8 @@
+ 
+ def _actual_training(session, returned, batch, expected_head, modules):
+     actual = native_inputs.training_batch(
+-        returned["input"], session.config["a2_qualification"], batch, modules)
++        returned["input"], session.config["a2_qualification"], batch, modules,
++        capacity_config=session.config)
+     immutable_heads.same_payload(expected_head, actual.head_pin)
+     record = returned["cost"]["cost_record"]
+     require(record in session.records and record["status"] == "COMPLETE"
+@@ -185,7 +186,8 @@
+ def _box_step(session, generation, parent_pin, parent_a2, prepared, profile_pin,
+               modules, dependencies, dependency_pin, phase):
+     parent = feature_native.parent_from_original(
+-        parent_a2["input"], session.config["a2_qualification"], modules)
++        parent_a2["input"], session.config["a2_qualification"], modules,
++        capacity_config=session.config)
+     immutable_heads.same_payload(parent_pin, parent.head_pin)
+     feature_batch = feature_native.begin_features(phase.root, parent, prepared["role"])
+     rows = []
+--- B2_V2/source/native_inputs.py
++++ B2_V3/source/native_inputs.py
+@@ -16,14 +16,15 @@
+     head_pin: dict
+     source_batch: dict
+ 
+-def training_batch(input_pin, qualification_pin, batch, references):
++def training_batch(input_pin, qualification_pin, batch, references, *, capacity_config):
+     require(type(batch) is TrainingBatch, "generation/role/seed/order-bound actual batch")
+     source_batch = batch.binding()
+     windows = batch.windows
+     require(type(windows) in (tuple, list) and len(windows) == 16
+             and all(type(w) is Window and type(w.target) is int and w.target in (0, 1)
+                     for w in windows), "sixteen actual curator training rows")
+-    facts = original_invocation(input_pin, qualification_pin, references["a2_retained_checker"])
++    facts = original_invocation(input_pin, qualification_pin, references["a2_retained_checker"],
++                                capacity_config=capacity_config)
+     inv = facts["invocation"]
+     require(inv["mode"] == "train_batch" and inv["phase"] == "train"
+             and inv["windows"] == [w.a2() for w in windows]
+--- B2_V2/source/profile_artifacts.py
++++ B2_V3/source/profile_artifacts.py
+@@ -40,8 +40,8 @@
+     # The binding source is the actual A2 FeatureBatch constructor, not a new
+     # learned adapter or a claim that the reference payload is executed as weights.
+     features = "codex-rs/hepta-agentd/examples/learn_r1_a2/features.rs"
+-    require(a2_source_manifest_pin["sha256"] == "460ca447d95612183d20856a9cc3cdbf535243f692a26c6ceb354ac149b6925d",
+-            "fixed A2 V9 candidate source; actual PASS remains separately required by science_gate")
++    require(a2_source_manifest_pin["sha256"] == "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
++            "fixed A2 B2 candidate source; actual PASS remains separately required by science_gate")
+     candidates = {row["path"][7:]: row for row in manifest["files"] if row["path"].startswith("source/")}
+     require(features in candidates and
+             encoding_files["adapter"]["sha256"] == candidates[features]["sha256"],
+--- B2_V2/source/raw_projection.py
++++ B2_V3/source/raw_projection.py
+@@ -3,22 +3,24 @@
+ from bindings import Q, HEAD, require, read, pinned, pin, decode, sha, digest
+ from head_artifacts import project_actual_head
+ from partial_projection import observe
++from storage_contract import qualified_a2 as qualified_capacity_a2
+ 
+-def qualified_a2(qualification_pin, binary_sha, source_sha):
+-    q = decode(pinned(qualification_pin))
+-    require(q["status"] == "PASS" and q["source_manifest_sha256"] == source_sha
+-            and q["binary_sha256"] == binary_sha and q["original_child"]["returncode"] == 0
+-            and q["original_result"]["confirmed_reader_calls_from_original_checked_artifacts"] == 133
+-            and q["original_result"]["phase_checks_completed"] == 30
+-            and q["original_terminal_deadline_gate"]["status"] == "PASS",
+-            "actual complete A2 qualification of this source/binary")
+-    return q
++def qualified_a2(qualification_pin, binary_sha, source_sha, *, capacity_config):
++    # Re-read the complete existing capacity/parent/external-gate evidence.
++    # This is retained-data validation, never study or production authority.
++    require(type(capacity_config) is dict
++            and capacity_config["a2_qualification"] == qualification_pin
++            and capacity_config["a2_binary"]["sha256"] == binary_sha
++            and capacity_config["a2_source_manifest"]["sha256"] == source_sha,
++            "same original invocation and full current capacity context")
++    return qualified_capacity_a2(capacity_config)
+ 
+-def original_invocation(input_pin, qualification_pin, checker):
++def original_invocation(input_pin, qualification_pin, checker, *, capacity_config):
+     invocation = decode(pinned(input_pin, 1048576))
+     root = pathlib.Path(invocation["output_directory"])
+     require(decode(read(root / "INVOCATION.json", 1048576)) == invocation, "actual original admitted invocation")
+-    qualified_a2(qualification_pin, invocation["executable_sha256"], invocation["frozen_source_manifest_sha256"])
++    qualified_a2(qualification_pin, invocation["executable_sha256"],
++                 invocation["frozen_source_manifest_sha256"], capacity_config=capacity_config)
+     profile_raw = pinned(invocation["profile"], 65536)
+     profile = decode(profile_raw)
+     require(profile["source_kind"] == "har_science"
+--- B2_V2/source/session_runtime.py
++++ B2_V3/source/session_runtime.py
+@@ -93,7 +93,8 @@
+             phase.receipts.extend(actual["raw_receipts"])
+             require(actual["result"]["status"]=="COMPLETE","actual A2 child failed or late")
+             facts=raw_projection.original_invocation(assembled["input"],self.config["a2_qualification"],
+-                                                     self.references["a2_retained_checker"])
++                                                     self.references["a2_retained_checker"],
++                                                     capacity_config=self.config)
+             phase.counts["reader_calls"]=interval(len(windows),len(windows),len(windows),len(windows))
+             phase.counts["reader_completed_records"]=len(windows)
+         except BaseException:

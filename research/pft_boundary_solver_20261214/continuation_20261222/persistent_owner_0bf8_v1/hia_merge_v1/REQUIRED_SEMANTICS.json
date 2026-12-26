@@ -1,0 +1,33 @@
+{
+  "schema": "pft.hia-merge.required-semantics.v1",
+  "status": "requirements_only_no_executable_native_abi",
+  "shape": [
+    8,
+    12
+  ],
+  "owner_count": 2,
+  "mu": 1,
+  "normalization": "Both owner gradients already carry global CE and fixed-anchor KL weights. Sum once in owner order. Do not average or renormalize.",
+  "inputs": [
+    "B:96 immutable little-endian binary64 words",
+    "G0:96 immutable little-endian binary64 words",
+    "G1:96 immutable little-endian binary64 words",
+    "mu from the registered owner protocol",
+    "step:existing exact binary64 fixed step, unchanged"
+  ],
+  "output": "96 binary64 words in disjoint live writable storage",
+  "per_element_sequence": [
+    "r = RN(mu * B[j])",
+    "s0 = RN(r + G0[j])",
+    "s1 = RN(s0 + G1[j])",
+    "d = RN(step * s1)",
+    "next = RN(B[j] - d)"
+  ],
+  "rounding": "binary64 nearest-even separately after every operation; preserve subnormals, no FMA, reassociation, FTZ or DAZ",
+  "owner_protocol": "The caller validates exactly one compatible contribution per owner, round, session, model and input digest before the numeric kernel.",
+  "scope": "Match persistent/restart reduction order. Central reduction has a different addition order.",
+  "finite_policy": "Reject nonfinite inputs, intermediates or outputs. A future supported ABI must specify status and partial-write behavior.",
+  "abi_status": "No supported native F64 arithmetic ABI found; these requirements are not an admitted HIA signature.",
+  "future_validation": "Freeze supported HIA source and exact backend/ABI, then use an independent per-operation binary64 oracle, retain raw output words and guard/error/cost receipts.",
+  "execution_authorized": false
+}

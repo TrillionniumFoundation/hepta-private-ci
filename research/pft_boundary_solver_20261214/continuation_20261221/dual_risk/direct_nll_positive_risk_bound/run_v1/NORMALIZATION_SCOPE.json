@@ -1,0 +1,35 @@
+{
+  "schema": "pft.direct-nll.positive-risk-bound.normalization.v1",
+  "source_files_unchanged": true,
+  "ordinary_F64_diagnostic": true,
+  "strict_interval_bound": false,
+  "formula": "D_archive(U) = D_grouped(U) + kappa; lower_grouped = lower_archive - nu*kappa",
+  "kappa_definition": "mean(logsumexp([fresh64_selected_logits, fresh64_frozen_logmass]) - fresh64_log_partition)",
+  "kappa_F64": 2.7755575615628914e-17,
+  "kappa_F64_hex": "0x1.0000000000000p-55",
+  "max_parent_partition_discrepancy": 3.552713678800501e-15,
+  "nu": 24.180876651135776,
+  "lower_bound_additive_translation_to_grouped": -6.711541503427947e-16,
+  "anchor_D_archive": 0.008999000043828542,
+  "anchor_D_grouped_from_repaired_result": 0.008999000043828514,
+  "same_anchor_scalar_difference_matches_kappa": true,
+  "source_parent_sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+  "source_repaired_result_sha256": "a123380944125f9719e64d791f576f72d44f6298992ed3a45be59a6cf6ed24f1",
+  "additional_candidate_fits": 0,
+  "additional_scalar_searches": 0,
+  "next64_access": false,
+  "cases": {
+    "design": {
+      "exact_protection_lower_translated_F64": 17.821858369532627,
+      "relaxed_protection_lower_translated_F64": 17.821654277570943,
+      "reported_values_unchanged_at_F64_precision": true,
+      "anchor_energy_minus_exact_protection_lower_F64": 0.34248955349119825
+    },
+    "original": {
+      "exact_protection_lower_translated_F64": 17.641956933301167,
+      "relaxed_protection_lower_translated_F64": 17.641752841339482,
+      "reported_values_unchanged_at_F64_precision": true,
+      "anchor_energy_minus_exact_protection_lower_F64": 0.5223909897226591
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "pft.local-field.actual-verifier-preparation.v1",
+  "all_checks_passed": true,
+  "groups": [
+    "five_source_ast_and_import",
+    "unequal_generation_lengths_and_counter_tamper"
+  ],
+  "positive_counter_checks": {
+    "checks": 70,
+    "passed": 70,
+    "failed": [],
+    "all_checks_passed": true
+  },
+  "tamper_expected_failure": [
+    "model_counts.total"
+  ],
+  "source_sha256": {
+    "verify_actual.py": "29ace7447b1fc5fe6bae113a3e7e290f9dc28af64987e4e42acb57953e9dd954",
+    "verification_records.py": "adf7e47bac5c4d85a4cd5c9e8cff13ad81af154e6fee2d6ee72d920e9c776c43",
+    "verification_math.py": "423108af8cd371fce4c369a7c5439cd25b02359faf18a1c591661e1a4335786d",
+    "verification_observations.py": "7642bfa324dc216e4c3b11bfda30785d096949a6a9c1b5b7ced60a1f387c1ee7",
+    "verification_execution.py": "987219fe739165e9d21e253471d36bca76caa8bbf5d7ff3d19750e40fc525f90"
+  },
+  "actual_result_files_read": 0,
+  "model_calls": 0,
+  "fit_calls": 0,
+  "third_data_reads": 0,
+  "scope": "Only source parsing/import and synthetic unequal-length counter verification; no actual evaluation."
+}

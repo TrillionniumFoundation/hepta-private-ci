@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.wsp.root-actual-build-v3-review.v1",
+  "original_job": "1a297493674-d253-28ed",
+  "result_pin": {
+    "bytes": 18424,
+    "sha256": "a2c82dd700d4b0a6f803e4d0c0b47ee6a8bb314fb6faecf4ecb373b2b7f4729a"
+  },
+  "full_log_pins": [
+    {
+      "file": "cargo.stdout",
+      "bytes": 381422,
+      "sha256": "e749a8119912d9397a7838a9c703bc0be3a09f932a8f1b55276e7b006815b269"
+    },
+    {
+      "file": "cargo.stderr",
+      "bytes": 10458,
+      "sha256": "27d88a7e35c2e548eda51bd9818bc9969659e24c33e52aee91a53707d43c6208"
+    }
+  ],
+  "cargo_record_counts": {
+    "compiler-artifact": 364,
+    "build-script-executed": 34,
+    "build-finished": 1
+  },
+  "compiler_messages": [],
+  "selected_actual_lib_test_artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-20261220-v1/runtime#hepta-runtime@0.1.0",
+    "manifest_path": "/home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-20261220-v1/runtime/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "hepta_runtime",
+      "src_path": "/home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-20261220-v1/runtime/src/lib.rs",
+      "edition": "2021",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "0",
+      "debuginfo": 0,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": true
+    },
+    "features": [
+      "default",
+      "remote-fs"
+    ],
+    "filenames": [
+      "/home/qian-qi/.local/state/hepta-research/wsp2a7-hia-f32-owner-20261217-v1/target/debug/deps/hepta_runtime-c7d27f3e17cddf3b"
+    ],
+    "executable": "/home/qian-qi/.local/state/hepta-research/wsp2a7-hia-f32-owner-20261217-v1/target/debug/deps/hepta_runtime-c7d27f3e17cddf3b",
+    "fresh": false
+  },
+  "source_registry_host_preserved_before_after_equal": true,
+  "successful_build_only": true,
+  "test_or_native_execution_admitted_by_this_review": false,
+  "local_full_ELF_bytes_observed": false,
+  "remote_source_and_retained_ELF_pins": {
+    "executed": false,
+    "retained": {
+      "bytes": 214235480,
+      "link_count": 1,
+      "mode": 448,
+      "path": "/home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-20261220-v1/build_v1/qualified-lib-tests",
+      "sha256": "3e5990c783041b7d72e6e4773d564801bcf80c88645e4fb9ec2b683f0a728a55",
+      "uid": 1000
+    },
+    "source": {
+      "bytes": 214235480,
+      "link_count": 1,
+      "mode": 448,
+      "path": "/home/qian-qi/.local/state/hepta-research/wsp2a7-hia-f32-owner-20261217-v1/target/debug/deps/hepta_runtime-c7d27f3e17cddf3b",
+      "sha256": "3e5990c783041b7d72e6e4773d564801bcf80c88645e4fb9ec2b683f0a728a55",
+      "uid": 1000
+    }
+  },
+  "costs": {
+    "cargo_wait4": {
+      "CPU_seconds": 500.20165000000003,
+      "maxrss_KiB": 5210628,
+      "system_seconds": 40.595908,
+      "user_seconds": 459.605742
+    },
+    "cargo_wall_seconds": 330.69978587701917,
+    "cgroup_CPU_seconds": 509.864917,
+    "cgroup_memory_peak_bytes": 6583279616,
+    "driver_CPU_seconds": 9.19271692,
+    "driver_wall_seconds": 349.11088378634304
+  },
+  "limits": [
+    "No hermetic identity for expanded Cargo/target cache.",
+    "No library test or patch ran.",
+    "Binary full archive is separate and still pending."
+  ]
+}

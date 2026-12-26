@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v8 batch_expand
+exports(batch_expand)
+fn batch_expand(domain:u64,count:u64) -> (u64) effects(trap) entry(entry)
+block entry(domain:u64,count:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  cap:u64 = const() {"value":12}
+  a:bool = compare.le(domain,one)
+  b:bool = compare.le(two,count)
+  c:bool = compare.le(count,cap)
+  bc:bool = bool.and(b,c)
+  valid:bool = bool.and(a,bc)
+  branch valid start(domain,count) reject()
+block start(kind:u64,size:u64)
+  offset:u64 = const() {"value":5}
+  high:u64 = const() {"value":48}
+  zero:u64 = const() {"value":0}
+  method:u64 = int.add.checked(offset,kind)
+  header:u64 = int.shl.checked(size,high)
+  jump repeat(size,method,header,zero)
+block repeat(n:u64,m:u64,head:u64,payload:u64)
+  less:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  nil:u64 = const() {"value":0}
+  shifted:u64 = int.shl.checked(payload,four)
+  next:u64 = bit.or(shifted,m)
+  rest:u64 = int.sub.checked(n,less)
+  done:bool = compare.eq(rest,nil)
+  branch done seal(head,next) repeat(rest,m,head,next)
+block seal(length:u64,actions:u64)
+  result:u64 = bit.or(length,actions)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

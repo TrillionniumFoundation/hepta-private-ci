@@ -1,0 +1,27 @@
+{
+  "schema": "pft.matched-readout-source-references.v1",
+  "references": [
+    {
+      "role": "prior matched-work and cache/full-cost fairness",
+      "url": "https://github.com/TrillionniumFoundation/NDU/blob/39099751efc4e050fede90886a26097509090eab/research/ndu_weight_rl_20261214/continuation_20261216/FRAMEWORK_INTEGRATION_20261217_ZH.md",
+      "git_commit": "39099751efc4e050fede90886a26097509090eab",
+      "git_blob_sha": "68118882e4864aa5923924fdf4a6cbdb13d23c86",
+      "inspection": "GitHub connector returned full source at pinned commit; existing matched experiments and shared preconditioning explicitly acknowledged."
+    },
+    {
+      "role": "actual unmodified optimizer implementation",
+      "package": "torch",
+      "version": "2.10.0+cpu",
+      "local_source": "/workspace/scratch/4864fb75520e/.venv-pft/lib/python3.12/site-packages/torch/optim/lbfgs.py",
+      "sha256": "dcc45934c2407d4b186db383ba8d329961fb8237c30cb1ec56ffff6d96c24651",
+      "inspection": "Read installed source including two-loop recursion, y.s > 1e-10, strong Wolfe internal tolerance1e-9, remaining-evaluation dispatch and exception behavior."
+    },
+    {
+      "role": "inherited numerical probability objective only",
+      "relative_source": "../probability_boundary/probability_boundary.py",
+      "sha256": "f1f7bc7693b62e97785620c01f8846bb74e10a64cc5420e673b4d03290b6c37a",
+      "scope": "Previously reviewed module identity, no real saved arrays or model data read for current task."
+    }
+  ],
+  "novelty_scope": "New specific preregistered probability-boundary comparison and validation contract, not a first-ever SVD/BP comparison or new general SVD theorem."
+}

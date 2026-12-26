@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/home/alex/work/cell-fcf2-learn-data-20261223-v1/source/qualify_har.py",
+    "--source-manifest",
+    "/home/alex/work/cell-fcf2-learn-data-20261223-v1/SOURCE_MANIFEST_V1.json",
+    "--execution-go",
+    "/home/alex/work/cell-fcf2-learn-data-20261223-v1/ROOT_SYNTHETIC_QUALIFICATION_GO_V1.json",
+    "--output",
+    "/home/alex/work/cell-fcf2-learn-data-20261223-v1/qualification-v1"
+  ],
+  "go": {
+    "automatic_retry": false,
+    "case_names": [
+      "decimal_exact_and_rejections",
+      "signed_nearest_even_ties",
+      "irrational_rounding_integer_square_oracle",
+      "clipping_zero_rms_and_absolute_features",
+      "frozen_subject_partition_and_round_robin",
+      "insufficient_validation_no_fallback",
+      "subject_overlap_rejected",
+      "archive_identity_nested_and_whitelist",
+      "duplicate_traversal_symlink_rejected",
+      "T1_only_normalizer_with_poisoned_other_rows",
+      "actual_integer_input_layout_and_time",
+      "held_out_label_projection_and_create_only"
+    ],
+    "cpu_quota_percent": 100,
+    "first_unexpected_failure": "stop remaining cases and retain originals",
+    "memory_max_bytes": 536870912,
+    "model_calls": 0,
+    "native_calls": 0,
+    "output": "/home/alex/work/cell-fcf2-learn-data-20261223-v1/qualification-v1",
+    "public_data_reads": 0,
+    "reader_forwards": 0,
+    "reviewer": "root",
+    "schema": "hepta.learn.har-qualification.go.v1",
+    "scope": "Synthetic data-layer correctness only. No official archive, optimizer, Rust, HIA or actual Reader execution.",
+    "source_manifest_sha256": "818e71113ea0dc4b4a500e7534e6301d198e050e98c7c450031a0ca9fa2b6a88",
+    "status": "GO",
+    "timeout_seconds": 180
+  },
+  "platform": "Linux-7.0.14-p4cred1-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "python_executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+}

@@ -1,0 +1,159 @@
+--- reviewed_source_v1/run_native_q147.py
++++ local_actual_v1/run_native_q147.py
+@@ -1,5 +1,5 @@
+ """One actual Q147 native L2 sweep plus exact posterior checking.
+-The normal HeptaCompute private-input process is the sole carrier. This worker
++The frozen current-session process uses the same private-input limits. This worker
+ does not build an ELF, recompile the shared problem, create a model, or call DP.
+ """
+ from pathlib import Path
+@@ -25,6 +25,7 @@
+ EVIDENCE = None
+ PROTOCOL = None
+ ENTRIES = {}
++ENTRY_CALL = None
+ COUNTERS = {"shared_decode_intents": 0, "shared_decodes_returned": 0,
+             "exact_postcheck_intents": 0, "exact_postchecks_returned": 0,
+             "full196_exact_norm_checks": 0, "full196_norm_summands": 0,
+@@ -244,7 +245,7 @@
+          "complete original model and forced-five target bytes")
+     return private_root, raw, admission, report
+ 
+-def observe_entries(p):
++def prepare_entry_counter(p):
+     specs = {"shared_rows.py": ("decode_shared_rows", 1),
+              "native_sweep.py": ("run_one_sweep", 1),
+              "exact_projection_check.py": ("certify_projection_point", 1)}
+@@ -253,21 +254,32 @@
+                   "dual_codec.py::parse_output": 27})
+     need(p["source_entry_caps"] == fixed and sys.getprofile() is None,
+          "closed entry caps and no inherited profiler")
+-    keys = {}
+     for label, cap in fixed.items():
+-        name, function = label.split("::")
+-        keys[(str(ROOT / name), function)] = (label, cap)
+         ENTRIES[label] = 0
+-    def observed(frame, event_kind, _):
+-        if event_kind != "call":
+-            return
+-        item = keys.get((frame.f_code.co_filename, frame.f_code.co_name))
+-        if item is not None:
+-            label, cap = item
+-            ENTRIES[label] += 1
+-            need(ENTRIES[label] <= cap, "frozen source entry cap: " + label)
+-    sys.setprofile(observed)
+-    return observed
++    def invoke(label, function, *args, **kwargs):
++        need(label in fixed, "closed explicit source entry")
++        name, function_name = label.split("::")
++        need(function.__code__.co_filename == str(ROOT / name)
++             and function.__code__.co_name == function_name,
++             "exact previously pinned source function")
++        ENTRIES[label] += 1
++        need(ENTRIES[label] <= fixed[label], "frozen source entry cap: " + label)
++        return function(*args, **kwargs)
++    return invoke
++
++def counted_codec(codec):
++    class CodecView:
++        pass
++    view = CodecView()
++    for name in ("BINDING_ROLES", "OUT_MAGIC", "words", "encode_words"):
++        setattr(view, name, getattr(codec, name))
++    def wrap(name, function):
++        def invoke(*args, **kwargs):
++            return ENTRY_CALL("dual_codec.py::" + name, function, *args, **kwargs)
++        return invoke
++    for name in ("make_input", "preflight", "parse_output"):
++        setattr(view, name, wrap(name, getattr(codec, name)))
++    return view
+ 
+ def exact_radius(checker, x_words, fixed_B49, parent196):
+     need(COUNTERS["full196_exact_norm_checks"] == 0, "one complete new-point R4 check")
+@@ -299,7 +311,9 @@
+              and expected["fixed_components"][name] ==
+              {k: common_report[name][k] for k in ("bytes", "sha256")},
+              "same frozen directed endpoint and initializer words")
+-    decoded = modules["shared_rows"].decode_shared_rows(components, expected, target="native")
++    decoded = ENTRY_CALL("shared_rows.py::decode_shared_rows",
++                         modules["shared_rows"].decode_shared_rows,
++                         components, expected, target="native")
+     COUNTERS["shared_decodes_returned"] += 1
+     need(decoded["metadata"] == admission["native_metadata"],
+          "same actual prior lossless metadata gate; no new row order")
+@@ -329,9 +343,11 @@
+         "preceding_output_sha256": "0" * 64, "current_block_rows_sha256": "0" * 64,
+         "owner_generation_profile_sha256": sha(canonical(owner_profile)),
+     }
+-    result = modules["native_sweep"].run_one_sweep(
++    result = ENTRY_CALL("native_sweep.py::run_one_sweep",
++        modules["native_sweep"].run_one_sweep,
+         private_root / PROTOCOL["private_inputs"]["kernel"]["name"],
+-        modules["dual_codec"], matrix, v, bindings, NATIVE, event, EVIDENCE.put, stable_read)
++        counted_codec(modules["dual_codec"]), matrix, v, bindings,
++        NATIVE, event, EVIDENCE.put, stable_read)
+     metadata("CALL_RESULTS.json", {"complete_sweep": True, "calls": result["calls"],
+                                    "counts": result["counters"]})
+     event("before_exact_posterior_check", {"all_native_rows_completed": 13459,
+@@ -339,7 +355,8 @@
+           "native_sweep_is_not_a_feasibility_or_optimality_guarantee": True})
+     need(COUNTERS["exact_postcheck_intents"] == 0, "one exact posterior point")
+     COUNTERS["exact_postcheck_intents"] += 1
+-    exact, slacks = modules["exact_projection_check"].certify_projection_point(
++    exact, slacks = ENTRY_CALL("exact_projection_check.py::certify_projection_point",
++        modules["exact_projection_check"].certify_projection_point,
+         matrix, 147, 13459, v, result["x_words"], result["lambda_words"])
+     COUNTERS["exact_postchecks_returned"] += 1
+     EVIDENCE.put("exact/all_slacks.signed3200le", slacks)
+@@ -410,10 +427,9 @@
+     return raw
+ 
+ def main():
+-    global OUT, EVIDENCE, PROTOCOL
++    global OUT, EVIDENCE, PROTOCOL, ENTRY_CALL
+     owned_output = False
+     profile_before = profile_after = None
+-    observer = None
+     denials = []
+     science = None
+     manifest_pin = None
+@@ -437,7 +453,7 @@
+         expected_names = sorted(
+             ["scientific/" + name for name in modules["evidence_store"].PART_NAMES]
+             + ["scientific/" + name for name in modules["evidence_store"].META_CAPS]
+-            + ["hepta-input-attestation.json", "hepta-process-resources.json"])
++            + ["local-input-bytes.json", "local-process-resources.json"])
+         need(PROTOCOL["collected_artifacts"] == expected_names
+              and PROTOCOL["collect_max_bytes"] == 32 << 20,
+              "all17 declared artifacts and32MiB total collection")
+@@ -452,7 +468,10 @@
+             "source_code_carrier": "separate normal source payload, limit262144bytes",
+             "retained_only_input_roles": PROTOCOL["retained_only_input_roles"],
+             "native_build_or_old_qualification_repeated": False})
+-        observer = observe_entries(PROTOCOL)
++        need(PROTOCOL["execution_venue"] == "current_session_local_private_process"
++             and PROTOCOL["official_cloud_attestation_claimed"] is False,
++             "actual local carrier, no cloud attestation claim")
++        ENTRY_CALL = prepare_entry_counter(PROTOCOL)
+         event("before_one_native_proposer_sweep", {
+             "shared_result_already_retained": True, "new_sweeps": 1,
+             "new_target_cap": 27, "original_QP_or_Adam_calls": 0})
+@@ -463,8 +482,7 @@
+         profile_after = host_profile(PROTOCOL)
+         need(profile_after == profile_before and not denials,
+              "host profile preserved and no forbidden action attempted")
+-        sys.setprofile(None)
+-        observer = None
++        ENTRY_CALL = None
+         manifest = EVIDENCE.finish_raw()
+         need(manifest["all_objects_complete"] is True
+              and manifest["completed_objects"] == 55
+@@ -496,7 +514,7 @@
+         return result["exit_code"]
+ 
+     except BaseException as error:
+-        sys.setprofile(None)
++        ENTRY_CALL = None
+         failures = []
+         if EVIDENCE is not None and not EVIDENCE.closed:
+             try:

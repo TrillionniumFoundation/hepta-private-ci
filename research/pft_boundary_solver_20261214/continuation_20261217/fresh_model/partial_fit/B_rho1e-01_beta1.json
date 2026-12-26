@@ -1,0 +1,100 @@
+{
+  "artifact": {
+    "file": "B_rho1e-01_beta1.npz",
+    "sha256": "8eea39d558fea3a5d082431c8cb337a16f51a5559a53e1548e34f17fce4cb89c"
+  },
+  "beta": 1,
+  "calibration": {
+    "adaptation": {
+      "actual_head_seconds": 0.3552010909188539,
+      "full_vocabulary_size": 50304,
+      "logits_sha256": "99527093fd0c526030f4c12a710f6688ce7636a73e9ed49fa7330a074fc2f6fb",
+      "nll": 4.345213849848447,
+      "perplexity": 77.1085253627364,
+      "rows": 512,
+      "top1_accuracy": 0.251953125
+    },
+    "protection": {
+      "actual_head_seconds": 0.008418445009738207,
+      "full_vocabulary_size": 50304,
+      "logits_sha256": "bb767c0fda6022d3957c3ccc9f0f431f5966e84c492a125b1cd7981502f8eb8c",
+      "maximum_abs_logit_change": 0.46846580505371094,
+      "mean_kl_parent_to_candidate": 0.0003823095882053247,
+      "nll": 4.798299578511408,
+      "nll_increase": -0.005199580998812792,
+      "perplexity": 121.30397416379977,
+      "rows": 128,
+      "top1_accuracy": 0.2421875,
+      "top1_changes": 2
+    }
+  },
+  "calibration_seconds": 3.2392476270906627,
+  "candidate_total_seconds": 27.48034536279738,
+  "diagnostic_seconds": 0.1260839942842722,
+  "eligible": false,
+  "fit": {
+    "accepted_point_recomputed": true,
+    "closure_evaluations": 724,
+    "converged": false,
+    "failure": null,
+    "final_evaluation_failure": null,
+    "final_objective": 4.469387407941156,
+    "global_fit_evaluations": 726,
+    "gradient_frobenius": 6.309796752832227e-06,
+    "infinity_stop_tolerance": 1.3326175562478463e-09,
+    "initial_gradient_frobenius": 4.385263526431558,
+    "initial_objective": 4.501970105934924,
+    "iterations": 512,
+    "maximum_global_fit_evaluations": 10000,
+    "maximum_iterations": 2000,
+    "optimization_objective": "original_full_vocabulary_JB_minus_parent_NLL_constant",
+    "relative_gradient": 1.4388637569443241e-06,
+    "reserved_postfit_objective_checks": 2,
+    "step_return_ignored": true,
+    "strong_convexity_suboptimality_bound": 1.979716229830018e-12,
+    "terminal_evaluation_attempted": true,
+    "terminal_point_recomputed": true,
+    "terminal_point_status": "optimizer_returned",
+    "tolerance_change": 0.0,
+    "torch_version": "2.13.0+rocm10.0.0"
+  },
+  "fit_seconds": 23.880152995930985,
+  "id": "B_rho1e-01_beta1",
+  "ideal_diagnostics": {
+    "B_suboptimality_bound": 1.979716229830018e-12,
+    "D_suboptimality_bound": 66.48582041556848,
+    "JB": 4.469387407941156,
+    "JD": 19.87959327050463,
+    "floating_diagnostic_not_interval_certificate": true,
+    "gradient_B_frobenius": 6.309796752832227e-06,
+    "gradient_D_frobenius": 36.56608080226743,
+    "lambda": 10.055364112833125,
+    "norm": "Frobenius"
+  },
+  "installation": {
+    "immutable_head_complement_sha256": "abec7806d2f099d7d021468fbe1a7ac41406d36b54ef4c54617e36b4fab90de8",
+    "immutable_parameters_sha256": "89f6f7eaf75bf1eca207ee5774d386fec1ffeb2463e88b33f4ad30bf2da122ad",
+    "installation_verification_seconds": 0.12715246295556426,
+    "installed_delta_frobenius": 0.04905733560158481,
+    "installed_delta_sha256": "7d95437907edcdb5c1cba942a0c722d76bf90a2644c958605f99ce87700aa699",
+    "installed_rows_sha256": "478ee48880260ac4489c3c63da4e76beca2b03485b888f5550dee1c35dc8da92",
+    "parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590",
+    "restoration_verification_seconds": 0.04435524996370077,
+    "restored_parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590"
+  },
+  "installed_diagnostics": {
+    "B_suboptimality_bound": 1.1355978165838048e-09,
+    "D_suboptimality_bound": 66.48583314919824,
+    "JB": 4.469387407945441,
+    "JD": 19.87959330250041,
+    "floating_diagnostic_not_interval_certificate": true,
+    "gradient_B_frobenius": 0.0001511214712176165,
+    "gradient_D_frobenius": 36.56608430390815,
+    "lambda": 10.055364112833125,
+    "norm": "Frobenius"
+  },
+  "method": "B",
+  "postfit_objective_evaluations": 2,
+  "rho": 0.1,
+  "total_B_candidate_objective_evaluations": 728
+}

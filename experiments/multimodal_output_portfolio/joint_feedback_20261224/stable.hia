@@ -1,0 +1,24 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_stable
+fn stable(held:u32,cash:u32,allowance:u32) -> (u32) effects() entry(entry)
+block entry(held:u32,cash:u32,allowance:u32)
+  unit:u32 = const() {"value":16777216}
+  budget:u32 = const() {"value":251658240}
+  no:u32 = const() {"value":0}
+  yes:u32 = const() {"value":1}
+  refuse:u32 = const() {"value":2}
+  left:u32 = int.sub.wrap(unit,held)
+  extra:u32 = int.add.wrap(allowance,yes)
+  twice:u32 = int.add.wrap(extra,extra)
+  cost:u32 = int.add.wrap(twice,twice)
+  possible:bool = compare.ge(cash,cost)
+  more:bool = compare.gt(left,allowance)
+  gate:u32 = select(possible,no,yes)
+  pass:u32 = select(more,gate,yes)
+  badcash:bool = compare.gt(cash,budget)
+  badheld:bool = compare.gt(held,unit)
+  badlimit:bool = compare.gt(allowance,unit)
+  r0:u32 = select(badcash,refuse,pass)
+  r1:u32 = select(badheld,refuse,r0)
+  result:u32 = select(badlimit,refuse,r1)
+  ret(result)
+end

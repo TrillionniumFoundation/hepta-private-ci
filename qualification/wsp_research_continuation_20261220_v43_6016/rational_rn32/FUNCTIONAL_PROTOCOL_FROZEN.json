@@ -1,0 +1,67 @@
+{
+  "automatic_retry": false,
+  "execution_root": "/home/agent/wsp601614-wsp-continuation-20261220/rational_rn32_qualification_execution_v1",
+  "expected_counts": {
+    "case_completed": 25,
+    "case_started": 25,
+    "model_calls": 0,
+    "original_lift_integration_checks": 20,
+    "round_attempts": 22,
+    "round_completed": 20,
+    "round_expected_overflows": 2,
+    "scientific_input_reads": 0,
+    "verifier_attempts": 25,
+    "verifier_completed": 20,
+    "verifier_expected_rejections": 5
+  },
+  "files": [
+    {
+      "bytes": 12227,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/q147_anchor_segment_preparation_v1/qualification/qualify_rational_f32_once.py",
+      "role": "runner",
+      "sha256": "3b6037c0787adf6f24cf9ce3b10d553b7dba0378c7a34ce5752e40154cb60d3f"
+    },
+    {
+      "bytes": 4105,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/q147_anchor_segment_preparation_v1/source/rational_f32.py",
+      "role": "rational_f32",
+      "sha256": "0b3b6505e95a7ab1c8f53484f53d190a40f5b2a6606b1cfc463be78d101b8f3d"
+    },
+    {
+      "bytes": 4070,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/q147_anchor_segment_preparation_v1/source/exact_f32_round.py",
+      "role": "exact_f32_round",
+      "sha256": "23de74156d2d1d4fe3f0c892b2620cdcdc1e42e78fb17870289acb457bf9d8bd"
+    },
+    {
+      "bytes": 4997,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/q147_anchor_segment_preparation_v1/qualification/FIXED_25_VECTORS.json",
+      "role": "vectors",
+      "sha256": "1be9c1c4c8d09c022b15c83d870c8b39297badbc595aeb498006c669cf2a4a34"
+    }
+  ],
+  "key": "wsp601614-rational-rn32-qualification-20261220-v1",
+  "maximum_cases": 25,
+  "no_network_SDK_account_or_registry": true,
+  "no_scientific_input_reads": true,
+  "old_18_or_other_suites_rerun": false,
+  "python_executable": {
+    "bytes": 13363368,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "resources": {
+    "CPU_hard_seconds": 6,
+    "CPU_soft_seconds": 5,
+    "address_space_bytes": 268435456,
+    "affinity": [
+      0
+    ],
+    "file_size_bytes": 1048576,
+    "nice": 15,
+    "open_files": 64,
+    "wall_seconds": 15
+  },
+  "schema": "hepta.rational-rn32.qualification.protocol.v1",
+  "source_root": "/home/agent/wsp601614-wsp-continuation-20261220/q147_anchor_segment_preparation_v1/source"
+}

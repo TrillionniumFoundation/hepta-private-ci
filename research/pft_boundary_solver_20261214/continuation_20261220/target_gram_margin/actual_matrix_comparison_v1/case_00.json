@@ -1,0 +1,152 @@
+{
+  "case": "case_00",
+  "new_numerical_accepted": true,
+  "parent_f64_full_head_seconds": 0.011875947002408793,
+  "source_candidate_sha256": "8ecd70588c062b2f1d1bedc88ef80fa10a2d5f3781763be0727376b3ddb45b42",
+  "target_length": 2,
+  "writable_count": 2,
+  "source_actual_target_passed": true,
+  "source_actual_joint_boundary_passed": true,
+  "source_solver_variables": 224,
+  "numerical": {
+    "schema": "pft.target-gram-margin.v1",
+    "accepted": true,
+    "identity_metric_only": true,
+    "original_width": 128,
+    "target_rows": 2,
+    "protection_rows": 16,
+    "writable_count": 2,
+    "owner_widths": [
+      64,
+      64
+    ],
+    "coordinator_solver_calls": 1,
+    "new_model_forwards": 0,
+    "physical_owner_jobs": 0,
+    "physical_network_bytes_observed": 0,
+    "jitter_added": false,
+    "numeric_evidence": "floating_point_diagnostics",
+    "protection_spectrum": {
+      "dimension": 16,
+      "rank": 16,
+      "minimum_eigenvalue": 1414.1511324559312,
+      "maximum_eigenvalue": 89035.9417422623,
+      "zero_tolerance": 2.0244429320487664e-08,
+      "rank_cutoff": 8.903594174226229e-08,
+      "discarded_numerical_zero_modes": 0,
+      "jitter_added": false,
+      "rank_is_numerical_not_interval_certified": true
+    },
+    "protection_discarded_mode_feature_norm": 0.0,
+    "protection_range_compatibility_residual": 3.7916117034954246e-11,
+    "residual_feature_protection_cross_norm": 3.955748589066527e-11,
+    "target_spectrum": {
+      "dimension": 2,
+      "rank": 2,
+      "minimum_eigenvalue": 1929.545308390765,
+      "maximum_eigenvalue": 5526.373526593574,
+      "zero_tolerance": 1.5706898257671963e-10,
+      "rank_cutoff": 5.526373526593574e-09,
+      "discarded_numerical_zero_modes": 0,
+      "jitter_added": false,
+      "rank_is_numerical_not_interval_certified": true
+    },
+    "target_discarded_mode_feature_norm": 0.0,
+    "baseline_free_variables": 224,
+    "reduced_variables": 4,
+    "payload": {
+      "encoding": "uncompressed F64 numeric entries only",
+      "owners": 2,
+      "owner_widths": [
+        64,
+        64
+      ],
+      "coordinator_gram_dimensions": [
+        16,
+        2
+      ],
+      "stages_bytes": {
+        "owner_pp_hp_and_H_norm_scalar": 4624,
+        "protection_null_witness_broadcast_and_return": 0,
+        "projection_B_broadcast": 512,
+        "owner_target_gram_and_protection_cross": 576,
+        "target_null_witness_broadcast_and_return": 0,
+        "pullback_core_broadcast": 64,
+        "original_coordinate_verification_statistics": 592
+      },
+      "logical_core_numeric_payload_bytes": 6368,
+      "optional_proposal_collection_bytes": 2048,
+      "feature_distribution_bytes_if_initially_central": 18432,
+      "parent_full_logits_input_bytes": 804864,
+      "reduced_variables": 4,
+      "physical_network_bytes_observed": 0,
+      "excluded": [
+        "feature and parent-logit computation",
+        "serialization metadata",
+        "transport framing",
+        "physical installation",
+        "actual model evaluation"
+      ]
+    },
+    "solver": {
+      "schema": "pft.greedy-margin-qp.v1",
+      "accepted": true,
+      "constraints": 4,
+      "variables": 4,
+      "protection_rank": 0,
+      "osqp_version": "1.0.5",
+      "numeric_evidence": "floating_point_diagnostics",
+      "status": "solved",
+      "status_value": 1,
+      "iterations": 75,
+      "solve_seconds": 3.0614e-05,
+      "margins": [
+        1.0,
+        1.0
+      ],
+      "minimum_margin": 1.0,
+      "protection_residual_max": 0.0,
+      "energy": 0.02243685756873168,
+      "update_frobenius": 0.21183416895643478,
+      "dual_value": 0.02243685756873168,
+      "gap": 0.0,
+      "stationarity_inf": 6.661338147750939e-16,
+      "constraint_violation": 0.0,
+      "complementarity_inf": 0.0,
+      "wall_seconds": 0.005558421999012353
+    },
+    "energy": 0.02243685756873167,
+    "reduced_energy": 0.02243685756873168,
+    "energy_identity_error": 1.0408340855860843e-17,
+    "original_margins": [
+      1.0,
+      0.9999999999999609
+    ],
+    "original_minimum_margin": 0.9999999999999609,
+    "original_protection_max": 8.615330671091215e-14,
+    "original_range_reconstruction_error": 3.9745984281580604e-14,
+    "status": "accepted",
+    "wall_seconds": 0.4024007209991396
+  },
+  "proposal_frobenius_difference": 1.2675541580096466e-15,
+  "proposal_relative_difference": 1.2675541580096466e-15,
+  "source_energy": 0.022436857568731684,
+  "new_energy": 0.02243685756873167,
+  "energy_difference": -1.3877787807814457e-17,
+  "source_full_vocabulary_margins": [
+    1.0,
+    0.9999999999999964
+  ],
+  "new_full_vocabulary_margins": [
+    1.0,
+    0.9999999999999609
+  ],
+  "original_P_U_max_abs": 8.659739592076221e-14,
+  "numerical_agreement_passed": true,
+  "original_coordinate_checks_passed": true,
+  "F32_installed_word_difference_count": 0,
+  "F32_installed_word_count": 256,
+  "complete_head_words_identical_to_source_candidate": true,
+  "new_solver_variables": 4,
+  "variable_count_reduction": 0.9821428571428571
+}

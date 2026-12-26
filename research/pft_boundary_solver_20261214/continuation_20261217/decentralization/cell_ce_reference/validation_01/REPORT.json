@@ -1,0 +1,146 @@
+{
+  "errors": [],
+  "failures": [],
+  "final_test_loaded": false,
+  "fixture_seed": 20261218,
+  "git_operation": false,
+  "inputs": {
+    "bytes": 5579,
+    "sha256": "dc03783e8a0deef8c807f346b19a436e42421f726f3fea207b115b6f3c8e263c"
+  },
+  "local_validation_seconds": 0.07917240500000844,
+  "log": {
+    "bytes": 1416,
+    "sha256": "b8fd6ac09eb8c5ab837af121877b6c8e373486dd768408d86a50b1371161736d"
+  },
+  "model_loaded": false,
+  "natural_cache_loaded": false,
+  "numpy": "2.3.5",
+  "observations": {
+    "all_classes": {
+      "common_shift_ce_hvp_max_abs": 2.903579892691307e-16,
+      "common_shift_loss_abs_change": 0.0
+    },
+    "central_equivalence": {
+      "gradient_max_abs_error": 2.220446049250313e-16,
+      "hvp_max_abs_error": 2.220446049250313e-16,
+      "labels_outside_C": 5,
+      "protection_shards": [
+        5,
+        0,
+        2,
+        1,
+        0
+      ],
+      "training_shards": [
+        1,
+        7,
+        3,
+        0,
+        0
+      ],
+      "value_abs_error": 4.440892098500626e-16
+    },
+    "contracts": {
+      "empty_global_protection_rejected": true,
+      "empty_global_training_rejected": true,
+      "inconsistent_ordered_classes_rejected": true
+    },
+    "finite_gram_overflow": {
+      "finite_hidden_value": 1e+200,
+      "rejected": true,
+      "usable_global_grams_or_Q_left": false
+    },
+    "gradient_finite_difference": {
+      "atol": 3e-10,
+      "max_abs_error": 4.7677015113656296e-11,
+      "rtol": 3e-08,
+      "step": 1e-05
+    },
+    "hvp_finite_difference": {
+      "atol": 3e-10,
+      "max_abs_error": 3.0742630663382897e-12,
+      "rtol": 3e-08,
+      "step": 1e-05
+    },
+    "negative_controls": {
+      "equal_weight_local_means": {
+        "gradient_frobenius_error": 0.2645501124127222,
+        "rejected": true
+      },
+      "protection_divided_by_training_N": {
+        "gradient_frobenius_error": 0.21592061783476346,
+        "rejected": true
+      },
+      "renormalized_selected_softmax": {
+        "gradient_frobenius_error": 0.135032164536066,
+        "rejected": true
+      },
+      "ridge_per_cell": {
+        "gradient_frobenius_error": 0.5861999833894773,
+        "rejected": true
+      }
+    },
+    "outside_target": {
+      "analytic_loss": 9.079573746724446e-05,
+      "observed_loss": 9.079573746717529e-05,
+      "selected_probability_each": 4.5395807829510914e-05
+    },
+    "whitened_spectrum": {
+      "GH_Q_commutator_frobenius": 1.3296622573932257,
+      "actual_eigenvalues": [
+        1.0125210502984365,
+        1.018743744844509,
+        1.028985932434679,
+        1.0326724951111461,
+        1.0461832648016243,
+        1.0614113964490326,
+        1.0764393641617866,
+        1.138283091956369,
+        1.1867159836128367,
+        1.2062985964630297,
+        1.363592583081826,
+        1.4819693072314988
+      ],
+      "atol": 2e-12,
+      "c": 3,
+      "condition_number": 1.4636429601090213,
+      "condition_number_bound": 2.4398851786984217,
+      "d": 4,
+      "dc": 12,
+      "gamma": 2.879770357396844,
+      "lower_bound": 1.0,
+      "upper_bound": 2.4398851786984217
+    }
+  },
+  "passed": true,
+  "python": "3.12.16",
+  "real_distributed_training": false,
+  "remote_task_started": false,
+  "schema": "pft.cell-ce-reference.synthetic-risk-validation.v1",
+  "scope": "Single-process NumPy logical shards on deterministic synthetic data only.",
+  "skipped": [],
+  "source_pins_after": {
+    "cell_ce_reference.py": {
+      "bytes": 9383,
+      "sha256": "c6e83ce9babcbc6771d2b9bfe09427a3cd776fd3d7d0268c7a29c758dd5113bb"
+    },
+    "test_cell_ce_reference.py": {
+      "bytes": 14909,
+      "sha256": "12591c52d9133c95755e854c495ca43b1fe6d07f095c5dcb2944e6e255b77631"
+    }
+  },
+  "source_pins_before": {
+    "cell_ce_reference.py": {
+      "bytes": 9383,
+      "sha256": "c6e83ce9babcbc6771d2b9bfe09427a3cd776fd3d7d0268c7a29c758dd5113bb"
+    },
+    "test_cell_ce_reference.py": {
+      "bytes": 14909,
+      "sha256": "12591c52d9133c95755e854c495ca43b1fe6d07f095c5dcb2944e6e255b77631"
+    }
+  },
+  "sources_unchanged": true,
+  "tests_run": 9,
+  "training_or_network_speed_claim": false
+}

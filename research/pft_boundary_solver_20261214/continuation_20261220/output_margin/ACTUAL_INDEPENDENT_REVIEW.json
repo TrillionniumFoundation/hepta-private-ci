@@ -1,0 +1,1137 @@
+{
+  "schema": "pft.margin-actual-independent-review.v1",
+  "audit_status": "PASS",
+  "real_model_loads": 0,
+  "real_model_forwards": 0,
+  "new_physical_owner_jobs": 0,
+  "arms": [
+    {
+      "case": "case_00",
+      "target_length": 2,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.028755541040851287,
+      "artifact_sha256": "42dceb30a4eb19870eee46e45dfa353c085635b36fc5b33e6d808d6bc661236b",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 1.000000000000007,
+      "original_P_U_max_abs": 3.11972669919669e-14,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 1.663905942145387e-08,
+      "installed_math_minimum_margin": 1.0000000806204774,
+      "installed_math_P_U_max_abs": 2.5025917191334734e-07,
+      "installed_update_energy": 0.028755541180058863,
+      "original_coordinate_equality_residual": 7.178965347404687e-14,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 18,
+        "local_gram_sum_max_abs_difference": 1.0913936421275139e-11,
+        "local_gram_sum_relative_frobenius_difference": 3.1193515873125946e-16,
+        "reconstructed_update_frobenius_difference": 1.0588076998943322e-15,
+        "reconstructed_update_relative_difference": 1.0588076998943322e-15,
+        "reconstructed_equality_residual": 3.60573163807147e-14,
+        "saved_equality_residual": 7.178965347404687e-14,
+        "equality_residual_threshold": 1.3681645301191503e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 108.54706442434606,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 2,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 5.5275734434090396e-08,
+        "max_abs_nll_change": 4.907596746761556e-07,
+        "max_logit_drift": 4.76837158203125e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 3,
+        "mean_nll_change": 0.06056045239080138,
+        "max_abs_nll_change": 2.3347167430752673,
+        "max_logit_drift": 11.19243311882019
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_00",
+      "target_length": 2,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.022436857568731684,
+      "artifact_sha256": "8ecd70588c062b2f1d1bedc88ef80fa10a2d5f3781763be0727376b3ddb45b42",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999964,
+      "original_P_U_max_abs": 1.9984014443252818e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 1.7559511061228534e-08,
+      "installed_math_minimum_margin": 1.0000000705283583,
+      "installed_math_P_U_max_abs": 2.4483653049411913e-07,
+      "installed_update_energy": 0.022436857595387855,
+      "decoded_length": 2,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 5.241344558370997e-08,
+        "max_abs_nll_change": 6.134497212428869e-07,
+        "max_logit_drift": 4.76837158203125e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 3,
+        "mean_nll_change": 0.032215763621212784,
+        "max_abs_nll_change": 1.713033537679065,
+        "max_logit_drift": 10.533525370061398
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_01",
+      "target_length": 9,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.02334092744509024,
+      "artifact_sha256": "1f382a4f9d512f1f7c78c47d41a4f429a89e213f5b81f0ffa3871b41ca873dd6",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999947,
+      "original_P_U_max_abs": 1.8407541851570123e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 2.980812433031189e-08,
+      "installed_math_minimum_margin": 0.9999998120393805,
+      "installed_math_P_U_max_abs": 3.112614345157638e-07,
+      "installed_update_energy": 0.023340927399526288,
+      "decoded_length": 9,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 2.1351154178006482e-10,
+        "max_abs_nll_change": 3.4131122461644736e-07,
+        "max_logit_drift": 5.7220458984375e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 6,
+        "mean_nll_change": 0.028542284046394695,
+        "max_abs_nll_change": 0.7527494434859214,
+        "max_logit_drift": 7.572431802749634
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_01",
+      "target_length": 9,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.08292669954099402,
+      "artifact_sha256": "ed0bc7e0b8c0b6fc4f83b7da570abf04e2ad07c9d560c5499e4443915a302765",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999964,
+      "original_P_U_max_abs": 3.151275106370389e-14,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 3.1304411700442675e-08,
+      "installed_math_minimum_margin": 0.999999801805231,
+      "installed_math_P_U_max_abs": 2.721326211041486e-07,
+      "installed_update_energy": 0.08292669908139763,
+      "original_coordinate_equality_residual": 1.7389767340614995e-13,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 25,
+        "local_gram_sum_max_abs_difference": 1.8189894035458565e-11,
+        "local_gram_sum_relative_frobenius_difference": 3.2441294510351407e-16,
+        "reconstructed_update_frobenius_difference": 3.3154684112733305e-15,
+        "reconstructed_update_relative_difference": 3.3154684112733305e-15,
+        "reconstructed_equality_residual": 9.816454355464393e-14,
+        "saved_equality_residual": 1.7389767340614995e-13,
+        "equality_residual_threshold": 1.447046368384839e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 297.3171678162882,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 9,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": -4.71763291765015e-08,
+        "max_abs_nll_change": 9.135234364521239e-07,
+        "max_logit_drift": 7.62939453125e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 6,
+        "mean_nll_change": 0.017783010709501806,
+        "max_abs_nll_change": 0.7982762261126446,
+        "max_logit_drift": 8.206859350204468
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_02",
+      "target_length": 17,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.06891764003463632,
+      "artifact_sha256": "c8b50e24dd853328e49f668b6632c06ee575dc5962a698124ebefc6393bf4599",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 1.0,
+      "original_P_U_max_abs": 4.0421578879486e-14,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 4.804022061301711e-08,
+      "installed_math_minimum_margin": 0.9999996650574445,
+      "installed_math_P_U_max_abs": 3.143750967049552e-07,
+      "installed_update_energy": 0.06891764064552672,
+      "original_coordinate_equality_residual": 2.179034575494448e-13,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 33,
+        "local_gram_sum_max_abs_difference": 1.8189894035458565e-11,
+        "local_gram_sum_relative_frobenius_difference": 3.3867337602048114e-16,
+        "reconstructed_update_frobenius_difference": 5.5245231894016035e-15,
+        "reconstructed_update_relative_difference": 5.5245231894016035e-15,
+        "reconstructed_equality_residual": 1.0407198691469553e-13,
+        "saved_equality_residual": 2.179034575494448e-13,
+        "equality_residual_threshold": 1.4862595373854239e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 559.8696612716342,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 17,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 1.5314693402324053e-08,
+        "max_abs_nll_change": 4.930163957084233e-07,
+        "max_logit_drift": 8.58306884765625e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 4,
+        "mean_nll_change": 0.038119060329752125,
+        "max_abs_nll_change": 0.7507299287057307,
+        "max_logit_drift": 5.565659046173096
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_02",
+      "target_length": 17,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.02232333355828508,
+      "artifact_sha256": "44ebf452645bd441117e133e7f26c51bc3aa33969724f3ce76f9f4f9bceaaef3",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 1.0,
+      "original_P_U_max_abs": 1.0548588083166152e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 4.3383352587314406e-08,
+      "installed_math_minimum_margin": 0.9999995552464132,
+      "installed_math_P_U_max_abs": 5.100507290412004e-07,
+      "installed_update_energy": 0.022323333383051147,
+      "decoded_length": 17,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 7.502809229453788e-08,
+        "max_abs_nll_change": 1.782976305264583e-06,
+        "max_logit_drift": 7.62939453125e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 10,
+        "mean_nll_change": 0.09091790460845656,
+        "max_abs_nll_change": 1.2106944158359827,
+        "max_logit_drift": 5.6191840171813965
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_03",
+      "target_length": 33,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.057112039080766654,
+      "artifact_sha256": "dc58bad4c9d33ab500fa9db67a8d98801660e039e6f323ec65711265506eb5d8",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999947,
+      "original_P_U_max_abs": 1.787089714643279e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 5.858939263457948e-08,
+      "installed_math_minimum_margin": 0.9999996033931033,
+      "installed_math_P_U_max_abs": 3.4470673812569963e-07,
+      "installed_update_energy": 0.057112038454647004,
+      "decoded_length": 33,
+      "target_passed": true,
+      "protection_passed": false,
+      "joint_boundary_passed": false,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": -4.0884477026104094e-08,
+        "max_abs_nll_change": 9.16671982764683e-07,
+        "max_logit_drift": 1.1444091796875e-05
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 12,
+        "mean_nll_change": 0.08726639084523913,
+        "max_abs_nll_change": 1.7054840083661222,
+        "max_logit_drift": 6.818081855773926
+      },
+      "failure_details": [
+        "protection max logit drift 1.1444091796875e-05 > 1e-5"
+      ]
+    },
+    {
+      "case": "case_03",
+      "target_length": 33,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.29792957229617223,
+      "artifact_sha256": "d897700c1e0ff609b76d0aa1237f4695e0a1a5a0d45b10f45649f57cf8d107be",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999929,
+      "original_P_U_max_abs": 1.3412503649701838e-13,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 6.14854301458054e-08,
+      "installed_math_minimum_margin": 0.9999997598417281,
+      "installed_math_P_U_max_abs": 5.323916193455958e-07,
+      "installed_update_energy": 0.2979295743033847,
+      "original_coordinate_equality_residual": 7.988019404298523e-13,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 49,
+        "local_gram_sum_max_abs_difference": 1.8189894035458565e-11,
+        "local_gram_sum_relative_frobenius_difference": 3.246885380099433e-16,
+        "reconstructed_update_frobenius_difference": 2.8658757448077845e-14,
+        "reconstructed_update_relative_difference": 2.8658757448077845e-14,
+        "reconstructed_equality_residual": 4.516371202296277e-13,
+        "saved_equality_residual": 7.988019404298523e-13,
+        "equality_residual_threshold": 2.2549246450493368e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 1509.049118460227,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 33,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 1.2867400112082095e-07,
+        "max_abs_nll_change": 2.3005373002149554e-06,
+        "max_logit_drift": 8.58306884765625e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 7,
+        "mean_nll_change": 0.04794581068878695,
+        "max_abs_nll_change": 0.790867691689872,
+        "max_logit_drift": 9.986672401428223
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_04",
+      "target_length": 9,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.0714074142077074,
+      "artifact_sha256": "87c1f6d9c06c2b66665fdf3de731275d86f584293ea7dca502f5c57716678000",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 1.0,
+      "original_P_U_max_abs": 2.979989554899573e-14,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 3.1562700873017165e-08,
+      "installed_math_minimum_margin": 0.9999998125133942,
+      "installed_math_P_U_max_abs": 3.2492747548129586e-07,
+      "installed_update_energy": 0.07140741445965001,
+      "original_coordinate_equality_residual": 1.1950276664879247e-13,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 25,
+        "local_gram_sum_max_abs_difference": 1.0913936421275139e-11,
+        "local_gram_sum_relative_frobenius_difference": 2.9681954503225287e-16,
+        "reconstructed_update_frobenius_difference": 1.8556563486631243e-15,
+        "reconstructed_update_relative_difference": 1.8556563486631243e-15,
+        "reconstructed_equality_residual": 6.651210614809611e-14,
+        "saved_equality_residual": 1.1950276664879247e-13,
+        "equality_residual_threshold": 1.86062437732522e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 188.09861667061136,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 9,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": -8.825006270196667e-08,
+        "max_abs_nll_change": 9.361089503556741e-07,
+        "max_logit_drift": 6.67572021484375e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 3,
+        "mean_nll_change": 0.01785635685477288,
+        "max_abs_nll_change": 0.34048852930345674,
+        "max_logit_drift": 6.537130355834961
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_04",
+      "target_length": 9,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.029223307913518508,
+      "artifact_sha256": "35f8c4034c9e9be83ed4cb6cd76b0a1933c663c0c692faf81f30d8f53360a567",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999947,
+      "original_P_U_max_abs": 2.2295736303814014e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 2.985738934200947e-08,
+      "installed_math_minimum_margin": 0.9999995968719926,
+      "installed_math_P_U_max_abs": 3.452541546128396e-07,
+      "installed_update_energy": 0.02922330753802625,
+      "decoded_length": 9,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": -1.6902523380935008e-07,
+        "max_abs_nll_change": 1.782654781123938e-06,
+        "max_logit_drift": 5.7220458984375e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 4,
+        "mean_nll_change": 0.03613737676008055,
+        "max_abs_nll_change": 0.48968093219776954,
+        "max_logit_drift": 5.567309617996216
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_05",
+      "target_length": 17,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.05882790018120348,
+      "artifact_sha256": "db1ecb88f79289488ef34ce66ddd7a428b384852ad5d623b5b20b0e7a50fcf68",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999911,
+      "original_P_U_max_abs": 2.4766039209539018e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 4.3020565156462525e-08,
+      "installed_math_minimum_margin": 0.9999996617098557,
+      "installed_math_P_U_max_abs": 3.809091926321173e-07,
+      "installed_update_energy": 0.058827900359742565,
+      "decoded_length": 17,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": -2.9009658009115924e-07,
+        "max_abs_nll_change": 3.27195611404818e-06,
+        "max_logit_drift": 7.62939453125e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 10,
+        "mean_nll_change": 0.05954141748085384,
+        "max_abs_nll_change": 0.6128650322426026,
+        "max_logit_drift": 9.182914912700653
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_05",
+      "target_length": 17,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.19601736181831614,
+      "artifact_sha256": "5cbdec831ef90199e59f069e0b6864604303482f4523a903a562d0b43dee7700",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999893,
+      "original_P_U_max_abs": 1.0379902237012451e-13,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 4.4843706823066706e-08,
+      "installed_math_minimum_margin": 0.9999997715569897,
+      "installed_math_P_U_max_abs": 3.7740532943253413e-07,
+      "installed_update_energy": 0.19601736165372308,
+      "original_coordinate_equality_residual": 3.3345669924304915e-13,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 33,
+        "local_gram_sum_max_abs_difference": 1.0913936421275139e-11,
+        "local_gram_sum_relative_frobenius_difference": 3.100935860105064e-16,
+        "reconstructed_update_frobenius_difference": 8.961601776942781e-15,
+        "reconstructed_update_relative_difference": 8.961601776942781e-15,
+        "reconstructed_equality_residual": 1.8094311904071712e-13,
+        "saved_equality_residual": 3.3345669924304915e-13,
+        "equality_residual_threshold": 2.5479553575897586e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 632.4505954679552,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 17,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": -4.585132157286509e-07,
+        "max_abs_nll_change": 4.2683921357422605e-06,
+        "max_logit_drift": 6.67572021484375e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 10,
+        "mean_nll_change": 0.015057106027746042,
+        "max_abs_nll_change": 0.9367991314603543,
+        "max_logit_drift": 9.884874522686005
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_06",
+      "target_length": 33,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.5157831701053939,
+      "artifact_sha256": "19509add0c81ad94fdf2e8e4a87fe22a918fdc9fced0126ced89d43f5dfdfca9",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999893,
+      "original_P_U_max_abs": 1.6725219978733196e-13,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 6.430051337628832e-08,
+      "installed_math_minimum_margin": 0.9999995706301164,
+      "installed_math_P_U_max_abs": 4.3450999172300886e-07,
+      "installed_update_energy": 0.5157831694072339,
+      "original_coordinate_equality_residual": 8.848945368733301e-13,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 49,
+        "local_gram_sum_max_abs_difference": 1.0913936421275139e-11,
+        "local_gram_sum_relative_frobenius_difference": 3.0936494998737493e-16,
+        "reconstructed_update_frobenius_difference": 2.831975176603435e-14,
+        "reconstructed_update_relative_difference": 2.7883087453974854e-14,
+        "reconstructed_equality_residual": 4.81496172221241e-13,
+        "saved_equality_residual": 8.848945368733301e-13,
+        "equality_residual_threshold": 3.272514006351799e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 1361.3524977757686,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 33,
+      "target_passed": true,
+      "protection_passed": false,
+      "joint_boundary_passed": false,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": -1.6164755212155768e-07,
+        "max_abs_nll_change": 3.0828947252814487e-06,
+        "max_logit_drift": 1.1444091796875e-05
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 11,
+        "mean_nll_change": 0.05024396653750812,
+        "max_abs_nll_change": 0.6489710625483944,
+        "max_logit_drift": 9.34331625699997
+      },
+      "failure_details": [
+        "protection max logit drift 1.1444091796875e-05 > 1e-5"
+      ]
+    },
+    {
+      "case": "case_06",
+      "target_length": 33,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.10204103748539936,
+      "artifact_sha256": "6efb60d9a7521cb8a6ae6321814a4de7589f7c337997ad705b5f86cdcbfdf20e",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999893,
+      "original_P_U_max_abs": 3.0688219459425843e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 5.6434896454119445e-08,
+      "installed_math_minimum_margin": 0.9999995394276091,
+      "installed_math_P_U_max_abs": 4.7032122868495563e-07,
+      "installed_update_energy": 0.10204103708191473,
+      "decoded_length": 33,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": -8.739837054072552e-08,
+        "max_abs_nll_change": 2.829954638627896e-06,
+        "max_logit_drift": 9.059906005859375e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 7,
+        "mean_nll_change": 0.06652646449156044,
+        "max_abs_nll_change": 0.6253305790474464,
+        "max_logit_drift": 9.182914912700653
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_07",
+      "target_length": 9,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.028177550721906655,
+      "artifact_sha256": "28435ccc6ab88f0c2c9a90642f3774362581fcd7decc61d54c2123056b13bc25",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999947,
+      "original_P_U_max_abs": 2.1288081801581346e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 3.471328252862296e-08,
+      "installed_math_minimum_margin": 0.9999996074386015,
+      "installed_math_P_U_max_abs": 3.2646460604301986e-07,
+      "installed_update_energy": 0.02817755137578285,
+      "decoded_length": 9,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 6.435497379442268e-08,
+        "max_abs_nll_change": 7.65228200805268e-07,
+        "max_logit_drift": 7.62939453125e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 10,
+        "mean_nll_change": 0.11501066642614313,
+        "max_abs_nll_change": 4.022341122268452,
+        "max_logit_drift": 7.339817047119141
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_07",
+      "target_length": 9,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.06343225781372232,
+      "artifact_sha256": "d8ffbd55bb8ca48f9633314d2d0c2ff7180ed7d6c2cd793d24287da4e93f6ed2",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999929,
+      "original_P_U_max_abs": 3.1223427950304344e-14,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 3.452170270358053e-08,
+      "installed_math_minimum_margin": 0.9999998691223588,
+      "installed_math_P_U_max_abs": 3.74726048302243e-07,
+      "installed_update_energy": 0.06343225871350898,
+      "original_coordinate_equality_residual": 1.4011457718954454e-13,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 25,
+        "local_gram_sum_max_abs_difference": 1.2732925824820995e-11,
+        "local_gram_sum_relative_frobenius_difference": 3.279340035654351e-16,
+        "reconstructed_update_frobenius_difference": 2.3706323460095546e-15,
+        "reconstructed_update_relative_difference": 2.3706323460095546e-15,
+        "reconstructed_equality_residual": 7.501882341105147e-14,
+        "saved_equality_residual": 1.4011457718954454e-13,
+        "equality_residual_threshold": 1.7901043299802464e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 224.0414428910948,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 9,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 5.832055949284154e-09,
+        "max_abs_nll_change": 2.1024739638164647e-07,
+        "max_logit_drift": 7.62939453125e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 8,
+        "mean_nll_change": 0.022867123703784187,
+        "max_abs_nll_change": 0.9879844156230977,
+        "max_logit_drift": 4.626502513885498
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_08",
+      "target_length": 17,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.09401193552869211,
+      "artifact_sha256": "e877f9b98396a531d9ca56a79cf5cc4af7cc1a5d52c04ec5a40d4c6ab845380a",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999911,
+      "original_P_U_max_abs": 2.673147556609514e-14,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 4.48134336391297e-08,
+      "installed_math_minimum_margin": 0.9999997268206613,
+      "installed_math_P_U_max_abs": 5.572002738929438e-07,
+      "installed_update_energy": 0.09401193641598739,
+      "original_coordinate_equality_residual": 2.101814370917582e-13,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 33,
+        "local_gram_sum_max_abs_difference": 1.2732925824820995e-11,
+        "local_gram_sum_relative_frobenius_difference": 3.1961504968781294e-16,
+        "reconstructed_update_frobenius_difference": 5.234262552329502e-15,
+        "reconstructed_update_relative_difference": 5.234262552329502e-15,
+        "reconstructed_equality_residual": 1.0505338818125829e-13,
+        "saved_equality_residual": 2.101814370917582e-13,
+        "equality_residual_threshold": 1.8651428227840363e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 465.2425128300266,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 17,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 1.877088058321874e-07,
+        "max_abs_nll_change": 2.526738185792965e-06,
+        "max_logit_drift": 7.62939453125e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 14,
+        "mean_nll_change": 0.023237962268657403,
+        "max_abs_nll_change": 1.1470746667031353,
+        "max_logit_drift": 6.092649817466736
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_08",
+      "target_length": 17,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.02955432454239184,
+      "artifact_sha256": "60fe889184e768e78b33ea9e50cdd8954708626c701e998ecd108c0836cee330",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999947,
+      "original_P_U_max_abs": 1.4633741816879564e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 4.427695900936402e-08,
+      "installed_math_minimum_margin": 0.9999997453771048,
+      "installed_math_P_U_max_abs": 3.645836561261273e-07,
+      "installed_update_energy": 0.02955432522367952,
+      "decoded_length": 17,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 1.363024377809552e-07,
+        "max_abs_nll_change": 4.1114757394211665e-06,
+        "max_logit_drift": 7.62939453125e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 21,
+        "mean_nll_change": 0.09594657689078412,
+        "max_abs_nll_change": 2.211254245474281,
+        "max_logit_drift": 6.262407302856445
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_09",
+      "target_length": 33,
+      "method": "margin_qp",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.08995568196359385,
+      "artifact_sha256": "c1f1d8a276dae9bd2f210e8940a1cce41a6fbd4bcf878a47f0e6f700e0c01925",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999964,
+      "original_P_U_max_abs": 2.5781055780523628e-15,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 5.649085548519903e-08,
+      "installed_math_minimum_margin": 0.9999994958892628,
+      "installed_math_P_U_max_abs": 3.7357292724526925e-07,
+      "installed_update_energy": 0.08995568152786351,
+      "decoded_length": 33,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": -1.4899604772189434e-08,
+        "max_abs_nll_change": 3.2937623757334222e-06,
+        "max_logit_drift": 6.67572021484375e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 20,
+        "mean_nll_change": 0.14869010137636682,
+        "max_abs_nll_change": 2.4257775098020726,
+        "max_logit_drift": 10.4573814868927
+      },
+      "failure_details": []
+    },
+    {
+      "case": "case_09",
+      "target_length": 33,
+      "method": "equalities",
+      "solver_status": "solved",
+      "solver_accepted": true,
+      "evaluated": true,
+      "energy": 0.37192793942122954,
+      "artifact_sha256": "832a3efe76316b41e6bfd3c636cc3fa4d9eb893d57ff805aaec16e182f4a02f4",
+      "reconstructed_parent_teacher_exact": false,
+      "original_coordinate_minimum_margin": 0.9999999999999929,
+      "original_P_U_max_abs": 8.464572106386146e-14,
+      "installed_word_mismatch_count": 0,
+      "installation_error_frobenius": 6.12954715793683e-08,
+      "installed_math_minimum_margin": 0.9999996081353224,
+      "installed_math_P_U_max_abs": 4.9445321437247e-07,
+      "installed_update_energy": 0.37192793886622155,
+      "original_coordinate_equality_residual": 9.771271917899882e-13,
+      "offline_parameter_owner_gram": {
+        "original_parameter_columns": 128,
+        "column_ranges": [
+          [
+            0,
+            64
+          ],
+          [
+            64,
+            128
+          ]
+        ],
+        "gram_dimension": 49,
+        "local_gram_sum_max_abs_difference": 1.4551915228366852e-11,
+        "local_gram_sum_relative_frobenius_difference": 3.1029297383039204e-16,
+        "reconstructed_update_frobenius_difference": 4.2641506096293874e-14,
+        "reconstructed_update_relative_difference": 4.2641506096293874e-14,
+        "reconstructed_equality_residual": 5.267097491442802e-13,
+        "saved_equality_residual": 9.771271917899882e-13,
+        "equality_residual_threshold": 2.715310820836117e-07,
+        "reconstructed_residual_passed": true,
+        "summed_gram_condition": 3485.317341700189,
+        "new_physical_owner_jobs": 0,
+        "new_model_forwards": 0,
+        "claim": "offline equality Gram and pullback equivalence only; no physical execution or speedup"
+      },
+      "decoded_length": 33,
+      "target_passed": true,
+      "protection_passed": true,
+      "joint_boundary_passed": true,
+      "protection": {
+        "rows": 16,
+        "top1_changes": 0,
+        "mean_nll_change": 3.285310929967977e-07,
+        "max_abs_nll_change": 4.938984709212946e-06,
+        "max_logit_drift": 9.5367431640625e-06
+      },
+      "retention": {
+        "rows": 64,
+        "top1_changes": 16,
+        "mean_nll_change": 0.09035285572606397,
+        "max_abs_nll_change": 0.7613088891299427,
+        "max_logit_drift": 9.529785871505737
+      },
+      "failure_details": []
+    }
+  ],
+  "energy_comparisons": [
+    {
+      "case": "case_00",
+      "equality_energy": 0.028755541040851287,
+      "qp_energy": 0.022436857568731684,
+      "relative_energy_reduction": 0.21973794418067194,
+      "dominance_passed": true
+    },
+    {
+      "case": "case_01",
+      "equality_energy": 0.08292669954099402,
+      "qp_energy": 0.02334092744509024,
+      "relative_energy_reduction": 0.7185354346153391,
+      "dominance_passed": true
+    },
+    {
+      "case": "case_02",
+      "equality_energy": 0.06891764003463632,
+      "qp_energy": 0.02232333355828508,
+      "relative_energy_reduction": 0.6760867965434406,
+      "dominance_passed": true
+    },
+    {
+      "case": "case_03",
+      "equality_energy": 0.29792957229617223,
+      "qp_energy": 0.057112039080766654,
+      "relative_energy_reduction": 0.8083035576475386,
+      "dominance_passed": true
+    },
+    {
+      "case": "case_04",
+      "equality_energy": 0.0714074142077074,
+      "qp_energy": 0.029223307913518508,
+      "relative_energy_reduction": 0.590752469645312,
+      "dominance_passed": true
+    },
+    {
+      "case": "case_05",
+      "equality_energy": 0.19601736181831614,
+      "qp_energy": 0.05882790018120348,
+      "relative_energy_reduction": 0.6998842366028287,
+      "dominance_passed": true
+    },
+    {
+      "case": "case_06",
+      "equality_energy": 0.5157831701053939,
+      "qp_energy": 0.10204103748539936,
+      "relative_energy_reduction": 0.8021629176761457,
+      "dominance_passed": true
+    },
+    {
+      "case": "case_07",
+      "equality_energy": 0.06343225781372232,
+      "qp_energy": 0.028177550721906655,
+      "relative_energy_reduction": 0.5557851526481374,
+      "dominance_passed": true
+    },
+    {
+      "case": "case_08",
+      "equality_energy": 0.09401193552869211,
+      "qp_energy": 0.02955432454239184,
+      "relative_energy_reduction": 0.6856322085468396,
+      "dominance_passed": true
+    },
+    {
+      "case": "case_09",
+      "equality_energy": 0.37192793942122954,
+      "qp_energy": 0.08995568196359385,
+      "relative_energy_reduction": 0.7581367990165592,
+      "dominance_passed": true
+    }
+  ],
+  "review_script_sha256": "ea43a77e269e94a7637368a36d15eb1c6b2b59d46722d37d474555f22ab3dc1f",
+  "returncode": 0,
+  "run_complete": true,
+  "source_commit": "e5984372427ee36858128f6630cf3dbca9624d33",
+  "source_freeze_sha256": "e1f41611967213d22ebd6ff93619af3405f19f1af8ffc6c283b0495f3eb254f6",
+  "execution_receipt_sha256": "7c006194e67b0e65ad2e74d665b96a29370ead9515d0b326132a9c823e976d3b",
+  "results_sha256": "494bb4cdeed5875c78629d0592f566928a45914eaaeda9644bef7cee93bcd7d0",
+  "outer_wall_seconds": 954.5337237399981,
+  "scientific_wall_seconds": 920.4430488709986,
+  "scientific_execution_complete": true,
+  "registered_cases": 10,
+  "recorded_cases": 10,
+  "verified_model_counts": {
+    "backbone_calls": 473,
+    "head_calls": 463,
+    "design_f64_full_head_products": 10,
+    "prompts": 2048,
+    "input_tokens": 266515
+  },
+  "method_summary": {
+    "equalities": {
+      "registered_cases": 10,
+      "recorded_cases": 10,
+      "solver_accepted": 10,
+      "actual_evaluated_cases": 10,
+      "independently_verified_evaluated_cases": 10,
+      "actual_target_passed": 10,
+      "hard_protection_passed": 9,
+      "joint_boundary_passed": 9
+    },
+    "margin_qp": {
+      "registered_cases": 10,
+      "recorded_cases": 10,
+      "solver_accepted": 10,
+      "actual_evaluated_cases": 10,
+      "independently_verified_evaluated_cases": 10,
+      "actual_target_passed": 10,
+      "hard_protection_passed": 9,
+      "joint_boundary_passed": 9
+    }
+  },
+  "offline_review_wall_seconds": 10.96983807200013
+}

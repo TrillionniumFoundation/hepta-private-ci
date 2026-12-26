@@ -289,6 +289,22 @@ impl AuthBusAuthorityHost {
         self.finish(result).await
     }
 
+    /// Claim the first dispatch atomically. Unlike recording an existing
+    /// attempt, a repeated call never permits the external effect again.
+    pub async fn claim_dispatch_attempt(
+        &self,
+        reservation_id: &StableId,
+        expected_revision: u64,
+        dispatch_digest: Digest32,
+        time: TrustedTimeSample,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        let result = self
+            .store
+            .claim_dispatch_attempt(reservation_id, expected_revision, dispatch_digest, time)
+            .await;
+        self.finish(result).await
+    }
+
     pub async fn mark_indeterminate(
         &self,
         reservation_id: &StableId,
@@ -362,6 +378,15 @@ impl AuthBusAuthorityHost {
         reservation_id: &StableId,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
         self.store.reservation(reservation_id).await
+    }
+
+    /// Recover existing reservation evidence by operation ID without reserving
+    /// quota or granting permission to dispatch.
+    pub async fn reservation_by_operation(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        self.store.reservation_by_operation(operation_id).await
     }
 }
 

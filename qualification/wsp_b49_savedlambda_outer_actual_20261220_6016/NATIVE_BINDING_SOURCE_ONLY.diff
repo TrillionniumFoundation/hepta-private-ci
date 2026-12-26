@@ -1,0 +1,27 @@
+--- /workspace/scratch/601614ff46a5/research_resume21/b49_savedlambda_outer_preparation_v1/savedlambda_outer.initial_reviewed_before_native_binding.py
++++ /workspace/scratch/601614ff46a5/research_resume21/b49_savedlambda_outer_preparation_v1/savedlambda_outer.py
+@@ -15,7 +15,8 @@
+ EVIDENCE_ROLES={"ROOT_DUAL_REVIEW","RAW_DUAL_REVIEW","GEOMETRY","QP_RESULT",
+ "CONTINUATION_RESULT","CONTINUATION_PROTOCOL","FIRST_PREFIX_RESULT","PREFIX_BOUNDS",
+ "INNER_SUMMARY","SELECTION","POINTWISE_SUMMARY","PROTECTED_SOURCE","QP_SOURCE",
+-"CONTINUATION_SOURCE","ROOT_DUAL_SOURCE","NATIVE_METHOD","ROOT_NATIVE_REVIEW","ROOT_DUAL_METHOD"}
++"CONTINUATION_SOURCE","ROOT_DUAL_SOURCE","NATIVE_METHOD","ROOT_NATIVE_REVIEW","ROOT_DUAL_METHOD",
++"NATIVE_HIA_SOURCE","NATIVE_CONSTANTS","NATIVE_BOUND_RESULT","NATIVE_PROFILE","NATIVE_QUALIFICATION"}
+ TOTAL_OUTPUT=0;DENIALS=[]
+ def need(x,m):
+  if not x:raise ValueError(m)
+@@ -122,6 +123,14 @@
+  need(mu==F(1,65536) and eta==F(1,2),"original logit MU/ETA")
+  need(point["all2271_pointwise_reference_p_intervals_nonempty"] is True
+  and point["all_identical_H_group_intersections_nonempty"] is True,"original pointwise/alias preflight")
++ native_profile=json.loads(blobs["NATIVE_PROFILE"])
++ native_qualification=json.loads(blobs["NATIVE_QUALIFICATION"])
++ native_bounds=json.loads(blobs["NATIVE_BOUND_RESULT"])
++ need(native_bounds["passed"] is True and native_qualification["passed"] is True,"retained native proof/qualification")
++ need(native_profile["source_sha256"]==sha(blobs["NATIVE_HIA_SOURCE"])
++ and native_profile["kernel_sha256"]==native_qualification["kernel_sha256"]==p["native_contract"]["kernel_sha256"],"specified native source/kernel identity")
++ need(native_profile["probability_absolute_bound"]=="2^-47 relative to ideal sigmoid at this native clipped logit"
++ and native_profile["terminal_absolute_bound"]=="2^-46 relative to ideal terminal at this native clipped logit","native theorem reference object")
+  root_inputs={(x["bytes"],x["sha256"]) for x in root["inputs"]}
+  for role in ("RAW_DUAL_REVIEW","GEOMETRY","QP_RESULT","CONTINUATION_PROTOCOL"):
+   need((len(blobs[role]),sha(blobs[role])) in root_inputs,"root provenance "+role)

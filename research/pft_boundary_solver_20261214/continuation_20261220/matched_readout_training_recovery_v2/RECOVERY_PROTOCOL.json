@@ -1,0 +1,92 @@
+{
+  "schema": "pft.matched-readout-recovery-protocol.v2",
+  "registration_date": "2026-12-20",
+  "status": "source_and_synthetic_checks_before_publication_and_actual_preparation",
+  "original_attempt_source_commit": "008349530d02e99a8f70564d1c396d662fef3b96",
+  "original_attempt_source_freeze_sha256": "3d409636145fe5744d4654df668b7187b2406bb9e8dd0370e6e46e1dea17acb8",
+  "interrupted_attempt_record": "INTERRUPTED_ATTEMPT.json",
+  "original_terminal_status": "unavailable_after_executor_key_change",
+  "last_observed_original_records": 19,
+  "registered_new_workers": 27,
+  "resume_or_selective_completion_of_original": false,
+  "independent_confirmation": false,
+  "disclosure": "Same previously exposed cases and fixed scientific protocol; this separately registered recovery repeats the full 27-worker plan after executor loss, preserves the original incomplete status, and must not be pooled with unavailable original results.",
+  "source_preservation": {
+    "byte_identical": [
+      "matched_readout.py",
+      "run_registered_arrays.py",
+      "run_registered_study.py",
+      "PROTOCOL.json",
+      "check_synthetic.py",
+      "check_independent_review.py",
+      "SOURCE_REFERENCES.json",
+      "THEORY_ZH.md",
+      "README_ZH.md"
+    ],
+    "changes": "Only preparer storage location and original receipt identity separation, three corresponding synthetic fixture path lines, and a strict recovery outer gate. No solver, optimizer, data, arm, trial budget, quality threshold, ordering, repetition or timing definition is changed."
+  },
+  "historical_upstream_commit": "1613f69c3ae2d9f19f5a4d955e30f4aef9058893",
+  "historical_upstream_source_freeze_sha256": "5b036b6c7645312945e09a40f89ab4b33286df60896888d80346f2264fc02688",
+  "historical_identity": {
+    "upstream": "/workspace/scratch/4864fb75520e/repo/research/pft_boundary_solver_20261214/continuation_20261220/probability_resume_v2",
+    "model": "/workspace/scratch/4864fb75520e/model_cache/pythia-14m",
+    "receipt_strings_must_remain_original": true
+  },
+  "execution_mapping": {
+    "source": "A genuine Git checkout of the published new commit at research/pft_boundary_solver_20261214/continuation_20261220/matched_readout_training_recovery_v2",
+    "upstream": "SOURCE.parent/probability_resume_v2; pinned bytes unchanged",
+    "model": "Explicit --model storage argument; all six original model hashes verified before and after preparation",
+    "git_show_checks": "Both new source freeze and original upstream commit objects must be real and locally available; no bypass or reconstructed mutable receipts."
+  },
+  "prepared_archive_sha256": {
+    "case_01": "e48a015e9e215971e58c0891df68315fabec7d0b92651ee7632ab09fd53f6f05",
+    "case_02": "eafa07ebf3ad29f28992310c158c39a22a9da73fbc7a6bdd31bff3c856b33bb5",
+    "case_03": "59931c62702afa78224b23fd222dfe942c95b018daaf6294ed8b7e3536b7063a"
+  },
+  "input_preparation": {
+    "source_publication_required_before_reading_actual_arrays": true,
+    "allowed_candidate_members": [
+      "hidden",
+      "protection_hidden",
+      "logodds_boundary",
+      "targets",
+      "writable"
+    ],
+    "forbidden_candidate_members": [
+      "update",
+      "parent_rows",
+      "installed_rows"
+    ],
+    "old_update_as_warm_start": false,
+    "prepared_archive_sha_mismatch": "Stop and report; do not alter expected values, silently substitute arrays, or launch workers.",
+    "manifest_sha_expected_to_change": "Yes: source registration commit, source freeze and actual storage paths change; immutable array archive identities do not."
+  },
+  "execution": {
+    "host": "rog",
+    "cpu_only": true,
+    "sequential_scientific_jobs": true,
+    "no_concurrent_scientific_model_or_training_job_in_this_task": true,
+    "preferred_python": "Isolated Python 3.12 environment on ROG; exact patch/platform recorded, not assumed identical to original primary.",
+    "numpy": "2.3.5",
+    "torch": "2.10.0+cpu",
+    "torch_lbfgs_source_sha256": "dcc45934c2407d4b186db383ba8d329961fb8237c30cb1ec56ffff6d96c24651",
+    "per_worker_wall_seconds": 120,
+    "full_controller_wall_seconds": 3600,
+    "outer_driver": "run_recovery_study.py",
+    "no_auto_retry_or_replacement": true
+  },
+  "publication_and_claims": {
+    "publish_before_actual_preparation": true,
+    "archive_all_registered_results": true,
+    "derive_ratios_only_when_original_six_records_for_pair_pass": true,
+    "conditional_readout_only": true,
+    "full_pipeline_training_speedup": null,
+    "model_calls": 0,
+    "new_hia_implementation": false
+  },
+  "creation_scope": {
+    "actual_saved_candidate_npz_members_opened": 0,
+    "actual_model_loads": 0,
+    "actual_registered_workers_started": 0
+  }
+}

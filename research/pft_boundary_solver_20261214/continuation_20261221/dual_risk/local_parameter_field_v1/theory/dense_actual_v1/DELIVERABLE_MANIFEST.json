@@ -1,0 +1,65 @@
+{
+  "schema": "pft.fixed-dense-field.actual-preexecution-deliverables.v1",
+  "files": [
+    {
+      "path": "run.py",
+      "bytes": 26447,
+      "sha256": "a09d881673e318227441379f990375317d7398f3bf7035b5a80274d43d8e9c73"
+    },
+    {
+      "path": "dense_data.py",
+      "bytes": 4473,
+      "sha256": "dd3e69aced99d56c5fea1f1352fe1f3df3956d59ff889ad95269f7321baeb035"
+    },
+    {
+      "path": "dense_observations.py",
+      "bytes": 2666,
+      "sha256": "9712fea145dd2d672d8e014bde374b6d9ff99c2d8acdf3fcb435eab16de1f329"
+    },
+    {
+      "path": "prepare_checks.py",
+      "bytes": 3186,
+      "sha256": "efa30567f4612d6a54f91e18c6e8d874b52f877dd574ddcb73ffefa5ab7ea0a4"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 4487,
+      "sha256": "5efdc17c2b24b018df55571fdc714054e94422689e8dcf0bc4d2fc9741c1722e"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 4129,
+      "sha256": "7db1072ce80d759f3475d0da1ca908f8dd4191e9e5b3d99c7b0b884e31b63212"
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 3104,
+      "sha256": "2e871024b4d64e62014826e27a2dd9b3f2d08c5ffb255006d5395d32a47f6eb7"
+    },
+    {
+      "path": "PREPARATION_CHECKS.json",
+      "bytes": 713,
+      "sha256": "7e940c0d4de49e9555248597f135d7f0d93495be74dba28f0bbe905a3d6f77e2"
+    },
+    {
+      "path": "PREPARATION_EXECUTION.json",
+      "bytes": 2016,
+      "sha256": "b2a91832da750b8efa843a6870295b4b1a01470da799028068763b7cd83b8587"
+    }
+  ],
+  "source_manifest_sha256": "2e871024b4d64e62014826e27a2dd9b3f2d08c5ffb255006d5395d32a47f6eb7",
+  "preparation_passed": true,
+  "preparation_fixture_runs": 1,
+  "actual_model_runs": 0,
+  "future_draws": 0,
+  "review_fix": "run.py retains returned pending observations until archival succeeds; no numerical, sampling, quality-gate or model-count changes.",
+  "unchanged_tested_sources": {
+    "dense_observations.py": "9712fea145dd2d672d8e014bde374b6d9ff99c2d8acdf3fcb435eab16de1f329",
+    "prepare_checks.py": "efa30567f4612d6a54f91e18c6e8d874b52f877dd574ddcb73ffefa5ab7ea0a4"
+  },
+  "independent_review": {
+    "family_relative_path": "audit/dense_actual_source_review_v1/REVIEW_MANIFEST.json",
+    "sha256": "c734b56e2cf7d838832df302f78e240cb1d55b507cbebc26abb37767fbf7c592"
+  },
+  "not_authorized_by_readiness": "Actual invocation and first future sample require root publication/readback and separate GO; no new 5391 draw is authorized here."
+}

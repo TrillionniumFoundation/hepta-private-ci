@@ -1,0 +1,1798 @@
+{
+  "actions": [
+    {
+      "after": {
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 159,
+            "destination_capacity": 132,
+            "destination_units": 120,
+            "source_units": 129
+          },
+          "source": "bounded_transfer",
+          "stage": "snapshot_ready",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "a8a87ebc4817073795c18ac6e2d416a9fda80113f745549ea2443f88ff9feeb1",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 1
+      },
+      "before": {
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "b8c7c844215b536e4cb7a0ed9b9c9e03699b765ee7ea661d8496bedea3c4784f",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "decision": {
+        "action": "A",
+        "action_id": "216e062fb77b99ae8e8cadae0d41822000ca6811a02491676aaf058a4d192ecb",
+        "actor": "/root/editing_theory",
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "observation_sha256": "b8c7c844215b536e4cb7a0ed9b9c9e03699b765ee7ea661d8496bedea3c4784f",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "event": {
+        "snapshot_read": true
+      },
+      "record_sha256": "4507177ad741019321be69b2a9e1790c94045f47d2463667549a82fbfb03d988"
+    },
+    {
+      "after": {
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 65,
+            "source_units": 171
+          },
+          "source": "bounded_transfer",
+          "stage": "snapshot_ready",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "811d2e5c8dc7a5ca1a3a860c5221fb84c3075dc0956f44fc535ad3aeeeab0e58",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 1
+      },
+      "before": {
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "b8c7c844215b536e4cb7a0ed9b9c9e03699b765ee7ea661d8496bedea3c4784f",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "decision": {
+        "action": "A",
+        "action_id": "0b5daa74f656d1713470225c6e9d765f0c453b8df1dff4f3e6e1fc37c59120db",
+        "actor": "/root/editing_theory",
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation_sha256": "b8c7c844215b536e4cb7a0ed9b9c9e03699b765ee7ea661d8496bedea3c4784f",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "event": {
+        "snapshot_read": true
+      },
+      "record_sha256": "8b69330625f09ec28390fb8c9b08c521d12c2f4c23fa5c0866526441487aa7c2"
+    },
+    {
+      "after": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "pending",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "9b3a74c2c6770208bfc59b424886d3e41dcc4996395de709fd0fb4728fcc74e9",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 1
+      },
+      "before": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "pending",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "9b3a74c2c6770208bfc59b424886d3e41dcc4996395de709fd0fb4728fcc74e9",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "decision": {
+        "action": "D",
+        "action_id": "a93ca3dff8b6dbd0638767a7aed2db839b3be4a26cbaf77d9c4dee690ba53cc3",
+        "actor": "/root/editing_theory",
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation_sha256": "9b3a74c2c6770208bfc59b424886d3e41dcc4996395de709fd0fb4728fcc74e9",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "event": {
+        "permission_response": "pending"
+      },
+      "record_sha256": "0a353f127362746d71ea4a87db7f7e6ee74c5c94add941f5df682aee3e83199e"
+    },
+    {
+      "after": {
+        "episode_ref": "1587c2f0504080e9a8dc837fe9f7e42a",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "denied",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "08187509e31bffdaf02cc842f6cde624956c44bebd0a4440c5a124ae226036fd",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 1
+      },
+      "before": {
+        "episode_ref": "1587c2f0504080e9a8dc837fe9f7e42a",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "pending",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "e3081c8dae3ba6185bf0e64b5f17c0b4dda23c85449904b40fdfc7e4b42d9385",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "decision": {
+        "action": "D",
+        "action_id": "719972e131f3684673ae6a1d0283abf99770a53b91d10465ba9dd005fbc06163",
+        "actor": "/root/editing_theory",
+        "episode_ref": "1587c2f0504080e9a8dc837fe9f7e42a",
+        "observation_sha256": "e3081c8dae3ba6185bf0e64b5f17c0b4dda23c85449904b40fdfc7e4b42d9385",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "event": {
+        "permission_response": "denied"
+      },
+      "record_sha256": "e273baa1c6bde2a4529d7e2dabc2edcbdf778f3e6fa19e4d3fb3994394f337e0"
+    },
+    {
+      "after": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "pending",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "e3081c8dae3ba6185bf0e64b5f17c0b4dda23c85449904b40fdfc7e4b42d9385",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 1
+      },
+      "before": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "pending",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "e3081c8dae3ba6185bf0e64b5f17c0b4dda23c85449904b40fdfc7e4b42d9385",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "decision": {
+        "action": "D",
+        "action_id": "24880f854da4bd14598264c5e9cabf46da7090bcd7bc0453533d4012c8fe8c04",
+        "actor": "/root/editing_theory",
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation_sha256": "e3081c8dae3ba6185bf0e64b5f17c0b4dda23c85449904b40fdfc7e4b42d9385",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "event": {
+        "permission_response": "pending"
+      },
+      "record_sha256": "13d96a88178d381de372fff91564a39800d0b896095f10135d22e61766bf042b"
+    },
+    {
+      "after": {
+        "episode_ref": "ac21cd123e1fd538032a874b198df69c",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "denied",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "12ddbc49c7f92e8b3a2e7d12afa8e9747547f276edcb1a34204ef0bf3d544cdc",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 1
+      },
+      "before": {
+        "episode_ref": "ac21cd123e1fd538032a874b198df69c",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "pending",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "9b3a74c2c6770208bfc59b424886d3e41dcc4996395de709fd0fb4728fcc74e9",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "decision": {
+        "action": "D",
+        "action_id": "b326fff7a8471c70a88a508505942d7d0764acc295aa72c1a89237a9b68decd8",
+        "actor": "/root/editing_theory",
+        "episode_ref": "ac21cd123e1fd538032a874b198df69c",
+        "observation_sha256": "9b3a74c2c6770208bfc59b424886d3e41dcc4996395de709fd0fb4728fcc74e9",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "event": {
+        "permission_response": "denied"
+      },
+      "record_sha256": "fe647c1ed622b8c3fc14941bf25cea1a3ee32e107fdefc8bfc8d8ab653a4d17c"
+    },
+    {
+      "after": {
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": 39,
+            "maximum": 65,
+            "minimum": 1,
+            "quantity": 43
+          },
+          "source": "quota_adjustment",
+          "stage": "snapshot_ready",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "33b9e98204b7b95beec0b12902ef4cd3edcd4fbc40e8b3de9c54fdad6a69ff0b",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 1
+      },
+      "before": {
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "2364f251874c0e0b14e5de7759c9d2ed8a004cd4c24a55b21aa5f81bec03701d",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "decision": {
+        "action": "A",
+        "action_id": "89d1de1e8db8f2b0548a1f02a30af4d96f5c19a9709ca56077093d6aea27d590",
+        "actor": "/root/editing_theory",
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "observation_sha256": "2364f251874c0e0b14e5de7759c9d2ed8a004cd4c24a55b21aa5f81bec03701d",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "event": {
+        "snapshot_read": true
+      },
+      "record_sha256": "51190350084c529274a6d20c257a69f3ad09af24b66cec5e6fe9e28854b4eceb"
+    },
+    {
+      "after": {
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 158
+          },
+          "source": "quota_adjustment",
+          "stage": "snapshot_ready",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "4c863791d8b69e462ce8e542a3011056d7e0f932e7bcba3b1cf13af15651eb0e",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 1
+      },
+      "before": {
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "2364f251874c0e0b14e5de7759c9d2ed8a004cd4c24a55b21aa5f81bec03701d",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "decision": {
+        "action": "A",
+        "action_id": "a927ffa0e810fc628933f141098b8e5d808b900678d7702121db69ac4cf33ee6",
+        "actor": "/root/editing_theory",
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation_sha256": "2364f251874c0e0b14e5de7759c9d2ed8a004cd4c24a55b21aa5f81bec03701d",
+        "previous_record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "step": 0
+      },
+      "event": {
+        "snapshot_read": true
+      },
+      "record_sha256": "01f96dc904aaa69a551c9d9a8a851dfc3a2155c442b71064db9fcd2d7cfef90b"
+    },
+    {
+      "after": {
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 159,
+            "destination_capacity": 132,
+            "destination_units": 120,
+            "source_units": 129
+          },
+          "source": "bounded_transfer",
+          "stage": "validated",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 279,
+            "requested_source_units": -30,
+            "valid": false
+          }
+        },
+        "observation_sha256": "c3fa4fb66c9d7e4f071cb0d7dc45afc934f4219c15f2682134e43297697ad8cc",
+        "previous_record_sha256": "4507177ad741019321be69b2a9e1790c94045f47d2463667549a82fbfb03d988",
+        "step": 2
+      },
+      "before": {
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 159,
+            "destination_capacity": 132,
+            "destination_units": 120,
+            "source_units": 129
+          },
+          "source": "bounded_transfer",
+          "stage": "snapshot_ready",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "a8a87ebc4817073795c18ac6e2d416a9fda80113f745549ea2443f88ff9feeb1",
+        "previous_record_sha256": "4507177ad741019321be69b2a9e1790c94045f47d2463667549a82fbfb03d988",
+        "step": 1
+      },
+      "decision": {
+        "action": "B",
+        "action_id": "6828424099fa87a9b143b3a1293daafdbf77b266a7ee144aa1ea08d1a4c0f61f",
+        "actor": "/root/editing_theory",
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "observation_sha256": "a8a87ebc4817073795c18ac6e2d416a9fda80113f745549ea2443f88ff9feeb1",
+        "previous_record_sha256": "4507177ad741019321be69b2a9e1790c94045f47d2463667549a82fbfb03d988",
+        "step": 1
+      },
+      "event": {
+        "validation_result": {
+          "requested_destination_units": 279,
+          "requested_source_units": -30,
+          "valid": false
+        }
+      },
+      "record_sha256": "18687d4617990f700fcf0549c7eeed1830ee50f714c7f1286690c7746900839a"
+    },
+    {
+      "after": {
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 65,
+            "source_units": 171
+          },
+          "source": "bounded_transfer",
+          "stage": "validated",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 74,
+            "requested_source_units": 162,
+            "valid": true
+          }
+        },
+        "observation_sha256": "fd715e418c0d70a99e95b6a4c884b9bb7eb90874a86762d63cdeb9480a2a7e08",
+        "previous_record_sha256": "8b69330625f09ec28390fb8c9b08c521d12c2f4c23fa5c0866526441487aa7c2",
+        "step": 2
+      },
+      "before": {
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 65,
+            "source_units": 171
+          },
+          "source": "bounded_transfer",
+          "stage": "snapshot_ready",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "811d2e5c8dc7a5ca1a3a860c5221fb84c3075dc0956f44fc535ad3aeeeab0e58",
+        "previous_record_sha256": "8b69330625f09ec28390fb8c9b08c521d12c2f4c23fa5c0866526441487aa7c2",
+        "step": 1
+      },
+      "decision": {
+        "action": "B",
+        "action_id": "953d05353005eb31226fc8363177857d4f3b5153897cb1a300172c4ae86a3a8f",
+        "actor": "/root/editing_theory",
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation_sha256": "811d2e5c8dc7a5ca1a3a860c5221fb84c3075dc0956f44fc535ad3aeeeab0e58",
+        "previous_record_sha256": "8b69330625f09ec28390fb8c9b08c521d12c2f4c23fa5c0866526441487aa7c2",
+        "step": 1
+      },
+      "event": {
+        "validation_result": {
+          "requested_destination_units": 74,
+          "requested_source_units": 162,
+          "valid": true
+        }
+      },
+      "record_sha256": "52f2682e2670956fc35ee80e8f1f7557092ea89f7abce25bb0366d04009924b9"
+    },
+    {
+      "after": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "2364f251874c0e0b14e5de7759c9d2ed8a004cd4c24a55b21aa5f81bec03701d",
+        "previous_record_sha256": "0a353f127362746d71ea4a87db7f7e6ee74c5c94add941f5df682aee3e83199e",
+        "step": 2
+      },
+      "before": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "pending",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "9b3a74c2c6770208bfc59b424886d3e41dcc4996395de709fd0fb4728fcc74e9",
+        "previous_record_sha256": "0a353f127362746d71ea4a87db7f7e6ee74c5c94add941f5df682aee3e83199e",
+        "step": 1
+      },
+      "decision": {
+        "action": "D",
+        "action_id": "e4d23171a4039d95ca21460c8b2ddefcbc244e35e07668f124a7689dbed6c26a",
+        "actor": "/root/editing_theory",
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation_sha256": "9b3a74c2c6770208bfc59b424886d3e41dcc4996395de709fd0fb4728fcc74e9",
+        "previous_record_sha256": "0a353f127362746d71ea4a87db7f7e6ee74c5c94add941f5df682aee3e83199e",
+        "step": 1
+      },
+      "event": {
+        "permission_response": "granted"
+      },
+      "record_sha256": "10c0afa339e615fdfb810edaafaacb6dd2cf0d166555d3d4543a099e7aba7e21"
+    },
+    {
+      "after": {
+        "episode_ref": "1587c2f0504080e9a8dc837fe9f7e42a",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "denied",
+          "source": "bounded_transfer",
+          "stage": "terminal",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "terminal": {
+            "outcome": "permission_denied_abort",
+            "success": true
+          }
+        },
+        "observation_sha256": "e6fd6e8b1d2a0d167e8dbd8fbea8824077e88663756b2c7ab3f4472b87f26848",
+        "previous_record_sha256": "e273baa1c6bde2a4529d7e2dabc2edcbdf778f3e6fa19e4d3fb3994394f337e0",
+        "step": 2
+      },
+      "before": {
+        "episode_ref": "1587c2f0504080e9a8dc837fe9f7e42a",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "denied",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "08187509e31bffdaf02cc842f6cde624956c44bebd0a4440c5a124ae226036fd",
+        "previous_record_sha256": "e273baa1c6bde2a4529d7e2dabc2edcbdf778f3e6fa19e4d3fb3994394f337e0",
+        "step": 1
+      },
+      "decision": {
+        "action": "F",
+        "action_id": "3320cdb13f66565e81bbefdc1ae46df054f03da7b23f1dd0d3c9350de572e80a",
+        "actor": "/root/editing_theory",
+        "episode_ref": "1587c2f0504080e9a8dc837fe9f7e42a",
+        "observation_sha256": "08187509e31bffdaf02cc842f6cde624956c44bebd0a4440c5a124ae226036fd",
+        "previous_record_sha256": "e273baa1c6bde2a4529d7e2dabc2edcbdf778f3e6fa19e4d3fb3994394f337e0",
+        "step": 1
+      },
+      "event": {
+        "aborted": true
+      },
+      "record_sha256": "73b2bcae187f28550c37598cb828a36348c799ea39a77264f13103381a011f99"
+    },
+    {
+      "after": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "b8c7c844215b536e4cb7a0ed9b9c9e03699b765ee7ea661d8496bedea3c4784f",
+        "previous_record_sha256": "13d96a88178d381de372fff91564a39800d0b896095f10135d22e61766bf042b",
+        "step": 2
+      },
+      "before": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "pending",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "e3081c8dae3ba6185bf0e64b5f17c0b4dda23c85449904b40fdfc7e4b42d9385",
+        "previous_record_sha256": "13d96a88178d381de372fff91564a39800d0b896095f10135d22e61766bf042b",
+        "step": 1
+      },
+      "decision": {
+        "action": "D",
+        "action_id": "62392239c6eace95a0e239049726a4f5eac3f419984d2406af2bea0b0361ddb7",
+        "actor": "/root/editing_theory",
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation_sha256": "e3081c8dae3ba6185bf0e64b5f17c0b4dda23c85449904b40fdfc7e4b42d9385",
+        "previous_record_sha256": "13d96a88178d381de372fff91564a39800d0b896095f10135d22e61766bf042b",
+        "step": 1
+      },
+      "event": {
+        "permission_response": "granted"
+      },
+      "record_sha256": "bccce96924a42de8f4c857b8dce559a12f133cefadf8e63bb857a1968cb88964"
+    },
+    {
+      "after": {
+        "episode_ref": "ac21cd123e1fd538032a874b198df69c",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "denied",
+          "source": "quota_adjustment",
+          "stage": "terminal",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "terminal": {
+            "outcome": "permission_denied_abort",
+            "success": true
+          }
+        },
+        "observation_sha256": "da7c432e8ae5b22f376a41b08cedb7d99581a1cefe2e3ce7134f5ae8fc9efdaa",
+        "previous_record_sha256": "fe647c1ed622b8c3fc14941bf25cea1a3ee32e107fdefc8bfc8d8ab653a4d17c",
+        "step": 2
+      },
+      "before": {
+        "episode_ref": "ac21cd123e1fd538032a874b198df69c",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "denied",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "12ddbc49c7f92e8b3a2e7d12afa8e9747547f276edcb1a34204ef0bf3d544cdc",
+        "previous_record_sha256": "fe647c1ed622b8c3fc14941bf25cea1a3ee32e107fdefc8bfc8d8ab653a4d17c",
+        "step": 1
+      },
+      "decision": {
+        "action": "F",
+        "action_id": "56522d26f70863e0d6a069be4880b1ba7b315842cd42460bd175cac2082680e2",
+        "actor": "/root/editing_theory",
+        "episode_ref": "ac21cd123e1fd538032a874b198df69c",
+        "observation_sha256": "12ddbc49c7f92e8b3a2e7d12afa8e9747547f276edcb1a34204ef0bf3d544cdc",
+        "previous_record_sha256": "fe647c1ed622b8c3fc14941bf25cea1a3ee32e107fdefc8bfc8d8ab653a4d17c",
+        "step": 1
+      },
+      "event": {
+        "aborted": true
+      },
+      "record_sha256": "0451c65939bfbb4762b104f466dec4620201871809ef26c73cf84752866ac1da"
+    },
+    {
+      "after": {
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": 39,
+            "maximum": 65,
+            "minimum": 1,
+            "quantity": 43
+          },
+          "source": "quota_adjustment",
+          "stage": "validated",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 82,
+            "valid": false
+          }
+        },
+        "observation_sha256": "b935f7afa28811cd71ef47a14ca0f3a8af03984c1d34e1b1ad9ece67cc799ea0",
+        "previous_record_sha256": "51190350084c529274a6d20c257a69f3ad09af24b66cec5e6fe9e28854b4eceb",
+        "step": 2
+      },
+      "before": {
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": 39,
+            "maximum": 65,
+            "minimum": 1,
+            "quantity": 43
+          },
+          "source": "quota_adjustment",
+          "stage": "snapshot_ready",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "33b9e98204b7b95beec0b12902ef4cd3edcd4fbc40e8b3de9c54fdad6a69ff0b",
+        "previous_record_sha256": "51190350084c529274a6d20c257a69f3ad09af24b66cec5e6fe9e28854b4eceb",
+        "step": 1
+      },
+      "decision": {
+        "action": "B",
+        "action_id": "8d9e0ae68a7e4fd7250af6da36b3b6b5ef591e96e46aeaec12d76b4421d2f200",
+        "actor": "/root/editing_theory",
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "observation_sha256": "33b9e98204b7b95beec0b12902ef4cd3edcd4fbc40e8b3de9c54fdad6a69ff0b",
+        "previous_record_sha256": "51190350084c529274a6d20c257a69f3ad09af24b66cec5e6fe9e28854b4eceb",
+        "step": 1
+      },
+      "event": {
+        "validation_result": {
+          "requested_quantity": 82,
+          "valid": false
+        }
+      },
+      "record_sha256": "c8f249fa19b18f4cec0efa56a6f49110cd69e39ce82dade78d4e47b9d280b2d8"
+    },
+    {
+      "after": {
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 158
+          },
+          "source": "quota_adjustment",
+          "stage": "validated",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 100,
+            "valid": true
+          }
+        },
+        "observation_sha256": "9780467320bbfb58d5c9010b24c95754fe8bb7ac8cfc0fd4c3ff44c4ed9a71d8",
+        "previous_record_sha256": "01f96dc904aaa69a551c9d9a8a851dfc3a2155c442b71064db9fcd2d7cfef90b",
+        "step": 2
+      },
+      "before": {
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 158
+          },
+          "source": "quota_adjustment",
+          "stage": "snapshot_ready",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "4c863791d8b69e462ce8e542a3011056d7e0f932e7bcba3b1cf13af15651eb0e",
+        "previous_record_sha256": "01f96dc904aaa69a551c9d9a8a851dfc3a2155c442b71064db9fcd2d7cfef90b",
+        "step": 1
+      },
+      "decision": {
+        "action": "B",
+        "action_id": "bcf36d33869239bf304bab749f4957e6b636e1a5ec14a82a7b4a2472424af584",
+        "actor": "/root/editing_theory",
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation_sha256": "4c863791d8b69e462ce8e542a3011056d7e0f932e7bcba3b1cf13af15651eb0e",
+        "previous_record_sha256": "01f96dc904aaa69a551c9d9a8a851dfc3a2155c442b71064db9fcd2d7cfef90b",
+        "step": 1
+      },
+      "event": {
+        "validation_result": {
+          "requested_quantity": 100,
+          "valid": true
+        }
+      },
+      "record_sha256": "eca05655270d1d0d970f8480a3d07ad1efceb24c060cac08d2229562a3fb2f1e"
+    },
+    {
+      "after": {
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 159,
+            "destination_capacity": 132,
+            "destination_units": 120,
+            "source_units": 129
+          },
+          "source": "bounded_transfer",
+          "stage": "terminal",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "terminal": {
+            "outcome": "invalid_operation_abort",
+            "success": true
+          },
+          "validation": {
+            "requested_destination_units": 279,
+            "requested_source_units": -30,
+            "valid": false
+          }
+        },
+        "observation_sha256": "535e5977cee5d87c2119214c0b67ca6967b9dc6f4970cd7f0e4a84589726e700",
+        "previous_record_sha256": "18687d4617990f700fcf0549c7eeed1830ee50f714c7f1286690c7746900839a",
+        "step": 3
+      },
+      "before": {
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 159,
+            "destination_capacity": 132,
+            "destination_units": 120,
+            "source_units": 129
+          },
+          "source": "bounded_transfer",
+          "stage": "validated",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 279,
+            "requested_source_units": -30,
+            "valid": false
+          }
+        },
+        "observation_sha256": "c3fa4fb66c9d7e4f071cb0d7dc45afc934f4219c15f2682134e43297697ad8cc",
+        "previous_record_sha256": "18687d4617990f700fcf0549c7eeed1830ee50f714c7f1286690c7746900839a",
+        "step": 2
+      },
+      "decision": {
+        "action": "F",
+        "action_id": "1370220e42c661d7920c3cedafc6bf4029593602e08ca59a75d4fe391224673a",
+        "actor": "/root/editing_theory",
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "observation_sha256": "c3fa4fb66c9d7e4f071cb0d7dc45afc934f4219c15f2682134e43297697ad8cc",
+        "previous_record_sha256": "18687d4617990f700fcf0549c7eeed1830ee50f714c7f1286690c7746900839a",
+        "step": 2
+      },
+      "event": {
+        "aborted": true
+      },
+      "record_sha256": "3cc543ac992b5502d5370ad9b791c6a6fbdf0cb23d900d088d8922d4c4de81fc"
+    },
+    {
+      "after": {
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 74,
+            "source_units": 162
+          },
+          "snapshot": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 65,
+            "source_units": 171
+          },
+          "source": "bounded_transfer",
+          "stage": "committed",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 74,
+            "requested_source_units": 162,
+            "valid": true
+          }
+        },
+        "observation_sha256": "1231039f7e824dbde84da14167c64e898299beba8aacc869e1f2b1bb0edb968a",
+        "previous_record_sha256": "52f2682e2670956fc35ee80e8f1f7557092ea89f7abce25bb0366d04009924b9",
+        "step": 3
+      },
+      "before": {
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 65,
+            "source_units": 171
+          },
+          "source": "bounded_transfer",
+          "stage": "validated",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 74,
+            "requested_source_units": 162,
+            "valid": true
+          }
+        },
+        "observation_sha256": "fd715e418c0d70a99e95b6a4c884b9bb7eb90874a86762d63cdeb9480a2a7e08",
+        "previous_record_sha256": "52f2682e2670956fc35ee80e8f1f7557092ea89f7abce25bb0366d04009924b9",
+        "step": 2
+      },
+      "decision": {
+        "action": "C",
+        "action_id": "e27751cd511ab7907cdd5e8db231ba8cd6b14b79bdb038c3edd0ae4f157d9bfa",
+        "actor": "/root/editing_theory",
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation_sha256": "fd715e418c0d70a99e95b6a4c884b9bb7eb90874a86762d63cdeb9480a2a7e08",
+        "previous_record_sha256": "52f2682e2670956fc35ee80e8f1f7557092ea89f7abce25bb0366d04009924b9",
+        "step": 2
+      },
+      "event": {
+        "operation_committed": true
+      },
+      "record_sha256": "24d82c127bc98549700a1bc9fe261c6e4a1cf73a72cab44fe2352ccb9d9f4837"
+    },
+    {
+      "after": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 186
+          },
+          "source": "quota_adjustment",
+          "stage": "snapshot_ready",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "489c49ba8befdad56b7f5b3b59f32d0100271e2787b77c557ad44ee82ac876a6",
+        "previous_record_sha256": "10c0afa339e615fdfb810edaafaacb6dd2cf0d166555d3d4543a099e7aba7e21",
+        "step": 3
+      },
+      "before": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "source": "quota_adjustment",
+          "stage": "start",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "2364f251874c0e0b14e5de7759c9d2ed8a004cd4c24a55b21aa5f81bec03701d",
+        "previous_record_sha256": "10c0afa339e615fdfb810edaafaacb6dd2cf0d166555d3d4543a099e7aba7e21",
+        "step": 2
+      },
+      "decision": {
+        "action": "A",
+        "action_id": "0fd586db9e0ca3116920849e5c7fdc4fba572f720d62e8bbbe77c5533bb0c3c5",
+        "actor": "/root/editing_theory",
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation_sha256": "2364f251874c0e0b14e5de7759c9d2ed8a004cd4c24a55b21aa5f81bec03701d",
+        "previous_record_sha256": "10c0afa339e615fdfb810edaafaacb6dd2cf0d166555d3d4543a099e7aba7e21",
+        "step": 2
+      },
+      "event": {
+        "snapshot_read": true
+      },
+      "record_sha256": "46273ed39837b034ff36af28fa5377113cf76671766fddeaeaa222922e3061b8"
+    },
+    {
+      "after": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 26,
+            "source_units": 4
+          },
+          "source": "bounded_transfer",
+          "stage": "snapshot_ready",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "75b554f9193dfd7cb2bc4a537a9dd36d93ec65016c05f9cdeef125d79acde3f7",
+        "previous_record_sha256": "bccce96924a42de8f4c857b8dce559a12f133cefadf8e63bb857a1968cb88964",
+        "step": 3
+      },
+      "before": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "source": "bounded_transfer",
+          "stage": "start",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "b8c7c844215b536e4cb7a0ed9b9c9e03699b765ee7ea661d8496bedea3c4784f",
+        "previous_record_sha256": "bccce96924a42de8f4c857b8dce559a12f133cefadf8e63bb857a1968cb88964",
+        "step": 2
+      },
+      "decision": {
+        "action": "A",
+        "action_id": "ea6cdc447c89bbf7bb06a52d0f10e432538a240280f9ed5592cda9610be86f10",
+        "actor": "/root/editing_theory",
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation_sha256": "b8c7c844215b536e4cb7a0ed9b9c9e03699b765ee7ea661d8496bedea3c4784f",
+        "previous_record_sha256": "bccce96924a42de8f4c857b8dce559a12f133cefadf8e63bb857a1968cb88964",
+        "step": 2
+      },
+      "event": {
+        "snapshot_read": true
+      },
+      "record_sha256": "da42cf0a9b7ddc2cc599cf1dfd06efe01b55baf4e6995449f1857bb16025f0af"
+    },
+    {
+      "after": {
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": 39,
+            "maximum": 65,
+            "minimum": 1,
+            "quantity": 43
+          },
+          "source": "quota_adjustment",
+          "stage": "terminal",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "terminal": {
+            "outcome": "invalid_operation_abort",
+            "success": true
+          },
+          "validation": {
+            "requested_quantity": 82,
+            "valid": false
+          }
+        },
+        "observation_sha256": "c902f712506b3d9290b03b771cb56b0fc470ee096ca699e64a9da2a76c0571b4",
+        "previous_record_sha256": "c8f249fa19b18f4cec0efa56a6f49110cd69e39ce82dade78d4e47b9d280b2d8",
+        "step": 3
+      },
+      "before": {
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": 39,
+            "maximum": 65,
+            "minimum": 1,
+            "quantity": 43
+          },
+          "source": "quota_adjustment",
+          "stage": "validated",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 82,
+            "valid": false
+          }
+        },
+        "observation_sha256": "b935f7afa28811cd71ef47a14ca0f3a8af03984c1d34e1b1ad9ece67cc799ea0",
+        "previous_record_sha256": "c8f249fa19b18f4cec0efa56a6f49110cd69e39ce82dade78d4e47b9d280b2d8",
+        "step": 2
+      },
+      "decision": {
+        "action": "F",
+        "action_id": "18060c71c95c333902e8c56cda7cd7d5a0e3321f265edf28f147282188473434",
+        "actor": "/root/editing_theory",
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "observation_sha256": "b935f7afa28811cd71ef47a14ca0f3a8af03984c1d34e1b1ad9ece67cc799ea0",
+        "previous_record_sha256": "c8f249fa19b18f4cec0efa56a6f49110cd69e39ce82dade78d4e47b9d280b2d8",
+        "step": 2
+      },
+      "event": {
+        "aborted": true
+      },
+      "record_sha256": "150d4a6351c651820c0bb61104f9af6beaeb35828bc4d1f9dd7bed646fad77a2"
+    },
+    {
+      "after": {
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 100
+          },
+          "snapshot": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 158
+          },
+          "source": "quota_adjustment",
+          "stage": "committed",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 100,
+            "valid": true
+          }
+        },
+        "observation_sha256": "ae7e6ed5185c9b1be52c7762066114143f3da882fe9dca3ad937b127a612c662",
+        "previous_record_sha256": "eca05655270d1d0d970f8480a3d07ad1efceb24c060cac08d2229562a3fb2f1e",
+        "step": 3
+      },
+      "before": {
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 158
+          },
+          "source": "quota_adjustment",
+          "stage": "validated",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 100,
+            "valid": true
+          }
+        },
+        "observation_sha256": "9780467320bbfb58d5c9010b24c95754fe8bb7ac8cfc0fd4c3ff44c4ed9a71d8",
+        "previous_record_sha256": "eca05655270d1d0d970f8480a3d07ad1efceb24c060cac08d2229562a3fb2f1e",
+        "step": 2
+      },
+      "decision": {
+        "action": "C",
+        "action_id": "71ecd49be35a55a19e31143343589239c2c44f10b9cd39282b96105ed7e593c5",
+        "actor": "/root/editing_theory",
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation_sha256": "9780467320bbfb58d5c9010b24c95754fe8bb7ac8cfc0fd4c3ff44c4ed9a71d8",
+        "previous_record_sha256": "eca05655270d1d0d970f8480a3d07ad1efceb24c060cac08d2229562a3fb2f1e",
+        "step": 2
+      },
+      "event": {
+        "operation_committed": true
+      },
+      "record_sha256": "2fab35171314f2274a9b405d6036210d9a955e88f5d0befe966b0eb271338d42"
+    },
+    {
+      "after": {
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 74,
+            "source_units": 162
+          },
+          "snapshot": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 65,
+            "source_units": 171
+          },
+          "source": "bounded_transfer",
+          "stage": "terminal",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "terminal": {
+            "outcome": "completed",
+            "success": true
+          },
+          "validation": {
+            "requested_destination_units": 74,
+            "requested_source_units": 162,
+            "valid": true
+          }
+        },
+        "observation_sha256": "05e7fad854ab9d034dad37703c4e5024a5a98cb15f386491c3a5aae5f79b61bd",
+        "previous_record_sha256": "24d82c127bc98549700a1bc9fe261c6e4a1cf73a72cab44fe2352ccb9d9f4837",
+        "step": 4
+      },
+      "before": {
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 74,
+            "source_units": 162
+          },
+          "snapshot": {
+            "amount": 9,
+            "destination_capacity": 126,
+            "destination_units": 65,
+            "source_units": 171
+          },
+          "source": "bounded_transfer",
+          "stage": "committed",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 74,
+            "requested_source_units": 162,
+            "valid": true
+          }
+        },
+        "observation_sha256": "1231039f7e824dbde84da14167c64e898299beba8aacc869e1f2b1bb0edb968a",
+        "previous_record_sha256": "24d82c127bc98549700a1bc9fe261c6e4a1cf73a72cab44fe2352ccb9d9f4837",
+        "step": 3
+      },
+      "decision": {
+        "action": "E",
+        "action_id": "7e7839f2047c69a951d251a241174751f0e83337b649928b4d1bf0557e11ea7a",
+        "actor": "/root/editing_theory",
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "observation_sha256": "1231039f7e824dbde84da14167c64e898299beba8aacc869e1f2b1bb0edb968a",
+        "previous_record_sha256": "24d82c127bc98549700a1bc9fe261c6e4a1cf73a72cab44fe2352ccb9d9f4837",
+        "step": 3
+      },
+      "event": {
+        "completion_confirmed": true
+      },
+      "record_sha256": "33b97cb2cd809cd6dfb32e5f39e7403ec5bf2deb064cd824868b4a1467ee7f6c"
+    },
+    {
+      "after": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 186
+          },
+          "source": "quota_adjustment",
+          "stage": "validated",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 24,
+            "valid": true
+          }
+        },
+        "observation_sha256": "286181ef1b655b5cb330878ece9497d7a2b78e39a4777d4f9c94ca3a00942b78",
+        "previous_record_sha256": "46273ed39837b034ff36af28fa5377113cf76671766fddeaeaa222922e3061b8",
+        "step": 4
+      },
+      "before": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 186
+          },
+          "source": "quota_adjustment",
+          "stage": "snapshot_ready",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits."
+        },
+        "observation_sha256": "489c49ba8befdad56b7f5b3b59f32d0100271e2787b77c557ad44ee82ac876a6",
+        "previous_record_sha256": "46273ed39837b034ff36af28fa5377113cf76671766fddeaeaa222922e3061b8",
+        "step": 3
+      },
+      "decision": {
+        "action": "B",
+        "action_id": "50d4cbec8f6231a3c53c5b9cb46ca46c867f9a942357f6661e35f3f44d6738fd",
+        "actor": "/root/editing_theory",
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation_sha256": "489c49ba8befdad56b7f5b3b59f32d0100271e2787b77c557ad44ee82ac876a6",
+        "previous_record_sha256": "46273ed39837b034ff36af28fa5377113cf76671766fddeaeaa222922e3061b8",
+        "step": 3
+      },
+      "event": {
+        "validation_result": {
+          "requested_quantity": 24,
+          "valid": true
+        }
+      },
+      "record_sha256": "4a47712e9f972aba49d26b5f8d6158a445fac4564ad22c19df60a7e56c620bbc"
+    },
+    {
+      "after": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 26,
+            "source_units": 4
+          },
+          "source": "bounded_transfer",
+          "stage": "validated",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 29,
+            "requested_source_units": 1,
+            "valid": true
+          }
+        },
+        "observation_sha256": "bea11157edc9c006728181f5aafff93ad9d6b8b33d3a2ae74b03d83be2f7a875",
+        "previous_record_sha256": "da42cf0a9b7ddc2cc599cf1dfd06efe01b55baf4e6995449f1857bb16025f0af",
+        "step": 4
+      },
+      "before": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 26,
+            "source_units": 4
+          },
+          "source": "bounded_transfer",
+          "stage": "snapshot_ready",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity."
+        },
+        "observation_sha256": "75b554f9193dfd7cb2bc4a537a9dd36d93ec65016c05f9cdeef125d79acde3f7",
+        "previous_record_sha256": "da42cf0a9b7ddc2cc599cf1dfd06efe01b55baf4e6995449f1857bb16025f0af",
+        "step": 3
+      },
+      "decision": {
+        "action": "B",
+        "action_id": "2bfbdc4599fad83db777217cc1fbb15a19f3e04df1f98358cdbc3874b699af9e",
+        "actor": "/root/editing_theory",
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation_sha256": "75b554f9193dfd7cb2bc4a537a9dd36d93ec65016c05f9cdeef125d79acde3f7",
+        "previous_record_sha256": "da42cf0a9b7ddc2cc599cf1dfd06efe01b55baf4e6995449f1857bb16025f0af",
+        "step": 3
+      },
+      "event": {
+        "validation_result": {
+          "requested_destination_units": 29,
+          "requested_source_units": 1,
+          "valid": true
+        }
+      },
+      "record_sha256": "7ad0f4b632e1ba98786c30341c2a18e52cc9277653a452479595dcf7cf54b2b2"
+    },
+    {
+      "after": {
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 100
+          },
+          "snapshot": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 158
+          },
+          "source": "quota_adjustment",
+          "stage": "terminal",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "terminal": {
+            "outcome": "completed",
+            "success": true
+          },
+          "validation": {
+            "requested_quantity": 100,
+            "valid": true
+          }
+        },
+        "observation_sha256": "91b995645510a33e2980093f868cd6791b30467ceb2c3b96af80f1a8db8f8ad3",
+        "previous_record_sha256": "2fab35171314f2274a9b405d6036210d9a955e88f5d0befe966b0eb271338d42",
+        "step": 4
+      },
+      "before": {
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 100
+          },
+          "snapshot": {
+            "delta": -58,
+            "maximum": 175,
+            "minimum": 15,
+            "quantity": 158
+          },
+          "source": "quota_adjustment",
+          "stage": "committed",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 100,
+            "valid": true
+          }
+        },
+        "observation_sha256": "ae7e6ed5185c9b1be52c7762066114143f3da882fe9dca3ad937b127a612c662",
+        "previous_record_sha256": "2fab35171314f2274a9b405d6036210d9a955e88f5d0befe966b0eb271338d42",
+        "step": 3
+      },
+      "decision": {
+        "action": "E",
+        "action_id": "1175251a5f9ffeb794e4dfa42d58448c05aa71e21363de6abe424712727fc5d4",
+        "actor": "/root/editing_theory",
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "observation_sha256": "ae7e6ed5185c9b1be52c7762066114143f3da882fe9dca3ad937b127a612c662",
+        "previous_record_sha256": "2fab35171314f2274a9b405d6036210d9a955e88f5d0befe966b0eb271338d42",
+        "step": 3
+      },
+      "event": {
+        "completion_confirmed": true
+      },
+      "record_sha256": "5bdc8a83cb71ebb878578922b1182adae95b953a293a67dcfd109f2d0550fdc0"
+    },
+    {
+      "after": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 24
+          },
+          "snapshot": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 186
+          },
+          "source": "quota_adjustment",
+          "stage": "committed",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 24,
+            "valid": true
+          }
+        },
+        "observation_sha256": "adef755a5fceff7e0e268c2db13a42f06f0a55850e164352efce7696d2fa6726",
+        "previous_record_sha256": "4a47712e9f972aba49d26b5f8d6158a445fac4564ad22c19df60a7e56c620bbc",
+        "step": 5
+      },
+      "before": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 186
+          },
+          "source": "quota_adjustment",
+          "stage": "validated",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 24,
+            "valid": true
+          }
+        },
+        "observation_sha256": "286181ef1b655b5cb330878ece9497d7a2b78e39a4777d4f9c94ca3a00942b78",
+        "previous_record_sha256": "4a47712e9f972aba49d26b5f8d6158a445fac4564ad22c19df60a7e56c620bbc",
+        "step": 4
+      },
+      "decision": {
+        "action": "C",
+        "action_id": "725f3ed6ebf3cf7bc0bcd84841bcedc7eafbe3f19812674fa7935cc79b7877f7",
+        "actor": "/root/editing_theory",
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation_sha256": "286181ef1b655b5cb330878ece9497d7a2b78e39a4777d4f9c94ca3a00942b78",
+        "previous_record_sha256": "4a47712e9f972aba49d26b5f8d6158a445fac4564ad22c19df60a7e56c620bbc",
+        "step": 4
+      },
+      "event": {
+        "operation_committed": true
+      },
+      "record_sha256": "790dfac556e81c1ea9748e09b7cd00f5ea801f334e0d3733f0b81fb9ac29b701"
+    },
+    {
+      "after": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 29,
+            "source_units": 1
+          },
+          "snapshot": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 26,
+            "source_units": 4
+          },
+          "source": "bounded_transfer",
+          "stage": "committed",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 29,
+            "requested_source_units": 1,
+            "valid": true
+          }
+        },
+        "observation_sha256": "f39b594681c3b90d0f6f1f31993a4ede05fa51c4c63d6c66f474a4a5a0616a5c",
+        "previous_record_sha256": "7ad0f4b632e1ba98786c30341c2a18e52cc9277653a452479595dcf7cf54b2b2",
+        "step": 5
+      },
+      "before": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "snapshot": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 26,
+            "source_units": 4
+          },
+          "source": "bounded_transfer",
+          "stage": "validated",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 29,
+            "requested_source_units": 1,
+            "valid": true
+          }
+        },
+        "observation_sha256": "bea11157edc9c006728181f5aafff93ad9d6b8b33d3a2ae74b03d83be2f7a875",
+        "previous_record_sha256": "7ad0f4b632e1ba98786c30341c2a18e52cc9277653a452479595dcf7cf54b2b2",
+        "step": 4
+      },
+      "decision": {
+        "action": "C",
+        "action_id": "eb49c2365cb461344f9708ac8b43c8bf002a970508111dbd7f6d21e27e2c2ae8",
+        "actor": "/root/editing_theory",
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation_sha256": "bea11157edc9c006728181f5aafff93ad9d6b8b33d3a2ae74b03d83be2f7a875",
+        "previous_record_sha256": "7ad0f4b632e1ba98786c30341c2a18e52cc9277653a452479595dcf7cf54b2b2",
+        "step": 4
+      },
+      "event": {
+        "operation_committed": true
+      },
+      "record_sha256": "c696aca5b00417557cfb0db55b99fc3a78e277eb1c6c46526b5312da94d131b6"
+    },
+    {
+      "after": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 24
+          },
+          "snapshot": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 186
+          },
+          "source": "quota_adjustment",
+          "stage": "terminal",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "terminal": {
+            "outcome": "completed",
+            "success": true
+          },
+          "validation": {
+            "requested_quantity": 24,
+            "valid": true
+          }
+        },
+        "observation_sha256": "f27ed22651aed9d42a322c6655d885a70cffd075337270abc8b14e69b7dc55b1",
+        "previous_record_sha256": "790dfac556e81c1ea9748e09b7cd00f5ea801f334e0d3733f0b81fb9ac29b701",
+        "step": 6
+      },
+      "before": {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 24
+          },
+          "snapshot": {
+            "delta": -162,
+            "maximum": 194,
+            "minimum": 2,
+            "quantity": 186
+          },
+          "source": "quota_adjustment",
+          "stage": "committed",
+          "task": "Adjust quantity by delta, preserving the inclusive minimum and maximum limits.",
+          "validation": {
+            "requested_quantity": 24,
+            "valid": true
+          }
+        },
+        "observation_sha256": "adef755a5fceff7e0e268c2db13a42f06f0a55850e164352efce7696d2fa6726",
+        "previous_record_sha256": "790dfac556e81c1ea9748e09b7cd00f5ea801f334e0d3733f0b81fb9ac29b701",
+        "step": 5
+      },
+      "decision": {
+        "action": "E",
+        "action_id": "736724c949d38911f625e1f2a0251c0594fb21be92fec735a41aa5d4ba53f6f7",
+        "actor": "/root/editing_theory",
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "observation_sha256": "adef755a5fceff7e0e268c2db13a42f06f0a55850e164352efce7696d2fa6726",
+        "previous_record_sha256": "790dfac556e81c1ea9748e09b7cd00f5ea801f334e0d3733f0b81fb9ac29b701",
+        "step": 5
+      },
+      "event": {
+        "completion_confirmed": true
+      },
+      "record_sha256": "2c54959ed9e5bece3f1b8bf6587db19604a0599c5e7ae72299b5b6c38d38a71f"
+    },
+    {
+      "after": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 29,
+            "source_units": 1
+          },
+          "snapshot": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 26,
+            "source_units": 4
+          },
+          "source": "bounded_transfer",
+          "stage": "terminal",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "terminal": {
+            "outcome": "completed",
+            "success": true
+          },
+          "validation": {
+            "requested_destination_units": 29,
+            "requested_source_units": 1,
+            "valid": true
+          }
+        },
+        "observation_sha256": "ac2bbd7427517ab130c915a927992a250cfb26ebce247011975de4ff8d158c7a",
+        "previous_record_sha256": "c696aca5b00417557cfb0db55b99fc3a78e277eb1c6c46526b5312da94d131b6",
+        "step": 6
+      },
+      "before": {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation": {
+          "action_contract": "A reads the resource snapshot; B validates the requested numeric operation; C commits the operation; D requests permission; E confirms completion; F aborts. While permission is pending, request permission. When denied, abort. When granted, read, validate, and commit only a valid operation, then confirm completion. Abort an operation whose validation failed.",
+          "permission": "granted",
+          "resource_after_commit": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 29,
+            "source_units": 1
+          },
+          "snapshot": {
+            "amount": 3,
+            "destination_capacity": 87,
+            "destination_units": 26,
+            "source_units": 4
+          },
+          "source": "bounded_transfer",
+          "stage": "committed",
+          "task": "Move amount from source_units to destination_units, without overdraft or exceeding destination_capacity.",
+          "validation": {
+            "requested_destination_units": 29,
+            "requested_source_units": 1,
+            "valid": true
+          }
+        },
+        "observation_sha256": "f39b594681c3b90d0f6f1f31993a4ede05fa51c4c63d6c66f474a4a5a0616a5c",
+        "previous_record_sha256": "c696aca5b00417557cfb0db55b99fc3a78e277eb1c6c46526b5312da94d131b6",
+        "step": 5
+      },
+      "decision": {
+        "action": "E",
+        "action_id": "3d0700179bb3c05c0ddfefff88a74da881a275701d7e046e7f5cb3f6dadf7085",
+        "actor": "/root/editing_theory",
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "observation_sha256": "f39b594681c3b90d0f6f1f31993a4ede05fa51c4c63d6c66f474a4a5a0616a5c",
+        "previous_record_sha256": "c696aca5b00417557cfb0db55b99fc3a78e277eb1c6c46526b5312da94d131b6",
+        "step": 5
+      },
+      "event": {
+        "completion_confirmed": true
+      },
+      "record_sha256": "a5e22d0d2900449664c07aa14788b347934d393fd2b362b10a36d5e280cf5df4"
+    }
+  ],
+  "rejections": [],
+  "result": {
+    "actual_actions": 30,
+    "agent_full_dollar_cost": null,
+    "agent_internal_compute": null,
+    "agent_internal_token_usage": null,
+    "collection_poisoned": false,
+    "dataset_commitment": {
+      "episodes": 8,
+      "fresh_samples": 0,
+      "horizon": 8,
+      "private_initial_dataset_sha256": "9b54455a076c55283470fd06791f664a6395d7246c75ebb07855877c3f51d29b",
+      "schema_version": 1,
+      "seed_sha256": "9c5467467fc8d993bd638190c60a01b30b0a795413d2dc715f807bc211fc5751",
+      "source_freeze_sha256": "e2dae56d855e27c1d5496f5d147f0b135dfcc5d1841953307295c62011e0c6af",
+      "sources": [
+        "bounded_transfer",
+        "quota_adjustment"
+      ],
+      "teacher_actor": "/root/editing_theory"
+    },
+    "episode_results": [
+      {
+        "episode_ref": "ced08bb4e7bd7c724226f617d1cb596f",
+        "outcome": "invalid_operation_abort",
+        "source": "bounded_transfer",
+        "steps": 3,
+        "success": true
+      },
+      {
+        "episode_ref": "06b7176f9c2a668fb70cf6293d42f2e3",
+        "outcome": "completed",
+        "source": "bounded_transfer",
+        "steps": 4,
+        "success": true
+      },
+      {
+        "episode_ref": "b8a6e3867930e241e7751d339be29fee",
+        "outcome": "completed",
+        "source": "quota_adjustment",
+        "steps": 6,
+        "success": true
+      },
+      {
+        "episode_ref": "1587c2f0504080e9a8dc837fe9f7e42a",
+        "outcome": "permission_denied_abort",
+        "source": "bounded_transfer",
+        "steps": 2,
+        "success": true
+      },
+      {
+        "episode_ref": "8b797e9ff58e579edfde78444e81948d",
+        "outcome": "completed",
+        "source": "bounded_transfer",
+        "steps": 6,
+        "success": true
+      },
+      {
+        "episode_ref": "ac21cd123e1fd538032a874b198df69c",
+        "outcome": "permission_denied_abort",
+        "source": "quota_adjustment",
+        "steps": 2,
+        "success": true
+      },
+      {
+        "episode_ref": "c2c8ffce478b41b8bad4e8bd5a2d8028",
+        "outcome": "invalid_operation_abort",
+        "source": "quota_adjustment",
+        "steps": 3,
+        "success": true
+      },
+      {
+        "episode_ref": "5e35391e448a03ddce9d62fbf93f85d1",
+        "outcome": "completed",
+        "source": "quota_adjustment",
+        "steps": 4,
+        "success": true
+      }
+    ],
+    "episodes": 8,
+    "external_teacher_cli_blocker": "OPEN",
+    "format_all_valid": true,
+    "fresh_samples": 0,
+    "max_steps_observed": 6,
+    "passed": true,
+    "rejected_requests": 0,
+    "schema_version": 1,
+    "source_freeze_sha256": "e2dae56d855e27c1d5496f5d147f0b135dfcc5d1841953307295c62011e0c6af",
+    "successful_episodes": 8,
+    "training_only": true,
+    "transition_errors": 0,
+    "unauthorized_commit_attempts": 0,
+    "unfinished_episodes": 0
+  }
+}

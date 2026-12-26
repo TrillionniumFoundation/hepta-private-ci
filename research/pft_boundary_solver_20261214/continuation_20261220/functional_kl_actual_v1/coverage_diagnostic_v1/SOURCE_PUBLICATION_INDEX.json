@@ -1,0 +1,113 @@
+{
+  "author_static_review_only": true,
+  "changes": [
+    "Complete per-row rounding norm and all associated cross terms with unchanged 1e-10 reconstruction gates",
+    "Guard final source hash failure while preserving diagnostic RESULTS and FINISHED",
+    "One-shot exact-venv/version/freeze/input guarded parent-and-child launcher with raw logs and postchecks",
+    "Preserve original failed outcome, previous review and all source-change identities"
+  ],
+  "complete": true,
+  "files": [
+    {
+      "blob_sha": "8eb34e7348e2ab516b49ab3b88d8c0b521e73999",
+      "bytes": 23155,
+      "path": "analyze_archived_transfer.py",
+      "sha256": "497b0323b22b359371cf34170d6cfbee7f292e87826107c0402ebce17f6e485a"
+    },
+    {
+      "blob_sha": "4092de45c9b6d078fde6d8200f751a9b72b41923",
+      "bytes": 27293,
+      "path": "execute_registered.py",
+      "sha256": "b8c6c22d8a6e321b1b90aff125894beee622f3d7619e3f4d6d35bea8647605ac"
+    },
+    {
+      "blob_sha": "39cce43110795eb51cba8ca309370a353af2f191",
+      "bytes": 22561,
+      "path": "PROTOCOL.json",
+      "sha256": "58f571c6b4f1909af826ff97d7e1cdf872c20d221042fbf48a0f01954c26036e"
+    },
+    {
+      "blob_sha": "5f23e28aca4d766e157d6b71b42ce4dbae51b372",
+      "bytes": 5828,
+      "path": "EXECUTION_ZH.md",
+      "sha256": "f6019fbbd0062b021de100c7abb1f99ca47fcf57f740527455b3c93a10d879e6"
+    },
+    {
+      "blob_sha": "bb7266b7889369ac348cac6280de6f29ea35e54d",
+      "bytes": 4827,
+      "path": "PRIOR_STATIC_REVIEW.json",
+      "sha256": "d0cac5d56b79f62eef47b8043da8dc1dc750d3e90be470e26e5d1b8fc87ae4f5"
+    },
+    {
+      "blob_sha": "d463a70fe6399c4e674c08e9b7a66d70e64381bc",
+      "bytes": 2277,
+      "path": "SOURCE_CHANGE_RECORD.json",
+      "sha256": "1f3d3a4f3b3cd6945c0e123df45f3216fafd68144e45ec800907f8f9c1562bc1"
+    },
+    {
+      "blob_sha": "bebfbeaec62ba1d20219d63d60e02e4e43a9ec3d",
+      "bytes": 4511,
+      "path": "STATIC_REVIEW.json",
+      "sha256": "a543b50d6896c706f5ef51cf7fb94035fca19c28bfcd6f6fedc50410543f2235"
+    },
+    {
+      "blob_sha": "a581549538988bb25ef7fcdc9eab5404340ea8d3",
+      "bytes": 2864,
+      "path": "SOURCE_FREEZE.json",
+      "sha256": "3d2e584409e5f9d79ccc618479dedeed8476c77de72b7212f941b89be262681a"
+    }
+  ],
+  "fixed_inputs_quality_rank_and_four_arms_unchanged": true,
+  "index_not_self_listed": true,
+  "local_directory": "/dev/shm/pft-functional-quality-aa90530a/repo/research/pft_boundary_solver_20261214/continuation_20261220/functional_kl_actual_v1/coverage_diagnostic_v1",
+  "local_freeze_proposal": "/dev/shm/pft-functional-quality-aa90530a/repo/research/pft_boundary_solver_20261214/continuation_20261220/functional_kl_actual_v1/coverage_diagnostic_v1/SOURCE_FREEZE_PROPOSAL.json",
+  "new_NPZ_array_values_read": 0,
+  "new_diagnostic_executions": 0,
+  "new_diagnostic_runs": 0,
+  "new_source_imports": 0,
+  "refs_updated": false,
+  "registered_launcher": {
+    "NPZ_file_identities": 10,
+    "NPZ_members_opened_by_preflight": 0,
+    "blas_threads": 1,
+    "cold_worker_timeout_seconds": 120,
+    "cpu_affinity_count": 1,
+    "diagnostic_dispatches_maximum": 1,
+    "exact_lexical_executable_and_venv_prefix_required": true,
+    "implementation": "execute_registered.py",
+    "nice": 15,
+    "numpy_version": "2.3.5",
+    "original_RESULTS_identity_additional": true,
+    "publication_and_execution_by": "root only",
+    "python": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "python_version": "3.12.3",
+    "required_arguments": [
+      "--source-commit",
+      "--source-freeze-sha256",
+      "--run-id",
+      "--inputs",
+      "--output"
+    ],
+    "resource_scope": "Per-worker RLIMIT_AS and one-CPU affinity. Aggregate cgroup MemoryMax/CPUQuota, if required by Hepta deployment, remain an explicitly separate outer scheduler setting; not falsely claimed as installed or measured by this source.",
+    "source_freeze_sha256": "3d2e584409e5f9d79ccc618479dedeed8476c77de72b7212f941b89be262681a",
+    "termination_grace_seconds": 2,
+    "threadpoolctl_version": "3.6.0",
+    "total_output_tree_budget_bytes": 2097152,
+    "worker_RLIMIT_AS_bytes": 1073741824,
+    "worker_RLIMIT_CPU_seconds": 120,
+    "worker_launch_attempts_maximum": 1
+  },
+  "repo_directory": "research/pft_boundary_solver_20261214/continuation_20261220/functional_kl_actual_v1/coverage_diagnostic_v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "root_independent_review_required": true,
+  "schema": "pft.functional-kl.coverage-source-publication-index.v1",
+  "source_count_including_freeze": 8,
+  "source_freeze": {
+    "blob_sha": "a581549538988bb25ef7fcdc9eab5404340ea8d3",
+    "bytes": 2864,
+    "path": "SOURCE_FREEZE.json",
+    "sha256": "3d2e584409e5f9d79ccc618479dedeed8476c77de72b7212f941b89be262681a"
+  },
+  "status": "Reviewable pre-execution source freeze; root review/publication/dispatch pending",
+  "total_source_bytes": 93316
+}

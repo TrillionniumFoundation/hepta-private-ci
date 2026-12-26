@@ -1,0 +1,70 @@
+{
+  "schema": "wsp.r22.stage0-pool-actual-result.v1",
+  "status": "COMPLETE_NEGATIVE_TRANSPORT_PILOT",
+  "pilot_id": "wsp-r22-stage0-pool-pilot-ef7f2d66edc9-01",
+  "job_id": "1a282ebeced-774e-de1",
+  "formal_state": "failed",
+  "exit_code": 2,
+  "timed_out": false,
+  "output_complete": true,
+  "output_durable": true,
+  "terminal_publication_confirmed": true,
+  "source_sha256": "bcd41aa5fd626741c4ba2109d3a73d8d4a7d844e3225f5624ef549ffbf501256",
+  "receipt": {
+    "file": "ACTUAL_RECEIPT.json",
+    "bytes": 15536,
+    "sha256": "3b853e32c36c83c3bbb8769c9a0c5f8435b32ce0350861407fee16157d6a2fac",
+    "version": "66306:40934651:15536:1797492850476228426:1797492850476228426"
+  },
+  "prior_source_receipt_sha256": "e4cfdc9eb6761c9deb4d03687f5441a6f56cf1f5177e8854cb56d7e146300ef3",
+  "scope_of_pass17": "The two explicitly bound v3 eight-pass batches plus this single transport pilot; not all earlier helper/HTTP history.",
+  "bound_cohort_attempts": 17,
+  "prior_verified_hours": 40,
+  "current_verified_hours": 40,
+  "new_verified_hours": 0,
+  "missing_original_hours": 48,
+  "exact_hour_identities_unchanged": true,
+  "failure": {
+    "message": "HTTP Error 503: publisher status",
+    "observed": "2026-12-17T07:34:10.475576+00:00",
+    "path": "2026/09/08/12h_ticks.bi5",
+    "retry_after": null,
+    "status": 503,
+    "type": "HTTPError"
+  },
+  "transport": {
+    "GET_attempts": 2,
+    "automatic_request_retries": 0,
+    "completed_tls_connects": 2,
+    "connect_attempts": 2,
+    "connections_max": 2,
+    "elapsed_seconds": 20.144348710076883,
+    "reused_socket_GET_attempts": 0
+  },
+  "source_events_summary": [
+    {
+      "host": "www.dukascopy.com",
+      "status": 301,
+      "connection_header": "keep-alive",
+      "will_close": false,
+      "tls_connect_completed": true,
+      "socket_present_before": false,
+      "seconds": 2.1211685319431126
+    },
+    {
+      "host": "datafeed.dukascopy.com",
+      "status": 503,
+      "connection_header": null,
+      "will_close": false,
+      "tls_connect_completed": true,
+      "socket_present_before": false,
+      "seconds": 18.015707531012595
+    }
+  ],
+  "current_same_hour_503_streak": 1,
+  "automatic_retry": false,
+  "next_source_pass_started": false,
+  "conclusion": "The first missing-hour response was 503 before any socket reuse could occur; this pilot did not establish a throughput or reliability gain.",
+  "stage1_or_2_read": false,
+  "decode_or_model_or_training": false
+}

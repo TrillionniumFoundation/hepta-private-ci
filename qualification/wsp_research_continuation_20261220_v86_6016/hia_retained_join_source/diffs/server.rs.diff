@@ -1,0 +1,47 @@
+--- retained/server.rs
++++ candidate/server.rs
+@@ -309,6 +309,9 @@
+ 	"weight_cohort3072_patch_v1",
+ 	"weight_cohort3072_restore_v1",
+ 	"weight_cohort3072_status_v1",
++	"weight_hia_cohort_patch",
++	"weight_hia_cohort_restore",
++	"weight_hia_cohort_status",
+ 	"weight_linear_forward",
+ 	"weight_guarded_linear_patch",
+ 	"weight_linear_ridge_plan",
+@@ -2907,6 +2910,34 @@
+ 	) -> Result<String, String> {
+ 		weight_artifact::cohort3072_v1::status(params).await.map_err(|error| error.to_string())
+ 	}
++
++
++    #[tool(
++        title = "Create Retained HIA Word Cohort",
++        annotations(read_only_hint = false, destructive_hint = false, idempotent_hint = true, open_world_hint = false),
++        description = "Create one immutable F32 artifact from a previously completed HIA owner and its complete authenticated word measurements. Observes the original owner only; never dispatches HIA or allocates a replacement. Every sorted tensor/index/before/replacement word must match one actual native/VM return under the fixed F32 payload Core. At most 32 tensors and 3072 total words, unchanged owner fences, stored L2 budgets, 8 GiB/128 artifacts and shared 128 journal cap. This proves observed word provenance only, not optimization, effective-parent budget, behavioral quality, NDU improvement, or production adoption. On uncertainty observe the same request through weight_hia_cohort_status."
++    )]
++    async fn weight_hia_cohort_patch(&self, Parameters(params): Parameters<weight_artifact::hia_cohort_v1::PatchParams>) -> Result<String, String> {
++        weight_artifact::hia_cohort_v1::patch(params).await.map_err(|error| error.to_string())
++    }
++
++    #[tool(
++        title = "Restore Retained HIA Word Cohort",
++        annotations(read_only_hint = false, destructive_hint = false, idempotent_hint = true, open_world_hint = false),
++        description = "Create the exact immutable native inverse of one retained HIA-bound forward artifact. Reuses its retained provenance but does not claim that HIA evaluated the inverse words. Full inverse bytes must equal the original source SHA; old artifact and live model pointers remain untouched. Shares existing owner and cumulative quotas. Unknown results require observation of the same request identity."
++    )]
++    async fn weight_hia_cohort_restore(&self, Parameters(params): Parameters<weight_artifact::hia_cohort_v1::RestoreCohortParams>) -> Result<String, String> {
++        weight_artifact::hia_cohort_v1::restore(params).await.map_err(|error| error.to_string())
++    }
++
++    #[tool(
++        title = "Observe Retained HIA Word Cohort",
++        annotations(read_only_hint = true, destructive_hint = false, idempotent_hint = true, open_world_hint = false),
++        description = "Read only the original private cohort intent/outcome, complete immutable artifact and retained provenance record. Never invokes HIA, executes, republishes or repairs. A missing or partial observation remains UNKNOWN and does not authorize a new dispatch. Recorded HIA authentication is at admission, not a fresh provider observation. No model quality or production adoption claim."
++    )]
++    async fn weight_hia_cohort_status(&self, Parameters(params): Parameters<weight_artifact::hia_cohort_v1::StatusParams>) -> Result<String, String> {
++        weight_artifact::hia_cohort_v1::status(params).await.map_err(|error| error.to_string())
++    }
+ 
+ 	#[tool(
+ 		title = "Native F32 Linear Forward",

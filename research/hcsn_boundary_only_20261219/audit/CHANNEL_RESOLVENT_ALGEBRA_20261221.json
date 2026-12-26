@@ -1,0 +1,26 @@
+{
+  "schema": "hcsn.channel-resolvent.algebra.v1",
+  "recorded_utc": "2026-12-21T17:21:10.679534+00:00",
+  "sympy": "1.14.0",
+  "code_sha256": "8ddb29c32c620ff4c1de9e398fed4fe7589975c9ce8e337c2606a3e93f7d4f4d",
+  "theory_sha256": "2c791288ff61f221f6d27b5f23aa255dac68cfd8f8aa0e63435f5391ee24d76c",
+  "checks": {
+    "first_passage_homogeneous_equation": true,
+    "risk_source_equation": true,
+    "call_running_reward_equation": true,
+    "dual_channel_identity": true,
+    "discount_partial_identity": true,
+    "time_payoff_coefficient": true,
+    "call_boundary_value": true,
+    "call_boundary_slope": true,
+    "risk_boundary_value": true,
+    "risk_boundary_slope": true,
+    "call_boundary_curvature": true,
+    "risk_boundary_curvature": true
+  },
+  "identities_checked": 12,
+  "normalized_call_series": "normalized_margin**2/2 - normalized_margin**3/6 + normalized_margin**4/24 + O(normalized_margin**5)",
+  "risk_series": "1 - normalized_margin**2/2 + normalized_margin**3/3 - normalized_margin**4/8 + O(normalized_margin**5)",
+  "domain": "Real drift; positive diffusion, slope and decay; discount=diffusion**2*decay**2/2-drift*decay strictly positive. Fixed margin in discount partial derivative.",
+  "scope": "Exact algebra only. Probability representations and limiting arguments are proved in CHANNEL_RESOLVENT_ZH.md; no Monte Carlo, fitting, experimental RNG or model-performance result."
+}

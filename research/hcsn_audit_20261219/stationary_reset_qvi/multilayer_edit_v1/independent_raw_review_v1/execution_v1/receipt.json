@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/b9636a0b2dfd/hcsn_recovery_20261219/multilayer_raw_review_v1/verify_saved_multilayer.py",
+    "--original-root",
+    "/workspace/scratch/b9636a0b2dfd/hcsn_recovery_20261219/multilayer_edit_v1",
+    "--output",
+    "/workspace/scratch/b9636a0b2dfd/hcsn_recovery_20261219/multilayer_raw_review_v1/results_v1",
+    "--audit-manifest-sha256",
+    "3ee37266802677294ee121e2ca83de2be1f3c713fc26095db2a3ac0147d208d9"
+  ],
+  "audit_manifest_sha256": "3ee37266802677294ee121e2ca83de2be1f3c713fc26095db2a3ac0147d208d9",
+  "timeout_seconds": 180,
+  "retries": 0,
+  "python": "3.12.16",
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "scope": "One independent raw-array audit; no producer execution or edit solve.",
+  "exit_code": 0,
+  "failure": null,
+  "controller_wall_seconds": 5.041420803001529,
+  "child_peak_rss_bytes": 42414080,
+  "source_manifest_unchanged": true,
+  "files": [
+    {
+      "file": "started.json",
+      "bytes": 974,
+      "sha256": "3fb0eee9dbff3a7b7fa28201b58af60ae04e746f9ba29cac3d6f0748d7150e31"
+    },
+    {
+      "file": "stdout.txt",
+      "bytes": 166,
+      "sha256": "68933bfffbea5521966de2a37af26705aa5530cbd30bc8980049ccf62850b598"
+    },
+    {
+      "file": "stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,1590 @@
+{
+  "schema": "hcsn.boundary-only.independent-qualification-review.v1",
+  "review_date": "2026-12-19",
+  "reviewer": "independent audit agent",
+  "method": "Read NPZ with allow_pickle=False. Recompute receiver-event MSE/(2*loss_scale^2), gradient-check differences, parameter/prediction errors, causal controls and frozen pass gates. Verify SHA256, byte counts, Git blob IDs and exact bytes against the declared source commit. No model execution, fitting, retraining, gradient recomputation or qualification rerun.",
+  "artifact_base": "/tmp/hepta-hcsn-56b131d0779f/local_cpu_fallback_v1",
+  "source_commit": "02f19cdf8a9dd6a674a2e4030fdf15bfd1b161ba",
+  "provider": "local_cpu_fallback",
+  "cloud_execution_claimed": false,
+  "source_files": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/boundary_only.py",
+      "sha256": "ed11e56a2a4d55e5dfd0d022dd820d149dd218b6e07002ba9c42de76af05cbf5",
+      "git_blob_sha1": "738bb6b2eb5b3ed9b45cedc731041ccbfd0e958c",
+      "bytes": 5117,
+      "snapshot_matches_source_commit": true,
+      "current_worktree_matches_snapshot": true
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/direct_identification.py",
+      "sha256": "a3fc1c3ee16db76ec5368f28cd07598a0a08136a6a4f0082147f017d729958d1",
+      "git_blob_sha1": "be5fc630ec98f05f274d7615caa0e35ef463b183",
+      "bytes": 12397,
+      "snapshot_matches_source_commit": true,
+      "current_worktree_matches_snapshot": true
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "sha256": "b40917ceac06e122503930db19f55f7512a568df10406986662d7e555b1dd226",
+      "git_blob_sha1": "9872f1be4896e53f1bdc9ea95b11b59eb13e8651",
+      "bytes": 5538,
+      "snapshot_matches_source_commit": true,
+      "current_worktree_matches_snapshot": true
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "sha256": "44cdb8d7732badf57d74c5dbfd4eaf519132fde4f7be50a369d8f08cd0ad8ed1",
+      "git_blob_sha1": "4ea8a3125b71626a76792ffca5c5654a6f89c2a8",
+      "bytes": 6390,
+      "snapshot_matches_source_commit": true,
+      "current_worktree_matches_snapshot": true
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/run_experiment.py",
+      "sha256": "576210aae3d5d4785c9b961cce50ee893941152fd7710396b1d56c1f5d37c1f0",
+      "git_blob_sha1": "4502e47d9670f7e21e7946610e010b1745ac5d5c",
+      "bytes": 19050,
+      "snapshot_matches_source_commit": true,
+      "current_worktree_matches_snapshot": true
+    },
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "sha256": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64",
+      "git_blob_sha1": "624015bbf20b10803317d8e8ec9ffc700a43ef29",
+      "bytes": 20306,
+      "snapshot_matches_source_commit": true,
+      "current_worktree_matches_snapshot": true
+    },
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "git_blob_sha1": "56f451b274fe24877971537101202d7e4b0340a9",
+      "bytes": 10630,
+      "snapshot_matches_source_commit": true,
+      "current_worktree_matches_snapshot": true
+    }
+  ],
+  "artifact_files": [
+    {
+      "path": "PROTOCOL_FREEZE.original.json",
+      "sha256": "328227e62e110b54923ead606b08c980ea511915ea12be3eedc22301a1961031",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "SOURCE_FREEZE.original.json",
+      "sha256": "91aab799a41363edbb8cbfc458a0728fce1205d68f1ad204b26e5a37439105f2",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "fallback_receipt.json",
+      "sha256": "cb3d9c71829231006ace334a65b6d255f2c63871ab6f57140d4021d5eea6c024",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "local_fallback_controller_v1.py",
+      "sha256": "a3c34e0df2f5d671c5a6e2c750375074d53e615d2bdb0fe150d2c1aab4aa8ee7",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "qualification.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "qualification.stdout.log",
+      "sha256": "c401d2383913a6d8e557ad5e6d28bfd511bd29783e55333d3e1efd2e45518a12",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "results/environment.json",
+      "sha256": "062bd8a240a40120f453340096d01cf512b5948448facd8ade45bb7bb58c8388",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "results/protocol.json",
+      "sha256": "7a81dde476de340c10ae2ee280bfb7c6552bbf8d60b15ccd679e3d0b85e909b6",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "results/seed_1301.json",
+      "sha256": "bbd8c159b0e3e2cdf9a320192bdec7a0c97334b4f0d7cd283c13aabfac6bc0de",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "results/seed_1301.npz",
+      "sha256": "c2f0813bf652ac3b3769250d2b7f20479aa849b53fdfc4a8f568c7ca0ed50ea9",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "results/seed_1302.json",
+      "sha256": "1ba83b552ce71df6e86f352275fa61e5a54bbbdf4b6192e562ffbaacaef7a62d",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "results/seed_1302.npz",
+      "sha256": "5a71a964096767ce44f51719ca6d80c636172552809daa5856d975105a7de506",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "results/seed_1303.json",
+      "sha256": "5d05790426418fa685d0cfeacc6b529ebe485ee4a5fe7c36d570186bd7d9a9fc",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "results/seed_1303.npz",
+      "sha256": "bf65663b8aaf05fcac91919ec1929a6e82692fb89c1d608dc06993b70f4f6e6c",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "c66f1688f5c3db576d6ae8a13ff4331de326a2ac9d04c1c1cb9a4640a03eeb1a",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "source/research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "sha256": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "source/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/boundary_only.py",
+      "sha256": "ed11e56a2a4d55e5dfd0d022dd820d149dd218b6e07002ba9c42de76af05cbf5",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/direct_identification.py",
+      "sha256": "a3fc1c3ee16db76ec5368f28cd07598a0a08136a6a4f0082147f017d729958d1",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/run_experiment.py",
+      "sha256": "576210aae3d5d4785c9b961cce50ee893941152fd7710396b1d56c1f5d37c1f0",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "sha256": "b40917ceac06e122503930db19f55f7512a568df10406986662d7e555b1dd226",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "sha256": "44cdb8d7732badf57d74c5dbfd4eaf519132fde4f7be50a369d8f08cd0ad8ed1",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "source_manifest.json",
+      "sha256": "f23a33310aff63d3a3dad8cc6717cb1818114983fb8c30081be0021bd9a5d595",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "unit_tests.stderr.log",
+      "sha256": "576f1c520b89a2c4bb7908e946a2d3e4825e9940fb3eb8ddcb4e3dea35d58c1e",
+      "matches_declared_hash_and_bytes": true
+    },
+    {
+      "path": "unit_tests.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_declared_hash_and_bytes": true
+    }
+  ],
+  "records": [
+    {
+      "seed": 1301,
+      "record_sha256": "bbd8c159b0e3e2cdf9a320192bdec7a0c97334b4f0d7cd283c13aabfac6bc0de",
+      "arrays_sha256": "c2f0813bf652ac3b3769250d2b7f20479aa849b53fdfc4a8f568c7ca0ed50ea9",
+      "array_key_count": 67,
+      "cases": {
+        "causality": {
+          "recomputed_pass": true,
+          "saved_pass": true,
+          "controls": {
+            "connected": {
+              "receiver_state_max_error_by_step": [
+                0.0,
+                0.0,
+                6.68122320703346e-05,
+                0.00018002340112502346,
+                0.00023888115074768845,
+                0.00026219171401831165,
+                0.0002670513137445485,
+                0.0002659737220145342,
+                0.00026424991959161925,
+                0.0002710106477158414,
+                0.0002951297408325948
+              ],
+              "receiver_boundary_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                1.2943138305888946e-05,
+                3.7687673755185114e-05,
+                6.235459250975017e-05,
+                8.283389016439102e-05,
+                9.646755434641885e-05,
+                0.00010422651882002754,
+                0.00010790534767540771,
+                0.00010904158496541361
+              ],
+              "first_state_effect_step": 2,
+              "first_boundary_effect_step": 3
+            },
+            "cut_W10": {
+              "receiver_state_max_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "receiver_boundary_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_state_effect_step": null,
+              "first_boundary_effect_step": null
+            },
+            "constant_sender_boundary": {
+              "receiver_state_max_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "receiver_boundary_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_state_effect_step": null,
+              "first_boundary_effect_step": null,
+              "sender_boundary_equilibrium_deviation": 0.0
+            }
+          }
+        },
+        "direct_identification": {
+          "parameter_errors": {
+            "W": 2.1760371282653068e-14,
+            "Z": 4.063416270128073e-14,
+            "H": 1.1102230246251565e-15,
+            "beta": 2.983724378680108e-16,
+            "0_weight_call": 1.4988010832439613e-15,
+            "0_weight_risk": 5.995204332975845e-15,
+            "1_weight_call": 1.8041124150158794e-14,
+            "1_weight_risk": 2.4424906541753444e-14
+          },
+          "heldout_prediction_errors": {
+            "0_x": 2.7755575615628914e-16,
+            "0_b": 2.220446049250313e-16,
+            "0_e": 6.938893903907228e-17,
+            "1_x": 2.220446049250313e-16,
+            "1_b": 2.7755575615628914e-16,
+            "1_e": 4.163336342344337e-17,
+            "2_x": 3.3306690738754696e-16,
+            "2_b": 2.7755575615628914e-16,
+            "2_e": 4.85722573273506e-17
+          },
+          "max_parameter_error": 4.063416270128073e-14,
+          "max_prediction_error": 3.3306690738754696e-16,
+          "unknown_solver_parameters_are_zero": true,
+          "recomputed_pass": true,
+          "saved_pass": true
+        },
+        "event_learning": {
+          "recomputed_metrics": {
+            "initial_train_loss": 0.08204597395846028,
+            "final_train_loss": 3.7866580655127595e-20,
+            "train_loss_reduction": 2.1667119802999762e+18,
+            "initial_heldout_loss": 0.09732217256002175,
+            "final_heldout_loss": 5.624852767957136e-20,
+            "heldout_loss_reduction": 1.730217244341628e+18,
+            "gradient_absolute_error": 6.522237611106263e-12
+          },
+          "saved_metric_differences": {
+            "initial_train_loss": 2.7755575615628914e-17,
+            "final_train_loss": 0.0,
+            "train_loss_reduction": 768.0,
+            "initial_heldout_loss": 0.0,
+            "final_heldout_loss": 1.2037062152420224e-35,
+            "heldout_loss_reduction": -512.0
+          },
+          "gates": {
+            "initial_gradient_check": true,
+            "train_loss_reduction": true,
+            "heldout_loss_reduction": true
+          },
+          "recomputed_pass": true,
+          "saved_pass": true,
+          "initial_parameters": [
+            -0.5,
+            1.2,
+            0.2
+          ],
+          "learned_parameters": [
+            1.3999999713638522,
+            0.39999997302035695,
+            0.7000000030301462
+          ],
+          "optimizer_success": true,
+          "optimizer_status": 0,
+          "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "optimizer_iterations": 26,
+          "objective_evaluations": 27
+        },
+        "event_learning_joint": {
+          "recomputed_metrics": {
+            "initial_train_loss": 0.07063729417854654,
+            "final_train_loss": 0.00014783820826813705,
+            "train_loss_reduction": 477.8013411149457,
+            "initial_heldout_loss": 0.08352897611833086,
+            "final_heldout_loss": 0.00014973982257927216,
+            "heldout_loss_reduction": 557.8274014189557,
+            "gradient_absolute_error": 4.593953689679964e-12,
+            "sender_initial_gradient": [
+              0.029490642162747063,
+              0.002312033667191478
+            ],
+            "detached_sender_initial_gradient": [
+              0.0,
+              0.0
+            ]
+          },
+          "saved_metric_differences": {
+            "initial_train_loss": 0.0,
+            "final_train_loss": 0.0,
+            "train_loss_reduction": 0.0,
+            "initial_heldout_loss": -2.7755575615628914e-17,
+            "final_heldout_loss": 2.710505431213761e-20,
+            "heldout_loss_reduction": -3.410605131648481e-13
+          },
+          "gates": {
+            "initial_gradient_check": true,
+            "train_loss_reduction": false,
+            "heldout_loss_reduction": false,
+            "nonzero_sender_gradient": true,
+            "detached_sender_gradient_zero": true
+          },
+          "recomputed_pass": false,
+          "saved_pass": false,
+          "initial_parameters": [
+            -0.5,
+            1.2,
+            0.2,
+            0.25,
+            -0.05
+          ],
+          "learned_parameters": [
+            -0.24785610490038268,
+            0.21294455997601044,
+            1.1069604520329999,
+            0.05,
+            -0.061468958449745724
+          ],
+          "optimizer_success": true,
+          "optimizer_status": 0,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_iterations": 13,
+          "objective_evaluations": 20
+        }
+      },
+      "paired_event_datasets_identical_between_arms": true,
+      "recomputed_overall_pass": false,
+      "saved_overall_pass": false
+    },
+    {
+      "seed": 1302,
+      "record_sha256": "1ba83b552ce71df6e86f352275fa61e5a54bbbdf4b6192e562ffbaacaef7a62d",
+      "arrays_sha256": "5a71a964096767ce44f51719ca6d80c636172552809daa5856d975105a7de506",
+      "array_key_count": 67,
+      "cases": {
+        "causality": {
+          "recomputed_pass": true,
+          "saved_pass": true,
+          "controls": {
+            "connected": {
+              "receiver_state_max_error_by_step": [
+                0.0,
+                0.0,
+                6.68122320703346e-05,
+                0.00018002340112502346,
+                0.00023888115074768845,
+                0.00026219171401831165,
+                0.0002670513137445485,
+                0.0002659737220145342,
+                0.00026424991959161925,
+                0.0002710106477158414,
+                0.0002951297408325948
+              ],
+              "receiver_boundary_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                1.2943138305888946e-05,
+                3.7687673755185114e-05,
+                6.235459250975017e-05,
+                8.283389016439102e-05,
+                9.646755434641885e-05,
+                0.00010422651882002754,
+                0.00010790534767540771,
+                0.00010904158496541361
+              ],
+              "first_state_effect_step": 2,
+              "first_boundary_effect_step": 3
+            },
+            "cut_W10": {
+              "receiver_state_max_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "receiver_boundary_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_state_effect_step": null,
+              "first_boundary_effect_step": null
+            },
+            "constant_sender_boundary": {
+              "receiver_state_max_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "receiver_boundary_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_state_effect_step": null,
+              "first_boundary_effect_step": null,
+              "sender_boundary_equilibrium_deviation": 0.0
+            }
+          }
+        },
+        "direct_identification": {
+          "parameter_errors": {
+            "W": 4.5497942322761815e-14,
+            "Z": 2.298161660974074e-14,
+            "H": 2.7755575615628914e-15,
+            "beta": 1.5612511283791264e-16,
+            "0_weight_call": 6.106226635438361e-16,
+            "0_weight_risk": 1.1102230246251565e-16,
+            "1_weight_call": 1.2490009027033011e-14,
+            "1_weight_risk": 1.0103029524088925e-14
+          },
+          "heldout_prediction_errors": {
+            "0_x": 2.220446049250313e-16,
+            "0_b": 1.249000902703301e-16,
+            "0_e": 2.0816681711721685e-17,
+            "1_x": 2.220446049250313e-16,
+            "1_b": 1.1796119636642288e-16,
+            "1_e": 2.0816681711721685e-17,
+            "2_x": 3.3306690738754696e-16,
+            "2_b": 2.7755575615628914e-16,
+            "2_e": 4.85722573273506e-17
+          },
+          "max_parameter_error": 4.5497942322761815e-14,
+          "max_prediction_error": 3.3306690738754696e-16,
+          "unknown_solver_parameters_are_zero": true,
+          "recomputed_pass": true,
+          "saved_pass": true
+        },
+        "event_learning": {
+          "recomputed_metrics": {
+            "initial_train_loss": 0.08040550831969372,
+            "final_train_loss": 1.1886755498042956e-16,
+            "train_loss_reduction": 676429395161124.8,
+            "initial_heldout_loss": 0.09404893340948246,
+            "final_heldout_loss": 6.941945545540965e-17,
+            "heldout_loss_reduction": 1354792151458075.2,
+            "gradient_absolute_error": 5.0028765852250245e-12
+          },
+          "saved_metric_differences": {
+            "initial_train_loss": 0.0,
+            "final_train_loss": 0.0,
+            "train_loss_reduction": 0.0,
+            "initial_heldout_loss": -1.3877787807814457e-17,
+            "final_heldout_loss": 0.0,
+            "heldout_loss_reduction": -0.25
+          },
+          "gates": {
+            "initial_gradient_check": true,
+            "train_loss_reduction": true,
+            "heldout_loss_reduction": true
+          },
+          "recomputed_pass": true,
+          "saved_pass": true,
+          "initial_parameters": [
+            -0.5,
+            1.2,
+            0.2
+          ],
+          "learned_parameters": [
+            1.3999996343188608,
+            0.400000650123031,
+            0.7000002879513154
+          ],
+          "optimizer_success": true,
+          "optimizer_status": 0,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_iterations": 23,
+          "objective_evaluations": 25
+        },
+        "event_learning_joint": {
+          "recomputed_metrics": {
+            "initial_train_loss": 0.06927578359205858,
+            "final_train_loss": 2.262432275399451e-13,
+            "train_loss_reduction": 306200474353.76764,
+            "initial_heldout_loss": 0.08112982613622922,
+            "final_heldout_loss": 1.7168935801424433e-13,
+            "heldout_loss_reduction": 472538467582.23785,
+            "gradient_absolute_error": 4.074754422767057e-12,
+            "sender_initial_gradient": [
+              0.028785955550877887,
+              0.0022580952338662687
+            ],
+            "detached_sender_initial_gradient": [
+              0.0,
+              0.0
+            ]
+          },
+          "saved_metric_differences": {
+            "initial_train_loss": 0.0,
+            "final_train_loss": -7.573064690121713e-29,
+            "train_loss_reduction": 0.0001220703125,
+            "initial_heldout_loss": 1.3877787807814457e-17,
+            "final_heldout_loss": -5.048709793414476e-29,
+            "heldout_loss_reduction": 0.00018310546875
+          },
+          "gates": {
+            "initial_gradient_check": true,
+            "train_loss_reduction": true,
+            "heldout_loss_reduction": true,
+            "nonzero_sender_gradient": true,
+            "detached_sender_gradient_zero": true
+          },
+          "recomputed_pass": true,
+          "saved_pass": true,
+          "initial_parameters": [
+            -0.5,
+            1.2,
+            0.2,
+            0.25,
+            -0.05
+          ],
+          "learned_parameters": [
+            1.4001983174751218,
+            0.4000331055921294,
+            0.7000031186997253,
+            0.6499043261503555,
+            -0.19997668136409358
+          ],
+          "optimizer_success": false,
+          "optimizer_status": 1,
+          "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "optimizer_iterations": 80,
+          "objective_evaluations": 97
+        }
+      },
+      "paired_event_datasets_identical_between_arms": true,
+      "recomputed_overall_pass": true,
+      "saved_overall_pass": true
+    },
+    {
+      "seed": 1303,
+      "record_sha256": "5d05790426418fa685d0cfeacc6b529ebe485ee4a5fe7c36d570186bd7d9a9fc",
+      "arrays_sha256": "bf65663b8aaf05fcac91919ec1929a6e82692fb89c1d608dc06993b70f4f6e6c",
+      "array_key_count": 67,
+      "cases": {
+        "causality": {
+          "recomputed_pass": true,
+          "saved_pass": true,
+          "controls": {
+            "connected": {
+              "receiver_state_max_error_by_step": [
+                0.0,
+                0.0,
+                6.68122320703346e-05,
+                0.00018002340112502346,
+                0.00023888115074768845,
+                0.00026219171401831165,
+                0.0002670513137445485,
+                0.0002659737220145342,
+                0.00026424991959161925,
+                0.0002710106477158414,
+                0.0002951297408325948
+              ],
+              "receiver_boundary_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                1.2943138305888946e-05,
+                3.7687673755185114e-05,
+                6.235459250975017e-05,
+                8.283389016439102e-05,
+                9.646755434641885e-05,
+                0.00010422651882002754,
+                0.00010790534767540771,
+                0.00010904158496541361
+              ],
+              "first_state_effect_step": 2,
+              "first_boundary_effect_step": 3
+            },
+            "cut_W10": {
+              "receiver_state_max_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "receiver_boundary_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_state_effect_step": null,
+              "first_boundary_effect_step": null
+            },
+            "constant_sender_boundary": {
+              "receiver_state_max_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "receiver_boundary_error_by_step": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_state_effect_step": null,
+              "first_boundary_effect_step": null,
+              "sender_boundary_equilibrium_deviation": 0.0
+            }
+          }
+        },
+        "direct_identification": {
+          "parameter_errors": {
+            "W": 5.517808432387028e-14,
+            "Z": 2.3189783426857957e-14,
+            "H": 1.1934897514720433e-15,
+            "beta": 4.198030811863873e-16,
+            "0_weight_call": 8.826273045769994e-15,
+            "0_weight_risk": 5.88418203051333e-15,
+            "1_weight_call": 4.773959005888173e-15,
+            "1_weight_risk": 1.5543122344752192e-15
+          },
+          "heldout_prediction_errors": {
+            "0_x": 2.7755575615628914e-16,
+            "0_b": 1.6653345369377348e-16,
+            "0_e": 3.469446951953614e-17,
+            "1_x": 2.220446049250313e-16,
+            "1_b": 3.0531133177191805e-16,
+            "1_e": 3.469446951953614e-17,
+            "2_x": 1.6653345369377348e-16,
+            "2_b": 2.220446049250313e-16,
+            "2_e": 3.469446951953614e-17
+          },
+          "max_parameter_error": 5.517808432387028e-14,
+          "max_prediction_error": 3.0531133177191805e-16,
+          "unknown_solver_parameters_are_zero": true,
+          "recomputed_pass": true,
+          "saved_pass": true
+        },
+        "event_learning": {
+          "recomputed_metrics": {
+            "initial_train_loss": 0.08232975989494636,
+            "final_train_loss": 1.0312532012758476e-18,
+            "train_loss_reduction": 7.983467085783538e+16,
+            "initial_heldout_loss": 0.0979892238743823,
+            "final_heldout_loss": 8.284467679730947e-19,
+            "heldout_loss_reduction": 1.1828065201355782e+17,
+            "gradient_absolute_error": 2.421424172283082e-12
+          },
+          "saved_metric_differences": {
+            "initial_train_loss": 0.0,
+            "final_train_loss": 0.0,
+            "train_loss_reduction": 0.0,
+            "initial_heldout_loss": 0.0,
+            "final_heldout_loss": -9.62964972193618e-35,
+            "heldout_loss_reduction": 16.0
+          },
+          "gates": {
+            "initial_gradient_check": true,
+            "train_loss_reduction": true,
+            "heldout_loss_reduction": true
+          },
+          "recomputed_pass": true,
+          "saved_pass": true,
+          "initial_parameters": [
+            -0.5,
+            1.2,
+            0.2
+          ],
+          "learned_parameters": [
+            1.4000000599354783,
+            0.40000017515878766,
+            0.700000017886574
+          ],
+          "optimizer_success": true,
+          "optimizer_status": 0,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_iterations": 25,
+          "objective_evaluations": 26
+        },
+        "event_learning_joint": {
+          "recomputed_metrics": {
+            "initial_train_loss": 0.0709124781101981,
+            "final_train_loss": 0.00017363576453398042,
+            "train_loss_reduction": 408.3978798983004,
+            "initial_heldout_loss": 0.08409453965108309,
+            "final_heldout_loss": 0.00018007711480475433,
+            "heldout_loss_reduction": 466.9918203779598,
+            "gradient_absolute_error": 4.493214827983039e-12,
+            "sender_initial_gradient": [
+              0.029630281915185158,
+              0.002616050674696291
+            ],
+            "detached_sender_initial_gradient": [
+              0.0,
+              0.0
+            ]
+          },
+          "saved_metric_differences": {
+            "initial_train_loss": 1.3877787807814457e-17,
+            "final_train_loss": 2.710505431213761e-20,
+            "train_loss_reduction": 5.684341886080802e-14,
+            "initial_heldout_loss": 0.0,
+            "final_heldout_loss": -2.710505431213761e-20,
+            "heldout_loss_reduction": 5.684341886080802e-14
+          },
+          "gates": {
+            "initial_gradient_check": true,
+            "train_loss_reduction": false,
+            "heldout_loss_reduction": false,
+            "nonzero_sender_gradient": true,
+            "detached_sender_gradient_zero": true
+          },
+          "recomputed_pass": false,
+          "saved_pass": false,
+          "initial_parameters": [
+            -0.5,
+            1.2,
+            0.2,
+            0.25,
+            -0.05
+          ],
+          "learned_parameters": [
+            -0.29144282686239054,
+            0.18722030037744036,
+            1.1019814407623965,
+            0.05,
+            0.07678126374780075
+          ],
+          "optimizer_success": true,
+          "optimizer_status": 0,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_iterations": 12,
+          "objective_evaluations": 18
+        }
+      },
+      "paired_event_datasets_identical_between_arms": true,
+      "recomputed_overall_pass": false,
+      "saved_overall_pass": false
+    }
+  ],
+  "saved_failure_diagnostics_review": [
+    {
+      "seed": 1301,
+      "frozen_final_train_loss": 0.00014783820826813705,
+      "recomputed_fd_errors_from_saved_arrays": [
+        {
+          "epsilon": 1e-05,
+          "recomputed_max_absolute_error": 1.1932488146442627e-12
+        },
+        {
+          "epsilon": 1e-06,
+          "recomputed_max_absolute_error": 4.662479441159412e-13
+        }
+      ],
+      "projected_gradient_inf_norm": 0.00019046319964918942,
+      "single_feasible_probe_loss_change": -5.987986597292085e-08,
+      "probe_feasible": true,
+      "scope": "Arithmetic and provenance check of saved diagnostics; no derivative recomputation or optimization performed."
+    },
+    {
+      "seed": 1303,
+      "frozen_final_train_loss": 0.0001736357645339804,
+      "recomputed_fd_errors_from_saved_arrays": [
+        {
+          "epsilon": 1e-05,
+          "recomputed_max_absolute_error": 1.2979516550090664e-12
+        },
+        {
+          "epsilon": 1e-06,
+          "recomputed_max_absolute_error": 3.777350611119945e-13
+        }
+      ],
+      "projected_gradient_inf_norm": 0.00015975516508517736,
+      "single_feasible_probe_loss_change": -4.807534618458346e-08,
+      "probe_feasible": true,
+      "scope": "Arithmetic and provenance check of saved diagnostics; no derivative recomputation or optimization performed."
+    }
+  ],
+  "checks": [
+    {
+      "check": "source identity research/hcsn_boundary_only_20261219/boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "source identity research/hcsn_boundary_only_20261219/direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "source identity research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "source identity research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "source identity research/hcsn_boundary_only_20261219/run_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "source identity research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "passed": true
+    },
+    {
+      "check": "source identity research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "passed": true
+    },
+    {
+      "check": "artifact PROTOCOL_FREEZE.original.json",
+      "passed": true
+    },
+    {
+      "check": "artifact SOURCE_FREEZE.original.json",
+      "passed": true
+    },
+    {
+      "check": "artifact fallback_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "artifact local_fallback_controller_v1.py",
+      "passed": true
+    },
+    {
+      "check": "artifact qualification.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "artifact qualification.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "artifact results/environment.json",
+      "passed": true
+    },
+    {
+      "check": "artifact results/protocol.json",
+      "passed": true
+    },
+    {
+      "check": "artifact results/seed_1301.json",
+      "passed": true
+    },
+    {
+      "check": "artifact results/seed_1301.npz",
+      "passed": true
+    },
+    {
+      "check": "artifact results/seed_1302.json",
+      "passed": true
+    },
+    {
+      "check": "artifact results/seed_1302.npz",
+      "passed": true
+    },
+    {
+      "check": "artifact results/seed_1303.json",
+      "passed": true
+    },
+    {
+      "check": "artifact results/seed_1303.npz",
+      "passed": true
+    },
+    {
+      "check": "artifact results/summary.json",
+      "passed": true
+    },
+    {
+      "check": "artifact source/research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "passed": true
+    },
+    {
+      "check": "artifact source/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "passed": true
+    },
+    {
+      "check": "artifact source/research/hcsn_boundary_only_20261219/boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "artifact source/research/hcsn_boundary_only_20261219/direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "artifact source/research/hcsn_boundary_only_20261219/run_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "artifact source/research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "artifact source/research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "artifact source_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "artifact unit_tests.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "artifact unit_tests.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "source freeze hash",
+      "passed": true
+    },
+    {
+      "check": "protocol freeze hash",
+      "passed": true
+    },
+    {
+      "check": "protocol equality",
+      "passed": true
+    },
+    {
+      "check": "seed list",
+      "passed": true
+    },
+    {
+      "check": "1301 recorded array hash",
+      "passed": true
+    },
+    {
+      "check": "1301 recorded array bytes",
+      "passed": true
+    },
+    {
+      "check": "1301 finite arrays",
+      "passed": true
+    },
+    {
+      "check": "1301 causal state errors connected",
+      "passed": true
+    },
+    {
+      "check": "1301 causal boundary errors connected",
+      "passed": true
+    },
+    {
+      "check": "1301 causal state errors cut_W10",
+      "passed": true
+    },
+    {
+      "check": "1301 causal boundary errors cut_W10",
+      "passed": true
+    },
+    {
+      "check": "1301 causal state errors constant_sender_boundary",
+      "passed": true
+    },
+    {
+      "check": "1301 causal boundary errors constant_sender_boundary",
+      "passed": true
+    },
+    {
+      "check": "1301 constant boundary deviation",
+      "passed": true
+    },
+    {
+      "check": "1301 causal pass",
+      "passed": true
+    },
+    {
+      "check": "1301 direct parameter metrics",
+      "passed": true
+    },
+    {
+      "check": "1301 direct heldout metrics",
+      "passed": true
+    },
+    {
+      "check": "1301 zero unknowns",
+      "passed": true
+    },
+    {
+      "check": "1301 direct pass",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning gradient error",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning pass",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning objective count",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning_joint initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning_joint final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning_joint train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning_joint initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning_joint final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning_joint heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning_joint gradient error",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning_joint pass",
+      "passed": true
+    },
+    {
+      "check": "1301 event_learning_joint objective count",
+      "passed": true
+    },
+    {
+      "check": "1301 top-level pass",
+      "passed": true
+    },
+    {
+      "check": "1301 summary case flags",
+      "passed": true
+    },
+    {
+      "check": "1302 recorded array hash",
+      "passed": true
+    },
+    {
+      "check": "1302 recorded array bytes",
+      "passed": true
+    },
+    {
+      "check": "1302 finite arrays",
+      "passed": true
+    },
+    {
+      "check": "1302 causal state errors connected",
+      "passed": true
+    },
+    {
+      "check": "1302 causal boundary errors connected",
+      "passed": true
+    },
+    {
+      "check": "1302 causal state errors cut_W10",
+      "passed": true
+    },
+    {
+      "check": "1302 causal boundary errors cut_W10",
+      "passed": true
+    },
+    {
+      "check": "1302 causal state errors constant_sender_boundary",
+      "passed": true
+    },
+    {
+      "check": "1302 causal boundary errors constant_sender_boundary",
+      "passed": true
+    },
+    {
+      "check": "1302 constant boundary deviation",
+      "passed": true
+    },
+    {
+      "check": "1302 causal pass",
+      "passed": true
+    },
+    {
+      "check": "1302 direct parameter metrics",
+      "passed": true
+    },
+    {
+      "check": "1302 direct heldout metrics",
+      "passed": true
+    },
+    {
+      "check": "1302 zero unknowns",
+      "passed": true
+    },
+    {
+      "check": "1302 direct pass",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning gradient error",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning pass",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning objective count",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning_joint initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning_joint final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning_joint train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning_joint initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning_joint final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning_joint heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning_joint gradient error",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning_joint pass",
+      "passed": true
+    },
+    {
+      "check": "1302 event_learning_joint objective count",
+      "passed": true
+    },
+    {
+      "check": "1302 top-level pass",
+      "passed": true
+    },
+    {
+      "check": "1302 summary case flags",
+      "passed": true
+    },
+    {
+      "check": "1303 recorded array hash",
+      "passed": true
+    },
+    {
+      "check": "1303 recorded array bytes",
+      "passed": true
+    },
+    {
+      "check": "1303 finite arrays",
+      "passed": true
+    },
+    {
+      "check": "1303 causal state errors connected",
+      "passed": true
+    },
+    {
+      "check": "1303 causal boundary errors connected",
+      "passed": true
+    },
+    {
+      "check": "1303 causal state errors cut_W10",
+      "passed": true
+    },
+    {
+      "check": "1303 causal boundary errors cut_W10",
+      "passed": true
+    },
+    {
+      "check": "1303 causal state errors constant_sender_boundary",
+      "passed": true
+    },
+    {
+      "check": "1303 causal boundary errors constant_sender_boundary",
+      "passed": true
+    },
+    {
+      "check": "1303 constant boundary deviation",
+      "passed": true
+    },
+    {
+      "check": "1303 causal pass",
+      "passed": true
+    },
+    {
+      "check": "1303 direct parameter metrics",
+      "passed": true
+    },
+    {
+      "check": "1303 direct heldout metrics",
+      "passed": true
+    },
+    {
+      "check": "1303 zero unknowns",
+      "passed": true
+    },
+    {
+      "check": "1303 direct pass",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning gradient error",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning pass",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning objective count",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning_joint initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning_joint final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning_joint train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning_joint initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning_joint final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning_joint heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning_joint gradient error",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning_joint pass",
+      "passed": true
+    },
+    {
+      "check": "1303 event_learning_joint objective count",
+      "passed": true
+    },
+    {
+      "check": "1303 top-level pass",
+      "passed": true
+    },
+    {
+      "check": "1303 summary case flags",
+      "passed": true
+    },
+    {
+      "check": "1301 diagnostic source record",
+      "passed": true
+    },
+    {
+      "check": "1301 diagnostic source arrays",
+      "passed": true
+    },
+    {
+      "check": "1301 diagnostic parameter identity",
+      "passed": true
+    },
+    {
+      "check": "1301 diagnostic loss identity",
+      "passed": true
+    },
+    {
+      "check": "1301 projected gradient",
+      "passed": true
+    },
+    {
+      "check": "1301 saved diagnostic FD error 1e-05",
+      "passed": true
+    },
+    {
+      "check": "1301 saved diagnostic FD error 1e-06",
+      "passed": true
+    },
+    {
+      "check": "1301 saved condition number",
+      "passed": true
+    },
+    {
+      "check": "1301 feasible descent probe",
+      "passed": true
+    },
+    {
+      "check": "1303 diagnostic source record",
+      "passed": true
+    },
+    {
+      "check": "1303 diagnostic source arrays",
+      "passed": true
+    },
+    {
+      "check": "1303 diagnostic parameter identity",
+      "passed": true
+    },
+    {
+      "check": "1303 diagnostic loss identity",
+      "passed": true
+    },
+    {
+      "check": "1303 projected gradient",
+      "passed": true
+    },
+    {
+      "check": "1303 saved diagnostic FD error 1e-05",
+      "passed": true
+    },
+    {
+      "check": "1303 saved diagnostic FD error 1e-06",
+      "passed": true
+    },
+    {
+      "check": "1303 saved condition number",
+      "passed": true
+    },
+    {
+      "check": "1303 feasible descent probe",
+      "passed": true
+    },
+    {
+      "check": "overall summary",
+      "passed": true
+    }
+  ],
+  "all_integrity_and_recomputation_checks_passed": true,
+  "recomputed_qualification_all_passed": false,
+  "saved_qualification_all_passed": false,
+  "pass_counts": {
+    "causality": 3,
+    "direct_identification": 3,
+    "event_learning": 3,
+    "event_learning_joint": 1
+  },
+  "causality_is_identical_deterministic_case_repeated_across_seeds": true,
+  "interpretation": [
+    "The original five-parameter joint qualification passed 1/3; the overall frozen qualification failed and remains failed.",
+    "The three-parameter event and full-state direct-identification arms passed 3/3 under distinct supervision assumptions.",
+    "Saved post hoc checks support correct local gradients and a premature relative-reduction optimizer stop for the two joint failures; they do not change qualification outcomes or establish global identifiability.",
+    "Observed failed seeds can inform revised optimizer development, but are no longer untouched qualification seeds for that revised procedure.",
+    "Execution used the local CPU fallback, not Colab or Kaggle."
+  ]
+}

@@ -1,0 +1,160 @@
+--- v82/PROTOCOL.json
++++ v84/PROTOCOL.json
+@@ -12,23 +12,47 @@
+     "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_audit_name_wsp601614_v81/build_actual/finite_tests.stdout",
+     "sha256": "fcd8dfbc0ca7635aa4507a8ceae32f354efc8d2cb7bf6c3686f9dcb8905526c5"
+   },
+-  "build_protocol_sha256": "2a3b122a30029df2fdb68d9b0a6425e02589c073f1aa3072f330d6943587d762",
++  "build_protocol_sha256": "2eeb207ce59690658fdca2345ffd283d66b84978eed564f6a431a07e6fbb3be4",
+   "build_result": {
+-    "bytes": 10151,
+-    "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_audit_name_wsp601614_v81/build_actual/RESULT.json",
+-    "sha256": "c1634343afc81d4595c0053698af87df4a46402f5ca5f3d74fe8c622ad3cf967"
++    "bytes": 10321,
++    "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build_actual/RESULT.json",
++    "sha256": "099a7f44726337b3fcfe2628025eaf396d6562207a081fa767185ff5741119f0"
+   },
+   "build_source_commit": "588f31d4501e3f6b0a4aaa7e32ff57cd0beee0f1",
+   "build_source_tree": "4296da4b33b9e0b3c737d1c643cb73d63908d549",
+   "catalogue_check_scope": "exact source-bound name/title/description/annotations, exact old inspect, closed versioned top-level and key referenced structures; complete actual catalogue retained; not a prior runtime observation",
+   "derivation": {
+-    "derivation_plan_sha256": "0f36f04ef8d0744f5611be630548abebb4be05b40381ee0ef10ea93709dec8ce",
++    "derivation_plan_sha256": "ac066ec4748790fc963ebe8164b44a87a9e57fc281b2c396e64d97fd786d3ec3",
+     "new_scope_and_request_ids": true,
+     "patch_members_and_plan_unchanged": true,
+-    "prior_v77_tests_not_rerun": true,
+-    "prior_v80_failure_preserved": true,
+-    "source_index_sha256": "89e46546cb410ee85a1852e96031db9b8281c2c211af45def5115bb560948fc4",
+-    "source_protocol_sha256": "b582abb290d553a5bcb17eb7eabfb9be58ec26510038c93bdab8201bf73d8546"
++    "prior_v77_tests_preserved": true,
++    "prior_v80_and_v82_failures_preserved": true,
++    "prior_v81_audit_tests_preserved": true,
++    "source_index_sha256": "3b4e0139d3bac07455bf0b03e2b4cae26a2c0fdb35977dd643de57997904be9c",
++    "source_protocol_sha256": "0d21f09912c073f3bc48323f9b2ea5571ed14bf44d71e1b434436792edf388ee"
++  },
++  "descriptor_tests": {
++    "bytes": 1644,
++    "exact_names": [
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_exact_radius_boundary",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_integer_width_and_zero",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_count_and_old_cap",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_nonfinite_and_invalid_radius",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_one_complete_member",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_total_not_per_member",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_duplicate_index_and_shape",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_bad_word_and_range",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_tensor_map_binding",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_effective_and_quality_gates_fail_closed",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_hia_references_never_self_authenticate",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_absence_status_has_no_writes",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_descriptor_real_full_3072",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_descriptor_dimension_order_and_rank",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_descriptor_requires_canonical_decimal_strings",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_descriptor_preserves_new_and_legacy_caps"
++    ],
++    "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build_actual/finite_tests.stdout",
++    "sha256": "f36d13234443e0d71758f0f7f388b21c039dd060187f68fe0f7fb355309e898f"
+   },
+   "effect_limits": {
+     "elements_total": 3072,
+@@ -55,17 +79,17 @@
+     {
+       "bytes": 1253,
+       "path": "NATIVE_LIFECYCLE_FROZEN.json",
+-      "sha256": "dc0b1b168d225c843d59f0684ee9ecd4508533933c58d1bd602f7ad990a133d9"
++      "sha256": "6772646cec3ef803e520c2c02cf34ddb79d598eda5baf5fdebc1e19a09d25346"
+     },
+     {
+       "bytes": 849,
+       "path": "NEW_CONFIG_DELTA.json",
+-      "sha256": "96a0ef5cd68aab87006a21554c153ae8ec95a27bda4db32094599400e07940e8"
++      "sha256": "c547271866c8ad440d339ca0313bf4e7aee92d220e4481704b403e929443ce8c"
+     },
+     {
+       "bytes": 215315,
+       "path": "PATCH_REQUEST.private.json",
+-      "sha256": "d4dc265d35e5df8bad3d2b202b1380e07316cde2f094692282f2b6aae9063281"
++      "sha256": "c20260d41d890715c936f9c686f33ee8e431bc46c9048b03e2add6803ffcb51f"
+     },
+     {
+       "bytes": 7772,
+@@ -88,18 +112,18 @@
+       "sha256": "d3eea1484635bd2fbc0df9d71c6aad155d7ca7442717141b1e13e9dfb25e6919"
+     },
+     {
+-      "bytes": 31144,
++      "bytes": 33075,
+       "path": "run_native_lifecycle_once.py",
+-      "sha256": "15b72746d6755079ecabb7364056141d1dd0be4756e60cdad446d0cf7c02271f"
++      "sha256": "55c7439c9824fd5a6d14f4fc8086f3efb6526633aebfb6a91c3d7583198d5d5b"
+     },
+     {
+       "bytes": 390,
+-      "path": "runtime-config-v82.json",
+-      "sha256": "f69f3b013c6468865cf16fe6d32c5bef281d650824c1b3c735c2ade920777530"
++      "path": "runtime-config-v84.json",
++      "sha256": "3df0215ffab9ab5cf62c7b7a6c34001eaebf46d33a4b1d12819bef2be18e8c2f"
+     }
+   ],
+-  "new_owner_state": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_analytic_wsp601614_v82/controller-state",
+-  "new_runtime_config": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_analytic_wsp601614_v82/runtime-config-v82.json",
++  "new_owner_state": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_analytic_wsp601614_v84/controller-state",
++  "new_runtime_config": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_analytic_wsp601614_v84/runtime-config-v84.json",
+   "normal_call_deadlines_seconds": {
+     "initialize": 30,
+     "inspect": 30,
+@@ -128,6 +152,13 @@
+     "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/runtime-config.json",
+     "sha256": "ecdcd136b0f37e1163053b467cac1ab67b46543f438dc9c0e7bfef5ed62147ac"
+   },
++  "prior_audit_build": {
++    "bytes": 10151,
++    "original_controller": "1a29c49f094-d253-80fd",
++    "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_audit_name_wsp601614_v81/build_actual/RESULT.json",
++    "protocol_sha256": "2a3b122a30029df2fdb68d9b0a6425e02589c073f1aa3072f330d6943587d762",
++    "sha256": "c1634343afc81d4595c0053698af87df4a46402f5ca5f3d74fe8c622ad3cf967"
++  },
+   "prior_cohort_build": {
+     "bytes": 9895,
+     "original_controller": "1a29c24b6ff-d253-7e64",
+@@ -135,6 +166,13 @@
+     "protocol_sha256": "4f7f50e1a0624f0e324ca330a365c7520d85680902f733cbf89d378548260080",
+     "sha256": "ee2f18634fda4838547d042e9febcd85281302e1301323bac70f57327567c5c6"
+   },
++  "prior_descriptor_failure": {
++    "bytes": 1882,
++    "original_controller": "1a29c66d5c6-d253-83d9",
++    "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_analytic_wsp601614_v82/RESULT.json",
++    "preserved_without_replay": true,
++    "sha256": "8d14dc5eac97eb0a90f7a358f11910ad59bc266fcf03a9c849a9c1093fce3c54"
++  },
+   "prior_native_failure": {
+     "bytes": 1848,
+     "original_controller": "1a29c3738f3-d253-7f70",
+@@ -142,13 +180,13 @@
+     "preserved_without_replay": true,
+     "sha256": "21aa8ab2692fb7fd2621b88c31ee0669223319c087b6967a00e33d7ed5580293"
+   },
+-  "remote_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_analytic_wsp601614_v82",
++  "remote_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_analytic_wsp601614_v84",
+   "required_build_status": "BUILD_AND_FINITE_TESTS_COMPLETED",
+   "rollback_scope": "one new immutable full inverse artifact; no live incumbent pointer exists in this scope",
+   "runtime": {
+-    "bytes": 121448712,
+-    "executable": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_audit_name_wsp601614_v81/qualified-build/hepta-runtime",
+-    "sha256": "f19ad109896d81a83f1ee5302e2cef65ea0bd4f100fb03bc4311aed60331599d"
++    "bytes": 121447040,
++    "executable": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/qualified-build/hepta-runtime",
++    "sha256": "6020bba84e67c69ddcfe27d00c4cfa959ccee7dfb7dc3670817c6bd666081907"
+   },
+   "runtime_launches": 1,
+   "runtime_limits": {
+@@ -158,7 +196,7 @@
+     "no_fault_injection": true,
+     "outer_timeout_seconds": 900
+   },
+-  "schema": "hepta.analytic-native3072-lifecycle-protocol.v82",
++  "schema": "hepta.analytic-native3072-lifecycle-protocol.v84",
+   "state": "FROZEN_NOT_EXECUTED",
+   "unknown_policy": "stop further mutation; preserve original request and owner; observation never authorizes a fresh patch"
+ }

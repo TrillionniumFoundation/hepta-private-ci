@@ -1,0 +1,313 @@
+{
+  "business_run_outcome_preserved": "unknown",
+  "business_state_preserved": "RECONCILIATION_REQUIRED",
+  "cloud_quiescence_independently_verified": false,
+  "complete_call_pairs": 17,
+  "declared_archive_bytes": 1174499,
+  "exception_specific_path_or_trace_retained": false,
+  "first_failure": "requests.exceptions.ConnectionError in first archive_put",
+  "first_put_chunk_marker_from_bound_source": 1,
+  "local_archive_verified": true,
+  "new_provider_or_scientific_calls_by_this_checker": 0,
+  "not_based_on_marker_absence_alone": true,
+  "observed_put_attempts": 1,
+  "phase_rows": 36,
+  "phase_sequence": [
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 1,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 2,
+      "transition": "RETURN"
+    },
+    {
+      "details": {
+        "submit_attempts": 1
+      },
+      "phase": "local_dispatch_claimed",
+      "sequence": 3,
+      "transition": "OBSERVED"
+    },
+    {
+      "details": {},
+      "phase": "claim_absence_check",
+      "sequence": 4,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "claim_absence_check",
+      "sequence": 5,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "prepare_execute",
+      "sequence": 6,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "prepare_execute",
+      "sequence": 7,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "prepare_disconnect",
+      "sequence": 8,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "prepare_disconnect",
+      "sequence": 9,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "claim_verify",
+      "sequence": 10,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "claim_verify",
+      "sequence": 11,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "local_archive_verify",
+      "sequence": 12,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "local_archive_verify",
+      "sequence": 13,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "archive_upload",
+      "sequence": 14,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "upload_claim_verify",
+      "sequence": 15,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "upload_claim_verify",
+      "sequence": 16,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "archive_absence_check",
+      "sequence": 17,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "archive_absence_check",
+      "sequence": 18,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "archive_put",
+      "sequence": 19,
+      "transition": "ENTER"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "ConnectionError",
+          "module": "requests.exceptions"
+        }
+      },
+      "phase": "archive_put",
+      "sequence": 20,
+      "transition": "RAISE"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "ConnectionError",
+          "module": "requests.exceptions"
+        }
+      },
+      "phase": "archive_upload",
+      "sequence": 21,
+      "transition": "RAISE"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "FileNotFoundError",
+          "module": "builtins"
+        }
+      },
+      "phase": "refresh_error_observed",
+      "sequence": 22,
+      "transition": "OBSERVED"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 23,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 24,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 25,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 26,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 27,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 28,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 29,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 30,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 31,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 32,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 33,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 34,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 35,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 36,
+      "transition": "RETURN"
+    }
+  ],
+  "pins": [
+    {
+      "bytes": 50148,
+      "path": "ACTUAL_PHASE_AFTER_COLLECT.jsonl",
+      "sha256": "45330a2a0defaed054273068257208e7c4a1974bf99019b0a911a9426baddfe2"
+    },
+    {
+      "bytes": 178,
+      "path": "ACTUAL_IOPUB.jsonl",
+      "sha256": "3bc1fb556fef673bfe4f5b80bb83369541c60437f61de39c3e62516028fc336c"
+    },
+    {
+      "bytes": 13364,
+      "path": "EXECUTE_STDOUT.json",
+      "sha256": "223966e32e0f593e6e6b3a7a19c328240aec7786a14ea1423c62e6a64ef86f98"
+    },
+    {
+      "bytes": 13579,
+      "path": "COLLECT_STDOUT.json",
+      "sha256": "62400254fa4be1c6003c96c16b362e903cfa1db5ccf295ac9c0adf8ef19f1317"
+    },
+    {
+      "bytes": 59339,
+      "path": "registered_sources/hepta_colab.py",
+      "sha256": "0f6cd786bbe622fd3f45a9088cb5817cbaf098a6c19e296ebeebf31f65fb1417"
+    },
+    {
+      "bytes": 14626,
+      "path": "registered_sources/stage_phase_receipts.py",
+      "sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+    },
+    {
+      "bytes": 16690,
+      "path": "registered_sources/remote_runner.py",
+      "sha256": "33fbb94bd16a5c652ccae44cc5494966f8fa5744efa5c1e8702de7ad77e89778"
+    },
+    {
+      "bytes": 64865,
+      "path": "registered_sources/manage_colab.py",
+      "sha256": "ab43f4dd2beebaeb42a158558864f3645ada987405d1f269a4233e34ecb0b6c3"
+    }
+  ],
+  "proof_basis": [
+    "payload and phase chain bound to actual registered source",
+    "prepare_remote only creates private staging claim",
+    "archive upload propagates actual first PUT exception",
+    "Engine.run stage failure skips sole science_wrapper_execute in same try",
+    "refresh/status do not execute science",
+    "original controller durably exited"
+  ],
+  "refresh_first_requested_path_from_source": "/content/hepta_jobs/93252a66-a313-4af7-8fce-4ab62d055953/status.json",
+  "registered_put_block_bytes": 1048576,
+  "release_confirmed": false,
+  "remaining_puts_not_reached": 1,
+  "remote_archive_completion_known": false,
+  "same_original_job": "93252a66-a313-4af7-8fce-4ab62d055953",
+  "same_scientific_key": "wsp601614-old33q56-bellman-interval-20261221-v1",
+  "same_submission_request_sha256_reconstructed": "3e8147958dfd822722e75b0dc71576f38e34b56045c33f64acbfbeccea344437",
+  "schema": "old33-original-cloud-predispatch-bound-source-review-v1",
+  "scientific_child_calls_proved": 0,
+  "scientific_wrapper_execute_calls_proved": 0,
+  "scope": "byte, canonical JSON, original control-flow and saved receipt verification only",
+  "unclosed_calls": 0
+}

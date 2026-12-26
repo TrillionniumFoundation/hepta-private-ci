@@ -1,0 +1,12 @@
+--- prior/run_once.py
++++ current_pre/run_once.py
+@@ -15,8 +15,7 @@
+ import zipfile
+ sys.dont_write_bytecode = True
+ KEY = None
+-KEYS = ("wsp601614-corewsp-paired-recovery-churn-20261221-v1",
+-        "wsp601614-corewsp-paired-recovery-blood-20261221-v1")
++KEYS = ("wsp601614-corewsp-currentpre-credit-20261221-v1",)
+ MAX_FILE, MAX_RAW, MAX_ZIP = 4194304, 3538944, 4194304
+ 
+ def need(ok, message):

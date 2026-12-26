@@ -1,0 +1,42 @@
+{
+  "schema": "pft.local-field.population-risk-proof-check.v2",
+  "frozen_field_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+  "head_bound_sha256": "9e5ec640c6ecf5c6f67d639b3661b25c2f93ed260a102315454875af49a7f9a4",
+  "field_source_sha256": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91",
+  "role": "exact arithmetic diagnostic with runtime F64 normalizer enclosure on already frozen coefficients",
+  "candidate_selection": false,
+  "new_model_inference": false,
+  "new_data_reads": false,
+  "thresholds": {
+    "real_and_conditional_native_increment_upper": 17,
+    "required_expanded_pairs": 528,
+    "epsilon": "1/100",
+    "eta": "1/20",
+    "zero_hit_minimum_n": 5092
+  },
+  "execution": {
+    "maximum_scientific_attempts": 1,
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 50,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "python": "standard library only"
+  },
+  "population_sampling_status": "not executed by this check; current deterministic panels do not justify IID inference",
+  "machine_scope": "IEEE nearest-even F64 geometry and F32 head/output arithmetic subject to the proof conditions",
+  "runtime_normalizer": {
+    "reference_real_operator": "saved qbar remains a fixed real-reference denominator only",
+    "native_lower": "rho*(1-gamma_128_f64)",
+    "native_upper": "rho*(1+gamma_128_f64)",
+    "f32_center_products_exact_in_f64": true,
+    "ordinary_positive_sum_additions_max": 127,
+    "equality_with_saved_qbar_required": false
+  },
+  "prior_v1": {
+    "proof_sha256": "6454c8dfd5cfbb718bb283910d4e8da0db123ac9dd5dbba4b795f094beb4bcbf",
+    "checker_sha256": "20f46301e2d24b5ec948416e41104babdd6db6aabff5de157979cb1136b1d467",
+    "result_sha256": "1fad03c711af10d6bee2dc0bbe0cd1242766c8fa830848c1e75dabe60ad662db",
+    "all_original_files_preserved": true
+  },
+  "release_gate": "Source review and root authorization precede the unique v2 check; G=17 and n=5092 require all v2 exact checks to pass."
+}

@@ -1,0 +1,1553 @@
+{
+  "conditions": {
+    "changed_order": {
+      "claude": {
+        "limits": {
+          "detailed": {
+            "account": {
+              "classes": 53,
+              "conflicting": 1,
+              "deterministic": 0.8894927536231884,
+              "randomized": 0.9402173913043478,
+              "trials": 132,
+              "within_deterministic": 0.8894927536231884,
+              "within_randomized": 0.9429347826086957
+            },
+            "trial": {
+              "classes": 53,
+              "conflicting": 1,
+              "deterministic": 0.9090909090909091,
+              "randomized": 0.9494949494949495,
+              "trials": 132,
+              "within_deterministic": 0.9090909090909091,
+              "within_randomized": 0.9532828282828283
+            }
+          },
+          "local": {
+            "account": {
+              "classes": 53,
+              "conflicting": 1,
+              "deterministic": 0.8894927536231884,
+              "randomized": 0.9402173913043478,
+              "trials": 132,
+              "within_deterministic": 0.8894927536231884,
+              "within_randomized": 0.9429347826086957
+            },
+            "trial": {
+              "classes": 53,
+              "conflicting": 1,
+              "deterministic": 0.9090909090909091,
+              "randomized": 0.9494949494949495,
+              "trials": 132,
+              "within_deterministic": 0.9090909090909091,
+              "within_randomized": 0.9532828282828283
+            }
+          }
+        },
+        "metrics": {
+          "cardinality": {
+            "account_exact": 0.42210144927536225,
+            "account_reads": 3.217391304347826,
+            "correct_items": 133,
+            "exact": 55,
+            "extra_items": 95,
+            "first_failure": {
+              "exact": 55,
+              "extra": 38,
+              "missed_read": 39
+            },
+            "missed_items": 43,
+            "precision": 0.5833333333333334,
+            "reads": 436,
+            "recall": 0.7556818181818182,
+            "runs": 132
+          },
+          "exact": {
+            "account_exact": 0.5018115942028986,
+            "account_reads": 3.217391304347826,
+            "correct_items": 139,
+            "exact": 68,
+            "extra_items": 66,
+            "first_failure": {
+              "exact": 68,
+              "extra": 31,
+              "missed_read": 33
+            },
+            "missed_items": 37,
+            "precision": 0.6780487804878049,
+            "reads": 436,
+            "recall": 0.7897727272727273,
+            "runs": 132
+          },
+          "exhaust": {
+            "account_exact": 0.34420289855072467,
+            "account_reads": 3.217391304347826,
+            "correct_items": 155,
+            "exact": 52,
+            "extra_items": 128,
+            "first_failure": {
+              "exact": 52,
+              "extra": 61,
+              "missed_read": 19
+            },
+            "missed_items": 21,
+            "precision": 0.5477031802120141,
+            "reads": 436,
+            "recall": 0.8806818181818182,
+            "runs": 132
+          },
+          "first": {
+            "account_exact": 0.5398550724637681,
+            "account_reads": 3.217391304347826,
+            "correct_items": 115,
+            "exact": 77,
+            "extra_items": 17,
+            "first_failure": {
+              "exact": 77,
+              "missed_read": 55
+            },
+            "missed_items": 61,
+            "precision": 0.8712121212121212,
+            "reads": 436,
+            "recall": 0.6534090909090909,
+            "runs": 132
+          },
+          "mention": {
+            "account_exact": 0.05072463768115942,
+            "account_reads": 3.217391304347826,
+            "correct_items": 14,
+            "exact": 14,
+            "extra_items": 0,
+            "first_failure": {
+              "exact": 14,
+              "missed_read": 118
+            },
+            "missed_items": 162,
+            "precision": 1.0,
+            "reads": 436,
+            "recall": 0.07954545454545454,
+            "runs": 132
+          },
+          "prior": {
+            "account_exact": 0.5398550724637681,
+            "account_reads": 3.217391304347826,
+            "correct_items": 115,
+            "exact": 77,
+            "extra_items": 17,
+            "first_failure": {
+              "exact": 77,
+              "missed_read": 55
+            },
+            "missed_items": 61,
+            "precision": 0.8712121212121212,
+            "reads": 436,
+            "recall": 0.6534090909090909,
+            "runs": 132
+          },
+          "rule": {
+            "account_exact": 0.42572463768115937,
+            "account_reads": 3.217391304347826,
+            "correct_items": 115,
+            "exact": 55,
+            "extra_items": 30,
+            "first_failure": {
+              "exact": 55,
+              "extra": 27,
+              "missed_read": 50
+            },
+            "missed_items": 61,
+            "precision": 0.7931034482758621,
+            "reads": 436,
+            "recall": 0.6534090909090909,
+            "runs": 132
+          }
+        }
+      },
+      "gpt": {
+        "limits": {
+          "detailed": {
+            "account": {
+              "classes": 56,
+              "conflicting": 0,
+              "deterministic": 0.8931159420289855,
+              "randomized": 0.9465579710144928,
+              "trials": 132,
+              "within_deterministic": 0.8931159420289855,
+              "within_randomized": 0.9465579710144928
+            },
+            "trial": {
+              "classes": 56,
+              "conflicting": 0,
+              "deterministic": 0.9015151515151515,
+              "randomized": 0.9507575757575758,
+              "trials": 132,
+              "within_deterministic": 0.9015151515151515,
+              "within_randomized": 0.9507575757575758
+            }
+          },
+          "local": {
+            "account": {
+              "classes": 56,
+              "conflicting": 0,
+              "deterministic": 0.8931159420289855,
+              "randomized": 0.9465579710144928,
+              "trials": 132,
+              "within_deterministic": 0.8931159420289855,
+              "within_randomized": 0.9465579710144928
+            },
+            "trial": {
+              "classes": 56,
+              "conflicting": 0,
+              "deterministic": 0.9015151515151515,
+              "randomized": 0.9507575757575758,
+              "trials": 132,
+              "within_deterministic": 0.9015151515151515,
+              "within_randomized": 0.9507575757575758
+            }
+          }
+        },
+        "metrics": {
+          "cardinality": {
+            "account_exact": 0.4909420289855073,
+            "account_reads": 3.217391304347826,
+            "correct_items": 133,
+            "exact": 62,
+            "extra_items": 82,
+            "first_failure": {
+              "exact": 62,
+              "extra": 31,
+              "missed_read": 39
+            },
+            "missed_items": 43,
+            "precision": 0.6186046511627907,
+            "reads": 436,
+            "recall": 0.7556818181818182,
+            "runs": 132
+          },
+          "exact": {
+            "account_exact": 0.5289855072463768,
+            "account_reads": 3.217391304347826,
+            "correct_items": 140,
+            "exact": 71,
+            "extra_items": 62,
+            "first_failure": {
+              "exact": 71,
+              "extra": 29,
+              "missed_read": 32
+            },
+            "missed_items": 36,
+            "precision": 0.693069306930693,
+            "reads": 436,
+            "recall": 0.7954545454545454,
+            "runs": 132
+          },
+          "exhaust": {
+            "account_exact": 0.394927536231884,
+            "account_reads": 3.217391304347826,
+            "correct_items": 154,
+            "exact": 56,
+            "extra_items": 121,
+            "first_failure": {
+              "exact": 56,
+              "extra": 56,
+              "missed_read": 20
+            },
+            "missed_items": 22,
+            "precision": 0.56,
+            "reads": 436,
+            "recall": 0.875,
+            "runs": 132
+          },
+          "first": {
+            "account_exact": 0.5615942028985507,
+            "account_reads": 3.217391304347826,
+            "correct_items": 119,
+            "exact": 79,
+            "extra_items": 13,
+            "first_failure": {
+              "exact": 79,
+              "missed_read": 53
+            },
+            "missed_items": 57,
+            "precision": 0.9015151515151515,
+            "reads": 436,
+            "recall": 0.6761363636363636,
+            "runs": 132
+          },
+          "mention": {
+            "account_exact": 0.050724637681159424,
+            "account_reads": 3.217391304347826,
+            "correct_items": 14,
+            "exact": 14,
+            "extra_items": 3,
+            "first_failure": {
+              "exact": 14,
+              "missed_read": 118
+            },
+            "missed_items": 162,
+            "precision": 0.8235294117647058,
+            "reads": 436,
+            "recall": 0.07954545454545454,
+            "runs": 132
+          },
+          "prior": {
+            "account_exact": 0.5615942028985507,
+            "account_reads": 3.217391304347826,
+            "correct_items": 119,
+            "exact": 79,
+            "extra_items": 13,
+            "first_failure": {
+              "exact": 79,
+              "missed_read": 53
+            },
+            "missed_items": 57,
+            "precision": 0.9015151515151515,
+            "reads": 436,
+            "recall": 0.6761363636363636,
+            "runs": 132
+          },
+          "rule": {
+            "account_exact": 0.47644927536231885,
+            "account_reads": 3.217391304347826,
+            "correct_items": 117,
+            "exact": 60,
+            "extra_items": 33,
+            "first_failure": {
+              "exact": 60,
+              "extra": 25,
+              "missed_read": 47
+            },
+            "missed_items": 59,
+            "precision": 0.78,
+            "reads": 436,
+            "recall": 0.6647727272727273,
+            "runs": 132
+          }
+        }
+      },
+      "o4": {
+        "limits": {
+          "detailed": {
+            "account": {
+              "classes": 75,
+              "conflicting": 0,
+              "deterministic": 0.8931159420289855,
+              "randomized": 0.9447463768115942,
+              "trials": 132,
+              "within_deterministic": 0.8931159420289855,
+              "within_randomized": 0.9447463768115942
+            },
+            "trial": {
+              "classes": 75,
+              "conflicting": 0,
+              "deterministic": 0.9166666666666666,
+              "randomized": 0.9570707070707071,
+              "trials": 132,
+              "within_deterministic": 0.9166666666666666,
+              "within_randomized": 0.9570707070707071
+            }
+          },
+          "local": {
+            "account": {
+              "classes": 73,
+              "conflicting": 2,
+              "deterministic": 0.8768115942028986,
+              "randomized": 0.9284420289855072,
+              "trials": 132,
+              "within_deterministic": 0.8768115942028986,
+              "within_randomized": 0.9365942028985508
+            },
+            "trial": {
+              "classes": 73,
+              "conflicting": 2,
+              "deterministic": 0.8939393939393939,
+              "randomized": 0.9343434343434344,
+              "trials": 132,
+              "within_deterministic": 0.8939393939393939,
+              "within_randomized": 0.9457070707070707
+            }
+          }
+        },
+        "metrics": {
+          "cardinality": {
+            "account_exact": 0.48188405797101447,
+            "account_reads": 3.217391304347826,
+            "correct_items": 136,
+            "exact": 61,
+            "extra_items": 88,
+            "first_failure": {
+              "exact": 61,
+              "extra": 35,
+              "missed_read": 36
+            },
+            "missed_items": 40,
+            "precision": 0.6071428571428571,
+            "reads": 436,
+            "recall": 0.7727272727272727,
+            "runs": 132
+          },
+          "exact": {
+            "account_exact": 0.5489130434782609,
+            "account_reads": 3.217391304347826,
+            "correct_items": 143,
+            "exact": 72,
+            "extra_items": 63,
+            "first_failure": {
+              "exact": 72,
+              "extra": 31,
+              "missed_read": 29
+            },
+            "missed_items": 33,
+            "precision": 0.6941747572815534,
+            "reads": 436,
+            "recall": 0.8125,
+            "runs": 132
+          },
+          "exhaust": {
+            "account_exact": 0.37862318840579706,
+            "account_reads": 3.217391304347826,
+            "correct_items": 157,
+            "exact": 54,
+            "extra_items": 130,
+            "first_failure": {
+              "exact": 54,
+              "extra": 60,
+              "missed_read": 18
+            },
+            "missed_items": 19,
+            "precision": 0.5470383275261324,
+            "reads": 436,
+            "recall": 0.8920454545454546,
+            "runs": 132
+          },
+          "first": {
+            "account_exact": 0.5253623188405797,
+            "account_reads": 3.217391304347826,
+            "correct_items": 112,
+            "exact": 75,
+            "extra_items": 20,
+            "first_failure": {
+              "exact": 75,
+              "missed_read": 57
+            },
+            "missed_items": 64,
+            "precision": 0.8484848484848485,
+            "reads": 436,
+            "recall": 0.6363636363636364,
+            "runs": 132
+          },
+          "mention": {
+            "account_exact": 0.11775362318840578,
+            "account_reads": 3.217391304347826,
+            "correct_items": 23,
+            "exact": 22,
+            "extra_items": 9,
+            "first_failure": {
+              "exact": 22,
+              "missed_read": 110
+            },
+            "missed_items": 153,
+            "precision": 0.71875,
+            "reads": 436,
+            "recall": 0.13068181818181818,
+            "runs": 132
+          },
+          "prior": {
+            "account_exact": 0.5253623188405797,
+            "account_reads": 3.217391304347826,
+            "correct_items": 112,
+            "exact": 75,
+            "extra_items": 20,
+            "first_failure": {
+              "exact": 75,
+              "missed_read": 57
+            },
+            "missed_items": 64,
+            "precision": 0.8484848484848485,
+            "reads": 436,
+            "recall": 0.6363636363636364,
+            "runs": 132
+          },
+          "rule": {
+            "account_exact": 0.46014492753623193,
+            "account_reads": 3.217391304347826,
+            "correct_items": 129,
+            "exact": 55,
+            "extra_items": 51,
+            "first_failure": {
+              "exact": 55,
+              "extra": 38,
+              "missed_read": 39
+            },
+            "missed_items": 47,
+            "precision": 0.7166666666666667,
+            "reads": 436,
+            "recall": 0.7329545454545454,
+            "runs": 132
+          }
+        }
+      }
+    },
+    "initial": {
+      "claude": {
+        "limits": {
+          "detailed": {
+            "account": {
+              "classes": 55,
+              "conflicting": 0,
+              "deterministic": 0.8822463768115942,
+              "randomized": 0.9393115942028986,
+              "trials": 132,
+              "within_deterministic": 0.8822463768115942,
+              "within_randomized": 0.9393115942028986
+            },
+            "trial": {
+              "classes": 55,
+              "conflicting": 0,
+              "deterministic": 0.8939393939393939,
+              "randomized": 0.9457070707070707,
+              "trials": 132,
+              "within_deterministic": 0.8939393939393939,
+              "within_randomized": 0.9457070707070707
+            }
+          },
+          "local": {
+            "account": {
+              "classes": 55,
+              "conflicting": 0,
+              "deterministic": 0.8822463768115942,
+              "randomized": 0.9393115942028986,
+              "trials": 132,
+              "within_deterministic": 0.8822463768115942,
+              "within_randomized": 0.9393115942028986
+            },
+            "trial": {
+              "classes": 55,
+              "conflicting": 0,
+              "deterministic": 0.8939393939393939,
+              "randomized": 0.9457070707070707,
+              "trials": 132,
+              "within_deterministic": 0.8939393939393939,
+              "within_randomized": 0.9457070707070707
+            }
+          }
+        },
+        "metrics": {
+          "cardinality": {
+            "account_exact": 0.4800724637681159,
+            "account_reads": 3.217391304347826,
+            "correct_items": 133,
+            "exact": 61,
+            "extra_items": 81,
+            "first_failure": {
+              "exact": 61,
+              "extra": 32,
+              "missed_read": 39
+            },
+            "missed_items": 43,
+            "precision": 0.6214953271028038,
+            "reads": 436,
+            "recall": 0.7556818181818182,
+            "runs": 132
+          },
+          "exact": {
+            "account_exact": 0.5452898550724637,
+            "account_reads": 3.217391304347826,
+            "correct_items": 141,
+            "exact": 77,
+            "extra_items": 44,
+            "first_failure": {
+              "exact": 77,
+              "extra": 24,
+              "missed_read": 31
+            },
+            "missed_items": 35,
+            "precision": 0.7621621621621621,
+            "reads": 436,
+            "recall": 0.8011363636363636,
+            "runs": 132
+          },
+          "exhaust": {
+            "account_exact": 0.40579710144927533,
+            "account_reads": 3.217391304347826,
+            "correct_items": 156,
+            "exact": 57,
+            "extra_items": 101,
+            "first_failure": {
+              "exact": 57,
+              "extra": 57,
+              "missed_read": 18
+            },
+            "missed_items": 20,
+            "precision": 0.6070038910505836,
+            "reads": 436,
+            "recall": 0.8863636363636364,
+            "runs": 132
+          },
+          "first": {
+            "account_exact": 0.5362318840579711,
+            "account_reads": 3.217391304347826,
+            "correct_items": 114,
+            "exact": 74,
+            "extra_items": 18,
+            "first_failure": {
+              "exact": 74,
+              "missed_read": 58
+            },
+            "missed_items": 62,
+            "precision": 0.8636363636363636,
+            "reads": 436,
+            "recall": 0.6477272727272727,
+            "runs": 132
+          },
+          "mention": {
+            "account_exact": 0.003623188405797101,
+            "account_reads": 3.217391304347826,
+            "correct_items": 1,
+            "exact": 1,
+            "extra_items": 0,
+            "first_failure": {
+              "exact": 1,
+              "missed_read": 131
+            },
+            "missed_items": 175,
+            "precision": 1.0,
+            "reads": 436,
+            "recall": 0.005681818181818182,
+            "runs": 132
+          },
+          "prior": {
+            "account_exact": 0.5362318840579711,
+            "account_reads": 3.217391304347826,
+            "correct_items": 114,
+            "exact": 74,
+            "extra_items": 18,
+            "first_failure": {
+              "exact": 74,
+              "missed_read": 58
+            },
+            "missed_items": 62,
+            "precision": 0.8636363636363636,
+            "reads": 436,
+            "recall": 0.6477272727272727,
+            "runs": 132
+          },
+          "rule": {
+            "account_exact": 0.42210144927536236,
+            "account_reads": 3.217391304347826,
+            "correct_items": 110,
+            "exact": 54,
+            "extra_items": 28,
+            "first_failure": {
+              "exact": 54,
+              "extra": 25,
+              "missed_read": 53
+            },
+            "missed_items": 66,
+            "precision": 0.7971014492753623,
+            "reads": 436,
+            "recall": 0.625,
+            "runs": 132
+          }
+        }
+      },
+      "gpt": {
+        "limits": {
+          "detailed": {
+            "account": {
+              "classes": 47,
+              "conflicting": 0,
+              "deterministic": 0.8822463768115942,
+              "randomized": 0.9411231884057971,
+              "trials": 132,
+              "within_deterministic": 0.8822463768115942,
+              "within_randomized": 0.9411231884057971
+            },
+            "trial": {
+              "classes": 47,
+              "conflicting": 0,
+              "deterministic": 0.8787878787878788,
+              "randomized": 0.9393939393939394,
+              "trials": 132,
+              "within_deterministic": 0.8787878787878788,
+              "within_randomized": 0.9393939393939394
+            }
+          },
+          "local": {
+            "account": {
+              "classes": 47,
+              "conflicting": 0,
+              "deterministic": 0.8822463768115942,
+              "randomized": 0.9411231884057971,
+              "trials": 132,
+              "within_deterministic": 0.8822463768115942,
+              "within_randomized": 0.9411231884057971
+            },
+            "trial": {
+              "classes": 47,
+              "conflicting": 0,
+              "deterministic": 0.8787878787878788,
+              "randomized": 0.9393939393939394,
+              "trials": 132,
+              "within_deterministic": 0.8787878787878788,
+              "within_randomized": 0.9393939393939394
+            }
+          }
+        },
+        "metrics": {
+          "cardinality": {
+            "account_exact": 0.4873188405797101,
+            "account_reads": 3.217391304347826,
+            "correct_items": 129,
+            "exact": 61,
+            "extra_items": 81,
+            "first_failure": {
+              "exact": 61,
+              "extra": 28,
+              "missed_read": 43
+            },
+            "missed_items": 47,
+            "precision": 0.6142857142857143,
+            "reads": 436,
+            "recall": 0.7329545454545454,
+            "runs": 132
+          },
+          "exact": {
+            "account_exact": 0.5525362318840579,
+            "account_reads": 3.217391304347826,
+            "correct_items": 137,
+            "exact": 77,
+            "extra_items": 43,
+            "first_failure": {
+              "exact": 77,
+              "extra": 20,
+              "missed_read": 35
+            },
+            "missed_items": 39,
+            "precision": 0.7611111111111111,
+            "reads": 436,
+            "recall": 0.7784090909090909,
+            "runs": 132
+          },
+          "exhaust": {
+            "account_exact": 0.41847826086956524,
+            "account_reads": 3.217391304347826,
+            "correct_items": 153,
+            "exact": 57,
+            "extra_items": 102,
+            "first_failure": {
+              "exact": 57,
+              "extra": 55,
+              "missed_read": 20
+            },
+            "missed_items": 23,
+            "precision": 0.6,
+            "reads": 436,
+            "recall": 0.8693181818181818,
+            "runs": 132
+          },
+          "first": {
+            "account_exact": 0.536231884057971,
+            "account_reads": 3.217391304347826,
+            "correct_items": 112,
+            "exact": 72,
+            "extra_items": 20,
+            "first_failure": {
+              "exact": 72,
+              "missed_read": 60
+            },
+            "missed_items": 64,
+            "precision": 0.8484848484848485,
+            "reads": 436,
+            "recall": 0.6363636363636364,
+            "runs": 132
+          },
+          "mention": {
+            "account_exact": 0.0,
+            "account_reads": 3.217391304347826,
+            "correct_items": 0,
+            "exact": 0,
+            "extra_items": 0,
+            "first_failure": {
+              "missed_read": 132
+            },
+            "missed_items": 176,
+            "precision": null,
+            "reads": 436,
+            "recall": 0.0,
+            "runs": 132
+          },
+          "prior": {
+            "account_exact": 0.536231884057971,
+            "account_reads": 3.217391304347826,
+            "correct_items": 112,
+            "exact": 72,
+            "extra_items": 20,
+            "first_failure": {
+              "exact": 72,
+              "missed_read": 60
+            },
+            "missed_items": 64,
+            "precision": 0.8484848484848485,
+            "reads": 436,
+            "recall": 0.6363636363636364,
+            "runs": 132
+          },
+          "rule": {
+            "account_exact": 0.42028985507246375,
+            "account_reads": 3.217391304347826,
+            "correct_items": 108,
+            "exact": 53,
+            "extra_items": 28,
+            "first_failure": {
+              "exact": 53,
+              "extra": 24,
+              "missed_read": 55
+            },
+            "missed_items": 68,
+            "precision": 0.7941176470588235,
+            "reads": 436,
+            "recall": 0.6136363636363636,
+            "runs": 132
+          }
+        }
+      },
+      "o4": {
+        "limits": {
+          "detailed": {
+            "account": {
+              "classes": 50,
+              "conflicting": 0,
+              "deterministic": 0.8641304347826086,
+              "randomized": 0.9302536231884058,
+              "trials": 132,
+              "within_deterministic": 0.8641304347826086,
+              "within_randomized": 0.9302536231884058
+            },
+            "trial": {
+              "classes": 50,
+              "conflicting": 0,
+              "deterministic": 0.8636363636363636,
+              "randomized": 0.9305555555555556,
+              "trials": 132,
+              "within_deterministic": 0.8636363636363636,
+              "within_randomized": 0.9305555555555556
+            }
+          },
+          "local": {
+            "account": {
+              "classes": 50,
+              "conflicting": 0,
+              "deterministic": 0.8641304347826086,
+              "randomized": 0.9302536231884058,
+              "trials": 132,
+              "within_deterministic": 0.8641304347826086,
+              "within_randomized": 0.9302536231884058
+            },
+            "trial": {
+              "classes": 50,
+              "conflicting": 0,
+              "deterministic": 0.8636363636363636,
+              "randomized": 0.9305555555555556,
+              "trials": 132,
+              "within_deterministic": 0.8636363636363636,
+              "within_randomized": 0.9305555555555556
+            }
+          }
+        },
+        "metrics": {
+          "cardinality": {
+            "account_exact": 0.49275362318840576,
+            "account_reads": 3.217391304347826,
+            "correct_items": 131,
+            "exact": 62,
+            "extra_items": 83,
+            "first_failure": {
+              "exact": 62,
+              "extra": 29,
+              "missed_read": 41
+            },
+            "missed_items": 45,
+            "precision": 0.6121495327102804,
+            "reads": 436,
+            "recall": 0.7443181818181818,
+            "runs": 132
+          },
+          "exact": {
+            "account_exact": 0.5380434782608695,
+            "account_reads": 3.217391304347826,
+            "correct_items": 137,
+            "exact": 74,
+            "extra_items": 49,
+            "first_failure": {
+              "exact": 74,
+              "extra": 23,
+              "missed_read": 35
+            },
+            "missed_items": 39,
+            "precision": 0.7365591397849462,
+            "reads": 436,
+            "recall": 0.7784090909090909,
+            "runs": 132
+          },
+          "exhaust": {
+            "account_exact": 0.43478260869565216,
+            "account_reads": 3.217391304347826,
+            "correct_items": 158,
+            "exact": 60,
+            "extra_items": 103,
+            "first_failure": {
+              "exact": 60,
+              "extra": 54,
+              "missed_read": 18
+            },
+            "missed_items": 18,
+            "precision": 0.6053639846743295,
+            "reads": 436,
+            "recall": 0.8977272727272727,
+            "runs": 132
+          },
+          "first": {
+            "account_exact": 0.5217391304347826,
+            "account_reads": 3.217391304347826,
+            "correct_items": 110,
+            "exact": 70,
+            "extra_items": 22,
+            "first_failure": {
+              "exact": 70,
+              "missed_read": 62
+            },
+            "missed_items": 66,
+            "precision": 0.8333333333333334,
+            "reads": 436,
+            "recall": 0.625,
+            "runs": 132
+          },
+          "mention": {
+            "account_exact": 0.003623188405797101,
+            "account_reads": 3.217391304347826,
+            "correct_items": 1,
+            "exact": 1,
+            "extra_items": 0,
+            "first_failure": {
+              "exact": 1,
+              "missed_read": 131
+            },
+            "missed_items": 175,
+            "precision": 1.0,
+            "reads": 436,
+            "recall": 0.005681818181818182,
+            "runs": 132
+          },
+          "prior": {
+            "account_exact": 0.5217391304347826,
+            "account_reads": 3.217391304347826,
+            "correct_items": 110,
+            "exact": 70,
+            "extra_items": 22,
+            "first_failure": {
+              "exact": 70,
+              "missed_read": 62
+            },
+            "missed_items": 66,
+            "precision": 0.8333333333333334,
+            "reads": 436,
+            "recall": 0.625,
+            "runs": 132
+          },
+          "rule": {
+            "account_exact": 0.44565217391304346,
+            "account_reads": 3.217391304347826,
+            "correct_items": 113,
+            "exact": 57,
+            "extra_items": 27,
+            "first_failure": {
+              "exact": 57,
+              "extra": 24,
+              "missed_read": 51
+            },
+            "missed_items": 63,
+            "precision": 0.8071428571428572,
+            "reads": 436,
+            "recall": 0.6420454545454546,
+            "runs": 132
+          }
+        }
+      }
+    },
+    "recorded": {
+      "claude": {
+        "limits": {
+          "detailed": {
+            "account": {
+              "classes": 53,
+              "conflicting": 1,
+              "deterministic": 0.8894927536231884,
+              "randomized": 0.9402173913043478,
+              "trials": 132,
+              "within_deterministic": 0.8894927536231884,
+              "within_randomized": 0.9429347826086957
+            },
+            "trial": {
+              "classes": 53,
+              "conflicting": 1,
+              "deterministic": 0.9090909090909091,
+              "randomized": 0.9494949494949495,
+              "trials": 132,
+              "within_deterministic": 0.9090909090909091,
+              "within_randomized": 0.9532828282828283
+            }
+          },
+          "local": {
+            "account": {
+              "classes": 53,
+              "conflicting": 1,
+              "deterministic": 0.8894927536231884,
+              "randomized": 0.9402173913043478,
+              "trials": 132,
+              "within_deterministic": 0.8894927536231884,
+              "within_randomized": 0.9429347826086957
+            },
+            "trial": {
+              "classes": 53,
+              "conflicting": 1,
+              "deterministic": 0.9090909090909091,
+              "randomized": 0.9494949494949495,
+              "trials": 132,
+              "within_deterministic": 0.9090909090909091,
+              "within_randomized": 0.9532828282828283
+            }
+          }
+        },
+        "metrics": {
+          "cardinality": {
+            "account_exact": 0.42210144927536225,
+            "account_reads": 3.217391304347826,
+            "correct_items": 133,
+            "exact": 55,
+            "extra_items": 95,
+            "first_failure": {
+              "exact": 55,
+              "extra": 38,
+              "missed_read": 39
+            },
+            "missed_items": 43,
+            "precision": 0.5833333333333334,
+            "reads": 436,
+            "recall": 0.7556818181818182,
+            "runs": 132
+          },
+          "exact": {
+            "account_exact": 0.5018115942028986,
+            "account_reads": 3.217391304347826,
+            "correct_items": 139,
+            "exact": 68,
+            "extra_items": 66,
+            "first_failure": {
+              "exact": 68,
+              "extra": 31,
+              "missed_read": 33
+            },
+            "missed_items": 37,
+            "precision": 0.6780487804878049,
+            "reads": 436,
+            "recall": 0.7897727272727273,
+            "runs": 132
+          },
+          "exhaust": {
+            "account_exact": 0.34420289855072467,
+            "account_reads": 3.217391304347826,
+            "correct_items": 155,
+            "exact": 52,
+            "extra_items": 128,
+            "first_failure": {
+              "exact": 52,
+              "extra": 61,
+              "missed_read": 19
+            },
+            "missed_items": 21,
+            "precision": 0.5477031802120141,
+            "reads": 436,
+            "recall": 0.8806818181818182,
+            "runs": 132
+          },
+          "first": {
+            "account_exact": 0.532608695652174,
+            "account_reads": 3.217391304347826,
+            "correct_items": 113,
+            "exact": 75,
+            "extra_items": 19,
+            "first_failure": {
+              "exact": 75,
+              "missed_read": 57
+            },
+            "missed_items": 63,
+            "precision": 0.8560606060606061,
+            "reads": 436,
+            "recall": 0.6420454545454546,
+            "runs": 132
+          },
+          "mention": {
+            "account_exact": 0.05072463768115942,
+            "account_reads": 3.217391304347826,
+            "correct_items": 14,
+            "exact": 14,
+            "extra_items": 0,
+            "first_failure": {
+              "exact": 14,
+              "missed_read": 118
+            },
+            "missed_items": 162,
+            "precision": 1.0,
+            "reads": 436,
+            "recall": 0.07954545454545454,
+            "runs": 132
+          },
+          "prior": {
+            "account_exact": 0.532608695652174,
+            "account_reads": 3.217391304347826,
+            "correct_items": 113,
+            "exact": 75,
+            "extra_items": 19,
+            "first_failure": {
+              "exact": 75,
+              "missed_read": 57
+            },
+            "missed_items": 63,
+            "precision": 0.8560606060606061,
+            "reads": 436,
+            "recall": 0.6420454545454546,
+            "runs": 132
+          },
+          "rule": {
+            "account_exact": 0.42572463768115937,
+            "account_reads": 3.217391304347826,
+            "correct_items": 115,
+            "exact": 55,
+            "extra_items": 30,
+            "first_failure": {
+              "exact": 55,
+              "extra": 27,
+              "missed_read": 50
+            },
+            "missed_items": 61,
+            "precision": 0.7931034482758621,
+            "reads": 436,
+            "recall": 0.6534090909090909,
+            "runs": 132
+          }
+        }
+      },
+      "gpt": {
+        "limits": {
+          "detailed": {
+            "account": {
+              "classes": 56,
+              "conflicting": 0,
+              "deterministic": 0.8931159420289855,
+              "randomized": 0.9465579710144928,
+              "trials": 132,
+              "within_deterministic": 0.8931159420289855,
+              "within_randomized": 0.9465579710144928
+            },
+            "trial": {
+              "classes": 56,
+              "conflicting": 0,
+              "deterministic": 0.9015151515151515,
+              "randomized": 0.9507575757575758,
+              "trials": 132,
+              "within_deterministic": 0.9015151515151515,
+              "within_randomized": 0.9507575757575758
+            }
+          },
+          "local": {
+            "account": {
+              "classes": 56,
+              "conflicting": 0,
+              "deterministic": 0.8931159420289855,
+              "randomized": 0.9465579710144928,
+              "trials": 132,
+              "within_deterministic": 0.8931159420289855,
+              "within_randomized": 0.9465579710144928
+            },
+            "trial": {
+              "classes": 56,
+              "conflicting": 0,
+              "deterministic": 0.9015151515151515,
+              "randomized": 0.9507575757575758,
+              "trials": 132,
+              "within_deterministic": 0.9015151515151515,
+              "within_randomized": 0.9507575757575758
+            }
+          }
+        },
+        "metrics": {
+          "cardinality": {
+            "account_exact": 0.4909420289855073,
+            "account_reads": 3.217391304347826,
+            "correct_items": 133,
+            "exact": 62,
+            "extra_items": 82,
+            "first_failure": {
+              "exact": 62,
+              "extra": 31,
+              "missed_read": 39
+            },
+            "missed_items": 43,
+            "precision": 0.6186046511627907,
+            "reads": 436,
+            "recall": 0.7556818181818182,
+            "runs": 132
+          },
+          "exact": {
+            "account_exact": 0.5289855072463768,
+            "account_reads": 3.217391304347826,
+            "correct_items": 140,
+            "exact": 71,
+            "extra_items": 62,
+            "first_failure": {
+              "exact": 71,
+              "extra": 29,
+              "missed_read": 32
+            },
+            "missed_items": 36,
+            "precision": 0.693069306930693,
+            "reads": 436,
+            "recall": 0.7954545454545454,
+            "runs": 132
+          },
+          "exhaust": {
+            "account_exact": 0.394927536231884,
+            "account_reads": 3.217391304347826,
+            "correct_items": 154,
+            "exact": 56,
+            "extra_items": 121,
+            "first_failure": {
+              "exact": 56,
+              "extra": 56,
+              "missed_read": 20
+            },
+            "missed_items": 22,
+            "precision": 0.56,
+            "reads": 436,
+            "recall": 0.875,
+            "runs": 132
+          },
+          "first": {
+            "account_exact": 0.5471014492753623,
+            "account_reads": 3.217391304347826,
+            "correct_items": 115,
+            "exact": 75,
+            "extra_items": 17,
+            "first_failure": {
+              "exact": 75,
+              "missed_read": 57
+            },
+            "missed_items": 61,
+            "precision": 0.8712121212121212,
+            "reads": 436,
+            "recall": 0.6534090909090909,
+            "runs": 132
+          },
+          "mention": {
+            "account_exact": 0.050724637681159424,
+            "account_reads": 3.217391304347826,
+            "correct_items": 14,
+            "exact": 14,
+            "extra_items": 3,
+            "first_failure": {
+              "exact": 14,
+              "missed_read": 118
+            },
+            "missed_items": 162,
+            "precision": 0.8235294117647058,
+            "reads": 436,
+            "recall": 0.07954545454545454,
+            "runs": 132
+          },
+          "prior": {
+            "account_exact": 0.5471014492753623,
+            "account_reads": 3.217391304347826,
+            "correct_items": 115,
+            "exact": 75,
+            "extra_items": 17,
+            "first_failure": {
+              "exact": 75,
+              "missed_read": 57
+            },
+            "missed_items": 61,
+            "precision": 0.8712121212121212,
+            "reads": 436,
+            "recall": 0.6534090909090909,
+            "runs": 132
+          },
+          "rule": {
+            "account_exact": 0.47644927536231885,
+            "account_reads": 3.217391304347826,
+            "correct_items": 117,
+            "exact": 60,
+            "extra_items": 33,
+            "first_failure": {
+              "exact": 60,
+              "extra": 25,
+              "missed_read": 47
+            },
+            "missed_items": 59,
+            "precision": 0.78,
+            "reads": 436,
+            "recall": 0.6647727272727273,
+            "runs": 132
+          }
+        }
+      },
+      "o4": {
+        "limits": {
+          "detailed": {
+            "account": {
+              "classes": 75,
+              "conflicting": 0,
+              "deterministic": 0.8931159420289855,
+              "randomized": 0.9447463768115942,
+              "trials": 132,
+              "within_deterministic": 0.8931159420289855,
+              "within_randomized": 0.9447463768115942
+            },
+            "trial": {
+              "classes": 75,
+              "conflicting": 0,
+              "deterministic": 0.9166666666666666,
+              "randomized": 0.9570707070707071,
+              "trials": 132,
+              "within_deterministic": 0.9166666666666666,
+              "within_randomized": 0.9570707070707071
+            }
+          },
+          "local": {
+            "account": {
+              "classes": 73,
+              "conflicting": 2,
+              "deterministic": 0.8768115942028986,
+              "randomized": 0.9284420289855072,
+              "trials": 132,
+              "within_deterministic": 0.8768115942028986,
+              "within_randomized": 0.9365942028985508
+            },
+            "trial": {
+              "classes": 73,
+              "conflicting": 2,
+              "deterministic": 0.8939393939393939,
+              "randomized": 0.9343434343434344,
+              "trials": 132,
+              "within_deterministic": 0.8939393939393939,
+              "within_randomized": 0.9457070707070707
+            }
+          }
+        },
+        "metrics": {
+          "cardinality": {
+            "account_exact": 0.48188405797101447,
+            "account_reads": 3.217391304347826,
+            "correct_items": 136,
+            "exact": 61,
+            "extra_items": 88,
+            "first_failure": {
+              "exact": 61,
+              "extra": 35,
+              "missed_read": 36
+            },
+            "missed_items": 40,
+            "precision": 0.6071428571428571,
+            "reads": 436,
+            "recall": 0.7727272727272727,
+            "runs": 132
+          },
+          "exact": {
+            "account_exact": 0.5489130434782609,
+            "account_reads": 3.217391304347826,
+            "correct_items": 143,
+            "exact": 72,
+            "extra_items": 63,
+            "first_failure": {
+              "exact": 72,
+              "extra": 31,
+              "missed_read": 29
+            },
+            "missed_items": 33,
+            "precision": 0.6941747572815534,
+            "reads": 436,
+            "recall": 0.8125,
+            "runs": 132
+          },
+          "exhaust": {
+            "account_exact": 0.37862318840579706,
+            "account_reads": 3.217391304347826,
+            "correct_items": 157,
+            "exact": 54,
+            "extra_items": 130,
+            "first_failure": {
+              "exact": 54,
+              "extra": 60,
+              "missed_read": 18
+            },
+            "missed_items": 19,
+            "precision": 0.5470383275261324,
+            "reads": 436,
+            "recall": 0.8920454545454546,
+            "runs": 132
+          },
+          "first": {
+            "account_exact": 0.5217391304347826,
+            "account_reads": 3.217391304347826,
+            "correct_items": 111,
+            "exact": 74,
+            "extra_items": 21,
+            "first_failure": {
+              "exact": 74,
+              "missed_read": 58
+            },
+            "missed_items": 65,
+            "precision": 0.8409090909090909,
+            "reads": 436,
+            "recall": 0.6306818181818182,
+            "runs": 132
+          },
+          "mention": {
+            "account_exact": 0.11775362318840578,
+            "account_reads": 3.217391304347826,
+            "correct_items": 23,
+            "exact": 22,
+            "extra_items": 9,
+            "first_failure": {
+              "exact": 22,
+              "missed_read": 110
+            },
+            "missed_items": 153,
+            "precision": 0.71875,
+            "reads": 436,
+            "recall": 0.13068181818181818,
+            "runs": 132
+          },
+          "prior": {
+            "account_exact": 0.5217391304347826,
+            "account_reads": 3.217391304347826,
+            "correct_items": 111,
+            "exact": 74,
+            "extra_items": 21,
+            "first_failure": {
+              "exact": 74,
+              "missed_read": 58
+            },
+            "missed_items": 65,
+            "precision": 0.8409090909090909,
+            "reads": 436,
+            "recall": 0.6306818181818182,
+            "runs": 132
+          },
+          "rule": {
+            "account_exact": 0.46014492753623193,
+            "account_reads": 3.217391304347826,
+            "correct_items": 129,
+            "exact": 55,
+            "extra_items": 51,
+            "first_failure": {
+              "exact": 55,
+              "extra": 38,
+              "missed_read": 39
+            },
+            "missed_items": 47,
+            "precision": 0.7166666666666667,
+            "reads": 436,
+            "recall": 0.7329545454545454,
+            "runs": 132
+          }
+        }
+      }
+    }
+  },
+  "order_flips": {
+    "claude": 0,
+    "gpt": 0,
+    "o4": 1
+  },
+  "passed": false,
+  "tests": {
+    "claude": {
+      "pairs": {
+        "exhaust": {
+          "delta": 0.15760869565217392,
+          "interval": [
+            -0.12017663043478262,
+            0.44567481884057775
+          ],
+          "losses": 3,
+          "passed": false,
+          "wins": 9
+        },
+        "rule": {
+          "delta": 0.07608695652173914,
+          "interval": [
+            -0.09057971014492752,
+            0.2789855072463768
+          ],
+          "losses": 2,
+          "passed": false,
+          "wins": 6
+        }
+      },
+      "passed": false,
+      "precision": true
+    },
+    "gpt": {
+      "pairs": {
+        "exhaust": {
+          "delta": 0.13405797101449274,
+          "interval": [
+            -0.14311594202898553,
+            0.4076086956521739
+          ],
+          "losses": 3,
+          "passed": false,
+          "wins": 7
+        },
+        "rule": {
+          "delta": 0.05253623188405796,
+          "interval": [
+            -0.15097373188405797,
+            0.2391304347826087
+          ],
+          "losses": 2,
+          "passed": false,
+          "wins": 6
+        }
+      },
+      "passed": false,
+      "precision": true
+    },
+    "o4": {
+      "pairs": {
+        "exhaust": {
+          "delta": 0.17028985507246377,
+          "interval": [
+            -0.06521739130434782,
+            0.4281476449275356
+          ],
+          "losses": 3,
+          "passed": false,
+          "wins": 9
+        },
+        "rule": {
+          "delta": 0.08876811594202898,
+          "interval": [
+            -0.03623188405797101,
+            0.2572463768115942
+          ],
+          "losses": 3,
+          "passed": false,
+          "wins": 6
+        }
+      },
+      "passed": false,
+      "precision": true
+    }
+  }
+}

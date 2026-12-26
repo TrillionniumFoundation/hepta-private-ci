@@ -1,0 +1,2434 @@
+{
+  "schema": "hcsn.boundary-only.independent-multistart-v2-review.v1",
+  "review_date": "2026-12-19",
+  "reviewer": "independent audit agent",
+  "method": "Read six original NPZ/JSON pairs; recompute losses, fixed-baseline gates, training-only argmin, data digests and cost sums. Parse frozen protocol/selector AST without importing scientific modules. Verify source commit bytes, all artifact/source/archive hashes and every archive member. No model execution, training, optimization or qualification rerun.",
+  "review_script_sha256": "78a5ab8403cc354f2752e8bfcf2b8e50a7ecd2144514d9cbdf2e9cc3db3fb290",
+  "source_commit": "4d1357caf61c1fe76edddded5a1fbf28d9bf5111",
+  "artifact_directory": "/tmp/hepta-hcsn-56b131d0779f/local_joint_multistart_qualification_v2",
+  "source_records": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/SOURCE_FREEZE.json",
+      "sha256": "91aab799a41363edbb8cbfc458a0728fce1205d68f1ad204b26e5a37439105f2",
+      "bytes": 3173
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/boundary_only.py",
+      "sha256": "ed11e56a2a4d55e5dfd0d022dd820d149dd218b6e07002ba9c42de76af05cbf5",
+      "bytes": 5117
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/direct_identification.py",
+      "sha256": "a3fc1c3ee16db76ec5368f28cd07598a0a08136a6a4f0082147f017d729958d1",
+      "bytes": 12397
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "sha256": "b40917ceac06e122503930db19f55f7512a568df10406986662d7e555b1dd226",
+      "bytes": 5538
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "sha256": "44cdb8d7732badf57d74c5dbfd4eaf519132fde4f7be50a369d8f08cd0ad8ed1",
+      "bytes": 6390
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/run_experiment.py",
+      "sha256": "576210aae3d5d4785c9b961cce50ee893941152fd7710396b1d56c1f5d37c1f0",
+      "bytes": 19050
+    },
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "sha256": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64",
+      "bytes": 20306
+    },
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "bytes": 10630
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "sha256": "abef89769c39777f66f8f43739a1e3971c423cd2704668f9b2e6b6137322dc5e",
+      "bytes": 9471
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/test_joint_multistart.py",
+      "sha256": "2b171dbf461448de37ffa757e23a12a00025eda721d7e8f7775afc6a01766bde",
+      "bytes": 2267
+    }
+  ],
+  "artifact_records": [
+    {
+      "path": "execution_receipt.json",
+      "sha256": "00c7ac07d90b36db6f1ee26ad7d3af78a8d1c44bde3b2d11f54856b18723e62f",
+      "bytes": 4516
+    },
+    {
+      "path": "local_multistart_execution.py",
+      "sha256": "4a1ccc52948a200ba23108278f97ba7cc647ee190758bec4905040659909cf13",
+      "bytes": 14547
+    },
+    {
+      "path": "protocol_snapshot.json",
+      "sha256": "47b58ab42256330755ff6e6c3266774e1ebeefb8e9c688ae16297da95941b6d7",
+      "bytes": 1034
+    },
+    {
+      "path": "qualification.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "qualification.stdout.log",
+      "sha256": "592d41aeeb78079f92662c4b5aac713ee1f3a59c84ad888d43781c16692ab630",
+      "bytes": 1903
+    },
+    {
+      "path": "regression.stderr.log",
+      "sha256": "8ec5f7ba9591a5acc816da3c025198f252327b6c3bc712d93bdc164ec95698c1",
+      "bytes": 2773
+    },
+    {
+      "path": "regression.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/environment.json",
+      "sha256": "062bd8a240a40120f453340096d01cf512b5948448facd8ade45bb7bb58c8388",
+      "bytes": 293
+    },
+    {
+      "path": "results/protocol.json",
+      "sha256": "47b58ab42256330755ff6e6c3266774e1ebeefb8e9c688ae16297da95941b6d7",
+      "bytes": 1034
+    },
+    {
+      "path": "results/seed_2301_selection.json",
+      "sha256": "7d2f6fa27e0e07059aa567d8f105615c83793f1e38b248e392e1687a2a5768fe",
+      "bytes": 524
+    },
+    {
+      "path": "results/seed_2301_start_0.json",
+      "sha256": "6e4fc68467913aacc2eef9c2295fc9f19de8605cbceac17a380ffce6a25af1b4",
+      "bytes": 12488
+    },
+    {
+      "path": "results/seed_2301_start_0.npz",
+      "sha256": "c8e5dcc769f7ffaf1afd86e9290927fe9bafe4bfc2f6162d02a9e016d24c1b00",
+      "bytes": 32809
+    },
+    {
+      "path": "results/seed_2301_start_1.json",
+      "sha256": "e3553fa3224eeaa6a29b7af265a92de7087116340d4f07afc15c70ff0230b0b7",
+      "bytes": 34856
+    },
+    {
+      "path": "results/seed_2301_start_1.npz",
+      "sha256": "9abd42c11f89101d6aed65d1a9a2c42bff8ec8198cec6cdf963b365d80f332b7",
+      "bytes": 32794
+    },
+    {
+      "path": "results/seed_2302_selection.json",
+      "sha256": "f42a016a87d06fd5da7ac8591086c326581d66b9b7d53fd80e30b5bde525df1a",
+      "bytes": 525
+    },
+    {
+      "path": "results/seed_2302_start_0.json",
+      "sha256": "47a7cf98d85b5babcbdf5908ffaafc3034703b18c952b862f85920470b1f0a36",
+      "bytes": 15789
+    },
+    {
+      "path": "results/seed_2302_start_0.npz",
+      "sha256": "134e5db42c8ce51468c6e2826fe9e59c12e2431a35bf8389e500a57708d9f817",
+      "bytes": 32794
+    },
+    {
+      "path": "results/seed_2302_start_1.json",
+      "sha256": "ac952b93a93314692b49ce3aea80b7c00a97199841d113a7d01709500b441b3d",
+      "bytes": 28582
+    },
+    {
+      "path": "results/seed_2302_start_1.npz",
+      "sha256": "55a4661bbc5c85d758f45080f5234e6734848e03214caa3609a847185ce77c2d",
+      "bytes": 32801
+    },
+    {
+      "path": "results/seed_2303_selection.json",
+      "sha256": "b186d00c1ff8bd36b61b886c240d7234484b0d2bf317f56d3c73d4cc78717a75",
+      "bytes": 523
+    },
+    {
+      "path": "results/seed_2303_start_0.json",
+      "sha256": "4ea19a7adfb4b87dc28ec95549a5476f023985713fee2520ed0c12cfa4f69491",
+      "bytes": 47024
+    },
+    {
+      "path": "results/seed_2303_start_0.npz",
+      "sha256": "57342d924efc715a78cb6b166a8eb51e1198abe86b67f93e4d78314070615cd6",
+      "bytes": 32796
+    },
+    {
+      "path": "results/seed_2303_start_1.json",
+      "sha256": "081cecaa877c39390ce7c08704c4f84af67959e26627b5bbe6f040872ec1c47f",
+      "bytes": 31443
+    },
+    {
+      "path": "results/seed_2303_start_1.npz",
+      "sha256": "ab85b61442a0768bc90d14b79bf3dec6a5330ac25f677bb1e039dcc1c6cf4127",
+      "bytes": 32797
+    },
+    {
+      "path": "results/source_identity_after.json",
+      "sha256": "03a8d96bf177987f20fa884b39302ed9950ae44765fd53713401037ba4c79654",
+      "bytes": 1674
+    },
+    {
+      "path": "results/source_identity_before.json",
+      "sha256": "03a8d96bf177987f20fa884b39302ed9950ae44765fd53713401037ba4c79654",
+      "bytes": 1674
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "24694ba46d7ec308b86bb14823abbd615d5e64f5ab365c5f7d2c6960c36b7902",
+      "bytes": 2211
+    },
+    {
+      "path": "source/research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "sha256": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64",
+      "bytes": 20306
+    },
+    {
+      "path": "source/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "bytes": 10630
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/SOURCE_FREEZE.json",
+      "sha256": "91aab799a41363edbb8cbfc458a0728fce1205d68f1ad204b26e5a37439105f2",
+      "bytes": 3173
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/boundary_only.py",
+      "sha256": "ed11e56a2a4d55e5dfd0d022dd820d149dd218b6e07002ba9c42de76af05cbf5",
+      "bytes": 5117
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/direct_identification.py",
+      "sha256": "a3fc1c3ee16db76ec5368f28cd07598a0a08136a6a4f0082147f017d729958d1",
+      "bytes": 12397
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/run_experiment.py",
+      "sha256": "576210aae3d5d4785c9b961cce50ee893941152fd7710396b1d56c1f5d37c1f0",
+      "bytes": 19050
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "sha256": "abef89769c39777f66f8f43739a1e3971c423cd2704668f9b2e6b6137322dc5e",
+      "bytes": 9471
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "sha256": "b40917ceac06e122503930db19f55f7512a568df10406986662d7e555b1dd226",
+      "bytes": 5538
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "sha256": "44cdb8d7732badf57d74c5dbfd4eaf519132fde4f7be50a369d8f08cd0ad8ed1",
+      "bytes": 6390
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/test_joint_multistart.py",
+      "sha256": "2b171dbf461448de37ffa757e23a12a00025eda721d7e8f7775afc6a01766bde",
+      "bytes": 2267
+    },
+    {
+      "path": "source_manifest.json",
+      "sha256": "fb1fd143c6f794f2a2cb2d9c9a57ad370d3bab61babdb5bbb89505b562cccb6d",
+      "bytes": 2099
+    }
+  ],
+  "archive_sha256": "c4f754367bc4118a83c2d0a545566f5c6431e0e04c1e006b054dc8b37776f07d",
+  "archive_members": [
+    {
+      "path": "execution_receipt.json",
+      "bytes": 4516,
+      "sha256": "00c7ac07d90b36db6f1ee26ad7d3af78a8d1c44bde3b2d11f54856b18723e62f"
+    },
+    {
+      "path": "local_multistart_execution.py",
+      "bytes": 14547,
+      "sha256": "4a1ccc52948a200ba23108278f97ba7cc647ee190758bec4905040659909cf13"
+    },
+    {
+      "path": "protocol_snapshot.json",
+      "bytes": 1034,
+      "sha256": "47b58ab42256330755ff6e6c3266774e1ebeefb8e9c688ae16297da95941b6d7"
+    },
+    {
+      "path": "qualification.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "qualification.stdout.log",
+      "bytes": 1903,
+      "sha256": "592d41aeeb78079f92662c4b5aac713ee1f3a59c84ad888d43781c16692ab630"
+    },
+    {
+      "path": "regression.stderr.log",
+      "bytes": 2773,
+      "sha256": "8ec5f7ba9591a5acc816da3c025198f252327b6c3bc712d93bdc164ec95698c1"
+    },
+    {
+      "path": "regression.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/environment.json",
+      "bytes": 293,
+      "sha256": "062bd8a240a40120f453340096d01cf512b5948448facd8ade45bb7bb58c8388"
+    },
+    {
+      "path": "results/protocol.json",
+      "bytes": 1034,
+      "sha256": "47b58ab42256330755ff6e6c3266774e1ebeefb8e9c688ae16297da95941b6d7"
+    },
+    {
+      "path": "results/seed_2301_selection.json",
+      "bytes": 524,
+      "sha256": "7d2f6fa27e0e07059aa567d8f105615c83793f1e38b248e392e1687a2a5768fe"
+    },
+    {
+      "path": "results/seed_2301_start_0.json",
+      "bytes": 12488,
+      "sha256": "6e4fc68467913aacc2eef9c2295fc9f19de8605cbceac17a380ffce6a25af1b4"
+    },
+    {
+      "path": "results/seed_2301_start_0.npz",
+      "bytes": 32809,
+      "sha256": "c8e5dcc769f7ffaf1afd86e9290927fe9bafe4bfc2f6162d02a9e016d24c1b00"
+    },
+    {
+      "path": "results/seed_2301_start_1.json",
+      "bytes": 34856,
+      "sha256": "e3553fa3224eeaa6a29b7af265a92de7087116340d4f07afc15c70ff0230b0b7"
+    },
+    {
+      "path": "results/seed_2301_start_1.npz",
+      "bytes": 32794,
+      "sha256": "9abd42c11f89101d6aed65d1a9a2c42bff8ec8198cec6cdf963b365d80f332b7"
+    },
+    {
+      "path": "results/seed_2302_selection.json",
+      "bytes": 525,
+      "sha256": "f42a016a87d06fd5da7ac8591086c326581d66b9b7d53fd80e30b5bde525df1a"
+    },
+    {
+      "path": "results/seed_2302_start_0.json",
+      "bytes": 15789,
+      "sha256": "47a7cf98d85b5babcbdf5908ffaafc3034703b18c952b862f85920470b1f0a36"
+    },
+    {
+      "path": "results/seed_2302_start_0.npz",
+      "bytes": 32794,
+      "sha256": "134e5db42c8ce51468c6e2826fe9e59c12e2431a35bf8389e500a57708d9f817"
+    },
+    {
+      "path": "results/seed_2302_start_1.json",
+      "bytes": 28582,
+      "sha256": "ac952b93a93314692b49ce3aea80b7c00a97199841d113a7d01709500b441b3d"
+    },
+    {
+      "path": "results/seed_2302_start_1.npz",
+      "bytes": 32801,
+      "sha256": "55a4661bbc5c85d758f45080f5234e6734848e03214caa3609a847185ce77c2d"
+    },
+    {
+      "path": "results/seed_2303_selection.json",
+      "bytes": 523,
+      "sha256": "b186d00c1ff8bd36b61b886c240d7234484b0d2bf317f56d3c73d4cc78717a75"
+    },
+    {
+      "path": "results/seed_2303_start_0.json",
+      "bytes": 47024,
+      "sha256": "4ea19a7adfb4b87dc28ec95549a5476f023985713fee2520ed0c12cfa4f69491"
+    },
+    {
+      "path": "results/seed_2303_start_0.npz",
+      "bytes": 32796,
+      "sha256": "57342d924efc715a78cb6b166a8eb51e1198abe86b67f93e4d78314070615cd6"
+    },
+    {
+      "path": "results/seed_2303_start_1.json",
+      "bytes": 31443,
+      "sha256": "081cecaa877c39390ce7c08704c4f84af67959e26627b5bbe6f040872ec1c47f"
+    },
+    {
+      "path": "results/seed_2303_start_1.npz",
+      "bytes": 32797,
+      "sha256": "ab85b61442a0768bc90d14b79bf3dec6a5330ac25f677bb1e039dcc1c6cf4127"
+    },
+    {
+      "path": "results/source_identity_after.json",
+      "bytes": 1674,
+      "sha256": "03a8d96bf177987f20fa884b39302ed9950ae44765fd53713401037ba4c79654"
+    },
+    {
+      "path": "results/source_identity_before.json",
+      "bytes": 1674,
+      "sha256": "03a8d96bf177987f20fa884b39302ed9950ae44765fd53713401037ba4c79654"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 2211,
+      "sha256": "24694ba46d7ec308b86bb14823abbd615d5e64f5ab365c5f7d2c6960c36b7902"
+    },
+    {
+      "path": "source/research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "bytes": 20306,
+      "sha256": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64"
+    },
+    {
+      "path": "source/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d"
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/SOURCE_FREEZE.json",
+      "bytes": 3173,
+      "sha256": "91aab799a41363edbb8cbfc458a0728fce1205d68f1ad204b26e5a37439105f2"
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/boundary_only.py",
+      "bytes": 5117,
+      "sha256": "ed11e56a2a4d55e5dfd0d022dd820d149dd218b6e07002ba9c42de76af05cbf5"
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/direct_identification.py",
+      "bytes": 12397,
+      "sha256": "a3fc1c3ee16db76ec5368f28cd07598a0a08136a6a4f0082147f017d729958d1"
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/run_experiment.py",
+      "bytes": 19050,
+      "sha256": "576210aae3d5d4785c9b961cce50ee893941152fd7710396b1d56c1f5d37c1f0"
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "bytes": 9471,
+      "sha256": "abef89769c39777f66f8f43739a1e3971c423cd2704668f9b2e6b6137322dc5e"
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "bytes": 5538,
+      "sha256": "b40917ceac06e122503930db19f55f7512a568df10406986662d7e555b1dd226"
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "bytes": 6390,
+      "sha256": "44cdb8d7732badf57d74c5dbfd4eaf519132fde4f7be50a369d8f08cd0ad8ed1"
+    },
+    {
+      "path": "source/research/hcsn_boundary_only_20261219/test_joint_multistart.py",
+      "bytes": 2267,
+      "sha256": "2b171dbf461448de37ffa757e23a12a00025eda721d7e8f7775afc6a01766bde"
+    },
+    {
+      "path": "source_manifest.json",
+      "bytes": 2099,
+      "sha256": "fb1fd143c6f794f2a2cb2d9c9a57ad370d3bab61babdb5bbb89505b562cccb6d"
+    },
+    {
+      "path": "artifact_manifest.json",
+      "bytes": 6680,
+      "sha256": "f7db6d7def9f0247b4f7c9398ba97364aca2e165010a3b0c86650d4118c9a318"
+    }
+  ],
+  "selection_record_fields_read_by_source": [
+    "final_train_loss"
+  ],
+  "records": [
+    {
+      "seed": 2301,
+      "attempts": [
+        {
+          "start_index": 0,
+          "initial_parameters": [
+            -0.5,
+            1.2,
+            0.2,
+            0.25,
+            -0.05
+          ],
+          "learned_parameters": [
+            0.03535770418503696,
+            0.18399675393501308,
+            1.1124912052944376,
+            0.05,
+            -0.0919481760390532
+          ],
+          "array_sha256": "c8e5dcc769f7ffaf1afd86e9290927fe9bafe4bfc2f6162d02a9e016d24c1b00",
+          "record_sha256": "6e4fc68467913aacc2eef9c2295fc9f19de8605cbceac17a380ffce6a25af1b4",
+          "data_identity": "90b3b06f2ea00feca6e9bacbc5c2ed7b22cc2d404bb09b886859cacd5bd046fa",
+          "recomputed_metrics": {
+            "initial_train_loss": 0.07585991396581163,
+            "final_train_loss": 0.00024008571465051662,
+            "train_loss_reduction": 315.9701279030197,
+            "initial_heldout_loss": 0.08107273363116442,
+            "final_heldout_loss": 7.64096545069505e-05,
+            "heldout_loss_reduction": 1061.0273551726339,
+            "gradient_absolute_error": 8.72857341960298e-12
+          },
+          "saved_loss_differences": {
+            "initial_train_loss": 0.0,
+            "final_train_loss": 2.710505431213761e-20,
+            "initial_heldout_loss": 1.3877787807814457e-17,
+            "final_heldout_loss": 0.0
+          },
+          "derivative_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true
+          },
+          "per_attempt_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true,
+            "train_loss_reduction": false,
+            "heldout_loss_reduction": true
+          },
+          "recomputed_own_pass": false,
+          "saved_own_pass": false,
+          "optimizer_success": true,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_iterations": 14,
+          "counts": {
+            "gradient_check": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 48,
+              "reverse_trajectories": 8
+            },
+            "training": {
+              "objective_evaluations": 20,
+              "forward_trajectories": 80,
+              "reverse_trajectories": 80
+            },
+            "final_verification": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 10,
+              "reverse_trajectories": 0
+            }
+          },
+          "seconds": {
+            "data_generation": 0.8164533150047646,
+            "gradient_check": 3.5529485619990737,
+            "training": 7.190204487000301,
+            "final_verification": 0.8571555800008355
+          },
+          "complete_seconds": 12.495504272999824
+        },
+        {
+          "start_index": 1,
+          "initial_parameters": [
+            0.5,
+            1.2,
+            0.2,
+            0.25,
+            -0.05
+          ],
+          "learned_parameters": [
+            1.3999932486278674,
+            0.3999937667601146,
+            0.6999995730858739,
+            0.6500017039342304,
+            -0.19999299697536735
+          ],
+          "array_sha256": "9abd42c11f89101d6aed65d1a9a2c42bff8ec8198cec6cdf963b365d80f332b7",
+          "record_sha256": "e3553fa3224eeaa6a29b7af265a92de7087116340d4f07afc15c70ff0230b0b7",
+          "data_identity": "90b3b06f2ea00feca6e9bacbc5c2ed7b22cc2d404bb09b886859cacd5bd046fa",
+          "recomputed_metrics": {
+            "initial_train_loss": 0.05788893298508315,
+            "final_train_loss": 2.3711559116534667e-15,
+            "train_loss_reduction": 24413802863227.05,
+            "initial_heldout_loss": 0.062452125669385974,
+            "final_heldout_loss": 6.29341029261605e-15,
+            "heldout_loss_reduction": 9923415567337.152,
+            "gradient_absolute_error": 8.491811420707762e-12
+          },
+          "saved_loss_differences": {
+            "initial_train_loss": 6.938893903907228e-18,
+            "final_train_loss": 3.944304526105059e-31,
+            "initial_heldout_loss": -1.3877787807814457e-17,
+            "final_heldout_loss": 0.0
+          },
+          "derivative_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true
+          },
+          "per_attempt_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true,
+            "train_loss_reduction": true,
+            "heldout_loss_reduction": true
+          },
+          "recomputed_own_pass": true,
+          "saved_own_pass": true,
+          "optimizer_success": true,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_iterations": 62,
+          "counts": {
+            "gradient_check": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 48,
+              "reverse_trajectories": 8
+            },
+            "training": {
+              "objective_evaluations": 74,
+              "forward_trajectories": 296,
+              "reverse_trajectories": 296
+            },
+            "final_verification": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 10,
+              "reverse_trajectories": 0
+            }
+          },
+          "seconds": {
+            "data_generation": 0.6670310639965464,
+            "gradient_check": 4.468987328000367,
+            "training": 29.737313762998383,
+            "final_verification": 1.092291008993925
+          },
+          "complete_seconds": 36.00470257899724
+        }
+      ],
+      "selected_start_from_training_loss": 1,
+      "same_data_arrays_exactly_equal": true,
+      "fixed_baseline_ratios": {
+        "train": 31992798783489.777,
+        "heldout": 12882162430484.734
+      },
+      "recomputed_selection_gates": {
+        "both_initial_derivative_checks": true,
+        "train_loss_reduction": true,
+        "heldout_loss_reduction": true,
+        "same_data": true
+      },
+      "recomputed_scientific_pass": true,
+      "saved_scientific_pass": true,
+      "complete_two_attempt_seconds": 48.50020685199706
+    },
+    {
+      "seed": 2302,
+      "attempts": [
+        {
+          "start_index": 0,
+          "initial_parameters": [
+            -0.5,
+            1.2,
+            0.2,
+            0.25,
+            -0.05
+          ],
+          "learned_parameters": [
+            2.467891358377067,
+            0.010003689173255701,
+            0.8908792035567883,
+            0.06251664638490145,
+            0.2
+          ],
+          "array_sha256": "134e5db42c8ce51468c6e2826fe9e59c12e2431a35bf8389e500a57708d9f817",
+          "record_sha256": "47a7cf98d85b5babcbdf5908ffaafc3034703b18c952b862f85920470b1f0a36",
+          "data_identity": "c67aedd3399b9f858986f8fee1efac6d92cf3902e91133088076bd3c98bf6e41",
+          "recomputed_metrics": {
+            "initial_train_loss": 0.06744720997083438,
+            "final_train_loss": 5.379208241722214e-05,
+            "train_loss_reduction": 1253.8501381616043,
+            "initial_heldout_loss": 0.08138898302305049,
+            "final_heldout_loss": 2.404499878064039e-05,
+            "heldout_loss_reduction": 3384.861183215367,
+            "gradient_absolute_error": 5.114938854411388e-12
+          },
+          "saved_loss_differences": {
+            "initial_train_loss": 0.0,
+            "final_train_loss": 0.0,
+            "initial_heldout_loss": -2.7755575615628914e-17,
+            "final_heldout_loss": -6.776263578034403e-21
+          },
+          "derivative_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true
+          },
+          "per_attempt_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true,
+            "train_loss_reduction": true,
+            "heldout_loss_reduction": true
+          },
+          "recomputed_own_pass": true,
+          "saved_own_pass": true,
+          "optimizer_success": true,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_iterations": 23,
+          "counts": {
+            "gradient_check": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 48,
+              "reverse_trajectories": 8
+            },
+            "training": {
+              "objective_evaluations": 29,
+              "forward_trajectories": 116,
+              "reverse_trajectories": 116
+            },
+            "final_verification": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 10,
+              "reverse_trajectories": 0
+            }
+          },
+          "seconds": {
+            "data_generation": 0.8060156920037116,
+            "gradient_check": 4.00254368899914,
+            "training": 9.427723934000824,
+            "final_verification": 0.91381596300198
+          },
+          "complete_seconds": 15.184048949995486
+        },
+        {
+          "start_index": 1,
+          "initial_parameters": [
+            0.5,
+            1.2,
+            0.2,
+            0.25,
+            -0.05
+          ],
+          "learned_parameters": [
+            1.399995086637794,
+            0.40000099835309705,
+            0.7000001617924896,
+            0.6500028763970088,
+            -0.20000107612846268
+          ],
+          "array_sha256": "55a4661bbc5c85d758f45080f5234e6734848e03214caa3609a847185ce77c2d",
+          "record_sha256": "ac952b93a93314692b49ce3aea80b7c00a97199841d113a7d01709500b441b3d",
+          "data_identity": "c67aedd3399b9f858986f8fee1efac6d92cf3902e91133088076bd3c98bf6e41",
+          "recomputed_metrics": {
+            "initial_train_loss": 0.05257352891530729,
+            "final_train_loss": 3.2849066274500976e-16,
+            "train_loss_reduction": 160045733038437.66,
+            "initial_heldout_loss": 0.0631160497123301,
+            "final_heldout_loss": 4.000068704863018e-16,
+            "heldout_loss_reduction": 157787414090157.5,
+            "gradient_absolute_error": 2.1168032604546028e-12
+          },
+          "saved_loss_differences": {
+            "initial_train_loss": 6.938893903907228e-18,
+            "final_train_loss": 0.0,
+            "initial_heldout_loss": 0.0,
+            "final_heldout_loss": 0.0
+          },
+          "derivative_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true
+          },
+          "per_attempt_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true,
+            "train_loss_reduction": true,
+            "heldout_loss_reduction": true
+          },
+          "recomputed_own_pass": true,
+          "saved_own_pass": true,
+          "optimizer_success": true,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_iterations": 52,
+          "counts": {
+            "gradient_check": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 48,
+              "reverse_trajectories": 8
+            },
+            "training": {
+              "objective_evaluations": 59,
+              "forward_trajectories": 236,
+              "reverse_trajectories": 236
+            },
+            "final_verification": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 10,
+              "reverse_trajectories": 0
+            }
+          },
+          "seconds": {
+            "data_generation": 0.6888350299996091,
+            "gradient_check": 4.422940857002686,
+            "training": 19.193021720995603,
+            "final_verification": 1.1401228350005113
+          },
+          "complete_seconds": 25.472775316004117
+        }
+      ],
+      "selected_start_from_training_loss": 1,
+      "same_data_arrays_exactly_equal": true,
+      "fixed_baseline_ratios": {
+        "train": 205324587941758.78,
+        "heldout": 203468962730823.0
+      },
+      "recomputed_selection_gates": {
+        "both_initial_derivative_checks": true,
+        "train_loss_reduction": true,
+        "heldout_loss_reduction": true,
+        "same_data": true
+      },
+      "recomputed_scientific_pass": true,
+      "saved_scientific_pass": true,
+      "complete_two_attempt_seconds": 40.6568242659996
+    },
+    {
+      "seed": 2303,
+      "attempts": [
+        {
+          "start_index": 0,
+          "initial_parameters": [
+            -0.5,
+            1.2,
+            0.2,
+            0.25,
+            -0.05
+          ],
+          "learned_parameters": [
+            1.4081335903036147,
+            0.4009844031408252,
+            0.7004923028698994,
+            0.6452322899084036,
+            -0.19843650839088167
+          ],
+          "array_sha256": "57342d924efc715a78cb6b166a8eb51e1198abe86b67f93e4d78314070615cd6",
+          "record_sha256": "4ea19a7adfb4b87dc28ec95549a5476f023985713fee2520ed0c12cfa4f69491",
+          "data_identity": "cfc7bc90418bee02c63904838bdf1a71f9fd8041324ad4451e8972aff75df8b1",
+          "recomputed_metrics": {
+            "initial_train_loss": 0.06890838282476658,
+            "final_train_loss": 2.6327046047895054e-10,
+            "train_loss_reduction": 261739895.5409054,
+            "initial_heldout_loss": 0.0826976613414065,
+            "final_heldout_loss": 2.096295175886024e-10,
+            "heldout_loss_reduction": 394494355.05404603,
+            "gradient_absolute_error": 5.726086271806707e-12
+          },
+          "saved_loss_differences": {
+            "initial_train_loss": 0.0,
+            "final_train_loss": 5.169878828456423e-26,
+            "initial_heldout_loss": -4.163336342344337e-17,
+            "final_heldout_loss": 0.0
+          },
+          "derivative_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true
+          },
+          "per_attempt_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true,
+            "train_loss_reduction": true,
+            "heldout_loss_reduction": true
+          },
+          "recomputed_own_pass": true,
+          "saved_own_pass": true,
+          "optimizer_success": false,
+          "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "optimizer_iterations": 80,
+          "counts": {
+            "gradient_check": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 48,
+              "reverse_trajectories": 8
+            },
+            "training": {
+              "objective_evaluations": 105,
+              "forward_trajectories": 420,
+              "reverse_trajectories": 420
+            },
+            "final_verification": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 10,
+              "reverse_trajectories": 0
+            }
+          },
+          "seconds": {
+            "data_generation": 0.5801339089957764,
+            "gradient_check": 4.015173136998783,
+            "training": 30.10310038500029,
+            "final_verification": 0.9284330959999352
+          },
+          "complete_seconds": 35.646444085999974
+        },
+        {
+          "start_index": 1,
+          "initial_parameters": [
+            0.5,
+            1.2,
+            0.2,
+            0.25,
+            -0.05
+          ],
+          "learned_parameters": [
+            1.400004001908283,
+            0.3999969446506944,
+            0.6999992438204865,
+            0.649997665983913,
+            -0.1999961276376871
+          ],
+          "array_sha256": "ab85b61442a0768bc90d14b79bf3dec6a5330ac25f677bb1e039dcc1c6cf4127",
+          "record_sha256": "081cecaa877c39390ce7c08704c4f84af67959e26627b5bbe6f040872ec1c47f",
+          "data_identity": "cfc7bc90418bee02c63904838bdf1a71f9fd8041324ad4451e8972aff75df8b1",
+          "recomputed_metrics": {
+            "initial_train_loss": 0.05348005716151981,
+            "final_train_loss": 4.765748804762479e-16,
+            "train_loss_reduction": 112217532548246.02,
+            "initial_heldout_loss": 0.06359897935213467,
+            "final_heldout_loss": 7.726085499748436e-16,
+            "heldout_loss_reduction": 82317208830015.5,
+            "gradient_absolute_error": 4.693615288098307e-12
+          },
+          "saved_loss_differences": {
+            "initial_train_loss": 6.938893903907228e-18,
+            "final_train_loss": -9.860761315262648e-32,
+            "initial_heldout_loss": 1.3877787807814457e-17,
+            "final_heldout_loss": -1.9721522630525295e-31
+          },
+          "derivative_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true
+          },
+          "per_attempt_gates": {
+            "gradient_check": true,
+            "sender_gradient_nonzero": true,
+            "detached_sender_gradient_zero": true,
+            "train_loss_reduction": true,
+            "heldout_loss_reduction": true
+          },
+          "recomputed_own_pass": true,
+          "saved_own_pass": true,
+          "optimizer_success": true,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_iterations": 57,
+          "counts": {
+            "gradient_check": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 48,
+              "reverse_trajectories": 8
+            },
+            "training": {
+              "objective_evaluations": 66,
+              "forward_trajectories": 264,
+              "reverse_trajectories": 264
+            },
+            "final_verification": {
+              "objective_evaluations": 0,
+              "forward_trajectories": 10,
+              "reverse_trajectories": 0
+            }
+          },
+          "seconds": {
+            "data_generation": 0.5228762069964432,
+            "gradient_check": 3.0075499079976,
+            "training": 21.71399587199994,
+            "final_verification": 0.7873214930004906
+          },
+          "complete_seconds": 26.05034304400033
+        }
+      ],
+      "selected_start_from_training_loss": 1,
+      "same_data_arrays_exactly_equal": true,
+      "fixed_baseline_ratios": {
+        "train": 144590883086211.9,
+        "heldout": 107036948198540.08
+      },
+      "recomputed_selection_gates": {
+        "both_initial_derivative_checks": true,
+        "train_loss_reduction": true,
+        "heldout_loss_reduction": true,
+        "same_data": true
+      },
+      "recomputed_scientific_pass": true,
+      "saved_scientific_pass": true,
+      "complete_two_attempt_seconds": 61.6967871300003
+    }
+  ],
+  "costs": {
+    "complete_attempt_seconds_sum": 150.85381824799697,
+    "scientific_wrapper_seconds": 151.07651142800023,
+    "qualification_process_seconds": 154.82415947799745,
+    "complete_controller_seconds_including_packaging": 166.27643139400607,
+    "packaging_seconds": 0.10472047999792267,
+    "sum_phase_seconds_for_all_six_attempts": {
+      "data_generation": 4.081345216996851,
+      "gradient_check": 23.47014348099765,
+      "training": 117.36536016199534,
+      "final_verification": 5.7191399759976775
+    },
+    "all_attempt_counts": {
+      "training_objective_evaluations": 353,
+      "training_forward_trajectories": 1412,
+      "training_reverse_trajectories": 1412,
+      "gradient_check_forward_trajectories": 288,
+      "gradient_check_reverse_trajectories": 48,
+      "verification_forward_trajectories": 60,
+      "data_generation_forward_trajectories_inferred_from_frozen_source": 42
+    },
+    "clock_review_scope": "Saved arithmetic and containment checked; clocks were not independently remeasured."
+  },
+  "maximum_saved_loss_absolute_difference": 4.163336342344337e-17,
+  "independent_integrity_and_numeric_checks": {
+    "count": 354,
+    "passed": 354,
+    "all_passed": true
+  },
+  "scientific_outcomes": {
+    "selected_qualification_seed_count": 3,
+    "selected_qualification_pass_count": 3,
+    "retained_training_attempt_count": 6,
+    "original_v1_joint_pass_count": 1,
+    "original_v1_joint_seed_count": 3,
+    "original_v1_overall_failed_preserved": true
+  },
+  "checks": [
+    {
+      "check": "source hash and byte count: research/hcsn_boundary_only_20261219/SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_boundary_only_20261219/SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "source hash and byte count: research/hcsn_boundary_only_20261219/boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_boundary_only_20261219/boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "source hash and byte count: research/hcsn_boundary_only_20261219/direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_boundary_only_20261219/direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "source hash and byte count: research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "source hash and byte count: research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "source hash and byte count: research/hcsn_boundary_only_20261219/run_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_boundary_only_20261219/run_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "source hash and byte count: research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "passed": true
+    },
+    {
+      "check": "source hash and byte count: research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "passed": true
+    },
+    {
+      "check": "source hash and byte count: research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "source hash and byte count: research/hcsn_boundary_only_20261219/test_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "source exact commit bytes: research/hcsn_boundary_only_20261219/test_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "prefrozen file identity: research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "prefrozen file identity: research/hcsn_boundary_only_20261219/test_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "prefrozen file identity: research/hcsn_boundary_only_20261219/cloud/local_multistart_execution.py",
+      "passed": true
+    },
+    {
+      "check": "prefrozen file identity: research/hcsn_boundary_only_20261219/cloud/LOCAL_MULTISTART_EXECUTION_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "controller is frozen committed controller",
+      "passed": true
+    },
+    {
+      "check": "controller receipt hash",
+      "passed": true
+    },
+    {
+      "check": "before and after source identity",
+      "passed": true
+    },
+    {
+      "check": "runtime identity source research/hcsn_boundary_only_20261219/boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "runtime identity source research/hcsn_boundary_only_20261219/direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "runtime identity source research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "runtime identity source research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "runtime identity source research/hcsn_boundary_only_20261219/run_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "runtime identity source research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "passed": true
+    },
+    {
+      "check": "runtime identity source research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "passed": true
+    },
+    {
+      "check": "runtime identity source research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "source commit identities",
+      "passed": true
+    },
+    {
+      "check": "executed/snapshot/committed/frozen protocols match",
+      "passed": true
+    },
+    {
+      "check": "baseline original scientific runner unchanged",
+      "passed": true
+    },
+    {
+      "check": "selector reads training loss as its only record field",
+      "passed": true
+    },
+    {
+      "check": "qualification seeds match committed protocol",
+      "passed": true
+    },
+    {
+      "check": "new seeds disjoint from v1 and development",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: execution_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: local_multistart_execution.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: protocol_snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: qualification.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: qualification.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: regression.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: regression.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/environment.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/protocol.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2301_selection.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2301_start_0.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2301_start_0.npz",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2301_start_1.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2301_start_1.npz",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2302_selection.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2302_start_0.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2302_start_0.npz",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2302_start_1.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2302_start_1.npz",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2303_selection.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2303_start_0.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2303_start_0.npz",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2303_start_1.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/seed_2303_start_1.npz",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/source_identity_after.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/source_identity_before.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: results/summary.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_boundary_only_20261219/SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_boundary_only_20261219/boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_boundary_only_20261219/direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_boundary_only_20261219/run_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source/research/hcsn_boundary_only_20261219/test_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "artifact manifest identity: source_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "published evidence manifest: local_joint_multistart_qualification_v2.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "published evidence manifest: local_joint_multistart_qualification_v2.archive_identity.json",
+      "passed": true
+    },
+    {
+      "check": "published evidence manifest: JOINT_MULTISTART_V2_SUMMARY.json",
+      "passed": true
+    },
+    {
+      "check": "published evidence manifest: JOINT_MULTISTART_V2_EXECUTION_RECEIPT.json",
+      "passed": true
+    },
+    {
+      "check": "published evidence manifest: JOINT_MULTISTART_V2_RESULTS_REVIEW.json",
+      "passed": true
+    },
+    {
+      "check": "published evidence manifest: JOINT_MULTISTART_V2_RESULTS_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "v2 archive external hash and byte count",
+      "passed": true
+    },
+    {
+      "check": "archive has no duplicate regular-file names",
+      "passed": true
+    },
+    {
+      "check": "archive covers all declared originals and artifact manifest",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: execution_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: local_multistart_execution.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: protocol_snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: qualification.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: qualification.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: regression.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: regression.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/environment.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/protocol.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2301_selection.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2301_start_0.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2301_start_0.npz",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2301_start_1.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2301_start_1.npz",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2302_selection.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2302_start_0.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2302_start_0.npz",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2302_start_1.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2302_start_1.npz",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2303_selection.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2303_start_0.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2303_start_0.npz",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2303_start_1.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/seed_2303_start_1.npz",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/source_identity_after.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/source_identity_before.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: results/summary.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_boundary_only_20261219/SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_boundary_only_20261219/boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_boundary_only_20261219/direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_boundary_only_20261219/run_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source/research/hcsn_boundary_only_20261219/test_joint_multistart.py",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: source_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "archive exact member bytes: artifact_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "2301/0 array artifact identity",
+      "passed": true
+    },
+    {
+      "check": "2301/0 finite original arrays",
+      "passed": true
+    },
+    {
+      "check": "2301/0 declared initial vector",
+      "passed": true
+    },
+    {
+      "check": "2301/0 train observation shape",
+      "passed": true
+    },
+    {
+      "check": "2301/0 raw loss: initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2301/0 raw loss: final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2301/0 raw ratio: train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2301/0 heldout observation shape",
+      "passed": true
+    },
+    {
+      "check": "2301/0 raw loss: initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2301/0 raw loss: final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2301/0 raw ratio: heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2301/0 initial gradient discrepancy",
+      "passed": true
+    },
+    {
+      "check": "2301/0 saved sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2301/0 saved detached sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2301/0 original per-attempt gates",
+      "passed": true
+    },
+    {
+      "check": "2301/0 exact data digest",
+      "passed": true
+    },
+    {
+      "check": "2301/0 objective history count",
+      "passed": true
+    },
+    {
+      "check": "2301/0 full training trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2301/0 gradient-check trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2301/0 verification trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2301/0 total attempt clock contains all measured phases",
+      "passed": true
+    },
+    {
+      "check": "2301/1 array artifact identity",
+      "passed": true
+    },
+    {
+      "check": "2301/1 finite original arrays",
+      "passed": true
+    },
+    {
+      "check": "2301/1 declared initial vector",
+      "passed": true
+    },
+    {
+      "check": "2301/1 train observation shape",
+      "passed": true
+    },
+    {
+      "check": "2301/1 raw loss: initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2301/1 raw loss: final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2301/1 raw ratio: train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2301/1 heldout observation shape",
+      "passed": true
+    },
+    {
+      "check": "2301/1 raw loss: initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2301/1 raw loss: final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2301/1 raw ratio: heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2301/1 initial gradient discrepancy",
+      "passed": true
+    },
+    {
+      "check": "2301/1 saved sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2301/1 saved detached sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2301/1 original per-attempt gates",
+      "passed": true
+    },
+    {
+      "check": "2301/1 exact data digest",
+      "passed": true
+    },
+    {
+      "check": "2301/1 objective history count",
+      "passed": true
+    },
+    {
+      "check": "2301/1 full training trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2301/1 gradient-check trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2301/1 verification trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2301/1 total attempt clock contains all measured phases",
+      "passed": true
+    },
+    {
+      "check": "2301 all original datasets equal across starts",
+      "passed": true
+    },
+    {
+      "check": "2301 selection from recomputed training loss",
+      "passed": true
+    },
+    {
+      "check": "2301 selection field",
+      "passed": true
+    },
+    {
+      "check": "2301 fixed negative-start reference train",
+      "passed": true
+    },
+    {
+      "check": "2301 selected raw loss train",
+      "passed": true
+    },
+    {
+      "check": "2301 fixed-baseline reduction train",
+      "passed": true
+    },
+    {
+      "check": "2301 fixed negative-start reference heldout",
+      "passed": true
+    },
+    {
+      "check": "2301 selected raw loss heldout",
+      "passed": true
+    },
+    {
+      "check": "2301 fixed-baseline reduction heldout",
+      "passed": true
+    },
+    {
+      "check": "2301 complete two-start cost",
+      "passed": true
+    },
+    {
+      "check": "2301 selected scientific pass",
+      "passed": true
+    },
+    {
+      "check": "2301 summary record identity",
+      "passed": true
+    },
+    {
+      "check": "2302/0 array artifact identity",
+      "passed": true
+    },
+    {
+      "check": "2302/0 finite original arrays",
+      "passed": true
+    },
+    {
+      "check": "2302/0 declared initial vector",
+      "passed": true
+    },
+    {
+      "check": "2302/0 train observation shape",
+      "passed": true
+    },
+    {
+      "check": "2302/0 raw loss: initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2302/0 raw loss: final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2302/0 raw ratio: train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2302/0 heldout observation shape",
+      "passed": true
+    },
+    {
+      "check": "2302/0 raw loss: initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2302/0 raw loss: final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2302/0 raw ratio: heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2302/0 initial gradient discrepancy",
+      "passed": true
+    },
+    {
+      "check": "2302/0 saved sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2302/0 saved detached sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2302/0 original per-attempt gates",
+      "passed": true
+    },
+    {
+      "check": "2302/0 exact data digest",
+      "passed": true
+    },
+    {
+      "check": "2302/0 objective history count",
+      "passed": true
+    },
+    {
+      "check": "2302/0 full training trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2302/0 gradient-check trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2302/0 verification trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2302/0 total attempt clock contains all measured phases",
+      "passed": true
+    },
+    {
+      "check": "2302/1 array artifact identity",
+      "passed": true
+    },
+    {
+      "check": "2302/1 finite original arrays",
+      "passed": true
+    },
+    {
+      "check": "2302/1 declared initial vector",
+      "passed": true
+    },
+    {
+      "check": "2302/1 train observation shape",
+      "passed": true
+    },
+    {
+      "check": "2302/1 raw loss: initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2302/1 raw loss: final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2302/1 raw ratio: train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2302/1 heldout observation shape",
+      "passed": true
+    },
+    {
+      "check": "2302/1 raw loss: initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2302/1 raw loss: final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2302/1 raw ratio: heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2302/1 initial gradient discrepancy",
+      "passed": true
+    },
+    {
+      "check": "2302/1 saved sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2302/1 saved detached sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2302/1 original per-attempt gates",
+      "passed": true
+    },
+    {
+      "check": "2302/1 exact data digest",
+      "passed": true
+    },
+    {
+      "check": "2302/1 objective history count",
+      "passed": true
+    },
+    {
+      "check": "2302/1 full training trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2302/1 gradient-check trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2302/1 verification trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2302/1 total attempt clock contains all measured phases",
+      "passed": true
+    },
+    {
+      "check": "2302 all original datasets equal across starts",
+      "passed": true
+    },
+    {
+      "check": "2302 selection from recomputed training loss",
+      "passed": true
+    },
+    {
+      "check": "2302 selection field",
+      "passed": true
+    },
+    {
+      "check": "2302 fixed negative-start reference train",
+      "passed": true
+    },
+    {
+      "check": "2302 selected raw loss train",
+      "passed": true
+    },
+    {
+      "check": "2302 fixed-baseline reduction train",
+      "passed": true
+    },
+    {
+      "check": "2302 fixed negative-start reference heldout",
+      "passed": true
+    },
+    {
+      "check": "2302 selected raw loss heldout",
+      "passed": true
+    },
+    {
+      "check": "2302 fixed-baseline reduction heldout",
+      "passed": true
+    },
+    {
+      "check": "2302 complete two-start cost",
+      "passed": true
+    },
+    {
+      "check": "2302 selected scientific pass",
+      "passed": true
+    },
+    {
+      "check": "2302 summary record identity",
+      "passed": true
+    },
+    {
+      "check": "2303/0 array artifact identity",
+      "passed": true
+    },
+    {
+      "check": "2303/0 finite original arrays",
+      "passed": true
+    },
+    {
+      "check": "2303/0 declared initial vector",
+      "passed": true
+    },
+    {
+      "check": "2303/0 train observation shape",
+      "passed": true
+    },
+    {
+      "check": "2303/0 raw loss: initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2303/0 raw loss: final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2303/0 raw ratio: train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2303/0 heldout observation shape",
+      "passed": true
+    },
+    {
+      "check": "2303/0 raw loss: initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2303/0 raw loss: final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2303/0 raw ratio: heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2303/0 initial gradient discrepancy",
+      "passed": true
+    },
+    {
+      "check": "2303/0 saved sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2303/0 saved detached sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2303/0 original per-attempt gates",
+      "passed": true
+    },
+    {
+      "check": "2303/0 exact data digest",
+      "passed": true
+    },
+    {
+      "check": "2303/0 objective history count",
+      "passed": true
+    },
+    {
+      "check": "2303/0 full training trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2303/0 gradient-check trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2303/0 verification trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2303/0 total attempt clock contains all measured phases",
+      "passed": true
+    },
+    {
+      "check": "2303/1 array artifact identity",
+      "passed": true
+    },
+    {
+      "check": "2303/1 finite original arrays",
+      "passed": true
+    },
+    {
+      "check": "2303/1 declared initial vector",
+      "passed": true
+    },
+    {
+      "check": "2303/1 train observation shape",
+      "passed": true
+    },
+    {
+      "check": "2303/1 raw loss: initial_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2303/1 raw loss: final_train_loss",
+      "passed": true
+    },
+    {
+      "check": "2303/1 raw ratio: train_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2303/1 heldout observation shape",
+      "passed": true
+    },
+    {
+      "check": "2303/1 raw loss: initial_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2303/1 raw loss: final_heldout_loss",
+      "passed": true
+    },
+    {
+      "check": "2303/1 raw ratio: heldout_loss_reduction",
+      "passed": true
+    },
+    {
+      "check": "2303/1 initial gradient discrepancy",
+      "passed": true
+    },
+    {
+      "check": "2303/1 saved sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2303/1 saved detached sender gradient",
+      "passed": true
+    },
+    {
+      "check": "2303/1 original per-attempt gates",
+      "passed": true
+    },
+    {
+      "check": "2303/1 exact data digest",
+      "passed": true
+    },
+    {
+      "check": "2303/1 objective history count",
+      "passed": true
+    },
+    {
+      "check": "2303/1 full training trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2303/1 gradient-check trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2303/1 verification trajectory counts",
+      "passed": true
+    },
+    {
+      "check": "2303/1 total attempt clock contains all measured phases",
+      "passed": true
+    },
+    {
+      "check": "2303 all original datasets equal across starts",
+      "passed": true
+    },
+    {
+      "check": "2303 selection from recomputed training loss",
+      "passed": true
+    },
+    {
+      "check": "2303 selection field",
+      "passed": true
+    },
+    {
+      "check": "2303 fixed negative-start reference train",
+      "passed": true
+    },
+    {
+      "check": "2303 selected raw loss train",
+      "passed": true
+    },
+    {
+      "check": "2303 fixed-baseline reduction train",
+      "passed": true
+    },
+    {
+      "check": "2303 fixed negative-start reference heldout",
+      "passed": true
+    },
+    {
+      "check": "2303 selected raw loss heldout",
+      "passed": true
+    },
+    {
+      "check": "2303 fixed-baseline reduction heldout",
+      "passed": true
+    },
+    {
+      "check": "2303 complete two-start cost",
+      "passed": true
+    },
+    {
+      "check": "2303 selected scientific pass",
+      "passed": true
+    },
+    {
+      "check": "2303 summary record identity",
+      "passed": true
+    },
+    {
+      "check": "all selected qualification gates",
+      "passed": true
+    },
+    {
+      "check": "receipt scientific summary equality",
+      "passed": true
+    },
+    {
+      "check": "source identity unchanged summary flag",
+      "passed": true
+    },
+    {
+      "check": "local CPU execution identity",
+      "passed": true
+    },
+    {
+      "check": "original failure not replaced flags",
+      "passed": true
+    },
+    {
+      "check": "recorded single-process no-retry execution",
+      "passed": true
+    },
+    {
+      "check": "scientific wrapper clock contains both attempts for every seed",
+      "passed": true
+    },
+    {
+      "check": "process/controller clocks contain scientific wrapper",
+      "passed": true
+    },
+    {
+      "check": "recorded controller phases fit elapsed prepackaging time",
+      "passed": true
+    },
+    {
+      "check": "packaging time fits full controller clock",
+      "passed": true
+    },
+    {
+      "check": "copied receipt/summary exact bytes",
+      "passed": true
+    },
+    {
+      "check": "v1 failure archive hash and byte count unchanged",
+      "passed": true
+    },
+    {
+      "check": "v1 failure archive matches pre-v2-execution commit bytes",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: PROTOCOL_FREEZE.original.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: SOURCE_FREEZE.original.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: fallback_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: local_fallback_controller_v1.py",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: qualification.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: qualification.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: results/environment.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: results/protocol.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: results/seed_1301.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: results/seed_1301.npz",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: results/seed_1302.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: results/seed_1302.npz",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: results/seed_1303.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: results/seed_1303.npz",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: results/summary.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: source/research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: source/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: source/research/hcsn_boundary_only_20261219/boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: source/research/hcsn_boundary_only_20261219/direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: source/research/hcsn_boundary_only_20261219/run_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: source/research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: source/research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: source_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: unit_tests.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "prior independent v1 digest preserved: unit_tests.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: PROTOCOL_FREEZE.original.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: SOURCE_FREEZE.original.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: artifact_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: fallback_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: local_fallback_controller_v1.py",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: qualification.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: qualification.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: results/environment.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: results/protocol.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: results/seed_1301.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: results/seed_1301.npz",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: results/seed_1302.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: results/seed_1302.npz",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: results/seed_1303.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: results/seed_1303.npz",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: results/summary.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: source/research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: source/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: source/research/hcsn_boundary_only_20261219/boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: source/research/hcsn_boundary_only_20261219/direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: source/research/hcsn_boundary_only_20261219/run_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: source/research/hcsn_boundary_only_20261219/test_boundary_only.py",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: source/research/hcsn_boundary_only_20261219/test_direct_identification.py",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: source_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: unit_tests.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "v1 archive original member unchanged: unit_tests.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "v1 scientific failure remains",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Three new synthetic noiseless matched-generator seeds; not a real-task or multimodal benchmark.",
+    "The fixed procedure always pays for both starts. Selected-attempt time alone is not its cost.",
+    "Arithmetic/integrity check counts are not additional scientific trials.",
+    "Qualification success does not establish global optimization, generic identifiability or BP replacement.",
+    "Local CPU execution; no Colab/Kaggle scientific execution is claimed."
+  ]
+}

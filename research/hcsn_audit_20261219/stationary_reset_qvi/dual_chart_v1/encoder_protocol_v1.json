@@ -1,0 +1,121 @@
+{
+  "schema": "hcsn.qvi.risk-preserving-encoder.qualification.v1",
+  "seed": 20261219,
+  "scope": "Synthetic algebra, structured forward/VJP and protected squared-error edits; no classification or statistical generalization experiment.",
+  "cases": [
+    [
+      "full_rank_exact",
+      4,
+      6,
+      3,
+      [],
+      0,
+      "reachable"
+    ],
+    [
+      "protected_exact",
+      4,
+      6,
+      3,
+      [
+        0,
+        3
+      ],
+      0,
+      "reachable"
+    ],
+    [
+      "ridge_primal",
+      4,
+      6,
+      3,
+      [
+        0
+      ],
+      0.2,
+      "arbitrary"
+    ],
+    [
+      "ridge_dual",
+      6,
+      3,
+      2,
+      [
+        0
+      ],
+      0.2,
+      "arbitrary"
+    ],
+    [
+      "duplicate_conflict",
+      2,
+      3,
+      2,
+      [],
+      0,
+      "duplicate"
+    ],
+    [
+      "protected_conflict",
+      2,
+      2,
+      2,
+      [
+        0
+      ],
+      0,
+      "protected"
+    ],
+    [
+      "all_protected",
+      3,
+      4,
+      2,
+      [
+        0,
+        1,
+        2
+      ],
+      0.2,
+      "arbitrary"
+    ]
+  ],
+  "algebra_atol": 1e-10,
+  "fd_steps": [
+    1e-05,
+    5e-06
+  ],
+  "fd_atol": 2e-07,
+  "fd_rtol": 2e-06,
+  "path_steps": [
+    0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1
+  ],
+  "off_training_algebra_inputs": 9,
+  "negative_B_change_min": 1e-06,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "automatic_retries": 0,
+  "domain_control_count": 8,
+  "truncation_control": {
+    "X_diagonal": [
+      1.0,
+      1e-14
+    ],
+    "target": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "retained_rank": 1,
+    "scope": "Numerical truncation can reject an exactly reachable real target; do not label it mathematical infeasibility."
+  }
+}

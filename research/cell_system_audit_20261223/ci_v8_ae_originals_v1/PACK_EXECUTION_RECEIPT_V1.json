@@ -1,0 +1,126 @@
+{
+  "status": "PASS_ARTIFACT_ONLY",
+  "launch_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/pack_originals_v1.py"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1",
+    "idempotency_key": "fcf2-ae-eight-v8-ci-originals-artifact-pack-v1-20261223",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 5
+  },
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/pack_originals_v1.py"
+      ],
+      "created_unix_ms": 1798073301771,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a5853b0b-d253-17010",
+      "idempotency_key": "fcf2-ae-eight-v8-ci-originals-artifact-pack-v1-20261223",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5853b0b-d253-17010",
+      "request_digest": "724cbc049c3de2dea80ec8c6c221dbafee0d3250e9a09d3ff29d7ff638ea3ace",
+      "request_fingerprint": 8236164546540987000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a5853b0b-d253-17010"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a5853b0b-d253-17010"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1798073302287,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a5853b0b-d253-17010",
+    "launch_nonce": "e7cffe98cbfb46532c11b4cec04014af",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 446,
+        "stored": 446
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "streams": {
+    "audit_recorded": true,
+    "job_id": "1a2a5853b0b-d253-17010",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2261726368697665223a207b226279746573223a203136363133382c20226769745f626c6f62223a202235633439363866313564353832323535383530353837343032316233326664336239393831393764222c2022736861323536223a202266613464666665323135346161383239656532376430366634306662646534313263643431623039633033303165383733643063656230616165633066313763227d2c20226d616e6966657374223a207b226279746573223a20333138372c20226769745f626c6f62223a202233353961393232373565613031653338626263653833396265343364373633356432623563663235222c2022736861323536223a202265373835326634353663333662623830303634643366343738643563653637613339313437396363666337643363393733373465633635653439396365333762227d2c20226d656d62657273223a2031352c20226e65775f636172676f223a20302c20226e65775f63695f72756e73223a20302c20226e65775f6e6174697665223a20302c20226f726967696e616c5f6c6f6773223a20382c2022737461747573223a2022504153535f41525449464143545f4f4e4c59227d0a",
+      "eof": true,
+      "next_offset": 446,
+      "offset": 0,
+      "size": 446,
+      "text": "{\"archive\": {\"bytes\": 166138, \"git_blob\": \"5c4968f15d5822558505874021b32fd3b998197d\", \"sha256\": \"fa4dffe2154aa829ee27d06f40fbde412cd41b09c0301e873d0ceb0aaec0f17c\"}, \"manifest\": {\"bytes\": 3187, \"git_blob\": \"359a92275ea01e38bbce839be43d7635d2b5cf25\", \"sha256\": \"e7852f456c36bb80064d3f478d5ce67a391479ccfc7d3c97374ec65e499ce37b\"}, \"members\": 15, \"new_cargo\": 0, \"new_ci_runs\": 0, \"new_native\": 0, \"original_logs\": 8, \"status\": \"PASS_ARTIFACT_ONLY\"}\n"
+    }
+  },
+  "summary": {
+    "archive": {
+      "bytes": 166138,
+      "git_blob": "5c4968f15d5822558505874021b32fd3b998197d",
+      "sha256": "fa4dffe2154aa829ee27d06f40fbde412cd41b09c0301e873d0ceb0aaec0f17c"
+    },
+    "manifest": {
+      "bytes": 3187,
+      "git_blob": "359a92275ea01e38bbce839be43d7635d2b5cf25",
+      "sha256": "e7852f456c36bb80064d3f478d5ce67a391479ccfc7d3c97374ec65e499ce37b"
+    },
+    "members": 15,
+    "new_cargo": 0,
+    "new_ci_runs": 0,
+    "new_native": 0,
+    "original_logs": 8,
+    "status": "PASS_ARTIFACT_ONLY"
+  },
+  "all_8_logs_retrieved_in_one_batch": true,
+  "no_ci_rerun": true,
+  "no_credentials_read_or_changed": true
+}

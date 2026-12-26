@@ -1,0 +1,58 @@
+--- compatibility_v4/weight_hia_measurements_v1_tests.rs
++++ canonical_core_v5/weight_hia_measurements_v1_tests.rs
+@@ -203,3 +203,55 @@
+     }
+     // These are document fixtures only; they do not construct the sealed owner token.
+ }
++
++// Actual worker-retained canonical bytes and historical exported bytes are
++// separate immutable identities. These fixtures do not authenticate an owner.
++#[test]
++fn hia_word_core_canonical_bytes_and_export_have_distinct_identities() {
++    let actual: &[u8] = include_bytes!("wsp_f32_gate_canonical_v5.json");
++    let exported: &[u8] = include_bytes!("wsp_f32_gate_export_with_lf_v5.json");
++    assert_eq!(actual.len(), 2338);
++    assert_eq!(exported.len(), 2339);
++    assert_eq!(sha256(actual), CORE_SHA256);
++    assert_eq!(sha256(exported), "54c2d8e8d0d84e98e46b0a1ca93c6943fd6d67e8f82d2cadeb690882e1dd447d");
++    assert_ne!(sha256(actual), sha256(exported));
++    let actual_json = crate::mcp::rea_evidence::parse_unique_json(actual).unwrap();
++    let exported_json = crate::mcp::rea_evidence::parse_unique_json(exported).unwrap();
++    assert_eq!(actual_json, exported_json);
++    assert_eq!(canonical(&actual_json).unwrap().as_slice(), actual);
++    let mut exact_export = actual.to_vec();
++    exact_export.push(b'\n');
++    assert_eq!(exact_export.as_slice(), exported);
++    let mut issued = reference('a');
++    issued["sha256"] = json!(CORE_SHA256);
++    assert!(parse_bound(actual, &issued, 2339).is_ok());
++    assert!(parse_bound(exported, &issued, 2339).is_err());
++}
++
++#[test]
++fn hia_word_core_export_digest_refused_in_documents_and_retention() {
++    let export = sha256(include_bytes!("wsp_f32_gate_export_with_lf_v5.json"));
++    let f = fixture();
++    let record = check(&f).unwrap();
++    for field in ["baseline_core_sha256", "candidate_core_sha256"] {
++        let mut changed = fixture();
++        changed.receipt[field] = json!(export);
++        assert!(check(&changed).is_err());
++    }
++    for side in ["baseline", "candidate"] {
++        let mut changed = fixture();
++        changed.measurements["reference_runs"][side]["report"]["artifact_sha256"] = json!(export);
++        assert!(check(&changed).is_err());
++    }
++    let request = OriginRequest {
++        evaluation_arguments: f.arguments.clone(),
++        evaluation_receipt_path: "/fixture/receipt".into(),
++        measurements_path: "/fixture/measurements".into(),
++        full_cost_ledger_path: "/fixture/cost".into(),
++        workload_path: "/fixture/workload".into(),
++    };
++    validate_retained(&record, &request, &"a".repeat(64), &f.targets).unwrap();
++    let mut wrong_export = record;
++    wrong_export["core_sha256"] = json!(export);
++    assert!(validate_retained(&wrong_export, &request, &"a".repeat(64), &f.targets).is_err());
++}

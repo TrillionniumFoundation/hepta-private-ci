@@ -1,0 +1,543 @@
+{
+  "baseline_artifact": {
+    "id": "a-57935f0c13524aefa622792cc8480f42",
+    "sha256": "a391f370561ea8a43a7a3e002506288f1f1cf91c77de309ec01af9753225d253",
+    "uri": "hia://artifacts/1bd2972bc0584accbdf1edce815bc224"
+  },
+  "baseline_value": "21920",
+  "candidate_artifact": {
+    "id": "a-57935f0c13524aefa622792cc8480f42",
+    "sha256": "a391f370561ea8a43a7a3e002506288f1f1cf91c77de309ec01af9753225d253",
+    "uri": "hia://artifacts/1bd2972bc0584accbdf1edce815bc224"
+  },
+  "candidate_value": "21920",
+  "context": {
+    "id": "ctx-4f7cea103b5e4b5badd1de0603527be8",
+    "sha256": "6c1d662f6dab751289c47e50d0b3610dde08a2c836e34ea1e5a4c6a71ad5719d"
+  },
+  "improvement_ratio": 0.0,
+  "measurement_scope": "same host and immutable workload, baseline then candidate; call latency includes ctypes FFI overhead; snapshot reset/hash outside call timing is included in subprocess wall cost",
+  "metric": "artifact_bytes",
+  "native_correctness_scope": "frozen workload return/trap behavior and all external snapshot bytes; VM first-trap/resource observations recorded separately",
+  "native_runs": {
+    "baseline": {
+      "normal": {
+        "buffer_snapshots": [
+          {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 5944,
+                "kind": "readbuf",
+                "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+              },
+              {
+                "argument": 1,
+                "byte_length": 1176,
+                "kind": "mutbuf",
+                "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+              }
+            ],
+            "case": 0
+          }
+        ],
+        "report": {
+          "artifact_sha256": "a391f370561ea8a43a7a3e002506288f1f1cf91c77de309ec01af9753225d253",
+          "complete": true,
+          "completed_cases": 1,
+          "measured_calls": 1,
+          "observations": [
+            {
+              "buffers": [
+                {
+                  "argument": 0,
+                  "byte_length": 5944,
+                  "kind": "readbuf",
+                  "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+                },
+                {
+                  "argument": 1,
+                  "byte_length": 1176,
+                  "kind": "mutbuf",
+                  "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+                }
+              ],
+              "elapsed_ns": "9257",
+              "mismatch": false,
+              "status": "returned",
+              "values": [
+                0
+              ]
+            }
+          ],
+          "planned_cases": 1,
+          "repetitions": 1,
+          "schema": "hepta.hia.agent.native-observation.v1",
+          "timing_scope": "ctypes call including FFI overhead; snapshot reset and complete-byte hashing outside call timing, inside subprocess wall cost",
+          "total_native_ns": "9257",
+          "warmup": 0
+        },
+        "returncode": 0,
+        "started": true,
+        "status": "returned",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e5c199fdff670f7a9d7175a7b1a41727dc83c749b5ae6fed81f6044f65d75331",
+        "termination_confirmed": true,
+        "wall_ns": "48584516"
+      },
+      "total_native_ns": "9257",
+      "traps": []
+    },
+    "candidate": {
+      "normal": {
+        "buffer_snapshots": [
+          {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 5944,
+                "kind": "readbuf",
+                "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+              },
+              {
+                "argument": 1,
+                "byte_length": 1176,
+                "kind": "mutbuf",
+                "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+              }
+            ],
+            "case": 0
+          }
+        ],
+        "report": {
+          "artifact_sha256": "a391f370561ea8a43a7a3e002506288f1f1cf91c77de309ec01af9753225d253",
+          "complete": true,
+          "completed_cases": 1,
+          "measured_calls": 1,
+          "observations": [
+            {
+              "buffers": [
+                {
+                  "argument": 0,
+                  "byte_length": 5944,
+                  "kind": "readbuf",
+                  "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+                },
+                {
+                  "argument": 1,
+                  "byte_length": 1176,
+                  "kind": "mutbuf",
+                  "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+                }
+              ],
+              "elapsed_ns": "9007",
+              "mismatch": false,
+              "status": "returned",
+              "values": [
+                0
+              ]
+            }
+          ],
+          "planned_cases": 1,
+          "repetitions": 1,
+          "schema": "hepta.hia.agent.native-observation.v1",
+          "timing_scope": "ctypes call including FFI overhead; snapshot reset and complete-byte hashing outside call timing, inside subprocess wall cost",
+          "total_native_ns": "9007",
+          "warmup": 0
+        },
+        "returncode": 0,
+        "started": true,
+        "status": "returned",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "01912e06c9d13c536e3e8ce0b6f423eaeaf7e88cf82a7fdd6b2d96ab71aa4568",
+        "termination_confirmed": true,
+        "wall_ns": "46625824"
+      },
+      "total_native_ns": "9007",
+      "traps": []
+    }
+  },
+  "objective": {
+    "id": "a-107911db014d4848a973385ef7109eaf",
+    "sha256": "76a851b1106ba738de668143f52a71c204550a0cfc56fbaf8f92b05c7aa86c35",
+    "uri": "hia://artifacts/b6bf10e15ac646f9acd0bb6c563f1d64"
+  },
+  "observations": [
+    {
+      "arguments": [
+        {
+          "withheld_bytes_hex_identity": {
+            "bytes": 5944,
+            "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+          }
+        },
+        {
+          "byte_length": 1176,
+          "fill_byte": 165
+        }
+      ],
+      "baseline_native": {
+        "buffers": [
+          {
+            "argument": 0,
+            "byte_length": 5944,
+            "kind": "readbuf",
+            "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+          },
+          {
+            "argument": 1,
+            "byte_length": 1176,
+            "kind": "mutbuf",
+            "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+          }
+        ],
+        "elapsed_ns": "9257",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_vm": {
+        "buffers": [
+          {
+            "argument": 0,
+            "byte_length": 5944,
+            "kind": "readbuf",
+            "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+          },
+          {
+            "argument": 1,
+            "byte_length": 1176,
+            "kind": "mutbuf",
+            "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+          }
+        ],
+        "ledger": {
+          "claims": {
+            "backend_refinement_proved": false,
+            "finite_core_execution": true,
+            "whole_language_soundness_proved": false
+          },
+          "external_buffers": {
+            "byte_length": 7120,
+            "distinct_roots": 2,
+            "included_in_core_heap_ledger": false,
+            "profile": "hepta.hia.agent.borrowed-byte-snapshots.v1"
+          },
+          "function": "wsp_f64_words_stage_v1",
+          "input_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+          "program_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+          "resources": {
+            "allocation_attempts": 0,
+            "allocations": 0,
+            "chain_nodes_created": 0,
+            "chain_nodes_dropped": 0,
+            "chains_consumed": 0,
+            "chains_created": 0,
+            "frees": 0,
+            "live_bytes": 0,
+            "live_chain_nodes": 0,
+            "live_chains": 0,
+            "live_local_loans": 0,
+            "live_owners": 0,
+            "loans_ended": 0,
+            "loans_started": 0,
+            "owners_created": 0,
+            "owners_dropped": 0,
+            "peak_bytes": 0
+          },
+          "result": 0,
+          "schema": "hepta.hia.program-execution.v1",
+          "source_used": false,
+          "status": "returned",
+          "steps": 13018,
+          "values": [
+            0
+          ],
+          "word_bits": 64
+        },
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "buffers": [
+          {
+            "argument": 0,
+            "byte_length": 5944,
+            "kind": "readbuf",
+            "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+          },
+          {
+            "argument": 1,
+            "byte_length": 1176,
+            "kind": "mutbuf",
+            "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+          }
+        ],
+        "elapsed_ns": "9007",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_vm": {
+        "buffers": [
+          {
+            "argument": 0,
+            "byte_length": 5944,
+            "kind": "readbuf",
+            "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+          },
+          {
+            "argument": 1,
+            "byte_length": 1176,
+            "kind": "mutbuf",
+            "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+          }
+        ],
+        "ledger": {
+          "claims": {
+            "backend_refinement_proved": false,
+            "finite_core_execution": true,
+            "whole_language_soundness_proved": false
+          },
+          "external_buffers": {
+            "byte_length": 7120,
+            "distinct_roots": 2,
+            "included_in_core_heap_ledger": false,
+            "profile": "hepta.hia.agent.borrowed-byte-snapshots.v1"
+          },
+          "function": "wsp_f64_words_stage_v1",
+          "input_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+          "program_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+          "resources": {
+            "allocation_attempts": 0,
+            "allocations": 0,
+            "chain_nodes_created": 0,
+            "chain_nodes_dropped": 0,
+            "chains_consumed": 0,
+            "chains_created": 0,
+            "frees": 0,
+            "live_bytes": 0,
+            "live_chain_nodes": 0,
+            "live_chains": 0,
+            "live_local_loans": 0,
+            "live_owners": 0,
+            "loans_ended": 0,
+            "loans_started": 0,
+            "owners_created": 0,
+            "owners_dropped": 0,
+            "peak_bytes": 0
+          },
+          "result": 0,
+          "schema": "hepta.hia.program-execution.v1",
+          "source_used": false,
+          "status": "returned",
+          "steps": 13018,
+          "values": [
+            0
+          ],
+          "word_bits": 64
+        },
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "function": "wsp_f64_words_stage_v1",
+      "index": 0
+    }
+  ],
+  "original_measurements": {
+    "bytes": 23215,
+    "sha256": "9a285f505da43f090509531105cb282beb7596fefef451c53da62492a5686920"
+  },
+  "outcome": "unchanged",
+  "planned_cases": 1,
+  "planned_workload_complete": true,
+  "private_buffer_values_omitted_in_public_projection": true,
+  "reference_runs": {
+    "baseline": {
+      "report": {
+        "artifact_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+        "complete": true,
+        "completed_cases": 1,
+        "native_code_executed": false,
+        "observations": [
+          {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 5944,
+                "kind": "readbuf",
+                "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+              },
+              {
+                "argument": 1,
+                "byte_length": 1176,
+                "kind": "mutbuf",
+                "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+              }
+            ],
+            "ledger": {
+              "claims": {
+                "backend_refinement_proved": false,
+                "finite_core_execution": true,
+                "whole_language_soundness_proved": false
+              },
+              "external_buffers": {
+                "byte_length": 7120,
+                "distinct_roots": 2,
+                "included_in_core_heap_ledger": false,
+                "profile": "hepta.hia.agent.borrowed-byte-snapshots.v1"
+              },
+              "function": "wsp_f64_words_stage_v1",
+              "input_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+              "program_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+              "resources": {
+                "allocation_attempts": 0,
+                "allocations": 0,
+                "chain_nodes_created": 0,
+                "chain_nodes_dropped": 0,
+                "chains_consumed": 0,
+                "chains_created": 0,
+                "frees": 0,
+                "live_bytes": 0,
+                "live_chain_nodes": 0,
+                "live_chains": 0,
+                "live_local_loans": 0,
+                "live_owners": 0,
+                "loans_ended": 0,
+                "loans_started": 0,
+                "owners_created": 0,
+                "owners_dropped": 0,
+                "peak_bytes": 0
+              },
+              "result": 0,
+              "schema": "hepta.hia.program-execution.v1",
+              "source_used": false,
+              "status": "returned",
+              "steps": 13018,
+              "values": [
+                0
+              ],
+              "word_bits": 64
+            },
+            "status": "returned",
+            "values": [
+              0
+            ]
+          }
+        ],
+        "planned_cases": 1,
+        "repetitions": 1,
+        "schema": "hepta.hia.agent.reference-observation.v1",
+        "warmup": 0
+      },
+      "returncode": 0,
+      "started": true,
+      "status": "returned",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6041269bfbd4ec2feca4008c86e9961c09725602214be4ba6493c9b6fc04d2d1",
+      "termination_confirmed": true,
+      "wall_ns": "167826671"
+    },
+    "candidate": {
+      "report": {
+        "artifact_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+        "complete": true,
+        "completed_cases": 1,
+        "native_code_executed": false,
+        "observations": [
+          {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 5944,
+                "kind": "readbuf",
+                "sha256": "bda538b541aa102ca6828959ff4b407e287f3ee09e38e2d67bc03847cfd84b48"
+              },
+              {
+                "argument": 1,
+                "byte_length": 1176,
+                "kind": "mutbuf",
+                "sha256": "211a6fadc5e491cd92c39bfd48ce649f7008414491bd69a8df6253a430b3a561"
+              }
+            ],
+            "ledger": {
+              "claims": {
+                "backend_refinement_proved": false,
+                "finite_core_execution": true,
+                "whole_language_soundness_proved": false
+              },
+              "external_buffers": {
+                "byte_length": 7120,
+                "distinct_roots": 2,
+                "included_in_core_heap_ledger": false,
+                "profile": "hepta.hia.agent.borrowed-byte-snapshots.v1"
+              },
+              "function": "wsp_f64_words_stage_v1",
+              "input_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+              "program_sha256": "e69999069185039f0af756aaa653e366a9321638bf5d7fbc6e853f88adcac0b9",
+              "resources": {
+                "allocation_attempts": 0,
+                "allocations": 0,
+                "chain_nodes_created": 0,
+                "chain_nodes_dropped": 0,
+                "chains_consumed": 0,
+                "chains_created": 0,
+                "frees": 0,
+                "live_bytes": 0,
+                "live_chain_nodes": 0,
+                "live_chains": 0,
+                "live_local_loans": 0,
+                "live_owners": 0,
+                "loans_ended": 0,
+                "loans_started": 0,
+                "owners_created": 0,
+                "owners_dropped": 0,
+                "peak_bytes": 0
+              },
+              "result": 0,
+              "schema": "hepta.hia.program-execution.v1",
+              "source_used": false,
+              "status": "returned",
+              "steps": 13018,
+              "values": [
+                0
+              ],
+              "word_bits": 64
+            },
+            "status": "returned",
+            "values": [
+              0
+            ]
+          }
+        ],
+        "planned_cases": 1,
+        "repetitions": 1,
+        "schema": "hepta.hia.agent.reference-observation.v1",
+        "warmup": 0
+      },
+      "returncode": 0,
+      "started": true,
+      "status": "returned",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6041269bfbd4ec2feca4008c86e9961c09725602214be4ba6493c9b6fc04d2d1",
+      "termination_confirmed": true,
+      "wall_ns": "143917826"
+    }
+  },
+  "reference_wall_ns": "311876996",
+  "schema": "hepta.hia.agent.measurements.v1",
+  "universal_equivalence_or_native_refinement_proved": false,
+  "workload": {
+    "id": "a-a414bebae42c469cb4a6633a2661dfa2",
+    "sha256": "51c8713661daa5ec2753e852368e7f2fc015843bda787c637dad91f0be522105",
+    "uri": "hia://artifacts/2a2ced436d1c4ebcab4a24db517b9a81"
+  }
+}

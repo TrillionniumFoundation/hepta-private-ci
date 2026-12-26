@@ -1,0 +1,193 @@
+--- V3/source/exact_gate_posterior.py
++++ V4/source/exact_gate_posterior.py
+@@ -95,16 +95,17 @@
+     return str(x.numerator) + "/" + str(x.denominator)
+ 
+ 
+-def primal_posterior(rows, x87_raw, budget):
++def primal_posterior(rows, x87_raw, budget, row_sink):
+     need(len(rows) == ROWS and all(len(r) == DIM for r in rows), "full signed input axis")
+     need(type(x87_raw) is bytes and len(x87_raw) == 696, "unique LP x87 full raw vector")
+     words = struct.unpack("<87Q", x87_raw)
+     u = tuple(decode_f64(w, budget) for w in words[:DIM])
+     r = decode_f64(words[-1], budget)
+     margins = []
+-    for row in rows:
++    for i, row in enumerate(rows):
+         margins.append(dot(row, u, budget))
+         budget.tick("primal_margin_rows_completed")
++        row_sink("raw", i, text(margins[-1]))
+     minimum = min(margins)
+     bad = [i for i, x in enumerate(margins) if x <= 0]
+     budget.tick("margin_order_comparisons", ROWS - 1)
+@@ -119,7 +120,11 @@
+     if minimum <= 0:
+         return report
+     normalized_u = tuple(budget.op("div", x, minimum) for x in u)
+-    normalized_margins = tuple(budget.op("div", x, minimum) for x in margins)
++    normalized_margins = []
++    for i, x in enumerate(margins):
++        normalized_margins.append(budget.op("div", x, minimum))
++        row_sink("normalized", i, text(normalized_margins[-1]))
++    normalized_margins = tuple(normalized_margins)
+     need(all(x >= 1 for x in normalized_margins), "exact unit-margin scaling")
+     budget.tick("normalized_margin_checks", ROWS)
+     report.update(status="REAL_AFFINE_SEPARATOR_PROVED", proved=True,
+@@ -129,7 +134,7 @@
+     return report
+ 
+ 
+-def solve_one_support(matrix, budget, progress):
++def solve_one_support(matrix, budget, progress, pivot_sink):
+     need(len(matrix) == 87, "86 adjoint rows and normalization")
+     n = len(matrix[0]) - 1
+     need(1 <= n <= 87 and all(len(r) == n + 1 for r in matrix), "fixed bounded support")
+@@ -163,6 +168,7 @@
+         pivots.append((pivot_row, col))
+         progress.append({"completed_pivot": len(pivots), "row": pivot_row, "col": col,
+                          "swapped_from_row": pivot, "exact_operations": budget.operations})
++        pivot_sink(progress[-1])
+         pivot_row += 1
+         if pivot_row == 87:
+             break
+@@ -176,7 +182,7 @@
+     return tuple(result), {"pivots": pivots, "free_variables_fixed_to_zero": n - len(pivots)}
+ 
+ 
+-def overlap_posterior(rows, marginals_raw, budget, progress):
++def overlap_posterior(rows, marginals_raw, budget, progress, row_sink, pivot_sink):
+     need(len(rows) == ROWS and all(len(r) == DIM for r in rows), "full signed input axis")
+     need(type(marginals_raw) is bytes and len(marginals_raw) == ROWS * 8, "full597 marginals")
+     words = struct.unpack("<597Q", marginals_raw)
+@@ -194,7 +200,7 @@
+     matrix = [tuple(rows[i][j] for i in support) + (F(0),) for j in range(DIM)]
+     matrix.append(tuple(F(1) for _ in support) + (F(1),))
+     report["exactification_attempts"] = 1
+-    solution, info = solve_one_support(matrix, budget, progress)
++    solution, info = solve_one_support(matrix, budget, progress, pivot_sink)
+     report["rref"] = info
+     if solution is None:
+         report["reason"] = info["reason"]
+@@ -205,6 +211,7 @@
+     negative = [i for i, x in enumerate(weights) if x < 0]
+     total, target = F(0), F(0)
+     for i, x in enumerate(weights):
++        row_sink("weight", i, text(x))
+         total = budget.op("add", total, x)
+         if i in TARGETS:
+             target = budget.op("add", target, x)
+@@ -212,6 +219,7 @@
+     for j in range(DIM):
+         residual.append(dot(tuple(rows[i][j] for i in support), solution, budget))
+         budget.tick("original_adjoint_coordinates_completed")
++        row_sink("adjoint", j, text(residual[-1]))
+     report.update(all597_weights=[text(x) for x in weights], negative_weight_rows=negative,
+                   total_weight=text(total), target_weight=text(target),
+                   protected_weight=text(budget.op("sub", total, target)),
+--- V3/source/fixed_gate_problem.py
++++ V4/source/fixed_gate_problem.py
+@@ -1,4 +1,4 @@
+-"""Source-only fixed gate decision tree; no executable runtime is supplied yet."""
++"""Fixed gate decision tree; this revision adds bounded prefix retention."""
+ import struct
+ from exact_gate_posterior import Budget, decode_signed_rows, primal_posterior, overlap_posterior
+ from phase_one_proposal import propose_once
+@@ -16,16 +16,16 @@
+ def run_fixed_problem(config, checked, np, linprog, budget_check, writer):
+     """Writer must enforce fixed pages/caps and retain every failure prefix.
+ 
+-    A separate frozen runtime must bind actual dependencies, enforce CPU/wall,
+-    source readbacks, create-only identity and collection. This source-only
+-    revision does not provide an argv or imply those requirements are complete.
++    The separate frozen runtime binds dependencies, CPU/wall, source readbacks,
++    create-only identity and collection. This module never launches itself.
+     """
+     counters, progress = {}, []
+     exact = Budget(budget_check)
+ 
+-    def charge(name, amount):
++    def charge(name, amount, check_deadline=True):
+         counters[name] = counters.get(name, 0) + amount
+-        budget_check()
++        if check_deadline:
++            budget_check()
+ 
+     def before(meta):
+         if counters.get("LP_call_intents", 0) != 0:
+@@ -44,7 +44,7 @@
+         metadata, proposals = propose_once(np, linprog, raw, charge, before, returned)
+         if finite_vector(proposals["x87"], 87, charge):
+             writer.event("PRIMAL_EXACT_ENTER", {"rows": 597, "dimension": 86})
+-            primal = primal_posterior(rows, proposals["x87"], exact)
++            primal = primal_posterior(rows, proposals["x87"], exact, writer.primal_row)
+             writer.save_primal_pages(primal)
+             writer.event("PRIMAL_EXACT_RETURN", {"proved": primal["proved"]})
+         else:
+@@ -53,7 +53,8 @@
+             result = {"status": primal["status"], "proved": True, "kind": "exact finite separator"}
+         elif finite_vector(proposals["marginals597"], 597, charge):
+             writer.event("FIXED_SUPPORT_EXACT_ENTER", {"support_cap": 87})
+-            dual = overlap_posterior(rows, proposals["marginals597"], exact, progress)
++            dual = overlap_posterior(rows, proposals["marginals597"], exact, progress,
++                                     writer.dual_row, writer.rref_pivot)
+             writer.save_overlap_pages(dual)
+             writer.event("FIXED_SUPPORT_EXACT_RETURN", {"proved": dual["proved"]})
+             result = {"status": dual["status"], "proved": dual["proved"],
+--- V3/source/phase_one_proposal.py
++++ V4/source/phase_one_proposal.py
+@@ -4,7 +4,8 @@
+ TARGETS = (330, 333, 336, 339)
+ OPTIONS = {"presolve": True, "maxiter": 2000, "time_limit": 10.0,
+            "primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9,
+-           "simplex_dual_edge_weight_strategy": "dantzig", "disp": False}
++           "simplex_dual_edge_weight_strategy": "dantzig", "disp": False,
++           "threads": 1}
+ 
+ 
+ def need(ok, message):
+@@ -32,23 +33,39 @@
+     charge("LP_call_intents", 1)
+     result = linprog(objective, A_ub=matrix, b_ub=rhs, bounds=bounds,
+                      method="highs-ds", options=dict(OPTIONS))
+-    charge("LP_calls_returned", 1)
+-    arrays = {}
++    charge("LP_calls_returned", 1, False)
++    # Retain the bounded complete return before a cooperative deadline or
++    # malformed-vector rejection can interrupt the caller's posterior path.
++    arrays, vector_metadata = {}, {}
++    vector_errors = []
+     for name, value, expected in (
+         ("x87", result.x, 87), ("inequality_slack597", result.slack, 597),
+         ("marginals597", result.ineqlin.marginals, 597)):
+         if value is None:
+             arrays[name] = None
++            vector_metadata[name] = {"available": False}
+         else:
+-            need(type(value) is np.ndarray and value.dtype == np.dtype("float64") and
+-                 value.shape == (expected,), "complete raw solver vector")
+-            arrays[name] = value.astype("<f8", copy=False).tobytes(order="C")
++            complete = (type(value) is np.ndarray and
++                        value.dtype == np.dtype("float64") and value.shape == (expected,))
++            vector_metadata[name] = {"available": True, "complete_expected_vector": complete,
++                                     "python_type": type(value).__name__,
++                                     "shape": list(value.shape) if type(value) is np.ndarray else None,
++                                     "dtype": str(value.dtype) if type(value) is np.ndarray else None}
++            if complete:
++                arrays[name] = value.astype("<f8", copy=False).tobytes(order="C")
++            else:
++                arrays[name] = None
++                vector_errors.append(name)
+     summary = {"status": int(result.status), "message": str(result.message),
+                "success": bool(result.success),
+                "nit": None if result.nit is None else int(result.nit),
+                "fun_raw_f64_le_hex": None if result.fun is None else struct.pack("<d", float(result.fun)).hex(),
+                "numerical_status_does_not_prove_feasibility_or_infeasibility": True,
+-               "followup_solver_or_changed_constraints": False}
++               "followup_solver_or_changed_constraints": False,
++               "vector_metadata": vector_metadata, "vector_shape_errors": vector_errors,
++               "retention_precedes_cooperative_post_return_deadline": True}
+     after_return(summary, arrays)
++    charge("LP_returns_retained", 1)
++    need(not vector_errors, "complete raw solver vectors after retaining return header")
+     return summary, arrays
+ 

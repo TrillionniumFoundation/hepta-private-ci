@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.wsp.state-conditioned-readout-protocol.v1",
+  "status": "prepared_before_execution",
+  "hypothesis": "Seven mean contrasts calibrate class priors but discard sample-state associations. Per-sample contrasts test transferable state-conditioned last-row edits.",
+  "input": "Source-bound H, 935 by 7 by 768; 200 valid B labels",
+  "design": "Center all seven hidden vectors within each sample; fit a 1400 by 768 design to centered class targets minus original logits",
+  "target_margins": [1, 4],
+  "effective_row_radii": [0.129, 0.4128, 2, 8, 32, 128],
+  "solver": "SVD trust-region least squares, with a secular multiplier and F32 rounding margin",
+  "comparison": "4096 accelerated projected-gradient steps on the same quadratic and budget for C choice and two fixed radius-2 candidates; shared SVD cost disclosed",
+  "selection": "Lowest C day-mean NLL, original included; lower radius/margin break ties",
+  "F_use": "Only after C selection, read chosen and fixed primary candidates on reused historical F",
+  "limits": "Classification-state diagnostic, not an NDU or cash-gain claim. Frozen encoder/hidden layer. No live adoption.",
+  "physical_check": "Write/read isolated safetensors, use actual F32 A/B and native eight-lane summation, then restore exact bytes. Never write the source checkpoint."
+}

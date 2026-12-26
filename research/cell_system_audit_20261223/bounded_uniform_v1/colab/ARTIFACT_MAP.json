@@ -1,0 +1,26 @@
+{
+  "input_archive": {
+    "filename": "payload.tar.gz",
+    "retention": "Exact original fixed scientific source payload. SOURCE_MANIFEST.json records the eleven source files and entry points."
+  },
+  "original_archive_members_to_public_files": {
+    "CLOUD_EXECUTION.json": "CLOUD_EXECUTION.json",
+    "SOURCE_MANIFEST.json": "SOURCE_MANIFEST.json",
+    "logs/step-00.stderr.log": "logs/step-00.stderr.log",
+    "logs/step-00.stdout.log": "logs/step-00.stdout.log",
+    "logs/step-01.stderr.log": "logs/step-01.stderr.log",
+    "logs/step-01.stdout.log": "logs/step-01.stdout.log",
+    "science/results/QUALIFICATION.json": "QUALIFICATION.json",
+    "science/results/development/PROTOCOL_AT_START.json": "development/PROTOCOL_AT_START.json",
+    "science/results/development/RESULT.json": "development/RESULT.json",
+    "science/results/development/TRACE.npz": "development/TRACE.npz"
+  },
+  "output_archive": {
+    "bytes": 98936,
+    "filename": "CLOUD_OUTPUTS.tar.gz",
+    "retention": "Retained in the private evidence bundle; omitted here to avoid duplicating TRACE.npz and the exact extracted scientific outputs.",
+    "sha256": "a472ed647a0165289ac97b133ca1f02b60f6c64ac6de3e28964a705c97321329"
+  },
+  "raw_science": "The scientific JSON files, TRACE.npz, source manifest, execution JSON, output manifest, and two-step logs are copied byte-for-byte.",
+  "schema": "hepta-bounded-uniform-public-artifact-map-v1"
+}

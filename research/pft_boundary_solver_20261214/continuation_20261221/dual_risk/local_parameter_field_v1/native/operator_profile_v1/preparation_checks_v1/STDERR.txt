@@ -1,0 +1,17 @@
+test_bounded_event_failure_is_retained (test_observer.ObserverChecks.test_bounded_event_failure_is_retained) ... ok
+test_existing_profiler_not_replaced (test_observer.ObserverChecks.test_existing_profiler_not_replaced) ... ok
+test_f32_tensor_view_and_array_copy_events (test_observer.ObserverChecks.test_f32_tensor_view_and_array_copy_events) ... FAIL
+test_owner_c_calls_and_failure_semantics (test_observer.ObserverChecks.test_owner_c_calls_and_failure_semantics) ... ok
+
+======================================================================
+FAIL: test_f32_tensor_view_and_array_copy_events (test_observer.ObserverChecks.test_f32_tensor_view_and_array_copy_events)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<profile-source>/test_observer.py", line 64, in test_f32_tensor_view_and_array_copy_events
+    self.assertTrue(report["complete"], report)
+AssertionError: False is not true : {'schema': 'pft.operator-profile.events.v1', 'events': 7, 'event_limit': 5000000, 'callback_self_wall_ns': 70903, 'callback_time_is_not_complete_observer_overhead': True, 'unprofiled_latency_estimated_by_subtraction': False, 'current_python_thread_only': True, 'native_worker_time_included_in_call_wall': True, 'python_return_event_does_not_prove_success': True, 'python_success_is_checked_by_original_scientific_receipts': True, 'stats': {'transfer': {'calls_started': 1, 'return_events': 0, 'c_exception_events': 0, 'inclusive_wall_ns': 0, 'measured_child_wall_ns': 0, 'self_wall_ns': 0}, 'view': {'calls_started': 1, 'return_events': 0, 'c_exception_events': 0, 'inclusive_wall_ns': 0, 'measured_child_wall_ns': 0, 'self_wall_ns': 0}, 'copy': {'calls_started': 1, 'return_events': 1, 'c_exception_events': 0, 'inclusive_wall_ns': 21901, 'measured_child_wall_ns': 0, 'self_wall_ns': 21901}}, 'open_observed_calls': 1, 'errors': ['RuntimeError: observed call nesting differs'], 'complete': False, 'profile_restored_to_none': True, 'model_hooks_installed': 0, 'scientific_functions_replaced': 0}
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.883s
+
+FAILED (failures=1)

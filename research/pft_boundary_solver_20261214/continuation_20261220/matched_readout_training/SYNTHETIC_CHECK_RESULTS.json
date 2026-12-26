@@ -1,0 +1,194 @@
+{
+  "schema": "pft.matched-readout-synthetic-checks.v1",
+  "all_passed": true,
+  "count": 38,
+  "records": [
+    {
+      "name": "module_import_does_not_import_torch",
+      "passed": true
+    },
+    {
+      "name": "svd_matches_independent_joint_QR",
+      "passed": true,
+      "max_abs_difference": 2.220446049250313e-15
+    },
+    {
+      "name": "original_equations_and_protection",
+      "passed": true
+    },
+    {
+      "name": "shared_preconditioner_orthonormalizes_actual_design",
+      "passed": true
+    },
+    {
+      "name": "minimum_energy_against_independent_feasible_perturbation",
+      "passed": true
+    },
+    {
+      "name": "installed_LBFGS_matches_registered_source",
+      "passed": true,
+      "torch_version": "2.10.0+cpu",
+      "lbfgs_source_sha256": "dcc45934c2407d4b186db383ba8d329961fb8237c30cb1ec56ffff6d96c24651",
+      "torch_threads": 1,
+      "torch_interop_threads": 1,
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "backend_warmup_closure_calls": 2,
+      "backend_warmup_backward_calls": 2,
+      "backend_warmup_objective": "fixed scalar 0.5*(x-1)^2 from x=0; independent of H/P/R",
+      "backend_warmup_has_no_actual_case_inputs": true
+    },
+    {
+      "name": "svd_common_quality",
+      "passed": true,
+      "boundary_max_abs": 4.3298697960381105e-15,
+      "termination": null,
+      "closure_calls": 0
+    },
+    {
+      "name": "svd_matches_joint_QR",
+      "passed": true
+    },
+    {
+      "name": "svd_full_pipeline_not_claimed",
+      "passed": true
+    },
+    {
+      "name": "svd_fixed_warmup_counted_and_separate",
+      "passed": true
+    },
+    {
+      "name": "lbfgs_native_common_quality",
+      "passed": true,
+      "boundary_max_abs": 6.17284001691587e-14,
+      "termination": "gradient_tolerance_reached",
+      "closure_calls": 21
+    },
+    {
+      "name": "lbfgs_native_matches_joint_QR",
+      "passed": true
+    },
+    {
+      "name": "lbfgs_native_full_pipeline_not_claimed",
+      "passed": true
+    },
+    {
+      "name": "lbfgs_native_fixed_warmup_counted_and_separate",
+      "passed": true
+    },
+    {
+      "name": "lbfgs_native_all_backward_calls_counted",
+      "passed": true
+    },
+    {
+      "name": "lbfgs_shared_svd_common_quality",
+      "passed": true,
+      "boundary_max_abs": 2.6645352591003757e-15,
+      "termination": "gradient_tolerance_reached",
+      "closure_calls": 4
+    },
+    {
+      "name": "lbfgs_shared_svd_matches_joint_QR",
+      "passed": true
+    },
+    {
+      "name": "lbfgs_shared_svd_full_pipeline_not_claimed",
+      "passed": true
+    },
+    {
+      "name": "lbfgs_shared_svd_fixed_warmup_counted_and_separate",
+      "passed": true
+    },
+    {
+      "name": "lbfgs_shared_svd_all_backward_calls_counted",
+      "passed": true
+    },
+    {
+      "name": "autograd_original_objective_gradient",
+      "passed": true
+    },
+    {
+      "name": "autograd_gradient_finite_difference",
+      "passed": true,
+      "max_difference": 1.174973451867345e-09
+    },
+    {
+      "name": "hard_budget_exception_discards_trial_candidate",
+      "passed": true,
+      "failure": "ClosureBudgetExceeded: hard closure budget reached before another objective/gradient"
+    },
+    {
+      "name": "failed_candidate_cannot_match_quality",
+      "passed": true
+    },
+    {
+      "name": "finite_iteration_failure_is_visible",
+      "passed": true
+    },
+    {
+      "name": "strong_preconditioned_control_handles_synthetic_scale",
+      "passed": true,
+      "closure_calls": 3
+    },
+    {
+      "name": "truncated_nonzero_direction_excludes_matched_ratio",
+      "passed": true
+    },
+    {
+      "name": "dependent_P_excludes_primary_rank_claim",
+      "passed": true
+    },
+    {
+      "name": "infeasible_boundary_retains_nonzero_residual",
+      "passed": true
+    },
+    {
+      "name": "zero_free_dimension_not_fabricated_optimizer_run",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_input_refused",
+      "passed": true
+    },
+    {
+      "name": "complex_input_refused",
+      "passed": true
+    },
+    {
+      "name": "empty_writable_dimension_refused",
+      "passed": true
+    },
+    {
+      "name": "all_fixed_repetitions_required_for_descriptive_ratio",
+      "passed": true
+    },
+    {
+      "name": "one_failed_repetition_blocks_entire_primary_case_ratio",
+      "passed": true
+    },
+    {
+      "name": "different_prepared_information_cannot_be_matched",
+      "passed": true
+    },
+    {
+      "name": "missing_worker_cannot_be_averaged_away",
+      "passed": true
+    },
+    {
+      "name": "summary_never_reports_full_pipeline_speedup",
+      "passed": true
+    }
+  ],
+  "actual_saved_case_arrays_read": 0,
+  "checkpoint_reads": 0,
+  "actual_model_calls": 0,
+  "synthetic_seed": 2026122007,
+  "source_sha256": {
+    "matched_readout.py": "998eac9485fe8dc20c6652be54aef9952eab48b2397dbd6cb99f410cf6be7ef2",
+    "run_registered_arrays.py": "8f5952842a0c5d0aa72a113b0feab70e19a4b633618af2dd50d186bbd723e577",
+    "run_registered_study.py": "e7ac3fcb16756616f18e4f402dc2c7a2fce33dbc08200ad7372ce682ae1277e0",
+    "PROTOCOL.json": "8b21ca2fa35b52f786afc310e4b42df0ddd1765dee3d87adf58a80284728fb7c",
+    "check_synthetic.py": "bdf189993f5c4c2d1eefac31d737d1e3bc9796b8f9c3a94d2f2ecd3619df661c"
+  },
+  "synthetic_timings_are_not_performance_results": true
+}

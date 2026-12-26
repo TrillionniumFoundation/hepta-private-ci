@@ -1,0 +1,66 @@
+{
+  "schema": "pft.functional-kl.coverage-diagnostic.independent-static-review.v1",
+  "reviewer": "/root/matched_recovery",
+  "mode": "Read-only source, protocol and archived JSON metadata review; no imports or executions of diagnostic source, no NPZ arrays opened",
+  "source": {
+    "path": "functional_kl_actual_v1/coverage_diagnostic_v1/analyze_archived_transfer.py",
+    "sha256": "938a8578cb10861038caa084af4e990a85de3360248a34e088e826aefe665afe",
+    "bytes": 18797
+  },
+  "protocol": {
+    "path": "functional_kl_actual_v1/coverage_diagnostic_v1/PROTOCOL.json",
+    "sha256": "90554fd66f1344569fad1d7ac1568d098729129005aecdaa5ff3afa80dda0ba0",
+    "bytes": 19865
+  },
+  "bound_original_results": {
+    "sha256": "a24e332bf221a736ffb75d79a77c27380c94d3946d990aa13597cc63da4f1c84",
+    "source_commit": "d7fb3b6e42feeb627d45b7c5c96c590ca4bcd1d6",
+    "protocol_vs_original_input_record_metadata_differences": [],
+    "records_compared": 10,
+    "comparison_fields": [
+      "path",
+      "bytes",
+      "sha256",
+      "arrays"
+    ],
+    "NPZ_arrays_opened": 0
+  },
+  "verdict": "No blocking mathematical or fixed-input reconstruction defect identified by static review. Two specific scope/failure-preservation issues are listed for root's pre-freeze decision.",
+  "validated_by_reasoning": [
+    "KL(parent||candidate) = log Z(candidate)-log Z(parent)-E_parent[delta]; NLL change = KL - (delta_label-E_parent[delta]); code signs match.",
+    "Full-vocabulary logsumexp Hessian Euclidean operator norm is at most 1/2, so KL <= ||delta||_2^2/4; NLL gradient norm is at most sqrt(2), so absolute NLL change <= sqrt(2)*||delta||_2. The proposed pointwise constants are valid.",
+    "Projector=V_r V_r.T from rowspace([P;R]); inside=projector@U, outside=(I-projector)@U. feature@outside=(feature-feature@projector)@U is correct.",
+    "Actual installed update uses observed F32 rows minus archived parent F32 rows in F64, consistent with original installed-energy implementation. Planned F32 rounding and observed row words are independently checked.",
+    "Parent full logits plus archived writable candidate columns are compared against each original full F32 candidate identity. Four immutable arms and original failure flags remain unchanged.",
+    "Relative SVD rank is descriptive and fixed; all singular values are retained; geometry and cross terms are not labeled causal attribution.",
+    "Archived-only descriptive interpretation is explicit; no model, fitting, optimizer or new holdout evaluation call appears in the diagnostic source."
+  ],
+  "findings": [
+    {
+      "code": "CROSS_TERM_SCOPE",
+      "severity": "scope precision before freeze",
+      "location": "panel record construction around twice_cross_mean and rounding_residual",
+      "issue": "The record includes the inside/outside cross term, but not the squared rounding residual or its cross term with the proxy. Consequently 'all cross terms' in the protocol's analysis text is broader than the scalar summaries actually provide. The raw arrays do preserve enough data for later calculation.",
+      "suggested_resolution": "Either narrow the protocol wording to the inside/outside proxy cross term, or save mean ||r||^2 and 2*mean <proxy,r> (or the two separate inside/r and outside/r terms) and check ||actual||^2 = ||inside||^2+||outside||^2+2<inside,outside>+||r||^2+2<proxy,r> with the predeclared reconstruction tolerance. No reinterpretation of these terms as causal contributions.",
+      "changes_required_for_core_KL_and_NLL_reconstruction": false
+    },
+    {
+      "code": "FINAL_SOURCE_READ_FAILURE",
+      "severity": "failure-preservation edge",
+      "location": "finally block, report['source_sha256'] = digest(__file__)",
+      "issue": "Unlike final input hashing, final source hashing is outside a per-file try. If the source becomes unreadable or disappears during execution, this exception prevents RESULTS/FINISHED from recording the prior diagnostic error or source-identity failure.",
+      "suggested_resolution": "Use the same guarded hash/read-error pattern as input_hashes_after; set source_unchanged false and retain the read error, then still write terminal evidence.",
+      "affects_normal_registered_intact_source_path": false
+    }
+  ],
+  "external_launcher_obligations": [
+    "Source does not read PROTOCOL.json or enforce the protocol's package versions, wall/CPU/memory/nice limits itself. Verify source and protocol SHA256 and the exact ROG interpreter/resources in the separate registered launcher before the one attempt.",
+    "Review does not validate an unprovided launcher or claim that ordinary F64 tolerances are rigorous interval bounds."
+  ],
+  "new_source_imports": 0,
+  "new_diagnostic_runs": 0,
+  "new_solver_calls": 0,
+  "new_model_calls": 0,
+  "source_edits": 0,
+  "refs_updated": false
+}

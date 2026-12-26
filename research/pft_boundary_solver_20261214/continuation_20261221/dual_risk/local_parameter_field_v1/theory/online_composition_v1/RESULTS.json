@@ -1,0 +1,163 @@
+{
+  "schema": "pft.local-field.online-composition.examples.v1",
+  "completed": true,
+  "all_passed": true,
+  "source_inputs_unchanged": true,
+  "input_source_sha256": {
+    "source": "c958ebf006c576c6058a3f39575e00b90564beff2a40c608510387619743d804",
+    "protocol": "b2a6a73ec4edd5f3f6fd2048b18bf434cd3f903a09c0d6d390afd281da9fd5d7"
+  },
+  "manifest_sha256": "18d09187d94e25a40f69d5367c609ee6ebb50a500a1caa213a0f2daba52587c1",
+  "records": [
+    {
+      "case": "safe_append",
+      "passed": true,
+      "details": {
+        "exact_margin_passed": true,
+        "expanded_margin_passed": true,
+        "new_increment_at_old_interval_samples": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case": "finite_anchor_vs_region",
+      "passed": true,
+      "details": {
+        "old_anchor_increment": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "old_region_interior_increment": {
+          "numerator": "3",
+          "denominator": "2"
+        }
+      }
+    },
+    {
+      "case": "finite_span_projection",
+      "passed": true,
+      "details": {
+        "projected_energy": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "center_aligned_anchor_change": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "new_direction_changes_the_parameterization": true
+      }
+    },
+    {
+      "case": "conflicting_confidence",
+      "passed": true,
+      "details": {
+        "sum_required_probabilities": {
+          "numerator": "19",
+          "denominator": "10"
+        },
+        "two_distinct_label_product_upper": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "two_path_required_product": {
+          "numerator": "361",
+          "denominator": "400"
+        }
+      }
+    },
+    {
+      "case": "nearest_center_miss",
+      "passed": true,
+      "details": {
+        "nearest_center": 0,
+        "active_cell": 1,
+        "squared_distances": [
+          {
+            "numerator": "361",
+            "denominator": "16"
+          },
+          {
+            "numerator": "441",
+            "denominator": "16"
+          }
+        ]
+      }
+    },
+    {
+      "case": "risk_composition",
+      "passed": true,
+      "details": {
+        "disjoint_half_mean_risk": {
+          "numerator": "65",
+          "denominator": "4"
+        },
+        "overlap_aligned_risk": {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        "overlap_separate_risk_sum": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "overlap_opposite_risk": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      }
+    },
+    {
+      "case": "qs_not_geometry",
+      "passed": true,
+      "details": {
+        "shared_q": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "shared_s_zero_head_two_classes": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "collision_distance2": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "separated_distance2": {
+          "numerator": "4",
+          "denominator": "1"
+        }
+      }
+    },
+    {
+      "case": "exhausted_path_budget",
+      "passed": true,
+      "details": {
+        "new_loss_budget": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "finite_new_softmax_loss_strictly_positive_is_the_proved_analytic_premise": true
+      }
+    }
+  ],
+  "arithmetic": "integers/Fraction only, except execution clocks",
+  "scope": "predeclared synthetic boundary examples, not a replacement for universal proofs",
+  "model_calls": 0,
+  "third_panel_reads": 0,
+  "actual_candidate_changes": 0,
+  "synthetic_parameter_fits": 0,
+  "wall_seconds": 0.0003156911116093397,
+  "cpu_seconds": 0.00031444900000000137
+}

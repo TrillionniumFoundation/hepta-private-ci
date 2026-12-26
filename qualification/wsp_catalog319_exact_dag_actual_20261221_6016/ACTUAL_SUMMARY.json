@@ -1,0 +1,431 @@
+{
+  "Q_interval_or_checkpoint_optimization_qualified": false,
+  "actual_counts": {
+    "action_extrema_comparisons": 232,
+    "advantage_baseline_backup_reuses": 638,
+    "advantage_entries_constructed": 2346,
+    "advantage_sign_checks": 2346,
+    "allowed_action_members_validated": 3306,
+    "allowed_state_sets_validated": 3190,
+    "ancestor_parent_edges_scanned": 332,
+    "ancestor_vertices_visited": 412,
+    "baseline_equality_checks": 638,
+    "bound_states_recomputed": 1050,
+    "catalog_action_sets_constructed": 1595,
+    "catalog_member_action_reads": 2552,
+    "changed_action_states": 222,
+    "child_bound_intents": 8,
+    "child_bounds_completed": 8,
+    "child_monotonicity_comparisons": 5104,
+    "child_subset_state_checks": 2552,
+    "common_safe_action_checks": 1173,
+    "common_safe_law_sign_checks": 2346,
+    "computed_bound_order_checks": 1050,
+    "full_bound_intents": 2,
+    "full_bounds_completed": 2,
+    "input_bytes_bound": 72463,
+    "input_files_bound": 12,
+    "json_objects_decoded": 9,
+    "policy_bfs_completed": 6,
+    "policy_bfs_intents": 6,
+    "policy_bfs_raw_edges_scanned": 56,
+    "policy_bfs_vertices_visited": 62,
+    "raw_law_edges_validated": 704,
+    "raw_law_graphs_validated": 2,
+    "raw_law_prepare_intents": 2,
+    "reverse_graph_action_scans": 3306,
+    "reverse_graph_raw_edge_scans": 2426,
+    "reverse_graph_state_scans": 3190,
+    "reverse_graph_unique_edges": 2426,
+    "reverse_graphs_built": 10,
+    "row_backup_edge_terms": 3212,
+    "row_backups_advantage": 1708,
+    "row_backups_baseline": 638,
+    "row_backups_bounds": 2332,
+    "row_backups_total": 4678,
+    "saved_actions_validated": 957,
+    "saved_policy_local_sign_checks": 1914,
+    "saved_value_enclosure_comparisons": 10208,
+    "saved_value_fraction_parses": 1914,
+    "singleton_gold_equality_checks": 3828
+  },
+  "advantage_entries": 2346,
+  "all_saved_bad_rows": [],
+  "baseline_equalities": 638,
+  "case_id": "old33_08_train_07",
+  "common_safe_entries": 403,
+  "common_safe_rows": 319,
+  "common_safe_size_histogram": {
+    "1": 270,
+    "2": 22,
+    "3": 23,
+    "5": 4
+  },
+  "cost_scopes": {
+    "Popen_wait_wall_seconds": 0.40408567499980563,
+    "entry_process_CPU_snapshot_seconds": 0.364971879,
+    "explicit_wait4_API_used": false,
+    "not_a_wall_clock_speedup_comparison": true,
+    "parent_rusage_after_retention": {
+      "ru_inblock": 0,
+      "ru_majflt": 0,
+      "ru_maxrss": 25988,
+      "ru_minflt": 11256,
+      "ru_nivcsw": 9,
+      "ru_nswap": 0,
+      "ru_nvcsw": 14,
+      "ru_oublock": 0,
+      "ru_stime": 0.035124999999999997,
+      "ru_utime": 0.099766
+    },
+    "parent_wall_after_retention": 0.47202983999886783,
+    "prior_v2_failed_child_user_seconds_separate": 0.001117,
+    "waited_child_rusage_system_seconds": 0.07500699999999999,
+    "waited_child_rusage_user_seconds": 0.30591999999999997,
+    "worker_cooperative_CPU_seconds": 0.199297043,
+    "worker_wall_seconds": 0.1978278090027743
+  },
+  "domain_kind": "finite_saved_policy_catalog",
+  "entry_receipt_pin": {
+    "bytes": 3156,
+    "path": "control/ENTRY_RECEIPT.json",
+    "sha256": "cc1b12eed8c55cae8cfdf1edf9489f835060e0105ab19f69493250ba59385a76"
+  },
+  "full_execution_contract_passed": true,
+  "laws": [
+    "independent",
+    "learned"
+  ],
+  "no_new_checkpoint_policy_head_training": true,
+  "node_summaries": [
+    {
+      "changed_states": 319,
+      "failure_count": 0,
+      "law": "independent",
+      "node": "catalog_all",
+      "recomputed_states": 319,
+      "saved_rows": 319
+    },
+    {
+      "changed_states": 48,
+      "failure_count": 0,
+      "law": "independent",
+      "node": "pair_r3_native",
+      "recomputed_states": 93,
+      "saved_rows": 319
+    },
+    {
+      "changed_states": 5,
+      "failure_count": 0,
+      "law": "independent",
+      "node": "singleton_r3",
+      "recomputed_states": 10,
+      "saved_rows": 319
+    },
+    {
+      "changed_states": 5,
+      "failure_count": 0,
+      "law": "independent",
+      "node": "singleton_native",
+      "recomputed_states": 10,
+      "saved_rows": 319
+    },
+    {
+      "changed_states": 53,
+      "failure_count": 0,
+      "law": "independent",
+      "node": "singleton_adam",
+      "recomputed_states": 93,
+      "saved_rows": 319
+    },
+    {
+      "changed_states": 319,
+      "failure_count": 0,
+      "law": "learned",
+      "node": "catalog_all",
+      "recomputed_states": 319,
+      "saved_rows": 319
+    },
+    {
+      "changed_states": 48,
+      "failure_count": 0,
+      "law": "learned",
+      "node": "pair_r3_native",
+      "recomputed_states": 93,
+      "saved_rows": 319
+    },
+    {
+      "changed_states": 5,
+      "failure_count": 0,
+      "law": "learned",
+      "node": "singleton_r3",
+      "recomputed_states": 10,
+      "saved_rows": 319
+    },
+    {
+      "changed_states": 5,
+      "failure_count": 0,
+      "law": "learned",
+      "node": "singleton_native",
+      "recomputed_states": 10,
+      "saved_rows": 319
+    },
+    {
+      "changed_states": 53,
+      "failure_count": 0,
+      "law": "learned",
+      "node": "singleton_adam",
+      "recomputed_states": 93,
+      "saved_rows": 319
+    }
+  ],
+  "old_v2_raw_unknown_preserved": true,
+  "original_outputs_pin": {
+    "bytes": 2504351,
+    "path": "OUTPUTS.zip",
+    "sha256": "99f4be8455e692662c2e55884ff63c4cdc3efada09a17204c1e7387582d144d3"
+  },
+  "process_receipt_pin": {
+    "bytes": 2446,
+    "path": "control/PROCESS_RECEIPT.json",
+    "sha256": "9da83f18d6d66c2bf2fcebce40c5280ddf6ca986b2582afef40d7f9e86c8a0c8"
+  },
+  "quality_or_deployment_adoption": false,
+  "registered_NDU_qualified": false,
+  "saved_check_boolean_totals": {
+    "child_monotonicity_comparisons": 5104,
+    "saved_value_enclosure_comparisons": 10208,
+    "singleton_gold_equality_checks": 3828
+  },
+  "schema": "hepta.catalog319.actual-summary.v1",
+  "scientific_key": "wsp601614-real-saved-policy-catalog319-dag-qualification-20261221-v3",
+  "scientific_manifest_pin": {
+    "bytes": 4924,
+    "path": "scientific/OUTPUT_MANIFEST.json",
+    "sha256": "d67d651cfa6fc29839df85fba955b59874dd9240de25cfcfdaeb97289a2aebe1"
+  },
+  "states": 319,
+  "status": "FINITE_SAVED_CATALOG_DAG_QUALIFIED_AND_SAFE_ACTIONS_EXPORTED",
+  "witness_summaries": [
+    {
+      "all_state_rows": 319,
+      "arm": "reference_r3",
+      "law": "independent",
+      "local_negative_states": [],
+      "negative_local_advantage_alone_proves_root_loss": false,
+      "reachable_local_negative_states": [],
+      "reachable_states": [
+        0,
+        2,
+        9,
+        23,
+        55,
+        121,
+        305,
+        314,
+        315
+      ]
+    },
+    {
+      "all_state_rows": 319,
+      "arm": "native_final",
+      "law": "independent",
+      "local_negative_states": [
+        23
+      ],
+      "negative_local_advantage_alone_proves_root_loss": false,
+      "reachable_local_negative_states": [
+        23
+      ],
+      "reachable_states": [
+        0,
+        2,
+        9,
+        23,
+        54,
+        112,
+        119,
+        120,
+        290,
+        306,
+        307,
+        308,
+        310,
+        311,
+        312
+      ]
+    },
+    {
+      "all_state_rows": 319,
+      "arm": "adam_final",
+      "law": "independent",
+      "local_negative_states": [
+        24,
+        28,
+        33,
+        37,
+        48,
+        57,
+        59,
+        60,
+        62,
+        63,
+        66,
+        68,
+        70,
+        71,
+        73,
+        74,
+        77,
+        78,
+        79,
+        82,
+        85,
+        87,
+        88,
+        90,
+        91,
+        94,
+        96,
+        98,
+        99,
+        101,
+        102,
+        105,
+        106,
+        107,
+        110,
+        111,
+        114,
+        116,
+        117,
+        119,
+        120,
+        122
+      ],
+      "negative_local_advantage_alone_proves_root_loss": false,
+      "reachable_local_negative_states": [
+        122
+      ],
+      "reachable_states": [
+        0,
+        2,
+        9,
+        23,
+        55,
+        122,
+        318
+      ]
+    },
+    {
+      "all_state_rows": 319,
+      "arm": "reference_r3",
+      "law": "learned",
+      "local_negative_states": [],
+      "negative_local_advantage_alone_proves_root_loss": false,
+      "reachable_local_negative_states": [],
+      "reachable_states": [
+        0,
+        2,
+        9,
+        23,
+        55,
+        121,
+        305,
+        314,
+        315
+      ]
+    },
+    {
+      "all_state_rows": 319,
+      "arm": "native_final",
+      "law": "learned",
+      "local_negative_states": [
+        23
+      ],
+      "negative_local_advantage_alone_proves_root_loss": false,
+      "reachable_local_negative_states": [
+        23
+      ],
+      "reachable_states": [
+        0,
+        2,
+        9,
+        23,
+        54,
+        112,
+        119,
+        120,
+        290,
+        306,
+        307,
+        308,
+        310,
+        311,
+        312
+      ]
+    },
+    {
+      "all_state_rows": 319,
+      "arm": "adam_final",
+      "law": "learned",
+      "local_negative_states": [
+        24,
+        28,
+        33,
+        37,
+        48,
+        57,
+        59,
+        60,
+        62,
+        63,
+        66,
+        68,
+        70,
+        71,
+        73,
+        74,
+        77,
+        78,
+        79,
+        82,
+        85,
+        87,
+        88,
+        90,
+        91,
+        94,
+        96,
+        98,
+        99,
+        101,
+        102,
+        105,
+        106,
+        107,
+        110,
+        111,
+        114,
+        116,
+        117,
+        119,
+        120,
+        122
+      ],
+      "negative_local_advantage_alone_proves_root_loss": false,
+      "reachable_local_negative_states": [
+        122
+      ],
+      "reachable_states": [
+        0,
+        2,
+        9,
+        23,
+        55,
+        122,
+        318
+      ]
+    }
+  ]
+}

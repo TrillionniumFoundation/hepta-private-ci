@@ -1,0 +1,12 @@
+{
+  "schema": "hcsn.stationary-reset-qvi.execution-receipt.v1",
+  "publication_commit": "ce55a50fe51cbe0380284a409c39199ff466bf50",
+  "original_exec_result": {
+    "chunk_id": "9b3c15",
+    "wall_time_seconds": 0.982817178,
+    "exit_code": 0,
+    "original_token_count": 398,
+    "output": "{\"passed\": true, \"positive_cases\": [{\"case\": \"positive_drift\", \"passed\": true, \"boundary\": 0.3084843298748131, \"reset_gap\": 0.791515670125187}, {\"case\": \"negative_drift\", \"passed\": true, \"boundary\": -0.10449193118871725, \"reset_gap\": 1.0044919311887173}, {\"case\": \"zero_drift\", \"passed\": true, \"boundary\": 0.11121497234064426, \"reset_gap\": 0.8887850276593557}, {\"case\": \"near_cycle_regime\", \"passed\": true, \"boundary\": -0.547887576010262, \"reset_gap\": 0.047887576010261904}, {\"case\": \"higher_diffusion\", \"passed\": true, \"boundary\": -0.227073248855983, \"reset_gap\": 1.427073248855983}], \"controls\": [{\"case\": \"zero_diffusion\", \"passed\": true, \"reason\": \"diffusion, discount, refractory, reward_slope and event_cost must be positive\"}, {\"case\": \"zero_event_cost\", \"passed\": true, \"reason\": \"diffusion, discount, refractory, reward_slope and event_cost must be positive\"}, {\"case\": \"immediate_cycle_regime\", \"passed\": true, \"reason\": \"No strictly positive reset gap: immediate-cycle regime\"}, {\"case\": \"rounded_unit_refractory_discount\", \"passed\": true, \"reason\": \"Refractory discount not strictly interior in floating point\"}, {\"case\": \"overflowing_discriminant\", \"passed\": true, \"reason\": \"Derived discriminant must be finite and positive\"}, {\"case\": \"underflowing_diffusion_variance\", \"passed\": true, \"reason\": \"Derived diffusion variance must be finite and positive\"}], \"exact_api\": {\"case\": \"exact_event_api_at_boundary\", \"passed\": true, \"reason\": \"Exact event derivatives require states strictly above the boundary\"}, \"failures\": [], \"elapsed_after_summary_seconds\": 0.324370991998876}\n"
+  },
+  "scope": "Exact original tool result. Tool wall includes process launch/import; stdout elapsed_after_summary includes summary serialization."
+}

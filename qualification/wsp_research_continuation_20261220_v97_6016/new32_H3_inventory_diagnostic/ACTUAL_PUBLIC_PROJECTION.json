@@ -1,0 +1,118 @@
+{
+  "authoritative_stage_exit": 0,
+  "costs": {
+    "allocation_calls": 0,
+    "child_cpu_seconds_to_result": 0.932677748,
+    "child_observed_process_wall_seconds": 8.336687847971916,
+    "child_wall_seconds_to_result": 8.20460150600411,
+    "driver_cpu_seconds_to_finalization": 0.080119666,
+    "driver_wall_seconds_to_finalization": 8.42005584295839,
+    "gpu_active_seconds": null,
+    "model_calls": 0,
+    "overlapping_wall_intervals_must_not_be_summed": true,
+    "qualification_cpu_seconds": 0.000999389999999989,
+    "qualification_wall_seconds_before_fsync": 0.0005420080851763487
+  },
+  "history": {
+    "local_retention_acceptance_filename_error_preserved": true,
+    "old_normal_plan_failures": 2,
+    "old_plan_failures_reclassified": false,
+    "permissions_modified": false,
+    "v1r2_reason": "strict ancestor ownership/mode gate; no source directory created",
+    "v1r2_stage_exit": 1,
+    "v1r3_change": "dedicated home child directory only; strict gate and four diagnostic sources identical"
+  },
+  "inventory_calls": 1,
+  "limits": {
+    "allocation_calls": 0,
+    "child_wall_seconds": 90,
+    "controller_wall_seconds": 120,
+    "inventory_calls": 1,
+    "model_calls": 0
+  },
+  "not_demonstrated": [
+    "old bootstrap failure cause",
+    "future plan success",
+    "resource reservation",
+    "H3 scientific execution",
+    "H3 quality",
+    "absence of ordinary SDK cache writes"
+  ],
+  "observed_availability": {
+    "account_authorized": true,
+    "active_runtime_count": 0,
+    "assignments_available": true,
+    "eligibility_available": true,
+    "json_object": true,
+    "status": "observed",
+    "t4_standard_eligible": true
+  },
+  "observer_authoritative_exit": 0,
+  "original_guards_and_sources_unchanged": true,
+  "original_inventory_exit": 0,
+  "original_observer_result_identity": {
+    "bytes": 1472,
+    "sha256": "7c56d8fd4247422a0d4132a952baf5970405459fc5bac8609565dc325f57919d"
+  },
+  "original_safe_observation_identity": {
+    "bytes": 12333,
+    "sha256": "c961eb2a1a683f41c99bfdd0338fe51930390960fd054f0cb4029ad9dc1b4fa6"
+  },
+  "private_acceptance_identity": {
+    "bytes": 5688,
+    "sha256": "63c53a9edfcac319d49aea937b1fe4c1d3b49e939870e88d6c54b94db34d99d8"
+  },
+  "qualification": {
+    "cpu_seconds": 0.000999389999999989,
+    "errors": 0,
+    "failures": 0,
+    "network_account_model_calls": 0,
+    "passed": true,
+    "projection_source_sha256": "9b4734ee8edd2ea2608a7c838e7b0b61db382f16d5d8c71d2c20d6ab51fc2e48",
+    "qualification_source_sha256": "2c8cb3043bda1c442cde99e39430e476623b1d9df3ffec9f6179080c23b1cf09",
+    "schema": "wsp-h3-diagnostic-projection-qualification-v1",
+    "sources_before_after_equal": true,
+    "tests": 8,
+    "wall_seconds_before_fsync": 0.0005420080851763487
+  },
+  "schema": "wsp-h3-inventory-public-result-v1r3",
+  "source_identities": [
+    {
+      "bytes": 7155,
+      "name": "safe_projection.py",
+      "sha256": "9b4734ee8edd2ea2608a7c838e7b0b61db382f16d5d8c71d2c20d6ab51fc2e48"
+    },
+    {
+      "bytes": 5033,
+      "name": "observe_original_inventory.py",
+      "sha256": "e2d2b0097439211e17077f3b28ae92e1ec3f477bcab198cce17f3123fd5a3237"
+    },
+    {
+      "bytes": 9918,
+      "name": "run_inventory_diagnostic_once.py",
+      "sha256": "c365a342047029218ace6395d14331c5a13c64919fb76643843df2bacd871638"
+    },
+    {
+      "bytes": 6377,
+      "name": "qualify_projection_once.py",
+      "sha256": "2c8cb3043bda1c442cde99e39430e476623b1d9df3ffec9f6179080c23b1cf09"
+    }
+  ],
+  "source_readback": {
+    "bytes": 39076,
+    "complete_and_equal": true,
+    "files": 5
+  },
+  "trace_summary": {
+    "callback_failed": false,
+    "dropped_events": 0,
+    "events": 136,
+    "exception_types": [
+      "SystemExit",
+      "SystemExit",
+      "SystemExit"
+    ],
+    "messages_locals_and_return_values_read": false,
+    "selected_frames": 11
+  }
+}

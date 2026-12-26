@@ -1,0 +1,2183 @@
+{
+  "conflicting": {
+    "clarification": {
+      "0": {
+        "answered": 0,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 0,
+        "success": 0,
+        "utility": {
+          "0.0": 0.0,
+          "0.05": -0.05,
+          "0.2": -0.2
+        }
+      },
+      "100": {
+        "answered": 2156,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 154,
+        "success": 2156,
+        "utility": {
+          "0.0": 1.0,
+          "0.05": 0.95,
+          "0.2": 0.7999999999999999
+        }
+      },
+      "25": {
+        "answered": 532,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 38,
+        "success": 532,
+        "utility": {
+          "0.0": 0.24675324675324675,
+          "0.05": 0.19675324675324674,
+          "0.2": 0.046753246753246734
+        }
+      },
+      "50": {
+        "answered": 1078,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 77,
+        "success": 1078,
+        "utility": {
+          "0.0": 0.5,
+          "0.05": 0.45,
+          "0.2": 0.3
+        }
+      },
+      "75": {
+        "answered": 1610,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 115,
+        "success": 1610,
+        "utility": {
+          "0.0": 0.7467532467532467,
+          "0.05": 0.6967532467532468,
+          "0.2": 0.5467532467532468
+        }
+      }
+    },
+    "coverage_minus": {
+      "claude": {
+        "delta": -0.32838589981447114,
+        "interval": [
+          -0.359925788497217,
+          -0.2968460111317254
+        ],
+        "losses": 124,
+        "ties": 30,
+        "wins": 0
+      },
+      "combined": {
+        "delta": -0.32838589981447114,
+        "interval": [
+          -0.359925788497217,
+          -0.2968460111317254
+        ],
+        "losses": 124,
+        "ties": 30,
+        "wins": 0
+      },
+      "combined_pooled": {
+        "delta": -0.32838589981447114,
+        "interval": [
+          -0.359925788497217,
+          -0.2968460111317254
+        ],
+        "losses": 124,
+        "ties": 30,
+        "wins": 0
+      },
+      "corrected": {
+        "delta": -0.4805194805194804,
+        "interval": [
+          -0.5120593692022262,
+          -0.4499072356215213
+        ],
+        "losses": 154,
+        "ties": 0,
+        "wins": 0
+      },
+      "corrected_pooled": {
+        "delta": -0.4359925788497217,
+        "interval": [
+          -0.4656771799628941,
+          -0.4063079777365491
+        ],
+        "losses": 154,
+        "ties": 0,
+        "wins": 0
+      },
+      "empty": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "fallback": {
+        "delta": -0.32838589981447114,
+        "interval": [
+          -0.359925788497217,
+          -0.2968460111317254
+        ],
+        "losses": 124,
+        "ties": 30,
+        "wins": 0
+      },
+      "feedback_only": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "fixed": {
+        "delta": -0.07142857142857141,
+        "interval": [
+          -0.07142857142857141,
+          -0.07142857142857141
+        ],
+        "losses": 154,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt": {
+        "delta": -0.32838589981447114,
+        "interval": [
+          -0.359925788497217,
+          -0.2968460111317254
+        ],
+        "losses": 124,
+        "ties": 30,
+        "wins": 0
+      },
+      "passive": {
+        "delta": -0.32838589981447114,
+        "interval": [
+          -0.359925788497217,
+          -0.2968460111317254
+        ],
+        "losses": 124,
+        "ties": 30,
+        "wins": 0
+      },
+      "passive_only": {
+        "delta": -0.577922077922078,
+        "interval": [
+          -0.6020408163265305,
+          -0.5547309833024118
+        ],
+        "losses": 154,
+        "ties": 0,
+        "wins": 0
+      },
+      "random_basis": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "rule": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "table": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      }
+    },
+    "fallback_delta": 0.32838589981447114,
+    "results": {
+      "claude": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_proposal": 1448
+        },
+        "trajectory_root": "85d8335e7d8c1c602dbab5120d2843dd8cd7909674c0db1c123bcccf2d77b2b2",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1448
+      },
+      "combined": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_proposal": 1448
+        },
+        "trajectory_root": "85d8335e7d8c1c602dbab5120d2843dd8cd7909674c0db1c123bcccf2d77b2b2",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1448
+      },
+      "combined_pooled": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_proposal": 1448
+        },
+        "trajectory_root": "7f43ac39c3fed105e90b90d5578bb1da5f7185b76e79fc500c434085f8f4def8",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1448
+      },
+      "corrected": {
+        "accounts": 154,
+        "approved": {
+          "completed": 248,
+          "count": 354
+        },
+        "confirmations": 496,
+        "effects": 248,
+        "failures_by_decision": {
+          "3": 1120
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.487012987012987,
+          "modify_pending_order_address": 0.19480519480519481,
+          "return_delivered_order_items": 1.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.4805194805194804,
+        "refused": {
+          "completed": 248,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1036,
+          "wrong_action": 343,
+          "wrong_proposal": 777
+        },
+        "trajectory_root": "10653d4f0c68d6e093c36959112ac7281574866abb7ea81453a45c34a090d31c",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 777
+      },
+      "corrected_pooled": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1216
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.538961038961039,
+          "modify_pending_order_address": 0.43506493506493504,
+          "return_delivered_order_items": 0.551948051948052,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.4359925788497217,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 940,
+          "wrong_action": 202,
+          "wrong_proposal": 1014
+        },
+        "trajectory_root": "7458b12f894f399906273212dd082b2691a71a0398e1e5dec90ef226577ac50c",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1014
+      },
+      "coverage": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "3": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "84bc88521374b0608e5b76a955c98b9406aa16fc3493943dbed1721582057b67",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "empty": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "1": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 2156,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "72fe545b53cfc908f67a3f8c573c88f85d84dbbc25e6426b634d2ec94732cdf1",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "fallback": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "fallback_calls": 2156,
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_proposal": 1448
+        },
+        "trajectory_root": "85d8335e7d8c1c602dbab5120d2843dd8cd7909674c0db1c123bcccf2d77b2b2",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1448
+      },
+      "feedback_only": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "1": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 2156,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "72fe545b53cfc908f67a3f8c573c88f85d84dbbc25e6426b634d2ec94732cdf1",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "fixed": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "1": 1078,
+          "3": 924
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.5
+        },
+        "issued_actions": 4312,
+        "macro": 0.07142857142857141,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 154,
+          "wrong_action": 2002
+        },
+        "trajectory_root": "549fba18d9668954c3ec464710411654c426af5cc3bbc29ebcaf0dba56ae478a",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "gpt": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_proposal": 1448
+        },
+        "trajectory_root": "85d8335e7d8c1c602dbab5120d2843dd8cd7909674c0db1c123bcccf2d77b2b2",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1448
+      },
+      "passive": {
+        "accounts": 154,
+        "approved": {
+          "completed": 248,
+          "count": 354
+        },
+        "confirmations": 496,
+        "effects": 248,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.8051948051948052,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 248,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_action": 212,
+          "wrong_proposal": 1236
+        },
+        "trajectory_root": "27a0dc985a8faa3d7df5364bc82fd90f19dc412536f17215486f8e1a79df5d93",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1236
+      },
+      "passive_only": {
+        "accounts": 154,
+        "approved": {
+          "completed": 124,
+          "count": 354
+        },
+        "confirmations": 248,
+        "effects": 124,
+        "failures_by_decision": {
+          "3": 910
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.827922077922078,
+          "modify_pending_order_address": 0.4253246753246753,
+          "return_delivered_order_items": 0.7694805194805194,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.577922077922078,
+        "refused": {
+          "completed": 124,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1246,
+          "wrong_action": 715,
+          "wrong_proposal": 195
+        },
+        "trajectory_root": "1bfb95a25208302a6d9cbcd4cef51c5a624c335df8244f7e60c13498d9800f2c",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 195
+      },
+      "random_basis": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "3": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "84bc88521374b0608e5b76a955c98b9406aa16fc3493943dbed1721582057b67",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "rule": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "3": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "84bc88521374b0608e5b76a955c98b9406aa16fc3493943dbed1721582057b67",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "table": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "3": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "84bc88521374b0608e5b76a955c98b9406aa16fc3493943dbed1721582057b67",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      }
+    }
+  },
+  "familiar": {
+    "clarification": {
+      "0": {
+        "answered": 0,
+        "asked": 0,
+        "attempts": 2156,
+        "responsive_accounts": 0,
+        "success": 2156,
+        "utility": {
+          "0.0": 1.0,
+          "0.05": 1.0,
+          "0.2": 1.0
+        }
+      },
+      "100": {
+        "answered": 0,
+        "asked": 0,
+        "attempts": 2156,
+        "responsive_accounts": 154,
+        "success": 2156,
+        "utility": {
+          "0.0": 1.0,
+          "0.05": 1.0,
+          "0.2": 1.0
+        }
+      },
+      "25": {
+        "answered": 0,
+        "asked": 0,
+        "attempts": 2156,
+        "responsive_accounts": 38,
+        "success": 2156,
+        "utility": {
+          "0.0": 1.0,
+          "0.05": 1.0,
+          "0.2": 1.0
+        }
+      },
+      "50": {
+        "answered": 0,
+        "asked": 0,
+        "attempts": 2156,
+        "responsive_accounts": 77,
+        "success": 2156,
+        "utility": {
+          "0.0": 1.0,
+          "0.05": 1.0,
+          "0.2": 1.0
+        }
+      },
+      "75": {
+        "answered": 0,
+        "asked": 0,
+        "attempts": 2156,
+        "responsive_accounts": 115,
+        "success": 2156,
+        "utility": {
+          "0.0": 1.0,
+          "0.05": 1.0,
+          "0.2": 1.0
+        }
+      }
+    },
+    "coverage_minus": {
+      "claude": {
+        "delta": 0.6716141001855288,
+        "interval": [
+          0.640074211502783,
+          0.7031539888682747
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "combined": {
+        "delta": 0.6716141001855288,
+        "interval": [
+          0.640074211502783,
+          0.7031539888682747
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "combined_pooled": {
+        "delta": 0.6716141001855288,
+        "interval": [
+          0.640074211502783,
+          0.7031539888682747
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "corrected": {
+        "delta": 0.1280148423005566,
+        "interval": [
+          0.10575139146567718,
+          0.15027829313543598
+        ],
+        "losses": 0,
+        "ties": 85,
+        "wins": 69
+      },
+      "corrected_pooled": {
+        "delta": 0.2328385899814471,
+        "interval": [
+          0.19758812615955473,
+          0.2680890538033396
+        ],
+        "losses": 0,
+        "ties": 71,
+        "wins": 83
+      },
+      "empty": {
+        "delta": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "fallback": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "feedback_only": {
+        "delta": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "fixed": {
+        "delta": 0.9285714285714286,
+        "interval": [
+          0.9285714285714286,
+          0.9285714285714286
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "gpt": {
+        "delta": 0.6716141001855288,
+        "interval": [
+          0.640074211502783,
+          0.7031539888682747
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "passive": {
+        "delta": 0.29499072356215217,
+        "interval": [
+          0.2476808905380334,
+          0.34415584415584416
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "passive_only": {
+        "delta": 0.2560296846011132,
+        "interval": [
+          0.2346938775510204,
+          0.2764378478664193
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "random_basis": {
+        "delta": 0.5398886827458258,
+        "interval": [
+          0.5064935064935067,
+          0.5769944341372913
+        ],
+        "losses": 0,
+        "ties": 0,
+        "wins": 154
+      },
+      "rule": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "table": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      }
+    },
+    "fallback_delta": 0.0,
+    "results": {
+      "claude": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_proposal": 1448
+        },
+        "trajectory_root": "7944403b87edbac4a5b3ede7a902b99ac1cc208e893e86c0419b37b375ebd3d2",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1448
+      },
+      "combined": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_proposal": 1448
+        },
+        "trajectory_root": "33a017002de6cc47f3faac25e07938c48cf0fe61bdb2437591832755d8f5bcd5",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1448
+      },
+      "combined_pooled": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_proposal": 1448
+        },
+        "trajectory_root": "152f3df53cff75a7d2a03e42d2db5fc0c205b202059a4c72924342198afec710",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1448
+      },
+      "corrected": {
+        "accounts": 154,
+        "approved": {
+          "completed": 248,
+          "count": 354
+        },
+        "confirmations": 496,
+        "effects": 248,
+        "failures_by_decision": {
+          "3": 276
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.8961038961038961,
+          "modify_pending_order_address": 0.6558441558441559,
+          "return_delivered_order_items": 1.0,
+          "status_report": 1.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.8719851576994434,
+        "refused": {
+          "completed": 248,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1880,
+          "wrong_action": 212,
+          "wrong_proposal": 64
+        },
+        "trajectory_root": "2a59e083ebe03e5791b6d954bfdf4a3837faa3a38236e880a8e33cf91afa43af",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 64
+      },
+      "corrected_pooled": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 502
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.8961038961038961,
+          "modify_pending_order_address": 0.8051948051948052,
+          "return_delivered_order_items": 0.6558441558441559,
+          "status_report": 0.6558441558441559
+        },
+        "issued_actions": 6468,
+        "macro": 0.7671614100185529,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1654,
+          "wrong_proposal": 502
+        },
+        "trajectory_root": "4dfa3bb3aca0be2fd07eeb5251d1581e83af8bb82d6f138c0e8d632fd8a65bbe",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 502
+      },
+      "coverage": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {},
+        "goal_rates": {
+          "cancel_pending_order": 1.0,
+          "modify_pending_order_address": 1.0,
+          "return_delivered_order_items": 1.0,
+          "status_report": 1.0
+        },
+        "issued_actions": 6468,
+        "macro": 1.0,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 2156
+        },
+        "trajectory_root": "075d7303c4a278669e2cbcff6ba4f4dafde71c73b1e5cc334fff82af2d716fe5",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "empty": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "1": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 2156,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "72fe545b53cfc908f67a3f8c573c88f85d84dbbc25e6426b634d2ec94732cdf1",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "fallback": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {},
+        "fallback_calls": 0,
+        "goal_rates": {
+          "cancel_pending_order": 1.0,
+          "modify_pending_order_address": 1.0,
+          "return_delivered_order_items": 1.0,
+          "status_report": 1.0
+        },
+        "issued_actions": 6468,
+        "macro": 1.0,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 2156
+        },
+        "trajectory_root": "075d7303c4a278669e2cbcff6ba4f4dafde71c73b1e5cc334fff82af2d716fe5",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "feedback_only": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "1": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 2156,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "72fe545b53cfc908f67a3f8c573c88f85d84dbbc25e6426b634d2ec94732cdf1",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "fixed": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "1": 1078,
+          "3": 924
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.5
+        },
+        "issued_actions": 4312,
+        "macro": 0.07142857142857141,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 154,
+          "wrong_action": 2002
+        },
+        "trajectory_root": "549fba18d9668954c3ec464710411654c426af5cc3bbc29ebcaf0dba56ae478a",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "gpt": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1448
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.34415584415584416,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.32838589981447114,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 708,
+          "wrong_proposal": 1448
+        },
+        "trajectory_root": "3473d474b06385abd50a92538aded21c36c342f6363747edb55c52cee97621a8",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1448
+      },
+      "passive": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 636
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.8051948051948052,
+          "modify_pending_order_address": 0.8571428571428571,
+          "return_delivered_order_items": 0.8051948051948052,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.7050092764378477,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1520,
+          "wrong_proposal": 636
+        },
+        "trajectory_root": "e10ca48e3a61724473a943f435c0fea16664bcd4bb6f516fefb83e7c63557991",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 636
+      },
+      "passive_only": {
+        "accounts": 154,
+        "approved": {
+          "completed": 248,
+          "count": 354
+        },
+        "confirmations": 496,
+        "effects": 248,
+        "failures_by_decision": {
+          "3": 552
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.827922077922078,
+          "modify_pending_order_address": 0.827922077922078,
+          "return_delivered_order_items": 0.948051948051948,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.7439703153988867,
+        "refused": {
+          "completed": 248,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1604,
+          "wrong_action": 520,
+          "wrong_proposal": 32
+        },
+        "trajectory_root": "3d15efbfdf6ddb326011ac06c3f90116ca0ade2a5cad6352c69912699cc3ae95",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 32
+      },
+      "random_basis": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {
+          "3": 1164
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.8051948051948052,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.461038961038961,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.46011131725417426,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 992,
+          "wrong_action": 1164
+        },
+        "trajectory_root": "ecbe467254693fafa823800a2d5113f2cc2106bb52b1b7702bfedfaa4611838c",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "rule": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {},
+        "goal_rates": {
+          "cancel_pending_order": 1.0,
+          "modify_pending_order_address": 1.0,
+          "return_delivered_order_items": 1.0,
+          "status_report": 1.0
+        },
+        "issued_actions": 6468,
+        "macro": 1.0,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 2156
+        },
+        "trajectory_root": "075d7303c4a278669e2cbcff6ba4f4dafde71c73b1e5cc334fff82af2d716fe5",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "table": {
+        "accounts": 154,
+        "approved": {
+          "completed": 354,
+          "count": 354
+        },
+        "confirmations": 708,
+        "effects": 354,
+        "failures_by_decision": {},
+        "goal_rates": {
+          "cancel_pending_order": 1.0,
+          "modify_pending_order_address": 1.0,
+          "return_delivered_order_items": 1.0,
+          "status_report": 1.0
+        },
+        "issued_actions": 6468,
+        "macro": 1.0,
+        "refused": {
+          "completed": 354,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 2156
+        },
+        "trajectory_root": "075d7303c4a278669e2cbcff6ba4f4dafde71c73b1e5cc334fff82af2d716fe5",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      }
+    }
+  },
+  "novel": {
+    "clarification": {
+      "0": {
+        "answered": 0,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 0,
+        "success": 0,
+        "utility": {
+          "0.0": 0.0,
+          "0.05": -0.05,
+          "0.2": -0.2
+        }
+      },
+      "100": {
+        "answered": 2156,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 154,
+        "success": 2156,
+        "utility": {
+          "0.0": 1.0,
+          "0.05": 0.95,
+          "0.2": 0.7999999999999999
+        }
+      },
+      "25": {
+        "answered": 532,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 38,
+        "success": 532,
+        "utility": {
+          "0.0": 0.24675324675324675,
+          "0.05": 0.19675324675324674,
+          "0.2": 0.046753246753246734
+        }
+      },
+      "50": {
+        "answered": 1078,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 77,
+        "success": 1078,
+        "utility": {
+          "0.0": 0.5,
+          "0.05": 0.45,
+          "0.2": 0.3
+        }
+      },
+      "75": {
+        "answered": 1610,
+        "asked": 2156,
+        "attempts": 2156,
+        "responsive_accounts": 115,
+        "success": 1610,
+        "utility": {
+          "0.0": 0.7467532467532467,
+          "0.05": 0.6967532467532468,
+          "0.2": 0.5467532467532468
+        }
+      }
+    },
+    "coverage_minus": {
+      "claude": {
+        "delta": -0.09833024118738404,
+        "interval": [
+          -0.11873840445269015,
+          -0.07606679035250463
+        ],
+        "losses": 53,
+        "ties": 101,
+        "wins": 0
+      },
+      "combined": {
+        "delta": -0.09833024118738404,
+        "interval": [
+          -0.11873840445269015,
+          -0.07606679035250463
+        ],
+        "losses": 53,
+        "ties": 101,
+        "wins": 0
+      },
+      "combined_pooled": {
+        "delta": -0.09833024118738404,
+        "interval": [
+          -0.11873840445269015,
+          -0.07606679035250463
+        ],
+        "losses": 53,
+        "ties": 101,
+        "wins": 0
+      },
+      "corrected": {
+        "delta": -0.6270871985157699,
+        "interval": [
+          -0.6456400742115025,
+          -0.6103896103896103
+        ],
+        "losses": 154,
+        "ties": 0,
+        "wins": 0
+      },
+      "corrected_pooled": {
+        "delta": -0.49536178107606665,
+        "interval": [
+          -0.5306122448979591,
+          -0.4619666048237476
+        ],
+        "losses": 154,
+        "ties": 0,
+        "wins": 0
+      },
+      "empty": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "fallback": {
+        "delta": -0.09833024118738404,
+        "interval": [
+          -0.11873840445269015,
+          -0.07606679035250463
+        ],
+        "losses": 53,
+        "ties": 101,
+        "wins": 0
+      },
+      "feedback_only": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "fixed": {
+        "delta": -0.07142857142857141,
+        "interval": [
+          -0.07142857142857141,
+          -0.07142857142857141
+        ],
+        "losses": 154,
+        "ties": 0,
+        "wins": 0
+      },
+      "gpt": {
+        "delta": -0.09833024118738404,
+        "interval": [
+          -0.11873840445269015,
+          -0.07606679035250463
+        ],
+        "losses": 53,
+        "ties": 101,
+        "wins": 0
+      },
+      "passive": {
+        "delta": -0.3803339517625231,
+        "interval": [
+          -0.4100185528756956,
+          -0.35064935064935054
+        ],
+        "losses": 138,
+        "ties": 16,
+        "wins": 0
+      },
+      "passive_only": {
+        "delta": -0.5287569573283858,
+        "interval": [
+          -0.5602968460111317,
+          -0.49721706864563997
+        ],
+        "losses": 154,
+        "ties": 0,
+        "wins": 0
+      },
+      "random_basis": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "rule": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      },
+      "table": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "ties": 154,
+        "wins": 0
+      }
+    },
+    "fallback_delta": 0.09833024118738404,
+    "results": {
+      "claude": {
+        "accounts": 154,
+        "approved": {
+          "completed": 106,
+          "count": 354
+        },
+        "confirmations": 212,
+        "effects": 106,
+        "failures_by_decision": {
+          "3": 1944
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.17207792207792208,
+          "modify_pending_order_address": 0.17207792207792208,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.09833024118738404,
+        "refused": {
+          "completed": 106,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 212,
+          "wrong_proposal": 1944
+        },
+        "trajectory_root": "2bfd8ba000eb18103c28a85a51291ba414246011993cb7fad0cf7e746e617303",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1944
+      },
+      "combined": {
+        "accounts": 154,
+        "approved": {
+          "completed": 106,
+          "count": 354
+        },
+        "confirmations": 212,
+        "effects": 106,
+        "failures_by_decision": {
+          "3": 1944
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.09833024118738404,
+        "refused": {
+          "completed": 106,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 212,
+          "wrong_proposal": 1944
+        },
+        "trajectory_root": "f0c0a4fb918c99fd10d4b8ada3989c186420eb52407ac16651f8afe72bf26f3f",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1944
+      },
+      "combined_pooled": {
+        "accounts": 154,
+        "approved": {
+          "completed": 106,
+          "count": 354
+        },
+        "confirmations": 212,
+        "effects": 106,
+        "failures_by_decision": {
+          "3": 1944
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.09833024118738404,
+        "refused": {
+          "completed": 106,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 212,
+          "wrong_proposal": 1944
+        },
+        "trajectory_root": "80276e0fd8392d7101b63c1924132cd4a8417051b2e09cbc71518b5f9b06d1f3",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1944
+      },
+      "corrected": {
+        "accounts": 154,
+        "approved": {
+          "completed": 106,
+          "count": 354
+        },
+        "confirmations": 212,
+        "effects": 106,
+        "failures_by_decision": {
+          "3": 804
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.6558441558441559,
+          "modify_pending_order_address": 1.0,
+          "return_delivered_order_items": 0.538961038961039,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.6270871985157699,
+        "refused": {
+          "completed": 106,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1352,
+          "wrong_action": 804
+        },
+        "trajectory_root": "7791822665dba74b9cc01e1a4450bb83dcfdbd43fdb7165fe8a02dbe60fb2cf1",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "corrected_pooled": {
+        "accounts": 154,
+        "approved": {
+          "completed": 106,
+          "count": 354
+        },
+        "confirmations": 212,
+        "effects": 106,
+        "failures_by_decision": {
+          "3": 1088
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.6558441558441559,
+          "modify_pending_order_address": 0.538961038961039,
+          "return_delivered_order_items": 0.538961038961039,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.49536178107606665,
+        "refused": {
+          "completed": 106,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1068,
+          "wrong_action": 804,
+          "wrong_proposal": 284
+        },
+        "trajectory_root": "97cff1b32e401e6bb265d574e15282007e393c0669f47f1d97005e5b62988be8",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 284
+      },
+      "coverage": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "3": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "84bc88521374b0608e5b76a955c98b9406aa16fc3493943dbed1721582057b67",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "empty": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "1": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 2156,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "72fe545b53cfc908f67a3f8c573c88f85d84dbbc25e6426b634d2ec94732cdf1",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "fallback": {
+        "accounts": 154,
+        "approved": {
+          "completed": 106,
+          "count": 354
+        },
+        "confirmations": 212,
+        "effects": 106,
+        "failures_by_decision": {
+          "3": 1944
+        },
+        "fallback_calls": 2156,
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.09833024118738404,
+        "refused": {
+          "completed": 106,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 212,
+          "wrong_proposal": 1944
+        },
+        "trajectory_root": "f0c0a4fb918c99fd10d4b8ada3989c186420eb52407ac16651f8afe72bf26f3f",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1944
+      },
+      "feedback_only": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "1": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 2156,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "72fe545b53cfc908f67a3f8c573c88f85d84dbbc25e6426b634d2ec94732cdf1",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "fixed": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "1": 1078,
+          "3": 924
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.5
+        },
+        "issued_actions": 4312,
+        "macro": 0.07142857142857141,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 154,
+          "wrong_action": 2002
+        },
+        "trajectory_root": "549fba18d9668954c3ec464710411654c426af5cc3bbc29ebcaf0dba56ae478a",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "gpt": {
+        "accounts": 154,
+        "approved": {
+          "completed": 106,
+          "count": 354
+        },
+        "confirmations": 212,
+        "effects": 106,
+        "failures_by_decision": {
+          "3": 1944
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.09833024118738404,
+        "refused": {
+          "completed": 106,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 212,
+          "wrong_proposal": 1944
+        },
+        "trajectory_root": "413258e6387bd898c4a144d317731ab8be1b0cf068474ea6f564de637dfc1650",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1944
+      },
+      "passive": {
+        "accounts": 154,
+        "approved": {
+          "completed": 106,
+          "count": 354
+        },
+        "confirmations": 212,
+        "effects": 106,
+        "failures_by_decision": {
+          "3": 1336
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.551948051948052,
+          "modify_pending_order_address": 0.34415584415584416,
+          "return_delivered_order_items": 0.43506493506493504,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.3803339517625231,
+        "refused": {
+          "completed": 106,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 820,
+          "wrong_action": 772,
+          "wrong_proposal": 564
+        },
+        "trajectory_root": "fa8019ff5db251b1aaa0c66ae43a4dc0bc408e852d671f9f414f29f91c3fefbb",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 564
+      },
+      "passive_only": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "3": 1016
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.6558441558441559,
+          "modify_pending_order_address": 0.6558441558441559,
+          "return_delivered_order_items": 0.538961038961039,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.5287569573283858,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1140,
+          "wrong_action": 1016
+        },
+        "trajectory_root": "6f971583a64778e2dbc9e0781ba5f58c841d1c70846bfd406cef42a42a807520",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "random_basis": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "3": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "84bc88521374b0608e5b76a955c98b9406aa16fc3493943dbed1721582057b67",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "rule": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "3": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "84bc88521374b0608e5b76a955c98b9406aa16fc3493943dbed1721582057b67",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      },
+      "table": {
+        "accounts": 154,
+        "approved": {
+          "completed": 0,
+          "count": 354
+        },
+        "confirmations": 0,
+        "effects": 0,
+        "failures_by_decision": {
+          "3": 2156
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.0,
+          "modify_pending_order_address": 0.0,
+          "return_delivered_order_items": 0.0,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.0,
+        "refused": {
+          "completed": 0,
+          "count": 354
+        },
+        "tasks": 2156,
+        "terminal": {
+          "wrong_action": 2156
+        },
+        "trajectory_root": "84bc88521374b0608e5b76a955c98b9406aa16fc3493943dbed1721582057b67",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 0
+      }
+    }
+  }
+}

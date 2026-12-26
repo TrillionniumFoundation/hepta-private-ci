@@ -1,0 +1,41 @@
+test_bootstrap_symlink_is_not_resolved_around_the_gate (test_transport.BootstrapAndPredecessorTests.test_bootstrap_symlink_is_not_resolved_around_the_gate) ... ok
+test_each_bootstrap_identity_is_checked_before_a_command (test_transport.BootstrapAndPredecessorTests.test_each_bootstrap_identity_is_checked_before_a_command) ... ok
+test_pinned_shell_wrapper_is_executed_and_plan_is_only_admission (test_transport.BootstrapAndPredecessorTests.test_pinned_shell_wrapper_is_executed_and_plan_is_only_admission) ... ok
+test_predecessor_hash_chain_and_zero_execution_are_required (test_transport.BootstrapAndPredecessorTests.test_predecessor_hash_chain_and_zero_execution_are_required) ... ok
+test_private_flags_are_rejected_and_after_command_drift_is_not_retried (test_transport.BootstrapAndPredecessorTests.test_private_flags_are_rejected_and_after_command_drift_is_not_retried) ... ok
+test_wrong_release_or_new_dependency_fails_without_command (test_transport.BootstrapAndPredecessorTests.test_wrong_release_or_new_dependency_fails_without_command) ... ok
+test_duplicate_json_and_nonfinite_refused (test_transport.ContractTests.test_duplicate_json_and_nonfinite_refused) ... ok
+test_exact_runtime_payload_normalization_and_absence (test_transport.ContractTests.test_exact_runtime_payload_normalization_and_absence) ... ok
+test_fetch_requires_terminal_artifact_byte_identity (test_transport.ContractTests.test_fetch_requires_terminal_artifact_byte_identity) ... ok
+test_nonprivate_adapter_branch_is_explicit_and_required (test_transport.ContractTests.test_nonprivate_adapter_branch_is_explicit_and_required) ... ok
+test_unknown_zero_exit_and_identity_rejections (test_transport.ContractTests.test_unknown_zero_exit_and_identity_rejections) ... ok
+test_wrapper_preserves_exact_frozen_body_and_cap (test_transport.ContractTests.test_wrapper_preserves_exact_frozen_body_and_cap) ... ok
+test_real_controller_feedback_drives_new_alpha_not_input_solution (test_transport.FlowTests.test_real_controller_feedback_drives_new_alpha_not_input_solution) ... ok
+test_unknown_stops_original_identity_without_next_owner_or_key (test_transport.FlowTests.test_unknown_stops_original_identity_without_next_owner_or_key) ... ok
+test_bootstrap_checks_its_entry_before_import (test_transport.LocalExecutionTests.test_bootstrap_checks_its_entry_before_import) ... ok
+test_existing_output_refuses_before_any_execution (test_transport.LocalExecutionTests.test_existing_output_refuses_before_any_execution) ... ok
+test_fresh_pid_no_shell_cost_raw_hash_and_ledger_chain (test_transport.LocalExecutionTests.test_fresh_pid_no_shell_cost_raw_hash_and_ledger_chain) ... ok
+test_guard_rejects_changed_source_before_any_scientific_execution (test_transport.LocalExecutionTests.test_guard_rejects_changed_source_before_any_scientific_execution) ... FAIL
+test_lost_leader_reservation_never_signals_or_observes_numeric_group (test_transport.LocalExecutionTests.test_lost_leader_reservation_never_signals_or_observes_numeric_group) ... ok
+test_nonzero_and_malformed_stdout_keep_raw_receipts (test_transport.LocalExecutionTests.test_nonzero_and_malformed_stdout_keep_raw_receipts) ... ok
+test_repeated_signals_during_cleanup_preserve_kill_and_receipt (test_transport.LocalExecutionTests.test_repeated_signals_during_cleanup_preserve_kill_and_receipt) ... ok
+test_signals_during_receipt_fsync_are_deferred_until_after_persistence (test_transport.LocalExecutionTests.test_signals_during_receipt_fsync_are_deferred_until_after_persistence) ... ok
+test_timeout_retained_once_and_no_automatic_second_process (test_transport.LocalExecutionTests.test_timeout_retained_once_and_no_automatic_second_process) ... ok
+test_unchanged_embedded_owner_runs_under_real_local_resource_prefix (test_transport.LocalExecutionTests.test_unchanged_embedded_owner_runs_under_real_local_resource_prefix) ... ok
+test_waitid_keeps_zombie_leader_reserved_until_last_group_observation (test_transport.LocalExecutionTests.test_waitid_keeps_zombie_leader_reserved_until_last_group_observation) ... ok
+test_exact_nine_event_chain_stderr_and_byte_pins_are_required (test_v4_predecessor.FailedPreparationGateTests.test_exact_nine_event_chain_stderr_and_byte_pins_are_required) ... ok
+test_exact_recorded_known_failure_is_the_only_admitted_predecessor (test_v4_predecessor.FailedPreparationGateTests.test_exact_recorded_known_failure_is_the_only_admitted_predecessor) ... ok
+test_unknown_or_additional_work_never_passes_even_with_rebound_test_hashes (test_v4_predecessor.FailedPreparationGateTests.test_unknown_or_additional_work_never_passes_even_with_rebound_test_hashes) ... ok
+
+======================================================================
+FAIL: test_guard_rejects_changed_source_before_any_scientific_execution (test_transport.LocalExecutionTests.test_guard_rejects_changed_source_before_any_scientific_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/53fa14228509/repo/research/pft_boundary_solver_20261214/continuation_20261219/physical_ce_transport/test_transport.py", line 341, in test_guard_rejects_changed_source_before_any_scientific_execution
+    self.assertIn(b"scientific_source_changed", result.stderr)
+AssertionError: b'scientific_source_changed' not found in b'Traceback (most recent call last):\n  File "<string>", line 3, in <module>\n  File "/workspace/scratch/53fa14228509/repo/research/pft_boundary_solver_20261214/continuation_20261219/physical_ce_transport/verified_entry.py", line 71, in <module>\n    main()\n  File "/workspace/scratch/53fa14228509/repo/research/pft_boundary_solver_20261214/continuation_20261219/physical_ce_transport/verified_entry.py", line 55, in main\n    parts = verified_parts(root, args.source_freeze_sha256)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/workspace/scratch/53fa14228509/repo/research/pft_boundary_solver_20261214/continuation_20261219/physical_ce_transport/verified_entry.py", line 29, in verified_parts\n    raise ValueError("unregistered_scientific_freeze")\nValueError: unregistered_scientific_freeze\n'
+
+----------------------------------------------------------------------
+Ran 28 tests in 3.690s
+
+FAILED (failures=1)

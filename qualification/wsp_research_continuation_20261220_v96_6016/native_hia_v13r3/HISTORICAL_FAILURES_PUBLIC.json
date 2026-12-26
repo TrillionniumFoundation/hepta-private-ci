@@ -1,0 +1,54 @@
+{
+  "failures": [
+    {
+      "authoritative_exit_code": 2,
+      "cause": "synthetic admission input construction did not satisfy the original center guard",
+      "error": "ValueError: original E6 center bytes differ",
+      "fresh_children": 0,
+      "live_job": "1a29f02ab6a-d253-c15a",
+      "original_unchanged": true,
+      "parameter_native_calls": 0,
+      "result": {
+        "bytes": 1771,
+        "sha256": "f9ec341af1ba55391873b4956f0ca1abce006c326535d111e24733fa7ce18606"
+      },
+      "revision": "original V13",
+      "stage_job": "1a29efce3ca-d253-c0f4",
+      "trace": {
+        "bytes": 124728,
+        "request_response_pairs": 16,
+        "rows": 32,
+        "sha256": "ca94fef7791e2fb557d7fcf3c15a0e2eaa5cb7aabbd457b793569e67e9ef7c56"
+      },
+      "word_admission_VM_cases": 2,
+      "word_admission_native_calls": 2
+    },
+    {
+      "authoritative_exit_code": 2,
+      "core_bytes": 70153,
+      "error": "inline artifact utf8 content exceeds the existing 65536-byte schema limit",
+      "fresh_children": 0,
+      "live_job": "1a29f14e13f-d253-c27c",
+      "original_unchanged": true,
+      "parameter_native_calls": 0,
+      "result": {
+        "bytes": 285728,
+        "sha256": "a23f1e70117eabfedfc754eefdb7499c0cc1e5fe13b1ef51fca3e56bca23630e"
+      },
+      "revision": "V13 admission fixture r2",
+      "stage_job": "1a29f129c89-d253-c266",
+      "trace": {
+        "bytes": 139691,
+        "request_response_pairs": 19,
+        "rows": 38,
+        "sha256": "cbc515ad3d0bbad80d5255d33aee21bfa6d05be6528afb0fccca60d83e4eb00b"
+      },
+      "word_admission_VM_cases": 2,
+      "word_admission_native_calls": 2,
+      "workload_bytes": 141225
+    }
+  ],
+  "failures_remain_original": true,
+  "no_failed_job_replay": true,
+  "r3_is_new_independent_namespace": true
+}

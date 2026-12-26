@@ -1,0 +1,59 @@
+{
+  "budget": {
+    "AS_bytes": 268435456,
+    "cpu_cores": 1,
+    "cpu_hard_seconds": 15,
+    "one_analysis": true,
+    "wall_seconds": 30
+  },
+  "cross_python_calibration_reconstruction": {
+    "exact_match": "diagnostic only",
+    "max_abs_error_must_be_at_most": 9.094947017729282e-13,
+    "tolerance_fixed_before_first_run": true
+  },
+  "current_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "current_manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+  "fixed_counts": {
+    "calibrator_vertex_evaluations": 14,
+    "exact_adapter_contrasts": 6,
+    "exact_affine_contrasts": 6,
+    "exact_representation_decompositions": 2,
+    "full_model_forwards": 0,
+    "new_candidates": 0,
+    "optimizer": 0,
+    "saved_calibrated_output_reconstructions": 2,
+    "torch_head_calls": 0
+  },
+  "inputs": {
+    "activations": {
+      "bytes": 262636,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_real_forward_probe_20261218/actual_verified/output/REAL_ACTIVATIONS.private.npz",
+      "sha256": "4bb776ed55739053563278e44349ab3c827a7be1a82d5cdf41795d666a0c8f07"
+    },
+    "calibration_projection": {
+      "bytes": 10303,
+      "path": "/workspace/scratch/601614ff46a5/recovered_inputs/live_evidence/candidate_calibration_20261218.private.json",
+      "sha256": "36115fa9765c5b67ba4094525d662098f7a80b4ba203ee6e500c4df17f67b185"
+    },
+    "calibration_source": {
+      "bytes": 10137,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_historical_independent_audit_20261218/sources/deployed_runtime/resident_price_calibration_v3.py",
+      "sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96"
+    },
+    "forward_result": {
+      "bytes": 114312,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_real_forward_probe_20261218/actual_verified/output/RESULT.json",
+      "sha256": "3d5791c5edbbe465b772639a14ddc4d8681a650fdb55dbb90cef35bddbaae435"
+    },
+    "head_basis": {
+      "bytes": 45688,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_real_forward_probe_20261218/actual_verified/output/HEAD_BASIS_AND_ADAPTERS.private.npz",
+      "sha256": "d9cca78cbede9d1ed9925eb75cb012a67e32fbe4be396049f154e5c791df22f5"
+    }
+  },
+  "parent_adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "review_state": "DRAFT_PENDING_STATIC_REVIEW",
+  "schema": "hepta.saved-pocket4-output-geometry-protocol.v1",
+  "scope": "Historical saved-data diagnostic. PRICE binary64 output bounds and original32-label structural limits; ACT exact-real BA geometry only, not equivalence to rounded merged norm_report or actual unmerged F32 candidate behavior. No labels selected or models created.",
+  "worker_sha256": "27c136f85bd8317ab09120b23a49d33af30a9f3699a0861e1163392c59bcf918"
+}

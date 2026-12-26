@@ -1,0 +1,20 @@
+\begin{tabular}{lrcrrrr}
+\toprule
+Comparison (A $-$ B) & Mean $\Delta$ & 95\% CI & Median & A wins & $p$ & $p_\text{Holm}$ \\
+\midrule
+WSP: named $-$ blind & +0.046 & [+0.019, +0.079] & +0.035 & 8/9 & 0.008 & 0.086 \\
+WSP $-$ TabPFN v2 & +0.024 & [+0.002, +0.054] & +0.007 & 6/9 & 0.129 & 0.645 \\
+WSP $-$ random forest & +0.023 & [+0.010, +0.038] & +0.016 & 8/9 & 0.012 & 0.117 \\
+LLM direct: named $-$ blind & +0.059 & [+0.024, +0.094] & +0.050 & 8/9 & 0.027 & 0.191 \\
+LLM direct $-$ WSP (same rows) & +0.043 & [+0.020, +0.067] & +0.031 & 9/9 & 0.004 & 0.055 \\
+LLM direct $-$ TabPFN v2 (same rows) & +0.067 & [+0.029, +0.113] & +0.044 & 9/9 & 0.004 & 0.055 \\
+LLM direct blind $-$ TabPFN v2 blind (same rows) & $-$0.002 & [$-$0.015, +0.010] & +0.002 & 5/9 & 0.734 & 1.000 \\
+FeatLLM-s.: named $-$ blind & +0.026 & [+0.011, +0.043] & +0.022 & 7/9 & 0.020 & 0.156 \\
+FeatLLM-s. $-$ WSP & $-$0.004 & [$-$0.020, +0.012] & $-$0.006 & 4/9 & 0.652 & 1.000 \\
+FeatLLM-s. $-$ TabPFN v2 & +0.020 & [+0.004, +0.044] & +0.009 & 7/9 & 0.055 & 0.328 \\
+LLM direct $-$ FeatLLM-s. (same rows) & +0.036 & [+0.015, +0.059] & +0.023 & 8/9 & 0.012 & 0.117 \\
+Student LR $-$ WSP (held-out rows) & +0.006 & [$-$0.022, +0.030] & +0.010 & 5/9 & 0.496 & 1.000 \\
+Student LR $-$ TabPFN v2 (held-out rows) & +0.031 & [+0.020, +0.042] & +0.038 & 9/9 & 0.004 & 0.055 \\
+Student LR $-$ FeatLLM-s. (held-out rows) & +0.006 & [$-$0.018, +0.024] & +0.010 & 7/9 & 0.203 & 0.812 \\
+\bottomrule
+\end{tabular}

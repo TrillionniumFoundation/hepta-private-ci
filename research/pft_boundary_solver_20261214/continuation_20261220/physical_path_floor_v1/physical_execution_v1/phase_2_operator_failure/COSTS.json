@@ -1,0 +1,55 @@
+{
+  "schema": "pft.physical-path-floor.phase-costs.v1",
+  "phase": 2,
+  "owner_costs": [
+    {
+      "owner_id": "owner_0",
+      "host": "ai395",
+      "launch_tool_wall_seconds": 2.741,
+      "request_transfer_tool_wall_seconds": 6.793,
+      "source_input_request_readback_tool_wall_seconds": 1.926,
+      "status_tool_wall_seconds": 13.144,
+      "raw_output_download_tool_wall_seconds": 12.485,
+      "raw_output_file_bytes": 43506,
+      "worker_wall_seconds": 0.005957192741334438,
+      "worker_cpu_seconds": 0.0051366330000000016,
+      "worker_peak_rss_KiB": 22160,
+      "exec_to_terminal_status_timestamp_seconds": 0.14048504829406738,
+      "wire_framing_bytes_measured": false
+    },
+    {
+      "owner_id": "owner_1",
+      "host": "pocket4",
+      "launch_tool_wall_seconds": 1.105,
+      "request_transfer_tool_wall_seconds": 8.803,
+      "source_input_request_readback_tool_wall_seconds": 2.092,
+      "status_tool_wall_seconds": 13.921,
+      "raw_output_download_tool_wall_seconds": 13.064,
+      "raw_output_file_bytes": 43522,
+      "worker_wall_seconds": 0.013476683991029859,
+      "worker_cpu_seconds": 0.013160966999999996,
+      "worker_peak_rss_KiB": 22088,
+      "exec_to_terminal_status_timestamp_seconds": 0.12871193885803223,
+      "wire_framing_bytes_measured": false
+    }
+  ],
+  "result_delivery": {
+    "tool_wall_seconds": 9.274,
+    "delivery_wall_seconds": 2.636877838987857,
+    "payload_raw_file_bytes": 87028
+  },
+  "coordinator_failed_before_controller": {
+    "launch_tool_wall_seconds": 11.57,
+    "status_tool_wall_seconds": 11.524,
+    "exec_to_terminal_status_timestamp_seconds": 0.39066529273986816,
+    "controller_wall_seconds": null,
+    "floor_solve_seconds": null,
+    "peak_rss_unavailable": true,
+    "actual_interpreter": "/usr/bin/python3",
+    "expected_interpreter": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "exit_code": 1,
+    "timed_out": false
+  },
+  "cost_scope": "Worker local wall and CPU exclude remote dispatch, staging, transfer and orchestration. Tool wall measures client round trip, not exclusive host CPU or complete network bytes. Failed coordinator import has no measured floor computation or model evaluation. No speedup comparison.",
+  "wire_framing_bytes_measured": false
+}

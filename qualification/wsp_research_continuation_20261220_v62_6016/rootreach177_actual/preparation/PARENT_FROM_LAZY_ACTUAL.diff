@@ -1,0 +1,41 @@
+--- lazy_actual/run_once.py
++++ rootreach/run_once.py
+@@ -1,7 +1,7 @@
+-"""Bounded one-child supervisor for the source-bound all177 lazy scan."""
++"""Bounded one-child supervisor for the source-bound all177 original-root reachability."""
+ import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-all177-two-law-lazy-envelope-20261221-v1"
++KEY="wsp601614-all177-original-root-reachability-20261221-v1"
+ MIB=1048576
+ def need(ok,why):
+     if not ok:raise ValueError(why)
+@@ -112,7 +112,7 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="all177-lazy-local-envelope-v1",
++    need(env["scientific_key"]==KEY and env["schema"]=="all177-reachability-local-envelope-v1",
+          "fixed scientific problem and supervisor schema")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+     need(env["limits"]=={"parent_cpu_soft":8,"parent_cpu_hard_after_spawn":10,
+@@ -146,7 +146,7 @@
+     launch_attempts=0;timeout=False;unknown=False;result=None;ending=False;archive=None;manifest_qualified=False
+     claim_payload={"scientific_key":KEY,"envelope_sha256":sys.argv[2],
+         "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
+-        "new_independent_ungrouped_scan":True,"automatic_retry":False,
++        "new_independent_boolean_root_reachability":True,"automatic_retry":False,
+         "source_only_until_this_claim":True}
+     create(claim,encoded(claim_payload),MIB)
+     directory_fd=os.open(claim.parent,os.O_RDONLY|os.O_DIRECTORY)
+@@ -253,8 +253,8 @@
+                        "message":str(exc)[:4000]})
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and manifest_qualified and ending and not errors)
+-    receipt={"schema":"all177-lazy-local-process-v1","scientific_key":KEY,
+-        "new_independent_ungrouped_scan":True,"archive_profile_is_not_cloud_attestation":True,
++    receipt={"schema":"all177-reachability-local-process-v1","scientific_key":KEY,
++        "new_independent_boolean_root_reachability":True,"archive_profile_is_not_cloud_attestation":True,
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,
+         "child_pid":None if proc is None else proc.pid,"child_returncode":returncode,

@@ -1,0 +1,270 @@
+{
+  "activation_repetitions": 1,
+  "activation_representative": "h0_action0",
+  "activation_warmup": 0,
+  "candidate_source_root": "/home/qian-qi/hepta-cell-fcf2-h0-hia-consumer-20261223-v1/installation/source",
+  "candidate_venv_root": "/home/qian-qi/hepta-cell-fcf2-h0-hia-consumer-20261223-v1/installation/venv",
+  "claims": {
+    "H2_advantage": false,
+    "RSI": false,
+    "controller_owner_cross_domain_atomicity": false,
+    "default_provider": false,
+    "effect_authority": false,
+    "new_D": 0,
+    "new_E": 0,
+    "new_original_numerical_roster": false,
+    "new_training": 0,
+    "production_scorer": false
+  },
+  "clock": {
+    "BOOTTIME_used": false,
+    "deadline_not_renewed": true,
+    "epoch": [
+      "boot_id",
+      "time_namespace"
+    ],
+    "kind": "CLOCK_MONOTONIC",
+    "mapping": "t0 Instant before pure Python clock IPC; c1 at t1; elapsed integer ns at t2; D=c1+B-(t2-t0)",
+    "same_clock_assumption": "frozen Linux Rust Instant and CPython monotonic both CLOCK_MONOTONIC",
+    "scope": "one original deadline covers setup and all three stages of each independent frozen episode; no inter-stage renewal"
+  },
+  "failure_contract": {
+    "automatic_retry": false,
+    "post_commit_expiry": "retain real commit and costs; reject timely-success claim",
+    "result_loss_window": "native completion to original material fsync remains outside transactional recovery",
+    "termination_gate": "every started task-owned child leader waited and no non-zombie group member before next independent frozen case",
+    "timeout_injection": "withhold an already preserved actual raw reply; parent still records unknown response until independent artifact-only review",
+    "unconfirmed_native_count": "unknown, never zero; out-of-band raw result may establish actual count without permitting redispatch",
+    "unknown_to_hold": false,
+    "unknown_to_readmission": false,
+    "withhold_delay": "episode_budget_ns + 1 second from the saved complete result; only the unchanged parent deadline supervises it"
+  },
+  "fixed_profile": {
+    "G": 1,
+    "L": 2048,
+    "Q": 2,
+    "Q24_grid_multiplier": 8192,
+    "R": 2,
+    "cost_p": 1,
+    "cost_v": 100,
+    "event_action_codes": {
+      "HOLD": 0,
+      "RESET": 2,
+      "WRITE": 1
+    },
+    "horizons": [
+      2,
+      1,
+      0
+    ],
+    "initial_tag_rows": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "kernel_nonzeros": [
+      [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    ],
+    "maximum_mass": 8,
+    "visible_pairs": [
+      [
+        0,
+        2048
+      ],
+      [
+        1,
+        -2048
+      ]
+    ]
+  },
+  "host_diagnostics": {
+    "clock_mapping": "integer ns arithmetic tests; no suspend test",
+    "modified_action_payload_binding": "Rust unit diagnostic return copies; not executor results",
+    "off_grid_and_paired_validity": "Rust unit pure gate",
+    "zero_probability_packet": "Rust unit pure gate"
+  },
+  "maximum_child_stdout_stderr_bytes": 32768,
+  "outer_timeout_seconds": 1200,
+  "per_episode_supervisor_timeout_seconds": 540,
+  "planned_counts": {
+    "H12_parent_unknown_response": 1,
+    "MEM_parent_confirmed": 29,
+    "MEM_parent_unknown_response": 1,
+    "MEM_raw_confirmed": 30,
+    "Rust_unit_tests": 4,
+    "activation_Core_VM": 2,
+    "activation_H12_native": 2,
+    "clock_probe_IPC": 6,
+    "cold_reopens": 6,
+    "episode_H12_native": 8,
+    "episode_child_IPC": 44,
+    "fresh_CJ04_owners": 6,
+    "positive_MEM_decisions": 11,
+    "positive_MEM_setup": 2,
+    "total_native": 40
+  },
+  "public_service": {
+    "catalog_sha256": "ecbaecaa9cf622ce7a0c3513a8da9861998176f55c9c45a6bb82b7ff9c22cf29",
+    "context_budget": {
+      "max_candidates": 4,
+      "max_memory_bytes": "1073741824",
+      "max_model_tokens": 0,
+      "max_native_wall_ms": 60000,
+      "max_total_wall_ms": 600000
+    },
+    "cost_policy": {
+      "expected_invocations": "8",
+      "external_costs": {
+        "discovery_wall_ns": null,
+        "model_tokens": null,
+        "model_wall_ns": null
+      },
+      "external_costs_complete": false,
+      "schema": "hepta.hia.agent.cost-policy.v1"
+    },
+    "objective": {
+      "allow_unchanged": true,
+      "metric": "artifact_bytes",
+      "min_improvement_ratio": 0,
+      "require_net_benefit": false,
+      "required_claims": [
+        "core_admission",
+        "behavior_equivalence",
+        "encoding_check"
+      ],
+      "schema": "hepta.hia.agent.objective.v1"
+    },
+    "slot": "fcf2-mem-horizon-loop-v1"
+  },
+  "roster": [
+    {
+      "H12": 3,
+      "MEM_parent_confirmed": 13,
+      "MEM_raw": 13,
+      "budget_ns": 120000000000,
+      "committed_stages": 3,
+      "expected_exit": 0,
+      "name": "positive",
+      "pending": false
+    },
+    {
+      "H12": 1,
+      "MEM_parent_confirmed": 2,
+      "MEM_raw": 2,
+      "budget_ns": 120000000000,
+      "committed_stages": 0,
+      "expected_exit": 1,
+      "name": "stale_owner",
+      "pending": false
+    },
+    {
+      "H12": 1,
+      "MEM_parent_confirmed": 3,
+      "MEM_raw": 3,
+      "budget_ns": 120000000000,
+      "committed_stages": 0,
+      "expected_exit": 1,
+      "name": "corrupt_mem",
+      "pending": true
+    },
+    {
+      "H12": 1,
+      "MEM_parent_confirmed": 2,
+      "MEM_raw": 3,
+      "budget_ns": 15000000000,
+      "committed_stages": 0,
+      "expected_exit": 1,
+      "name": "timeout_mem",
+      "pending": true
+    },
+    {
+      "H12": 1,
+      "MEM_parent_confirmed": 2,
+      "MEM_raw": 2,
+      "budget_ns": 15000000000,
+      "committed_stages": 0,
+      "expected_exit": 1,
+      "name": "timeout_planner",
+      "pending": false
+    },
+    {
+      "H12": 1,
+      "MEM_parent_confirmed": 7,
+      "MEM_raw": 7,
+      "budget_ns": 15000000000,
+      "committed_stages": 1,
+      "expected_exit": 1,
+      "name": "expire_after_commit",
+      "pending": false
+    }
+  ],
+  "rust_base": "ef28ec33229ae57aeae60a04e986197756711277",
+  "rust_toolchain": "1.96.0",
+  "schema": "hepta.cell.mem-horizon-closed-loop.protocol.v1",
+  "scoring": {
+    "conditional_values_not_equal_to_one_realized_path": true,
+    "discount": "1/2",
+    "read_hidden_truth_after": "positive/ACTIONS_SEALED.json",
+    "setup_and_all_diagnostics_separate": true,
+    "source_identity_hashing_is_not_semantic_truth_decode": true,
+    "stage_loss": "sum(two normalized squared numeric errors + two validity errors)/10 + (1/100)*real_MEM_calls/5"
+  },
+  "staging": [
+    {
+      "scope": "fixed observer/protocol and bounded IPC with unit checks",
+      "target_logic_lines_less_than": 500
+    },
+    {
+      "scope": "actual owner example and separate ABI bridge",
+      "target_logic_lines_less_than": 500
+    },
+    {
+      "scope": "frozen runner, independent artifact/loss checks and evidence",
+      "separate_research_commit": true
+    }
+  ],
+  "status": "FROZEN_V1_BEFORE_FIRST_EXECUTION",
+  "task_root": "/home/qian-qi/hepta-cell-fcf2-mem-horizon-loop-20261223-v1"
+}

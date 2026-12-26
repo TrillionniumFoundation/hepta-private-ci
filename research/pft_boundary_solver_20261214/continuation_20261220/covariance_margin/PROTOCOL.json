@@ -1,0 +1,58 @@
+{
+  "id": "pft-covariance-real-model-20261220-v1",
+  "model": "EleutherAI/pythia-14m",
+  "model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "hypothesis": "A full reference feature covariance penalty trades parameter energy for smaller reference logit distortion; evaluate separate observation language changes without selecting a winner.",
+  "cases": [
+    "case_01",
+    "case_02",
+    "case_03"
+  ],
+  "target_lengths": [
+    9,
+    17,
+    33
+  ],
+  "penalties": [
+    0,
+    1,
+    10
+  ],
+  "method_order": "rotate penalty order by case index",
+  "metric": "I + kappa/m R.T @ R",
+  "reference_rows": 128,
+  "reference_start": 10000,
+  "reference_stride": 128,
+  "new_observation_rows": 64,
+  "new_observation_start": 30000,
+  "new_observation_stride": 160,
+  "context_length": 128,
+  "previous_observation_panel_used_as_final_evaluation": false,
+  "reference_windows_iid_claim": false,
+  "pretraining_holdout_claim": false,
+  "protection_rows": 16,
+  "design_margin": 1.0,
+  "actual_margin_min": 0.5,
+  "protection_max_logit_drift": 1e-05,
+  "protection_max_abs_nll_change": 2e-05,
+  "protection_top1_changes": 0,
+  "candidate_selection": false,
+  "reference_and_observation_quality_gate": null,
+  "new_reverse_ad_calls": 0,
+  "thread_count": 4,
+  "torch": "2.10.0+cpu",
+  "transformers": "4.57.3",
+  "numpy": "2.3.5",
+  "whole_process_timeout_seconds": 1200,
+  "output_budget_bytes": 33554432,
+  "record_every_rejection_and_failure": true,
+  "restore": "full parent head and all parameter/buffer SHA equality",
+  "fixed_solver_dependency_commit": "a690c61ab7d6694c407cd6375e1332b3345e3300",
+  "interpretation": "Finite frozen-head comparison; no physical distributed speed or HIA execution claim. Covariance matrices are data-row statistics; dense metric does not have automatic physical-column additivity.",
+  "metric_memory": "Centered full-vocabulary metrics one row at a time; retain all reference/observation rows and fields.",
+  "environment_override": {
+    "MALLOC_ARENA_MAX": "2"
+  },
+  "progress": "Durable per-phase resource/model-count observations; no change to scientific gates."
+}

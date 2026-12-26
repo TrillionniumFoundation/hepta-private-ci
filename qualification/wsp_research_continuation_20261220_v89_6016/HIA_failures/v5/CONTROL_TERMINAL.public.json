@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "gradient_steps": 0,
+    "hia_emit": 0,
+    "hia_evaluate": 0,
+    "hia_evaluate_owned": 0,
+    "hia_verify": 1,
+    "model_forwards": 0,
+    "native_patch": 0,
+    "native_restore": 0
+  },
+  "full_3072_join_qualified": false,
+  "full_remote_mcp_stdout": {
+    "bytes": 794038,
+    "full_trace_locally_downloaded": false,
+    "local_retained_slice": {
+      "bytes": 8192,
+      "offset": 785846
+    },
+    "sha256": "05d0dbe26c1bf8ff67104f25a73e866673589254120bb608200aeec6d7b40c43"
+  },
+  "inner_worker": {
+    "complete": true,
+    "exit_code": 0,
+    "exit_json_bytes": 499,
+    "exit_json_sha256": "d206df255a00e077846f4560b6d8c515dad35161898126ca500812bba5fa9ad5",
+    "host": "x230",
+    "job_id": "1a29d460933-3e9258-8",
+    "observation_scope": "original controller record and its exact durable worker paths; current-main cross-controller status refused and is not claimed as owner authentication",
+    "profile_sha256": "1c1a482e939ead708f837748aae173247cfb8a50bc130482e2179e890c58bf96",
+    "request_sha256": "5ade98af635ebfc4d1c1f2532d2594ec2fb42dd477843d949798aefb4f0e1d01",
+    "stderr_bytes": 0,
+    "stdout_bytes": 4481,
+    "stdout_sha256": "6dedc612bd0b59844b09a64427695bf7456af291aa4c1f494d03fb89d575e7d9"
+  },
+  "native_runtime_installed": false,
+  "new_v6_implementation_or_qualification_completed_by_this_record": false,
+  "old_sources_configs_and_history_unchanged": true,
+  "original_failure_replayed": false,
+  "outer_controller": {
+    "authoritative_exit_code": 2,
+    "complete": true,
+    "host": "desktop",
+    "job_id": "1a29d458539-d253-9751",
+    "request_digest": "118705dcc5cb7f62be3f1168fa0a446e0d8acd81c88d750d2a0b98c696162fcb",
+    "retry": false,
+    "stderr_bytes": 0,
+    "stdout_bytes": 339
+  },
+  "production_eligible": false,
+  "provider_rejection": {
+    "cause": "old pinned proof producer omits native_selection_sha256; modern controller requires the exact canonical selection digest including explicit absence",
+    "code": "HIA_REPORT_INVALID",
+    "phase": "runtime_observation",
+    "retry_action": "observe_original"
+  },
+  "quality_qualified": false,
+  "schema": "hepta.wsp.hia-one-word-canonical-failure.public.v5",
+  "status": "ACTUAL_FAILED_OR_UNKNOWN_PRESERVED",
+  "wall_seconds": 34.809910867363214
+}

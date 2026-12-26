@@ -1,0 +1,78 @@
+--- neuroscience-frozen-v4
++++ a4-bundle-layout-only
+@@ -9,7 +9,6 @@
+ """
+ from dataclasses import replace
+ import pathlib
+-
+ import bindings
+ import curator_inputs
+ import training_binding
+@@ -27,8 +26,6 @@
+     CASE_PLAN, SPEC, INTAKE_FILES, make_fixture, invocation_kwargs, admit,
+     synthetic_originals, outer_observation,
+ )
+-
+-
+ SETTLEMENT_SOURCE_PINS = {
+     "phase": "bd98958cc6f25e3be1cb6f5d92fe2929e92ad826fb2df7fd33911326502efca5",
+     "phase_finalize": "9e90d27431d927640e588d7e15d6eacbb5d049bcede7bb63071c6f97ba274f0b",
+@@ -36,8 +33,6 @@
+     "runtime_measure": "c2e432b4a7b8b6405520854809018bef3cd855c357296190863a4835af7c50bf",
+     "runtime_owner": "37b197a22ba6f144278e8826fd4ee6f626bd7a64f38c300d71b45a2c21c81b58",
+ }
+-
+-
+ def _snapshot(root):
+     root = pathlib.Path(root)
+     result = []
+@@ -50,8 +45,6 @@
+             result.append({"path": str(path.relative_to(root)), "kind": "file",
+                            "bytes": record["bytes"], "sha256": record["sha256"]})
+     return result
+-
+-
+ def _expect_rejection(root, operation, expected_message):
+     before = _snapshot(root)
+     try:
+@@ -63,8 +56,6 @@
+         raise RuntimeError("expected ValueError was not raised: " + expected_message)
+     require(_snapshot(root) == before, "rejected/read-only operation changed retained artifacts")
+     return dict(result, retained_artifacts_unchanged=True)
+-
+-
+ def _source_guard(references):
+     require(type(references) is dict and {"ledger_schema", "cost_ledger"} <= set(references),
+             "the two actual frozen reference modules are supplied")
+@@ -84,13 +75,9 @@
+         require(record["sha256"] == expected[name], "frozen loaded module source: " + name)
+         result[name] = record
+     return result
+-
+-
+ def _partial_counts(value):
+     return {name: value[name] for name in
+             ("lower", "upper", "exact", "head_decodes_lower", "verified_result", "errors")}
+-
+-
+ def _check_partial(value, *, lower, upper, exact, verified, error_message=None):
+     require(value["lower"] == lower and value["upper"] == upper and value["exact"] == exact,
+             "exact expected conservative count interval")
+@@ -101,8 +88,6 @@
+         require(any(error_message in error for error in value["errors"]),
+                 "mixed artifact is identified at its intended boundary")
+         require(value["result"] is None, "unbound result is not promoted as an original terminal")
+-
+-
+ def _project(case_root, input_pin, references, *, mutation=None, status="FAILED"):
+     outer = outer_observation(case_root, input_pin, mutation=mutation, status=status)
+     # Deliberately no invented verified object. This is partial/failed accounting;
+@@ -125,8 +110,6 @@
+             "partial projections confer no completion or adoption authority")
+     return {"projection": value, "unit_costs": audit["units"][record["unit"]],
+             "fixed_cost_allocation_denominator": audit["shared_allocation_denominator"]}
+-
+-
+ def _blocked_replacement(case_root, fixture, kwargs, cost_record):
+     generation = kwargs["training_batch"].role.generation
+     later = fixture.batches[generation][1]

@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.closed2272-independent-outer-root-execution-review.v1",
+  "approved_subject_to_peer_review": true,
+  "protocol_sha256": "7315651d7b3fd7425e60d0d4a5d17b44b4aac35fc09301a9e85eaab54155c783",
+  "source_bundle_sha256": "41f1dbcec9483b2efd06abfe36bd4feb0f6daea54075485b6c40b348cf7bd409",
+  "unique_request_sha256": "e5d3f09374d8e811891b53487465efc5e1d9738c1f91bbc7d5e4ac29b2c9d07d",
+  "method_sha256": "995765ab67549f22f3677ca1316ac9b8a41d20d02b3fbe694d9f88fee6b7d1d9",
+  "source_count": 6,
+  "input_count": 19,
+  "same_original_problem_inputs_verified": 14,
+  "source_read_entire": [
+    "source/worker.py",
+    "launch_once.py",
+    "WORKER_SOURCE_DIFF.patch",
+    "LAUNCHER_SOURCE_DIFF.patch",
+    "METHOD_FOR_REVIEW_ZH.md",
+    "PROTOCOL_FROZEN.json",
+    "UNIQUE_REQUEST_FOR_REVIEW.json"
+  ],
+  "unchanged_previously_reviewed_source_roles": [
+    "tensor_io_source",
+    "f32_codec",
+    "numeric_profile",
+    "solver_environment"
+  ],
+  "reviewed_math": [
+    "Stored F32 variables require no recast charge; weak comparisons and removed positive margins give a necessary outer set.",
+    "Saved score error plus new ball-bounded score error relax RHS outward, while fixed terminal comparisons remain exact.",
+    "An arbitrary nonnegative rational multiplier vector with strictly positive original ball-support separation proves original fixed-label F32 infeasibility regardless of numerical LP status.",
+    "LP primal is neither saved nor selected as an endpoint; no new checkpoint/Actor/DP."
+  ],
+  "allowed_new_scientific_calls": {
+    "LP": 1,
+    "QP": 0,
+    "Actor": 0,
+    "DP": 0,
+    "backward": 0,
+    "candidate": 0
+  },
+  "original_QP_failure_preserved": true,
+  "same_exposed_data_no_generalization": true,
+  "execution_condition": "After independent HIA static review passes, save both reviews/source bundle receipt and launch only this frozen unique request once.",
+  "resource_limits": {
+    "minimum_free_bytes": 33554432,
+    "supervisor_CPU_timer_seconds": 10,
+    "supervisor_wall_seconds": 90,
+    "worker_AS_bytes": 536870912,
+    "worker_CPU_seconds_hard": 60,
+    "worker_wall_seconds": 75
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "hcsn.causal-population.independent-static.v1",
+  "passed": true,
+  "python": "3.12.16",
+  "files": [
+    {
+      "file": "coupled_flow.py",
+      "bytes": 20306,
+      "sha256": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64",
+      "AST_compile_only": true
+    },
+    {
+      "file": "population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "AST_compile_only": true
+    },
+    {
+      "file": "qualify_causal_population.py",
+      "bytes": 23287,
+      "sha256": "27ed42f470e9098a2bb7d9c59b2829dab629b24345ce72bdbde5f8846e6c4002",
+      "AST_compile_only": true
+    },
+    {
+      "file": "protocol.json",
+      "bytes": 5337,
+      "sha256": "eb952416600aaeba3cd4c490e7903ee91238ef15b952e3d0d25cb1a3834badad",
+      "AST_compile_only": false
+    },
+    {
+      "file": "run_once.py",
+      "bytes": 4959,
+      "sha256": "5bdc8dd5bbd71eac178ebb36fc79d1c093babd88ee148fdb1dd7d45795e37175",
+      "AST_compile_only": true
+    },
+    {
+      "file": "qualification_io_frozen.py",
+      "bytes": 25708,
+      "sha256": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4",
+      "AST_compile_only": true
+    }
+  ],
+  "report": {
+    "file": "STATIC_CORE_PROTOCOL_REVIEW_ZH.md",
+    "bytes": 8043,
+    "sha256": "fcbedb5f7e43a656b3d75207b59ba657a09ff5522a1a25d9d1ef6ccbd45635e4",
+    "git_blob_sha": "51eb14219367034b2789c96978bcf2fcba3674c1"
+  },
+  "scientific_imports_during_review": 0,
+  "scientific_calls_during_review": 0,
+  "new_solves": 0,
+  "source_mutations": 0,
+  "expected_top_level_calls": {
+    "network_forward": 41,
+    "network_reverse": 6,
+    "network_jvp": 1,
+    "core_forward": 2,
+    "core_reverse": 2
+  },
+  "qualification_executed": false,
+  "scope": "Static source/math/schema review; root controls freeze and unique original qualification."
+}

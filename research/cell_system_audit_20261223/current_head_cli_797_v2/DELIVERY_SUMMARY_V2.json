@@ -1,0 +1,93 @@
+{
+  "schema": "current-head-cli-delivery-v2",
+  "status": "PASS_WITH_RECORDED_V1_PREPARATION_FAILURE",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+  "tree": "ebd80d1ddd2f0b4f5bc0548101ce7910c81252bf",
+  "qualified_build": {
+    "job": "1a2a402b357-d253-14ae1",
+    "exit_code": 0,
+    "cargo_build_invocations": 1,
+    "seconds": 383.69813953,
+    "crate": "codex-cli",
+    "binary": "codex",
+    "profile": "default-dev",
+    "locked": true,
+    "jobs": 2,
+    "new_empty_target": true,
+    "features": [],
+    "source_identity": "source=exact;sha=79744739890e7f8c48455d95602b6e18e09a2fe1;dirty=clean",
+    "elf": {
+      "bytes": 1278520440,
+      "member": "delivery/bin/codex",
+      "path": "/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/bin/codex",
+      "sha256": "373c542857cb4ea5d7b374349fc7d1da2ada08720a106fec23ee3a30c21c53aa"
+    }
+  },
+  "gates": {
+    "job": "1a2a40a4367-d253-14baf",
+    "exit_code": 0,
+    "smoke_passed": 2,
+    "appserver_tests_run": 3,
+    "appserver_tests_passed": 3,
+    "skipped": 0,
+    "retries": 0,
+    "test_threads": 1,
+    "cli_bindings": [
+      "CARGO_BIN_EXE_codex",
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE"
+    ],
+    "test_names": [
+      "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "cold_history_preserves_outcome_ack_without_claiming_relation_admission"
+    ]
+  },
+  "source": {
+    "materialized_tracked_files": 10866,
+    "sparse_absent_files": 7596,
+    "tracked_changes": 0,
+    "manifest_sha256": "9e42e969d6ff5784d09d7a41eb9a9f50591e1340c3738ad6b12f69c829e31c82",
+    "runner_manifest_sha256": "f924929f38790edbb5d496c15600b064ce47ee06ec30c4a99822d756ffeef9ff",
+    "request_sha256": "4103973714071a5505012a5c2b0c7de20165278deaf94db831b22c2437cb18e7"
+  },
+  "complete_archive": {
+    "bytes": 338982283,
+    "path": "/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/CURRENT_HEAD_CLI_EVIDENCE_V2.tar.gz",
+    "sha256": "031be7732663d66223b51d6e4ca2130642a33c28674061fc3efe90b8f326eb7e",
+    "members": 209
+  },
+  "publication_subset": {
+    "bytes": 8486598,
+    "path": "/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/CURRENT_HEAD_CLI_PUBLICATION_WITHOUT_ELF_V2.tar.gz",
+    "sha256": "dd725d5df5742630f643a1227fd721b3d64c21935cb6c6b8c7a59dd2e1140fcc",
+    "members": 213,
+    "manifest": {
+      "bytes": 63284,
+      "path": "/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/PUBLICATION_SUBSET_V2.json",
+      "sha256": "5b59b6ac071324b5d788ae5c441ce94f413bcbb3e5160e522aeac87371f040d7"
+    }
+  },
+  "verification": {
+    "all_29_original_command_stream_receipts_checked": true,
+    "all_original_archive_members_retained_and_hashed": true,
+    "only_original_member_excluded_from_publication": "delivery/bin/codex",
+    "publication_additional_builds": 0,
+    "publication_additional_tests": 0,
+    "publication_additional_native_calls": 0
+  },
+  "history": {
+    "v1_prepare_job": "1a2a3fc02bc-d253-14a31",
+    "v1_prepare_exit": 1,
+    "reason": "checker located rustix fs/time on workspace rather than Agentd cfg(unix); no build/test occurred",
+    "v2_resume_checked_clean_checkout": true
+  },
+  "limits": [
+    "ROG Linux only; not Windows CI qualification",
+    "Three fixed AppServer/owner fixtures; not default product-provider deployment or utility proof",
+    "Cargo.lock pins Matrix 0.20.1; no matrix_sdk compiler artifact was emitted by this codex-cli build",
+    "Build resource floors are admission snapshots, not hard memory/disk limits",
+    "Large ELF and complete archive remain on the authorized ROG task path",
+    "No code edits or final formatter required for this build-only artifact"
+  ]
+}

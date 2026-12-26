@@ -1,0 +1,44 @@
+{
+  "actual_facts": {
+    "model_stage_begins": 0,
+    "native_calls": 0,
+    "original_guard_reason": "unit output ceiling exceeded",
+    "reader_calls": 0
+  },
+  "begin": {
+    "attempt": 1,
+    "binary": {
+      "bytes": 73264664,
+      "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/binary/learn_r1_a2",
+      "sha256": "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e"
+    },
+    "input": {
+      "bytes": 4853,
+      "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/old_reject.json",
+      "sha256": "6d54ce1ee259d2b3b9e29d905658954a381ebc7000da6b2a1337a764035e8371"
+    },
+    "kind": "reject_before_ledger",
+    "maximum_reader_attempts_before_actual_guard_check": 1,
+    "name": "old_reject",
+    "original_deadline_ns": 2306202018218286,
+    "pre_unit_logical_bytes": 134217729,
+    "reader_upper_if_first_failure": 1,
+    "started_ns": 2306022858248858
+  },
+  "process": {
+    "attempt": 1,
+    "child_cpu_seconds": 0.002763,
+    "children_peak_rss_kib_not_additive": 93344,
+    "command": [
+      "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/binary/learn_r1_a2",
+      "--input",
+      "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/old_reject.json",
+      "--input-sha256",
+      "6d54ce1ee259d2b3b9e29d905658954a381ebc7000da6b2a1337a764035e8371"
+    ],
+    "ended_ns": 2306022863334421,
+    "reader_count_before_original_check": null,
+    "returncode": 1,
+    "timed_out": false
+  }
+}

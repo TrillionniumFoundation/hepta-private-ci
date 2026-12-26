@@ -1,0 +1,246 @@
+{
+  "all_registered_arms_evaluated": true,
+  "automatic_retry": false,
+  "bundle": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/full_parameter_bundle_v1",
+  "command": [
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/forward_venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/full_parameter_bundle_v1/full_parameter_inverse/launch_registered.py",
+    "--source-manifest-sha256",
+    "73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f",
+    "--model",
+    "/home/qian-qi/models/116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1__model.safetensors",
+    "--config",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json",
+    "--inputs",
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/full_parameter_inverse_run_v1"
+  ],
+  "complete": true,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "environment": {
+    "actual_runtime_checked_again_by_scientific_entry": true,
+    "bytes": 23822,
+    "runtime": {
+      "cuda": null,
+      "distributions": [
+        [
+          "Jinja2",
+          "3.1.6"
+        ],
+        [
+          "MarkupSafe",
+          "3.0.4"
+        ],
+        [
+          "PyYAML",
+          "6.0.5"
+        ],
+        [
+          "certifi",
+          "2026.11.20"
+        ],
+        [
+          "charset-normalizer",
+          "3.5.3"
+        ],
+        [
+          "filelock",
+          "4.7.0"
+        ],
+        [
+          "fsspec",
+          "2026.9.0"
+        ],
+        [
+          "hf-xet",
+          "1.8.2"
+        ],
+        [
+          "huggingface-hub",
+          "0.36.0"
+        ],
+        [
+          "idna",
+          "3.22"
+        ],
+        [
+          "mpmath",
+          "1.3.0"
+        ],
+        [
+          "networkx",
+          "3.7"
+        ],
+        [
+          "numpy",
+          "2.3.5"
+        ],
+        [
+          "packaging",
+          "26.4"
+        ],
+        [
+          "pip",
+          "25.1.1"
+        ],
+        [
+          "regex",
+          "2026.12.19"
+        ],
+        [
+          "requests",
+          "2.34.2"
+        ],
+        [
+          "safetensors",
+          "0.7.0"
+        ],
+        [
+          "setuptools",
+          "78.1.0"
+        ],
+        [
+          "sympy",
+          "1.14.0"
+        ],
+        [
+          "tokenizers",
+          "0.22.2"
+        ],
+        [
+          "torch",
+          "2.13.0+cpu"
+        ],
+        [
+          "tqdm",
+          "4.70.2"
+        ],
+        [
+          "transformers",
+          "4.57.3"
+        ],
+        [
+          "typing_extensions",
+          "4.16.0"
+        ],
+        [
+          "urllib3",
+          "2.8.1"
+        ]
+      ],
+      "gpt_neox_imported": true,
+      "hip": null,
+      "numpy": "2.3.5",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.13.0+cpu",
+      "torch_threads": 4,
+      "transformers": "4.57.3"
+    },
+    "sha256": "91704c850084225424fa02ca2b9f1679d43badd62dd13f64591fbcc89ae17b59"
+  },
+  "execution": {
+    "aggregate_hard_memory_cap": false,
+    "automatic_retry": false,
+    "cleanup_actions": [],
+    "group_samples": 319,
+    "hard_address_space_limit_bytes_per_process": 8589934592,
+    "last_group_members_before_reap": [
+      {
+        "pid": 2862902,
+        "rss_bytes": 0,
+        "start_ticks": 127341336,
+        "state": "Z"
+      }
+    ],
+    "leader_retained_until_cleanup": true,
+    "owned_process_group_stopped": true,
+    "partial_outputs_preserved": true,
+    "pid": 2862902,
+    "reason": null,
+    "returncode": 0,
+    "sampled_group_rss_peak_bytes": 978505728,
+    "sampled_group_rss_scope": "sum of live member RSS; shared pages may be counted repeatedly",
+    "signal_received": null,
+    "state": "succeeded",
+    "supervisor_cpu_seconds": 3.397028017,
+    "wait4_cpu_system_seconds": 9.571416,
+    "wait4_cpu_user_seconds": 24.000401,
+    "wait4_peak_rss_bytes": 960561152,
+    "wait4_scope": "direct launcher and descendants it waited; not un-waited orphan usage",
+    "wall_seconds": 37.07318006106652
+  },
+  "limits": {
+    "address_space_bytes_per_process": 8589934592,
+    "cleanup_grace_seconds_per_signal": 2.0,
+    "cpu_affinity_count": 4,
+    "cpu_seconds": 3600,
+    "sample_seconds": 0.1,
+    "sampled_group_rss_bytes": 8589934592,
+    "wall_seconds": 900
+  },
+  "output": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/full_parameter_inverse_run_v1",
+  "partial_outputs_preserved": true,
+  "result_bytes": 1338443,
+  "result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+  "schema": "pft.full-parameter-inverse.outer-supervision.v1",
+  "signal_received": null,
+  "source_checked_before_ml_launch": true,
+  "source_files": {
+    "../calibration_forward/PROTOCOL.json": {
+      "bytes": 5586,
+      "sha256": "882d14bc747c2c87a1621510c661e68ec91cc24517bd1d7edfa11d15a9e4086a"
+    },
+    "../calibration_forward/SOURCE_FREEZE.json": {
+      "bytes": 484,
+      "sha256": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d"
+    },
+    "../calibration_forward/calibration_forward.py": {
+      "bytes": 22725,
+      "sha256": "87bbdf7f03dabb21d4a4c9d5af870c2c06da5027cef7e80106c1677aa92f6612"
+    },
+    "../calibration_forward/original_worker/natural_protocol.py": {
+      "bytes": 1251,
+      "sha256": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad"
+    },
+    "../calibration_forward/original_worker/natural_runtime.py": {
+      "bytes": 15233,
+      "sha256": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+    },
+    "PROTOCOL.json": {
+      "bytes": 7373,
+      "sha256": "be4b483efe384abbb07a9c3698aa38b7816aa5ec4e06777fad7682423d29265f"
+    },
+    "full_parameter_probe.py": {
+      "bytes": 14427,
+      "sha256": "7486be5bbf59690e83f27aabc66dbeb6bce87a022083752ede8fc48a2cb22a83"
+    },
+    "inverse_math.py": {
+      "bytes": 9909,
+      "sha256": "0625c242acf8362330483adc72bc03862c760e909e96a50ab76f52fa1828c7eb"
+    },
+    "launch_registered.py": {
+      "bytes": 4696,
+      "sha256": "5612e9a2467d77cd7bc2ff6959d4736c445b3178b1b0af24a7b06c40ad25a7cd"
+    },
+    "parameter_identity.py": {
+      "bytes": 7831,
+      "sha256": "f9101a4de5443b852e964d0147c224cde5905bb13aba4c7b7affab71c24d9244"
+    },
+    "run_full_parameter.py": {
+      "bytes": 10405,
+      "sha256": "cebc9c92899dd8c2df6fbe56c4e3dcb263308a8bf253a0b5c864c1ccc1d1acd0"
+    }
+  },
+  "source_freeze_sha256": "73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f",
+  "supervisor_cpu_seconds": 3.4102855969999997,
+  "supervisor_sha256": "cfe9ab2665204ff7854792c924442dd70e2f9d724e31838f9129ab23f2e60f27",
+  "wall_seconds": 39.53585210093297
+}

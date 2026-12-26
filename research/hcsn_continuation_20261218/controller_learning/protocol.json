@@ -1,0 +1,136 @@
+{
+  "schema": "hcsn-controller-boundary-only-learning-v1",
+  "parent_model": "research/hcsn_continuation_20261218/causal_network",
+  "known": {
+    "profile": {
+      "dt": 0.0625,
+      "refractory": 0.25,
+      "nodes": 128,
+      "cutoff": 4,
+      "mass_tolerance": 1e-8,
+      "max_steps": 32,
+      "array_budget_bytes": 67108864
+    },
+    "physical": [
+      [
+        0.23,
+        0.17,
+        -0.05,
+        0.31
+      ],
+      [
+        0.25,
+        0.19,
+        -0.035,
+        0.29
+      ]
+    ],
+    "input_channels": 2,
+    "velocity": [
+      0.08,
+      0.06
+    ],
+    "anchors": [
+      0.08,
+      0.05
+    ],
+    "scales": [
+      0.2,
+      0.2
+    ],
+    "initial_boundary": [
+      0.08,
+      0.05
+    ]
+  },
+  "teacher_controller": {
+    "boundary_weights": [
+      [
+        0.15,
+        -0.2
+      ],
+      [
+        0.25,
+        -0.1
+      ]
+    ],
+    "flux_weights": [
+      [
+        0.1,
+        0.35
+      ],
+      [
+        -0.3,
+        0.15
+      ]
+    ],
+    "input_weights": [
+      [
+        0.3,
+        -0.2
+      ],
+      [
+        -0.15,
+        0.25
+      ]
+    ],
+    "bias": [
+      0.1,
+      -0.08
+    ]
+  },
+  "training_seed": 20261218,
+  "training_runs": 4,
+  "training_steps": 16,
+  "heldout_seed": 20261223,
+  "heldout_runs": 2,
+  "heldout_steps": 32,
+  "input_bound": 1,
+  "input_distribution": "NumPy SeedSequence(seed).spawn(run_count), each child default_rng.uniform(-1,1,(steps,2)); independent run streams; separate heldout root seed.",
+  "boundary_noise_std": [
+    0,
+    1e-8,
+    0.000001
+  ],
+  "boundary_noise_seed": 20261219,
+  "noise_policy": "One standardized iid Gaussian matrix per training run; common random numbers across amplitudes. Initial boundary remains exact. No smoothing, clipping or atanh clamping.",
+  "inverse_radius": 0.98,
+  "nominal_max_parameter_error": 1e-8,
+  "adam": {
+    "steps": 32,
+    "learning_rate": 0.03,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-8,
+    "loss_scale": 0.01,
+    "initial_std": 0.1,
+    "seeds": [
+      20261220,
+      20261221,
+      20261222
+    ]
+  },
+  "gradient_qualification": {
+    "steps": [
+      0.00001,
+      0.000005
+    ],
+    "absolute_tolerance": 1e-7,
+    "relative_tolerance": 0.00002,
+    "detached_minimum_difference": 1e-8
+  },
+  "fitting_observations": "Both methods receive all 4 observed 17x2 boundary arrays, exact known initial boundary/cold state, known inputs and identical physical parameters. Direct replay never reads the teacher controller or teacher intensity.",
+  "comparison": "Direct inverse-increment least squares versus exactly 32 full-batch Adam boundary-history updates, 3 initial seeds x 3 noise panels. Boundary loss is half mean square boundary error divided by .01^2. Same observations, different fitting objectives; not a matched-accuracy speed guarantee.",
+  "loss_gradient": "Slice the unchanged recorded NetworkTape into one-step tapes, add each local boundary cotangent to complete terminal state, call parent backward, carry returned density/queue/count/boundary bars. No parent-source edits.",
+  "qualification_gate": "Before Adam, all 14 coordinates at first random initial vector and first clean training record are checked at both fixed central-difference steps. Detached messages retain the same value but change gradient. If this fails, report failure and skip Adam without changing gates; direct results retain independent scope.",
+  "controls": [
+    "Algebraic duplicate-input-column rank deficiency with exact null vector.",
+    "Positive/negative out-of-chart increments, nonfinite boundary, wrong known initial boundary all reject.",
+    "Self-recovery from four trajectories generated with first Adam initial vector; report recovery to that vector and external teacher distance before/after. No new semantic task learning."
+  ],
+  "heldout_policy": "Two independent bounded input records of 32 steps at same dt; physical horizon 2 versus training horizon 1. Predictor receives known inputs and complete exact cold state only. No heldout boundary/intensity enters fitting or rollout. Report boundary/intensity RMSE across all 32 steps.",
+  "timing": "Single-thread NumPy CPU. Data generation separate. Direct fit includes replay and solve; Adam fit includes 32 gradient/update batches and final loss evaluation. Post-fit evaluation separate. Timings include dense parent implementations, Python identity/wrapper overhead and unused physical gradients computed by parent backward; not optimal-BP, GPU or algorithmic speed lower bounds.",
+  "counting": "Attempted calls, requested and successfully completed forward cell-steps, completed backward cell-steps and loss evaluations. Failed calls may perform unreturned partial work; all elapsed time and failures retained.",
+  "retention": "One frozen formal run in fresh output directory; retain stencils, observations, fits, Adam traces, raw arrays, sources, rejections and negative outcomes. No seed selection, early stopping, tuning, retries or gate changes after results.",
+  "scope": "Same-model fully observed controller identification with known physics/cold state; not unknown-density recovery, joint physics identification, terminal-label representation learning or broad BP replacement."
+}

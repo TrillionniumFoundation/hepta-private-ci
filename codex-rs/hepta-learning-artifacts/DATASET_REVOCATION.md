@@ -1,5 +1,9 @@
 # Dataset notice to artifact-owner revocation preparation
 
+The ordinary publisher's full-manifest support commitment is handled by the
+separate [publisher-bound revocation candidate](DATASET_REVOCATION_PUBLICATION_V1.md).
+The exact-support helper described below retains its original contract.
+
 This is a bounded ART-1/ART-2 and unlearning-lineage integration sub-slice under
 the existing global plan. It adds no canonical wire variant, source-ledger writer,
 selection service, trusted identity or physical-erasure claim.

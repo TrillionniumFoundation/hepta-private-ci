@@ -1,0 +1,16 @@
+--- v81/weight_tensor_cohort3072_v1.rs
++++ v83/weight_tensor_cohort3072_v1.rs
+@@ -27,8 +27,12 @@
+         bail!("cohort3072 requires a validated safetensors descriptor");
+     }
+     let tensor = &report["result"]["tensor"];
++    // The admitted descriptor uses canonical decimal strings so dimensions
++    // remain exact above JavaScript's integer range. Match that versioned
++    // representation exactly; do not coerce numbers or parse loose strings.
++    let descriptor_shape: Vec<String> = expected_shape.iter().map(u64::to_string).collect();
+     if tensor["name"] != tensor_name || tensor["dtype"] != "F32"
+-        || tensor["shape"] != serde_json::to_value(expected_shape)?
++        || tensor["shape"] != serde_json::to_value(descriptor_shape)?
+         || tensor["storage_length_verified"] != true
+     {
+         bail!("cohort3072 tensor name, F32 dtype, exact shape or storage admission differs");

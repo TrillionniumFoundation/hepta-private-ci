@@ -1,0 +1,44 @@
+{
+  "schema": "pft.direct-nll.next64.independent-review-execution.v1",
+  "status": "completed_once",
+  "verifier_execution_count": 1,
+  "exit_code": 0,
+  "verifier_sha256": "723b8a7bec27913c10961c5f93d1a1b3c2907e5a228a6c32fdfaa9e949847031",
+  "sealed_manifest_sha256": "c8cb49225baf23b0f8a58734756fd87d168a0301a8d6f467590639cde46bb414",
+  "public_artifacts_sha256": "60c5009aa25808d7c8de3ef6c35dbadd635d5a81e967b8afb693613715e972d5",
+  "private_original_receipt_sha256": "59254e0a78e8becad94cae1eabe827414c7d48de09b90170e33ceac0ff29fb8a",
+  "private_receipt_handling": "Private original receipt was copied only into an isolated private review view outside the Git checkout. Public payloads were copied byte-for-byte after size and SHA checks. No private receipt is included in public actual artifacts.",
+  "review": {
+    "path": "REVIEW.json",
+    "bytes": 331954,
+    "sha256": "cbfd3376607d28e964211bf00232ea52e9347ea1e194416087bca86eaac63b55"
+  },
+  "verification_passed": true,
+  "check_count": 1597,
+  "all_panel_metrics_recomputed": true,
+  "execution_complete": true,
+  "primary_scientific_success": false,
+  "failed_gates": {
+    "direct_nll": [
+      "protection",
+      "next64"
+    ],
+    "design951": [
+      "exposed64",
+      "next64"
+    ]
+  },
+  "public_payload_file_count": 5,
+  "public_payload_bytes": 775452,
+  "verification_internal_wall_seconds": 0.12070054200012237,
+  "process_wall_seconds": 0.569282488,
+  "model_calls": 0,
+  "candidate_fits": 0,
+  "retokenizations": 0,
+  "automatic_retries": 0,
+  "gate_changes": 0,
+  "notes": [
+    "The 1597 checks include private/public projection equality checks; public-only replay can have a different generated check count.",
+    "Execution completion and evidence verification do not imply scientific success."
+  ]
+}

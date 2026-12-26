@@ -1,0 +1,99 @@
+--- original_v2/run_lp.py
++++ joint_v1/run_lp.py
+@@ -15,16 +15,19 @@
+ from collections import defaultdict
+ from fractions import Fraction as F
+ 
+-KEY="wsp601614-six-root-Q147-single-lp-20261221-v2"
++KEY="wsp601614-six-root-Q147-joint-robust-lp-20261221-v1"
+ MIB=1048576
+ ORDER=("shared_rows","shared_q147_codec","load_shared_problem","rational_f32",
+        "exact_f32_round","directed_outer_box","compile_action_rows","single_lp",
+-       "freeze_lp_candidate","exact_shared_final","bind_lp_inputs")
++       "freeze_lp_candidate","exact_shared_final","bind_lp_inputs",
++       "joint_robust_rows","joint_single_lp")
+ LIMITS={"states":1569,"comparison_rows":7845,"coefficient_copies":768810,
+  "solver_calls":1,"solver_iterations":1000,"solver_seconds":20,
+  "candidate_checkpoints":1,"candidate_RN32_coordinates":147,
+  "domain_directed_endpoints":294,"old_original_checks":46686,
+  "old_exact_Q_terms":1290170,"new_exact_Q_terms":768810,
++ "joint_comparison_rows":18251,"joint_dense_words":1935255,
++ "joint_reserve_terms":1510082,"joint_reserve_row_bytes":2048,
+  "child_CPU_soft":45,"child_CPU_hard":46,"child_wall_seconds":60,
+  "worker_alarm_seconds":58,"cooperative_CPU_seconds":42,"AS_bytes":1073741824,
+  "raw_output_bytes":67108864,"single_output_bytes":1048576,"output_files":2048,
+@@ -87,7 +90,7 @@
+     protocol_path=Path(sys.argv[1]);protocol_raw=protocol_path.read_bytes()
+     need(len(protocol_raw)<=MIB and pin(protocol_raw)["sha256"]==sys.argv[2],"protocol whole bytes")
+     protocol=json.loads(protocol_raw)
+-    need(protocol["schema"]=="six-root-Q147-single-lp-protocol-v1" and protocol["key"]==KEY
++    need(protocol["schema"]=="six-root-Q147-joint-robust-lp-protocol-v1" and protocol["key"]==KEY
+          and protocol["limits"]==LIMITS,"fixed problem and literal limits")
+     output=Path(sys.argv[3])
+     need(output.is_absolute() and output.resolve()==output and output.is_dir()
+@@ -154,6 +157,13 @@
+         np,linprog=run_stage("runtime_before_model_inputs",qualify_runtime)
+         runtime_qualified=True
+         allowed=[x["path"] for x in task_items]+[str(protocol_path)]
++        current_maps=os.path.realpath("/proc/self/maps")
++        need(current_maps=="/proc/%d/maps"%os.getpid(),"current PID maps alias only")
++        allowed.append(current_maps)
++        store.json("PROC_MAPS_CALLER_BINDING.json",{
++            "literal_path":"/proc/self/maps","canonical_current_process_path":current_maps,
++            "current_PID_equality_checked":True,"arbitrary_proc_directory_allowed":False,
++            "original_lp_runtime_source_unchanged":True})
+         denied=runtime.install_audit(allowed,output,runtime_inventory["files"])
+         packets={name:runtime.read_bound(item) for name,item in protocol["inputs"].items()}
+         bound=run_stage("source_and_saved_support_binding",
+@@ -228,14 +238,38 @@
+         store.json("NEW_COMPARISON_ASSEMBLY.json",{"counts":assembly,
+             "constant_failures":[{"state":x.state_identity,"target":x.target,
+              "opponent":x.opponent,"rhs_dyadic":dyadic(x.rhs),"strict":x.strict}
+-              for x in constant_failures],"new_matrix_has_no_old_46686_constraints":True})
++              for x in constant_failures],"joint_LP_includes_all_original_active_constraints":True})
+         if constant_failures:
+             report["status"]="FIXED_TERMINAL_CONSTANT_REJECTION_BEFORE_SOLVER"
+             report["stored_exact_gates_passed"]=False
+         else:
+-            endpoint=run_stage("single_highs_ds_and_original_return_retention",
+-                lambda:modules["single_lp"].solve_once(np,linprog,rows,domain,store.raw,
+-                                                     store.json,poll,count))
++            radius_pages=new_rows("RN32_COORDINATE_CUSHIONS",1024)
++            reserve_pages=new_rows("JOINT_ROBUST_ROWS",LIMITS["joint_reserve_row_bytes"])
++            joint_rows,radii=run_stage("joint_old_and_new_exact_RN32_cushions",
++                lambda:modules["joint_robust_rows"].compile_joint_rows(
++                    compiled,rows,domain,radius_pages.append,reserve_pages.append,poll,count))
++            store.json("RN32_COORDINATE_CUSHIONS_INDEX.json",radius_pages.finish())
++            store.json("JOINT_ROBUST_ROWS_INDEX.json",reserve_pages.finish())
++            need(len(joint_rows)==LIMITS["joint_comparison_rows"]
++                 and count["old_dense_coefficient_words_scanned"]==LIMITS["joint_dense_words"]
++                 and count["old_original_reserve_products"]+
++                     count["new_root_reserve_products"]<=LIMITS["joint_reserve_terms"],
++                 "complete fixed joint row accounting")
++            report["joint_assembly_counts"]={k:count[k] for k in (
++                "coordinate_RN32_cushions","joint_rows_constructed",
++                "old_dense_coefficient_words_scanned","old_nonzero_coefficients_lifted",
++                "old_original_reserve_products","new_root_reserve_products",
++                "exact_rhs_plus_reserve_additions","RHS_nearest_F64_seeds",
++                "RHS_upward_corrections","RHS_nextafter_calls","RHS_F64_exact_lifts",
++                "RHS_directed_enclosure_checks")}
++            store.json("JOINT_ASSEMBLY_RESULT.json",{
++                "counts":report["joint_assembly_counts"],
++                "old_original_margins_unchanged":True,"new_strict_tau_rows":2506,
++                "RN32_reserve_on_all_old_new_rows":True,
++                "HiGHS_status_is_exact_reserve_premise":False})
++            endpoint=run_stage("single_joint_highs_ds_and_original_return_retention",
++                lambda:modules["joint_single_lp"].solve_once(np,linprog,joint_rows,domain,
++                                                            store.raw,store.json,poll,count))
+             if endpoint is None:
+                 report["status"]="NO_FINITE_COMPLETE_SOLE_LP_ENDPOINT"
+                 report["stored_exact_gates_passed"]=False
+@@ -323,7 +357,7 @@
+             "runtime_byte_hashing_in_total_CPU":True,"no_cost_reset_or_retry":True},terminal=True)
+         index=store.json("OUTPUT_INDEX.json",{"files":[dict(v) for v in store.records.values()],
+                 "poisoned":store.poisoned,"self_and_RESULT_and_ENTRY_excluded":True},terminal=True)
+-        result={"schema":"six-root-Q147-single-lp-result-v1","key":KEY,
++        result={"schema":"six-root-Q147-joint-robust-lp-result-v1","key":KEY,
+             "scientific_completed":bool(completed),"errors":errors,"denied_events":denied,
+             "output_poisoned":store.poisoned,"output_index":index,
+             "counts":dict(count),"report":report,"limits":LIMITS,

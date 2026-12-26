@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.discounted-tail.protocol.v1",
+  "status": "frozen before first qualification; independent static review required",
+  "scope": "h=0/1/2 exact tail adapter over the frozen finite planner; no general infinite planner, estimator, native or owner execution",
+  "discounts": [
+    "0",
+    "1/2",
+    "9/10",
+    "99/100"
+  ],
+  "costs": [
+    "0",
+    "41943/4194304",
+    "1"
+  ],
+  "masses": [
+    "1",
+    "1/17",
+    "1/1152921504606846976"
+  ],
+  "horizons": [
+    0,
+    1,
+    2
+  ],
+  "expansion_budgets": [
+    0,
+    1,
+    2,
+    4,
+    13
+  ],
+  "fixtures": [
+    "aligned_zero",
+    "opposite_pair",
+    "empty_actual",
+    "hidden_pair_mixture"
+  ],
+  "oracle": {
+    "state_counts": [
+      2,
+      3,
+      2,
+      4
+    ],
+    "policies_per_fixture": [
+      9,
+      27,
+      9,
+      81
+    ],
+    "cases": 48,
+    "total_stationary_policies": 1512,
+    "method": "Independent literal actual-memory transition/loss; finite functional-graph exact policy evaluation and per-state Bellman equality.",
+    "information": "Static hidden ideal belief, fixed visible (0,payload), HOLD ideal event forever. Evaluation cost is not policy-visible."
+  },
+  "groups": {
+    "prefix": {
+      "count": 2160,
+      "epsilon": "0",
+      "order": [
+        "fixture",
+        "discount",
+        "cost",
+        "horizon",
+        "mass",
+        "expansions"
+      ]
+    },
+    "epsilon": {
+      "count": 432,
+      "epsilon": "1",
+      "expansions": 13
+    },
+    "zero": {
+      "count": 36,
+      "fixture": 0,
+      "mass": "0",
+      "expansions": 13
+    },
+    "storage": {
+      "count": 12,
+      "fixture": 3,
+      "discount": "1/2",
+      "cost": "1",
+      "horizon": 2,
+      "masses": [
+        "1",
+        "1/17",
+        "1/1152921504606846976"
+      ],
+      "nodes": [
+        1,
+        2,
+        4,
+        12
+      ],
+      "expansions": 13
+    },
+    "boundary": {
+      "count": 1,
+      "fixture": 0,
+      "discount": "1/2",
+      "cost": "41943/4194304",
+      "horizon": 2,
+      "mass": "1",
+      "expansions": 0,
+      "max_work": 64,
+      "expected_finite_work": 9,
+      "expected_total_work": 44
+    },
+    "telescope": {
+      "count": 48,
+      "fixture": 0,
+      "action": "WRITE",
+      "discounts": [
+        "0",
+        "1/2",
+        "9/10",
+        "99/100"
+      ],
+      "costs": [
+        "0",
+        "41943/4194304",
+        "1"
+      ],
+      "lengths": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "one_step_regret": "2*cost/5",
+      "recurring_regret": "2*cost/(5*(1-discount))"
+    }
+  },
+  "budgets": {
+    "max_work": 1000000,
+    "max_nodes": 100000,
+    "post_reserve": 40,
+    "post_usage_max": 20,
+    "checked_bits": 4096,
+    "scope": "Logical plan counters only; oracle, qualification checks, serialization, hashing, validation constructors and Python/Fraction internals are not CPU/wall/RAM bounds."
+  },
+  "mathematical_contract": {
+    "horizon": "h future stages plus current",
+    "stage_floor": "2*cost/5",
+    "stage_cap": "4/5+cost",
+    "raw_mass": "Child moments retain root-prefix mass; no extra branch-probability factor.",
+    "tie": "earlier competitor requires strict <; later competitor permits <=",
+    "unresolved": "action=None. Both candidate regret fields are conditional diagnostics, not an issued action or an actual policy guarantee.",
+    "recurring": "Same correct model and a uniform certificate at every actual committed state required; model drift and owner rejection are outside this theorem."
+  },
+  "expected_completed_counts": {
+    "oracle_cases": 48,
+    "stationary_policies": 1512,
+    "legal_cases": 2641,
+    "prefix_cases": 2160,
+    "epsilon_cases": 432,
+    "zero_cases": 36,
+    "storage_cases": 12,
+    "boundary_cases": 1,
+    "positive_cases": 2605,
+    "cost_containments": 7815,
+    "prefix_comparisons": 1728,
+    "mass_comparisons": 1440,
+    "horizon_comparisons": 288,
+    "telescope_cases": 48,
+    "rejection_cases": 15,
+    "record_rows": 2752
+  },
+  "rejection_names": [
+    "gamma_one",
+    "gamma_one_zero_cost",
+    "gamma_one_zero_mass",
+    "gamma_float",
+    "gamma_negative",
+    "horizon_boolean",
+    "horizon_above_two",
+    "epsilon_float",
+    "epsilon_above_one",
+    "negative_mass",
+    "work_zero",
+    "work_boolean",
+    "work_one",
+    "work_fifty_reserve",
+    "derived_power_bits"
+  ],
+  "source_files": [
+    "discounted_tail.py",
+    "qualification_cases.py",
+    "qualify.py",
+    "PROTOCOL.json",
+    "THEORY_ZH.md",
+    "REFERENCE_PINS.json"
+  ],
+  "outputs": [
+    "START.json",
+    "PROTOCOL_AT_START.json",
+    "SOURCE_MANIFEST_AT_START.json",
+    "SOURCE_AT_START.json",
+    "REFERENCES_AT_START.json",
+    "SOURCE_AT_END.json",
+    "REFERENCES_AT_END.json",
+    "CASE_RECORDS.jsonl.gz",
+    "RESULT.json"
+  ],
+  "failure_policy": "Fresh output directory only. Retain ordinary failures and partial records; no automatic retry, budget increase, fixture tuning or silent approximation.",
+  "run_command": "python3 qualify.py --output NEW_DIRECTORY",
+  "qualification_executions": 0,
+  "new_D_E_reads": 0,
+  "new_training": 0,
+  "native_calls": 0,
+  "owner_calls": 0,
+  "speedup_claim": false
+}
+

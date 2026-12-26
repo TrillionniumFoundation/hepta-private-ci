@@ -1,0 +1,73 @@
+{
+  "schema": "pft.dense-actual.independent-readback.process-receipt.0bf8.v1",
+  "execution_status": "launch_unknown",
+  "scientific_verification_status": "not_yet_observed",
+  "unique_operation_key": "pft-0bf8-dense-independent-readback-v1",
+  "job_id": "1a29b3df2f5-d253-6d32",
+  "request_digest": "21b814843968467d990663d70a059cba035b18ec939b0ce601a4fedafe677877",
+  "requested_resources": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "execution_count_confirmed": null,
+  "new_operation_key_retries": 0,
+  "original_experiment_modified": false,
+  "output_directory_create_only": true,
+  "source_lines": 412,
+  "launch": {
+    "automatic_retry": false,
+    "job_id": "1a29b3df2f5-d253-6d32",
+    "outcome": "unknown",
+    "reconcile_via": "process_status",
+    "state": "launch_unknown",
+    "status_authoritative": false
+  },
+  "followup_observations": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "direct SSH original deadline expired; no automatic retry"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nControlSocket <operator-mac-home>/.ssh/hr7248-rog-ts-ce7404014b50106f002a42df875b7baf3f52b6ce already exists, disabling multiplexing\r\nFileNotFoundError: [Errno 2] No such file or directory: 'pft-0bf8-dense-readback-v1'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "direct SSH original deadline expired; no automatic retry"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "recovery": "Query this original durable job only. Do not claim a completed model experiment or successful independent readback from a launch_unknown response.",
+  "source_sha256": "02aecb6bbf1c916f94b9aa49a4ccaf78b6b10562682b4be58e8d95078580c88a"
+}

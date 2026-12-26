@@ -1,0 +1,23 @@
+--- retained/planning_contracts.py
++++ proposed/planning_contracts.py
+@@ -111,12 +111,13 @@
+     def lift_f32(self, word: int) -> int: ...
+ 
+ 
+-def admit_real_saved_inputs(*_args, **_kwargs):
+-    """Reserved production seam; the old Q56-only binder does not qualify this.
++def admit_real_saved_inputs(protocol, check_budget, retain_json, progress):
++    """Source-only bound-factory revision; no installed production admission.
+ 
+-    A future source closure must verify full 563a gzip, all4324 model words,
+-    the original 147-record geometry, H/body lineage, both action-set exports,
+-    original floors/laws/masks, and the new backend/profile. Do not replace
+-    this failure with a caller-provided Boolean or digest-only acceptance.
++    This explicit call verifies the entire original-artifact chain and writes
++    its full receipt before returning a problem. It accepts no caller Boolean
++    or asserted digest in place of the actual fixed source and data files.
++    The original NotImplemented version is retained separately and unchanged.
+     """
+-    raise NotImplementedError("SOURCE_ONLY: complete all147 admission not installed")
++    from all147_admission import admit_real_saved_inputs as bound_factory
++    return bound_factory(protocol, check_budget, retain_json, progress)

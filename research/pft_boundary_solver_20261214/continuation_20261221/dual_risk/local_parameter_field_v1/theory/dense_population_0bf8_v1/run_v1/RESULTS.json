@@ -1,0 +1,353 @@
+{
+  "artifacts": {
+    "ACTIVE.npy": {
+      "bytes": 178031,
+      "sha256": "f7a302376ba6b7a01d4cb53eeb20d41749a672177069e79ac6844339c048c364"
+    },
+    "DISTANCES2.npy": {
+      "bytes": 1423352,
+      "sha256": "bf701649ab634ef6cebf2b274669937800a774f27d311d8cd7f77510e8879e43"
+    },
+    "GAIN.npy": {
+      "bytes": 1423352,
+      "sha256": "5a38df777bb018b37a8c60d53f7889a0e1892c1915dcae7166f50361a77d908d"
+    },
+    "GATES.npy": {
+      "bytes": 1423352,
+      "sha256": "d0255c619419c3df3f854bc17f4038b1cd9bf40c79ff6d64bc861a1e4cb83b78"
+    },
+    "HIDDEN.npy": {
+      "bytes": 2760320,
+      "sha256": "322bd25b89ed8de97d3f08fb080dad926cd9335fb42568d3ba6d2d77ba72f341"
+    },
+    "POSITIONS_LABELS.npz": {
+      "bytes": 86772,
+      "sha256": "fa84fea43a16f501ac08b9d60551f540e36b71bb9028cf6af1d466571d7736c0"
+    },
+    "ROUTES_AFTER.json": {
+      "bytes": 68253,
+      "sha256": "3dbecc4dd83a2ddd232dd84799604405dd2cb3c74825e16f66679c46d8612a3b"
+    },
+    "ROUTES_BEFORE.json": {
+      "bytes": 68253,
+      "sha256": "3dbecc4dd83a2ddd232dd84799604405dd2cb3c74825e16f66679c46d8612a3b"
+    },
+    "ROWS.jsonl": {
+      "bytes": 4874974,
+      "sha256": "ae380095001ae46586ceaeb45c15a83b12047a6a3c2950b8feaa77d9d46a4069"
+    },
+    "RUNNING.json": {
+      "bytes": 593,
+      "sha256": "1aaea1432a3322f9af592f97d93bd879d28e279a221c271f81f9f237a2a16a9d"
+    },
+    "SAMPLES.json": {
+      "bytes": 63736,
+      "sha256": "ec388ed911b6c380bcbfba6f6926c342da7d81991ed1c237cd53277a6c2fb0e0"
+    }
+  },
+  "automatic_retries": 0,
+  "backbone_state_before": "d5888a336f2ff423759638142b95c71b3e44218644cd0a375fe8cd78abc01877",
+  "candidate_fits": 0,
+  "checks": {
+    "exact_field_counts": true,
+    "exact_integer_design": true,
+    "exact_model_counts": true,
+    "exact_sampling_counts": true,
+    "field_unchanged": true,
+    "finalization_complete": true,
+    "frozen_files_unchanged": true,
+    "model_loaded_and_snapshotted": true,
+    "output_budget": true,
+    "parent_unchanged": true,
+    "previous_n_insufficient": true,
+    "routes_and_gradients_unchanged": true,
+    "saved_rows_complete": true
+  },
+  "completed": true,
+  "completed_draws": 5391,
+  "cpu_seconds": 83.771663802,
+  "delivery_acceptance_requires": "Matching COMPLETION.json, external exit 0, complete artifacts; this RESULTS flag alone is provisional.",
+  "failure": null,
+  "field_after": {
+    "centers": {
+      "dtype": "float64",
+      "sha256": "77b0eed1e3c415e585682c3e3c9b79ef6a4dff41f09b138621a350fb4cb196e5",
+      "shape": [
+        33,
+        128
+      ],
+      "writeable": false
+    },
+    "coefficients": {
+      "dtype": "float64",
+      "sha256": "c1eb003c71960bb5da58512f1a02819f5f01017935ba2505a4f0e4ae451e37c9",
+      "shape": [
+        33,
+        50304
+      ],
+      "writeable": false
+    },
+    "norms2": {
+      "dtype": "float64",
+      "sha256": "09007c69126c934318788a17b5f48d6971232d93ccd22c9b8fa8277b7a81197b",
+      "shape": [
+        33
+      ],
+      "writeable": false
+    },
+    "radii2": {
+      "dtype": "float64",
+      "sha256": "069dde410d03a2f13fe51dd3b42501fafc55d5c21d76a591ec70c7cd8379066a",
+      "shape": [
+        33
+      ],
+      "writeable": false
+    }
+  },
+  "field_before": {
+    "centers": {
+      "dtype": "float64",
+      "sha256": "77b0eed1e3c415e585682c3e3c9b79ef6a4dff41f09b138621a350fb4cb196e5",
+      "shape": [
+        33,
+        128
+      ],
+      "writeable": false
+    },
+    "coefficients": {
+      "dtype": "float64",
+      "sha256": "c1eb003c71960bb5da58512f1a02819f5f01017935ba2505a4f0e4ae451e37c9",
+      "shape": [
+        33,
+        50304
+      ],
+      "writeable": false
+    },
+    "norms2": {
+      "dtype": "float64",
+      "sha256": "09007c69126c934318788a17b5f48d6971232d93ccd22c9b8fa8277b7a81197b",
+      "shape": [
+        33
+      ],
+      "writeable": false
+    },
+    "radii2": {
+      "dtype": "float64",
+      "sha256": "069dde410d03a2f13fe51dd3b42501fafc55d5c21d76a591ec70c7cd8379066a",
+      "shape": [
+        33
+      ],
+      "writeable": false
+    }
+  },
+  "field_cost": {
+    "calls_completed": 5391,
+    "calls_started": 5391,
+    "cpu_seconds": 1.1320449000003552,
+    "failed_calls": 0,
+    "rows_completed": 5391,
+    "rows_started": 5391,
+    "scope": "Includes all gate distances, dot products, correction and writes, including failed calls; zero activation is not zero computation",
+    "wall_seconds": 0.5650277736131102
+  },
+  "finalization_errors": [],
+  "frozen_files_after": {
+    "bound_manifest": "a0171a405b8594ed6464df65bad26004c03fb861ed95bc043974084801e111fe",
+    "bound_result": "33a43e7c7cdbf4dfd563072bc6a7c105657410f05fa66c828d5f3f9e502d3e20",
+    "bound_source/PROOF_ZH.md": "8ab551733d72bce8aad1c47d8c6cbe90edbb03c7dbd38fc90b02fb3b32312a1c",
+    "bound_source/PROTOCOL.json": "140fa4454e1483746bfba04e23a499f62c574a35f5f710772084e078bbd33f02",
+    "bound_source/check_bound.py": "c407192e44c6b1ccb74d203b11ffddc8fb958e2ab672f1c9229ee48189f918b6",
+    "bound_source/dense_field.py": "6965aeded342c8873d676bd30dc8824f30ccce8c7bec34fd4771ebcdeabf1ab0",
+    "bound_source/prepare_checks.py": "ec340685f4726d1d021554e231aec04a434856c8c257da38dd4c19e16d343456",
+    "candidate/CANDIDATES.npz": "e6d46c38ec0a88f7f6240236b22f835b1ca46bf47fb6c852d24160758e4e2429",
+    "candidate/RESULTS.json": "f905a194c48b4695737f08a0361b55caa02833f93e6350a3f9c11e101701afc2",
+    "candidate_array_file": "e6d46c38ec0a88f7f6240236b22f835b1ca46bf47fb6c852d24160758e4e2429",
+    "candidate_result": "f905a194c48b4695737f08a0361b55caa02833f93e6350a3f9c11e101701afc2",
+    "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "dense_source": "6965aeded342c8873d676bd30dc8824f30ccce8c7bec34fd4771ebcdeabf1ab0",
+    "head_bound": "9e5ec640c6ecf5c6f67d639b3661b25c2f93ed260a102315454875af49a7f9a4",
+    "input/local_parameter_field_v1/cloud_fit_v1/run_v1/FIELD.npz": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "input/local_parameter_field_v1/theory/dense_field_amplitude_v1/SOURCE_MANIFEST.json": "a0171a405b8594ed6464df65bad26004c03fb861ed95bc043974084801e111fe",
+    "input/local_parameter_field_v1/theory/dense_field_amplitude_v1/run_v1/RESULTS.json": "33a43e7c7cdbf4dfd563072bc6a7c105657410f05fa66c828d5f3f9e502d3e20",
+    "input/local_parameter_field_v1/theory/fitted_neighborhood_v1/HEAD_NORM_BOUNDS_V2.json": "9e5ec640c6ecf5c6f67d639b3661b25c2f93ed260a102315454875af49a7f9a4",
+    "manifest": "dbf3e928ec913b2a701e2bf8da477c231c0fc32cae3a35d1bd46dda5a450e641",
+    "model/config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+    "model/generation_config.json": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+    "model/model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "model/special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+    "model/tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+    "model/tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809",
+    "profile": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76",
+    "source/fresh64/RUNTIME_PROFILE.json": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76",
+    "source/fresh64/evidence.py": "fd763c9b1579130461dd55d111d02ef28b9485eb58710b7877a611a16116950d",
+    "source/fresh64/runtime.py": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618",
+    "source/local_parameter_field_v1/actual_v1/observations.py": "83e8226871c24ffcaf51a02e1e6aa7662d74c58768bcc8bda070e9a6122a2f11",
+    "source/local_parameter_field_v1/theory/dense_field_amplitude_v1/dense_field.py": "6965aeded342c8873d676bd30dc8824f30ccce8c7bec34fd4771ebcdeabf1ab0",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/DESIGN_ZH.md": "fb53ff44277e5ed7408d77136c795132f8989f0c1b2cf0ec04e2f5570ad3f2f5",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/INDEPENDENT_SAVED_HIDDEN_METHOD_ZH.md": "293bdde113888eff6e22cc555c02b2e6c5a8784edb2b3d6842b82ed46af3c72c",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/INDEPENDENT_SOURCE_REVIEW_ZH.md": "1fa01e91d451641b13e1fb1c98ac581277218bb7a0ea1c58c7ea0a85d8532b27",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/PROTOCOL.json": "5c8326719c88cbab3bb0853bd579cf77bc3d2e2a8aca7e3990223adc4130a47a",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/run.py": "fe1d16b5d138ceb880c48fba2482303246ad100b7429328db09a47b1d12da935",
+    "support_bank": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c"
+  },
+  "frozen_files_before": {
+    "bound_manifest": "a0171a405b8594ed6464df65bad26004c03fb861ed95bc043974084801e111fe",
+    "bound_result": "33a43e7c7cdbf4dfd563072bc6a7c105657410f05fa66c828d5f3f9e502d3e20",
+    "bound_source/PROOF_ZH.md": "8ab551733d72bce8aad1c47d8c6cbe90edbb03c7dbd38fc90b02fb3b32312a1c",
+    "bound_source/PROTOCOL.json": "140fa4454e1483746bfba04e23a499f62c574a35f5f710772084e078bbd33f02",
+    "bound_source/check_bound.py": "c407192e44c6b1ccb74d203b11ffddc8fb958e2ab672f1c9229ee48189f918b6",
+    "bound_source/dense_field.py": "6965aeded342c8873d676bd30dc8824f30ccce8c7bec34fd4771ebcdeabf1ab0",
+    "bound_source/prepare_checks.py": "ec340685f4726d1d021554e231aec04a434856c8c257da38dd4c19e16d343456",
+    "candidate/CANDIDATES.npz": "e6d46c38ec0a88f7f6240236b22f835b1ca46bf47fb6c852d24160758e4e2429",
+    "candidate/RESULTS.json": "f905a194c48b4695737f08a0361b55caa02833f93e6350a3f9c11e101701afc2",
+    "candidate_array_file": "e6d46c38ec0a88f7f6240236b22f835b1ca46bf47fb6c852d24160758e4e2429",
+    "candidate_result": "f905a194c48b4695737f08a0361b55caa02833f93e6350a3f9c11e101701afc2",
+    "corpus": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "dense_source": "6965aeded342c8873d676bd30dc8824f30ccce8c7bec34fd4771ebcdeabf1ab0",
+    "head_bound": "9e5ec640c6ecf5c6f67d639b3661b25c2f93ed260a102315454875af49a7f9a4",
+    "input/local_parameter_field_v1/cloud_fit_v1/run_v1/FIELD.npz": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "input/local_parameter_field_v1/theory/dense_field_amplitude_v1/SOURCE_MANIFEST.json": "a0171a405b8594ed6464df65bad26004c03fb861ed95bc043974084801e111fe",
+    "input/local_parameter_field_v1/theory/dense_field_amplitude_v1/run_v1/RESULTS.json": "33a43e7c7cdbf4dfd563072bc6a7c105657410f05fa66c828d5f3f9e502d3e20",
+    "input/local_parameter_field_v1/theory/fitted_neighborhood_v1/HEAD_NORM_BOUNDS_V2.json": "9e5ec640c6ecf5c6f67d639b3661b25c2f93ed260a102315454875af49a7f9a4",
+    "manifest": "dbf3e928ec913b2a701e2bf8da477c231c0fc32cae3a35d1bd46dda5a450e641",
+    "model/config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+    "model/generation_config.json": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+    "model/model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "model/special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+    "model/tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+    "model/tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809",
+    "profile": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76",
+    "source/fresh64/RUNTIME_PROFILE.json": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76",
+    "source/fresh64/evidence.py": "fd763c9b1579130461dd55d111d02ef28b9485eb58710b7877a611a16116950d",
+    "source/fresh64/runtime.py": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618",
+    "source/local_parameter_field_v1/actual_v1/observations.py": "83e8226871c24ffcaf51a02e1e6aa7662d74c58768bcc8bda070e9a6122a2f11",
+    "source/local_parameter_field_v1/theory/dense_field_amplitude_v1/dense_field.py": "6965aeded342c8873d676bd30dc8824f30ccce8c7bec34fd4771ebcdeabf1ab0",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/DESIGN_ZH.md": "fb53ff44277e5ed7408d77136c795132f8989f0c1b2cf0ec04e2f5570ad3f2f5",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/INDEPENDENT_SAVED_HIDDEN_METHOD_ZH.md": "293bdde113888eff6e22cc555c02b2e6c5a8784edb2b3d6842b82ed46af3c72c",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/INDEPENDENT_SOURCE_REVIEW_ZH.md": "1fa01e91d451641b13e1fb1c98ac581277218bb7a0ea1c58c7ea0a85d8532b27",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/PROTOCOL.json": "5c8326719c88cbab3bb0853bd579cf77bc3d2e2a8aca7e3990223adc4130a47a",
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/run.py": "fe1d16b5d138ceb880c48fba2482303246ad100b7429328db09a47b1d12da935",
+    "support_bank": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c"
+  },
+  "frozen_files_unchanged": {
+    "bound_manifest": true,
+    "bound_result": true,
+    "bound_source/PROOF_ZH.md": true,
+    "bound_source/PROTOCOL.json": true,
+    "bound_source/check_bound.py": true,
+    "bound_source/dense_field.py": true,
+    "bound_source/prepare_checks.py": true,
+    "candidate/CANDIDATES.npz": true,
+    "candidate/RESULTS.json": true,
+    "candidate_array_file": true,
+    "candidate_result": true,
+    "corpus": true,
+    "dense_source": true,
+    "head_bound": true,
+    "input/local_parameter_field_v1/cloud_fit_v1/run_v1/FIELD.npz": true,
+    "input/local_parameter_field_v1/theory/dense_field_amplitude_v1/SOURCE_MANIFEST.json": true,
+    "input/local_parameter_field_v1/theory/dense_field_amplitude_v1/run_v1/RESULTS.json": true,
+    "input/local_parameter_field_v1/theory/fitted_neighborhood_v1/HEAD_NORM_BOUNDS_V2.json": true,
+    "manifest": true,
+    "model/config.json": true,
+    "model/generation_config.json": true,
+    "model/model.safetensors": true,
+    "model/special_tokens_map.json": true,
+    "model/tokenizer.json": true,
+    "model/tokenizer_config.json": true,
+    "profile": true,
+    "source/fresh64/RUNTIME_PROFILE.json": true,
+    "source/fresh64/evidence.py": true,
+    "source/fresh64/runtime.py": true,
+    "source/local_parameter_field_v1/actual_v1/observations.py": true,
+    "source/local_parameter_field_v1/theory/dense_field_amplitude_v1/dense_field.py": true,
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/DESIGN_ZH.md": true,
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/INDEPENDENT_SAVED_HIDDEN_METHOD_ZH.md": true,
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/INDEPENDENT_SOURCE_REVIEW_ZH.md": true,
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/PROTOCOL.json": true,
+    "source/local_parameter_field_v1/theory/dense_population_0bf8_v1/run.py": true,
+    "support_bank": true
+  },
+  "gradient_calls": 0,
+  "head_before": {
+    "dtype": "float32",
+    "sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+    "shape": [
+      50304,
+      128
+    ]
+  },
+  "inference": {
+    "absolute_expected_nll_change_upper": "1/100",
+    "candidate_refit_or_promotion": false,
+    "conditional_confidence": "19/20",
+    "gate_passed": true,
+    "global_familywise_confidence_claim": false,
+    "scope": "Frozen finite Shakespeare token-position distribution; conditional arithmetic and IID assumptions.",
+    "support_probability_upper": "1/1800"
+  },
+  "manifest_sha256": "dbf3e928ec913b2a701e2bf8da477c231c0fc32cae3a35d1bd46dda5a450e641",
+  "maximum_rss_kib": 558088,
+  "model_cost": {
+    "cpu_seconds": 76.14296216099986,
+    "wall_seconds": 40.86314336187206
+  },
+  "model_counts": {
+    "backbone_calls": 5391,
+    "backbone_calls_started": 5391,
+    "head_calls": 5391,
+    "head_calls_started": 5391,
+    "input_tokens": 690048,
+    "input_tokens_started": 690048,
+    "prompts": 5391,
+    "prompts_started": 5391
+  },
+  "model_parameter_writes": 0,
+  "parent_state_after": "ebb22308c7b862665b14e718abd8c2e8d5552a48fbd00ce421dd05ea0aa19f51",
+  "parent_state_before": "ebb22308c7b862665b14e718abd8c2e8d5552a48fbd00ce421dd05ea0aa19f51",
+  "planned_draws": 5391,
+  "registered_zero_hit_risk_gate_passed": true,
+  "replacement_draws": 0,
+  "resource_contract": {
+    "external_controls_verified_by_this_runner": false,
+    "external_cpu_quota_percent": 200,
+    "external_memory_max_bytes": 2147483648,
+    "external_nice": 15,
+    "external_timeout_seconds": 600,
+    "observation_deadline_seconds": 540,
+    "output_budget_bytes": 536870912
+  },
+  "routing": {
+    "all_equal": true,
+    "global_hooks_unchanged": true,
+    "hooks_installed_by_this_runner": 0,
+    "module_count": 80,
+    "module_identity_forward_function_hooks_and_training_unchanged": true,
+    "routing": "Explicit frozen backbone and original whole-batch head -> local field -> actual next-token prefix",
+    "tensor_count": 77,
+    "tensor_identity_pointer_gradient_metadata_unchanged": true
+  },
+  "sampler_calls_completed": 5391,
+  "sampler_calls_started": 5391,
+  "samples_durable": true,
+  "schema": "pft.dense-field.finite-corpus-iid.0bf8.v1",
+  "software": {
+    "attention": "eager",
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "interop_threads": 1,
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.3"
+    },
+    "python": "3.12.3",
+    "torch_threads": 2,
+    "use_cache": false
+  },
+  "support_hits": 0,
+  "wall_seconds": 47.260833028005436
+}

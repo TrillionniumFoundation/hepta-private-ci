@@ -1,7 +1,9 @@
 [codespell]
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
-skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new
+skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new,./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-001,./research/wsp_pocket72_full_forward_20261221_0b80/qualification_v1_v2/archive_parts/Hepta_Pocket72_FullForward_V1V2_PreModel_Failures_20261221_0b80.private.zip.part-003,./research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001
 check-hidden = true
 # The R19 artifact manifest binds this exact quotation in ERRATA.json.
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)
+ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|[A-Za-z0-9+/]{128,}={0,2}|\bNotIn\b|scipy/sparse/(?:__pycache__/)?_?coo\.(?:cpython-314\.pyc|py)
 ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness
+# Preserve exact frozen input lines; keep new spelling findings visible.
+exclude-file = .codespell-excluded-lines

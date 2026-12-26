@@ -1,0 +1,29 @@
+--- rootreach/lazy_pages.py
++++ six_gate/lazy_pages.py
+@@ -19,7 +19,7 @@
+ 
+     def open_file(self, name, terminal=False):
+         need((terminal or not self.poisoned) and name not in self.records
+-             and len(self.records) < 2048 and '/' not in name and name not in ('.', '..'),
++             and len(self.records) < 64 and '/' not in name and name not in ('.', '..'),
+              'unique bounded flat output path')
+         fd = os.open(self.root / name, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+         rec = {'name': name, 'bytes': 0, 'sha256': None, 'complete': False, 'fsync_completed': False}
+@@ -31,7 +31,7 @@
+     def write_piece(self, item, raw):
+         need((item['terminal'] or not self.poisoned) and type(raw) is bytes
+              and item['record']['bytes'] + len(raw) <= MIB
+-             and self.total + len(raw) <= (64 if item['terminal'] else 62) * MIB,
++             and self.total + len(raw) <= (2 if item['terminal'] else 1) * MIB,
+              'per-file and cumulative physical prefix cap')
+         try:
+             at = 0
+@@ -90,7 +90,7 @@
+         return self.raw(name, encoded(value), terminal)
+ 
+     def event(self, value):
+-        need(self.event_count < 512, 'bounded phase-event count')
++        need(self.event_count < 32, 'bounded phase-event count')
+         raw = encoded(value)
+         need(len(raw) <= 1024, 'small phase event; full counters separately')
+         if self.events is None:

@@ -1,0 +1,24 @@
+{"name": "decimal_exact_and_rejections", "ordinal": 0, "state": "BEGIN"}
+{"cpu_ns": 166783, "evidence": {"accepted_exact_values": 1, "invalid_tokens": 5}, "name": "decimal_exact_and_rejections", "ordinal": 0, "state": "PASS", "wall_ns": 167358}
+{"name": "signed_nearest_even_ties", "ordinal": 1, "state": "BEGIN"}
+{"cpu_ns": 112862, "evidence": {"exact_grid_identity": 1, "ties": [2, 4, -2, -4]}, "name": "signed_nearest_even_ties", "ordinal": 1, "state": "PASS", "wall_ns": 112624}
+{"name": "irrational_rounding_integer_square_oracle", "ordinal": 2, "state": "BEGIN"}
+{"cpu_ns": 61215, "evidence": {"integer_square_oracle": 82384, "negative": -82384, "positive": 82384}, "name": "irrational_rounding_integer_square_oracle", "ordinal": 2, "state": "PASS", "wall_ns": 61046}
+{"name": "clipping_zero_rms_and_absolute_features", "ordinal": 3, "state": "BEGIN"}
+{"cpu_ns": 2620271, "evidence": {"clipped_sample_counts": [128, 128, 0], "zero_rms_abs_feature": 174763}, "name": "clipping_zero_rms_and_absolute_features", "ordinal": 3, "state": "PASS", "wall_ns": 2619989}
+{"name": "frozen_subject_partition_and_round_robin", "ordinal": 4, "state": "BEGIN"}
+{"cpu_ns": 1249838, "evidence": {"role_counts": {"E": 360, "G2": 256, "T1": 256, "T2": 256, "V1": 120, "V2": 120}, "subject_counts": {"E": 9, "T": 15, "V1": 3, "V2": 3}}, "name": "frozen_subject_partition_and_round_robin", "ordinal": 4, "state": "PASS", "wall_ns": 1249605}
+{"name": "insufficient_validation_no_fallback", "ordinal": 5, "state": "BEGIN"}
+{"cpu_ns": 803650, "evidence": {"fallback_performed": false, "held_out_subject": 6, "legal_upstairs_even_rows": 15}, "name": "insufficient_validation_no_fallback", "ordinal": 5, "state": "PASS", "wall_ns": 803217}
+{"name": "subject_overlap_rejected", "ordinal": 6, "state": "BEGIN"}
+{"cpu_ns": 78027, "evidence": {"subject_overlap_rejected": true}, "name": "subject_overlap_rejected", "ordinal": 6, "state": "PASS", "wall_ns": 77988}
+{"name": "archive_identity_nested_and_whitelist", "ordinal": 7, "state": "BEGIN"}
+{"cpu_ns": 1527449, "evidence": {"direct_and_nested": true, "unlisted_table_reads": 0, "wrong_identity_rejected": true}, "name": "archive_identity_nested_and_whitelist", "ordinal": 7, "state": "PASS", "wall_ns": 1895392}
+{"name": "duplicate_traversal_symlink_rejected", "ordinal": 8, "state": "BEGIN"}
+{"cpu_ns": 488948, "evidence": {"duplicate_path_traversal_symlink_rejections": 3}, "name": "duplicate_traversal_symlink_rejected", "ordinal": 8, "state": "PASS", "wall_ns": 659523}
+{"name": "T1_only_normalizer_with_poisoned_other_rows", "ordinal": 9, "state": "BEGIN"}
+{"cpu_ns": 618699632, "evidence": {"all_mean_squares": "1", "fit_windows": 256, "normalizer_sha256": "c05bb2f582ddc05ed9a58a5683425d832a2a3d71893bb2c264cc89b79085aedb", "sample_value_T1": 1, "sample_value_non_T1": 999}, "name": "T1_only_normalizer_with_poisoned_other_rows", "ordinal": 9, "state": "PASS", "wall_ns": 620851446}
+{"name": "actual_integer_input_layout_and_time", "ordinal": 10, "state": "BEGIN"}
+{"cpu_ns": 10688153, "evidence": {"expected_integer_row": [116508, 116508, -116508, 116508, 349525, 349525, -349525, 349525, 0, 0, 0, 0], "model_calls": 0, "windows": 2}, "name": "actual_integer_input_layout_and_time", "ordinal": 10, "state": "PASS", "wall_ns": 10692743}
+{"name": "held_out_label_projection_and_create_only", "ordinal": 11, "state": "BEGIN"}
+{"cpu_ns": 21439542, "evidence": {"repeat_write_refused": true, "scope": "synthetic storage projection; no learning or official data", "validation_and_E_labels_separate": true}, "name": "held_out_label_projection_and_create_only", "ordinal": 11, "state": "PASS", "wall_ns": 26739091}

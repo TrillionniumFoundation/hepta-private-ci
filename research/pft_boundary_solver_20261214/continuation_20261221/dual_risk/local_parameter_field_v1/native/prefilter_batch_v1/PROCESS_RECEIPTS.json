@@ -1,0 +1,90 @@
+{
+  "schema": "pft.hia-gate33.process-receipts.v1",
+  "host_role": "authorized ROG operator host",
+  "source_manifest_sha256": "0ff2a616b88a79f12600d771253c6c23c43c19df66c92a1068a34a0526268db1",
+  "jobs": [
+    {
+      "stage": "build_v1",
+      "job_id": "1a29993aa5e-d253-4a46",
+      "idempotency_key": "pft-hia-gate33-compile-95e8-v1",
+      "request_digest": "f762092e17dea96d3d9d611bdcebf9135029efea19e79adb1f1e747522b7a9b2",
+      "created_unix_ms": 1797872921182,
+      "reused": false,
+      "outer_timeout_seconds": 90,
+      "terminal": {
+        "state": "failed",
+        "exit_code": 1,
+        "timed_out": false,
+        "cancelled": false,
+        "automatic_retry": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      },
+      "stdout": "{\"passed\": false, \"error\": \"E_HIA_SSA: SSA value count is defined more than once\", \"integer_oracle_calls\": null, \"direct_abi_calls\": null, \"wall_seconds\": 0.051623249892145395}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "build_v2",
+      "job_id": "1a299992cf6-d253-4aee",
+      "idempotency_key": "pft-hia-gate33-compile-95e8-v2",
+      "request_digest": "a8e28e9cff291e8cd5e7c7896113dd5a74ed2882f766dba8a0127748361f12e6",
+      "created_unix_ms": 1797873282294,
+      "reused": false,
+      "outer_timeout_seconds": 90,
+      "terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "timed_out": false,
+        "cancelled": false,
+        "automatic_retry": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      },
+      "stdout": "{\"passed\": true, \"error\": null, \"integer_oracle_calls\": 974, \"direct_abi_calls\": 12, \"wall_seconds\": 0.3088232821319252}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "synthetic_run_v1",
+      "job_id": "1a2999d9ff8-d253-4b45",
+      "idempotency_key": "pft-hia-gate33-synthetic-95e8-v1",
+      "request_digest": "49d960581eaf17c1075bc676ec47728b136292ee14967968ece32ec707e84539",
+      "created_unix_ms": 1797873573880,
+      "reused": false,
+      "outer_timeout_seconds": 90,
+      "terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "timed_out": false,
+        "cancelled": false,
+        "automatic_retry": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      },
+      "stdout": "{\"completed\": true, \"passed\": true, \"error\": null, \"functional_checks\": 32, \"wall_seconds\": 0.5679568978957832, \"cpu_seconds\": 0.5622939220000001, \"model_calls\": 0, \"real_panel_reads\": 0}\n",
+      "stderr": ""
+    }
+  ],
+  "automatic_scientific_reruns": 0,
+  "failed_build_preserved": true,
+  "second_build_scope": "SSA alpha-renaming only after explicit assembly rejection; unchanged operators, constants, control flow and synthetic protocol.",
+  "model_calls": 0,
+  "real_panel_reads": 0,
+  "binary_publication": false,
+  "owner_paths_and_endpoints_omitted": true,
+  "billing_receipt_available": false
+}

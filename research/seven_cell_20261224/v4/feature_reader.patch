@@ -1,0 +1,7 @@
+--- a/source/feature_native.py
++++ b/source/feature_native.py
+@@ -106 +106,3 @@
+-            and context["training_Reader_calls_for_this_training_row"] == 0, "actual R1/source feature-only origin")
++            and "training_Reader_calls_for_this_training_row" not in context
++            and type(context.get("training_Reader_calls_for_this_row")) is int
++            and context["training_Reader_calls_for_this_row"] == 0, "actual R1/source feature-only origin")

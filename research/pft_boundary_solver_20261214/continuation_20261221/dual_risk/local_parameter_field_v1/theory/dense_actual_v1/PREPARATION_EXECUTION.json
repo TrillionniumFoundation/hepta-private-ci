@@ -1,0 +1,62 @@
+{
+  "schema": "pft.fixed-dense-field.actual-preparation-execution.v1",
+  "job_id": "1a299f37f8b-d253-531d",
+  "stable_key": "pft-dense-actual-fullvocab-fixture-95e8-v1",
+  "created_unix_ms": 1797879201675,
+  "status": {
+    "at_unix_ms": 1797879202349,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a299f37f8b-d253-531d",
+    "launch_nonce": "e6abe48a8b585dbd24958e22cc44fa2b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 108,
+        "stored": 108
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"passed\": true, \"checks\": 8, \"sha256\": \"7e940c0d4de49e9555248597f135d7f0d93495be74dba28f0bbe905a3d6f77e2\"}\n",
+  "stderr": "",
+  "source_manifest_at_fixture": "1d47abc2e147222cd2a72b41ad72c22a51ff476f59f06f9262f5b8da9821bb34",
+  "observation_source_sha256": "9712fea145dd2d672d8e014bde374b6d9ff99c2d8acdf3fcb435eab16de1f329",
+  "preparation_source_sha256": "efa30567f4612d6a54f91e18c6e8d874b52f877dd574ddcb73ffefa5ab7ea0a4",
+  "unique_fixture_runs": 1,
+  "new_samples": 0,
+  "new_model_calls": 0,
+  "candidate_fits": 0,
+  "requested_profile": {
+    "threads": 1,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "timeout_seconds": 30
+  },
+  "note": "The later runner-only pending-observation retention fix does not change the tested full-vocabulary observation or preparation sources; no fixture rerun.",
+  "final_runner_sha256": "a09d881673e318227441379f990375317d7398f3bf7035b5a80274d43d8e9c73",
+  "final_runner_ast_rechecked": true
+}

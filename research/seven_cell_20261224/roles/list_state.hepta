@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 list_state
+exports(list_state)
+fn list_state(old:u64,op:u64,n:u64) -> (u64) effects(trap) entry(entry)
+block entry(old:u64,op:u64,n:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  low:u64 = const() {"value":2}
+  high:u64 = const() {"value":12}
+  bound:u64 = const() {"value":13}
+  nil:bool = compare.eq(old,zero)
+  a:bool = compare.le(low,old)
+  b:bool = compare.le(old,high)
+  ab:bool = bool.and(a,b)
+  state:bool = bool.or(ab,nil)
+  tag:bool = compare.le(op,low)
+  data:bool = compare.le(n,bound)
+  present:bool = compare.eq(op,one)
+  empty:bool = compare.eq(n,zero)
+  has:bool = bool.or(present,empty)
+  part:bool = bool.and(state,tag)
+  evt:bool = bool.and(data,has)
+  legal:bool = bool.and(part,evt)
+  branch legal step(old,op,n) reject()
+block step(last:u64,code:u64,len:u64)
+  none:u64 = const() {"value":0}
+  min:u64 = const() {"value":2}
+  max:u64 = const() {"value":12}
+  copy:bool = compare.eq(code,none)
+  lower:bool = compare.le(min,len)
+  upper:bool = compare.le(len,max)
+  valid:bool = bool.and(lower,upper)
+  fresh:u64 = select(valid,len,none)
+  result:u64 = select(copy,last,fresh)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

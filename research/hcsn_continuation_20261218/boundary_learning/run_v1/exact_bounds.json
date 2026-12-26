@@ -1,0 +1,69 @@
+{
+  "schema": "hcsn-boundary-only-chart-bounds-v1",
+  "checks": {
+    "positive_boundary_derivative": true,
+    "positive_chart_D": true,
+    "positive_bz_lower_bound": true,
+    "positive_clock_floor": true,
+    "inward_guard_dominates": true,
+    "adaptation_box_contains_twice_margin": true,
+    "liquidity_inside_table": true
+  },
+  "bounds": {
+    "beta_low": {
+      "numerator": "173824663456766248879162366235",
+      "denominator": "20282409603651688438345760768",
+      "approximate_display_only": 8.570217585265139
+    },
+    "beta_high": {
+      "numerator": "175511314429774957227137591013",
+      "denominator": "20282409603651688438345760768",
+      "approximate_display_only": 8.653375898600112
+    },
+    "bz_low": {
+      "numerator": "1584327889953948241682325100400115560027855717027134796562549815733693593679825",
+      "denominator": "485667223056432699089012151116116441332843102077125658507263863083885768959066112",
+      "approximate_display_only": 0.003262167621655323
+    },
+    "bz_high": {
+      "numerator": "1295044919730570023554184706844985744598500673",
+      "denominator": "374144419156711479367142263404336678983683801088",
+      "approximate_display_only": 0.0034613503594400448
+    },
+    "bzz_high": {
+      "numerator": "93270910617493215523510404588729566127154420904683117096306042436069359197",
+      "denominator": "60708402882054141306019853190842034986287620825725752932295275128618768924672",
+      "approximate_display_only": 0.0015363756282421456
+    },
+    "D_min": {
+      "numerator": "19730728062432338820285836404405",
+      "denominator": "38942226439011205772826841710592",
+      "approximate_display_only": 0.5066666666666665
+    },
+    "q_floor": {
+      "numerator": "324518553658426741194674828161843",
+      "denominator": "1557689057560448230913073668423680",
+      "approximate_display_only": 0.20833333333333334
+    },
+    "q_max": {
+      "numerator": "548436355682741158896046449843241",
+      "denominator": "389422264390112057728268417105920",
+      "approximate_display_only": 1.4083333333333334
+    },
+    "message_abs_max": {
+      "numerator": "700354117778152733189197887613",
+      "denominator": "162259276829213366769277730816",
+      "approximate_display_only": 4.316265494732318
+    },
+    "raw_margin_rhs_abs_max": {
+      "numerator": "487391412039921985544836996336057650880643768269263501587357352716637256182713495",
+      "denominator": "121416805764108174772253037779029110333210775519281414626815965770971442239766528",
+      "approximate_display_only": 4.01420057934022
+    }
+  },
+  "inherited_channel_proofs": {
+    "A_nonnegative": "reference/chebyshev_structure_v1.json",
+    "risk_between_zero_and_one": "reference/chebyshev_risk_shape_v1.json"
+  },
+  "scope": "Real arithmetic for the saved approximate field; no floating trajectory enclosure."
+}

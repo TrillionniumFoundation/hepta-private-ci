@@ -1,0 +1,103 @@
+{
+  "actual_kernel_change_proven": false,
+  "actual_mode_bias_measured": false,
+  "actual_paths": {
+    "candidate_observation": "collect_observation(...,with_grad=False) uses inference_mode, not no_grad; restored requires_grad=False",
+    "parent_observation": "collect_observation(...,with_grad=True); all parameter requires_grad=True",
+    "same_call_kwargs": [
+      "use_cache=False",
+      "return_dict=True",
+      "output_hidden_states=False",
+      "logits_to_keep=1"
+    ],
+    "same_data": "adaptation rows 0 and 1, true labels 285 and 190, batch 2 x sequence 128",
+    "shared_other_controls": [
+      "eval model",
+      "CPU F32",
+      "eager attention",
+      "F64 log_softmax",
+      "fixed 4 threads and 1 interop",
+      "deterministic_algorithms True"
+    ]
+  },
+  "arms": [
+    {
+      "effective_parameter_norm": 1.2615340953428974e-06,
+      "epsilon": 0.001,
+      "installation_error_relative_to_ideal_norm": 0.28916068721519783,
+      "installation_linear_error_norm": 3.6401832970055655e-05,
+      "measured_remaining_norm": 0.0002715304955637556,
+      "method": "gradient_ray",
+      "relative_target_residual": 0.6236557858010591,
+      "remaining_over_effective_norm_squared": 170616342.18464282,
+      "target_residual_norm": 0.0008819824705323076
+    },
+    {
+      "effective_parameter_norm": 3.146771326983627e-06,
+      "epsilon": 0.001,
+      "installation_error_relative_to_ideal_norm": 0.159385595218938,
+      "installation_linear_error_norm": 1.16249137839241e-05,
+      "measured_remaining_norm": 9.904443962342951e-05,
+      "method": "inverse",
+      "relative_target_residual": 0.06188404004429117,
+      "remaining_over_effective_norm_squared": 10002296.646155527,
+      "target_residual_norm": 8.751724872507628e-05
+    },
+    {
+      "effective_parameter_norm": 1.2538215473024744e-05,
+      "epsilon": 0.01,
+      "installation_error_relative_to_ideal_norm": 0.05224465736717909,
+      "installation_linear_error_norm": 5.2827818192398965e-06,
+      "measured_remaining_norm": 0.0008143157788430272,
+      "method": "gradient_ray",
+      "relative_target_residual": 0.615104333527751,
+      "remaining_over_effective_norm_squared": 5179900.195812889,
+      "target_residual_norm": 0.00869888890749409
+    },
+    {
+      "effective_parameter_norm": 3.127068424542302e-05,
+      "epsilon": 0.01,
+      "installation_error_relative_to_ideal_norm": 0.024342431497311388,
+      "installation_linear_error_norm": 9.963772231299924e-07,
+      "measured_remaining_norm": 0.00041892497058816934,
+      "method": "inverse",
+      "relative_target_residual": 0.029562764623818634,
+      "remaining_over_effective_norm_squared": 428411.85413271707,
+      "target_residual_norm": 0.00041808062672247864
+    },
+    {
+      "effective_parameter_norm": 6.263996897883632e-05,
+      "epsilon": 0.05,
+      "installation_error_relative_to_ideal_norm": 0.014278041459956176,
+      "installation_linear_error_norm": 2.551192021307325e-06,
+      "measured_remaining_norm": 0.0005844637042435714,
+      "method": "gradient_ray",
+      "relative_target_residual": 0.6071169671361346,
+      "remaining_over_effective_norm_squared": 148954.7916195461,
+      "target_residual_norm": 0.042929652443537115
+    },
+    {
+      "effective_parameter_norm": 0.00015631734360415855,
+      "epsilon": 0.05,
+      "installation_error_relative_to_ideal_norm": 0.007558947374573561,
+      "installation_linear_error_norm": 1.7142153733145116e-06,
+      "measured_remaining_norm": 0.0005976382339723263,
+      "method": "inverse",
+      "relative_target_residual": 0.008436955842041908,
+      "remaining_over_effective_norm_squared": 24458.174619287165,
+      "target_residual_norm": 0.0005965828688479293
+    }
+  ],
+  "bug_proven": false,
+  "client_date": "2026-12-19",
+  "executed_scientific_sources_changed": false,
+  "parent_inference_zero_step_for_observed_rows_recorded": false,
+  "parent_protection_zero_step_is_distinct_data": true,
+  "private_arrays_downloaded": false,
+  "reference_result_bytes": 1338443,
+  "reference_result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+  "remote_calls_made": false,
+  "schema": "pft.full-parameter-mode-source-audit.v1",
+  "source_claim": "measured remainder already explicitly includes nonlinear and evaluation/AD numerical error; no uniform curvature bound claimed",
+  "status": "interpretation control missing; registered original numeric target residuals remain correctly computed"
+}

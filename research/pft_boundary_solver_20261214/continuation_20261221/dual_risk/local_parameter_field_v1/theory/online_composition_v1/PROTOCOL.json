@@ -1,0 +1,33 @@
+{
+  "schema": "pft.local-field.online-composition.synthetic-protocol.v1",
+  "client_date": "2026-12-21",
+  "purpose": "Fixed rational boundary examples for a new proof; no model/candidate work",
+  "case_ids": [
+    "safe_append",
+    "finite_anchor_vs_region",
+    "finite_span_projection",
+    "conflicting_confidence",
+    "nearest_center_miss",
+    "risk_composition",
+    "qs_not_geometry",
+    "exhausted_path_budget"
+  ],
+  "cases": {
+    "safe_append": "1D old center 1/radius1, new center4/radius1/2; exact and gamma130-expanded clearance",
+    "finite_anchor_vs_region": "new center3/2, radius1/4 preserves old center1 but changes an old-support interior point",
+    "finite_span_projection": "D={e1}, c=(1,1), B=(0,1) vs center-aligned B=(1/2,1/2)",
+    "conflicting_confidence": "two different labels each19/20; sum bound and product1/4",
+    "nearest_center_miss": "centers1,11; radii1/10,11/2; query23/4",
+    "risk_composition": "fixed disjoint two-point half-mean risk plus aligned/opposite overlap",
+    "qs_not_geometry": "old e1; new e1 or -e1, same q and zero-head s, different collision",
+    "exhausted_path_budget": "total and old loss both1/20; residual0 plus stated finite-softmax analytic premise"
+  },
+  "arithmetic": "integers and Fraction; clocks only are float",
+  "runs": 1,
+  "retries": 0,
+  "selection_after_result": false,
+  "candidate_changes": 0,
+  "model_calls": 0,
+  "third_panel_reads": 0,
+  "source_and_protocol_must_be_hashed_before_execution": true
+}

@@ -1,0 +1,646 @@
+{
+  "schema": "hcsn.saved-gn.capsule-preparation-manifest.v1",
+  "preflight_only": false,
+  "capsules_written": true,
+  "scientific_execution_authorized": false,
+  "publication_gate": "Main must publish the reviewed adapter, generator and all nine exact admitted input-bound capsule manifests before GN fitting.",
+  "source_commit": "7d94b08dd5ca472d9544fe755918fd44be0aa261",
+  "protocol": {
+    "schema": "hcsn.unknown-state.saved-gn-holdout.v1",
+    "intent_commit": "009ada783cbf27987b6e4d6b33d94f6716daaf55",
+    "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+    "fit_gn_sha256": "c14d8b106c353bdf2f34c1403953a88f9dc52a12b22e560cfa3f06b78638c688",
+    "qualification_seeds": [
+      8201,
+      8202,
+      8203
+    ],
+    "noise_standard_deviations": [
+      0,
+      1e-05,
+      0.0001
+    ],
+    "arms": [
+      "latent_gn"
+    ],
+    "train_trajectories": 3,
+    "train_prefix_steps": 48,
+    "train_forecast_steps": 32,
+    "new_trajectories": 2,
+    "calibration_steps": 32,
+    "new_forecast_steps": 48,
+    "teacher_parameters": [
+      1.2,
+      1.0,
+      0.85,
+      0.4,
+      0.7
+    ],
+    "initial_parameters": [
+      [
+        0.3,
+        0.4,
+        0.25,
+        1.2,
+        0.2
+      ],
+      [
+        1.1,
+        1.4,
+        1.1,
+        0.2,
+        1.1
+      ]
+    ],
+    "bounds": [
+      [
+        -2,
+        3
+      ],
+      [
+        -2,
+        3
+      ],
+      [
+        0.05,
+        1.5
+      ],
+      [
+        0.01,
+        2
+      ],
+      [
+        0.01,
+        2
+      ]
+    ],
+    "state_initializations": [
+      {
+        "logit": 0.0,
+        "boundary": 0.6
+      },
+      {
+        "logit": 0.1,
+        "boundary": 0.5
+      }
+    ],
+    "logit_bounds": [
+      -6,
+      6
+    ],
+    "boundary_bounds": [
+      0.1,
+      1.1
+    ],
+    "optimizer": {
+      "method": "trf",
+      "max_nfev": 220,
+      "ftol": 1e-13,
+      "xtol": 1e-13,
+      "gtol": 1e-09
+    },
+    "loss_scale": 0.02,
+    "gradient_difference_step": 1e-05,
+    "gradient_absolute_tolerance": 2e-08,
+    "gradient_qa_directions": 3,
+    "forecast_rmse_floor": 1e-05,
+    "forecast_rmse_noise_multiplier": 3,
+    "mass_tolerance": 3e-13,
+    "data": "Original observations.npz bytes from each corresponding independently admitted upstream Colab qualification archive. Input bytes/digest and case are embedded in a separately published capsule manifest before the fit. No scientific RNG or generation.",
+    "selection": "Minimum prefix endpoint loss among two cold starts. 65-coordinate joint training; then two independent 20-coordinate new-trajectory calibrations with selected five weights frozen. All selection and detailed records precede future scoring.",
+    "qualification": "All 3 seeds x 3 noise levels from the prepublished intent. Same observations as upstream BP, held out from development seed6203. This is not a second independently generated sample.",
+    "runtime": "HeptaRuntime Colab CPU preferred, one GN case per bounded fresh worker. No fallback fitter, clipping, resampling or automatic retry. Timeout or missing counts retained as incomplete.",
+    "costs": "Common startup includes imported source/input admission, template setup and input evidence persistence. Template QVI roundtrips counted separately. inclusive_seconds ends before arm summary write; standalone_through_arm_report_seconds includes that write. Final result, external collection/admission and provider lifecycle are separate. Upstream data generation not rerun or charged as zero; its original cost belongs to upstream evidence. No cross-process speed attribution.",
+    "scope": "Finite synthetic unknown-initial-state forecasting, conditional on known topology and physical parameters. Derivative-driven TRF; no gradient-free or foundation-model conclusion."
+  },
+  "protocol_schema": "hcsn.unknown-state.saved-gn-holdout.v1",
+  "protocol_sha256": "7f9f8a688aae20b8260d627b8b0b469a0eeba7afe6db0e0ff9d40f983037126b",
+  "publication_evidence": {
+    "source_commit": "7d94b08dd5ca472d9544fe755918fd44be0aa261",
+    "local_remote_tracking_ref": "refs/remotes/origin/research/hcsn-boundary-only-20261219-56b1",
+    "local_remote_tracking_tip": "c1b1acfa87edb7e622c3bd291077b7e479a496fe",
+    "local_ancestry_check_passed": true,
+    "network_fetch_performed": false,
+    "cloud_git_reachability_checked": false,
+    "scope": "Existing local remote-tracking evidence, not provider-side Git access."
+  },
+  "generator_sha256": "5cdd09f4315d7620c3593fbd62e31c4b47ebade4221eee7ba7e120ef57ce159a",
+  "worker_source_sha256": "500d4817568e4c7edbf92a408da5fd3c2c5f49bc90ecd881196cef9437911f87",
+  "input_manifest_sha256": "9e73b8a755a476919a8b3fb6d8049f84610043ea2bf73c5da35110c692f59188",
+  "upstream_capsule_manifest_sha256": "3573673a57e3244d93c8c8f87fbb1ec83e08579745a64039bbc6e6d398d65515",
+  "source_count": 16,
+  "source_manifest": [
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "git_blob": "56f451b274fe24877971537101202d7e4b0340a9"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "bytes": 9004,
+      "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead",
+      "git_blob": "4c9b3aaddfe08cba5c6462be33bace2efe06397c"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "bytes": 13557,
+      "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6",
+      "git_blob": "fa6c135835c2effbac8ff06efbfdb8ff3bf9ef70"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "bytes": 10717,
+      "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8",
+      "git_blob": "dcda08b28ab0c3e3841db506d8830bf6acdf9041"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/PROTOCOL.json",
+      "bytes": 1566,
+      "sha256": "8b655d3d533bc6f128c6776ab99a1c5a7ecafa25b3077dd9da8b34fdb229e35e",
+      "git_blob": "4aad5343f414ae4172606edc3ae504f5cec7ea0d"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/qvi_dynamic.py",
+      "bytes": 14850,
+      "sha256": "3c1a1508e3208f8674158e578ee50d86975548ea8abeea117daf9a1ab84cd463",
+      "git_blob": "63ffa2493c04dcb1f06c6279c505bbeaec206565"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/run_training.py",
+      "bytes": 13608,
+      "sha256": "a2f17d3c49a2a66caca407f0f1e5efcec08aed87454e96de5343cf1d0ac1c2d4",
+      "git_blob": "9edf68670986793412e3c85386aa44dfb9cd71b0"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/test_qvi_dynamic.py",
+      "bytes": 11289,
+      "sha256": "5337b1b7d67ed917441e9f6a6cc1323718460775f749a07aef198647701270f5",
+      "git_blob": "045188f0d4de86d8b04cb4103dd0361b2180ac23"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/HOLDOUT_INTENT.json",
+      "bytes": 3173,
+      "sha256": "e2aa2c40ad80d8835273820ade86480b7289a965ed1ada90643f1e422106afb4",
+      "git_blob": "ab11b7a2eb74ba394c18e30179b5efb07b52eb8a"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/HOLDOUT_PROTOCOL.json",
+      "bytes": 2855,
+      "sha256": "7f9f8a688aae20b8260d627b8b0b469a0eeba7afe6db0e0ff9d40f983037126b",
+      "git_blob": "1c4c173eed104868a5bf3090e46a916d784bec56"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/fit_gn.py",
+      "bytes": 15699,
+      "sha256": "c14d8b106c353bdf2f34c1403953a88f9dc52a12b22e560cfa3f06b78638c688",
+      "git_blob": "86afeb02f362c624fead49ac803f02ff7dec19fc"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/qualify_saved.py",
+      "bytes": 10128,
+      "sha256": "f2bf5e4e9773ed5549fe28b05ac9fd3c37122c3860415217de2463f67ab4d66d",
+      "git_blob": "bf8aa6b137f46748925848d11d9ea94ebf419d02"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/PROTOCOL.json",
+      "bytes": 3879,
+      "sha256": "bcce3383b935d27b85b0939a3dd8f6cd8783a85b8691d4ac9969eb5ce5918b67",
+      "git_blob": "00158cad87579f23e243e08e1324f37ab23b4901"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/block_jacobian.py",
+      "bytes": 9417,
+      "sha256": "9f339d0168dff96f9aef79d2e62a1ec4912aef40eca91434d9d37b9082a19f6c",
+      "git_blob": "142d633f07358bf2ace77deaa5a62e9963ed84cb"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/latent_fit.py",
+      "bytes": 14153,
+      "sha256": "a3c061b5fe03918074d339fb48755acc70be706e0d67247343fb35800333df61",
+      "git_blob": "d4622cb505da248e0af1ce2253f1d44148e4e51d"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/run_forecast.py",
+      "bytes": 13801,
+      "sha256": "887b153eaa3e3db530b9b7b11ee37e635528130e6bca128240f29a2fc144cbe8",
+      "git_blob": "dfeb4524f116a7cef036f0005e97ef2000f16ed1"
+    }
+  ],
+  "intended_case_count": 9,
+  "available_input_count": 9,
+  "unavailable_input_count": 0,
+  "complete_nine_input_matrix": true,
+  "cases": [
+    {
+      "seed": 8201,
+      "level": 0,
+      "noise_std": 0,
+      "input_status": "admitted",
+      "capsule": "unknown_state_gn_qualification_seed8201_level0.py",
+      "bytes": 260364,
+      "sha256": "a1afdb576abbb21fa43ae1c621e40701fa7c9b83e49179c3027beacda8fa61c9",
+      "payload_sha256": "6499bf953d5edaef3435b7b4c080ae0751f63197c4c0e48b5caf3f5ba887cb2f",
+      "within_source_limit": true,
+      "execution_ready": false,
+      "input_provenance": {
+        "case_id": "qualification_seed8201_level0",
+        "upstream_provider": "colab",
+        "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+        "upstream_request_id": "hb-d5612b0dfde87baed910dac9dfe753e4daa0cae0",
+        "actual_upstream_route": "google_colab_via_hepta_runtime",
+        "upstream_environment": {
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "upstream_capsule_sha256": "3f5aac79023cfc75db791f92e8b4e9833a33dc82d2e25c6a577bd70553b70cf4",
+        "upstream_payload_sha256": "f07c5630b6d920de8089cb048019198957cb9d92729e48ae89c1ac5443a3c8d9",
+        "archive_sha256": "d535f2603f8785fbfa14d53b738d9157a5fd0c8748c16a759f5ff9a7005d3900",
+        "archive_bytes": 1245470,
+        "observations_member": "seed8201_level0/observations.npz",
+        "observations_sha256": "98289206b0fe5d09cd8b9aca83d5e68f0c7e13bb8dc5683ea81b31d7a6d9d27a",
+        "observations_bytes": 81963,
+        "external_receipt_sha256": "5d8a7fff925c1cab8ad2fe5148c45df8f7b439b5af93f1c01011fa937e9919f5",
+        "provider_receipt_sha256": "bd29a811ba443d63d1ec1238dd80ff489ceced5cc2b5d36c8fe56c9953075d14",
+        "main_admission_sha256": "ea8f62f7c22aa2e9e43038db2779f5c32cf39d2d29a2a770377146f9da5da8c9",
+        "main_input_admission_sha256": "bfab5c6577909d5b0563c8a8c62194fc93373149d64a0f1d9ef2edf206eafa6e",
+        "upstream_source_and_inventory_verified": true,
+        "selection_by_upstream_scientific_endpoint": false,
+        "local_fallback": null
+      },
+      "declared_artifacts": [
+        "unknown_state_gn_qualification_seed8201_level0.zip",
+        "unknown_state_gn_qualification_seed8201_level0_receipt.json"
+      ]
+    },
+    {
+      "seed": 8201,
+      "level": 1,
+      "noise_std": 1e-05,
+      "input_status": "admitted",
+      "capsule": "unknown_state_gn_qualification_seed8201_level1.py",
+      "bytes": 260344,
+      "sha256": "f009712f9a51cec734e2c2677cee56f69013e47a88dbf90e1f7ba0b380ba7dd2",
+      "payload_sha256": "420dd0af8fbb97effde1b56fc3381ba5d7d8e8af3e60704b91a71d73dd875229",
+      "within_source_limit": true,
+      "execution_ready": false,
+      "input_provenance": {
+        "case_id": "qualification_seed8201_level1",
+        "upstream_provider": "colab",
+        "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+        "upstream_request_id": "hcsn-us8ed2-d20a-q8201-l1-colab-replica1",
+        "actual_upstream_route": "google_colab_via_hepta_runtime",
+        "upstream_environment": {
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "upstream_capsule_sha256": "53dd8b4e65dbe17cd400251a011304dc2ca831eba2232c2edef34fa4c0371755",
+        "upstream_payload_sha256": "3d2346a33ced3f345660453e4c3c6a24151bd526fecbf76abf93e8e9bdfdc686",
+        "archive_sha256": "d95cd38c4a868df73f67900e13c4dc77ea66745287c4162aa5a0f62d8cd2ff22",
+        "archive_bytes": 1219896,
+        "observations_member": "seed8201_level1/observations.npz",
+        "observations_sha256": "98289206b0fe5d09cd8b9aca83d5e68f0c7e13bb8dc5683ea81b31d7a6d9d27a",
+        "observations_bytes": 81963,
+        "external_receipt_sha256": "d348a5f7396669e5de265438fa746bbc3489436a3d3814178372644511d7fdbc",
+        "provider_receipt_sha256": "3c71b2f3bd133b903d8c7878c527056054422355163ae6747249f45e5774c9b0",
+        "main_admission_sha256": "b2c4c3c85faaac23318340097a1aa7672b04d57514dc8d25045db80df70bb1a4",
+        "main_input_admission_sha256": "95cc6363469e6cf9c40bc7f9ab63a993816deb4dce65c5920469dcd9d4a1691d",
+        "upstream_source_and_inventory_verified": true,
+        "selection_by_upstream_scientific_endpoint": false,
+        "local_fallback": null
+      },
+      "declared_artifacts": [
+        "unknown_state_gn_qualification_seed8201_level1.zip",
+        "unknown_state_gn_qualification_seed8201_level1_receipt.json"
+      ]
+    },
+    {
+      "seed": 8201,
+      "level": 2,
+      "noise_std": 0.0001,
+      "input_status": "admitted",
+      "capsule": "unknown_state_gn_qualification_seed8201_level2.py",
+      "bytes": 260404,
+      "sha256": "400681566900171de3ef1c544e931c319671a54e9be6164bf751af3758f7b3ae",
+      "payload_sha256": "01484de37c86b2a389b15c8252094a03f8a65eb91c65556eef23adfde9adf8f2",
+      "within_source_limit": true,
+      "execution_ready": false,
+      "input_provenance": {
+        "case_id": "qualification_seed8201_level2",
+        "upstream_provider": "colab",
+        "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+        "upstream_request_id": "hb-bd93cde309af45b2f5f8abdf1eb05d9dfdb88ec1",
+        "actual_upstream_route": "google_colab_via_hepta_runtime",
+        "upstream_environment": {
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "upstream_capsule_sha256": "1f473a2388d338f609b4c88fe77140f0ee685db0cd04b340061f834f7ec53db9",
+        "upstream_payload_sha256": "a6903cae5c79dc4d233e8bfe43564de91252eeda437cc1a2f0aac0e46f16b635",
+        "archive_sha256": "4eb98643a3323888a8e5aa423b1670e60ec05c34707d00931e1577f7c0e7927f",
+        "archive_bytes": 1275245,
+        "observations_member": "seed8201_level2/observations.npz",
+        "observations_sha256": "98289206b0fe5d09cd8b9aca83d5e68f0c7e13bb8dc5683ea81b31d7a6d9d27a",
+        "observations_bytes": 81963,
+        "external_receipt_sha256": "8f682dc0c1eb7835092c65019060ec05899c320dcb2f2f75d7e1ba892812cce3",
+        "provider_receipt_sha256": "108dbe0d6e2329b3d50f9a0287d7f7fb4c7706040f9b46a224bd2298dd912077",
+        "main_admission_sha256": "0a7a43f735f7b9d5e6254cfe02a817966deddbf216b8ada33e5740c15d2a4864",
+        "main_input_admission_sha256": "9d7696733e5a186373f2aa66b105b447f2a7e21ad7cc7ce5e5c105ab4e7aa3f5",
+        "upstream_source_and_inventory_verified": true,
+        "selection_by_upstream_scientific_endpoint": false,
+        "local_fallback": null
+      },
+      "declared_artifacts": [
+        "unknown_state_gn_qualification_seed8201_level2.zip",
+        "unknown_state_gn_qualification_seed8201_level2_receipt.json"
+      ]
+    },
+    {
+      "seed": 8202,
+      "level": 0,
+      "noise_std": 0,
+      "input_status": "admitted",
+      "capsule": "unknown_state_gn_qualification_seed8202_level0.py",
+      "bytes": 260080,
+      "sha256": "7b0c5b2a3814326c0d096174b3e055766b9a610d316596781e98777de707ac23",
+      "payload_sha256": "c28a0097c769b12abaf07ff734e792107faf29453460851189095ea8c333911d",
+      "within_source_limit": true,
+      "execution_ready": false,
+      "input_provenance": {
+        "case_id": "qualification_seed8202_level0",
+        "upstream_provider": "colab",
+        "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+        "upstream_request_id": "hb-64bbbd01fda55347708ed4dac2cf6ca240d0d7b0",
+        "actual_upstream_route": "google_colab_via_hepta_runtime",
+        "upstream_environment": {
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "upstream_capsule_sha256": "20a8314b859e7152ba7647ba1516435c93f3cd1e80a720d5de936d612212f8e3",
+        "upstream_payload_sha256": "78535d4b6b560b482ca6fd4c8bc21e5ef9884523a694f526176751ba511e207c",
+        "archive_sha256": "ed055e6558cd96e646adb3cf7403040e778ae21dbee2fc8ed74a50a8ab5d55a4",
+        "archive_bytes": 1271489,
+        "observations_member": "seed8202_level0/observations.npz",
+        "observations_sha256": "b25cec3acc9320db957a45e628e504ad28b099f1c6ea92ca0cdd5e86c6cf8b8d",
+        "observations_bytes": 81744,
+        "external_receipt_sha256": "924001352d886723290a1ea562286ba55dca43e1bc248ba98b91ebe27a5ef70b",
+        "provider_receipt_sha256": "55509f0e590cd22f9e4806dbb4c5fbd33d7e3283394356f5c10075451490e736",
+        "main_admission_sha256": "0f4e8fe7299d10fe7011ba50b56dacfc69b673afc694b0df1af077d68a299653",
+        "main_input_admission_sha256": "47df4494f89d43ac88d60a82ad71052b1312d4426b772a93ea13dcd5833d2377",
+        "upstream_source_and_inventory_verified": true,
+        "selection_by_upstream_scientific_endpoint": false,
+        "local_fallback": null
+      },
+      "declared_artifacts": [
+        "unknown_state_gn_qualification_seed8202_level0.zip",
+        "unknown_state_gn_qualification_seed8202_level0_receipt.json"
+      ]
+    },
+    {
+      "seed": 8202,
+      "level": 1,
+      "noise_std": 1e-05,
+      "input_status": "admitted",
+      "capsule": "unknown_state_gn_qualification_seed8202_level1.py",
+      "bytes": 260048,
+      "sha256": "4101f2725e6c81f4ed1400c5dd4d83d50a16c1d0d48cf83ae929d307026e4c6b",
+      "payload_sha256": "77538b9bc3f86c3387829c476186374f475b36b701006af503844ebee3415a58",
+      "within_source_limit": true,
+      "execution_ready": false,
+      "input_provenance": {
+        "case_id": "qualification_seed8202_level1",
+        "upstream_provider": "colab",
+        "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+        "upstream_request_id": "hcsn-us8ed2-d20a-q8202-l1",
+        "actual_upstream_route": "google_colab_via_hepta_runtime",
+        "upstream_environment": {
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "upstream_capsule_sha256": "5707fe20dec1f11402dd26f321657f5b0f7ab15eda3fb2eb4d5ea171f7d9a7be",
+        "upstream_payload_sha256": "03018233d48bef7ef2751427822fb11bbe9dab340907fd66f6e6a1b8954f6c09",
+        "archive_sha256": "33b266a185bee126d16c18fbc7f72db48bedbcadccdb89942028c32d14daf7b0",
+        "archive_bytes": 1282049,
+        "observations_member": "seed8202_level1/observations.npz",
+        "observations_sha256": "b25cec3acc9320db957a45e628e504ad28b099f1c6ea92ca0cdd5e86c6cf8b8d",
+        "observations_bytes": 81744,
+        "external_receipt_sha256": "997422fd07008511dfffd9bf89bbdd15668c92d7fc80060d9d7bca542d8215f0",
+        "provider_receipt_sha256": "b7283c26c2311f4483f941c3087be789e5393a8159629b1fb508e7a029f7e177",
+        "main_admission_sha256": "15f7c03c25781c5f31cd016fd3e5ecb4c44647f6b78d4656ec716b60a3143f57",
+        "main_input_admission_sha256": "027289dcdd67891eab1376ba9da72587c32a052bd827c6225bfc57d496409236",
+        "upstream_source_and_inventory_verified": true,
+        "selection_by_upstream_scientific_endpoint": false,
+        "local_fallback": null
+      },
+      "declared_artifacts": [
+        "unknown_state_gn_qualification_seed8202_level1.zip",
+        "unknown_state_gn_qualification_seed8202_level1_receipt.json"
+      ]
+    },
+    {
+      "seed": 8202,
+      "level": 2,
+      "noise_std": 0.0001,
+      "input_status": "admitted",
+      "capsule": "unknown_state_gn_qualification_seed8202_level2.py",
+      "bytes": 260080,
+      "sha256": "4a100df38afc7b6f8b51d4c5154d04c7c291753a8dd8c005a6d9d831ed3a56f8",
+      "payload_sha256": "ed98281ea03f308bbcad95585ab9476f417542ce14d9d0e1eb853be976869f39",
+      "within_source_limit": true,
+      "execution_ready": false,
+      "input_provenance": {
+        "case_id": "qualification_seed8202_level2",
+        "upstream_provider": "colab",
+        "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+        "upstream_request_id": "hcsn-us8ed2-d20a-q8202-l2",
+        "actual_upstream_route": "google_colab_via_hepta_runtime",
+        "upstream_environment": {
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "upstream_capsule_sha256": "e00bd95730b06e761248a720657a14a4c1060b03d7d70e66ef0f17d0dd0388e2",
+        "upstream_payload_sha256": "729403f35d509128cce88312384cb1d92259159988d19252fb29319a1aa163ba",
+        "archive_sha256": "6a18429ece894290d47db570ab42f15d0e429d6d6c06ac5375677758fcb74e58",
+        "archive_bytes": 1229707,
+        "observations_member": "seed8202_level2/observations.npz",
+        "observations_sha256": "b25cec3acc9320db957a45e628e504ad28b099f1c6ea92ca0cdd5e86c6cf8b8d",
+        "observations_bytes": 81744,
+        "external_receipt_sha256": "97758bca2a8ed1a4261fd27b433ccef153529865292cce6b9363ea57638e2dac",
+        "provider_receipt_sha256": "7094672705ddb8da23917b477e4f26f6d329da41f4c1b708577a58f1786fad98",
+        "main_admission_sha256": "e023ff4dda08e689970d3231f502a9e39400aad077bae86f560aec1e284d5404",
+        "main_input_admission_sha256": "e9096d81050238f7fd22d0250f7d33384ddbb40d9ec2445454894224a78171c7",
+        "upstream_source_and_inventory_verified": true,
+        "selection_by_upstream_scientific_endpoint": false,
+        "local_fallback": null
+      },
+      "declared_artifacts": [
+        "unknown_state_gn_qualification_seed8202_level2.zip",
+        "unknown_state_gn_qualification_seed8202_level2_receipt.json"
+      ]
+    },
+    {
+      "seed": 8203,
+      "level": 0,
+      "noise_std": 0,
+      "input_status": "admitted",
+      "capsule": "unknown_state_gn_qualification_seed8203_level0.py",
+      "bytes": 260092,
+      "sha256": "0bb1847bda3f906a8b8cfe634d4a83c188c21434aadb8c94603c038e106811b7",
+      "payload_sha256": "c00f9e6d0748c089203ceb797ac20fb69c744688128249abba5e1723d0844bc3",
+      "within_source_limit": true,
+      "execution_ready": false,
+      "input_provenance": {
+        "case_id": "qualification_seed8203_level0",
+        "upstream_provider": "colab",
+        "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+        "upstream_request_id": "hcsn-us8ed2-d20a-q8203-l0",
+        "actual_upstream_route": "google_colab_via_hepta_runtime",
+        "upstream_environment": {
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "upstream_capsule_sha256": "5a350df2a1c873b21d61c01e798b7332db0d0ddd141d1918c0633e3b1dee0ad3",
+        "upstream_payload_sha256": "e0147d7efb71b51e7c98a2bb99bf4fd305236bb5fe74c2d1b277c2fa036a670a",
+        "archive_sha256": "1ecba3dbc7565a2373048fac100b55aa17a3c65ca3df533096dab2d1e8d3c1e3",
+        "archive_bytes": 1284317,
+        "observations_member": "seed8203_level0/observations.npz",
+        "observations_sha256": "2c53d9cd80f1d94cf78c25cd08135e9d1852870b5c72d43e0c0d0f1c3b62157e",
+        "observations_bytes": 81764,
+        "external_receipt_sha256": "a2a4c0f50cb6272811c5951c650c815b272e60e5705731665da4eb045215d6f0",
+        "provider_receipt_sha256": "69c62f0b122277c0c947c906734d6b21952166986a3b957a708b5e60f6bbe6fb",
+        "main_admission_sha256": "50af30531420318d96e74ea524ea2b4132f5025d9c3bee348d54d6263d0d4c5b",
+        "main_input_admission_sha256": "7a3ce75fced6548d3f0630b35dd9e2f40f906c16a3d924d04185bc7706616c6f",
+        "upstream_source_and_inventory_verified": true,
+        "selection_by_upstream_scientific_endpoint": false,
+        "local_fallback": null
+      },
+      "declared_artifacts": [
+        "unknown_state_gn_qualification_seed8203_level0.zip",
+        "unknown_state_gn_qualification_seed8203_level0_receipt.json"
+      ]
+    },
+    {
+      "seed": 8203,
+      "level": 1,
+      "noise_std": 1e-05,
+      "input_status": "admitted",
+      "capsule": "unknown_state_gn_qualification_seed8203_level1.py",
+      "bytes": 260120,
+      "sha256": "c328e80c677a13399a9e98771867180bf110f7d36842c14408c7ff752539c96f",
+      "payload_sha256": "18a8e1c02bd3e93f352813c49c69d3f69fd8bfe1642b5c5d570e9459e7bca0ec",
+      "within_source_limit": true,
+      "execution_ready": false,
+      "input_provenance": {
+        "case_id": "qualification_seed8203_level1",
+        "upstream_provider": "colab",
+        "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+        "upstream_request_id": "hcsn-us8ed2-d20a-q8203-l1",
+        "actual_upstream_route": "google_colab_via_hepta_runtime",
+        "upstream_environment": {
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "upstream_capsule_sha256": "20a6137aab70da2d7e0b19d31029678e866eb8a660be4c338cda29c93fd88a9f",
+        "upstream_payload_sha256": "401a3e6b1b16d49349d55c5dd683d3e150d5e867018d8b457e3f154cdc36c90a",
+        "archive_sha256": "35a443fc63f3f7952a82687a3fb8420fb8820ec560359542b99bfb47083d5515",
+        "archive_bytes": 1286026,
+        "observations_member": "seed8203_level1/observations.npz",
+        "observations_sha256": "2c53d9cd80f1d94cf78c25cd08135e9d1852870b5c72d43e0c0d0f1c3b62157e",
+        "observations_bytes": 81764,
+        "external_receipt_sha256": "7dd31c5162b59373794c0a9eff2bcbc9cd9935c229432f939b1a870bf2407eee",
+        "provider_receipt_sha256": "5a650bf619eb10094ff09a26344acbbe08cfd245920a9297cfc72b2efda4dc2f",
+        "main_admission_sha256": "413bfb909880c70bcbf91822db4e5ecda96253c8591512ee59f0b1560926fa30",
+        "main_input_admission_sha256": "eace9075e9550d653751b13101afba093a6bafc10b1b54bb6035518d4f0fcb7c",
+        "upstream_source_and_inventory_verified": true,
+        "selection_by_upstream_scientific_endpoint": false,
+        "local_fallback": null
+      },
+      "declared_artifacts": [
+        "unknown_state_gn_qualification_seed8203_level1.zip",
+        "unknown_state_gn_qualification_seed8203_level1_receipt.json"
+      ]
+    },
+    {
+      "seed": 8203,
+      "level": 2,
+      "noise_std": 0.0001,
+      "input_status": "admitted",
+      "capsule": "unknown_state_gn_qualification_seed8203_level2.py",
+      "bytes": 260108,
+      "sha256": "c2dc6dad6a67dd43973bb0ab58a766fdf85035c31ea51ce094ccd0e8b79d5481",
+      "payload_sha256": "4bf5dbba1bad553422bba3718fa83850c1db816921f33963d7a475595c086569",
+      "within_source_limit": true,
+      "execution_ready": false,
+      "input_provenance": {
+        "case_id": "qualification_seed8203_level2",
+        "upstream_provider": "colab",
+        "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+        "upstream_request_id": "hcsn-us8ed2-d20a-q8203-l2",
+        "actual_upstream_route": "google_colab_via_hepta_runtime",
+        "upstream_environment": {
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "upstream_capsule_sha256": "029ea587f097d23612c139a7182ebba07142fc56da5e1345c3d62d415118e942",
+        "upstream_payload_sha256": "29511d00dec18e412d7177e3109d24ef91a3c2b158fb43f2e0a514e94a674173",
+        "archive_sha256": "5d3bec07e169a253f60bfcf492339c88c28ce653e5dd4a7ae00f0cd2f7eb9651",
+        "archive_bytes": 1288173,
+        "observations_member": "seed8203_level2/observations.npz",
+        "observations_sha256": "2c53d9cd80f1d94cf78c25cd08135e9d1852870b5c72d43e0c0d0f1c3b62157e",
+        "observations_bytes": 81764,
+        "external_receipt_sha256": "c4bcdcd519d4dbe4deb9cea05b5dd4084259d568e63a20b5406ae55f85aedba8",
+        "provider_receipt_sha256": "fad1d56a6db8a346d18c61890764bb25a9a2f196acd72bb446eeaa95ab270ddf",
+        "main_admission_sha256": "4f022e04a0ec1606195799b1a95bce8a425258843b1f8eec7be224716fe074f2",
+        "main_input_admission_sha256": "3c89464bb716472c6033fdd3dbdd2913df4838c9c896ff7feb84901cf3bc2728",
+        "upstream_source_and_inventory_verified": true,
+        "selection_by_upstream_scientific_endpoint": false,
+        "local_fallback": null
+      },
+      "declared_artifacts": [
+        "unknown_state_gn_qualification_seed8203_level2.zip",
+        "unknown_state_gn_qualification_seed8203_level2_receipt.json"
+      ]
+    }
+  ],
+  "preflight": {
+    "git_object_linkage_verified": true,
+    "all_source_bytes_verified": true,
+    "all_admitted_upstream_archives_and_receipts_verified": true,
+    "all_python_sources_compiled": true,
+    "isolated_worker_compiled": true,
+    "every_available_capsule_compiled": true,
+    "capsules_executed": 0,
+    "scientific_modules_imported": 0,
+    "experimental_rng_calls": 0,
+    "maximum_capsule_bytes": 260404,
+    "all_available_capsules_within_source_limit": true,
+    "source_limit_bytes": 262144
+  },
+  "runtime": {
+    "provider_requested": "colab",
+    "accelerator": "cpu",
+    "provider_timeout_seconds": 600,
+    "supervisor_budget_seconds": 540,
+    "automatic_retries": 0,
+    "worker_python_flags": [
+      "-I",
+      "-B"
+    ],
+    "fresh_source_and_input_admission": true,
+    "collection_max_bytes": 10485760,
+    "complete_artifact_zip_required": true,
+    "partial_or_unknown_work_is_not_zero": true,
+    "original_input_provider_is_retained": true,
+    "cross_provider_timing_is_not_a_causal_speed_comparison": true
+  },
+  "preparation_wall_seconds_before_writes": 1.2243822939999518
+}

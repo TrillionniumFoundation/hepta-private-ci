@@ -1,0 +1,47 @@
+hia-asm.v1 hepta.hia.program.v8 niche_word
+exports(niche_word)
+fn niche_word(word:u64,mode:u64) -> (u64) effects(trap) entry(entry)
+block entry(word:u64,mode:u64)
+  mask:u64 = const() {"value":65535}
+  shift:u64 = const() {"value":16}
+  two:u64 = const() {"value":2}
+  n:u64 = bit.and(word,mask)
+  s:u64 = int.shr.checked(word,shift)
+  a:bool = compare.le(s,n)
+  b:bool = compare.le(mode,two)
+  valid:bool = bool.and(a,b)
+  branch valid range(n,s,mode,mask) reject()
+block range(count:u64,hits:u64,kind:u64,max:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  peek:bool = compare.eq(kind,zero)
+  inc:u64 = select(peek,zero,one)
+  next:u64 = int.add.checked(count,inc)
+  fits:bool = compare.le(next,max)
+  branch fits compute(count,hits,kind,next) reject()
+block compute(total:u64,wins:u64,event:u64,newcount:u64)
+  unit:u64 = const() {"value":1048576}
+  positive:u64 = const() {"value":2}
+  fresh:u64 = const() {"value":1}
+  nil:u64 = const() {"value":0}
+  high:u64 = const() {"value":16}
+  top:u64 = const() {"value":32}
+  twice:u64 = int.add.checked(wins,wins)
+  num:u64 = int.add.checked(twice,fresh)
+  mid:u64 = int.add.checked(total,fresh)
+  den:u64 = int.add.checked(mid,mid)
+  product:u64 = int.mul.checked(num,unit)
+  rounded:u64 = int.add.checked(product,mid)
+  value:u64 = int.div.checked(rounded,den)
+  ok:bool = compare.eq(event,positive)
+  bump:u64 = select(ok,fresh,nil)
+  newhits:u64 = int.add.checked(wins,bump)
+  upper:u64 = int.shl.checked(newhits,high)
+  packed:u64 = bit.or(upper,newcount)
+  probability:u64 = int.shl.checked(value,top)
+  result:u64 = bit.or(probability,packed)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

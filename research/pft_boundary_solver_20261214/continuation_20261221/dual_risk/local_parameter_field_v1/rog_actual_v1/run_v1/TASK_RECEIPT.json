@@ -1,0 +1,86 @@
+{
+  "actual_process_launches": 1,
+  "actual_returncode": 0,
+  "actual_seconds_requested": 120,
+  "all_preflight_checks": true,
+  "all_scientific_checks": true,
+  "automatic_retries": 0,
+  "bundle": {
+    "bytes": 461669,
+    "sha256": "f8bfbfbebcaba254508591b96515fd8f864a54b774a428881fb2383f1c05a090"
+  },
+  "candidate_fits": 0,
+  "completed": true,
+  "corpus": {
+    "bytes": 1115394,
+    "git_blob": "7dcb3a2d4cc3b48b6283dd46870bfeb78f88aac9",
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed"
+  },
+  "environment_overrides": {
+    "MALLOC_ARENA_MAX": "2",
+    "MKL_NUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "finalization_reserve_seconds": 40,
+  "frozen_launcher_commit": "5126a34485228b69a817f1d0bdf54dc993bc9b84",
+  "launcher_manifest_sha256": "865affd936c91bc73af8ee5a6fd3c18ed6a1c7b31b21ccd2d816f4d14366c815",
+  "logs": {
+    "ACTUAL_STDERR.txt": {
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    },
+    "ACTUAL_STDOUT.txt": {
+      "bytes": 138,
+      "sha256": "90ad2a2e56ed6e83ff52adc51f8e3aae42df194785965294b83e65eab5d8c7b7"
+    },
+    "PREFLIGHT_STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "PREFLIGHT_STDOUT.txt": {
+      "bytes": 316,
+      "sha256": "6d86d122ca92cdceb5c71bdc1ba2798c8a77a55181fc8b3d042ec2da200fed8f"
+    },
+    "SETUP_STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "SETUP_STDOUT.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "package_installs": 0,
+  "phases": [
+    {
+      "name": "readonly_preflight",
+      "returncode": 0,
+      "timeout_seconds": 90.0,
+      "wall_seconds": 1.7706127250567079
+    },
+    {
+      "name": "fetch_frozen_corpus",
+      "returncode": 0,
+      "timeout_seconds": 90.0,
+      "wall_seconds": 6.335470731835812
+    },
+    {
+      "name": "actual_observations",
+      "returncode": 0,
+      "timeout_seconds": 125.0,
+      "wall_seconds": 5.180509046185762
+    }
+  ],
+  "resource_limit_changes": 0,
+  "schema": "pft.local-field.rog-actual-launcher.v1",
+  "scientific_source_commit": "fb041a61b1796128090b1babcad745d95bdfdc00",
+  "third_blob_decoded": true,
+  "third_blob_download_attempts": 1,
+  "total_seconds": 600,
+  "work_seconds": 560,
+  "wrapper_exceeded_work_budget": false,
+  "wrapper_wall_seconds": 13.305196763016284
+}

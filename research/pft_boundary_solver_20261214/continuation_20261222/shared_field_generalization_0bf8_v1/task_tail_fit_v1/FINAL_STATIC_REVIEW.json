@@ -1,0 +1,27 @@
+{
+  "schema": "pft.task-tail-stage-a-final-delta-review.v1",
+  "date": "2026-12-22",
+  "source_blobs": {
+    "run_fit.py": "ec90763321b64fa8f561cc27442d6657cdde34f4",
+    "PROTOCOL.json": "fcfa755e3cbf8c4c5fe1ba7637a3ac5353730212"
+  },
+  "scope": "Independent static review of exact deltas after the mathematical review; no scientific execution.",
+  "findings": [
+    "Each optimizer objective invocation is counted; calls refused by budget are counted separately without incrementing target evaluations.",
+    "Started and completed full objective calls are separately retained.",
+    "Initial, last-accepted, and last-completed checkpoints remain distinguished.",
+    "RAW_CANDIDATES is written before independent postfit checks.",
+    "Outer caught failures write explicit failed COMPLETION; when both candidates exist, raw matrices remain in a coefficient archive and selected matrices become parent zeros.",
+    "The registered last-completed candidate may be an unaccepted line-search point; the protocol states this and forbids best-point selection or restart.",
+    "Original F<=0 remains a solver qualification gate, but actual selection requires F<0. Parent ties/fallback are not learning success.",
+    "The mathematical objective, fixed seeds, two families, and gradient qualification are unchanged.",
+    "Postfit full-vocabulary checks use2912 shared-plus-check rows beyond completed fit calls; the protocol includes all three preparation paths."
+  ],
+  "blocking_findings": [],
+  "static_delta_review_passed": true,
+  "limitations": [
+    "No numerical pass is asserted.",
+    "Uncatchable process termination still relies on durable checkpoints, outer launch receipts, and final manifests; it cannot be treated as a completed fit.",
+    "Stage B binding paths must match the actual successful or failed Stage A SELECTION schema after Stage A results are committed."
+  ]
+}

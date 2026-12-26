@@ -1,0 +1,91 @@
+{
+  "schema": "representation_compatibility_execution_v1",
+  "source_commit": "3184be8ea62530d2714ddc7ae15d2073c1a740b5",
+  "configured_host": "rog",
+  "job_id": "1a299d78080-d253-508f",
+  "idempotency_key": "pft-root-representation-compatibility-check-95e8-v1",
+  "timeout_seconds": 60,
+  "thread_environment": [
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PYTHONDONTWRITEBYTECODE",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "sources": [
+    {
+      "path": "theory/representation_compatibility_v1/BOUNDARY_COMPATIBILITY_QUOTIENT_ZH.md",
+      "bytes": 8631,
+      "sha256": "408c290d1240b5b49a198ece9f831517311951c14766de46de4fb3c8d3b0e439"
+    },
+    {
+      "path": "theory/representation_compatibility_v1/PROTOCOL.json",
+      "bytes": 917,
+      "sha256": "bb5164c82ec78a125ea4e88f70fdfe696a99d75fcf98c3c3d1296670caa94a66"
+    },
+    {
+      "path": "theory/representation_compatibility_v1/SOURCE_MANIFEST.json",
+      "bytes": 413,
+      "sha256": "c44da71bcd7786b39a76b95773cf4f7f450792677b0b43777e56d63d94986a5b"
+    },
+    {
+      "path": "theory/representation_compatibility_v1/check_compatibility.py",
+      "bytes": 7489,
+      "sha256": "a04e8bbb60a4894745915fa142e653f2ad5bf320c3046e8c9c7b73f79f0ce4b8"
+    }
+  ],
+  "result_sha256": "63d6c7824784a045988f82750dce1678c436a2a65b390188c1d0a6caf9fe5258",
+  "status": {
+    "at_unix_ms": 1797877367964,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a299d78080-d253-508f",
+    "launch_nonce": "c5762083531fbb0f0add2c25718d7401",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 64,
+        "stored": 64
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "scientific_launch_count": 1,
+  "new_model_calls": 0,
+  "fit_calls": 0,
+  "new_data_draws": 0,
+  "source_transfer_reconciliation": {
+    "original_job_id": "1a299d45366-d253-5047",
+    "original_historical_outcome": "unknown",
+    "original_future_launch_fenced": true,
+    "retirement_publication_confirmed": true,
+    "fence_sha256": "03b99f48ffdf5f5c0832a3de47edd4ba81cd026c059cfab9a777ed40ec8ba9af",
+    "reconcile_job_id": "1a299d70fa7-d253-5082",
+    "reconcile_exit_code": 0,
+    "reconcile_created_files": 4,
+    "scientific_work_in_transfer": false
+  }
+}

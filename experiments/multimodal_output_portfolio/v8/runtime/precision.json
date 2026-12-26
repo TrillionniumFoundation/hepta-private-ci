@@ -1,0 +1,1406 @@
+{
+ "audio-postq": {
+  "source": "audio",
+  "policy": "postq",
+  "epsilon": 0,
+  "seed": 19931,
+  "torch": "2.13.0+rocm10.0.0",
+  "splits": {
+   "evaluation": {
+    "n": 64,
+    "observations": [
+     64,
+     32,
+     16
+    ],
+    "files": 256,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 1589248,
+    "final_chain_sha256": "bb9674dba72bd428896064d2bd8c7cd27896d6aca693b0e253f2720da28d6d24",
+    "bundle_sha256": "051c7b9cea295216a957ceeb8e345474c22cbd576127c8faaa6e72b50e87e464",
+    "expected": [
+     0.664170516,
+     0.557927252,
+     0.128418991,
+     0.011874629,
+     0.011833019,
+     0.012989673
+    ],
+    "actual": {
+     "sampled_loss": 0.7018038066004455,
+     "correct": 33,
+     "rmse": [
+      0.12841894800179846,
+      0.011929870633204838,
+      0.0118887517955762,
+      0.01308830079495127
+     ]
+    },
+    "observations_sec": [
+     7.663418,
+     4.335587,
+     2.508532
+    ],
+    "decision_plus_inputs_sec": 0.054076,
+    "decode_sec": 0.004187,
+    "file_sec": 0.05853,
+    "ack_sec": 0.009797,
+    "wall_sec": 14.634127,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true,
+    "same_v7_bundle": true
+   },
+   "external": {
+    "n": 128,
+    "observations": [
+     128,
+     64,
+     32
+    ],
+    "files": 512,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     24,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 3104768,
+    "final_chain_sha256": "5a928ac0311cf137447244adf5bceec62a5343662a61d1d0abb74922042cb1ad",
+    "bundle_sha256": "b60e58dc450f36b7b47b1bada764cd412541ede13c2fed18a4f65e434490d532",
+    "expected": [
+     0.625331718,
+     0.606291434,
+     0.121218933,
+     0.015901421,
+     0.012952618,
+     0.016375385
+    ],
+    "actual": {
+     "sampled_loss": 0.6391314139652929,
+     "correct": 76,
+     "rmse": [
+      0.12121889026146118,
+      0.015942759254041344,
+      0.01299925523652152,
+      0.0164504751952984
+     ]
+    },
+    "observations_sec": [
+     14.713131,
+     8.725702,
+     4.656795
+    ],
+    "decision_plus_inputs_sec": 0.086971,
+    "decode_sec": 0.00526,
+    "file_sec": 0.095656,
+    "ack_sec": 0.018988,
+    "wall_sec": 28.302503,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true,
+    "same_v7_bundle": true
+   },
+   "replica": {
+    "n": 256,
+    "observations": [
+     256,
+     128,
+     64
+    ],
+    "files": 1024,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     13,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     46,
+     0,
+     1
+    ],
+    "peak_macs": 397312,
+    "total_macs": 6250496,
+    "final_chain_sha256": "a4d38a0163263c6400f98593c038f47d9eac64284bb86893c1e5112a83028096",
+    "bundle_sha256": "fb91a622fc573772a735a3e6c1a19f0bb9dcb8e17b4d189ffbb85ebd024b0415",
+    "expected": [
+     0.627637763,
+     0.597268853,
+     0.118630096,
+     0.013652959,
+     0.012687157,
+     0.014322478
+    ],
+    "actual": {
+     "sampled_loss": 0.6203472768825206,
+     "correct": 155,
+     "rmse": [
+      0.1186300988927707,
+      0.013701014418284708,
+      0.012737886240168531,
+      0.014411197736175595
+     ]
+    },
+    "observations_sec": [
+     31.102114,
+     18.580358,
+     10.405279
+    ],
+    "decision_plus_inputs_sec": 0.14214,
+    "decode_sec": 0.011426,
+    "file_sec": 0.221981,
+    "ack_sec": 0.029815,
+    "wall_sec": 60.493113,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true,
+    "same_v7_bundle": true
+   }
+  },
+  "request_ms": {
+   "B": [
+    28,
+    1.9878252142857142,
+    3.4889953999999976
+   ],
+   "M": [
+    28,
+    1.896123642857143,
+    2.35802925
+   ],
+   "L": [
+    28,
+    2.129288,
+    4.074295849999999
+   ],
+   "D": [
+    28,
+    2.039170857142857,
+    2.7884248
+   ]
+  },
+  "journal_bytes": 759714
+ },
+ "audio-preq": {
+  "source": "audio",
+  "policy": "preq",
+  "epsilon": 0,
+  "seed": 19931,
+  "torch": "2.13.0+rocm10.0.0",
+  "splits": {
+   "evaluation": {
+    "n": 64,
+    "observations": [
+     64,
+     32,
+     16
+    ],
+    "files": 256,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 1589248,
+    "final_chain_sha256": "7dfbc8fd2fbbe9cf71d4fbffe684b3f60ea654e16e9aed80575b49027e2fdcc5",
+    "bundle_sha256": "c9b50a96330d0eca658e19c5f5f378f076dca69ca0a9ad0378a035ef4f03f934",
+    "expected": [
+     0.68680361,
+     0.532936623,
+     0.128418991,
+     0.011805423,
+     0.011740949,
+     0.012995067
+    ],
+    "actual": {
+     "sampled_loss": 0.7151440516966469,
+     "correct": 32,
+     "rmse": [
+      0.12841894800179846,
+      0.011862368983902787,
+      0.01179801862004483,
+      0.013093511125012813
+     ]
+    },
+    "observations_sec": [
+     7.801886,
+     4.322097,
+     2.481323
+    ],
+    "decision_plus_inputs_sec": 0.05473,
+    "decode_sec": 0.005536,
+    "file_sec": 0.067071,
+    "ack_sec": 0.010363,
+    "wall_sec": 14.743007,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true,
+    "same_v7_bundle": true
+   },
+   "external": {
+    "n": 128,
+    "observations": [
+     128,
+     64,
+     32
+    ],
+    "files": 512,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     4,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     24,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 3080192,
+    "final_chain_sha256": "5ab153c4623addcc7a386d41e4d3e4a10c0f2465bdea66204f446778497cb3bb",
+    "bundle_sha256": "dbc5604c6288018619d2f2f0645c25dcdc55bd1a363e9fe7e46e04fed5564eed",
+    "expected": [
+     0.666376629,
+     0.561955079,
+     0.121218933,
+     0.015904541,
+     0.012826824,
+     0.016350433
+    ],
+    "actual": {
+     "sampled_loss": 0.6680847184865532,
+     "correct": 72,
+     "rmse": [
+      0.12121889026146118,
+      0.01594578615983063,
+      0.012874248484153259,
+      0.016424002470295955
+     ]
+    },
+    "observations_sec": [
+     15.013723,
+     8.727928,
+     4.830802
+    ],
+    "decision_plus_inputs_sec": 0.112943,
+    "decode_sec": 0.005191,
+    "file_sec": 0.093667,
+    "ack_sec": 0.01745,
+    "wall_sec": 28.801704,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true,
+    "same_v7_bundle": true
+   },
+   "replica": {
+    "n": 256,
+    "observations": [
+     256,
+     128,
+     64
+    ],
+    "files": 1024,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 2,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     14,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     45,
+     0,
+     2
+    ],
+    "peak_macs": 397312,
+    "total_macs": 6307840,
+    "final_chain_sha256": "b52438ddeb1859c2bc1c8c5b37c6d800a31779059214ae343aec90fedf2f0068",
+    "bundle_sha256": "20286df06814c9149bbe14cd2cf78c6bde0b4c75fd4619da11e17582926cf099",
+    "expected": [
+     0.655336627,
+     0.568089764,
+     0.11859611,
+     0.013816337,
+     0.012812281,
+     0.014352561
+    ],
+    "actual": {
+     "sampled_loss": 0.6576640009972106,
+     "correct": 145,
+     "rmse": [
+      0.11859611179147544,
+      0.013865755579310732,
+      0.012861502943929206,
+      0.014440117526007351
+     ]
+    },
+    "observations_sec": [
+     31.668182,
+     18.725716,
+     10.424073
+    ],
+    "decision_plus_inputs_sec": 0.195107,
+    "decode_sec": 0.009795,
+    "file_sec": 0.229606,
+    "ack_sec": 0.036604,
+    "wall_sec": 61.289083,
+    "decimal_changes": 0,
+    "expected_minus_v7": -0.00003818,
+    "same_v7_counts": true,
+    "same_v7_bundle": false
+   }
+  },
+  "request_ms": {
+   "B": [
+    28,
+    2.400467964285714,
+    3.8399254999999997
+   ],
+   "M": [
+    28,
+    2.1503631428571426,
+    3.7152137999999972
+   ],
+   "L": [
+    28,
+    2.9075782500000003,
+    5.199456699999999
+   ],
+   "D": [
+    28,
+    2.241305178571429,
+    4.785876649999999
+   ]
+  },
+  "journal_bytes": 759662
+ },
+ "bank-postq": {
+  "source": "bank",
+  "policy": "postq",
+  "epsilon": 0,
+  "seed": 19931,
+  "torch": "2.13.0+rocm10.0.0",
+  "splits": {
+   "evaluation": {
+    "n": 64,
+    "observations": [
+     64,
+     32,
+     16
+    ],
+    "files": 256,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 1589248,
+    "final_chain_sha256": "9e24791df65f62ab14fdfd12caae22de1baeddba84140a891045d902dbdb6711",
+    "bundle_sha256": "0250768ce23bc3fee719aee7aa9e9968871244b57bf73c4b6b0964391b3a4dd5",
+    "expected": [
+     0.664170611,
+     0.557927144,
+     0.128418995,
+     0.01187463,
+     0.011833021,
+     0.012989675
+    ],
+    "actual": {
+     "sampled_loss": 0.7018038076939243,
+     "correct": 33,
+     "rmse": [
+      0.12841895523581554,
+      0.011929870633204838,
+      0.0118887517955762,
+      0.01308830079495127
+     ]
+    },
+    "observations_sec": [
+     0.008262,
+     0.00594,
+     0.010557
+    ],
+    "decision_plus_inputs_sec": 0.048123,
+    "decode_sec": 0.003521,
+    "file_sec": 0.054637,
+    "ack_sec": 0.009531,
+    "wall_sec": 0.140571,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   },
+   "external": {
+    "n": 128,
+    "observations": [
+     128,
+     64,
+     32
+    ],
+    "files": 512,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     24,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 3104768,
+    "final_chain_sha256": "011d9a22583e4b32b363216688eb1466ba2968d00e41ac54bd1c0474a3afbfcf",
+    "bundle_sha256": "a78aa65e5b0bf98eabbcb005f6fc91d3126732c6bce4ea7c0642f7a2d99839ac",
+    "expected": [
+     0.625332454,
+     0.606290619,
+     0.121218933,
+     0.015901421,
+     0.012952618,
+     0.016375385
+    ],
+    "actual": {
+     "sampled_loss": 0.6391314138871004,
+     "correct": 76,
+     "rmse": [
+      0.12121889189006206,
+      0.015942759254041344,
+      0.01299925523652152,
+      0.0164504751952984
+     ]
+    },
+    "observations_sec": [
+     0.007782,
+     0.004124,
+     0.012094
+    ],
+    "decision_plus_inputs_sec": 0.081366,
+    "decode_sec": 0.006784,
+    "file_sec": 0.103263,
+    "ack_sec": 0.019778,
+    "wall_sec": 0.235191,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   },
+   "replica": {
+    "n": 256,
+    "observations": [
+     256,
+     128,
+     64
+    ],
+    "files": 1024,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     13,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     46,
+     0,
+     1
+    ],
+    "peak_macs": 397312,
+    "total_macs": 6250496,
+    "final_chain_sha256": "7759651b5aa562ac1dcd44fdb97d862d52db52947c2dca5f931f6fc1b38c84e7",
+    "bundle_sha256": "dd1afbe4b4a65a68a4c116a99d2135a2d8f298363a5e46f3e939629ecbf7fc55",
+    "expected": [
+     0.627637641,
+     0.597268978,
+     0.118630096,
+     0.013652959,
+     0.012687157,
+     0.014322478
+    ],
+    "actual": {
+     "sampled_loss": 0.6203472762477245,
+     "correct": 155,
+     "rmse": [
+      0.11863009733212952,
+      0.013701014418284708,
+      0.012737886240168531,
+      0.014411197736175595
+     ]
+    },
+    "observations_sec": [
+     0.020382,
+     0.007564,
+     0.020921
+    ],
+    "decision_plus_inputs_sec": 0.15488,
+    "decode_sec": 0.014474,
+    "file_sec": 0.195753,
+    "ack_sec": 0.036136,
+    "wall_sec": 0.45011,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   }
+  },
+  "request_ms": {
+   "B": [
+    28,
+    2.051770892857143,
+    2.6694414499999994
+   ],
+   "M": [
+    28,
+    2.2149680357142856,
+    3.3687368999999996
+   ],
+   "L": [
+    28,
+    2.136035964285714,
+    2.8705602499999996
+   ],
+   "D": [
+    28,
+    2.272354071428571,
+    2.9697144
+   ]
+  },
+  "journal_bytes": 759795
+ },
+ "bank-preq": {
+  "source": "bank",
+  "policy": "preq",
+  "epsilon": 0,
+  "seed": 19931,
+  "torch": "2.13.0+rocm10.0.0",
+  "splits": {
+   "evaluation": {
+    "n": 64,
+    "observations": [
+     64,
+     32,
+     16
+    ],
+    "files": 256,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 1589248,
+    "final_chain_sha256": "573f193cdb82d80e0445a73a5acee18766e58f30995503a5f76c57b228c039d5",
+    "bundle_sha256": "aa95e5f7191e840a7dc9a18ecbde468a5911e48719310002d1dd2c99bdee7577",
+    "expected": [
+     0.686803585,
+     0.532936648,
+     0.128418995,
+     0.011805425,
+     0.011740951,
+     0.01299507
+    ],
+    "actual": {
+     "sampled_loss": 0.7151440527684622,
+     "correct": 32,
+     "rmse": [
+      0.12841895523581554,
+      0.011862368983902787,
+      0.01179801862004483,
+      0.013093511125012813
+     ]
+    },
+    "observations_sec": [
+     0.008437,
+     0.004737,
+     0.013447
+    ],
+    "decision_plus_inputs_sec": 0.04901,
+    "decode_sec": 0.003396,
+    "file_sec": 0.060326,
+    "ack_sec": 0.010152,
+    "wall_sec": 0.149505,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   },
+   "external": {
+    "n": 128,
+    "observations": [
+     128,
+     64,
+     32
+    ],
+    "files": 512,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     4,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     24,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 3080192,
+    "final_chain_sha256": "161c6cf498a609351f24244d7b0eb5bce02aa538bd8d1b2a256fa8681d177f41",
+    "bundle_sha256": "a6ac13e61009482ab5b7cf778f268930268fae60b566c438e8b75ace89b7fd9e",
+    "expected": [
+     0.666377449,
+     0.561954123,
+     0.121218933,
+     0.015904541,
+     0.012826824,
+     0.016350433
+    ],
+    "actual": {
+     "sampled_loss": 0.6680847184104235,
+     "correct": 72,
+     "rmse": [
+      0.12121889189006206,
+      0.01594578615983063,
+      0.012874248484153259,
+      0.016424002470295955
+     ]
+    },
+    "observations_sec": [
+     0.009799,
+     0.006916,
+     0.01675
+    ],
+    "decision_plus_inputs_sec": 0.091827,
+    "decode_sec": 0.005956,
+    "file_sec": 0.096772,
+    "ack_sec": 0.023396,
+    "wall_sec": 0.251416,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   },
+   "replica": {
+    "n": 256,
+    "observations": [
+     256,
+     128,
+     64
+    ],
+    "files": 1024,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     14,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     45,
+     0,
+     2
+    ],
+    "peak_macs": 397312,
+    "total_macs": 6307840,
+    "final_chain_sha256": "22dfd14e0ea558f073114f2e13685ae190b36711be51ef52cf46da1229d8fd8f",
+    "bundle_sha256": "d8af91e70556936b960bb01c3adef0b0b9c27851902e1bfc1798bc498f1b2644",
+    "expected": [
+     0.655336729,
+     0.56808965,
+     0.11859611,
+     0.013816337,
+     0.012812281,
+     0.014352561
+    ],
+    "actual": {
+     "sampled_loss": 0.6576640003510249,
+     "correct": 145,
+     "rmse": [
+      0.11859611016914115,
+      0.013865755579310732,
+      0.012861502943929206,
+      0.014440117526007351
+     ]
+    },
+    "observations_sec": [
+     0.020721,
+     0.009712,
+     0.030777
+    ],
+    "decision_plus_inputs_sec": 0.16429,
+    "decode_sec": 0.012764,
+    "file_sec": 0.187507,
+    "ack_sec": 0.042434,
+    "wall_sec": 0.468206,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   }
+  },
+  "request_ms": {
+   "B": [
+    28,
+    2.232687464285714,
+    3.3639162999999996
+   ],
+   "M": [
+    28,
+    2.093197535714286,
+    3.0831223999999984
+   ],
+   "L": [
+    28,
+    2.0563252857142857,
+    2.5243648
+   ],
+   "D": [
+    28,
+    2.656257214285714,
+    4.690124999999999
+   ]
+  },
+  "journal_bytes": 759746
+ },
+ "bank-pre": {
+  "source": "bank",
+  "policy": "pre",
+  "epsilon": 0,
+  "seed": 19931,
+  "torch": "2.13.0+rocm10.0.0",
+  "splits": {
+   "evaluation": {
+    "n": 64,
+    "observations": [
+     64,
+     32,
+     16
+    ],
+    "files": 256,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 1589248,
+    "final_chain_sha256": "13d973a512e941a6eb7da9d7e7d94215be2c37682fd177cf9cf091aca766032a",
+    "bundle_sha256": "aa95e5f7191e840a7dc9a18ecbde468a5911e48719310002d1dd2c99bdee7577",
+    "expected": [
+     0.686803585,
+     0.532936648,
+     0.128418995,
+     0.011805425,
+     0.011740951,
+     0.01299507
+    ],
+    "actual": {
+     "sampled_loss": 0.7151440527684622,
+     "correct": 32,
+     "rmse": [
+      0.12841895523581554,
+      0.011862368983902787,
+      0.01179801862004483,
+      0.013093511125012813
+     ]
+    },
+    "observations_sec": [
+     0.007927,
+     0.005457,
+     0.013595
+    ],
+    "decision_plus_inputs_sec": 0.046282,
+    "decode_sec": 0.003377,
+    "file_sec": 0.05708,
+    "ack_sec": 0.00885,
+    "wall_sec": 0.142568,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   },
+   "external": {
+    "n": 128,
+    "observations": [
+     128,
+     64,
+     32
+    ],
+    "files": 512,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     4,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     24,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 3080192,
+    "final_chain_sha256": "3685dc24d622fb0fb316e56689d61b195c5af41c4ea8af246ffa866e9b6a34f9",
+    "bundle_sha256": "a6ac13e61009482ab5b7cf778f268930268fae60b566c438e8b75ace89b7fd9e",
+    "expected": [
+     0.666377449,
+     0.561954123,
+     0.121218933,
+     0.015904541,
+     0.012826824,
+     0.016350433
+    ],
+    "actual": {
+     "sampled_loss": 0.6680847184104235,
+     "correct": 72,
+     "rmse": [
+      0.12121889189006206,
+      0.01594578615983063,
+      0.012874248484153259,
+      0.016424002470295955
+     ]
+    },
+    "observations_sec": [
+     0.010006,
+     0.00481,
+     0.0164
+    ],
+    "decision_plus_inputs_sec": 0.093841,
+    "decode_sec": 0.005295,
+    "file_sec": 0.107494,
+    "ack_sec": 0.019547,
+    "wall_sec": 0.257394,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   },
+   "replica": {
+    "n": 256,
+    "observations": [
+     256,
+     128,
+     64
+    ],
+    "files": 1024,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 2,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     14,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     45,
+     0,
+     2
+    ],
+    "peak_macs": 397312,
+    "total_macs": 6307840,
+    "final_chain_sha256": "02d27b516b8edb0bd66ce98b7a3bd4f26a1122441fd6066a6f0398e03252b617",
+    "bundle_sha256": "0bbe57b76dac595d303eb8bc81fb0d58c286331ac4888db12538d6ea598e8bc7",
+    "expected": [
+     0.652839034,
+     0.570779003,
+     0.11859611,
+     0.013815422,
+     0.012814433,
+     0.014344091
+    ],
+    "actual": {
+     "sampled_loss": 0.6540487398386247,
+     "correct": 146,
+     "rmse": [
+      0.11859611016914115,
+      0.013864630105381035,
+      0.012863806950873505,
+      0.014431572607311755
+     ]
+    },
+    "observations_sec": [
+     0.023065,
+     0.007613,
+     0.034137
+    ],
+    "decision_plus_inputs_sec": 0.166964,
+    "decode_sec": 0.013916,
+    "file_sec": 0.207196,
+    "ack_sec": 0.040754,
+    "wall_sec": 0.493645,
+    "decimal_changes": 2,
+    "expected_minus_v7": -0.002497695,
+    "same_v7_counts": true
+   }
+  },
+  "request_ms": {
+   "B": [
+    28,
+    2.0854769642857143,
+    2.5471138
+   ],
+   "M": [
+    28,
+    2.295892821428571,
+    3.4598231499999987
+   ],
+   "L": [
+    28,
+    2.0892301785714285,
+    2.49218935
+   ],
+   "D": [
+    28,
+    2.4133078571428572,
+    4.372686549999999
+   ]
+  },
+  "journal_bytes": 759717
+ },
+ "bank-post": {
+  "source": "bank",
+  "policy": "post",
+  "epsilon": 0,
+  "seed": 19931,
+  "torch": "2.13.0+rocm10.0.0",
+  "splits": {
+   "evaluation": {
+    "n": 64,
+    "observations": [
+     64,
+     32,
+     16
+    ],
+    "files": 256,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 1589248,
+    "final_chain_sha256": "d5d2ee0d01203dc336eba411c63de93bd0d80f528f05c4ba65b9de75facc7b39",
+    "bundle_sha256": "0250768ce23bc3fee719aee7aa9e9968871244b57bf73c4b6b0964391b3a4dd5",
+    "expected": [
+     0.664170611,
+     0.557927144,
+     0.128418995,
+     0.01187463,
+     0.011833021,
+     0.012989675
+    ],
+    "actual": {
+     "sampled_loss": 0.7018038076939243,
+     "correct": 33,
+     "rmse": [
+      0.12841895523581554,
+      0.011929870633204838,
+      0.0118887517955762,
+      0.01308830079495127
+     ]
+    },
+    "observations_sec": [
+     0.008587,
+     0.005889,
+     0.011048
+    ],
+    "decision_plus_inputs_sec": 0.050925,
+    "decode_sec": 0.004296,
+    "file_sec": 0.056975,
+    "ack_sec": 0.008951,
+    "wall_sec": 0.146671,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   },
+   "external": {
+    "n": 128,
+    "observations": [
+     128,
+     64,
+     32
+    ],
+    "files": 512,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     24,
+     0,
+     0
+    ],
+    "peak_macs": 397312,
+    "total_macs": 3104768,
+    "final_chain_sha256": "71a8c1a1913d78adc8461753b552c5b7a9f0d9076be1bf0cd582dfe3cb08511d",
+    "bundle_sha256": "a78aa65e5b0bf98eabbcb005f6fc91d3126732c6bce4ea7c0642f7a2d99839ac",
+    "expected": [
+     0.625332454,
+     0.606290619,
+     0.121218933,
+     0.015901421,
+     0.012952618,
+     0.016375385
+    ],
+    "actual": {
+     "sampled_loss": 0.6391314138871004,
+     "correct": 76,
+     "rmse": [
+      0.12121889189006206,
+      0.015942759254041344,
+      0.01299925523652152,
+      0.0164504751952984
+     ]
+    },
+    "observations_sec": [
+     0.009444,
+     0.006236,
+     0.01199
+    ],
+    "decision_plus_inputs_sec": 0.088775,
+    "decode_sec": 0.011669,
+    "file_sec": 0.10389,
+    "ack_sec": 0.017939,
+    "wall_sec": 0.249943,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   },
+   "replica": {
+    "n": 256,
+    "observations": [
+     256,
+     128,
+     64
+    ],
+    "files": 1024,
+    "ambiguous1": 0,
+    "ambiguous2": 0,
+    "first_changes": 0,
+    "second_changes": 0,
+    "mask_changes": 0,
+    "mask_counts": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     13,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     46,
+     0,
+     1
+    ],
+    "peak_macs": 397312,
+    "total_macs": 6250496,
+    "final_chain_sha256": "516d0c3eb29b61b75d8de0929204b097360f9d54e9cb35b949d1015a93e4b01d",
+    "bundle_sha256": "dd1afbe4b4a65a68a4c116a99d2135a2d8f298363a5e46f3e939629ecbf7fc55",
+    "expected": [
+     0.627637641,
+     0.597268978,
+     0.118630096,
+     0.013652959,
+     0.012687157,
+     0.014322478
+    ],
+    "actual": {
+     "sampled_loss": 0.6203472762477245,
+     "correct": 155,
+     "rmse": [
+      0.11863009733212952,
+      0.013701014418284708,
+      0.012737886240168531,
+      0.014411197736175595
+     ]
+    },
+    "observations_sec": [
+     0.01925,
+     0.007666,
+     0.020994
+    ],
+    "decision_plus_inputs_sec": 0.146245,
+    "decode_sec": 0.013006,
+    "file_sec": 0.186861,
+    "ack_sec": 0.04134,
+    "wall_sec": 0.435362,
+    "decimal_changes": 0,
+    "expected_minus_v7": 0,
+    "same_v7_counts": true
+   }
+  },
+  "request_ms": {
+   "B": [
+    28,
+    2.1024364285714285,
+    2.969167699999999
+   ],
+   "M": [
+    28,
+    2.007260464285714,
+    2.3505838499999996
+   ],
+   "L": [
+    28,
+    2.1605102857142855,
+    2.992736499999999
+   ],
+   "D": [
+    28,
+    2.370903392857143,
+    3.276551649999999
+   ]
+  },
+  "journal_bytes": 759767
+ }
+}

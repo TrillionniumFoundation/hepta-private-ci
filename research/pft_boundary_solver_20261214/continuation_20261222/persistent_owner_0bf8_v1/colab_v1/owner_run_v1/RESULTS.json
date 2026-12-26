@@ -1,0 +1,722 @@
+{
+  "schema": "pft.persistent-owner.benchmark.v1",
+  "completed": true,
+  "scope": "single-host CPU NumPy full-softmax optimization, not physical decentralization or LLM training",
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "platform": "Linux",
+  "controller_threads_observed_after_optimization": 1,
+  "protocol": {
+    "schema": "pft.shared-softmax.owner.v1",
+    "input_sha": "d40a3f8a856940d6d69582800a20fce8a0c96105429dc7995bade54397cd006b",
+    "mu": 1.0,
+    "owners": 2,
+    "steps": 24,
+    "source": {
+      "run.py": "58314ea46e72ef75ececc5530b917c68ce861d817cfacd53825a7b00362b1286",
+      "owner_core.py": "4fd94865e45a2fe8b637c533ed349e57d89112d3fc44f0123d034e8e57801641"
+    },
+    "registered_protocol_sha256": "c932264bb7aa2b1d63f264f4aeb0c8998c3cf32c8331076ba3823bb4ce369818",
+    "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+    "fixture": true,
+    "repeats": 3,
+    "shape": [
+      8,
+      12
+    ],
+    "rows": 256,
+    "anchor_rows": 128,
+    "lipschitz_upper": 1.625,
+    "step": 0.6153846153846154,
+    "same_host_only": true,
+    "blas_threads_requested": 1
+  },
+  "records": [
+    {
+      "mode": "central",
+      "repeat": 0,
+      "session": "central-0",
+      "process_starts": 0,
+      "startup_wall": 0.0,
+      "shutdown_wall": 0.0,
+      "iteration_wall": 0.007955811999977414,
+      "worker_compute_wall_sum": 0.0,
+      "worker_compute_cpu_sum": 0.0,
+      "request_bytes": 0,
+      "response_bytes": 0,
+      "owner_pids": [],
+      "final_objective": 1.997474202007366,
+      "gradient_norm": 1.0592518495410247e-11,
+      "stationarity_gap_diagnostic": 5.610072403780408e-23,
+      "validation_wall": 0.0003937750000204687,
+      "controller_cpu": 0.011689057999999974,
+      "child_cpu_full": 6.938893903907228e-18,
+      "total_cpu": 0.011689057999999981,
+      "full_wall": 0.01169661599999472
+    },
+    {
+      "mode": "restart",
+      "repeat": 0,
+      "session": "restart-0",
+      "process_starts": 48,
+      "startup_wall": 5.782680533000189,
+      "shutdown_wall": 2.2171007929994175,
+      "iteration_wall": 0.04271625900003073,
+      "worker_compute_wall_sum": 0.029610045999902468,
+      "worker_compute_cpu_sum": 0.029386615000000005,
+      "request_bytes": 65116,
+      "response_bytes": 78451,
+      "owner_pids": [
+        2815,
+        2816,
+        2821,
+        2822,
+        2823,
+        2824,
+        2825,
+        2826,
+        2831,
+        2832,
+        2833,
+        2834,
+        2835,
+        2836,
+        2841,
+        2842,
+        2843,
+        2844,
+        2845,
+        2846,
+        2851,
+        2852,
+        2853,
+        2854,
+        2855,
+        2856,
+        2861,
+        2862,
+        2863,
+        2864,
+        2865,
+        2866,
+        2871,
+        2872,
+        2873,
+        2874,
+        2875,
+        2876,
+        2881,
+        2882,
+        2883,
+        2884,
+        2885,
+        2886,
+        2891,
+        2892,
+        2893,
+        2894
+      ],
+      "final_objective": 1.997474202007366,
+      "gradient_norm": 1.05925418322382e-11,
+      "stationarity_gap_diagnostic": 5.610097123385811e-23,
+      "validation_wall": 0.0008248390000744621,
+      "controller_cpu": 0.08876149099999997,
+      "child_cpu_full": 12.648634,
+      "total_cpu": 12.737395491,
+      "full_wall": 8.04510019099996
+    },
+    {
+      "mode": "persistent",
+      "repeat": 0,
+      "session": "persistent-0",
+      "process_starts": 2,
+      "startup_wall": 0.2572100339999679,
+      "shutdown_wall": 0.06368142199994509,
+      "iteration_wall": 0.0282548189999261,
+      "worker_compute_wall_sum": 0.01941626799941787,
+      "worker_compute_cpu_sum": 0.019231874000000093,
+      "request_bytes": 58780,
+      "response_bytes": 68042,
+      "owner_pids": [
+        2895,
+        2896
+      ],
+      "final_objective": 1.997474202007366,
+      "gradient_norm": 1.05925418322382e-11,
+      "stationarity_gap_diagnostic": 5.610097123385811e-23,
+      "validation_wall": 0.0006583640000599189,
+      "controller_cpu": 0.016395678000000025,
+      "child_cpu_full": 0.5205630000000006,
+      "total_cpu": 0.5369586780000006,
+      "full_wall": 0.35169297100003405
+    },
+    {
+      "mode": "restart",
+      "repeat": 1,
+      "session": "restart-1",
+      "process_starts": 48,
+      "startup_wall": 7.118972562999488,
+      "shutdown_wall": 2.4105217870003344,
+      "iteration_wall": 0.052751758000113114,
+      "worker_compute_wall_sum": 0.03256258299995807,
+      "worker_compute_cpu_sum": 0.02977767900000003,
+      "request_bytes": 65116,
+      "response_bytes": 78446,
+      "owner_pids": [
+        2901,
+        2902,
+        2903,
+        2904,
+        2905,
+        2906,
+        2911,
+        2912,
+        2913,
+        2914,
+        2915,
+        2916,
+        2921,
+        2922,
+        2923,
+        2924,
+        2929,
+        2930,
+        2935,
+        2936,
+        2937,
+        2938,
+        2943,
+        2944,
+        2945,
+        2946,
+        2947,
+        2948,
+        2953,
+        2954,
+        2955,
+        2956,
+        2957,
+        2958,
+        2963,
+        2964,
+        2965,
+        2966,
+        2967,
+        2968,
+        2973,
+        2974,
+        2975,
+        2976,
+        2977,
+        2978,
+        2983,
+        2984
+      ],
+      "final_objective": 1.997474202007366,
+      "gradient_norm": 1.05925418322382e-11,
+      "stationarity_gap_diagnostic": 5.610097123385811e-23,
+      "validation_wall": 0.0007945580000523478,
+      "controller_cpu": 0.09005863099999994,
+      "child_cpu_full": 12.962559000000002,
+      "total_cpu": 13.052617631000002,
+      "full_wall": 9.585224614000026
+    },
+    {
+      "mode": "persistent",
+      "repeat": 1,
+      "session": "persistent-1",
+      "process_starts": 2,
+      "startup_wall": 0.3629456820000314,
+      "shutdown_wall": 0.1278579060000311,
+      "iteration_wall": 0.047813167000185786,
+      "worker_compute_wall_sum": 0.022055176999970172,
+      "worker_compute_cpu_sum": 0.021206245999999845,
+      "request_bytes": 58780,
+      "response_bytes": 68041,
+      "owner_pids": [
+        2985,
+        2986
+      ],
+      "final_objective": 1.997474202007366,
+      "gradient_norm": 1.05925418322382e-11,
+      "stationarity_gap_diagnostic": 5.610097123385811e-23,
+      "validation_wall": 0.0008666909999419659,
+      "controller_cpu": 0.018207635,
+      "child_cpu_full": 0.6114989999999998,
+      "total_cpu": 0.6297066349999998,
+      "full_wall": 0.5411087350000798
+    },
+    {
+      "mode": "central",
+      "repeat": 1,
+      "session": "central-1",
+      "process_starts": 0,
+      "startup_wall": 0.0,
+      "shutdown_wall": 0.0,
+      "iteration_wall": 0.01741421799977161,
+      "worker_compute_wall_sum": 0.0,
+      "worker_compute_cpu_sum": 0.0,
+      "request_bytes": 0,
+      "response_bytes": 0,
+      "owner_pids": [],
+      "final_objective": 1.997474202007366,
+      "gradient_norm": 1.0592518495410247e-11,
+      "stationarity_gap_diagnostic": 5.610072403780408e-23,
+      "validation_wall": 0.0006641140000738233,
+      "controller_cpu": 0.01794325600000002,
+      "child_cpu_full": 4.440892098500626e-16,
+      "total_cpu": 0.017943256000000463,
+      "full_wall": 0.020648160999940046
+    },
+    {
+      "mode": "persistent",
+      "repeat": 2,
+      "session": "persistent-2",
+      "process_starts": 2,
+      "startup_wall": 0.4681632309999486,
+      "shutdown_wall": 0.12884117399994466,
+      "iteration_wall": 0.048993128000006436,
+      "worker_compute_wall_sum": 0.024657623000166495,
+      "worker_compute_cpu_sum": 0.02021543699999992,
+      "request_bytes": 58780,
+      "response_bytes": 68039,
+      "owner_pids": [
+        2991,
+        2992
+      ],
+      "final_objective": 1.997474202007366,
+      "gradient_norm": 1.05925418322382e-11,
+      "stationarity_gap_diagnostic": 5.610097123385811e-23,
+      "validation_wall": 0.0010540260000198032,
+      "controller_cpu": 0.01893763599999998,
+      "child_cpu_full": 0.5521749999999988,
+      "total_cpu": 0.5711126359999987,
+      "full_wall": 0.6500889299999244
+    },
+    {
+      "mode": "central",
+      "repeat": 2,
+      "session": "central-2",
+      "process_starts": 0,
+      "startup_wall": 0.0,
+      "shutdown_wall": 0.0,
+      "iteration_wall": 0.01394228800018027,
+      "worker_compute_wall_sum": 0.0,
+      "worker_compute_cpu_sum": 0.0,
+      "request_bytes": 0,
+      "response_bytes": 0,
+      "owner_pids": [],
+      "final_objective": 1.997474202007366,
+      "gradient_norm": 1.0592518495410247e-11,
+      "stationarity_gap_diagnostic": 5.610072403780408e-23,
+      "validation_wall": 0.0007616010000219831,
+      "controller_cpu": 0.015325311000000008,
+      "child_cpu_full": 0.0,
+      "total_cpu": 0.015325311000000008,
+      "full_wall": 0.017355941999994684
+    },
+    {
+      "mode": "restart",
+      "repeat": 2,
+      "session": "restart-2",
+      "process_starts": 48,
+      "startup_wall": 7.151209773999881,
+      "shutdown_wall": 2.22770661800007,
+      "iteration_wall": 0.05614900299974579,
+      "worker_compute_wall_sum": 0.030596104999858653,
+      "worker_compute_cpu_sum": 0.029364083999999957,
+      "request_bytes": 65116,
+      "response_bytes": 78451,
+      "owner_pids": [
+        2993,
+        2994,
+        2999,
+        3000,
+        3001,
+        3002,
+        3003,
+        3004,
+        3009,
+        3010,
+        3011,
+        3012,
+        3013,
+        3014,
+        3019,
+        3020,
+        3021,
+        3022,
+        3023,
+        3024,
+        3029,
+        3030,
+        3031,
+        3032,
+        3033,
+        3034,
+        3039,
+        3040,
+        3041,
+        3042,
+        3047,
+        3048,
+        3053,
+        3054,
+        3055,
+        3056,
+        3061,
+        3062,
+        3063,
+        3064,
+        3065,
+        3066,
+        3071,
+        3072,
+        3073,
+        3074,
+        3075,
+        3076
+      ],
+      "final_objective": 1.997474202007366,
+      "gradient_norm": 1.05925418322382e-11,
+      "stationarity_gap_diagnostic": 5.610097123385811e-23,
+      "validation_wall": 0.0007811130000163757,
+      "controller_cpu": 0.09305792400000001,
+      "child_cpu_full": 12.975932999999998,
+      "total_cpu": 13.068990923999998,
+      "full_wall": 9.438145271000053
+    }
+  ],
+  "maximum_iterate_errors": {
+    "central_0": 0.0,
+    "restart_0": 4.163336342344337e-17,
+    "persistent_0": 4.163336342344337e-17,
+    "restart_1": 4.163336342344337e-17,
+    "persistent_1": 4.163336342344337e-17,
+    "central_1": 0.0,
+    "persistent_2": 4.163336342344337e-17,
+    "central_2": 0.0,
+    "restart_2": 4.163336342344337e-17
+  },
+  "protocol_probe": {
+    "exact_repeat_cached_once": true,
+    "request_rejection_0": true,
+    "request_rejection_1": true,
+    "request_rejection_2": true,
+    "request_rejection_3": true,
+    "request_rejection_4": true,
+    "rejections_preserve_round_and_calls": true,
+    "missing_owner": true,
+    "duplicate_owner": true,
+    "stale_result": true
+  },
+  "protocol_probe_receipts": {
+    "session": "protocol-probe",
+    "process_starts": 1,
+    "exchanges": [
+      {
+        "name": "first",
+        "request_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "command": "evaluate",
+          "round": 0
+        },
+        "request_parameter": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8"
+        },
+        "response_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "status": "ok",
+          "round": 0,
+          "input_sha": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+          "loss": 1.0018104740283125,
+          "wall": 0.0004130080000095404,
+          "cpu": 0.00041267100000000334,
+          "compute_calls": 1,
+          "cached": false
+        },
+        "response_array": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "b39640bc76bdb522c1c60b1e7d61c92ee5263fb59d9ce12dfc9edb0301ca7bb1"
+        },
+        "round_trip_wall": 0.0011073660000420205,
+        "request_frame_bytes": 1220,
+        "response_frame_bytes": 1409
+      },
+      {
+        "name": "exact_repeat",
+        "request_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "command": "evaluate",
+          "round": 0
+        },
+        "request_parameter": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8"
+        },
+        "response_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "status": "ok",
+          "round": 0,
+          "input_sha": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+          "loss": 1.0018104740283125,
+          "wall": 0.0004130080000095404,
+          "cpu": 0.00041267100000000334,
+          "compute_calls": 1,
+          "cached": true
+        },
+        "response_array": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "b39640bc76bdb522c1c60b1e7d61c92ee5263fb59d9ce12dfc9edb0301ca7bb1"
+        },
+        "round_trip_wall": 0.0004556989999855432,
+        "request_frame_bytes": 1220,
+        "response_frame_bytes": 1408
+      },
+      {
+        "name": "request_rejection_0",
+        "request_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "command": "evaluate",
+          "round": 0
+        },
+        "request_parameter": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "f0a6cc0897c08bbe3ba8734f9c1e7edfb4e638e408652a6b1c0a53a1382529e7"
+        },
+        "response_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "status": "rejected",
+          "reason": "ROUND_CONFLICT"
+        },
+        "response_array": null,
+        "round_trip_wall": 0.0003552230000423151,
+        "request_frame_bytes": 1220,
+        "response_frame_bytes": 175
+      },
+      {
+        "name": "request_rejection_1",
+        "request_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "command": "evaluate",
+          "round": 2
+        },
+        "request_parameter": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8"
+        },
+        "response_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "status": "rejected",
+          "reason": "ROUND_ORDER"
+        },
+        "response_array": null,
+        "round_trip_wall": 0.00027879599997504556,
+        "request_frame_bytes": 1220,
+        "response_frame_bytes": 172
+      },
+      {
+        "name": "request_rejection_2",
+        "request_meta": {
+          "owner": 0,
+          "model_id": "wrong-version",
+          "session": "protocol-probe",
+          "command": "evaluate",
+          "round": 1
+        },
+        "request_parameter": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8"
+        },
+        "response_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "status": "rejected",
+          "reason": "IDENTITY_MISMATCH"
+        },
+        "response_array": null,
+        "round_trip_wall": 0.000285474000065733,
+        "request_frame_bytes": 1169,
+        "response_frame_bytes": 178
+      },
+      {
+        "name": "request_rejection_3",
+        "request_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "old-session",
+          "command": "evaluate",
+          "round": 1
+        },
+        "request_parameter": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8"
+        },
+        "response_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "status": "rejected",
+          "reason": "IDENTITY_MISMATCH"
+        },
+        "response_array": null,
+        "round_trip_wall": 0.0002866849999918486,
+        "request_frame_bytes": 1217,
+        "response_frame_bytes": 178
+      },
+      {
+        "name": "request_rejection_4",
+        "request_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "command": "unknown",
+          "round": 1
+        },
+        "request_parameter": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8"
+        },
+        "response_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "status": "rejected",
+          "reason": "BAD_COMMAND"
+        },
+        "response_array": null,
+        "round_trip_wall": 0.00026904000003469264,
+        "request_frame_bytes": 1219,
+        "response_frame_bytes": 172
+      },
+      {
+        "name": "next_round",
+        "request_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "command": "evaluate",
+          "round": 1
+        },
+        "request_parameter": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8"
+        },
+        "response_meta": {
+          "owner": 0,
+          "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+          "session": "protocol-probe",
+          "status": "ok",
+          "round": 1,
+          "input_sha": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+          "loss": 1.0018104740283125,
+          "wall": 0.0003129589999844029,
+          "cpu": 0.000312589000000002,
+          "compute_calls": 2,
+          "cached": false
+        },
+        "response_array": {
+          "shape": [
+            8,
+            12
+          ],
+          "bytes": 768,
+          "sha256": "b39640bc76bdb522c1c60b1e7d61c92ee5263fb59d9ce12dfc9edb0301ca7bb1"
+        },
+        "round_trip_wall": 0.0007749819999389729,
+        "request_frame_bytes": 1220,
+        "response_frame_bytes": 1407
+      }
+    ],
+    "startup_wall": 0.15903379799999584,
+    "shutdown_wall": 0.031960707000052935,
+    "ready_meta": {
+      "status": "ready",
+      "owner": 0,
+      "model_id": "e79cc800b5676b16e8318fed5aa213edd7cd45922c10a4e8298a7ebfda45e81c",
+      "session": "protocol-probe",
+      "pid": 2814,
+      "shard_sha": "598caf3da24ef065bf9dfe71a1b788b866e389b9b8fd5216025667f233e5f0bf"
+    },
+    "ready_response_bytes": 236,
+    "stop_request_bytes": 146,
+    "request_bytes": 9851,
+    "response_bytes": 5335,
+    "worker_exit_code": 0,
+    "controller_cpu": 0.003301046999999946,
+    "child_cpu_full": 0.183103,
+    "total_cpu": 0.18640404699999993,
+    "worker_compute_wall_sum": 0.0007259669999939433,
+    "worker_compute_cpu_sum": 0.0007252600000000053,
+    "computed_responses": 2,
+    "full_wall": 0.19524917800004005,
+    "scope": "One extra process outside the three arm clocks; full probe includes startup, all requests, receipt construction and shutdown. Cached response timestamps are retained but excluded from compute sums."
+  },
+  "gates": {
+    "all_iterates_agree": true,
+    "all_gradient_norms_small": true,
+    "process_counts_correct": true
+  },
+  "all_gates_passed": true,
+  "numerical_note": "ordinary F64 stationarity diagnostics; no interval error enclosure",
+  "timing_scope": "arm wall includes input loading, all subprocess startup/shutdown, IPC, iteration and final acceptance; task wall adds shared data staging and archive writing up to result creation",
+  "task_wall_before_result_write": 28.882893302999946
+}

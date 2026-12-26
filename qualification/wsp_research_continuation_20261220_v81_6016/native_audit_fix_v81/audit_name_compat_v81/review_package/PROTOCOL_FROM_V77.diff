@@ -1,0 +1,157 @@
+--- v77/BUILD_PROTOCOL_FROZEN.json
++++ v81/BUILD_PROTOCOL_FROZEN.json
+@@ -65,10 +65,20 @@
+       "bytes": 5700,
+       "path": "src/mcp/weight_tensor.rs",
+       "sha256": "8a5b0a154f5cd6236b06585833e4ce6fdc98dcad9428f51c308a0baea18c4e6f"
++    },
++    {
++      "bytes": 68990,
++      "path": "src/mcp/runtime/request_audit.rs",
++      "sha256": "aa321326aec60dd3c1e56246c7c01b7e4e394202355c08e2b44de42b40f8bd10"
++    },
++    {
++      "bytes": 23949,
++      "path": "src/mcp/runtime/request_audit_batch.rs",
++      "sha256": "b417b69b208841d491d5efee3c7d0a372acb15a169743f2442251a80b6d11530"
+     }
+   ],
+   "base_tree": "4296da4b33b9e0b3c737d1c643cb73d63908d549",
+-  "build_driver_sha256": "af0e7e03623581199a68ed11828c26f537f0db94ae42163f55d949841c89dde0",
++  "build_driver_sha256": "d8d0b00e35f5d709d320d4ebe25650e8e2563d2afc0588a71142d5e47ed0c11c",
+   "build_limits": {
+     "cargo_jobs": 2,
+     "cpu_quota_percent": 200,
+@@ -138,7 +148,36 @@
+       "overlay_path": "overlay/weight_tensor_cohort3072_v1.rs",
+       "sha256": "40f9c731ecde766865334f2f297b935d38b3ee6996bc15511f2bb2fccf1c5912",
+       "source_path": "src/mcp/weight_tensor_cohort3072_v1.rs"
++    },
++    {
++      "bytes": 69387,
++      "overlay_path": "overlay/request_audit.rs",
++      "sha256": "3ff004271438928fbfca918702a5bff83e351cbc2e3cf2fdd2634e54cadd8e17",
++      "source_path": "src/mcp/runtime/request_audit.rs"
++    },
++    {
++      "bytes": 24065,
++      "overlay_path": "overlay/request_audit_batch.rs",
++      "sha256": "84e62e4e966f81ec4d186b322669cc829d613d36b8931fa3e771a1fd7beabec7",
++      "source_path": "src/mcp/runtime/request_audit_batch.rs"
++    },
++    {
++      "bytes": 3101,
++      "overlay_path": "overlay/request_audit_cohort3072_batch_name_tests.rs",
++      "sha256": "4230d01746deaaebe5ec4a039106e177cf34cef13e6613de67094eafde40ef1b",
++      "source_path": "src/mcp/runtime/request_audit_cohort3072_batch_name_tests.rs"
++    },
++    {
++      "bytes": 3349,
++      "overlay_path": "overlay/request_audit_cohort3072_name_tests.rs",
++      "sha256": "1bc3c2059f02c251c61a9df7df189e1de6a2c523ed568f7c7ee970ecf440d64b",
++      "source_path": "src/mcp/runtime/request_audit_cohort3072_name_tests.rs"
+     }
++  ],
++  "canonical_name_additions": [
++    "weight_cohort3072_patch_v1",
++    "weight_cohort3072_restore_v1",
++    "weight_cohort3072_status_v1"
+   ],
+   "cargo_network": "offline_locked_no_automatic_fetch_retry",
+   "compile_time_external_inputs": [
+@@ -648,29 +687,43 @@
+   ],
+   "compile_time_input_inventory_sha256": "801b814c000f1468e29c64a4e5138a4890302d2bbb016e4242d8155a3081b9f3",
+   "exact_test_names": [
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_exact_radius_boundary",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_integer_width_and_zero",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_count_and_old_cap",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_nonfinite_and_invalid_radius",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_one_complete_member",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_total_not_per_member",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_duplicate_index_and_shape",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_bad_word_and_range",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_tensor_map_binding",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_effective_and_quality_gates_fail_closed",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_hia_references_never_self_authenticate",
+-    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_absence_status_has_no_writes"
++    "mcp::runtime::request_audit::cohort3072_name_compat_tests::three_registered_tools_round_trip_serial_audit",
++    "mcp::runtime::request_audit::cohort3072_name_compat_tests::unknown_digit_names_and_legacy_bounds_remain_rejected",
++    "mcp::runtime::request_audit::cohort3072_name_compat_tests::registered_tool_does_not_bypass_unwritable_audit",
++    "mcp::runtime::request_audit::batch::cohort3072_name_compat_tests::three_registered_tools_round_trip_batch_audit",
++    "mcp::runtime::request_audit::batch::cohort3072_name_compat_tests::unknown_digit_names_rejected_before_batch_disk_admission",
++    "mcp::runtime::request_audit::batch::cohort3072_name_compat_tests::registered_tool_does_not_bypass_unwritable_batch_audit"
+   ],
+   "fault_injection": false,
++  "general_digit_names_allowed": false,
+   "git_network": "one_fixed_commit_https_fetch_only",
+   "hia_calls": 0,
+   "install_or_active_pointer_changes": false,
+   "model_operations": 0,
+   "native_parameter_calls": 0,
+-  "new_isolated_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_wsp601614_v77",
++  "new_isolated_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_audit_name_wsp601614_v81",
+   "old_412_case_rerun": false,
++  "old_ascii_lowercase_underscore_policy_preserved": true,
+   "old_source_binary_config_unchanged": true,
+   "old_target_cache_reused_or_written": false,
++  "original_cohort_tests_retained_not_rerun": {
++    "actual_result_sha256": "ee2f18634fda4838547d042e9febcd85281302e1301323bac70f57327567c5c6",
++    "count": 12,
++    "names": [
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_exact_radius_boundary",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_integer_width_and_zero",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_count_and_old_cap",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_nonfinite_and_invalid_radius",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_one_complete_member",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_total_not_per_member",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_duplicate_index_and_shape",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_bad_word_and_range",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_tensor_map_binding",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_effective_and_quality_gates_fail_closed",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_hia_references_never_self_authenticate",
++      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_absence_status_has_no_writes"
++    ]
++  },
+   "post_build_native_request_requires_separate_review": true,
+   "prior_failed_build": {
+     "controller": "1a29c0cb036-d253-7cff",
+@@ -681,9 +734,36 @@
+     "result_sha256": "3d117fe5f732f49b0cb5261bdd5096659b42ee99eb02a72ab676bd6ddfef3af6",
+     "tests_started": 0
+   },
++  "prior_native_failure": {
++    "controller": "1a29c3738f3-d253-7f70",
++    "exit_code": 1,
++    "preserved_without_replay": true,
++    "result_path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_analytic_wsp601614_v80/RESULT.json",
++    "result_sha256": "21aa8ab2692fb7fd2621b88c31ee0669223319c087b6967a00e33d7ed5580293",
++    "rpc_error": "request audit unavailable; dispatch refused"
++  },
++  "prior_qualified_build": {
++    "binary_sha256": "b223a8846b8e34910d531010f38572c8d5a6e486479fb9b635c1f7d0e460c3ab",
++    "controller": "1a29c24b6ff-d253-7e64",
++    "exit_code": 0,
++    "result_path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_wsp601614_v77/build_actual/RESULT.json",
++    "result_sha256": "ee2f18634fda4838547d042e9febcd85281302e1301323bac70f57327567c5c6"
++  },
++  "qualification_boundary": {
++    "audit_tests_only": true,
++    "fault_or_crash_injection": false,
++    "hia_calls": 0,
++    "model_operations": 0,
++    "new_runtime_server_launches": 0,
++    "new_test_count": 6,
++    "parameter_handler_calls": 0,
++    "permission_cases": "ordinary 0500 disposable fixture root, restored before cleanup; existing unprivileged operator only",
++    "separate_native_review_required": true
++  },
++  "request_begin_lock_sync_archive_outcome_flows_unchanged": true,
+   "runtime_server_launches": 0,
+-  "schema": "hepta-cohort3072-build-qualification-v2",
+-  "source_dependency_change_only": true,
++  "schema": "hepta-audit-canonical-name-build-qualification-v1",
++  "source_dependency_change_only": false,
+   "sparse_paths": [
+     ".cargo",
+     "src",

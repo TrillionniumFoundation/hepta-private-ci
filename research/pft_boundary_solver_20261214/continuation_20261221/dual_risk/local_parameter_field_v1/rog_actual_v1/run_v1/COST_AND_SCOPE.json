@@ -1,0 +1,253 @@
+{
+  "billing": {
+    "reason": "No verified billing units or monetary charge were returned. CLI and wrapper elapsed times are distinct scopes and are not billing measurements.",
+    "verified_compute_units": null,
+    "verified_monetary_charge": null
+  },
+  "bounded_execution": {
+    "h_outer_timeout_seconds": 600,
+    "science_requested_seconds": 120,
+    "wrapper_exceeded_work_budget": false,
+    "wrapper_finalization_reserve_seconds": 40,
+    "wrapper_work_seconds": 560
+  },
+  "earlier_colab_failures": {
+    "cloud_actual_env_repair_v1": {
+      "actual_process_launches": 0,
+      "all_scientific_checks": false,
+      "completed": false,
+      "cost": {
+        "actual_model_calls": 0,
+        "actual_model_wall_seconds": 0.0,
+        "billed_compute_units": null,
+        "collect_cli_wall_seconds": 19.365919776959345,
+        "evaluate_cli_wall_seconds": 19.213093815837055,
+        "execute_cli_wall_seconds": 80.408827760024,
+        "identity_checked_downloaded_bytes": 2039131,
+        "identity_checked_downloaded_files": 17,
+        "partial_pip_download_bytes": "Not available as an exact receipt; progress display is rounded.",
+        "plan_cli_wall_seconds": 16.088574747089297,
+        "provider_wall_limit_seconds": 600,
+        "wrapper_wall_seconds": 10.445468611999985
+      },
+      "failure_stage": "install_cpu_torch",
+      "receipt": {
+        "bytes": 3112,
+        "sha256": "bbe4c81a3d6945d37dc1b371ebfef4d70707535e15c0e6eb508b5dfda4f5f7f0"
+      },
+      "release": {
+        "kernel_submit_attempts": 1,
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "phase": "released",
+        "release_submit_attempts": 1,
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-21T15:37:56.238098+00:00"
+      },
+      "request_id": "pft-local-field-actual-env-repair-95e8-v1",
+      "router_state": "COLLECTED",
+      "third_blob_download_attempts": 0
+    },
+    "cloud_actual_v1": {
+      "actual_process_launches": 0,
+      "all_scientific_checks": false,
+      "completed": false,
+      "cost": {
+        "actual_model_calls": 0,
+        "actual_model_wall_seconds": 0.0,
+        "billed_compute_units": null,
+        "collect_cli_wall_seconds": 18.922266820911318,
+        "downloaded_bytes": 318051,
+        "downloaded_files": 16,
+        "execute_cli_wall_seconds": 73.41191092692316,
+        "plan_cli_wall_seconds": 27.333372290013358,
+        "provider_wall_limit_seconds": 600,
+        "wrapper_wall_seconds": 5.38650129399997
+      },
+      "failure_stage": "create_isolated_venv",
+      "receipt": {
+        "bytes": 3113,
+        "sha256": "9190f7e2e14e8e86167c918236a7aa947e6b1e24e277091687fd59878da9529e"
+      },
+      "release": {
+        "kernel_submit_attempts": 1,
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "phase": "released",
+        "release_submit_attempts": 1,
+        "runtime_submit_attempts": 1,
+        "updated_at": "2026-12-21T15:17:46.577832+00:00"
+      },
+      "request_id": "pft-local-field-actual-95e8-v1",
+      "router_state": "COLLECTED",
+      "third_blob_download_attempts": 0
+    }
+  },
+  "environment": {
+    "configuration": {
+      "blas_threads": [
+        2,
+        2
+      ],
+      "default_dtype": "torch.float32",
+      "deterministic_algorithms": true,
+      "environment_overrides": {
+        "MALLOC_ARENA_MAX": "2",
+        "MKL_NUM_THREADS": "2",
+        "NUMEXPR_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "packages_inside_existing_venv": {
+        "numpy": true,
+        "scipy": true,
+        "threadpoolctl": true,
+        "tokenizers": true,
+        "torch": true,
+        "transformers": true
+      },
+      "torch_interop_threads": 1,
+      "torch_threads": 2
+    },
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.3"
+    },
+    "python": "3.12.3",
+    "read_only_existing_resource_limits": {
+      "RLIMIT_AS": [
+        -1,
+        -1
+      ],
+      "RLIMIT_CPU": [
+        -1,
+        -1
+      ],
+      "RLIMIT_FSIZE": [
+        -1,
+        -1
+      ],
+      "RLIMIT_NOFILE": [
+        1024,
+        524288
+      ]
+    }
+  },
+  "evidence": {
+    "PROCESS_RECEIPT.json": {
+      "bytes": 2285,
+      "sha256": "5c14ac4e3781ee3f53ea9f2dcafe2ce02e36030e4cf9967a718d77d462eeb85d"
+    },
+    "TASK_RECEIPT.json": {
+      "bytes": 2632,
+      "sha256": "15ead4d36761e11ef02852c43a00d1d8fc0e5b9821c9459fd567850cc3041ef2"
+    },
+    "actual_results/PUBLIC_ARTIFACTS.json": {
+      "bytes": 1959,
+      "sha256": "1a76e07171fee989c8c263f0fb084aafec46121675532c3ee5b166e449ec591d"
+    },
+    "actual_results/RESULTS.json": {
+      "bytes": 115932,
+      "sha256": "befaee1f04a55dd4c882183ff8bc1dbab9068d0eb3b5ec9fc0c8c80f07540beb"
+    },
+    "preflight/PREFLIGHT.json": {
+      "bytes": 4854,
+      "sha256": "74844ad067c7f5ea6098234360ec26db102f6e52a7498ca1ddb7ca7e50b74d2c"
+    }
+  },
+  "limitations": [
+    "This is ROG CPU evidence, not a successful Colab scientific execution.",
+    "No HIA kernel was used in this frozen model execution.",
+    "Zero active quality-panel rows still require gate computation.",
+    "Different model-call workloads cannot establish a training speedup.",
+    "The third panel is now exposed and cannot be reused as unseen evaluation after future fitting."
+  ],
+  "retained_private_bundle": {
+    "bytes": 461669,
+    "sha256": "f8bfbfbebcaba254508591b96515fd8f864a54b774a428881fb2383f1c05a090"
+  },
+  "rog": {
+    "actual_process_launches": 1,
+    "all_scientific_checks": true,
+    "automatic_differentiation_calls": 0,
+    "automatic_retries": 0,
+    "candidate_selection_using_third": false,
+    "completed": true,
+    "field_cost": {
+      "calls_completed": 40,
+      "calls_started": 40,
+      "cpu_seconds": 0.024776873999998283,
+      "failed_calls": 0,
+      "rows_completed": 370,
+      "rows_started": 370,
+      "scope": "Includes all gate distances, dot products, correction and writes, including failed calls; zero activation is not zero computation",
+      "wall_seconds": 0.012368239229544997
+    },
+    "field_fraction_of_scientific_wall": 0.00296328561928398,
+    "fitting_calls": 0,
+    "maximum_rss_kib": 572300,
+    "maximum_rss_mib": 558.88671875,
+    "model_counts": {
+      "backbone_calls": 118,
+      "backbone_calls_started": 118,
+      "head_calls": 118,
+      "head_calls_started": 118,
+      "input_tokens": 53168,
+      "input_tokens_started": 53168,
+      "prompts": 403,
+      "prompts_started": 403
+    },
+    "model_weight_disk_writes": 0,
+    "package_installs": 0,
+    "phases": [
+      {
+        "name": "readonly_preflight",
+        "returncode": 0,
+        "timeout_seconds": 90.0,
+        "wall_seconds": 1.7706127250567079
+      },
+      {
+        "name": "fetch_frozen_corpus",
+        "returncode": 0,
+        "timeout_seconds": 90.0,
+        "wall_seconds": 6.335470731835812
+      },
+      {
+        "name": "actual_observations",
+        "returncode": 0,
+        "timeout_seconds": 125.0,
+        "wall_seconds": 5.180509046185762
+      }
+    ],
+    "resource_limit_changes": 0,
+    "scientific_check_count": 20,
+    "scientific_cpu_seconds": 5.507636462,
+    "scientific_wall_seconds": 4.173826224869117,
+    "third_blob_download_attempts": 1,
+    "third_replacements": 0,
+    "wrapper_wall_seconds": 13.305196763016284
+  },
+  "schema": "pft.local-field.actual-cost-and-scope.v1",
+  "scope": "A derived public receipt of the frozen unique ROG actual run and the two preserved preceding Colab setup failures; no additional scientific execution.",
+  "source_and_candidate_identity": {
+    "candidate_files": {
+      "FIELD.npz": {
+        "bytes": 20576,
+        "sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c"
+      },
+      "RESULTS.json": {
+        "bytes": 1982,
+        "sha256": "dd658e7898789dbd41f9520c68f911b0485ebe6a642b16a10bf782dc0ed2f256"
+      }
+    },
+    "launcher_commit": "5126a34485228b69a817f1d0bdf54dc993bc9b84",
+    "launcher_manifest_sha256": "865affd936c91bc73af8ee5a6fd3c18ed6a1c7b31b21ccd2d816f4d14366c815",
+    "science_manifest_sha256": "a1568e825cadb79e7324d4094e5864a430d26d24a6a25b55266cab365ca70dba",
+    "scientific_commit": "fb041a61b1796128090b1babcad745d95bdfdc00"
+  }
+}

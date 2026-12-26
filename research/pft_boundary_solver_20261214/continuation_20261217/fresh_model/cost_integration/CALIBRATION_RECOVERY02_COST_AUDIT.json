@@ -1,0 +1,531 @@
+{
+  "schema": "pft.calibration-recovery02-cost-audit.v1",
+  "scope": "Metadata-only local independent accounting. No model, tensor cache, finaltest, remote job or Git operation.",
+  "passed": true,
+  "checks": {
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/NEWTON_SELECTION_FROZEN.json": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/execution_02/EXECUTION_RECEIPT.json": true,
+    "source_sha256:pft-cost-integration/COST_BASELINE.json": true,
+    "source_sha256:pft-newton-target/NEWTON_TRAINING_FROZEN.json": true,
+    "source_sha256:pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json": true,
+    "source_sha256:pft-newton-target/QUALIFICATION.json": true,
+    "source_sha256:pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json": true,
+    "source_sha256:pft-confirmation-recovery02/01_newton_calibration.recovery02.plan.json": true,
+    "source_sha256:pft-cost-integration/ORIGINAL_CALIBRATION_ATTEMPT_UNKNOWN_COST.json": true,
+    "source_sha256:pft-confirmation-workspace/NEWTON_CONFIRMATION_SOURCE_FREEZE.json": true,
+    "terminal_success": true,
+    "local_plan_equals_executed": true,
+    "local_plan_pin": true,
+    "wrapper_and_scientific_inputs_unchanged": true,
+    "selection_source_freeze": true,
+    "reported_selection_artifact": true,
+    "log:worker.stderr": true,
+    "log:worker.stdout": true,
+    "historical_training_costs_preserved": true,
+    "independent_audit_preserved": true,
+    "qualification_preserved": true,
+    "original_search_costs_preserved": true,
+    "failed_B_cost_preserved": true,
+    "no_final_in_this_process": true,
+    "no_new_scientific_backbone": true,
+    "installed_gradient_remains_diagnostic": true,
+    "nine_distinct_candidates": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-01_beta16.json": true,
+    "N_rho1e-01_beta16:sealed_report_exact": true,
+    "N_rho1e-01_beta16:training_record_exact": true,
+    "N_rho1e-01_beta16:counts": true,
+    "N_rho1e-01_beta16:parent_restored": true,
+    "N_rho1e-01_beta16_adaptation:count": true,
+    "N_rho1e-01_beta16_adaptation:nested_timing": true,
+    "N_rho1e-01_beta16_protection:count": true,
+    "N_rho1e-01_beta16_protection:nested_timing": true,
+    "N_rho1e-01_beta16:candidate_nesting": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-01_beta256.json": true,
+    "N_rho1e-01_beta256:sealed_report_exact": true,
+    "N_rho1e-01_beta256:training_record_exact": true,
+    "N_rho1e-01_beta256:counts": true,
+    "N_rho1e-01_beta256:parent_restored": true,
+    "N_rho1e-01_beta256_adaptation:count": true,
+    "N_rho1e-01_beta256_adaptation:nested_timing": true,
+    "N_rho1e-01_beta256_protection:count": true,
+    "N_rho1e-01_beta256_protection:nested_timing": true,
+    "N_rho1e-01_beta256:candidate_nesting": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-06_beta16.json": true,
+    "N_rho1e-06_beta16:sealed_report_exact": true,
+    "N_rho1e-06_beta16:training_record_exact": true,
+    "N_rho1e-06_beta16:counts": true,
+    "N_rho1e-06_beta16:parent_restored": true,
+    "N_rho1e-06_beta16_adaptation:count": true,
+    "N_rho1e-06_beta16_adaptation:nested_timing": true,
+    "N_rho1e-06_beta16_protection:count": true,
+    "N_rho1e-06_beta16_protection:nested_timing": true,
+    "N_rho1e-06_beta16:candidate_nesting": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-06_beta256.json": true,
+    "N_rho1e-06_beta256:sealed_report_exact": true,
+    "N_rho1e-06_beta256:training_record_exact": true,
+    "N_rho1e-06_beta256:counts": true,
+    "N_rho1e-06_beta256:parent_restored": true,
+    "N_rho1e-06_beta256_adaptation:count": true,
+    "N_rho1e-06_beta256_adaptation:nested_timing": true,
+    "N_rho1e-06_beta256_protection:count": true,
+    "N_rho1e-06_beta256_protection:nested_timing": true,
+    "N_rho1e-06_beta256:candidate_nesting": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-01_beta1.json": true,
+    "N_rho1e-01_beta1:sealed_report_exact": true,
+    "N_rho1e-01_beta1:training_record_exact": true,
+    "N_rho1e-01_beta1:counts": true,
+    "N_rho1e-01_beta1:parent_restored": true,
+    "N_rho1e-01_beta1_adaptation:count": true,
+    "N_rho1e-01_beta1_adaptation:nested_timing": true,
+    "N_rho1e-01_beta1_protection:count": true,
+    "N_rho1e-01_beta1_protection:nested_timing": true,
+    "N_rho1e-01_beta1:candidate_nesting": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-06_beta1.json": true,
+    "N_rho1e-06_beta1:sealed_report_exact": true,
+    "N_rho1e-06_beta1:training_record_exact": true,
+    "N_rho1e-06_beta1:counts": true,
+    "N_rho1e-06_beta1:parent_restored": true,
+    "N_rho1e-06_beta1_adaptation:count": true,
+    "N_rho1e-06_beta1_adaptation:nested_timing": true,
+    "N_rho1e-06_beta1_protection:count": true,
+    "N_rho1e-06_beta1_protection:nested_timing": true,
+    "N_rho1e-06_beta1:candidate_nesting": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-03_beta1.json": true,
+    "N_rho1e-03_beta1:sealed_report_exact": true,
+    "N_rho1e-03_beta1:training_record_exact": true,
+    "N_rho1e-03_beta1:counts": true,
+    "N_rho1e-03_beta1:parent_restored": true,
+    "N_rho1e-03_beta1_adaptation:count": true,
+    "N_rho1e-03_beta1_adaptation:nested_timing": true,
+    "N_rho1e-03_beta1_protection:count": true,
+    "N_rho1e-03_beta1_protection:nested_timing": true,
+    "N_rho1e-03_beta1:candidate_nesting": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-03_beta16.json": true,
+    "N_rho1e-03_beta16:sealed_report_exact": true,
+    "N_rho1e-03_beta16:training_record_exact": true,
+    "N_rho1e-03_beta16:counts": true,
+    "N_rho1e-03_beta16:parent_restored": true,
+    "N_rho1e-03_beta16_adaptation:count": true,
+    "N_rho1e-03_beta16_adaptation:nested_timing": true,
+    "N_rho1e-03_beta16_protection:count": true,
+    "N_rho1e-03_beta16_protection:nested_timing": true,
+    "N_rho1e-03_beta16:candidate_nesting": true,
+    "source_sha256:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-03_beta256.json": true,
+    "N_rho1e-03_beta256:sealed_report_exact": true,
+    "N_rho1e-03_beta256:training_record_exact": true,
+    "N_rho1e-03_beta256:counts": true,
+    "N_rho1e-03_beta256:parent_restored": true,
+    "N_rho1e-03_beta256_adaptation:count": true,
+    "N_rho1e-03_beta256_adaptation:nested_timing": true,
+    "N_rho1e-03_beta256_protection:count": true,
+    "N_rho1e-03_beta256_protection:nested_timing": true,
+    "N_rho1e-03_beta256:candidate_nesting": true,
+    "all_head_stages_exact": true,
+    "candidate_seconds_sum": true,
+    "loader_qualification_count": true,
+    "nonnegative_nested_remainders": true,
+    "source_sha256:pft-confirmation-recovery02/DEPLOY_UNKNOWN_IDENTITY_FENCE_RECONCILIATION.json": true,
+    "metadata_deployment_retired_unknown": true,
+    "metadata_deployment_times_remain_unknown": true,
+    "metadata_only_source_scope": true,
+    "actual_head_counts": true,
+    "actual_candidate_oracle_counts": true,
+    "shared_parent_oracle_count": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/NEWTON_SELECTION_FROZEN.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/execution_02/EXECUTION_RECEIPT.json": true,
+    "source_unchanged:pft-cost-integration/COST_BASELINE.json": true,
+    "source_unchanged:pft-newton-target/NEWTON_TRAINING_FROZEN.json": true,
+    "source_unchanged:pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json": true,
+    "source_unchanged:pft-newton-target/QUALIFICATION.json": true,
+    "source_unchanged:pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json": true,
+    "source_unchanged:pft-confirmation-recovery02/01_newton_calibration.recovery02.plan.json": true,
+    "source_unchanged:pft-cost-integration/ORIGINAL_CALIBRATION_ATTEMPT_UNKNOWN_COST.json": true,
+    "source_unchanged:pft-confirmation-workspace/NEWTON_CONFIRMATION_SOURCE_FREEZE.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/execution_02/worker.stderr": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/execution_02/worker.stdout": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-01_beta16.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-01_beta256.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-06_beta16.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-06_beta256.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-01_beta1.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-06_beta1.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-03_beta1.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-03_beta16.json": true,
+    "source_unchanged:pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-03_beta256.json": true,
+    "source_unchanged:pft-confirmation-recovery02/DEPLOY_UNKNOWN_IDENTITY_FENCE_RECONCILIATION.json": true,
+    "source_unchanged:pft-confirmation-recovery02/DEPLOYMENT_REQUEST.json": true,
+    "source_unchanged:pft-confirmation-recovery02/NATIVE_DEPLOYMENT_READBACK_VERIFIED.json": true
+  },
+  "sources": {
+    "pft-confirmation-recovery02/actual_readback/calibration_02/NEWTON_SELECTION_FROZEN.json": {
+      "bytes": 166392,
+      "sha256": "f1d44942b532c4936800dd566568010751e2e55690913e4f12fc7378a7373965"
+    },
+    "pft-confirmation-recovery02/actual_readback/execution_02/EXECUTION_RECEIPT.json": {
+      "bytes": 25244,
+      "sha256": "4de208770a614a0f85706b2333517cedc37411773c4d8351f3e7222b276f55b2"
+    },
+    "pft-cost-integration/COST_BASELINE.json": {
+      "bytes": 45430,
+      "sha256": "5edc3fde210e454ddb2d9e21256dbae66169e4750c3984c94d21d8f96112bef8"
+    },
+    "pft-newton-target/NEWTON_TRAINING_FROZEN.json": {
+      "bytes": 68206,
+      "sha256": "72fd3223a840b26ee5c46737a07a1a0b5f37ec712214cd2f2451eabed9eca774"
+    },
+    "pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json": {
+      "bytes": 17683,
+      "sha256": "d76227f97755da4fce98d9a3765b5f61f91da284a65066360522977157ffccc3"
+    },
+    "pft-newton-target/QUALIFICATION.json": {
+      "bytes": 5005,
+      "sha256": "2a437f88bf17527f9c88762c9966121495d6157c211bf22721a431df760d5b21"
+    },
+    "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json": {
+      "bytes": 720866,
+      "sha256": "b903770e3d9222eb1700563d1f2c2380af3c85a6741f57f65997953ee6cf7ad8"
+    },
+    "pft-confirmation-recovery02/01_newton_calibration.recovery02.plan.json": {
+      "bytes": 10843,
+      "sha256": "0b0d2f3d5ddda5ed7f3dbe19b3a2f0482e618a002f6322775aad06124f5aa0a5"
+    },
+    "pft-cost-integration/ORIGINAL_CALIBRATION_ATTEMPT_UNKNOWN_COST.json": {
+      "bytes": 8288,
+      "sha256": "58fbb0e3c6ac9d788b420856690c0f081b4348531abeffd2a809a961960f8c65"
+    },
+    "pft-confirmation-workspace/NEWTON_CONFIRMATION_SOURCE_FREEZE.json": {
+      "bytes": 4738,
+      "sha256": "42bef774bfcdc8e0f7fb01e65ed63ef4912507fb10139dd15e5ed385973a5467"
+    },
+    "pft-confirmation-recovery02/actual_readback/execution_02/worker.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pft-confirmation-recovery02/actual_readback/execution_02/worker.stdout": {
+      "bytes": 1192,
+      "sha256": "5b694101ac465bb85033499733566f34fcff7316fa5423026854dc5759ba543a"
+    },
+    "pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-01_beta16.json": {
+      "bytes": 10001,
+      "sha256": "3fef257ca3c4775c6f346b24bbf275610609777f9454b11a9a6a0027fcc60127"
+    },
+    "pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-01_beta256.json": {
+      "bytes": 10037,
+      "sha256": "5242182dcf396b3e3b04328fbe7bb6f6ad6fce83ebed9868e678c0cd1ed2d80a"
+    },
+    "pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-06_beta16.json": {
+      "bytes": 10011,
+      "sha256": "5f14ed1140a9c79eed62e3ca57eef2c5771634edb413abcdaccdd23cdee7e326"
+    },
+    "pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-06_beta256.json": {
+      "bytes": 10061,
+      "sha256": "1d04deebeefde9af78c0811f5388a78f2a598e241f2a6396886a2db952cd23a8"
+    },
+    "pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-01_beta1.json": {
+      "bytes": 10901,
+      "sha256": "c7e2eb2b846cb7f147027e1422b33b1c1e861ec375673adf797acbd1ec9a3a64"
+    },
+    "pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-06_beta1.json": {
+      "bytes": 11822,
+      "sha256": "f98d0c7ae8d4d2cfec987a1cff12943090ccdf9b9a6c753bff1bbeed0dba6c10"
+    },
+    "pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-03_beta1.json": {
+      "bytes": 11805,
+      "sha256": "f320edac5ee5182dea23955e2762f133ea30288cdb4d1a85327698d7e29afde7"
+    },
+    "pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-03_beta16.json": {
+      "bytes": 10014,
+      "sha256": "54766525626543630e57456686600c5affe26967856d6d7647d99d8f71a32a2a"
+    },
+    "pft-confirmation-recovery02/actual_readback/calibration_02/N_rho1e-03_beta256.json": {
+      "bytes": 10044,
+      "sha256": "ce4082e3c84336a922a73b4ad10b3a113ee1be9a7f85eb53aa21564f3b6cf806"
+    },
+    "pft-confirmation-recovery02/DEPLOY_UNKNOWN_IDENTITY_FENCE_RECONCILIATION.json": {
+      "bytes": 1384,
+      "sha256": "fd456bceb244aceb353d71323dbd81a3b8adf246c0c76a7cad5d438cb16d6831"
+    },
+    "pft-confirmation-recovery02/DEPLOYMENT_REQUEST.json": {
+      "bytes": 36037,
+      "sha256": "61608324150fb0e2fdfff453135b037f54ea448f6ebb95ed2ffd993e83bee68d"
+    },
+    "pft-confirmation-recovery02/NATIVE_DEPLOYMENT_READBACK_VERIFIED.json": {
+      "bytes": 4062,
+      "sha256": "03170f2755380220af9e3b1c283f2efd4cb8d00fe28086ae5c97028950d43b0f"
+    }
+  },
+  "selection": {
+    "chosen": {
+      "N": "N_rho1e-06_beta16"
+    },
+    "eligible": 6,
+    "candidates": 9,
+    "heldout_quality_observed_here": false,
+    "installed_gradient_diagnostic_only": true
+  },
+  "timing_seconds": {
+    "wrapper_seconds": 31.843851641053334,
+    "precheck_seconds": 0.05700047081336379,
+    "child_seconds": 31.674440588103607,
+    "postcheck_seconds": 0.10987425316125154,
+    "worker_seconds": 30.65712216706015,
+    "shared_parent_cache_seconds": 2.097992880968377,
+    "loader_internal_seconds": 0.20086113503202796,
+    "candidate_seconds": 23.42136824480258,
+    "calibration_seconds": 21.638331776717678,
+    "actual_head_seconds": 0.5657811420969665,
+    "installed_diagnostic_seconds": 0.1527745621278882,
+    "installation_verification_seconds": 0.5929950275458395,
+    "restoration_verification_seconds": 0.3907208479940891,
+    "candidate_other_seconds": 0.6465460304170847,
+    "wrapper_other_seconds": 0.002536328975111246,
+    "child_outside_worker_seconds": 1.0173184210434556,
+    "worker_other_seconds": 4.9368999062571675,
+    "head_attempt_scope_seconds_nested_in_calibration": 0.5678347670473158
+  },
+  "child_cpu_seconds": {
+    "user": 18.169745,
+    "system": 21.399188
+  },
+  "maximum_child_rss_kib": 1870004,
+  "candidate_rows": [
+    {
+      "id": "N_rho1e-01_beta16",
+      "eligible": true,
+      "candidate_seconds": 2.3812793139368296,
+      "calibration_seconds": 2.1829876978881657,
+      "actual_head_seconds": 0.03781338268890977,
+      "installed_diagnostic_seconds": 0.01673605595715344,
+      "installation_verification_seconds": 0.06752882804721594,
+      "restoration_verification_seconds": 0.04359128209762275,
+      "candidate_other_seconds": 0.07043544994667172,
+      "known_candidate_oracle_calls_through_calibration": 21,
+      "unknown_prior_installed_ce_maximum": 1,
+      "complete_history_candidate_oracle_upper_bound": 22,
+      "report_sha256": "3fef257ca3c4775c6f346b24bbf275610609777f9454b11a9a6a0027fcc60127"
+    },
+    {
+      "id": "N_rho1e-01_beta256",
+      "eligible": true,
+      "candidate_seconds": 2.2810456801671535,
+      "calibration_seconds": 2.0819931579753757,
+      "actual_head_seconds": 0.09895089897327125,
+      "installed_diagnostic_seconds": 0.01682595512829721,
+      "installation_verification_seconds": 0.06572559312917292,
+      "restoration_verification_seconds": 0.043053507106378675,
+      "candidate_other_seconds": 0.07344746682792902,
+      "known_candidate_oracle_calls_through_calibration": 21,
+      "unknown_prior_installed_ce_maximum": 1,
+      "complete_history_candidate_oracle_upper_bound": 22,
+      "report_sha256": "5242182dcf396b3e3b04328fbe7bb6f6ad6fce83ebed9868e678c0cd1ed2d80a"
+    },
+    {
+      "id": "N_rho1e-06_beta16",
+      "eligible": true,
+      "candidate_seconds": 2.2969681520480663,
+      "calibration_seconds": 2.103661654982716,
+      "actual_head_seconds": 0.07724174857139587,
+      "installed_diagnostic_seconds": 0.01954585500061512,
+      "installation_verification_seconds": 0.06550489994697273,
+      "restoration_verification_seconds": 0.04299583891406655,
+      "candidate_other_seconds": 0.06525990320369601,
+      "known_candidate_oracle_calls_through_calibration": 21,
+      "unknown_prior_installed_ce_maximum": 1,
+      "complete_history_candidate_oracle_upper_bound": 22,
+      "report_sha256": "5f14ed1140a9c79eed62e3ca57eef2c5771634edb413abcdaccdd23cdee7e326"
+    },
+    {
+      "id": "N_rho1e-06_beta256",
+      "eligible": true,
+      "candidate_seconds": 2.572221436072141,
+      "calibration_seconds": 2.3744096849113703,
+      "actual_head_seconds": 0.03890084265731275,
+      "installed_diagnostic_seconds": 0.018329778918996453,
+      "installation_verification_seconds": 0.06555901188403368,
+      "restoration_verification_seconds": 0.0433604319114238,
+      "candidate_other_seconds": 0.07056252844631672,
+      "known_candidate_oracle_calls_through_calibration": 21,
+      "unknown_prior_installed_ce_maximum": 1,
+      "complete_history_candidate_oracle_upper_bound": 22,
+      "report_sha256": "1d04deebeefde9af78c0811f5388a78f2a598e241f2a6396886a2db952cd23a8"
+    },
+    {
+      "id": "N_rho1e-01_beta1",
+      "eligible": false,
+      "candidate_seconds": 2.6022008729632944,
+      "calibration_seconds": 2.409662341931835,
+      "actual_head_seconds": 0.04310082481242716,
+      "installed_diagnostic_seconds": 0.014339020010083914,
+      "installation_verification_seconds": 0.06595064583234489,
+      "restoration_verification_seconds": 0.04270435287617147,
+      "candidate_other_seconds": 0.0695445123128593,
+      "known_candidate_oracle_calls_through_calibration": 28,
+      "unknown_prior_installed_ce_maximum": 1,
+      "complete_history_candidate_oracle_upper_bound": 29,
+      "report_sha256": "c7e2eb2b846cb7f147027e1422b33b1c1e861ec375673adf797acbd1ec9a3a64"
+    },
+    {
+      "id": "N_rho1e-06_beta1",
+      "eligible": false,
+      "candidate_seconds": 3.0607424008194357,
+      "calibration_seconds": 2.8598671639338136,
+      "actual_head_seconds": 0.06977142835967243,
+      "installed_diagnostic_seconds": 0.014376790029928088,
+      "installation_verification_seconds": 0.065342997899279,
+      "restoration_verification_seconds": 0.04372415295802057,
+      "candidate_other_seconds": 0.07743129599839449,
+      "known_candidate_oracle_calls_through_calibration": 36,
+      "unknown_prior_installed_ce_maximum": 1,
+      "complete_history_candidate_oracle_upper_bound": 37,
+      "report_sha256": "f98d0c7ae8d4d2cfec987a1cff12943090ccdf9b9a6c753bff1bbeed0dba6c10"
+    },
+    {
+      "id": "N_rho1e-03_beta1",
+      "eligible": false,
+      "candidate_seconds": 2.328700671903789,
+      "calibration_seconds": 2.1243161549791694,
+      "actual_head_seconds": 0.05655839340761304,
+      "installed_diagnostic_seconds": 0.017466373974457383,
+      "installation_verification_seconds": 0.06641832087188959,
+      "restoration_verification_seconds": 0.04361834400333464,
+      "candidate_other_seconds": 0.07688147807493806,
+      "known_candidate_oracle_calls_through_calibration": 36,
+      "unknown_prior_installed_ce_maximum": 1,
+      "complete_history_candidate_oracle_upper_bound": 37,
+      "report_sha256": "f320edac5ee5182dea23955e2762f133ea30288cdb4d1a85327698d7e29afde7"
+    },
+    {
+      "id": "N_rho1e-03_beta16",
+      "eligible": true,
+      "candidate_seconds": 3.5611793489661068,
+      "calibration_seconds": 3.364727520151064,
+      "actual_head_seconds": 0.07236764882691205,
+      "installed_diagnostic_seconds": 0.016089236130937934,
+      "installation_verification_seconds": 0.06578633794561028,
+      "restoration_verification_seconds": 0.043354562018066645,
+      "candidate_other_seconds": 0.07122169272042811,
+      "known_candidate_oracle_calls_through_calibration": 21,
+      "unknown_prior_installed_ce_maximum": 1,
+      "complete_history_candidate_oracle_upper_bound": 22,
+      "report_sha256": "54766525626543630e57456686600c5affe26967856d6d7647d99d8f71a32a2a"
+    },
+    {
+      "id": "N_rho1e-03_beta256",
+      "eligible": true,
+      "candidate_seconds": 2.337030367925763,
+      "calibration_seconds": 2.1367063999641687,
+      "actual_head_seconds": 0.07107597379945219,
+      "installed_diagnostic_seconds": 0.01906549697741866,
+      "installation_verification_seconds": 0.06517839198932052,
+      "restoration_verification_seconds": 0.04431837610900402,
+      "candidate_other_seconds": 0.07176170288585126,
+      "known_candidate_oracle_calls_through_calibration": 21,
+      "unknown_prior_installed_ce_maximum": 1,
+      "complete_history_candidate_oracle_upper_bound": 22,
+      "report_sha256": "ce4082e3c84336a922a73b4ad10b3a113ee1be9a7f85eb53aa21564f3b6cf806"
+    }
+  ],
+  "workload": {
+    "known_candidate_oracle_calls_through_calibration": 226,
+    "complete_history_candidate_oracle_range": [
+      226,
+      235
+    ],
+    "categories_have_unequal_cost": true,
+    "shared_parent_calibration_oracles_known": 2,
+    "shared_parent_calibration_oracles_including_unknown_range": [
+      2,
+      4
+    ],
+    "calibration_head_rows_known": 5760,
+    "calibration_head_batches_known": 360,
+    "calibration_head_rows_including_unknown_range": [
+      5760,
+      11520
+    ],
+    "calibration_head_batches_including_unknown_range": [
+      360,
+      720
+    ],
+    "known_successful_loader_probes_before_final_count": 2,
+    "known_loader_probe_input_token_visits_before_final": 64,
+    "loader_probe_input_token_visits_including_unknown_before_final_range": [
+      64,
+      96
+    ],
+    "current_stage_loader_probe_input_token_visits": 32,
+    "current_stage_scientific_backbone_token_visits": 0,
+    "cumulative_scientific_backbone_token_visits_before_finals": 376832,
+    "final_scientific_token_budget_unchanged": 1200512,
+    "complete_normal_pipeline_loader_probe_input_token_visits_plus_unknown_range": [
+      128,
+      160
+    ]
+  },
+  "original_failed_B_search_seconds_retained": 701.2246339134872,
+  "original_unknown_calibration_attempt": {
+    "original_job_id": "1a28816c5c5-774e-49a3",
+    "original_idempotency_key": "pft66c-confirm-01_newton_calibration-42bef774bfcd-20261218-v1",
+    "original_request_digest": "b961bb91cd5a50e677099873eebd939cb2ed622fb879cbe9c1aeede3670e5e8f",
+    "historical_execution_outcome": "unknown",
+    "historical_child_wall_seconds": null,
+    "historical_child_cpu_seconds": null,
+    "historical_cost_must_not_be_recorded_as_zero": true,
+    "original_start_must_not_be_replayed": true,
+    "future_original_launch_fenced": true,
+    "fence_sha256": "281af8f24d11d8ae495129c72394523614a906eb5fa6140f305a994ad5f41cb4",
+    "fence_bytes": 818,
+    "retirement_receipt_current_process_quiescence_verified": false,
+    "post_fence_observations": "Original named unit not found in both system/user scopes; original wrapper/calibration directories not observed. These observations do not establish historical non-execution or measured zero cost.",
+    "late_result_policy": "Any recovered original output must be retained and independently audited. No choosing the better calibration result and no changing candidates, thresholds, source or test workload."
+  },
+  "original_unknown_calibration_wall_seconds": null,
+  "original_unknown_calibration_cpu_seconds": null,
+  "original_unknown_work_bounds": {
+    "head_readout_rows": 5760,
+    "installed_CE_attempts_all_candidates": 9,
+    "installed_CE_attempts_per_candidate": 1,
+    "loader_probe_input_token_visits": 32,
+    "loader_qualification_invocations": 1,
+    "new_full_backbone_scientific_input_token_visits": 0,
+    "shared_parent_objective_gradient_evaluations": 2,
+    "head_readout_batches_derived": 360
+  },
+  "unknown_metadata_deployment": {
+    "job_id": "1a2882748ec-774e-4a4d",
+    "request_digest": "98f944f359f4de1e4d6b651ca4eb919097aaa2a6ba6fe7c77a4c69f37459e5f3",
+    "historical_execution_outcome": "unknown",
+    "wall_seconds": null,
+    "cpu_seconds": null,
+    "observed_wall_upper_bound_seconds": null,
+    "scientific_work_source_bound": 0,
+    "source_scope_basis": "Full deployment -c source independently read: stdlib metadata decode, hash, create-only file write/readback; no model or child scientific execution.",
+    "command_source_sha256": "024ce4e33671463e136ad50319127796d433abef4c1fc3b7cbb5119a933373a8",
+    "future_original_launch_fenced": true,
+    "current_process_quiescence_verified": false,
+    "fence_does_not_prove_historical_nonexecution_or_zero_cost": true
+  },
+  "covered_recorded_windows": {
+    "previous_four_window_seconds": 769.7707608381752,
+    "new_disjoint_calibration_wrapper_seconds": 31.843851641053334,
+    "five_window_subtotal_seconds": 801.6146124792285,
+    "full_project_or_elapsed_total": false,
+    "missing_terms": [
+      "original unknown calibration wall/CPU",
+      "unknown metadata deployment wall/CPU",
+      "unmeasured setup, prior research, host deployment and artifact readback/transfer",
+      "wrapper receipt serialization/fsync after recorded timing",
+      "both final evaluations"
+    ]
+  },
+  "no_double_count_rules": [
+    "Wrapper includes precheck, child, postcheck and its remainder.",
+    "Child includes worker; worker includes shared reconstruction, loader, candidates and its remainder.",
+    "Candidate includes calibration, installed diagnostic, install/restore and remainder.",
+    "Head forward time is inside calibration; attempted scope includes head forward.",
+    "Copied historical training, audit, qualification, B/D search and shared costs are not added again.",
+    "CPU seconds are not wall seconds; scientific, loader and head work are separate units.",
+    "Unknown cost stays null; source-limited work bounds are not measured execution or measured time."
+  ],
+  "exact_project_cost_or_end_to_end_speed_claim_allowed": false
+}

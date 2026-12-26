@@ -1,0 +1,27 @@
+{
+  "schema": "pft.local-field.population-risk-proof-check.v1",
+  "frozen_field_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+  "head_bound_sha256": "9e5ec640c6ecf5c6f67d639b3661b25c2f93ed260a102315454875af49a7f9a4",
+  "field_source_sha256": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91",
+  "role": "exact arithmetic diagnostic on already frozen fitted coefficients",
+  "candidate_selection": false,
+  "new_model_inference": false,
+  "new_data_reads": false,
+  "thresholds": {
+    "real_and_conditional_native_increment_upper": 17,
+    "required_expanded_pairs": 528,
+    "epsilon": "1/100",
+    "eta": "1/20",
+    "zero_hit_minimum_n": 5092
+  },
+  "execution": {
+    "maximum_scientific_attempts": 1,
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 50,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "python": "standard library only"
+  },
+  "population_sampling_status": "not executed by this check; current deterministic panels do not justify IID inference",
+  "machine_scope": "IEEE nearest-even F64 geometry and F32 head/output arithmetic subject to the proof conditions"
+}

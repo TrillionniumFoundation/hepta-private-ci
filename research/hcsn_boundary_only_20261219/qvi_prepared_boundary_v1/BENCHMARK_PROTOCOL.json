@@ -1,0 +1,31 @@
+{
+  "schema": "hcsn.prepared-boundary.kernel-benchmark.v1",
+  "purpose": "Measure the existing finite dynamic model with a prepared scalar-boundary backend, while independently retaining numerical differences, setup and known root work.",
+  "prepared_core_commit": "6fe48120ac2aa3fcb1da82e0c9e148bc772c58ac",
+  "prepared_core_sha256": "ebfe7a2617ff1aef6003b02eb392bd9635322505b36c92e688567c5b607a40b5",
+  "fixture": "qvi_dynamic_v1/test_qvi_dynamic.py fixture(count,steps); deterministic sinusoidal drives and positive normalized initial states; no test methods or RNG invoked",
+  "cases": [{"cells": 3, "steps": 48}, {"cells": 3, "steps": 192}, {"cells": 12, "steps": 48}],
+  "tasks": ["forward", "forward_reverse"],
+  "arms": ["reference", "prepared"],
+  "warmup_repetitions_per_arm_task_case": 2,
+  "timed_repetitions_per_arm_task_case": 6,
+  "timed_arm_order": "Even repetition reference then prepared; odd repetition prepared then reference. Every configured repetition is retained.",
+  "reverse_seeds": {
+    "state": "cos(arange(state_dimension))",
+    "boundary": "cos(arange(cell_count)+0.1)",
+    "events": "cos(0.1*arange(steps*cell_count).reshape(steps,cell_count))"
+  },
+  "numerical_gates": {
+    "maximum_absolute_state_boundary_event_difference": 0.00000000002,
+    "maximum_absolute_boundary_slope_difference": 0.00000000002,
+    "maximum_absolute_reverse_component_difference": 0.0000000002,
+    "maximum_unit_mass_error": 0.0000000000003,
+    "minimum_state_entry": -0.000000000000001
+  },
+  "cost_policy": "Record module import/setup, deterministic fixture construction, preparation, warmups, every timed workload, validation and serialization separately. Report medians and all samples. Whole-worker cost additionally includes orchestration; no energy claim. Cold and amortized costs are different scopes.",
+  "work_policy": "Retain original reference scalar root iterations. Prepared work reports Lambert calls, known Newton/bisection corrections, bracket expansions, residual evaluations and fallbacks. Lambert internal iterations are unknown, never zero by assumption. Preparation is not charged as zero work.",
+  "source_policy": "Publish adapter, benchmark driver, this protocol and a complete source-bound capsule manifest before the benchmark. Load a private model module for the prepared backend; never patch a shared caller module or change frozen qualification sources.",
+  "failure_policy": "Retain every failed call and its elapsed time and available work. Do not infer zero unrecorded work, fill missing runs, tune tolerances or add repetitions after inspecting results. A numerical gate failure prevents a matched-accuracy speed claim for that case/task.",
+  "provider_preference": "HeptaRuntime Colab CPU after the current qualification schedule; preserve provider lifecycle separately. Local execution, if needed, must be explicitly labeled and cannot be pooled with cloud timings.",
+  "scope": "Fixed finite-system kernel workloads; no fitting, data generation, experimental RNG, foundation-model training, native HIA or large-model speed claim. This benchmark does not change frozen GN qualification."
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "pft.soft-hard-and-penalty-rates.root-symbolic-review.v1",
+  "sources": [
+    {
+      "path": "/dev/shm/pft-functional-kl-aa90530a/STOCHASTIC_SOFT_HARD_SENSITIVITY_ZH.md",
+      "bytes": 6270,
+      "sha256": "10e4520d4a0dff84d58e43a122640d9ccd1feb0dcc2e5171002fa1693bf1339b",
+      "git_identity": "4e9a5037c8c01642dda05179dd73f34dbef7d3c4",
+      "matches_uploaded": true
+    },
+    {
+      "path": "/dev/shm/pft-functional-quality-aa90530a/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/functional_kl/CONDITIONAL_PENALTY_RATES_REVIEW_ZH.md",
+      "bytes": 5308,
+      "sha256": "435ed39bad06e1cb85ee002c7ac823c0bc56566630adc502485cc5f61d7a850d",
+      "git_identity": "03ddf1565f34a5ab9c2cb3c7484d5f9d5bd1ee96",
+      "matches_uploaded": true
+    }
+  ],
+  "review_method": "Independent symbolic checking; no numerical evaluation, model calls or optimizer runs.",
+  "stochastic_checks": [
+    {
+      "item": "Explicit soft-control, MSE, running energy and terminal-adjoint moments",
+      "finding": "Substitution into the linear SDE, Ito isometry and Tonelli give formulas (1)-(3)."
+    },
+    {
+      "item": "Envelope derivatives and energy monotonicity",
+      "finding": "J'=M/2 and J''<=0 with integrable dominating kernels; E'= -beta J''>=0."
+    },
+    {
+      "item": "Two uniform boundedness thresholds",
+      "finding": "Monotone convergence gives bounded running energy iff I1 finite, and bounded terminal-adjoint second moment iff I2 finite."
+    },
+    {
+      "item": "Exact hard-soft gap",
+      "finding": "The deterministic and stochastic rational identities give 2(Jinf-Jbeta)=||ubeta-u*||^2+beta M; state convergence follows by Cauchy-Schwarz."
+    },
+    {
+      "item": "Square-root noise example",
+      "finding": "Direct integration gives equation (11) and logarithmically divergent A_beta in (12), with finite I1."
+    },
+    {
+      "item": "Vanishing-noise counterexample",
+      "finding": "sigma^2=1/log(e/(1-t)) has I1=infinity; after z=beta r, beta M tends to zero by the fixed integrable envelope (1+z)^-2."
+    }
+  ],
+  "penalty_checks": [
+    {
+      "item": "Restricted softmax Hessian constant",
+      "finding": "Frozen mass contributes p_F diag(p_S); the energy ball bounds writable displacement by b, yielding p_F^0 min(p_S^0) exp(-3b)."
+    },
+    {
+      "item": "Normal-cone inequality sign",
+      "finding": "Subtracting the finite hard-multiplier condition from penalized optimality gives ||D||_Q^2+(kappa c/m)||RU||^2 <= <Lambda,RU>."
+    },
+    {
+      "item": "Finite-penalty rate constants",
+      "finding": "The scalar quadratic maximum yields the 1/4 factor for squared parameter distance; logit residual is O(kappa^-1), parameter distance only O(kappa^-1/2)."
+    },
+    {
+      "item": "KL and energy rates",
+      "finding": "The 1/4 global softmax KL bound gives O(kappa^-2) KL; exact quadratic expansion and the hard normal cone give the stated energy gap bound."
+    },
+    {
+      "item": "Multiplier need not exist",
+      "finding": "At (1,0) in y>=(x-1)^2, both the normal cone and R^T Lambda are vertical, while QU has a nonzero horizontal component."
+    },
+    {
+      "item": "Slow-rate counterexample",
+      "finding": "The unique stationary root satisfies kappa delta tanh(delta^2/2)=1-delta-2delta^3, hence delta~(2/kappa)^(1/3), with the stated logit and KL powers."
+    }
+  ],
+  "all_listed_symbolic_checks_passed": true,
+  "scope": "Fixed scalar stochastic control and fixed-feature calibration penalty; neither result identifies historical whole-model parameters or measures distributed training efficiency.",
+  "numerical_tests": 0,
+  "model_calls": 0,
+  "solver_calls": 0
+}

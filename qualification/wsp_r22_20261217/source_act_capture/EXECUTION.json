@@ -1,0 +1,76 @@
+{
+  "schema": "wsp.r22.actual-execution-public-receipt.v1",
+  "host_role": "pocket4",
+  "job_id": "1a2835fa38d-774e-150c",
+  "idempotency_key": "wsp-r22-source94-act-capture4-ef7f2d66edc9-v1",
+  "request_digest": "8049c82cb06670c96d404628d8350b193c3aef1d0a033903bc1216af1dc7cfd7",
+  "request_object_json_sha256": "273fc76b57cb3de11bebbd058c87c7628b54ed12ff2285290cf5af6cdf279141",
+  "source_sha256": "4e9f01ebc6ad1b83fb7c6d103d84cfcb3b04804dae35996b57787798f16dc3bf",
+  "created_unix_ms": 1797500412813,
+  "resource": {
+    "timeout_seconds": 300,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 200,
+    "nice": 15
+  },
+  "authoritative_terminal_status": {
+    "at_unix_ms": 1797500433972,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2835fa38d-774e-150c",
+    "launch_nonce": "ae3c8c0d913598fd05f0925b05745c01",
+    "log_bytes": {
+      "stderr": {
+        "seen": 110,
+        "stored": 110
+      },
+      "stdout": {
+        "seen": 1045,
+        "stored": 1045
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_payload_and_private_host_paths_published": false,
+  "stdout": {
+    "bytes": 1045,
+    "sha256": "cf16fe4773ea3dc15a1b7e872b9fb28a2e9bfaa27536eaabcbcd6df62c5db107",
+    "eof": true
+  },
+  "stderr": {
+    "bytes": 110,
+    "sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48",
+    "eof": true,
+    "text": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\n"
+  },
+  "result": {
+    "bytes": 33743,
+    "sha256": "173d7b63b5f72a1401cd1d1d3954f73202468c27c6e6687991c4232e8b8e0203"
+  },
+  "request_and_raw_tool_receipts_preserved_privately": true,
+  "no_retry_or_additional_model_execution": true,
+  "authorization_request_object_sha256": "273fc76b57cb3de11bebbd058c87c7628b54ed12ff2285290cf5af6cdf279141",
+  "attempted_model_forwards": 4,
+  "completed_model_forwards": 4,
+  "elapsed_seconds": 15.846216105856001,
+  "peak_rss_bytes": 2797170688
+}

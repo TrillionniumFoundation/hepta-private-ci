@@ -17,7 +17,11 @@ use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use std::collections::BTreeSet;
 use std::fs;
+use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::sync::Arc;
 
 const Q: i64 = 1 << 24;
@@ -125,6 +129,14 @@ impl Fixture {
     }
 
     fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
+        self.worker_with_metrics_handle(authority).0
+    }
+
+    // The clone shares the writer's cursor and lock lifetime; close it before cold open.
+    fn worker_with_metrics_handle(
+        &self,
+        authority: &FinalUseAuthority,
+    ) -> (NeuronMicrobatchWorkerV1, File) {
         let file = OpenOptions::new()
             .read(true)
             .write(true)
@@ -132,7 +144,8 @@ impl Fixture {
             .truncate(false)
             .open(self.root.path().join("metrics"))
             .expect("metrics file");
-        NeuronMicrobatchWorkerV1::new_authorized(
+        let observed = file.try_clone().expect("original metrics handle");
+        let worker = NeuronMicrobatchWorkerV1::new_authorized(
             id("worker"),
             generation(),
             d("scope"),
@@ -140,7 +153,8 @@ impl Fixture {
                 .expect("metrics"),
             authority.clone(),
         )
-        .expect("worker")
+        .expect("worker");
+        (worker, observed)
     }
 
     fn assign(&self, control: &mut DurableInferenceControl) {
@@ -227,13 +241,23 @@ impl Fixture {
     }
 }
 
+fn snapshot_metrics_bytes(file: &mut File) -> Vec<u8> {
+    let position = file.stream_position().expect("metrics cursor");
+    file.seek(SeekFrom::Start(0)).expect("metrics start");
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes).expect("metrics bytes");
+    file.seek(SeekFrom::Start(position))
+        .expect("restore metrics cursor");
+    bytes
+}
+
 #[derive(Default)]
 enum Fault {
     #[default]
     None,
     Runtime,
     Numeric,
-    MetricsTail(std::path::PathBuf),
+    MetricsTail(Option<File>),
     #[cfg(unix)]
     ReceiptPermission(std::path::PathBuf),
 }
@@ -264,18 +288,19 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
             .map(|value| i64::try_from(value).expect("bounded matrix"))
             .collect::<Vec<_>>();
         let mut actual_runtime = runtime();
-        match &self.fault {
+        match &mut self.fault {
             Fault::None => (),
             Fault::Runtime => actual_runtime.device_digest = d("different-device"),
             Fault::Numeric => drive[0] = i64::MAX,
-            Fault::MetricsTail(path) => {
+            Fault::MetricsTail(handle) => {
                 use std::io::Write;
-                let mut file = OpenOptions::new()
-                    .append(true)
-                    .open(path)
-                    .expect("fixture metrics");
+                let mut file = handle.take().expect("one metrics-tail fault");
+                let position = file.stream_position().expect("metrics cursor");
+                file.seek(SeekFrom::End(0)).expect("metrics tail");
                 file.write_all(&[0]).expect("partial trailing frame");
                 file.sync_all().expect("sync fixture tail");
+                file.seek(SeekFrom::Start(position))
+                    .expect("restore metrics cursor");
             }
             #[cfg(unix)]
             Fault::ReceiptPermission(path) => {
@@ -319,10 +344,10 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     assert_eq!(worker.metrics.recorded_sequence(), 2);
     assert_eq!(control.get("request").cloned(), original);
     assert!(!receipt.authority.grants_any());
-    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     drop(worker);
     drop(control);
     drop(authority);
+    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     let authority = fixture.authority();
     let mut worker = fixture.worker(&authority);
     let mut control = fixture.control();
@@ -342,6 +367,8 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
             .unwrap_err(),
         FinalUseError::AlreadyClaimed
     );
+    drop(worker);
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes

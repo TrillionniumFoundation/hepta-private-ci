@@ -1,0 +1,2189 @@
+{
+  "earlier_study_error": 0.0,
+  "passes": false,
+  "pipe": [
+    {
+      "bytes": 10190,
+      "cold": 10190,
+      "fixture_bytes": 68352,
+      "frames": 94,
+      "max_difference": 0.0,
+      "processes": 48
+    },
+    {
+      "bytes": 1786,
+      "cold": 10190,
+      "fixture_bytes": 68352,
+      "frames": 94,
+      "max_difference": 0.0,
+      "processes": 48
+    },
+    {
+      "bytes": 3985,
+      "cold": 10186,
+      "fixture_bytes": 68352,
+      "frames": 94,
+      "max_difference": 0.0,
+      "processes": 48
+    },
+    {
+      "bytes": 7084,
+      "cold": 10134,
+      "fixture_bytes": 68352,
+      "frames": 94,
+      "max_difference": 0.0,
+      "processes": 48
+    }
+  ],
+  "primary_cheaper": {
+    "central16": true,
+    "central8": false,
+    "previous": true,
+    "star": false
+  },
+  "scores": {
+    "all92": {
+      "airline": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.19792518777540832,
+            "hit": 0.707168826701252,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.17746065307299988,
+            "hit": 0.7312264713413729,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.17752162498255378,
+            "hit": 0.7311734453232733,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.17746071005155553,
+            "hit": 0.7312264713413729,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.17714527111140843,
+            "hit": 0.7329550630408866,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.175616295298488,
+            "hit": 0.7403068046611423,
+            "within": true
+          },
+          "solo": {
+            "brier": 0.18635102050393904,
+            "hit": 0.7345658950741601,
+            "within": false
+          },
+          "star": {
+            "brier": 0.17730645664972244,
+            "hit": 0.7569098870206279,
+            "within": true
+          },
+          "tree16": {
+            "brier": 0.17714199336670758,
+            "hit": 0.7566472819786111,
+            "within": true
+          },
+          "tree4": {
+            "brier": 0.1772627601239152,
+            "hit": 0.7553079962643254,
+            "within": true
+          },
+          "tree6": {
+            "brier": 0.17730645664972244,
+            "hit": 0.7569098870206279,
+            "within": true
+          },
+          "tree6x16": {
+            "brier": 0.17885284239354537,
+            "hit": 0.735005725277535,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.17715249322196475,
+            "hit": 0.7566472819786111,
+            "within": true
+          }
+        },
+        "tasks": 17,
+        "tree6_vs_direct": {
+          "brier_delta": -0.00015425340183307788,
+          "brier_interval": [
+            -0.002874533445720943,
+            0.0023722677153353374
+          ],
+          "hit_delta": 0.025683415679254945,
+          "hit_interval": [
+            0.01539045723355845,
+            0.036577626662383504
+          ]
+        }
+      },
+      "retail": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.18384656203949815,
+            "hit": 0.7258825632551981,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.17843780331109976,
+            "hit": 0.7328621673270425,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.17842663614489787,
+            "hit": 0.7328621673270425,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.1784377050774294,
+            "hit": 0.7328621673270425,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.17818491879078044,
+            "hit": 0.7307020193609733,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.17694170920617128,
+            "hit": 0.7344422531991913,
+            "within": true
+          },
+          "solo": {
+            "brier": 0.18580474375167094,
+            "hit": 0.7185127761922457,
+            "within": false
+          },
+          "star": {
+            "brier": 0.1801018119548509,
+            "hit": 0.7365590039266356,
+            "within": false
+          },
+          "tree16": {
+            "brier": 0.17996498102381656,
+            "hit": 0.73641645406294,
+            "within": false
+          },
+          "tree4": {
+            "brier": 0.17998400368922937,
+            "hit": 0.73641645406294,
+            "within": false
+          },
+          "tree6": {
+            "brier": 0.1801018119548509,
+            "hit": 0.7365590039266356,
+            "within": false
+          },
+          "tree6x16": {
+            "brier": 0.1802293270045217,
+            "hit": 0.727644345063725,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.1799575969474208,
+            "hit": 0.73641645406294,
+            "within": false
+          }
+        },
+        "tasks": 38,
+        "tree6_vs_direct": {
+          "brier_delta": 0.0016641068774214311,
+          "brier_interval": [
+            -0.00040942641158141457,
+            0.0037180363690952874
+          ],
+          "hit_delta": 0.003696836599593435,
+          "hit_interval": [
+            -0.002234133659937238,
+            0.00939678710640353
+          ]
+        }
+      },
+      "telecom": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.172180697116373,
+            "hit": 0.7489680280501799,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.1703584751370728,
+            "hit": 0.7532590092996605,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.1703413815317441,
+            "hit": 0.7536734568653847,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.17035846912698177,
+            "hit": 0.7532590092996605,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.1706316122361573,
+            "hit": 0.7545476432098583,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.17358729020332903,
+            "hit": 0.756924910803388,
+            "within": false
+          },
+          "solo": {
+            "brier": 0.17889200172217973,
+            "hit": 0.7459435013543992,
+            "within": false
+          },
+          "star": {
+            "brier": 0.17447136169535807,
+            "hit": 0.7498444417588861,
+            "within": false
+          },
+          "tree16": {
+            "brier": 0.17479343246238893,
+            "hit": 0.7501412280122632,
+            "within": false
+          },
+          "tree4": {
+            "brier": 0.17435308822445622,
+            "hit": 0.7497900803767839,
+            "within": false
+          },
+          "tree6": {
+            "brier": 0.17447136169535807,
+            "hit": 0.7498444417588861,
+            "within": false
+          },
+          "tree6x16": {
+            "brier": 0.1726844545224383,
+            "hit": 0.7549161368543046,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.1748254086240963,
+            "hit": 0.7501412280122632,
+            "within": false
+          }
+        },
+        "tasks": 38,
+        "tree6_vs_direct": {
+          "brier_delta": 0.0041128925683762505,
+          "brier_interval": [
+            0.0023495815601242967,
+            0.006007741242315888
+          ],
+          "hit_delta": -0.0034145675407741124,
+          "hit_interval": [
+            -0.007272269822675066,
+            0.00027472552064053857
+          ]
+        }
+      }
+    },
+    "extra81": {
+      "airline": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.2002338001891968,
+            "hit": 0.7172592043188035,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.18041257768410135,
+            "hit": 0.7240567286324536,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.18038497187085184,
+            "hit": 0.7240567286324536,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.18041269229882131,
+            "hit": 0.7240567286324536,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.17918130537669513,
+            "hit": 0.7252767464615856,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.17981550459144768,
+            "hit": 0.7312437791008951,
+            "within": true
+          },
+          "solo": {
+            "brier": 0.19312399765452046,
+            "hit": 0.7174879715715806,
+            "within": false
+          },
+          "star": {
+            "brier": 0.1803406999139214,
+            "hit": 0.7333400990333865,
+            "within": true
+          },
+          "tree16": {
+            "brier": 0.1803283668476701,
+            "hit": 0.7412089495257889,
+            "within": true
+          },
+          "tree4": {
+            "brier": 0.18009048109781295,
+            "hit": 0.7381371966658327,
+            "within": true
+          },
+          "tree6": {
+            "brier": 0.1803406999139214,
+            "hit": 0.7333400990333865,
+            "within": true
+          },
+          "tree6x16": {
+            "brier": 0.181781900507656,
+            "hit": 0.7238305037145211,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.18026396878724557,
+            "hit": 0.7412089495257889,
+            "within": true
+          }
+        },
+        "tasks": 17,
+        "tree6_vs_direct": {
+          "brier_delta": -7.199238489992351e-05,
+          "brier_interval": [
+            -0.0022100191130569806,
+            0.0020884682845119106
+          ],
+          "hit_delta": 0.009283370400932842,
+          "hit_interval": [
+            0.0026506803679041896,
+            0.016208990139610874
+          ]
+        }
+      },
+      "retail": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.18559298826478487,
+            "hit": 0.7251932648890906,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.18053244948986066,
+            "hit": 0.7279092853746341,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.18052652113973613,
+            "hit": 0.7279092853746341,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.18053249889156414,
+            "hit": 0.7279092853746341,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.18099723858144245,
+            "hit": 0.7260623453081215,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.17789732162434388,
+            "hit": 0.7293265925364263,
+            "within": true
+          },
+          "solo": {
+            "brier": 0.18923171448155746,
+            "hit": 0.7215859509410665,
+            "within": false
+          },
+          "star": {
+            "brier": 0.18072240439043416,
+            "hit": 0.7257933382059458,
+            "within": true
+          },
+          "tree16": {
+            "brier": 0.18058582990185332,
+            "hit": 0.7257933382059458,
+            "within": true
+          },
+          "tree4": {
+            "brier": 0.1805126420025556,
+            "hit": 0.7270143234524243,
+            "within": true
+          },
+          "tree6": {
+            "brier": 0.18072240439043416,
+            "hit": 0.7257933382059458,
+            "within": true
+          },
+          "tree6x16": {
+            "brier": 0.18187591884635176,
+            "hit": 0.7246879794787212,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.18054772429975094,
+            "hit": 0.7257933382059458,
+            "within": true
+          }
+        },
+        "tasks": 38,
+        "tree6_vs_direct": {
+          "brier_delta": 0.00018990549887002906,
+          "brier_interval": [
+            -0.001276338351586337,
+            0.0015926932430017384
+          ],
+          "hit_delta": -0.0021159471686882313,
+          "hit_interval": [
+            -0.00560688797310829,
+            0.0013721101648182512
+          ]
+        }
+      },
+      "telecom": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.17261287985286133,
+            "hit": 0.7471036299405839,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.1713899799044625,
+            "hit": 0.7510665891759982,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.17139811750577388,
+            "hit": 0.7510665891759982,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.1713899934288831,
+            "hit": 0.7510665891759982,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.1718873613951236,
+            "hit": 0.7521104792922856,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.17408671032508732,
+            "hit": 0.7553341480086712,
+            "within": false
+          },
+          "solo": {
+            "brier": 0.18166528739014617,
+            "hit": 0.733114847851278,
+            "within": false
+          },
+          "star": {
+            "brier": 0.174676412061686,
+            "hit": 0.74838017874574,
+            "within": false
+          },
+          "tree16": {
+            "brier": 0.17497530723971383,
+            "hit": 0.7483733732513875,
+            "within": false
+          },
+          "tree4": {
+            "brier": 0.17540493804555105,
+            "hit": 0.7494424526197998,
+            "within": false
+          },
+          "tree6": {
+            "brier": 0.174676412061686,
+            "hit": 0.74838017874574,
+            "within": false
+          },
+          "tree6x16": {
+            "brier": 0.17349924677570583,
+            "hit": 0.7552185237316611,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.17500528133114157,
+            "hit": 0.7483733732513875,
+            "within": false
+          }
+        },
+        "tasks": 38,
+        "tree6_vs_direct": {
+          "brier_delta": 0.0032864186328028363,
+          "brier_interval": [
+            0.0013252200821885812,
+            0.005213143889654776
+          ],
+          "hit_delta": -0.002686410430258199,
+          "hit_interval": [
+            -0.007262318197734757,
+            0.0018384257786975614
+          ]
+        }
+      }
+    },
+    "repeat80": {
+      "airline": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.20058094300926432,
+            "hit": 0.7174889837305682,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.18049480467249773,
+            "hit": 0.7326805445632546,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.18050743306096334,
+            "hit": 0.7326805445632546,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.18049480455998215,
+            "hit": 0.7326805445632546,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.18019482271928977,
+            "hit": 0.7299630323978714,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.17924673957289605,
+            "hit": 0.7344967650275731,
+            "within": true
+          },
+          "solo": {
+            "brier": 0.19220652819537154,
+            "hit": 0.7182332674617729,
+            "within": false
+          },
+          "star": {
+            "brier": 0.1800674190009817,
+            "hit": 0.7358936387030593,
+            "within": true
+          },
+          "tree16": {
+            "brier": 0.18048647969033343,
+            "hit": 0.7358773916739446,
+            "within": true
+          },
+          "tree4": {
+            "brier": 0.18055718806551638,
+            "hit": 0.7322376589918573,
+            "within": true
+          },
+          "tree6": {
+            "brier": 0.1800674190009817,
+            "hit": 0.7358936387030593,
+            "within": true
+          },
+          "tree6x16": {
+            "brier": 0.1814113611656657,
+            "hit": 0.7212369101966852,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.18053045648542976,
+            "hit": 0.7358773916739446,
+            "within": true
+          }
+        },
+        "tasks": 17,
+        "tree6_vs_direct": {
+          "brier_delta": -0.00042738555900049695,
+          "brier_interval": [
+            -0.0026859299449716995,
+            0.0019342870853600437
+          ],
+          "hit_delta": 0.003213094139804496,
+          "hit_interval": [
+            -0.004454557151738458,
+            0.010945062129137173
+          ]
+        }
+      },
+      "retail": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.18559298826478487,
+            "hit": 0.7251932648890906,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.18050491368134908,
+            "hit": 0.7279092853746341,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.18049608455171895,
+            "hit": 0.7279092853746341,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.18050491802463786,
+            "hit": 0.7279092853746341,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.18051487261387905,
+            "hit": 0.7217070354410334,
+            "within": false
+          },
+          "refit": {
+            "brier": 0.17789732162434388,
+            "hit": 0.7293265925364263,
+            "within": true
+          },
+          "solo": {
+            "brier": 0.18923171448155746,
+            "hit": 0.7215859509410665,
+            "within": false
+          },
+          "star": {
+            "brier": 0.1806341422578025,
+            "hit": 0.7277964501718093,
+            "within": true
+          },
+          "tree16": {
+            "brier": 0.18052991432439225,
+            "hit": 0.7270143234524243,
+            "within": true
+          },
+          "tree4": {
+            "brier": 0.18032429688924853,
+            "hit": 0.723155815294877,
+            "within": true
+          },
+          "tree6": {
+            "brier": 0.1806341422578025,
+            "hit": 0.7277964501718093,
+            "within": true
+          },
+          "tree6x16": {
+            "brier": 0.1814986275208833,
+            "hit": 0.7221434656711334,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.18049303348776097,
+            "hit": 0.7270143234524243,
+            "within": true
+          }
+        },
+        "tasks": 38,
+        "tree6_vs_direct": {
+          "brier_delta": 0.0001292242331646007,
+          "brier_interval": [
+            -0.0013889181380083327,
+            0.0015721071493508194
+          ],
+          "hit_delta": -0.00011283520282471728,
+          "hit_interval": [
+            -0.0037984314073411193,
+            0.003702138258722872
+          ]
+        }
+      },
+      "telecom": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.17261287985286133,
+            "hit": 0.7471036299405839,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.1713899799044625,
+            "hit": 0.7510665891759982,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.17139811750577388,
+            "hit": 0.7510665891759982,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.17138999342860925,
+            "hit": 0.7510665891759982,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.17227616999611467,
+            "hit": 0.7518261198069995,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.17408671032508732,
+            "hit": 0.7553341480086712,
+            "within": false
+          },
+          "solo": {
+            "brier": 0.18166528739014617,
+            "hit": 0.733114847851278,
+            "within": false
+          },
+          "star": {
+            "brier": 0.17393714162662516,
+            "hit": 0.7532590960837522,
+            "within": false
+          },
+          "tree16": {
+            "brier": 0.17413022743904508,
+            "hit": 0.750200691601982,
+            "within": false
+          },
+          "tree4": {
+            "brier": 0.17549976882213994,
+            "hit": 0.7483733732513875,
+            "within": false
+          },
+          "tree6": {
+            "brier": 0.17393714162662516,
+            "hit": 0.7532590960837522,
+            "within": false
+          },
+          "tree6x16": {
+            "brier": 0.17350845961768394,
+            "hit": 0.7549124877710918,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.1741932618239551,
+            "hit": 0.750200691601982,
+            "within": false
+          }
+        },
+        "tasks": 38,
+        "tree6_vs_direct": {
+          "brier_delta": 0.0025471481980158827,
+          "brier_interval": [
+            0.0008994190421768113,
+            0.004198491625559189
+          ],
+          "hit_delta": 0.0021925069077538464,
+          "hit_interval": [
+            -0.0017629880278341775,
+            0.006185197257247438
+          ]
+        }
+      }
+    },
+    "start80": {
+      "airline": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.20058094300926432,
+            "hit": 0.7174889837305682,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.18049480467249773,
+            "hit": 0.7326805445632546,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.18050743306096334,
+            "hit": 0.7326805445632546,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.18049480455998215,
+            "hit": 0.7326805445632546,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.18019482271928977,
+            "hit": 0.7299630323978714,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.17924673957289605,
+            "hit": 0.7344967650275731,
+            "within": true
+          },
+          "solo": {
+            "brier": 0.19220652819537154,
+            "hit": 0.7182332674617729,
+            "within": false
+          },
+          "star": {
+            "brier": 0.1800674190009817,
+            "hit": 0.7358936387030593,
+            "within": true
+          },
+          "tree16": {
+            "brier": 0.18048647969033343,
+            "hit": 0.7358773916739446,
+            "within": true
+          },
+          "tree4": {
+            "brier": 0.18055718806551638,
+            "hit": 0.7322376589918573,
+            "within": true
+          },
+          "tree6": {
+            "brier": 0.1800674190009817,
+            "hit": 0.7358936387030593,
+            "within": true
+          },
+          "tree6x16": {
+            "brier": 0.1814113611656657,
+            "hit": 0.7212369101966852,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.18053045648542976,
+            "hit": 0.7358773916739446,
+            "within": true
+          }
+        },
+        "tasks": 17,
+        "tree6_vs_direct": {
+          "brier_delta": -0.00042738555900049695,
+          "brier_interval": [
+            -0.0026859299449716995,
+            0.0019342870853600437
+          ],
+          "hit_delta": 0.003213094139804496,
+          "hit_interval": [
+            -0.004454557151738458,
+            0.010945062129137173
+          ]
+        }
+      },
+      "retail": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.18559298826478487,
+            "hit": 0.7251932648890906,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.18050491368134908,
+            "hit": 0.7279092853746341,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.18049608455171895,
+            "hit": 0.7279092853746341,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.18050491802463786,
+            "hit": 0.7279092853746341,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.18051487261387905,
+            "hit": 0.7217070354410334,
+            "within": false
+          },
+          "refit": {
+            "brier": 0.17789732162434388,
+            "hit": 0.7293265925364263,
+            "within": true
+          },
+          "solo": {
+            "brier": 0.18923171448155746,
+            "hit": 0.7215859509410665,
+            "within": false
+          },
+          "star": {
+            "brier": 0.1806341422578025,
+            "hit": 0.7277964501718093,
+            "within": true
+          },
+          "tree16": {
+            "brier": 0.18052991432439225,
+            "hit": 0.7270143234524243,
+            "within": true
+          },
+          "tree4": {
+            "brier": 0.18032429688924853,
+            "hit": 0.723155815294877,
+            "within": true
+          },
+          "tree6": {
+            "brier": 0.1806341422578025,
+            "hit": 0.7277964501718093,
+            "within": true
+          },
+          "tree6x16": {
+            "brier": 0.1814986275208833,
+            "hit": 0.7221434656711334,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.18049303348776097,
+            "hit": 0.7270143234524243,
+            "within": true
+          }
+        },
+        "tasks": 38,
+        "tree6_vs_direct": {
+          "brier_delta": 0.0001292242331646007,
+          "brier_interval": [
+            -0.0013889181380083327,
+            0.0015721071493508194
+          ],
+          "hit_delta": -0.00011283520282471728,
+          "hit_interval": [
+            -0.0037984314073411193,
+            0.003702138258722872
+          ]
+        }
+      },
+      "telecom": {
+        "metrics": {
+          "calibrated": {
+            "brier": 0.17261287985286133,
+            "hit": 0.7471036299405839,
+            "within": false
+          },
+          "central16": {
+            "brier": 0.1713899799044625,
+            "hit": 0.7510665891759982,
+            "within": true
+          },
+          "central8": {
+            "brier": 0.17139811750577388,
+            "hit": 0.7510665891759982,
+            "within": true
+          },
+          "direct": {
+            "brier": 0.17138999342860925,
+            "hit": 0.7510665891759982,
+            "within": true
+          },
+          "previous": {
+            "brier": 0.17227616999611467,
+            "hit": 0.7518261198069995,
+            "within": true
+          },
+          "refit": {
+            "brier": 0.17408671032508732,
+            "hit": 0.7553341480086712,
+            "within": false
+          },
+          "solo": {
+            "brier": 0.18166528739014617,
+            "hit": 0.733114847851278,
+            "within": false
+          },
+          "star": {
+            "brier": 0.17393714162662516,
+            "hit": 0.7532590960837522,
+            "within": false
+          },
+          "tree16": {
+            "brier": 0.17413022743904508,
+            "hit": 0.750200691601982,
+            "within": false
+          },
+          "tree4": {
+            "brier": 0.17549976882213994,
+            "hit": 0.7483733732513875,
+            "within": false
+          },
+          "tree6": {
+            "brier": 0.17393714162662516,
+            "hit": 0.7532590960837522,
+            "within": false
+          },
+          "tree6x16": {
+            "brier": 0.17350845961768394,
+            "hit": 0.7549124877710918,
+            "within": false
+          },
+          "tree8": {
+            "brier": 0.1741932618239551,
+            "hit": 0.750200691601982,
+            "within": false
+          }
+        },
+        "tasks": 38,
+        "tree6_vs_direct": {
+          "brier_delta": 0.0025471481980158827,
+          "brier_interval": [
+            0.0008994190421768113,
+            0.004198491625559189
+          ],
+          "hit_delta": 0.0021925069077538464,
+          "hit_interval": [
+            -0.0017629880278341775,
+            0.006185197257247438
+          ]
+        }
+      }
+    }
+  },
+  "stages": {
+    "all92": {
+      "actions": 7337,
+      "active_validation_slots": 481,
+      "changes": {
+        "changed_buckets": 5,
+        "packets": 44,
+        "priors": 44,
+        "quantized_slots": {
+          "4": 256,
+          "6": 588,
+          "8": 683
+        },
+        "slots": 704
+      },
+      "max_slot_error": 9.992007221626409e-16,
+      "protocols": {
+        "calibrated": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "central16": {
+          "max_gap": 9.999799165799628e-12,
+          "max_steps": 686,
+          "wire": {
+            "bytes": 11049,
+            "cold": 15856,
+            "down": 2778,
+            "down_cold": 3984,
+            "frames": 96,
+            "patch": 92,
+            "reuse": 4,
+            "up": 8271,
+            "up_cold": 11872
+          }
+        },
+        "central8": {
+          "max_gap": 9.98867395046732e-12,
+          "max_steps": 700,
+          "wire": {
+            "bytes": 4942,
+            "cold": 7012,
+            "down": 1818,
+            "down_cold": 2448,
+            "frames": 96,
+            "patch": 92,
+            "reuse": 4,
+            "up": 3124,
+            "up_cold": 4564
+          }
+        },
+        "direct": {
+          "max_gap": 9.999799165799628e-12,
+          "max_steps": 686,
+          "wire": {
+            "bytes": 124315,
+            "cold": 187248,
+            "direct": 124315,
+            "direct_cold": 187248,
+            "frames": 2256,
+            "patch": 2068,
+            "reuse": 188
+          }
+        },
+        "previous": {
+          "max_gap": 9.934895668514013e-12,
+          "max_steps": 765,
+          "wire": {
+            "bytes": 800128,
+            "cold": 800128,
+            "down": 400064,
+            "frames": 1504,
+            "fresh": 1504,
+            "up": 400064
+          }
+        },
+        "refit": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "solo": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "star": {
+          "counts": [
+            20,
+            3,
+            23,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "max_gap": 9.86165544195269e-12,
+          "max_mean_error": 0.015071917223439368,
+          "max_steps": 424,
+          "rounding_bound": 0.01984126984126984,
+          "wire": {
+            "bytes": 6249,
+            "cold": 9072,
+            "down": 4656,
+            "down_cold": 6960,
+            "frames": 96,
+            "patch": 92,
+            "reuse": 4,
+            "up": 1593,
+            "up_cold": 2112
+          }
+        },
+        "tree16": {
+          "counts": [
+            20,
+            3,
+            23,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "max_gap": 9.840108598290153e-12,
+          "max_mean_error": 8.031064156199808e-06,
+          "max_steps": 404,
+          "rounding_bound": 1.1444266422522316e-05,
+          "wire": {
+            "bytes": 15190,
+            "cold": 22694,
+            "down": 10434,
+            "down_cold": 16215,
+            "frames": 94,
+            "fresh": 3,
+            "patch": 91,
+            "up": 4756,
+            "up_cold": 6479
+          }
+        },
+        "tree4": {
+          "counts": [
+            20,
+            3,
+            23,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "max_gap": 9.740612219602033e-12,
+          "max_mean_error": 0.05128557259479666,
+          "max_steps": 313,
+          "rounding_bound": 0.08333333333333333,
+          "wire": {
+            "bytes": 4533,
+            "cold": 7622,
+            "down": 2632,
+            "down_cold": 4935,
+            "frames": 94,
+            "fresh": 6,
+            "patch": 88,
+            "up": 1901,
+            "up_cold": 2687
+          }
+        },
+        "tree6": {
+          "counts": [
+            20,
+            3,
+            23,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "max_gap": 9.86165544195269e-12,
+          "max_mean_error": 0.015071917223439368,
+          "max_steps": 424,
+          "rounding_bound": 0.01984126984126984,
+          "wire": {
+            "bytes": 7084,
+            "cold": 10134,
+            "down": 4559,
+            "down_cold": 6815,
+            "frames": 94,
+            "fresh": 6,
+            "patch": 88,
+            "up": 2525,
+            "up_cold": 3319
+          }
+        },
+        "tree6x16": {
+          "counts": [
+            13,
+            2,
+            15,
+            0,
+            1,
+            1,
+            0,
+            0,
+            7,
+            1,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_gap": 9.916292637128928e-12,
+          "max_mean_error": 0.023461836096306254,
+          "max_steps": 692,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 10249,
+            "cold": 14666,
+            "down": 6956,
+            "down_cold": 10481,
+            "frames": 94,
+            "fresh": 12,
+            "patch": 82,
+            "up": 3293,
+            "up_cold": 4185
+          }
+        },
+        "tree8": {
+          "counts": [
+            20,
+            3,
+            23,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "max_gap": 9.753648030766102e-12,
+          "max_mean_error": 0.0029983978027008362,
+          "max_steps": 400,
+          "rounding_bound": 0.004901960784313725,
+          "wire": {
+            "bytes": 8780,
+            "cold": 12646,
+            "down": 5781,
+            "down_cold": 8695,
+            "frames": 94,
+            "fresh": 6,
+            "patch": 88,
+            "up": 2999,
+            "up_cold": 3951
+          }
+        }
+      },
+      "star_equal": true,
+      "tasks": 92
+    },
+    "extra81": {
+      "actions": 6430,
+      "active_validation_slots": 481,
+      "changes": {
+        "changed_buckets": 2,
+        "packets": 4,
+        "priors": 4,
+        "quantized_slots": {
+          "4": 40,
+          "6": 60,
+          "8": 63
+        },
+        "slots": 64
+      },
+      "max_slot_error": 7.216449660063518e-16,
+      "protocols": {
+        "calibrated": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "central16": {
+          "max_gap": 9.997431429825577e-12,
+          "max_steps": 676,
+          "wire": {
+            "bytes": 3096,
+            "cold": 15856,
+            "down": 1586,
+            "down_cold": 3984,
+            "frames": 96,
+            "patch": 22,
+            "reuse": 74,
+            "up": 1510,
+            "up_cold": 11872
+          }
+        },
+        "central8": {
+          "max_gap": 9.97760554732885e-12,
+          "max_steps": 677,
+          "wire": {
+            "bytes": 2340,
+            "cold": 7012,
+            "down": 1229,
+            "down_cold": 2448,
+            "frames": 96,
+            "patch": 22,
+            "reuse": 74,
+            "up": 1111,
+            "up_cold": 4564
+          }
+        },
+        "direct": {
+          "max_gap": 9.997431429825577e-12,
+          "max_steps": 676,
+          "wire": {
+            "bytes": 50337,
+            "cold": 187248,
+            "direct": 50337,
+            "direct_cold": 187248,
+            "frames": 2256,
+            "patch": 188,
+            "reuse": 2068
+          }
+        },
+        "previous": {
+          "max_gap": 9.983942203287521e-12,
+          "max_steps": 721,
+          "wire": {
+            "bytes": 800128,
+            "cold": 800128,
+            "down": 400064,
+            "frames": 1504,
+            "fresh": 1504,
+            "up": 400064
+          }
+        },
+        "refit": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "solo": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "star": {
+          "counts": [
+            19,
+            4,
+            22,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.98556586660002e-12,
+          "max_mean_error": 0.02275338150824524,
+          "max_steps": 299,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 3956,
+            "cold": 9072,
+            "down": 2976,
+            "down_cold": 6960,
+            "frames": 96,
+            "patch": 52,
+            "reuse": 44,
+            "up": 980,
+            "up_cold": 2112
+          }
+        },
+        "tree16": {
+          "counts": [
+            19,
+            4,
+            22,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.784017866704342e-12,
+          "max_mean_error": 1.525902189675188e-05,
+          "max_steps": 413,
+          "rounding_bound": 1.5259021896696422e-05,
+          "wire": {
+            "bytes": 8412,
+            "cold": 22826,
+            "down": 7144,
+            "down_cold": 16215,
+            "frames": 94,
+            "fresh": 1,
+            "patch": 49,
+            "reuse": 44,
+            "up": 1268,
+            "up_cold": 6611
+          }
+        },
+        "tree4": {
+          "counts": [
+            19,
+            4,
+            22,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.596712313708622e-12,
+          "max_mean_error": 0.0916609445334553,
+          "max_steps": 299,
+          "rounding_bound": 0.1,
+          "wire": {
+            "bytes": 2911,
+            "cold": 7658,
+            "down": 1880,
+            "down_cold": 4935,
+            "frames": 94,
+            "fresh": 1,
+            "patch": 49,
+            "reuse": 44,
+            "up": 1031,
+            "up_cold": 2723
+          }
+        },
+        "tree6": {
+          "counts": [
+            19,
+            4,
+            22,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.98556586660002e-12,
+          "max_mean_error": 0.02275338150824524,
+          "max_steps": 299,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 3985,
+            "cold": 10186,
+            "down": 2914,
+            "down_cold": 6815,
+            "frames": 94,
+            "fresh": 1,
+            "patch": 49,
+            "reuse": 44,
+            "up": 1071,
+            "up_cold": 3371
+          }
+        },
+        "tree6x16": {
+          "counts": [
+            10,
+            3,
+            16,
+            0,
+            0,
+            2,
+            0,
+            0,
+            9,
+            1,
+            6,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_gap": 9.777623155571291e-12,
+          "max_mean_error": 0.02275338150824524,
+          "max_steps": 695,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 5074,
+            "cold": 14642,
+            "down": 3901,
+            "down_cold": 10481,
+            "frames": 94,
+            "fresh": 1,
+            "patch": 49,
+            "reuse": 44,
+            "up": 1173,
+            "up_cold": 4161
+          }
+        },
+        "tree8": {
+          "counts": [
+            19,
+            4,
+            22,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.94570683513837e-12,
+          "max_mean_error": 0.005493247882810692,
+          "max_steps": 414,
+          "rounding_bound": 0.0058823529411764705,
+          "wire": {
+            "bytes": 5059,
+            "cold": 12714,
+            "down": 3948,
+            "down_cold": 8695,
+            "frames": 94,
+            "fresh": 1,
+            "patch": 49,
+            "reuse": 44,
+            "up": 1111,
+            "up_cold": 4019
+          }
+        }
+      },
+      "star_equal": true,
+      "tasks": 81
+    },
+    "repeat80": {
+      "actions": 6349,
+      "active_validation_slots": 481,
+      "changes": {
+        "changed_buckets": 0,
+        "packets": 0,
+        "priors": 0,
+        "quantized_slots": {
+          "4": 0,
+          "6": 0,
+          "8": 0
+        },
+        "slots": 0
+      },
+      "max_slot_error": 7.216449660063518e-16,
+      "protocols": {
+        "calibrated": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "central16": {
+          "max_gap": 9.983584759679781e-12,
+          "max_steps": 672,
+          "wire": {
+            "bytes": 1824,
+            "cold": 15856,
+            "down": 912,
+            "down_cold": 3984,
+            "frames": 96,
+            "reuse": 96,
+            "up": 912,
+            "up_cold": 11872
+          }
+        },
+        "central8": {
+          "max_gap": 9.994429708750502e-12,
+          "max_steps": 672,
+          "wire": {
+            "bytes": 1824,
+            "cold": 7012,
+            "down": 912,
+            "down_cold": 2448,
+            "frames": 96,
+            "reuse": 96,
+            "up": 912,
+            "up_cold": 4564
+          }
+        },
+        "direct": {
+          "max_gap": 9.983584759679781e-12,
+          "max_steps": 672,
+          "wire": {
+            "bytes": 42864,
+            "cold": 187248,
+            "direct": 42864,
+            "direct_cold": 187248,
+            "frames": 2256,
+            "reuse": 2256
+          }
+        },
+        "previous": {
+          "max_gap": 9.963155300773963e-12,
+          "max_steps": 608,
+          "wire": {
+            "bytes": 800128,
+            "cold": 800128,
+            "down": 400064,
+            "frames": 1504,
+            "fresh": 1504,
+            "up": 400064
+          }
+        },
+        "refit": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "solo": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "star": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.419322669578018e-12,
+          "max_mean_error": 0.02275338150824524,
+          "max_steps": 439,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 1824,
+            "cold": 9072,
+            "down": 912,
+            "down_cold": 6960,
+            "frames": 96,
+            "reuse": 96,
+            "up": 912,
+            "up_cold": 2112
+          }
+        },
+        "tree16": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.769558489685188e-12,
+          "max_mean_error": 1.525902189675188e-05,
+          "max_steps": 451,
+          "rounding_bound": 1.5259021896696422e-05,
+          "wire": {
+            "bytes": 1786,
+            "cold": 22830,
+            "down": 893,
+            "down_cold": 16215,
+            "frames": 94,
+            "reuse": 94,
+            "up": 893,
+            "up_cold": 6615
+          }
+        },
+        "tree4": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.956821574719268e-12,
+          "max_mean_error": 0.0916609445334553,
+          "max_steps": 390,
+          "rounding_bound": 0.1,
+          "wire": {
+            "bytes": 1786,
+            "cold": 7662,
+            "down": 893,
+            "down_cold": 4935,
+            "frames": 94,
+            "reuse": 94,
+            "up": 893,
+            "up_cold": 2727
+          }
+        },
+        "tree6": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.419322669578018e-12,
+          "max_mean_error": 0.02275338150824524,
+          "max_steps": 439,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 1786,
+            "cold": 10190,
+            "down": 893,
+            "down_cold": 6815,
+            "frames": 94,
+            "reuse": 94,
+            "up": 893,
+            "up_cold": 3375
+          }
+        },
+        "tree6x16": {
+          "counts": [
+            10,
+            3,
+            16,
+            0,
+            0,
+            2,
+            0,
+            0,
+            9,
+            2,
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_gap": 9.964434956789314e-12,
+          "max_mean_error": 0.02275338150824524,
+          "max_steps": 648,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 1786,
+            "cold": 14646,
+            "down": 893,
+            "down_cold": 10481,
+            "frames": 94,
+            "reuse": 94,
+            "up": 893,
+            "up_cold": 4165
+          }
+        },
+        "tree8": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.930488722997843e-12,
+          "max_mean_error": 0.005493247882810692,
+          "max_steps": 456,
+          "rounding_bound": 0.0058823529411764705,
+          "wire": {
+            "bytes": 1786,
+            "cold": 12718,
+            "down": 893,
+            "down_cold": 8695,
+            "frames": 94,
+            "reuse": 94,
+            "up": 893,
+            "up_cold": 4023
+          }
+        }
+      },
+      "star_equal": true,
+      "tasks": 80
+    },
+    "start80": {
+      "actions": 6349,
+      "active_validation_slots": 481,
+      "max_slot_error": 7.216449660063518e-16,
+      "protocols": {
+        "calibrated": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "central16": {
+          "max_gap": 9.983584759679781e-12,
+          "max_steps": 672,
+          "wire": {
+            "bytes": 15856,
+            "cold": 15856,
+            "down": 3984,
+            "down_cold": 3984,
+            "frames": 96,
+            "fresh": 96,
+            "up": 11872,
+            "up_cold": 11872
+          }
+        },
+        "central8": {
+          "max_gap": 9.994429708750502e-12,
+          "max_steps": 672,
+          "wire": {
+            "bytes": 7012,
+            "cold": 7012,
+            "down": 2448,
+            "down_cold": 2448,
+            "frames": 96,
+            "fresh": 96,
+            "up": 4564,
+            "up_cold": 4564
+          }
+        },
+        "direct": {
+          "max_gap": 9.983584759679781e-12,
+          "max_steps": 672,
+          "wire": {
+            "bytes": 187248,
+            "cold": 187248,
+            "direct": 187248,
+            "direct_cold": 187248,
+            "frames": 2256,
+            "fresh": 2256
+          }
+        },
+        "previous": {
+          "max_gap": 9.963155300773963e-12,
+          "max_steps": 608,
+          "wire": {
+            "bytes": 800128,
+            "cold": 800128,
+            "down": 400064,
+            "frames": 1504,
+            "fresh": 1504,
+            "up": 400064
+          }
+        },
+        "refit": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "solo": {
+          "wire": {
+            "bytes": 0,
+            "cold": 0,
+            "frames": 0
+          }
+        },
+        "star": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.419322669578018e-12,
+          "max_mean_error": 0.02275338150824524,
+          "max_steps": 439,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 9072,
+            "cold": 9072,
+            "down": 6960,
+            "down_cold": 6960,
+            "frames": 96,
+            "fresh": 96,
+            "up": 2112,
+            "up_cold": 2112
+          }
+        },
+        "tree16": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.769558489685188e-12,
+          "max_mean_error": 1.525902189675188e-05,
+          "max_steps": 451,
+          "rounding_bound": 1.5259021896696422e-05,
+          "wire": {
+            "bytes": 22830,
+            "cold": 22830,
+            "down": 16215,
+            "down_cold": 16215,
+            "frames": 94,
+            "fresh": 94,
+            "up": 6615,
+            "up_cold": 6615
+          }
+        },
+        "tree4": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.956821574719268e-12,
+          "max_mean_error": 0.0916609445334553,
+          "max_steps": 390,
+          "rounding_bound": 0.1,
+          "wire": {
+            "bytes": 7662,
+            "cold": 7662,
+            "down": 4935,
+            "down_cold": 4935,
+            "frames": 94,
+            "fresh": 94,
+            "up": 2727,
+            "up_cold": 2727
+          }
+        },
+        "tree6": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.419322669578018e-12,
+          "max_mean_error": 0.02275338150824524,
+          "max_steps": 439,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 10190,
+            "cold": 10190,
+            "down": 6815,
+            "down_cold": 6815,
+            "frames": 94,
+            "fresh": 94,
+            "up": 3375,
+            "up_cold": 3375
+          }
+        },
+        "tree6x16": {
+          "counts": [
+            10,
+            3,
+            16,
+            0,
+            0,
+            2,
+            0,
+            0,
+            9,
+            2,
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_gap": 9.964434956789314e-12,
+          "max_mean_error": 0.02275338150824524,
+          "max_steps": 648,
+          "rounding_bound": 0.023809523809523808,
+          "wire": {
+            "bytes": 14646,
+            "cold": 14646,
+            "down": 10481,
+            "down_cold": 10481,
+            "frames": 94,
+            "fresh": 94,
+            "up": 4165,
+            "up_cold": 4165
+          }
+        },
+        "tree8": {
+          "counts": [
+            19,
+            5,
+            21,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "max_gap": 9.930488722997843e-12,
+          "max_mean_error": 0.005493247882810692,
+          "max_steps": 456,
+          "rounding_bound": 0.0058823529411764705,
+          "wire": {
+            "bytes": 12718,
+            "cold": 12718,
+            "down": 8695,
+            "down_cold": 8695,
+            "frames": 94,
+            "fresh": 94,
+            "up": 4023,
+            "up_cold": 4023
+          }
+        }
+      },
+      "star_equal": true,
+      "tasks": 80
+    }
+  },
+  "totals": {
+    "calibrated": {
+      "failed_domains": [
+        "airline",
+        "retail",
+        "telecom"
+      ],
+      "final_cold": 0,
+      "four_actual": 0,
+      "four_cold": 0
+    },
+    "central16": {
+      "failed_domains": [],
+      "final_cold": 15856,
+      "four_actual": 31825,
+      "four_cold": 63424
+    },
+    "central8": {
+      "failed_domains": [],
+      "final_cold": 7012,
+      "four_actual": 16118,
+      "four_cold": 28048
+    },
+    "direct": {
+      "failed_domains": [],
+      "final_cold": 187248,
+      "four_actual": 404764,
+      "four_cold": 748992
+    },
+    "previous": {
+      "failed_domains": [],
+      "final_cold": 800128,
+      "four_actual": 3200512,
+      "four_cold": 3200512
+    },
+    "refit": {
+      "failed_domains": [
+        "telecom"
+      ],
+      "final_cold": 0,
+      "four_actual": 0,
+      "four_cold": 0
+    },
+    "solo": {
+      "failed_domains": [
+        "airline",
+        "retail",
+        "telecom"
+      ],
+      "final_cold": 0,
+      "four_actual": 0,
+      "four_cold": 0
+    },
+    "star": {
+      "failed_domains": [
+        "retail",
+        "telecom"
+      ],
+      "final_cold": 9072,
+      "four_actual": 21101,
+      "four_cold": 36288
+    },
+    "tree16": {
+      "failed_domains": [
+        "retail",
+        "telecom"
+      ],
+      "final_cold": 22694,
+      "four_actual": 48218,
+      "four_cold": 91180
+    },
+    "tree4": {
+      "failed_domains": [
+        "retail",
+        "telecom"
+      ],
+      "final_cold": 7622,
+      "four_actual": 16892,
+      "four_cold": 30604
+    },
+    "tree6": {
+      "failed_domains": [
+        "retail",
+        "telecom"
+      ],
+      "final_cold": 10134,
+      "four_actual": 23045,
+      "four_cold": 40700
+    },
+    "tree6x16": {
+      "failed_domains": [
+        "airline",
+        "retail",
+        "telecom"
+      ],
+      "final_cold": 14666,
+      "four_actual": 31755,
+      "four_cold": 58600
+    },
+    "tree8": {
+      "failed_domains": [
+        "retail",
+        "telecom"
+      ],
+      "final_cold": 12646,
+      "four_actual": 28343,
+      "four_cold": 50796
+    }
+  }
+}

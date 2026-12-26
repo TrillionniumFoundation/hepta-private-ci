@@ -1,0 +1,49 @@
+{
+  "schema": "wsp.root.realvalue24.execution-admission.v1",
+  "static_preflight": {
+    "path": "/home/agent/wsp601614-root-publication-v45-20261220/ROOT_HIA_REAL24_COMPLETE_STATIC_PREFLIGHT.json",
+    "bytes": 17513,
+    "sha256": "9052a077f7610762d1bbb0303f01bf4965f39d95b0ce6028924d447f55e77bca"
+  },
+  "protocol": {
+    "path": "/home/agent/wsp601614-hia-source-restored-20261220-v2/real_value_potential_execution_preparation_v1/PROTOCOL_FROZEN.json",
+    "bytes": 16860,
+    "sha256": "71498b1dc374b6bbd76448fbd36d9f8180ca5a8e6ff437fd475215565ecdd5ee"
+  },
+  "request_pin": {
+    "path": "/home/agent/wsp601614-hia-source-restored-20261220-v2/real_value_potential_execution_preparation_v1/REQUEST_FROZEN.json",
+    "bytes": 1531,
+    "sha256": "7b3d3261f8a87da5cbe522a191d29fe6ec9186b0e97de56b6648ea98f47ab66e"
+  },
+  "request": {
+    "argv": [
+      "/usr/bin/timeout",
+      "--signal=KILL",
+      "55s",
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "-I",
+      "-S",
+      "/home/agent/wsp601614-hia-source-restored-20261220-v2/real_value_potential_execution_preparation_v1/launch_saved_potentials_once.py",
+      "/home/agent/wsp601614-hia-source-restored-20261220-v2/real_value_potential_execution_preparation_v1/PROTOCOL_FROZEN.json",
+      "71498b1dc374b6bbd76448fbd36d9f8180ca5a8e6ff437fd475215565ecdd5ee",
+      "/home/agent/wsp601614-hia-source-restored-20261220-v2/actual_real_value_potential24_v1"
+    ],
+    "execution_key": "wsp601614-rawmass-saved-potentials-threeworld24-20261220-v1",
+    "protocol_sha256": "71498b1dc374b6bbd76448fbd36d9f8180ca5a8e6ff437fd475215565ecdd5ee",
+    "scientific_execution_allowed_before_root_admission": false,
+    "tool_request": {
+      "cmd": "/usr/bin/timeout --signal=KILL 55s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S /home/agent/wsp601614-hia-source-restored-20261220-v2/real_value_potential_execution_preparation_v1/launch_saved_potentials_once.py /home/agent/wsp601614-hia-source-restored-20261220-v2/real_value_potential_execution_preparation_v1/PROTOCOL_FROZEN.json 71498b1dc374b6bbd76448fbd36d9f8180ca5a8e6ff437fd475215565ecdd5ee /home/agent/wsp601614-hia-source-restored-20261220-v2/actual_real_value_potential24_v1",
+      "login": false,
+      "max_output_tokens": 4000,
+      "shell": "/bin/bash",
+      "workdir": "/",
+      "yield_time_ms": 1000
+    }
+  },
+  "authorized_unique_execution": true,
+  "request_not_yet_executed": true,
+  "automatic_retry": false,
+  "no_new_budget_or_candidate_if_false": true,
+  "existing_user_authorization": "autonomous research experiments and GitHub delivery; no Pocket4 production mutation",
+  "zero_science_prior_to_this_admission": true
+}

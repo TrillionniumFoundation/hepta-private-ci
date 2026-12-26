@@ -1,0 +1,89 @@
+{
+  "schema": "hcsn.multilayer-finite-edit.independent-static-review.v1",
+  "review_conclusion": "no_remaining_blocking_findings_for_declared_four_case_freeze",
+  "inspection_kind": "source, AST/JSON syntax and analytic matrix derivation only",
+  "scientific_functions_executed": 0,
+  "source_manifest_sha256": "6a34125b665ce814428ce9a17484d619a1cffe28ec0f69074ec5126ece6f0e45",
+  "reviewed_files": [
+    {
+      "file": "log_chart.py",
+      "bytes": 6857,
+      "sha256": "fe063d7de888080de211a63a7e31e001482233b89c6ff52294ce0975450d081a",
+      "git_blob_sha": "123386cc3e2f5423b82be62ad0b8e1ccff425347"
+    },
+    {
+      "file": "multilayer_edit.py",
+      "bytes": 10624,
+      "sha256": "ecf03629d59eb62efe256c3e5ec9f84434a3e3e2e53d17b6aabafae49ed97d97",
+      "git_blob_sha": "ab8a2ff5aee3571d69d64efb6f3bf37a175889a2"
+    },
+    {
+      "file": "qualify_multilayer_edit.py",
+      "bytes": 27321,
+      "sha256": "a60ed440589b2612321782c66107eb7a8bc554076208a6df5452c2ede76d7cbe",
+      "git_blob_sha": "53a7664d745ab4d6b4321e5aed000b2bd862ac1b"
+    },
+    {
+      "file": "protocol.json",
+      "bytes": 11925,
+      "sha256": "3961c19924c7ba646c8c452703754e4b62a8d004834a8159ac05bbe30f965d80",
+      "git_blob_sha": "6024683181c450d670bae5ee4f63c134170fe264"
+    },
+    {
+      "file": "FINITE_EDIT_THEORY_ZH.md",
+      "bytes": 9055,
+      "sha256": "77395ca9325ece3e75c2e0cbeb201b6c873199148428569870f284c6281065fa",
+      "git_blob_sha": "329883cc7dd7f88605f065614cc344c443673b54"
+    },
+    {
+      "file": "STATIC_PREPARATION.json",
+      "bytes": 2223,
+      "sha256": "f5f050d2501304ff51739c62527529eb91c15323dcbe5c8f9ebeb56f6da94e3b",
+      "git_blob_sha": "b964f901bca417e403a79c62060e841b54ed97d9"
+    },
+    {
+      "file": "SOURCE_FREEZE.json",
+      "bytes": 1518,
+      "sha256": "6a34125b665ce814428ce9a17484d619a1cffe28ec0f69074ec5126ece6f0e45",
+      "git_blob_sha": "0468c698efe83e07a9ec64d596e7bb34d26d3e52"
+    }
+  ],
+  "review_report": {
+    "file": "STATIC_CORE_REVIEW_ZH.md",
+    "bytes": 13132,
+    "sha256": "48dd0a1b419007206075a6086e7683681c56f651411e3d83f097b9653f9f7f08"
+  },
+  "closed_findings": [
+    {
+      "finding": "Truncated input row diagnostic could be confused with original-matrix infeasibility",
+      "resolution": "Renamed retained_input_row_residual; clarified positive ridge uses full S, gamma=0 uses input TSVD, and original guard residual is separately retained."
+    },
+    {
+      "finding": "Predicted changes could return nonfinite multiplication outputs from finite inputs",
+      "resolution": "Added propagation count/dimension and base/output finite checks."
+    }
+  ],
+  "expected_counts": {
+    "guard_constructions": 4,
+    "ridge_solves": 4,
+    "baseline_forward_calls": 12,
+    "path_forward_calls": 60,
+    "prediction_calls": 60,
+    "completed_cases": 4
+  },
+  "numerical_qualification_already_passed": false,
+  "qualified_scope_if_actual_run_passes": "Positive primal ridge gamma=0.25, three fixed four-cell layers, D0-only edits, prescribed inputs and five path scales.",
+  "not_qualified": [
+    "dual ridge",
+    "gamma=0 TSVD",
+    "near-cutoff guard geometry",
+    "training or generalization",
+    "relative speed",
+    "raw nonlinear old-head protection",
+    "all first-passage or reset statistics",
+    "simultaneous edits of several layers"
+  ],
+  "failure_and_cost_review": "Failures are retained and force exit 1. Fitted and actually applied negative-control R are separately retained. Phase counters do not overlap; controller wall time remains separate.",
+  "reviewer_source_module_imports": 0,
+  "git_refs_modified": false
+}

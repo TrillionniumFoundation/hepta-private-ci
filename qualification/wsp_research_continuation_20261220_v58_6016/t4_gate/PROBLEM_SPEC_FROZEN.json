@@ -1,0 +1,170 @@
+{
+  "LP_calls_max": 1,
+  "LP_objective": "min r",
+  "LP_rows": "a_i dot u + r >= 1; a_i = signed original XBAR row",
+  "T4_is_not_known_complete_negative_advantage_set": true,
+  "dimension": 86,
+  "free_RREF_variables": "fixed zero",
+  "gate_variable_bounds": "86 free variables",
+  "input_bytes": 869830,
+  "input_count": 10,
+  "input_revision": "original Saved597 bytes; explicit new T4/C593 labels",
+  "inputs": {
+    "action_changes": {
+      "bytes": 820,
+      "original_archive_member": "after_only_causal_localization/ACTION_CHANGES_FROM_SAVED_ENDPOINTS.json",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/ACTION_CHANGES_FROM_SAVED_ENDPOINTS.json",
+      "sha256": "2c702a8f67b0be0dab569e376e37a4f7ae7a242e2e9ec3c57f8ac3594981859b"
+    },
+    "actual_root_byte_review": {
+      "bytes": 1685,
+      "original_archive_member": "ROOT_SAVED597_BYTE_REVIEW.json",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/ROOT_SAVED597_BYTE_REVIEW.json",
+      "sha256": "50bcb19d6f43bbf429599d899c9a04e46b991f956033afe17bbdd1f9c3d4a4b5"
+    },
+    "actual_root_tool": {
+      "bytes": 1074,
+      "original_archive_member": "SAVED597_EXECUTE_TOOL_ORIGINAL.json",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/SAVED597_EXECUTE_TOOL_ORIGINAL.json",
+      "sha256": "9cafc171dd3a9f695a505379f135d2a4d3d546fb6895ed82f71c195a0a0ffc3c"
+    },
+    "candidate_actions_iid00": {
+      "bytes": 278,
+      "original_archive_member": "after_only_causal_localization/candidate_ACTIONS.u8",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/candidate_ACTIONS.u8",
+      "sha256": "7dce04024838c14755be8e0cbb795b4d89c769ee67f55de142f808a363ba634f"
+    },
+    "causal_saved_reading": {
+      "bytes": 1553,
+      "original_archive_member": "after_only_causal_localization/SAVED_RESULT_READING.json",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/SAVED_RESULT_READING.json",
+      "sha256": "33d89f779e655cba3b601e985bdb630c4d147621e4fd7e591f84febb5b52b7a1"
+    },
+    "old_labels": {
+      "bytes": 42449,
+      "original_archive_member": "actual/FIXED_GATE_LABELS.json",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/FIXED_GATE_LABELS.json",
+      "sha256": "f7ea8892abe767f905d676ebfe79f9e5953a0be3aabfa7b1ea81ddaf17791ddb"
+    },
+    "old_manifest": {
+      "bytes": 1219,
+      "original_archive_member": "actual/OUTPUT_MANIFEST.json",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/OUTPUT_MANIFEST.json",
+      "sha256": "9916e7676e841accd53cb28db80f392395aca122e88c2f2155650ca6e5d7e90a"
+    },
+    "old_result": {
+      "bytes": 4056,
+      "original_archive_member": "actual/RESULT.json",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/RESULT.json",
+      "sha256": "38ed9fb71b4d6dfc764c79567d7a514bce292fd62262001fd311e36fcfe12150"
+    },
+    "x85": {
+      "bytes": 405960,
+      "original_archive_member": "actual/X85.f64le",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/X85.f64le",
+      "sha256": "ed6338e02c266ac233362bf8e3cb22b4c4e063cb0894358d915b354ad08266c9"
+    },
+    "xbar": {
+      "bytes": 410736,
+      "original_archive_member": "actual/XBAR86.f64le",
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/inputs/XBAR86.f64le",
+      "sha256": "9691582ad164093a74c9f3d2c7dd7272422218a6c49380401422abf389fffb89"
+    }
+  },
+  "method": "highs-ds",
+  "negative_proof": "single exact fixed positive numerical-dual support <=87, nonnegative lambda, sum1, original86 adjoint exactly zero",
+  "not_yet_frozen": [
+    "root complete source review and actual run admission"
+  ],
+  "numeric_infeasible_is_not_exact_proof": true,
+  "options": {
+    "disp": false,
+    "dual_feasibility_tolerance": 1e-09,
+    "maxiter": 2000,
+    "presolve": true,
+    "primal_feasibility_tolerance": 1e-09,
+    "simplex_dual_edge_weight_strategy": "dantzig",
+    "threads": 1,
+    "time_limit": 10.0
+  },
+  "original_actual_package": {
+    "bytes": 599272,
+    "library_file_id": "libfile_fde3_f-f2a6c01dbc248191a8d48ea0a770060e_8da960a3c0b48191a74898256d846263",
+    "sha256": "b2cc67a1655a8aa6033c73efd14ea2acba01bd0de5340e23cd9f8e1b9fee8b27"
+  },
+  "positive_proof": "all597 exact signed margins strictly positive; optional exact scaling by minimum",
+  "problem_key": "wsp601614-gate4-c593-phase-one-separation-20261221-v1",
+  "proposed_unadmitted_limits": {
+    "AS_bytes": 536870912,
+    "child_CPU_hard": 31,
+    "child_CPU_soft": 30,
+    "child_wall_seconds": 45,
+    "complete_external_prefix_bytes_max": 33554432,
+    "complete_stored_archive_bytes_max": 37748736,
+    "cooperative_CPU_seconds": 25,
+    "cooperative_wall_seconds": 35,
+    "exact_arithmetic_operations_max": 2000000,
+    "normalized_fraction_bits_max": 8192,
+    "raw_output_bytes_max": 16777216,
+    "single_output_bytes_max": 4194304
+  },
+  "protected_count": 593,
+  "r_bound": [
+    0,
+    null
+  ],
+  "rows": 597,
+  "schema": "hepta.gate4.fixed-problem.v4",
+  "scientific_executions": {
+    "Actor": 0,
+    "DP": 0,
+    "LP": 0,
+    "RREF": 0,
+    "advantage_residual": 0,
+    "checkpoint_candidates": 0,
+    "exact_margin": 0,
+    "training": 0
+  },
+  "source_files": {
+    "bind_saved_gate_inputs.py": {
+      "bytes": 5221,
+      "sha256": "a907ad460b23c0d39e7e81154ba2eb46d9225b5acb8fcf40c5c832628ebca04e"
+    },
+    "bounded_evidence.py": {
+      "bytes": 10074,
+      "sha256": "5fee3e2e5c81043d90db98cc7a9ab52565e00e3a12dd714d8b3d51bd5254fe6a"
+    },
+    "exact_gate_posterior.py": {
+      "bytes": 10324,
+      "sha256": "437d13e7bac8618eb38e245ed751f838e8e5969e7b7742b62763be73ce81453b"
+    },
+    "fixed_gate_problem.py": {
+      "bytes": 3729,
+      "sha256": "da8a4e1d4df443d07b0fc3868666f8ff4e8f72cc368ee0cc64ff2c65bf9ec028"
+    },
+    "gate_runtime.py": {
+      "bytes": 10665,
+      "sha256": "c01af0ffbf2e708bdaf90f206a9f234b435a712293c6fb625d5cb37099bcb2ab"
+    },
+    "phase_one_proposal.py": {
+      "bytes": 3703,
+      "sha256": "f49827a8741f422498c70c0a98e04280e978c9a55fd8a3d82217725300b54160"
+    }
+  },
+  "status": "FROZEN_AWAITING_ROOT_EXECUTION_ADMISSION",
+  "support_searches": 0,
+  "target_local_rows": [
+    11,
+    14,
+    17,
+    20
+  ],
+  "targets": [
+    330,
+    333,
+    336,
+    339
+  ],
+  "unknown_is_allowed": true,
+  "variables": 87
+}

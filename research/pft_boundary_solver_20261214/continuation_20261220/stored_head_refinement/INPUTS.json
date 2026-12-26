@@ -1,0 +1,114 @@
+{
+  "schema": "pft.stored-head-refinement-inputs.v1",
+  "case_id": "case_03",
+  "method": "margin_qp",
+  "files": {
+    "candidate": {
+      "path": "../output_margin/actual_run_v1/case_03_margin_qp_candidate.npz",
+      "sha256": "dc58bad4c9d33ab500fa9db67a8d98801660e039e6f323ec65711265506eb5d8"
+    },
+    "inherited_result": {
+      "path": "../output_margin/actual_run_v1/case_03_margin_qp.json",
+      "sha256": "8737df9ee56391ef17f78ad5821cd9e1ba12e7cd87c065e3ae067513b52ca5c4"
+    },
+    "shared_inputs": {
+      "path": "../output_margin/INPUTS.npz",
+      "sha256": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6"
+    },
+    "shared_manifest": {
+      "path": "../output_margin/INPUTS.json",
+      "sha256": "ac8e17662f071d4fbb551c1aaf29bf67a96935128e6f7327ed78539b7735e4e3"
+    },
+    "inherited_source_freeze": {
+      "path": "../output_margin/SOURCE_FREEZE.json",
+      "sha256": "e1f41611967213d22ebd6ff93619af3405f19f1af8ffc6c283b0495f3eb254f6"
+    }
+  },
+  "candidate_arrays": {
+    "update": {
+      "shape": [
+        128,
+        28
+      ],
+      "dtype": "float64",
+      "sha256": "066f000e849e72c0ae3d8d8c804c1a0690e2205d439242112b36367562ff5234"
+    },
+    "parent_rows": {
+      "shape": [
+        28,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "2e2139c8fa1ebd68aad90814f2a942fd6847cd9e4e1b9e1a88a47947eb3dd8cd"
+    },
+    "installed_rows": {
+      "shape": [
+        28,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "0effe7fa425f5323eb187904ab588e055898fec7c0480766496ba2cf60e8a066"
+    },
+    "hidden": {
+      "shape": [
+        33,
+        128
+      ],
+      "dtype": "float64",
+      "sha256": "919cfc812a195087b4e465c97b4dd3199a13736170869d0fb61baf7b1a320ffc"
+    },
+    "protection_hidden": {
+      "shape": [
+        16,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "0c6dea8f20604e46ff745348f60d4735fd2cec2d8ae6940ce3056cb5e7fe880d"
+    },
+    "writable": {
+      "shape": [
+        28
+      ],
+      "dtype": "int64",
+      "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+    },
+    "targets": {
+      "shape": [
+        33
+      ],
+      "dtype": "int64",
+      "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+    }
+  },
+  "inherited_observation_used_to_select_this_posthoc_repair": {
+    "inherited_target_passed": true,
+    "inherited_protection_passed": false,
+    "inherited_joint_boundary_passed": false,
+    "target_length": 33,
+    "minimum_actual_target_margin": 0.9999961853027344,
+    "protection_max_logit_drift": 1.1444091796875e-05,
+    "protection_top1_changes": 0,
+    "protection_max_abs_nll_change": 9.16671982764683e-07,
+    "protection_row_max_logit_drift": [
+      6.67572021484375e-06,
+      8.106231689453125e-06,
+      3.814697265625e-06,
+      4.76837158203125e-06,
+      3.814697265625e-06,
+      3.337860107421875e-06,
+      2.384185791015625e-06,
+      4.291534423828125e-06,
+      7.62939453125e-06,
+      3.337860107421875e-06,
+      5.7220458984375e-06,
+      5.7220458984375e-06,
+      1.1444091796875e-05,
+      5.7220458984375e-06,
+      4.76837158203125e-06,
+      4.76837158203125e-06
+    ]
+  },
+  "original_outcome_remains_failed": true,
+  "retention_feedback_used": false,
+  "checkpoint_or_head_executed_during_preparation": false
+}

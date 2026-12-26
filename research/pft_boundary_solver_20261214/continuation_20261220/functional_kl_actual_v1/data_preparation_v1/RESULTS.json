@@ -1,0 +1,94 @@
+{
+  "schema": "pft.functional-kl.transfer-preparation.v1",
+  "source_commit": "aad17b032561d5a5eeac15e7b164dbdf8ab6621c",
+  "started_utc": "2026-12-21T04:02:33.815262+00:00",
+  "complete": true,
+  "model_imports": 0,
+  "model_forwards": 0,
+  "candidate_fits": 0,
+  "automatic_retries": 0,
+  "integrity_errors": [],
+  "input_identities": {
+    "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a/data_source/prepare_transfer_inputs.py": "92bf8152cd8be84426875c4f740dc4365665a02d322f6604b7b35eb21163b000",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a/data_source/DATA_PROTOCOL.json": "1a65a243836ca825f3de1db35a23081c89c089e50d4911891d9c9e75fd227746",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a/data_source/tinyshakespeare_prefix.txt": "6ecb14ae69476c437037abfd1a16b348e2ff0dc994c04a08a5f9970a4492034f",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/model/pythia-14m/tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-actual-v3-fresh-execution-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/output_margin/INPUTS.npz": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6"
+  },
+  "source_freeze_sha256": "eb11e526a5f6b42b38d415b3d47aa509a4305cc04cd59c85c52a4c4a6e507e9f",
+  "runtime": {
+    "numpy": "2.3.5",
+    "tokenizers": "0.22.2"
+  },
+  "corpus_prefix_tokens": 19876,
+  "token_starts": [
+    4096,
+    4256,
+    4416,
+    4576,
+    4736,
+    4896,
+    5056,
+    5216,
+    5376,
+    5536,
+    5696,
+    5856,
+    6016,
+    6176,
+    6336,
+    6496,
+    6656,
+    6816,
+    6976,
+    7136,
+    7296,
+    7456,
+    7616,
+    7776,
+    7936,
+    8096,
+    8256,
+    8416,
+    8576,
+    8736,
+    8896,
+    9056
+  ],
+  "old_context_rows_compared": 90,
+  "exact_old_context_overlap_count": 0,
+  "model_pretraining_unseen_claim": false,
+  "independent_iid_sample_claim": false,
+  "role": "Fixed transfer panel excluded from all fitting and hyperparameter selection",
+  "archive": {
+    "filename": "TRANSFER_INPUTS.npz",
+    "bytes": 7910,
+    "sha256": "ee771a1f32ab704fb602ecfa56ab6ee4acf466dafe1ea688405f6d8fd66b2834"
+  },
+  "arrays": {
+    "contexts": {
+      "shape": [
+        32,
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "1e3cc58b981b30df43034efc092bd578d55e79a7bfdedab62241507be6fd8a90"
+    },
+    "labels": {
+      "shape": [
+        32
+      ],
+      "dtype": "int64",
+      "sha256": "472cb830dd17a238f6869229b7f48f710c2d828746d935153c93c4dd3a5394b6"
+    },
+    "token_starts": {
+      "shape": [
+        32
+      ],
+      "dtype": "int64",
+      "sha256": "603b26661ef420f9916338c5d00819b0734985092c83647de502654c3a784a04"
+    }
+  },
+  "scientific_success": true,
+  "wall_seconds": 0.18075618310831487
+}

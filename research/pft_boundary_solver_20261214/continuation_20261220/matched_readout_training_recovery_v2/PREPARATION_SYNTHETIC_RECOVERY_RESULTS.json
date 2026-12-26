@@ -1,0 +1,132 @@
+{
+  "schema": "pft.matched-readout-preparation-synthetic.v1",
+  "all_passed": true,
+  "count": 28,
+  "records": [
+    {
+      "name": "copies_only_five_allowed_members_never_prior_update",
+      "passed": true
+    },
+    {
+      "name": "rejects_wrong_dtype_hidden",
+      "passed": true
+    },
+    {
+      "name": "rejects_wrong_dtype_protection_hidden",
+      "passed": true
+    },
+    {
+      "name": "rejects_wrong_dtype_logodds_boundary",
+      "passed": true
+    },
+    {
+      "name": "rejects_wrong_dtype_targets",
+      "passed": true
+    },
+    {
+      "name": "rejects_wrong_dtype_writable",
+      "passed": true
+    },
+    {
+      "name": "rejects_wrong_target_selection",
+      "passed": true
+    },
+    {
+      "name": "rejects_missing_final_eos",
+      "passed": true
+    },
+    {
+      "name": "rejects_wrong_boundary_shape",
+      "passed": true
+    },
+    {
+      "name": "rejects_nonfinite_hidden",
+      "passed": true
+    },
+    {
+      "name": "full_preparation_builds_and_validates_three_synthetic_archives",
+      "passed": true
+    },
+    {
+      "name": "rejects_source_identity_change_before",
+      "passed": true
+    },
+    {
+      "name": "rejects_source_identity_change_after",
+      "passed": true
+    },
+    {
+      "name": "rejects_changed_input_binding_before_copy",
+      "passed": true
+    },
+    {
+      "name": "rejects_changed_input_binding_after_copy",
+      "passed": true
+    },
+    {
+      "name": "rejects_different_protected_parent_rows",
+      "passed": true
+    },
+    {
+      "name": "rejects_changed_copied_archive_before_manifest",
+      "passed": true
+    },
+    {
+      "name": "quarantines_manifest_if_final_validation_fails",
+      "passed": true
+    },
+    {
+      "name": "refuses_existing_output_without_modification",
+      "passed": true
+    },
+    {
+      "name": "source_freeze_requires_exact_preparer_missing",
+      "passed": true
+    },
+    {
+      "name": "source_freeze_requires_exact_preparer_wrong_digest",
+      "passed": true
+    },
+    {
+      "name": "terminal_metadata_keeps_negative_probability_without_selection",
+      "passed": true
+    },
+    {
+      "name": "terminal_metadata_keeps_exact_absolute_identity_model",
+      "passed": true
+    },
+    {
+      "name": "terminal_metadata_keeps_exact_absolute_identity_output",
+      "passed": true
+    },
+    {
+      "name": "terminal_metadata_keeps_exact_absolute_identity_script",
+      "passed": true
+    },
+    {
+      "name": "terminal_metadata_keeps_exact_absolute_identity_duplicate_case_flag",
+      "passed": true
+    },
+    {
+      "name": "check_only_dispatch_opens_no_npz_or_model",
+      "passed": true
+    },
+    {
+      "name": "synthetic_check_has_no_torch_or_non_fixture_npz",
+      "passed": true
+    }
+  ],
+  "actual_saved_case_arrays_read": 0,
+  "checkpoint_reads": 0,
+  "actual_model_calls": 0,
+  "actual_registered_workers_launched": 0,
+  "torch_imported": false,
+  "synthetic_npz_opens": 43,
+  "wall_seconds": 0.11257935799994812,
+  "cpu_seconds": 0.42765795399999995,
+  "source_sha256": {
+    "prepare_registered_inputs.py": "de5f32666353dcd247773e68a62b49d5d8adc7345a0a63b2ddc7f85066ecbd95",
+    "check_preparation.py": "a1b92e2afa8995826b6eec635ff92967a20f9a6df52bdb04fe4a79883074a442"
+  },
+  "scope": "New synthetic NPZ fixtures and mocked registration/upstream metadata; no real input or optimization."
+}

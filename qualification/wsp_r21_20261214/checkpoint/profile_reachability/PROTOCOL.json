@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.wsp.profile-reachability.protocol.v1",
+  "scope": "Four already-used training snapshots; real-valued cached head model theorem plus floating numerical diagnostic. No labels or new holdout.",
+  "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "snapshot_sha256": "5488195934446041204128ac980b75dbe1a17e8a3133065b531cfc71674c9331",
+  "budget_result_sha256": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55",
+  "input_rows": 4,
+  "classes": 7,
+  "width": 768,
+  "editable_effective_weights": [
+    "scorer.1 output rows [0,4), all input columns",
+    "scorer.3 complete output row"
+  ],
+  "fixed": "LayerNorm inputs, other 764 hidden coordinates, biases and source ACT.",
+  "factor_scope": "Covers effective rows from A/B changes; relaxes rank(candidate BA)<=2, not rank(delta W)<=2. Relaxes cross-layer global coupling.",
+  "limits": {
+    "layer_reciprocal": 200,
+    "global_reciprocal": 400,
+    "fixed_delta_layer": "act_head.2",
+    "marginal_radius_squared": "min(D_i/40000, D_total/160000-N_ACT)",
+    "fixed_guard": "Require 40000*N_ACT<=D_ACT and global remaining>=0"
+  },
+  "gelu": {
+    "definition": "t*Phi(t), not tanh approximation",
+    "global_L": 1.25,
+    "global_M": 1
+  },
+  "center": "Parent output merged32 reconstruction must match prior captured SHA. First four parent merged words are absent; evaluate algebraic real Pbar=base+Bparent*Aparent and pad r1 by conservative standard finite RN32 merge error. This does not attest missing words.",
+  "hidden_reference": "Recompute only four GELU coordinates analytically at Pbar for each cached class input; other 764 coordinates remain fixed cached values. Cache residual is a diagnostic, never a uniform error bound.",
+  "parent_padding": "u||base||F+[u+(1+u)gamma2]||abs(B)abs(A)||F+(1+u)*3sqrt(3072)eta+sqrt(3072)eta/2",
+  "bounds": [
+    "T_triangle=L*r*(||xj||+||xk||)",
+    "T_shared=r*(L*||xj-xk||+M*||Pbar*(xj-xk)||inf*min(||xj||,||xk||))",
+    "T=min(T_triangle,T_shared), fixed before numerical execution",
+    "joint=r3*||h0_j-h0_k||+(||parent_output_first4||+r3)*T"
+  ],
+  "controls": [
+    "output-only at same parent reference",
+    "first-four-layer-only",
+    "joint triangle",
+    "joint shared-D bound"
+  ],
+  "source_winner": "Saved source_logits argmax only; no new full model/encoder/LayerNorm forward.",
+  "numeric_claim": "Binary64 norm/erf/bound evaluation lacks outward rounding; all stability numbers are diagnostics, not exact or physical-FP32 certificates. Unexcluded does not imply a feasible shared rank-2 edit.",
+  "forbidden": [
+    "training",
+    "optimization",
+    "network",
+    "new labels or data",
+    "candidate writes",
+    "live model changes",
+    "October",
+    "REPORT or README edits",
+    "Git ref changes"
+  ],
+  "parent_padding_requires": [
+    "RN-even finite 2-term FP32 matmul and FP32 addition",
+    "no overflow",
+    "gradual underflow, FTZ/DAZ off",
+    "stated rounding-operation bound, not an attested arbitrary BLAS implementation"
+  ],
+  "fixed_scorer1_other_rows": "Actual RowLoRA edits rows[0,4) only; rows[4,768) have zero source/parent effective difference. If violated, layer/global fixed deltas must also be deducted."
+}

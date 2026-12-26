@@ -1,0 +1,40 @@
+{
+  "n_tensors": 2,
+  "total_nnz": 98,
+  "l0_fraction": 0.0226642,
+  "max_rank": 2,
+  "within_l0_budget": false,
+  "within_rank_budget": false,
+  "ok": true,
+  "warnings": [
+    "exceeds_both_l0_and_rank_budget"
+  ],
+  "tensors": [
+    {
+      "name": "network.w2",
+      "shape": [
+        4,
+        48
+      ],
+      "dtype": "float32",
+      "nnz": 96,
+      "frobenius_norm": 0.045485,
+      "rel_norm_to_base": 0.025549,
+      "rank": 2,
+      "nonfinite": false
+    },
+    {
+      "name": "network.b2",
+      "shape": [
+        4
+      ],
+      "dtype": "float32",
+      "nnz": 2,
+      "frobenius_norm": 0.000569,
+      "rel_norm_to_base": 0.003523,
+      "rank": null,
+      "nonfinite": false
+    }
+  ],
+  "tensors_truncated": false
+}

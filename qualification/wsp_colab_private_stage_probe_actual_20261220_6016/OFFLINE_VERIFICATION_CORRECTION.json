@@ -1,0 +1,14 @@
+{
+  "actual_exit_code": 1,
+  "actual_reported_wall_seconds": 0.087273651,
+  "actual_tool_chunk_id": "418da7",
+  "all_prior_complete_original_byte_hash_and_phase_chain_checks_passed_before_failed_assertion": true,
+  "cause": "normal status refreshes also emit provider_open/disconnect; original chain has three complete connection pairs but exactly one local claim/prepare/upload/science wrapper/child",
+  "corrected_source_sha256": "ab586a55663249b857f8dd460a29154b02b4bb67d4218528355ac816e5b9d0d6",
+  "correction": "allow repeated fully paired provider connection observations; retain exactly one dispatch pipeline; existing decoded originals may only be reread with byte equality",
+  "failed_assertion": "assert all(hist.get(x+':ENTER')==hist.get(x+':RETURN')==1 for x in required)",
+  "first_verifier_source_sha256": "dafc8df2360171700a2f4ebd68ac2f7fee2380fcc06239ce10b6b0190de71668",
+  "no_cloud_probe_or_model_rerun": true,
+  "observation_record_not_raw_stream_archive": true,
+  "schema": "hepta.probe-offline-verification-correction.v1"
+}

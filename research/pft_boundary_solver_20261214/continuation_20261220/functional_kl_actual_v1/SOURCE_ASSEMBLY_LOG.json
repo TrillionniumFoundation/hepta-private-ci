@@ -1,0 +1,32 @@
+{
+  "schema": "pft.functional-kl-actual-source-assembly-log.v1",
+  "scope": "Static source manifest assembly only; no scientific or mock execution.",
+  "prefreeze_static_assembly_errors": [
+    {
+      "error": "AttributeError: 'list' object has no attribute 'items'",
+      "cause": "Assembly code assumed upstream solver files manifest was a dict; its published representation is a list of path/SHA256 records."
+    },
+    {
+      "error": "TypeError: 'PosixPath' object is not subscriptable",
+      "cause": "Assembly-only path expression used brackets instead of the pathlib slash join."
+    }
+  ],
+  "scientific_source_modified_by_failed_checks": false,
+  "corrected_static_manifest_check": {
+    "complete": true,
+    "upstream_solver_records_checked": 9,
+    "upstream_solver_source_bytes_modified": false,
+    "source_AST_parsed": [
+      "actual_support.py",
+      "actual_arm.py",
+      "run_actual_model.py",
+      "execute_registered_actual.py",
+      "run_mock_review.py",
+      "prepare_transfer_inputs.py"
+    ],
+    "source_and_input_hashes_checked": true,
+    "checkpoint_bytes_available_in_primary": false,
+    "model_calls": 0,
+    "mock_calls": 0
+  }
+}

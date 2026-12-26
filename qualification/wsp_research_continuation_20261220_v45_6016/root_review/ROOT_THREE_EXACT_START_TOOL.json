@@ -1,0 +1,40 @@
+{
+  "request": {
+    "args": [
+      "-I",
+      "-B",
+      "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_exact_readout_preparation_v1/run_once.py",
+      "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_exact_readout_preparation_v1/ENVELOPE_FROZEN.json",
+      "00622e72b0678c3d7d64f8c94533eb9637695b4d4b10e9026d12ff65aeef1a74"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_exact_readout_preparation_v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONNOUSERSITE": "1"
+    },
+    "executable": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/venv/bin/python3.14",
+    "host": "ai395",
+    "idempotency_key": "wsp601614-three-state-exact-ai395-controller-20261220-v1",
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 90
+  },
+  "admission": {
+    "path": "/home/agent/wsp601614-root-publication-v45-20261220/ROOT_THREE_EXACT_EXECUTION_ADMISSION.json",
+    "bytes": 12497,
+    "sha256": "04e329e988178c1480817d76b153409d305e29d027892da274dcbb553a06e558"
+  },
+  "original_start_tool": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_exact_readout_preparation_v1/run_once.py\",\n      \"/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_exact_readout_preparation_v1/ENVELOPE_FROZEN.json\",\n      \"00622e72b0678c3d7d64f8c94533eb9637695b4d4b10e9026d12ff65aeef1a74\"\n    ],\n    \"created_unix_ms\": 1797827197377,\n    \"cwd\": \"/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_exact_readout_preparation_v1\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\",\n      \"PYTHONNOUSERSITE\"\n    ],\n    \"executable\": \"/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/venv/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"ai395\",\n    \"id\": \"1a296d9f9c1-d253-2407\",\n    \"idempotency_key\": \"wsp601614-three-state-exact-ai395-controller-20261220-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a296d9f9c1-d253-2407\",\n    \"request_digest\": \"f7b78078c30cdcdee005339e0f1400305c74dda6e24a0f232876f58c0472fc2f\",\n    \"request_fingerprint\": 17849876904263081182,\n    \"ssh_target\": \"ai395-lan\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a296d9f9c1-d253-2407\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a296d9f9c1-d253-2407\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "scientific_dispatch_count": 1,
+  "automatic_retry": false
+}

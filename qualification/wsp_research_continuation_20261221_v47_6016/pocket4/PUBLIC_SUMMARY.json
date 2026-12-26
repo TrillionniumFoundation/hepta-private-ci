@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.pocket4.wsp-readonly-refresh.v1",
+  "snapshot_times_New_York": {
+    "control": "2026-12-21T02:07:42.032000-05:00",
+    "evaluation": "2026-12-21T02:08:15.705000-05:00",
+    "input": "2026-12-21T02:08:13.652000-05:00"
+  },
+  "atomic_snapshot": false,
+  "actions": "read three existing status files only",
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+  "current_blockers": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+  ],
+  "training_data_refresh_performed": false,
+  "worker_lease_acquired": false,
+  "admit_new_worker": false,
+  "full_memory_psi": {
+    "avg10": 0.01,
+    "avg60": 0.29
+  },
+  "MemAvailable_bytes": 10589212672,
+  "minimum_available_bytes": 8589934592,
+  "workload_attribution_causality": "NOT_ESTABLISHED",
+  "workload_attribution_partial": true,
+  "manual_hold": {
+    "checked_at_ms": 1797836861856,
+    "has_expiration": false,
+    "present": false,
+    "scope": "NEW_HEAVY_GPU_WORK_ONLY"
+  },
+  "worker_launch_authority": false,
+  "evaluation": {
+    "active_prediction_workers": 0,
+    "counts": {
+      "REJECTED": 71
+    },
+    "observed": 1005,
+    "censored": 3431,
+    "promotion_performed": false,
+    "source_scan_performed": false,
+    "latest_quote_ms": null,
+    "latest_quote_scope": "OUTCOME_SOURCE_SNAPSHOT_NOT_GLOBAL_SOURCE_HEALTH"
+  },
+  "input": {
+    "collector_process_state": "RUNNING",
+    "segment_id": "segment-1797835717571671125-4d723058",
+    "segment_started_New_York": "2026-12-21T01:48:37.651000-05:00",
+    "counts": {
+      "FAILURE": 236,
+      "QUOTE": 0
+    },
+    "consecutive_failures": 236,
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 236
+    },
+    "data_state": "CAPTURE_UNAVAILABLE",
+    "quote_fresh_now": false,
+    "last_valid_quote_unknown": true
+  },
+  "latest_candidate_registration": {
+    "state": "NO_FORWARD_TRIAL",
+    "checked_at_ms": 1793879520349,
+    "future_observations": 0,
+    "registration_is_performance_result": false,
+    "trial_allocated": false
+  },
+  "production_writes": 0,
+  "training_launches": 0,
+  "weight_file_reads_this_refresh": 0,
+  "weight_edits": 0,
+  "orders_sent_by_this_research": 0,
+  "derivation": "same observed values; private manual_hold source path omitted from public summary"
+}

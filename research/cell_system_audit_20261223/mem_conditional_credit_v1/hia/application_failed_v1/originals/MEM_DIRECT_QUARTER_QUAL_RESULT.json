@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.mem.direct-quarter.cloud-qualification.v1",
+  "status": "FAIL",
+  "source_manifest_sha256": "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e",
+  "build_result_sha256": "6d648b23bfa7a50c6e126fac4265ae47a066501a1d26fe8e9380934694f79509",
+  "library_sha256": "aeeeaf8824a93a13626c59d3bc26d91c7485c9111919a6049e0f19c052830571",
+  "object_sha256": "d4d54fbfc7dffae146e0f5f375c52260ea0044fe58b27c8141e81f4223fb1b11",
+  "frame_review_sha256": "fe01ddf650d2fbb5591a0b2d7c5b09646fc4df6e20e4539af614d53dcdbc44c8",
+  "original_application_runner_wall_seconds": 120,
+  "original_native_child_wall_seconds": 30,
+  "original_retained_checker_wall_seconds": 30,
+  "wrapper_wall_seconds": 300,
+  "retained_qualification_logical_bytes_max": 8388608,
+  "automatic_retry": false,
+  "new_compiler_f0": 0,
+  "new_core_generation": 0,
+  "training_runs": 0,
+  "model_calls": 0,
+  "data_reads": 0,
+  "error": "Traceback (most recent call last):\n  File \"/content/hepta_jobs/fbc9f271-ea35-414c-9678-eb59f55679ae/code.py\", line 250, in main\n    require(not overrides and limits[\"FSIZE\"] == [4194304, 4194304] and limits[\"CORE\"] == [0, 0],\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"loader overrides or CPU600 file/core profile differs\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/fbc9f271-ea35-414c-9678-eb59f55679ae/code.py\", line 37, in require\n    raise ValueError(message)\nValueError: loader overrides or CPU600 file/core profile differs\n",
+  "observed_calls": {
+    "recorded_intents": 0,
+    "verified_return_records": 0,
+    "observed_unpaired_intents": 0
+  },
+  "application_f0_call_interval": [
+    0,
+    0
+  ],
+  "qualification_parent_launch_attempted": false,
+  "source_guard_after": false,
+  "abnormal_descendant_quiescence_claimed": false,
+  "unknown_scope": "Non-success after launch uses the full remaining frozen call ceiling, not absent markers as zero.",
+  "wall_ns_before_archive": 37660629,
+  "coordinator_cpu_ns_before_archive": 30506662,
+  "waited_children_cpu_seconds": 0.001125,
+  "coordinator_peak_rss_bytes": 115982336,
+  "child_max_individual_peak_rss_bytes": 26476544,
+  "rss_scope": "separate process peaks; not exact simultaneous process-tree peak",
+  "cost_scope": "Counters label their observation points; archive fields extend timing. Final process costs require provider termination.",
+  "archive": {
+    "bytes": 1740,
+    "sha256": "4d6888cac4f59307de6db49ee92b5843f896a89404db61faed8e9bcdb211367f",
+    "parts": [
+      {
+        "path": "MEM_DIRECT_QUARTER_QUAL_RAW.part000",
+        "bytes": 217,
+        "sha256": "77a65d674fe1ac611aa2033bddf744a65211631dd2f49d408bfacd874833eb2a"
+      },
+      {
+        "path": "MEM_DIRECT_QUARTER_QUAL_RAW.part001",
+        "bytes": 218,
+        "sha256": "20a34473d905af7e2b3409dc69ca7bc51b707db786da740d4640b2c2fb9b12bb"
+      },
+      {
+        "path": "MEM_DIRECT_QUARTER_QUAL_RAW.part002",
+        "bytes": 217,
+        "sha256": "abfc32459238c4ef4ea4fd5452ce7c9cbac5960e40a1d4d3cdda18e510614a11"
+      },
+      {
+        "path": "MEM_DIRECT_QUARTER_QUAL_RAW.part003",
+        "bytes": 218,
+        "sha256": "6a692d05b46c9e77766b6f826794563ab40f8b1a1a46050a15a5ce3186fe0f73"
+      },
+      {
+        "path": "MEM_DIRECT_QUARTER_QUAL_RAW.part004",
+        "bytes": 217,
+        "sha256": "b441d9a23977f1e23e7ee71d1b7de02d10d79fb1fe3b7c4212b07ed9642d5a6c"
+      },
+      {
+        "path": "MEM_DIRECT_QUARTER_QUAL_RAW.part005",
+        "bytes": 218,
+        "sha256": "29c0a43308b26d343ddd7100efd7e9ab9b5d2a6b56bb56b9847ba44b9b4dc181"
+      },
+      {
+        "path": "MEM_DIRECT_QUARTER_QUAL_RAW.part006",
+        "bytes": 217,
+        "sha256": "5bb4d193f50c974b62b8859979a68c90f8e2ab938a5893d37cea41f318baceda"
+      },
+      {
+        "path": "MEM_DIRECT_QUARTER_QUAL_RAW.part007",
+        "bytes": 218,
+        "sha256": "1b627fe3a88eb1240a6de018d081c662a94a6216b51287da0d09f1531a43a0ba"
+      }
+    ]
+  },
+  "wall_ns_through_archive": 86936351,
+  "coordinator_cpu_ns_through_archive": 37448663
+}

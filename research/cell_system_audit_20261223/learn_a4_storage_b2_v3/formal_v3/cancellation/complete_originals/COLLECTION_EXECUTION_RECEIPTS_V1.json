@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.research.cancelled-study-collection-tool-receipts.v1",
+  "inventory": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1/INVENTORY_V1.py"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PATH": "/usr/bin:/bin"
+      },
+      "idempotency_key": "cell-fcf2-b2-v3-cancelled-inventory-once-v1",
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "timeout_seconds": 90
+    },
+    "launch": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1/INVENTORY_V1.py\"\n    ],\n    \"created_unix_ms\": 1798091461684,\n    \"cwd\": \"/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1\",\n    \"env_keys\": [\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2a69a5434-d253-18aca\",\n    \"idempotency_key\": \"cell-fcf2-b2-v3-cancelled-inventory-once-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a69a5434-d253-18aca\",\n    \"request_digest\": \"406d422b931223457bd3d9f56afdbb4b6ad536a8005a82ca388b74ef7fbd030b\",\n    \"request_fingerprint\": 4642439545807315781,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a69a5434-d253-18aca\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a69a5434-d253-18aca\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "terminal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798091462560,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a69a5434-d253-18aca\",\n  \"launch_nonce\": \"88bc48b6cec71aff612ce0b70439a1d3\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 7040,\n      \"stored\": 7040\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "metadata_paths": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1/METADATA_PATHS_V1.py"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1",
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "idempotency_key": "cell-fcf2-b2-v3-cancelled-metadata-paths-once-v1",
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 134217728,
+      "nice": 15,
+      "timeout_seconds": 30
+    },
+    "launch": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1/METADATA_PATHS_V1.py\"\n    ],\n    \"created_unix_ms\": 1798091496390,\n    \"cwd\": \"/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1\",\n    \"env_keys\": [\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2a69adbc6-d253-18ad3\",\n    \"idempotency_key\": \"cell-fcf2-b2-v3-cancelled-metadata-paths-once-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a69adbc6-d253-18ad3\",\n    \"request_digest\": \"5199f5f63ea3ed5965d0a1e843e46f0a1e62cfdda2bbe7847e9f37e3b14755e9\",\n    \"request_fingerprint\": 5880001226470583641,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a69adbc6-d253-18ad3\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a69adbc6-d253-18ad3\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "collection": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1/COLLECT_CANCELLED_V2.py"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1",
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "idempotency_key": "cell-fcf2-b2-v3-cancelled-originals-archive-once-v1",
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "timeout_seconds": 300
+    },
+    "launch": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1/COLLECT_CANCELLED_V2.py\"\n    ],\n    \"created_unix_ms\": 1798091676018,\n    \"cwd\": \"/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1\",\n    \"env_keys\": [\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2a69d9972-d253-18b36\",\n    \"idempotency_key\": \"cell-fcf2-b2-v3-cancelled-originals-archive-once-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a69d9972-d253-18b36\",\n    \"request_digest\": \"e226ac6cf8605871d8724a8506e9877df1aad1ab959850052ea13419c5750029\",\n    \"request_fingerprint\": 16295901885710227569,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a69d9972-d253-18b36\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a69d9972-d253-18b36\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "terminal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798091679428,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a69d9972-d253-18b36\",\n  \"launch_nonce\": \"0a289b23c009db1b99fed9b502037b85\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1415,\n      \"stored\": 1415\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read_only_transport_and_budget_errors": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nConnection closed by 10.77.0.1 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nConnection closed by 10.77.0.1 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  ],
+  "scientific_reexecutions": 0,
+  "git_refs_changed": false
+}

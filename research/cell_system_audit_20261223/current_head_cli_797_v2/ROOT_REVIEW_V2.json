@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.current-cli.root-artifact-review.v1",
+  "status": "PASS_ORIGINAL_ARTIFACT_REVIEW_ONLY",
+  "commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+  "tree": "ebd80d1ddd2f0b4f5bc0548101ce7910c81252bf",
+  "original_archive_members": 209,
+  "publication_archive_members": 213,
+  "verified_original_command_stream_receipts": 29,
+  "identical_original_source_snapshots": 9,
+  "materialized_files_in_each_original_snapshot": 10866,
+  "sparse_absent_files": 7596,
+  "retained_external_elf": {
+    "bytes": 1278520440,
+    "sha256": "373c542857cb4ea5d7b374349fc7d1da2ada08720a106fec23ee3a30c21c53aa"
+  },
+  "verified_parts": 17,
+  "rejoined_sha256": "dd725d5df5742630f643a1227fd721b3d64c21935cb6c6b8c7a59dd2e1140fcc",
+  "raw_appserver_passes": [
+    "        PASS [   1.151s] (1/3) codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+    "        PASS [   1.154s] (2/3) codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+    "        PASS [   0.975s] (3/3) codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission"
+  ],
+  "raw_summary": "     Summary [   3.297s] 3 tests run: 3 passed, 0 skipped",
+  "prior_v1_failure_retained": true,
+  "new_builds": 0,
+  "new_tests": 0,
+  "new_native_or_model_calls": 0,
+  "limits": [
+    "Exact 797 source identity only",
+    "Original source snapshots verified; no new source build or test",
+    "Three Linux fixtures; not Windows/default provider/utility",
+    "Matrix lock consistency only, no matrix_sdk compiler artifact"
+  ]
+}

@@ -1,0 +1,12 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_activation_energy
+exports(above)
+fn above(first:u16,second:u16,threshold:u64) -> (bool) effects() entry(entry)
+block entry(first:u16,second:u16,threshold:u64)
+  x:u64 = int.cast(first) {"mode":"wrap"}
+  y:u64 = int.cast(second) {"mode":"wrap"}
+  a:u64 = int.mul.wrap(x,x)
+  b:u64 = int.mul.wrap(y,y)
+  energy:u64 = int.add.wrap(a,b)
+  active:bool = compare.gt(energy,threshold)
+  ret(active)
+end

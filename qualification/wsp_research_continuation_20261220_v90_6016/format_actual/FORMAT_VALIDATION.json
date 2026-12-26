@@ -1,0 +1,55 @@
+{
+  "schema": "wsp-v90-actual-format-source-provenance",
+  "job_id": "1a29daac53e-d253-a1f2",
+  "wrapper_exit_code": 2,
+  "actual_fmt_exit_code": 0,
+  "actual_command": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt"
+    ],
+    "cwd": "/home/qian-qi/.local/wsp601614-v90-publication-format-20261220/checkout/codex-rs",
+    "exit_code": 0,
+    "name": "just_fmt",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wall_seconds": 0.6482387129217386
+  },
+  "wrapper_failure": "All-bytes-unchanged wrapper rejected two legitimate Rust formatting changes.",
+  "actual_result": {
+    "bytes": 65506,
+    "sha256": "3eeae5ee6b2cb4ee27b40972b02b061d78917e09126b17466e2bc15610d34fb2",
+    "git_blob": "69f38333ade807a6d0580f011ca2ed239e9bc310"
+  },
+  "format_wall_seconds": 2.1299933902919292,
+  "controller_cpu_seconds": 0.08838786100000001,
+  "full_repository_checkout": false,
+  "frozen_publication_files": 137,
+  "unchanged_frozen_publication_files": 135,
+  "changed_files": [
+    {
+      "path": "qualification/wsp_research_continuation_20261220_v90_6016/native_hia/build_v6/hia_legacy_proof_selection_v6.rs",
+      "role": "publication",
+      "before_bytes": 8127,
+      "before_sha256": "7a66829a6c841313ec6d147a724f654472847b90328ae16b85fd1d8d1d42e59b",
+      "after_bytes": 8265,
+      "after_sha256": "40e7f55361d4b4e9f19d170dba5fe5484b2d069e48031826fdcceb56171ba6d6"
+    },
+    {
+      "path": "qualification/wsp_research_continuation_20261220_v90_6016/native_hia/build_v6/hia_legacy_proof_selection_v6_tests.rs",
+      "role": "publication",
+      "before_bytes": 12291,
+      "before_sha256": "a5ec16778bfa66711fd31c79591823aa71e7f4affa330428a4223015b54be5be",
+      "after_bytes": 15244,
+      "after_sha256": "ddd3c20c776275363ac577d4bc615aa18381374ef17d595b3c140e5d096b50d5"
+    }
+  ],
+  "all_complete_diffs_read": true,
+  "all_baseline_support_bytes_unchanged": true,
+  "original_build_zip_manifest_and_binary_identity_preserved": true,
+  "formatted_derivative_rebuilt": false,
+  "new_scientific_model_or_solver_calls": 0,
+  "post_format_metadata_additions": true
+}

@@ -1,0 +1,154 @@
+{
+  "invariant": {
+    "table": "8cdcf225f321e5cb628b9ddc3cc039bdb1f9b25559d78063263a17d5e7c5c6f4",
+    "effective_error": "1/100000000000",
+    "slow_residual": "1/100000000000",
+    "observer": {
+      "actuator": "1/1000000000000",
+      "controller": "1/1000000000000",
+      "slow_update": "1/10000000000000",
+      "arithmetic": "1/10000000000000",
+      "slow_estimate": "0.000000000001861428130540",
+      "main_drive_error": "0.000000000004104737879328",
+      "terminal_drive_error": "0.000000000006157241571123"
+    },
+    "raw_drive": "93/10000000000000",
+    "log_read_error": "1/10000000000000",
+    "decoding_error": "1/100000000000",
+    "scale_radius": "1/1000000000000000",
+    "charge": "0.050000010240000000",
+    "slow_offset": "1/50",
+    "fast": "0.029166671274666667",
+    "high_r": "0.017163128767817815",
+    "abs_low_r": "0.015339872521308703",
+    "main_drive": "0.135114895997967421",
+    "raw_sensitivity": "1.064623830941765882",
+    "zero_tail_fast": "0.045998691704835751",
+    "zero_tail_mid": "0.037582681489751209",
+    "controlled_tail_drive": "0.095198711117266808",
+    "controlled_tail_fast": "0.022500004612675978",
+    "tail_slow_offset": "0.020941734662920933",
+    "pair_lipschitz": "5.536625514403292182",
+    "pair_first_lower": "3.633763673500407131",
+    "pair_first_upper": "4.040738271705407665"
+  },
+  "rows": [
+    {
+      "task": "av",
+      "rows": 540,
+      "scale_nominal": "141363633153695975/39199331156632797184",
+      "strength": "0.049869780207997497",
+      "margin_lower": "0.000093202459784613",
+      "allowed_charge_error": "0.000000168056927825683165",
+      "pair": {
+        "bits_each": 23,
+        "total": 46,
+        "charge_error": "0.000000092759648146557257",
+        "score_error": "0.000025721722656331",
+        "remaining_gap": "0.000041759014471952",
+        "split": [
+          23,
+          22
+        ],
+        "split_score_error": "0.000033584364325692"
+      },
+      "narrow_pair": {
+        "bits_each": 21,
+        "total": 42,
+        "charge_error": "0.000000142260990811764030",
+        "score_error": "0.000039448163329529",
+        "remaining_gap": "0.000014306133125556",
+        "split": [
+          21,
+          21
+        ],
+        "split_score_error": "0.000039448163329529"
+      },
+      "single": {
+        "bits_each": 19,
+        "total": 19,
+        "charge_error": "0.000000116224628328021737",
+        "score_error": "0.000032228428151918",
+        "remaining_gap": "0.000028745603480778"
+      }
+    },
+    {
+      "task": "har",
+      "rows": 2947,
+      "scale_nominal": "122876283489319225/39199331156632797184",
+      "strength": "0.049901644824795356",
+      "margin_lower": "0.000502333947318689",
+      "allowed_charge_error": "0.000000787321195231363715",
+      "pair": {
+        "bits_each": 20,
+        "total": 40,
+        "charge_error": "0.000000670275312574232236",
+        "score_error": "0.000213827625621548",
+        "remaining_gap": "0.000074678696075594",
+        "split": [
+          20,
+          20
+        ],
+        "split_score_error": "0.000213827625621548"
+      },
+      "narrow_pair": {
+        "bits_each": 19,
+        "total": 38,
+        "charge_error": "0.000000538272251424271640",
+        "score_error": "0.000171716718937444",
+        "remaining_gap": "0.000158900509443802",
+        "split": [
+          19,
+          18
+        ],
+        "split_score_error": "0.000229608967552259"
+      },
+      "single": {
+        "bits_each": 17,
+        "total": 17,
+        "charge_error": "0.000000434119098803397296",
+        "score_error": "0.000138490340301496",
+        "remaining_gap": "0.000225353266715699"
+      }
+    },
+    {
+      "task": "digits",
+      "rows": 360,
+      "scale_nominal": "195667553785663325/39199331156632797184",
+      "strength": "0.049750218152240974",
+      "margin_lower": "0.001519551934086926",
+      "allowed_charge_error": "0.000003792501058308148373",
+      "pair": {
+        "bits_each": 18,
+        "total": 36,
+        "charge_error": "0.000002650336336475981602",
+        "score_error": "0.000530958811105718",
+        "remaining_gap": "0.000457634311875492",
+        "split": [
+          18,
+          17
+        ],
+        "split_score_error": "0.000712737162180378"
+      },
+      "narrow_pair": {
+        "bits_each": 17,
+        "total": 34,
+        "charge_error": "0.000002122328623933791186",
+        "score_error": "0.000425179652646600",
+        "remaining_gap": "0.000669192628793727",
+        "split": [
+          17,
+          16
+        ],
+        "split_score_error": "0.000570603997762231"
+      },
+      "single": {
+        "bits_each": 14,
+        "total": 14,
+        "charge_error": "0.000003401309600377342292",
+        "score_error": "0.000681406082980436",
+        "remaining_gap": "0.000156739768126055"
+      }
+    }
+  ]
+}

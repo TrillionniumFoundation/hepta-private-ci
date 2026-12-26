@@ -1,0 +1,261 @@
+{
+  "all_12_post_fix_candidates_unchanged": true,
+  "all_16_guards_unchanged": true,
+  "authorization": {
+    "bytes": 1866,
+    "path": "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/scope-restoration-v2/ROOT_SCOPE_RESTORATION_AUTH_V2.json",
+    "sha256": "20cb96b7cdb9dbabb81b9469cd4cab0e917d538e017174f11bb489477bdf84f1"
+  },
+  "fix_fmt_build_test_or_science_dispatches": 0,
+  "frontier_after": {
+    "frontier": {
+      "bytes": 6814732,
+      "path": "/home/alex/work/cell-fcf2-mem-direct-stage-a-finalization-20261224-v2/scope-restoration/SOURCE_FRONTIER_AFTER.jsonl",
+      "sha256": "dc52a66fe0538ccdf72469bba91a6a4220e2b7a9b85d08c63b553f4afdf66144"
+    },
+    "mismatches": [],
+    "new": 6,
+    "tracked": 18479
+  },
+  "frontier_before": {
+    "frontier": {
+      "bytes": 6814734,
+      "path": "/home/alex/work/cell-fcf2-mem-direct-stage-a-finalization-20261224-v2/scope-restoration/SOURCE_FRONTIER_BEFORE.jsonl",
+      "sha256": "c34c0ab07d0be51262045b59363e9d634abc873d7af33e6ecd2ae0b545f4cb74"
+    },
+    "mismatches": [
+      {
+        "actual": {
+          "bytes": 13425,
+          "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+          "sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df"
+        },
+        "expected_equal": false,
+        "mode": "100644",
+        "repo_path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs"
+      },
+      {
+        "actual": {
+          "bytes": 26230,
+          "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-agentd/src/objective_runtime.rs",
+          "sha256": "2487793df855c982786a41ae2ed5c47d094b54aec01b02a1e8400ab77491c784"
+        },
+        "expected_equal": false,
+        "mode": "100644",
+        "repo_path": "codex-rs/hepta-agentd/src/objective_runtime.rs"
+      }
+    ],
+    "new": 6,
+    "tracked": 18479
+  },
+  "no_automatic_retry_or_rollback": true,
+  "original_fix_job": "1a2a72c9d6b-d253-19e9a",
+  "original_post_fix_preserved": true,
+  "parent": "0344d651807de6ec41f0d91bec474e8bea93b807",
+  "post_fix_observation": {
+    "bytes": 15772,
+    "path": "/home/alex/work/cell-fcf2-mem-direct-stage-a-finalization-20261224-v2/post-fix/OBSERVATION_RESULT.json",
+    "sha256": "2a1cf8846df597b787d169c8264cbd101e57955e164ad7a8360f8f5494e91fc6"
+  },
+  "post_fix_observer_job": "1a2a734bfd6-d253-19fc4",
+  "preparation": {
+    "bytes": 18330,
+    "path": "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/scope-restoration-v2/preparation/RESTORATION_PREPARATION.json",
+    "sha256": "6073cf6099d6ccb7185742304b25137aa62e4ae3a2c307a618facba7826e3fa1"
+  },
+  "restored": [
+    {
+      "after": {
+        "bytes": 13409,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+        "sha256": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576"
+      },
+      "before": {
+        "bytes": 13425,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+        "sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df"
+      },
+      "parent_git_blob": "5a21330ff6b4058c8dc4699bed2a173d7339996f",
+      "repo_path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs"
+    },
+    {
+      "after": {
+        "bytes": 26298,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-agentd/src/objective_runtime.rs",
+        "sha256": "e4af7c80ead6152025df10e25032d26620f4fec85697ec46f683f952d6fc0780"
+      },
+      "before": {
+        "bytes": 26230,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-agentd/src/objective_runtime.rs",
+        "sha256": "2487793df855c982786a41ae2ed5c47d094b54aec01b02a1e8400ab77491c784"
+      },
+      "parent_git_blob": "1bbc54f28975f1939e280148407cb366ef4408ff",
+      "repo_path": "codex-rs/hepta-agentd/src/objective_runtime.rs"
+    }
+  ],
+  "schema": "hepta.research.mem-direct-scope-restoration.v2",
+  "state_after": {
+    "common_refs_unchanged": true,
+    "only_twelve_candidates": true,
+    "paths": [
+      "codex-rs/hepta-agentd/src/cell_parameter_reader.rs",
+      "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs",
+      "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_arithmetic_v1.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_arithmetic_v1_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_parameter_v1.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_parameter_v1_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_source_material_v1.rs",
+      "codex-rs/hepta-neuron/src/cell_mem_credit_parameters.rs"
+    ],
+    "protected": [
+      {
+        "bytes": 1755145,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/MODULE.bazel.lock",
+        "sha256": "9f1c1cdb21c7961e290c63ef17a4297eb17925583f824878a86b38cc46a1947a"
+      },
+      {
+        "bytes": 421631,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/Cargo.lock",
+        "sha256": "9351a61a3b88f79c769dfa0d399bfc4e7c5327c252142d59d1be2a6e1ae14e59"
+      },
+      {
+        "bytes": 23062,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/Cargo.toml",
+        "sha256": "bb8a532c18ad73331fd2bb55eac7806bc5be934ba0d53f5ce840a179ef7cbc3c"
+      },
+      {
+        "bytes": 4864,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-agentd/Cargo.toml",
+        "sha256": "4bf5cd47f19899bffbb607ab21b656eca383baf19aaf38c483e6b2143749cd10"
+      },
+      {
+        "bytes": 2192,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "sha256": "8ceea9df8767b001802e7d6dcc16a22677d7bbf60b656e5a830cf7a1066cb5db"
+      },
+      {
+        "bytes": 495,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-neuron/Cargo.toml",
+        "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48"
+      },
+      {
+        "bytes": 7838,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/justfile",
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+      },
+      {
+        "bytes": 10206,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/scripts/run-nextest.py",
+        "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+      },
+      {
+        "bytes": 2030,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/scripts/just-shell.py",
+        "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+      },
+      {
+        "bytes": 78,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/rust-toolchain.toml",
+        "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+      },
+      {
+        "bytes": 634,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/.cargo/config.toml",
+        "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"
+      },
+      {
+        "bytes": 6046,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/.config/nextest.toml",
+        "sha256": "0deb3d2f7e950a55db52b3be6cc761ed64537df0196af949fadcc72fbe5e66b8"
+      }
+    ]
+  },
+  "state_before": {
+    "common_refs_unchanged": true,
+    "only_twelve_candidates": false,
+    "paths": [
+      "codex-rs/hepta-agentd/src/cell_parameter_reader.rs",
+      "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+      "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs",
+      "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_arithmetic_v1.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_arithmetic_v1_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_parameter_v1.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_parameter_v1_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/mem_direct_source_material_v1.rs",
+      "codex-rs/hepta-neuron/src/cell_mem_credit_parameters.rs"
+    ],
+    "protected": [
+      {
+        "bytes": 1755145,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/MODULE.bazel.lock",
+        "sha256": "9f1c1cdb21c7961e290c63ef17a4297eb17925583f824878a86b38cc46a1947a"
+      },
+      {
+        "bytes": 421631,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/Cargo.lock",
+        "sha256": "9351a61a3b88f79c769dfa0d399bfc4e7c5327c252142d59d1be2a6e1ae14e59"
+      },
+      {
+        "bytes": 23062,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/Cargo.toml",
+        "sha256": "bb8a532c18ad73331fd2bb55eac7806bc5be934ba0d53f5ce840a179ef7cbc3c"
+      },
+      {
+        "bytes": 4864,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-agentd/Cargo.toml",
+        "sha256": "4bf5cd47f19899bffbb607ab21b656eca383baf19aaf38c483e6b2143749cd10"
+      },
+      {
+        "bytes": 2192,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "sha256": "8ceea9df8767b001802e7d6dcc16a22677d7bbf60b656e5a830cf7a1066cb5db"
+      },
+      {
+        "bytes": 495,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/hepta-neuron/Cargo.toml",
+        "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48"
+      },
+      {
+        "bytes": 7838,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/justfile",
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+      },
+      {
+        "bytes": 10206,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/scripts/run-nextest.py",
+        "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+      },
+      {
+        "bytes": 2030,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/scripts/just-shell.py",
+        "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+      },
+      {
+        "bytes": 78,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/rust-toolchain.toml",
+        "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+      },
+      {
+        "bytes": 634,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/.cargo/config.toml",
+        "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"
+      },
+      {
+        "bytes": 6046,
+        "path": "/home/alex/work/cell-fcf2-mem-direct-phase-a-20261224-v1/codex-rs/.config/nextest.toml",
+        "sha256": "0deb3d2f7e950a55db52b3be6cc761ed64537df0196af949fadcc72fbe5e66b8"
+      }
+    ]
+  },
+  "status": "COMPLETE",
+  "tree": "4be05ed4c88899206e1ddeb994fc7167c69ff8e8"
+}

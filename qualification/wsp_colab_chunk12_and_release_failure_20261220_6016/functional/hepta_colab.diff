@@ -1,0 +1,28 @@
+--- base/hepta_colab.py
++++ source/hepta_colab.py
+@@ -1080,10 +1080,21 @@
+         phase_receipts.invoke('archive_absence_check', require_archive_absent)
+         # A new, explicit bounded payload API. The old 64 KiB control-message
+         # method remains unchanged and is not used to carry any input chunks.
+-        with tempfile.TemporaryDirectory(prefix='hepta-colab-private-upload-') as tmp:
+-            source = Path(tmp) / 'inputs.zip'
+-            private.create_file(source, data)
+-            phase_receipts.invoke('archive_put', lambda: self.contents.upload(str(source), destination))
++        # Standard Jupyter Contents upload: small files omit `chunk`; a
++        # multipart file uses 1, 2, ..., -1. Each PUT is issued exactly once.
++        # This remains the bounded authenticated Contents request path, never
++        # a code payload or the separate 64 KiB control-message API.
++        chunk_bytes = 1 << 20
++        for offset in range(0, len(data), chunk_bytes):
++            file_model = {
++                'name': 'inputs.zip', 'path': destination, 'type': 'file',
++                'format': 'base64',
++                'content': base64.b64encode(data[offset:offset + chunk_bytes]).decode('ascii'),
++            }
++            if len(data) > chunk_bytes:
++                file_model['chunk'] = -1 if offset + chunk_bytes >= len(data) else offset // chunk_bytes + 1
++            phase_receipts.invoke('archive_put', lambda model=file_model:
++                                  self.contents._request('PUT', destination, json_data=model))
+         def verify_readback():
+             observed = self.read_bytes(destination)
+             private.require(len(observed) == len(data) and sha256(observed) == sha256(data),

@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.mem.direct-quarter.metadata-freeze-failure.v1",
+  "status": "FAILED_BEFORE_MODE_CHANGES_AND_MANIFEST_WRITES",
+  "job_id": "1a2a6f145d2-d253-19671",
+  "original_start_raw_utf8": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-X\",\n      \"pycache_prefix=/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/unused-freeze-cache\",\n      \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/freeze_metadata_v1.py\"\n    ],\n    \"created_unix_ms\": 1798097159634,\n    \"cwd\": \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2a6f145d2-d253-19671\",\n    \"idempotency_key\": \"cell-fcf2-mem-direct-quarter-cloud-static-freeze-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6f145d2-d253-19671\",\n    \"request_digest\": \"c0fd24204183ac0082de32fea327108ba136f7453b74ac09d9e251104c69f40a\",\n    \"request_fingerprint\": 13906310945346661376,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a6f145d2-d253-19671\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a6f145d2-d253-19671\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+  "original_terminal_raw_utf8": "{\n  \"at_unix_ms\": 1798097160581,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2a6f145d2-d253-19671\",\n  \"launch_nonce\": \"761a751f207c9b175e8cedd999dc2c86\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 745,\n      \"stored\": 745\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+  "original_stderr": {
+    "eof": true,
+    "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6f145d2-d253-19671/stderr.log",
+    "sha256": "2b3e8e4aa0c164f7abc872bfb5ec2f7d16cdcf7f99d22ae65a98ddc84506b1c9",
+    "size": 745,
+    "text": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/freeze_metadata_v1.py\", line 140, in <module>\n    main()\n    ~~~~^^\n  File \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/freeze_metadata_v1.py\", line 91, in main\n    before_new = [pin(ROOT / name)[0] for name in INPUT_NAMES]\n                  ~~~^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/freeze_metadata_v1.py\", line 31, in pin\n    raise ValueError(\"file changed while reading: \" + str(path))\nValueError: file changed while reading: /home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/CLOUD_BUILD_CONTRACT_V1_ZH.md\n",
+    "version": "66306:51030257:745:1798097160526019755:1798097160526019755"
+  },
+  "original_script": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/freeze_metadata_v1.py",
+  "classification": "V1 compares complete os.stat_result including access-time; its own read of a newly created file can change access-time. V2 will compare explicit identity/mutation fields and SHA, excluding access-time. Original before/after stat tuples were not logged, so the precise per-field values of this failure are not reconstructed.",
+  "observed_failure_point": "before_new list comprehension; no mode change or manifest write had begun",
+  "candidate_and_compiler_imports": 0,
+  "render": 0,
+  "B3": 0,
+  "application": 0,
+  "cloud_plan": 0,
+  "cloud_execute": 0
+}

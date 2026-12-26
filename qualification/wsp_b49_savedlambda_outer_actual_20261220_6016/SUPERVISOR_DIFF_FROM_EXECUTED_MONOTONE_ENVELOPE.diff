@@ -1,0 +1,48 @@
+--- /workspace/scratch/601614ff46a5/research_resume21/belief50_monotonez_preparation_v1/supervisor.py
++++ /workspace/scratch/601614ff46a5/research_resume21/b49_savedlambda_outer_preparation_v1/supervisor.py
+@@ -1,4 +1,4 @@
+-"""Single create-only process envelope for frozen50 exact saved-z monotone diagnosis."""
++"""Single create-only process envelope for original saved-lambda outer RHS transfer."""
+ import hashlib,json,os,resource,signal,subprocess,sys,time,traceback
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+@@ -29,13 +29,13 @@
+ def main():
+  os.umask(0o077);need(len(sys.argv)==3,"protocol path and SHA")
+  proto=Path(sys.argv[1]).resolve();raw=proto.read_bytes();need(len(raw)<=65536 and sha(raw)==sys.argv[2],"frozen protocol")
+- p=json.loads(raw);need(p["schema"]=="hepta.belief50-monotone-saved-z-protocol.v1","protocol schema")
++ p=json.loads(raw);need(p["schema"]=="hepta.b49-savedlambda-outer-protocol.v1","protocol schema")
+  need(Path(__file__).resolve()==Path(p["supervisor"]["path"]),"fixed supervisor")
+  verify(p)
+  out=Path(p["execution_root"]);out.mkdir(mode=0o700,exist_ok=False);science=out/"scientific";science.mkdir(mode=0o700)
+  save(out/"SUPERVISOR_CLAIM.json",{"scientific_key":p["scientific_key"],"protocol_sha256":sha(raw),
+  "maximum_children":1,"maximum_diagnostics":1,"automatic_retry":False,"physical_venue":"current_executor"})
+- command=[p["python_requested"],"-I","-B",p["worker"]["path"],str(proto),sha(raw)]
++ command=[p["python_requested"],"-I","-B",p["worker"]["path"],str(proto),sha(raw),p["data_root"],str(science)]
+  env={k:os.environ[k] for k in ("PATH","LANG","LC_ALL","LD_LIBRARY_PATH") if k in os.environ}
+  env["PYTHONDONTWRITEBYTECODE"]="1"
+  started=time.monotonic();proc=None;code=None;timed_out=False;error=None
+@@ -61,20 +61,20 @@
+   try:child_result=json.loads((science/"RESULT.json").read_bytes())
+   except Exception as e:error={"type":type(e).__name__,"message":str(e)}
+  completed=(code==0 and not timed_out and error is None and unchanged and isinstance(child_result,dict)
+- and child_result.get("diagnostic_completed") is True and child_result.get("counts",{}).get("states")==50)
++ and child_result.get("diagnostic_completed") is True and child_result.get("counts",{}).get("stored_reserve_rows_read")==2271)
+  files=[]
+  for path in sorted(out.rglob("*")):
+   if path.is_file():
+    need(not path.is_symlink() and path.stat().st_size<=4194304,"bounded regular outputs")
+    b=path.read_bytes();files.append({"path":str(path.relative_to(out)),"bytes":len(b),"sha256":sha(b)})
+  need(sum(x["bytes"] for x in files)+32768<=8388608,"bounded total outputs")
+- result={"schema":"hepta.belief50-monotone-saved-z-envelope-result.v1","diagnostic_completed":completed,
++ result={"schema":"hepta.b49-savedlambda-outer-envelope-result.v1","diagnostic_completed":completed,
+  "scientific_key":p["scientific_key"],"child_exit_code":code,"timed_out":timed_out,
+  "child_started":proc is not None,"child_stopped":proc is not None and proc.poll() is not None,
+  "input_sources_unchanged":unchanged,"error":error,"outputs":files,"maximum_children":1,"automatic_retry":False,
+  "wall_seconds":time.monotonic()-started,"supervisor_CPU_seconds":time.process_time(),
+  "child_CPU_seconds":resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime+resource.getrusage(resource.RUSAGE_CHILDREN).ru_stime,
+- "physical_venue":"current_executor","new_model_DP_weights":0,"HIA_common_reference_invoked":False}
++ "physical_venue":"current_executor","new_model_DP_weights":0,"HIA_common_reference_invoked":False,"original_dual_or_solver_replayed":False}
+  save(out/"SUPERVISOR_RESULT.json",result)
+  print(json.dumps({"diagnostic_completed":completed,"child_exit_code":code,"timed_out":timed_out,"error":error}),flush=True)
+  return 0 if completed else 2

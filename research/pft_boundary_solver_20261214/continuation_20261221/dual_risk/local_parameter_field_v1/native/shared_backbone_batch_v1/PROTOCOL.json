@@ -1,0 +1,146 @@
+{
+  "schema": "pft.shared-backbone-batch.protocol.v1",
+  "model": "EleutherAI/pythia-14m",
+  "model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "model_role": "unchanged frozen parent, no field or head update installed",
+  "input_file": "direct_nll_actual_v1/actual_v1/NEXT64_INPUTS.npz",
+  "input_sha256": "29497774028ab7e7ec2d42878fd4c4af6c79037d31ef53dedfd38985a63f5309",
+  "input_arrays": {
+    "contexts": {
+      "shape": [
+        64,
+        128
+      ],
+      "dtype": "int64",
+      "raw_sha256": "3f07b4ac3bd39073e4df5256abcd127b87b440589f99685b223199ff5ac254ce"
+    },
+    "labels": {
+      "shape": [
+        64
+      ],
+      "dtype": "int64",
+      "raw_sha256": "8f0e770d8ab65820bb5c941718c26126f8107f892f313414818afa17ca7f8577"
+    },
+    "token_starts": {
+      "shape": [
+        64
+      ],
+      "dtype": "int64",
+      "raw_sha256": "61c8f44c8bf062ab1b030a2d345857e71c77b0c511a77378aef3af192a34e040"
+    }
+  },
+  "sample_count": 64,
+  "context_tokens": 128,
+  "vocabulary_size": 50304,
+  "hidden_width": 128,
+  "row_order": "all 64 previously exposed rows in saved order; no sampling, tokenization or draw",
+  "batch_sizes": [
+    1,
+    8,
+    32
+  ],
+  "round_orders": [
+    [
+      1,
+      8,
+      32
+    ],
+    [
+      8,
+      32,
+      1
+    ],
+    [
+      32,
+      1,
+      8
+    ]
+  ],
+  "reference": "first measured round 0 B=1 full 64-row output; no extra B1 reference run",
+  "warmup": {
+    "order": [
+      1,
+      8,
+      32
+    ],
+    "batches_per_size": 1,
+    "rows_rule": "first B saved rows",
+    "max_seconds": 10,
+    "total_backbone_calls": 3,
+    "total_prefixes": 41
+  },
+  "expected": {
+    "measured_backbone_calls": 222,
+    "measured_head_calls": 222,
+    "warm_backbone_calls": 3,
+    "warm_head_calls": 3,
+    "total_paired_calls": 225,
+    "measured_prefixes": 576,
+    "total_prefixes": 617,
+    "total_input_tokens": 78976,
+    "measured_groups": 9
+  },
+  "limits": {
+    "soft_seconds_from_supervisor_start": 88,
+    "child_wall_seconds": 90,
+    "external_h_seconds": 120,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 200,
+    "nice": 15,
+    "output_bytes": 201326592
+  },
+  "gates": {
+    "logit_atol": 0.0002,
+    "logit_rtol": 0.00002,
+    "per_row_nll_atol": 0.0002,
+    "argmax": "exact equality with first B1 reference, lowest token ID on exact ties",
+    "near_tie": "reference margin <= 2*(atol+rtol*max_abs_reference_logit); diagnostic only, never an exemption"
+  },
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.3",
+    "threadpoolctl": "3.6.0",
+    "tokenizers": "0.22.2"
+  },
+  "python": "3.12.3",
+  "thread_environment": {
+    "MALLOC_ARENA_MAX": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "runtime": {
+    "torch_threads": 2,
+    "blas_threads": 2,
+    "interop_threads": 1,
+    "device": "cpu",
+    "attention": "eager",
+    "use_cache": false
+  },
+  "source_dependencies": {
+    "fresh64/runtime.py": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618",
+    "fresh64/evidence.py": "fd763c9b1579130461dd55d111d02ef28b9485eb58710b7877a611a16116950d",
+    "fresh64/RUNTIME_PROFILE.json": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76"
+  },
+  "timing": {
+    "model": "full-prefix gpt_neox forward then head on last token only; inference mode, eager, use_cache false; excludes loading, input tensor copy, NumPy output copy, persistence, validation",
+    "copy": "copy final hidden and full-vocabulary logits into preallocated NumPy F32 matrices",
+    "in_memory_loop": "input preparation + model + output copy + loop/check overhead, no persistent IO or scientific validation",
+    "report_all_rounds": true,
+    "summary": "median/min/max all three rounds; no best-round selection; conditional ratios only"
+  },
+  "mutation_contract": {
+    "model_parameters": false,
+    "scientific_candidates": false,
+    "installed_runtime": false,
+    "new_inputs": false,
+    "sys_setprofile": false,
+    "model_hooks": false,
+    "automatic_retries": false
+  },
+  "interpretation": "CPU throughput for this fixed already-exposed corpus only; queue aggregation latency, decentralized transfer/consensus, training throughput and generalization are not measured"
+}

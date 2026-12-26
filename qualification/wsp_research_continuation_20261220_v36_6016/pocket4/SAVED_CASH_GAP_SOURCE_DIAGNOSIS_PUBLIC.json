@@ -1,0 +1,71 @@
+{
+  "acceptance_before_send_ms": 1,
+  "acceptance_count": 1,
+  "after_checkpoint_rows": 12,
+  "after_source_filter_rows": 5,
+  "all_48_normal_native_chunks_verified": true,
+  "all_acceptance_predicates": {
+    "acceptance_no_later_than_send": true,
+    "acceptance_within_5000ms": true,
+    "account": true,
+    "command_identity": true,
+    "connection_epoch_nonzero": true,
+    "domain": true,
+    "finite_equal_quantity": true,
+    "instrument": true,
+    "optional_correlation": true,
+    "order_identity": true,
+    "service_epoch_nonempty": true,
+    "side": true,
+    "strategy": true,
+    "trace": true
+  },
+  "all_submission_predicates": {
+    "account": true,
+    "correlation_nonempty": true,
+    "domain": true,
+    "instrument_nonempty": true,
+    "nonnegative_order_id": true,
+    "positive_finite_quantity": true,
+    "strategy": true,
+    "tool_source": true,
+    "trace_nonempty": true
+  },
+  "broker_calls": 0,
+  "cpu_seconds": 0.979476995,
+  "diagnostic_kind": "saved-data predicate verification against pinned source; not installed C++ execution",
+  "execution_count_after_checkpoint": 0,
+  "external_broker_actual_fill_or_cancel_status": "UNKNOWN; no terminal evidence in this local snapshot",
+  "installed_source_commit": "9682ccade08f936c1ffe48952e3036d06244a684",
+  "journal_complete_bytes": 53092563,
+  "journal_complete_rows": 47519,
+  "journal_sha256": "1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80",
+  "last_order_status": "PreSubmitted",
+  "matching_live_error": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+  "new_model_forwards": 0,
+  "runtime_state_writes": 0,
+  "safe_next_step": "obtain authoritative read-only broker completion evidence and use the supported reconciliation procedure",
+  "schema": "hepta.pocket4.saved-cash-gap-source-diagnosis.v1",
+  "service_control_calls": 0,
+  "source_branch": "accepted && completedOrders absent && zeroFillCancellations absent",
+  "source_pins": {
+    "ib_paper_execution_runtime_config.cpp": {
+      "bytes": 27424,
+      "sha256": "b7a5b03e50e294353e4ca3dec6ff37ff38d780aa9750c818d68ca13b45ff23e3"
+    },
+    "ib_paper_execution_runtime_state.cpp": {
+      "bytes": 25240,
+      "sha256": "1f9801d0acac0b654cff244d9e58cf9569f60198145e9735032e522a834361ff"
+    },
+    "ib_paper_fx_cash_restart_catchup.cpp": {
+      "bytes": 13983,
+      "sha256": "ec1a2a010af230b3b166ac4c8c1926c53647eb92244a940267cdfca2f8f0e916"
+    }
+  },
+  "status": "UNRESOLVED_ACCEPTED_ORDER_BRANCH_IDENTIFIED_IN_PINNED_DATA",
+  "status_count": 1,
+  "submission_count": 1,
+  "valid_zero_fill_cancellation_count": 0,
+  "weight_edit_can_supply_missing_broker_evidence": false,
+  "zero_reported_fill_and_full_remaining_in_last_status": true
+}

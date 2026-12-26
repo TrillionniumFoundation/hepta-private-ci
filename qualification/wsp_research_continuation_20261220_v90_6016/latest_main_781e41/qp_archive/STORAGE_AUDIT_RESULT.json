@@ -1,0 +1,149 @@
+{
+  "CPU_seconds": 2.331775412,
+  "actual_f64_within_radius": true,
+  "architecture": {
+    "edited_continuation_rows": 3,
+    "head_rows": 4,
+    "hidden": 48,
+    "input": 85,
+    "protected_belief_coordinates": 49
+  },
+  "archive_integrity": {
+    "all_original_bytes_verified": true,
+    "all_payloads_verified": true,
+    "compression_failures": [],
+    "restored_to_disk": false,
+    "transcoded_gzip_files": 194,
+    "verified_original_bytes": 12315092,
+    "verified_original_files": 1138
+  },
+  "edited_f64_coordinates": 147,
+  "exact_displacement_squared": {
+    "denominator": "340282366920938463463374607431768211456",
+    "float_display": 0.15428364525698016,
+    "numerator": "52500003985235629432554701304930779233"
+  },
+  "f32_cast_diagnostic": {
+    "actual_f32_Actor_calls": 0,
+    "assumption": "The same hidden features have absolute value <=1; bound includes bias and storage rounding only",
+    "candidate_written": false,
+    "cast_coordinates_changed_from_parent": 147,
+    "cast_displacement_squared": {
+      "denominator": "4722366482869645213696",
+      "float_display": 0.15428364881081655,
+      "numerator": "728583931999031223729"
+    },
+    "cast_within_original_radius": true,
+    "interpretation": "A bound exceeding the safety guard does not prove an actual bad action. Original F64 Actor result cannot transfer to a F32 consumer without actual producer qualification. F32 arithmetic is excluded from this storage-only bound.",
+    "pairwise": [
+      {
+        "less_than_root_margin": true,
+        "less_than_safety_guard": false,
+        "ratio_to_safety_guard": {
+          "denominator": "536870912",
+          "float_display": 218.92100147344172,
+          "numerator": "117532317717"
+        },
+        "rows": [
+          0,
+          1
+        ],
+        "storage_only_gap_error_upper_bound": {
+          "denominator": "576460752303423488",
+          "float_display": 2.038860707296447e-07,
+          "numerator": "117532317717"
+        }
+      },
+      {
+        "less_than_root_margin": true,
+        "less_than_safety_guard": false,
+        "ratio_to_safety_guard": {
+          "denominator": "17179869184",
+          "float_display": 192.33607106580166,
+          "numerator": "3304308540275"
+        },
+        "rows": [
+          0,
+          2
+        ],
+        "storage_only_gap_error_upper_bound": {
+          "denominator": "18446744073709551616",
+          "float_display": 1.7912692489642805e-07,
+          "numerator": "3304308540275"
+        }
+      },
+      {
+        "less_than_root_margin": true,
+        "less_than_safety_guard": false,
+        "ratio_to_safety_guard": {
+          "denominator": "17179869184",
+          "float_display": 187.97432316205231,
+          "numerator": "3229374281875"
+        },
+        "rows": [
+          1,
+          2
+        ],
+        "storage_only_gap_error_upper_bound": {
+          "denominator": "18446744073709551616",
+          "float_display": 1.7506473060888454e-07,
+          "numerator": "3229374281875"
+        }
+      }
+    ],
+    "parent_editable_exactly_representable": 147,
+    "per_row_storage_error_upper_bound": [
+      {
+        "denominator": "288230376151711744",
+        "float_display": 1.0397413250859411e-07,
+        "numerator": "29968503323"
+      },
+      {
+        "denominator": "576460752303423488",
+        "float_display": 9.99119382210506e-08,
+        "numerator": "57595311071"
+      },
+      {
+        "denominator": "18446744073709551616",
+        "float_display": 7.515279238783394e-08,
+        "numerator": "1386324327603"
+      }
+    ],
+    "protected_network_coordinates": 4177,
+    "protected_network_exactly_representable": 48,
+    "selected_editable_exactly_representable": 0
+  },
+  "forward_canonical_full_body_equal": true,
+  "inverse_canonical_full_body_equal": true,
+  "original_container_rollback": "Restore original pinned parent blob; no gzip-byte identity claimed for reserialization",
+  "parent_checkpoint": {
+    "bytes": 172222,
+    "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+  },
+  "peak_rss_kib": 29112,
+  "protocol_sha256": "f1e37ff91f27d9389cecb8c4dd38fc9f3f7efff1bf2c3995c762c3377cc57804",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "radius_squared": {
+    "denominator": "1267650600228229401496703205376",
+    "float_display": 0.39565089974618356,
+    "numerator": "501547100544088579179142412049"
+  },
+  "schema": "wsp-v90-selected-qp-storage-audit-v1",
+  "scientific_work": {
+    "LP_QP_calls": 0,
+    "PMF_DP_calls": 0,
+    "candidate_selection": 0,
+    "gradient_steps": 0,
+    "model_forward_calls": 0,
+    "new_models": 0,
+    "new_worlds": 0,
+    "production_mutations": 0,
+    "semantic_data_use": "Only original parent, selected checkpoint, patch, protocol; other archive members have byte-integrity checks only"
+  },
+  "selected_checkpoint": {
+    "bytes": 162026,
+    "sha256": "979cd9504a2a403534e9262c1bfb0c105a71fa9a801a7203d488a8b6745f4b93"
+  },
+  "upstream_commit": "781e41f8f1dcfaf425004649ea9c114b1a8fdeca",
+  "wall_seconds_before_write": 2.3494587469976977
+}

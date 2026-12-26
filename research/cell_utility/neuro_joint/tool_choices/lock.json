@@ -1,0 +1,397 @@
+{
+  "domains": {
+    "airline": {
+      "archive": {
+        "calls": 900,
+        "empty": 0,
+        "episodes": 140,
+        "missing_labels": 140,
+        "parallel": 63,
+        "steps": 1583,
+        "tasks": 28,
+        "teacher_success": 140
+      },
+      "choices": 34,
+      "directory": "463e4da80f514128567f727e4abfa1d676645df594429bc6609b910561c222da",
+      "graph": "81a628ff457fe8970141aff57d2bc64c2bb476c609aff563d4fb794436b67004",
+      "measure": {
+        "bp": {
+          "accepted": 24,
+          "backwards": 27,
+          "first": {
+            "accepted": 2,
+            "cpu_ms": 16.175049,
+            "loss": 853.5695433635877,
+            "wall_ms": 16.172268
+          },
+          "initial": 872.4982525065149,
+          "loss": 850.3436768359129,
+          "status": 0,
+          "target": 863.7732699814497,
+          "total": {
+            "cpu_ms": 139.019995,
+            "wall_ms": 139.028134
+          }
+        },
+        "coarse": {
+          "total": {
+            "cpu_ms": 1.894836,
+            "wall_ms": 1.891118
+          }
+        },
+        "edit": {
+          "candidates": 5880,
+          "changes": 175,
+          "drift": 1.0231815394945443e-12,
+          "first": {
+            "accepted": 6,
+            "candidates": 294,
+            "cpu_ms": 16.769372,
+            "loss": 862.5774601121537,
+            "wall_ms": 16.762754
+          },
+          "initial": 872.4982525065149,
+          "loss": 850.9316170771069,
+          "passes": [
+            862.0019874998575,
+            854.955561808104,
+            852.5149619990116,
+            851.2747594498657,
+            850.9316170771069
+          ],
+          "target": 863.7732699814497,
+          "total": {
+            "cpu_ms": 188.058244,
+            "wall_ms": 188.051297
+          }
+        },
+        "ema": {
+          "total": {
+            "cpu_ms": 2.359356,
+            "wall_ms": 2.35174
+          }
+        },
+        "hepta": {
+          "total": {
+            "cpu_ms": 2.140871,
+            "wall_ms": 2.134613
+          }
+        },
+        "home": {
+          "total": {
+            "cpu_ms": 2.239618,
+            "wall_ms": 2.232911
+          }
+        },
+        "lag": {
+          "total": {
+            "cpu_ms": 0.939246,
+            "wall_ms": 0.936305
+          }
+        },
+        "lag_task": {
+          "total": {
+            "cpu_ms": 2.115414,
+            "wall_ms": 2.110417
+          }
+        },
+        "now": {
+          "total": {
+            "cpu_ms": 1.261745,
+            "wall_ms": 1.260441
+          }
+        },
+        "pair": {
+          "total": {
+            "cpu_ms": 2.95412,
+            "wall_ms": 2.947693
+          }
+        },
+        "reply": {
+          "total": {
+            "cpu_ms": 0.034231,
+            "wall_ms": 0.037657
+          }
+        },
+        "role": {
+          "total": {
+            "cpu_ms": 0.447305,
+            "wall_ms": 0.444197
+          }
+        },
+        "routed": {
+          "total": {
+            "cpu_ms": 1.495753,
+            "wall_ms": 1.491027
+          }
+        }
+      },
+      "models": {
+        "bp": {
+          "scalars": 2530,
+          "sha256": "8de79422ac5c5a1df908c1e6354cbd7deb3e3d9a8cd229e1f866e33578b79847"
+        },
+        "coarse": {
+          "scalars": 2210,
+          "sha256": "b94a54ee91054611302811fff5567256947ba1eb3070f03aef522c745f93b7a2"
+        },
+        "edit": {
+          "scalars": 2530,
+          "sha256": "e4f2f8822f6449457c7a037b22e3d649cc4e3cf5493868aa32ac4c825f375a31"
+        },
+        "ema": {
+          "scalars": 4386,
+          "sha256": "1c55230e07daa6937137c4bcb53fc1ea8aeb007553d28ff32210b80ba3761660"
+        },
+        "hepta": {
+          "scalars": 4386,
+          "sha256": "a62db7ce7bbc4680c80728b87487055d4ecb855c294bc0c31d3da226dbb1f950"
+        },
+        "home": {
+          "scalars": 4386,
+          "sha256": "5b9116cd260ebee3ab676b735e7324dbff496a3a007139e43dfd4e24f94c0f32"
+        },
+        "lag": {
+          "scalars": 2210,
+          "sha256": "c4642d21d0871932ac40c70c8b23c9ed86b3039687f1a1e7803796f4227a937b"
+        },
+        "lag_task": {
+          "scalars": 2210,
+          "sha256": "f8e01e2a551f69f5cee7d1a8042ad1d2a7c9a9009c1ae99d2280d74a1439411a"
+        },
+        "now": {
+          "scalars": 2210,
+          "sha256": "1808949f754107fdcdc3cbdc7ee53e1bfb28c0471a8dc5adcc0ad8da087c912d"
+        },
+        "pair": {
+          "scalars": 4386,
+          "sha256": "9ebd882d50ad6ec928052a08e4f66aad08191e259963c49f040c795eac6274d1"
+        },
+        "reply": {
+          "scalars": 34,
+          "sha256": "fbd8c53dcb70fadf9fe920c01d9fb613ac33397dd4e8e063ee7a6d0d01438ee9"
+        },
+        "role": {
+          "scalars": 68,
+          "sha256": "c69b0e53206105f1e4dadf310bbbb8cb7073277d8ee443a33e30d1d8d9091bbe"
+        },
+        "routed": {
+          "scalars": 4420,
+          "sha256": "110cd9ebfda8e48bb91f368b5adf0e6c390dd583831af893fdc9fb930f80da13"
+        }
+      },
+      "states": {
+        "config": "50039fd58511cce89230197486a5f932096017b6820939d25aa1132c60288893",
+        "edges": 55,
+        "native_ms": 354.706261
+      }
+    },
+    "retail": {
+      "archive": {
+        "calls": 3280,
+        "empty": 0,
+        "episodes": 491,
+        "missing_labels": 491,
+        "parallel": 230,
+        "steps": 6142,
+        "tasks": 75,
+        "teacher_success": 491
+      },
+      "choices": 52,
+      "directory": "be00a929867c1b1126f76ed848f4543cc9cd833904cf7ca500bdb0c5187a79dd",
+      "graph": "352589bea56670a8163871f40487a18659762f2f046f08ad6bf7293e0dce5caf",
+      "measure": {
+        "bp": {
+          "accepted": 50,
+          "backwards": 59,
+          "first": {
+            "accepted": 2,
+            "cpu_ms": 61.161821,
+            "loss": 2928.9652430388965,
+            "wall_ms": 61.158429
+          },
+          "initial": 3007.851966240607,
+          "loss": 2900.5028733935733,
+          "status": 1,
+          "target": 2977.773446578201,
+          "total": {
+            "cpu_ms": 1267.766481,
+            "wall_ms": 1267.991541
+          }
+        },
+        "coarse": {
+          "total": {
+            "cpu_ms": 5.489678,
+            "wall_ms": 5.478812
+          }
+        },
+        "edit": {
+          "candidates": 6300,
+          "changes": 200,
+          "drift": 2.7284841053187847e-12,
+          "first": {
+            "accepted": 11,
+            "candidates": 651,
+            "cpu_ms": 101.581316,
+            "loss": 2976.0248406318765,
+            "wall_ms": 101.573438
+          },
+          "initial": 3007.851966240607,
+          "loss": 2907.188616608921,
+          "passes": [
+            2941.178229736726,
+            2918.0417505833134,
+            2910.7961503859656,
+            2908.3128303203735,
+            2907.188616608921
+          ],
+          "target": 2977.773446578201,
+          "total": {
+            "cpu_ms": 708.053603,
+            "wall_ms": 708.323851
+          }
+        },
+        "ema": {
+          "total": {
+            "cpu_ms": 11.821368,
+            "wall_ms": 11.809283
+          }
+        },
+        "hepta": {
+          "total": {
+            "cpu_ms": 11.918803,
+            "wall_ms": 11.906979
+          }
+        },
+        "home": {
+          "total": {
+            "cpu_ms": 11.939114,
+            "wall_ms": 11.92775
+          }
+        },
+        "lag": {
+          "total": {
+            "cpu_ms": 5.405333,
+            "wall_ms": 5.39763
+          }
+        },
+        "lag_task": {
+          "total": {
+            "cpu_ms": 10.916494,
+            "wall_ms": 10.904936
+          }
+        },
+        "now": {
+          "total": {
+            "cpu_ms": 4.734065,
+            "wall_ms": 4.72409
+          }
+        },
+        "pair": {
+          "total": {
+            "cpu_ms": 12.540897,
+            "wall_ms": 12.530916
+          }
+        },
+        "reply": {
+          "total": {
+            "cpu_ms": 0.039479,
+            "wall_ms": 0.044207
+          }
+        },
+        "role": {
+          "total": {
+            "cpu_ms": 1.732134,
+            "wall_ms": 1.728043
+          }
+        },
+        "routed": {
+          "total": {
+            "cpu_ms": 8.366043,
+            "wall_ms": 8.355469
+          }
+        }
+      },
+      "models": {
+        "bp": {
+          "scalars": 3700,
+          "sha256": "4db4403cc5f30a90bdf79bd969862468a155af36c82a4bc25b5fb0af918519f8"
+        },
+        "coarse": {
+          "scalars": 3380,
+          "sha256": "0f672ab55b4d929676cf79243c96e2df3ea11b45bdfb4cb264a59fda33763e06"
+        },
+        "edit": {
+          "scalars": 3700,
+          "sha256": "3eba609268bed73e366f30cec075930b50f3511d19a79ec6748d1d6e84889654"
+        },
+        "ema": {
+          "scalars": 6708,
+          "sha256": "f0cb6bbf58b10b35edee9cda2bafd09b02427202ac1862d3cc851632fc2783a2"
+        },
+        "hepta": {
+          "scalars": 6708,
+          "sha256": "96fe53e55fde12d28aa239cf2cc1fa40b88177bcc9917c4a2fdc798a223e7199"
+        },
+        "home": {
+          "scalars": 6708,
+          "sha256": "e3c90801d4d35503811191200782a828a206b7dee644ef2705840098f76df31c"
+        },
+        "lag": {
+          "scalars": 3380,
+          "sha256": "09ecc887138fb7df06cc31d190b0034cf2c63bd9698d3640c376b01e8775f6cd"
+        },
+        "lag_task": {
+          "scalars": 3380,
+          "sha256": "96c7c48f26b33c44f1a85b50a139759be81a2d96a8e5b4c9f9b99180ce6ad2c9"
+        },
+        "now": {
+          "scalars": 3380,
+          "sha256": "c07068305f2244c3b2eed0090636b597101ff617348bb83d7d14adc6600312ca"
+        },
+        "pair": {
+          "scalars": 6708,
+          "sha256": "9c2f32bbd28721dfecf42a9f394430be6a5256b740fbf492ba36b830320e529a"
+        },
+        "reply": {
+          "scalars": 52,
+          "sha256": "0defa84dc2c73c3c49b3f9e17f68a054babbdf6a6418046e144769074afa910e"
+        },
+        "role": {
+          "scalars": 104,
+          "sha256": "284006ae682af713af2562143ec724dbc2d2e44e6e27a84df6383443b20a0f94"
+        },
+        "routed": {
+          "scalars": 6760,
+          "sha256": "a4300658f0d9990113610ffd9d8c012f69e179c6090d80f79b5ad80151d7a154"
+        }
+      },
+      "states": {
+        "config": "12d9588c1159c634bdc8943d4ea3b9ec62f4ede725dd0aa87de7b67540785855",
+        "edges": 58,
+        "native_ms": 1046.5031860000001
+      }
+    }
+  },
+  "elapsed": {
+    "cpu_ms": 5257.309575,
+    "wall_ms": 6345.3003
+  },
+  "peak_kib": 181264,
+  "rust": "6aa52fc79823154e6c8e41fc6b13354e62fc66e7214b8f26a7ebfc161e995746",
+  "sources": {
+    "../../inputs.json": "5fd70c6ed3758e7d7cbb5a9f705aab9a25dff802ffe643cab8404cb795c323fd",
+    "../../prefix.py": "e4e149a621ff11e6607d714f4b368c432955c030801713d0fcd4f3c646a471e4",
+    "../../transfer_domain/freeze.py": "9a9906fb410200d6b08976459f0a54b3aa9f495128a062ef263b7fa5b2d3b41d",
+    "../../transfer_domain/visibility.py": "8b285a2ed9fc49c026c25939204c87eed6578ca6d3e19ac15b170101daf1d1b6",
+    "../adaptive/adaptive.rs": "1325ca863242d1ce47371f96de8e161b1194b5046a82971a39a08414ade73dfc",
+    "../adaptive/compare.py": "5a8bea28fadec4b5954d1c4e2a3f94a47fbc447c2b7ae32cca2153f2d8539520",
+    "../amplitude/optimizer.py": "43c861a4187fe302093dde01edc651a1a8d64965b43faa1490ea20909cc6c98f",
+    "../amplitude/signals.py": "996f2a4cbe91fc8c46da94eb570c5297366a69534704c55f56673e45169ec8ac",
+    "../profile_edit/train.py": "5b1e3364ad29a918159755787590e0baad1dd6af70c9371bc1554d11eeb253c0",
+    "PLAN.md": "81f32e6f703219455fd6ab8cc3f8c0d5319354f2e924106dce757454acb0811e",
+    "fit.py": "14618a1d5a64dcd7931bf292bb245ce867084fed5b60a3469f24933a8c334b7e",
+    "multi.py": "1713111450f03416efe9d12b1a6b50be0a88b0c93b5b3202fee5eb5c37df85b9",
+    "records.py": "edffb73fe7034646afa9ed480c5a007d8c29589d0e190eee00a41053d5f1c649"
+  }
+}

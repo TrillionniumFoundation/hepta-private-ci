@@ -1,0 +1,55 @@
+{
+  "schema": "hcsn.exact-latent-socp.remote-execution-record.v2",
+  "job_id": "1a28d0b0637-774e-79b9",
+  "created_unix_ms": 1797662639671,
+  "resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "timeout_seconds": 600
+  },
+  "terminal": {
+    "at_unix_ms": 1797662646971,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a28d0b0637-774e-79b9",
+    "launch_nonce": "de40c49255b444c76137043e5b687117",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 172,
+        "stored": 172
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"status\": \"original_runner_completed\", \"qualification_passed\": false, \"child_started\": true, \"child_exit_code\": 1, \"wall_seconds_after_final_summary\": 0.3548371980432421}\n",
+  "stderr": "",
+  "independent_review": {
+    "job_id": "1a28d11d3f9-774e-7a13",
+    "source_sha256": "a7be43f9f3210802224858f6e4f2700758acad85fb7697774b72dce18d16151e",
+    "terminal_state": "not_yet_retrieved",
+    "observation_failures": "Three bounded direct SSH status/log observations timed out; no audit job or scientific solve restarted."
+  }
+}

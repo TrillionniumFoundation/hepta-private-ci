@@ -1,0 +1,1214 @@
+﻿2026-12-24T10:39:54.7114577Z Current runner version: '2.338.2'
+2026-12-24T10:39:54.7360796Z ##[group]Runner Image Provisioner
+2026-12-24T10:39:54.7361715Z Hosted Compute Agent
+2026-12-24T10:39:54.7362279Z Version: 20261207.648
+2026-12-24T10:39:54.7362875Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T10:39:54.7364143Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T10:39:54.7364829Z Worker ID: {b503ee0f-490c-409b-8c63-8ddb4ae29023}
+2026-12-24T10:39:54.7365532Z Region: eastus
+2026-12-24T10:39:54.7366047Z Cloud: Azure
+2026-12-24T10:39:54.7366545Z ##[endgroup]
+2026-12-24T10:39:54.7368123Z ##[group]Operating System
+2026-12-24T10:39:54.7368753Z Microsoft Windows Server 2025
+2026-12-24T10:39:54.7369338Z 10.0.26100
+2026-12-24T10:39:54.7369829Z Datacenter
+2026-12-24T10:39:54.7370313Z ##[endgroup]
+2026-12-24T10:39:54.7370817Z ##[group]Runner Image
+2026-12-24T10:39:54.7371371Z Image: windows-2025-vs2026
+2026-12-24T10:39:54.7371918Z Version: 20261213.340.1
+2026-12-24T10:39:54.7373509Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-24T10:39:54.7375151Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-24T10:39:54.7376095Z ##[endgroup]
+2026-12-24T10:39:54.7377228Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T10:39:54.7379225Z Contents: read
+2026-12-24T10:39:54.7379870Z Metadata: read
+2026-12-24T10:39:54.7380435Z ##[endgroup]
+2026-12-24T10:39:54.7382717Z Secret source: Actions
+2026-12-24T10:39:54.7384167Z Cache mode: write
+2026-12-24T10:39:54.7384955Z Prepare workflow directory
+2026-12-24T10:39:54.8467372Z Prepare all required actions
+2026-12-24T10:39:54.8543340Z Getting action download info
+2026-12-24T10:39:55.1203053Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-24T10:39:55.3182604Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-24T10:39:55.4571633Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-24T10:39:56.3225103Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/repo-checks.yml@refs/pull/8792/merge (ef235a653dbf268e293ddc0e8e50612ed571a1f4)
+2026-12-24T10:39:56.3232751Z Complete job name: repo-checks / Native Hepta paths on windows-latest
+2026-12-24T10:39:57.2404378Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-24T10:39:57.2405943Z with:
+2026-12-24T10:39:57.2406667Z   persist-credentials: false
+2026-12-24T10:39:57.2407449Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-24T10:39:57.2412127Z   token: ***
+2026-12-24T10:39:57.2412771Z   ssh-strict: true
+2026-12-24T10:39:57.2413370Z   ssh-user: git
+2026-12-24T10:39:57.2413950Z   clean: true
+2026-12-24T10:39:57.2414616Z   sparse-checkout-cone-mode: true
+2026-12-24T10:39:57.2415291Z   fetch-depth: 1
+2026-12-24T10:39:57.2415886Z   fetch-tags: false
+2026-12-24T10:39:57.2416487Z   show-progress: true
+2026-12-24T10:39:57.2417074Z   lfs: false
+2026-12-24T10:39:57.2417611Z   submodules: false
+2026-12-24T10:39:57.2418159Z   set-safe-directory: true
+2026-12-24T10:39:57.2419126Z ##[endgroup]
+2026-12-24T10:39:57.5231946Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-24T10:39:57.5234135Z ##[group]Getting Git version info
+2026-12-24T10:39:57.5235200Z Working directory is 'D:\a\hepta-private-ci\hepta-private-ci'
+2026-12-24T10:39:57.6352340Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-24T10:39:58.1654201Z git version 2.56.1.windows.2
+2026-12-24T10:39:58.1715623Z ##[endgroup]
+2026-12-24T10:39:58.1785296Z Temporarily overriding HOME='D:\a\_temp\d1993962-fa99-4569-ae87-44732b298484' before making global git config changes
+2026-12-24T10:39:58.1788846Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T10:39:58.2279079Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:39:58.2734919Z Deleting the contents of 'D:\a\hepta-private-ci\hepta-private-ci'
+2026-12-24T10:39:58.2742297Z ##[group]Initializing the repository
+2026-12-24T10:39:58.2751634Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:39:58.3962880Z Initialized empty Git repository in D:/a/hepta-private-ci/hepta-private-ci/.git/
+2026-12-24T10:39:58.4074709Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-24T10:39:58.4511344Z ##[endgroup]
+2026-12-24T10:39:58.4513804Z ##[group]Disabling automatic garbage collection
+2026-12-24T10:39:58.4520401Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-24T10:39:58.4916896Z ##[endgroup]
+2026-12-24T10:39:58.4919573Z ##[group]Setting up auth
+2026-12-24T10:39:58.4921529Z Removing SSH command configuration
+2026-12-24T10:39:58.4929793Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T10:39:58.5407588Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-24T10:40:01.2637816Z Removing HTTP extra header
+2026-12-24T10:40:01.2649842Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T10:40:01.3031747Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-24T10:40:02.0548982Z Removing includeIf entries pointing to credentials config files
+2026-12-24T10:40:02.0565234Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T10:40:02.1059625Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-24T10:40:02.8655719Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-24T10:40:02.9122203Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:02.9560051Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:02.9956968Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:03.0376566Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:03.0828553Z ##[endgroup]
+2026-12-24T10:40:03.0829710Z ##[group]Fetching the repository
+2026-12-24T10:40:03.0831585Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ef235a653dbf268e293ddc0e8e50612ed571a1f4:refs/remotes/pull/8792/merge
+2026-12-24T10:40:10.7406966Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-24T10:40:10.7407999Z  * [new ref]           ef235a653dbf268e293ddc0e8e50612ed571a1f4 -> pull/8792/merge
+2026-12-24T10:40:10.7454152Z ##[endgroup]
+2026-12-24T10:40:10.7456293Z ##[group]Determining the checkout info
+2026-12-24T10:40:10.7457033Z ##[endgroup]
+2026-12-24T10:40:10.7467979Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-24T10:40:10.7899593Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-24T10:40:10.8265582Z ##[group]Checking out the ref
+2026-12-24T10:40:10.8276633Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/8792/merge
+2026-12-24T10:40:11.9444007Z Updating files:  19% (3541/18479)
+2026-12-24T10:40:11.9964949Z Updating files:  20% (3696/18479)
+2026-12-24T10:40:12.0508842Z Updating files:  21% (3881/18479)
+2026-12-24T10:40:12.1126948Z Updating files:  22% (4066/18479)
+2026-12-24T10:40:12.1663903Z Updating files:  23% (4251/18479)
+2026-12-24T10:40:12.2224280Z Updating files:  24% (4435/18479)
+2026-12-24T10:40:12.2764056Z Updating files:  25% (4620/18479)
+2026-12-24T10:40:12.3337194Z Updating files:  26% (4805/18479)
+2026-12-24T10:40:12.6476506Z Updating files:  27% (4990/18479)
+2026-12-24T10:40:12.7081890Z Updating files:  28% (5175/18479)
+2026-12-24T10:40:12.7654730Z Updating files:  29% (5359/18479)
+2026-12-24T10:40:12.8373541Z Updating files:  30% (5544/18479)
+2026-12-24T10:40:12.8908558Z Updating files:  31% (5729/18479)
+2026-12-24T10:40:12.9032540Z Updating files:  32% (5914/18479)
+2026-12-24T10:40:12.9450229Z Updating files:  32% (5948/18479)
+2026-12-24T10:40:13.0007783Z Updating files:  33% (6099/18479)
+2026-12-24T10:40:13.0511604Z Updating files:  34% (6283/18479)
+2026-12-24T10:40:13.1006239Z Updating files:  35% (6468/18479)
+2026-12-24T10:40:13.1455597Z Updating files:  36% (6653/18479)
+2026-12-24T10:40:13.1988732Z Updating files:  37% (6838/18479)
+2026-12-24T10:40:13.2513005Z Updating files:  38% (7023/18479)
+2026-12-24T10:40:13.3144039Z Updating files:  39% (7207/18479)
+2026-12-24T10:40:13.3678643Z Updating files:  40% (7392/18479)
+2026-12-24T10:40:13.4124914Z Updating files:  41% (7577/18479)
+2026-12-24T10:40:13.4476595Z Updating files:  42% (7762/18479)
+2026-12-24T10:40:13.4941235Z Updating files:  43% (7946/18479)
+2026-12-24T10:40:13.5441128Z Updating files:  44% (8131/18479)
+2026-12-24T10:40:13.5852984Z Updating files:  45% (8316/18479)
+2026-12-24T10:40:13.6328233Z Updating files:  46% (8501/18479)
+2026-12-24T10:40:13.6860341Z Updating files:  47% (8686/18479)
+2026-12-24T10:40:13.7351675Z Updating files:  48% (8870/18479)
+2026-12-24T10:40:13.7918486Z Updating files:  49% (9055/18479)
+2026-12-24T10:40:13.9169953Z Updating files:  50% (9240/18479)
+2026-12-24T10:40:14.0162896Z Updating files:  50% (9310/18479)
+2026-12-24T10:40:14.1016219Z Updating files:  51% (9425/18479)
+2026-12-24T10:40:14.1527526Z Updating files:  52% (9610/18479)
+2026-12-24T10:40:14.2005411Z Updating files:  53% (9794/18479)
+2026-12-24T10:40:14.2667053Z Updating files:  54% (9979/18479)
+2026-12-24T10:40:14.3395584Z Updating files:  55% (10164/18479)
+2026-12-24T10:40:14.3902516Z Updating files:  56% (10349/18479)
+2026-12-24T10:40:14.4576429Z Updating files:  57% (10534/18479)
+2026-12-24T10:40:14.5250491Z Updating files:  58% (10718/18479)
+2026-12-24T10:40:14.5934042Z Updating files:  59% (10903/18479)
+2026-12-24T10:40:14.7219437Z Updating files:  60% (11088/18479)
+2026-12-24T10:40:14.8007054Z Updating files:  61% (11273/18479)
+2026-12-24T10:40:14.9190118Z Updating files:  62% (11457/18479)
+2026-12-24T10:40:14.9229257Z Updating files:  62% (11640/18479)
+2026-12-24T10:40:15.0337435Z Updating files:  63% (11642/18479)
+2026-12-24T10:40:15.1160779Z Updating files:  64% (11827/18479)
+2026-12-24T10:40:15.3289319Z Updating files:  65% (12012/18479)
+2026-12-24T10:40:15.3807047Z Updating files:  66% (12197/18479)
+2026-12-24T10:40:15.4362348Z Updating files:  67% (12381/18479)
+2026-12-24T10:40:15.4879961Z Updating files:  68% (12566/18479)
+2026-12-24T10:40:15.5422615Z Updating files:  69% (12751/18479)
+2026-12-24T10:40:15.5984543Z Updating files:  70% (12936/18479)
+2026-12-24T10:40:15.6495755Z Updating files:  71% (13121/18479)
+2026-12-24T10:40:15.7025894Z Updating files:  72% (13305/18479)
+2026-12-24T10:40:15.7903999Z Updating files:  73% (13490/18479)
+2026-12-24T10:40:15.8440682Z Updating files:  74% (13675/18479)
+2026-12-24T10:40:15.8979528Z Updating files:  75% (13860/18479)
+2026-12-24T10:40:15.9291551Z Updating files:  76% (14045/18479)
+2026-12-24T10:40:15.9662079Z Updating files:  76% (14134/18479)
+2026-12-24T10:40:16.0271230Z Updating files:  77% (14229/18479)
+2026-12-24T10:40:16.0810933Z Updating files:  78% (14414/18479)
+2026-12-24T10:40:16.1370828Z Updating files:  79% (14599/18479)
+2026-12-24T10:40:16.1942584Z Updating files:  80% (14784/18479)
+2026-12-24T10:40:16.2541970Z Updating files:  81% (14968/18479)
+2026-12-24T10:40:16.3039821Z Updating files:  82% (15153/18479)
+2026-12-24T10:40:16.3500926Z Updating files:  83% (15338/18479)
+2026-12-24T10:40:16.4084404Z Updating files:  84% (15523/18479)
+2026-12-24T10:40:16.4784331Z Updating files:  85% (15708/18479)
+2026-12-24T10:40:16.5305305Z Updating files:  86% (15892/18479)
+2026-12-24T10:40:16.7626572Z Updating files:  87% (16077/18479)
+2026-12-24T10:40:16.8347795Z Updating files:  88% (16262/18479)
+2026-12-24T10:40:16.9015892Z Updating files:  89% (16447/18479)
+2026-12-24T10:40:16.9287821Z Updating files:  90% (16632/18479)
+2026-12-24T10:40:16.9623192Z Updating files:  90% (16721/18479)
+2026-12-24T10:40:17.0186599Z Updating files:  91% (16816/18479)
+2026-12-24T10:40:17.0768476Z Updating files:  92% (17001/18479)
+2026-12-24T10:40:17.1278781Z Updating files:  93% (17186/18479)
+2026-12-24T10:40:17.2098539Z Updating files:  94% (17371/18479)
+2026-12-24T10:40:17.3126066Z Updating files:  95% (17556/18479)
+2026-12-24T10:40:17.3877902Z Updating files:  96% (17740/18479)
+2026-12-24T10:40:17.4638279Z Updating files:  97% (17925/18479)
+2026-12-24T10:40:17.6556493Z Updating files:  98% (18110/18479)
+2026-12-24T10:40:17.7210449Z Updating files:  99% (18295/18479)
+2026-12-24T10:40:17.7211017Z Updating files: 100% (18479/18479)
+2026-12-24T10:40:17.7211494Z Updating files: 100% (18479/18479), done.
+2026-12-24T10:40:17.7635922Z Note: switching to 'refs/remotes/pull/8792/merge'.
+2026-12-24T10:40:17.7637288Z 
+2026-12-24T10:40:17.7637891Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-24T10:40:17.7639019Z changes and commit them, and you can discard any commits you make in this
+2026-12-24T10:40:17.7639501Z state without impacting any branches by switching back to a branch.
+2026-12-24T10:40:17.7640045Z 
+2026-12-24T10:40:17.7640249Z If you want to create a new branch to retain commits you create, you may
+2026-12-24T10:40:17.7640687Z do so (now or later) by using -c with the switch command. Example:
+2026-12-24T10:40:17.7641180Z 
+2026-12-24T10:40:17.7641320Z   git switch -c <new-branch-name>
+2026-12-24T10:40:17.7641556Z 
+2026-12-24T10:40:17.7641705Z Or undo this operation with:
+2026-12-24T10:40:17.7641868Z 
+2026-12-24T10:40:17.7641940Z   git switch -
+2026-12-24T10:40:17.7642376Z 
+2026-12-24T10:40:17.7642585Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-24T10:40:17.7642906Z 
+2026-12-24T10:40:17.7643310Z HEAD is now at ef235a65 Merge 0344d651807de6ec41f0d91bec474e8bea93b807 into 8ff72549f6972c29fa4466e1b77be918ad353b83
+2026-12-24T10:40:17.7950293Z ##[endgroup]
+2026-12-24T10:40:17.8360658Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-24T10:40:17.8707076Z ef235a653dbf268e293ddc0e8e50612ed571a1f4
+2026-12-24T10:40:17.8752998Z ##[group]Removing auth
+2026-12-24T10:40:17.8753296Z Removing SSH command configuration
+2026-12-24T10:40:17.8762535Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T10:40:17.9166643Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-24T10:40:18.5432386Z Removing HTTP extra header
+2026-12-24T10:40:18.5442935Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T10:40:18.5833526Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-24T10:40:19.1639974Z Removing includeIf entries pointing to credentials config files
+2026-12-24T10:40:19.1647747Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T10:40:19.1977471Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-24T10:40:19.1978389Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-24T10:40:19.1979202Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T10:40:19.1979785Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T10:40:19.2021483Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-24T10:40:19.2351723Z D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:19.2412497Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:19.2864112Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-24T10:40:19.3197426Z D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:19.3248798Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:19.3628299Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T10:40:19.3960988Z /github/runner_temp/git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:19.4016526Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:19.4421326Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T10:40:19.4758417Z /github/runner_temp/git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:19.4804092Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:40:19.5179285Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-24T10:40:20.0452462Z Removing credentials config 'D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config'
+2026-12-24T10:40:20.0467065Z ##[endgroup]
+2026-12-24T10:40:20.0883390Z ##[group]Run python -m unittest discover -s .github/scripts -p 'test_run_bazel*.py'
+2026-12-24T10:40:20.0884239Z [36;1mpython -m unittest discover -s .github/scripts -p 'test_run_bazel*.py'[0m
+2026-12-24T10:40:20.0909921Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:20.0910337Z ##[endgroup]
+2026-12-24T10:40:47.2330656Z ........................................................................
+2026-12-24T10:40:47.2331644Z ----------------------------------------------------------------------
+2026-12-24T10:40:47.2332052Z Ran 72 tests in 25.898s
+2026-12-24T10:40:47.2332197Z 
+2026-12-24T10:40:47.2332272Z OK
+2026-12-24T10:40:47.2761622Z Prepare all required actions
+2026-12-24T10:40:47.2762369Z Getting action download info
+2026-12-24T10:40:47.4463326Z Download action repository 'facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a' (SHA:1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a)
+2026-12-24T10:40:47.5516757Z Download action repository 'taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457' (SHA:b1bff72f9b577aab3eca17ec2d85fb5926c2c457)
+2026-12-24T10:40:47.9152509Z ##[group]Run ./.github/actions/setup-ci
+2026-12-24T10:40:47.9152946Z ##[endgroup]
+2026-12-24T10:40:47.9241957Z ##[start-action display=Configure Dev Drive (Windows);id=__self.__run]
+2026-12-24T10:40:47.9414907Z ##[group]Run ./.github/scripts/setup-dev-drive.ps1
+2026-12-24T10:40:47.9415293Z [36;1m./.github/scripts/setup-dev-drive.ps1[0m
+2026-12-24T10:40:48.0050306Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T10:40:48.0050808Z ##[endgroup]
+2026-12-24T10:40:48.5597829Z Using existing Dev Drive at D:
+2026-12-24T10:40:48.6321692Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=707]
+2026-12-24T10:40:48.6324793Z ##[start-action display=Configure CI build root (Unix);id=__self.__run_2]
+2026-12-24T10:40:48.6334375Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T10:40:48.6336413Z ##[start-action display=Enable unprivileged user namespaces (Linux);id=__self.__run_3]
+2026-12-24T10:40:48.6340707Z ##[end-action id=__self.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T10:40:48.6342589Z ##[start-action display=Configure CI build paths;id=__self.configure_ci_build_paths]
+2026-12-24T10:40:48.6479987Z ##[group]Run set -euo pipefail
+2026-12-24T10:40:48.6480269Z [36;1mset -euo pipefail[0m
+2026-12-24T10:40:48.6480612Z [36;1m# setup-bazel passes output_base explicitly, so keep both it and the[0m
+2026-12-24T10:40:48.6481126Z [36;1m# user root under the shared build root. Keep these directory names tiny[0m
+2026-12-24T10:40:48.6481628Z [36;1m# on every platform so Windows Bazel paths do not overflow argv or[0m
+2026-12-24T10:40:48.6482038Z [36;1m# confuse test MANIFEST handling.[0m
+2026-12-24T10:40:48.6482318Z [36;1mbazel_output_base="$CI_BUILD_ROOT/o"[0m
+2026-12-24T10:40:48.6482613Z [36;1mbazel_output_user_root="$CI_BUILD_ROOT/b"[0m
+2026-12-24T10:40:48.6482986Z [36;1mbazel_repository_cache="$CI_BUILD_ROOT/bazel-repository-cache"[0m
+2026-12-24T10:40:48.6483558Z [36;1mbazel_repo_contents_cache="$CI_BUILD_ROOT/bazel-repo-contents-cache-$GITHUB_RUN_ID-$GITHUB_JOB"[0m
+2026-12-24T10:40:48.6484082Z [36;1mcargo_target_dir="$CI_BUILD_ROOT/cargo-target"[0m
+2026-12-24T10:40:48.6484374Z [36;1mtmp="$CI_BUILD_ROOT/tmp"[0m
+2026-12-24T10:40:48.6484593Z [36;1m[0m
+2026-12-24T10:40:48.6484772Z [36;1mbuild_dirs=([0m
+2026-12-24T10:40:48.6484965Z [36;1m  "$bazel_output_base"[0m
+2026-12-24T10:40:48.6485186Z [36;1m  "$bazel_output_user_root"[0m
+2026-12-24T10:40:48.6485425Z [36;1m  "$bazel_repository_cache"[0m
+2026-12-24T10:40:48.6485666Z [36;1m  "$bazel_repo_contents_cache"[0m
+2026-12-24T10:40:48.6485903Z [36;1m  "$cargo_target_dir"[0m
+2026-12-24T10:40:48.6486109Z [36;1m  "$tmp"[0m
+2026-12-24T10:40:48.6486282Z [36;1m)[0m
+2026-12-24T10:40:48.6486459Z [36;1mmkdir -p "${build_dirs[@]}"[0m
+2026-12-24T10:40:48.6486798Z [36;1mecho "bazel-output-base=$bazel_output_base" >> "$GITHUB_OUTPUT"[0m
+2026-12-24T10:40:48.6487235Z [36;1mecho "cargo-target-dir=$cargo_target_dir" >> "$GITHUB_OUTPUT"[0m
+2026-12-24T10:40:48.6487553Z [36;1m[0m
+2026-12-24T10:40:48.6487704Z [36;1m{[0m
+2026-12-24T10:40:48.6487971Z [36;1m  echo "CODEX_REPO_ROOT=$GITHUB_WORKSPACE"[0m
+2026-12-24T10:40:48.6488304Z [36;1m  echo "BAZEL_OUTPUT_BASE=$bazel_output_base"[0m
+2026-12-24T10:40:48.6488643Z [36;1m  echo "BAZEL_OUTPUT_USER_ROOT=$bazel_output_user_root"[0m
+2026-12-24T10:40:48.6489012Z [36;1m  echo "BAZEL_REPOSITORY_CACHE=$bazel_repository_cache"[0m
+2026-12-24T10:40:48.6491150Z [36;1m  echo "BAZEL_REPO_CONTENTS_CACHE=$bazel_repo_contents_cache"[0m
+2026-12-24T10:40:48.6491774Z [36;1m  echo "CARGO_TARGET_DIR=$cargo_target_dir"[0m
+2026-12-24T10:40:48.6492061Z [36;1m  echo "TEMP=$tmp"[0m
+2026-12-24T10:40:48.6492282Z [36;1m  echo "TMP=$tmp"[0m
+2026-12-24T10:40:48.6492487Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-24T10:40:48.6508406Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:48.6508782Z env:
+2026-12-24T10:40:48.6508943Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:48.6509123Z ##[endgroup]
+2026-12-24T10:40:48.7316875Z ##[end-action id=__self.configure_ci_build_paths;outcome=success;conclusion=success;duration_ms=97]
+2026-12-24T10:40:48.7321683Z ##[start-action display=Prefer the Git CLI for Cargo git dependencies;id=__self.__run_4]
+2026-12-24T10:40:48.7459620Z ##[group]Run echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
+2026-12-24T10:40:48.7460052Z [36;1mecho "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"[0m
+2026-12-24T10:40:48.7476537Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:48.7476948Z env:
+2026-12-24T10:40:48.7477115Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:48.7477370Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:48.7477678Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:48.7477878Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:48.7478139Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:48.7478560Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:48.7478951Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:48.7479172Z   TEMP: D:/tmp
+2026-12-24T10:40:48.7479338Z   TMP: D:/tmp
+2026-12-24T10:40:48.7479498Z ##[endgroup]
+2026-12-24T10:40:48.7892602Z ##[end-action id=__self.__run_4;outcome=success;conclusion=success;duration_ms=57]
+2026-12-24T10:40:48.7895009Z ##[start-action display=Install DotSlash;id=__self.__facebook_install-dotslash]
+2026-12-24T10:40:48.8075751Z ##[group]Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+2026-12-24T10:40:48.8076157Z env:
+2026-12-24T10:40:48.8076320Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:48.8076574Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:48.8076881Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:48.8077088Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:48.8077350Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:48.8077775Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:48.8078174Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:48.8078394Z   TEMP: D:/tmp
+2026-12-24T10:40:48.8078560Z   TMP: D:/tmp
+2026-12-24T10:40:48.8078736Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:48.8078965Z ##[endgroup]
+2026-12-24T10:40:48.8117222Z ##[start-action display=Run echo platform=windows >> $GITHUB_OUTPUT;id=__self.__facebook_install-dotslash.configure]
+2026-12-24T10:40:48.8251451Z ##[group]Run echo platform=windows >> $GITHUB_OUTPUT
+2026-12-24T10:40:48.8251837Z [36;1mecho platform=windows >> $GITHUB_OUTPUT[0m
+2026-12-24T10:40:48.8255394Z [36;1mecho version=$(curl https://api.github.com/repos/facebook/dotslash/releases/latest --header "authorization: ***" --location --silent --show-error --fail --retry 5 | sed -n 's/^ *"tag_name": *"\(.*\)",$/\1/p') >> $GITHUB_OUTPUT[0m
+2026-12-24T10:40:48.8271383Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:48.8271775Z env:
+2026-12-24T10:40:48.8271937Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:48.8272197Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:48.8272504Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:48.8272711Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:48.8272967Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:48.8273389Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:48.8274471Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:48.8274878Z   TEMP: D:/tmp
+2026-12-24T10:40:48.8275051Z   TMP: D:/tmp
+2026-12-24T10:40:48.8275235Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:48.8275465Z ##[endgroup]
+2026-12-24T10:40:49.4069856Z ##[end-action id=__self.__facebook_install-dotslash.configure;outcome=success;conclusion=success;duration_ms=595]
+2026-12-24T10:40:49.4076002Z ##[start-action display=Run mkdir -p "D:\a\_temp/install-dotslash/bin";id=__self.__facebook_install-dotslash.__run]
+2026-12-24T10:40:49.4228946Z ##[group]Run mkdir -p "D:\a\_temp/install-dotslash/bin"
+2026-12-24T10:40:49.4229306Z [36;1mmkdir -p "D:\a\_temp/install-dotslash/bin"[0m
+2026-12-24T10:40:49.4244980Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:49.4245374Z env:
+2026-12-24T10:40:49.4245535Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:49.4245793Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:49.4246103Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:49.4246319Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:49.4246580Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:49.4247001Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:49.4247396Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:49.4247611Z   TEMP: D:/tmp
+2026-12-24T10:40:49.4247771Z   TMP: D:/tmp
+2026-12-24T10:40:49.4247951Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:49.4248172Z ##[endgroup]
+2026-12-24T10:40:49.4879516Z ##[end-action id=__self.__facebook_install-dotslash.__run;outcome=success;conclusion=success;duration_ms=80]
+2026-12-24T10:40:49.4885124Z ##[start-action display=Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-windows.v0.5.9.tar.gz \;id=__self.__facebook_install-dotslash.__run_2]
+2026-12-24T10:40:49.5029131Z ##[group]Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-windows.v0.5.9.tar.gz \
+2026-12-24T10:40:49.5029942Z [36;1mcurl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-windows.v0.5.9.tar.gz \[0m
+2026-12-24T10:40:49.5033168Z [36;1m--header "authorization: ***" \[0m
+2026-12-24T10:40:49.5033517Z [36;1m--output "D:\a\_temp/install-dotslash/dotslash.tar.gz" \[0m
+2026-12-24T10:40:49.5033904Z [36;1m--location --silent --show-error --fail --retry 5[0m
+2026-12-24T10:40:49.5050026Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:49.5050404Z env:
+2026-12-24T10:40:49.5050566Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:49.5050825Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:49.5051136Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:49.5051342Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:49.5051599Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:49.5052022Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:49.5052427Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:49.5052662Z   TEMP: D:/tmp
+2026-12-24T10:40:49.5052828Z   TMP: D:/tmp
+2026-12-24T10:40:49.5053008Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:49.5053236Z ##[endgroup]
+2026-12-24T10:40:49.9222779Z ##[end-action id=__self.__facebook_install-dotslash.__run_2;outcome=success;conclusion=success;duration_ms=433]
+2026-12-24T10:40:49.9228346Z ##[start-action display=Run tar xvf "D:\a\_temp/install-dotslash/dotslash.tar.gz" -C "D:\a\_temp/install-dotslash/bin/";id=__self.__facebook_install-dotslash.__run_3]
+2026-12-24T10:40:49.9232434Z ##[end-action id=__self.__facebook_install-dotslash.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T10:40:49.9235783Z ##[start-action display=Run tar xvf "D:\a\_temp/install-dotslash/dotslash.tar.gz" -O >"D:\a\_temp/install-dotslash/bin/dotslash.exe" --force-local;id=__self.__facebook_install-dotslash.__run_4]
+2026-12-24T10:40:49.9377215Z ##[group]Run tar xvf "D:\a\_temp/install-dotslash/dotslash.tar.gz" -O >"D:\a\_temp/install-dotslash/bin/dotslash.exe" --force-local
+2026-12-24T10:40:49.9378183Z [36;1mtar xvf "D:\a\_temp/install-dotslash/dotslash.tar.gz" -O >"D:\a\_temp/install-dotslash/bin/dotslash.exe" --force-local[0m
+2026-12-24T10:40:49.9394036Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:49.9394424Z env:
+2026-12-24T10:40:49.9394582Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:49.9394844Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:49.9395154Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:49.9395357Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:49.9395620Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:49.9396042Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:49.9396435Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:49.9396657Z   TEMP: D:/tmp
+2026-12-24T10:40:49.9396822Z   TMP: D:/tmp
+2026-12-24T10:40:49.9397004Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:49.9397235Z ##[endgroup]
+2026-12-24T10:40:50.0607457Z dotslash.exe
+2026-12-24T10:40:50.0760651Z ##[end-action id=__self.__facebook_install-dotslash.__run_4;outcome=success;conclusion=success;duration_ms=152]
+2026-12-24T10:40:50.0764534Z ##[start-action display=Run echo "D:\a\_temp/install-dotslash/bin" >> $GITHUB_PATH;id=__self.__facebook_install-dotslash.__run_5]
+2026-12-24T10:40:50.0937712Z ##[group]Run echo "D:\a\_temp/install-dotslash/bin" >> $GITHUB_PATH
+2026-12-24T10:40:50.0938435Z [36;1mecho "D:\a\_temp/install-dotslash/bin" >> $GITHUB_PATH[0m
+2026-12-24T10:40:50.0965562Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:50.0966227Z env:
+2026-12-24T10:40:50.0966494Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:50.0966929Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:50.0967452Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:50.0967808Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:50.0968281Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:50.0969069Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:50.0969808Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:50.0970194Z   TEMP: D:/tmp
+2026-12-24T10:40:50.0970475Z   TMP: D:/tmp
+2026-12-24T10:40:50.0970773Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:50.0971157Z ##[endgroup]
+2026-12-24T10:40:50.1420763Z ##[end-action id=__self.__facebook_install-dotslash.__run_5;outcome=success;conclusion=success;duration_ms=65]
+2026-12-24T10:40:50.1423271Z ##[start-action display=Run dotslash --version;id=__self.__facebook_install-dotslash.__run_6]
+2026-12-24T10:40:50.1557937Z ##[group]Run dotslash --version
+2026-12-24T10:40:50.1558185Z [36;1mdotslash --version[0m
+2026-12-24T10:40:50.1576133Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:50.1576511Z env:
+2026-12-24T10:40:50.1576696Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:50.1576973Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:50.1577294Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:50.1577501Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:50.1577754Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:50.1578188Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:50.1578591Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:50.1578810Z   TEMP: D:/tmp
+2026-12-24T10:40:50.1578991Z   TMP: D:/tmp
+2026-12-24T10:40:50.1579166Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:50.1579390Z ##[endgroup]
+2026-12-24T10:40:50.2219133Z DotSlash 0.5.9
+2026-12-24T10:40:50.2322280Z ##[end-action id=__self.__facebook_install-dotslash.__run_6;outcome=success;conclusion=success;duration_ms=89]
+2026-12-24T10:40:50.2335754Z ##[end-action id=__self.__facebook_install-dotslash;outcome=success;conclusion=success;duration_ms=1444]
+2026-12-24T10:40:50.2338216Z ##[start-action display=Install just;id=__self.__taiki-e_install-action]
+2026-12-24T10:40:50.2528200Z ##[group]Run taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457
+2026-12-24T10:40:50.2528615Z with:
+2026-12-24T10:40:50.2528782Z   tool: just@1.51.0
+2026-12-24T10:40:50.2528969Z   checksum: true
+2026-12-24T10:40:50.2529157Z   fallback: cargo-binstall
+2026-12-24T10:40:50.2529364Z env:
+2026-12-24T10:40:50.2529535Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:50.2529796Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:50.2530131Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:50.2530356Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:50.2530633Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:50.2531100Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:50.2531541Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:50.2531780Z   TEMP: D:/tmp
+2026-12-24T10:40:50.2531953Z   TMP: D:/tmp
+2026-12-24T10:40:50.2532159Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:50.2532417Z ##[endgroup]
+2026-12-24T10:40:50.2555515Z ##[start-action display=Run bail() {;id=__self.__taiki-e_install-action.__run]
+2026-12-24T10:40:50.2558974Z ##[end-action id=__self.__taiki-e_install-action.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T10:40:50.2562902Z ##[start-action display=Run Set-StrictMode -Version Latest;id=__self.__taiki-e_install-action.__run_2]
+2026-12-24T10:40:50.2702335Z ##[group]Run Set-StrictMode -Version Latest
+2026-12-24T10:40:50.2702911Z [36;1mSet-StrictMode -Version Latest[0m
+2026-12-24T10:40:50.2703299Z [36;1m$remove_env = @('ENV','BASH_ENV','CDPATH','SHELLOPTS','BASHOPTS','BASH_FUNC_*')[0m
+2026-12-24T10:40:50.2703699Z [36;1mforeach ($name in $remove_env) {[0m
+2026-12-24T10:40:50.2704066Z [36;1m  if (Test-Path "Env:$name") { Remove-Item "Env:\$name" }[0m
+2026-12-24T10:40:50.2704372Z [36;1m}[0m
+2026-12-24T10:40:50.2704543Z [36;1mfor ($i=1; $i -le 10; $i++) {[0m
+2026-12-24T10:40:50.2704836Z [36;1m  $prev_err_action = $ErrorActionPreference[0m
+2026-12-24T10:40:50.2705156Z [36;1m  $ErrorActionPreference = "Continue"[0m
+2026-12-24T10:40:50.2705500Z [36;1m  & bash --noprofile --norc "$env:GITHUB_ACTION_PATH\main.sh"[0m
+2026-12-24T10:40:50.2705833Z [36;1m  $code = $LASTEXITCODE[0m
+2026-12-24T10:40:50.2706102Z [36;1m  $ErrorActionPreference = "$prev_err_action"[0m
+2026-12-24T10:40:50.2706486Z [36;1m  if (Test-Path "$env:USERPROFILE\.install-action\init") {[0m
+2026-12-24T10:40:50.2706895Z [36;1m    # If bash started successfully, main.sh creates init file.[0m
+2026-12-24T10:40:50.2707299Z [36;1m    Remove-Item "$env:USERPROFILE\.install-action\init" -Force[0m
+2026-12-24T10:40:50.2707620Z [36;1m    exit $code[0m
+2026-12-24T10:40:50.2707805Z [36;1m  }[0m
+2026-12-24T10:40:50.2707969Z [36;1m  if ($i -lt 10) {[0m
+2026-12-24T10:40:50.2708658Z [36;1m    Write-Output "::warning::install-action: installation failed due to bash startup failure (<https://github.com/actions/partner-runner-images/issues/169>); retrying..."[0m
+2026-12-24T10:40:50.2709383Z [36;1m  }[0m
+2026-12-24T10:40:50.2709537Z [36;1m}[0m
+2026-12-24T10:40:50.2710250Z [36;1mWrite-Output "::error::install-action: installation failed due to bash startup failure (<https://github.com/actions/partner-runner-images/issues/169>); this maybe resolved by re-running job"[0m
+2026-12-24T10:40:50.2711017Z [36;1mexit 1[0m
+2026-12-24T10:40:50.2782656Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T10:40:50.2782983Z env:
+2026-12-24T10:40:50.2783154Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:50.2783425Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:50.2783735Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:50.2783946Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:50.2784202Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:50.2784641Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:50.2785788Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:50.2786187Z   TEMP: D:/tmp
+2026-12-24T10:40:50.2786355Z   TMP: D:/tmp
+2026-12-24T10:40:50.2786531Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:50.2786769Z   INPUT_TOOL: just@1.51.0
+2026-12-24T10:40:50.2786963Z   INPUT_CHECKSUM: true
+2026-12-24T10:40:50.2787155Z   INPUT_FALLBACK: cargo-binstall
+2026-12-24T10:40:50.2789812Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-24T10:40:50.2790040Z   ACTION_USER_AGENT:  ()
+2026-12-24T10:40:50.2790231Z   RUNNER_OS: Windows
+2026-12-24T10:40:50.2790499Z   RUNNER_ARCH: X64
+2026-12-24T10:40:50.2790684Z ##[endgroup]
+2026-12-24T10:40:50.7085656Z info: host platform: x86_64_windows
+2026-12-24T10:40:50.7819445Z info: cargo is located at /c/Users/runneradmin/.cargo/bin/cargo
+2026-12-24T10:40:51.3759958Z info: installing just@1.51.0
+2026-12-24T10:40:51.8176865Z info: downloading https://github.com/casey/just/releases/download/1.51.0/just-1.51.0-x86_64-pc-windows-msvc.zip
+2026-12-24T10:40:52.0785698Z info: verifying sha256 checksum for just-1.51.0-x86_64-pc-windows-msvc.zip
+2026-12-24T10:40:52.5841171Z info: just installed at /c/Users/runneradmin/.cargo/bin/just.exe
+2026-12-24T10:40:52.5940173Z + just --version
+2026-12-24T10:40:52.6170984Z just 1.51.0
+2026-12-24T10:40:52.6218358Z 
+2026-12-24T10:40:52.6980689Z ##[end-action id=__self.__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=2441]
+2026-12-24T10:40:52.6987664Z ##[end-action id=__self.__taiki-e_install-action;outcome=success;conclusion=success;duration_ms=2464]
+2026-12-24T10:40:52.6990046Z ##[start-action display=Make DotSlash available in PATH (Unix);id=__self.__run_5]
+2026-12-24T10:40:52.6994095Z ##[end-action id=__self.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T10:40:52.6995931Z ##[start-action display=Make DotSlash available in PATH (Windows);id=__self.__run_6]
+2026-12-24T10:40:52.7134558Z ##[group]Run Copy-Item (Get-Command dotslash).Source -Destination "$env:LOCALAPPDATA\Microsoft\WindowsApps\dotslash.exe"
+2026-12-24T10:40:52.7135397Z [36;1mCopy-Item (Get-Command dotslash).Source -Destination "$env:LOCALAPPDATA\Microsoft\WindowsApps\dotslash.exe"[0m
+2026-12-24T10:40:52.7206719Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T10:40:52.7207058Z env:
+2026-12-24T10:40:52.7207227Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:52.7207498Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:52.7207814Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:52.7208031Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:52.7208298Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:52.7208738Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:52.7209142Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:52.7209379Z   TEMP: D:/tmp
+2026-12-24T10:40:52.7209547Z   TMP: D:/tmp
+2026-12-24T10:40:52.7209729Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:52.7209954Z ##[endgroup]
+2026-12-24T10:40:53.1170358Z ##[end-action id=__self.__run_6;outcome=success;conclusion=success;duration_ms=417]
+2026-12-24T10:40:53.1174085Z ##[start-action display=Enable Git long paths (Windows);id=__self.__run_7]
+2026-12-24T10:40:53.1345587Z ##[group]Run git config --global core.longpaths true
+2026-12-24T10:40:53.1346189Z [36;1mgit config --global core.longpaths true[0m
+2026-12-24T10:40:53.1428892Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T10:40:53.1429241Z env:
+2026-12-24T10:40:53.1429406Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:53.1429676Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:53.1429990Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:53.1430205Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:53.1430480Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:53.1430919Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:53.1431324Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:53.1431735Z   TEMP: D:/tmp
+2026-12-24T10:40:53.1432056Z   TMP: D:/tmp
+2026-12-24T10:40:53.1432234Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:53.1432469Z ##[endgroup]
+2026-12-24T10:40:53.5685553Z ##[end-action id=__self.__run_7;outcome=success;conclusion=success;duration_ms=451]
+2026-12-24T10:40:53.5982665Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-24T10:40:53.5983121Z with:
+2026-12-24T10:40:53.5983288Z env:
+2026-12-24T10:40:53.5983443Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:53.5983704Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:53.5984019Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:53.5984233Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:53.5984491Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:53.5984927Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:53.5985348Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:53.5985577Z   TEMP: D:/tmp
+2026-12-24T10:40:53.5985766Z   TMP: D:/tmp
+2026-12-24T10:40:53.5985945Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:53.5986171Z ##[endgroup]
+2026-12-24T10:40:53.5995213Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-24T10:40:53.6133837Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-24T10:40:53.6134166Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-24T10:40:53.6134688Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-24T10:40:53.6135241Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-24T10:40:53.6135522Z [36;1m  exit 1[0m
+2026-12-24T10:40:53.6135832Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-24T10:40:53.6136234Z [36;1m  if [[ Windows == macOS ]]; then[0m
+2026-12-24T10:40:53.6149373Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-24T10:40:53.6150349Z [36;1m  else[0m
+2026-12-24T10:40:53.6151242Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-24T10:40:53.6152014Z [36;1m  fi[0m
+2026-12-24T10:40:53.6152483Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-24T10:40:53.6153289Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-24T10:40:53.6154040Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-24T10:40:53.6154907Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-24T10:40:53.6155722Z [36;1melse[0m
+2026-12-24T10:40:53.6156003Z [36;1m  delimiter=EOF[0m
+2026-12-24T10:40:53.6156471Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-24T10:40:53.6157314Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-24T10:40:53.6157993Z [36;1mfi[0m
+2026-12-24T10:40:53.6174358Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:53.6174757Z env:
+2026-12-24T10:40:53.6174926Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:53.6175197Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:53.6175511Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:53.6175722Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:53.6175993Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:53.6176425Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:53.6176827Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:53.6177062Z   TEMP: D:/tmp
+2026-12-24T10:40:53.6177227Z   TMP: D:/tmp
+2026-12-24T10:40:53.6177398Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:53.6177620Z   toolchain: 1.96.0
+2026-12-24T10:40:53.6177977Z ##[endgroup]
+2026-12-24T10:40:53.6615224Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=61]
+2026-12-24T10:40:53.6617599Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-24T10:40:53.6755289Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV
+2026-12-24T10:40:53.6755878Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV[0m
+2026-12-24T10:40:53.6773046Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:53.6773446Z env:
+2026-12-24T10:40:53.6773605Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:53.6773860Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:53.6774163Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:53.6774378Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:53.6774653Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:53.6775086Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:53.6775503Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:53.6775721Z   TEMP: D:/tmp
+2026-12-24T10:40:53.6775888Z   TMP: D:/tmp
+2026-12-24T10:40:53.6776067Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:53.6776293Z ##[endgroup]
+2026-12-24T10:40:53.7215711Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=59]
+2026-12-24T10:40:53.7218437Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-24T10:40:53.7223178Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T10:40:53.7225333Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-24T10:40:53.7364350Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-24T10:40:53.7364714Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-24T10:40:53.7365480Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://win.rustup.rs/x86_64 --output 'D:\a\_temp\rustup-init.exe'[0m
+2026-12-24T10:40:53.7366375Z [36;1m  'D:\a\_temp\rustup-init.exe' --default-toolchain none --no-modify-path -y[0m
+2026-12-24T10:40:53.7366795Z [36;1m  echo "$CARGO_HOME\bin" >> $GITHUB_PATH[0m
+2026-12-24T10:40:53.7367053Z [36;1mfi[0m
+2026-12-24T10:40:53.7382981Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:53.7383381Z env:
+2026-12-24T10:40:53.7383546Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:53.7383813Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:53.7384119Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:53.7384320Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:53.7384574Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:53.7384997Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:53.7385404Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:53.7385623Z   TEMP: D:/tmp
+2026-12-24T10:40:53.7385792Z   TMP: D:/tmp
+2026-12-24T10:40:53.7385965Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:53.7386226Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:40:53.7386482Z ##[endgroup]
+2026-12-24T10:40:53.7934427Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=success;conclusion=success;duration_ms=70]
+2026-12-24T10:40:53.7939172Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-24T10:40:53.8089265Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-24T10:40:53.8089930Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-24T10:40:53.8090346Z [36;1mflags=()[0m
+2026-12-24T10:40:53.8090592Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-24T10:40:53.8091139Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-24T10:40:53.8091618Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-24T10:40:53.8092024Z [36;1mlog=$(mktemp)[0m
+2026-12-24T10:40:53.8093505Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-24T10:40:53.8093786Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-24T10:40:53.8094353Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-24T10:40:53.8094973Z [36;1m    break[0m
+2026-12-24T10:40:53.8095151Z [36;1m  else[0m
+2026-12-24T10:40:53.8095320Z [36;1m    status=$?[0m
+2026-12-24T10:40:53.8095506Z [36;1m  fi[0m
+2026-12-24T10:40:53.8095771Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-24T10:40:53.8096314Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-24T10:40:53.8096770Z [36;1m    exit "$status"[0m
+2026-12-24T10:40:53.8096971Z [36;1m  fi[0m
+2026-12-24T10:40:53.8097364Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-24T10:40:53.8098014Z [36;1m  sleep 30[0m
+2026-12-24T10:40:53.8098199Z [36;1mdone[0m
+2026-12-24T10:40:53.8114240Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:40:53.8114639Z env:
+2026-12-24T10:40:53.8114804Z   CI_BUILD_ROOT: D:
+2026-12-24T10:40:53.8115144Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:40:53.8115705Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:40:53.8115927Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:40:53.8116184Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:40:53.8116606Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:40:53.8117009Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:40:53.8117232Z   TEMP: D:/tmp
+2026-12-24T10:40:53.8117412Z   TMP: D:/tmp
+2026-12-24T10:40:53.8117586Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:40:53.8118037Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:40:53.8118282Z   toolchain: 1.96.0
+2026-12-24T10:40:53.8118459Z   targets: 
+2026-12-24T10:40:53.8118611Z   components: 
+2026-12-24T10:40:53.8118793Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-24T10:40:53.8119004Z ##[endgroup]
+2026-12-24T10:40:54.4460989Z info: syncing channel updates for 1.96.0-x86_64-pc-windows-msvc
+2026-12-24T10:40:54.9202341Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-24T10:40:54.9360444Z info: downloading 3 components
+2026-12-24T10:41:03.3170162Z 
+2026-12-24T10:41:03.3646057Z   1.96.0-x86_64-pc-windows-msvc installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-24T10:41:03.3646937Z 
+2026-12-24T10:41:03.3898596Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=9595]
+2026-12-24T10:41:03.3902415Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-24T10:41:03.4033159Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-24T10:41:03.4033541Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-24T10:41:03.4049456Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:41:03.4049858Z env:
+2026-12-24T10:41:03.4050026Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:03.4050287Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:03.4050602Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:03.4050808Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:03.4051065Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:03.4051497Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:03.4051896Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:03.4052118Z   TEMP: D:/tmp
+2026-12-24T10:41:03.4052285Z   TMP: D:/tmp
+2026-12-24T10:41:03.4052651Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:03.4052902Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:03.4053147Z   toolchain: 1.96.0
+2026-12-24T10:41:03.4053325Z ##[endgroup]
+2026-12-24T10:41:03.4771310Z info: using existing install for 1.96.0-x86_64-pc-windows-msvc
+2026-12-24T10:41:03.4812530Z info: default toolchain set to 1.96.0-x86_64-pc-windows-msvc
+2026-12-24T10:41:03.4812967Z 
+2026-12-24T10:41:03.5016221Z   1.96.0-x86_64-pc-windows-msvc unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-24T10:41:03.5016628Z 
+2026-12-24T10:41:03.5101288Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=119]
+2026-12-24T10:41:03.5104322Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-24T10:41:03.5237106Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-24T10:41:03.5237986Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-24T10:41:03.5238635Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-24T10:41:03.5239138Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-24T10:41:03.5254951Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:41:03.5255347Z env:
+2026-12-24T10:41:03.5255512Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:03.5255771Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:03.5256089Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:03.5256294Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:03.5256549Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:03.5256997Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:03.5257400Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:03.5257636Z   TEMP: D:/tmp
+2026-12-24T10:41:03.5257807Z   TMP: D:/tmp
+2026-12-24T10:41:03.5257986Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:03.5258243Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:03.5258497Z   toolchain: 1.96.0
+2026-12-24T10:41:03.5258679Z ##[endgroup]
+2026-12-24T10:41:04.2269494Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=716]
+2026-12-24T10:41:04.2272181Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-24T10:41:04.2406126Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-24T10:41:04.2406490Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-24T10:41:04.2406790Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-24T10:41:04.2407048Z [36;1mfi[0m
+2026-12-24T10:41:04.2422153Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:41:04.2422561Z env:
+2026-12-24T10:41:04.2422721Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:04.2422982Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:04.2423295Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:04.2423504Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:04.2423779Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:04.2424209Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:04.2424605Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:04.2424823Z   TEMP: D:/tmp
+2026-12-24T10:41:04.2424986Z   TMP: D:/tmp
+2026-12-24T10:41:04.2425162Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:04.2425409Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:04.2425663Z ##[endgroup]
+2026-12-24T10:41:04.2842403Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=56]
+2026-12-24T10:41:04.2844700Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-24T10:41:04.2976288Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-24T10:41:04.2976668Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-24T10:41:04.2976978Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-24T10:41:04.2977462Z [36;1mfi[0m
+2026-12-24T10:41:04.2992765Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:41:04.2993151Z env:
+2026-12-24T10:41:04.2993431Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:04.2994092Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:04.2994414Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:04.2994621Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:04.2994877Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:04.2995309Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:04.2995704Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:04.2995942Z   TEMP: D:/tmp
+2026-12-24T10:41:04.2996127Z   TMP: D:/tmp
+2026-12-24T10:41:04.2996311Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:04.2996556Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:04.2996804Z   CARGO_INCREMENTAL: 0
+2026-12-24T10:41:04.2997016Z ##[endgroup]
+2026-12-24T10:41:04.3406631Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=56]
+2026-12-24T10:41:04.3410064Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-24T10:41:04.3541651Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-24T10:41:04.3542138Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-24T10:41:04.3542773Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-24T10:41:04.3543509Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-24T10:41:04.3544058Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-24T10:41:04.3544538Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-24T10:41:04.3545057Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-24T10:41:04.3545573Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-24T10:41:04.3546015Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-24T10:41:04.3546350Z [36;1m  fi[0m
+2026-12-24T10:41:04.3546516Z [36;1mfi[0m
+2026-12-24T10:41:04.3561962Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:41:04.3562360Z env:
+2026-12-24T10:41:04.3562523Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:04.3562790Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:04.3563101Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:04.3563323Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:04.3563582Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:04.3564016Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:04.3564429Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:04.3564655Z   TEMP: D:/tmp
+2026-12-24T10:41:04.3564815Z   TMP: D:/tmp
+2026-12-24T10:41:04.3564987Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:04.3565235Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:04.3565480Z   CARGO_INCREMENTAL: 0
+2026-12-24T10:41:04.3565667Z   CARGO_TERM_COLOR: always
+2026-12-24T10:41:04.3565860Z   toolchain: 1.96.0
+2026-12-24T10:41:04.3566033Z ##[endgroup]
+2026-12-24T10:41:04.5597219Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=218]
+2026-12-24T10:41:04.5600682Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-24T10:41:04.5743706Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-24T10:41:04.5744422Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-24T10:41:04.5745723Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-24T10:41:04.5746238Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-24T10:41:04.5746527Z [36;1mfi[0m
+2026-12-24T10:41:04.5762404Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:41:04.5762798Z env:
+2026-12-24T10:41:04.5762959Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:04.5763231Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:04.5763557Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:04.5763772Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:04.5764036Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:04.5764479Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:04.5764890Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:04.5765123Z   TEMP: D:/tmp
+2026-12-24T10:41:04.5765285Z   TMP: D:/tmp
+2026-12-24T10:41:04.5765474Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:04.5765720Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:04.5765964Z   CARGO_INCREMENTAL: 0
+2026-12-24T10:41:04.5766155Z   CARGO_TERM_COLOR: always
+2026-12-24T10:41:04.5766347Z   toolchain: 1.96.0
+2026-12-24T10:41:04.5766522Z ##[endgroup]
+2026-12-24T10:41:04.6866646Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=126]
+2026-12-24T10:41:04.6871286Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-24T10:41:04.7002678Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-24T10:41:04.7003015Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-24T10:41:04.7018551Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:41:04.7018944Z env:
+2026-12-24T10:41:04.7019108Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:04.7019370Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:04.7019701Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:04.7019918Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:04.7020180Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:04.7020607Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:04.7021007Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:04.7021228Z   TEMP: D:/tmp
+2026-12-24T10:41:04.7021392Z   TMP: D:/tmp
+2026-12-24T10:41:04.7021563Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:04.7021807Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:04.7022049Z   CARGO_INCREMENTAL: 0
+2026-12-24T10:41:04.7022238Z   CARGO_TERM_COLOR: always
+2026-12-24T10:41:04.7022431Z   toolchain: 1.96.0
+2026-12-24T10:41:04.7022613Z ##[endgroup]
+2026-12-24T10:41:04.7891769Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-24T10:41:04.7892289Z binary: rustc
+2026-12-24T10:41:04.7892642Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-24T10:41:04.7892982Z commit-date: 2026-05-25
+2026-12-24T10:41:04.7893198Z host: x86_64-pc-windows-msvc
+2026-12-24T10:41:04.7893406Z release: 1.96.0
+2026-12-24T10:41:04.7894790Z LLVM version: 22.1.2
+2026-12-24T10:41:04.8023186Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=115]
+2026-12-24T10:41:04.8221594Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-24T10:41:04.8222058Z with:
+2026-12-24T10:41:04.8222246Z   tool: nextest@0.9.103
+2026-12-24T10:41:04.8222445Z   checksum: true
+2026-12-24T10:41:04.8222626Z   fallback: cargo-binstall
+2026-12-24T10:41:04.8222826Z env:
+2026-12-24T10:41:04.8222983Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:04.8223237Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:04.8224298Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:04.8224516Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:04.8224773Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:04.8225199Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:04.8225609Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:04.8225830Z   TEMP: D:/tmp
+2026-12-24T10:41:04.8225991Z   TMP: D:/tmp
+2026-12-24T10:41:04.8226165Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:04.8226439Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:04.8226685Z   CARGO_INCREMENTAL: 0
+2026-12-24T10:41:04.8226877Z   CARGO_TERM_COLOR: always
+2026-12-24T10:41:04.8227070Z ##[endgroup]
+2026-12-24T10:41:04.8230805Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2026-12-24T10:41:04.8234056Z ##[end-action id=__taiki-e_install-action.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T10:41:04.8236840Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2026-12-24T10:41:04.8371169Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-24T10:41:04.8371633Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-24T10:41:04.8387567Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:41:04.8387956Z env:
+2026-12-24T10:41:04.8388120Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:04.8388382Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:04.8388694Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:04.8388905Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:04.8389173Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:04.8389601Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:04.8390005Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:04.8390242Z   TEMP: D:/tmp
+2026-12-24T10:41:04.8390410Z   TMP: D:/tmp
+2026-12-24T10:41:04.8390586Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:04.8390835Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:04.8391081Z   CARGO_INCREMENTAL: 0
+2026-12-24T10:41:04.8391270Z   CARGO_TERM_COLOR: always
+2026-12-24T10:41:04.8391478Z   INPUT_TOOL: nextest@0.9.103
+2026-12-24T10:41:04.8391683Z   INPUT_CHECKSUM: true
+2026-12-24T10:41:04.8391887Z   INPUT_FALLBACK: cargo-binstall
+2026-12-24T10:41:04.8394557Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-24T10:41:04.8394931Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-24T10:41:04.8395322Z ##[endgroup]
+2026-12-24T10:41:04.9965853Z info: host platform: x86_64_windows
+2026-12-24T10:41:05.0246343Z info: cargo is located at /c/Users/runneradmin/.cargo/bin/cargo
+2026-12-24T10:41:05.4226369Z info: installing cargo-nextest@0.9.103
+2026-12-24T10:41:05.8282989Z info: downloading https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.103/cargo-nextest-0.9.103-x86_64-pc-windows-msvc.tar.gz
+2026-12-24T10:41:06.1290762Z info: verifying sha256 checksum for cargo-nextest-0.9.103-x86_64-pc-windows-msvc.tar.gz
+2026-12-24T10:41:06.5043100Z info: cargo-nextest installed at /c/Users/runneradmin/.cargo/bin/cargo-nextest.exe
+2026-12-24T10:41:06.5126058Z + cargo-nextest nextest --version
+2026-12-24T10:41:06.5405220Z cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)
+2026-12-24T10:41:06.5405723Z release: 0.9.103
+2026-12-24T10:41:06.5408569Z commit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0
+2026-12-24T10:41:06.5408982Z commit-date: 2025-08-25
+2026-12-24T10:41:06.5409216Z host: x86_64-pc-windows-msvc
+2026-12-24T10:41:06.5434101Z 
+2026-12-24T10:41:06.5496276Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=1725]
+2026-12-24T10:41:06.5646038Z ##[group]Run just test --locked -p codex-hepta-paths
+2026-12-24T10:41:06.5646520Z [36;1mjust test --locked -p codex-hepta-paths[0m
+2026-12-24T10:41:06.5726251Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T10:41:06.5726599Z env:
+2026-12-24T10:41:06.5726763Z   CI_BUILD_ROOT: D:
+2026-12-24T10:41:06.5727027Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:41:06.5727333Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:41:06.5727544Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:41:06.5727802Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:41:06.5728230Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:41:06.5728696Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:41:06.5729150Z   TEMP: D:/tmp
+2026-12-24T10:41:06.5729338Z   TMP: D:/tmp
+2026-12-24T10:41:06.5729516Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:41:06.5729799Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:41:06.5730044Z   CARGO_INCREMENTAL: 0
+2026-12-24T10:41:06.5730233Z   CARGO_TERM_COLOR: always
+2026-12-24T10:41:06.5730436Z ##[endgroup]
+2026-12-24T10:41:06.8728361Z $env:RUST_MIN_STACK = "8388608"; $env:NEXTEST_PROFILE = "local"; python ../scripts/run-nextest.py @($args | Select-Object -Skip 1)
+2026-12-24T10:41:07.8433138Z info: syncing channel updates for 1.96.0-x86_64-pc-windows-msvc
+2026-12-24T10:41:08.3013942Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-24T10:41:08.3298407Z info: downloading 3 components
+2026-12-24T10:41:14.6684384Z [33;1mwarning[0m: in config file .config/nextest.toml, ignoring unknown configuration keys:  profile.local.inherits
+2026-12-24T10:41:14.9968626Z [1m[92m    Updating[0m git repository `https://github.com/openai-oss-forks/crossterm`
+2026-12-24T10:41:16.3084063Z From https://github.com/openai-oss-forks/crossterm
+2026-12-24T10:41:16.3084738Z  * [new ref]         45fecb9508105988f42fe6ff0441783ed3717f92 -> refs/commit/45fecb9508105988f42fe6ff0441783ed3717f92
+2026-12-24T10:41:16.5457568Z [1m[92m    Updating[0m git repository `https://github.com/openai-oss-forks/tokio-tungstenite`
+2026-12-24T10:41:16.8475135Z From https://github.com/openai-oss-forks/tokio-tungstenite
+2026-12-24T10:41:16.8475814Z  * [new ref]         0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186 -> refs/commit/0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186
+2026-12-24T10:41:16.9599701Z [1m[92m    Updating[0m git repository `https://github.com/openai-oss-forks/tungstenite-rs`
+2026-12-24T10:41:17.4055991Z From https://github.com/openai-oss-forks/tungstenite-rs
+2026-12-24T10:41:17.4056677Z  * [new ref]         4fffad30fe373adbdcffab9545e9e9bf4f2fc19f -> refs/commit/4fffad30fe373adbdcffab9545e9e9bf4f2fc19f
+2026-12-24T10:41:18.7983171Z [1m[92m    Updating[0m crates.io index
+2026-12-24T10:41:18.8009243Z [1m[92m    Updating[0m git repository `https://github.com/dzbarsky/rules_rust`
+2026-12-24T10:41:21.6719486Z From https://github.com/dzbarsky/rules_rust
+2026-12-24T10:41:21.6720182Z  * [new ref]             b56cbaa8465e74127f1ea216f813cd377295ad81 -> refs/commit/b56cbaa8465e74127f1ea216f813cd377295ad81
+2026-12-24T10:41:27.7337568Z [1m[92m    Updating[0m git repository `https://github.com/helix-editor/nucleo.git`
+2026-12-24T10:41:28.0590043Z From https://github.com/helix-editor/nucleo
+2026-12-24T10:41:28.0590723Z  * [new ref]         4253de9faabb4e5c6d81d946a5e35a90f87347ee -> refs/commit/4253de9faabb4e5c6d81d946a5e35a90f87347ee
+2026-12-24T10:41:31.2030819Z [1m[92m Downloading[0m crates ...
+2026-12-24T10:41:31.2926495Z [1m[92m  Downloaded[0m crypto-common v0.2.2
+2026-12-24T10:41:31.3036578Z [1m[92m  Downloaded[0m const-oid v0.10.2
+2026-12-24T10:41:31.3226858Z [1m[92m  Downloaded[0m sha2-asm v0.6.4
+2026-12-24T10:41:31.3387147Z [1m[92m  Downloaded[0m windows-targets v0.52.6
+2026-12-24T10:41:31.3509540Z [1m[92m  Downloaded[0m zmij v1.0.19
+2026-12-24T10:41:31.3659492Z [1m[92m  Downloaded[0m winapi-util v0.1.11
+2026-12-24T10:41:31.3797060Z [1m[92m  Downloaded[0m thiserror-impl v2.0.21
+2026-12-24T10:41:31.3955490Z [1m[92m  Downloaded[0m ts-rs v11.1.0
+2026-12-24T10:41:31.4603269Z [1m[92m  Downloaded[0m yansi v1.0.1
+2026-12-24T10:41:31.4963847Z [1m[92m  Downloaded[0m serde v1.0.229
+2026-12-24T10:41:31.6762592Z [1m[92m  Downloaded[0m memchr v2.8.1
+2026-12-24T10:41:31.7178233Z [1m[92m  Downloaded[0m syn v3.0.3
+2026-12-24T10:41:31.7943175Z [1m[92m  Downloaded[0m serde_json v1.0.157
+2026-12-24T10:41:31.8579656Z [1m[92m  Downloaded[0m pretty_assertions v1.4.1
+2026-12-24T10:41:31.8710711Z [1m[92m  Downloaded[0m der v0.8.2
+2026-12-24T10:41:31.9262428Z [1m[92m  Downloaded[0m typenum v1.20.0
+2026-12-24T10:41:31.9477923Z [1m[92m  Downloaded[0m serde_derive v1.0.229
+2026-12-24T10:41:31.9973530Z [1m[92m  Downloaded[0m proc-macro2 v1.0.106
+2026-12-24T10:41:32.0249875Z [1m[92m  Downloaded[0m ed25519-dalek v3.0.0
+2026-12-24T10:41:32.0490852Z [1m[92m  Downloaded[0m thiserror v2.0.21
+2026-12-24T10:41:32.1204963Z [1m[92m  Downloaded[0m syn v2.0.117
+2026-12-24T10:41:32.1942216Z [1m[92m  Downloaded[0m schemars v0.8.22
+2026-12-24T10:41:32.4747329Z [1m[92m  Downloaded[0m rustix v1.1.6
+2026-12-24T10:41:32.7016273Z [1m[92m  Downloaded[0m once_cell v1.21.4
+2026-12-24T10:41:32.7233561Z [1m[92m  Downloaded[0m hybrid-array v0.4.15
+2026-12-24T10:41:32.7409397Z [1m[92m  Downloaded[0m shlex v1.3.0
+2026-12-24T10:41:32.7508872Z [1m[92m  Downloaded[0m sha2 v0.11.3
+2026-12-24T10:41:32.7846574Z [1m[92m  Downloaded[0m serde_core v1.0.229
+2026-12-24T10:41:32.8059793Z [1m[92m  Downloaded[0m semver v1.0.27
+2026-12-24T10:41:32.8301412Z [1m[92m  Downloaded[0m pkcs8 v0.11.0
+2026-12-24T10:41:33.2144919Z [1m[92m  Downloaded[0m curve25519-dalek v5.1.0
+2026-12-24T10:41:33.2791151Z [1m[92m  Downloaded[0m version_check v0.9.5
+2026-12-24T10:41:33.2901324Z [1m[92m  Downloaded[0m unicode-ident v1.0.22
+2026-12-24T10:41:33.3118285Z [1m[92m  Downloaded[0m ts-rs-macros v11.1.0
+2026-12-24T10:41:33.3273185Z [1m[92m  Downloaded[0m termcolor v1.4.1
+2026-12-24T10:41:33.3368701Z [1m[92m  Downloaded[0m subtle v2.6.1
+2026-12-24T10:41:33.3491581Z [1m[92m  Downloaded[0m spki v0.8.1
+2026-12-24T10:41:33.3907173Z [1m[92m  Downloaded[0m signature v3.0.0
+2026-12-24T10:41:33.4026289Z [1m[92m  Downloaded[0m sha2 v0.10.9
+2026-12-24T10:41:33.4288863Z [1m[92m  Downloaded[0m serde_derive_internals v0.29.1
+2026-12-24T10:41:33.4425138Z [1m[92m  Downloaded[0m quote v1.0.45
+2026-12-24T10:41:33.4665670Z [1m[92m  Downloaded[0m itoa v1.0.17
+2026-12-24T10:41:33.4779941Z [1m[92m  Downloaded[0m getrandom v0.4.3
+2026-12-24T10:41:33.5102734Z [1m[92m  Downloaded[0m fastrand v2.5.0
+2026-12-24T10:41:33.5224907Z [1m[92m  Downloaded[0m bitflags v2.13.2
+2026-12-24T10:41:33.5627130Z [1m[92m  Downloaded[0m base64ct v1.8.3
+2026-12-24T10:41:33.5862797Z [1m[92m  Downloaded[0m windows_x86_64_msvc v0.48.5
+2026-12-24T10:41:33.6065222Z [1m[92m  Downloaded[0m zeroize v1.9.2
+2026-12-24T10:41:33.6220875Z [1m[92m  Downloaded[0m windows-targets v0.48.5
+2026-12-24T10:41:33.6289875Z [1m[92m  Downloaded[0m windows_x86_64_msvc v0.52.6
+2026-12-24T10:41:33.6486237Z [1m[92m  Downloaded[0m schemars_derive v0.8.22
+2026-12-24T10:41:33.6623859Z [1m[92m  Downloaded[0m rustc_version v0.4.1
+2026-12-24T10:41:33.6733739Z [1m[92m  Downloaded[0m option-ext v0.2.0
+2026-12-24T10:41:33.6804255Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.9
+2026-12-24T10:41:33.6972909Z [1m[92m  Downloaded[0m ed25519 v3.0.0
+2026-12-24T10:41:33.7105511Z [1m[92m  Downloaded[0m dirs-sys v0.5.0
+2026-12-24T10:41:33.7199183Z [1m[92m  Downloaded[0m dirs v6.0.0
+2026-12-24T10:41:33.7319516Z [1m[92m  Downloaded[0m digest v0.11.3
+2026-12-24T10:41:33.7600189Z [1m[92m  Downloaded[0m diff v0.1.13
+2026-12-24T10:41:33.7767415Z [1m[92m  Downloaded[0m crypto-common v0.1.7
+2026-12-24T10:41:33.7845912Z [1m[92m  Downloaded[0m cpufeatures v0.3.0
+2026-12-24T10:41:33.7959012Z [1m[92m  Downloaded[0m cfg-if v1.0.4
+2026-12-24T10:41:33.8078683Z [1m[92m  Downloaded[0m block-buffer v0.10.4
+2026-12-24T10:41:33.8175562Z [1m[92m  Downloaded[0m tempfile v3.27.0
+2026-12-24T10:41:33.8368781Z [1m[92m  Downloaded[0m generic-array v0.14.7
+2026-12-24T10:41:33.8493851Z [1m[92m  Downloaded[0m dyn-clone v1.0.20
+2026-12-24T10:41:33.8656337Z [1m[92m  Downloaded[0m dunce v1.0.5
+2026-12-24T10:41:33.8734074Z [1m[92m  Downloaded[0m digest v0.10.7
+2026-12-24T10:41:33.8898985Z [1m[92m  Downloaded[0m curve25519-dalek-derive v0.1.1
+2026-12-24T10:41:33.8980687Z [1m[92m  Downloaded[0m cpufeatures v0.2.17
+2026-12-24T10:41:33.9094461Z [1m[92m  Downloaded[0m cc v1.2.55
+2026-12-24T10:41:33.9297919Z [1m[92m  Downloaded[0m errno v0.3.14
+2026-12-24T10:41:33.9426458Z [1m[92m  Downloaded[0m anyhow v1.0.103
+2026-12-24T10:41:33.9786042Z [1m[92m  Downloaded[0m block-buffer v0.12.0
+2026-12-24T10:41:33.9942543Z [1m[92m  Downloaded[0m windows-sys v0.59.0
+2026-12-24T10:41:34.3194543Z [1m[92m  Downloaded[0m windows-sys v0.52.0
+2026-12-24T10:41:35.1304811Z [1m[92m  Downloaded[0m windows-sys v0.48.0
+2026-12-24T10:41:35.7488015Z [1m[92m   Compiling[0m proc-macro2 v1.0.106
+2026-12-24T10:41:35.7489388Z [1m[92m   Compiling[0m quote v1.0.45
+2026-12-24T10:41:35.7490050Z [1m[92m   Compiling[0m unicode-ident v1.0.22
+2026-12-24T10:41:35.7490674Z [1m[92m   Compiling[0m typenum v1.20.0
+2026-12-24T10:41:35.8908474Z [1m[92m   Compiling[0m windows_x86_64_msvc v0.52.6
+2026-12-24T10:41:36.8605659Z [1m[92m   Compiling[0m windows_x86_64_msvc v0.48.5
+2026-12-24T10:41:39.0591855Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-12-24T10:41:39.0803718Z [1m[92m   Compiling[0m windows-targets v0.52.6
+2026-12-24T10:41:39.1080517Z [1m[92m   Compiling[0m windows-targets v0.48.5
+2026-12-24T10:41:39.1656410Z [1m[92m   Compiling[0m windows-sys v0.59.0
+2026-12-24T10:41:39.1790941Z [1m[92m   Compiling[0m zmij v1.0.19
+2026-12-24T10:41:39.7300652Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-12-24T10:41:39.7510217Z [1m[92m   Compiling[0m cfg-if v1.0.4
+2026-12-24T10:41:40.4658410Z [1m[92m   Compiling[0m syn v2.0.117
+2026-12-24T10:41:40.5271144Z [1m[92m   Compiling[0m syn v3.0.3
+2026-12-24T10:41:43.1227313Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-24T10:41:43.4960489Z [1m[92m   Compiling[0m windows-sys v0.48.0
+2026-12-24T10:41:43.6786933Z [1m[92m   Compiling[0m hybrid-array v0.4.15
+2026-12-24T10:41:44.5024290Z [1m[92m   Compiling[0m zeroize v1.9.2
+2026-12-24T10:41:44.7434800Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-24T10:41:44.7634801Z [1m[92m   Compiling[0m winapi-util v0.1.11
+2026-12-24T10:41:45.1933764Z [1m[92m   Compiling[0m semver v1.0.27
+2026-12-24T10:41:45.2007121Z [1m[92m   Compiling[0m const-oid v0.10.2
+2026-12-24T10:41:45.2664661Z [1m[92m   Compiling[0m itoa v1.0.17
+2026-12-24T10:41:45.4678951Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-24T10:41:45.5078206Z [1m[92m   Compiling[0m memchr v2.8.1
+2026-12-24T10:41:45.6439565Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-24T10:41:46.0054445Z [1m[92m   Compiling[0m rustc_version v0.4.1
+2026-12-24T10:41:46.4540797Z [1m[92m   Compiling[0m der v0.8.2
+2026-12-24T10:41:47.8460130Z [1m[92m   Compiling[0m serde_derive_internals v0.29.1
+2026-12-24T10:41:48.5434182Z [1m[92m   Compiling[0m termcolor v1.4.1
+2026-12-24T10:41:48.7877725Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-12-24T10:41:48.9057863Z [1m[92m   Compiling[0m serde_derive v1.0.229
+2026-12-24T10:41:49.1417241Z [1m[92m   Compiling[0m crypto-common v0.2.2
+2026-12-24T10:41:49.5045885Z [1m[92m   Compiling[0m block-buffer v0.12.0
+2026-12-24T10:41:49.6909485Z [1m[92m   Compiling[0m getrandom v0.4.3
+2026-12-24T10:41:50.1412174Z [1m[92m   Compiling[0m option-ext v0.2.0
+2026-12-24T10:41:50.2239716Z [1m[92m   Compiling[0m schemars v0.8.22
+2026-12-24T10:41:50.6314302Z [1m[92m   Compiling[0m digest v0.11.3
+2026-12-24T10:41:50.8336223Z [1m[92m   Compiling[0m dirs-sys v0.5.0
+2026-12-24T10:41:51.0271280Z [1m[92m   Compiling[0m schemars_derive v0.8.22
+2026-12-24T10:41:51.2667577Z [1m[92m   Compiling[0m ts-rs-macros v11.1.0
+2026-12-24T10:41:51.3086641Z [1m[92m   Compiling[0m spki v0.8.1
+2026-12-24T10:41:51.5879312Z [1m[92m   Compiling[0m curve25519-dalek v5.1.0
+2026-12-24T10:41:52.0357993Z [1m[92m   Compiling[0m dyn-clone v1.0.20
+2026-12-24T10:41:52.1856521Z [1m[92m   Compiling[0m cpufeatures v0.3.0
+2026-12-24T10:41:52.3438086Z [1m[92m   Compiling[0m pkcs8 v0.11.0
+2026-12-24T10:41:52.9733804Z [1m[92m   Compiling[0m dirs v6.0.0
+2026-12-24T10:41:53.1097969Z [1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+2026-12-24T10:41:53.2942793Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2026-12-24T10:41:53.4314574Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2026-12-24T10:41:53.5769620Z [1m[92m   Compiling[0m fastrand v2.5.0
+2026-12-24T10:41:53.9194699Z [1m[92m   Compiling[0m signature v3.0.0
+2026-12-24T10:41:54.1363265Z [1m[92m   Compiling[0m subtle v2.6.1
+2026-12-24T10:41:54.1802811Z [1m[92m   Compiling[0m rustix v1.1.6
+2026-12-24T10:41:54.3407218Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-24T10:41:54.3627081Z [1m[92m   Compiling[0m ts-rs v11.1.0
+2026-12-24T10:41:54.7113471Z [1m[92m   Compiling[0m dunce v1.0.5
+2026-12-24T10:41:54.9594342Z [1m[92m   Compiling[0m tempfile v3.27.0
+2026-12-24T10:41:55.7465251Z [1m[92m   Compiling[0m ed25519 v3.0.0
+2026-12-24T10:41:55.9186390Z [1m[92m   Compiling[0m digest v0.10.7
+2026-12-24T10:41:56.1517821Z [1m[92m   Compiling[0m sha2 v0.11.3
+2026-12-24T10:41:56.1855329Z [1m[92m   Compiling[0m errno v0.3.14
+2026-12-24T10:41:56.4172558Z [1m[92m   Compiling[0m windows-sys v0.52.0
+2026-12-24T10:41:57.1697441Z [1m[92m   Compiling[0m codex-utils-absolute-path v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\utils\absolute-path)
+2026-12-24T10:41:57.5554937Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-24T10:41:57.5984544Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-12-24T10:41:57.6651344Z [1m[92m   Compiling[0m anyhow v1.0.103
+2026-12-24T10:41:58.3466002Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-24T10:41:58.4966300Z [1m[92m   Compiling[0m ed25519-dalek v3.0.0
+2026-12-24T10:41:58.8986995Z [1m[92m   Compiling[0m diff v0.1.13
+2026-12-24T10:41:58.9646730Z [1m[92m   Compiling[0m yansi v1.0.1
+2026-12-24T10:41:59.3360335Z [1m[92m   Compiling[0m codex-utils-path v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\utils\path-utils)
+2026-12-24T10:41:59.4813309Z [1m[92m   Compiling[0m pretty_assertions v1.4.1
+2026-12-24T10:41:59.5864503Z [1m[92m   Compiling[0m codex-hepta-contracts v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\hepta-contracts)
+2026-12-24T10:42:06.3547679Z [1m[92m   Compiling[0m codex-hepta-paths v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\hepta-paths)
+2026-12-24T10:42:07.1156200Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 52.43s
+2026-12-24T10:42:07.2884158Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#windows_x86_64_msvc@0.52.6` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2886578Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#windows_x86_64_msvc@0.48.5` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2888680Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2890697Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2892701Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2895076Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2897363Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2899438Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2901486Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2903824Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#thiserror@2.0.21` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2905799Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#schemars@0.8.22` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2907793Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2909820Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2911878Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.2913825Z [33;1mwarning[0m: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103` which wasn't produced by cargo metadata
+2026-12-24T10:42:07.3063863Z ────────────
+2026-12-24T10:42:07.3065136Z [32;1m Nextest run[0m ID [1mb674bbad-0417-4dfe-aa4c-41b4dae3296d[0m with nextest profile: [1mlocal[0m
+2026-12-24T10:42:07.3066264Z [32;1m    Starting[0m [1m9[0m tests across [1m1[0m binary
+2026-12-24T10:42:07.3211951Z [32;1m        PASS[0m [   0.011s] [35;1mcodex-hepta-paths[0m [36mfleet::tests[0m[36m::[0m[34;1mfleet_root_rejects_relative_root_and_dot_segments[0m
+2026-12-24T10:42:07.3214926Z [32;1m        PASS[0m [   0.013s] [35;1mcodex-hepta-paths[0m [36mfleet::tests[0m[36m::[0m[34;1mdistinct_agent_ids_cannot_alias_one_agent_root[0m
+2026-12-24T10:42:07.3231998Z [32;1m        PASS[0m [   0.016s] [35;1mcodex-hepta-paths[0m [36mfleet::tests[0m[36m::[0m[34;1mproduction_layout_is_stable_and_fleet_scoped[0m
+2026-12-24T10:42:07.3249632Z [32;1m        PASS[0m [   0.017s] [35;1mcodex-hepta-paths[0m [36mfleet::tests[0m[36m::[0m[34;1magent_layout_uses_safe_id_component_and_disjoint_owned_roots[0m
+2026-12-24T10:42:07.3317803Z [32;1m        PASS[0m [   0.011s] [35;1mcodex-hepta-paths[0m [36mnative_root_tests[0m[36m::[0m[34;1maccepted_runtime_roots_remain_absolute_on_the_executing_host[0m
+2026-12-24T10:42:07.3339047Z [32;1m        PASS[0m [   0.014s] [35;1mcodex-hepta-paths[0m [36mnative_root_tests[0m[36m::[0m[34;1mforeign_or_drive_relative_roots_cannot_select_local_state[0m
+2026-12-24T10:42:07.3351105Z [32;1m        PASS[0m [   0.012s] [35;1mcodex-hepta-paths[0m [36mnative_root_tests[0m[36m::[0m[34;1mnative_filesystem_roots_and_traversal_are_rejected[0m
+2026-12-24T10:42:07.3366745Z [32;1m        PASS[0m [   0.012s] [35;1mcodex-hepta-paths[0m [36mtests[0m[36m::[0m[34;1mproduction_layout_accepts_a_windows_absolute_home[0m
+2026-12-24T10:42:07.3401431Z [32;1m        PASS[0m [   0.009s] [35;1mcodex-hepta-paths[0m [36mtests[0m[36m::[0m[34;1mstate_root_rejects_relative_root_and_parent_traversal[0m
+2026-12-24T10:42:07.3402487Z ────────────
+2026-12-24T10:42:07.3402972Z [32;1m     Summary[0m [   0.034s] [1m9[0m tests run: [1m9[0m [32;1mpassed[0m, [1m0[0m [33;1mskipped[0m
+2026-12-24T10:42:07.4982436Z Prepare all required actions
+2026-12-24T10:42:07.5018908Z ##[group]Run ./.github/actions/check-clean-worktree
+2026-12-24T10:42:07.5019205Z env:
+2026-12-24T10:42:07.5019371Z   CI_BUILD_ROOT: D:
+2026-12-24T10:42:07.5019798Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:42:07.5020109Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:42:07.5020322Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:42:07.5020574Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:42:07.5020991Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:42:07.5021385Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:42:07.5021607Z   TEMP: D:/tmp
+2026-12-24T10:42:07.5021770Z   TMP: D:/tmp
+2026-12-24T10:42:07.5021946Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:42:07.5022190Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:42:07.5022440Z   CARGO_INCREMENTAL: 0
+2026-12-24T10:42:07.5022662Z   CARGO_TERM_COLOR: always
+2026-12-24T10:42:07.5022858Z ##[endgroup]
+2026-12-24T10:42:07.5025989Z ##[start-action display=Check for a clean worktree;id=__self_2.__run]
+2026-12-24T10:42:07.5151524Z ##[group]Run set -euo pipefail
+2026-12-24T10:42:07.5151798Z [36;1mset -euo pipefail[0m
+2026-12-24T10:42:07.5152000Z [36;1m[0m
+2026-12-24T10:42:07.5152440Z [36;1mstatus="$(git -C "${GITHUB_WORKSPACE}" status --porcelain=v1 --untracked-files=normal --ignore-submodules=none)"[0m
+2026-12-24T10:42:07.5152970Z [36;1mif [[ -z "${status}" ]]; then[0m
+2026-12-24T10:42:07.5153202Z [36;1m  exit 0[0m
+2026-12-24T10:42:07.5153368Z [36;1mfi[0m
+2026-12-24T10:42:07.5153520Z [36;1m[0m
+2026-12-24T10:42:07.5153858Z [36;1mecho "::error::CI job left tracked changes or untracked files in the repository worktree"[0m
+2026-12-24T10:42:07.5154286Z [36;1mprintf '%s\n' "${status}"[0m
+2026-12-24T10:42:07.5154511Z [36;1mexit 1[0m
+2026-12-24T10:42:07.5169350Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-24T10:42:07.5169755Z env:
+2026-12-24T10:42:07.5169923Z   CI_BUILD_ROOT: D:
+2026-12-24T10:42:07.5170188Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:42:07.5170515Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-24T10:42:07.5170951Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-24T10:42:07.5171303Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-24T10:42:07.5171862Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-51529838132-native-paths
+2026-12-24T10:42:07.5172277Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-24T10:42:07.5172500Z   TEMP: D:/tmp
+2026-12-24T10:42:07.5172660Z   TMP: D:/tmp
+2026-12-24T10:42:07.5172833Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-24T10:42:07.5173077Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-24T10:42:07.5173317Z   CARGO_INCREMENTAL: 0
+2026-12-24T10:42:07.5173505Z   CARGO_TERM_COLOR: always
+2026-12-24T10:42:07.5173706Z ##[endgroup]
+2026-12-24T10:42:08.3112897Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=808]
+2026-12-24T10:42:08.3329108Z Post job cleanup.
+2026-12-24T10:42:08.5271568Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-24T10:42:08.5617593Z git version 2.56.1.windows.2
+2026-12-24T10:42:08.5677669Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\5252ef73-bd6e-4d19-aa4e-397f38a0e574\.gitconfig'
+2026-12-24T10:42:08.5700515Z Temporarily overriding HOME='D:\a\_temp\5252ef73-bd6e-4d19-aa4e-397f38a0e574' before making global git config changes
+2026-12-24T10:42:08.5702320Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T10:42:08.5712247Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\hepta-private-ci\hepta-private-ci
+2026-12-24T10:42:08.6077508Z Removing SSH command configuration
+2026-12-24T10:42:08.6088993Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T10:42:08.6485689Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-24T10:42:09.2453325Z Removing HTTP extra header
+2026-12-24T10:42:09.2463759Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T10:42:09.2875112Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-24T10:42:09.8548589Z Removing includeIf entries pointing to credentials config files
+2026-12-24T10:42:09.8561391Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T10:42:09.8897929Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-24T10:42:09.8899764Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-24T10:42:09.8943137Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-24T10:42:09.9272472Z D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:42:09.9322651Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:42:09.9686523Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-24T10:42:10.0005201Z D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:42:10.0051713Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config
+2026-12-24T10:42:10.0415802Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-24T10:42:10.5998730Z Removing credentials config 'D:\a\_temp\git-credentials-7b5145e8-0b5a-4f08-a04d-da25c22db356.config'
+2026-12-24T10:42:10.6198331Z Cleaning up orphan processes
+2026-12-24T10:42:10.6811285Z Terminate orphan process: pid (6564) (vctip)

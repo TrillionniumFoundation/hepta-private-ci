@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.joint-mixture.protocol.v1",
+  "status_at_freeze": "NOT_EXECUTED",
+  "module": "cell_joint_mixture_q24",
+  "target": "Linux x86_64 recovered B3 CPU three-buffer ABI",
+  "wire": {
+    "word": "little-endian u64",
+    "input_bytes": 128,
+    "output_bytes": 96,
+    "workspace_bytes": 0,
+    "input_fields": ["schema", "n", "k", "threshold_plus_Q", "observation_plus_Q", "reserved0", "reserved1", "reserved2", "eight_component_wealths"],
+    "output_fields": ["schema", "n_next", "sum_next", "reached", "eight_new_component_wealths"],
+    "success_return": 96,
+    "reject_return": 4294967295,
+    "reject": "zero writes in valid disjoint guarded buffers; pointer validity/aliasing is a caller obligation"
+  },
+  "arithmetic": {
+    "Q": 16777216,
+    "fixed_shifts": [2, 3, 4, 5, 6, 7, 8, 9],
+    "fixed_mixture_weights": "1/8 each, frozen before data",
+    "threshold_multiplier_range": [2, 2048],
+    "max_observations_per_stream": 4096,
+    "observation_rounding": "floor(Q*X), X in [-1,1]",
+    "requirement_rounding": "ceil(Q*m), m in [-1,1]",
+    "factor_rounding": "floor((2^s*Q+Y-M)/2^s), after 0<=Y,M<=2Q guards",
+    "wealth_rounding": "floor(w*factor_q/Q)",
+    "stop": "first total >=8KQ; keep all eight raw terminal wealths, never update again",
+    "history_owner": "not implemented here; must bind candidate, requirement, budget, order and full original state"
+  },
+  "finite_native_cases": {
+    "mixture_boundary": 2025,
+    "mixture_random": 256,
+    "seed": 2026122318,
+    "mixture_zero_write_rejections": 66,
+    "paired_paths": [
+      {"name": "positive-volatile", "period": "nine (+1,-1) pairs then (+1,+1)", "maximum_steps_per_library": 1280},
+      {"name": "negative-volatile", "period": "negative of positive-volatile", "maximum_steps_per_library": 256},
+      {"name": "zero-alternating", "period": "+1,-1", "maximum_steps_per_library": 256},
+      {"name": "positive-constant", "period": "1/10", "maximum_steps_per_library": 256}
+    ],
+    "paired_path_requirement": "m=0, M=Q; K=16; same mathematical stream, stop each original library at its first actual hit",
+    "maximum_planned_calls": 6443,
+    "physical_native_call_cap": 8192,
+    "library_accounting": "both original published single-rate ELF and new mixture ELF count as physical calls; eight arithmetic components are not eight invocations",
+    "timing_scope": "fixed-order qualification costs only; no unbiased runtime advantage claim"
+  },
+  "exact_probability_trees": [
+    {"policy": "fair", "horizon": 14, "k": 2, "nodes": 32767},
+    {"policy": "fair", "horizon": 14, "k": 4, "nodes": 32767},
+    {"policy": "predictable", "horizon": 10, "k": 2, "nodes": 2047},
+    {"policy": "predictable-half", "horizon": 10, "k": 2, "nodes": 2047}
+  ],
+  "mathematical_checks": [
+    "complete mass one at each depth and nonpositive conditional rounded mixture drift",
+    "stopped expected wealth nonincreasing and first-crossing probability <=1/K",
+    "single-rate period ratio <1 and every prefix <=5/4",
+    "s=3 period ratio >109/100, cumulative floor loss <80",
+    "64-period component lower bound exceeds 128Q; mixture hit no later than 1280 steps",
+    "retain constant-positive path where original single rate reaches earlier"
+  ],
+  "scope": {
+    "new_model_or_T_C_S_D_E_reads": 0,
+    "new_training": 0,
+    "production_owner_or_selection_calls": 0,
+    "joint_Hepta_benefit_measured": false,
+    "RSI_measured": false,
+    "compiler_build_is_native_but_not_in_f0_case_count": true,
+    "pure_Fraction_tree_nodes_are_not_native_calls": true,
+    "independent_before_freeze_small_math_review_checks": 9
+  },
+  "failure": "retain original failure, complete before/after call trace and partial trees; no automatic retry",
+  "resource_preference": ["HeptaRuntime Colab CPU", "HeptaRuntime Kaggle CPU", "recorded local CPU fallback only if no admissible cloud slot"],
+  "artifacts": ["complete eleven-source snapshot", "B3 object and both original ELF files", "build receipt", "NATIVE_TRACE.jsonl", "individual TREE files", "EXACT_PROBABILITY_TREES.json", "QUALIFICATION.json", "wrapper process costs and lease release"]
+}

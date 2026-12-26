@@ -1,0 +1,235 @@
+{
+  "schema": "hepta.pft.dual-risk.input-manifest.v1",
+  "source_commit": "ed2970a1f59e9e55323c51a4b20930cdede86fd9",
+  "compact_parent_sha256": "c59f15c0e011b03e68c3e67bb3195984059ff7be4b24972562a53942c3e97a8a",
+  "files": {
+    "INPUTS.npz": {
+      "sha256": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+      "bytes": 158441
+    }
+  },
+  "arrays": {
+    "prompt": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571"
+    },
+    "targets": {
+      "shape": [
+        33
+      ],
+      "dtype": "int64",
+      "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+    },
+    "writable": {
+      "shape": [
+        28
+      ],
+      "dtype": "int64",
+      "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+    },
+    "teacher_hidden": {
+      "shape": [
+        33,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "1d35d480ac6bdf9f067f8d842aecb8465f95b7e904ec461701df570673339f36"
+    },
+    "teacher_labels": {
+      "shape": [
+        33
+      ],
+      "dtype": "int64",
+      "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+    },
+    "protection_hidden": {
+      "shape": [
+        16,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "87354753203129142ec6b945e262b6a61837abaf2d864098c0519c2bbbe8858c"
+    },
+    "protection_labels": {
+      "shape": [
+        16
+      ],
+      "dtype": "int64",
+      "sha256": "0f60d82d7fbdb6bd30f4f8bea915606d543bdf17654f3751318ce45bf9f86e7e"
+    },
+    "calibration_hidden": {
+      "shape": [
+        64,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "da8544d972293da884b15dec029f0e79ffd37acfd2b476081ef38fcf71dae37f"
+    },
+    "calibration_labels": {
+      "shape": [
+        64
+      ],
+      "dtype": "int64",
+      "sha256": "322cbc58f4964eff3c3a35841eae2e92f18c7cabb42a04f1ec15b3b57c1af66a"
+    },
+    "transfer_hidden": {
+      "shape": [
+        32,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "9850248aa0aeba61bee5da73dda574362d2cf424d3d1e51c4e89c4842d741123"
+    },
+    "transfer_labels": {
+      "shape": [
+        32
+      ],
+      "dtype": "int64",
+      "sha256": "472cb830dd17a238f6869229b7f48f710c2d828746d935153c93c4dd3a5394b6"
+    },
+    "teacher_writable_logits": {
+      "shape": [
+        33,
+        28
+      ],
+      "dtype": "float32",
+      "sha256": "ee62ecaef0deb83481e5732d3cb450854b2b34db2757c701d984f2ae7578edea"
+    },
+    "teacher_frozen_logsumexp": {
+      "shape": [
+        33
+      ],
+      "dtype": "float64",
+      "sha256": "f77135a367f05944599ae18015c1941fc63727b771cace73c281edd15feee5f7"
+    },
+    "teacher_label_logit": {
+      "shape": [
+        33
+      ],
+      "dtype": "float32",
+      "sha256": "4361032abb9dced3002e76ff66ff8e5aafd54d3645ea17725938a56239166dfb"
+    },
+    "teacher_log_partition": {
+      "shape": [
+        33
+      ],
+      "dtype": "float64",
+      "sha256": "dcacb80bb9e91113ccaa7418e00892d8149c68b9543de65e2159018875e6f9b2"
+    },
+    "protection_writable_logits": {
+      "shape": [
+        16,
+        28
+      ],
+      "dtype": "float32",
+      "sha256": "53060846e2e4c1f82b1246fe8833ecb2336e7a86ddaa3e761a465c7844a838a7"
+    },
+    "protection_frozen_logsumexp": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64",
+      "sha256": "bdb8e46d6fb240660fcced35f9a1d72b6c1a4e1f02eb0dac0f3808466aa30d53"
+    },
+    "protection_label_logit": {
+      "shape": [
+        16
+      ],
+      "dtype": "float32",
+      "sha256": "04846d24b09fc061dd745d7cc061b6112697a8666ffb84547d4afea74fc144c5"
+    },
+    "protection_log_partition": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64",
+      "sha256": "a3253450b7d69ed50046f7f47d3f6b6a1cfb160af40a06486b795fe07e985417"
+    },
+    "calibration_writable_logits": {
+      "shape": [
+        64,
+        28
+      ],
+      "dtype": "float32",
+      "sha256": "d551f0179c3261d32a0c65cfb5b52d670cb1cbfa2d196c5beda46e98ec588932"
+    },
+    "calibration_frozen_logsumexp": {
+      "shape": [
+        64
+      ],
+      "dtype": "float64",
+      "sha256": "921e8f648457e1c4b8d1d3c1d0252bfd027dc6ef40effc872c7e1253b4d32004"
+    },
+    "calibration_label_logit": {
+      "shape": [
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "db2063ce2d03b2a3e55f6c581278e1f063dadae9da483e1ffa82c6823729b9a5"
+    },
+    "calibration_log_partition": {
+      "shape": [
+        64
+      ],
+      "dtype": "float64",
+      "sha256": "273da008772e293e7cde0d5a9fbf5d8168ee904def3f6b0dd81a5471c79cfe2a"
+    },
+    "transfer_writable_logits": {
+      "shape": [
+        32,
+        28
+      ],
+      "dtype": "float32",
+      "sha256": "9c4caec6c249d697803480d154c2a94eb246d9b89553614746eaa61b7fd56aa7"
+    },
+    "transfer_frozen_logsumexp": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64",
+      "sha256": "ff17e61984a11c0ad56d4a57fd622717c36ba51c8dc315e31d61f23ee8a93891"
+    },
+    "transfer_label_logit": {
+      "shape": [
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "a1b2a534996432f119eba8da4fc9c09e000a0efc13c9396533fa165a7576ba2f"
+    },
+    "transfer_log_partition": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64",
+      "sha256": "f990a0808dd39475041b4ce2f75ef3aded7027822271d21f8789bedfcb85cc91"
+    },
+    "archived_kappa0_update": {
+      "shape": [
+        128,
+        28
+      ],
+      "dtype": "float64",
+      "sha256": "b639db515fbf2499a581669c92a2e1186ae85b9fd9748184d0e60989193e4560"
+    },
+    "archived_kappa10_update": {
+      "shape": [
+        128,
+        28
+      ],
+      "dtype": "float64",
+      "sha256": "d477d074aef0ca8ae430f90565a00b504922b37476312385424cff63f18292e9"
+    },
+    "parent_rows": {
+      "shape": [
+        28,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "2e2139c8fa1ebd68aad90814f2a942fd6847cd9e4e1b9e1a88a47947eb3dd8cd"
+    }
+  },
+  "scope": "Previously exposed development features; labels and logits retained; no new forward or solver call in preparation."
+}

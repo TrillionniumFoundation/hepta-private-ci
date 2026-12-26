@@ -1,0 +1,107 @@
+{
+  "schema": "covariance_quality_guard_independent_static_review_v1",
+  "reviewer": "/root/actual_v2_recovery",
+  "source_repo_path": "research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/functional_kl/COVARIANCE_QUALITY_GUARD_ZH.md",
+  "source_bytes": 10979,
+  "source_sha256": "d339144a71b90db8cea34e357eafc3a661751b1fa3167a206cc1bc816e256d0e",
+  "scope": {
+    "source_read_only": true,
+    "source_edited": false,
+    "model_runs": 0,
+    "solver_runs": 0,
+    "numerical_test_runs": 0,
+    "remote_process_launches": 0,
+    "npz_members_loaded": 0,
+    "method": "Independent symbolic verification of every displayed bound and its stated assumptions; no code or numerical checks executed.",
+    "external_bibliographic_verification_performed": false
+  },
+  "result": "PASS_FOR_STATED_BOUNDS_WITH_DOWNSTREAM_TWO_METRIC_SCOPE_NOTE",
+  "blocking_mathematical_errors": [],
+  "checks": [
+    {
+      "id": "fixed_features_and_integrability",
+      "status": "pass",
+      "finding": "C is explicitly the uncentered second-moment E[h h^T]. For finite U and finite C, E||U^T h|| is finite, so the loss difference is integrable. The draft correctly avoids subtracting two individually infinite population cross-entropies."
+    },
+    {
+      "id": "sqrt2_pointwise_nll",
+      "status": "pass",
+      "finding": "||p-e_y||_2^2=(1-p_y)^2+sum_{i!=y}p_i^2 <= 2(1-p_y)^2 <= 2. The segment integral yields sqrt(2)||delta||_2; the zero embedding of writable columns is an isometry. The bound holds for arbitrary labels, including labels outside S."
+    },
+    {
+      "id": "population_nll_moment_bound",
+      "status": "pass",
+      "finding": "Cauchy-Schwarz gives E||U^T h|| <= sqrt(tr(U^T C U)). Therefore |E Delta ell| <= sqrt(2 tr(U^T C U)); risk budget epsilon^2/2 is sufficient and is not necessary for actual quality preservation."
+    },
+    {
+      "id": "one_quarter_kl_constant",
+      "status": "pass",
+      "finding": "For unit v, v^T Hessian(logsumexp) v is a finite categorical variance <= (max(v)-min(v))^2/4 <= ||v||_2^2/2. The integral Taylor remainder contributes another factor 1/2, hence KL(p0||pU) <= ||delta||_2^2/4. This is the stated forward KL orientation."
+    },
+    {
+      "id": "label_bias_identity_sign_and_shape",
+      "status": "pass",
+      "finding": "Delta ell = log ZU - log Z0 - e_Y^T delta = KL(p0||pU) - (e_Y-p0)^T delta. With B=E[h(e_{Y,S}-p0_S)^T], the mean correction is -tr(U^T B). B is finite by the first-moment bound. Conditional labels distributed exactly as p0 imply B=0, but low empirical KL alone implies neither B=0 nor population second-moment control."
+    },
+    {
+      "id": "zero_calibration_counterexample",
+      "status": "pass",
+      "finding": "For calibration h=e1, target h=e2, transfer h=e1+e2, U=(0,b)^T leaves calibration unchanged. The target constraint gives b>=log(rho/(1-rho)); transfer label 0 gives Delta ell=log(1+exp(b))-log 2 >= -log(1-rho)-log 2. At rho=.95 this is exactly log 10. It is a counterexample to a universal implication, not an attribution of the actual experiment's failure mechanism."
+    },
+    {
+      "id": "quarter_net_cardinality",
+      "status": "pass",
+      "finding": "A maximal 1/4-separated subset of the unit sphere covers the sphere. Radius-1/8 disjoint balls lie inside the radius-9/8 ball, giving cardinality at most 9^d. For symmetric M, |x^T M x-v^T M v| <= 2||x-v||||M||op <= ||M||op/2, hence ||M||op <= 2 max_net |v^T M v|."
+    },
+    {
+      "id": "hoeffding_union_constant",
+      "status": "pass",
+      "finding": "For fixed unit v, (v^T h_i)^2 is in [0,L^2]. The two-sided scalar bound is 2 exp(-2 n t^2/L^4). Union over at most 9^d points and multiply t by 2 for the net gives L^2 sqrt(2(d log 9+log(2/delta_conf))/n), exactly the draft's untruncated eta."
+    },
+    {
+      "id": "deterministic_eta_truncation",
+      "status": "pass",
+      "finding": "Both C and C_hat lie between 0 and L^2 I. Thus -L^2 I <= C-C_hat <= L^2 I and ||C-C_hat||op <= L^2 deterministically. Taking the minimum of that bound with the probabilistic net bound is valid; Q_n is positive definite because eta_n>0 for finite positive n, L and delta_conf in (0,1)."
+    },
+    {
+      "id": "uniformity_and_sampling_scope",
+      "status": "pass",
+      "finding": "The matrix event controls every finite U simultaneously, so U may be selected from the same anchors. It requires a previously fixed feature map, IID input draws from the claimed target distribution and a valid population norm bound L. The text correctly rejects substituting an observed finite-sample maximum for such an L, adapting the backbone without a new event, or treating adjacent fixed text windows as automatically IID."
+    },
+    {
+      "id": "gamma_necessary_feasibility",
+      "status": "pass",
+      "finding": "Every protected U has U=Q^(-1/2) N V with ||V||F^2=tr(U^T Q U). Convexity gives Gamma <= -<N^T Q^(-1/2) G0,V> <= gamma||V||F, so any target-feasible U has risk at least Gamma^2/gamma^2 when gamma>0. If gamma=0, U=0 minimizes the restricted convex target loss and Gamma>0 is infeasible. The stated condition is necessary for the chosen sufficient quality budget, not sufficient for boundary feasibility and not necessary for actual quality preservation."
+    },
+    {
+      "id": "parameter_block_J_upper_bound",
+      "status": "pass",
+      "finding": "Pointwise ||sum_j U_j^T h_j||^2 <= J sum_j ||U_j^T h_j||^2 yields C_hat <= J blockdiag(C_hat_jj). Combining C<=C_hat+eta I gives Q_split=J blockdiag(C_hat_jj)+eta I. Each block is SPD. This is an upper bound by a block quadratic; it is not a universal factor-J ratio to the full covariance quadratic, because cross blocks may cancel exactly."
+    },
+    {
+      "id": "joint_projection_exact_scope",
+      "status": "pass_with_scope_note",
+      "finding": "After protection and whitening by Q_split, orthogonal projection onto the joint H/R row space preserves target and calibration logits and decreases tr(U^T Q_split U), as explicitly stated. This proves a valid feasibility reduction for that risk budget and a minimum-norm reduction when that same quadratic is the energy. It does not by itself prove preservation of a distinct original energy objective; see the downstream note."
+    },
+    {
+      "id": "floating_residual",
+      "status": "pass",
+      "finding": "The logit-space NLL gradient has l1 norm 2(1-p_y)<=2, so adding residual e changes the loss by at most 2||e||infinity. Combining with the real-linear sqrt(2) bound gives the stated expectation bound. Actual installed weight differences must define U, or planned-to-installed differences must enter e. An observed finite-panel maximum e is not a certified population residual bound. A rigorous machine-evaluated certificate would separately account for its own scalar metric arithmetic if needed."
+    },
+    {
+      "id": "empirical_and_research_scope",
+      "status": "pass",
+      "finding": "The draft treats the four-kappa experiment as a fixed failed quality test, marks the new32 panel as exposed thereafter, does not select kappa using it, and does not claim IID coverage, a repaired model, recovery of historical parameters, measured distributed-training speedup or native HIA training. No displayed theorem extends the fixed-feature result to nonlinear whole-model training."
+    }
+  ],
+  "downstream_scope_note": {
+    "id": "distinct_energy_metric_and_risk_metric",
+    "severity": "material_if_a_new_solver_preserves_the_old_energy_metric; not a failure of the displayed risk inequalities",
+    "observation": "Section 7's decrease of the Q_split risk quadratic does not imply a decrease of a different original energy quadratic Q0. The current text explicitly says it decreases this quadratic, which is valid; downstream implementation must retain that limitation.",
+    "symbolic_counterexample": "Take P=0, q=1, H=(1,1), no calibration rows, target HU=a, Q_risk=diag(q1,q2) with q1,q2>0 and q1!=q2, and original Q0=I. Starting from U0=a(1,1)^T/2, the Q_risk minimum-norm lift is Ur=a(q2,q1)^T/(q1+q2). It lowers Q_risk risk but raises the original squared norm by a^2(q1-q2)^2/[2(q1+q2)^2]>0. This is an exact symbolic example, not a numerical run.",
+    "required_downstream_resolution": "Either use the same Q_split for both the energy quadratic and the risk budget; limit the joint projection claim to feasibility and risk control; or independently prove/implement the two-quadratic optimization with its appropriate multiplier-dependent metric. Do not silently reuse a single-metric minimum-energy optimality claim when the metrics differ."
+  },
+  "source_preservation_required": true,
+  "new_experimental_claims": [],
+  "citation_scope": "The scalar Hoeffding inequality is the standard premise used in the proof. This review verifies its application and all following constants; it does not constitute a second external bibliographic audit of the cited publisher page."
+}

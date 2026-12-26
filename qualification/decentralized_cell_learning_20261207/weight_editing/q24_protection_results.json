@@ -1,0 +1,180 @@
+{
+  "protocol": "q24-protection-probe-v1",
+  "created_utc_date": "2026-12-07",
+  "numeric_scale": 16777216,
+  "arithmetic": "integer/Fraction; float only when formatting illustrative rates",
+  "source": {
+    "path": "/workspace/scratch/b611a3297530/hepta-private-ci/codex-rs/hepta-neuron/src/cell_head.rs",
+    "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+    "reproduced_semantics": "score=trunc_toward_zero((bias_q24*Q+sum(w_q24*x_q24))/Q)",
+    "scope": "independent reproduction of the documented integer formula, not a full production integration test"
+  },
+  "cases": [
+    {
+      "name": "rounding_an_exact_real_nullspace_edit_changes_deployed_action",
+      "feature_width": 8,
+      "old_feature_q24": [
+        16777216,
+        8388608,
+        16777216,
+        8388608,
+        16777216,
+        8388608,
+        16777216,
+        8388608
+      ],
+      "new_feature_q24": [
+        16777216,
+        0,
+        16777216,
+        0,
+        16777216,
+        0,
+        16777216,
+        0
+      ],
+      "parent_bias_q24": [
+        0,
+        1
+      ],
+      "continuous_delta": [
+        "3/83886080",
+        "-3/41943040",
+        "3/83886080",
+        "-3/41943040",
+        "3/83886080",
+        "-3/41943040",
+        "3/83886080",
+        "-3/41943040"
+      ],
+      "continuous_old_score_delta": "0",
+      "continuous_new_score_delta": "3/20971520",
+      "independently_rounded_delta_q24": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "repaired_delta_q24": [
+        1,
+        -2,
+        1,
+        -2,
+        1,
+        -2,
+        1,
+        -2
+      ],
+      "old_logits": {
+        "parent": [
+          0,
+          1
+        ],
+        "rounded": [
+          2,
+          1
+        ],
+        "repair": [
+          0,
+          1
+        ]
+      },
+      "new_logits": {
+        "rounded": [
+          4,
+          1
+        ],
+        "repair": [
+          4,
+          1
+        ]
+      },
+      "old_action": {
+        "parent": 1,
+        "rounded": 0,
+        "repair": 1
+      },
+      "new_action": {
+        "rounded": 0,
+        "repair": 0
+      },
+      "repair_preserves_exact_accumulator": true,
+      "repair_preserves_requested_deployed_new_logits": true
+    },
+    {
+      "name": "small_singular_value_is_not_an_exact_null_direction",
+      "protected_feature_q24": [
+        [
+          16777216,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "protected_matrix_integer_determinant": 16777216,
+      "protected_matrix_exact_real_rank": 2,
+      "singular_values_real": [
+        1.0,
+        5.960464477539063e-08
+      ],
+      "illustrative_absolute_svd_cutoff": 1e-06,
+      "cutoff_would_report_rank": 1,
+      "proposed_action0_delta_q24": [
+        0,
+        33554432
+      ],
+      "old_logits_parent": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "old_logits_candidate": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "maximum_real_protected_score_drift": "1/8388608",
+      "requested_new_logits": [
+        33554432,
+        1
+      ],
+      "exact_preservation_and_requested_new_logit_jointly_feasible": false,
+      "guard_outcome": "reject_or_relax_explicit_requirement; do_not_claim_exact_preservation"
+    },
+    {
+      "name": "population_and_passive_imitation_do_not_supply_missing_information",
+      "teacher_accuracy": {
+        "a": 0.5,
+        "b": 0.5
+      },
+      "feature_aware_router_accuracy": 1.0,
+      "constant_feature_best_randomized_accuracy": 0.5,
+      "constant_feature_optimal_brier": "1/4",
+      "duplicating_identical_users_changes_information": false,
+      "passive_trace_example": {
+        "per_teacher_state_error": 0.01,
+        "horizon": 100,
+        "student_failure_probability": 0.6339676587267705,
+        "expected_absorbing_failure_steps": 37.237201786049724,
+        "teacher_state_distribution": "only the safe path",
+        "student_error_state": "absorbing failure, never labeled in teacher-only traces"
+      }
+    }
+  ]
+}

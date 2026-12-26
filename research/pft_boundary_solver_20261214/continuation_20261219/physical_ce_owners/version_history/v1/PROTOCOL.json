@@ -1,0 +1,52 @@
+{
+  "id": "pft-physical-ce-owners-20261219-v1",
+  "status": "implementation_prepared_before_real_packet_preparation_or_owner_execution",
+  "training": {
+    "filename": "TRAINING_OBSERVATIONS.npz",
+    "sha256": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4",
+    "bytes": 9389444,
+    "dimensions": {"training_rows": 2048, "protection_rows": 256, "features": 128, "classes": 846, "vocabulary": 50304}
+  },
+  "problems": {
+    "full_cache": {
+      "id": "full-train2048-protection256-writable846",
+      "training_rows": 2048,
+      "protection_rows": 256,
+      "classes": 846
+    },
+    "colab_bounded": {
+      "id": "distinct-prefix-train64-protection32-writable16",
+      "training_rows": 64,
+      "protection_rows": 32,
+      "classes": 16
+    }
+  },
+  "selection": "Exact prefixes of the already fixed training/protection row order and first ordered class IDs. Use all 128 features. The reduced problem is distinct from the full-cache problem and must never inherit its result claims.",
+  "tail_semantics": "When reducing writable columns, merge discarded original selected logits into the immutable tail with logsumexp/logaddexp. Keep the complete 50304-class normalization and original target logits. Targets outside writable coordinates remain valid.",
+  "rho": 1e-06,
+  "beta": 16,
+  "proposal": "Freshly recompute this declared problem's parent CE gradient and lambda=rho*float(trace(H.T@H/N)/d); D=-solve(lambda*I+beta*P.T@P/M,g0). Central preparation performs no alpha solve and uses no saved ray solution.",
+  "alpha_domain": [0.0, 1.0],
+  "gap_tolerance": 1e-12,
+  "max_iterations": 64,
+  "optimizer": "Request alpha=0, then alpha=1 when the lower derivative is negative. Subsequent midpoints are determined only by fresh globally aggregated owner derivatives. Retained prefix reconstruction does not execute new owner work or import an old optimum.",
+  "partition": "Two disjoint owners: original selected training/protection row indices congruent to owner ID modulo 2. Empty local partitions are numerically supported; registered real problems have nonempty partitions.",
+  "normalization": "Owners emit six unnormalized F64 scalar sums plus two counts. Coordinator sums CE/N, beta*protection/M and adds ridge once. Unequal shard means must not be averaged.",
+  "numerical_semantics": "Floating-point diagnostic only. No outward-rounding enclosure, whole-head/global optimum certificate, or FBSDE inversion claim.",
+  "reference_ce_ray_sha256": "7b3e1add59ba2c88106da8586b6564cd080934ae13fbd81b7e07a9d9e2cc9a32",
+  "owner_pairs": [
+    ["rog", "colab:pft-ce-ray-53fa14228509-cloud-v1"],
+    ["rog", "x230"]
+  ],
+  "owner_threads": 1,
+  "suggested_owner_timeout_seconds": 120,
+  "suggested_owner_memory_max_bytes": 1073741824,
+  "colab_provision_key": "pft-ce-ray-53fa14228509-cloud-v1",
+  "colab_source_limit_bytes": 262144,
+  "input_transport": "Colab uses an ordinary SHA-bound self-contained code-file only when the complete packet+source+request fits 262144 bytes. No SDK cancellation-control write is repurposed. Full packets can use the configured-host binary_read/binary_upload chunk API. All actual staging and per-round transfer receipts must be retained separately.",
+  "recovery": "Keep original provision key and original job identities. Unknown status is not failure or permission to relaunch. Each new adaptive round has a new immutable request derived from preceding verified owner responses; retries of that round reconcile its original execution.",
+  "scope": "Fixed-cache regularized CE ray optimization with actual separate-owner execution required. No calibration, final/test or model file is opened. No preservation-interval guarantee, production installation, fresh holdout, communication privacy or decentralized-autonomy claim.",
+  "cost_scope": "Report central preparation, initial source/data staging, every process/cloud job including failures, per-round application request/response bytes, worker wall/CPU and end-to-end elapsed time. Saved application-byte counts are not TCP-wire measurements. Logical partitions and parallel dispatch do not establish a distributed speedup.",
+  "physical_evidence": "Bind every response to exact request/run/round/alpha/packet/source. Retain original runtime or vendor status and read receipts plus submitted request evidence. Require distinct registered origins and observed OS node identities. Operator review of authentic tool receipt semantics remains necessary; self-reported node hashes are not hardware attestation.",
+  "freeze_scope": "Freeze all six runtime/preparation sources before launch and use -B with private task directories. NumPy is the sole worker numerical dependency and its actual version must remain fixed per owner across rounds. This implementation does not install dependencies or modify shared environments."
+}

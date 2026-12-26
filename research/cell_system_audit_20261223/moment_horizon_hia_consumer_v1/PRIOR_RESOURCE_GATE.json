@@ -1,0 +1,62 @@
+{
+  "call_graph": {
+    "f0": [
+      "f1",
+      "f2",
+      "f4",
+      "f5",
+      "f6"
+    ],
+    "f1": [],
+    "f2": [
+      "f1"
+    ],
+    "f3": [],
+    "f4": [
+      "f1"
+    ],
+    "f5": [
+      "f1",
+      "f3"
+    ],
+    "f6": [
+      "f1",
+      "f5"
+    ]
+  },
+  "core_operation_definitions": {
+    "f0": 771,
+    "f1": 0,
+    "f2": 104,
+    "f3": 22,
+    "f4": 264,
+    "f5": 104,
+    "f6": 53
+  },
+  "excludes": [
+    "dynamic loader and ctypes",
+    "trap abort implementation",
+    "host Python stack"
+  ],
+  "function_frames": {
+    "f0": 11728,
+    "f1": 128,
+    "f2": 1056,
+    "f3": 304,
+    "f4": 2624,
+    "f5": 1248,
+    "f6": 1632
+  },
+  "logical_bytes_are_native_frame": false,
+  "logical_history_moment_bytes": 784,
+  "maximum_stack_path": [
+    "f0",
+    "f6",
+    "f5",
+    "f3"
+  ],
+  "per_frame_limit": 65536,
+  "status": "PASS",
+  "successful_core_and_wrapper_stack_bytes_upper_bound": 15056,
+  "whole_success_path_limit": 65536
+}

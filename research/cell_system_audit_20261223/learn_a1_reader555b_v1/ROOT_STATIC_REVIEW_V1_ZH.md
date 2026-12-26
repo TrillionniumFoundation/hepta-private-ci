@@ -1,0 +1,7 @@
+# Reader 555b 独立候选：root 静态审查
+
+已完整阅读共同 runner、build runner、qualification runner、build_reader.py、原 custody.py、两执行合同、实际工具/环境输入、完整43,283字节V2→555b差异和lineage清单。原数值例子、两个HIA核、ABI、CASE_PLAN及数值参考保持原字节；仅来源/构建准入/文档改变及新增lineage_admission。旧HIA实际回执不改写为新source，资格器和只读checker分别核对新旧完整集合与唯一六项差异。
+
+准许按原合同启动一次新的构建：published555b、树ca426884、24源manifest60acde03922a243c2de2e20f374fc217e99c49b955f9609709bcf7a986beaad4，lineage3f2bb0f921bd6562c1896e074a7b2247ca75e38fab24cdee4fb60da2c350aac5，ancillary e81a5f9fcfd9c83948b3f91345006296d4125d0916108ec96a5cf45a2827ddcd。单Cargo内层1200秒、外层1260秒、4GiB、CPU100%、nice15，显式debug0/incremental0。共享target已收到6fa1a246…原释放记录。检查完整10702物化文件、精确Git树和唯一原7082字节例子，实际Cargo消息必须指向此checkout/例子/产物，成功后复制独立稳定binary。没有借旧target中同名文件直接冒称本次成功。
+
+固定106/52资格保持人工范围，原始失败/未知调用必须完整保存。虽新GO包含两阶段，实际资格启动仍须先取得本次build PASS与独立lineage静审，并由root确认下一次启动。0公开数据、0任务训练、0新HIA构建；A1不因此包含R1 CURRENT或生产采用。任何失败停止，不能据父进程退出独自宣称子进程全停。此静审不预称构建或数值资格通过。

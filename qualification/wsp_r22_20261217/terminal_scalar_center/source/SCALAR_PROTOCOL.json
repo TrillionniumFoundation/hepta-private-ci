@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.wsp.r22.terminal-scalar-chebyshev.protocol.v1",
+  "status": "FROZEN_POSTHOC_AFTER_V2_SCALAR_BOUNDARY_FAILURE_AND_NEW49_SUCCESS_BEFORE_THIS_SCALAR_CANDIDATE",
+  "frozen_target_complete": {
+    "bytes": 1165,
+    "sha256": "57425a8be7b5aea33e33d83a22042eacb738ae331ad5aab5a289fe714c938e41"
+  },
+  "reference_realization_result": {
+    "bytes": 5909,
+    "sha256": "1af2b35d3919e6abc43ee6a66f2d6311072ce23c7f2fec4ab92e1856cbb14f96"
+  },
+  "source_head": {
+    "bytes": 34592,
+    "sha256": "5488f06d833e77d27792396e221fd374be38e2b990cbdf626e9b28fd2ccd2769"
+  },
+  "immutable_successful_NEW49": {
+    "bytes": 34592,
+    "sha256": "276828bf7b834c002ab186b8f70d084fb0b8174bb781c1755669f3ef829049c9"
+  },
+  "source_core_sha256": "2bddb2ac39194ed0d741456014f35257e37d9c283902e8f4909e7f9eebd7a2bf",
+  "classes": 64,
+  "hidden_words_per_class": 48,
+  "same_source_and_class_order": true,
+  "mutable_F64_word": 4323,
+  "protected_words": 4323,
+  "original_absolute_radius": "4",
+  "method": "Exact F64-as-real thresholds t_i=-W2_original[3] dot h_i. L=max(t_i for CALL), U=min(t_i for PUT). Project (L+U)/2 onto [b0-4,b0+4], maximizing min(b-L,U-b). Do not confuse midpoint of budget-truncated feasible interval with this signed-margin optimum.",
+  "serialization": "Exactly one float(real_center) round-to-nearest candidate; no nextafter retries, endpoint enumeration, quality tuning or second candidate.",
+  "required_exact_margin": "1/1048576",
+  "before_physical": "Reject unless source-mask/finite/single-word radius and every exact-real margin pass.",
+  "physical": "Original full4x48 F64 head/sigmoid/STOP operation on all15066 cached rows, all protected output words, original A prefixes, and unchanged64 complete root laws/gates. Actual mismatch is not repaired. Reuse same original numerical-profile pin.",
+  "candidate_limit": 1,
+  "gradient_steps": 0,
+  "private_apply_and_inverse_required": true,
+  "original_boundary_scalar_failure_preserved": true,
+  "old_BCE_control_is_not_same_target_or_fair_comparison": true,
+  "no_new_entropy_or_holdout": true,
+  "production_writes": 0,
+  "required_constructed_qualification": "Both labels, original budget center, inactive/active radius faces (including a counterexample to truncated-interval midpoint), equality/insufficient margin, one-RNE failure, mutable-mask checks. No actual target-dependent tuning.",
+  "actual_model_execution_started": false,
+  "delegated_to_root_for_runner_and_qualification": true
+}

@@ -1,0 +1,48 @@
+{
+  "canonical_program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+  "capsule_manifest_sha256": "98af5e9fe851dfcf1030e26426c25b8e7915a92c0181d976bed1b13de9b35e30",
+  "dependencies": {
+    "do": [
+      "W_down"
+    ],
+    "go": [
+      "W_gate"
+    ],
+    "uo": [
+      "W_up"
+    ]
+  },
+  "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+  "elementwise_output_elements_proxy": 5376,
+  "logical_array_bytes_bound": 144896,
+  "matmul_scalar_product_terms": 0,
+  "nodes": 6,
+  "outputs": {
+    "down": {
+      "node": "do",
+      "shape": [
+        896
+      ]
+    },
+    "gate": {
+      "node": "go",
+      "shape": [
+        896
+      ]
+    },
+    "up": {
+      "node": "uo",
+      "shape": [
+        896
+      ]
+    }
+  },
+  "peak_numpy_array_workspace_bytes": 25600,
+  "program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+  "raw_input_bytes": 10752,
+  "retained_f64_bytes": 43008,
+  "scalar_literals": 0,
+  "schema": "wsp-dag-admission-v1",
+  "solve_work_units_proxy": 0,
+  "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+}

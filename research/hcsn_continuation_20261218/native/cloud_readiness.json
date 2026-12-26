@@ -1,0 +1,155 @@
+{
+  "schema": "hcsn.cloud.readiness.20261218.v1",
+  "observed_at_utc": "2026-12-19T01:01:27.315512+00:00",
+  "host_alias": "rog",
+  "launcher_sha256": "9657640df4b870bbecf9973f9d1c314ae1fe61b131ac0f718e8fbb61d2d1c26a",
+  "command": [
+    "hepta-compute",
+    "evaluate",
+    "--accelerator",
+    "T4",
+    "--timeout",
+    "120",
+    "--json"
+  ],
+  "terminal": {
+    "at_unix_ms": 1797642087364,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a28bd13278-774e-6af4",
+    "launch_nonce": "4cdc5498f6fab88b268aea1b774a51fc",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2323,
+        "stored": 2323
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "elapsed_seconds": 13.687,
+  "automatic_account_rotation": false,
+  "quota_is_allocation_guarantee": false,
+  "candidates": [
+    {
+      "ordinal": 1,
+      "provider": "kaggle",
+      "authenticated": false,
+      "ready": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "resource": {
+        "accelerator": "T4"
+      },
+      "observed_at": "2026-12-19T01:01:13.628840+00:00",
+      "completed_at": "2026-12-19T01:01:15.218371+00:00"
+    },
+    {
+      "ordinal": 2,
+      "provider": "kaggle",
+      "authenticated": false,
+      "ready": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "resource": {
+        "accelerator": "T4"
+      },
+      "observed_at": "2026-12-19T01:01:13.629149+00:00",
+      "completed_at": "2026-12-19T01:01:15.220642+00:00"
+    },
+    {
+      "ordinal": 3,
+      "provider": "kaggle",
+      "authenticated": false,
+      "ready": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "resource": {
+        "accelerator": "T4"
+      },
+      "observed_at": "2026-12-19T01:01:13.629311+00:00",
+      "completed_at": "2026-12-19T01:01:14.963458+00:00"
+    },
+    {
+      "ordinal": 4,
+      "provider": "colab",
+      "authenticated": true,
+      "ready": true,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "observed_at": "2026-12-19T01:01:13.629452+00:00",
+      "completed_at": "2026-12-19T01:01:26.405338+00:00"
+    },
+    {
+      "ordinal": 5,
+      "provider": "colab",
+      "authenticated": true,
+      "ready": true,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "observed_at": "2026-12-19T01:01:13.630094+00:00",
+      "completed_at": "2026-12-19T01:01:26.798080+00:00"
+    },
+    {
+      "ordinal": 6,
+      "provider": "colab",
+      "authenticated": true,
+      "ready": true,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "observed_at": "2026-12-19T01:01:13.630437+00:00",
+      "completed_at": "2026-12-19T01:01:27.315126+00:00"
+    }
+  ],
+  "account_aliases_omitted": true,
+  "no_gpu_allocated_by_this_readiness_check": true,
+  "torch_preflight": {
+    "system_python_torch_present": false,
+    "canonical_sdk_python_torch_present": false
+  },
+  "artifacts_contract": {
+    "source_files": 1,
+    "source_limit_bytes_documented": 262144,
+    "artifact_paths": "strict paths relative to task work/ cwd",
+    "maximum_artifacts_documented": 32,
+    "stdout_stderr_automatic": true
+  },
+  "collection_contract": "Collect validates terminal identity, retrieves actual bytes and hashes, then releases only the task-owned runtime."
+}

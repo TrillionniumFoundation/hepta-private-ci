@@ -1,0 +1,160 @@
+--- V9/whole_lifecycle_once_v1.py
++++ V10/whole_f64_lifecycle_once_v1.DRAFT.py
+@@ -1,4 +1,4 @@
+-"""One new-authority HIA buffer admission and complete3072 immutable inverse.
++"""One new-authority retained F64 kernel admission and complete target012 inverse.
+ 
+ The HIA page program is unchanged. Admission and page observations are real native
+ work; durable complete-object/cost ownership is Python. Model quality is unqualified.
+@@ -59,7 +59,7 @@
+     need(len(protocol_raw) <= 131072 and sha256(protocol_raw).hexdigest() == sys.argv[2],
+          "protocol identity differs")
+     protocol = json.loads(protocol_raw)
+-    need(protocol["schema"] == "hepta.wsp.whole-container-native-lifecycle.v1", "protocol schema differs")
++    need(protocol["schema"] == "hepta.wsp.target012-f64-native-lifecycle.v1", "protocol schema differs")
+     root = protocol_path.parent
+     need(str(root) == protocol["remote_root"], "execution root differs")
+     need(not (root / "run").exists() and not (root / "forbidden-pycache").exists(),
+@@ -102,7 +102,7 @@
+          "no_prior_owner_adoption": True, "no_replay": True,
+          "parameter_stage_key": protocol["container_scope"]["stage_request_key"],
+          "parameter_inverse_key": protocol["container_scope"]["inverse_request_key"]})
+-    report = {"schema": "hepta.wsp.whole-container-native-lifecycle-result.v1",
++    report = {"schema": "hepta.wsp.target012-f64-native-lifecycle-result.v1",
+               "completed": False, "production_applied": False, "model_calls": 0,
+               "training_calls": 0, "quality_qualified": False,
+               "mode": "isolated_in_process_HIA_domain_service_and_Python_cost_owner",
+@@ -119,24 +119,27 @@
+         from hepta.hia_agent_service import HIAAgentService
+         from tools.hia_agent_native_qualification import Session, ToolClient
+         from bounded_backend import BudgetBackend
+-        from whole_container_owner_v1 import WholeContainerCostOwner
+-        from safetensors_scope_v1 import admit_write_set, validate_scope
+-        from f32_page import TARGET, pack
++        from whole_f64_joint_owner_v1 import WholeJointF64CostOwner, unqualified_decision
++        from target012_binding_v1 import PinnedTarget012, PARENT, CANDIDATE, PARENT_THETA, CANDIDATE_THETA
++        from target012_input_pins_v1 import INPUT_PINS
++        from word_patch import TARGET, pack
+         identities = installation_manifest()
+         need(wire(identities) == wire(protocol["installation"]), "actual worker/backend/catalog/selection differs")
+-        for module_name in ("whole_container_owner_v1", "safetensors_scope_v1", "cost_owner",
++        for module_name in ("whole_f64_joint_owner_v1", "target012_binding_v1", "target012_input_pins_v1", "f64_norm_v1", "cost_owner",
+                             "paged_owner", "owner_metadata_v2", "bounded_backend", "leased_backend",
+                             "f32_page", "word_patch"):
+             need(Path(sys.modules[module_name].__file__).resolve() == (root / "candidate" / (module_name + ".py")),
+                  "task module source path differs")
+         save(out / "INSTALLATION_ACTUAL.json", identities)
+-        before = (root / "inputs" / "BASELINE_RANK4.safetensors").read_bytes()
+-        after = (root / "inputs" / "ANALYTIC_RANK4.safetensors").read_bytes()
+-        edits = json.loads((root / "inputs" / "EDIT_TRIPLES.json").read_bytes())
++        inputs = {name: checked_file(root / name, identity) for name, identity in INPUT_PINS.items()}
++        binder = PinnedTarget012(inputs)
++        scope = binder.validate_scope(protocol["container_scope"])
++        before, after, edits = inputs[PARENT], inputs[CANDIDATE], binder.edits()
+         decision_raw = (root / "inputs" / "UNQUALIFIED_DECISION.json").read_bytes()
+-        scope = validate_scope(protocol["container_scope"])
+-        wanted, storage_gate, layout = admit_write_set(before, edits, scope)
+-        need(wanted == after, "frozen complete candidate differs from full write set")
++        need(decision_raw == wire(unqualified_decision(scope)), "fixed no-fresh-quality decision differs")
++        wanted, storage_gate = binder.admit(before, edits, scope)
++        need(wanted == inputs[CANDIDATE_THETA], "frozen complete147 output words differ")
++        save(out / "ARCHIVED_PRODUCER_BINDING.json", binder.producer_evidence)
+         save(out / "PRE_EFFECT_STORAGE_GATE.json", storage_gate)
+         state = out / "hia-state"
+         need(not state.exists(), "new HIA authority path must be absent")
+@@ -158,21 +161,22 @@
+ 
+         session = Session(ToolClient(call, journal=journal_event), prefix=protocol["campaign"])
+         need(session.catalog_sha256 == identities["catalog_sha256"], "discovered catalog differs")
+-        # One normal admission case; its two official native executions have a
+-        # separate ledger. The old 13/16/102-case qualifications are not rerun.
+-        first = list(struct.unpack("<1024I", before[layout["target_start"]:layout["target_start"] + 4096]))
+-        raw_case = pack(first, first, edits[:1024])
+-        need(len(raw_case) == 24640, "normal admission buffer extent differs")
++        # One actual147 case under the unchanged F64 program. Its normal
++        # baseline/candidate admission costs are separate from the parameter owner.
++        # The old24 F64 cases and old196-word owner integration are not rerun.
++        first = list(struct.unpack("<147Q", inputs[PARENT_THETA]))
++        raw_case = pack(first, first, edits)
++        need(len(raw_case) == 5944, "normal admission buffer extent differs")
+         workload = {"schema": "hepta.hia.agent.workload.v2",
+-                    "foreign_buffer_exports": [{"function": TARGET, "max_buffer_bytes": 24640}],
++                    "foreign_buffer_exports": [{"function": TARGET, "max_buffer_bytes": 5944}],
+                     "cases": [{"function": TARGET,
+                                "arguments": [{"bytes_hex": raw_case.hex()},
+-                                             {"byte_length": 4096, "fill_byte": 165}],
++                                             {"byte_length": 1176, "fill_byte": 165}],
+                                "expected": {"status": "returned", "values": [0]}}],
+                     "warmup_iterations": 0, "repetitions": 1}
+         need(pin(wire(workload)) == protocol["admission_workload"], "admission workload changed")
+         session.freeze(workload, budget=protocol["hia_budget"])
+-        program = session.import_program((root / "candidate" / "f32_page.hepta").read_text(), format="hia-asm.v1")
++        program = session.import_program((root / "candidate" / "word_patch.hepta").read_text(), format="hia-asm.v1")
+         verified = session.verify(program)
+         need(all(x["status"] == "proved" for x in verified["checks"]), "Core admission failed")
+         built = session.emit(program, receipts=[verified["verification_receipt"]])
+@@ -203,10 +207,10 @@
+                  "decision is not the fixed unqualified source document")
+             return json.loads(raw)
+ 
+-        owner = WholeContainerCostOwner(out / "whole-owner.sqlite3", backend,
++        owner = WholeJointF64CostOwner(out / "whole-owner.sqlite3", backend,
+             quality_validator=rejection_only, cost_contract=protocol["parameter_cost_contract"],
+-            container_scope=scope)
+-        parent = backend.put(before, "wsp-full-safetensors-parent", {"scope": scope, "parameter_scope": "whole_file"})
++            binder=binder, container_scope=scope)
++        parent = backend.put(before, "wsp-full-joint-F64-parent", {"scope": scope, "parameter_scope": "whole_model_gzip"})
+         head = owner.initialize(parent)
+         decision = backend.put(decision_raw, "wsp-fixed-unqualified-decision", {"quality_evaluated": False})
+         save(out / "PARENT_HEAD.json", head)
+@@ -216,20 +220,26 @@
+         save(out / "STAGE_RESULT.json", staged)
+         need(staged["status"] == "staged" and owner.read(staged["candidate_artifact"]) == after,
+              "complete candidate was not staged exactly")
+-        save(out / "STAGED.safetensors", owner.read(staged["candidate_artifact"]))
++        save(out / "STAGED.json.gz", owner.read(staged["candidate_artifact"]))
++        actual_q = owner.read(staged["pages"][0]["invocation"]["buffers"][1]["artifact"])
++        need(actual_q == inputs[CANDIDATE_THETA], "actual native Q147 output differs")
++        save(out / "STAGED_Q147.f64le", actual_q)
+         restored = owner.reject_unqualified(scope["inverse_request_key"], staged["head"], decision)
+         save(out / "INVERSE_RESULT.json", restored)
+         need(restored["status"] == "unqualified_candidate_restored", "full inverse was not completed")
+         inverse_bytes = owner.read(restored["inverse_artifact"])
+-        save(out / "RESTORED.safetensors", inverse_bytes)
++        save(out / "RESTORED.json.gz", inverse_bytes)
++        inverse_q = owner.read(restored["pages"][0]["invocation"]["buffers"][1]["artifact"])
++        need(inverse_q == inputs[PARENT_THETA], "actual native inverse Q147 differs")
++        save(out / "RESTORED_Q147.f64le", inverse_q)
+         final_head = owner.inspect()
+         cost = owner.budget_status(scope["stage_request_key"])
+         need(inverse_bytes == before and wire(final_head["artifact"]) == wire(head["artifact"])
+              and final_head["generation"] == 0 and final_head["epoch"] == 2
+              and final_head["state"] == "ready" and final_head["reservation"] is None,
+              "full parent bytes or whole-owner generation differ")
+-        need(len(backend.log) == 6 and cost["status"] == "complete"
+-             and cost["pages_charged"] == 6 and cost["native_calls_charged"] == 6
++        need(len(backend.log) == 2 and cost["status"] == "complete"
++             and cost["pages_charged"] == 2 and cost["native_calls_charged"] == 2
+              and all(c["outcome"] == "complete" and c["actual_native_calls"] == 1 for c in cost["calls"]),
+              "whole forward/inverse native cost evidence is incomplete")
+         need(all(x["termination_confirmed"] is True for x in backend.log), "native termination incomplete")
+@@ -249,10 +259,15 @@
+         for identity in protocol["external_sources"]:
+             checked_file(identity["path"], identity)
+         report.update(completed=True, whole_parameter_transaction_completed=True,
+-            full_parent_restored=True, storage_factor_budget_passed=True,
+-            effective_parent_budget_evaluated_by_this_owner=False,
+-            whole_3072_words_native_forward_and_inverse=True,
+-            parameter_native_calls=6, parameter_forward_pages=3, parameter_inverse_pages=3,
++            full_parent_restored=True, original_E6_Q147_radius_passed=True,
++            storage_factor_applicable=False, factor_product_budget_evaluated=False,
++            whole_147_F64_words_native_forward_and_inverse=True,
++            parameter_native_calls=2, parameter_forward_pages=1, parameter_inverse_pages=1,
++            F64_parameter_arithmetic_by_HIA=False, fresh_Actor_calls=0,
++            fresh_runtime_equivalence_attested=False, model_quality_admitted=False,
++            archived_producer_evidence_sha256=scope["producer_evidence_sha256"],
++            original_center_gate=staged["original_center_gate"],
++            actual_native_forward_Q147=pin(actual_q), actual_native_inverse_Q147=pin(inverse_q),
+             normal_admission_cases=1, normal_admission_native_calls_planned=2,
+             normal_admission_VM_cases_planned=2, normal_admission_cost_ledger_separate=True,
+             parent=pin(before), candidate=pin(after), restored=pin(inverse_bytes),

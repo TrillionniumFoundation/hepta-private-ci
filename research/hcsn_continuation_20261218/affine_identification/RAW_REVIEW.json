@@ -1,0 +1,997 @@
+{
+  "schema": "hcsn.affine-identification.independent-raw-review.v1",
+  "passed": true,
+  "scope": "Saved arrays, arithmetic, frozen hashes and result receipts only; no forward model, inverse, brentq, mpmath, differentiation, trajectories or fitting executed.",
+  "source_commit_reported_by_parent": "7b14b14b9a41f7a593adaaf0491336005008cfb3",
+  "result_sha256": "4bd3114424a14777de5a5f67054f2cc8f6e6d7f33dc80c106ad5b829bcb0a287",
+  "result_bytes": 590039,
+  "protocol_sha256": "fb8d11c157d0a6f0feef60e33eac8273ccbf9ebdf818647b08e851ff671622a1",
+  "manifest_sha256": "75783d99cc53d5b2d07cffac3d8c40c235334f85f60442fa12aca182fc4fb4f1",
+  "review_script_sha256": "982bc5eed0207adcd02d4994db957c64012d2e52b737f3b04f508551d4d6ff94",
+  "frozen_source_checks": [
+    {
+      "path": "inverse.py",
+      "bytes": 3886,
+      "sha256": "b5ce7066cf3be100c10d2d050a643298569c64a4c24851accab1ba878642c3e5",
+      "current_bytes_match_frozen": true
+    },
+    {
+      "path": "qualify.py",
+      "bytes": 11392,
+      "sha256": "f94642d35b71db4cd5df7839f5b3593c410f0a2281df1fbe5262e67fbab7a402",
+      "current_bytes_match_frozen": true
+    },
+    {
+      "path": "protocol_v1.json",
+      "bytes": 1482,
+      "sha256": "fb8d11c157d0a6f0feef60e33eac8273ccbf9ebdf818647b08e851ff671622a1",
+      "current_bytes_match_frozen": true
+    },
+    {
+      "path": "THEORY_ZH.md",
+      "bytes": 4627,
+      "sha256": "c39bd60e9635057b4eec6ea1ffc1f220daaa1c0f6e226f22e63cf8eb21b0356c",
+      "current_bytes_match_frozen": true
+    },
+    {
+      "path": "INDEPENDENT_REVIEW_ZH.md",
+      "bytes": 5078,
+      "sha256": "f325b09d78aa3ad74b52ca282f3c12f6ebd05fe25078bc3283ab94c95e9ba3cc",
+      "current_bytes_match_frozen": true
+    },
+    {
+      "path": "STATIC_REVIEW_SNAPSHOT.json",
+      "bytes": 1484,
+      "sha256": "2138fc1037b80dc5298f86655fb9be8fcd2e6a0f58ae327c554749545de85908",
+      "current_bytes_match_frozen": true
+    }
+  ],
+  "run_versions_from_receipt": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "run_elapsed_seconds_from_receipt_not_independently_timed": 2.5858726259994,
+  "records": 102,
+  "numerical_domain_control_records": 98,
+  "descriptive_noise_records": 4,
+  "retained_noise_draws": 400,
+  "recovery": {
+    "cases": 80,
+    "scalar_parameters": 320,
+    "maximum_absolute_parameter_error": 2.7533531010703882e-14,
+    "maximum_absolute_error_by_parameter": [
+      3.219646771412954e-15,
+      4.6629367034256575e-15,
+      1.609823385706477e-15,
+      2.7533531010703882e-14
+    ],
+    "maximum_determinant_ratio_error": 1.3322676295501878e-15,
+    "maximum_rounded_matrix_determinant_relative_error": 1.0103029524088925e-14,
+    "condition_number_2_range": [
+      33.779040888139086,
+      5072.562588587136
+    ],
+    "cases_recomputed": [
+      {
+        "name": "recovery_000",
+        "maximum_parameter_error": 2.220446049250313e-16,
+        "determinant_ratio_error": 1.1102230246251565e-16,
+        "rounded_reference_matrix_determinant_relative_error": 3.3306690738754696e-16,
+        "condition_number_2": 843.3349242256905
+      },
+      {
+        "name": "recovery_001",
+        "maximum_parameter_error": 6.661338147750939e-16,
+        "determinant_ratio_error": 1.1102230246251565e-16,
+        "rounded_reference_matrix_determinant_relative_error": 3.3306690738754696e-16,
+        "condition_number_2": 893.6424724189442
+      },
+      {
+        "name": "recovery_002",
+        "maximum_parameter_error": 3.3306690738754696e-16,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 1056.779743412622
+      },
+      {
+        "name": "recovery_003",
+        "maximum_parameter_error": 1.5543122344752192e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 1109.0238542702753
+      },
+      {
+        "name": "recovery_004",
+        "maximum_parameter_error": 1.6653345369377348e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 992.7967369598715
+      },
+      {
+        "name": "recovery_005",
+        "maximum_parameter_error": 8.215650382226158e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 1324.4712966970587
+      },
+      {
+        "name": "recovery_006",
+        "maximum_parameter_error": 1.5543122344752192e-15,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 6.661338147750939e-16,
+        "condition_number_2": 1994.403556391384
+      },
+      {
+        "name": "recovery_007",
+        "maximum_parameter_error": 7.549516567451064e-15,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 6.661338147750939e-16,
+        "condition_number_2": 2621.3185758451264
+      },
+      {
+        "name": "recovery_008",
+        "maximum_parameter_error": 1.0547118733938987e-15,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 1.5543122344752192e-15,
+        "condition_number_2": 144.20362171159746
+      },
+      {
+        "name": "recovery_009",
+        "maximum_parameter_error": 5.329070518200751e-15,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.55351295663786e-15,
+        "condition_number_2": 494.00864595215353
+      },
+      {
+        "name": "recovery_010",
+        "maximum_parameter_error": 5.551115123125783e-15,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 1.0103029524088925e-14,
+        "condition_number_2": 1370.4470553581643
+      },
+      {
+        "name": "recovery_011",
+        "maximum_parameter_error": 2.7533531010703882e-14,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 1.0103029524088925e-14,
+        "condition_number_2": 5072.562588587136
+      },
+      {
+        "name": "recovery_012",
+        "maximum_parameter_error": 1.3322676295501878e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 33.779040888139086
+      },
+      {
+        "name": "recovery_013",
+        "maximum_parameter_error": 6.661338147750939e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 6.661338147750939e-16,
+        "condition_number_2": 102.12531716514782
+      },
+      {
+        "name": "recovery_014",
+        "maximum_parameter_error": 4.996003610813204e-16,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 43.864284234003776
+      },
+      {
+        "name": "recovery_015",
+        "maximum_parameter_error": 2.4424906541753444e-15,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 91.63730223251706
+      },
+      {
+        "name": "recovery_016",
+        "maximum_parameter_error": 1.3322676295501878e-15,
+        "determinant_ratio_error": 1.3322676295501878e-15,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 107.08032160166577
+      },
+      {
+        "name": "recovery_017",
+        "maximum_parameter_error": 2.220446049250313e-16,
+        "determinant_ratio_error": 0.0,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 234.75481259335663
+      },
+      {
+        "name": "recovery_018",
+        "maximum_parameter_error": 3.9968028886505635e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 79.91045714175681
+      },
+      {
+        "name": "recovery_019",
+        "maximum_parameter_error": 3.1086244689504383e-15,
+        "determinant_ratio_error": 0.0,
+        "rounded_reference_matrix_determinant_relative_error": 3.3306690738754696e-16,
+        "condition_number_2": 356.49017572191497
+      },
+      {
+        "name": "recovery_020",
+        "maximum_parameter_error": 7.771561172376096e-16,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 5.551115123125783e-16,
+        "condition_number_2": 839.9348362461643
+      },
+      {
+        "name": "recovery_021",
+        "maximum_parameter_error": 1.887379141862766e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 8.881784197001252e-16,
+        "condition_number_2": 578.0178127387408
+      },
+      {
+        "name": "recovery_022",
+        "maximum_parameter_error": 2.7755575615628914e-16,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 67.07559834354612
+      },
+      {
+        "name": "recovery_023",
+        "maximum_parameter_error": 5.551115123125783e-16,
+        "determinant_ratio_error": 1.1102230246251565e-16,
+        "rounded_reference_matrix_determinant_relative_error": 1.1102230246251565e-16,
+        "condition_number_2": 93.03694434112539
+      },
+      {
+        "name": "recovery_024",
+        "maximum_parameter_error": 6.439293542825908e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 668.0754744844546
+      },
+      {
+        "name": "recovery_025",
+        "maximum_parameter_error": 5.551115123125783e-16,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 97.11364692336993
+      },
+      {
+        "name": "recovery_026",
+        "maximum_parameter_error": 3.7192471324942744e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 1.1102230246251565e-15,
+        "condition_number_2": 875.997433670153
+      },
+      {
+        "name": "recovery_027",
+        "maximum_parameter_error": 5.551115123125783e-16,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 146.64077137859695
+      },
+      {
+        "name": "recovery_028",
+        "maximum_parameter_error": 8.881784197001252e-16,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 466.8828836099948
+      },
+      {
+        "name": "recovery_029",
+        "maximum_parameter_error": 5.329070518200751e-15,
+        "determinant_ratio_error": 8.881784197001252e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 345.2964998555474
+      },
+      {
+        "name": "recovery_030",
+        "maximum_parameter_error": 6.106226635438361e-16,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 6.661338147750939e-16,
+        "condition_number_2": 725.1811989740314
+      },
+      {
+        "name": "recovery_031",
+        "maximum_parameter_error": 2.220446049250313e-16,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 114.92880404952028
+      },
+      {
+        "name": "recovery_032",
+        "maximum_parameter_error": 1.609823385706477e-15,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 80.73912300441921
+      },
+      {
+        "name": "recovery_033",
+        "maximum_parameter_error": 1.2212453270876722e-15,
+        "determinant_ratio_error": 1.1102230246251565e-15,
+        "rounded_reference_matrix_determinant_relative_error": 6.661338147750939e-16,
+        "condition_number_2": 142.13110610383666
+      },
+      {
+        "name": "recovery_034",
+        "maximum_parameter_error": 3.552713678800501e-15,
+        "determinant_ratio_error": 8.881784197001252e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 342.8321635985796
+      },
+      {
+        "name": "recovery_035",
+        "maximum_parameter_error": 5.329070518200751e-15,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 263.01953232153414
+      },
+      {
+        "name": "recovery_036",
+        "maximum_parameter_error": 1.4432899320127035e-15,
+        "determinant_ratio_error": 1.1102230246251565e-16,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 55.57165022651789
+      },
+      {
+        "name": "recovery_037",
+        "maximum_parameter_error": 4.440892098500626e-16,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 1490.5987501215482
+      },
+      {
+        "name": "recovery_038",
+        "maximum_parameter_error": 1.1102230246251565e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 240.73018308538641
+      },
+      {
+        "name": "recovery_039",
+        "maximum_parameter_error": 1.3322676295501878e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 8.881784197001252e-16,
+        "condition_number_2": 104.65440685438107
+      },
+      {
+        "name": "recovery_040",
+        "maximum_parameter_error": 2.3314683517128287e-15,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 80.47052025438663
+      },
+      {
+        "name": "recovery_041",
+        "maximum_parameter_error": 3.3306690738754696e-16,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 105.14427046285564
+      },
+      {
+        "name": "recovery_042",
+        "maximum_parameter_error": 1.1102230246251565e-16,
+        "determinant_ratio_error": 0.0,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 302.1289541529219
+      },
+      {
+        "name": "recovery_043",
+        "maximum_parameter_error": 1.3322676295501878e-15,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 1.1102230246251565e-16,
+        "condition_number_2": 93.88672146442669
+      },
+      {
+        "name": "recovery_044",
+        "maximum_parameter_error": 6.661338147750939e-16,
+        "determinant_ratio_error": 1.1102230246251565e-15,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 145.07133279104087
+      },
+      {
+        "name": "recovery_045",
+        "maximum_parameter_error": 8.326672684688674e-16,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 6.661338147750939e-16,
+        "condition_number_2": 626.2563489733208
+      },
+      {
+        "name": "recovery_046",
+        "maximum_parameter_error": 9.325873406851315e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 246.0447277315279
+      },
+      {
+        "name": "recovery_047",
+        "maximum_parameter_error": 7.771561172376096e-15,
+        "determinant_ratio_error": 0.0,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 464.95971075232666
+      },
+      {
+        "name": "recovery_048",
+        "maximum_parameter_error": 2.6645352591003757e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 278.49941299234615
+      },
+      {
+        "name": "recovery_049",
+        "maximum_parameter_error": 1.84297022087776e-14,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 9.992007221626409e-16,
+        "condition_number_2": 79.17837544083733
+      },
+      {
+        "name": "recovery_050",
+        "maximum_parameter_error": 6.106226635438361e-16,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 797.8155704894332
+      },
+      {
+        "name": "recovery_051",
+        "maximum_parameter_error": 8.881784197001252e-16,
+        "determinant_ratio_error": 1.1102230246251565e-16,
+        "rounded_reference_matrix_determinant_relative_error": 8.881784197001252e-16,
+        "condition_number_2": 281.3877307428108
+      },
+      {
+        "name": "recovery_052",
+        "maximum_parameter_error": 7.771561172376096e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 65.0821906087551
+      },
+      {
+        "name": "recovery_053",
+        "maximum_parameter_error": 5.10702591327572e-15,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 6.661338147750939e-16,
+        "condition_number_2": 469.0184903648231
+      },
+      {
+        "name": "recovery_054",
+        "maximum_parameter_error": 4.440892098500626e-16,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 3.3306690738754696e-16,
+        "condition_number_2": 244.6852154701452
+      },
+      {
+        "name": "recovery_055",
+        "maximum_parameter_error": 6.661338147750939e-16,
+        "determinant_ratio_error": 1.1102230246251565e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 38.46783775946601
+      },
+      {
+        "name": "recovery_056",
+        "maximum_parameter_error": 4.440892098500626e-16,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 3.3306690738754696e-16,
+        "condition_number_2": 84.85741325556796
+      },
+      {
+        "name": "recovery_057",
+        "maximum_parameter_error": 1.3877787807814457e-15,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 229.43979759160914
+      },
+      {
+        "name": "recovery_058",
+        "maximum_parameter_error": 1.2212453270876722e-15,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 67.0057554202301
+      },
+      {
+        "name": "recovery_059",
+        "maximum_parameter_error": 7.771561172376096e-16,
+        "determinant_ratio_error": 8.881784197001252e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 70.23157289340446
+      },
+      {
+        "name": "recovery_060",
+        "maximum_parameter_error": 6.661338147750939e-16,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 268.17374898417404
+      },
+      {
+        "name": "recovery_061",
+        "maximum_parameter_error": 7.771561172376096e-16,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 125.3732435395801
+      },
+      {
+        "name": "recovery_062",
+        "maximum_parameter_error": 1.5543122344752192e-15,
+        "determinant_ratio_error": 3.3306690738754696e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 147.5260889726286
+      },
+      {
+        "name": "recovery_063",
+        "maximum_parameter_error": 8.881784197001252e-16,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 164.86100349950235
+      },
+      {
+        "name": "recovery_064",
+        "maximum_parameter_error": 2.220446049250313e-16,
+        "determinant_ratio_error": 1.1102230246251565e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 93.16295350198486
+      },
+      {
+        "name": "recovery_065",
+        "maximum_parameter_error": 5.551115123125783e-17,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 84.6280402310437
+      },
+      {
+        "name": "recovery_066",
+        "maximum_parameter_error": 5.773159728050814e-15,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 369.8279883669263
+      },
+      {
+        "name": "recovery_067",
+        "maximum_parameter_error": 1.7763568394002505e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 64.06625714840298
+      },
+      {
+        "name": "recovery_068",
+        "maximum_parameter_error": 2.220446049250313e-15,
+        "determinant_ratio_error": 1.1102230246251565e-16,
+        "rounded_reference_matrix_determinant_relative_error": 4.440892098500626e-16,
+        "condition_number_2": 405.49252263494077
+      },
+      {
+        "name": "recovery_069",
+        "maximum_parameter_error": 1.7208456881689926e-15,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 8.881784197001252e-16,
+        "condition_number_2": 377.69954530720673
+      },
+      {
+        "name": "recovery_070",
+        "maximum_parameter_error": 1.1102230246251565e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 323.0497639873189
+      },
+      {
+        "name": "recovery_071",
+        "maximum_parameter_error": 1.27675647831893e-15,
+        "determinant_ratio_error": 0.0,
+        "rounded_reference_matrix_determinant_relative_error": 0.0,
+        "condition_number_2": 242.43859324208313
+      },
+      {
+        "name": "recovery_072",
+        "maximum_parameter_error": 2.220446049250313e-16,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 5.551115123125783e-16,
+        "condition_number_2": 84.07714794425519
+      },
+      {
+        "name": "recovery_073",
+        "maximum_parameter_error": 4.440892098500626e-16,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 6.661338147750939e-16,
+        "condition_number_2": 944.9712736307686
+      },
+      {
+        "name": "recovery_074",
+        "maximum_parameter_error": 8.881784197001252e-16,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 1.1102230246251565e-15,
+        "condition_number_2": 373.98799136149614
+      },
+      {
+        "name": "recovery_075",
+        "maximum_parameter_error": 0.0,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 78.28627242844414
+      },
+      {
+        "name": "recovery_076",
+        "maximum_parameter_error": 4.440892098500626e-16,
+        "determinant_ratio_error": 6.661338147750939e-16,
+        "rounded_reference_matrix_determinant_relative_error": 5.551115123125783e-16,
+        "condition_number_2": 122.93987639785271
+      },
+      {
+        "name": "recovery_077",
+        "maximum_parameter_error": 1.7763568394002505e-15,
+        "determinant_ratio_error": 4.440892098500626e-16,
+        "rounded_reference_matrix_determinant_relative_error": 5.551115123125783e-16,
+        "condition_number_2": 122.94762669456757
+      },
+      {
+        "name": "recovery_078",
+        "maximum_parameter_error": 1.887379141862766e-15,
+        "determinant_ratio_error": 1.1102230246251565e-16,
+        "rounded_reference_matrix_determinant_relative_error": 2.220446049250313e-16,
+        "condition_number_2": 108.78456491838375
+      },
+      {
+        "name": "recovery_079",
+        "maximum_parameter_error": 3.219646771412954e-15,
+        "determinant_ratio_error": 2.220446049250313e-16,
+        "rounded_reference_matrix_determinant_relative_error": 1.1102230246251565e-16,
+        "condition_number_2": 202.2329965580082
+      }
+    ]
+  },
+  "inverse_jacobian": {
+    "cases": 16,
+    "scalar_entries": 256,
+    "retained_inverse_stencil_endpoints": 128,
+    "maximum_absolute_error": 6.225690896144442e-08,
+    "maximum_scaled_error": 0.00040523587504696343,
+    "maximum_forward_times_inverse_identity_error": 1.1686939024034061e-15,
+    "maximum_inverse_times_forward_identity_error": 1.0784344566644395e-14,
+    "cases_recomputed": [
+      {
+        "name": "inverse_derivative_00",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 1.4535233461288044e-08,
+        "maximum_scaled_error": 0.00023609812778911397,
+        "forward_times_inverse_identity_error": 9.359404301309883e-16,
+        "inverse_times_forward_identity_error": 1.1764050553881967e-15
+      },
+      {
+        "name": "inverse_derivative_01",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 5.208963926861543e-09,
+        "maximum_scaled_error": 0.00014156257151279656,
+        "forward_times_inverse_identity_error": 3.787605950318706e-16,
+        "inverse_times_forward_identity_error": 2.4255148041684635e-15
+      },
+      {
+        "name": "inverse_derivative_02",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 5.423720139674515e-09,
+        "maximum_scaled_error": 0.00010270526006268946,
+        "forward_times_inverse_identity_error": 3.1045450495095753e-16,
+        "inverse_times_forward_identity_error": 1.0432639568371066e-15
+      },
+      {
+        "name": "inverse_derivative_03",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 1.84202839648151e-08,
+        "maximum_scaled_error": 0.00023303902575305793,
+        "forward_times_inverse_identity_error": 8.376626694353697e-16,
+        "inverse_times_forward_identity_error": 3.150196983380554e-15
+      },
+      {
+        "name": "inverse_derivative_04",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 8.524551731170504e-09,
+        "maximum_scaled_error": 7.718705081092772e-05,
+        "forward_times_inverse_identity_error": 3.3306690738754696e-16,
+        "inverse_times_forward_identity_error": 3.048471762111938e-15
+      },
+      {
+        "name": "inverse_derivative_05",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 3.0889903968045473e-09,
+        "maximum_scaled_error": 9.90332820156603e-05,
+        "forward_times_inverse_identity_error": 4.440892098500626e-16,
+        "inverse_times_forward_identity_error": 8.942778115689495e-16
+      },
+      {
+        "name": "inverse_derivative_06",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 7.642359634019158e-09,
+        "maximum_scaled_error": 0.00013778067480592213,
+        "forward_times_inverse_identity_error": 3.449935817969483e-16,
+        "inverse_times_forward_identity_error": 2.0474143276023802e-15
+      },
+      {
+        "name": "inverse_derivative_07",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 1.1626569929035213e-08,
+        "maximum_scaled_error": 0.000169359076523863,
+        "forward_times_inverse_identity_error": 2.220446049250313e-16,
+        "inverse_times_forward_identity_error": 4.401109242071528e-15
+      },
+      {
+        "name": "inverse_derivative_08",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 6.235904237428258e-09,
+        "maximum_scaled_error": 0.00018907546732670647,
+        "forward_times_inverse_identity_error": 5.39839832531451e-16,
+        "inverse_times_forward_identity_error": 1.836685875401955e-15
+      },
+      {
+        "name": "inverse_derivative_09",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 4.690161148346306e-09,
+        "maximum_scaled_error": 0.00019899024443282713,
+        "forward_times_inverse_identity_error": 5.016745770515356e-16,
+        "inverse_times_forward_identity_error": 7.493923081884102e-16
+      },
+      {
+        "name": "inverse_derivative_10",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 2.5513813284305797e-08,
+        "maximum_scaled_error": 0.0002127948758300493,
+        "forward_times_inverse_identity_error": 2.220446049250313e-16,
+        "inverse_times_forward_identity_error": 6.668089507487758e-15
+      },
+      {
+        "name": "inverse_derivative_11",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 3.401547488124379e-09,
+        "maximum_scaled_error": 0.00015077711680769388,
+        "forward_times_inverse_identity_error": 2.868803531988064e-16,
+        "inverse_times_forward_identity_error": 1.3357779153966063e-15
+      },
+      {
+        "name": "inverse_derivative_12",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 2.6484183734964972e-08,
+        "maximum_scaled_error": 0.00037149761623361474,
+        "forward_times_inverse_identity_error": 1.1686939024034061e-15,
+        "inverse_times_forward_identity_error": 7.155443058655606e-15
+      },
+      {
+        "name": "inverse_derivative_13",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 9.109353271696818e-09,
+        "maximum_scaled_error": 0.00011571969739738475,
+        "forward_times_inverse_identity_error": 2.8957135330250864e-16,
+        "inverse_times_forward_identity_error": 3.407867868237658e-15
+      },
+      {
+        "name": "inverse_derivative_14",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 6.225690896144442e-08,
+        "maximum_scaled_error": 0.0002995082075953213,
+        "forward_times_inverse_identity_error": 4.440892098500626e-16,
+        "inverse_times_forward_identity_error": 1.0784344566644395e-14
+      },
+      {
+        "name": "inverse_derivative_15",
+        "raw_stencil_reconstruction_exact": true,
+        "maximum_absolute_error": 1.452603193285995e-08,
+        "maximum_scaled_error": 0.00040523587504696343,
+        "forward_times_inverse_identity_error": 6.505833880933782e-16,
+        "inverse_times_forward_identity_error": 3.657347537101176e-15
+      }
+    ]
+  },
+  "noise": [
+    {
+      "name": "noise_0_1e-08",
+      "draws_retained": 100,
+      "accepted": 100,
+      "rejected": 0,
+      "rejections": [],
+      "absolute_noise_std": 1e-08,
+      "noise_coordinate_order": [
+        "C",
+        "P",
+        "M",
+        "J"
+      ],
+      "parameter_coordinate_order": [
+        "x",
+        "sigma",
+        "r",
+        "kappa"
+      ],
+      "realized_noise_mean_by_coordinate": [
+        8.259745567368304e-10,
+        1.3616074723277195e-09,
+        -3.039433815743564e-11,
+        7.395756029815459e-10
+      ],
+      "realized_noise_rms_by_coordinate": [
+        8.4594126360513e-09,
+        1.1296323342423853e-08,
+        1.0277137526234802e-08,
+        1.0580942843666599e-08
+      ],
+      "maximum_parameter_absolute_errors": [
+        6.529633231333598e-08,
+        1.5017551502349846e-07,
+        1.566830182264667e-08,
+        1.3985621156731298e-06
+      ],
+      "parameter_rmse": [
+        2.445889883050575e-08,
+        6.171350798794458e-08,
+        5.9550541854963865e-09,
+        4.225417847723584e-07
+      ],
+      "maximum_parameter_error": 1.3985621156731298e-06,
+      "scope": "Descriptive retention/metric check only; acceptance and error magnitude are not qualification gates."
+    },
+    {
+      "name": "noise_0_1e-06",
+      "draws_retained": 100,
+      "accepted": 100,
+      "rejected": 0,
+      "rejections": [],
+      "absolute_noise_std": 1e-06,
+      "noise_coordinate_order": [
+        "C",
+        "P",
+        "M",
+        "J"
+      ],
+      "parameter_coordinate_order": [
+        "x",
+        "sigma",
+        "r",
+        "kappa"
+      ],
+      "realized_noise_mean_by_coordinate": [
+        -1.1056544045831562e-07,
+        -1.6386920872468735e-08,
+        -7.840083526611253e-08,
+        -1.0580227692402744e-07
+      ],
+      "realized_noise_rms_by_coordinate": [
+        1.0771314599093357e-06,
+        8.872492483164407e-07,
+        1.0505823276647249e-06,
+        1.1542142935112138e-06
+      ],
+      "maximum_parameter_absolute_errors": [
+        5.6957907534349594e-06,
+        1.5807148367352752e-05,
+        1.3595077338890427e-06,
+        0.00016317676669763692
+      ],
+      "parameter_rmse": [
+        2.0526873209680884e-06,
+        5.4146889053743e-06,
+        5.199730388112688e-07,
+        5.132304175882429e-05
+      ],
+      "maximum_parameter_error": 0.00016317676669763692,
+      "scope": "Descriptive retention/metric check only; acceptance and error magnitude are not qualification gates."
+    },
+    {
+      "name": "noise_1_1e-08",
+      "draws_retained": 100,
+      "accepted": 100,
+      "rejected": 0,
+      "rejections": [],
+      "absolute_noise_std": 1e-08,
+      "noise_coordinate_order": [
+        "C",
+        "P",
+        "M",
+        "J"
+      ],
+      "parameter_coordinate_order": [
+        "x",
+        "sigma",
+        "r",
+        "kappa"
+      ],
+      "realized_noise_mean_by_coordinate": [
+        -1.6550588546881962e-09,
+        2.798498244249714e-10,
+        9.370555148491277e-10,
+        7.452997630164049e-10
+      ],
+      "realized_noise_rms_by_coordinate": [
+        1.0115079920770792e-08,
+        9.253110091865698e-09,
+        9.288872029167818e-09,
+        8.73172110350374e-09
+      ],
+      "maximum_parameter_absolute_errors": [
+        1.4955026855778542e-07,
+        2.529296984077334e-07,
+        1.5280583892662847e-07,
+        1.0106997170300502e-06
+      ],
+      "parameter_rmse": [
+        5.5011380204276306e-08,
+        9.602752283650882e-08,
+        5.48093587663407e-08,
+        3.7535678192966203e-07
+      ],
+      "maximum_parameter_error": 1.0106997170300502e-06,
+      "scope": "Descriptive retention/metric check only; acceptance and error magnitude are not qualification gates."
+    },
+    {
+      "name": "noise_1_1e-06",
+      "draws_retained": 100,
+      "accepted": 100,
+      "rejected": 0,
+      "rejections": [],
+      "absolute_noise_std": 1e-06,
+      "noise_coordinate_order": [
+        "C",
+        "P",
+        "M",
+        "J"
+      ],
+      "parameter_coordinate_order": [
+        "x",
+        "sigma",
+        "r",
+        "kappa"
+      ],
+      "realized_noise_mean_by_coordinate": [
+        -1.0427750540317749e-07,
+        1.8256787608361692e-08,
+        6.6251195085520465e-09,
+        -2.410679225561818e-07
+      ],
+      "realized_noise_rms_by_coordinate": [
+        9.778006485811372e-07,
+        9.216058118098731e-07,
+        9.865514279588467e-07,
+        9.465956198150735e-07
+      ],
+      "maximum_parameter_absolute_errors": [
+        1.9815967437053494e-05,
+        3.439808230359942e-05,
+        1.8500437557911198e-05,
+        0.00013780951929365237
+      ],
+      "parameter_rmse": [
+        5.646785284370435e-06,
+        9.754740443482705e-06,
+        5.4516869376528856e-06,
+        4.048887563259811e-05
+      ],
+      "maximum_parameter_error": 0.00013780951929365237,
+      "scope": "Descriptive retention/metric check only; acceptance and error magnitude are not qualification gates."
+    }
+  ],
+  "tail_rejection": {
+    "receipt_verified": true,
+    "inverse_rerun": false,
+    "parameters": [
+      1.0,
+      0.15,
+      0.35,
+      1.0
+    ],
+    "observations": [
+      1.0,
+      8.26337217548992e-21,
+      4.1762249192602265e-21,
+      3.75307140079361e-19
+    ],
+    "rejection": "second count is infeasible or unresolved at FP64 precision"
+  },
+  "two_channel_scale_counterexample": {
+    "parameter_transformation_exact": true,
+    "saved_difference_recomputed_exactly": true,
+    "channel_difference": [
+      0.0,
+      0.0,
+      0.018474115292914317,
+      0.03796744315985867
+    ]
+  },
+  "limitations": [
+    "High-precision forward values and Jacobians are retained frozen-run references, not reevaluated in this review.",
+    "A nonsingular determinant on this compact panel gives no uniform global conditioning guarantee.",
+    "All noise draws are retained diagnostic data, not 400 robustness success gates.",
+    "Raw-channel inversion requires known horizon/reset, zero drift, cold state and the two-event chart; it is not LayerNorm inversion or label-only BP replacement."
+  ]
+}

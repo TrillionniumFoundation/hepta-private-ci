@@ -1,0 +1,18 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/home/alex/work/cell-fcf2-canary-20261223/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking typenum v1.20.0
+    Checking cpufeatures v0.2.17
+    Checking cfg-if v1.0.4
+    Checking generic-array v0.14.7
+    Checking block-buffer v0.10.4
+    Checking crypto-common v0.1.7
+    Checking digest v0.10.7
+    Checking sha2 v0.10.9
+    Checking codex-hepta-types v0.0.0 (/home/alex/work/cell-fcf2-canary-20261223/codex-rs/hepta-types)
+    Checking codex-hepta-plasticity v0.0.0 (/home/alex/work/cell-fcf2-canary-20261223/codex-rs/hepta-plasticity)
+       Fixed hepta-plasticity/src/generator_v3.rs (1 fix)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.48s

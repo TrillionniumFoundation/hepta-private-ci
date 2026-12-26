@@ -1,0 +1,54 @@
+{
+  "schema": "pft.local-field.two-owner-hardware-preparation.v1",
+  "scope": "Read-only configured-node observations before experiment; no isolated-load speed benchmark.",
+  "nodes": [
+    {
+      "owner": 0,
+      "host_alias": "rog",
+      "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "board": "GZ302EA",
+      "product": "ROG Flow Z13 GZ302EA_GZ302EA",
+      "kernel": "7.0.0-44-generic",
+      "machine": "x86_64",
+      "platform": "linux",
+      "memory": {
+        "MemAvailable": "42985624 kB",
+        "MemTotal": "128651320 kB",
+        "SwapFree": "64 kB",
+        "SwapTotal": "8388604 kB"
+      },
+      "sampled_at_unix_ms": 1797866934239,
+      "health": {
+        "authenticated": true,
+        "status": "healthy",
+        "reachable": true,
+        "ssh_roundtrip_ms": 32.225790999999994,
+        "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT."
+      }
+    },
+    {
+      "owner": 1,
+      "host_alias": "ai395",
+      "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "board": "Yinghe",
+      "product": "R1 PLUS",
+      "kernel": "7.0.0-38-generic",
+      "machine": "x86_64",
+      "platform": "linux",
+      "memory": {
+        "MemAvailable": "8965324 kB",
+        "MemTotal": "128650956 kB",
+        "SwapFree": "7197664 kB",
+        "SwapTotal": "8388604 kB"
+      },
+      "sampled_at_unix_ms": 1797866934275,
+      "health": {
+        "authenticated": true,
+        "status": "healthy",
+        "reachable": true,
+        "ssh_roundtrip_ms": 24.864416,
+        "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT."
+      }
+    }
+  ]
+}

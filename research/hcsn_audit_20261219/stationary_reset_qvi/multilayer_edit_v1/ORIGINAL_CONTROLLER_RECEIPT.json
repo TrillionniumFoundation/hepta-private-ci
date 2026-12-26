@@ -1,0 +1,47 @@
+{
+  "schema": "hcsn.multilayer-finite-edit.controller.v1",
+  "source_commit": "9f6b39f23341ff44ccf19bbea621586f0fdecd11",
+  "manifest_sha256": "6a34125b665ce814428ce9a17484d619a1cffe28ec0f69074ec5126ece6f0e45",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/tmp/hcsn-qvi-multilayer-edit-v1/qualify_multilayer_edit.py",
+    "--output",
+    "/tmp/hcsn-qvi-multilayer-edit-v1/results_original_v1",
+    "--manifest-sha256",
+    "6a34125b665ce814428ce9a17484d619a1cffe28ec0f69074ec5126ece6f0e45",
+    "--source-commit",
+    "9f6b39f23341ff44ccf19bbea621586f0fdecd11"
+  ],
+  "environment_threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "timeout_seconds": 60,
+  "retries": 0,
+  "python": "3.12.16",
+  "exit_code": 0,
+  "failure": null,
+  "controller_wall_seconds": 0.6168569520013989,
+  "child_peak_rss_bytes": 29097984,
+  "source_manifest_unchanged": true,
+  "files": [
+    {
+      "file": "started.json",
+      "bytes": 813,
+      "sha256": "4b4cd2f47b181b961aeb43ef289fa6e6f132321dc2004670526f36d5aa104baf"
+    },
+    {
+      "file": "stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "stdout.txt",
+      "bytes": 542,
+      "sha256": "e05f0833f0cbc20e4f0ed9af7772d9e51b7f2977bd03e3dffdf1eb4d07549b0f"
+    }
+  ],
+  "scope": "Single child invocation, no retry. Controller duration includes Python startup and final child summary. Inner phase times are nested and must not be added to controller wall."
+}

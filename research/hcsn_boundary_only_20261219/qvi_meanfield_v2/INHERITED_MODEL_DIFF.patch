@@ -1,0 +1,39 @@
+--- frozen_v1/meanfield.py
++++ v2/meanfield.py
+@@ -12,8 +12,9 @@
+ from pathlib import Path
+ 
+ import numpy as np
+-from scipy.optimize import root
+ from scipy.special import log_ndtr, ndtr
++
++from nonlinear import damped_newton
+ 
+ 
+ class DomainError(ValueError):
+@@ -315,15 +316,22 @@
+                 cached[0], cached[1] = values.copy(), residual_and_jacobian(values)
+             return cached[1]
+ 
+-        result = root(lambda z: evaluate(z)[0], np.r_[flux[:, node - 1], velocity[:, node - 1]],
+-                      jac=lambda z: evaluate(z)[1], method="hybr", options={"xtol": 1e-10})
++        def feasible(values):
++            return (np.isfinite(values).all() and np.min(values[:count]) >= -1e-11
++                    and np.all(np.abs(values[count:]) <= limits + 1e-11))
++
++        result = damped_newton(evaluate, np.r_[flux[:, node - 1], velocity[:, node - 1]],
++                               feasible, domain_errors=(DomainError, FloatingPointError))
+         residual, jacobian, jac_j, jac_v, slope, observations, boundary_values, metrics = evaluate(result.x)
+         defect = float(np.max(np.abs(residual)))
+         valid = (np.isfinite(result.x).all() and defect <= 2e-10 and
+                  np.min(flux[:, node]) >= -1e-11 and np.all(np.abs(velocity[:, node]) <= limits + 1e-11))
+         records.append({"node": node, "residual": residual.tolist(), "maximum_residual": defect,
+                         "solver_success": bool(result.success), "function_evaluations": int(result.nfev),
+-                        "jacobian_condition": float(np.linalg.cond(jacobian)), "admitted": bool(valid)})
++                        "jacobian_condition": float(np.linalg.cond(jacobian)), "admitted": bool(valid),
++                        "nonlinear_solver": {"method": "damped_newton", "termination": result.message,
++                                             "target_residual": result.target_residual,
++                                             "iterations": result.records}})
+         if not valid:
+             failure = DomainError("Implicit mean-field node failed admission")
+             failure.partial_trace = {"node": node, "records": records, "flux": flux[:, :node + 1], "velocity": velocity[:, :node + 1]}

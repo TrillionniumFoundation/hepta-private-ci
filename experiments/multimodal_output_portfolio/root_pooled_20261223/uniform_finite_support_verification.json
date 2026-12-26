@@ -1,0 +1,206 @@
+{
+  "claims": {
+    "cloud_execution": false,
+    "finite_checks_passed": true,
+    "independent_producer_checker": false,
+    "native_population_bound_activated": false,
+    "natural_model_training": false,
+    "outward_numerical_enclosures": false,
+    "statistical_coverage_trials": false
+  },
+  "concentration_arithmetic_examples": [
+    {
+      "alpha_total": 0.05,
+      "assumed_stage_actor_gap": 0.01,
+      "assumed_stage_q_error": 0.002,
+      "assumed_stage_value_fit_error": 0.005,
+      "assumed_terminal_error": 0.0,
+      "eta": 0.5,
+      "measured_from_training": false,
+      "policy_loss_bound": 5.842128162058063,
+      "root_total_value_range": 3.0,
+      "sample_count_per_cell": 32,
+      "stage_ce_radii": [
+        1.5641688556212756,
+        0.9215803363592532,
+        0.39931488904850276
+      ],
+      "stage_payoff_widths": [
+        3,
+        2,
+        1
+      ],
+      "stochastic_cells": 6,
+      "support_size_per_cell": 4,
+      "tv_radius": 0.34064619366170507,
+      "vacuous_against_total_range": true
+    },
+    {
+      "alpha_total": 0.05,
+      "assumed_stage_actor_gap": 0.01,
+      "assumed_stage_q_error": 0.002,
+      "assumed_stage_value_fit_error": 0.005,
+      "assumed_terminal_error": 0.0,
+      "eta": 0.5,
+      "measured_from_training": false,
+      "policy_loss_bound": 0.5117393288553758,
+      "root_total_value_range": 3.0,
+      "sample_count_per_cell": 10000,
+      "stage_ce_radii": [
+        0.1298737392469581,
+        0.06514936970700419,
+        0.024846555473725558
+      ],
+      "stage_payoff_widths": [
+        3,
+        2,
+        1
+      ],
+      "stochastic_cells": 6,
+      "support_size_per_cell": 4,
+      "tv_radius": 0.019269858681886208,
+      "vacuous_against_total_range": false
+    }
+  ],
+  "date": "2026-12-23",
+  "finite_horizon_shared_actor": {
+    "actions_per_state": 2,
+    "eta": 0.75,
+    "horizon": 2,
+    "kernel_estimation_sampling_claimed": false,
+    "maximum_policy_loss": 0.21597132602442426,
+    "maximum_value_error": 0.024070263225745347,
+    "policy_loss_bound": 1.066878403467242,
+    "root_policy_loss": 0.16351114576305392,
+    "root_prior": [
+      0.4,
+      0.6
+    ],
+    "shared_actor_probabilities": [
+      0.7,
+      0.3
+    ],
+    "stage_shared_actor_gaps": [
+      0.059092933537019054,
+      0.23563609813626135
+    ],
+    "stage_uniform_tv_ce_radii": [
+      0.262515040184789,
+      0.12355964571219187
+    ],
+    "states_per_stage": 2,
+    "value_error_bound": 0.38607468589698085
+  },
+  "runtime": "python_stdlib_local_cpu",
+  "sample_reuse_counterexample": {
+    "empirical_ce_for_every_dataset": 1.0,
+    "incorrect_frozen_target_radius_if_misapplied": 1.5338890467061614,
+    "minimum_error_over_all_datasets": 1.9932218873075476,
+    "sample_count": 32,
+    "samples_generated": false,
+    "support_size": 4096,
+    "true_ce_upper_bound_for_every_dataset": -0.9932218873075476,
+    "valid_uniform_ce_radius": 2.0,
+    "valid_uniform_tv_radius": 1.0
+  },
+  "schema": "hepta.ndu.uniform-finite-support.finite-check.v1",
+  "shared_policy_counterexample": {
+    "eta": 1,
+    "mean_optimum_p": 1,
+    "natural_task_measurement": false,
+    "prior": [
+      0.5,
+      0.5
+    ],
+    "returns": [
+      [
+        4,
+        5
+      ],
+      [
+        0,
+        -0.5
+      ]
+    ],
+    "root_optimum_p": 0,
+    "rows": [
+      {
+        "conditional_values": [
+          4.0,
+          -0.0
+        ],
+        "mean_conditional": 2.0,
+        "mean_derivative_wrt_p": -0.008300355935785264,
+        "root_ce": 0.6749972526421355,
+        "root_derivative_wrt_p": -0.6256837806259957,
+        "shared_probability": 0.0,
+        "tilted_context_weights": [
+          0.017986209962091555,
+          0.9820137900379085
+        ]
+      },
+      {
+        "conditional_values": [
+          4.379885493041723,
+          -0.2809298036201614
+        ],
+        "mean_conditional": 2.049477844710781,
+        "mean_derivative_wrt_p": 0.21719849485630055,
+        "root_ce": 0.40280308322204295,
+        "root_derivative_wrt_p": -0.47658730669907623,
+        "shared_probability": 0.5,
+        "tilted_context_weights": [
+          0.009370117991082831,
+          0.9906298820089171
+        ]
+      },
+      {
+        "conditional_values": [
+          5.0,
+          -0.5
+        ],
+        "mean_conditional": 2.25,
+        "mean_derivative_wrt_p": 0.6624062440858393,
+        "root_ce": 0.18906873728937462,
+        "root_derivative_wrt_p": -0.3848742222088641,
+        "shared_probability": 1.0,
+        "tilted_context_weights": [
+          0.004070137715896128,
+          0.995929862284104
+        ]
+      }
+    ]
+  },
+  "sharpness": {
+    "maximum_absolute_error": 4.440892098500626e-16,
+    "two_atom_equalities": 45
+  },
+  "tv_continuation_grid": {
+    "ce_comparisons": 33075,
+    "continuation_grid_points": 25,
+    "continuum_uniformity_claimed_from_grid": false,
+    "eta_grid": [
+      0.25,
+      1.0,
+      3.0
+    ],
+    "exact_subset_tv_comparisons": 441,
+    "joint_atoms": [
+      [
+        -0.25,
+        0
+      ],
+      [
+        0.25,
+        0
+      ],
+      [
+        0.0,
+        1
+      ]
+    ],
+    "max_ce_gap": 1.75,
+    "maximum_floating_excess_over_bound": 0.0,
+    "probability_laws": 21
+  }
+}

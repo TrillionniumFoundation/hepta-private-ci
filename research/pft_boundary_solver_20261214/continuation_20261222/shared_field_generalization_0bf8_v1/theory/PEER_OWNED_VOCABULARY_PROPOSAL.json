@@ -1,0 +1,188 @@
+{
+  "schema": "hepta.pft.peer-owned-vocabulary.proposal.v1",
+  "status": "DESIGN_ONLY_REQUIRES_ROOT_SOURCE_FREEZE_AND_GO",
+  "date": "2026-12-22",
+  "theory_blob": "2b8df0f5c9c85c57ba652c5b680e63e9f4c66b2f",
+  "objective": {
+    "kind": "mean_task_CE_plus_fixed_teacher_protection_plus_ridge",
+    "vocabulary": 50304,
+    "features": 9,
+    "train_tasks": 32,
+    "train_rows": 64,
+    "protection_tasks": 16,
+    "protection_rows": 32,
+    "train_row_weight": "1/64",
+    "protection_row_weight": "1/32",
+    "mu": "1/10",
+    "gamma": 1,
+    "initial_B": 0,
+    "ridge_center": 0,
+    "feature_transform": "archived phi unchanged",
+    "teacher": "same frozen pair q,lp0 in both arms; original 16-row F64 SciPy logsumexp rule",
+    "protection_value": "sum q*(lp0-log_softmax(z))",
+    "teacher_mass": "s=sum q",
+    "data_gradient": "sum a*(s*p-q)*phi^T",
+    "not_tail": true,
+    "no_new_validation": true
+  },
+  "participants": {
+    "count": 2,
+    "partitions": [
+      [
+        0,
+        25152
+      ],
+      [
+        25152,
+        50304
+      ]
+    ],
+    "central_parameter_update_owner": false,
+    "physical_independence_requires_separate_evidence": true
+  },
+  "algorithm": {
+    "method": "synchronous_full_batch_GD",
+    "alpha": "10/11",
+    "updates": 200,
+    "terminal_gradient_evaluations": 1,
+    "global_equivalent_gradient_evaluations_per_arm": 201,
+    "local_block_gradient_evaluations_per_peer": 201,
+    "independent_terminal_audits_total_two_arms": 2,
+    "early_stop": false,
+    "line_search": false,
+    "momentum": false,
+    "automatic_retry": false
+  },
+  "conditional_math": {
+    "feature_l2_max": 1.001,
+    "teacher_nonnegative": true,
+    "teacher_mass_min_exclusive": 0,
+    "teacher_mass_max": 1.001,
+    "train_weight_sum": 1,
+    "protection_weight_sum": 1,
+    "safe_L": 1.11,
+    "safe_optimum_norm": 29,
+    "ideal_contraction": "10/11",
+    "ideal_residual_bound": "32.19/2^25 < 1e-6",
+    "floating_point_guarantee": false,
+    "true_floating_gradient_error": "unknown"
+  },
+  "science_executed": false,
+  "wire": {
+    "byte_order": "little",
+    "header_bytes": 96,
+    "header_fields": [
+      [
+        "magic",
+        8
+      ],
+      [
+        "version_u16",
+        2
+      ],
+      [
+        "type_u16",
+        2
+      ],
+      [
+        "sender_u32",
+        4
+      ],
+      [
+        "round_u64",
+        8
+      ],
+      [
+        "payload_length_u64",
+        8
+      ],
+      [
+        "run_digest",
+        32
+      ],
+      [
+        "owned_state_digest",
+        32
+      ]
+    ],
+    "update_payload_bytes": {
+      "MAX": 768,
+      "SUM": 768,
+      "PREPARED": 80,
+      "COMMITTED": 32
+    },
+    "terminal_payload_bytes": {
+      "MAX": 768,
+      "SUM": 768,
+      "FINAL": 48
+    },
+    "bidirectional_sent_bytes_per_update": 4064,
+    "terminal_sent_bytes": 3744,
+    "total_sent_bytes": 816544,
+    "total_frames": 1606,
+    "excludes": [
+      "input staging",
+      "handshakes",
+      "teacher preparation",
+      "TCP/IP overhead",
+      "kernel retransmission",
+      "output delivery",
+      "control plane"
+    ],
+    "reaccount_if_wire_format_changes": true
+  },
+  "recording": {
+    "state_checkpoints": [
+      0,
+      1,
+      10,
+      50,
+      100,
+      200
+    ],
+    "raw_coefficients_bytes_per_arm": 21731328,
+    "full201_state_bytes_not_default": 727999488,
+    "every_round": [
+      "input/output state digest",
+      "gradient digest",
+      "normalizer digest",
+      "local objective",
+      "local gradient squared norm",
+      "messages/bytes",
+      "times/failures"
+    ],
+    "cross_implementation_SHA_equality_gate": false
+  },
+  "numerical_gates": {
+    "independent_terminal_gradient_l2_max": 0.000001,
+    "cross_arm_parameter_max_abs": 1e-9,
+    "cross_arm_logits_max_abs": 1e-8,
+    "independent_gradient_max_abs": 1e-10,
+    "independent_objective_abs": 1e-9,
+    "interval_certificates": false
+  },
+  "comparison": {
+    "order": [
+      "central",
+      "peer"
+    ],
+    "repeats": 1,
+    "total_CPU_cap_per_arm": 2,
+    "central_BLAS_threads": 2,
+    "peer_BLAS_threads_each": 1,
+    "two_host_whole_job_CPU_cap_each": 1,
+    "arms_concurrent": false,
+    "candidate_wall_timeout_seconds_each_arm": 300,
+    "candidate_exchange_timeout_seconds": 30,
+    "budget_freeze_before_science": true,
+    "no_speedup_claim_from_bytes": true,
+    "unmatched_hardware_not_algorithmic_speedup": true
+  },
+  "failure": {
+    "missing_stale_duplicate_nonfinite": "abort and preserve actual completed work",
+    "reconnect_or_retry": false,
+    "atomic_commit_under_crash_claim": false,
+    "independent_consensus_claim": false,
+    "failed_gate": "preserve negative outcome, do not retune"
+  }
+}

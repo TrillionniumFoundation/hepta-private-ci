@@ -1,0 +1,134 @@
+{
+  "schema": "pft.colab.mathematics.receipt.20261222.v1",
+  "request_id": "pft-0bf8-shared-math-20261222-v1",
+  "provider": "colab",
+  "adapter_job_id": "33ff62b6-6062-4606-ba0a-2d18160c4782",
+  "source_commit": "d70d6b950a84b4b076a15cb934295910f01a93aa",
+  "source_sha256": "6727d17f4d3c5d3ed11c5a320597e338c47e1dd32b89951699f2c097173c7b02",
+  "plan_digest": "d1c155b10f257810eed1af88e0efbf7af487372cbf79ae7e8ad6c9ed0a6943cd",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "compute_outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "collection_state": "COLLECTED",
+  "artifact_manifest": {
+    "ENVIRONMENT.json": {
+      "sha256": "5d26fe0ad1bb89da9de129802ad037f7b692523435d8e5d3432104cb47180a20",
+      "size": 296
+    },
+    "math_results/RESULTS.json": {
+      "sha256": "c3684fff774370c0d23b2ad07556b442a6fbc59aa448d9b201fa7e373e208c35",
+      "size": 6926
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "6f1ee71c5533e05c7f89dae4307852035ab4fca08e4494d6e33aecb0e0e5c46f",
+      "size": 98
+    }
+  },
+  "missing_expected_artifacts": [],
+  "cloud_execution_stopped": true,
+  "runtime_release": {
+    "phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "release_submit_attempts": 1
+  },
+  "events": [
+    {
+      "at": "2026-12-23T00:54:15.856881+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-23T00:55:22.761511+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-23T00:55:26.709673+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-23T00:55:39.911943+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-23T00:55:39.916766+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-23T00:55:51.324986+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-23T00:55:51.330971+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-23T00:55:52.573570+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-23T00:55:52.577485+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-23T00:55:52.580291+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-23T00:56:12.476137+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-23T00:56:17.438142+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-23T01:01:28.926672+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-23T01:01:32.576850+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-23T01:01:32.581188+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-23T01:01:41.060623+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-23T01:01:41.066854+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "scope": "Task-owned CPU runtime, one frozen invocation; account aliases and host paths omitted."
+}

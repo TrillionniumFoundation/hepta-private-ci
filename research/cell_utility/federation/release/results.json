@@ -1,0 +1,3033 @@
+{
+  "cache_rows": 38,
+  "clipping_only": {
+    "16": {
+      "approved": 376,
+      "clipped_tasks": 75,
+      "completed": 752,
+      "out_of_range": 0,
+      "wrong_proposals": 1404
+    },
+    "256": {
+      "approved": 376,
+      "clipped_tasks": 2,
+      "completed": 752,
+      "out_of_range": 0,
+      "wrong_proposals": 1404
+    },
+    "64": {
+      "approved": 376,
+      "clipped_tasks": 63,
+      "completed": 752,
+      "out_of_range": 0,
+      "wrong_proposals": 1404
+    }
+  },
+  "eligible": 376,
+  "final_exact": {
+    "approved": 376,
+    "completed": 752,
+    "out_of_range": 0,
+    "wrong_proposals": 1404
+  },
+  "full_checks": {
+    "exact": {
+      "counts": {
+        "approved": 376,
+        "completed": 752,
+        "wrong_proposals": 1404
+      },
+      "issued_actions": 6468,
+      "trajectory": "db0145a96ccb4bdaf5120bf6e4c3064937995338bf484dc96c8b290c854d02b7"
+    },
+    "first_noisy": {
+      "counts": {
+        "approved": 0,
+        "completed": 0,
+        "wrong_proposals": 1540
+      },
+      "issued_actions": 2156,
+      "rust_rejected": "OutputRangeViolation",
+      "trajectory": "71e9bb8f37ef775c25e6497505388696f6f60c92ab515eb68828c8f27cb971cf"
+    },
+    "first_range_valid_noise": {
+      "clip": 16,
+      "counts": {
+        "approved": 0,
+        "completed": 0,
+        "wrong_proposals": 1540
+      },
+      "epsilon": 2,
+      "issued_actions": 2464,
+      "method": "noise_ridge",
+      "schedule": "global_1",
+      "trajectory": "093db165406537ee941864f2b37557f355e3ee89abe1be6e96570bc36ec8ce27"
+    }
+  },
+  "grid": [
+    {
+      "clip": 16,
+      "epsilon": 2,
+      "final_sigma": 179.44857420024283,
+      "schedule": "global_1",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 2.03125,
+            "min": 0,
+            "sd": 11.309521361998483
+          },
+          "completed": {
+            "max": 130,
+            "mean": 6.0,
+            "min": 0,
+            "sd": 24.743686063317245
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 797.125,
+            "min": 0,
+            "sd": 538.6927898858495
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 4.0625,
+            "min": 0,
+            "sd": 15.733994843967631
+          },
+          "completed": {
+            "max": 130,
+            "mean": 10.0625,
+            "min": 0,
+            "sd": 32.78903923188357
+          },
+          "out_of_range": {
+            "max": 3850,
+            "mean": 2670.9375,
+            "min": 2156,
+            "sd": 428.0420494457875
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1276,
+            "mean": 1242.8125,
+            "min": 1209,
+            "sd": 18.967797546104293
+          },
+          "wrong_proposals": {
+            "max": 1694,
+            "mean": 753.1875,
+            "min": 0,
+            "sd": 493.96985216078724
+          }
+        }
+      },
+      "sigma": 179.44857420024283
+    },
+    {
+      "clip": 16,
+      "epsilon": 8,
+      "final_sigma": 48.90786648049249,
+      "schedule": "global_1",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 181,
+            "mean": 17.625,
+            "min": 0,
+            "sd": 38.4502519497597
+          },
+          "completed": {
+            "max": 362,
+            "mean": 47.96875,
+            "min": 0,
+            "sd": 80.72502879180348
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1649,
+            "mean": 728.84375,
+            "min": 0,
+            "sd": 418.63305153312666
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 2.03125,
+            "min": 0,
+            "sd": 11.309521361998483
+          },
+          "completed": {
+            "max": 130,
+            "mean": 7.84375,
+            "min": 0,
+            "sd": 27.31541388918535
+          },
+          "out_of_range": {
+            "max": 3542,
+            "mean": 2536.1875,
+            "min": 2156,
+            "sd": 430.41618213509355
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 595,
+            "mean": 550.46875,
+            "min": 497,
+            "sd": 22.97686931323543
+          },
+          "wrong_proposals": {
+            "max": 1694,
+            "mean": 770.9375,
+            "min": 0,
+            "sd": 483.0804757944063
+          }
+        }
+      },
+      "sigma": 48.90786648049249
+    },
+    {
+      "clip": 64,
+      "epsilon": 2,
+      "final_sigma": 717.7942968009713,
+      "schedule": "global_1",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 58,
+            "mean": 3.625,
+            "min": 0,
+            "sd": 14.039564630001886
+          },
+          "completed": {
+            "max": 116,
+            "mean": 10.71875,
+            "min": 0,
+            "sd": 30.971997811531306
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 887.625,
+            "min": 0,
+            "sd": 656.8306835669296
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 58,
+            "mean": 1.8125,
+            "min": 0,
+            "sd": 10.091572907629415
+          },
+          "completed": {
+            "max": 116,
+            "mean": 3.625,
+            "min": 0,
+            "sd": 20.18314581525883
+          },
+          "out_of_range": {
+            "max": 4312,
+            "mean": 2603.5625,
+            "min": 2156,
+            "sd": 508.3740587340684
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1496,
+            "mean": 1481.4375,
+            "min": 1452,
+            "sd": 9.653164960260442
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 731.09375,
+            "min": 0,
+            "sd": 525.6002140038925
+          }
+        }
+      },
+      "sigma": 717.7942968009713
+    },
+    {
+      "clip": 64,
+      "epsilon": 8,
+      "final_sigma": 195.63146592196995,
+      "schedule": "global_1",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 9.5,
+            "min": 0,
+            "sd": 22.117583502724706
+          },
+          "completed": {
+            "max": 264,
+            "mean": 48.75,
+            "min": 0,
+            "sd": 72.67005917157354
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1945,
+            "mean": 812.96875,
+            "min": 154,
+            "sd": 469.7802334852303
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 9.5,
+            "min": 0,
+            "sd": 22.117583502724706
+          },
+          "completed": {
+            "max": 154,
+            "mean": 23.8125,
+            "min": 0,
+            "sd": 49.91833174045383
+          },
+          "out_of_range": {
+            "max": 3696,
+            "mean": 2661.3125,
+            "min": 2156,
+            "sd": 427.39226986896944
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1302,
+            "mean": 1272.90625,
+            "min": 1236,
+            "sd": 14.498619276934614
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 856.3125,
+            "min": 0,
+            "sd": 500.7744276056336
+          }
+        }
+      },
+      "sigma": 195.63146592196995
+    },
+    {
+      "clip": 256,
+      "epsilon": 2,
+      "final_sigma": 2871.1771872038853,
+      "schedule": "global_1",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 2.03125,
+            "min": 0,
+            "sd": 11.309521361998483
+          },
+          "completed": {
+            "max": 130,
+            "mean": 5.0,
+            "min": 0,
+            "sd": 23.04886114323222
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1694,
+            "mean": 740.71875,
+            "min": 0,
+            "sd": 486.85471616123584
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "out_of_range": {
+            "max": 3080,
+            "mean": 2338.875,
+            "min": 1848,
+            "sd": 267.9486599611948
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1550,
+            "mean": 1540.25,
+            "min": 1531,
+            "sd": 4.2130748865881795
+          },
+          "wrong_proposals": {
+            "max": 1540,
+            "mean": 553.4375,
+            "min": 0,
+            "sd": 504.71631496688315
+          }
+        }
+      },
+      "sigma": 2871.1771872038853
+    },
+    {
+      "clip": 256,
+      "epsilon": 8,
+      "final_sigma": 782.5258636878798,
+      "schedule": "global_1",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 2.03125,
+            "min": 0,
+            "sd": 11.309521361998483
+          },
+          "completed": {
+            "max": 154,
+            "mean": 12.84375,
+            "min": 0,
+            "sd": 36.006170803592816
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 950.09375,
+            "min": 0,
+            "sd": 550.6881694397815
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 4.0625,
+            "min": 0,
+            "sd": 15.733994843967631
+          },
+          "completed": {
+            "max": 130,
+            "mean": 8.125,
+            "min": 0,
+            "sd": 31.467989687935262
+          },
+          "out_of_range": {
+            "max": 3388,
+            "mean": 2574.6875,
+            "min": 2156,
+            "sd": 353.35025448377706
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1503,
+            "mean": 1487.34375,
+            "min": 1471,
+            "sd": 8.956873669841503
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 730.59375,
+            "min": 0,
+            "sd": 477.9657976371714
+          }
+        }
+      },
+      "sigma": 782.5258636878798
+    },
+    {
+      "clip": 16,
+      "epsilon": 2,
+      "final_sigma": 97.31965339040941,
+      "schedule": "global_4",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 8.125,
+            "min": 0,
+            "sd": 21.496729402399797
+          },
+          "completed": {
+            "max": 246,
+            "mean": 42.53125,
+            "min": 0,
+            "sd": 73.98478913558854
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 862.3125,
+            "min": 0,
+            "sd": 558.4677943657539
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 2.03125,
+            "min": 0,
+            "sd": 11.309521361998483
+          },
+          "completed": {
+            "max": 235,
+            "mean": 15.46875,
+            "min": 0,
+            "sd": 50.425678214948185
+          },
+          "out_of_range": {
+            "max": 3542,
+            "mean": 2584.3125,
+            "min": 2156,
+            "sd": 415.9681806866362
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1031,
+            "mean": 992.40625,
+            "min": 950,
+            "sd": 20.478432824254398
+          },
+          "wrong_proposals": {
+            "max": 1964,
+            "mean": 926.4375,
+            "min": 154,
+            "sd": 530.8257092433919
+          }
+        }
+      },
+      "sigma": 97.31965339040941
+    },
+    {
+      "clip": 16,
+      "epsilon": 8,
+      "final_sigma": 26.52401466636736,
+      "schedule": "global_4",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 188,
+            "mean": 48.375,
+            "min": 0,
+            "sd": 51.3320988758496
+          },
+          "completed": {
+            "max": 440,
+            "mean": 127.1875,
+            "min": 0,
+            "sd": 119.71070271178763
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 798.59375,
+            "min": 0,
+            "sd": 469.1109183454778
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 4.0625,
+            "min": 0,
+            "sd": 15.733994843967631
+          },
+          "completed": {
+            "max": 290,
+            "mean": 18.46875,
+            "min": 0,
+            "sd": 58.74467229832421
+          },
+          "out_of_range": {
+            "max": 3542,
+            "mean": 2565.0625,
+            "min": 1848,
+            "sd": 436.6133828614854
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 174,
+            "mean": 139.25,
+            "min": 110,
+            "sd": 14.489220130842101
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 974.375,
+            "min": 0,
+            "sd": 568.6669582233524
+          }
+        }
+      },
+      "sigma": 26.52401466636736
+    },
+    {
+      "clip": 64,
+      "epsilon": 2,
+      "final_sigma": 389.27861356163766,
+      "schedule": "global_4",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 5.875,
+            "min": 0,
+            "sd": 18.294039329792643
+          },
+          "completed": {
+            "max": 154,
+            "mean": 22.8125,
+            "min": 0,
+            "sd": 47.36192926549762
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 871.0,
+            "min": 0,
+            "sd": 546.5518616746265
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 146,
+            "mean": 6.5,
+            "min": 0,
+            "sd": 27.27636339397171
+          },
+          "out_of_range": {
+            "max": 4004,
+            "mean": 2598.75,
+            "min": 1848,
+            "sd": 443.5861669394121
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1440,
+            "mean": 1410.5,
+            "min": 1387,
+            "sd": 13.932874793092774
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 888.1875,
+            "min": 146,
+            "sd": 519.1424080575098
+          }
+        }
+      },
+      "sigma": 389.27861356163766
+    },
+    {
+      "clip": 64,
+      "epsilon": 8,
+      "final_sigma": 106.09605866546944,
+      "schedule": "global_4",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 188,
+            "mean": 43.375,
+            "min": 0,
+            "sd": 52.950300990645935
+          },
+          "completed": {
+            "max": 538,
+            "mean": 132.84375,
+            "min": 0,
+            "sd": 143.21904320284193
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1816,
+            "mean": 764.84375,
+            "min": 0,
+            "sd": 411.0694975742393
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 2.03125,
+            "min": 0,
+            "sd": 11.309521361998483
+          },
+          "completed": {
+            "max": 162,
+            "mean": 5.5625,
+            "min": 0,
+            "sd": 28.2344398518901
+          },
+          "out_of_range": {
+            "max": 3388,
+            "mean": 2550.625,
+            "min": 2156,
+            "sd": 418.10627760773934
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1081,
+            "mean": 1036.34375,
+            "min": 986,
+            "sd": 23.68492317778337
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 1058.96875,
+            "min": 0,
+            "sd": 516.1058203250933
+          }
+        }
+      },
+      "sigma": 106.09605866546944
+    },
+    {
+      "clip": 256,
+      "epsilon": 2,
+      "final_sigma": 1557.1144542465506,
+      "schedule": "global_4",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 130,
+            "mean": 4.0625,
+            "min": 0,
+            "sd": 22.619042723996966
+          },
+          "completed": {
+            "max": 260,
+            "mean": 17.84375,
+            "min": 0,
+            "sd": 53.61675890929533
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 943.9375,
+            "min": 0,
+            "sd": 539.3175628456299
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 154,
+            "mean": 9.4375,
+            "min": 0,
+            "sd": 33.23490023679927
+          },
+          "out_of_range": {
+            "max": 3234,
+            "mean": 2362.9375,
+            "min": 2156,
+            "sd": 284.50790163675595
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1535,
+            "mean": 1523.4375,
+            "min": 1513,
+            "sd": 5.361538375317293
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 781.25,
+            "min": 0,
+            "sd": 594.7719626041563
+          }
+        }
+      },
+      "sigma": 1557.1144542465506
+    },
+    {
+      "clip": 256,
+      "epsilon": 8,
+      "final_sigma": 424.38423466187777,
+      "schedule": "global_4",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 13.78125,
+            "min": 0,
+            "sd": 26.086076716085536
+          },
+          "completed": {
+            "max": 201,
+            "mean": 39.34375,
+            "min": 0,
+            "sd": 60.60507887906343
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 811.9375,
+            "min": 0,
+            "sd": 514.3450287440814
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 32,
+            "mean": 1.0,
+            "min": 0,
+            "sd": 5.5677643628300215
+          },
+          "out_of_range": {
+            "max": 4004,
+            "mean": 2608.375,
+            "min": 2156,
+            "sd": 437.1700005432669
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1446,
+            "mean": 1423.5625,
+            "min": 1398,
+            "sd": 10.749818312418123
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 715.3125,
+            "min": 0,
+            "sd": 521.7127105445583
+          }
+        }
+      },
+      "sigma": 424.38423466187777
+    },
+    {
+      "clip": 16,
+      "epsilon": 2,
+      "final_sigma": 61.55035316236432,
+      "schedule": "global_16",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 7.90625,
+            "min": 0,
+            "sd": 20.94540429157432
+          },
+          "completed": {
+            "max": 284,
+            "mean": 50.9375,
+            "min": 0,
+            "sd": 73.30754458955776
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 708.96875,
+            "min": 0,
+            "sd": 506.1298304520664
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 130,
+            "mean": 8.125,
+            "min": 0,
+            "sd": 26.947576421637624
+          },
+          "completed": {
+            "max": 260,
+            "mean": 21.8125,
+            "min": 0,
+            "sd": 60.68846549180495
+          },
+          "out_of_range": {
+            "max": 4312,
+            "mean": 2815.3125,
+            "min": 2156,
+            "sd": 511.1001881664201
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 776,
+            "mean": 718.15625,
+            "min": 676,
+            "sd": 24.217903211002806
+          },
+          "wrong_proposals": {
+            "max": 2141,
+            "mean": 771.84375,
+            "min": 0,
+            "sd": 535.7761956600326
+          }
+        }
+      },
+      "sigma": 61.55035316236432
+    },
+    {
+      "clip": 16,
+      "epsilon": 8,
+      "final_sigma": 16.77525980748639,
+      "schedule": "global_16",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 253,
+            "mean": 80.65625,
+            "min": 0,
+            "sd": 61.78572315622356
+          },
+          "completed": {
+            "max": 785,
+            "mean": 213.71875,
+            "min": 0,
+            "sd": 169.83084127577504
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1460,
+            "mean": 838.90625,
+            "min": 116,
+            "sd": 341.8987751673549
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 5.875,
+            "min": 0,
+            "sd": 18.294039329792643
+          },
+          "completed": {
+            "max": 162,
+            "mean": 26.5625,
+            "min": 0,
+            "sd": 48.87352139707144
+          },
+          "out_of_range": {
+            "max": 4590,
+            "mean": 2670.5625,
+            "min": 1540,
+            "sd": 634.509699369324
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 21,
+            "mean": 11.40625,
+            "min": 4,
+            "sd": 4.226844087200284
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 780.125,
+            "min": 154,
+            "sd": 431.0315932446252
+          }
+        }
+      },
+      "sigma": 16.77525980748639
+    },
+    {
+      "clip": 64,
+      "epsilon": 2,
+      "final_sigma": 246.20141264945727,
+      "schedule": "global_16",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 123,
+            "mean": 16.03125,
+            "min": 0,
+            "sd": 31.748508208063885
+          },
+          "completed": {
+            "max": 424,
+            "mean": 61.4375,
+            "min": 0,
+            "sd": 100.58110455622368
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1863,
+            "mean": 807.6875,
+            "min": 123,
+            "sd": 542.1611520975567
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 58,
+            "mean": 1.8125,
+            "min": 0,
+            "sd": 10.091572907629415
+          },
+          "completed": {
+            "max": 148,
+            "mean": 7.4375,
+            "min": 0,
+            "sd": 26.712517547958672
+          },
+          "out_of_range": {
+            "max": 4312,
+            "mean": 2589.125,
+            "min": 2156,
+            "sd": 501.1474178073753
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1363,
+            "mean": 1331.0625,
+            "min": 1308,
+            "sd": 12.732678184498342
+          },
+          "wrong_proposals": {
+            "max": 1878,
+            "mean": 962.40625,
+            "min": 0,
+            "sd": 564.9149194444572
+          }
+        }
+      },
+      "sigma": 246.20141264945727
+    },
+    {
+      "clip": 64,
+      "epsilon": 8,
+      "final_sigma": 67.10103922994556,
+      "schedule": "global_16",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 260,
+            "mean": 59.6875,
+            "min": 0,
+            "sd": 61.97551809989167
+          },
+          "completed": {
+            "max": 712,
+            "mean": 188.21875,
+            "min": 0,
+            "sd": 188.39979670487307
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1788,
+            "mean": 927.53125,
+            "min": 16,
+            "sd": 442.3316052730547
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 3.84375,
+            "min": 0,
+            "sd": 14.912472495783522
+          },
+          "completed": {
+            "max": 192,
+            "mean": 22.0,
+            "min": 0,
+            "sd": 52.3450093132096
+          },
+          "out_of_range": {
+            "max": 4004,
+            "mean": 2829.75,
+            "min": 2156,
+            "sd": 440.231970102127
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 828,
+            "mean": 781.0625,
+            "min": 739,
+            "sd": 23.01485593589497
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 871.6875,
+            "min": 0,
+            "sd": 504.90967246008466
+          }
+        }
+      },
+      "sigma": 67.10103922994556
+    },
+    {
+      "clip": 256,
+      "epsilon": 2,
+      "final_sigma": 984.8056505978291,
+      "schedule": "global_16",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 3.84375,
+            "min": 0,
+            "sd": 14.912472495783522
+          },
+          "completed": {
+            "max": 178,
+            "mean": 14.25,
+            "min": 0,
+            "sd": 42.043875891739575
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 923.75,
+            "min": 0,
+            "sd": 540.2660224370953
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "out_of_range": {
+            "max": 2926,
+            "mean": 2348.5,
+            "min": 2156,
+            "sd": 243.4953798329652
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1518,
+            "mean": 1503.1875,
+            "min": 1487,
+            "sd": 6.257183371933413
+          },
+          "wrong_proposals": {
+            "max": 1540,
+            "mean": 697.8125,
+            "min": 0,
+            "sd": 517.9421684355793
+          }
+        }
+      },
+      "sigma": 984.8056505978291
+    },
+    {
+      "clip": 256,
+      "epsilon": 8,
+      "final_sigma": 268.4041569197822,
+      "schedule": "global_16",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 123,
+            "mean": 20.8125,
+            "min": 0,
+            "sd": 32.6567733211657
+          },
+          "completed": {
+            "max": 270,
+            "mean": 58.9375,
+            "min": 0,
+            "sd": 77.78332786497374
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1564,
+            "mean": 719.125,
+            "min": 0,
+            "sd": 394.62329743060025
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 3.84375,
+            "min": 0,
+            "sd": 14.912472495783522
+          },
+          "completed": {
+            "max": 130,
+            "mean": 10.125,
+            "min": 0,
+            "sd": 32.19059451144076
+          },
+          "out_of_range": {
+            "max": 3388,
+            "mean": 2555.4375,
+            "min": 2156,
+            "sd": 405.36564801885964
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1371,
+            "mean": 1346.53125,
+            "min": 1323,
+            "sd": 12.407115838803957
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 859.65625,
+            "min": 0,
+            "sd": 587.9637855224908
+          }
+        }
+      },
+      "sigma": 268.4041569197822
+    },
+    {
+      "clip": 16,
+      "epsilon": 2,
+      "final_sigma": 174.0906884221387,
+      "schedule": "fixed_8",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 2.03125,
+            "min": 0,
+            "sd": 11.309521361998483
+          },
+          "completed": {
+            "max": 276,
+            "mean": 15.125,
+            "min": 0,
+            "sd": 53.64684869589266
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 901.75,
+            "min": 0,
+            "sd": 633.6615322867564
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "out_of_range": {
+            "max": 3080,
+            "mean": 2377.375,
+            "min": 2156,
+            "sd": 326.54151248348194
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1268,
+            "mean": 1232.71875,
+            "min": 1189,
+            "sd": 19.139674721308616
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 934.875,
+            "min": 0,
+            "sd": 618.7691284922026
+          }
+        }
+      },
+      "sigma": 61.55035316236432
+    },
+    {
+      "clip": 16,
+      "epsilon": 8,
+      "final_sigma": 47.44759986415906,
+      "schedule": "fixed_8",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 130,
+            "mean": 16.03125,
+            "min": 0,
+            "sd": 32.19324887981174
+          },
+          "completed": {
+            "max": 322,
+            "mean": 64.71875,
+            "min": 0,
+            "sd": 94.05724133971557
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 759.75,
+            "min": 0,
+            "sd": 535.4330023448312
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 3.84375,
+            "min": 0,
+            "sd": 14.912472495783522
+          },
+          "completed": {
+            "max": 160,
+            "mean": 15.5625,
+            "min": 0,
+            "sd": 40.63168214275653
+          },
+          "out_of_range": {
+            "max": 4004,
+            "mean": 2767.1875,
+            "min": 2156,
+            "sd": 448.13135891583175
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 589,
+            "mean": 529.65625,
+            "min": 490,
+            "sd": 20.318725007674573
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 892.25,
+            "min": 0,
+            "sd": 498.15628822689774
+          }
+        }
+      },
+      "sigma": 16.77525980748639
+    },
+    {
+      "clip": 64,
+      "epsilon": 2,
+      "final_sigma": 696.3627536885548,
+      "schedule": "fixed_8",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 6.09375,
+            "min": 0,
+            "sd": 18.946238701586655
+          },
+          "completed": {
+            "max": 130,
+            "mean": 12.1875,
+            "min": 0,
+            "sd": 37.89247740317331
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 824.25,
+            "min": 0,
+            "sd": 594.0287766598517
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 130,
+            "mean": 4.0625,
+            "min": 0,
+            "sd": 22.619042723996966
+          },
+          "out_of_range": {
+            "max": 3542,
+            "mean": 2348.5,
+            "min": 2156,
+            "sd": 310.3969233094942
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1505,
+            "mean": 1479.25,
+            "min": 1463,
+            "sd": 8.989577298182601
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 740.4375,
+            "min": 0,
+            "sd": 558.319741361301
+          }
+        }
+      },
+      "sigma": 246.20141264945727
+    },
+    {
+      "clip": 64,
+      "epsilon": 8,
+      "final_sigma": 189.79039945663624,
+      "schedule": "fixed_8",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 130,
+            "mean": 34.59375,
+            "min": 0,
+            "sd": 43.396327159536206
+          },
+          "completed": {
+            "max": 424,
+            "mean": 86.3125,
+            "min": 0,
+            "sd": 108.82452546990498
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1560,
+            "mean": 757.65625,
+            "min": 0,
+            "sd": 361.7754491199444
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 130,
+            "mean": 5.0625,
+            "min": 0,
+            "sd": 23.119171562796105
+          },
+          "out_of_range": {
+            "max": 3696,
+            "mean": 2656.5,
+            "min": 2156,
+            "sd": 412.8665038483989
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1312,
+            "mean": 1264.6875,
+            "min": 1235,
+            "sd": 17.373538607606683
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 838.9375,
+            "min": 0,
+            "sd": 493.1936699652075
+          }
+        }
+      },
+      "sigma": 67.10103922994556
+    },
+    {
+      "clip": 256,
+      "epsilon": 2,
+      "final_sigma": 2785.451014754219,
+      "schedule": "fixed_8",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 32,
+            "mean": 1.0,
+            "min": 0,
+            "sd": 5.5677643628300215
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 965.6875,
+            "min": 0,
+            "sd": 592.7816017250789
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "out_of_range": {
+            "max": 3234,
+            "mean": 2411.0625,
+            "min": 2156,
+            "sd": 294.74352595731426
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1548,
+            "mean": 1539.59375,
+            "min": 1532,
+            "sd": 3.927939782825088
+          },
+          "wrong_proposals": {
+            "max": 1540,
+            "mean": 468.84375,
+            "min": 0,
+            "sd": 395.2613936826331
+          }
+        }
+      },
+      "sigma": 984.8056505978291
+    },
+    {
+      "clip": 256,
+      "epsilon": 8,
+      "final_sigma": 759.161597826545,
+      "schedule": "fixed_8",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 5.875,
+            "min": 0,
+            "sd": 18.294039329792643
+          },
+          "completed": {
+            "max": 160,
+            "mean": 18.4375,
+            "min": 0,
+            "sd": 46.668336093651334
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 865.5,
+            "min": 0,
+            "sd": 562.2159282695573
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "out_of_range": {
+            "max": 3696,
+            "mean": 2507.3125,
+            "min": 2156,
+            "sd": 425.6546749934153
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1507,
+            "mean": 1486.5,
+            "min": 1471,
+            "sd": 8.742854225022855
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 736.3125,
+            "min": 0,
+            "sd": 475.80513589467483
+          }
+        }
+      },
+      "sigma": 268.4041569197822
+    },
+    {
+      "clip": 16,
+      "epsilon": 2,
+      "final_sigma": 43.52267210553467,
+      "schedule": "disjoint",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 15.8125,
+            "min": 0,
+            "sd": 27.42995340408
+          },
+          "completed": {
+            "max": 284,
+            "mean": 80.28125,
+            "min": 0,
+            "sd": 90.2833160026674
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 765.96875,
+            "min": 0,
+            "sd": 518.7509930336881
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 178,
+            "mean": 9.625,
+            "min": 0,
+            "sd": 37.75724268269599
+          },
+          "out_of_range": {
+            "max": 4312,
+            "mean": 2618.0,
+            "min": 2156,
+            "sd": 468.3727148329629
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 530,
+            "mean": 460.8125,
+            "min": 424,
+            "sd": 23.269397150549473
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 959.75,
+            "min": 0,
+            "sd": 510.9649572133103
+          }
+        }
+      },
+      "sigma": 43.52267210553467
+    },
+    {
+      "clip": 16,
+      "epsilon": 8,
+      "final_sigma": 11.861899966039763,
+      "schedule": "disjoint",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 253,
+            "mean": 122.0625,
+            "min": 0,
+            "sd": 71.3516544569921
+          },
+          "completed": {
+            "max": 712,
+            "mean": 289.90625,
+            "min": 0,
+            "sd": 175.29517238343303
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2010,
+            "mean": 1070.96875,
+            "min": 268,
+            "sd": 383.20062339907213
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 116,
+            "mean": 13.34375,
+            "min": 0,
+            "sd": 29.133967905822576
+          },
+          "completed": {
+            "max": 246,
+            "mean": 33.9375,
+            "min": 0,
+            "sd": 68.84127463774912
+          },
+          "out_of_range": {
+            "max": 4406,
+            "mean": 1641.375,
+            "min": 462,
+            "sd": 720.8455863602135
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 2,
+            "mean": 0.25,
+            "min": 0,
+            "sd": 0.5590169943749475
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 911.75,
+            "min": 62,
+            "sd": 466.6379083400748
+          }
+        }
+      },
+      "sigma": 11.861899966039763
+    },
+    {
+      "clip": 64,
+      "epsilon": 2,
+      "final_sigma": 174.09068842213867,
+      "schedule": "disjoint",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 130,
+            "mean": 17.40625,
+            "min": 0,
+            "sd": 35.74026036471335
+          },
+          "completed": {
+            "max": 296,
+            "mean": 54.125,
+            "min": 0,
+            "sd": 86.00172600012165
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1840,
+            "mean": 785.9375,
+            "min": 0,
+            "sd": 467.51022298314507
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 2.03125,
+            "min": 0,
+            "sd": 11.309521361998483
+          },
+          "completed": {
+            "max": 192,
+            "mean": 6.0,
+            "min": 0,
+            "sd": 33.406586176980134
+          },
+          "out_of_range": {
+            "max": 3850,
+            "mean": 2579.5,
+            "min": 2156,
+            "sd": 500.5
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1272,
+            "mean": 1238.0,
+            "min": 1206,
+            "sd": 15.612494995995995
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 889.8125,
+            "min": 0,
+            "sd": 481.8185237656913
+          }
+        }
+      },
+      "sigma": 174.09068842213867
+    },
+    {
+      "clip": 64,
+      "epsilon": 8,
+      "final_sigma": 47.44759986415905,
+      "schedule": "disjoint",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 246,
+            "mean": 84.5625,
+            "min": 0,
+            "sd": 67.29874511274338
+          },
+          "completed": {
+            "max": 608,
+            "mean": 238.125,
+            "min": 0,
+            "sd": 164.05634512264376
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1492,
+            "mean": 858.5625,
+            "min": 258,
+            "sd": 300.14287613360074
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 3.84375,
+            "min": 0,
+            "sd": 14.912472495783522
+          },
+          "completed": {
+            "max": 192,
+            "mean": 18.3125,
+            "min": 0,
+            "sd": 49.495225464179875
+          },
+          "out_of_range": {
+            "max": 4158,
+            "mean": 2695.0,
+            "min": 2002,
+            "sd": 480.86484587667667
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 593,
+            "mean": 524.5625,
+            "min": 475,
+            "sd": 27.094669102057697
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 941.3125,
+            "min": 0,
+            "sd": 527.3313970775398
+          }
+        }
+      },
+      "sigma": 47.44759986415905
+    },
+    {
+      "clip": 256,
+      "epsilon": 2,
+      "final_sigma": 696.3627536885547,
+      "schedule": "disjoint",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 9.5,
+            "min": 0,
+            "sd": 22.117583502724706
+          },
+          "completed": {
+            "max": 178,
+            "mean": 27.5,
+            "min": 0,
+            "sd": 51.99759609828131
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 792.65625,
+            "min": 0,
+            "sd": 584.9589520521397
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 58,
+            "mean": 1.8125,
+            "min": 0,
+            "sd": 10.091572907629415
+          },
+          "completed": {
+            "max": 116,
+            "mean": 3.625,
+            "min": 0,
+            "sd": 20.18314581525883
+          },
+          "out_of_range": {
+            "max": 3696,
+            "mean": 2444.75,
+            "min": 2156,
+            "sd": 410.61653339825466
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1493,
+            "mean": 1476.625,
+            "min": 1458,
+            "sd": 7.740922102695518
+          },
+          "wrong_proposals": {
+            "max": 1540,
+            "mean": 698.8125,
+            "min": 0,
+            "sd": 534.1371217615847
+          }
+        }
+      },
+      "sigma": 696.3627536885547
+    },
+    {
+      "clip": 256,
+      "epsilon": 8,
+      "final_sigma": 189.7903994566362,
+      "schedule": "disjoint",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 253,
+            "mean": 50.625,
+            "min": 0,
+            "sd": 65.03640807270955
+          },
+          "completed": {
+            "max": 506,
+            "mean": 147.375,
+            "min": 0,
+            "sd": 153.79140702588035
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1966,
+            "mean": 864.59375,
+            "min": 186,
+            "sd": 376.51924414422365
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 4.0625,
+            "min": 0,
+            "sd": 15.733994843967631
+          },
+          "completed": {
+            "max": 308,
+            "mean": 22.21875,
+            "min": 0,
+            "sd": 69.80228075383712
+          },
+          "out_of_range": {
+            "max": 4004,
+            "mean": 2651.6875,
+            "min": 2156,
+            "sd": 516.1504406117949
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1286,
+            "mean": 1256.84375,
+            "min": 1216,
+            "sd": 16.710979502635386
+          },
+          "wrong_proposals": {
+            "max": 1818,
+            "mean": 966.09375,
+            "min": 0,
+            "sd": 544.9292591345574
+          }
+        }
+      },
+      "sigma": 189.7903994566362
+    },
+    {
+      "clip": 16,
+      "epsilon": 2,
+      "final_sigma": 43.52267210553467,
+      "schedule": "final",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 65,
+            "mean": 19.4375,
+            "min": 0,
+            "sd": 28.894135975142085
+          },
+          "completed": {
+            "max": 284,
+            "mean": 63.4375,
+            "min": 0,
+            "sd": 86.28439078854298
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1910,
+            "mean": 869.46875,
+            "min": 0,
+            "sd": 486.79031576587215
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 148,
+            "mean": 7.59375,
+            "min": 0,
+            "sd": 28.053363629652328
+          },
+          "out_of_range": {
+            "max": 3696,
+            "mean": 2709.4375,
+            "min": 2156,
+            "sd": 410.8138977612004
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 487,
+            "mean": 462.34375,
+            "min": 412,
+            "sd": 17.456390976874342
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 931.0,
+            "min": 0,
+            "sd": 560.4581273386978
+          }
+        }
+      },
+      "sigma": 43.52267210553467
+    },
+    {
+      "clip": 16,
+      "epsilon": 8,
+      "final_sigma": 11.861899966039763,
+      "schedule": "final",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 376,
+            "mean": 121.84375,
+            "min": 0,
+            "sd": 86.19241170739743
+          },
+          "completed": {
+            "max": 752,
+            "mean": 277.8125,
+            "min": 0,
+            "sd": 174.81301394275542
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1880,
+            "mean": 1116.03125,
+            "min": 372,
+            "sd": 369.1907945404889
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 2.03125,
+            "min": 0,
+            "sd": 11.309521361998483
+          },
+          "completed": {
+            "max": 246,
+            "mean": 11.3125,
+            "min": 0,
+            "sd": 46.72956605565688
+          },
+          "out_of_range": {
+            "max": 2953,
+            "mean": 1600.84375,
+            "min": 616,
+            "sd": 606.7274464996103
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 2,
+            "mean": 0.15625,
+            "min": 0,
+            "sd": 0.4408354993645589
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 955.65625,
+            "min": 0,
+            "sd": 425.349753833169
+          }
+        }
+      },
+      "sigma": 11.861899966039763
+    },
+    {
+      "clip": 64,
+      "epsilon": 2,
+      "final_sigma": 174.09068842213867,
+      "schedule": "final",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 130,
+            "mean": 15.59375,
+            "min": 0,
+            "sd": 31.566259058328402
+          },
+          "completed": {
+            "max": 406,
+            "mean": 55.75,
+            "min": 0,
+            "sd": 91.4764313908233
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 834.375,
+            "min": 116,
+            "sd": 382.73079230054117
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "completed": {
+            "max": 62,
+            "mean": 3.8125,
+            "min": 0,
+            "sd": 12.721628973916824
+          },
+          "out_of_range": {
+            "max": 4004,
+            "mean": 2757.5625,
+            "min": 2156,
+            "sd": 490.5682252182157
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1260,
+            "mean": 1236.0,
+            "min": 1199,
+            "sd": 13.66107609231425
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 827.0625,
+            "min": 0,
+            "sd": 399.3485270960067
+          }
+        }
+      },
+      "sigma": 174.09068842213867
+    },
+    {
+      "clip": 64,
+      "epsilon": 8,
+      "final_sigma": 47.44759986415905,
+      "schedule": "final",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 318,
+            "mean": 126.625,
+            "min": 0,
+            "sd": 79.64167800216165
+          },
+          "completed": {
+            "max": 759,
+            "mean": 314.4375,
+            "min": 0,
+            "sd": 187.75614795193792
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 1730,
+            "mean": 1054.0625,
+            "min": 293,
+            "sd": 380.0485937268417
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 58,
+            "mean": 1.8125,
+            "min": 0,
+            "sd": 10.091572907629415
+          },
+          "completed": {
+            "max": 208,
+            "mean": 6.5,
+            "min": 0,
+            "sd": 36.190468358395144
+          },
+          "out_of_range": {
+            "max": 4312,
+            "mean": 2733.5,
+            "min": 2156,
+            "sd": 457.1621703509598
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 584,
+            "mean": 526.5,
+            "min": 466,
+            "sd": 28.385735854474515
+          },
+          "wrong_proposals": {
+            "max": 1848,
+            "mean": 966.1875,
+            "min": 0,
+            "sd": 439.11910667124243
+          }
+        }
+      },
+      "sigma": 47.44759986415905
+    },
+    {
+      "clip": 256,
+      "epsilon": 2,
+      "final_sigma": 696.3627536885547,
+      "schedule": "final",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 123,
+            "mean": 11.53125,
+            "min": 0,
+            "sd": 32.39983060816059
+          },
+          "completed": {
+            "max": 246,
+            "mean": 25.0625,
+            "min": 0,
+            "sd": 66.53379662810472
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 881.1875,
+            "min": 0,
+            "sd": 601.7112803028957
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 58,
+            "mean": 1.8125,
+            "min": 0,
+            "sd": 10.091572907629415
+          },
+          "completed": {
+            "max": 116,
+            "mean": 3.625,
+            "min": 0,
+            "sd": 20.18314581525883
+          },
+          "out_of_range": {
+            "max": 4004,
+            "mean": 2613.1875,
+            "min": 2156,
+            "sd": 446.474483978368
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1492,
+            "mean": 1477.65625,
+            "min": 1457,
+            "sd": 8.85511637063568
+          },
+          "wrong_proposals": {
+            "max": 1534,
+            "mean": 607.375,
+            "min": 0,
+            "sd": 395.58104021173716
+          }
+        }
+      },
+      "sigma": 696.3627536885547
+    },
+    {
+      "clip": 256,
+      "epsilon": 8,
+      "final_sigma": 189.7903994566362,
+      "schedule": "final",
+      "scores": {
+        "noise_ridge": {
+          "approved": {
+            "max": 188,
+            "mean": 44.09375,
+            "min": 0,
+            "sd": 49.75776282086545
+          },
+          "completed": {
+            "max": 438,
+            "mean": 118.6875,
+            "min": 0,
+            "sd": 112.2111395706772
+          },
+          "out_of_range": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "pass": false,
+          "range_eligible_runs": 32,
+          "saturated": {
+            "max": 0,
+            "mean": 0.0,
+            "min": 0,
+            "sd": 0.0
+          },
+          "wrong_proposals": {
+            "max": 2156,
+            "mean": 1025.03125,
+            "min": 0,
+            "sd": 538.1960309900451
+          }
+        },
+        "ridge4": {
+          "approved": {
+            "max": 65,
+            "mean": 5.875,
+            "min": 0,
+            "sd": 18.294039329792643
+          },
+          "completed": {
+            "max": 180,
+            "mean": 19.25,
+            "min": 0,
+            "sd": 47.56508698614983
+          },
+          "out_of_range": {
+            "max": 4004,
+            "mean": 2757.5625,
+            "min": 2156,
+            "sd": 546.3194428113922
+          },
+          "pass": false,
+          "range_eligible_runs": 0,
+          "saturated": {
+            "max": 1296,
+            "mean": 1257.90625,
+            "min": 1208,
+            "sd": 17.52562298286426
+          },
+          "wrong_proposals": {
+            "max": 2002,
+            "mean": 931.90625,
+            "min": 154,
+            "sd": 476.9018740379802
+          }
+        }
+      },
+      "sigma": 189.7903994566362
+    }
+  ],
+  "hypothetical_composition": {
+    "delta": 1e-06,
+    "epsilon_32_repeats": {
+      "2": 13.093817112827956,
+      "8": 69.21937360069754
+    },
+    "epsilon_grid": 739.2876109909483,
+    "normalized_distance_grid": 33.553351240829244
+  },
+  "pin": "0698e233c82f30b560c831e7f8c88e0b0c6b49e58724cf4d670001cab6527024",
+  "repeats": 32,
+  "schedules": {
+    "disjoint": {
+      "delay_in_removal_events": 3,
+      "exact": {
+        "group_sizes": [
+          4,
+          4,
+          4,
+          4,
+          60
+        ],
+        "linear_singletons": 0,
+        "max_slot_bits": 0.2193609377704333,
+        "mean_slot_bits": 0.0557536001978848,
+        "rank": 5,
+        "silent": 0,
+        "transcript_bits": 12.123062559672078
+      },
+      "final_sum_terms": 1,
+      "logical_float64_bytes": 319800,
+      "logical_uint16_bytes": 79950,
+      "max_releases_per_task": 1,
+      "measured_on_initial": true,
+      "messages": 5,
+      "noise_draws": 39975,
+      "owner_add_or_subtract": 71,
+      "recipient_add_or_subtract": 8
+    },
+    "final": {
+      "delay_in_removal_events": null,
+      "exact": {
+        "group_sizes": [
+          60
+        ],
+        "linear_singletons": 0,
+        "max_slot_bits": 0.012124976845205193,
+        "mean_slot_bits": 0.009572350140951468,
+        "rank": 1,
+        "silent": 16,
+        "transcript_bits": 4.000506310753814
+      },
+      "final_sum_terms": 1,
+      "logical_float64_bytes": 63960,
+      "logical_uint16_bytes": 15990,
+      "max_releases_per_task": 1,
+      "measured_on_initial": false,
+      "messages": 1,
+      "noise_draws": 7995,
+      "owner_add_or_subtract": 59,
+      "recipient_add_or_subtract": 0
+    },
+    "fixed_8": {
+      "delay_in_removal_events": 15,
+      "exact": {
+        "group_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          7,
+          11,
+          11,
+          13
+        ],
+        "linear_singletons": 3,
+        "max_slot_bits": 1.0,
+        "mean_slot_bits": 0.17422588551844234,
+        "rank": 15,
+        "silent": 0,
+        "transcript_bits": 29.496431060136466
+      },
+      "final_sum_terms": 8,
+      "logical_float64_bytes": 1023360,
+      "logical_uint16_bytes": 255840,
+      "max_releases_per_task": 2,
+      "measured_on_initial": true,
+      "messages": 16,
+      "noise_draws": 127920,
+      "owner_add_or_subtract": 84,
+      "recipient_add_or_subtract": 14
+    },
+    "global_1": {
+      "delay_in_removal_events": 0,
+      "exact": {
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          60
+        ],
+        "linear_singletons": 16,
+        "max_slot_bits": 1.0,
+        "mean_slot_bits": 0.22009866593042512,
+        "rank": 17,
+        "silent": 0,
+        "transcript_bits": 20.000506310753813
+      },
+      "final_sum_terms": 1,
+      "logical_float64_bytes": 1087320,
+      "logical_uint16_bytes": 271830,
+      "max_releases_per_task": 17,
+      "measured_on_initial": true,
+      "messages": 17,
+      "noise_draws": 135915,
+      "owner_add_or_subtract": 91,
+      "recipient_add_or_subtract": 0
+    },
+    "global_16": {
+      "delay_in_removal_events": 15,
+      "exact": {
+        "group_sizes": [
+          16,
+          60
+        ],
+        "linear_singletons": 0,
+        "max_slot_bits": 0.04663839256622282,
+        "mean_slot_bits": 0.019390959102261535,
+        "rank": 2,
+        "silent": 0,
+        "transcript_bits": 7.047055870189179
+      },
+      "final_sum_terms": 1,
+      "logical_float64_bytes": 127920,
+      "logical_uint16_bytes": 31980,
+      "max_releases_per_task": 2,
+      "measured_on_initial": true,
+      "messages": 2,
+      "noise_draws": 15990,
+      "owner_add_or_subtract": 91,
+      "recipient_add_or_subtract": 0
+    },
+    "global_4": {
+      "delay_in_removal_events": 3,
+      "exact": {
+        "group_sizes": [
+          4,
+          4,
+          4,
+          4,
+          60
+        ],
+        "linear_singletons": 0,
+        "max_slot_bits": 0.2193609377704333,
+        "mean_slot_bits": 0.0557536001978848,
+        "rank": 5,
+        "silent": 0,
+        "transcript_bits": 12.123062559672078
+      },
+      "final_sum_terms": 1,
+      "logical_float64_bytes": 319800,
+      "logical_uint16_bytes": 79950,
+      "max_releases_per_task": 5,
+      "measured_on_initial": true,
+      "messages": 5,
+      "noise_draws": 39975,
+      "owner_add_or_subtract": 91,
+      "recipient_add_or_subtract": 0
+    }
+  },
+  "seed": 24122711,
+  "terminal_cases": 2156
+}

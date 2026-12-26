@@ -1,0 +1,137 @@
+{
+  "schema": "hcsn.dynamic-event-edit.development-review.v1",
+  "classification": "two retained development runs; no fresh qualification",
+  "run_paths": [
+    "/workspace/scratch/56b131d0779f/hcsn_dynamic_edit_work/development_001",
+    "/workspace/scratch/56b131d0779f/hcsn_dynamic_edit_work/development_002"
+  ],
+  "all_passed": [
+    true,
+    true
+  ],
+  "case_counts": [
+    9,
+    10
+  ],
+  "check_counts": [
+    76,
+    93
+  ],
+  "old_nine_raw_results_equal_ignoring_wall_seconds": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "current_sources_match_second_run": true,
+  "source_sha256": {
+    "research/hcsn_boundary_only_20261219/qvi_dynamic_edit_v1/dynamic_edit.py": "ee251b4ebe3adbe6a09006a3c28cd23806473c474b50057ef1cb1f9678ed55c4",
+    "research/hcsn_boundary_only_20261219/qvi_dynamic_edit_v1/case_factory.py": "99ac76c9f5e6a48a64903f45ecbbec2a6dd9f30ce4cb4d89bd477a8f33b745f9",
+    "research/hcsn_boundary_only_20261219/qvi_dynamic_edit_v1/run_development.py": "e6361d253153d09931758d321ae23924af6a8be55364a53257bbe8a10eed4d9a",
+    "research/hcsn_boundary_only_20261219/qvi_dynamic_edit_v1/run_qualification.py": "550424842d6a1c7a24ea83dc074600a3a7a9bef307132751a8527cc8ab93539b",
+    "research/hcsn_boundary_only_20261219/qvi_dynamic_edit_v1/THEORY_ZH.md": "43869e76a5152efb93db633cb1482d1ea0bdab3779d62188476629364eca29ab",
+    "research/hcsn_boundary_only_20261219/qvi_dynamic_edit_v1/DEVELOPMENT_PROTOCOL.json": "b241f16247bf5085b0502c730f8ab0549949e675b32de4a737c7e33e292206f8",
+    "research/hcsn_boundary_only_20261219/qvi_dynamic_edit_v1/QUALIFICATION_PROTOCOL.json": "ee6c2f1c69f16a9a0243e95ad42f2aa1db6525a6879943f9ca48c9ae182320d5",
+    "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/qvi_dynamic.py": "3c1a1508e3208f8674158e578ee50d86975548ea8abeea117daf9a1ab84cd463",
+    "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8",
+    "research/hcsn_boundary_only_20261219/constrained_edit_v2/row_projection.py": "954b81d436a4e757939832e0d3270c1b2f96fb858883a48e8485b9331dbd83e3",
+    "research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+    "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6",
+    "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead"
+  },
+  "runs": [
+    {
+      "wall_seconds": 17.222832151000148,
+      "editing_counts": {
+        "reconstruction_scalar_solves": 811,
+        "reconstruction_root_iterations": 41344,
+        "reconstruction_cell_steps": 811,
+        "original_forward_calls": 13,
+        "candidate_forward_calls": 9,
+        "forward_scalar_solves": 740,
+        "forward_root_iterations": 37740,
+        "svd_calls": 4,
+        "minimum_l1_lp_calls": 2,
+        "qp_calls": 1,
+        "dual_lp_calls": 1,
+        "optimizer_iterations": 12,
+        "bp_steps": 0,
+        "incomplete_reconstruction_segments": 1,
+        "incomplete_forward_calls": 0
+      },
+      "generation_counts": {
+        "network_forward_calls": 7,
+        "scalar_qvi_solves_in_forwards": 160,
+        "scalar_root_iterations_in_forwards": 8160,
+        "initial_inverse_calls": 4,
+        "initial_boundary_calls": 4,
+        "inverse_internal_roundtrip_root_calls": 4,
+        "inverse_internal_roundtrip_root_iterations": null,
+        "initial_boundary_iterations": 204,
+        "two_by_two_generation_solves": 1
+      },
+      "shadow_reconstruction_counts": {
+        "scalar_qvi_solves": 36,
+        "scalar_root_iterations": 1836,
+        "finite_cell_steps": 36
+      }
+    },
+    {
+      "wall_seconds": 26.65390727799968,
+      "editing_counts": {
+        "reconstruction_scalar_solves": 899,
+        "reconstruction_root_iterations": 45826,
+        "reconstruction_cell_steps": 899,
+        "original_forward_calls": 14,
+        "candidate_forward_calls": 11,
+        "forward_scalar_solves": 868,
+        "forward_root_iterations": 44259,
+        "svd_calls": 5,
+        "minimum_l1_lp_calls": 2,
+        "qp_calls": 1,
+        "dual_lp_calls": 1,
+        "optimizer_iterations": 12,
+        "bp_steps": 0,
+        "incomplete_reconstruction_segments": 1,
+        "incomplete_forward_calls": 0
+      },
+      "generation_counts": {
+        "network_forward_calls": 10,
+        "scalar_qvi_solves_in_forwards": 296,
+        "scalar_root_iterations_in_forwards": 15086,
+        "initial_inverse_calls": 4,
+        "initial_boundary_calls": 4,
+        "inverse_internal_roundtrip_root_calls": 4,
+        "inverse_internal_roundtrip_root_iterations": null,
+        "initial_boundary_iterations": 204,
+        "two_by_two_generation_solves": 1
+      },
+      "shadow_reconstruction_counts": {
+        "scalar_qvi_solves": 36,
+        "scalar_root_iterations": 1836,
+        "finite_cell_steps": 36
+      }
+    }
+  ],
+  "maximum_replay_error": 2.220446049250313e-16,
+  "maximum_retained_old_new_error": 5.551115123125783e-17,
+  "maximum_affine_residual": 3.6012859361278515e-15,
+  "archive": "dynamic_event_edit_development_v1.tar.gz",
+  "archive_sha256": "d6514d2fbda7783c940f688c0ddbe1e0327b473b6b89decd577e52f6567bb463",
+  "archive_bytes": 987323,
+  "verified_original_file_count": 103,
+  "archive_manifest_sha256": "272c32efc342ac67b41e57f1a47ad46f0b5ea3097dfce2022c1c7eaa49215c42",
+  "source_edits_between_runs": "case factory, protocol, verification runner and theory index extended to dynamic sender case; dynamic_edit.py unchanged; no original gates relaxed",
+  "limitations": [
+    "continuous per-cell event masses, known initial states and fixed non-W parameters",
+    "synthetic family, not arbitrary task labels",
+    "floating projection and forward residuals, not full roundoff optimality certificates",
+    "generation inverse root iterations unavailable in frozen inverse API and reported null",
+    "no BP speed comparison and no fresh qualification yet"
+  ]
+}

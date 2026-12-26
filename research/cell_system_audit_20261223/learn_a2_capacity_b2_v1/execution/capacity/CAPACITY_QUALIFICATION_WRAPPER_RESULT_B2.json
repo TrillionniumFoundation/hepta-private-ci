@@ -1,0 +1,925 @@
+{
+  "actual_cgroup_limits": {
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a6328db9-d253-17ed4.service",
+    "cpu_max": [
+      100000,
+      100000
+    ],
+    "memory_max_bytes": 2147483648,
+    "rlimit_fsize": [
+      -1,
+      -1
+    ],
+    "rlimit_fsize_changed": false
+  },
+  "automatic_retries": 0,
+  "binary_sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac",
+  "build_result_sha256": "a0f47341c30311f4671041de39bfcac90fbc496ad5e9d1a309fa92936fe95fc6",
+  "core_manifest_sha256": "a0235c57aae45bb69aa18f39b6da9b116cd72c6e0354da1aca935c40dc6e84e7",
+  "error": null,
+  "input": {
+    "bytes": 1336,
+    "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/CAPACITY_QUALIFICATION_INPUT_B2.json",
+    "sha256": "d8182c77e0377cf8e2731bff6d2ce100c9e3ef8bf4d6c62732c5c16abcf66f70"
+  },
+  "model_reexecution_by_wrapper": 0,
+  "official_data_rows": 0,
+  "original_child": {
+    "attempt": 1,
+    "automatic_retry": false,
+    "child_cpu_seconds": 3.366811,
+    "children_peak_rss_kib_not_additive": 106792,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/qualify_capacity.py",
+      "--input",
+      "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/CAPACITY_QUALIFICATION_INPUT_B2.json",
+      "--input-sha256",
+      "d8182c77e0377cf8e2731bff6d2ce100c9e3ef8bf4d6c62732c5c16abcf66f70"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1",
+    "elapsed_ns": 3576963587,
+    "ended_unix_ns": 1798084665397981094,
+    "returncode": 0,
+    "runner_manifest_sha256": "07b74ecfc565e6d367817468ada0062f66ed80aa330e78f7273b113418612687",
+    "source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1"
+  },
+  "original_result": {
+    "active_or_unknown_process": null,
+    "actual_a2_child_attempts": 6,
+    "actual_cgroup_limits": {
+      "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a6328db9-d253-17ed4.service",
+      "cpu_max": [
+        100000,
+        100000
+      ],
+      "memory_max_bytes": 2147483648,
+      "rlimit_fsize": [
+        -1,
+        -1
+      ],
+      "rlimit_fsize_changed": false
+    },
+    "actual_end_ns": 2306026149467877,
+    "actual_expected_refusals": 4,
+    "actual_native_calls": 0,
+    "actual_reader_calls": 17,
+    "actual_successful_invocations": 2,
+    "automatic_retries": 0,
+    "calls": [
+      {
+        "actual_facts": {
+          "model_stage_begins": 0,
+          "native_calls": 0,
+          "original_guard_reason": "unit output ceiling exceeded",
+          "reader_calls": 0
+        },
+        "begin": {
+          "attempt": 1,
+          "binary": {
+            "bytes": 73264664,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/binary/learn_r1_a2",
+            "sha256": "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e"
+          },
+          "input": {
+            "bytes": 4853,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/old_reject.json",
+            "sha256": "6d54ce1ee259d2b3b9e29d905658954a381ebc7000da6b2a1337a764035e8371"
+          },
+          "kind": "reject_before_ledger",
+          "maximum_reader_attempts_before_actual_guard_check": 1,
+          "name": "old_reject",
+          "original_deadline_ns": 2306202018218286,
+          "pre_unit_logical_bytes": 134217729,
+          "reader_upper_if_first_failure": 1,
+          "started_ns": 2306022858248858
+        },
+        "process": {
+          "attempt": 1,
+          "child_cpu_seconds": 0.002763,
+          "children_peak_rss_kib_not_additive": 93344,
+          "command": [
+            "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/binary/learn_r1_a2",
+            "--input",
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/old_reject.json",
+            "--input-sha256",
+            "6d54ce1ee259d2b3b9e29d905658954a381ebc7000da6b2a1337a764035e8371"
+          ],
+          "ended_ns": 2306022863334421,
+          "reader_count_before_original_check": null,
+          "returncode": 1,
+          "timed_out": false
+        }
+      },
+      {
+        "actual_facts": {
+          "initial_ledger_gate_accepted": true,
+          "model_stage_begins": 0,
+          "native_calls": 0,
+          "original_guard_reason": "profile schema",
+          "reader_calls": 0,
+          "terminal_cap_refusal_expected": true
+        },
+        "begin": {
+          "attempt": 1,
+          "binary": {
+            "bytes": 73264664,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac"
+          },
+          "input": {
+            "bytes": 4844,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/cap_minus.json",
+            "sha256": "3d15d448aad0e31ea27de8a7d958a666e9b4922ac2bfea1e9e04b44da3bcf989"
+          },
+          "kind": "accept_create_then_profile_reject",
+          "maximum_reader_attempts_before_actual_guard_check": 1,
+          "name": "cap_minus",
+          "original_deadline_ns": 2306202018218286,
+          "pre_unit_logical_bytes": 536870911,
+          "reader_upper_if_first_failure": 1,
+          "started_ns": 2306022868130979
+        },
+        "process": {
+          "attempt": 1,
+          "child_cpu_seconds": 0.004338,
+          "children_peak_rss_kib_not_additive": 93344,
+          "command": [
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "--input",
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/cap_minus.json",
+            "--input-sha256",
+            "3d15d448aad0e31ea27de8a7d958a666e9b4922ac2bfea1e9e04b44da3bcf989"
+          ],
+          "ended_ns": 2306022876830475,
+          "reader_count_before_original_check": null,
+          "returncode": 1,
+          "timed_out": false
+        }
+      },
+      {
+        "actual_facts": {
+          "initial_ledger_gate_accepted": true,
+          "model_stage_begins": 0,
+          "native_calls": 0,
+          "original_guard_reason": "profile schema",
+          "reader_calls": 0,
+          "terminal_cap_refusal_expected": true
+        },
+        "begin": {
+          "attempt": 1,
+          "binary": {
+            "bytes": 73264664,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac"
+          },
+          "input": {
+            "bytes": 4844,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/cap_exact.json",
+            "sha256": "e574307e22066f4904ff7bb8d5dccb439086da53acf254eb7f55cb8e0a250c4a"
+          },
+          "kind": "accept_create_then_profile_reject",
+          "maximum_reader_attempts_before_actual_guard_check": 1,
+          "name": "cap_exact",
+          "original_deadline_ns": 2306202018218286,
+          "pre_unit_logical_bytes": 536870912,
+          "reader_upper_if_first_failure": 1,
+          "started_ns": 2306022881876512
+        },
+        "process": {
+          "attempt": 1,
+          "child_cpu_seconds": 0.004033999999999999,
+          "children_peak_rss_kib_not_additive": 93344,
+          "command": [
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "--input",
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/cap_exact.json",
+            "--input-sha256",
+            "e574307e22066f4904ff7bb8d5dccb439086da53acf254eb7f55cb8e0a250c4a"
+          ],
+          "ended_ns": 2306022890744199,
+          "reader_count_before_original_check": null,
+          "returncode": 1,
+          "timed_out": false
+        }
+      },
+      {
+        "actual_facts": {
+          "model_stage_begins": 0,
+          "native_calls": 0,
+          "original_guard_reason": "unit output ceiling exceeded",
+          "reader_calls": 0
+        },
+        "begin": {
+          "attempt": 1,
+          "binary": {
+            "bytes": 73264664,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac"
+          },
+          "input": {
+            "bytes": 4835,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/cap_plus.json",
+            "sha256": "fcbf528839e942434a15ea30dd4e8923c8ffcc62b1a15e3a46ca016286cbc61e"
+          },
+          "kind": "reject_before_ledger",
+          "maximum_reader_attempts_before_actual_guard_check": 1,
+          "name": "cap_plus",
+          "original_deadline_ns": 2306202018218286,
+          "pre_unit_logical_bytes": 536870913,
+          "reader_upper_if_first_failure": 1,
+          "started_ns": 2306022897261635
+        },
+        "process": {
+          "attempt": 1,
+          "child_cpu_seconds": 0.0031909999999999994,
+          "children_peak_rss_kib_not_additive": 93344,
+          "command": [
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "--input",
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/cap_plus.json",
+            "--input-sha256",
+            "fcbf528839e942434a15ea30dd4e8923c8ffcc62b1a15e3a46ca016286cbc61e"
+          ],
+          "ended_ns": 2306022902548773,
+          "reader_count_before_original_check": null,
+          "returncode": 1,
+          "timed_out": false
+        }
+      },
+      {
+        "actual_facts": {
+          "full_head_json_sha256": "023d7de90cc1b070bf2f876be3eda5edc64ac346c2501a90f0e4864f174e5890",
+          "native_calls": 0,
+          "reader_calls": 16
+        },
+        "begin": {
+          "attempt": 1,
+          "binary": {
+            "bytes": 73264664,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac"
+          },
+          "input": {
+            "bytes": 49267,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/actual_train.json",
+            "sha256": "df939af04f7861a92ee92365a9f5842a8ee9f1a097240fb3192a71d0e8c65fbf"
+          },
+          "kind": "success",
+          "maximum_reader_attempts_before_actual_guard_check": 16,
+          "name": "actual_train",
+          "original_deadline_ns": 2306202018218286,
+          "pre_unit_logical_bytes": 134217729,
+          "reader_upper_if_first_failure": 16,
+          "started_ns": 2306022908308467
+        },
+        "process": {
+          "attempt": 1,
+          "child_cpu_seconds": 1.12368,
+          "children_peak_rss_kib_not_additive": 93344,
+          "command": [
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "--input",
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/actual_train.json",
+            "--input-sha256",
+            "df939af04f7861a92ee92365a9f5842a8ee9f1a097240fb3192a71d0e8c65fbf"
+          ],
+          "ended_ns": 2306024074657325,
+          "reader_count_before_original_check": null,
+          "returncode": 0,
+          "timed_out": false
+        }
+      },
+      {
+        "actual_facts": {
+          "all_original_child_deadlines": [
+            2306035645517
+          ],
+          "cell_bytes": 3178,
+          "cell_frames": 3,
+          "current_after_sha256": "aca41bd3b01dc14a9450317030cf3abeee6e74866a83bf2f98596cd18f6595fe",
+          "current_before_sha256": "aca41bd3b01dc14a9450317030cf3abeee6e74866a83bf2f98596cd18f6595fe",
+          "current_sample_basis": "two original owner API results, no copied-final-anchor inference",
+          "full_head_json_sha256": "023d7de90cc1b070bf2f876be3eda5edc64ac346c2501a90f0e4864f174e5890",
+          "native_calls": 0,
+          "original_current_payload_reads": 2,
+          "original_current_view_samples": 2,
+          "owner_selection": {
+            "created_at": 1798084664457,
+            "current": {
+              "authority_epoch": 1,
+              "binding": "83258d91b86cb6eec28504c42a931eb8f396a5929eae1a6beaf6d863f6cbcd0a",
+              "expires_at": 1798343861083,
+              "generation": 3,
+              "head_digest": "ffcd1b080e8c17566e9278c6a33fbe73f9a4974aedde2c427368e044e8da46ea",
+              "issued_at": 1798084664695,
+              "predecessor_head_digest": "591cbef1e7bae5fd956a5ee9f98371e24997fce2f674059ee66138c47d0af4bf",
+              "registry_id": "research.har.artifacts",
+              "signature": [
+                116,
+                87,
+                85,
+                42,
+                150,
+                143,
+                169,
+                70,
+                211,
+                205,
+                210,
+                232,
+                197,
+                58,
+                94,
+                85,
+                225,
+                43,
+                227,
+                166,
+                139,
+                59,
+                178,
+                84,
+                110,
+                210,
+                85,
+                72,
+                245,
+                174,
+                131,
+                253,
+                120,
+                107,
+                84,
+                206,
+                53,
+                211,
+                36,
+                202,
+                231,
+                201,
+                168,
+                246,
+                166,
+                147,
+                47,
+                37,
+                252,
+                15,
+                181,
+                98,
+                233,
+                163,
+                250,
+                227,
+                250,
+                46,
+                164,
+                142,
+                46,
+                152,
+                50,
+                7
+              ],
+              "signer_id": "research.har.fixture-artifact-signer",
+              "signing_key_digest": "9a19fc9f345c9fde2858f0d175570612fed076877902cfe67d20e0f0a15b9d9f",
+              "withdrawal_scope_digest": "940dd52ffca4d7bfabbc35165bb0dbd5bfc518cf8089e35bc7552589db74b247"
+            },
+            "head": {
+              "json_bytes": 815,
+              "json_sha256": "023d7de90cc1b070bf2f876be3eda5edc64ac346c2501a90f0e4864f174e5890",
+              "logical_cell_id": "research.har.fixed.reader",
+              "numeric_49_i64_le_sha256": "27a590571058f93f0a765c2f001359247f00c637844f18fe04e85e2e8997818c",
+              "qk24_sha256": "5d89f056865052bcb89c910d2d62872e029fb273c3db03f8968a52a41593c1b5",
+              "sequence_head_digest": "d5ddde319d3dde4fd1d8d3996ec7368da29f8fe9bd7276521b847959f928dfa2",
+              "source_encoding_digests": [
+                "7df54408575e2c30a8dce4d1f763688cbb7632d350b92d84953d8a92b79f16a5",
+                "27d6aa294d1808774de90b0ef8e152daafd187587fcbd50afe37376ad37cef8c",
+                "28e1b68b581f6f903251ceca9d0b86424df1242943df219d80c503dc7ad013fa",
+                "ba65c8a33ca45d705027141c9590353be50c65df40cee56a17b8a3161c9e9538",
+                "8c92de5574508c6bb2d8e7fcc8b6048eb250baf6a790e2c804b8dca63110e3ab",
+                "1935852c38a0ad0fe04510203f982fc613fd2005085b1a0289dda0b11786e31b"
+              ]
+            },
+            "manifests": [
+              {
+                "artifact_id": "base",
+                "bytes_digest": "7df54408575e2c30a8dce4d1f763688cbb7632d350b92d84953d8a92b79f16a5",
+                "compatibility_digest": "cc7b6a02c62e7c016c34dd1445e912668963fec4af5c897cfeb304d02d93d123",
+                "created_at": 1798084664470,
+                "device_profile_digest": "294ca22f93ffe6898672f30a664b5f950bd1f479ff1213360e1969e169a93ddb",
+                "encoded_size_bytes": 165,
+                "expires_at": 1798343861083,
+                "generation": 1,
+                "kind": "parameters",
+                "lineage_digests": [
+                  "227e0ceb8416dc5fa6ecfa9989f590afb9fa9a98556f609a48653c6c0d94bfb7",
+                  "7df54408575e2c30a8dce4d1f763688cbb7632d350b92d84953d8a92b79f16a5"
+                ],
+                "normalization_digest": "28e1b68b581f6f903251ceca9d0b86424df1242943df219d80c503dc7ad013fa",
+                "objective_class_digest": "ca863f0406848c2e21fada037fe6058596f3669a66f430ff701098aea117e57c",
+                "predecessor_ids": [],
+                "producer_id": "research.har.fixture-writer",
+                "provenance": "dataset_derived",
+                "rollback_predecessor": null,
+                "runtime_tuple_digest": "29526aa4055afb128037e9ed0f02dfc9e9e6e81ae193796752c18750755f7ddb",
+                "schema_profile_digest": "8a684a543144952e98e9fad81c4d00ac4b24fc8a308d1877d5e43973d2bac0d4",
+                "source_dataset_digests": [
+                  "bf2b70dbe99fad8eaabf948717eca7b350827e8dd19848beded1f35dcc16bc37"
+                ],
+                "training_code_digest": "cb718e0b4f0b8e4f22e853707beee7b73ff55a464c2e25f49b2a5ff635af3a04"
+              },
+              {
+                "artifact_id": "adapter",
+                "bytes_digest": "1935852c38a0ad0fe04510203f982fc613fd2005085b1a0289dda0b11786e31b",
+                "compatibility_digest": "f888f6d69cdd94c630fefae6e8ad7f95f69828c0e4572f80813f8397acfd9344",
+                "created_at": 1798084664581,
+                "device_profile_digest": "294ca22f93ffe6898672f30a664b5f950bd1f479ff1213360e1969e169a93ddb",
+                "encoded_size_bytes": 165,
+                "expires_at": 1798343861083,
+                "generation": 1,
+                "kind": "parameters",
+                "lineage_digests": [
+                  "227e0ceb8416dc5fa6ecfa9989f590afb9fa9a98556f609a48653c6c0d94bfb7",
+                  "1935852c38a0ad0fe04510203f982fc613fd2005085b1a0289dda0b11786e31b"
+                ],
+                "normalization_digest": "28e1b68b581f6f903251ceca9d0b86424df1242943df219d80c503dc7ad013fa",
+                "objective_class_digest": "ca863f0406848c2e21fada037fe6058596f3669a66f430ff701098aea117e57c",
+                "predecessor_ids": [],
+                "producer_id": "research.har.fixture-writer",
+                "provenance": "dataset_derived",
+                "rollback_predecessor": null,
+                "runtime_tuple_digest": "29526aa4055afb128037e9ed0f02dfc9e9e6e81ae193796752c18750755f7ddb",
+                "schema_profile_digest": "8a684a543144952e98e9fad81c4d00ac4b24fc8a308d1877d5e43973d2bac0d4",
+                "source_dataset_digests": [
+                  "bf2b70dbe99fad8eaabf948717eca7b350827e8dd19848beded1f35dcc16bc37"
+                ],
+                "training_code_digest": "cb718e0b4f0b8e4f22e853707beee7b73ff55a464c2e25f49b2a5ff635af3a04"
+              },
+              {
+                "artifact_id": "head",
+                "bytes_digest": "023d7de90cc1b070bf2f876be3eda5edc64ac346c2501a90f0e4864f174e5890",
+                "compatibility_digest": "d55129cf3ce4b2e4d7a952bd3fab05926307ce0587e9880dcc549599f66fea09",
+                "created_at": 1798084664695,
+                "device_profile_digest": "294ca22f93ffe6898672f30a664b5f950bd1f479ff1213360e1969e169a93ddb",
+                "encoded_size_bytes": 815,
+                "expires_at": 1798343861083,
+                "generation": 1,
+                "kind": "parameters",
+                "lineage_digests": [
+                  "227e0ceb8416dc5fa6ecfa9989f590afb9fa9a98556f609a48653c6c0d94bfb7",
+                  "023d7de90cc1b070bf2f876be3eda5edc64ac346c2501a90f0e4864f174e5890"
+                ],
+                "normalization_digest": "28e1b68b581f6f903251ceca9d0b86424df1242943df219d80c503dc7ad013fa",
+                "objective_class_digest": "ca863f0406848c2e21fada037fe6058596f3669a66f430ff701098aea117e57c",
+                "predecessor_ids": [],
+                "producer_id": "research.har.fixture-writer",
+                "provenance": "dataset_derived",
+                "rollback_predecessor": null,
+                "runtime_tuple_digest": "29526aa4055afb128037e9ed0f02dfc9e9e6e81ae193796752c18750755f7ddb",
+                "schema_profile_digest": "8a684a543144952e98e9fad81c4d00ac4b24fc8a308d1877d5e43973d2bac0d4",
+                "source_dataset_digests": [
+                  "bf2b70dbe99fad8eaabf948717eca7b350827e8dd19848beded1f35dcc16bc37"
+                ],
+                "training_code_digest": "cb718e0b4f0b8e4f22e853707beee7b73ff55a464c2e25f49b2a5ff635af3a04"
+              }
+            ],
+            "original_scope_id": "scope.a2.actual_owned",
+            "owner_root": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/actual_chain/actual_owned/artifact-owner",
+            "parameter_bundle_digest": "fcfd5e2b31b559fe0bd57314a5a5f93cd43e8348ff2e3eb3dc1b4c539cd3f5f5",
+            "parameter_receipt_debug": "CellParameterBundleReceiptV1 { disposition: Appended, operation_id: StableId(BoundedText(\"research.har.bundle.genesis\")), sequence: 1, bundle_id: StableId(BoundedText(\"research.har.bundle.genesis\")), bundle_digest: Digest32(\"fcfd5e2b31b559fe0bd57314a5a5f93cd43e8348ff2e3eb3dc1b4c539cd3f5f5\"), predecessor_head_digest: Digest32(\"0000000000000000000000000000000000000000000000000000000000000000\"), head_digest: Digest32(\"d0764a367c6af5f3b2418696f9362a5446e8ac94419a69639a43914d23376608\"), authority: AuthorityPosture { _deny_all: () } }",
+            "product_head": "555b6055d7ff17abf1e503821dd95f9839213511",
+            "profile_sha256": "227e0ceb8416dc5fa6ecfa9989f590afb9fa9a98556f609a48653c6c0d94bfb7",
+            "schema": "hepta.research.har.a2-owner-selection.v1",
+            "status": "PUBLISHED_PARAMETER_DATA_NOT_EXPERIMENTAL_ADOPTION",
+            "unit_id": "artificial.fixed.unit"
+          },
+          "reader_calls": 1,
+          "witness_frames": 3
+        },
+        "begin": {
+          "attempt": 1,
+          "binary": {
+            "bytes": 73264664,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac"
+          },
+          "input": {
+            "bytes": 4870,
+            "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/actual_owned.json",
+            "sha256": "40952fe0620c6b906c06c1d203d143c1e76fb9f5dd03dcf232d43bb8e1ec0a6c"
+          },
+          "kind": "success",
+          "maximum_reader_attempts_before_actual_guard_check": 1,
+          "name": "actual_owned",
+          "original_deadline_ns": 2306202018218286,
+          "pre_unit_logical_bytes": 134357749,
+          "reader_upper_if_first_failure": 17,
+          "started_ns": 2306024081648698
+        },
+        "process": {
+          "attempt": 1,
+          "child_cpu_seconds": 1.8343950000000002,
+          "children_peak_rss_kib_not_additive": 93344,
+          "command": [
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+            "--input",
+            "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/inputs/actual_owned.json",
+            "--input-sha256",
+            "40952fe0620c6b906c06c1d203d143c1e76fb9f5dd03dcf232d43bb8e1ec0a6c"
+          ],
+          "ended_ns": 2306025999472415,
+          "reader_count_before_original_check": null,
+          "returncode": 0,
+          "timed_out": false
+        }
+      }
+    ],
+    "core_source_members": 77,
+    "logical_output_bytes_before_result": 3624632966,
+    "logical_output_cap": 4294967296,
+    "no_raw_padding_content_read_or_hash": true,
+    "official_data_rows": 0,
+    "original_deadline_ns": 2306202018218286,
+    "original_sparse_files": [
+      {
+        "allocated_blocks_512": 0,
+        "artificial_only": true,
+        "content_read_or_hash": false,
+        "ctime_ns": 1798084662089982903,
+        "device": 66306,
+        "inode": 63488083,
+        "logical_bytes": 134217729,
+        "mtime_ns": 1798084662089982903,
+        "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/old_reject/ARTIFICIAL_SPARSE_PADDING.bin",
+        "unit_root": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/old_reject"
+      },
+      {
+        "allocated_blocks_512": 0,
+        "artificial_only": true,
+        "content_read_or_hash": false,
+        "ctime_ns": 1798084662099512218,
+        "device": 66306,
+        "inode": 63488086,
+        "logical_bytes": 536870911,
+        "mtime_ns": 1798084662099512218,
+        "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/cap_minus/ARTIFICIAL_SPARSE_PADDING.bin",
+        "unit_root": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/cap_minus"
+      },
+      {
+        "allocated_blocks_512": 0,
+        "artificial_only": true,
+        "content_read_or_hash": false,
+        "ctime_ns": 1798084662113411101,
+        "device": 66306,
+        "inode": 63488093,
+        "logical_bytes": 536870912,
+        "mtime_ns": 1798084662113411101,
+        "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/cap_exact/ARTIFICIAL_SPARSE_PADDING.bin",
+        "unit_root": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/cap_exact"
+      },
+      {
+        "allocated_blocks_512": 0,
+        "artificial_only": true,
+        "content_read_or_hash": false,
+        "ctime_ns": 1798084662127411630,
+        "device": 66306,
+        "inode": 63488100,
+        "logical_bytes": 536870913,
+        "mtime_ns": 1798084662127411630,
+        "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/cap_plus/ARTIFICIAL_SPARSE_PADDING.bin",
+        "unit_root": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/cap_plus"
+      },
+      {
+        "allocated_blocks_512": 0,
+        "artificial_only": true,
+        "content_read_or_hash": false,
+        "ctime_ns": 1798084662139412083,
+        "device": 66306,
+        "inode": 63488103,
+        "logical_bytes": 134217729,
+        "mtime_ns": 1798084662139412083,
+        "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/actual_chain/ARTIFICIAL_SPARSE_PADDING.bin",
+        "unit_root": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/units/actual_chain"
+      }
+    ],
+    "original_started_ns": 2306022018218286,
+    "original_v9_qualification_reexecuted": false,
+    "padding_allocated_bytes": 0,
+    "padding_logical_bytes": 1879048194,
+    "production_budgets": {
+      "active_ns": 1200000000000,
+      "entry_limit": 131072,
+      "per_unit_output": 536870912,
+      "rss_bytes": 2147483648
+    },
+    "production_study_executions": 0,
+    "python_capacity_actual_cases": 6,
+    "python_capacity_function_calls": {
+      "cost_ledger.audit": 7,
+      "runtime_measure.retained": 4
+    },
+    "python_capacity_original_calls": [
+      {
+        "input": {
+          "bytes": 734,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/01-cap_minus_one-retained.INPUT.json",
+          "sha256": "7348f15e7a1379703ad742e02b16194aebfd262bde370dbd1cc7ade537ab5263"
+        },
+        "label": "cap_minus_one-retained",
+        "ordinal": 1,
+        "outcome": {
+          "bytes": 39,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/01-cap_minus_one-retained.OUTCOME.json",
+          "sha256": "811c30eed1ea68b0d2d0775504205192f16f97a3d397af385501d2c642b52a82"
+        },
+        "state": "RETURNED",
+        "target": "runtime_measure.retained"
+      },
+      {
+        "input": {
+          "bytes": 973,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/02-cap_minus_one-audit.INPUT.json",
+          "sha256": "db51aa93cee31593a4710702a970a34f75ec05d247dc96c2238d00221c407485"
+        },
+        "label": "cap_minus_one-audit",
+        "ordinal": 2,
+        "outcome": {
+          "bytes": 61116,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/02-cap_minus_one-audit.OUTCOME.json",
+          "sha256": "a4c8a77c8eb55f9ecd34b440db1fa7eec5a4d51cf0960977a53cabbf2747d046"
+        },
+        "state": "RETURNED",
+        "target": "cost_ledger.audit"
+      },
+      {
+        "input": {
+          "bytes": 726,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/03-cap_exact-retained.INPUT.json",
+          "sha256": "65485f216cfdb6eb92b8943210c8faa90d707569d977d3fc355de8dcfcd28cc7"
+        },
+        "label": "cap_exact-retained",
+        "ordinal": 3,
+        "outcome": {
+          "bytes": 39,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/03-cap_exact-retained.OUTCOME.json",
+          "sha256": "fe46051b3effea483355db3214666b5f58be73c904ce28d025ebbe897fed00e6"
+        },
+        "state": "RETURNED",
+        "target": "runtime_measure.retained"
+      },
+      {
+        "input": {
+          "bytes": 969,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/04-cap_exact-audit.INPUT.json",
+          "sha256": "4f2e960487c07d3834d6d1b031ff8a0f70c6693166a2e5aa6e801bf2ac0943a8"
+        },
+        "label": "cap_exact-audit",
+        "ordinal": 4,
+        "outcome": {
+          "bytes": 61116,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/04-cap_exact-audit.OUTCOME.json",
+          "sha256": "5b5319b5929e150fd4afaa067e551d5354edd014394eb549b12828120ae307c5"
+        },
+        "state": "RETURNED",
+        "target": "cost_ledger.audit"
+      },
+      {
+        "input": {
+          "bytes": 732,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/05-cap_plus_one-retained.INPUT.json",
+          "sha256": "632cd17939695f3ec5b14094be2113c42d2c5338cb38fb706d11c981300a4fcc"
+        },
+        "label": "cap_plus_one-retained",
+        "ordinal": 5,
+        "outcome": {
+          "bytes": 39,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/05-cap_plus_one-retained.OUTCOME.json",
+          "sha256": "5968d96fb5ff81bc53dbb068c99a91d31ff3b7d5bb114a1a886421a0eb3f82e5"
+        },
+        "state": "RETURNED",
+        "target": "runtime_measure.retained"
+      },
+      {
+        "input": {
+          "bytes": 972,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/06-cap_plus_one-audit.INPUT.json",
+          "sha256": "e8a76da6ec99386992eb174e11ee9cea86b87ccaa152a696b9abca473d983610"
+        },
+        "label": "cap_plus_one-audit",
+        "ordinal": 6,
+        "outcome": {
+          "bytes": 61095,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/06-cap_plus_one-audit.OUTCOME.json",
+          "sha256": "f52ffbad89dd80f0da846f3e2c02bb1fa89bf1a3ea3495e2446c8eb059f44375"
+        },
+        "state": "RETURNED",
+        "target": "cost_ledger.audit"
+      },
+      {
+        "input": {
+          "bytes": 740,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/07-old_cap_plus_one-retained.INPUT.json",
+          "sha256": "f0bfb85574100d1439efff5d39c759a78c152243853936c7e31dd440f6045bf3"
+        },
+        "label": "old_cap_plus_one-retained",
+        "ordinal": 7,
+        "outcome": {
+          "bytes": 39,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/07-old_cap_plus_one-retained.OUTCOME.json",
+          "sha256": "d7e7a4b42c603a8027071412c1f937b81a6db348584c894958a447d4fa82d680"
+        },
+        "state": "RETURNED",
+        "target": "runtime_measure.retained"
+      },
+      {
+        "input": {
+          "bytes": 976,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/08-old_cap_plus_one-audit.INPUT.json",
+          "sha256": "57e1c429f82bc03f3bb74695851517355b020351277bba47ec8c8724961d7a80"
+        },
+        "label": "old_cap_plus_one-audit",
+        "ordinal": 8,
+        "outcome": {
+          "bytes": 61116,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/08-old_cap_plus_one-audit.OUTCOME.json",
+          "sha256": "f3594fcdee4121eb36c266381ea3c44ecb0d2b6a8142cf2217116d199ec2106e"
+        },
+        "state": "RETURNED",
+        "target": "cost_ledger.audit"
+      },
+      {
+        "input": {
+          "bytes": 1813,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/09-retained-decrease.INPUT.json",
+          "sha256": "3d5a803d74b67bb8a7ed6b56f9d7deac911bfb833f6a48f8a91b0431f27ce330"
+        },
+        "label": "retained-decrease",
+        "ordinal": 9,
+        "outcome": {
+          "bytes": 129,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/09-retained-decrease.OUTCOME.json",
+          "sha256": "599f9f2fcb5cacc8cc87f44d35e58abc22e083d9f937ac71f305a992a3d05b74"
+        },
+        "state": "RAISED",
+        "target": "cost_ledger.audit"
+      },
+      {
+        "input": {
+          "bytes": 978,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/10-unknown-prefix.INPUT.json",
+          "sha256": "d7609786aabb3e4120571dda551a8b687692eb8030f65f92b5eca919885f4e69"
+        },
+        "label": "unknown-prefix",
+        "ordinal": 10,
+        "outcome": {
+          "bytes": 61234,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/10-unknown-prefix.OUTCOME.json",
+          "sha256": "c06ec97c2ef395556dbe8ae98c0953d2c87370dd5ec0e1b1262ec7861724c82b"
+        },
+        "state": "RETURNED",
+        "target": "cost_ledger.audit"
+      },
+      {
+        "input": {
+          "bytes": 1815,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/11-unknown-followup.INPUT.json",
+          "sha256": "8ac35353d2dd19197f7aa5d6eabbe3d14b04bb7624fc717dc70cdff6d059d301"
+        },
+        "label": "unknown-followup",
+        "ordinal": 11,
+        "outcome": {
+          "bytes": 128,
+          "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/calls/11-unknown-followup.OUTCOME.json",
+          "sha256": "8dbf1f378dc40374d2f59e8924a45d82841f80dc128eec6fd3c80fc0efd88be6"
+        },
+        "state": "RAISED",
+        "target": "cost_ledger.audit"
+      }
+    ],
+    "python_capacity_original_result": {
+      "bytes": 13938,
+      "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2/python-capacity/RESULT.json",
+      "sha256": "3811bae77a02860088d9a83efed96537e102fc9bb2652c28bfb6de49a2d57143"
+    },
+    "python_capacity_status": "PASS",
+    "qualification_manifest_sha256": "69b32b8c2afe9fb99c8636ebb6b81ba4e549fe2de2e752dc7fc3a4f9572cf144",
+    "qualification_only": true,
+    "schema": "hepta.research.har.a2-capacity-result.b2",
+    "source_lineage": {
+      "candidate_binary_sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac",
+      "candidate_source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+      "changed_rust_paths": [
+        "source/codex-rs/hepta-agentd/examples/learn_r1_a2/contract.rs"
+      ],
+      "entry_limit_qualification_reexecuted": false,
+      "literal_replacement": {
+        "from": "pub const MAX_OUTPUT: u64 = 128 * 1024 * 1024;",
+        "to": "pub const MAX_OUTPUT: u64 = 512 * 1024 * 1024;"
+      },
+      "new_binary": {
+        "bytes": 73264664,
+        "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+        "sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac"
+      },
+      "old_binary": {
+        "bytes": 73264664,
+        "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/binary/learn_r1_a2",
+        "sha256": "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e"
+      },
+      "parent_binary_sha256": "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e",
+      "parent_qualification": {
+        "bytes": 105558,
+        "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/QUALIFICATION_WRAPPER_RESULT_V9.json",
+        "sha256": "660c74f40c422d3d75dcbe6a9eab03925880da22fdcbb72e919e3e3f8a58f6ad"
+      },
+      "parent_source_manifest_sha256": "460ca447d95612183d20856a9cc3cdbf535243f692a26c6ceb354ac149b6925d",
+      "status": "PASS",
+      "unchanged_entry_limit": 131072,
+      "unchanged_product_reference_files": 58,
+      "unchanged_rust_files": 17
+    },
+    "sparse_padding_logical_bytes": 3623878659,
+    "status": "PASS",
+    "unknown_reader_upper": 0,
+    "unverified_phase": null
+  },
+  "original_terminal_deadline_gate": {
+    "after_result_write_ns": 2306026150383050,
+    "final_interval_receipt_write_included": false,
+    "original_deadline_ns": 2306202018218286,
+    "original_result_status": "PASS",
+    "original_started_ns": 2306022018218286,
+    "reader_reexecutions": 0,
+    "schema": "hepta.research.har.a2-capacity-terminal.b2",
+    "status": "PASS"
+  },
+  "parent_qualification": {
+    "bytes": 105558,
+    "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/QUALIFICATION_WRAPPER_RESULT_V9.json",
+    "sha256": "660c74f40c422d3d75dcbe6a9eab03925880da22fdcbb72e919e3e3f8a58f6ad"
+  },
+  "qualification_manifest_sha256": "69b32b8c2afe9fb99c8636ebb6b81ba4e549fe2de2e752dc7fc3a4f9572cf144",
+  "root_go": {
+    "bytes": 2264,
+    "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/ROOT_CAPACITY_QUALIFICATION_GO_B2.json",
+    "sha256": "ee2e43fd8e36c4ce31f22e851206ecd5c74348d5123f74d76f003e5808a91cae"
+  },
+  "runner_manifest_sha256": "07b74ecfc565e6d367817468ada0062f66ed80aa330e78f7273b113418612687",
+  "schema": "hepta.research.har.a2-capacity-wrapper.b2",
+  "source_after": {
+    "candidate_files": 18,
+    "product_head": "555b6055d7ff17abf1e503821dd95f9839213511",
+    "product_reference_files": 58,
+    "product_tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
+    "runner_manifest_sha256": "07b74ecfc565e6d367817468ada0062f66ed80aa330e78f7273b113418612687",
+    "source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+    "tracked_modified": 0
+  },
+  "source_before": {
+    "candidate_files": 18,
+    "product_head": "555b6055d7ff17abf1e503821dd95f9839213511",
+    "product_reference_files": 58,
+    "product_tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
+    "runner_manifest_sha256": "07b74ecfc565e6d367817468ada0062f66ed80aa330e78f7273b113418612687",
+    "source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+    "tracked_modified": 0
+  },
+  "source_lineage": {
+    "candidate_binary_sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac",
+    "candidate_source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+    "changed_rust_paths": [
+      "source/codex-rs/hepta-agentd/examples/learn_r1_a2/contract.rs"
+    ],
+    "entry_limit_qualification_reexecuted": false,
+    "literal_replacement": {
+      "from": "pub const MAX_OUTPUT: u64 = 128 * 1024 * 1024;",
+      "to": "pub const MAX_OUTPUT: u64 = 512 * 1024 * 1024;"
+    },
+    "new_binary": {
+      "bytes": 73264664,
+      "path": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/binary/learn_r1_a2",
+      "sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac"
+    },
+    "old_binary": {
+      "bytes": 73264664,
+      "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/binary/learn_r1_a2",
+      "sha256": "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e"
+    },
+    "parent_binary_sha256": "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e",
+    "parent_qualification": {
+      "bytes": 105558,
+      "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/QUALIFICATION_WRAPPER_RESULT_V9.json",
+      "sha256": "660c74f40c422d3d75dcbe6a9eab03925880da22fdcbb72e919e3e3f8a58f6ad"
+    },
+    "parent_source_manifest_sha256": "460ca447d95612183d20856a9cc3cdbf535243f692a26c6ceb354ac149b6925d",
+    "status": "PASS",
+    "unchanged_entry_limit": 131072,
+    "unchanged_product_reference_files": 58,
+    "unchanged_rust_files": 17
+  },
+  "source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+  "status": "PASS",
+  "wrapper_after_all_verification_ns": 2306026440565723
+}

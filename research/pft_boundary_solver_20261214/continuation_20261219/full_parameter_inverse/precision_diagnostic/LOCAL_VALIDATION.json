@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_diagnostic_math.py",
+    "test_harness.py"
+  ],
+  "formatter": {
+    "after_code_changes": true,
+    "command": [
+      "/tmp/pft_53fa14228509_just/bin/just",
+      "fmt"
+    ],
+    "cwd": "/workspace/scratch/53fa14228509/repo/codex-rs",
+    "returncode": 0,
+    "stdout": "No changed files need formatting. Use --all for a full repository check."
+  },
+  "historical_draft_record": "version_history/design_v1/LOCAL_VALIDATION.json",
+  "log_sha256": "794524f5298c16a547396c88de955fb5c7464b1919b3b2dd86923524608ba8a5",
+  "real_torch_or_model_executed": false,
+  "remote_execution_performed": false,
+  "returncode": 0,
+  "schema": "pft.precision-diagnostic.local-validation.v1",
+  "scientific_diagnostic_executed": false,
+  "source_sha256_before": {
+    "LOCAL_VALIDATION.json": "804fae5d9516af73d87b215dfbd6e563fd9382f5b820c9fe8387d15e5366d416",
+    "PROTOCOL.json": "aff9a62298337f1feb5d99d9dfdbc3a7d0c78d0ae7c09aa156a4df84e1e81a8f",
+    "SOURCE_AUDIT.json": "72d823a999b10d09fa2c1bba3476a4f4af4b355e97850308ef8f215a386ae8db",
+    "SOURCE_FREEZE.json": "67e1262c687cc9d28575f076c3f0de476146b21f2efefd1e32afca6b48242876",
+    "deployment/build_deployment.py": "717e260f05f92955220183538e69c489073c0ee3dd495b669b5092f15fd7d9f3",
+    "deployment/generate_entrypoints.py": "679aaa9813d8c5b1973f7031e6838596bf54393411167361d173706e1bd6db6c",
+    "deployment/supervise_precision_diagnostic.py": "c2b99f777be0f931d965d9326aecefc99ac2b3abdd36f620eb361bf40c408776",
+    "diagnose_modes.py": "fd23d0068c9d0a39972a62fcceef9e3aae004bb9e7d81b0978a70eca91c600cc",
+    "diagnostic_math.py": "2bab6e3b72a17f1e2efaf040c02cf022fd02e5814c40a1f2d716a1199893233b",
+    "launch_diagnostic.py": "c4570df919eb8571633d499c99c477d375b0904c60adf14ce8549cdc677eb9cc",
+    "run_diagnostic.py": "d8bbac6f8ab011df664d3439394f8f2791b2028a3e5b5a0cc19927b4770368bb",
+    "test_diagnostic_math.py": "80ffb740f19f8dc81c08aa051c1c3242758f0b207f2af96d4ab2fc033881d77e",
+    "test_harness.py": "d55b2e78e5c5fcc2a4adfa923fac831281552688fe95edcb741538dcf8904279"
+  },
+  "source_unchanged_during_tests": true,
+  "test_count": 9,
+  "tests_scope": "new source/reference/count/compact-output gates, isolated stdlib mock child, exact deployment unpack and duplicate-output rejection, three NumPy algebra cases",
+  "wall_seconds": 0.9776493139979721
+}

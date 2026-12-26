@@ -1,0 +1,37 @@
+{
+  "attempts": 1,
+  "checks": {
+    "isolated": true,
+    "package_inside_environment": true,
+    "pip": "25.3"
+  },
+  "cloud_execution": false,
+  "completed": true,
+  "model_calls": 0,
+  "phases": [
+    {
+      "name": "create_without_pip",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.034390877932310104
+    },
+    {
+      "name": "zipapp_install_local_wheel",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a8959940b3e779ae47d9a76fe6053312e9a00bde642d9ea6a9c84faf2307df20",
+      "wall_seconds": 1.1223319238051772
+    },
+    {
+      "name": "verify_isolation_and_import",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "67e1e97e7b5e0def1799a5d5ba4dd01fafba476f61cc0efe28263ee3e95ff05d",
+      "wall_seconds": 0.03383749909698963
+    }
+  ],
+  "python": "3.14.4",
+  "scientific_input_reads": 0,
+  "wall_seconds": 8.071027367841452
+}

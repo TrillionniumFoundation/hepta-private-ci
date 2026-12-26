@@ -1,0 +1,838 @@
+{
+  "Torch_executed": false,
+  "all_inputs_unchanged": true,
+  "builder_pins": {
+    "tools/current_runtime/integrated_is_set_to1317_v1/build_portable.py": {
+      "bytes": 18770,
+      "sha256": "f044e6c50a0a1b0c33c702266f5d570be0c5656a2cafb8778d4a958e2f17a1f8"
+    },
+    "tools/current_runtime/integrated_is_set_to1317_v1/owners.hepta": {
+      "bytes": 21232,
+      "sha256": "deec48fdf3ae615e3b923fd5040f429d5d1272c90167f911510c3f9f894efd67"
+    },
+    "tools/current_runtime/integrated_is_set_to1317_v1/partition_portable.py": {
+      "bytes": 7800,
+      "sha256": "b82846dd36ffb9d6891e6da69fd97288efcbe11706a5f69f86f8f381ca5b5da9"
+    },
+    "tools/current_runtime/integrated_is_set_to1317_v1/rng03.hepta": {
+      "bytes": 23515,
+      "sha256": "7c32981c916bc277e16221cce1c3dd2381ce0018642e21b20836d861cf585865"
+    },
+    "tools/current_runtime/linker_image16_v1/native-lock.json": {
+      "bytes": 1029,
+      "sha256": "90d5519167fe7b80102fd1cb36024d53a926f415b8b0154754f0a9014d98ec38"
+    },
+    "tools/current_runtime/linker_image16_v1/portable.py": {
+      "bytes": 3844,
+      "sha256": "9531f783565af4429ca045a1816ba0c9ab88ee4afd9ea85413dfd5e5c7dd2efe"
+    },
+    "tools/current_runtime/linker_input32_v1/portable.py": {
+      "bytes": 18771,
+      "sha256": "897156a42208e6de7c749c7153d2f363e0b7eab2747892b330be55d8aa734091"
+    },
+    "tools/stack_budget/inspect_stack.py": {
+      "bytes": 4962,
+      "sha256": "71b72260014417db72ffcebd80c86543e257c80d76cdd6c878b41feaa117cf92"
+    }
+  },
+  "builds": {
+    "native-first": {
+      "build": {
+        "bytes": 45257,
+        "sha256": "32ef5a270e484c5d1c92ae6c0c336af28d3cb4ef54440adccd7d0ca2447e227a"
+      },
+      "native": {
+        "bytes": 12533760,
+        "sha256": "37a0ae3f3efbc56c7343628eefe16fc4e7feaa8ba4e0c40f97f25c65c7bd95b3"
+      },
+      "processes": 30,
+      "product_count": 94,
+      "products": {
+        "bytes": 13824,
+        "sha256": "98dd74419a2482e956295b6f2de8f50ad2e27c0388e2fca8e9b27867d02a88ed"
+      },
+      "source": {
+        "bytes": 11127081,
+        "sha256": "a38b5f15071959f8b092a04730012ce0266d1ab084c535908c036c7749305569"
+      },
+      "stack": {
+        "maximum_path_bytes": 338912,
+        "required_stack_bytes": 343008,
+        "reserved_helper_and_startup_bytes": 4096,
+        "sum_all_frames_bytes": 6861792
+      },
+      "units": 29
+    },
+    "native-second": {
+      "build": {
+        "bytes": 45254,
+        "sha256": "9c955abe40488f107368bfd443d96e3a8d20ed69d5ddc7bb1219599d82d61293"
+      },
+      "native": {
+        "bytes": 12533760,
+        "sha256": "37a0ae3f3efbc56c7343628eefe16fc4e7feaa8ba4e0c40f97f25c65c7bd95b3"
+      },
+      "processes": 30,
+      "product_count": 94,
+      "products": {
+        "bytes": 13824,
+        "sha256": "98dd74419a2482e956295b6f2de8f50ad2e27c0388e2fca8e9b27867d02a88ed"
+      },
+      "source": {
+        "bytes": 11127081,
+        "sha256": "a38b5f15071959f8b092a04730012ce0266d1ab084c535908c036c7749305569"
+      },
+      "stack": {
+        "maximum_path_bytes": 338912,
+        "required_stack_bytes": 343008,
+        "reserved_helper_and_startup_bytes": 4096,
+        "sum_all_frames_bytes": 6861792
+      },
+      "units": 29
+    }
+  },
+  "complete_frozen_builder_copies": true,
+  "complete_products_and_reports_reread_after_both_builds": true,
+  "complete_products_identical": true,
+  "earlier_ancestor_source_producers_reexecuted": false,
+  "functions": 3397,
+  "inputs": {
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/argument.hepta": {
+      "bytes": 2474,
+      "sha256": "6a851dd2e822c035fe22a7cdca43ffa04c8d7eceeccc31b3c38142beee05fe17"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/base-aggregate.hepta.gz.b64": {
+      "bytes": 2389985,
+      "sha256": "89206a690cc2ebb9162aacc5d2f1d349345687795c09098f7b083fa1e5f6e9b5"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/basis-call-checker.py": {
+      "bytes": 12760,
+      "sha256": "2467cc360b9178e007b9929939b05657cc16ac5bb6a3c15efa0c56d9c812aa51"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/basis-dense-parser.py": {
+      "bytes": 18770,
+      "sha256": "46cd0f9365409c04cec2d79c4154183febd50e386aa47b72d9db607050d1bb71"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/basis-source-checker.py": {
+      "bytes": 9493,
+      "sha256": "9e0dcb82dfe9f048207bd89e1060ad1923da74a028dce8bc45516ce094bd0ae7"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/basis-ssa-slot-checker.py": {
+      "bytes": 3762,
+      "sha256": "512b3ae595821ba00ad3229407495352390ae18e96e29189baa057a95fdedae7"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/before.hepta": {
+      "bytes": 1976,
+      "sha256": "a01990a2128719007bacc14a714a3ce893181b0328c402c3dcf0c53220a80ac2"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/compose.py": {
+      "bytes": 13970,
+      "sha256": "f6f96966548762d9f680b28bf8208a4351780e74edd0eefc8f7974a02487e4f9"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/derivation.json": {
+      "bytes": 1681,
+      "sha256": "497be35e1cae7bf6f35dc28ea167abf12a4f9d9d6a78f7ae4c1b40c40603f6de"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/kernel-review.json": {
+      "bytes": 82862,
+      "sha256": "034fd07e61a10ceb96554ddd267e8d7f66a3c5d46efcb2f854f415b54ead5c29"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/builder-owner-inverse.json": {
+      "bytes": 89571,
+      "sha256": "b0a66dedb6256e6c206639150cdeaf2f1297bbab5948256ac9221a7fdfaa5fe1"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/builder/tools/current_runtime/integrated_is_set_to1317_v1/build_portable.py": {
+      "bytes": 18770,
+      "sha256": "f044e6c50a0a1b0c33c702266f5d570be0c5656a2cafb8778d4a958e2f17a1f8"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/builder/tools/current_runtime/integrated_is_set_to1317_v1/owners.hepta": {
+      "bytes": 21232,
+      "sha256": "deec48fdf3ae615e3b923fd5040f429d5d1272c90167f911510c3f9f894efd67"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/builder/tools/current_runtime/integrated_is_set_to1317_v1/partition_portable.py": {
+      "bytes": 7800,
+      "sha256": "b82846dd36ffb9d6891e6da69fd97288efcbe11706a5f69f86f8f381ca5b5da9"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/builder/tools/current_runtime/integrated_is_set_to1317_v1/rng03.hepta": {
+      "bytes": 23515,
+      "sha256": "7c32981c916bc277e16221cce1c3dd2381ce0018642e21b20836d861cf585865"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/builder/tools/current_runtime/linker_image16_v1/native-lock.json": {
+      "bytes": 1029,
+      "sha256": "90d5519167fe7b80102fd1cb36024d53a926f415b8b0154754f0a9014d98ec38"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/builder/tools/current_runtime/linker_image16_v1/portable.py": {
+      "bytes": 3844,
+      "sha256": "9531f783565af4429ca045a1816ba0c9ab88ee4afd9ea85413dfd5e5c7dd2efe"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/builder/tools/current_runtime/linker_input32_v1/portable.py": {
+      "bytes": 18771,
+      "sha256": "897156a42208e6de7c749c7153d2f363e0b7eab2747892b330be55d8aa734091"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/builder/tools/stack_budget/inspect_stack.py": {
+      "bytes": 4962,
+      "sha256": "71b72260014417db72ffcebd80c86543e257c80d76cdd6c878b41feaa117cf92"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/original-cold.py": {
+      "bytes": 17040,
+      "sha256": "363f50bc6eb9cee63114f09e30a0dbefa56626fa37c2b44e7b2da8c36568f966"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/original-native-block.py": {
+      "bytes": 6844,
+      "sha256": "3921ba72c63f9a86851ab1b0072da4621909eca2cd1b0add4bb28f42cc386727"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/native/process.py": {
+      "bytes": 9586,
+      "sha256": "36e3432deac48085ba0586c85547cee8432d1533c5915238db2439b43dbca523"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/package.json": {
+      "bytes": 1760,
+      "sha256": "dcd68883615ec4347be35b650511be4d39356b9154d01a71853835ebe6832bb0"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/parent-source-admission.json": {
+      "bytes": 30322,
+      "sha256": "d2381bb0a93647e02cdf06f98c40a1b7b044d55dea762e59c205695f6f9f9f05"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/portable-lock.json": {
+      "bytes": 4429,
+      "sha256": "cb9587fbf82cae7e3112b40f9aad2df943ae3e74bf3d54a0dab001b6c9e26a54"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-git/tools/current_runtime/int64_lowrank_argument_r150_v1/portable.py": {
+      "bytes": 10554,
+      "sha256": "07560ea563ab1cf5b56b9924d7735da55b87440ac4badac02bcb3c81e7602f15"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/integrated_is_set_to1317_v1/build_portable.py": {
+      "bytes": 18770,
+      "sha256": "f044e6c50a0a1b0c33c702266f5d570be0c5656a2cafb8778d4a958e2f17a1f8"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/integrated_is_set_to1317_v1/owners.hepta": {
+      "bytes": 21232,
+      "sha256": "deec48fdf3ae615e3b923fd5040f429d5d1272c90167f911510c3f9f894efd67"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/integrated_is_set_to1317_v1/partition_portable.py": {
+      "bytes": 7800,
+      "sha256": "b82846dd36ffb9d6891e6da69fd97288efcbe11706a5f69f86f8f381ca5b5da9"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/integrated_is_set_to1317_v1/rng03.hepta": {
+      "bytes": 23515,
+      "sha256": "7c32981c916bc277e16221cce1c3dd2381ce0018642e21b20836d861cf585865"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/linker_image16_v1/native-lock.json": {
+      "bytes": 1029,
+      "sha256": "90d5519167fe7b80102fd1cb36024d53a926f415b8b0154754f0a9014d98ec38"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/linker_image16_v1/portable.py": {
+      "bytes": 3844,
+      "sha256": "9531f783565af4429ca045a1816ba0c9ab88ee4afd9ea85413dfd5e5c7dd2efe"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/linker_input32_v1/portable.py": {
+      "bytes": 18771,
+      "sha256": "897156a42208e6de7c749c7153d2f363e0b7eab2747892b330be55d8aa734091"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/stack_budget/inspect_stack.py": {
+      "bytes": 4962,
+      "sha256": "71b72260014417db72ffcebd80c86543e257c80d76cdd6c878b41feaa117cf92"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/composed/aggregate.hepta": {
+      "bytes": 11127081,
+      "sha256": "a38b5f15071959f8b092a04730012ce0266d1ab084c535908c036c7749305569"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/composed/source-admission.json": {
+      "bytes": 3891,
+      "sha256": "bbada99c74cac82789e17d8b6210dd7715695920338e004cab39c4d6b8985d88"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/source-inputs/out/aggregate.hepta": {
+      "bytes": 11127081,
+      "sha256": "a38b5f15071959f8b092a04730012ce0266d1ab084c535908c036c7749305569"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/source-inputs/out/source-admission.json": {
+      "bytes": 3891,
+      "sha256": "bbada99c74cac82789e17d8b6210dd7715695920338e004cab39c4d6b8985d88"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/toolchain/stack-linker-session": {
+      "bytes": 450560,
+      "sha256": "63ccc847f9e0ae61f2642922d8023e3e75d71ae5a37d66d7a994ee009947fc68"
+    },
+    "/workspace/scratch/26f138161a0c/heptatorch-r150-native/toolchain/stack-module-compiler": {
+      "bytes": 729088,
+      "sha256": "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f"
+    }
+  },
+  "native": {
+    "bytes": 12533760,
+    "sha256": "37a0ae3f3efbc56c7343628eefe16fc4e7feaa8ba4e0c40f97f25c65c7bd95b3"
+  },
+  "native_application_executed": false,
+  "original_full_controller_source_prefix_executed": false,
+  "original_native_block_unmodified": true,
+  "parent_producers_regenerated_here": false,
+  "partition": {
+    "bytes": 8593,
+    "sha256": "7d26c2c6dcf7bd833b790b31da14cff3ddd75fe3c3323f77a001d03f8d787197"
+  },
+  "partition_units": 29,
+  "previous_numerical_qualification_transferred": false,
+  "processes": [
+    {
+      "phase": "partition",
+      "terminal": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/integrated_is_set_to1317_v1/partition_portable.py",
+          "--runtime",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/composed/aggregate.hepta",
+          "--rng",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/integrated_is_set_to1317_v1/rng03.hepta",
+          "--owners",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/integrated_is_set_to1317_v1/owners.hepta",
+          "--name",
+          "combined-training-owner3397-r148-v1",
+          "--prefix",
+          "joint3397",
+          "--output",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/partition"
+        ],
+        "cleanup_errors": [],
+        "elapsed_seconds": 3.996778593000272,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "pid": 4,
+        "running_descendants_after_cleanup": [],
+        "started": true,
+        "stderr_EOF": true,
+        "stderr_bytes": 0,
+        "stderr_mirrored": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_EOF": true,
+        "stdout_bytes": 209,
+        "stdout_sha256": "a4701a2bbc1a599375c2d329cb965a2848dce3fae67245af7d2bb8c087c8a503",
+        "terminated_process_groups": [],
+        "termination_method": "exact-PID-starttime-and-pidfd-signals",
+        "timeout_seconds": 2400,
+        "tracked_processes": [
+          {
+            "pid": 4,
+            "ppid": 2,
+            "process_group": 4,
+            "session": 4,
+            "start_ticks": 415862,
+            "state": "R"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "native-first",
+      "terminal": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/linker_image16_v1/portable.py",
+          "--manifest",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/partition/manifest.json",
+          "--source-root",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/partition",
+          "--compiler",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/toolchain/stack-module-compiler",
+          "--linker",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/toolchain/stack-linker-session",
+          "--output",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/native-first"
+        ],
+        "cleanup_errors": [],
+        "elapsed_seconds": 38.259406374999344,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "pid": 5,
+        "running_descendants_after_cleanup": [],
+        "started": true,
+        "stderr_EOF": true,
+        "stderr_bytes": 0,
+        "stderr_mirrored": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_EOF": true,
+        "stdout_bytes": 275,
+        "stdout_sha256": "bade0bbcf56d5728979ccc3f36b301dbc075535845755aaa8496da0620dd4fd9",
+        "terminated_process_groups": [],
+        "termination_method": "exact-PID-starttime-and-pidfd-signals",
+        "timeout_seconds": 2400,
+        "tracked_processes": [
+          {
+            "pid": 5,
+            "ppid": 2,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 416270,
+            "state": "R"
+          },
+          {
+            "pid": 7,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 416409,
+            "state": "R"
+          },
+          {
+            "pid": 8,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 416535,
+            "state": "R"
+          },
+          {
+            "pid": 9,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 416618,
+            "state": "R"
+          },
+          {
+            "pid": 10,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 416695,
+            "state": "Z"
+          },
+          {
+            "pid": 12,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 416853,
+            "state": "R"
+          },
+          {
+            "pid": 13,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 416932,
+            "state": "R"
+          },
+          {
+            "pid": 14,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 417014,
+            "state": "R"
+          },
+          {
+            "pid": 15,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 417104,
+            "state": "R"
+          },
+          {
+            "pid": 17,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 417368,
+            "state": "R"
+          },
+          {
+            "pid": 18,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 417540,
+            "state": "R"
+          },
+          {
+            "pid": 19,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 417609,
+            "state": "R"
+          },
+          {
+            "pid": 20,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 417718,
+            "state": "R"
+          },
+          {
+            "pid": 21,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 417868,
+            "state": "R"
+          },
+          {
+            "pid": 22,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 417960,
+            "state": "R"
+          },
+          {
+            "pid": 23,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 418035,
+            "state": "R"
+          },
+          {
+            "pid": 24,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 418205,
+            "state": "R"
+          },
+          {
+            "pid": 25,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 418294,
+            "state": "R"
+          },
+          {
+            "pid": 26,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 418394,
+            "state": "S"
+          },
+          {
+            "pid": 28,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 418552,
+            "state": "R"
+          },
+          {
+            "pid": 29,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 418681,
+            "state": "R"
+          },
+          {
+            "pid": 30,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 418847,
+            "state": "R"
+          },
+          {
+            "pid": 31,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 418991,
+            "state": "R"
+          },
+          {
+            "pid": 32,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 419119,
+            "state": "R"
+          },
+          {
+            "pid": 35,
+            "ppid": 5,
+            "process_group": 5,
+            "session": 5,
+            "start_ticks": 419256,
+            "state": "R"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "native-second",
+      "terminal": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/builder/tools/current_runtime/linker_image16_v1/portable.py",
+          "--manifest",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/partition/manifest.json",
+          "--source-root",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/partition",
+          "--compiler",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/toolchain/stack-module-compiler",
+          "--linker",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/toolchain/stack-linker-session",
+          "--output",
+          "/workspace/scratch/26f138161a0c/heptatorch-r150-native/paired-v1/cold/native-second"
+        ],
+        "cleanup_errors": [],
+        "elapsed_seconds": 40.21170904900009,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "pid": 36,
+        "running_descendants_after_cleanup": [],
+        "started": true,
+        "stderr_EOF": true,
+        "stderr_bytes": 0,
+        "stderr_mirrored": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_EOF": true,
+        "stdout_bytes": 275,
+        "stdout_sha256": "bade0bbcf56d5728979ccc3f36b301dbc075535845755aaa8496da0620dd4fd9",
+        "terminated_process_groups": [],
+        "termination_method": "exact-PID-starttime-and-pidfd-signals",
+        "timeout_seconds": 2400,
+        "tracked_processes": [
+          {
+            "pid": 36,
+            "ppid": 2,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 420131,
+            "state": "R"
+          },
+          {
+            "pid": 38,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 420263,
+            "state": "R"
+          },
+          {
+            "pid": 39,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 420403,
+            "state": "R"
+          },
+          {
+            "pid": 40,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 420537,
+            "state": "R"
+          },
+          {
+            "pid": 41,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 420653,
+            "state": "R"
+          },
+          {
+            "pid": 42,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 420770,
+            "state": "R"
+          },
+          {
+            "pid": 43,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 420910,
+            "state": "R"
+          },
+          {
+            "pid": 45,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 421126,
+            "state": "R"
+          },
+          {
+            "pid": 46,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 421214,
+            "state": "R"
+          },
+          {
+            "pid": 47,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 421366,
+            "state": "R"
+          },
+          {
+            "pid": 48,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 421507,
+            "state": "R"
+          },
+          {
+            "pid": 49,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 421632,
+            "state": "R"
+          },
+          {
+            "pid": 50,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 421726,
+            "state": "R"
+          },
+          {
+            "pid": 51,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 421795,
+            "state": "R"
+          },
+          {
+            "pid": 52,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 421897,
+            "state": "R"
+          },
+          {
+            "pid": 53,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 421995,
+            "state": "R"
+          },
+          {
+            "pid": 54,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 422078,
+            "state": "R"
+          },
+          {
+            "pid": 55,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 422490,
+            "state": "R"
+          },
+          {
+            "pid": 56,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 422586,
+            "state": "R"
+          },
+          {
+            "pid": 57,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 422723,
+            "state": "R"
+          },
+          {
+            "pid": 58,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 422811,
+            "state": "R"
+          },
+          {
+            "pid": 59,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 422905,
+            "state": "R"
+          },
+          {
+            "pid": 60,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 423040,
+            "state": "R"
+          },
+          {
+            "pid": 61,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 423181,
+            "state": "R"
+          },
+          {
+            "pid": 62,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 423334,
+            "state": "R"
+          },
+          {
+            "pid": 63,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 423428,
+            "state": "R"
+          },
+          {
+            "pid": 66,
+            "ppid": 36,
+            "process_group": 36,
+            "session": 36,
+            "start_ticks": 423511,
+            "state": "R"
+          }
+        ]
+      }
+    }
+  ],
+  "product_count": 94,
+  "schema": "heptatorch.original-native-block-current-source.r150.v1",
+  "source": {
+    "bytes": 11127081,
+    "sha256": "a38b5f15071959f8b092a04730012ce0266d1ab084c535908c036c7749305569"
+  },
+  "source_admission_scheme": "complete one-function inverse plus original whole-source static gates",
+  "source_report": {
+    "bytes": 3891,
+    "sha256": "bbada99c74cac82789e17d8b6210dd7715695920338e004cab39c4d6b8985d88"
+  },
+  "status": "PASS_COMPLETE_SOURCE_BOUND_PAIRED_NATIVE_PRODUCTS"
+}

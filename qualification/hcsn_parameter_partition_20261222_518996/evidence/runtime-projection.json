@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.hcsn-partition-local-runtime-projection.v1",
+  "projection": {
+    "omitted_authoritative_status_fields": [
+      "launch_nonce"
+    ],
+    "reason": "Internal launch nonce omitted from repository projection; complete original private receipt retained.",
+    "raw_stdout_and_stderr_unchanged": true
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-hcsn-partition-review-20261221-518996/local60-controller-v1.py"
+    ],
+    "cwd": "/home/qian-qi",
+    "idempotency_key": "hcsn-local60-first-finite-v1-518996",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "timeout_seconds": 120
+  },
+  "job": {
+    "id": "1a29d29c4eb-d253-94ed",
+    "created_unix_ms": 1797933090027,
+    "request_digest": "4e93085573d37d48e9512f7b6999568194dac3bfff811cb1307f7396187b963c",
+    "launch_state": "launched"
+  },
+  "authoritative_status": {
+    "at_unix_ms": 1797933091079,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29d29c4eb-d253-94ed",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 585,
+        "stored": 585
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "runtime_stdout_utf8": "{\"archive\": {\"bytes\": 40019, \"path\": \"/home/qian-qi/hepta-hcsn-partition-local60-20261221-518996-v1/local60-complete-evidence-v1.tar.gz\", \"sha256\": \"bb1b4452e8b4dbbdedeb4a820993b8810ab994f15bba21b425b87929b7322063\"}, \"cloud_execution_claimed\": false, \"original_colab_failure_preserved\": true, \"original_kaggle_failure_preserved\": true, \"qualification_passed\": true, \"root\": \"/home/qian-qi/hepta-hcsn-partition-local60-20261221-518996-v1\", \"scientific_invocations_attempted\": 1, \"scientific_returncode\": 0, \"throughput_claimed\": false, \"timed_out\": false, \"validated_named_cases\": 241}\n",
+  "runtime_stderr_utf8": "",
+  "archive": {
+    "bytes": 40019,
+    "sha256": "bb1b4452e8b4dbbdedeb4a820993b8810ab994f15bba21b425b87929b7322063"
+  },
+  "scientific_reexecution": false,
+  "cloud_execution": false
+}

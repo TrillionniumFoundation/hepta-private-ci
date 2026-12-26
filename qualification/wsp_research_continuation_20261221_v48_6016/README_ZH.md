@@ -1,0 +1,45 @@
+# V48：安全权重区间、真实回滚与完整原件
+
+本轮把三个实质环节推进了一步：新增并独立复核了Bellman安全权重段与Belief/Reset区间理论；方向修复后的HIA owner实际完成了3次正向编辑和2次逆向恢复；原177世界实验的完整数组和输出现已全部保全。模型质量、算法源码、事务功能与在线接口分别报告，未将其中一项替代其他项。
+
+## 1. 新的规划方法
+
+Q147规划器增加六个模块，并保留五个未修改的精确数值模块。它读取完整父checkpoint、原raw-law与有限F32域，使用精确min/max backup、祖先增量、单坐标完整距离下界、域内incumbent及确定性队列。一般native runner、真实NDU目标和额外点验收通过显式端口提供，缺少端口不能默认为通过。本批源码只完成静态审阅，尚未执行完整区间规划。
+
+[单Q安全区间](Hepta_Bellman_Safe_Q_Interval_Compiler_20261221_ZH.md)进一步把条件收缩为精确Bellman优势。对每个状态，所有固定law都不负的动作构成安全集；固定一个Q字且其他分数不变时，其安全逆像为整个域、空域、前缀或后缀。共同安全域是一个段，可用两个聚合整数二分完整求得，最多2+2ceil(log2 M)次完整策略查询。这个结果完整覆盖的是充分安全内域，不能把域外点判为真实价值不可行。最近不同F32数值至多两个，正负零存储字须额外展开；实际执行还要求完整SSE异常屏蔽与原fenv条件。
+
+[Belief与law区间](Hepta_Belief_Three_Phase_And_Law_Interval_Planning_20261221_ZH.md)处理固定Q下Call/继续/Put三段、参数相关raw-mass归一化及循环Reset的共同加权收缩。继续动作可在两终端动作之间出现，因此B49不能直接套用Q端点动作集合。固定law评价与candidate own-law只有在完整law身份相同时才相同；循环残差界保留v_s/(1−κ)因子。正文、原稿及两次独立审阅均保留。
+
+新的319状态双law有限catalog资格正在准备。它以三个真实保存策略和六份原exact VALUES核公共DAG与Bellman动作集，不把三个策略编号伪装成F32 rank。该资格在本次发布冻结时仍未执行。
+
+## 2. HIA真实事务已完成
+
+唯一V3请求在desktop以V5 test ELF完成，外层succeeded/exit0，完整输出无timeout。实际3 forward、2 inverse；6个intent中有一个预先声明的合成未返回前缀，不把它算作第六次调用或真实crash。
+
+已完成负价值证据被正确消费，候选自动恢复为完整R3；证据缺失的UNKNOWN分支也恢复原字并保留候选。完成对账不重放，绑定改变被拒绝，已有inverse intent但无return时保持未知。22项方向计数检查6接受16拒绝。完整1568B头输出和两份162023B R3 gzip逐字通过，原24图、原结构失败和六个负根没有重跑或删去。
+
+新test child CPU17.251081s、wall18.01776269869879s；完整cgroup CPU19.694261s。V5构建cgroup CPU224.541656s，之前V4失败构建77.919016s与V2失败功能5.545821s均保留。累计这条事务资格序列实际patch为旧2+新5=7，不代表整个项目历史调用总数。
+
+完整98成员归档6699726B，SHA256 574c10711e45ceb3ca310ae29b4b37b3383b9eb70bd579a6d0a144bf34d676ef。97载荷6651367B全部SHA/CRC核验。功能层原报告见[实际事务报告](hia/functional_actual_v3/ACTUAL_REPORT_ZH.md)。模型质量和NDU准入仍为false；这里闭合的是研究事务的拒绝与恢复功能。
+
+## 3. 当前在线HIA发现已恢复
+
+本轮重新执行实际manifest发现并读取四份profile，六次调用均成功且全文hash一致。先前venv缺失是历史失败，当前不能继续写成整个入口不可用。当前live profile是integer/bool scalar、Linux x86_64 SysV ABI；独立machine refinement限定unsigned acyclic scalar，未声明本研究F64 buffer/seq48/raw-mass入口。
+
+[在线接合状态](Hepta_Live_HIA_WSP_Integration_State_20261221_ZH.md)列出精确catalog及四profile身份。研究Rust typed owner通过不自动等于MCP transport或当前live F64准入。下一步准备同完成事务的隔离MCP只读对账，新增native应为0。
+
+## 4. 177世界完整原件已闭合保全
+
+原成功job的32723568B完整ZIP、2492成员已取回；包括2491工作原件65741896B及原父级manifest。177份H48共29561856B，177份forward共30793600B，177份actions共76984B。原科学manifest2488项全部精确匹配，root又逐项核对完整归档，未重跑Actor或DP。
+
+完整原档Library：libfile_fde3_f-b3b463228e248191b9cdd24172be2769_8da960a3c0b48191a74898256d846263。SHA256 9e88158d8df3ad057a1ebaccff02de5b23053913a139187c275e623b78a3adfe。分块运输中间失败、两次字节复核脚本的格式假设错误及修正原件均保留。它们没有改变实验数据。
+
+e6质量结果保持原值：IID64两law根平均增量+0.04463398/+0.04517538，但6/5个根和318/312个状态下降；OOD64根无下降但各128状态下降。完整177仍446/440个负状态。e6与R1、Adam1000的现有比较是描述性四端点对照，选择与训练预算不同，不能宣布总体速度和质量优势。177世界已经曝光，不能再作为新盲测。
+
+## 5. 最新论文及后续真实缺口
+
+[一手资料与迁移报告](Hepta_WSP_Primary_Literature_And_Method_Transfer_20261221_ZH.md)新增核实ALTER论文及作者材料。它先梯度LoRA再闭式编辑，整个学习流程含梯度；ridge响应保留不自动推出策略、原价值或NDU保留。REA在当前已核仓库中是软件证据组织系统，可借鉴调查与依据结构，但不能当作已经存在的神经权重优化算法。已有WeightCode官方SCAN九臂和Theta200M实际实验继续保留；新读论文不算本地复现。
+
+尚未闭合：完整Q区间实际运行和更优共享权重、实际Belief/Reset own-law编辑、完整NDU器官与目标、同预算编辑/训练对照、未见环境验证、在线F64/原生Agent接合、Pocket4行情与未来标签，以及origin-only2缺失原件。iid17仍为retired_unobserved且历史未知，原请求禁止重放。Pocket4沿最近02:08只读状态仍0训练运行、新行情段236失败/0报价；本轮没有新的生产写入或交易。
+
+本次GitHub内容是明确白名单的源码、理论、完整失败与实际摘要。模型权重、私有完整输出和工具locator保留在Library原包；发布不以文档数量、运行时长或功能用例数替代研究收益。

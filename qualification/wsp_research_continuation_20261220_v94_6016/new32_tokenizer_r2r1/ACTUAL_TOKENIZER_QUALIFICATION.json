@@ -1,0 +1,201 @@
+{
+  "CPU_qualification_not_claimed_GPU_equivalence": true,
+  "GPU_repeats_exact_tokenizer_view_before_first_target_forward": true,
+  "H_model_executed": false,
+  "H_target_bounds": {
+    "forwards": 224,
+    "hashes": 8,
+    "input_slots": 80032,
+    "mask_slots": 328320,
+    "rows": 4936
+  },
+  "accepted_answers": 33,
+  "actual_children": [
+    {
+      "cpu_soft_seconds": 60,
+      "exit_code": 0,
+      "label": "PIP",
+      "returned": true,
+      "started": true,
+      "wall_seconds": 4.535252642817795
+    },
+    {
+      "cpu_soft_seconds": 10,
+      "exit_code": 0,
+      "label": "PIP_CHECK",
+      "returned": true,
+      "started": true,
+      "wall_seconds": 0.8305982300080359
+    },
+    {
+      "cpu_soft_seconds": 45,
+      "exit_code": 0,
+      "label": "TOKENIZER",
+      "returned": true,
+      "started": true,
+      "wall_seconds": 3.5094163338653743
+    }
+  ],
+  "actual_loaded_module_files": 514,
+  "actual_loaded_module_hash_bytes": 37765979,
+  "actual_tokenizer_calls": {
+    "returned": 462,
+    "started": 462
+  },
+  "admission": {
+    "bytes": 84231,
+    "sha256": "14ff8414a218823ddb01bab0b84b64fd5d058f1b92ed0e17292581838d5358b7"
+  },
+  "all198_token_prefix_boundaries_passed": true,
+  "all_stage_bytes_read_back": true,
+  "authoritative_controller_exit_code": 0,
+  "complete_retention": true,
+  "completed": true,
+  "costs_this_setup": {
+    "cache_bytes_reused": 39010997,
+    "cache_objects_reused": 23,
+    "editor_calls": 0,
+    "hash_input_bytes": 129577017,
+    "logical_GET_completed": 2,
+    "logical_GET_started": 2,
+    "metadata_HEAD_completed": 2,
+    "metadata_HEAD_started": 2,
+    "network_body_bytes": 6381688,
+    "pip_check_attempts": 1,
+    "pip_install_attempts": 1,
+    "redirects": 2,
+    "retained_prefix_copy_bytes": 8388608,
+    "target_calls": 0,
+    "tokenizer_child_attempts": 1,
+    "training_calls": 0,
+    "venv_creations": 1
+  },
+  "cumulative_preparation_costs": {
+    "bytes": 1804,
+    "sha256": "d7a27cbf92f3bb41015af3ff61388833334e125c63885e7f75a7429473c3b794"
+  },
+  "current_target_editor_candidate_training_calls": 0,
+  "entities": 32,
+  "fixed_H_binding_result": {
+    "bytes": 6209,
+    "sha256": "0c36940705354c24f5a5f4521463cc799267e5ac479583288314f422c31bb68a"
+  },
+  "fixed_H_cloud": {
+    "bytes": 520624,
+    "sha256": "a98401ce11401011210bc5c19afa53cf792d13f987aae126ea21e706bc9e9e99"
+  },
+  "fixed_H_config": {
+    "bytes": 397700,
+    "sha256": "c8736e09ab85cde4c3be10d5886693086c89dd84ec05bc084b5bee7318088743"
+  },
+  "fixed_prompt_lengths": {
+    "arrow": {
+      "batch_width": 11,
+      "max": 11,
+      "min": 2
+    },
+    "capital_field": {
+      "batch_width": 15,
+      "max": 15,
+      "min": 7
+    },
+    "capital_instruction": {
+      "batch_width": 17,
+      "max": 17,
+      "min": 9
+    },
+    "qa": {
+      "batch_width": 14,
+      "max": 14,
+      "min": 6
+    },
+    "train": {
+      "batch_width": 14,
+      "max": 14,
+      "min": 6
+    },
+    "word_answer": {
+      "batch_width": 14,
+      "max": 14,
+      "min": 6
+    }
+  },
+  "formats": 6,
+  "installed_versions": {
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "filelock": "4.7.0",
+    "fsspec": "2026.9.0",
+    "hf-xet": "1.8.2",
+    "huggingface-hub": "0.36.0",
+    "idna": "3.22",
+    "numpy": "2.4.6",
+    "packaging": "26.4",
+    "pip": "26.2.2",
+    "pyyaml": "6.0.5",
+    "regex": "2026.12.19",
+    "requests": "2.34.2",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.1",
+    "tqdm": "4.70.2",
+    "transformers": "4.57.3",
+    "typing-extensions": "4.16.0",
+    "urllib3": "2.8.1"
+  },
+  "left_padding_and_mask_identity_passed": true,
+  "manager": {
+    "bytes": 20020,
+    "sha256": "8dfd22fd6ca9dfc769fc586d4b2d31ce61412cec97f79ac66021ad3c8ee75b18"
+  },
+  "maximum_answer_suffix_tokens": 6,
+  "module_manifest": {
+    "bytes": 100605,
+    "sha256": "31c57baf47fb2eba998c569254094e9bcf6c8878a63cac9dc76639fc4a5cc736"
+  },
+  "no_cancel_timeout_or_automatic_retry": true,
+  "no_row_prompt_alias_or_endpoint_change": true,
+  "old_failed_fixture": {
+    "bytes": 649,
+    "sha256": "1ded1744f770e990c024f43254a247e1702dcdea1c5d6f4826c8533e3307bc8f"
+  },
+  "output_complete_durable_and_terminal_confirmed": true,
+  "padded_batch_encodes": 6,
+  "private_payloads_excluded": [
+    "controller_account_paths_and_full_requests",
+    "raw_tokens_and_entity_labels",
+    "whole_pip_metadata_and_thirdparty_sources",
+    "endpoint_parameter_bytes",
+    "loaded_module_absolute_paths"
+  ],
+  "prompt_answer_boundary_encodes": 198,
+  "prompt_encodes": 192,
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "read_transport_failures": 2,
+  "retained_file_bytes": 512498,
+  "retained_files": 13,
+  "same_version_read_recoveries": 2,
+  "schema": "new32-tokenizer-R2R1-actual-public-projection-v1",
+  "setup_parent_own_CPU_seconds": 2.052363898,
+  "setup_waited_child_CPU_seconds": 7.944814999999999,
+  "setup_wall_seconds_through_fsync": 24.02365150069818,
+  "source_spec": {
+    "bytes": 39119,
+    "sha256": "801badf1259d02e911f77d29b2225c4248b49d1955d93c7b04112bc0c9952b83"
+  },
+  "source_stage_bytes": 199919,
+  "source_stage_files": 8,
+  "standalone_answer_encodes": 66,
+  "successful_fixture": {
+    "bytes": 641,
+    "sha256": "9185e4da36e839000e74273ac76c6ad5d6f37e22657a6dd3f2efd854bef178b2"
+  },
+  "tokenizer_CPU_included_in_waited_child_CPU": true,
+  "tokenizer_class": "Qwen2TokenizerFast",
+  "tokenizer_loads": 1,
+  "tokenizer_own_CPU_seconds_through_fsync": 2.9092036980000002,
+  "tokenizer_wall_seconds_through_fsync": 3.04444514028728,
+  "tokenizer_worker": {
+    "bytes": 6293,
+    "sha256": "bc95df54c11cbd5951b5eb5027f0d9aff99fb8094b1f1fa1310f23d6927e188b"
+  }
+}

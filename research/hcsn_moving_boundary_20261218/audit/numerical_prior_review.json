@@ -1,0 +1,967 @@
+{
+  "schema": "hepta.audit.stage2-independent-numerical-review.v1",
+  "source": {
+    "source_commit": "a960f330c058fad10defc57fe0fc1cca7446b518",
+    "entries": [
+      {
+        "path": "research/hcsn_moving_boundary_20261218/moving_boundary.py",
+        "git_blob_sha1": "090767f31e2a311488bc7b7aa806ef42436a1050",
+        "sha256": "a462f5bee49bfb3ab029c95ba66c21f289f0464c6ac9b84e4a74cf2f55c19e70",
+        "bytes": 10690,
+        "working_copy_identical": true
+      },
+      {
+        "path": "research/hcsn_moving_boundary_20261218/torch_boundary.py",
+        "git_blob_sha1": "433797a7679f307792552a2d9b962c080634c7ea",
+        "sha256": "3f7b4b3cf2dfb57dc2efa4459b54cfd343fa0bfe8321dfa52acc76ecd88ee683",
+        "bytes": 7841,
+        "working_copy_identical": true
+      },
+      {
+        "path": "research/hcsn_moving_boundary_20261218/test_moving_boundary.py",
+        "git_blob_sha1": "3e1aa4cde33b48e1520e3852b5518a20ed4005f4",
+        "sha256": "42dfd832de1ffd34c2fb3047b91272f7784f3345d463eaeb511d334d4bd5cb61",
+        "bytes": 5904,
+        "working_copy_identical": true
+      },
+      {
+        "path": "research/hcsn_moving_boundary_20261218/test_torch_boundary.py",
+        "git_blob_sha1": "df2c8241e65134b0298c4b30c8508c07b24ab64d",
+        "sha256": "eb28e851f7032db221b9ae5106629fbb34efcd5334aefc445830c15a8e787728",
+        "bytes": 4170,
+        "working_copy_identical": true
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "scope": "Fresh pinned-source deterministic values and autograd; old Monte Carlo means/widths are historical records, not rerun training or new independent Monte Carlo.",
+  "historical_source_commit": "f1d6bf24e135a15d0ecbd50ef6dce93647f4acb1",
+  "historical_cases": [
+    {
+      "name": "flat",
+      "runs": [
+        {
+          "nodes": 128,
+          "values": [
+            0.4587293501788127,
+            0.5412706497819569,
+            0.26385787443945985
+          ],
+          "numpy_values": [
+            0.4587293501788127,
+            0.5412706497819568,
+            0.26385787443945985
+          ],
+          "hit_boundary_gradient": [
+            0.04899153437622483,
+            0.2742895093632838,
+            0.2757263300729842,
+            0.23417644968564555,
+            0.23739020585126397,
+            0.21385168368218405,
+            0.13046562203795586
+          ],
+          "discounted_boundary_gradient": [
+            0.08690083577820085,
+            0.4082233293633073,
+            0.294998355792984,
+            0.16748120461462765,
+            0.10845382322439427,
+            0.06651160625538724,
+            0.033105147396601656
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.4148913350695422,
+            -1.6088257330211344,
+            1.4824036618571503
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.165674302425503,
+            -0.9276843468009185,
+            1.2279245168071826
+          ],
+          "hit_slope_derivative": 1.6088257330211344,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 3.923028568664222e-11,
+          "numpy_endpoint_tail_bound": 3.931794737553672e-11
+        },
+        {
+          "nodes": 256,
+          "values": [
+            0.45872935017881117,
+            0.5412706497819695,
+            0.26385787443945885
+          ],
+          "numpy_values": [
+            0.45872935017881117,
+            0.5412706497819694,
+            0.26385787443945885
+          ],
+          "hit_boundary_gradient": [
+            0.04899153437622661,
+            0.27428950936327534,
+            0.2757263300729802,
+            0.23417644968564366,
+            0.2373902058512638,
+            0.21385168368218485,
+            0.13046562203795667
+          ],
+          "discounted_boundary_gradient": [
+            0.08690083577820262,
+            0.4082233293633022,
+            0.29499835579298195,
+            0.1674812046146268,
+            0.1084538232243943,
+            0.06651160625538748,
+            0.033105147396601864
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.4148913350695311,
+            -1.608825733021129,
+            1.4824036618571697
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.1656743024254972,
+            -0.9276843468009149,
+            1.22792451680719
+          ],
+          "hit_slope_derivative": 1.6088257330211289,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 3.921929447869843e-11,
+          "numpy_endpoint_tail_bound": 3.931794737553672e-11
+        },
+        {
+          "nodes": 384,
+          "values": [
+            0.458729350178834,
+            0.541270649782008,
+            0.26385787443946956
+          ],
+          "numpy_values": [
+            0.458729350178834,
+            0.541270649782008,
+            0.26385787443946956
+          ],
+          "hit_boundary_gradient": [
+            0.04899153437621817,
+            0.2742895093632687,
+            0.2757263300729763,
+            0.2341764496856491,
+            0.23739020585127746,
+            0.2138516836821988,
+            0.13046562203797257
+          ],
+          "discounted_boundary_gradient": [
+            0.0869008357781973,
+            0.40822332936330097,
+            0.2949983557929865,
+            0.16748120461463328,
+            0.1084538232244011,
+            0.06651160625539213,
+            0.0331051473966059
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.414891335069561,
+            -1.6088257330212086,
+            1.482403661857135
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.1656743024255172,
+            -0.9276843468009525,
+            1.227924516807182
+          ],
+          "hit_slope_derivative": 1.6088257330212086,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 3.915801016773912e-11,
+          "numpy_endpoint_tail_bound": 3.931794737553672e-11
+        }
+      ],
+      "checks": {
+        "historical_float64_bracket_contains": true,
+        "historical_mc_probability_compatible": true,
+        "all_six_historical_mc_knot_gradients_compatible": true,
+        "historical_mc_slope_gradient_compatible": true
+      },
+      "numpy_torch_max_value_difference": 1.1102230246251565e-16,
+      "128_to_384_max_knot_gradient_change": 1.6708856520608606e-14,
+      "max_node_gradient_fraction_of_old_simultaneous_half_width": 0.19037749882220886,
+      "exact_slope_derivative_error": 5.839773109528323e-14
+    },
+    {
+      "name": "rise",
+      "runs": [
+        {
+          "nodes": 128,
+          "values": [
+            0.6209287619310946,
+            0.37907123806722126,
+            0.3605582027181664
+          ],
+          "numpy_values": [
+            0.6209287619310946,
+            0.3790712380672212,
+            0.3605582027181664
+          ],
+          "hit_boundary_gradient": [
+            0.03703120289633022,
+            0.21287363686264138,
+            0.22531512692284317,
+            0.20527641661826956,
+            0.2291646997787446,
+            0.23107869306957504,
+            0.15689458188347014
+          ],
+          "discounted_boundary_gradient": [
+            0.09306223173516748,
+            0.43320531802685214,
+            0.30832265894091027,
+            0.17305404513102648,
+            0.11298305607261899,
+            0.07301700422871245,
+            0.03982277069679542
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.297634358031874,
+            -1.5873156176768164,
+            0.8285828490471016
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.2334670848320832,
+            -0.9863369477531913,
+            0.9704802921072647
+          ],
+          "hit_slope_derivative": 1.5873156176768166,
+          "translation_derivative_residual": 2.220446049250313e-16,
+          "unallocated_mass": 1.6841528172051312e-12,
+          "numpy_endpoint_tail_bound": 1.669341465052197e-12
+        },
+        {
+          "nodes": 256,
+          "values": [
+            0.6209287619310924,
+            0.37907123806722925,
+            0.36055820271816513
+          ],
+          "numpy_values": [
+            0.6209287619310924,
+            0.3790712380672293,
+            0.3605582027181651
+          ],
+          "hit_boundary_gradient": [
+            0.037031202896333104,
+            0.21287363686263094,
+            0.2253151269228385,
+            0.20527641661826745,
+            0.22916469977874465,
+            0.23107869306957596,
+            0.15689458188347105
+          ],
+          "discounted_boundary_gradient": [
+            0.09306223173516925,
+            0.43320531802684636,
+            0.3083226589409079,
+            0.17305404513102568,
+            0.11298305607261899,
+            0.07301700422871274,
+            0.03982277069679565
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.2976343580318617,
+            -1.5873156176768104,
+            0.8285828490471306
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.2334670848320766,
+            -0.9863369477531874,
+            0.9704802921072773
+          ],
+          "hit_slope_derivative": 1.5873156176768102,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 1.6783796574770804e-12,
+          "numpy_endpoint_tail_bound": 1.669341465052197e-12
+        },
+        {
+          "nodes": 384,
+          "values": [
+            0.6209287619311228,
+            0.3790712380672576,
+            0.3605582027181795
+          ],
+          "numpy_values": [
+            0.6209287619311228,
+            0.3790712380672576,
+            0.3605582027181795
+          ],
+          "hit_boundary_gradient": [
+            0.03703120289632156,
+            0.21287363686261718,
+            0.22531512692282674,
+            0.2052764166182678,
+            0.22916469977875553,
+            0.23107869306959,
+            0.1568945818834902
+          ],
+          "discounted_boundary_gradient": [
+            0.09306223173516281,
+            0.4332053180268415,
+            0.30832265894090966,
+            0.17305404513103106,
+            0.11298305607262546,
+            0.07301700422871758,
+            0.0398227706968005
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.297634358031869,
+            -1.587315617676878,
+            0.8285828490470292
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.2334670848320886,
+            -0.9863369477532217,
+            0.970480292107239
+          ],
+          "hit_slope_derivative": 1.587315617676878,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 1.6195933483231784e-12,
+          "numpy_endpoint_tail_bound": 1.669341465052197e-12
+        }
+      ],
+      "checks": {
+        "historical_float64_bracket_contains": true,
+        "historical_mc_probability_compatible": true,
+        "all_six_historical_mc_knot_gradients_compatible": true,
+        "historical_mc_slope_gradient_compatible": true
+      },
+      "numpy_torch_max_value_difference": 5.551115123125783e-17,
+      "128_to_384_max_knot_gradient_change": 2.4202861936828413e-14,
+      "max_node_gradient_fraction_of_old_simultaneous_half_width": 0.3433006669571381,
+      "exact_slope_derivative_error": 4.973799150320701e-14
+    },
+    {
+      "name": "fall",
+      "runs": [
+        {
+          "nodes": 128,
+          "values": [
+            0.30785736788891316,
+            0.6921426313602028,
+            0.17845981024569152
+          ],
+          "numpy_values": [
+            0.30785736788891316,
+            0.6921426313602028,
+            0.17845981024569152
+          ],
+          "hit_boundary_gradient": [
+            0.05646320262219362,
+            0.30527133805882956,
+            0.2869496423598846,
+            0.22317022553844823,
+            0.20186184084821748,
+            0.16020304828589849,
+            0.08704540199655661
+          ],
+          "discounted_boundary_gradient": [
+            0.07878046953529017,
+            0.36591044928177374,
+            0.2583457156181913,
+            0.14185366959224965,
+            0.08718680939892635,
+            0.04922687291922037,
+            0.022082852992856766
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.3209646997100286,
+            -1.3738054875953094,
+            1.8440674174292058
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.0033868393385084,
+            -0.7673226127506644,
+            1.3132647893321157
+          ],
+          "hit_slope_derivative": 1.3738054875953094,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 7.508840216274848e-10,
+          "numpy_endpoint_tail_bound": 7.53267148038172e-10
+        },
+        {
+          "nodes": 256,
+          "values": [
+            0.3078573678889121,
+            0.6921426313602203,
+            0.1784598102456908
+          ],
+          "numpy_values": [
+            0.3078573678889121,
+            0.6921426313602203,
+            0.1784598102456908
+          ],
+          "hit_boundary_gradient": [
+            0.05646320262219495,
+            0.3052713380588232,
+            0.2869496423598814,
+            0.22317022553844673,
+            0.20186184084821748,
+            0.16020304828589899,
+            0.08704540199655716
+          ],
+          "discounted_boundary_gradient": [
+            0.07878046953529116,
+            0.3659104492817701,
+            0.25834571561818936,
+            0.14185366959224907,
+            0.08718680939892635,
+            0.04922687291922054,
+            0.022082852992856904
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.32096469971002,
+            -1.3738054875953047,
+            1.8440674174292155
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.0033868393385035,
+            -0.7673226127506615,
+            1.3132647893321188
+          ],
+          "hit_slope_derivative": 1.373805487595305,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 7.508677013490228e-10,
+          "numpy_endpoint_tail_bound": 7.53267148038172e-10
+        },
+        {
+          "nodes": 384,
+          "values": [
+            0.30785736788892726,
+            0.6921426313602677,
+            0.178459810245698
+          ],
+          "numpy_values": [
+            0.30785736788892726,
+            0.6921426313602675,
+            0.178459810245698
+          ],
+          "hit_boundary_gradient": [
+            0.05646320262218918,
+            0.3052713380588211,
+            0.28694964235988385,
+            0.22317022553845467,
+            0.20186184084823036,
+            0.1602030482859101,
+            0.08704540199656777
+          ],
+          "discounted_boundary_gradient": [
+            0.07878046953528772,
+            0.3659104492817711,
+            0.2583457156181952,
+            0.14185366959225537,
+            0.08718680939893214,
+            0.04922687291922413,
+            0.022082852992859604
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.320964699710057,
+            -1.373805487595377,
+            1.8440674174292355
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.0033868393385252,
+            -0.7673226127506944,
+            1.313264789332133
+          ],
+          "hit_slope_derivative": 1.373805487595377,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 7.50805084770434e-10,
+          "numpy_endpoint_tail_bound": 7.53267148038172e-10
+        }
+      ],
+      "checks": {
+        "historical_float64_bracket_contains": true,
+        "historical_mc_probability_compatible": true,
+        "all_six_historical_mc_knot_gradients_compatible": true,
+        "historical_mc_slope_gradient_compatible": true
+      },
+      "numpy_torch_max_value_difference": 1.1102230246251565e-16,
+      "128_to_384_max_knot_gradient_change": 1.2878587085651816e-14,
+      "max_node_gradient_fraction_of_old_simultaneous_half_width": 0.11690161996017029,
+      "exact_slope_derivative_error": 5.240252676230739e-14
+    },
+    {
+      "name": "cell0",
+      "runs": [
+        {
+          "nodes": 128,
+          "values": [
+            0.5675867351873757,
+            0.4324132647622507,
+            0.3811627900629501
+          ],
+          "numpy_values": [
+            0.5675867351873757,
+            0.4324132647622508,
+            0.38116279006295006
+          ],
+          "hit_boundary_gradient": [
+            0.05811781433348928,
+            0.41125730301697705,
+            0.6043051204976919,
+            0.22620213717118676,
+            0.07686213560918398,
+            0.11074922985579325,
+            0.11148489125894526
+          ],
+          "discounted_boundary_gradient": [
+            0.11594219336181388,
+            0.5798249606095643,
+            0.512416812275443,
+            0.14329066427848897,
+            0.036654470601594075,
+            0.03457272065342668,
+            0.028267330591487318
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.5989786317432675,
+            -1.4236438684697075,
+            1.1918910232421813
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.4509691523718182,
+            -0.951059245377357,
+            1.0542972909596326
+          ],
+          "hit_slope_derivative": 1.4236438684697073,
+          "translation_derivative_residual": -2.220446049250313e-16,
+          "unallocated_mass": 5.0373594184804915e-11,
+          "numpy_endpoint_tail_bound": 5.073377353610699e-11
+        },
+        {
+          "nodes": 256,
+          "values": [
+            0.5675867351873729,
+            0.4324132647622597,
+            0.3811627900629483
+          ],
+          "numpy_values": [
+            0.567586735187373,
+            0.4324132647622597,
+            0.3811627900629483
+          ],
+          "hit_boundary_gradient": [
+            0.058117814333492834,
+            0.41125730301697105,
+            0.6043051204976905,
+            0.22620213717118515,
+            0.07686213560918301,
+            0.11074922985579316,
+            0.11148489125894559
+          ],
+          "discounted_boundary_gradient": [
+            0.1159421933618161,
+            0.5798249606095605,
+            0.5124168122754416,
+            0.14329066427848802,
+            0.03665447060159374,
+            0.03457272065342668,
+            0.0282673305914874
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.5989786317432613,
+            -1.423643868469701,
+            1.1918910232422018
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.450969152371814,
+            -0.9510592453773529,
+            1.0542972909596435
+          ],
+          "hit_slope_derivative": 1.4236438684697013,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 5.0367376935867014e-11,
+          "numpy_endpoint_tail_bound": 5.073377353610699e-11
+        },
+        {
+          "nodes": 384,
+          "values": [
+            0.5675867351873936,
+            0.43241326476229314,
+            0.3811627900629595
+          ],
+          "numpy_values": [
+            0.5675867351873936,
+            0.43241326476229314,
+            0.3811627900629595
+          ],
+          "hit_boundary_gradient": [
+            0.05811781433348151,
+            0.4112573030169542,
+            0.6043051204976846,
+            0.22620213717119503,
+            0.07686213560919017,
+            0.11074922985580041,
+            0.1114848912589596
+          ],
+          "discounted_boundary_gradient": [
+            0.11594219336180878,
+            0.5798249606095529,
+            0.5124168122754473,
+            0.14329066427849585,
+            0.03665447060159713,
+            0.03457272065342909,
+            0.028267330591490974
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.5989786317432655,
+            -1.4236438684697545,
+            1.1918910232421605
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -1.450969152371822,
+            -0.9510592453773802,
+            1.054297290959623
+          ],
+          "hit_slope_derivative": 1.423643868469754,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 5.031330907456777e-11,
+          "numpy_endpoint_tail_bound": 5.073377353610699e-11
+        }
+      ],
+      "checks": {
+        "historical_float64_bracket_contains": true,
+        "historical_mc_probability_compatible": true,
+        "all_six_historical_mc_knot_gradients_compatible": true,
+        "historical_mc_slope_gradient_compatible": true
+      },
+      "numpy_torch_max_value_difference": 1.1102230246251565e-16,
+      "128_to_384_max_knot_gradient_change": 2.2870594307278225e-14,
+      "max_node_gradient_fraction_of_old_simultaneous_half_width": 0.15415435772098152
+    },
+    {
+      "name": "cell1",
+      "runs": [
+        {
+          "nodes": 128,
+          "values": [
+            0.43849515556718394,
+            0.5615048444057261,
+            0.20983583226403593
+          ],
+          "numpy_values": [
+            0.4384951555671838,
+            0.561504844405726,
+            0.20983583226403593
+          ],
+          "hit_boundary_gradient": [
+            0.026870862994115674,
+            0.11026858678513096,
+            0.06631890807264051,
+            0.16410822390747548,
+            0.45307974108146687,
+            0.2745233947699091,
+            0.10069862279014213
+          ],
+          "discounted_boundary_gradient": [
+            0.05275452734526098,
+            0.2114760369147317,
+            0.11759682595206794,
+            0.14430925126895527,
+            0.1991461208370991,
+            0.08506635207864073,
+            0.02557341614046092
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.1958683404008807,
+            -1.6910607104550197,
+            1.204911234733848
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -0.8359225305372167,
+            -0.8497220331005085,
+            0.9704678527713982
+          ],
+          "hit_slope_derivative": 1.69106071045502,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 2.7089996912366132e-11,
+          "numpy_endpoint_tail_bound": 2.7090265044647967e-11
+        },
+        {
+          "nodes": 256,
+          "values": [
+            0.4384951555671844,
+            0.5615048444057401,
+            0.20983583226403593
+          ],
+          "numpy_values": [
+            0.4384951555671844,
+            0.5615048444057401,
+            0.2098358322640359
+          ],
+          "hit_boundary_gradient": [
+            0.026870862994116784,
+            0.11026858678512053,
+            0.06631890807263452,
+            0.16410822390747237,
+            0.4530797410814709,
+            0.2745233947699115,
+            0.10069862279014305
+          ],
+          "discounted_boundary_gradient": [
+            0.05275452734526165,
+            0.21147603691472672,
+            0.11759682595206511,
+            0.14430925126895428,
+            0.1991461208371008,
+            0.08506635207864142,
+            0.025573416140461148
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.1958683404008696,
+            -1.6910607104550202,
+            1.2049112347338617
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -0.8359225305372111,
+            -0.8497220331005078,
+            0.9704678527714025
+          ],
+          "hit_slope_derivative": 1.6910607104550204,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 2.7075564013046005e-11,
+          "numpy_endpoint_tail_bound": 2.7090265044647967e-11
+        },
+        {
+          "nodes": 384,
+          "values": [
+            0.4384951555672085,
+            0.5615048444057789,
+            0.20983583226404615
+          ],
+          "numpy_values": [
+            0.4384951555672085,
+            0.5615048444057789,
+            0.20983583226404615
+          ],
+          "hit_boundary_gradient": [
+            0.026870862994111233,
+            0.11026858678512363,
+            0.06631890807263818,
+            0.16410822390747581,
+            0.45307974108148524,
+            0.2745233947699301,
+            0.10069862279015519
+          ],
+          "discounted_boundary_gradient": [
+            0.05275452734525887,
+            0.21147603691472916,
+            0.11759682595207016,
+            0.14430925126895916,
+            0.19914612083710853,
+            0.0850663520786474,
+            0.025573416140464232
+          ],
+          "hit_physical_gradients_initial_drift_sigma": [
+            -1.1958683404009194,
+            -1.6910607104551096,
+            1.2049112347338475
+          ],
+          "discounted_physical_gradients_initial_drift_sigma": [
+            -0.8359225305372375,
+            -0.8497220331005474,
+            0.9704678527714049
+          ],
+          "hit_slope_derivative": 1.6910607104551096,
+          "translation_derivative_residual": 0.0,
+          "unallocated_mass": 2.701261436754976e-11,
+          "numpy_endpoint_tail_bound": 2.7090265044647967e-11
+        }
+      ],
+      "checks": {
+        "historical_float64_bracket_contains": true,
+        "historical_mc_probability_compatible": true,
+        "all_six_historical_mc_knot_gradients_compatible": true,
+        "historical_mc_slope_gradient_compatible": true
+      },
+      "numpy_torch_max_value_difference": 1.1102230246251565e-16,
+      "128_to_384_max_knot_gradient_change": 2.098321516541546e-14,
+      "max_node_gradient_fraction_of_old_simultaneous_half_width": 0.18463477398797448
+    }
+  ],
+  "prior_missing_mass_failures": [
+    {
+      "sigma": 0.01,
+      "exact_flat_survival": 1.0,
+      "numpy": {
+        "rejects": true,
+        "type": "ArithmeticError",
+        "message": "inconsistent probability mass; refine grid or numerical regime"
+      },
+      "torch": {
+        "rejects": true,
+        "type": "ArithmeticError",
+        "message": "quadrature mass failed; refine its spatial grid"
+      }
+    },
+    {
+      "sigma": 0.001,
+      "exact_flat_survival": 1.0,
+      "numpy": {
+        "rejects": true,
+        "type": "ArithmeticError",
+        "message": "inconsistent probability mass; refine grid or numerical regime"
+      },
+      "torch": {
+        "rejects": true,
+        "type": "ArithmeticError",
+        "message": "quadrature mass failed; refine its spatial grid"
+      }
+    },
+    {
+      "sigma": 0.0001,
+      "exact_flat_survival": 1.0,
+      "numpy": {
+        "rejects": true,
+        "type": "ArithmeticError",
+        "message": "inconsistent probability mass; refine grid or numerical regime"
+      },
+      "torch": {
+        "rejects": true,
+        "type": "ArithmeticError",
+        "message": "quadrature mass failed; refine its spatial grid"
+      }
+    }
+  ],
+  "small_sigma_contact": [
+    {
+      "sigma": 0.001,
+      "numpy": {
+        "hit": 0.5009973494676474,
+        "survival": 0.49900265053235265,
+        "discounted_hit": 0.249482815242686
+      },
+      "torch": {
+        "hit": 0.5009973494676474,
+        "survival": 0.49900265053235265,
+        "discounted_hit": 0.2494828152426861,
+        "hit_sigma_derivative": 0.9973370011741408,
+        "discounted_sigma_derivative": 1.1916627449066852
+      },
+      "high_precision_contact_hit": 0.5009973494676473,
+      "high_precision_contact_hit_sigma_derivative": 0.9973370011685504,
+      "high_precision_discounted_hit": 0.2494828152426848,
+      "high_precision_discounted_hit_sigma_derivative": 1.1916627448993071
+    },
+    {
+      "sigma": 1e-05,
+      "numpy": {
+        "hit": 0.5000099735570038,
+        "survival": 0.49999002644299617,
+        "discounted_hit": 0.24830453858021378
+      },
+      "torch": {
+        "hit": 0.5000099735570038,
+        "survival": 0.49999002644299617,
+        "discounted_hit": 0.24830453858021378,
+        "hit_sigma_derivative": 0.997355701697567,
+        "discounted_sigma_derivative": 1.1886838087865055
+      },
+      "high_precision_contact_hit": 0.5000099735570038,
+      "high_precision_contact_hit_sigma_derivative": 0.9973556991335397,
+      "high_precision_discounted_hit": 0.24830453858018386,
+      "high_precision_discounted_hit_sigma_derivative": 1.1886836537006098
+    },
+    {
+      "sigma": 1e-07,
+      "numpy": {
+        "hit": 0.5000000997355701,
+        "survival": 0.4999999002644299,
+        "discounted_hit": 0.24829277076060988
+      },
+      "torch": {
+        "hit": 0.5000000997355701,
+        "survival": 0.4999999002644299,
+        "discounted_hit": 0.24829277076060988,
+        "hit_sigma_derivative": 0.9985788037228822,
+        "discounted_sigma_derivative": 1.1892652615740762
+      },
+      "high_precision_contact_hit": 0.5000000997355701,
+      "high_precision_contact_hit_sigma_derivative": 0.9973557010033947,
+      "high_precision_discounted_hit": 0.24829277076104408,
+      "high_precision_discounted_hit_sigma_derivative": 1.1886535452084772
+    },
+    {
+      "sigma": 1e-09,
+      "numpy": {
+        "hit": 0.5000000009973558,
+        "survival": 0.4999999990026443,
+        "discounted_hit": 0.248292652390977
+      },
+      "torch": {
+        "hit": 0.5000000009973558,
+        "survival": 0.4999999990026443,
+        "discounted_hit": 0.248292652390977,
+        "hit_sigma_derivative": 0.0,
+        "discounted_sigma_derivative": 0.0
+      },
+      "high_precision_contact_hit": 0.5000000009973558,
+      "high_precision_contact_hit_sigma_derivative": 0.9973557010035816,
+      "high_precision_discounted_hit": 0.24829265308435802,
+      "high_precision_discounted_hit_sigma_derivative": 1.1886532440918836
+    },
+    {
+      "sigma": 1e-10,
+      "numpy": {
+        "hit": 0.5000000000997356,
+        "survival": 0.49999999990026445,
+        "discounted_hit": 0.248292651945232
+      },
+      "torch": {
+        "hit": 0.5000000000997356,
+        "survival": 0.49999999990026445,
+        "discounted_hit": 0.248292651945232,
+        "hit_sigma_derivative": 0.0,
+        "discounted_sigma_derivative": 0.0
+      },
+      "high_precision_contact_hit": 0.5000000000997356,
+      "high_precision_contact_hit_sigma_derivative": 0.9973557010035816,
+      "high_precision_discounted_hit": 0.2482926520145701,
+      "high_precision_discounted_hit_sigma_derivative": 1.1886532413544573
+    },
+    {
+      "sigma": 1e-100,
+      "numpy": {
+        "hit": 0.5,
+        "survival": 0.5,
+        "discounted_hit": 0.2482926518957048
+      },
+      "torch": {
+        "hit": 0.5,
+        "survival": 0.5,
+        "discounted_hit": 0.2482926518957048,
+        "hit_sigma_derivative": "NaN",
+        "discounted_sigma_derivative": 0.0
+      }
+    },
+    {
+      "sigma": 1e-200,
+      "numpy": {
+        "hit": 0.5,
+        "survival": 0.5,
+        "discounted_hit": 0.2482926518957048
+      },
+      "torch": {
+        "hit": 0.5,
+        "survival": 0.5,
+        "discounted_hit": 0.2482926518957048,
+        "hit_sigma_derivative": "NaN",
+        "discounted_sigma_derivative": "NaN"
+      }
+    }
+  ],
+  "historical_checks_passed": true,
+  "prior_missing_mass_failures_now_rejected": true
+}

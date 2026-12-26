@@ -1,0 +1,42 @@
+--- exposure278-v1/run_once.py
++++ exposure278-v2/run_once.py
+@@ -80,9 +80,9 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="saved278-exposure-local-envelope-v1",
++    need(env["scientific_key"]==KEY and env["schema"]=="saved278-exposure-local-envelope-v2",
+          "fixed scientific problem and supervisor schema")
+-    need(env["attempt_id"]=="exposure278-eight-fields-v1","fixed new attempt identity")
++    need(env["attempt_id"]=="exposure278-eight-fields-v2","fixed new attempt identity")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+     need(env["limits"]=={"parent_cpu_soft":8,"parent_cpu_hard":10,
+         "parent_wall_seconds":60,"parent_AS_bytes":536870912,
+@@ -107,12 +107,17 @@
+          "new durable scientific claim")
+     need(env["scientific_output"]==str(root/"work"/"scientific"),
+          "exact scientific subdirectory")
++    space=os.statvfs(root.parent)
++    available=space.f_bavail*space.f_frsize
++    need(env["minimum_available_execution_bytes"]==48*MIB and available>=48*MIB,
++         "full execution-volume space before persistent claim")
+     before={};errors=[];retained=[];raw_total=0;proc=None;waited=None;returncode=None
+     launch_attempts=0;timeout=False;unknown=False;result=None;ending=False;archive=None
+     claim_payload={"scientific_key":KEY,"envelope_sha256":sys.argv[2],
+         "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
+         "attempt_id":env["attempt_id"],"upstream_scope":"completed causal/dominance/ReLU, no upstream rerun",
+-        "source_only_until_this_claim":True}
++        "source_only_until_this_claim":True,
++        "initial_available_execution_bytes":available}
+     create(claim,encoded(claim_payload),MIB)
+     root.mkdir(mode=0o700);work=root/"work";work.mkdir(mode=0o700)
+     scientific=work/"scientific";scientific.mkdir(mode=0o700)
+@@ -213,7 +218,7 @@
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and type(result) is dict and result.get("key")==KEY
+         and result.get("science_completed") is True and result.get("passed") is True)
+-    receipt={"schema":"saved278-exposure-local-process-v1","scientific_key":KEY,
++    receipt={"schema":"saved278-exposure-local-process-v2","scientific_key":KEY,
+         "attempt_id":env["attempt_id"],"completed_upstream_policies_retained":True,
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,

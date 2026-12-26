@@ -1,0 +1,15 @@
+# 恢复、冻结与复现映射
+
+准备包包含本事件全部源码、5份实际SciPy/HiGHS实现快照、9项diagnostic/screen旧输入、额外历史/设计/人工资格输入、完整协议与清单。不得把绝对路径执行请求描述成任意目录解压即可直接运行。
+
+137项旧输入由INPUT_MANIFEST.json逐文件绑定，总14403511字节。root=r3的128项来自原R3私证据；root=diagnostic的4项及root=screen的5项在本包private/inputs内。原R3包为Hepta_Joint196_Analytic_Ray_20261220_R3_Private_Evidence.zip，23396976字节，SHA256 36b37500c7bd5ac54b82895366613cc4b5afe485d5cd16dc7abad9941d5cd51f。其恢复目录需按原manifest定位，逐文件SHA通过后再作为--r3-root；不能仅凭目录名认定身份。
+
+本次9项小输入和数值runtime从已保存的Hepta_Q147_F32_Rounding_20261220_R1_Private_Result.zip恢复，6247699字节，SHA256 5c72d1489e1b0a67847c3b51404b6345cb2ebe7e70f113c31568ff454043d732。该包全部68项manifest字节身份及70个ZIP成员CRC已核。private/preparation/RESTART_AND_RECOVERY.private.json中的恢复记录保留确切成员映射；无需重跑旧诊断、筛查或F32实验。
+
+QUANTIZATION_INPUTS.json绑定本事件额外6项输入，SOURCE_FREEZE.json绑定public下执行源码及协议等文件。6份未获公开源授权的原助手源码仅随私包保存；公开白名单不包含其内容。RUNTIME_BINDINGS.json中5个实现快照合计6465733字节。实际Python3.12.16、NumPy2.3.5、SciPy1.17.0、HiGHS1.8.0及两个BLAS镜像保持原身份；不是完整系统闭包证明。
+
+准备阶段先完成4个纯人工域界资格、源码语法检查及输入/runtime身份检查，然后冻结。准备包保存到Library且核验其元数据之后，才可在root最终审阅授权下启动唯一执行。准备本身并非科学运行。
+
+private/preparation/EXECUTION_REQUEST.private.json记录唯一event key、冻结协议/源hash、绝对路径和完整argv；监督器用该文件的SHA作为入口。迁移路径时只能建立新的明确准备身份，保留原冻结；不能就地改旧执行请求或声称旧准备hash仍满足。独立监督器拒绝已有dispatch或run marker。任何不确定调用应先核标记及进程状态，不能换key重放。
+
+首次solver返回向量、唯一舍入模型、147个原始/舍入位字、exact全结果及条件Actor/DAG结果分开保存，私有矩阵、模型与逐行数据不得进入公开Git。失败仍保存终态，禁止按照失败结果改δ、E、目标或阈值重试。

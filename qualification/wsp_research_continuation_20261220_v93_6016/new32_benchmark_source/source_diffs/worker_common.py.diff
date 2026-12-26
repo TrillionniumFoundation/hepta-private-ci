@@ -1,0 +1,47 @@
+--- D8/worker_common.py
++++ new32/worker_common.py
+@@ -24,6 +24,7 @@
+     "A": {"forwards": 2, "rows": 32, "input_slots": 8704, "mask_slots": 8704, "hashes": 2},
+     "B": {"forwards": 338, "rows": 8288, "input_slots": 66638, "mask_slots": 293432, "hashes": 4},
+     "D": {'forwards': 1248, 'rows': 30288, 'input_slots': 245022, 'mask_slots': 1068408, 'hashes': 18},
++    "H": {"forwards":224,"rows":4936,"input_slots":80032,"mask_slots":328320,"hashes":8},
+ }
+ 
+ 
+@@ -67,7 +68,7 @@
+                     self.generation_step < 8 and kwargs.get("use_cache") is True,
+                     "generation_call_contract")
+             expected_width = self.generation_width if self.generation_step == 0 else 1
+-            require(width == expected_width and 1 <= self.generation_width <= 32 and
++            require(width == expected_width and 1 <= self.generation_width <= (64 if o.phase_id == "H" else 32) and
+                     isinstance(mask, torch.Tensor) and tuple(mask.shape) ==
+                     (rows, self.generation_width + self.generation_step), "generation_cache_shape")
+             self.generation_step += 1
+@@ -196,7 +197,7 @@
+         result = {"parameters": rows, "unique_numel": total, "unique_raw_bytes": total * 4,
+                   "aliases": aliases, "buffers": buffers,
+                   "canonical_parameter_manifest_sha256": hashlib.sha256(encoded(rows)).hexdigest()}
+-        if self.phase_id == "D":
++        if self.phase_id in ("D", "H"):
+             self.files.append("MODEL_IDENTITIES.jsonl", {"stage": artifact, "manifest": result}, max_line=131072)
+         else:
+             self.files.json(artifact, result)
+@@ -222,12 +223,15 @@
+         expected_inputs = shared | ({"CAPITAL_A.json", "ORIGINAL_2688_VISIBLE.json", "PUBLIC_OBJECTS_A.json"}
+             if self.phase_id == "A" else {"CAPITAL_B.json", "DATASET_PUBLIC_METADATA.json", "PUBLIC_OBJECTS_B.json",
+                                            "CANDIDATE_2688.f32le", "CANDIDATE_BINDING.json", "CANDIDATE_PROGRAM.json"})
++        if self.phase_id == "H":
++            expected_inputs |= {"BENCHMARK_NEW32.json", "EXPOSURE_UNION160.json", "ADAM_C82_2688.f32le",
++                                "C82_ENDPOINT_PROVENANCE.json", "TOKENIZER_ADMISSION.json"}
+         require(set(self.input_raw) == expected_inputs, "phase_exact_input_allowlist")
+-        input_phase = "B" if self.phase_id == "D" else self.phase_id
++        input_phase = "B" if self.phase_id in ("D", "H") else self.phase_id
+         self.split = json.loads(self.input_raw["CAPITAL_" + input_phase + ".json"])
+-        require(len(self.split["train"]) == 16 and (self.phase_id in ("B", "D") or set(self.split).isdisjoint({"dev", "test"})),
++        require(len(self.split["train"]) == 16 and (self.phase_id in ("B", "D", "H") or set(self.split).isdisjoint({"dev", "test"})),
+                 "inspection_train_only")
+-        if self.phase_id in ("B", "D"): require(len(self.split["test"]) == 114 and "dev" not in self.split, "validation_exposed_test_only")
++        if self.phase_id in ("B", "D", "H"): require(len(self.split["test"]) == 114 and "dev" not in self.split, "validation_exposed_test_only")
+         require(self.config["public_objects"] == json.loads(self.input_raw["PUBLIC_OBJECTS_" + input_phase + ".json"]),
+                 "exact_public_download_inputs")
+         require(len(self.config["public_objects"]) == (8 if self.phase_id == "A" else 10) and

@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.research.b2-capacity-runner-independent-review.v1",
+  "status": "GO_STATIC_WITH_LIMITS",
+  "source_manifest": {
+    "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/QUALIFICATION_MANIFEST_B2.json",
+    "bytes": 3634,
+    "sha256": "69b32b8c2afe9fb99c8636ebb6b81ba4e549fe2de2e752dc7fc3a4f9572cf144"
+  },
+  "execution_plan": {
+    "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/EXECUTION_PLAN_QUALIFICATION_B2.json",
+    "bytes": 2232,
+    "sha256": "b1ac3f58f31172f796a1a766dbfd3b0b556aa6481c8f7ade4b4c32415d52170e"
+  },
+  "complete_new_source_and_protocols": [
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/capacity_common.py",
+      "bytes": 10370,
+      "sha256": "e0cd69344b4a57704d57d788fed4580e9a33f7b1cf124401195f43053df48b0c",
+      "manifest_match": true
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/capacity_run.py",
+      "bytes": 9841,
+      "sha256": "483fc06fdf4dfb1ead9b533104079cfd42615fc3434912cf0532684970e2ad3f",
+      "manifest_match": true
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/qualify_capacity.py",
+      "bytes": 7436,
+      "sha256": "29a2e4afbdd2cf269a7ed8880bb94ef3e95cd6ca4a86b207f3478e183e93900e",
+      "manifest_match": true
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/wrapper_capacity.py",
+      "bytes": 8419,
+      "sha256": "a086d916a86ce2a81f762fbfd06ac72490a7c0264bf714da68da025674c5027b",
+      "manifest_match": true
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/QUALIFICATION_PROTOCOL_B2.json",
+      "bytes": 4274,
+      "sha256": "981dfdc4223316bf572b444a38a8b4f0ae95ca4bbb53b6cfd824792245c1e92e",
+      "manifest_match": true
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/README_B2_ZH.md",
+      "bytes": 2475,
+      "sha256": "7e6b1fb688901450e31142dfce3d63c0ca7512a3f2f17087547e8a872010cbc1",
+      "manifest_match": true
+    }
+  ],
+  "original_helpers": [
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/fixtures.py",
+      "bytes": 6856,
+      "sha256": "cb718e0b4f0b8e4f22e853707beee7b73ff55a464c2e25f49b2a5ff635af3a04",
+      "review_scope": "complete"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/verify.py",
+      "bytes": 24138,
+      "sha256": "ea09018164fb2427ffa2aae1f75d33bc12ba457c2d8e672a48c9cd724f565912",
+      "review_scope": "successful/rejected interfaces; unchanged pinned parent checker"
+    }
+  ],
+  "external_required_terminal_gate": "Root must independently retain and verify original h terminal and CAPACITY_OBSERVED_INTERVAL_B2 PASS; wrapper PASS alone is insufficient if its own retention crosses original deadline.",
+  "parent_roster": {
+    "phase": 30,
+    "reader": 133,
+    "rerun": false
+  },
+  "new_roster_planned": {
+    "a2_cli": 6,
+    "new_binary_processes": 5,
+    "parent_binary_zero_reader_probe": 1,
+    "success": 2,
+    "expected_refusal": 4,
+    "reader": 17,
+    "native": 0,
+    "python_cases": 6,
+    "python_retained": 4,
+    "python_audit": 7
+  },
+  "self_authored_python_helper_not_independently_reviewed_here": true,
+  "new_execution": {
+    "imports": 0,
+    "build": 0,
+    "qualification": 0,
+    "reader": 0,
+    "native": 0,
+    "formal_data": 0
+  }
+}

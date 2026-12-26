@@ -35,6 +35,9 @@ use crate::PreparedIntent;
 use crate::ReconciliationOutcome;
 use crate::ReconciliationReceiptV1;
 
+#[path = "durable_recovery_scan.rs"]
+mod recovery_scan;
+
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 const OPERATION_SELECT: &str = r#"

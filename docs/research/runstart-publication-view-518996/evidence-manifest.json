@@ -1,0 +1,116 @@
+{
+  "affected_caller_check": {
+    "binary_linked_or_deployed": false,
+    "command": [
+      "cargo",
+      "check",
+      "--locked",
+      "-p",
+      "codex-hepta-agentd",
+      "--bin",
+      "codex-hepta-agentd"
+    ],
+    "exit_code": 0
+  },
+  "artifacts": [
+    {
+      "bytes": 2752,
+      "git_blob": "0d4513614fc23df3cf8a166376ff9348ba5a987a",
+      "path": "QUALIFICATION.md",
+      "sha256": "5c0232c2ed5fec176b63efd4183971b009656d77c4072b6d7e4b8d8bfbb40b94"
+    },
+    {
+      "bytes": 61475,
+      "git_blob": "f7e3a9171a07c3d7ff398f6420fda85d61b21849",
+      "path": "qualification-bundle.json.gz",
+      "sha256": "d3d563c5bb803a05fa0a11289bf003e6e58e13f9498a77c348b7b3d90163b687"
+    },
+    {
+      "bytes": 70935,
+      "git_blob": "696fa5dae704ee1fdd9c2489d027ccb2d6ab7045",
+      "path": "retained-failures.json.gz",
+      "sha256": "14c7c0d29ea0aa89132562a1ffac19cca3b33ee391078ba54022ac98a7654cd4"
+    }
+  ],
+  "captures": {
+    "stderr": {
+      "bytes": 127103,
+      "path": "/home/qian-qi/hepta-twohost-518996-runstart-view/evidence/final-qualification-v1/stderr.log",
+      "sha256": "c83f90d9b11be0c12a2b847a8159205e2e5ecca856b9cde0ba87f8b4135895ca"
+    },
+    "stdout": {
+      "bytes": 9981,
+      "path": "/home/qian-qi/hepta-twohost-518996-runstart-view/evidence/final-qualification-v1/stdout.log",
+      "sha256": "49ff3f7869d27f8c23dca1e6fe2c952b370713d4a62ce1549f6404a8405a1281"
+    }
+  },
+  "native_gate_job": "1a29d004e8a-d253-9156",
+  "native_result": "succeeded/0; complete and durable; not cancelled or timed out",
+  "not_qualified": [
+    "new main branch",
+    "external provider adapter compatibility",
+    "six other live owners",
+    "durable native operation intent",
+    "cold original source reconstruction",
+    "current model authority",
+    "real model use",
+    "two-host adoption",
+    "quality improvement",
+    "cancelled Stage A"
+  ],
+  "qualified_code_commit": "85106b014693abe0828b0da7a2cb3db0dacefe2d",
+  "qualified_code_tree": "9481dfc4bd418cb8e0953053a0dd54974129dc58",
+  "qualified_parent": "d647eb3333f1a248d1e54ed06e41b260165320fa",
+  "schema": "hepta.runstart-view-qualified-evidence.v1",
+  "scope": "ordinary authenticated live RunStart publication facts carried by immutable borrowed host view",
+  "source_files": [
+    {
+      "bytes": 2485,
+      "git_blob": "9f256e392d8650313b57a6d9ee1801d91180a609",
+      "path": "codex-rs/hepta-agentd/src/objective_published_run_start.rs",
+      "sha256": "68e5b9541909238d8bfae1a876d4bf1c9c79623e024e35e3dc0b4570f9eb133e",
+      "stage": "production"
+    },
+    {
+      "bytes": 26882,
+      "git_blob": "19576132ab8e13cc09714527445a5d5620e76490",
+      "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "sha256": "5f96b3ae0164504c53b928ea95a23e819db96124c2b24211d05714caac8874cf",
+      "stage": "production"
+    },
+    {
+      "bytes": 6202,
+      "git_blob": "efdcc4461dea0ab14bcfe2fdf539f51f043e8a7e",
+      "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+      "sha256": "d1f5dfd65555e4dc67378251d72c1f5a346ad6e5d51f9f756daaaa88c51d5ae2",
+      "stage": "production"
+    },
+    {
+      "bytes": 38717,
+      "git_blob": "082423e060f7d0da688dbe94a6df35a5098d8a3a",
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "sha256": "aa331c30f705645548994edbe3b3eebd4a60ddac046149d842180a5cc1f18c5b",
+      "stage": "production"
+    },
+    {
+      "bytes": 16487,
+      "git_blob": "dabc6a952aaba15b4ce5166e430d193a610453ca",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "85443cde5c331b04a74c6a2777c88163b533260205e55d2a56d2e5d786a06a34",
+      "stage": "production"
+    },
+    {
+      "bytes": 6149,
+      "git_blob": "47c619b0ef5761ce8d42d66945df5c64d3f960d3",
+      "path": "codex-rs/hepta-agentd/src/objective_published_run_start_tests.rs",
+      "sha256": "6eab85b528a02fbadde76480ac57a1573b4fab711de7047f958cb7c8a0fe53f1",
+      "stage": "tests"
+    }
+  ],
+  "tests": {
+    "invocations": 1,
+    "passed": 6,
+    "skipped": 268
+  },
+  "toolchain": "Rust/Cargo 1.96 at committed codex-rs toolchain and root Cargo config"
+}

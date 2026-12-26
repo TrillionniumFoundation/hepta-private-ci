@@ -1,0 +1,194 @@
+{
+  "budget": {
+    "source_jitter": 0.01,
+    "difference": 0.02,
+    "period_error": 0.0003125,
+    "wraps": 138,
+    "terminal_error": 0.063125,
+    "tap_error": 0.0203125,
+    "bypass_error": 0.0403125,
+    "coarse": 5.8453125,
+    "perturbed_coarse": 17.7237125,
+    "synthetic_min": 8621.6111875
+  },
+  "clock": {
+    "grid": 16384,
+    "max_step": 0.25,
+    "period": 67.72625573120087,
+    "down_crossings": [
+      1448.0375556403706,
+      1515.763811371292,
+      1583.4900671028236,
+      1651.2163228338673,
+      1718.942578565174
+    ],
+    "period_span": 6.102709448896348e-10,
+    "down_speed": -0.005476277466954477,
+    "up_speed": 0.06955478278543162
+  },
+  "refined": {
+    "grid": 32768,
+    "max_step": 0.18,
+    "period": 67.72625573103824,
+    "down_crossings": [
+      1448.0375556394247,
+      1515.7638113711619,
+      1583.4900671017936,
+      1651.2163228333059,
+      1718.9425785635776
+    ],
+    "period_span": 1.4654233382316306e-09,
+    "down_speed": -0.0054762774669570025,
+    "up_speed": 0.06955478278255417
+  },
+  "grid_disagreement": 1.6262902136077173e-10,
+  "detector": [
+    {
+      "direction": 1,
+      "cases": 192,
+      "max_error": 0.005374999999958163
+    },
+    {
+      "direction": -1,
+      "cases": 192,
+      "max_error": 0.05649999999991451
+    }
+  ],
+  "geometry": {
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "ranks": [
+      {
+        "taps": [
+          4
+        ],
+        "paths": 4,
+        "rank": 4,
+        "nullity": 3
+      },
+      {
+        "taps": [
+          3,
+          4
+        ],
+        "paths": 6,
+        "rank": 5,
+        "nullity": 2
+      },
+      {
+        "taps": [
+          1,
+          3,
+          4
+        ],
+        "paths": 7,
+        "rank": 6,
+        "nullity": 1
+      },
+      {
+        "taps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "paths": 8,
+        "rank": 7,
+        "nullity": 0
+      }
+    ],
+    "pair_det": 2,
+    "alias_residual": 0.0,
+    "extra_observation_distance": 33.86312786560043
+  },
+  "writing": {
+    "fixed": {
+      "winding": [
+        0,
+        0
+      ],
+      "delays": [
+        8.127150687744106,
+        0.0,
+        14.222513703552185
+      ],
+      "cost": 4301.543911872128,
+      "error": 3.552713678800501e-15
+    },
+    "folded_lifts": [
+      {
+        "winding": [
+          1,
+          1
+        ],
+        "delays": [
+          44.02206622528057,
+          31.831340193664413,
+          50.11742924108864
+        ],
+        "cost": 1293.4904917337817,
+        "error": 1.4210854715202004e-14
+      },
+      {
+        "winding": [
+          0,
+          0
+        ],
+        "delays": [
+          8.127150687744106,
+          0.0,
+          14.222513703552185
+        ],
+        "cost": 4301.543911872128,
+        "error": 3.552713678800501e-15
+      }
+    ],
+    "depth": 1024,
+    "shift": 10.000000000005457,
+    "lift": 61,
+    "saturated": 2,
+    "cost": 0.10585735486387321
+  },
+  "measurements": {
+    "chains": 256,
+    "depth": 1024,
+    "max_tap_edge_error": 0.019976207101700005,
+    "max_tap_total_error": 0.037407751872706285,
+    "max_bypass_edge_error": 0.037660414211717175,
+    "max_dual_total_error": 0.03740775187179679,
+    "max_ratio_error": 0.03740775187179679,
+    "extra_trim_error": 0.03740775187179679,
+    "first_only_min_candidates": 120,
+    "first_only_max_candidates": 121,
+    "without_lift_failures": 256,
+    "ratio_outside_error": -67.72625573120058
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.version_trace_q24.normal_plan_review_input.v3",
+  "status": "PLANNED_ONLY_WAIT_ROOT_EXECUTE",
+  "request_id": "fcf2-version-trace-cloud-build-v1-20261223",
+  "plan_digest": "6910adb36851b2c061ec3e84cf1e4455daeb8d869db4aa0a946085090daf1e5a",
+  "provider_request_id": "hc-07274e40972dc0ef5a5386b69c257be9f808cb83",
+  "job_id": "1a2a64e6fb6-d253-18206",
+  "operator_request_digest": "95aa1de1e56e47d32e6264301c453076a74f8c1dba53ffb2c66659bcc74d3529",
+  "actual_plan_file": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/cloud-build-v2/ACTUAL_PLAN_V3.json",
+  "original_runtime_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a64e6fb6-d253-18206",
+  "operator_exit": 0,
+  "readiness": {
+    "automatic_account_rotation": false,
+    "candidates": [
+      {
+        "account": "qiqian",
+        "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+        "active_runtime_count": 0,
+        "allocation_blockers": [],
+        "authenticated": true,
+        "blockers": [],
+        "completed_at": "2026-12-24T04:28:22.554728+00:00",
+        "observed_at": "2026-12-24T04:28:08.692232+00:00",
+        "profile_binding_ready": true,
+        "provider": "colab",
+        "ready": true,
+        "resource": {
+          "accelerator": "cpu",
+          "eligibility_evidence": "public_runtime_specs_eligible_true",
+          "eligible": true
+        }
+      }
+    ],
+    "elapsed_seconds": 13.863,
+    "observed_at": "2026-12-24T04:28:22.554981+00:00",
+    "quota_is_allocation_guarantee": false,
+    "schema": "hepta-compute-evaluation-v1"
+  },
+  "source_sha256": "c90346012518c77b6468bc8413a7dbb7a8477ffc6fd54ea681951201cac37f8a",
+  "private_manifest_sha256": "577f2eaffae2b0e9b43f9e7fa3dd6c43a8bde059058e2362537449c60b58b147",
+  "private_manifest_bytes": 1336,
+  "private_file_count": 4,
+  "private_input_bytes": 1456793,
+  "private_archive": {
+    "bytes": 1458757,
+    "sha256": "6ef3e3e45973057036c2751f1f4e8d1686da02fea926280970291a686fec57f1"
+  },
+  "profile": {
+    "limits": {
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 4194304
+    },
+    "name": "private-ml-cpu600-as16g-art96m-v1",
+    "schema": "hepta-colab-resource-private-v1",
+    "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+  },
+  "process_profile": {
+    "address_space_bytes": 17179869184,
+    "affinity_count": 1,
+    "aggregate_memory_or_CPU_quota_claimed": false,
+    "cgroup_enforced": false,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 560,
+    "cpu_soft_seconds": 550,
+    "file_bytes": 4194304,
+    "name": "private-cpu-process-600-as16g-v1",
+    "nice": 15,
+    "nofile": 64,
+    "scope": "scientific-child-process",
+    "wall_seconds": 600
+  },
+  "source_wrapper_revision": 2,
+  "source_wrapper_bytes": 17321,
+  "source_manifest": "e4cd3a6ef298b0c1430aed59539981ada566e52de45da43980276ada9cdead86",
+  "root_scope_go_sha256": "a96a3a389985993ce58719932fb670466e8e49f2484e13e5b1019f6ad55bf078",
+  "independent_review_sha256": "0fbb97d2770aa613a75514f3e87d34300316d06a237778832f942ec8dca500b1",
+  "first_plan_failure_preserved": {
+    "job": "1a2a64c23de-d253-181bd",
+    "exit": 2,
+    "error": "PRIVATE_INPUT_ATTESTATION_NAME_RESERVED",
+    "scientific_calls": 0
+  },
+  "plan_correction": "Removed both caller-reserved artifact names; original planner appends them. Corrected CLI --timeout 30 to contract600 after actual code showed it is job wall rather than read probe timeout; outer h cap remains120.",
+  "artifacts": [
+    "VERSION_TRACE_BUILD_ARCHIVE.json",
+    "VERSION_TRACE_BUILD_RAW.part000",
+    "VERSION_TRACE_BUILD_RAW.part001",
+    "VERSION_TRACE_BUILD_RAW.part002",
+    "VERSION_TRACE_BUILD_RAW.part003",
+    "VERSION_TRACE_BUILD_RAW.part004",
+    "VERSION_TRACE_BUILD_RAW.part005",
+    "VERSION_TRACE_BUILD_RAW.part006",
+    "VERSION_TRACE_BUILD_RAW.part007",
+    "VERSION_TRACE_BUILD_RESULT.json",
+    "VERSION_TRACE_BUILD_TERMINAL.json",
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json"
+  ],
+  "allocation": 0,
+  "compiler_f0": 0,
+  "application_f0": 0,
+  "execute_authorized": false
+}

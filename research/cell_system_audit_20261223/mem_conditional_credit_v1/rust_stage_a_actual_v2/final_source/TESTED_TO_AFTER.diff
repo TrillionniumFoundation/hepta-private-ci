@@ -1,0 +1,429 @@
+--- tested/codex-rs/hepta-infer-worker-host/src/mem_direct_arithmetic_v1.rs
++++ after/codex-rs/hepta-infer-worker-host/src/mem_direct_arithmetic_v1.rs
+@@ -15,10 +15,7 @@
+     step_q24: i64,
+ ) -> Result<i64, MemDirectArithmeticErrorV1> {
+     const Q: i64 = 1 << 24;
+-    if !(-Q..=Q).contains(&theta_q24)
+-        || theta_q24 % 4 != 0
+-        || !(0..=Q).contains(&step_q24)
+-    {
++    if !(-Q..=Q).contains(&theta_q24) || theta_q24 % 4 != 0 || !(0..=Q).contains(&step_q24) {
+         return Err(MemDirectArithmeticErrorV1::Domain);
+     }
+     let scaled = credit_sum_q24
+@@ -46,10 +43,14 @@
+     let twice = remainder
+         .checked_mul(2)
+         .ok_or(MemDirectArithmeticErrorV1::Overflow)?;
+-    let increment = u128::from(twice > denominator || (twice == denominator && quotient % 2 != 0));
++    let increment =
++        u128::from(twice > denominator || (twice == denominator && !quotient.is_multiple_of(2)));
+     let rounded = i128::try_from(
+-        quotient.checked_add(increment).ok_or(MemDirectArithmeticErrorV1::Overflow)?,
+-    ).map_err(|_| MemDirectArithmeticErrorV1::Overflow)?;
++        quotient
++            .checked_add(increment)
++            .ok_or(MemDirectArithmeticErrorV1::Overflow)?,
++    )
++    .map_err(|_| MemDirectArithmeticErrorV1::Overflow)?;
+     Ok(if value < 0 { -rounded } else { rounded })
+ }
+ 
+--- tested/codex-rs/hepta-infer-worker-host/src/mem_direct_arithmetic_v1_tests.rs
++++ after/codex-rs/hepta-infer-worker-host/src/mem_direct_arithmetic_v1_tests.rs
+@@ -20,7 +20,10 @@
+         (0, i128::MIN, 1, q),
+     ];
+     for (theta, credit, step, expected) in cases {
+-        assert_eq!(bias_quarter_candidate_q24(theta, credit, step), Ok(expected));
++        assert_eq!(
++            bias_quarter_candidate_q24(theta, credit, step),
++            Ok(expected)
++        );
+     }
+ }
+ 
+--- tested/codex-rs/hepta-infer-worker-host/src/mem_direct_parameter_v1.rs
++++ after/codex-rs/hepta-infer-worker-host/src/mem_direct_parameter_v1.rs
+@@ -2,11 +2,11 @@
+ //! mem.direct-bias-quarter.q24.v1 profile. No candidate is adopted here.
+ use codex_hepta_agentd::AgentdCellParameterErrorV1;
+ use codex_hepta_agentd::AgentdCellParameterReaderV1;
++use codex_hepta_neuron::CELL_MEM_CREDIT_HEAD_MAX_BYTES_V1;
+ use codex_hepta_neuron::CellExecutionError;
+ use codex_hepta_neuron::CellMemCreditCandidateEncoderV1;
+ use codex_hepta_neuron::CellMemCreditParameterSourceV1;
+ use codex_hepta_neuron::CellMemCreditParameterV1;
+-use codex_hepta_neuron::CELL_MEM_CREDIT_HEAD_MAX_BYTES_V1;
+ 
+ use crate::LoadedSequenceHeadV1;
+ use crate::SequenceArtifactErrorV1;
+@@ -47,27 +47,39 @@
+     ) -> Result<Self, MemDirectParameterErrorV1> {
+         if reader.head_bytes().is_empty()
+             || reader.head_bytes().len() > CELL_MEM_CREDIT_HEAD_MAX_BYTES_V1
+-            || [&reader.scope().agent_id, &reader.scope().cell_id, &reader.scope().run_id]
+-                .iter().any(|id| id.as_str().len() > 256)
++            || [
++                &reader.scope().agent_id,
++                &reader.scope().cell_id,
++                &reader.scope().run_id,
++            ]
++            .iter()
++            .any(|id| id.as_str().len() > 256)
+         {
+             return Err(MemDirectParameterErrorV1::Capacity);
+         }
+         let artifact = LoadedSequenceHeadV1::decode(
+             reader.head_bytes(),
+             reader.bundle().head.artifact.content_digest,
+-        ).map_err(MemDirectParameterErrorV1::Artifact)?;
++        )
++        .map_err(MemDirectParameterErrorV1::Artifact)?;
+         if artifact.head().cell_id() != &reader.scope().cell_id {
+             return Err(MemDirectParameterErrorV1::Binding);
+         }
+         let bias_q24 = checked_bias(artifact.head().bias_q24())?;
+         let source = source_material::encode_source_material(&reader)?;
+-        let definition_digest = reader.definition().semantic_digest()
++        let definition_digest = reader
++            .definition()
++            .semantic_digest()
+             .map_err(MemDirectParameterErrorV1::Cell)?;
+-        let compatibility_digest = reader.compatibility().digest()
++        let compatibility_digest = reader
++            .compatibility()
++            .digest()
+             .map_err(|_| MemDirectParameterErrorV1::Binding)?;
+         // Sample the retained clock after decoding/encoding; holding bytes did
+         // not make their original selection current throughout the elapsed work.
+-        reader.require_current().map_err(MemDirectParameterErrorV1::Parameter)?;
++        reader
++            .require_current()
++            .map_err(MemDirectParameterErrorV1::Parameter)?;
+         let material = CellMemCreditParameterV1::new(
+             reader.scope().clone(),
+             definition_digest,
+@@ -77,8 +89,13 @@
+             source,
+             reader.head_bytes().to_vec(),
+             bias_q24,
+-        ).map_err(MemDirectParameterErrorV1::Cell)?;
+-        Ok(Self { reader, material, currentness_error: None })
++        )
++        .map_err(MemDirectParameterErrorV1::Cell)?;
++        Ok(Self {
++            reader,
++            material,
++            currentness_error: None,
++        })
+     }
+ 
+     pub fn parameters(&self) -> &CellMemCreditParameterV1 {
+@@ -124,21 +141,25 @@
+         cumulative_credit_q24: i128,
+         eta_q24: u32,
+     ) -> Result<Vec<u8>, MemDirectParameterErrorV1> {
+-        let artifact = LoadedSequenceHeadV1::decode(
+-            parameters.head_bytes(), parameters.head_content_digest(),
+-        ).map_err(MemDirectParameterErrorV1::Artifact)?;
++        let artifact =
++            LoadedSequenceHeadV1::decode(parameters.head_bytes(), parameters.head_content_digest())
++                .map_err(MemDirectParameterErrorV1::Artifact)?;
+         if artifact.head().cell_id() != &parameters.parameter_scope().cell_id
+             || checked_bias(artifact.head().bias_q24())? != parameters.bias_q24()
+         {
+             return Err(MemDirectParameterErrorV1::Binding);
+         }
+         let bias = bias_quarter_candidate_q24(
+-            i64::from(parameters.bias_q24()), cumulative_credit_q24, i64::from(eta_q24),
+-        ).map_err(|error| match error {
++            i64::from(parameters.bias_q24()),
++            cumulative_credit_q24,
++            i64::from(eta_q24),
++        )
++        .map_err(|error| match error {
+             MemDirectArithmeticErrorV1::Domain => MemDirectParameterErrorV1::InvalidNumericDomain,
+             MemDirectArithmeticErrorV1::Overflow => MemDirectParameterErrorV1::ArithmeticOverflow,
+         })?;
+-        artifact.with_bias_bytes(parameters.head_bytes(), bias)
++        artifact
++            .with_bias_bytes(parameters.head_bytes(), bias)
+             .map_err(MemDirectParameterErrorV1::Artifact)
+     }
+ }
+@@ -152,8 +173,10 @@
+     ) -> Result<Vec<u8>, CellExecutionError> {
+         self.encode_checked(parameters, cumulative_credit_q24, eta_q24)
+             .map_err(|error| match error {
+-                MemDirectParameterErrorV1::Capacity | MemDirectParameterErrorV1::ArithmeticOverflow =>
+-                    CellExecutionError::CapacityExceeded,
++                MemDirectParameterErrorV1::Capacity
++                | MemDirectParameterErrorV1::ArithmeticOverflow => {
++                    CellExecutionError::CapacityExceeded
++                }
+                 MemDirectParameterErrorV1::InvalidNumericDomain => CellExecutionError::InvalidInput,
+                 MemDirectParameterErrorV1::Cell(error) => error,
+                 _ => CellExecutionError::ModelBindingMismatch,
+--- tested/codex-rs/hepta-infer-worker-host/src/mem_direct_parameter_v1_tests.rs
++++ after/codex-rs/hepta-infer-worker-host/src/mem_direct_parameter_v1_tests.rs
+@@ -45,7 +45,8 @@
+         b"not an authenticated parameter source".to_vec(),
+         bytes.clone(),
+         0,
+-    ).expect("bounded structural material only");
++    )
++    .expect("bounded structural material only");
+     let original = material.clone();
+     // For ±3 and eta=.75, first RNE gives ±2 and grid4 RNE gives 0.
+     // Collapsing the two operations would instead give a magnitude of 4.
+@@ -55,11 +56,13 @@
+         (6, Q, -8),
+         (-6, Q, 8),
+     ] {
+-        let output = MemDirectCandidateEncoderV1.encode_checked(
+-            &material,
+-            cumulative,
+-            u32::try_from(eta).expect("fixed legal step"),
+-        ).expect("original checked candidate encoder");
++        let output = MemDirectCandidateEncoderV1
++            .encode_checked(
++                &material,
++                cumulative,
++                u32::try_from(eta).expect("fixed legal step"),
++            )
++            .expect("original checked candidate encoder");
+         let mut expected = parent.clone();
+         expected["bias_q24"] = json!(bias);
+         assert_eq!(
+@@ -69,9 +72,9 @@
+         let expected_bytes = serde_json::to_vec(&expected).expect("full expected fields");
+         let actual = LoadedSequenceHeadV1::decode(&output, Digest32::of_bytes(&output))
+             .expect("original decoder consumes returned bytes");
+-        let expected_head = LoadedSequenceHeadV1::decode(
+-            &expected_bytes, Digest32::of_bytes(&expected_bytes),
+-        ).expect("same original decoder");
++        let expected_head =
++            LoadedSequenceHeadV1::decode(&expected_bytes, Digest32::of_bytes(&expected_bytes))
++                .expect("same original decoder");
+         assert_eq!(actual.head(), expected_head.head());
+         assert_eq!(material, original);
+         assert_eq!(material.head_bytes(), bytes.as_slice());
+--- tested/codex-rs/hepta-infer-worker-host/src/mem_direct_source_material_v1.rs
++++ after/codex-rs/hepta-infer-worker-host/src/mem_direct_source_material_v1.rs
+@@ -12,7 +12,9 @@
+     parameters: &AgentdCellParameterReaderV1,
+ ) -> Result<Vec<u8>, MemDirectParameterErrorV1> {
+     let bundle = parameters.bundle();
+-    bundle.validate().map_err(|_| MemDirectParameterErrorV1::Binding)?;
++    bundle
++        .validate()
++        .map_err(|_| MemDirectParameterErrorV1::Binding)?;
+     let receipt = parameters.selection_receipt();
+     if receipt.bundle_id != bundle.bundle_id
+         || receipt.bundle_digest != bundle.bundle_digest
+@@ -22,51 +24,95 @@
+     {
+         return Err(MemDirectParameterErrorV1::Binding);
+     }
+-    let artifacts = [&bundle.shared_base, &bundle.adapter.artifact, &bundle.head.artifact];
++    let artifacts = [
++        &bundle.shared_base,
++        &bundle.adapter.artifact,
++        &bundle.head.artifact,
++    ];
+     let components = [&bundle.adapter, &bundle.head];
+-    let predecessors = [bundle.parent_predecessor.as_ref(), bundle.rollback_target.as_ref()];
++    let predecessors = [
++        bundle.parent_predecessor.as_ref(),
++        bundle.rollback_target.as_ref(),
++    ];
+     let mut ids = vec![
+-        bundle.bundle_id.as_str(), bundle.identity.cell_id.as_str(),
+-        bundle.identity.child_id.as_str(), bundle.artifact_manifest.manifest_id.as_str(),
+-        receipt.operation_id.as_str(), receipt.bundle_id.as_str(),
++        bundle.bundle_id.as_str(),
++        bundle.identity.cell_id.as_str(),
++        bundle.identity.child_id.as_str(),
++        bundle.artifact_manifest.manifest_id.as_str(),
++        receipt.operation_id.as_str(),
++        receipt.bundle_id.as_str(),
+     ];
+     ids.extend(artifacts.iter().map(|value| value.artifact_id.as_str()));
+     ids.extend(components.iter().map(|value| value.component_id.as_str()));
+-    ids.extend(predecessors.iter().flatten().map(|value| value.bundle_id.as_str()));
++    ids.extend(
++        predecessors
++            .iter()
++            .flatten()
++            .map(|value| value.bundle_id.as_str()),
++    );
+     if ids.iter().any(|id| id.len() > 256) {
+         return Err(MemDirectParameterErrorV1::Capacity);
+     }
+-    let artifact_records = artifacts.iter().map(|value| json!({
+-        "artifact_id": value.artifact_id.as_str(),
+-        "content_digest": value.content_digest.to_string(),
+-        "manifest_digest": value.manifest_digest.to_string(),
+-        "compatibility_digest": value.compatibility_digest.to_string(),
+-        "encoded_size_bytes": value.encoded_size_bytes,
+-    })).collect::<Vec<_>>();
++    let artifact_records = artifacts
++        .iter()
++        .map(|value| {
++            json!({
++                "artifact_id": value.artifact_id.as_str(),
++                "content_digest": value.content_digest.to_string(),
++                "manifest_digest": value.manifest_digest.to_string(),
++                "compatibility_digest": value.compatibility_digest.to_string(),
++                "encoded_size_bytes": value.encoded_size_bytes,
++            })
++        })
++        .collect::<Vec<_>>();
+     // Fixed V1 enum order: Cloned=0/Reinitialized=1; receipt
+     // Appended=0/IdempotentReplay=1. These are wire tags, never Debug text.
+-    let component_records = components.iter().enumerate().map(|(index, value)| json!({
+-        "component_id": value.component_id.as_str(),
+-        "mode": value.mode as u8,
+-        "artifact_slot": index + 1,
+-        "source_artifact_digest": value.source_artifact_digest.map(|d| d.to_string()),
+-        "compatibility_digest": value.compatibility_digest.to_string(),
+-    })).collect::<Vec<_>>();
+-    let predecessor_records = predecessors.iter().map(|value| value.map(|p| json!({
+-        "bundle_id": p.bundle_id.as_str(),
+-        "bundle_digest": p.bundle_digest.to_string(),
+-        "generation": p.generation.get(),
+-        "lineage_digest": p.lineage_digest.to_string(),
+-    }))).collect::<Vec<_>>();
++    let component_records = components
++        .iter()
++        .enumerate()
++        .map(|(index, value)| {
++            json!({
++                "component_id": value.component_id.as_str(),
++                "mode": value.mode as u8,
++                "artifact_slot": index + 1,
++                "source_artifact_digest": value.source_artifact_digest.map(|d| d.to_string()),
++                "compatibility_digest": value.compatibility_digest.to_string(),
++            })
++        })
++        .collect::<Vec<_>>();
++    let predecessor_records = predecessors
++        .iter()
++        .map(|value| {
++            value.map(|p| {
++                json!({
++                    "bundle_id": p.bundle_id.as_str(),
++                    "bundle_digest": p.bundle_digest.to_string(),
++                    "generation": p.generation.get(),
++                    "lineage_digest": p.lineage_digest.to_string(),
++                })
++            })
++        })
++        .collect::<Vec<_>>();
+     // Preserve the exact original manifest order as indices into the complete
+     // three artifact records, after the original bundle validator matched them.
+-    let manifest_entries = bundle.artifact_manifest.entries.iter().map(|entry| {
+-        artifacts.iter().position(|actual| *actual == entry)
+-            .ok_or(MemDirectParameterErrorV1::Binding)
+-    }).collect::<Result<Vec<_>, _>>()?;
+-    let definition_digest = parameters.definition().semantic_digest()
++    let manifest_entries = bundle
++        .artifact_manifest
++        .entries
++        .iter()
++        .map(|entry| {
++            artifacts
++                .iter()
++                .position(|actual| *actual == entry)
++                .ok_or(MemDirectParameterErrorV1::Binding)
++        })
++        .collect::<Result<Vec<_>, _>>()?;
++    let definition_digest = parameters
++        .definition()
++        .semantic_digest()
+         .map_err(MemDirectParameterErrorV1::Cell)?;
+-    let compatibility_digest = parameters.compatibility().digest()
++    let compatibility_digest = parameters
++        .compatibility()
++        .digest()
+         .map_err(|_| MemDirectParameterErrorV1::Binding)?;
+     let document = json!({
+         "schema": "hepta.mem.direct-quarter.original-parameter-source.v1",
+@@ -113,6 +159,7 @@
+     let mut writer = Cursor::new(storage.as_mut_slice());
+     serde_json::to_writer(&mut writer, &document)
+         .map_err(|_| MemDirectParameterErrorV1::Capacity)?;
+-    let size = usize::try_from(writer.position()).map_err(|_| MemDirectParameterErrorV1::Capacity)?;
++    let size =
++        usize::try_from(writer.position()).map_err(|_| MemDirectParameterErrorV1::Capacity)?;
+     Ok(storage[..size].to_vec())
+ }
+--- tested/codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs
++++ after/codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs
+@@ -111,13 +111,16 @@
+     let mut bytes = serde_json::to_vec_pretty(&document()).expect("original bytes");
+     bytes.resize(MAX_ARTIFACT_BYTES as usize, b' ');
+     let original_bytes = bytes.clone();
+-    let parent = LoadedSequenceHeadV1::load(file_for(&bytes), Digest32::of_bytes(&bytes))
+-        .expect("original");
++    let parent =
++        LoadedSequenceHeadV1::load(file_for(&bytes), Digest32::of_bytes(&bytes)).expect("original");
+     let original = Arc::clone(parent.head());
+     let candidate = parent.with_bias_bytes(&bytes, 4).expect("candidate");
+     let mut expected = document();
+     expected["bias_q24"] = json!(4);
+-    assert_eq!(serde_json::from_slice::<serde_json::Value>(&candidate).expect("document"), expected);
++    assert_eq!(
++        serde_json::from_slice::<serde_json::Value>(&candidate).expect("document"),
++        expected
++    );
+     assert_eq!((parent.head(), bytes), (&original, original_bytes));
+     let decoded = LoadedSequenceHeadV1::decode(&candidate, Digest32::of_bytes(&candidate))
+         .expect("candidate numerical head");
+@@ -128,13 +131,18 @@
+ #[test]
+ fn bias_candidate_rejects_different_parent_bytes_and_invalid_replacement() {
+     let bytes = serde_json::to_vec(&document()).expect("original bytes");
+-    let parent = LoadedSequenceHeadV1::load(file_for(&bytes), Digest32::of_bytes(&bytes))
+-        .expect("original");
++    let parent =
++        LoadedSequenceHeadV1::load(file_for(&bytes), Digest32::of_bytes(&bytes)).expect("original");
+     let other = serde_json::to_vec_pretty(&document()).expect("same values but different bytes");
+-    assert_eq!(parent.with_bias_bytes(&other, 4), Err(SequenceArtifactErrorV1::ContentMismatch));
++    assert_eq!(
++        parent.with_bias_bytes(&other, 4),
++        Err(SequenceArtifactErrorV1::ContentMismatch)
++    );
+     assert_eq!(
+         parent.with_bias_bytes(&bytes, 8 * (1 << 24) + 1),
+-        Err(SequenceArtifactErrorV1::InvalidHead(SequenceReadErrorV3::InvalidHead))
++        Err(SequenceArtifactErrorV1::InvalidHead(
++            SequenceReadErrorV3::InvalidHead
++        ))
+     );
+     assert_eq!(parent.head().bias_q24(), 0);
+ }
+--- tested/codex-rs/hepta-neuron/src/lib.rs
++++ after/codex-rs/hepta-neuron/src/lib.rs
+@@ -119,15 +119,15 @@
+ pub use cell_mem::CellMemSnapshotV1;
+ pub use cell_mem::CellMemStepEntryV1;
+ pub use cell_mem::CellMemStepInputV1;
+-pub use cell_mem_native::CellMemNativePortV1;
+-pub use cell_mem_native::CellMemNativeReturnV1;
+-pub use cell_mem_native::run_cell_mem;
+-pub use cell_mem_owner::CellMemJournalPartitionV1;
+ pub use cell_mem_credit_parameters::CELL_MEM_CREDIT_HEAD_MAX_BYTES_V1;
+ pub use cell_mem_credit_parameters::CELL_MEM_CREDIT_SOURCE_MAX_BYTES_V1;
+ pub use cell_mem_credit_parameters::CellMemCreditCandidateEncoderV1;
+ pub use cell_mem_credit_parameters::CellMemCreditParameterSourceV1;
+ pub use cell_mem_credit_parameters::CellMemCreditParameterV1;
++pub use cell_mem_native::CellMemNativePortV1;
++pub use cell_mem_native::CellMemNativeReturnV1;
++pub use cell_mem_native::run_cell_mem;
++pub use cell_mem_owner::CellMemJournalPartitionV1;
+ pub use cell_mem_result::CellMemResultMaterialV1;
+ pub use cell_mem_result::MAX_CELL_MEM_RESULT_BYTES_V1;
+ pub use cell_owner::CellPartitionOwnerV1;

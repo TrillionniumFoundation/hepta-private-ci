@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.wsp.transport-law-diagnostic-protocol.v1",
+  "source_sha256": "aacccaf8c88bdd242005e61250592ee00ccfe13dc7d37fdae695321af47eb419",
+  "after_observing_all_wait": true,
+  "new_model_selection": false,
+  "production_eligible": false,
+  "controls": [
+    "fixed_call",
+    "fixed_put",
+    "synthetic_known_positive_call_law",
+    "synthetic_known_positive_put_law"
+  ],
+  "actual_B_diagnostics": [
+    "all known/gap masses and immediate contributions",
+    "all first Q/action values",
+    "known-settlement-only renormalization"
+  ],
+  "missingness_note": "Complete-case fit is deliberately selection-biased and only diagnoses the effect of uncertainty treatment; no missing future outcomes are generated.",
+  "no_claim": "Nonzero-control trading verifies the path is active; its synthetic law is not fitted to the market and its results are not a predictive model.",
+  "preformat_source_sha256": "3b43a0eed0defa79e13f0e1c11378d19b1c6f0b7c926e4c65fffaca849ea52eb"
+}

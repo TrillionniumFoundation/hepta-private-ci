@@ -1,0 +1,37 @@
+{
+  "schema": "hcsn.multilayer.independent-raw-audit.static.v1",
+  "ast_passed": true,
+  "compile_passed": true,
+  "auditor_execution_count": 0,
+  "producer_imports": 0,
+  "imports": [
+    "argparse",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "platform",
+    "sys",
+    "time",
+    "traceback",
+    "mpmath",
+    "numpy"
+  ],
+  "prohibited_calls": [],
+  "python": "3.12.16",
+  "source_bytes": 41117,
+  "source_sha256": "f03fcb1649026496e497c07a40dd9cba7a555cc71e0034cfc1928c9969ad6cfa",
+  "static_preparation_history": [
+    {
+      "attempt": 1,
+      "ast_compile_passed": true,
+      "name_check_passed": false,
+      "reason": "Substring solve incorrectly matched pathlib resolve; no auditor execution and no source mutation."
+    },
+    {
+      "attempt": 2,
+      "name_check": "Exact call terminal name and np.linalg namespace",
+      "passed": true
+    }
+  ]
+}

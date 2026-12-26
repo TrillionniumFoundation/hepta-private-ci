@@ -456,21 +456,70 @@ class ExecutionShardTests(unittest.TestCase):
         self.assertLessEqual(max(len(shard["packages"]) for shard in shards), 35)
         self.assertEqual(len({shard["coverage_digest"] for shard in shards}), 1)
 
-    def test_full_workspace_is_run_intact_once(self):
+    def test_full_workspace_test_partitions_keep_the_complete_cargo_scope(self):
         selected = {"packages": ["a", "b"], "full_workspace": True}
+        shards = [ci.execution_shard(selected, index, 4) for index in range(4)]
         commands = [
             ci.execution_command(
-                {
-                    **selected,
-                    "packages": ci.execution_shard(selected, index, 4)["packages"],
-                },
+                {**selected, "packages": shard["packages"]},
                 "test",
+                test_partition=shard["test_partition"],
             )
-            for index in range(4)
+            for shard in shards
         ]
         self.assertEqual(
-            commands, [["just", "test", "--locked", "--workspace"], None, None, None]
+            commands,
+            [
+                [
+                    "just",
+                    "test",
+                    "--locked",
+                    "--workspace",
+                    "--partition",
+                    f"hash:{i}/4",
+                ]
+                for i in range(1, 5)
+            ],
         )
+        self.assertEqual([shard["packages"] for shard in shards], [["a", "b"]] * 4)
+        self.assertTrue(
+            all(shard["partition_mode"] == "nextest-hash" for shard in shards)
+        )
+        self.assertEqual(len({shard["coverage_digest"] for shard in shards}), 1)
+
+    def test_full_non_test_checks_and_single_test_shard_remain_intact(self):
+        selected = {"packages": ["a", "b"], "full_workspace": True}
+        for action in ("plan", "fmt", "clippy"):
+            shards = [
+                ci.execution_shard(selected, i, 4, action=action) for i in range(4)
+            ]
+            self.assertEqual([s["packages"] for s in shards], [["a", "b"], [], [], []])
+            self.assertTrue(all("test_partition" not in s for s in shards))
+        shard = ci.execution_shard(selected, 0, 1)
+        self.assertNotIn("test_partition", shard)
+        self.assertEqual(
+            ci.execution_command(selected, "test"),
+            ["just", "test", "--locked", "--workspace"],
+        )
+
+    def test_test_partition_cannot_narrow_another_native_check_or_package_plan(self):
+        selected = {"packages": ["a"], "full_workspace": True}
+        for action, full, partition in (
+            ("fmt", True, "hash:1/4"),
+            ("clippy", True, "hash:1/4"),
+            ("test", False, "hash:1/4"),
+            ("test", True, "hash:0/4"),
+            ("test", True, "hash:4/2"),
+            ("test", True, "hash:1/1"),
+            ("test", True, "hash:1/5"),
+        ):
+            with self.subTest(action=action, full=full, partition=partition):
+                with self.assertRaises(ValueError):
+                    ci.execution_command(
+                        {**selected, "full_workspace": full},
+                        action,
+                        test_partition=partition,
+                    )
 
     def test_out_of_range_and_unsorted_inputs_fail(self):
         selected = {"packages": ["a", "b"], "full_workspace": False}
@@ -604,7 +653,9 @@ class RuntimeBinaryTests(unittest.TestCase):
             self.test_environment = kwargs["env"]
         return subprocess.CompletedProcess(command, 0, "")
 
-    def dispatch(self, *, action="test", shard=0, full=False, record_output=None):
+    def dispatch(
+        self, *, action="test", shard=0, count=4, full=False, record_output=None
+    ):
         self.calls = []
         argv = [
             str(SCRIPT),
@@ -615,7 +666,7 @@ class RuntimeBinaryTests(unittest.TestCase):
             "--tested",
             self.head,
             "--shard-count",
-            "4",
+            str(count),
             "--shard-index",
             str(shard),
             *(["--run"] if action == "test" else ["--action", action]),
@@ -707,18 +758,79 @@ class RuntimeBinaryTests(unittest.TestCase):
 
     def test_full_workspace_keeps_the_intact_test_command_and_binds_infer(self):
         self.select("codex-core")
-        status, result = self.dispatch(full=True)
+        digests = []
+        fixture_sets = []
+        for index in range(4):
+            with self.subTest(shard=index):
+                status, result = self.dispatch(full=True, shard=index)
+                self.assertEqual(status, 0)
+                self.assertTrue(result["full_workspace"])
+                self.assertEqual(result["packages"], sorted(self.folders))
+                self.assertEqual(
+                    result["execution_shard"]["packages"], result["packages"]
+                )
+                self.assertEqual(
+                    self.calls[-1],
+                    [
+                        "just",
+                        "test",
+                        "--locked",
+                        "--workspace",
+                        "--partition",
+                        f"hash:{index + 1}/4",
+                    ],
+                )
+                digests.append(result["execution_shard"]["coverage_digest"])
+                fixture_sets.append(result["test_binary_builds"])
+                codex = next(
+                    a
+                    for a in result["runtime_binary_artifacts"]
+                    if a["target"] == "codex"
+                )
+                self.assertEqual(
+                    self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"],
+                    codex["path"],
+                )
+        self.assertEqual(len(set(digests)), 1)
+        self.assertTrue(all(commands == fixture_sets[0] for commands in fixture_sets))
+        status, result = self.dispatch(full=True, count=1)
         self.assertEqual(status, 0)
+        self.assertNotIn("execution_shard", result)
         self.assertEqual(self.calls[-1], ["just", "test", "--locked", "--workspace"])
-        codex = next(
-            a for a in result["runtime_binary_artifacts"] if a["target"] == "codex"
-        )
-        self.assertEqual(
-            self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], codex["path"]
-        )
-        status, result = self.dispatch(full=True, shard=1)
-        self.assertEqual((status, self.calls), (0, []))
-        self.assertNotIn("test_binary_builds", result)
+
+    def test_full_non_test_actions_keep_one_workspace_check_and_no_fixture_builds(self):
+        self.select("codex-core")
+        for action in ("plan", "fmt", "clippy"):
+            for index in range(4):
+                with self.subTest(action=action, shard=index):
+                    status, result = self.dispatch(
+                        action=action, full=True, shard=index
+                    )
+                    self.assertEqual(status, 0)
+                    self.assertNotIn("test_binary_builds", result)
+                    self.assertNotIn("test_partition", result["execution_shard"])
+                    if index != 0 or action == "plan":
+                        self.assertEqual(self.calls, [])
+                    elif action == "fmt":
+                        self.assertEqual(
+                            self.calls, [["cargo", "fmt", "--all", "--", "--check"]]
+                        )
+                    else:
+                        self.assertEqual(
+                            self.calls,
+                            [
+                                [
+                                    "cargo",
+                                    "clippy",
+                                    "--locked",
+                                    "--workspace",
+                                    "--all-targets",
+                                    "--",
+                                    "-D",
+                                    "clippy::correctness",
+                                ]
+                            ],
+                        )
 
     def test_plan_format_lint_and_empty_shards_never_build_binaries(self):
         self.select("codex-rmcp-client")

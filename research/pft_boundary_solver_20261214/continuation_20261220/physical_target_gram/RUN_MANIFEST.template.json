@@ -1,0 +1,23 @@
+{
+  "schema": "pft.physical-target-gram.registration.v1",
+  "status": "TEMPLATE_NOT_EXECUTABLE",
+  "protocol": "pft-physical-target-gram-stdlib-case03-20261220-v1",
+  "run_id": null,
+  "published_source_commit": null,
+  "source_freeze_sha256": null,
+  "source_files_required": ["owner_worker.py", "coordinator.py", "PROTOCOL.json", "README_ZH.md", "test_physical_target_gram.py", "../output_margin/margin_qp.py"],
+  "registered_parent_candidate_path": "../output_margin/actual_run_v1/case_03_margin_qp_candidate.npz",
+  "parent_candidate_sha256": null,
+  "registered_model_safetensors_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "offline_case03_proposal_path": null,
+  "offline_case03_proposal_sha256": null,
+  "coordinator_original_inputs_and_logits_manifest": null,
+  "preparation_counts": {"checkpoint_head_reads": null, "saved_candidate_npz_reads": null, "parent_f64_full_head_products": null, "model_loads": 0, "model_forwards": 0},
+  "owners": [
+    {"owner_id": "owner_0", "host_alias": "ai395", "input_sha256": null, "phase_1_request_sha256": null, "remote_task_directory": null, "fresh_resource_admission_receipt": null},
+    {"owner_id": "owner_1", "host_alias": "pocket4", "input_sha256": null, "phase_1_request_sha256": null, "remote_task_directory": null, "fresh_resource_admission_receipt": null}
+  ],
+  "published_input_manifest_commit": null,
+  "dispatch_allowed": false,
+  "transport_requires": ["Read back worker and input/request digests before each launch", "Retain job ID, stdout, stderr, exit/timeout/unknown state, source/target byte counts and wall time", "Never relaunch a phase with an unknown prior state", "At terminal state recheck frozen source/input/checkpoint/reference bytes and every predecessor chain", "A failed final integrity check makes the aggregate execution incomplete and nonzero"]
+}

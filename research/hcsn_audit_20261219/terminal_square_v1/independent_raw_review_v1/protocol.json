@@ -1,0 +1,80 @@
+{
+  "schema": "hcsn.terminal-square.independent-raw-audit.protocol.v1",
+  "status": "fixed after producer aggregate was disclosed, before first independent raw-array audit",
+  "source_commit": "6b7eda23284efc06b3a3d1d632017820cfeea376",
+  "original_manifest_sha256": "70d9176dac6302ada42164f32bb0f201877560a56f02e93b4cead60c864907d2",
+  "original_archive": {
+    "sha256": "becb3a79f2b83c1c1a553dabc44896a3eef7490ab9262a2e93d83ff2b74a0966",
+    "bytes": 234395,
+    "members": 161,
+    "original_files": 160,
+    "npz": 103
+  },
+  "expected": {
+    "cases": 7,
+    "domain_rejections": 5,
+    "producer_gates": 886,
+    "baseline_states": 21,
+    "path_states": 63,
+    "mp80_full_network_references": 84,
+    "mp80_local_layer_references": 252,
+    "mp80_cell_evaluations": 12768,
+    "solver_successes": 7,
+    "solver_attempts": 12
+  },
+  "tolerance": {
+    "array_atol": 2e-11,
+    "array_rtol": 1e-12,
+    "svd_spectrum_atol": 2e-13,
+    "svd_spectrum_rtol": 2e-13,
+    "mp_atol": 5e-12,
+    "mp_rtol": 5e-12,
+    "normal_atol": 2e-10,
+    "objective_atol": 2e-10,
+    "producer_metric_atol": 2e-13,
+    "producer_metric_rtol": 2e-12,
+    "small_metadata_atol": 1e-25,
+    "small_metadata_rtol": 2e-12
+  },
+  "references": [
+    "Exactly saved binary64 parameter/input values lifted to mpmath at 80 decimal working digits; direct exp/expm1/log/log1p, no W, root or producer functions.",
+    "Actual D0 saved for each path is the physical MP input; separately verify D0 equals original D0 minus t R.",
+    "Whole-chain reference and local-layer reference on exact saved upstream inputs separate propagation error and local arithmetic.",
+    "Closed-form row4 R=(a.T Y X.T)[:3]/(47/8) for onehot; use actual saved Y, not MP-substituted targets.",
+    "Reachable exact row [.75,.5,-.25,0]; five obstruction controls have exact zero reference, with tiny floating remnants retained.",
+    "Exact target squared norms 315/64,25/8,45/8 for reachable/output-obstruction/input-obstruction, and 7/8 explicit R norm.",
+    "Read all four saved SVD factor matrices; check orthogonality, decomposition, spectra, transformed target, gain, Z/R reconstruction without any new decomposition or solve.",
+    "Retain original objective, target residual, and finite complete nonlinear network evidence; reconstruct all 886 gates in exact original order.",
+    "NaN is permitted only in the predeclared nonfinite-terminal-map negative input M; its actual DomainError type/message must match."
+  ],
+  "forbidden": [
+    "producer imports or calls",
+    "producer driver replay",
+    "new SVD",
+    "new matrix inverse/pseudoinverse",
+    "new edit solve",
+    "training",
+    "threshold tuning after audit results",
+    "changes to original files",
+    "branch/tree/ref mutations"
+  ],
+  "evidence": [
+    "before/after identity of every manifest source and all result/controller files",
+    "all 103 NPZ array identities",
+    "full MP80 strings and rounded references/errors",
+    "all audit checks and exceptions",
+    "886 reconstructed original gates with metrics",
+    "case summaries preserving tiny onehot improvement and zero-edit limitations",
+    "all original and audit timing receipts"
+  ],
+  "runtime": {
+    "one_invocation": true,
+    "threads_requested": 1,
+    "address_space_bytes": 1073741824,
+    "cpu_seconds_ceiling": 90,
+    "wall_timeout_seconds": 120,
+    "output_root": "/dev/shm/hcsn-b963-terminal-independent-review-v1",
+    "thread_scope": "Environment requests only; native getter and affinity not verified."
+  },
+  "interpretation": "Finite constrained terminal MSE subspace: fixed nonlinear baseline plus MRx. Not generic nonlinear representation learning, heldout quality, CE optimization, BP replacement or relative training speed. Producer and audit wall costs are nested within their separate controllers, not additive."
+}

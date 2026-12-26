@@ -1,0 +1,9 @@
+# V19 固定平台与执行观测
+
+原jobs快照：2026-12-24 11:33:35 UTC，run51529838132/head0344d651；完整37项。formal_v4_authoritative_status_1139只读原h权威状态，没有读取科学或E。
+
+ci_cancelled_originals保存两个取消job的connector原decoded文本，32个有序UTF-8分片；按MANIFEST列序直接拼接bytes，不增删换行。manifest保留各片完整Git blob身份和实际UTF-8字节数，未声称保留HTTP压缩原字节或已计算整流SHA-256。
+
+blocking-ci.yml为fixed0344原件，Git blob a37c11e515baeaf8f10ca149d7244e471c8a23ea。shard1和3的约40分钟取消吻合原job预算；原日志未直接标明取消actor。run汇总状态字段仍queued并滞后，按每job原快照解读。Windows新成功job的日志获取Transport closed、macOS取消job404均保留，未声称缺失target覆盖。
+
+HIA_PR8796_at_create是创建时元数据。该body所述累计一秒条件是14次burst诊断；独立审阅核实各单次硬期限均通过，最终解释以performance review与第十九版报告为准。

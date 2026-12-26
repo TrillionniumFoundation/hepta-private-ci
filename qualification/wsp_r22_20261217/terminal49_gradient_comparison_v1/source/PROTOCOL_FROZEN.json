@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.wsp.r22.terminal49-gradient-comparison.protocol.v1",
+  "status": "FROZEN_BEFORE_ANY_ACTUAL49_QP_PROPOSAL_OR_GRADIENT_BASELINE",
+  "exposure": "Posthoc development continuation after CB-v2 optimum and v1 dependency-import failure. No direct49 parameter/quality result has been observed; no new holdout read.",
+  "dataset": {
+    "target_complete": {
+      "bytes": 1165,
+      "sha256": "57425a8be7b5aea33e33d83a22042eacb738ae331ad5aab5a289fe714c938e41"
+    },
+    "active_classes": 64,
+    "hidden_dimensions": 48,
+    "targets": "Same frozen common-CB PUT/CALL actions, same original class ordering",
+    "weights": "Uniform over64 active classes; no extra teacher labels, roots, outcomes or reweighting",
+    "features": "Exactly the same cached F64 projected hidden words; no new encoder or first-layer pass"
+  },
+  "parameter_family": {
+    "source_payload_sha256": "5488f06d833e77d27792396e221fd374be38e2b990cbdf626e9b28fd2ccd2769",
+    "coordinates": "W2[3,0:48] and b2[3], all49 start at original source",
+    "squared_euclidean_radius_exact": "16",
+    "immutable_words": 4275,
+    "source_inits": "Both optimizers start independently at original theta0, never warm-start from the direct solution or scalar control",
+    "same_family_as_direct49": true
+  },
+  "objectives": {
+    "reported_goal": "Realize frozen64 action targets and pass the same original64 root gates; report exact parameter distance and requested margin separately.",
+    "training_loss": "L(theta)=(1/(2N))*sum(max(gamma_proposal-y_i*(theta^T x_i),0)^2), gamma_proposal=1025/1073741824; x_i=(hidden48,1).",
+    "gradient": "-A.T @ max(gamma_proposal-A@theta,0)/N, all49 parameters. This is analytic backpropagation through the linear final head; counted as gradient training.",
+    "direct_objective_difference": "Direct solves a hard-halfspace minimum-norm QP. Gradient controls optimize a smooth squared-hinge feasibility surrogate with the same target margin. Do not claim identical optimization objectives or infer that gradient absence alone caused a difference.",
+    "admission_margin_exact": "1/1048576"
+  },
+  "arms": {
+    "GD": {
+      "maximum_steps": 4096,
+      "learning_rate": "1/L_bound, L_bound=(sum_i ||x_i||_2^2)/64, computed once from features only; no spectral tuning",
+      "momentum": 0,
+      "batch": "full64",
+      "shuffle": false
+    },
+    "ADAM": {
+      "maximum_steps": 4096,
+      "learning_rate": "1/32",
+      "beta1": "9/10",
+      "beta2": "999/1000",
+      "epsilon": "1e-8",
+      "bias_correction": true,
+      "batch": "full64",
+      "shuffle": false
+    },
+    "randomness": {
+      "seed": 20261217,
+      "RNG_consumed": false,
+      "reason": "All matrices/targets and full-batch update orders are deterministic; no random initialization"
+    },
+    "stopping": {
+      "checkpoints": [
+        1,
+        4,
+        16,
+        64,
+        256,
+        1024,
+        4096
+      ],
+      "rule": "At the same checkpoints as direct, stop at first postserialization exact49-ball and margin>=2^-20 pass. Otherwise stop at4096. Do not inspect risk/primary or holdout to stop, retune, restart or select."
+    }
+  },
+  "projection": {
+    "center": "Original49 F64 words",
+    "method": "After every update, serialize proposed F64 theta and compute exact squared distance. If outside16, scale the proposed displacement toward theta0 using alpha=min(1,4/float64_sqrt(sum(displacement^2))). Re-serialize; if still outside, nextafter(alpha,0) for at most64 predetermined adjustments until exact distance<=16. Nonfinite proposals or failure to get an exact in-domain iterate terminate that arm with retained failure, not new hyperparameters.",
+    "radius_not_shrunk_a_priori": true,
+    "projection_adjustments_counted": true
+  },
+  "retention": {
+    "every_step": "Record step, loss, gradient norm, exact distance or projection status, and full parameter SHA; no model forward from per-step diagnostics.",
+    "checkpoint_parameters": "Retain every fixed-checkpoint49 word vector and final complete candidate bytes privately. All steps/projections/checkpoints and all attempts enter total cost.",
+    "no_quality_based_candidate_selection": true
+  },
+  "evaluation": {
+    "fixed_candidate_per_gradient_arm": "First exact-primal-passing checkpoint, otherwise the final valid in-ball iterate. Margin-pass and target/quality success are separate fields.",
+    "physical": "Same original F64 full4x48 GEMV, clip/sigmoid/STOP route, all15066 cached rows, all protected words and original A prefix. Same private apply/readback/inverse; source identity unchanged.",
+    "all64_roots": "Always evaluate original64 complete root laws for each selected final in-budget diagnostic candidate, even if some active targets mismatch. Report action agreement, exact primary, every root CVaR/Pnegative gate, four group gates and source norm. A failed candidate never becomes admitted/deployed.",
+    "direct_comparator": "Use the frozen original direct candidate/result if it supplied a completed candidate; bind exact candidate/evidence SHA. If direct supplies no candidate, report that failure separately. One additional declared diagnostic may project its final checkpoint to the same radius using the exact same projection rule; label DIRECT_LAST_PROJECTED_DIAGNOSTIC, preserve the original solver failure, and never relabel this as the original direct algorithm's accepted output.",
+    "unchanged_baselines": "Report original A and old projected branch separately; fallback is original A, never a lowered projected baseline.",
+    "cost": "Both method-only CPU/wall/updates and total admission/forward/risk/evidence CPU/wall. Direct scalar screening, failed environment attempt and all QP work remain accounted. No broad throughput claim from one head."
+  },
+  "statistics": {
+    "new_holdout": false,
+    "all_data_previously_exposed": true,
+    "world_pairs": 32,
+    "laws_per_world": 2,
+    "no_independent_state_samples_claim": true,
+    "no_parameter_or_method_tuning_from_eval": true,
+    "fresh32": "Only after methods/candidates/selection rule are frozen in a separate future protocol; not created/read here."
+  },
+  "execution": {
+    "host": "rog",
+    "prefer_existing_bound_runtime": true,
+    "python": "same original Python3.12.16",
+    "numpy": "same observed NumPy2.3.5/OpenBLAS profile",
+    "PYTHONPATH": "same original RUNTIME_BINDING dependency_paths, after successful import/profile preflight",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "maximum_scientific_seconds": 650,
+    "maximum_supervisor_seconds": 750
+  },
+  "not_yet_implemented_or_dispatched": true,
+  "production_adoption": false
+}

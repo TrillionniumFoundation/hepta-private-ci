@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.research.v4-retained-next-generation-static-review.v1",
+  "status": "NO_DETERMINISTIC_BLOCKER_IN_THE_NARROW_EDGE",
+  "review_type": "INDEPENDENT_STATIC_READ_ONLY",
+  "files": [
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v4/source/selection_coordinator.py",
+      "bytes": 8102,
+      "sha256": "317a4747992a855c3de671c80313f2ef8f2f7d2b2ee98c44c5d93e295d01c543"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v4/source/study_driver.py",
+      "bytes": 12682,
+      "sha256": "51b98fb995645d091597ece4eb585ed44ab5b4f511d56891552550ac0733b35d"
+    }
+  ],
+  "scope": "selection_coordinator.generation return retained -> study_driver.selections -> generation2 owner reload only",
+  "findings": [
+    "Generation1 returns actual selected or parent payload and owner selection, with the corresponding canonical head.",
+    "Generation2 requires a non-null original selection, reloads it through A2 next_use(parent_reload), binds expected full-head SHA, and copies the original owner readback before training.",
+    "The original chain is unchanged across closure preview; actual closure is committed once and compared to preview, then retained canonical head must equal the original chain head.",
+    "A failure after committed=True is not converted to another generation closure.",
+    "Non-CLOSED generation1 yields a documented not-started generation2, not another training attempt.",
+    "The driver retains theta0/adopted1/adopted2 separately; E still requires112 terminals plus resolved cost/allocated-budget gates."
+  ],
+  "limitations": [
+    "Did not independently re-review downstream generation_optimizer or ledger/projection semantics in this narrow pass; cell_research owns that edge.",
+    "Using Vg[0] for ordinary next-use is legal adoption consumption, not a new independent utility sample.",
+    "No production execution, source mutation, official payload or E read."
+  ],
+  "new_execution": {
+    "model": 0,
+    "reader": 0,
+    "native": 0
+  },
+  "git_refs_changed": false
+}

@@ -1,0 +1,9977 @@
+{
+  "schema": "hepta.wsp.global-reset-integer-network.v1",
+  "synthetic": true,
+  "scope": "Exact synthetic finite lattice; no real cross-reset law or new trading policy.",
+  "networks": {
+    "global_root": {
+      "input_scale": 15,
+      "input_abs_bound": 135,
+      "input_order": [
+        "alpha",
+        "beta"
+      ],
+      "input_constraint": "alpha_int <= beta_int",
+      "nodes": [
+        {
+          "op": "input",
+          "input": 0,
+          "scale": 15,
+          "absolute_bound": 135
+        },
+        {
+          "op": "input",
+          "input": 1,
+          "scale": 15,
+          "absolute_bound": 135
+        },
+        {
+          "op": "constant",
+          "value": -4,
+          "scale": 1,
+          "absolute_bound": 4
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              -15
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 195
+        },
+        {
+          "op": "relu",
+          "source": 3,
+          "scale": 15,
+          "absolute_bound": 195
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              -1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 330
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              -1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 465
+        },
+        {
+          "op": "relu",
+          "source": 6,
+          "scale": 15,
+          "absolute_bound": 465
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 795
+        },
+        {
+          "op": "constant",
+          "value": 4,
+          "scale": 1,
+          "absolute_bound": 4
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              1,
+              1
+            ],
+            [
+              9,
+              -15
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 195
+        },
+        {
+          "op": "relu",
+          "source": 10,
+          "scale": 15,
+          "absolute_bound": 195
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              1,
+              1
+            ],
+            [
+              11,
+              -1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 330
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              0,
+              1
+            ],
+            [
+              12,
+              -1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 465
+        },
+        {
+          "op": "relu",
+          "source": 13,
+          "scale": 15,
+          "absolute_bound": 465
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              12,
+              1
+            ],
+            [
+              14,
+              1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 795
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              8,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 12720
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              15,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 12720
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              2,
+              -225
+            ],
+            [
+              17,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13620
+        },
+        {
+          "op": "relu",
+          "source": 18,
+          "scale": 225,
+          "absolute_bound": 13620
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              17,
+              1
+            ],
+            [
+              19,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 26340
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              16,
+              1
+            ],
+            [
+              20,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 39060
+        },
+        {
+          "op": "relu",
+          "source": 21,
+          "scale": 225,
+          "absolute_bound": 39060
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              20,
+              1
+            ],
+            [
+              22,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 65400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              9,
+              -225
+            ],
+            [
+              17,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13620
+        },
+        {
+          "op": "relu",
+          "source": 24,
+          "scale": 225,
+          "absolute_bound": 13620
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              17,
+              1
+            ],
+            [
+              25,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 26340
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              16,
+              1
+            ],
+            [
+              26,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 39060
+        },
+        {
+          "op": "relu",
+          "source": 27,
+          "scale": 225,
+          "absolute_bound": 39060
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              26,
+              1
+            ],
+            [
+              28,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 65400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              23,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1046400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              29,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1046400
+        },
+        {
+          "op": "constant",
+          "value": 0,
+          "scale": 1,
+          "absolute_bound": 0
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              31,
+              1
+            ],
+            [
+              32,
+              -3375
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1046400
+        },
+        {
+          "op": "relu",
+          "source": 33,
+          "scale": 3375,
+          "absolute_bound": 1046400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              31,
+              1
+            ],
+            [
+              34,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2092800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              30,
+              1
+            ],
+            [
+              35,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3139200
+        },
+        {
+          "op": "relu",
+          "source": 36,
+          "scale": 3375,
+          "absolute_bound": 3139200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              35,
+              1
+            ],
+            [
+              37,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5232000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              38,
+              1
+            ]
+          ],
+          "scale": 3600,
+          "absolute_bound": 5232000
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              23,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1060728
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              29,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1060728
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1060728
+        },
+        {
+          "op": "relu",
+          "source": 42,
+          "scale": 3375,
+          "absolute_bound": 1060728
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              41,
+              1
+            ],
+            [
+              43,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2121456
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              40,
+              1
+            ],
+            [
+              44,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3182184
+        },
+        {
+          "op": "relu",
+          "source": 45,
+          "scale": 3375,
+          "absolute_bound": 3182184
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              44,
+              1
+            ],
+            [
+              46,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5303640
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              23,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1047516
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              29,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1047516
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              49,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1047516
+        },
+        {
+          "op": "relu",
+          "source": 50,
+          "scale": 3375,
+          "absolute_bound": 1047516
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              49,
+              1
+            ],
+            [
+              51,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2095032
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              48,
+              1
+            ],
+            [
+              52,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3142548
+        },
+        {
+          "op": "relu",
+          "source": 53,
+          "scale": 3375,
+          "absolute_bound": 3142548
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              52,
+              1
+            ],
+            [
+              54,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5237580
+        },
+        {
+          "op": "affine",
+          "bias": 2988,
+          "terms": [
+            [
+              47,
+              2
+            ],
+            [
+              55,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 131074608
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              23,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1060800
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              29,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1060800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              58,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1060800
+        },
+        {
+          "op": "relu",
+          "source": 59,
+          "scale": 3375,
+          "absolute_bound": 1060800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              58,
+              1
+            ],
+            [
+              60,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2121600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              57,
+              1
+            ],
+            [
+              61,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3182400
+        },
+        {
+          "op": "relu",
+          "source": 62,
+          "scale": 3375,
+          "absolute_bound": 3182400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              61,
+              1
+            ],
+            [
+              63,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5304000
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              23,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1047444
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              29,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1047444
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              66,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1047444
+        },
+        {
+          "op": "relu",
+          "source": 67,
+          "scale": 3375,
+          "absolute_bound": 1047444
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              66,
+              1
+            ],
+            [
+              68,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2094888
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              65,
+              1
+            ],
+            [
+              69,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3142332
+        },
+        {
+          "op": "relu",
+          "source": 70,
+          "scale": 3375,
+          "absolute_bound": 3142332
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              69,
+              1
+            ],
+            [
+              71,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5237220
+        },
+        {
+          "op": "affine",
+          "bias": -4788,
+          "terms": [
+            [
+              64,
+              2
+            ],
+            [
+              72,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 131068848
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              39,
+              25
+            ],
+            [
+              56,
+              -1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 261874608
+        },
+        {
+          "op": "relu",
+          "source": 74,
+          "scale": 90000,
+          "absolute_bound": 261874608
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              56,
+              1
+            ],
+            [
+              75,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 392949216
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              73,
+              -1
+            ],
+            [
+              76,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 524018064
+        },
+        {
+          "op": "relu",
+          "source": 77,
+          "scale": 90000,
+          "absolute_bound": 524018064
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              73,
+              1
+            ],
+            [
+              78,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 655086912
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              79,
+              1
+            ]
+          ],
+          "scale": 96000,
+          "absolute_bound": 655086912
+        },
+        {
+          "op": "affine",
+          "bias": 480,
+          "terms": [
+            [
+              8,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13200
+        },
+        {
+          "op": "affine",
+          "bias": 480,
+          "terms": [
+            [
+              15,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              2,
+              -225
+            ],
+            [
+              82,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 14100
+        },
+        {
+          "op": "relu",
+          "source": 83,
+          "scale": 225,
+          "absolute_bound": 14100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              82,
+              1
+            ],
+            [
+              84,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 27300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              81,
+              1
+            ],
+            [
+              85,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 40500
+        },
+        {
+          "op": "relu",
+          "source": 86,
+          "scale": 225,
+          "absolute_bound": 40500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              85,
+              1
+            ],
+            [
+              87,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 67800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              9,
+              -225
+            ],
+            [
+              82,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 14100
+        },
+        {
+          "op": "relu",
+          "source": 89,
+          "scale": 225,
+          "absolute_bound": 14100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              82,
+              1
+            ],
+            [
+              90,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 27300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              81,
+              1
+            ],
+            [
+              91,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 40500
+        },
+        {
+          "op": "relu",
+          "source": 92,
+          "scale": 225,
+          "absolute_bound": 40500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              91,
+              1
+            ],
+            [
+              93,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 67800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              88,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1084800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              94,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1084800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              96,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1084800
+        },
+        {
+          "op": "relu",
+          "source": 97,
+          "scale": 3375,
+          "absolute_bound": 1084800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              96,
+              1
+            ],
+            [
+              98,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2169600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              95,
+              1
+            ],
+            [
+              99,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3254400
+        },
+        {
+          "op": "relu",
+          "source": 100,
+          "scale": 3375,
+          "absolute_bound": 3254400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              99,
+              1
+            ],
+            [
+              101,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5424000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              102,
+              1
+            ]
+          ],
+          "scale": 3600,
+          "absolute_bound": 5424000
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              88,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099128
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              94,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099128
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              105,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099128
+        },
+        {
+          "op": "relu",
+          "source": 106,
+          "scale": 3375,
+          "absolute_bound": 1099128
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              105,
+              1
+            ],
+            [
+              107,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2198256
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              104,
+              1
+            ],
+            [
+              108,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3297384
+        },
+        {
+          "op": "relu",
+          "source": 109,
+          "scale": 3375,
+          "absolute_bound": 3297384
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              108,
+              1
+            ],
+            [
+              110,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5495640
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              88,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085916
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              94,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085916
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              113,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085916
+        },
+        {
+          "op": "relu",
+          "source": 114,
+          "scale": 3375,
+          "absolute_bound": 1085916
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              113,
+              1
+            ],
+            [
+              115,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2171832
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              112,
+              1
+            ],
+            [
+              116,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3257748
+        },
+        {
+          "op": "relu",
+          "source": 117,
+          "scale": 3375,
+          "absolute_bound": 3257748
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              116,
+              1
+            ],
+            [
+              118,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5429580
+        },
+        {
+          "op": "affine",
+          "bias": 2988,
+          "terms": [
+            [
+              111,
+              2
+            ],
+            [
+              119,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 135874608
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              88,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099200
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              94,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              122,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099200
+        },
+        {
+          "op": "relu",
+          "source": 123,
+          "scale": 3375,
+          "absolute_bound": 1099200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              122,
+              1
+            ],
+            [
+              124,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2198400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              121,
+              1
+            ],
+            [
+              125,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3297600
+        },
+        {
+          "op": "relu",
+          "source": 126,
+          "scale": 3375,
+          "absolute_bound": 3297600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              125,
+              1
+            ],
+            [
+              127,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5496000
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              88,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085844
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              94,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085844
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              130,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085844
+        },
+        {
+          "op": "relu",
+          "source": 131,
+          "scale": 3375,
+          "absolute_bound": 1085844
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              130,
+              1
+            ],
+            [
+              132,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2171688
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              129,
+              1
+            ],
+            [
+              133,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3257532
+        },
+        {
+          "op": "relu",
+          "source": 134,
+          "scale": 3375,
+          "absolute_bound": 3257532
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              133,
+              1
+            ],
+            [
+              135,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5429220
+        },
+        {
+          "op": "affine",
+          "bias": -4788,
+          "terms": [
+            [
+              128,
+              2
+            ],
+            [
+              136,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 135868848
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              103,
+              25
+            ],
+            [
+              120,
+              -1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 271474608
+        },
+        {
+          "op": "relu",
+          "source": 138,
+          "scale": 90000,
+          "absolute_bound": 271474608
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              120,
+              1
+            ],
+            [
+              139,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 407349216
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              137,
+              -1
+            ],
+            [
+              140,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 543218064
+        },
+        {
+          "op": "relu",
+          "source": 141,
+          "scale": 90000,
+          "absolute_bound": 543218064
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              137,
+              1
+            ],
+            [
+              142,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 679086912
+        },
+        {
+          "op": "affine",
+          "bias": -960,
+          "terms": [
+            [
+              8,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13680
+        },
+        {
+          "op": "affine",
+          "bias": -960,
+          "terms": [
+            [
+              15,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13680
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              2,
+              -225
+            ],
+            [
+              145,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 14580
+        },
+        {
+          "op": "relu",
+          "source": 146,
+          "scale": 225,
+          "absolute_bound": 14580
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              145,
+              1
+            ],
+            [
+              147,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 28260
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              144,
+              1
+            ],
+            [
+              148,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 41940
+        },
+        {
+          "op": "relu",
+          "source": 149,
+          "scale": 225,
+          "absolute_bound": 41940
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              148,
+              1
+            ],
+            [
+              150,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 70200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              9,
+              -225
+            ],
+            [
+              145,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 14580
+        },
+        {
+          "op": "relu",
+          "source": 152,
+          "scale": 225,
+          "absolute_bound": 14580
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              145,
+              1
+            ],
+            [
+              153,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 28260
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              144,
+              1
+            ],
+            [
+              154,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 41940
+        },
+        {
+          "op": "relu",
+          "source": 155,
+          "scale": 225,
+          "absolute_bound": 41940
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              154,
+              1
+            ],
+            [
+              156,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 70200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              151,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1123200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              157,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1123200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              159,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1123200
+        },
+        {
+          "op": "relu",
+          "source": 160,
+          "scale": 3375,
+          "absolute_bound": 1123200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              159,
+              1
+            ],
+            [
+              161,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2246400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              158,
+              1
+            ],
+            [
+              162,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3369600
+        },
+        {
+          "op": "relu",
+          "source": 163,
+          "scale": 3375,
+          "absolute_bound": 3369600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              162,
+              1
+            ],
+            [
+              164,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5616000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              165,
+              1
+            ]
+          ],
+          "scale": 3600,
+          "absolute_bound": 5616000
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              151,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137528
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              157,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137528
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              168,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137528
+        },
+        {
+          "op": "relu",
+          "source": 169,
+          "scale": 3375,
+          "absolute_bound": 1137528
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              168,
+              1
+            ],
+            [
+              170,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2275056
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              167,
+              1
+            ],
+            [
+              171,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3412584
+        },
+        {
+          "op": "relu",
+          "source": 172,
+          "scale": 3375,
+          "absolute_bound": 3412584
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              171,
+              1
+            ],
+            [
+              173,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5687640
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              151,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124316
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              157,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124316
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              176,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124316
+        },
+        {
+          "op": "relu",
+          "source": 177,
+          "scale": 3375,
+          "absolute_bound": 1124316
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              176,
+              1
+            ],
+            [
+              178,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2248632
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              175,
+              1
+            ],
+            [
+              179,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3372948
+        },
+        {
+          "op": "relu",
+          "source": 180,
+          "scale": 3375,
+          "absolute_bound": 3372948
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              179,
+              1
+            ],
+            [
+              181,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5621580
+        },
+        {
+          "op": "affine",
+          "bias": 2988,
+          "terms": [
+            [
+              174,
+              2
+            ],
+            [
+              182,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 140674608
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              151,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137600
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              157,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              185,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137600
+        },
+        {
+          "op": "relu",
+          "source": 186,
+          "scale": 3375,
+          "absolute_bound": 1137600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              185,
+              1
+            ],
+            [
+              187,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2275200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              184,
+              1
+            ],
+            [
+              188,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3412800
+        },
+        {
+          "op": "relu",
+          "source": 189,
+          "scale": 3375,
+          "absolute_bound": 3412800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              188,
+              1
+            ],
+            [
+              190,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5688000
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              151,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124244
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              157,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124244
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              193,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124244
+        },
+        {
+          "op": "relu",
+          "source": 194,
+          "scale": 3375,
+          "absolute_bound": 1124244
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              193,
+              1
+            ],
+            [
+              195,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2248488
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              192,
+              1
+            ],
+            [
+              196,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3372732
+        },
+        {
+          "op": "relu",
+          "source": 197,
+          "scale": 3375,
+          "absolute_bound": 3372732
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              196,
+              1
+            ],
+            [
+              198,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5621220
+        },
+        {
+          "op": "affine",
+          "bias": -4788,
+          "terms": [
+            [
+              191,
+              2
+            ],
+            [
+              199,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 140668848
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              166,
+              25
+            ],
+            [
+              183,
+              -1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 281074608
+        },
+        {
+          "op": "relu",
+          "source": 201,
+          "scale": 90000,
+          "absolute_bound": 281074608
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              183,
+              1
+            ],
+            [
+              202,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 421749216
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              200,
+              -1
+            ],
+            [
+              203,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 562418064
+        },
+        {
+          "op": "relu",
+          "source": 204,
+          "scale": 90000,
+          "absolute_bound": 562418064
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              200,
+              1
+            ],
+            [
+              205,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 703086912
+        },
+        {
+          "op": "affine",
+          "bias": 192000,
+          "terms": [
+            [
+              79,
+              1
+            ],
+            [
+              143,
+              1
+            ],
+            [
+              206,
+              1
+            ]
+          ],
+          "scale": 288000,
+          "absolute_bound": 2037452736
+        },
+        {
+          "op": "affine",
+          "bias": -480,
+          "terms": [
+            [
+              8,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13200
+        },
+        {
+          "op": "affine",
+          "bias": -480,
+          "terms": [
+            [
+              15,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              2,
+              -225
+            ],
+            [
+              209,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 14100
+        },
+        {
+          "op": "relu",
+          "source": 210,
+          "scale": 225,
+          "absolute_bound": 14100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              209,
+              1
+            ],
+            [
+              211,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 27300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              208,
+              1
+            ],
+            [
+              212,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 40500
+        },
+        {
+          "op": "relu",
+          "source": 213,
+          "scale": 225,
+          "absolute_bound": 40500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              212,
+              1
+            ],
+            [
+              214,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 67800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              9,
+              -225
+            ],
+            [
+              209,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 14100
+        },
+        {
+          "op": "relu",
+          "source": 216,
+          "scale": 225,
+          "absolute_bound": 14100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              209,
+              1
+            ],
+            [
+              217,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 27300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              208,
+              1
+            ],
+            [
+              218,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 40500
+        },
+        {
+          "op": "relu",
+          "source": 219,
+          "scale": 225,
+          "absolute_bound": 40500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              218,
+              1
+            ],
+            [
+              220,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 67800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              215,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1084800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              221,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1084800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              223,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1084800
+        },
+        {
+          "op": "relu",
+          "source": 224,
+          "scale": 3375,
+          "absolute_bound": 1084800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              223,
+              1
+            ],
+            [
+              225,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2169600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              222,
+              1
+            ],
+            [
+              226,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3254400
+        },
+        {
+          "op": "relu",
+          "source": 227,
+          "scale": 3375,
+          "absolute_bound": 3254400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              226,
+              1
+            ],
+            [
+              228,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5424000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              229,
+              1
+            ]
+          ],
+          "scale": 3600,
+          "absolute_bound": 5424000
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              215,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099128
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              221,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099128
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              232,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099128
+        },
+        {
+          "op": "relu",
+          "source": 233,
+          "scale": 3375,
+          "absolute_bound": 1099128
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              232,
+              1
+            ],
+            [
+              234,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2198256
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              231,
+              1
+            ],
+            [
+              235,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3297384
+        },
+        {
+          "op": "relu",
+          "source": 236,
+          "scale": 3375,
+          "absolute_bound": 3297384
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              235,
+              1
+            ],
+            [
+              237,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5495640
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              215,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085916
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              221,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085916
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              240,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085916
+        },
+        {
+          "op": "relu",
+          "source": 241,
+          "scale": 3375,
+          "absolute_bound": 1085916
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              240,
+              1
+            ],
+            [
+              242,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2171832
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              239,
+              1
+            ],
+            [
+              243,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3257748
+        },
+        {
+          "op": "relu",
+          "source": 244,
+          "scale": 3375,
+          "absolute_bound": 3257748
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              243,
+              1
+            ],
+            [
+              245,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5429580
+        },
+        {
+          "op": "affine",
+          "bias": 2988,
+          "terms": [
+            [
+              238,
+              2
+            ],
+            [
+              246,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 135874608
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              215,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099200
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              221,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              249,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1099200
+        },
+        {
+          "op": "relu",
+          "source": 250,
+          "scale": 3375,
+          "absolute_bound": 1099200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              249,
+              1
+            ],
+            [
+              251,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2198400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              248,
+              1
+            ],
+            [
+              252,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3297600
+        },
+        {
+          "op": "relu",
+          "source": 253,
+          "scale": 3375,
+          "absolute_bound": 3297600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              252,
+              1
+            ],
+            [
+              254,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5496000
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              215,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085844
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              221,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085844
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              257,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1085844
+        },
+        {
+          "op": "relu",
+          "source": 258,
+          "scale": 3375,
+          "absolute_bound": 1085844
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              257,
+              1
+            ],
+            [
+              259,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2171688
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              256,
+              1
+            ],
+            [
+              260,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3257532
+        },
+        {
+          "op": "relu",
+          "source": 261,
+          "scale": 3375,
+          "absolute_bound": 3257532
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              260,
+              1
+            ],
+            [
+              262,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5429220
+        },
+        {
+          "op": "affine",
+          "bias": -4788,
+          "terms": [
+            [
+              255,
+              2
+            ],
+            [
+              263,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 135868848
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              230,
+              25
+            ],
+            [
+              247,
+              -1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 271474608
+        },
+        {
+          "op": "relu",
+          "source": 265,
+          "scale": 90000,
+          "absolute_bound": 271474608
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              247,
+              1
+            ],
+            [
+              266,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 407349216
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              264,
+              -1
+            ],
+            [
+              267,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 543218064
+        },
+        {
+          "op": "relu",
+          "source": 268,
+          "scale": 90000,
+          "absolute_bound": 543218064
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              264,
+              1
+            ],
+            [
+              269,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 679086912
+        },
+        {
+          "op": "affine",
+          "bias": 960,
+          "terms": [
+            [
+              8,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13680
+        },
+        {
+          "op": "affine",
+          "bias": 960,
+          "terms": [
+            [
+              15,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13680
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              2,
+              -225
+            ],
+            [
+              272,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 14580
+        },
+        {
+          "op": "relu",
+          "source": 273,
+          "scale": 225,
+          "absolute_bound": 14580
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              272,
+              1
+            ],
+            [
+              274,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 28260
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              271,
+              1
+            ],
+            [
+              275,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 41940
+        },
+        {
+          "op": "relu",
+          "source": 276,
+          "scale": 225,
+          "absolute_bound": 41940
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              275,
+              1
+            ],
+            [
+              277,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 70200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              9,
+              -225
+            ],
+            [
+              272,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 14580
+        },
+        {
+          "op": "relu",
+          "source": 279,
+          "scale": 225,
+          "absolute_bound": 14580
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              272,
+              1
+            ],
+            [
+              280,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 28260
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              271,
+              1
+            ],
+            [
+              281,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 41940
+        },
+        {
+          "op": "relu",
+          "source": 282,
+          "scale": 225,
+          "absolute_bound": 41940
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              281,
+              1
+            ],
+            [
+              283,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 70200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              278,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1123200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              284,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1123200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              286,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1123200
+        },
+        {
+          "op": "relu",
+          "source": 287,
+          "scale": 3375,
+          "absolute_bound": 1123200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              286,
+              1
+            ],
+            [
+              288,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2246400
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              285,
+              1
+            ],
+            [
+              289,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3369600
+        },
+        {
+          "op": "relu",
+          "source": 290,
+          "scale": 3375,
+          "absolute_bound": 3369600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              289,
+              1
+            ],
+            [
+              291,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5616000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              292,
+              1
+            ]
+          ],
+          "scale": 3600,
+          "absolute_bound": 5616000
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              278,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137528
+        },
+        {
+          "op": "affine",
+          "bias": -14328,
+          "terms": [
+            [
+              284,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137528
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              295,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137528
+        },
+        {
+          "op": "relu",
+          "source": 296,
+          "scale": 3375,
+          "absolute_bound": 1137528
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              295,
+              1
+            ],
+            [
+              297,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2275056
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              294,
+              1
+            ],
+            [
+              298,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3412584
+        },
+        {
+          "op": "relu",
+          "source": 299,
+          "scale": 3375,
+          "absolute_bound": 3412584
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              298,
+              1
+            ],
+            [
+              300,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5687640
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              278,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124316
+        },
+        {
+          "op": "affine",
+          "bias": 1116,
+          "terms": [
+            [
+              284,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124316
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              303,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124316
+        },
+        {
+          "op": "relu",
+          "source": 304,
+          "scale": 3375,
+          "absolute_bound": 1124316
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              303,
+              1
+            ],
+            [
+              305,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2248632
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              302,
+              1
+            ],
+            [
+              306,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3372948
+        },
+        {
+          "op": "relu",
+          "source": 307,
+          "scale": 3375,
+          "absolute_bound": 3372948
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              306,
+              1
+            ],
+            [
+              308,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5621580
+        },
+        {
+          "op": "affine",
+          "bias": 2988,
+          "terms": [
+            [
+              301,
+              2
+            ],
+            [
+              309,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 140674608
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              278,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137600
+        },
+        {
+          "op": "affine",
+          "bias": 14400,
+          "terms": [
+            [
+              284,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              312,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1137600
+        },
+        {
+          "op": "relu",
+          "source": 313,
+          "scale": 3375,
+          "absolute_bound": 1137600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              312,
+              1
+            ],
+            [
+              314,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2275200
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              311,
+              1
+            ],
+            [
+              315,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3412800
+        },
+        {
+          "op": "relu",
+          "source": 316,
+          "scale": 3375,
+          "absolute_bound": 3412800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              315,
+              1
+            ],
+            [
+              317,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5688000
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              278,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124244
+        },
+        {
+          "op": "affine",
+          "bias": -1044,
+          "terms": [
+            [
+              284,
+              16
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124244
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              -3375
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 1124244
+        },
+        {
+          "op": "relu",
+          "source": 321,
+          "scale": 3375,
+          "absolute_bound": 1124244
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              320,
+              1
+            ],
+            [
+              322,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 2248488
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              319,
+              1
+            ],
+            [
+              323,
+              -1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 3372732
+        },
+        {
+          "op": "relu",
+          "source": 324,
+          "scale": 3375,
+          "absolute_bound": 3372732
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              323,
+              1
+            ],
+            [
+              325,
+              1
+            ]
+          ],
+          "scale": 3375,
+          "absolute_bound": 5621220
+        },
+        {
+          "op": "affine",
+          "bias": -4788,
+          "terms": [
+            [
+              318,
+              2
+            ],
+            [
+              326,
+              23
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 140668848
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              293,
+              25
+            ],
+            [
+              310,
+              -1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 281074608
+        },
+        {
+          "op": "relu",
+          "source": 328,
+          "scale": 90000,
+          "absolute_bound": 281074608
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              310,
+              1
+            ],
+            [
+              329,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 421749216
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              327,
+              -1
+            ],
+            [
+              330,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 562418064
+        },
+        {
+          "op": "relu",
+          "source": 331,
+          "scale": 90000,
+          "absolute_bound": 562418064
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              327,
+              1
+            ],
+            [
+              332,
+              1
+            ]
+          ],
+          "scale": 90000,
+          "absolute_bound": 703086912
+        },
+        {
+          "op": "affine",
+          "bias": -192000,
+          "terms": [
+            [
+              79,
+              1
+            ],
+            [
+              270,
+              1
+            ],
+            [
+              333,
+              1
+            ]
+          ],
+          "scale": 288000,
+          "absolute_bound": 2037452736
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              80,
+              3
+            ],
+            [
+              207,
+              -1
+            ]
+          ],
+          "scale": 288000,
+          "absolute_bound": 4002713472
+        },
+        {
+          "op": "relu",
+          "source": 335,
+          "scale": 288000,
+          "absolute_bound": 4002713472
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              207,
+              1
+            ],
+            [
+              336,
+              1
+            ]
+          ],
+          "scale": 288000,
+          "absolute_bound": 6040166208
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              334,
+              -1
+            ],
+            [
+              337,
+              1
+            ]
+          ],
+          "scale": 288000,
+          "absolute_bound": 8077618944
+        },
+        {
+          "op": "relu",
+          "source": 338,
+          "scale": 288000,
+          "absolute_bound": 8077618944
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              334,
+              1
+            ],
+            [
+              339,
+              1
+            ]
+          ],
+          "scale": 288000,
+          "absolute_bound": 10115071680
+        }
+      ],
+      "outputs": {
+        "value": 340,
+        "scores": [
+          [
+            0,
+            80
+          ],
+          [
+            1,
+            207
+          ],
+          [
+            -1,
+            334
+          ]
+        ]
+      },
+      "maximum_scale": 288000,
+      "maximum_absolute_bound": 10115071680,
+      "maximum_integer_coefficient": 3375,
+      "arithmetic": "Exact signed i64 on the declared lattice; no division or rounding in forward execution."
+    },
+    "after_reset": {
+      "input_scale": 15,
+      "input_abs_bound": 135,
+      "input_order": [
+        "alpha",
+        "beta"
+      ],
+      "input_constraint": "alpha_int <= beta_int",
+      "nodes": [
+        {
+          "op": "input",
+          "input": 0,
+          "scale": 15,
+          "absolute_bound": 135
+        },
+        {
+          "op": "input",
+          "input": 1,
+          "scale": 15,
+          "absolute_bound": 135
+        },
+        {
+          "op": "constant",
+          "value": -4,
+          "scale": 1,
+          "absolute_bound": 4
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              -15
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 195
+        },
+        {
+          "op": "relu",
+          "source": 3,
+          "scale": 15,
+          "absolute_bound": 195
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              -1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 330
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              -1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 465
+        },
+        {
+          "op": "relu",
+          "source": 6,
+          "scale": 15,
+          "absolute_bound": 465
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 795
+        },
+        {
+          "op": "constant",
+          "value": 4,
+          "scale": 1,
+          "absolute_bound": 4
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              1,
+              1
+            ],
+            [
+              9,
+              -15
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 195
+        },
+        {
+          "op": "relu",
+          "source": 10,
+          "scale": 15,
+          "absolute_bound": 195
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              1,
+              1
+            ],
+            [
+              11,
+              -1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 330
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              0,
+              1
+            ],
+            [
+              12,
+              -1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 465
+        },
+        {
+          "op": "relu",
+          "source": 13,
+          "scale": 15,
+          "absolute_bound": 465
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              12,
+              1
+            ],
+            [
+              14,
+              1
+            ]
+          ],
+          "scale": 15,
+          "absolute_bound": 795
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              8,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 12720
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              15,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 12720
+        },
+        {
+          "op": "constant",
+          "value": 0,
+          "scale": 1,
+          "absolute_bound": 0
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              17,
+              1
+            ],
+            [
+              18,
+              -225
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 12720
+        },
+        {
+          "op": "relu",
+          "source": 19,
+          "scale": 225,
+          "absolute_bound": 12720
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              17,
+              1
+            ],
+            [
+              20,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 25440
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              16,
+              1
+            ],
+            [
+              21,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 38160
+        },
+        {
+          "op": "relu",
+          "source": 22,
+          "scale": 225,
+          "absolute_bound": 38160
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              21,
+              1
+            ],
+            [
+              23,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 63600
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              24,
+              1
+            ]
+          ],
+          "scale": 240,
+          "absolute_bound": 63600
+        },
+        {
+          "op": "affine",
+          "bias": -4776,
+          "terms": [
+            [
+              8,
+              80
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 68376
+        },
+        {
+          "op": "affine",
+          "bias": -4776,
+          "terms": [
+            [
+              15,
+              80
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 68376
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              18,
+              -1125
+            ],
+            [
+              27,
+              1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 68376
+        },
+        {
+          "op": "relu",
+          "source": 28,
+          "scale": 1125,
+          "absolute_bound": 68376
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              27,
+              1
+            ],
+            [
+              29,
+              -1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 136752
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              26,
+              1
+            ],
+            [
+              30,
+              -1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 205128
+        },
+        {
+          "op": "relu",
+          "source": 31,
+          "scale": 1125,
+          "absolute_bound": 205128
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              30,
+              1
+            ],
+            [
+              32,
+              1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 341880
+        },
+        {
+          "op": "affine",
+          "bias": 372,
+          "terms": [
+            [
+              8,
+              80
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 63972
+        },
+        {
+          "op": "affine",
+          "bias": 372,
+          "terms": [
+            [
+              15,
+              80
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 63972
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              18,
+              -1125
+            ],
+            [
+              35,
+              1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 63972
+        },
+        {
+          "op": "relu",
+          "source": 36,
+          "scale": 1125,
+          "absolute_bound": 63972
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              35,
+              1
+            ],
+            [
+              37,
+              -1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 127944
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              1
+            ],
+            [
+              38,
+              -1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 191916
+        },
+        {
+          "op": "relu",
+          "source": 39,
+          "scale": 1125,
+          "absolute_bound": 191916
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              38,
+              1
+            ],
+            [
+              40,
+              1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 319860
+        },
+        {
+          "op": "affine",
+          "bias": 996,
+          "terms": [
+            [
+              33,
+              2
+            ],
+            [
+              41,
+              23
+            ]
+          ],
+          "scale": 30000,
+          "absolute_bound": 8041536
+        },
+        {
+          "op": "affine",
+          "bias": 960,
+          "terms": [
+            [
+              8,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13680
+        },
+        {
+          "op": "affine",
+          "bias": 960,
+          "terms": [
+            [
+              15,
+              16
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13680
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              18,
+              -225
+            ],
+            [
+              44,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 13680
+        },
+        {
+          "op": "relu",
+          "source": 45,
+          "scale": 225,
+          "absolute_bound": 13680
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              44,
+              1
+            ],
+            [
+              46,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 27360
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              43,
+              1
+            ],
+            [
+              47,
+              -1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 41040
+        },
+        {
+          "op": "relu",
+          "source": 48,
+          "scale": 225,
+          "absolute_bound": 41040
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              47,
+              1
+            ],
+            [
+              49,
+              1
+            ]
+          ],
+          "scale": 225,
+          "absolute_bound": 68400
+        },
+        {
+          "op": "affine",
+          "bias": -348,
+          "terms": [
+            [
+              8,
+              80
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 63948
+        },
+        {
+          "op": "affine",
+          "bias": -348,
+          "terms": [
+            [
+              15,
+              80
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 63948
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              18,
+              -1125
+            ],
+            [
+              52,
+              1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 63948
+        },
+        {
+          "op": "relu",
+          "source": 53,
+          "scale": 1125,
+          "absolute_bound": 63948
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              52,
+              1
+            ],
+            [
+              54,
+              -1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 127896
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              51,
+              1
+            ],
+            [
+              55,
+              -1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 191844
+        },
+        {
+          "op": "relu",
+          "source": 56,
+          "scale": 1125,
+          "absolute_bound": 191844
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              55,
+              1
+            ],
+            [
+              57,
+              1
+            ]
+          ],
+          "scale": 1125,
+          "absolute_bound": 319740
+        },
+        {
+          "op": "affine",
+          "bias": -1596,
+          "terms": [
+            [
+              50,
+              10
+            ],
+            [
+              58,
+              23
+            ]
+          ],
+          "scale": 30000,
+          "absolute_bound": 8039616
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              25,
+              125
+            ],
+            [
+              42,
+              -1
+            ]
+          ],
+          "scale": 30000,
+          "absolute_bound": 15991536
+        },
+        {
+          "op": "relu",
+          "source": 60,
+          "scale": 30000,
+          "absolute_bound": 15991536
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              42,
+              1
+            ],
+            [
+              61,
+              1
+            ]
+          ],
+          "scale": 30000,
+          "absolute_bound": 24033072
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              59,
+              -1
+            ],
+            [
+              62,
+              1
+            ]
+          ],
+          "scale": 30000,
+          "absolute_bound": 32072688
+        },
+        {
+          "op": "relu",
+          "source": 63,
+          "scale": 30000,
+          "absolute_bound": 32072688
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              59,
+              1
+            ],
+            [
+              64,
+              1
+            ]
+          ],
+          "scale": 30000,
+          "absolute_bound": 40112304
+        }
+      ],
+      "outputs": {
+        "value": 65,
+        "scores": [
+          [
+            0,
+            25
+          ],
+          [
+            1,
+            42
+          ],
+          [
+            -1,
+            59
+          ]
+        ]
+      },
+      "maximum_scale": 30000,
+      "maximum_absolute_bound": 40112304,
+      "maximum_integer_coefficient": 1125,
+      "arithmetic": "Exact signed i64 on the declared lattice; no division or rounding in forward execution."
+    },
+    "four_slot_two_right_simplified": {
+      "input_scale": 15,
+      "input_abs_bound": 135,
+      "input_order": [
+        "alpha",
+        "beta"
+      ],
+      "input_constraint": "alpha_int <= beta_int",
+      "nodes": [
+        {
+          "op": "input",
+          "input": 0,
+          "scale": 15,
+          "absolute_bound": 135
+        },
+        {
+          "op": "input",
+          "input": 1,
+          "scale": 15,
+          "absolute_bound": 135
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              0,
+              4096
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 552960
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              1,
+              4096
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 552960
+        },
+        {
+          "op": "constant",
+          "value": -4,
+          "scale": 1,
+          "absolute_bound": 4
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              -50625
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 755460
+        },
+        {
+          "op": "relu",
+          "source": 5,
+          "scale": 50625,
+          "absolute_bound": 755460
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              3,
+              1
+            ],
+            [
+              6,
+              -1
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 1308420
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              -1
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 1861380
+        },
+        {
+          "op": "relu",
+          "source": 8,
+          "scale": 50625,
+          "absolute_bound": 1861380
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              7,
+              1
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 3169800
+        },
+        {
+          "op": "constant",
+          "value": 4,
+          "scale": 1,
+          "absolute_bound": 4
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              3,
+              1
+            ],
+            [
+              11,
+              -50625
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 755460
+        },
+        {
+          "op": "relu",
+          "source": 12,
+          "scale": 50625,
+          "absolute_bound": 755460
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              3,
+              1
+            ],
+            [
+              13,
+              -1
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 1308420
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              2,
+              1
+            ],
+            [
+              14,
+              -1
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 1861380
+        },
+        {
+          "op": "relu",
+          "source": 15,
+          "scale": 50625,
+          "absolute_bound": 1861380
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              14,
+              1
+            ],
+            [
+              16,
+              1
+            ]
+          ],
+          "scale": 50625,
+          "absolute_bound": 3169800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              10,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 50716800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              17,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 50716800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              4,
+              -759375
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 53754300
+        },
+        {
+          "op": "relu",
+          "source": 20,
+          "scale": 759375,
+          "absolute_bound": 53754300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              19,
+              1
+            ],
+            [
+              21,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 104471100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              18,
+              1
+            ],
+            [
+              22,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 155187900
+        },
+        {
+          "op": "relu",
+          "source": 23,
+          "scale": 759375,
+          "absolute_bound": 155187900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              22,
+              1
+            ],
+            [
+              24,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 259659000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              11,
+              -759375
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 53754300
+        },
+        {
+          "op": "relu",
+          "source": 26,
+          "scale": 759375,
+          "absolute_bound": 53754300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              19,
+              1
+            ],
+            [
+              27,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 104471100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              18,
+              1
+            ],
+            [
+              28,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 155187900
+        },
+        {
+          "op": "relu",
+          "source": 29,
+          "scale": 759375,
+          "absolute_bound": 155187900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              28,
+              1
+            ],
+            [
+              30,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 259659000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              25,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4154544000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              31,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4154544000
+        },
+        {
+          "op": "constant",
+          "value": 0,
+          "scale": 1,
+          "absolute_bound": 0
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              33,
+              1
+            ],
+            [
+              34,
+              -11390625
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4154544000
+        },
+        {
+          "op": "relu",
+          "source": 35,
+          "scale": 11390625,
+          "absolute_bound": 4154544000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              33,
+              1
+            ],
+            [
+              36,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8309088000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              32,
+              1
+            ],
+            [
+              37,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12463632000
+        },
+        {
+          "op": "relu",
+          "source": 38,
+          "scale": 11390625,
+          "absolute_bound": 12463632000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              37,
+              1
+            ],
+            [
+              39,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 20772720000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              40,
+              1
+            ]
+          ],
+          "scale": 12150000,
+          "absolute_bound": 20772720000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              25,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4202901000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              31,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4202901000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              43,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4202901000
+        },
+        {
+          "op": "relu",
+          "source": 44,
+          "scale": 11390625,
+          "absolute_bound": 4202901000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              43,
+              1
+            ],
+            [
+              45,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8405802000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              42,
+              1
+            ],
+            [
+              46,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12608703000
+        },
+        {
+          "op": "relu",
+          "source": 47,
+          "scale": 11390625,
+          "absolute_bound": 12608703000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              46,
+              1
+            ],
+            [
+              48,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21014505000
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              25,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4158310500
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              31,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4158310500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              51,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4158310500
+        },
+        {
+          "op": "relu",
+          "source": 52,
+          "scale": 11390625,
+          "absolute_bound": 4158310500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              51,
+              1
+            ],
+            [
+              53,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8316621000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              50,
+              1
+            ],
+            [
+              54,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12474931500
+        },
+        {
+          "op": "relu",
+          "source": 55,
+          "scale": 11390625,
+          "absolute_bound": 12474931500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              54,
+              1
+            ],
+            [
+              56,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 20791552500
+        },
+        {
+          "op": "affine",
+          "bias": 10084500,
+          "terms": [
+            [
+              49,
+              2
+            ],
+            [
+              57,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 520244802000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              25,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4203144000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              31,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4203144000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              60,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4203144000
+        },
+        {
+          "op": "relu",
+          "source": 61,
+          "scale": 11390625,
+          "absolute_bound": 4203144000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              60,
+              1
+            ],
+            [
+              62,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8406288000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              59,
+              1
+            ],
+            [
+              63,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12609432000
+        },
+        {
+          "op": "relu",
+          "source": 64,
+          "scale": 11390625,
+          "absolute_bound": 12609432000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              63,
+              1
+            ],
+            [
+              65,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21015720000
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              25,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4158067500
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              31,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4158067500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              68,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4158067500
+        },
+        {
+          "op": "relu",
+          "source": 69,
+          "scale": 11390625,
+          "absolute_bound": 4158067500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              68,
+              1
+            ],
+            [
+              70,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8316135000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              67,
+              1
+            ],
+            [
+              71,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12474202500
+        },
+        {
+          "op": "relu",
+          "source": 72,
+          "scale": 11390625,
+          "absolute_bound": 12474202500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              71,
+              1
+            ],
+            [
+              73,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 20790337500
+        },
+        {
+          "op": "affine",
+          "bias": -16159500,
+          "terms": [
+            [
+              66,
+              2
+            ],
+            [
+              74,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 520225362000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              41,
+              25
+            ],
+            [
+              58,
+              -1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1039562802000
+        },
+        {
+          "op": "relu",
+          "source": 76,
+          "scale": 303750000,
+          "absolute_bound": 1039562802000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              58,
+              1
+            ],
+            [
+              77,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1559807604000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              75,
+              -1
+            ],
+            [
+              78,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2080032966000
+        },
+        {
+          "op": "relu",
+          "source": 79,
+          "scale": 303750000,
+          "absolute_bound": 2080032966000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              75,
+              1
+            ],
+            [
+              80,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2600258328000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              81,
+              1
+            ]
+          ],
+          "scale": 324000000,
+          "absolute_bound": 2600258328000
+        },
+        {
+          "op": "affine",
+          "bias": 1620000,
+          "terms": [
+            [
+              10,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 52336800
+        },
+        {
+          "op": "affine",
+          "bias": 1620000,
+          "terms": [
+            [
+              17,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 52336800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              4,
+              -759375
+            ],
+            [
+              84,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 55374300
+        },
+        {
+          "op": "relu",
+          "source": 85,
+          "scale": 759375,
+          "absolute_bound": 55374300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              84,
+              1
+            ],
+            [
+              86,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 107711100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              83,
+              1
+            ],
+            [
+              87,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 160047900
+        },
+        {
+          "op": "relu",
+          "source": 88,
+          "scale": 759375,
+          "absolute_bound": 160047900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              87,
+              1
+            ],
+            [
+              89,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 267759000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              11,
+              -759375
+            ],
+            [
+              84,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 55374300
+        },
+        {
+          "op": "relu",
+          "source": 91,
+          "scale": 759375,
+          "absolute_bound": 55374300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              84,
+              1
+            ],
+            [
+              92,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 107711100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              83,
+              1
+            ],
+            [
+              93,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 160047900
+        },
+        {
+          "op": "relu",
+          "source": 94,
+          "scale": 759375,
+          "absolute_bound": 160047900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              93,
+              1
+            ],
+            [
+              95,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 267759000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              90,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4284144000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              96,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4284144000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              98,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4284144000
+        },
+        {
+          "op": "relu",
+          "source": 99,
+          "scale": 11390625,
+          "absolute_bound": 4284144000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              98,
+              1
+            ],
+            [
+              100,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8568288000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              97,
+              1
+            ],
+            [
+              101,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12852432000
+        },
+        {
+          "op": "relu",
+          "source": 102,
+          "scale": 11390625,
+          "absolute_bound": 12852432000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              101,
+              1
+            ],
+            [
+              103,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21420720000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              104,
+              1
+            ]
+          ],
+          "scale": 12150000,
+          "absolute_bound": 21420720000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              90,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332501000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              96,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332501000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              107,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332501000
+        },
+        {
+          "op": "relu",
+          "source": 108,
+          "scale": 11390625,
+          "absolute_bound": 4332501000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              107,
+              1
+            ],
+            [
+              109,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8665002000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              106,
+              1
+            ],
+            [
+              110,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12997503000
+        },
+        {
+          "op": "relu",
+          "source": 111,
+          "scale": 11390625,
+          "absolute_bound": 12997503000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              110,
+              1
+            ],
+            [
+              112,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21662505000
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              90,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287910500
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              96,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287910500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              115,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287910500
+        },
+        {
+          "op": "relu",
+          "source": 116,
+          "scale": 11390625,
+          "absolute_bound": 4287910500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              115,
+              1
+            ],
+            [
+              117,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8575821000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              114,
+              1
+            ],
+            [
+              118,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12863731500
+        },
+        {
+          "op": "relu",
+          "source": 119,
+          "scale": 11390625,
+          "absolute_bound": 12863731500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              118,
+              1
+            ],
+            [
+              120,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21439552500
+        },
+        {
+          "op": "affine",
+          "bias": 10084500,
+          "terms": [
+            [
+              113,
+              2
+            ],
+            [
+              121,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 536444802000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              90,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332744000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              96,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              124,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332744000
+        },
+        {
+          "op": "relu",
+          "source": 125,
+          "scale": 11390625,
+          "absolute_bound": 4332744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              124,
+              1
+            ],
+            [
+              126,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8665488000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              123,
+              1
+            ],
+            [
+              127,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12998232000
+        },
+        {
+          "op": "relu",
+          "source": 128,
+          "scale": 11390625,
+          "absolute_bound": 12998232000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              127,
+              1
+            ],
+            [
+              129,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21663720000
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              90,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287667500
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              96,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287667500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              132,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287667500
+        },
+        {
+          "op": "relu",
+          "source": 133,
+          "scale": 11390625,
+          "absolute_bound": 4287667500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              132,
+              1
+            ],
+            [
+              134,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8575335000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              131,
+              1
+            ],
+            [
+              135,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12863002500
+        },
+        {
+          "op": "relu",
+          "source": 136,
+          "scale": 11390625,
+          "absolute_bound": 12863002500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              135,
+              1
+            ],
+            [
+              137,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21438337500
+        },
+        {
+          "op": "affine",
+          "bias": -16159500,
+          "terms": [
+            [
+              130,
+              2
+            ],
+            [
+              138,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 536425362000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              105,
+              25
+            ],
+            [
+              122,
+              -1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1071962802000
+        },
+        {
+          "op": "relu",
+          "source": 140,
+          "scale": 303750000,
+          "absolute_bound": 1071962802000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              122,
+              1
+            ],
+            [
+              141,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1608407604000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              139,
+              -1
+            ],
+            [
+              142,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2144832966000
+        },
+        {
+          "op": "relu",
+          "source": 143,
+          "scale": 303750000,
+          "absolute_bound": 2144832966000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              139,
+              1
+            ],
+            [
+              144,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2681258328000
+        },
+        {
+          "op": "affine",
+          "bias": -3240000,
+          "terms": [
+            [
+              10,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 53956800
+        },
+        {
+          "op": "affine",
+          "bias": -3240000,
+          "terms": [
+            [
+              17,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 53956800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              4,
+              -759375
+            ],
+            [
+              147,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 56994300
+        },
+        {
+          "op": "relu",
+          "source": 148,
+          "scale": 759375,
+          "absolute_bound": 56994300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              147,
+              1
+            ],
+            [
+              149,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 110951100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              146,
+              1
+            ],
+            [
+              150,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 164907900
+        },
+        {
+          "op": "relu",
+          "source": 151,
+          "scale": 759375,
+          "absolute_bound": 164907900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              150,
+              1
+            ],
+            [
+              152,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 275859000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              11,
+              -759375
+            ],
+            [
+              147,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 56994300
+        },
+        {
+          "op": "relu",
+          "source": 154,
+          "scale": 759375,
+          "absolute_bound": 56994300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              147,
+              1
+            ],
+            [
+              155,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 110951100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              146,
+              1
+            ],
+            [
+              156,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 164907900
+        },
+        {
+          "op": "relu",
+          "source": 157,
+          "scale": 759375,
+          "absolute_bound": 164907900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              156,
+              1
+            ],
+            [
+              158,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 275859000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              153,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4413744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              159,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4413744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              161,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4413744000
+        },
+        {
+          "op": "relu",
+          "source": 162,
+          "scale": 11390625,
+          "absolute_bound": 4413744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              161,
+              1
+            ],
+            [
+              163,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8827488000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              160,
+              1
+            ],
+            [
+              164,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13241232000
+        },
+        {
+          "op": "relu",
+          "source": 165,
+          "scale": 11390625,
+          "absolute_bound": 13241232000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              164,
+              1
+            ],
+            [
+              166,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22068720000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              167,
+              1
+            ]
+          ],
+          "scale": 12150000,
+          "absolute_bound": 22068720000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              153,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462101000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              159,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462101000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              170,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462101000
+        },
+        {
+          "op": "relu",
+          "source": 171,
+          "scale": 11390625,
+          "absolute_bound": 4462101000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              170,
+              1
+            ],
+            [
+              172,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8924202000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              169,
+              1
+            ],
+            [
+              173,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13386303000
+        },
+        {
+          "op": "relu",
+          "source": 174,
+          "scale": 11390625,
+          "absolute_bound": 13386303000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              173,
+              1
+            ],
+            [
+              175,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22310505000
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              153,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417510500
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              159,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417510500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              178,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417510500
+        },
+        {
+          "op": "relu",
+          "source": 179,
+          "scale": 11390625,
+          "absolute_bound": 4417510500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              178,
+              1
+            ],
+            [
+              180,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8835021000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              177,
+              1
+            ],
+            [
+              181,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13252531500
+        },
+        {
+          "op": "relu",
+          "source": 182,
+          "scale": 11390625,
+          "absolute_bound": 13252531500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              181,
+              1
+            ],
+            [
+              183,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22087552500
+        },
+        {
+          "op": "affine",
+          "bias": 10084500,
+          "terms": [
+            [
+              176,
+              2
+            ],
+            [
+              184,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 552644802000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              153,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462344000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              159,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462344000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              187,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462344000
+        },
+        {
+          "op": "relu",
+          "source": 188,
+          "scale": 11390625,
+          "absolute_bound": 4462344000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              187,
+              1
+            ],
+            [
+              189,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8924688000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              186,
+              1
+            ],
+            [
+              190,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13387032000
+        },
+        {
+          "op": "relu",
+          "source": 191,
+          "scale": 11390625,
+          "absolute_bound": 13387032000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              190,
+              1
+            ],
+            [
+              192,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22311720000
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              153,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417267500
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              159,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417267500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              195,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417267500
+        },
+        {
+          "op": "relu",
+          "source": 196,
+          "scale": 11390625,
+          "absolute_bound": 4417267500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              195,
+              1
+            ],
+            [
+              197,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8834535000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              194,
+              1
+            ],
+            [
+              198,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13251802500
+        },
+        {
+          "op": "relu",
+          "source": 199,
+          "scale": 11390625,
+          "absolute_bound": 13251802500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              198,
+              1
+            ],
+            [
+              200,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22086337500
+        },
+        {
+          "op": "affine",
+          "bias": -16159500,
+          "terms": [
+            [
+              193,
+              2
+            ],
+            [
+              201,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 552625362000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              168,
+              25
+            ],
+            [
+              185,
+              -1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1104362802000
+        },
+        {
+          "op": "relu",
+          "source": 203,
+          "scale": 303750000,
+          "absolute_bound": 1104362802000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              185,
+              1
+            ],
+            [
+              204,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1657007604000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              202,
+              -1
+            ],
+            [
+              205,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2209632966000
+        },
+        {
+          "op": "relu",
+          "source": 206,
+          "scale": 303750000,
+          "absolute_bound": 2209632966000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              202,
+              1
+            ],
+            [
+              207,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2762258328000
+        },
+        {
+          "op": "affine",
+          "bias": 648000000,
+          "terms": [
+            [
+              81,
+              1
+            ],
+            [
+              145,
+              1
+            ],
+            [
+              208,
+              1
+            ]
+          ],
+          "scale": 972000000,
+          "absolute_bound": 8044422984000
+        },
+        {
+          "op": "affine",
+          "bias": -1620000,
+          "terms": [
+            [
+              10,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 52336800
+        },
+        {
+          "op": "affine",
+          "bias": -1620000,
+          "terms": [
+            [
+              17,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 52336800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              4,
+              -759375
+            ],
+            [
+              211,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 55374300
+        },
+        {
+          "op": "relu",
+          "source": 212,
+          "scale": 759375,
+          "absolute_bound": 55374300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              211,
+              1
+            ],
+            [
+              213,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 107711100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              210,
+              1
+            ],
+            [
+              214,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 160047900
+        },
+        {
+          "op": "relu",
+          "source": 215,
+          "scale": 759375,
+          "absolute_bound": 160047900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              214,
+              1
+            ],
+            [
+              216,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 267759000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              11,
+              -759375
+            ],
+            [
+              211,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 55374300
+        },
+        {
+          "op": "relu",
+          "source": 218,
+          "scale": 759375,
+          "absolute_bound": 55374300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              211,
+              1
+            ],
+            [
+              219,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 107711100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              210,
+              1
+            ],
+            [
+              220,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 160047900
+        },
+        {
+          "op": "relu",
+          "source": 221,
+          "scale": 759375,
+          "absolute_bound": 160047900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              220,
+              1
+            ],
+            [
+              222,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 267759000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              217,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4284144000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              223,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4284144000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              225,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4284144000
+        },
+        {
+          "op": "relu",
+          "source": 226,
+          "scale": 11390625,
+          "absolute_bound": 4284144000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              225,
+              1
+            ],
+            [
+              227,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8568288000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              224,
+              1
+            ],
+            [
+              228,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12852432000
+        },
+        {
+          "op": "relu",
+          "source": 229,
+          "scale": 11390625,
+          "absolute_bound": 12852432000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              228,
+              1
+            ],
+            [
+              230,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21420720000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              231,
+              1
+            ]
+          ],
+          "scale": 12150000,
+          "absolute_bound": 21420720000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              217,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332501000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              223,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332501000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              234,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332501000
+        },
+        {
+          "op": "relu",
+          "source": 235,
+          "scale": 11390625,
+          "absolute_bound": 4332501000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              234,
+              1
+            ],
+            [
+              236,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8665002000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              233,
+              1
+            ],
+            [
+              237,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12997503000
+        },
+        {
+          "op": "relu",
+          "source": 238,
+          "scale": 11390625,
+          "absolute_bound": 12997503000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              237,
+              1
+            ],
+            [
+              239,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21662505000
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              217,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287910500
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              223,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287910500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              242,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287910500
+        },
+        {
+          "op": "relu",
+          "source": 243,
+          "scale": 11390625,
+          "absolute_bound": 4287910500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              242,
+              1
+            ],
+            [
+              244,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8575821000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              241,
+              1
+            ],
+            [
+              245,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12863731500
+        },
+        {
+          "op": "relu",
+          "source": 246,
+          "scale": 11390625,
+          "absolute_bound": 12863731500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              245,
+              1
+            ],
+            [
+              247,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21439552500
+        },
+        {
+          "op": "affine",
+          "bias": 10084500,
+          "terms": [
+            [
+              240,
+              2
+            ],
+            [
+              248,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 536444802000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              217,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332744000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              223,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              251,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4332744000
+        },
+        {
+          "op": "relu",
+          "source": 252,
+          "scale": 11390625,
+          "absolute_bound": 4332744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              251,
+              1
+            ],
+            [
+              253,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8665488000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              250,
+              1
+            ],
+            [
+              254,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12998232000
+        },
+        {
+          "op": "relu",
+          "source": 255,
+          "scale": 11390625,
+          "absolute_bound": 12998232000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              254,
+              1
+            ],
+            [
+              256,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21663720000
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              217,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287667500
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              223,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287667500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              259,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4287667500
+        },
+        {
+          "op": "relu",
+          "source": 260,
+          "scale": 11390625,
+          "absolute_bound": 4287667500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              259,
+              1
+            ],
+            [
+              261,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8575335000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              258,
+              1
+            ],
+            [
+              262,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 12863002500
+        },
+        {
+          "op": "relu",
+          "source": 263,
+          "scale": 11390625,
+          "absolute_bound": 12863002500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              262,
+              1
+            ],
+            [
+              264,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 21438337500
+        },
+        {
+          "op": "affine",
+          "bias": -16159500,
+          "terms": [
+            [
+              257,
+              2
+            ],
+            [
+              265,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 536425362000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              232,
+              25
+            ],
+            [
+              249,
+              -1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1071962802000
+        },
+        {
+          "op": "relu",
+          "source": 267,
+          "scale": 303750000,
+          "absolute_bound": 1071962802000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              249,
+              1
+            ],
+            [
+              268,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1608407604000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              266,
+              -1
+            ],
+            [
+              269,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2144832966000
+        },
+        {
+          "op": "relu",
+          "source": 270,
+          "scale": 303750000,
+          "absolute_bound": 2144832966000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              266,
+              1
+            ],
+            [
+              271,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2681258328000
+        },
+        {
+          "op": "affine",
+          "bias": 3240000,
+          "terms": [
+            [
+              10,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 53956800
+        },
+        {
+          "op": "affine",
+          "bias": 3240000,
+          "terms": [
+            [
+              17,
+              16
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 53956800
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              4,
+              -759375
+            ],
+            [
+              274,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 56994300
+        },
+        {
+          "op": "relu",
+          "source": 275,
+          "scale": 759375,
+          "absolute_bound": 56994300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              274,
+              1
+            ],
+            [
+              276,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 110951100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              273,
+              1
+            ],
+            [
+              277,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 164907900
+        },
+        {
+          "op": "relu",
+          "source": 278,
+          "scale": 759375,
+          "absolute_bound": 164907900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              277,
+              1
+            ],
+            [
+              279,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 275859000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              11,
+              -759375
+            ],
+            [
+              274,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 56994300
+        },
+        {
+          "op": "relu",
+          "source": 281,
+          "scale": 759375,
+          "absolute_bound": 56994300
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              274,
+              1
+            ],
+            [
+              282,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 110951100
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              273,
+              1
+            ],
+            [
+              283,
+              -1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 164907900
+        },
+        {
+          "op": "relu",
+          "source": 284,
+          "scale": 759375,
+          "absolute_bound": 164907900
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              283,
+              1
+            ],
+            [
+              285,
+              1
+            ]
+          ],
+          "scale": 759375,
+          "absolute_bound": 275859000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              280,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4413744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              286,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4413744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              288,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4413744000
+        },
+        {
+          "op": "relu",
+          "source": 289,
+          "scale": 11390625,
+          "absolute_bound": 4413744000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              288,
+              1
+            ],
+            [
+              290,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8827488000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              287,
+              1
+            ],
+            [
+              291,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13241232000
+        },
+        {
+          "op": "relu",
+          "source": 292,
+          "scale": 11390625,
+          "absolute_bound": 13241232000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              291,
+              1
+            ],
+            [
+              293,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22068720000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              294,
+              1
+            ]
+          ],
+          "scale": 12150000,
+          "absolute_bound": 22068720000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              280,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462101000
+        },
+        {
+          "op": "affine",
+          "bias": -48357000,
+          "terms": [
+            [
+              286,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462101000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              297,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462101000
+        },
+        {
+          "op": "relu",
+          "source": 298,
+          "scale": 11390625,
+          "absolute_bound": 4462101000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              297,
+              1
+            ],
+            [
+              299,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8924202000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              296,
+              1
+            ],
+            [
+              300,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13386303000
+        },
+        {
+          "op": "relu",
+          "source": 301,
+          "scale": 11390625,
+          "absolute_bound": 13386303000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              300,
+              1
+            ],
+            [
+              302,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22310505000
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              280,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417510500
+        },
+        {
+          "op": "affine",
+          "bias": 3766500,
+          "terms": [
+            [
+              286,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417510500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              305,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417510500
+        },
+        {
+          "op": "relu",
+          "source": 306,
+          "scale": 11390625,
+          "absolute_bound": 4417510500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              305,
+              1
+            ],
+            [
+              307,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8835021000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              304,
+              1
+            ],
+            [
+              308,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13252531500
+        },
+        {
+          "op": "relu",
+          "source": 309,
+          "scale": 11390625,
+          "absolute_bound": 13252531500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              308,
+              1
+            ],
+            [
+              310,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22087552500
+        },
+        {
+          "op": "affine",
+          "bias": 10084500,
+          "terms": [
+            [
+              303,
+              2
+            ],
+            [
+              311,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 552644802000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              280,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462344000
+        },
+        {
+          "op": "affine",
+          "bias": 48600000,
+          "terms": [
+            [
+              286,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462344000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              314,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4462344000
+        },
+        {
+          "op": "relu",
+          "source": 315,
+          "scale": 11390625,
+          "absolute_bound": 4462344000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              314,
+              1
+            ],
+            [
+              316,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8924688000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              313,
+              1
+            ],
+            [
+              317,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13387032000
+        },
+        {
+          "op": "relu",
+          "source": 318,
+          "scale": 11390625,
+          "absolute_bound": 13387032000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              317,
+              1
+            ],
+            [
+              319,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22311720000
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              280,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417267500
+        },
+        {
+          "op": "affine",
+          "bias": -3523500,
+          "terms": [
+            [
+              286,
+              16
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417267500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              34,
+              -11390625
+            ],
+            [
+              322,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 4417267500
+        },
+        {
+          "op": "relu",
+          "source": 323,
+          "scale": 11390625,
+          "absolute_bound": 4417267500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              322,
+              1
+            ],
+            [
+              324,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 8834535000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              321,
+              1
+            ],
+            [
+              325,
+              -1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 13251802500
+        },
+        {
+          "op": "relu",
+          "source": 326,
+          "scale": 11390625,
+          "absolute_bound": 13251802500
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              325,
+              1
+            ],
+            [
+              327,
+              1
+            ]
+          ],
+          "scale": 11390625,
+          "absolute_bound": 22086337500
+        },
+        {
+          "op": "affine",
+          "bias": -16159500,
+          "terms": [
+            [
+              320,
+              2
+            ],
+            [
+              328,
+              23
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 552625362000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              295,
+              25
+            ],
+            [
+              312,
+              -1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1104362802000
+        },
+        {
+          "op": "relu",
+          "source": 330,
+          "scale": 303750000,
+          "absolute_bound": 1104362802000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              312,
+              1
+            ],
+            [
+              331,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 1657007604000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              329,
+              -1
+            ],
+            [
+              332,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2209632966000
+        },
+        {
+          "op": "relu",
+          "source": 333,
+          "scale": 303750000,
+          "absolute_bound": 2209632966000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              329,
+              1
+            ],
+            [
+              334,
+              1
+            ]
+          ],
+          "scale": 303750000,
+          "absolute_bound": 2762258328000
+        },
+        {
+          "op": "affine",
+          "bias": -648000000,
+          "terms": [
+            [
+              81,
+              1
+            ],
+            [
+              272,
+              1
+            ],
+            [
+              335,
+              1
+            ]
+          ],
+          "scale": 972000000,
+          "absolute_bound": 8044422984000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              82,
+              3
+            ],
+            [
+              209,
+              -1
+            ]
+          ],
+          "scale": 972000000,
+          "absolute_bound": 15845197968000
+        },
+        {
+          "op": "relu",
+          "source": 337,
+          "scale": 972000000,
+          "absolute_bound": 15845197968000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              209,
+              1
+            ],
+            [
+              338,
+              1
+            ]
+          ],
+          "scale": 972000000,
+          "absolute_bound": 23889620952000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              336,
+              -1
+            ],
+            [
+              339,
+              1
+            ]
+          ],
+          "scale": 972000000,
+          "absolute_bound": 31934043936000
+        },
+        {
+          "op": "relu",
+          "source": 340,
+          "scale": 972000000,
+          "absolute_bound": 31934043936000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              336,
+              1
+            ],
+            [
+              341,
+              1
+            ]
+          ],
+          "scale": 972000000,
+          "absolute_bound": 39978466920000
+        },
+        {
+          "op": "affine",
+          "bias": 0,
+          "terms": [
+            [
+              342,
+              1
+            ]
+          ],
+          "scale": 1179648000,
+          "absolute_bound": 39978466920000
+        }
+      ],
+      "outputs": {
+        "value": 343,
+        "scores": [
+          [
+            0,
+            343
+          ]
+        ]
+      },
+      "maximum_scale": 1179648000,
+      "maximum_absolute_bound": 39978466920000,
+      "maximum_integer_coefficient": 11390625,
+      "arithmetic": "Exact signed i64 on the declared lattice; no division or rounding in forward execution."
+    }
+  },
+  "independent_terminal_oracle": {
+    "actions": [
+      0,
+      1,
+      -1
+    ],
+    "utility_scale": 960,
+    "leading_waits": 0,
+    "terminal_nested_utility": [
+      [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3582,
+            -279
+          ],
+          [
+            -3600,
+            261
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3582,
+            -279
+          ],
+          [
+            -3600,
+            261
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3582,
+            -279
+          ],
+          [
+            -3600,
+            261
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            -1920,
+            -1920
+          ],
+          [
+            1662,
+            -2199
+          ],
+          [
+            -3840,
+            -1659
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3582,
+            -279
+          ],
+          [
+            -3600,
+            261
+          ]
+        ],
+        [
+          [
+            3840,
+            3840
+          ],
+          [
+            3840,
+            3561
+          ],
+          [
+            240,
+            3840
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1920,
+            1920
+          ],
+          [
+            3840,
+            1641
+          ],
+          [
+            -1680,
+            2181
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            3582,
+            -279
+          ],
+          [
+            -3600,
+            261
+          ]
+        ],
+        [
+          [
+            -3840,
+            -3840
+          ],
+          [
+            -258,
+            -3840
+          ],
+          [
+            -3840,
+            -3579
+          ]
+        ]
+      ]
+    ],
+    "first_probability_denominator": 3,
+    "last_probability_numerators": [
+      2,
+      23
+    ],
+    "last_probability_denominator": 25,
+    "root_score_scale": 72000,
+    "second_instant_scale": 300,
+    "second_instant": [
+      [
+        0,
+        0
+      ],
+      [
+        1194,
+        -93
+      ],
+      [
+        -1200,
+        87
+      ]
+    ],
+    "second_score_scale": 7500
+  },
+  "eight_slot_oracle": {
+    "actions": [
+      0,
+      1,
+      -1
+    ],
+    "utility_scale": 3932160,
+    "leading_waits": 3,
+    "terminal_nested_utility": [
+      [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            12089250,
+            -941625
+          ],
+          [
+            -12150000,
+            880875
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            12089250,
+            -941625
+          ],
+          [
+            -12150000,
+            880875
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            12089250,
+            -941625
+          ],
+          [
+            -12150000,
+            880875
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            -6480000,
+            -6480000
+          ],
+          [
+            5609250,
+            -7421625
+          ],
+          [
+            -12960000,
+            -5599125
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            12089250,
+            -941625
+          ],
+          [
+            -12150000,
+            880875
+          ]
+        ],
+        [
+          [
+            12960000,
+            12960000
+          ],
+          [
+            12960000,
+            12018375
+          ],
+          [
+            810000,
+            12960000
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            6480000,
+            6480000
+          ],
+          [
+            12960000,
+            5538375
+          ],
+          [
+            -5670000,
+            7360875
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            12089250,
+            -941625
+          ],
+          [
+            -12150000,
+            880875
+          ]
+        ],
+        [
+          [
+            -12960000,
+            -12960000
+          ],
+          [
+            -870750,
+            -12960000
+          ],
+          [
+            -12960000,
+            -12079125
+          ]
+        ]
+      ]
+    ],
+    "first_probability_denominator": 3,
+    "last_probability_numerators": [
+      2,
+      23
+    ],
+    "last_probability_denominator": 25,
+    "root_score_scale": 294912000,
+    "second_instant_scale": 300,
+    "second_instant": [
+      [
+        0,
+        0
+      ],
+      [
+        1194,
+        -93
+      ],
+      [
+        -1200,
+        87
+      ]
+    ],
+    "second_score_scale": 7500
+  },
+  "full_lattice": {
+    "input_integer_min": -135,
+    "input_integer_max": 135,
+    "pair_order": "alpha ascending; beta from alpha through 135",
+    "pairs_checked": 36856,
+    "heads_checked": 2,
+    "oracle_sha256": "ee23d54e01239aaeadba61d281e140a8c48dace888863e81db5399a4bbc7a00d",
+    "digest_encoding": "UTF-8 comma-separated signed decimal integers: alpha,beta,root_wait,root_Call,root_Put,second_wait,second_Call,second_Put followed by LF; score denominators are declared in oracle table."
+  },
+  "eight_slot_verification": {
+    "pairs_checked": 36856,
+    "exact_oracle_sha256": "d48fd154b29bb8f9527b2609fcd0e91ec888215b2bbfde6c40fd7a56ad1fdb1d",
+    "digest_encoding": "UTF-8 alpha,beta,optimal_value_integer followed by LF; denominator is eight_slot_oracle.root_score_scale.",
+    "simplification": "J8(alpha,beta) = gamma^3 J2(alpha/gamma^3,beta/gamma^3); valid for this forced-zero tick fixture only.",
+    "simplified_nodes": 344,
+    "original_nodes": 1511,
+    "original_vs_simplified_rational_pairs": 28,
+    "unoptimized_naive_integer_bound": "exceeds i64; original 1511-node circuit is not certified by this integer export"
+  },
+  "carried_prefix_cases": [
+    {
+      "settled_instant": "-2",
+      "alpha_beta_integer": [
+        -32,
+        96
+      ],
+      "scores": [
+        [
+          0,
+          "0"
+        ],
+        [
+          1,
+          "83/2500"
+        ],
+        [
+          -1,
+          "721/7500"
+        ]
+      ],
+      "global_root_scores": [
+        [
+          0,
+          "-2"
+        ],
+        [
+          1,
+          "-15751/8000"
+        ],
+        [
+          -1,
+          "-15279/8000"
+        ]
+      ],
+      "expected_action": -1
+    },
+    {
+      "settled_instant": "0",
+      "alpha_beta_integer": [
+        -64,
+        64
+      ],
+      "scores": [
+        [
+          0,
+          "0"
+        ],
+        [
+          1,
+          "83/2500"
+        ],
+        [
+          -1,
+          "-133/2500"
+        ]
+      ],
+      "global_root_scores": [
+        [
+          0,
+          "0"
+        ],
+        [
+          1,
+          "249/8000"
+        ],
+        [
+          -1,
+          "-399/8000"
+        ]
+      ],
+      "expected_action": 1
+    },
+    {
+      "settled_instant": "4",
+      "alpha_beta_integer": [
+        -128,
+        0
+      ],
+      "scores": [
+        [
+          0,
+          "0"
+        ],
+        [
+          1,
+          "-713/2500"
+        ],
+        [
+          -1,
+          "-8/25"
+        ]
+      ],
+      "global_root_scores": [
+        [
+          0,
+          "4"
+        ],
+        [
+          1,
+          "29861/8000"
+        ],
+        [
+          -1,
+          "37/10"
+        ]
+      ],
+      "expected_action": 0
+    }
+  ],
+  "limits": "Node scales and i64 bounds apply only to these exported networks and |input_int|<=135. Longer horizons need new scale and overflow proofs. Inputs outside the lattice need an explicit approximation contract.",
+  "source_sha256": "fe3de51f7d9af996c282b92f195d108161ca476996669c80cd1895d903f6dc35",
+  "bellman_source_sha256": "cc1dc35afd27506b6a4635103e8b4de422366ee3b94f030ebed315fcb97a6746"
+}

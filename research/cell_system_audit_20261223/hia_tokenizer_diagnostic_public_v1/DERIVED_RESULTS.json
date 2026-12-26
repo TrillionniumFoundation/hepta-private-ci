@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.hia.tokenizer.phase-diagnostic.public-derived.v1",
+  "kind": "DERIVED_SUMMARY_NOT_RAW_EXECUTION_RECORD",
+  "product_commit": "9c9603ea36f9b67fdf19d69672e4c5358a9dafa0",
+  "pr": 8797,
+  "base_commit": "1991b4a27bbe99abb0cf9c2e0ec925537dcc28fb",
+  "base_pr": 8796,
+  "full_test": {
+    "passed": 86,
+    "skipped": 0,
+    "retries": 0,
+    "job": "1a2a83d5631-d253-1cbd0",
+    "junit_sha256": "a95d17c5469dc58cfc6de3d41b0553f5a5b29f9f656cae809d5c9baaaad23890"
+  },
+  "example": {
+    "bytes": 1994584,
+    "sha256": "13279fe031f0397bdef405eff3507cec9dfa2d2124d17401c53e23da358e7a6c",
+    "fresh": false,
+    "profile_opt_level": "0"
+  },
+  "interop": {
+    "status": "PASS_FUNCTIONAL_DIAGNOSTIC",
+    "job_id": "1a2a844f85c-d253-1cceb",
+    "stdout": {
+      "bytes": 14763,
+      "sha256": "863149dd8ab719418de0721063aab44dfd5b7d3b1a779daaf1b22551a3ad6b31"
+    },
+    "cases": 5,
+    "skipped": 0,
+    "positive_payloads": 7,
+    "positive_trait_calls": 14,
+    "burst_ns": 3258258953,
+    "burst_within_one_second": false,
+    "phase_names": [
+      "host_verify_before",
+      "worker_request",
+      "host_verify_after",
+      "response_validate"
+    ],
+    "phase_sum_ns": [
+      1573753537,
+      208386305,
+      1475264185,
+      652155
+    ],
+    "sampled_total_ns": 3258091476,
+    "burst_unassigned_tail_ns": 167477,
+    "host_validation_share_of_burst": 0.9357812764368088,
+    "per_call_sample_min_ns": 208652125,
+    "per_call_sample_max_ns": 263316382,
+    "production_model_binding_qualified": false,
+    "actual_memory_consumer_qualified": false,
+    "cost_scope": "nested observed wall times; not independently additive CPU",
+    "source_frontier_sha256": "91ba187329d1fe9317d13d94ddc81d1f77aff35a34e4192ef826f806a9f76b2f",
+    "source_observation_sha256": "d64ec9f64d790fb8b7b07505d48d440e7565cd3d33b87793ac8939be4ac1c15b"
+  },
+  "post_test": {
+    "scoped_fix_exit": 0,
+    "fmt_exit": 0,
+    "existing_warnings": 9,
+    "changed_files": 3,
+    "scope_other_files_changed": 0,
+    "tested_frontier_sha256": "91ba187329d1fe9317d13d94ddc81d1f77aff35a34e4192ef826f806a9f76b2f",
+    "final_frontier_sha256": "83ea5f40eaacf946f5d15d67680d6a94ceed8710b22fca78f6371747e7fbba2d",
+    "post_format_execution": 0,
+    "static_change": "Two formatting-only files and Copy Option<Row> slice iter().copied().collect::<Vec<_>>() changed to to_vec()."
+  },
+  "limits": {
+    "per_call_seconds": 1,
+    "session_seconds": 30,
+    "cleanup_seconds": 2,
+    "changed": false
+  },
+  "architecture": {
+    "rust_host_verify_files": [
+      "Python executable",
+      "producer",
+      "manifest"
+    ],
+    "python_runtime_verification": "Inside worker_request; separate from Rust host_verify phases",
+    "current_immutable_file_capability": false,
+    "full_rehash_removed": false,
+    "source_review_sha256": "e0fec6546725c4b79a9fa83848381d292f9122cafc84b57acee313e8471ca85b"
+  },
+  "speedup_claim": false
+}

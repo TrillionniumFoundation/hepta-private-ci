@@ -1,0 +1,189 @@
+{
+  "all_raw_array_bytes_verified_no_float_decode": true,
+  "all_saved_byte_lengths_and_close_flags_verified": true,
+  "all_saved_row_order_and_cross_identity_verified": true,
+  "bookkeeping_CPU_ns": 276831541,
+  "bookkeeping_wall_ns": 276994660,
+  "byte_review": {
+    "bytes": 581,
+    "path": "/tmp/wsp601614-q147-joint-robust-lp-v1-closeout-20261221/COMPLETE_BYTE_REVIEW.json",
+    "sha256": "0f2980eeb595b37fb6202a8e0e64930874dd608584d3777901acd50e155e3518"
+  },
+  "cost": {
+    "LP_stage_includes_numeric_assembly_and_retention_not_pure_solver": true,
+    "archive_bytes": 40794089,
+    "child_CPU_seconds_from_displayed_rusage": "17.576730",
+    "child_plus_parent_CPU_seconds": "18.535465177",
+    "child_wait4_original": {
+      "ru_inblock": 96,
+      "ru_majflt": 0,
+      "ru_maxrss": 441296,
+      "ru_minflt": 111494,
+      "ru_nivcsw": 465,
+      "ru_nvcsw": 8,
+      "ru_oublock": 0,
+      "ru_stime": 2.256203,
+      "ru_utime": 15.320527
+    },
+    "each_stage": [
+      {
+        "CPU_ns": 1446581894,
+        "completed": true,
+        "stage": "runtime_before_model_inputs",
+        "wall_ns": 1457870541
+      },
+      {
+        "CPU_ns": 375932203,
+        "completed": true,
+        "stage": "source_and_saved_support_binding",
+        "wall_ns": 374003787
+      },
+      {
+        "CPU_ns": 55991566,
+        "completed": true,
+        "stage": "mandatory_non_Q_identity_before_solver",
+        "wall_ns": 56691881
+      },
+      {
+        "CPU_ns": 865535355,
+        "completed": true,
+        "stage": "original_common_codec_and_scalar_predicates",
+        "wall_ns": 872708246
+      },
+      {
+        "CPU_ns": 11998059,
+        "completed": true,
+        "stage": "original_box_to_inward_F32",
+        "wall_ns": 14011275
+      },
+      {
+        "CPU_ns": 140219077,
+        "completed": true,
+        "stage": "saved_selected_words_only",
+        "wall_ns": 140072770
+      },
+      {
+        "CPU_ns": 508825729,
+        "completed": true,
+        "stage": "all_new_target_rows",
+        "wall_ns": 513803686
+      },
+      {
+        "CPU_ns": 8631873614,
+        "completed": true,
+        "stage": "joint_old_and_new_exact_RN32_cushions",
+        "wall_ns": 8716001399
+      },
+      {
+        "CPU_ns": 4274468908,
+        "completed": true,
+        "stage": "single_joint_highs_ds_and_original_return_retention",
+        "wall_ns": 4304478506
+      }
+    ],
+    "parent_CPU_after_archive_ns": 958735177,
+    "parent_wall_after_archive_ns": 18588814582,
+    "raw_work_bytes": 30114470,
+    "stage_CPU_ns_sum": 16311426405,
+    "worker_CPU_ns": 17345723382,
+    "worker_wall_ns": 17565962371
+  },
+  "fixed_old_scalar_checks": {
+    "B_trust": 16404,
+    "new_constant": 6022,
+    "old_constant": 11094
+  },
+  "matrix_bytes": 21609184,
+  "matrix_logical_pages": 72,
+  "new_Actor_DP_native_training_calls": 0,
+  "new_candidate_RN32": 0,
+  "new_candidate_geometry_or_old_new_posteriors_run": false,
+  "new_candidates": 0,
+  "new_constant_rows": 1336,
+  "new_exact_continuous_or_F32_infeasibility_proof": false,
+  "new_numerical_target_imports_or_calls": 0,
+  "new_reserve_products": 219912,
+  "new_strict_rows": 2506,
+  "new_weak_rows": 2580,
+  "old_origin_rows": {
+    "0": 8865,
+    "1": 4300
+  },
+  "old_reserve_products": 695261,
+  "process": {
+    "bytes": 60758,
+    "path": "/tmp/wsp601614-six-root-Q147-joint-robust-lp-execution-20261221-v1/PROCESS_RECEIPT.json",
+    "sha256": "3e1d107c6253f49d41537bfc977ee8ecb8e85df9b0ea578943186b5635c7fbfc"
+  },
+  "result": {
+    "bytes": 4531,
+    "path": "/tmp/wsp601614-six-root-Q147-joint-robust-lp-execution-20261221-v1/work/scientific/RESULT.json",
+    "sha256": "b079f7e5d7cc3332c831ea6cce90af4a5357649e1bbd798fb538b7e4ebfda04a"
+  },
+  "retained_numeric_array_bytes": 21758744,
+  "rhs_bytes": 146008,
+  "saved_Farkas_or_support_proof": null,
+  "saved_pages": {
+    "coordinate_cushion": {
+      "bytes": 27836,
+      "pages": 1,
+      "rows": 147
+    },
+    "joint_reserve": {
+      "bytes": 6759544,
+      "pages": 72,
+      "rows": 18251
+    },
+    "new_comparison": {
+      "bytes": 968184,
+      "pages": 20,
+      "rows": 5086
+    },
+    "original_domain": {
+      "bytes": 98967,
+      "pages": 1,
+      "rows": 147
+    }
+  },
+  "scope": "saved page order/schema/counters and raw array hashes/shapes only; no E/RHS/dot/solver recomputation",
+  "solver_original_fields": {
+    "con": null,
+    "crossover_nit": 0,
+    "eqlin": {
+      "marginals": null,
+      "residual": null
+    },
+    "fun": null,
+    "ineqlin": {
+      "marginals": null,
+      "residual": null
+    },
+    "lower": {
+      "marginals": null,
+      "residual": null
+    },
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "nit": 855,
+    "slack": null,
+    "status": 2,
+    "success": false,
+    "upper": {
+      "marginals": null,
+      "residual": null
+    },
+    "x": null
+  },
+  "solver_original_warnings": [
+    {
+      "category": "OptimizeWarning",
+      "filename": "/workspace/scratch/601614ff46a5/neuron_q147_joint_robust_lp_source_v1/source/joint_single_lp.py",
+      "lineno": 75,
+      "message": "Unrecognized options detected: {'threads': 1, 'random_seed': 0}. These will be passed to HiGHS verbatim."
+    }
+  ],
+  "source": {
+    "bytes": 8114,
+    "path": "/tmp/wsp601614-q147-joint-robust-lp-v1-closeout-20261221/review_saved_pages_and_costs.py",
+    "sha256": "cf84ce6f654c03ff2d1b14453ccd95c38d247f25d2c38dcd95c67a08aef48199"
+  }
+}

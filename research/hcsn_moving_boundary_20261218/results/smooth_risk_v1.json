@@ -1,0 +1,2402 @@
+{
+  "schema": "hepta.hcsn.smooth-stopping-risk.results.v1",
+  "passed": true,
+  "finished_utc": "2026-12-18T07:36:31.469730+00:00",
+  "wall_seconds": 3.7908589809999285,
+  "source_sha256": {
+    "smooth_risk.py": "9b304f36bad2e6b5f0324778616c0a51899bb81c1891136db65e1dd82e71237a",
+    "test_smooth_risk.py": "c2b471caebbf22661360c77ca894b7193d68b2a149aa76ea4bc4cc437f3c7922",
+    "qualify_smooth_risk.py": "aa2eb6de650ce409e82888b1c1686faab6f849ff83941ca13786f8de8fcfbcf7",
+    "smooth_risk_protocol.json": "b78ac1f06e563ee5d3853306e3a1952904844ed519509ad7341f39d9cf376eb1",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f"
+  },
+  "sources_unchanged": true,
+  "protocol": {
+    "schema": "hepta.hcsn.smooth-stopping-risk.protocol.v1",
+    "model": "Fixed deterministic continuous polygon boundary, constant sigma, q>0; partial margin derivative with boundary held fixed.",
+    "spatial_nodes": [
+      192,
+      384
+    ],
+    "time_nodes": [
+      32,
+      64
+    ],
+    "cutoff": 4.0,
+    "discount": 0.7,
+    "mass_tolerance": 1e-08,
+    "minimum_one_minus_k": 1e-06,
+    "margins": [
+      -0.1,
+      0.0,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.6
+    ],
+    "contact_margins": [
+      0.02,
+      0.01,
+      0.005,
+      0.0025,
+      0.00125
+    ],
+    "value_refinement_tolerance": 2e-08,
+    "normalization_refinement_tolerance": 2e-08,
+    "affine_closed_form_relative_tolerance": 2e-08,
+    "contact_quadratic_relative_tolerance": 0.03,
+    "contact_prediction": "(1-P(x))/x^2 -> A_T/(sigma^2*C_q), with q>0 and first boundary segment of positive length.",
+    "retention": "Retain every path, every grid, all raw values and all errors. Do not clip probabilities or replace a failed grid silently.",
+    "interpretation": "Qualification of a C1 stopping-risk normalization; no financial-contract feasibility, equity Call, endogenous boundary, multimodal task or training-speed claim.",
+    "times": [
+      0.0,
+      0.25,
+      0.6,
+      1.1,
+      1.6
+    ],
+    "drift": 0.03,
+    "sigma": 0.28,
+    "cases": {
+      "level": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ramp_up": [
+        0,
+        0.01,
+        0.024,
+        0.044,
+        0.064
+      ],
+      "ramp_down": [
+        0,
+        -0.0125,
+        -0.03,
+        -0.055,
+        -0.08
+      ],
+      "hump": [
+        0,
+        0.04,
+        0.075,
+        0.025,
+        -0.02
+      ],
+      "alternating": [
+        0,
+        -0.025,
+        0.045,
+        -0.035,
+        0.03
+      ]
+    },
+    "case_provenance": "Five newly fixed qualification paths; not relabeled historical frontier experiments.",
+    "flat_zero_discount_limit": {
+      "q_values": [
+        0.001,
+        0.0001,
+        1e-05
+      ],
+      "sigma": 0.3,
+      "horizon": 1.0,
+      "margins": [
+        0.1,
+        0.3,
+        0.6
+      ],
+      "maximum_last_q_error": 2e-05,
+      "meaning": "Check small positive q against the independent flat analytical q=0 limit; the generic q=0 interface remains unsupported."
+    },
+    "reference_decimal_digits": 120,
+    "affine_reference_cases": [
+      [
+        -0.25,
+        0.3,
+        1.6
+      ],
+      [
+        0.0,
+        0.3,
+        1.6
+      ],
+      [
+        0.2,
+        0.3,
+        1.6
+      ],
+      [
+        -12.1,
+        1.0,
+        1.0
+      ],
+      [
+        -20.0,
+        1.0,
+        1.0
+      ]
+    ]
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "mpmath_dps": 120
+  },
+  "records": [
+    {
+      "name": "level",
+      "boundary": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "attempts": [
+        {
+          "nodes": 192,
+          "time_nodes": 32,
+          "normalization": {
+            "survival_slope": 2.6561072982650424,
+            "discounted_deficit_slope": 4.790158862977734,
+            "c_integral": 3.0486450924467023,
+            "k": 0.5544925281692874,
+            "one_minus_k": 0.44550747183071276,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 8.976494225519433e-15,
+            "minimum_sample_slope_difference": 0.0004773113973781662
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997254183047529,
+              "first_hit_probability": 0.9867452103288815,
+              "discounted_hit": 0.9763162516948315,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 5.672545766444159e-16,
+              "endpoint_tail_bound": 8.775187757751715e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9989144957171123,
+              "first_hit_probability": 0.9735432591462989,
+              "discounted_hit": 0.9531587185300344,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 8.604228440844963e-16,
+              "endpoint_tail_bound": 1.1053424332882414e-41
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9957590371069441,
+              "first_hit_probability": 0.9473058693297519,
+              "discounted_hit": 0.9083761323504721,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.040034807748725e-15,
+              "endpoint_tail_bound": 1.7522740022037693e-41
+            },
+            {
+              "margin": 0.05,
+              "value": 0.9753143866711704,
+              "first_hit_probability": 0.8700660772091632,
+              "discounted_hit": 0.7855042375434714,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 5.051514762044462e-15,
+              "endpoint_tail_bound": 6.932857305525566e-41
+            },
+            {
+              "margin": 0.1,
+              "value": 0.9124495414043535,
+              "first_hit_probability": 0.7471194358530109,
+              "discounted_hit": 0.6142848283518683,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 9.325873406851315e-15,
+              "endpoint_tail_bound": 6.705212425948122e-40
+            },
+            {
+              "margin": 0.2,
+              "value": 0.7264195785656007,
+              "first_hit_probability": 0.5284083238481263,
+              "discounted_hit": 0.36931602052266654,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.6930901125533637e-14,
+              "endpoint_tail_bound": 5.752497181462576e-38
+            },
+            {
+              "margin": 0.4,
+              "value": 0.3447283786007399,
+              "first_hit_probability": 0.22086641481215177,
+              "discounted_hit": 0.12134941946935031,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.6978419498391304e-14,
+              "endpoint_tail_bound": 2.9961945108218787e-34
+            },
+            {
+              "margin": 0.8,
+              "value": 0.02999404132167506,
+              "first_hit_probability": 0.017470151608862852,
+              "discounted_hit": 0.007407822253654276,
+              "algebraic_relative_residual": 3.469446951953614e-18,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.086420008457935e-14,
+              "endpoint_tail_bound": 2.0407482950936296e-27
+            },
+            {
+              "margin": 1.6,
+              "value": 6.05043073863842e-06,
+              "first_hit_probability": 3.3631746963988106e-06,
+              "discounted_hit": 1.2040966480567944e-06,
+              "algebraic_relative_residual": 8.470329472543003e-22,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.497202527569243e-14,
+              "endpoint_tail_bound": 3.809604776980914e-16
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9957590371069441,
+              "first_hit_probability": 0.9473058693297519,
+              "discounted_hit": 0.9083761323504721,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.040034807748725e-15,
+              "endpoint_tail_bound": 1.7522740022037693e-41
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9989144957171123,
+              "first_hit_probability": 0.9735432591462989,
+              "discounted_hit": 0.9531587185300344,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 8.604228440844963e-16,
+              "endpoint_tail_bound": 1.1053424332882414e-41
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997254183047529,
+              "first_hit_probability": 0.9867452103288815,
+              "discounted_hit": 0.9763162516948315,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 5.672545766444159e-16,
+              "endpoint_tail_bound": 8.775187757751715e-42
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.9999309508626536,
+              "first_hit_probability": 0.9933661262989402,
+              "discounted_hit": 0.988091612674657,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.1337098754514727e-16,
+              "endpoint_tail_bound": 7.817884410676941e-42
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.9999826870623473,
+              "first_hit_probability": 0.9966814592351023,
+              "discounted_hit": 0.9940290850577462,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.8275992658421956e-16,
+              "endpoint_tail_bound": 7.378938973400167e-42
+            }
+          ],
+          "quadratic_coefficient": 11.112779150536646,
+          "contact_ratios": [
+            10.602407232639665,
+            10.855042828876726,
+            10.983267809883124,
+            11.047861975423956,
+            11.080280097743866
+          ],
+          "accepted": true,
+          "wall_seconds": 0.3235676419999436
+        },
+        {
+          "nodes": 384,
+          "time_nodes": 64,
+          "normalization": {
+            "survival_slope": 2.656107298265276,
+            "discounted_deficit_slope": 4.790158862977931,
+            "c_integral": 3.048645092446649,
+            "k": 0.5544925281693133,
+            "one_minus_k": 0.4455074718306866,
+            "positive_integral_relative_residual": 1.8541732019884728e-16,
+            "entry_max_relative_mass_jump": 3.6168814931151954e-14,
+            "minimum_sample_slope_difference": 0.00012120428157658125
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997254183047561,
+              "first_hit_probability": 0.9867452103288827,
+              "discounted_hit": 0.9763162516948322,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.817990202823694e-15,
+              "endpoint_tail_bound": 8.775187757751715e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9989144957171183,
+              "first_hit_probability": 0.9735432591463012,
+              "discounted_hit": 0.953158718530036,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.795574965437254e-15,
+              "endpoint_tail_bound": 1.1053424332882414e-41
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9957590371069561,
+              "first_hit_probability": 0.9473058693297566,
+              "discounted_hit": 0.908376132350475,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -7.244205235679146e-15,
+              "endpoint_tail_bound": 1.7522740022037693e-41
+            },
+            {
+              "margin": 0.05,
+              "value": 0.9753143866711985,
+              "first_hit_probability": 0.8700660772091746,
+              "discounted_hit": 0.7855042375434784,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.7708057242771247e-14,
+              "endpoint_tail_bound": 6.932857305525566e-41
+            },
+            {
+              "margin": 0.1,
+              "value": 0.9124495414044007,
+              "first_hit_probability": 0.747119435853031,
+              "discounted_hit": 0.6142848283518806,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.2085445411667024e-14,
+              "endpoint_tail_bound": 6.705212425948122e-40
+            },
+            {
+              "margin": 0.2,
+              "value": 0.7264195785656613,
+              "first_hit_probability": 0.5284083238481526,
+              "discounted_hit": 0.36931602052268203,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.5574655160862676e-14,
+              "endpoint_tail_bound": 5.752497181462576e-38
+            },
+            {
+              "margin": 0.4,
+              "value": 0.34472837860077543,
+              "first_hit_probability": 0.2208664148121658,
+              "discounted_hit": 0.12134941946935751,
+              "algebraic_relative_residual": 5.551115123125783e-17,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.8746783559417963e-14,
+              "endpoint_tail_bound": 2.9961945108218787e-34
+            },
+            {
+              "margin": 0.8,
+              "value": 0.02999404132167846,
+              "first_hit_probability": 0.017470151608864056,
+              "discounted_hit": 0.007407822253654777,
+              "algebraic_relative_residual": 3.469446951953614e-18,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.4638958368304884e-14,
+              "endpoint_tail_bound": 2.0407482950936296e-27
+            },
+            {
+              "margin": 1.6,
+              "value": 6.0504307386391245e-06,
+              "first_hit_probability": 3.3631746963990452e-06,
+              "discounted_hit": 1.2040966480568789e-06,
+              "algebraic_relative_residual": 8.470329472543003e-22,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.118927421359331e-14,
+              "endpoint_tail_bound": 3.809604776980914e-16
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9957590371069561,
+              "first_hit_probability": 0.9473058693297566,
+              "discounted_hit": 0.908376132350475,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -7.244205235679146e-15,
+              "endpoint_tail_bound": 1.7522740022037693e-41
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9989144957171183,
+              "first_hit_probability": 0.9735432591463012,
+              "discounted_hit": 0.953158718530036,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.795574965437254e-15,
+              "endpoint_tail_bound": 1.1053424332882414e-41
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997254183047561,
+              "first_hit_probability": 0.9867452103288827,
+              "discounted_hit": 0.9763162516948322,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.817990202823694e-15,
+              "endpoint_tail_bound": 8.775187757751715e-42
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.999930950862655,
+              "first_hit_probability": 0.9933661262989407,
+              "discounted_hit": 0.9880916126746574,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -9.246076126956382e-16,
+              "endpoint_tail_bound": 7.817884410676941e-42
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.9999826870623482,
+              "first_hit_probability": 0.9966814592351027,
+              "discounted_hit": 0.9940290850577465,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.41740524767431e-16,
+              "endpoint_tail_bound": 7.378938973400167e-42
+            }
+          ],
+          "quadratic_coefficient": 11.112779150537817,
+          "contact_ratios": [
+            10.60240723260969,
+            10.855042828816774,
+            10.983267809754338,
+            11.04786197519303,
+            11.080280097175432
+          ],
+          "accepted": true,
+          "wall_seconds": 0.6297384599999987
+        }
+      ],
+      "value_refinement_error": 6.061817714453355e-14,
+      "normalization_refinement_error": 2.3359092438113294e-13,
+      "final_contact_relative_error": 0.00292447576993482,
+      "checks": {
+        "both_grids_accepted": true,
+        "range": true,
+        "monotone": true,
+        "values_refined": true,
+        "normalization_refined": true,
+        "quadratic_contact": true
+      },
+      "passed": true
+    },
+    {
+      "name": "ramp_up",
+      "boundary": [
+        0,
+        0.01,
+        0.024,
+        0.044,
+        0.064
+      ],
+      "attempts": [
+        {
+          "nodes": 192,
+          "time_nodes": 32,
+          "normalization": {
+            "survival_slope": 2.1275442557262263,
+            "discounted_deficit_slope": 4.266642418547301,
+            "c_integral": 3.055854518315822,
+            "k": 0.4986460188174403,
+            "one_minus_k": 0.5013539811825598,
+            "positive_integral_relative_residual": 2.081680001678066e-16,
+            "entry_max_relative_mass_jump": 8.740125338279652e-15,
+            "minimum_sample_slope_difference": 0.00048122292424768176
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997800930367343,
+              "first_hit_probability": 0.9893558655697932,
+              "discounted_hit": 0.9788750279734202,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 6.730727086790012e-16,
+              "endpoint_tail_bound": 1.1369482524520788e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9991287240115634,
+              "first_hit_probability": 0.9787003909072999,
+              "discounted_hit": 0.9581611190706674,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 7.632783294297951e-16,
+              "endpoint_tail_bound": 1.435764392640307e-42
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9965810565207502,
+              "first_hit_probability": 0.9573643526334095,
+              "discounted_hit": 0.9179346773110159,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.2065682614424986e-15,
+              "endpoint_tail_bound": 2.2876649631212966e-42
+            },
+            {
+              "margin": 0.05,
+              "value": 0.9798397516104379,
+              "first_hit_probability": 0.8933165052269638,
+              "discounted_hit": 0.8063233830476896,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 4.3298697960381105e-15,
+              "endpoint_tail_bound": 9.189979036678156e-42
+            },
+            {
+              "margin": 0.1,
+              "value": 0.9269895793045109,
+              "first_hit_probability": 0.7875013213622294,
+              "discounted_hit": 0.6472555542077425,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 8.465450562766819e-15,
+              "endpoint_tail_bound": 9.116610113051461e-41
+            },
+            {
+              "margin": 0.2,
+              "value": 0.7627990505195514,
+              "first_hit_probability": 0.586858794687958,
+              "discounted_hit": 0.4099630723063029,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.587618925213974e-14,
+              "endpoint_tail_bound": 8.22829394503445e-39
+            },
+            {
+              "margin": 0.4,
+              "value": 0.39414292172494003,
+              "first_hit_probability": 0.27212191504609873,
+              "discounted_hit": 0.1494382573455488,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.5979218776228663e-14,
+              "endpoint_tail_bound": 4.743165446840504e-35
+            },
+            {
+              "margin": 0.8,
+              "value": 0.041595291574859895,
+              "first_hit_probability": 0.026443942447636624,
+              "discounted_hit": 0.011210311939094776,
+              "algebraic_relative_residual": 6.938893903907228e-18,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.097522238704187e-14,
+              "endpoint_tail_bound": 3.9562154046481914e-28
+            },
+            {
+              "margin": 1.6,
+              "value": 1.2560012843849697e-05,
+              "first_hit_probability": 7.665437287764345e-06,
+              "discounted_hit": 2.7442810995292654e-06,
+              "algebraic_relative_residual": 1.6940658945086007e-21,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.4638958368304884e-14,
+              "endpoint_tail_bound": 1.1059983166122297e-16
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9965810565207502,
+              "first_hit_probability": 0.9573643526334095,
+              "discounted_hit": 0.9179346773110159,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.2065682614424986e-15,
+              "endpoint_tail_bound": 2.2876649631212966e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9991287240115634,
+              "first_hit_probability": 0.9787003909072999,
+              "discounted_hit": 0.9581611190706674,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 7.632783294297951e-16,
+              "endpoint_tail_bound": 1.435764392640307e-42
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997800930367343,
+              "first_hit_probability": 0.9893558655697932,
+              "discounted_hit": 0.9788750279734202,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 6.730727086790012e-16,
+              "endpoint_tail_bound": 1.1369482524520788e-42
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.9999447609790776,
+              "first_hit_probability": 0.9946794896703098,
+              "discounted_hit": 0.9893856246176672,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.2959746043559335e-17,
+              "endpoint_tail_bound": 1.0116318474685175e-42
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.9999861573792848,
+              "first_hit_probability": 0.9973401514599932,
+              "discounted_hit": 0.9946797760597935,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.645453300864631e-16,
+              "endpoint_tail_bound": 9.54226885851091e-43
+            }
+          ],
+          "quadratic_coefficient": 8.880345551625515,
+          "contact_ratios": [
+            8.547358698124397,
+            8.71275988436615,
+            8.796278530627255,
+            8.838243347586427,
+            8.859277257755593
+          ],
+          "accepted": true,
+          "wall_seconds": 0.2554832490000081
+        },
+        {
+          "nodes": 384,
+          "time_nodes": 64,
+          "normalization": {
+            "survival_slope": 2.1275442557264146,
+            "discounted_deficit_slope": 4.266642418547467,
+            "c_integral": 3.0558545183157895,
+            "k": 0.498646018817465,
+            "one_minus_k": 0.501353981182535,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 3.681794486766274e-14,
+            "minimum_sample_slope_difference": 0.0001221976995928742
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997800930367371,
+              "first_hit_probability": 0.9893558655697944,
+              "discounted_hit": 0.9788750279734209,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.4901274658640773e-15,
+              "endpoint_tail_bound": 1.1369482524520788e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9991287240115687,
+              "first_hit_probability": 0.9787003909073023,
+              "discounted_hit": 0.9581611190706689,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.566591466608315e-15,
+              "endpoint_tail_bound": 1.435764392640307e-42
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9965810565207607,
+              "first_hit_probability": 0.9573643526334142,
+              "discounted_hit": 0.9179346773110187,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -6.349087922075114e-15,
+              "endpoint_tail_bound": 2.2876649631212966e-42
+            },
+            {
+              "margin": 0.05,
+              "value": 0.9798397516104627,
+              "first_hit_probability": 0.8933165052269755,
+              "discounted_hit": 0.8063233830476967,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.669497873280079e-14,
+              "endpoint_tail_bound": 9.189979036678156e-42
+            },
+            {
+              "margin": 0.1,
+              "value": 0.9269895793045542,
+              "first_hit_probability": 0.7875013213622506,
+              "discounted_hit": 0.6472555542077554,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.0808688933348094e-14,
+              "endpoint_tail_bound": 9.116610113051461e-41
+            },
+            {
+              "margin": 0.2,
+              "value": 0.7627990505196105,
+              "first_hit_probability": 0.5868587946879874,
+              "discounted_hit": 0.40996307230632,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.54081217071689e-14,
+              "endpoint_tail_bound": 8.22829394503445e-39
+            },
+            {
+              "margin": 0.4,
+              "value": 0.3941429217249779,
+              "first_hit_probability": 0.27212191504611605,
+              "discounted_hit": 0.14943825734555766,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.9745984281580604e-14,
+              "endpoint_tail_bound": 4.743165446840504e-35
+            },
+            {
+              "margin": 0.8,
+              "value": 0.04159529157486429,
+              "first_hit_probability": 0.02644394244763845,
+              "discounted_hit": 0.011210311939095533,
+              "algebraic_relative_residual": 6.938893903907228e-18,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.452793606584237e-14,
+              "endpoint_tail_bound": 3.9562154046481914e-28
+            },
+            {
+              "margin": 1.6,
+              "value": 1.2560012843851057e-05,
+              "first_hit_probability": 7.66543728776488e-06,
+              "discounted_hit": 2.7442810995294577e-06,
+              "algebraic_relative_residual": 1.6940658945086007e-21,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.1300296516055823e-14,
+              "endpoint_tail_bound": 1.1059983166122297e-16
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9965810565207607,
+              "first_hit_probability": 0.9573643526334142,
+              "discounted_hit": 0.9179346773110187,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -6.349087922075114e-15,
+              "endpoint_tail_bound": 2.2876649631212966e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9991287240115687,
+              "first_hit_probability": 0.9787003909073023,
+              "discounted_hit": 0.9581611190706689,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.566591466608315e-15,
+              "endpoint_tail_bound": 1.435764392640307e-42
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997800930367371,
+              "first_hit_probability": 0.9893558655697944,
+              "discounted_hit": 0.9788750279734209,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.4901274658640773e-15,
+              "endpoint_tail_bound": 1.1369482524520788e-42
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.999944760979079,
+              "first_hit_probability": 0.9946794896703104,
+              "discounted_hit": 0.9893856246176674,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.0590486820838407e-15,
+              "endpoint_tail_bound": 1.0116318474685175e-42
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.9999861573792858,
+              "first_hit_probability": 0.9973401514599937,
+              "discounted_hit": 0.9946797760597936,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.154662724964453e-16,
+              "endpoint_tail_bound": 9.54226885851091e-43
+            }
+          ],
+          "quadratic_coefficient": 8.880345551626394,
+          "contact_ratios": [
+            8.547358698098305,
+            8.71275988431286,
+            8.796278530516233,
+            8.838243347355501,
+            8.859277257116105
+          ],
+          "accepted": true,
+          "wall_seconds": 0.7642866900000627
+        }
+      ],
+      "value_refinement_error": 5.906386491005833e-14,
+      "normalization_refinement_error": 1.8829382497642655e-13,
+      "final_contact_relative_error": 0.002372463367310229,
+      "checks": {
+        "both_grids_accepted": true,
+        "range": true,
+        "monotone": true,
+        "values_refined": true,
+        "normalization_refined": true,
+        "quadratic_contact": true
+      },
+      "passed": true
+    },
+    {
+      "name": "ramp_down",
+      "boundary": [
+        0,
+        -0.0125,
+        -0.03,
+        -0.055,
+        -0.08
+      ],
+      "attempts": [
+        {
+          "nodes": 192,
+          "time_nodes": 32,
+          "normalization": {
+            "survival_slope": 3.4187458398646156,
+            "discounted_deficit_slope": 5.518722834150033,
+            "c_integral": 2.9999671346934544,
+            "k": 0.6194813442540197,
+            "one_minus_k": 0.3805186557459804,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 9.32267683842441e-15,
+            "minimum_sample_slope_difference": 0.00045126676066198357
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9996418849875993,
+              "first_hit_probability": 0.9829935365194418,
+              "discounted_hit": 0.9727672282726251,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 5.238864897449957e-16,
+              "endpoint_tail_bound": 1.0939915322491642e-40
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9985883485333172,
+              "first_hit_probability": 0.9661618073176323,
+              "discounted_hit": 0.9462436871218699,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 9.159339953157541e-16,
+              "endpoint_tail_bound": 1.3736528637129328e-40
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9945163789051114,
+              "first_hit_probability": 0.9330236652227074,
+              "discounted_hit": 0.8952515434862924,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.4147350785597155e-15,
+              "endpoint_tail_bound": 2.1638514712762795e-40
+            },
+            {
+              "margin": 0.05,
+              "value": 0.968616090431926,
+              "first_hit_probability": 0.8378268831846316,
+              "discounted_hit": 0.7574891397005994,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 5.828670879282072e-15,
+              "endpoint_tail_bound": 8.399897141557055e-40
+            },
+            {
+              "margin": 0.1,
+              "value": 0.8916643935874121,
+              "first_hit_probability": 0.6932570168304045,
+              "discounted_hit": 0.5713845682184495,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.0547118733938987e-14,
+              "endpoint_tail_bound": 7.870510524241107e-39
+            },
+            {
+              "margin": 0.2,
+              "value": 0.6778552926777149,
+              "first_hit_probability": 0.4560809761080715,
+              "discounted_hit": 0.31985530022159925,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.84297022087776e-14,
+              "endpoint_tail_bound": 6.337384870686481e-37
+            },
+            {
+              "margin": 0.4,
+              "value": 0.28694862121922826,
+              "first_hit_probability": 0.16581226960833748,
+              "discounted_hit": 0.09140382760358942,
+              "algebraic_relative_residual": 5.551115123125783e-17,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.786659791809143e-14,
+              "endpoint_tail_bound": 2.9078802042757226e-33
+            },
+            {
+              "margin": 0.8,
+              "value": 0.01944229536440622,
+              "first_hit_probability": 0.010039625561322953,
+              "discounted_hit": 0.004264001634825104,
+              "algebraic_relative_residual": 3.469446951953614e-18,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.097522238704187e-14,
+              "endpoint_tail_bound": 1.537547733633557e-26
+            },
+            {
+              "margin": 1.6,
+              "value": 2.3542631742229108e-06,
+              "first_hit_probability": 1.151260132995154e-06,
+              "discounted_hit": 4.123111648748085e-07,
+              "algebraic_relative_residual": 4.235164736271502e-22,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.630429290524262e-14,
+              "endpoint_tail_bound": 1.7328894258443809e-15
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9945163789051114,
+              "first_hit_probability": 0.9330236652227074,
+              "discounted_hit": 0.8952515434862924,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.4147350785597155e-15,
+              "endpoint_tail_bound": 2.1638514712762795e-40
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9985883485333172,
+              "first_hit_probability": 0.9661618073176323,
+              "discounted_hit": 0.9462436871218699,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 9.159339953157541e-16,
+              "endpoint_tail_bound": 1.3736528637129328e-40
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9996418849875993,
+              "first_hit_probability": 0.9829935365194418,
+              "discounted_hit": 0.9727672282726251,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 5.238864897449957e-16,
+              "endpoint_tail_bound": 1.0939915322491642e-40
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.9999098140643471,
+              "first_hit_probability": 0.9914749452933141,
+              "discounted_hit": 0.9862937966503115,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.498001805406602e-16,
+              "endpoint_tail_bound": 9.761925514196915e-41
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.9999773709326336,
+              "first_hit_probability": 0.9957320193440934,
+              "discounted_hit": 0.9931242967796864,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.42861286636753e-17,
+              "endpoint_tail_bound": 9.221137876049914e-41
+            }
+          ],
+          "quadratic_coefficient": 14.535643252486937,
+          "contact_ratios": [
+            13.709052737221615,
+            14.116514666827618,
+            14.324600496027351,
+            14.429749704465422,
+            14.482603114487347
+          ],
+          "accepted": true,
+          "wall_seconds": 0.27117258499993113
+        },
+        {
+          "nodes": 384,
+          "time_nodes": 64,
+          "normalization": {
+            "survival_slope": 3.418745839864913,
+            "discounted_deficit_slope": 5.518722834150272,
+            "c_integral": 2.9999671346933696,
+            "k": 0.6194813442540468,
+            "one_minus_k": 0.3805186557459532,
+            "positive_integral_relative_residual": 1.6093912421258238e-16,
+            "entry_max_relative_mass_jump": 3.512016355894603e-14,
+            "minimum_sample_slope_difference": 0.00011458970863031936
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9996418849876034,
+              "first_hit_probability": 0.982993536519443,
+              "discounted_hit": 0.9727672282726257,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -2.175343238874916e-15,
+              "endpoint_tail_bound": 1.0939915322491642e-40
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9985883485333242,
+              "first_hit_probability": 0.9661618073176345,
+              "discounted_hit": 0.9462436871218713,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.128641872824801e-15,
+              "endpoint_tail_bound": 1.3736528637129328e-40
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9945163789051262,
+              "first_hit_probability": 0.9330236652227121,
+              "discounted_hit": 0.8952515434862952,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -8.049116928532385e-15,
+              "endpoint_tail_bound": 2.1638514712762795e-40
+            },
+            {
+              "margin": 0.05,
+              "value": 0.9686160904319587,
+              "first_hit_probability": 0.8378268831846425,
+              "discounted_hit": 0.757489139700606,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.8984813721090177e-14,
+              "endpoint_tail_bound": 8.399897141557055e-40
+            },
+            {
+              "margin": 0.1,
+              "value": 0.8916643935874652,
+              "first_hit_probability": 0.693257016830423,
+              "discounted_hit": 0.5713845682184607,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.341771304121721e-14,
+              "endpoint_tail_bound": 7.870510524241107e-39
+            },
+            {
+              "margin": 0.2,
+              "value": 0.6778552926777781,
+              "first_hit_probability": 0.45608097610809406,
+              "discounted_hit": 0.3198553002216125,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.54081217071689e-14,
+              "endpoint_tail_bound": 6.337384870686481e-37
+            },
+            {
+              "margin": 0.4,
+              "value": 0.28694862121926096,
+              "first_hit_probability": 0.16581226960834797,
+              "discounted_hit": 0.09140382760359483,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.752553823233029e-14,
+              "endpoint_tail_bound": 2.9078802042757226e-33
+            },
+            {
+              "margin": 0.8,
+              "value": 0.019442295364408647,
+              "first_hit_probability": 0.010039625561323644,
+              "discounted_hit": 0.004264001634825391,
+              "algebraic_relative_residual": 3.469446951953614e-18,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.497202527569243e-14,
+              "endpoint_tail_bound": 1.537547733633557e-26
+            },
+            {
+              "margin": 1.6,
+              "value": 2.3542631742232144e-06,
+              "first_hit_probability": 1.1512601329952346e-06,
+              "discounted_hit": 4.123111648748374e-07,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.963496197911809e-14,
+              "endpoint_tail_bound": 1.7328894258443809e-15
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9945163789051262,
+              "first_hit_probability": 0.9330236652227121,
+              "discounted_hit": 0.8952515434862952,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -8.049116928532385e-15,
+              "endpoint_tail_bound": 2.1638514712762795e-40
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9985883485333242,
+              "first_hit_probability": 0.9661618073176345,
+              "discounted_hit": 0.9462436871218713,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.128641872824801e-15,
+              "endpoint_tail_bound": 1.3736528637129328e-40
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9996418849876034,
+              "first_hit_probability": 0.982993536519443,
+              "discounted_hit": 0.9727672282726257,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -2.175343238874916e-15,
+              "endpoint_tail_bound": 1.0939915322491642e-40
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.999909814064349,
+              "first_hit_probability": 0.9914749452933147,
+              "discounted_hit": 0.9862937966503118,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.0460382560140147e-15,
+              "endpoint_tail_bound": 9.761925514196915e-41
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.9999773709326345,
+              "first_hit_probability": 0.9957320193440936,
+              "discounted_hit": 0.9931242967796865,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -5.689893001203927e-16,
+              "endpoint_tail_bound": 9.221137876049914e-41
+            }
+          ],
+          "quadratic_coefficient": 14.535643252488612,
+          "contact_ratios": [
+            13.709052737184424,
+            14.116514666757674,
+            14.324600495863038,
+            14.429749704163441,
+            14.482603113918913
+          ],
+          "accepted": true,
+          "wall_seconds": 0.33104540499994073
+        }
+      ],
+      "value_refinement_error": 6.317169010117141e-14,
+      "normalization_refinement_error": 2.9753977059954195e-13,
+      "final_contact_relative_error": 0.003648970853809219,
+      "checks": {
+        "both_grids_accepted": true,
+        "range": true,
+        "monotone": true,
+        "values_refined": true,
+        "normalization_refined": true,
+        "quadratic_contact": true
+      },
+      "passed": true
+    },
+    {
+      "name": "hump",
+      "boundary": [
+        0,
+        0.04,
+        0.075,
+        0.025,
+        -0.02
+      ],
+      "attempts": [
+        {
+          "nodes": 192,
+          "time_nodes": 32,
+          "normalization": {
+            "survival_slope": 1.666200552063733,
+            "discounted_deficit_slope": 3.393143865130579,
+            "c_integral": 2.4670618758097795,
+            "k": 0.49104919163208316,
+            "one_minus_k": 0.5089508083679167,
+            "positive_integral_relative_residual": 2.6175678220644654e-16,
+            "entry_max_relative_mass_jump": 9.170353313912777e-15,
+            "minimum_sample_slope_difference": 0.00019358089001708656
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997858886347951,
+              "first_hit_probability": 0.99160048011224,
+              "discounted_hit": 0.9831166655466773,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 4.805184028455756e-16,
+              "endpoint_tail_bound": 2.755344155185174e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9991486181699888,
+              "first_hit_probability": 0.9830661887743135,
+              "discounted_hit": 0.966397460710137,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 6.279698983036042e-16,
+              "endpoint_tail_bound": 3.4757011633400976e-42
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9966356482791939,
+              "first_hit_probability": 0.9656074297600358,
+              "discounted_hit": 0.933448051093603,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.2351231148954867e-15,
+              "endpoint_tail_bound": 5.5258600848475533e-42
+            },
+            {
+              "margin": 0.05,
+              "value": 0.9797760490641655,
+              "first_hit_probability": 0.9103875562703238,
+              "discounted_hit": 0.8384694468412444,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.524958103184872e-15,
+              "endpoint_tail_bound": 2.2052953961106068e-41
+            },
+            {
+              "margin": 0.1,
+              "value": 0.9248083692437086,
+              "first_hit_probability": 0.8109673199133499,
+              "discounted_hit": 0.6929760981183064,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 7.244205235679146e-15,
+              "endpoint_tail_bound": 2.1638514712762795e-40
+            },
+            {
+              "margin": 0.2,
+              "value": 0.7477101153407837,
+              "first_hit_probability": 0.6018419534229079,
+              "discounted_hit": 0.4506560433585881,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.4099832412739488e-14,
+              "endpoint_tail_bound": 1.9106866536240418e-38
+            },
+            {
+              "margin": 0.4,
+              "value": 0.352473803354405,
+              "first_hit_probability": 0.25519557806424964,
+              "discounted_hit": 0.15437099217405242,
+              "algebraic_relative_residual": 5.551115123125783e-17,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.4980018054066022e-14,
+              "endpoint_tail_bound": 1.0542116195068991e-34
+            },
+            {
+              "margin": 0.8,
+              "value": 0.02754037403889653,
+              "first_hit_probability": 0.01801690233637195,
+              "discounted_hit": 0.008146244357363509,
+              "algebraic_relative_residual": 3.469446951953614e-18,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.11972669919669e-14,
+              "endpoint_tail_bound": 8.056397011357746e-28
+            },
+            {
+              "margin": 1.6,
+              "value": 4.545067250767654e-06,
+              "first_hit_probability": 2.8154461369615165e-06,
+              "discounted_hit": 1.0227702115291703e-06,
+              "algebraic_relative_residual": 8.470329472543003e-22,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.4861002973229915e-14,
+              "endpoint_tail_bound": 1.8917965339285561e-16
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9966356482791939,
+              "first_hit_probability": 0.9656074297600358,
+              "discounted_hit": 0.933448051093603,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.2351231148954867e-15,
+              "endpoint_tail_bound": 5.5258600848475533e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9991486181699888,
+              "first_hit_probability": 0.9830661887743135,
+              "discounted_hit": 0.966397460710137,
+              "algebraic_relative_residual": 4.440892098500626e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 6.279698983036042e-16,
+              "endpoint_tail_bound": 3.4757011633400976e-42
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997858886347951,
+              "first_hit_probability": 0.99160048011224,
+              "discounted_hit": 0.9831166655466773,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 4.805184028455756e-16,
+              "endpoint_tail_bound": 2.755344155185174e-42
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.9999463152514041,
+              "first_hit_probability": 0.9958172997480829,
+              "discounted_hit": 0.9915377574659859,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.734723475976807e-18,
+              "endpoint_tail_bound": 2.4529889970164077e-42
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.9999865592837348,
+              "first_hit_probability": 0.9979129409642161,
+              "discounted_hit": 0.9957637271217946,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.1015494072452725e-16,
+              "endpoint_tail_bound": 2.3144283123878044e-42
+            }
+          ],
+          "quadratic_coefficient": 8.614521699039894,
+          "contact_ratios": [
+            8.410879302015173,
+            8.513818300112108,
+            8.564454608195327,
+            8.589559775344924,
+            8.60205840972128
+          ],
+          "accepted": true,
+          "wall_seconds": 0.2378480260001652
+        },
+        {
+          "nodes": 384,
+          "time_nodes": 64,
+          "normalization": {
+            "survival_slope": 1.6662005520638896,
+            "discounted_deficit_slope": 3.393143865719932,
+            "c_integral": 2.4670618766514893,
+            "k": 0.4910491915468393,
+            "one_minus_k": 0.5089508084531608,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 3.854379087026505e-14,
+            "minimum_sample_slope_difference": 4.915389150261795e-05
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997858886320041,
+              "first_hit_probability": 0.9916004801122408,
+              "discounted_hit": 0.9831166655466779,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.0824674490095276e-15,
+              "endpoint_tail_bound": 2.755344155185174e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9991486181645052,
+              "first_hit_probability": 0.9830661887743151,
+              "discounted_hit": 0.9663974607101382,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -2.5118795932144167e-15,
+              "endpoint_tail_bound": 3.4757011633400976e-42
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9966356482686151,
+              "first_hit_probability": 0.9656074297600391,
+              "discounted_hit": 0.9334480510936052,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -5.315192730392937e-15,
+              "endpoint_tail_bound": 5.5258600848475533e-42
+            },
+            {
+              "margin": 0.05,
+              "value": 0.9797760490405094,
+              "first_hit_probability": 0.9103875562703322,
+              "discounted_hit": 0.8384694468412499,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.3211653993039363e-14,
+              "endpoint_tail_bound": 2.2052953961106068e-41
+            },
+            {
+              "margin": 0.1,
+              "value": 0.9248083692049016,
+              "first_hit_probability": 0.8109673199133666,
+              "discounted_hit": 0.6929760981183171,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -2.6423307986078726e-14,
+              "endpoint_tail_bound": 2.1638514712762795e-40
+            },
+            {
+              "margin": 0.2,
+              "value": 0.7477101152910645,
+              "first_hit_probability": 0.601841953422933,
+              "discounted_hit": 0.45065604335860376,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.3576253716537394e-14,
+              "endpoint_tail_bound": 1.9106866536240418e-38
+            },
+            {
+              "margin": 0.4,
+              "value": 0.35247380332124645,
+              "first_hit_probability": 0.25519557806426474,
+              "discounted_hit": 0.15437099217406078,
+              "algebraic_relative_residual": 5.551115123125783e-17,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.085620730620576e-14,
+              "endpoint_tail_bound": 1.0542116195068991e-34
+            },
+            {
+              "margin": 0.8,
+              "value": 0.027540374035650114,
+              "first_hit_probability": 0.018016902336373177,
+              "discounted_hit": 0.008146244357364042,
+              "algebraic_relative_residual": 3.469446951953614e-18,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.419486915845482e-14,
+              "endpoint_tail_bound": 8.056397011357746e-28
+            },
+            {
+              "margin": 1.6,
+              "value": 4.5450672501780255e-06,
+              "first_hit_probability": 2.8154461369617143e-06,
+              "discounted_hit": 1.0227702115292419e-06,
+              "algebraic_relative_residual": 8.470329472543003e-22,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.118927421359331e-14,
+              "endpoint_tail_bound": 1.8917965339285561e-16
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9966356482686151,
+              "first_hit_probability": 0.9656074297600391,
+              "discounted_hit": 0.9334480510936052,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -5.315192730392937e-15,
+              "endpoint_tail_bound": 5.5258600848475533e-42
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9991486181645052,
+              "first_hit_probability": 0.9830661887743151,
+              "discounted_hit": 0.9663974607101382,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -2.5118795932144167e-15,
+              "endpoint_tail_bound": 3.4757011633400976e-42
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997858886320041,
+              "first_hit_probability": 0.9916004801122408,
+              "discounted_hit": 0.9831166655466779,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.0824674490095276e-15,
+              "endpoint_tail_bound": 2.755344155185174e-42
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.9999463152499963,
+              "first_hit_probability": 0.9958172997480833,
+              "discounted_hit": 0.9915377574659863,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -8.378714388967978e-16,
+              "endpoint_tail_bound": 2.4529889970164077e-42
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.9999865592830276,
+              "first_hit_probability": 0.9979129409642162,
+              "discounted_hit": 0.9957637271217947,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.163336342344337e-16,
+              "endpoint_tail_bound": 2.3144283123878044e-42
+            }
+          ],
+          "quadratic_coefficient": 8.614521696101608,
+          "contact_ratios": [
+            8.41087932846235,
+            8.513818354948244,
+            8.564454719834913,
+            8.589560000586971,
+            8.602058862337003
+          ],
+          "accepted": true,
+          "wall_seconds": 0.500620519999984
+        }
+      ],
+      "value_refinement_error": 4.971922873409085e-11,
+      "normalization_refinement_error": 8.417098129598344e-10,
+      "final_contact_relative_error": 0.0014467238233604185,
+      "checks": {
+        "both_grids_accepted": true,
+        "range": true,
+        "monotone": true,
+        "values_refined": true,
+        "normalization_refined": true,
+        "quadratic_contact": true
+      },
+      "passed": true
+    },
+    {
+      "name": "alternating",
+      "boundary": [
+        0,
+        -0.025,
+        0.045,
+        -0.035,
+        0.03
+      ],
+      "attempts": [
+        {
+          "nodes": 192,
+          "time_nodes": 32,
+          "normalization": {
+            "survival_slope": 2.9181508468206117,
+            "discounted_deficit_slope": 5.3616234812115495,
+            "c_integral": 3.4906751919870542,
+            "k": 0.5442662762587734,
+            "one_minus_k": 0.45573372374122656,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 9.289083233448157e-15,
+            "minimum_sample_slope_difference": 0.0007493367435555953
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997368604285086,
+              "first_hit_probability": 0.9855286574899615,
+              "discounted_hit": 0.9736316182734872,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 4.631711680858075e-16,
+              "endpoint_tail_bound": 4.388435439943438e-41
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9989609375318717,
+              "first_hit_probability": 0.9712899918162478,
+              "discounted_hit": 0.9481201139816217,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.2628786905111156e-15,
+              "endpoint_tail_bound": 5.516626668050647e-41
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9959488030065815,
+              "first_hit_probability": 0.9434748399556401,
+              "discounted_hit": 0.899536503843676,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.0539125955565396e-15,
+              "endpoint_tail_bound": 8.710151645738296e-41
+            },
+            {
+              "margin": 0.05,
+              "value": 0.9765167221720956,
+              "first_hit_probability": 0.8647303197491452,
+              "discounted_hit": 0.7711275454048744,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 5.218048215738236e-15,
+              "endpoint_tail_bound": 3.404686146500572e-40
+            },
+            {
+              "margin": 0.1,
+              "value": 0.9168311229975232,
+              "first_hit_probability": 0.7458425805322493,
+              "discounted_hit": 0.6026677255505412,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 9.992007221626409e-15,
+              "endpoint_tail_bound": 3.227108253376184e-39
+            },
+            {
+              "margin": 0.2,
+              "value": 0.7376507931311296,
+              "first_hit_probability": 0.5393153861733426,
+              "discounted_hit": 0.37324201821837405,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.709743457922741e-14,
+              "endpoint_tail_bound": 2.659093044045945e-37
+            },
+            {
+              "margin": 0.4,
+              "value": 0.3558662499482775,
+              "first_hit_probability": 0.23240645177700733,
+              "discounted_hit": 0.12902912342278477,
+              "algebraic_relative_residual": 5.551115123125783e-17,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.6756374893466273e-14,
+              "endpoint_tail_bound": 1.2776618807707957e-33
+            },
+            {
+              "margin": 0.8,
+              "value": 0.03232903718432498,
+              "first_hit_probability": 0.01902824647798507,
+              "discounted_hit": 0.007891016152105086,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.0753177782116836e-14,
+              "endpoint_tail_bound": 7.407184195206073e-27
+            },
+            {
+              "margin": 1.6,
+              "value": 8.041926345509641e-06,
+              "first_hit_probability": 4.535795464243585e-06,
+              "discounted_hit": 1.599986004530195e-06,
+              "algebraic_relative_residual": 1.6940658945086007e-21,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.5638159090467525e-14,
+              "endpoint_tail_bound": 1.0029397633034703e-15
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9959488030065815,
+              "first_hit_probability": 0.9434748399556401,
+              "discounted_hit": 0.899536503843676,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 2.0539125955565396e-15,
+              "endpoint_tail_bound": 8.710151645738296e-41
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9989609375318717,
+              "first_hit_probability": 0.9712899918162478,
+              "discounted_hit": 0.9481201139816217,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 1.2628786905111156e-15,
+              "endpoint_tail_bound": 5.516626668050647e-41
+            },
+            {
+              "margin": 0.005,
+              "value": 0.9997368604285086,
+              "first_hit_probability": 0.9855286574899615,
+              "discounted_hit": 0.9736316182734872,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 4.631711680858075e-16,
+              "endpoint_tail_bound": 4.388435439943438e-41
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.999933787467174,
+              "first_hit_probability": 0.9927346698603474,
+              "discounted_hit": 0.9867065898235637,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": 3.703634621210483e-16,
+              "endpoint_tail_bound": 3.9136394892707545e-41
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.9999833930367903,
+              "first_hit_probability": 0.9963598475629664,
+              "discounted_hit": 0.9933257226429313,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 7.28583859910259e-17,
+              "endpoint_tail_bound": 3.6957674007672324e-41
+            }
+          ],
+          "quadratic_coefficient": 10.663069399047517,
+          "contact_ratios": [
+            10.127992483546233,
+            10.390624681283489,
+            10.525582859655103,
+            10.594005252162475,
+            10.62845645421362
+          ],
+          "accepted": true,
+          "wall_seconds": 0.11444176599979983
+        },
+        {
+          "nodes": 384,
+          "time_nodes": 64,
+          "normalization": {
+            "survival_slope": 2.918150846820863,
+            "discounted_deficit_slope": 5.361623481279531,
+            "c_integral": 3.4906751920838115,
+            "k": 0.5442662762519195,
+            "one_minus_k": 0.4557337237480806,
+            "positive_integral_relative_residual": 1.6565475416191755e-16,
+            "entry_max_relative_mass_jump": 3.441443685360507e-14,
+            "minimum_sample_slope_difference": 0.00019030364811989386
+          },
+          "values": [
+            {
+              "margin": -0.1,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.0,
+              "value": 1.0,
+              "first_hit_probability": 1.0,
+              "discounted_hit": 1.0,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": 0.0,
+              "endpoint_tail_bound": 0.0
+            },
+            {
+              "margin": 0.005,
+              "value": 0.999736860428118,
+              "first_hit_probability": 0.985528657489963,
+              "discounted_hit": 0.9736316182734881,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -2.230854390106174e-15,
+              "endpoint_tail_bound": 4.388435439943438e-41
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9989609375311115,
+              "first_hit_probability": 0.9712899918162508,
+              "discounted_hit": 0.9481201139816234,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.208439152719734e-15,
+              "endpoint_tail_bound": 5.516626668050647e-41
+            },
+            {
+              "margin": 0.02,
+              "value": 0.9959488030051398,
+              "first_hit_probability": 0.9434748399556457,
+              "discounted_hit": 0.8995365038436796,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -8.465450562766819e-15,
+              "endpoint_tail_bound": 8.710151645738296e-41
+            },
+            {
+              "margin": 0.05,
+              "value": 0.9765167221690257,
+              "first_hit_probability": 0.8647303197491584,
+              "discounted_hit": 0.7711275454048827,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.9567680809018384e-14,
+              "endpoint_tail_bound": 3.404686146500572e-40
+            },
+            {
+              "margin": 0.1,
+              "value": 0.9168311229928308,
+              "first_hit_probability": 0.7458425805322716,
+              "discounted_hit": 0.6026677255505551,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.3306690738754696e-14,
+              "endpoint_tail_bound": 3.227108253376184e-39
+            },
+            {
+              "margin": 0.2,
+              "value": 0.7376507931256892,
+              "first_hit_probability": 0.5393153861733696,
+              "discounted_hit": 0.3732420182183901,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.474198789239381e-14,
+              "endpoint_tail_bound": 2.659093044045945e-37
+            },
+            {
+              "margin": 0.4,
+              "value": 0.3558662499448885,
+              "first_hit_probability": 0.23240645177702152,
+              "discounted_hit": 0.12902912342279196,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.8191672047105385e-14,
+              "endpoint_tail_bound": 1.2776618807707957e-33
+            },
+            {
+              "margin": 0.8,
+              "value": 0.03232903718395967,
+              "first_hit_probability": 0.019028246477986375,
+              "discounted_hit": 0.007891016152105617,
+              "algebraic_relative_residual": 6.938893903907228e-18,
+              "range_residual": 0.0,
+              "unallocated_mass": -3.4861002973229915e-14,
+              "endpoint_tail_bound": 7.407184195206073e-27
+            },
+            {
+              "margin": 1.6,
+              "value": 8.041926345413312e-06,
+              "first_hit_probability": 4.5357954642438975e-06,
+              "discounted_hit": 1.5999860045303055e-06,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.04121180963557e-14,
+              "endpoint_tail_bound": 1.0029397633034703e-15
+            }
+          ],
+          "contact_values": [
+            {
+              "margin": 0.02,
+              "value": 0.9959488030051398,
+              "first_hit_probability": 0.9434748399556457,
+              "discounted_hit": 0.8995365038436796,
+              "algebraic_relative_residual": 2.220446049250313e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -8.465450562766819e-15,
+              "endpoint_tail_bound": 8.710151645738296e-41
+            },
+            {
+              "margin": 0.01,
+              "value": 0.9989609375311115,
+              "first_hit_probability": 0.9712899918162508,
+              "discounted_hit": 0.9481201139816234,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -4.208439152719734e-15,
+              "endpoint_tail_bound": 5.516626668050647e-41
+            },
+            {
+              "margin": 0.005,
+              "value": 0.999736860428118,
+              "first_hit_probability": 0.985528657489963,
+              "discounted_hit": 0.9736316182734881,
+              "algebraic_relative_residual": 0.0,
+              "range_residual": 0.0,
+              "unallocated_mass": -2.230854390106174e-15,
+              "endpoint_tail_bound": 4.388435439943438e-41
+            },
+            {
+              "margin": 0.0025,
+              "value": 0.9999337874669761,
+              "first_hit_probability": 0.9927346698603482,
+              "discounted_hit": 0.9867065898235643,
+              "algebraic_relative_residual": 1.1102230246251565e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -1.0347625534201654e-15,
+              "endpoint_tail_bound": 3.9136394892707545e-41
+            },
+            {
+              "margin": 0.00125,
+              "value": 0.999983393036691,
+              "first_hit_probability": 0.9963598475629668,
+              "discounted_hit": 0.9933257226429314,
+              "algebraic_relative_residual": 3.3306690738754696e-16,
+              "range_residual": 0.0,
+              "unallocated_mass": -6.85649453879833e-16,
+              "endpoint_tail_bound": 3.6957674007672324e-41
+            }
+          ],
+          "quadratic_coefficient": 10.663069398752867,
+          "contact_ratios": [
+            10.127992487150571,
+            10.390624688885186,
+            10.525582875278161,
+            10.594005283817154,
+            10.62845651773614
+          ],
+          "accepted": true,
+          "wall_seconds": 0.3072017599999981
+        }
+      ],
+      "value_refinement_error": 5.4404258875706546e-12,
+      "normalization_refinement_error": 9.675726886371194e-11,
+      "final_contact_relative_error": 0.0032460523065502844,
+      "checks": {
+        "both_grids_accepted": true,
+        "range": true,
+        "monotone": true,
+        "values_refined": true,
+        "normalization_refined": true,
+        "quadratic_contact": true
+      },
+      "passed": true
+    }
+  ],
+  "affine_reference": [
+    {
+      "drift": -0.25,
+      "sigma": 0.3,
+      "horizon": 1.6,
+      "discount": 0.7,
+      "normalization": {
+        "survival_slope": 0.3957117486141428,
+        "discounted_deficit_slope": 2.1159221954450094,
+        "c_integral": 2.4574434954726665,
+        "k": 0.18701620951186196,
+        "one_minus_k": 0.8129837904881381,
+        "positive_integral_relative_residual": 2.0987974454167686e-16,
+        "entry_max_relative_mass_jump": 0.0,
+        "minimum_sample_slope_difference": 0.0004194185229805525
+      },
+      "reference_a": "0.3957117486141425530434143261507061689646293785949771327947218948538403662827231032187502299442691869",
+      "reference_b": "2.115922195445009966938212281734385925815111358573167498102024631049569200781448781480052868950162152",
+      "max_relative_error": 6.661338147750939e-16,
+      "passed": true
+    },
+    {
+      "drift": 0.0,
+      "sigma": 0.3,
+      "horizon": 1.6,
+      "discount": 0.7,
+      "normalization": {
+        "survival_slope": 2.1026104350168002,
+        "discounted_deficit_slope": 4.099692351082455,
+        "c_integral": 2.852974165808078,
+        "k": 0.5128702973191736,
+        "one_minus_k": 0.48712970268082645,
+        "positive_integral_relative_residual": 2.1664513910796663e-16,
+        "entry_max_relative_mass_jump": 0.0,
+        "minimum_sample_slope_difference": 0.0007308672102368519
+      },
+      "reference_a": "2.102610435016800059659012241744472245545099653787217287928693836877056034334415464214154816849767417",
+      "reference_b": "4.099692351082454950195745562984882585214512044317853332212423366961944871326420848258865095753677123",
+      "max_relative_error": 0.0,
+      "passed": true
+    },
+    {
+      "drift": 0.2,
+      "sigma": 0.3,
+      "horizon": 1.6,
+      "discount": 0.7,
+      "normalization": {
+        "survival_slope": 5.031086447702036,
+        "discounted_deficit_slope": 6.841496991439977,
+        "c_integral": 2.5863007767684874,
+        "k": 0.735378010689311,
+        "one_minus_k": 0.2646219893106891,
+        "positive_integral_relative_residual": 2.596444669379835e-16,
+        "entry_max_relative_mass_jump": 0.0,
+        "minimum_sample_slope_difference": 0.0005122433389024295
+      },
+      "reference_a": "5.031086447702034369730315207860815914561781168623287907288917637304860081420731938308056183091978744",
+      "reference_b": "6.841496991439976554205776970188071963560472973388319601114286282320944256279209912494070640461332064",
+      "max_relative_error": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "drift": -12.1,
+      "sigma": 1.0,
+      "horizon": 1.0,
+      "discount": 0.7,
+      "normalization": {
+        "survival_slope": 8.612845208231413e-35,
+        "discounted_deficit_slope": 0.057713600837946404,
+        "c_integral": 0.0824480011970663,
+        "k": 1.4923423739259238e-33,
+        "one_minus_k": 1.0,
+        "positive_integral_relative_residual": 0.0,
+        "entry_max_relative_mass_jump": 0.0,
+        "minimum_sample_slope_difference": 4.587607288489835e-36
+      },
+      "reference_a": "8.612845208231433708727872267102256573866968810713882180748635486372133787267813923271898599885847716e-35",
+      "reference_b": "0.0577136008379470277819335470519799427664000106643613883746999383114754945609912570655315344311956882",
+      "max_relative_error": 1.0769163338864018e-14,
+      "passed": true
+    },
+    {
+      "drift": -20.0,
+      "sigma": 1.0,
+      "horizon": 1.0,
+      "discount": 0.7,
+      "normalization": {
+        "survival_slope": 2.74002498945916e-90,
+        "discounted_deficit_slope": 0.03496942847679954,
+        "c_integral": 0.04995632639542792,
+        "k": 7.83548690616156e-89,
+        "one_minus_k": 1.0,
+        "positive_integral_relative_residual": 0.0,
+        "entry_max_relative_mass_jump": 0.0,
+        "minimum_sample_slope_difference": 4.117697143983401e-91
+      },
+      "reference_a": "2.740024989459159886298024214414057643585973600246237849615580345549633888790973826626215936493104418e-90",
+      "reference_b": "0.03496942847680014675375574648576084040321050486714527317305775881926081406922093887927012423586208437",
+      "max_relative_error": 1.7208456881689926e-14,
+      "passed": true
+    }
+  ],
+  "small_q": [
+    {
+      "discount": 0.001,
+      "normalization": {
+        "survival_slope": 2.659615202676218,
+        "discounted_deficit_slope": 2.662274374698332,
+        "c_integral": 2.6591720221137836,
+        "k": 0.9990011653015985,
+        "one_minus_k": 0.0009988346984014748,
+        "positive_integral_relative_residual": 0.0,
+        "entry_max_relative_mass_jump": 0.0,
+        "minimum_sample_slope_difference": 0.0009244820205926985
+      },
+      "values": [
+        {
+          "margin": 0.1,
+          "value": 0.9083628796261262,
+          "first_hit_probability": 0.7388826803635272,
+          "discounted_hit": 0.7387132284053162,
+          "algebraic_relative_residual": 3.530509218307998e-14,
+          "range_residual": 0.0,
+          "unallocated_mass": 5.551115123125783e-17,
+          "endpoint_tail_bound": 0.0
+        },
+        {
+          "margin": 0.3,
+          "value": 0.48391633864286454,
+          "first_hit_probability": 0.3173105078629141,
+          "discounted_hit": 0.31714392979422007,
+          "algebraic_relative_residual": 8.604228440844963e-15,
+          "range_residual": 0.0,
+          "unallocated_mass": -1.1102230246251565e-16,
+          "endpoint_tail_bound": 0.0
+        },
+        {
+          "margin": 0.6,
+          "value": 0.07945538395217547,
+          "first_hit_probability": 0.04550026389635843,
+          "discounted_hit": 0.045466314434357655,
+          "algebraic_relative_residual": 2.2898349882893854e-15,
+          "range_residual": 0.0,
+          "unallocated_mass": 0.0,
+          "endpoint_tail_bound": 0.0
+        }
+      ],
+      "max_limit_error": 2.5110395422189846e-05,
+      "accepted": true
+    },
+    {
+      "discount": 0.0001,
+      "normalization": {
+        "survival_slope": 2.659615202676218,
+        "discounted_deficit_slope": 2.6598811597638825,
+        "c_integral": 2.6595708766426958,
+        "k": 0.9999000116653001,
+        "one_minus_k": 9.998833469983998e-05,
+        "positive_integral_relative_residual": 0.0,
+        "entry_max_relative_mass_jump": 0.0,
+        "minimum_sample_slope_difference": 0.0009244820205926985
+      },
+      "values": [
+        {
+          "margin": 0.1,
+          "value": 0.9083723688055263,
+          "first_hit_probability": 0.7388826803635272,
+          "discounted_hit": 0.7388657316771602,
+          "algebraic_relative_residual": 2.8055335832277706e-13,
+          "range_residual": 0.0,
+          "unallocated_mass": 5.551115123125783e-17,
+          "endpoint_tail_bound": 0.0
+        },
+        {
+          "margin": 0.3,
+          "value": 0.48393893773944463,
+          "first_hit_probability": 0.3173105078629141,
+          "discounted_hit": 0.31729384529763494,
+          "algebraic_relative_residual": 4.725109192804666e-13,
+          "range_residual": 0.0,
+          "unallocated_mass": -1.1102230246251565e-16,
+          "endpoint_tail_bound": 0.0
+        },
+        {
+          "margin": 0.6,
+          "value": 0.07946230521272445,
+          "first_hit_probability": 0.04550026389635843,
+          "discounted_hit": 0.045496867748829065,
+          "algebraic_relative_residual": 6.232514504489473e-14,
+          "range_residual": 0.0,
+          "unallocated_mass": 0.0,
+          "endpoint_tail_bound": 0.0
+        }
+      ],
+      "max_limit_error": 2.511298842100551e-06,
+      "accepted": true
+    },
+    {
+      "discount": 1e-05,
+      "normalization": {
+        "survival_slope": 2.659615202676218,
+        "discounted_deficit_slope": 2.659641798783918,
+        "c_integral": 2.659610769993079,
+        "k": 0.9999900001166654,
+        "one_minus_k": 9.999883334699986e-06,
+        "positive_integral_relative_residual": 0.0,
+        "entry_max_relative_mass_jump": 0.0,
+        "minimum_sample_slope_difference": 0.0009244820205926985
+      },
+      "values": [
+        {
+          "margin": 0.1,
+          "value": 0.9083733177650031,
+          "first_hit_probability": 0.7388826803635272,
+          "discounted_hit": 0.738880985459978,
+          "algebraic_relative_residual": 2.652766895039349e-12,
+          "range_residual": 0.0,
+          "unallocated_mass": 5.551115123125783e-17,
+          "endpoint_tail_bound": 0.0
+        },
+        {
+          "margin": 0.3,
+          "value": 0.4839411978928603,
+          "first_hit_probability": 0.3173105078629141,
+          "discounted_hit": 0.31730884155879097,
+          "algebraic_relative_residual": 2.4558688416220775e-12,
+          "range_residual": 0.0,
+          "unallocated_mass": -1.1102230246251565e-16,
+          "endpoint_tail_bound": 0.0
+        },
+        {
+          "margin": 0.6,
+          "value": 0.07946299745004629,
+          "first_hit_probability": 0.04550026389635843,
+          "discounted_hit": 0.04549992426958894,
+          "algebraic_relative_residual": 1.860456233515606e-13,
+          "range_residual": 0.0,
+          "unallocated_mass": 0.0,
+          "endpoint_tail_bound": 0.0
+        }
+      ],
+      "max_limit_error": 2.5114542645532367e-07,
+      "accepted": true
+    }
+  ],
+  "small_q_passed": true,
+  "interpretation": "Empirical FP64 qualification plus 120-digit affine references; not a uniform error bound or a debt/equity contract result."
+}

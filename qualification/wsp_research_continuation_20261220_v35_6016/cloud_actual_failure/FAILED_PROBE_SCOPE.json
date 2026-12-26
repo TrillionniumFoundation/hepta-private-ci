@@ -1,0 +1,69 @@
+{
+  "absent_phases": [
+    "archive_readback",
+    "science_wrapper_execute",
+    "child_created",
+    "terminal_receipt_verified"
+  ],
+  "actual_execute_record_updated_at": "2026-12-20T22:19:31.442331+00:00",
+  "actual_put_enter": 1,
+  "actual_put_raise": 1,
+  "actual_put_return": 0,
+  "actual_router_inspect_record_updated_at": "2026-12-20T22:21:20.140055+00:00",
+  "adapter_job_id": "74477ccd-5f61-4924-885b-28a892dfcfba",
+  "business_key": "wsp601614-private-chunk-probe-20261220-v1",
+  "business_state": "RECONCILIATION_REQUIRED",
+  "cloud_execution_stopped": false,
+  "collect": 0,
+  "expected_archive_bytes": 1573945,
+  "expected_put_lengths": [
+    1048576,
+    525369
+  ],
+  "first_failure": {
+    "details": {
+      "error": {
+        "class": "ConnectionError",
+        "module": "requests.exceptions"
+      }
+    },
+    "phase": "archive_put",
+    "sequence": 20,
+    "transition": "RAISE"
+  },
+  "iopub_scientific_child_started": false,
+  "model": 0,
+  "multichunk_success": false,
+  "new_weights": 0,
+  "normal_execute": 1,
+  "normal_plan": 1,
+  "normal_reconciliation_only_pending_explicit_abi_qualification": true,
+  "normal_router_inspect": 1,
+  "normal_source_uploads": 4,
+  "normal_stage_inspect": 1,
+  "old_adam1000_v2_started": false,
+  "old_unknown_retried": false,
+  "partial_remote_first_put_effect": "UNKNOWN",
+  "phase_complete_chain_and_binding_verified": true,
+  "phase_rows": 32,
+  "registered_chunk_adapter_sha256": "0f6cd786bbe622fd3f45a9088cb5817cbaf098a6c19e296ebeebf31f65fb1417",
+  "registered_runner_sha256": "33fbb94bd16a5c652ccae44cc5494966f8fa5744efa5c1e8702de7ad77e89778",
+  "registered_stage_resolver_sha256": "4515dece5c1da55d7a10b37f591f8f0279cedacc69cf3bbb6234703f53d2c12b",
+  "release": 0,
+  "root_network_cause": "NOT_PROVEN",
+  "schema": "wsp-twochunk-live-failed-probe-scope-v1",
+  "scientific_child_dispatch_by_this_invocation": 0,
+  "secondary_refresh_error": {
+    "class": "FileNotFoundError",
+    "module": "builtins",
+    "sequence": 22
+  },
+  "snapshot_after_original_execute_and_two_readonly_observations": true,
+  "solver": 0,
+  "stage_inspect": {
+    "error_code": "STAGE_REGISTERED_READONLY_ABI_UNSUPPORTED",
+    "status": "blocked"
+  },
+  "submit_attempts": 1,
+  "training": 0
+}

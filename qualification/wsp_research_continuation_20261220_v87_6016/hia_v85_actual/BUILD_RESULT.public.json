@@ -1,0 +1,332 @@
+{
+  "binary": {
+    "bytes": 122763520,
+    "path": "<isolated-build-root>/qualified-build/hepta-runtime",
+    "sha256": "3498c61ee2b892ff8d326252e6f050d551f5d26eaaf66b3c32fb0f881f52df2f"
+  },
+  "build_profile": "dev opt0 debug0 incremental0 default features; locked offline; two jobs",
+  "candidate_source_unchanged": true,
+  "commands": [
+    {
+      "argv": [
+        "<existing-cargo-bin>/cargo",
+        "--version"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "cargo_version",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 36,
+      "stdout_sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5",
+      "wall_seconds": 0.025470582768321037
+    },
+    {
+      "argv": [
+        "<existing-cargo-bin>/rustc",
+        "--version"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "rustc_version",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 36,
+      "stdout_sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148",
+      "wall_seconds": 0.02251885598525405
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "--quiet",
+        "<isolated-build-root>/build-source"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "git_init",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.026759386993944645
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "<isolated-build-root>/build-source",
+        "-c",
+        "credential.interactive=never",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "--filter=blob:none",
+        "https://github.com/TrillionniumFoundation/hepta-runtime.git",
+        "588f31d4501e3f6b0a4aaa7e32ff57cd0beee0f1"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "git_fetch",
+      "stderr_bytes": 139,
+      "stderr_sha256": "75c5a3c98e632d399c68c53746082474b66bba01c3fa069744663a7d7adccb9c",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 9.984894015826285
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "<isolated-build-root>/build-source",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "git_sparse_init",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.004515795037150383
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "<isolated-build-root>/build-source",
+        "sparse-checkout",
+        "set",
+        "src",
+        "vendor",
+        "tests",
+        ".cargo",
+        "scripts",
+        "hia/authoring/worker_terminal_failure_v1"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "git_sparse_set",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.003953208215534687
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "<isolated-build-root>/build-source",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "git_checkout",
+      "stderr_bytes": 102,
+      "stderr_sha256": "2a4ef86f58011bebd408d75e0a1a3d640a906e4ed73e035c248c32623f026c9d",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 84.51705522509292
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "<isolated-build-root>/build-source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "git_head",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "1b10225e52a7f74326a5b9fe6a933bc01e51b744bdc659f80c6ee99a74d6b98f",
+      "wall_seconds": 0.004539802670478821
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "<isolated-build-root>/build-source",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "git_tree",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "bbb02be3157170745f74c0ef814dce79f10f73d94ba7bfbddd2a710bfb6078b7",
+      "wall_seconds": 0.0028573190793395042
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "<isolated-build-root>/build-source",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "git_clean",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.11424699705094099
+    },
+    {
+      "argv": [
+        "<existing-cargo-bin>/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--lib",
+        "mcp::hia_provider::weight_origin_v1::tests::",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "<isolated-build-root>/build-source",
+      "exit_code": 0,
+      "name": "finite_group_0",
+      "stderr_bytes": 10243,
+      "stderr_sha256": "108f05dc85217a2aa7a2cb16ae32ae73a8d16b1ee6c7bebd9e5475c975523292",
+      "stdout_bytes": 221,
+      "stdout_sha256": "d6464cf12d7882c8f124791ec8de27ecadb8f4fc57a2e4af0a7e5dfaa64bb0e5",
+      "wall_seconds": 325.82463971106336
+    },
+    {
+      "argv": [
+        "<existing-cargo-bin>/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--lib",
+        "mcp::weight_artifact::hia_measurements_v1::tests::",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "<isolated-build-root>/build-source",
+      "exit_code": 0,
+      "name": "finite_group_1",
+      "stderr_bytes": 227,
+      "stderr_sha256": "77ea3b1ebe57d43aa79d94ffb703817c88810cd4021b62051cee37f634f3180f",
+      "stdout_bytes": 1017,
+      "stdout_sha256": "2bd57b7eff20145ecb26ec87bdb9a193dd4a1d1a6b0dc09f85821ea1f4185df0",
+      "wall_seconds": 0.43733710097149014
+    },
+    {
+      "argv": [
+        "<existing-cargo-bin>/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--lib",
+        "mcp::weight_artifact::hia_cohort_v1::tests::",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "<isolated-build-root>/build-source",
+      "exit_code": 0,
+      "name": "finite_group_2",
+      "stderr_bytes": 227,
+      "stderr_sha256": "e454ba644eec2dc0e08e8d90be4f092af874128d482e54121be007047085a9b4",
+      "stdout_bytes": 588,
+      "stdout_sha256": "98974a7e54d229e0f80edb71af231b7fc46b643da312638f205d2a707cb2bbd2",
+      "wall_seconds": 0.39400335494428873
+    },
+    {
+      "argv": [
+        "<existing-cargo-bin>/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--bin",
+        "hepta-runtime"
+      ],
+      "cwd": "<isolated-build-root>/build-source",
+      "exit_code": 0,
+      "name": "native_binary",
+      "stderr_bytes": 615,
+      "stderr_sha256": "340ffdf93d382e6d50fbde25a2d49021352c8a611ed134e556167a52bf4f5d67",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 112.79279119987041
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "<isolated-build-root>/build-source",
+        "diff",
+        "--name-only",
+        "-z"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "final_tracked_changes",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 223,
+      "stdout_sha256": "bfc37ab80070c2e9ecbf1ea3422f806ed8ee7c34da192fa4ec07288f6aeb1d01",
+      "wall_seconds": 0.09722750820219517
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "<isolated-build-root>/build-source",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "<isolated-build-root>",
+      "exit_code": 0,
+      "name": "final_untracked",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 513,
+      "stdout_sha256": "ae8b39c30052caafea62db51bc300c54e3bc38285db8113639b02283af8fdfc6",
+      "wall_seconds": 0.010069133248180151
+    }
+  ],
+  "hia_calls": 0,
+  "installed": false,
+  "live_hia_owner_qualified": false,
+  "model_operations": 0,
+  "native_parameter_calls": 0,
+  "new_join_runtime_executed": false,
+  "old_source_binary_config_writes": 0,
+  "protocol_sha256": "06f176004eeba6b9f7031558f037ec78c3aa665eba56c5ebb1a4282f787c4e43",
+  "public_projection": {
+    "changes": "Only private build and existing Cargo root locators replaced by explicit placeholders; numeric results, source identities, test scope, command order and outcomes unchanged.",
+    "original_bytes": 11752,
+    "original_sha256": "3392ff1951046ae8071d734eb90b0c6e7a56bba5f3bc8455674b80070b3e6c82"
+  },
+  "schema": "hepta-cohort3072-build-qualification-result-v1",
+  "status": "BUILD_AND_FINITE_TESTS_COMPLETED",
+  "tests_failed": 0,
+  "tests_passed": 13,
+  "wall_seconds": 535.9938254896551
+}

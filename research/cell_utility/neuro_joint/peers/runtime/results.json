@@ -1,0 +1,296 @@
+{
+  "clean": {
+    "barriers": 114,
+    "decisions": 15855,
+    "discarded": 0,
+    "fallback_blocks": 0,
+    "header": 19,
+    "local_decisions": 0,
+    "local_nonempty": 0,
+    "max_error": {
+      "gpt_published": 0.0,
+      "linked": 0.0,
+      "links": 0.0,
+      "o4_published": 0.0,
+      "original_linked": 0.0,
+      "original_links": 0.0,
+      "original_scores": 0.0,
+      "published_final": 0.0,
+      "scores": 2.220446049250313e-16,
+      "self_vs_original": 0.0,
+      "uploads": 0.0
+    },
+    "missing": 0,
+    "operations": {
+      "F": {
+        "bytes": 696,
+        "frames": 8,
+        "payload": 544
+      },
+      "M": {
+        "bytes": 90160,
+        "frames": 784,
+        "payload": 75264
+      },
+      "P": {
+        "bytes": 145080,
+        "frames": 912,
+        "payload": 127752
+      },
+      "S": {
+        "bytes": 90288,
+        "frames": 912,
+        "payload": 72960
+      },
+      "U": {
+        "bytes": 12880,
+        "frames": 112,
+        "payload": 10752
+      },
+      "X": {
+        "bytes": 207588,
+        "frames": 912,
+        "payload": 190260
+      },
+      "Y": {
+        "bytes": 33183,
+        "frames": 912,
+        "payload": 15855
+      }
+    },
+    "perturbations": {
+      "blackout": 0,
+      "delayed": 0,
+      "expired": 0,
+      "omitted": 0
+    },
+    "processes": 8,
+    "rejoin_blocks": 0,
+    "relayed_snapshots": 784,
+    "sources": {
+      "gpt": {
+        "linked": {
+          "accuracy": 0.6271598161446029,
+          "brier": 0.26436729113527047
+        },
+        "linked_brier_delta_from_clean": 0.0,
+        "linked_minus_self": {
+          "interval": [
+            -0.005440068293523115,
+            0.0024644097230174375
+          ],
+          "mean": -0.00142607896458037
+        },
+        "linked_minus_uniform": {
+          "interval": [
+            -0.007326543252234354,
+            0.0023591031250030582
+          ],
+          "mean": -0.002562378566436334
+        },
+        "local_nonempty": 0,
+        "passes": false,
+        "raw": {
+          "accuracy": 0.5056775496554239,
+          "brier": 0.49432245034457606
+        },
+        "self": {
+          "accuracy": 0.6360894573786249,
+          "brier": 0.26579337009985077
+        },
+        "two": {
+          "accuracy": 0.6384435822965735,
+          "brier": 0.2642429864592207
+        },
+        "uniform": {
+          "accuracy": 0.6149056425304914,
+          "brier": 0.26692966970170673
+        }
+      },
+      "o4": {
+        "linked": {
+          "accuracy": 0.6410966375123537,
+          "brier": 0.25021870619945996
+        },
+        "linked_brier_delta_from_clean": 0.0,
+        "linked_minus_self": {
+          "interval": [
+            -0.006793377468995497,
+            -0.0012515173536409708
+          ],
+          "mean": -0.003960125358692404
+        },
+        "linked_minus_uniform": {
+          "interval": [
+            -0.0023379611736392527,
+            -0.0004794653259865943
+          ],
+          "mean": -0.0014349546207309554
+        },
+        "local_nonempty": 0,
+        "passes": true,
+        "raw": {
+          "accuracy": 0.6476734947873677,
+          "brier": 0.3523265052126315
+        },
+        "self": {
+          "accuracy": 0.6356612565485446,
+          "brier": 0.25417883155815246
+        },
+        "two": {
+          "accuracy": 0.6422838478666585,
+          "brier": 0.251386074605392
+        },
+        "uniform": {
+          "accuracy": 0.6394110216820895,
+          "brier": 0.2516536608201911
+        }
+      }
+    },
+    "total_bytes": 579875
+  },
+  "faults": {
+    "barriers": 114,
+    "decisions": 15855,
+    "discarded": 23,
+    "fallback_blocks": 51,
+    "header": 19,
+    "local_decisions": 6689,
+    "local_nonempty": 390,
+    "max_error": {
+      "linked": 0.0,
+      "links": 0.0,
+      "scores": 1.6653345369377348e-16,
+      "self_vs_original": 2.220446049250313e-16,
+      "uploads": 0.0
+    },
+    "missing": 0,
+    "operations": {
+      "F": {
+        "bytes": 696,
+        "frames": 8,
+        "payload": 544
+      },
+      "M": {
+        "bytes": 75900,
+        "frames": 660,
+        "payload": 63360
+      },
+      "P": {
+        "bytes": 145080,
+        "frames": 912,
+        "payload": 127752
+      },
+      "S": {
+        "bytes": 90288,
+        "frames": 912,
+        "payload": 72960
+      },
+      "U": {
+        "bytes": 12880,
+        "frames": 112,
+        "payload": 10752
+      },
+      "X": {
+        "bytes": 207588,
+        "frames": 912,
+        "payload": 190260
+      },
+      "Y": {
+        "bytes": 33183,
+        "frames": 912,
+        "payload": 15855
+      }
+    },
+    "perturbations": {
+      "blackout": 112,
+      "delayed": 12,
+      "expired": 11,
+      "omitted": 12
+    },
+    "processes": 8,
+    "rejoin_blocks": 15,
+    "relayed_snapshots": 660,
+    "sources": {
+      "gpt": {
+        "linked": {
+          "accuracy": 0.6314124773425411,
+          "brier": 0.264478285147256
+        },
+        "linked_brier_delta_from_clean": 0.0001109940119857059,
+        "linked_minus_self": {
+          "interval": [
+            -0.00465136985125842,
+            0.0021033696139763627
+          ],
+          "mean": -0.0013150849525946663
+        },
+        "linked_minus_uniform": {
+          "interval": [
+            -0.0026420879592965294,
+            0.0007120768790618778
+          ],
+          "mean": -0.0009099572668283554
+        },
+        "local_nonempty": 196,
+        "passes": false,
+        "raw": {
+          "accuracy": 0.5056775496554239,
+          "brier": 0.49432245034457606
+        },
+        "self": {
+          "accuracy": 0.6360894573786249,
+          "brier": 0.2657933700998507
+        },
+        "two": {
+          "accuracy": 0.6364624203468452,
+          "brier": 0.2656195520801373
+        },
+        "uniform": {
+          "accuracy": 0.6248564319771495,
+          "brier": 0.2653882424140844
+        }
+      },
+      "o4": {
+        "linked": {
+          "accuracy": 0.6367640726219171,
+          "brier": 0.2523509680627637
+        },
+        "linked_brier_delta_from_clean": 0.002132261863303803,
+        "linked_minus_self": {
+          "interval": [
+            -0.003962237171670792,
+            0.0001333774580023397
+          ],
+          "mean": -0.0018278634953886026
+        },
+        "linked_minus_uniform": {
+          "interval": [
+            -0.0011211280321104216,
+            -0.00029136886989356936
+          ],
+          "mean": -0.0007030154153599187
+        },
+        "local_nonempty": 194,
+        "passes": false,
+        "raw": {
+          "accuracy": 0.6476734947873677,
+          "brier": 0.3523265052126315
+        },
+        "self": {
+          "accuracy": 0.6356612565485446,
+          "brier": 0.25417883155815246
+        },
+        "two": {
+          "accuracy": 0.6365380535931096,
+          "brier": 0.2531853934529071
+        },
+        "uniform": {
+          "accuracy": 0.6368736143345732,
+          "brier": 0.25305398347812375
+        }
+      }
+    },
+    "total_bytes": 565615
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "stages": [
+    {
+      "name": "qwen-test",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "--success-output",
+        "immediate",
+        "-E",
+        "test(objective_qwen_v5_)"
+      ],
+      "returncode": 0,
+      "wall_seconds": 89.28027605218813
+    },
+    {
+      "name": "qwen-fix-agentd",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ],
+      "returncode": 0,
+      "wall_seconds": 81.81569356890395
+    },
+    {
+      "name": "fmt",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "wall_seconds": 14.355703536886722
+    }
+  ],
+  "scope": "three Qwen V5 closed-fixture replay controls; no actual model invocation or original test repeat",
+  "learned_encoder_calls": 0,
+  "new_user_episodes": 0,
+  "final_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_json_features_tests.rs",
+      "pretest_sha256": "ec697f776f613812a7cfd806628f21f40f97640912057775219ff92ed656dc0f",
+      "sha256": "ec697f776f613812a7cfd806628f21f40f97640912057775219ff92ed656dc0f",
+      "bytes": 10166,
+      "lines": 303
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_qwen_v5_replay_tests.rs",
+      "pretest_sha256": "0880cc314d30df740e0d8702be941711429eb9d63385c3e15a8e44b1ab9ea722",
+      "sha256": "a51e8c826146543dfec14188bab56d7ebc0b456ee03e0080e7bd36650c512685",
+      "bytes": 7238,
+      "lines": 184
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_qwen_v5_data.rs",
+      "pretest_sha256": "a5f5b09a587210278b3411040cf0509624a1dd8e6e55b6d6ae1fb296bf3bea05",
+      "sha256": "6cba0abb1d415520af2aed3313cde0e3d58084210f331620f5d51cb3a52fe570",
+      "bytes": 10344,
+      "lines": 104
+    }
+  ],
+  "excluded_unrelated_files": [
+    "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context.rs"
+  ],
+  "git_status": " M codex-rs/hepta-agentd/src/lib.rs\n M codex-rs/hepta-agentd/src/objective_input_replay.rs\n M codex-rs/hepta-agentd/src/objective_input_replay_tests.rs\n M codex-rs/hepta-intelligence/src/lib.rs\n M codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs\n M codex-rs/hepta-learning-ledger/src/lib.rs\n M codex-rs/hepta-learning-ledger/src/production.rs\n M codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs\n M codex-rs/hepta-neuron/src/lib.rs\n?? codex-rs/hepta-agentd/src/objective_input_decision.rs\n?? codex-rs/hepta-agentd/src/objective_input_decision_numeric_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_decision_statistics.rs\n?? codex-rs/hepta-agentd/src/objective_input_decision_statistics_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_decision_test_support.rs\n?? codex-rs/hepta-agentd/src/objective_input_decision_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_decision_two_run_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_episode.rs\n?? codex-rs/hepta-agentd/src/objective_input_episode_test_support.rs\n?? codex-rs/hepta-agentd/src/objective_input_episode_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_features.rs\n?? codex-rs/hepta-agentd/src/objective_input_features_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_json_features.rs\n?? codex-rs/hepta-agentd/src/objective_input_json_features_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_qwen_v5_data.rs\n?? codex-rs/hepta-agentd/src/objective_input_qwen_v5_replay_tests.rs\n?? codex-rs/hepta-intelligence/examples/cell_head_policy_replay.rs\n?? codex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_digest.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_test_support.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_tests.rs\n?? codex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs\n?? codex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs\n?? codex-rs/hepta-learning-ledger/src/decision_supervision.rs\n?? codex-rs/hepta-learning-ledger/src/decision_supervision_tests.rs\n?? codex-rs/hepta-learning-ledger/src/episode_projection.rs\n?? codex-rs/hepta-learning-ledger/src/episode_projection_tests.rs\n?? codex-rs/hepta-neuron/examples/cell_head_edit.rs\n?? codex-rs/hepta-neuron/examples/hcsn_rankone_shadow.rs\n?? codex-rs/hepta-neuron/src/cell_head_edit.rs\n?? codex-rs/hepta-neuron/src/cell_head_edit_tests.rs\n?? codex-rs/hepta-neuron/src/hcsn_ordered_rankone_readout_v2.rs\n?? codex-rs/hepta-neuron/tests/fixtures/hcsn_rankone_v2_cases.json\n?? codex-rs/hepta-neuron/tests/hcsn_ordered_rankone_readout_v2.rs\n",
+  "tests_not_rerun_after_fix_or_fmt": true,
+  "guarded_sources_match": true
+}

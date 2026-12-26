@@ -1,0 +1,40 @@
+{
+  "endpoint": "fixture-endpoint",
+  "job_id": "fixture-job",
+  "kernel_id": "fixture-kernel",
+  "payload_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "phase_capture": {
+    "adapter_source_sha256": "0f6cd786bbe622fd3f45a9088cb5817cbaf098a6c19e296ebeebf31f65fb1417",
+    "schema": "hepta-colab-stage-receipts-v1",
+    "sink_source_sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+  },
+  "private_archive_transport": {
+    "adapter_source_sha256": "0f6cd786bbe622fd3f45a9088cb5817cbaf098a6c19e296ebeebf31f65fb1417",
+    "archive": {
+      "bytes": 1573945,
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "automatic_chunk_retry": false,
+    "chunk_bytes": 1048576,
+    "expected_chunk_markers": [
+      1,
+      -1
+    ],
+    "manifest_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+    "maximum_put_attempts": 2,
+    "observed_chunk_success_claimed": false,
+    "private_protocol_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "router_binding": {
+      "account_identity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "intent_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "task_id": "synthetic-fixture-only"
+    },
+    "schema": "hepta-colab-private-archive-chunk-declaration-v1",
+    "scope": "source_bound_declared_transport_not_observed_transfer",
+    "single_block_omits_chunk_field": false,
+    "sink_source_sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4",
+    "transport": "authenticated_jupyter_contents",
+    "whole_archive_readback_required": true
+  },
+  "session_id": "fixture-session"
+}

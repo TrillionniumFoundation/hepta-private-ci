@@ -1,0 +1,83 @@
+{
+  "schema": "CB85-finite-two-phase-operational-budget-v1",
+  "status": "SOURCE_FROZEN_NO_DISPATCH",
+  "phases": {
+    "QUALIFY": {
+      "science_seconds": 10,
+      "cpu_seconds": 10,
+      "cpu_hard_seconds": 11,
+      "alarm_seconds": 13,
+      "owner_wait_seconds": 15,
+      "owner_reap_seconds": 2,
+      "outer_seconds": 20,
+      "memory_bytes": 268435456
+    },
+    "ACTUAL": {
+      "science_seconds": 240,
+      "cpu_seconds": 250,
+      "cpu_hard_seconds": 255,
+      "alarm_seconds": 260,
+      "owner_wait_seconds": 270,
+      "owner_reap_seconds": 3,
+      "outer_seconds": 280,
+      "memory_bytes": 1073741824
+    }
+  },
+  "source_stage": {
+    "cpu_seconds": 5,
+    "cpu_hard_seconds": 6,
+    "alarm_seconds": 10,
+    "outer_seconds": 15,
+    "memory_bytes": 268435456,
+    "children": 0,
+    "imports_of_scientific_source": 0
+  },
+  "cpu_affinity": [
+    0
+  ],
+  "cpu_quota_percent": 100,
+  "thread_environment_keys": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "BLIS_NUM_THREADS"
+  ],
+  "all_thread_values": "1",
+  "original_roles": 302,
+  "original_payload_bytes": 202684069,
+  "largest_original_role_bytes": 4681441,
+  "original_reads": 302,
+  "whole_source_verifications_actual": 2,
+  "captured_X85_words": 1280610,
+  "old_H49_words": 738234,
+  "identity_words": 858762,
+  "reference_head_calls": 15066,
+  "candidate_head_calls": 45198,
+  "total_head_calls": 60264,
+  "MatMult_calls": 120528,
+  "dense_scalar_multiplications_theoretical": 257447808,
+  "baseline_A_equals_A_root_reconstructions_before_candidates": 64,
+  "candidate_terminal_substitution_calls": 192,
+  "all_terminal_mixture_calls": 256,
+  "calibration_calls": 256,
+  "all_root_records": 256,
+  "aliases": 0,
+  "original_full_Actor_calls": 0,
+  "original_represent_calls": 0,
+  "new_DP_graph_occupancy_solver_training_world_seed_calls": 0,
+  "original_shared_weights_changed": 0,
+  "independent_branch_payload_bytes": 34592,
+  "temporary_identity_control_payload_bytes": 34592,
+  "forced_new_W1_nuisance_coordinates": 960,
+  "output_file_bytes": 16777216,
+  "output_total_bytes": 134217728,
+  "free_disk_bytes": 536870912,
+  "preservation": "No original source, model, graph, input or production state is opened for writing.",
+  "timing_semantics": "The bounds are maximum admitted work, not a claimed runtime. One ACTUAL attempt, no timeout retry or best-arm replacement.",
+  "reaping_semantics": "Owner uses one direct child in a new process group, finite wait, SIGKILL of its own group and finite reap. Actual OWNER_RESULT.reaped must be true; an indeterminate reap never becomes a success.",
+  "failure_semantics": "Retain partial source/evidence and fail the phase; successful computation with development_gate=false is preserved as a completed negative scientific result.",
+  "qualification_expected_is_not_observed_result": true,
+  "metadata_source": "RISK paths root-authenticated at AXIS1 H1a27b467c82-10ced-1e667; original CB85 capture H1a27b3a378a-10ced-1e608"
+}

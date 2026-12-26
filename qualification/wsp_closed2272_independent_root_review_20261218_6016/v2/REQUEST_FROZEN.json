@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.closed2272-independent-root-proof-request.v2",
+  "source_bytes": 11607,
+  "source_sha256": "de0d51316fdf4cfc1c90ce120b76db06a6412137ae0498967c903a393e47389e",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/601614ff46a5/research_tmp/closed2272_outer_root_review_20261218_v2/verify_saved_outer.py",
+    "--protocol",
+    "/tmp/wsp601614-closed2272-independent-outer-lp-preparation-20261218-v1/PROTOCOL_FROZEN.json",
+    "--evidence",
+    "/tmp/wsp601614-closed2272-independent-outer-lp-execution-20261218-v1/output",
+    "--output",
+    "/workspace/scratch/601614ff46a5/research_tmp/closed2272_outer_root_review_20261218_v2/actual_once"
+  ],
+  "CPU_hard_seconds": 10,
+  "wall_seconds": 15,
+  "AS_bytes": 402653184,
+  "new_solver_Actor_DP_forward_candidates": 0,
+  "only_saved_proof_verification": true,
+  "automatic_retry": false,
+  "prior_failure_source_sha256": "ec2d532f80ef17be3ed015b9732c3bd12cc3278444b130251eb33d3224031540",
+  "prior_failure_tool_receipt_sha256": "bf43ba8600154acf3d292199103fe1ee7af78199153065ebd69b5de7b82d91bd",
+  "revision_reason": "Observed safetensors names are network.w1/network.b1/network.w2/network.b2. V1 failed at the header-name lookup before reading multipliers or checking separation. Only exact storage-name mapping changed; original 2272 problem and saved proof unchanged."
+}

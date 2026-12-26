@@ -24,6 +24,8 @@ mod output;
 #[path = "runtime_prepared.rs"]
 mod prepared;
 
+pub use prepared::PreparedNeuronTickV1;
+
 #[derive(Clone)]
 struct PendingWitness {
     input_digest: Digest32,
@@ -312,6 +314,20 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         input: NeuronTickInputV1,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
         self.apply_tick(model, input)
+    }
+
+    /// Prepare through the same inference-control adapter without publishing.
+    ///
+    /// The token belongs to this live owner. The host must recheck current
+    /// request authority, deadline and RunStart before `commit_prepared`.
+    /// A pending witness must instead be reconciled through the original tick
+    /// entry; a new preparation cannot repeat its model execution.
+    pub fn prepare_with_inference_control(
+        &mut self,
+        model: &mut InferenceControlModelPort<'_, impl crate::NeuronInferenceControlPort>,
+        input: NeuronTickInputV1,
+    ) -> Result<PreparedNeuronTickV1, NeuronRuntimeError> {
+        self.prepare_model(model, input)
     }
 
     /// Run a tick through the inference-control receipt adapter.

@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "Read-only production guard exercised on a small, real local Git DAG.\n\nThis is focused validation of the existing PR identity guard, not a complete\nhepta-docs verification or a GitHub Actions expression-engine execution.\n",
+  "source_sha256": "63adeefe7231e970b21b8d6a3014986fcb8cf16f1741f4a36b9dd4717196e33d",
+  "source_git_blob": "0d65aa4dee439e58ef124d99f4d422affdfae82f",
+  "ast_functions": [
+    "DuplicateKey",
+    "canonical_exact_path",
+    "die",
+    "event_context",
+    "git",
+    "need",
+    "pairs",
+    "pull_request_changed_paths"
+  ],
+  "base": "c068971a72127b5fd66319b1e654c9d95c98a91b",
+  "source": "349491110b123891a27969ec7d1b20a2d2ffaa3b",
+  "advanced_base": "2c538b5abff53b3d8b410a6f00e99a208ee7fc47",
+  "exact_merge": "ea188d567d4b65d50ebcc856d569b2fc72a81559",
+  "drift_merge": "caa240fe2191c93596c1c039a34341218d5ac4fa",
+  "cases": [
+    {
+      "case": "source_head_after_live_base_advance",
+      "head": "349491110b123891a27969ec7d1b20a2d2ffaa3b",
+      "paths": [
+        "changed.txt"
+      ],
+      "error": null,
+      "pass": true
+    },
+    {
+      "case": "exact_frozen_event_merge",
+      "head": "ea188d567d4b65d50ebcc856d569b2fc72a81559",
+      "paths": [
+        "changed.txt"
+      ],
+      "error": null,
+      "pass": true
+    },
+    {
+      "case": "later_live_base_merge",
+      "head": "caa240fe2191c93596c1c039a34341218d5ac4fa",
+      "paths": null,
+      "error": "FAIL_HEPTA_DEVELOPMENT_DOCS_V8: checkout is neither source head nor exact synthetic merge",
+      "pass": true
+    },
+    {
+      "case": "unrelated_single_parent_head",
+      "head": "2c538b5abff53b3d8b410a6f00e99a208ee7fc47",
+      "paths": null,
+      "error": "FAIL_HEPTA_DEVELOPMENT_DOCS_V8: checkout is neither source head nor exact synthetic merge",
+      "pass": true
+    },
+    {
+      "case": "wrong_repository",
+      "head": "349491110b123891a27969ec7d1b20a2d2ffaa3b",
+      "paths": null,
+      "error": "FAIL_HEPTA_DEVELOPMENT_DOCS_V8: pull-request repository/number identity",
+      "pass": true
+    },
+    {
+      "case": "non_pr_event",
+      "head": "2c538b5abff53b3d8b410a6f00e99a208ee7fc47",
+      "paths": null,
+      "error": null,
+      "pass": true
+    }
+  ],
+  "production_guard_changes": 0
+}

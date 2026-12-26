@@ -1,0 +1,365 @@
+{
+  "case_id": "case_03",
+  "repetition": 1,
+  "arm": "lbfgs_shared_svd",
+  "command": [
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-matched-recovery-v2/repo/research/pft_boundary_solver_20261214/continuation_20261220/matched_readout_training_recovery_v2/run_registered_arrays.py",
+    "--source-commit",
+    "881672a5aaee5e9318a3674f9e99975bc7503cf7",
+    "--input-manifest",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-matched-recovery-v2/inputs_v1/REGISTERED_INPUTS.json",
+    "--input-manifest-sha256",
+    "8c6a911cfb310ec154500e4664efc87b297d68d58f0efaaf89509df0cef56e14",
+    "--case",
+    "case_03",
+    "--arm",
+    "lbfgs_shared_svd",
+    "--repetition",
+    "1",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-matched-recovery-v2/study_v1/case_03_lbfgs_shared_svd_r1"
+  ],
+  "returncode": 0,
+  "worker_complete": true,
+  "scientific_success": true,
+  "failure": null,
+  "fresh_worker_wall_seconds": 2.2190009960904717,
+  "fresh_worker_cpu_seconds": 2.183333000000003,
+  "worker_result_sha256": "9814fff7d2a2051a069144220d9f1e301547df84fa032d8f2ca2b9667f459e9d",
+  "worker_result": {
+    "schema": "pft.matched-readout-worker.v1",
+    "complete": true,
+    "scientific_success": true,
+    "source_commit": "881672a5aaee5e9318a3674f9e99975bc7503cf7",
+    "source_freeze_sha256": "e3f66e57626e28f7bec6ac68d6f9104b1e8bf51723e4eb15c2f8a7a5970d28e6",
+    "case_id": "case_03",
+    "arm": "lbfgs_shared_svd",
+    "repetition": 1,
+    "input_manifest_sha256": "8c6a911cfb310ec154500e4664efc87b297d68d58f0efaaf89509df0cef56e14",
+    "actual_model_calls": 0,
+    "input_arrays_read": 5,
+    "failure": null,
+    "integrity_errors": [],
+    "inputs": {
+      "archive": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-matched-recovery-v2/inputs_v1/case_03_arrays.npz",
+      "archive_sha256": "59931c62702afa78224b23fd222dfe942c95b018daaf6294ed8b7e3536b7063a",
+      "arrays_sha256": {
+        "H": "6da0a2e5581839d5f212ba47ea725d0860c05eda40de4868c3bf58b1244df355",
+        "P": "cda3a32a857d3c4e0e72a41f101aaee0cd6877ab605201c0bcd48e7bae13c328",
+        "R": "3d41e5bfff45f9e2ad74ce02094bb78483b81d0efb9b03e942ba8f90948da601",
+        "targets": "a3d9ed346a72f418867a794f21bfe652fc2cc78379630e6938ee2866850084a1",
+        "writable": "fdd469e835b3a5557dc810b8ec19d2e5a06005d17b2eda9272d084b128dab51b"
+      },
+      "parent_state_digest": "ebb22308c7b862665b14e718abd8c2e8d5552a48fbd00ce421dd05ea0aa19f51",
+      "upstream_probability_input_sha256": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6",
+      "boundary_derivation": "Frozen upstream probability provenance, not re-derived from an LLM by this worker."
+    },
+    "result": {
+      "schema": "pft.matched-readout-arm.v1",
+      "arm": "lbfgs_shared_svd",
+      "settings": {
+        "rank_rtol": 1e-12,
+        "boundary_max_abs": 1e-06,
+        "boundary_relative_frobenius": 1e-08,
+        "protection_max_abs": 1e-08,
+        "update_relative_difference": 1e-06,
+        "energy_relative_difference": 1e-06,
+        "objective_gap_relative_to_initial": 1e-12,
+        "lbfgs_lr": 1.0,
+        "lbfgs_max_iter": 1000,
+        "lbfgs_max_eval": 5000,
+        "lbfgs_history_size": 100,
+        "lbfgs_tolerance_grad": 1e-12,
+        "lbfgs_tolerance_change": 0.0,
+        "lbfgs_line_search": "strong_wolfe"
+      },
+      "algorithm": {
+        "method": "lbfgs_shared_svd",
+        "initial_increment_is_zero": true,
+        "candidate_available": true,
+        "failure": null,
+        "closure_calls": 6,
+        "closure_invocations": 6,
+        "closure_budget_refusals": 0,
+        "backward_calls": 6,
+        "backward_calls_completed": 6,
+        "numpy_parameter_gradient_diagnostics": 1,
+        "trace": [
+          {
+            "closure": 1,
+            "loss": 1864.4612421238726,
+            "gradient_max_abs": 8.92461915638575,
+            "wall_seconds": 0.0005035430658608675,
+            "cpu_seconds": 0.0005040430000000651
+          },
+          {
+            "closure": 2,
+            "loss": 1861.9011538651139,
+            "gradient_max_abs": 8.918489862662364,
+            "wall_seconds": 0.0008405130356550217,
+            "cpu_seconds": 0.0008409330000000992
+          },
+          {
+            "closure": 3,
+            "loss": 1838.9395070637229,
+            "gradient_max_abs": 8.86332621915186,
+            "wall_seconds": 0.0012315651401877403,
+            "cpu_seconds": 0.0012321049999999278
+          },
+          {
+            "closure": 4,
+            "loss": 1617.1586442659075,
+            "gradient_max_abs": 8.311689784046841,
+            "wall_seconds": 0.0014888870064169168,
+            "cpu_seconds": 0.0014891660000000417
+          },
+          {
+            "closure": 5,
+            "loss": 182.91053789698378,
+            "gradient_max_abs": 2.7953254329966346,
+            "wall_seconds": 0.0016834409907460213,
+            "cpu_seconds": 0.0016834990000000882
+          },
+          {
+            "closure": 6,
+            "loss": 8.358700354306257e-28,
+            "gradient_max_abs": 8.428126511712194e-15,
+            "wall_seconds": 0.0019083721563220024,
+            "cpu_seconds": 0.0019085000000000907
+          }
+        ],
+        "optimizer_iterations": 2,
+        "torch_optimizer_func_evals": 6,
+        "parameter_shape": [
+          33,
+          28
+        ],
+        "objective": "0.5 * sum((A @ X - R)**2), X=parameter or B@parameter",
+        "line_search_implementation_note": "Torch 2.10 strong_wolfe has internal interval tolerance 1e-9 and y.s history threshold 1e-10",
+        "optimizer_state_storage_bytes": 29592,
+        "live_torch_storage_bytes": 110904,
+        "final_parameter_gradient_max_abs_numpy": 8.435306505766968e-15,
+        "gradient_tolerance_reached_numpy": true,
+        "termination": "gradient_tolerance_reached"
+      },
+      "quality": {
+        "reference_metrics": {
+          "objective": 7.549774952968266e-27,
+          "boundary_max_abs": 2.1316282072803006e-14,
+          "boundary_relative_frobenius": 2.0122888610827964e-15,
+          "protection_max_abs": 7.358300178695558e-15,
+          "energy": 1.9520134090923926,
+          "increment_frobenius": 1.9758610321034182,
+          "projected_gradient_max_abs": 1.5081473955916172e-12,
+          "increment_sha256": "3852dbe92aa0cc739e59b72db5591cca2ea712f691fa825d526d5bbebdf34b4d"
+        },
+        "numerical_rank_eligible": true,
+        "candidate_available": true,
+        "algorithm_completed_without_failure": true,
+        "same_boundary_and_minimum_norm_quality": true,
+        "metrics": {
+          "objective": 1.784337639465928e-27,
+          "boundary_max_abs": 1.2434497875801753e-14,
+          "boundary_relative_frobenius": 9.782769896438363e-16,
+          "protection_max_abs": 7.838345008646328e-15,
+          "energy": 1.9520134090923926,
+          "increment_frobenius": 1.9758610321034182,
+          "projected_gradient_max_abs": 7.538149448968746e-13,
+          "increment_sha256": "5c69833feb7fa8a0fe218f7c5c74f79991e315a249a746cebe163c11f69dad89"
+        },
+        "update_relative_difference": 1.4168166577330905e-15,
+        "energy_relative_difference": 0.0,
+        "objective_gap": -5.765437313502339e-27,
+        "criteria": {
+          "boundary_max_abs_pass": true,
+          "boundary_relative_frobenius_pass": true,
+          "original_protection_pass": true,
+          "reference_boundary_max_abs_pass": true,
+          "reference_boundary_relative_frobenius_pass": true,
+          "reference_original_protection_pass": true,
+          "update_relative_difference_pass": true,
+          "energy_relative_difference_pass": true,
+          "objective_gap_pass": true
+        }
+      },
+      "backend": {
+        "numpy_svd_warmup_calls": 1,
+        "numpy_svd_warmup_input": "fixed 2x2 identity, independent of H/P/R",
+        "backend_warmup_closure_calls": 2,
+        "backend_warmup_backward_calls": 2,
+        "torch_version": "2.10.0+cpu",
+        "lbfgs_source_sha256": "dcc45934c2407d4b186db383ba8d329961fb8237c30cb1ec56ffff6d96c24651",
+        "torch_threads": 1,
+        "torch_interop_threads": 1,
+        "device": "cpu",
+        "dtype": "torch.float64",
+        "backend_warmup_objective": "fixed scalar 0.5*(x-1)^2 from x=0; independent of H/P/R",
+        "backend_warmup_has_no_actual_case_inputs": true
+      },
+      "numpy_version": "2.3.5",
+      "all_closure_calls_including_backend_warmup": 8,
+      "all_closure_invocations_including_backend_warmup": 8,
+      "all_backward_calls_including_backend_warmup": 8,
+      "shapes": {
+        "H": [
+          33,
+          128
+        ],
+        "P": [
+          16,
+          128
+        ],
+        "R": [
+          33,
+          28
+        ],
+        "N": [
+          128,
+          112
+        ],
+        "A": [
+          33,
+          112
+        ]
+      },
+      "input_sha256": {
+        "H": "6da0a2e5581839d5f212ba47ea725d0860c05eda40de4868c3bf58b1244df355",
+        "P": "cda3a32a857d3c4e0e72a41f101aaee0cd6877ab605201c0bcd48e7bae13c328",
+        "R": "3d41e5bfff45f9e2ad74ce02094bb78483b81d0efb9b03e942ba8f90948da601"
+      },
+      "prepared_sha256": {
+        "N": "ff32e9ad2ad053c85fabd614b0f35c7d447f33113278a47f54421193d3832042",
+        "A": "bc52880930eda04674dbeeaa92fc6c36a28ec639af53e7c7d67a9cd1450f212a"
+      },
+      "cache_sha256": {
+        "left": "88439c015b354f3763eb209b6090e8d820784b9819bf36ebd9a8748c33a2d670",
+        "B": "d90c8bf54179530e1ff10f037329dee8c84454e505c1ae3f5c7e07af0ddd8838",
+        "singular_values": "db0c348307c4a42980e8b890be6921ca7be2f8ef25c2b57d2d2ef015ca9b011c"
+      },
+      "protection_rank": 16,
+      "target_rank": 33,
+      "protection_cutoff": 2.9838891021997177e-10,
+      "target_cutoff": 2.6504165383666226e-10,
+      "target_singular_values": [
+        265.04165383666225,
+        115.5480017387055,
+        104.8606065844508,
+        97.15900551505187,
+        83.98123061980672,
+        74.77020292400522,
+        70.049073297381,
+        68.36935711832838,
+        65.83558942656552,
+        61.62926803619228,
+        57.96673495126944,
+        55.3247297629451,
+        52.59503245044006,
+        49.97836394588854,
+        47.690323969201884,
+        44.782181080024316,
+        42.4254887230627,
+        40.440048326063874,
+        39.08624341253225,
+        37.05118696532558,
+        35.80414224286949,
+        34.9309232763469,
+        32.84976782515169,
+        29.54373191961954,
+        28.13521172388781,
+        26.912771905177458,
+        24.24458969371054,
+        22.143219099595655,
+        19.56598002644458,
+        18.983094629175984,
+        17.457670986800142,
+        16.022192718658207,
+        14.799348531799938
+      ],
+      "protection_singular_values": [
+        298.38891021997176,
+        194.03268234209796,
+        135.2156475509239,
+        105.16530987170977,
+        98.06480527657095,
+        86.77982510427479,
+        80.18346138658328,
+        74.64776590566467,
+        66.26725451735616,
+        61.772060422298594,
+        57.381358873708216,
+        49.56844680192074,
+        48.24014279515803,
+        46.72567530417022,
+        42.28099746225976,
+        37.60520086977263
+      ],
+      "nullspace_original_P_max_abs": 2.7485933304487017e-14,
+      "nullspace_orthogonality_max_abs": 8.881784197001252e-16,
+      "preconditioned_gram_error_max_abs": 5.143888472282402e-15,
+      "costs": {
+        "backend_initialization": {
+          "wall_seconds": 1.3055836779531091,
+          "cpu_seconds": 1.2923756309999999
+        },
+        "common_P_nullspace_setup": {
+          "wall_seconds": 0.0007441730704158545,
+          "cpu_seconds": 0.000744894000000107
+        },
+        "target_SVD_used_by_optimizer": {
+          "wall_seconds": 0.0003138480242341757,
+          "cpu_seconds": 0.00031415800000011984
+        },
+        "optimizer_and_reconstruction": {
+          "wall_seconds": 0.0022945040836930275,
+          "cpu_seconds": 0.0022949029999999038
+        },
+        "target_SVD_only_for_comparison_validation": {
+          "wall_seconds": 0.0,
+          "cpu_seconds": 0.0
+        },
+        "common_numerical_validation": {
+          "wall_seconds": 0.0003004621248692274,
+          "cpu_seconds": 0.0003007329999999975
+        },
+        "conditional_solve": {
+          "wall_seconds": 0.0033525251783430576,
+          "cpu_seconds": 0.0033539550000001306
+        },
+        "array_computation_including_comparison_validation": {
+          "wall_seconds": 1.3092366652563214,
+          "cpu_seconds": 1.296030319
+        }
+      },
+      "full_pipeline_cost_complete": false,
+      "full_pipeline_speedup": null,
+      "conditional_timing_scope": "After fixed synthetic backend initialization/warmup; actual case starts at zero and pays its own new optimizer construction, factorizations and solve. Backend cost is separately included in full worker cost.",
+      "common_validation_numpy_gradient_diagnostics": 2,
+      "missing_full_pipeline_components": [
+        "upstream_feature_extraction_or_cache_provenance",
+        "actual_installed_model_validation"
+      ],
+      "numpy_problem_and_cache_array_bytes": 269936,
+      "memory": {
+        "peak_process_rss_bytes": 297054208,
+        "current_process_rss_bytes": 299642880,
+        "scope": "process_lifetime_high_watermark_including_imports; fresh process required for per-arm attribution"
+      },
+      "environment_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    "candidate_sha256": "833178a61ae59a9759a52b6b6db5a36b7a93bf24677299d98e1f032d32057f0e",
+    "worker_elapsed_after_source_preflight": {
+      "wall_seconds": 1.3537075768690556,
+      "cpu_seconds": 1.312619527
+    },
+    "memory_at_end": {
+      "peak_process_rss_bytes": 297316352,
+      "current_process_rss_bytes": 299827200,
+      "scope": "process_lifetime_high_watermark_including_imports; fresh process required for per-arm attribution"
+    }
+  }
+}

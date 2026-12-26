@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.hia-current-delta.completed-focus-review.v3",
+  "identity": {
+    "old_commit": "2855028ae10a302f6a0a193601bb501bdbdbd4ef",
+    "old_tree": "fc388ca4395b8d14f375023fb3a8a6b2af58374f",
+    "head_commit": "8c1456bad6b6169c68591fece26f2da111d82b06",
+    "head_tree": "0eee3be764888bb671106e596637bb9e5044f2e7",
+    "comparison_main_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+    "comparison_main_tree": "eb4064795eddcdb421f1ead52548a6c0a87cdc96",
+    "comparison_main_is_not_current_main": true
+  },
+  "complete_tree_difference": {
+    "changed_paths": 964,
+    "added": 812,
+    "modified": 151,
+    "deleted": 1,
+    "new_content_exactly_comparison_main": 703,
+    "old_equals_main_candidate_changes": 143,
+    "three_versions_differ": 81,
+    "candidate_absent_from_main": 37,
+    "focus_paths": 261,
+    "complete_remote_unique_commit_count": 179,
+    "local_shallow_rev_list_count_not_complete": 120
+  },
+  "reading_partition": {
+    "baseline_primary": 133,
+    "primary_followup": 86,
+    "independent_followup": 27,
+    "reviewed": 246,
+    "withdrawal_excluded": 15,
+    "unreviewed_nonexcluded": 0,
+    "overlap_between_three_review_cohorts": 0
+  },
+  "reading_modes": {
+    "primary_full_new_text": 101,
+    "primary_full_old_to_new_diff": 119,
+    "primary_both": 1,
+    "independent_full_diff": 27,
+    "independent_full_raw_new": 12,
+    "independent_entire_new_body_including_added_diffs": 16,
+    "combined_entire_new_body_explicitly_read": 117,
+    "combined_diff_only_without_claim_of_whole_new_body": 129,
+    "combined_full_diffs": 146,
+    "warning": "246 means every retained focus path has an actual full-diff or full-new-body review, not that all 246 complete new files or all 964 changed files were read line by line."
+  },
+  "partitions": [
+    {
+      "file": "BASELINE_133_V3.json",
+      "paths": 133,
+      "source": "Retained primary review"
+    },
+    {
+      "file": "FOLLOWUP_86_V3.json",
+      "paths": 86,
+      "source": "Primary follow-up: 38 complete new files,46 complete diffs,2 fixed-ref configurations"
+    },
+    {
+      "file": "INDEPENDENT_27_V3.json",
+      "paths": 27,
+      "source": "Independent neuroscience full-diff review and precise complete-body subset"
+    },
+    {
+      "file": "EXCLUDED_15_V3.json",
+      "paths": 15,
+      "source": "Known path metadata only; withdrawn contents excluded"
+    }
+  ],
+  "assembly_checks": {
+    "total_entries": 261,
+    "unique_paths": 261,
+    "reviewed_plus_excluded": 261,
+    "partition_equals_original_focus_set": true,
+    "privacy_entries_absent_from_read_sets": true,
+    "old_ref_characters": 40
+  },
+  "reports": {
+    "final": "FINAL_DELTA_AND_SEVEN_LINEAGE_REVIEW_V3_ZH.md",
+    "identity_sidecar": "IDENTITY_READBACK_SIDECAR_V3.json",
+    "original_primary": {
+      "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/COMPLETE_DELTA_AND_SEVEN_LINEAGE_REVIEW_V1_ZH.md",
+      "bytes": 18685,
+      "sha256": "c07d2d73ea1764fccb0f4afd8bcf03230cd7590702c7e5a471f85838441dc10e"
+    }
+  },
+  "qualification_separation": {
+    "static_product_findings": "One deterministic tokenizer producer/admission-pin mismatch already isolated; follow-up found no second deterministic product blocker.",
+    "python_pin_regression": {
+      "job_id": "1a2a7a9b9c4-d253-1b0ec",
+      "before": {
+        "tests": 9,
+        "passed": 8,
+        "expected_pin_failure": 1,
+        "process_exit": 1
+      },
+      "after": {
+        "tests": 9,
+        "passed": 9,
+        "process_exit": 0
+      },
+      "result": {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/regression-once-v1/RESULT.json",
+        "bytes": 3965,
+        "sha256": "4aedb404d9dbde6e92f14d1516db162b5b861718684aa95d6a5fc28e9a012ad6"
+      }
+    },
+    "rust_full_test_fresh_example_and_5_interop": "FROZEN_REQUESTS_NOT_EXECUTED_AS_PART_OF_THIS_COMPLETION",
+    "frozen_execution_request": {
+      "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-rust-gates-static-v1/EXECUTION_REQUESTS_V1.json",
+      "bytes": 22268,
+      "sha256": "504e6dee83c061fbb529a757eb1a4e2e21f648deca602bb437053afda2f01424"
+    },
+    "before_test_observation": {
+      "job_id": "1a2a7b887b6-d253-1b32c",
+      "status": "Root reported authoritative exit0; metadata guard only.",
+      "source_files_equal": 10970,
+      "tools_equal": 8,
+      "original_probe_absent": true,
+      "original_junit_absent": true,
+      "reader_or_interop_qualified": false
+    }
+  }
+}

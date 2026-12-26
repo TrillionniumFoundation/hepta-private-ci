@@ -1,0 +1,59 @@
+{
+  "checked_utc": "2026-12-21 04:14:11 UTC",
+  "private_ci_previous": "dd25ea192c1be82044066706d38d894f74865ee6",
+  "private_ci_current": "7e6060e2290d126527565933ba74a50836990ed0",
+  "runtime_main": "7c9ed8d93ea3e5b976375315abef3526135ece5b",
+  "trader_main": "ffec655e69c610e0c4af41c00e3565e84edeb940",
+  "private_compare": {
+    "status": "ahead",
+    "ahead_by": 9,
+    "behind_by": 0,
+    "total_commits": 9,
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/dd25ea192c1be82044066706d38d894f74865ee6...7e6060e2290d126527565933ba74a50836990ed0",
+    "files": [
+      {
+        "filename": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 0,
+        "patch": "@@ -47,6 +47,10 @@ async fn mount_response(server: &wiremock::MockServer, label: &str) -> responses\n \n #[tokio::test(flavor = \"multi_thread\", worker_threads = 2)]\n async fn actual_driver_captures_censored_evidence_and_recovers_cancelled_reply() -> TestResult<()> {\n+    tokio::task::LocalSet::new().run_until(run_fixture()).await\n+}\n+\n+async fn run_fixture() -> TestResult<()> {\n     let server = responses::start_mock_server().await;\n     let first_mock = mount_response(&server, \"capture-first\").await;\n     let mut host = DriverHost::start(&server.uri()).await?;"
+      },
+      {
+        "filename": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 0,
+        "patch": "@@ -35,6 +35,10 @@ mod response;\n #[tokio::test(flavor = \"multi_thread\", worker_threads = 2)]\n async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends()\n -> TestResult<()> {\n+    tokio::task::LocalSet::new().run_until(run_fixture()).await\n+}\n+\n+async fn run_fixture() -> TestResult<()> {\n     let server = responses::start_mock_server().await;\n     let first = response::mount_response(&server, \"durable-first\").await;\n     let mut host = host::DriverHost::start(&server.uri()).await?;"
+      },
+      {
+        "filename": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 0,
+        "patch": "@@ -36,6 +36,10 @@ mod response;\n #[tokio::test(flavor = \"multi_thread\", worker_threads = 2)]\n async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission() -> TestResult<()>\n {\n+    tokio::task::LocalSet::new().run_until(run_fixture()).await\n+}\n+\n+async fn run_fixture() -> TestResult<()> {\n     let server = responses::start_mock_server().await;\n     let physical = response::mount_response(&server, \"durable-history-scope\").await;\n     let host = host::DriverHost::start(&server.uri()).await?;"
+      },
+      {
+        "filename": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 1,
+        "patch": "@@ -209,7 +209,9 @@ impl DriverHost {\n         codex_utils_home_dir::set_process_codex_home_override(\n             AbsolutePathBuf::from_absolute_path(identity.home_root.clone())?,\n         )?;\n-        let mut runtime = tokio::spawn(codex_hepta_agentd::run(\n+        // Keep the real Agentd future on the fixture LocalSet; do not require\n+        // the test harness to move it between executor threads on ARM.\n+        let mut runtime = tokio::task::spawn_local(codex_hepta_agentd::run(\n             config,\n             Arg0DispatchPaths {\n                 codex_self_exe: Some(executable),"
+      }
+    ],
+    "changed_file_count": 4
+  },
+  "scope": "Only compare relative to previously audited main; runtime/Trader heads unchanged. No production/device re-observation, no full new repository audit.",
+  "literature_observations": [
+    {
+      "url": "https://arxiv.org/abs/2612.27474",
+      "version": "v1",
+      "submitted": "2026-12-16",
+      "update_verified": false
+    },
+    {
+      "url": "https://um-arm-lab.github.io/wisp/",
+      "code_status": "Coming soon",
+      "source": "author project page"
+    }
+  ]
+}

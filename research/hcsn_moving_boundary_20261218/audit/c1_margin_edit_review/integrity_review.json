@@ -1,0 +1,120 @@
+{
+  "scope": "Independent read-only algebra, implementation and raw-JSON review. No numerical qualification rerun, model changes or timing.",
+  "published_source_commit": "dde61c3c68213bd643e02ee45c5eb230c0425a14",
+  "summary_sha256": "b23447764db6a0b6f6bdacc0c57240b4f3ca4997f078b9f1ba54a04ff5373381",
+  "sources_match_before_after_current_and_freeze": {
+    "margin_edit.py": true,
+    "test_margin_edit.py": true,
+    "qualify.py": true,
+    "protocol.json": true,
+    "THEORY_ZH.md": true,
+    "README.md": true,
+    "../smooth_risk.py": true,
+    "../moving_boundary.py": true
+  },
+  "individual_stages_match_summary": {
+    "curve_flat": true,
+    "curve_hump": true,
+    "curve_alternating": true,
+    "affine_reference": true,
+    "near_contact": true,
+    "shared_constraints_and_failures": true
+  },
+  "closure_count": 9,
+  "closure_checks": [
+    {
+      "target": 0.2,
+      "projected_solution_error": 2.365091341790633e-17,
+      "recomputed_linear_margin_error": 0.0,
+      "post_edit_probability_error": 5.551115123125783e-17,
+      "refined_probability_error": 2.1288526497187377e-14,
+      "protection_error": 2.7755575615628914e-17
+    },
+    {
+      "target": 0.5,
+      "projected_solution_error": 1.3877787807814457e-17,
+      "recomputed_linear_margin_error": 0.0,
+      "post_edit_probability_error": 0.0,
+      "refined_probability_error": 4.9404924595819466e-14,
+      "protection_error": 0.0
+    },
+    {
+      "target": 0.8,
+      "projected_solution_error": 3.8840133503828356e-18,
+      "recomputed_linear_margin_error": 0.0,
+      "post_edit_probability_error": 2.0650148258027912e-14,
+      "refined_probability_error": 8.004708007547379e-14,
+      "protection_error": 0.0
+    },
+    {
+      "target": 0.2,
+      "projected_solution_error": 5.569604649365884e-17,
+      "recomputed_linear_margin_error": 0.0,
+      "post_edit_probability_error": 0.0,
+      "refined_probability_error": 2.064259874146046e-11,
+      "protection_error": 5.551115123125783e-17
+    },
+    {
+      "target": 0.5,
+      "projected_solution_error": 1.252621542001386e-17,
+      "recomputed_linear_margin_error": 0.0,
+      "post_edit_probability_error": 3.0242475190789264e-13,
+      "refined_probability_error": 4.2897574381584036e-11,
+      "protection_error": 0.0
+    },
+    {
+      "target": 0.8,
+      "projected_solution_error": 3.469446951953614e-18,
+      "recomputed_linear_margin_error": 0.0,
+      "post_edit_probability_error": 4.707345624410664e-13,
+      "refined_probability_error": 4.839451062110811e-11,
+      "protection_error": 0.0
+    },
+    {
+      "target": 0.2,
+      "projected_solution_error": 5.551115123125783e-17,
+      "recomputed_linear_margin_error": 0.0,
+      "post_edit_probability_error": 5.551115123125783e-17,
+      "refined_probability_error": 2.052746861380683e-12,
+      "protection_error": 2.7755575615628914e-17
+    },
+    {
+      "target": 0.5,
+      "projected_solution_error": 1.760830268720595e-17,
+      "recomputed_linear_margin_error": 5.551115123125783e-17,
+      "post_edit_probability_error": 2.332578574737454e-13,
+      "refined_probability_error": 4.650002605188774e-12,
+      "protection_error": 2.7755575615628914e-17
+    },
+    {
+      "target": 0.8,
+      "projected_solution_error": 5.132887404893167e-18,
+      "recomputed_linear_margin_error": 0.0,
+      "post_edit_probability_error": 2.964295475749168e-14,
+      "refined_probability_error": 5.420774940034789e-12,
+      "protection_error": 0.0
+    }
+  ],
+  "max_projected_closed_form_delta_error": 5.569604649365884e-17,
+  "reported_metrics_recomputed": {
+    "maximum_post_edit_probability_residual": 4.707345624410664e-13,
+    "maximum_refined_probability_residual": 4.839451062110811e-11,
+    "maximum_affine_margin_error": 4.649058915617843e-16,
+    "expected_rejections_confirmed": 8
+  },
+  "reported_metrics_match": {
+    "maximum_post_edit_probability_residual": true,
+    "maximum_refined_probability_residual": true,
+    "maximum_affine_margin_error": true,
+    "expected_rejections_confirmed": true
+  },
+  "all_reported_stages_passed": true,
+  "frozen_assumptions_reviewed": true,
+  "blocking_issue_found": false,
+  "limitations": [
+    "Exact deterministic fixed-path theorem does not certify arbitrary finite-grid inputs.",
+    "Protected rows and linear margin features are frozen, not a claim of global model retention.",
+    "Root, linear residuals and post-edit risk are separate acceptance gates.",
+    "Source-level contracts and recorded runtime checks were reviewed; private attribute mutation or later encoder changes are outside the frozen API contract."
+  ]
+}

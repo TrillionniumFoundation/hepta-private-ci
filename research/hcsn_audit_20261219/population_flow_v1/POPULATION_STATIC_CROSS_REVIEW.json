@@ -1,0 +1,63 @@
+{
+  "schema": "hcsn.population-flow.static-cross-review.v1",
+  "reviewer": "weight_research",
+  "source_directory": "/dev/shm/hcsn-b963-population-flow-v1",
+  "mathematical_spec_git_blob": "6489a510008f6c80a132e06690c19f2cca373d8f",
+  "review_method": "Complete read-only source/protocol/controller review; independent algebraic derivation; AST and in-memory compilation only.",
+  "conclusion": "No blocking issue found in the reviewed frozen candidates; this is a static review, not execution evidence.",
+  "files": [
+    {
+      "file": "population_flow.py",
+      "bytes": 9640,
+      "sha256": "4f31026e7e10cb112b900cc2115d46ad8307aec4cce5dfcb790fb566f0591841"
+    },
+    {
+      "file": "qualify_population_flow.py",
+      "bytes": 25708,
+      "sha256": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4"
+    },
+    {
+      "file": "protocol.json",
+      "bytes": 4800,
+      "sha256": "a9f293133c66a6ed0066d5d7100ad020cc419eba78326ee78b2f838ee4b54e04"
+    },
+    {
+      "file": "run_once.py",
+      "bytes": 4957,
+      "sha256": "078dc64caa4d78efb947baebaae2a6179a961665eba94dd74df7f3245eeaa9db"
+    }
+  ],
+  "source_identity_unchanged_during_review": true,
+  "source_imports": 0,
+  "scientific_calls": 0,
+  "solver_calls": 0,
+  "source_edits": 0,
+  "ref_updates": 0,
+  "ast_compile_python_files": 3,
+  "explicit_call_counts_independently_recounted": {
+    "forward": 41,
+    "reverse": 4,
+    "step": 9,
+    "checked": 3,
+    "features": 3,
+    "coefficients": 3,
+    "generator": 3,
+    "linear_solve": 6
+  },
+  "reviewed_relations": [
+    "Upper Neumann-ghost downward diffusion rate 2D/h^2 and uniform CFL bound.",
+    "Active absorption, queue insertion and release conserve exact-arithmetic mass for unit reset mass.",
+    "Event and release timestamps differ by R*dt; released mass cannot flow again in the completed step.",
+    "Reverse absorption adjoint includes both queue-last and explicit event loss.",
+    "Fixed-discretization weight/input/initial-state directions and total-mass adjoint control.",
+    "Closed birth-death mean, reflected continuum reference, occupation duality and augmented stationary transition.",
+    "Create-only input/output shards, complete finite-difference trajectories, failure propagation, source identity and cost scopes."
+  ],
+  "scope_limits": [
+    "Finite lattice and fixed external input; not a continuum or moving-boundary proof.",
+    "Call and risk arrays are fixed design features, not re-proven value/risk solutions under the new drift.",
+    "No continuum gradient convergence, training advantage or multimodal training claim.",
+    "Thread environment requests are recorded; actual BLAS thread getter and CPU affinity are not verified."
+  ]
+}
+

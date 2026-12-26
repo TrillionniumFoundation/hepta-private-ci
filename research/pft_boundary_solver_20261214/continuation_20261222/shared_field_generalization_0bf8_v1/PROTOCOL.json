@@ -1,0 +1,144 @@
+{
+  "schema": "pft.shared-softmax.article-study.20261222.v2",
+  "purpose": "Prospective article-held-out evaluation of one fixed random representation, complete-vocabulary convex softmax fitting, fixed parent protection and same-objective analytic/autodiff comparison.",
+  "model": {
+    "name": "EleutherAI/pythia-14m",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "base_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "files": {
+      "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "generation_config.json": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+      "model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+      "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+      "tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    },
+    "device": "cpu",
+    "dtype": "float32",
+    "attention": "eager",
+    "parent_parameter_writes": false,
+    "backbone_backward_calls": 0
+  },
+  "dataset": {
+    "name": "Salesforce/wikitext",
+    "config": "wikitext-2-raw-v1",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "base_url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1",
+    "files": {
+      "train": {
+        "bytes": 6357543,
+        "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+      },
+      "validation": {
+        "bytes": 657209,
+        "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+      },
+      "test": {
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      }
+    },
+    "task": "One top-level article, preserving section rows; qualification at least129 tokenizer tokens; no target/loss filtering.",
+    "pretraining_overlap_unknown": true
+  },
+  "article_counts": {
+    "train": 32,
+    "protection": 16,
+    "development": 16,
+    "test": 32
+  },
+  "seeds": {
+    "training_article_permutation": 2026122201,
+    "development_article_permutation": 2026122202,
+    "test_article_permutation": 2026122203,
+    "basis": 2026122204
+  },
+  "context_tokens": 128,
+  "target_positions": [
+    63,
+    127
+  ],
+  "feature": {
+    "rank": 8,
+    "add_constant_feature": true,
+    "formula": "Q=QR(fixed normal128x8), u=clip_norm_1(hQ), phi=(1,u)/sqrt(2)",
+    "norm_bound": 1.0,
+    "basis_learning": false,
+    "optimized_coefficients": 452736
+  },
+  "mu_values": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "gamma": 1.0,
+  "optimizer": {
+    "maxiter": 64,
+    "maxfun": 96,
+    "maxcor": 10,
+    "gtol": 1e-09,
+    "ftol": 1e-12,
+    "maxls": 20
+  },
+  "autodiff_reference_mu": 0.1,
+  "selection": {
+    "families": [
+      "shared",
+      "bias"
+    ],
+    "rule": "Within each family, compare all numerical-residual-qualified candidates passing both development and fixed-protection KL<=.01 against the parent; minimize development task-average NLL, break ties by preferring parent, then key. Store selected identities and hashes before loading the test split.",
+    "gradient_l2_limit": 1e-05,
+    "kl_limit": 0.01,
+    "test_nll_improvement_required": 0.01,
+    "feature_gain_over_bias_required": 0.005
+  },
+  "freeze": {
+    "fit_and_development_before_test_read": true,
+    "test_access_before_selection": false,
+    "all_candidate_outcomes_retained": true,
+    "automatic_reruns": 0,
+    "test_driven_refit": false
+  },
+  "artifacts": {
+    "maximum_total_bytes": 33554432,
+    "retained": [
+      "RESULTS.json",
+      "SELECTION.json",
+      "SOURCE_MANIFEST.json",
+      "COEFFICIENTS.npz",
+      "FIT_INPUTS.npz",
+      "OBSERVATIONS.npz",
+      "INDEPENDENT.json",
+      "COMPLETION.json"
+    ],
+    "fit_cache": "Full F32 train/protection logits, features, labels and task IDs.",
+    "observation_cache": "All selected hidden/features/labels/task IDs and prefix tokens; complete development/test logits are summarized and independently checked in-run, not retained.",
+    "coefficients": "One array per unique non-parent coefficient among selected shared, selected bias, analytic shared mu=.1 and autodiff mu=.1. A zero-matrix recipe represents parent. Original coefficient hashes and all outcomes retained for every candidate."
+  },
+  "scope": "Empirical held-out article comparison. No IID population confidence claim from deterministic seeded without-replacement article splits, no free-generation or cross-distribution safety claim, no full-backbone training claim. Exact convexity applies to fixed F64 mathematical logits; F32 deployment rounding is separately measured.",
+  "execution": {
+    "threads": 2,
+    "soft_deadline_seconds": 540,
+    "external_timeout_seconds": 600,
+    "output_must_not_exist": true,
+    "failure_policy": "Preserve failure/partial artifacts, no test-driven rerun, do not report pass without complete matching result/completion."
+  },
+  "autodiff_optimizer_scope": "Torch LBFGS uses the same zero start, objective, F64, maxiter/maxfun/history/gradient and change tolerances; SciPy maxls=20 applies only to its L-BFGS-B. Torch strong-Wolfe line search uses its library implementation and defaults. This is one implementation comparison, not an algorithmically identical line-search benchmark.",
+  "api_compatibility_amendment": {
+    "prior_frozen_commit": "c6beab0e12c26341230b65e9301183842c801c9b",
+    "prior_request": "pft-0bf8-shared-study-20261222-v1",
+    "prior_failure": "Transformers 5.24.1 removed private embed_out attribute; failure occurred in training-only causal probe before any fit, selection or test read.",
+    "output_head": "public get_output_embeddings(); assert original untied linear head dimensions and absent bias",
+    "dtype_argument": "dtype=torch.float32",
+    "extra_check": "One full-model forward on the first training prefix must agree with backbone plus public output head at position63.",
+    "full_forward_atol": 2e-05,
+    "full_forward_rtol": 2e-06,
+    "mathematical_objective_and_seed_and_selection_changes": false,
+    "expected_complete_backbone_calls": 27,
+    "expected_complete_head_calls": 27,
+    "expected_complete_head_rows": 322,
+    "expected_complete_input_tokens": 12672,
+    "automatic_retry_of_original_request": false,
+    "observed_prior_parent_state_sha256": "2e6695dc5cc6a952cab29389ecaf714e6faa175af1356976562517c1f05701d6"
+  }
+}

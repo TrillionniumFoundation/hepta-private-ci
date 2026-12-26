@@ -1,0 +1,164 @@
+{
+  "schema": "pft.hia.closed-loop-q32.actual-costs.v1",
+  "original_scientific_freeze": "09d01ad6464d1ea65aadff68b95440113851c487",
+  "recovery_freeze": "d2b374833ceb6bf6149ef6e2465d8e7ecf8dacfd",
+  "original_job": {
+    "job_id": "1a2a111dacc-d253-f45a",
+    "state": "failed",
+    "exit_code": 1,
+    "main_science_exit_code": 0,
+    "saved_verifier_exit_code": 1,
+    "reason": "One numpy.bool_ at final JSON serialization; original partial bytes retained."
+  },
+  "recovery_job": {
+    "job_id": "1a2a11ba2f4-d253-f64c",
+    "state": "succeeded",
+    "exit_code": 0,
+    "attempts": 1,
+    "native_calls": 0,
+    "owner_processes": 0,
+    "trajectories": 0,
+    "original_verifier_invocations": 1
+  },
+  "primary_and_failed_verifier": {
+    "wrapper_wall_through_artifact_collection": 0.7424304508604109,
+    "wrapper_cpu_through_artifact_collection": 0.013067058999999999,
+    "reaped_children_cpu": 0.757883,
+    "subprocesses": [
+      {
+        "name": "run",
+        "exit_code": 0,
+        "wall_seconds": 0.3142732719425112,
+        "reaped_cpu_seconds": 0.35601799999999995,
+        "scope": "Includes child interpreter startup and child/reaped-owner CPU; do not add nested run costs."
+      },
+      {
+        "name": "verify",
+        "exit_code": 1,
+        "wall_seconds": 0.4143390329554677,
+        "reaped_cpu_seconds": 0.401865,
+        "scope": "Includes child interpreter startup and child/reaped-owner CPU; do not add nested run costs."
+      }
+    ],
+    "cost_scope": "Run and saved-data verifier subprocesses, interpreter startup and owned children are included. Own pre-timer interpreter startup, this final receipt write, host supervisor, source/artifact transfer, and control-plane RPC costs require separate receipts. Nested timers must not be summed twice."
+  },
+  "primary_nested": {
+    "entry_wall_through_arrays": 0.27372363884933293,
+    "entry_cpu_through_arrays": 0.183025701,
+    "phases": {
+      "identity_cpu": 0.0011211580000000006,
+      "identity_wall": 0.004151440924033523,
+      "imports_cpu": 0.031139319999999998,
+      "imports_wall": 0.031159462872892618,
+      "native_load_cpu": 0.00013121500000000397,
+      "native_load_wall": 0.00013183592818677425
+    },
+    "costs": {
+      "array_archive_cpu": 0.002274044000000003,
+      "array_archive_wall": 0.0022732489742338657,
+      "bigint_check_cpu": 0.0014932020000000823,
+      "bigint_check_wall": 0.0014498266391456127,
+      "independent_f64_closed_loop_cpu": 0.111170072,
+      "independent_f64_closed_loop_wall": 0.11118939309380949,
+      "native_checkpoint_cpu": 0.0018939830000000019,
+      "native_checkpoint_wall": 0.0018932900857180357,
+      "native_loop_controller_cpu": 0.018689231,
+      "native_loop_including_start_stop_wall": 0.10358327091671526,
+      "owner_compute_cpu_sum": 0.002730343000000024,
+      "owner_compute_wall_sum": 0.0027344468981027603,
+      "owner_reaped_child_cpu": 0.132069,
+      "owner_shutdown_wall": 0.03057432221248746,
+      "owner_startup_wall": 0.0523211220279336,
+      "quantization_cpu": 0.0005342310000000239,
+      "quantization_wall": 0.0006995541043579578,
+      "request_bytes": 59930,
+      "request_send_wall": 0.0004677425604313612,
+      "response_bytes": 69177,
+      "response_wait_wall": 0.003370902268216014,
+      "terminal_checks_cpu": 0.009503428000000008,
+      "terminal_checks_wall": 0.009502139175310731
+    },
+    "ffi": {
+      "calls": 2304,
+      "wall_ns_sum": 1716810,
+      "cpu_ns_sum": 1266673,
+      "wall_ns_median": 712,
+      "wall_ns_max": 20218,
+      "scope": "ctypes call/return plus paired process CPU timer reads. Trace I/O and bigint checking are excluded from per-call intervals but included in full loop cost."
+    },
+    "scope": "Owner CPU is reaped once; compute time is nested, not additive. Imports, verification, load, F64 comparator and terminal checks are inside entry/wrapper timing. Historical emit and external transfers are separate."
+  },
+  "saved_data_recovery": {
+    "wall_including_import_and_serialization": 0.4200186359230429,
+    "cpu_including_import_and_serialization": 0.408261953,
+    "wrapper_wall_through_integrity_recheck": 0.42870884481817484,
+    "wrapper_cpu_through_integrity_recheck": 0.413606108,
+    "additional_verification_computation": {
+      "bigint_checks": 2304,
+      "exact_quantization_checks": 4608,
+      "independent_f64_gradient_calls": 24,
+      "independent_f64_rows": 9216,
+      "independent_owner_gradient_calls": 48,
+      "independent_owner_rows": 9216,
+      "model_backward_calls": 0,
+      "model_forward_calls": 0,
+      "native_execution_calls": 0,
+      "terminal_gradient_calls": 2,
+      "terminal_gradient_rows": 768,
+      "torch_module_calls": 0
+    },
+    "scope": "This is a real additional saved-data gradient verification; charge it in addition to the failed verification. Process startup/final receipt write/control-plane/transfer costs need outer receipts."
+  },
+  "computation_counts": {
+    "primary": {
+      "gradient_function_calls": 74,
+      "gradient_rows": 19200,
+      "native_calls": 2304,
+      "owner_process_starts": 2,
+      "bigint_checks": 2304
+    },
+    "failed_saved_verifier": {
+      "gradient_function_calls": 74,
+      "gradient_rows": 19200,
+      "native_calls": 0,
+      "owner_process_starts": 0,
+      "bigint_checks": 2304,
+      "exact_quantization_checks": 4608,
+      "completed_checks_before_serialization": true
+    },
+    "recovered_saved_verifier": {
+      "gradient_function_calls": 74,
+      "gradient_rows": 19200,
+      "native_calls": 0,
+      "owner_process_starts": 0,
+      "bigint_checks": 2304,
+      "exact_quantization_checks": 4608
+    },
+    "combined": {
+      "gradient_function_calls": 222,
+      "gradient_rows": 57600,
+      "native_calls": 2304,
+      "owner_process_starts": 2,
+      "optimization_trajectories_native": 1,
+      "optimization_trajectories_independent_f64": 1,
+      "model_forward_calls": 0,
+      "model_backward_calls": 0,
+      "torch_module_calls": 0
+    }
+  },
+  "known_nonoverlapping_cpu_subtotal_seconds": 1.184556167,
+  "whole_process_resource_accounting": {
+    "available": false,
+    "systemd_exact_own_job_units": "not_found",
+    "unmeasured_remainder": "unknown; interpreter pre-timer startup, receipt writes, supervisor and any uninstrumented work are not zero"
+  },
+  "external_control_plane": {
+    "captured_rpc_count": 35,
+    "sum_caller_wall_ms": 86649,
+    "scope": "Sum of recorded caller intervals only. Parallel intervals overlap; this is not elapsed workflow wall and is not CPU. Earliest static prep timing and provider-side CPU are unknown. Later packaging/transfer/upload captured in separate collection receipts."
+  },
+  "historical_native_build": "Exact ELF reuse. Prior HIA emit and qualification cost remains under fixedpoint_q32_v1/native_correction_v2/run_v1; not erased and not charged as a fresh build.",
+  "no_speedup_claim": true,
+  "double_counting_rule": "Primary entry/subprocess/native/owner/FFI timers nest. Count wrapper CPU plus reaped child CPU once; recovery wrapper includes recovery verification. Do not sum nested costs.",
+  "collection_snapshot_unix_ms": 1797999693168
+}

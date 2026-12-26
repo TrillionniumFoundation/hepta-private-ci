@@ -1,0 +1,172 @@
+{
+  "all_gates_passed": false,
+  "artifacts": [
+    {
+      "bytes": 3067,
+      "path": "INDEPENDENT.json",
+      "sha256": "59466fa1c483074c20ff4e991d7b7c07c88224f8c49949b243eeeaf589f4510c"
+    },
+    {
+      "bytes": 77776,
+      "path": "run/ARRAYS.npz",
+      "sha256": "5977a46307fb4aafbf7449aea67432f1eca049f7f818d10bbe8f575dd74e3280"
+    },
+    {
+      "bytes": 776,
+      "path": "run/MANIFEST.json",
+      "sha256": "ca3d794ec471f22c27954580964bdf3b36d2419b11f47c99b2d6c6dc793e278e"
+    },
+    {
+      "bytes": 45115,
+      "path": "run/NATIVE_ARRAYS.npz",
+      "sha256": "5f6a3afbdce7f93af02a7ad9ef26b3a4c67cc8ebe0cda60f6f9db63438446b00"
+    },
+    {
+      "bytes": 480816,
+      "path": "run/NATIVE_CALLS.jsonl",
+      "sha256": "74772234519d2e8575c7e36d2f432261974d8c1d14d7f9b6ab49e2c03e5ce996"
+    },
+    {
+      "bytes": 24991,
+      "path": "run/OWNER_ROUNDS.jsonl",
+      "sha256": "5217bdb8ec4e93f1cd9ec00a2c31f4a817bd830555f6f13e0902b8de72b009c0"
+    },
+    {
+      "bytes": 58776,
+      "path": "run/RESULTS.json",
+      "sha256": "b294515a77da32f45fe2621fa654833c761e1f806d57aba9e1e3ae83c59cb486"
+    },
+    {
+      "bytes": 0,
+      "path": "run/worker_stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1184,
+      "path": "run.finish.json",
+      "sha256": "91554715a30f31eb54c05f96fc65e8d7fb331400d0c857e5b709e02c72b86096"
+    },
+    {
+      "bytes": 848,
+      "path": "run.start.json",
+      "sha256": "4e5db7df02fe62aceb9345a68f33819fc94e5d20fccbc7eeba185af572395c85"
+    },
+    {
+      "bytes": 0,
+      "path": "run.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 159,
+      "path": "run.stdout",
+      "sha256": "abc6a3e8e93692b927d54858039a5a2e3d51af6f48f2c96e4dc656de68dfa4f1"
+    },
+    {
+      "bytes": 1291,
+      "path": "verify.finish.json",
+      "sha256": "747ce6e424891b4476f4dc434fbb5f4ae9d21c9e4e67990a56d78fb99a0df300"
+    },
+    {
+      "bytes": 966,
+      "path": "verify.start.json",
+      "sha256": "bd9d818b1ed01f0d4b8e70bcb6ef5de7199cc6152f8c79cce63299eaa1d9693f"
+    },
+    {
+      "bytes": 1369,
+      "path": "verify.stderr",
+      "sha256": "82d44851c79cfd30375aba5629d8281dd5734f0d41777129d61ad2d10113ff77"
+    },
+    {
+      "bytes": 0,
+      "path": "verify.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cost_scope": "Run and saved-data verifier subprocesses, interpreter startup and owned children are included. Own pre-timer interpreter startup, this final receipt write, host supervisor, source/artifact transfer, and control-plane RPC costs require separate receipts. Nested timers must not be summed twice.",
+  "entry_cpu_through_artifact_collection": 0.013067058999999999,
+  "entry_wall_through_artifact_collection": 0.7424304508604109,
+  "execution_attempts": 1,
+  "freeze_commit": "09d01ad6464d1ea65aadff68b95440113851c487",
+  "native_historical_build_cost": "Reuse exact archived ELF; previous emit/qualification cost is retained under references, not erased or asserted free.",
+  "reaped_children_cpu": 0.757883,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/source/run_closedloop.py",
+        "--inputs",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/inputs",
+        "--owner-source",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/owner_source",
+        "--native",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-q32-c365e1a1-native-v1/merge_q32.native.so",
+        "--freeze",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/FROZEN.json",
+        "--go-commit",
+        "09d01ad6464d1ea65aadff68b95440113851c487",
+        "--out",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/results_v1/run"
+      ],
+      "automatic_retries": 0,
+      "end_unix_ns": 1797998632624463899,
+      "exit_code": 0,
+      "full_subprocess_wall": 0.3142732719425112,
+      "name": "run",
+      "pid": 1828901,
+      "reaped_subprocess_cpu": 0.35601799999999995,
+      "scope": "Includes child interpreter startup and child/reaped-owner CPU; do not add nested run costs.",
+      "start_unix_ns": 1797998632310198001,
+      "state": "finished",
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "wrapper_cpu": 0.0005470659999999988
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/source/verify_closedloop.py",
+        "--inputs",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/inputs",
+        "--owner-source",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/owner_source",
+        "--native",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-q32-c365e1a1-native-v1/merge_q32.native.so",
+        "--freeze",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/FROZEN.json",
+        "--go-commit",
+        "09d01ad6464d1ea65aadff68b95440113851c487",
+        "--run",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/results_v1/run",
+        "--out",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/results_v1/INDEPENDENT.json"
+      ],
+      "automatic_retries": 0,
+      "end_unix_ns": 1797998633039080780,
+      "exit_code": 1,
+      "full_subprocess_wall": 0.4143390329554677,
+      "name": "verify",
+      "pid": 1828912,
+      "reaped_subprocess_cpu": 0.401865,
+      "scope": "Includes child interpreter startup and child/reaped-owner CPU; do not add nested run costs.",
+      "start_unix_ns": 1797998632624745574,
+      "state": "finished",
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "wrapper_cpu": 0.0005101849999999998
+    }
+  ],
+  "schema": "pft.hia.closed-loop-q32.execution.v1",
+  "scope": "One host, two real persistent Python owner processes, ordinary F64 host gradients, retained HIA-native Q32 integer merge/update only. No LLM training, physical multi-host consensus, F64-native support or speedup claim.",
+  "source_sha256": {
+    "PROTOCOL.json": "8cafcd70ceb7380bc608d8ff58244d785aef233b344b0ab61d907de8d8d369e8",
+    "README_ZH.md": "3d85dbc1d8ca502a97ed6ea87346d47040f1ee0246389e0cc397b81eeb7dedaa",
+    "REFERENCES.json": "5808252ae129fe87994037c1304e6f7022a0df155854963a5caed7208c51bd00",
+    "THEORY_ZH.md": "7619d6a1e7d43c34a0a342602f72d5560be7f6dac4d05293950fffa42f1b9524",
+    "execute_once.py": "e4abdf946694a4b6a8a411f689e0f52224b0f093c4a64d55673952705ab50aa5",
+    "independent_math.py": "dbf5cdbfe1600e22b292c67b604ae04a8f1c820acc9ce2c019113260d9d99749",
+    "run_closedloop.py": "3575998f542830fbf743c9de1df84f6e15b45834cb67bfe5e44ff25c38d84eb4",
+    "verify_closedloop.py": "3e2ea0fabbb7b2004ac9259bfc4aecbef7a329f20c71e0a43b1284273b29ecc7"
+  }
+}

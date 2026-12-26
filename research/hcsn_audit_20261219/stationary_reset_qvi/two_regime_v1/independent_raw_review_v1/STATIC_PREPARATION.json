@@ -1,0 +1,58 @@
+{
+  "schema": "hcsn.two-regime.raw-review.static.v1",
+  "python": "3.12.16",
+  "checks": [
+    {
+      "file": "verify_two_regime_arrays.py",
+      "AST": true,
+      "compile": true,
+      "executed": false
+    },
+    {
+      "file": "run_once.py",
+      "AST": true,
+      "compile": true,
+      "executed": false
+    }
+  ],
+  "imports": [
+    "argparse",
+    "hashlib",
+    "json",
+    "math",
+    "mpmath",
+    "numpy",
+    "os",
+    "pathlib",
+    "platform",
+    "resource",
+    "subprocess",
+    "sys",
+    "tarfile",
+    "time",
+    "traceback"
+  ],
+  "forbidden_scientific_calls_found": [],
+  "files_before_static": [
+    {
+      "file": "verify_two_regime_arrays.py",
+      "bytes": 61938,
+      "sha256": "981db04370d834e74afaebcde91e9e69160395f6de07517f0205b219fb7f263a"
+    },
+    {
+      "file": "run_once.py",
+      "bytes": 3987,
+      "sha256": "4b2bd9f788081b10cbf29762c4a0634f0dfe19166ac33b7e78820505882e6ebf"
+    },
+    {
+      "file": "protocol.json",
+      "bytes": 3606,
+      "sha256": "2249720c8eb06b43d93f08775a10b5d657da356700a0b96de56ab1a919b2661b"
+    }
+  ],
+  "auditor_imports": 0,
+  "audit_executions": 0,
+  "producer_executions": 0,
+  "saved_scientific_array_reads_during_preparation": 0,
+  "note": "AST/compile only; human review used frozen source and schema, plus root-reported aggregate result. No science call or raw NPZ inspection."
+}

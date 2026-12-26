@@ -1,0 +1,154 @@
+{
+  "schema": "hcsn.population-flow-queue.protocol.v1",
+  "scientific_calls_before_freeze": 0,
+  "mathematical_spec_git_blob": "6489a510008f6c80a132e06690c19f2cca373d8f",
+  "model": "Finite margin lattice with absorbing zero, Neumann-ghost reflecting upper endpoint, fixed external input, positive drift speed and deterministic refractory queue.",
+  "base": {
+    "nodes": 8,
+    "spacing": 0.125,
+    "step": 0.00390625,
+    "diffusion": 0.5,
+    "minimum_speed": 0.2,
+    "maximum_speed": 0.8,
+    "feature_decay": 2.0,
+    "feature_gain": 1.0,
+    "weight_call": 0.4,
+    "weight_risk": 0.7,
+    "queue_length": 16,
+    "reset_distribution": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "dynamic_cases": [
+    {
+      "id": "varying_input_long_queue",
+      "steps": 128,
+      "queue_length": 16,
+      "input_formula": "0.35*sin(2*pi*k/37)+0.1*cos(2*pi*k/13)",
+      "initial_active": [
+        0.1,
+        0.0,
+        0.0,
+        0.35,
+        0.0,
+        0.0,
+        0.0,
+        0.25
+      ],
+      "queue_total": 0.3
+    },
+    {
+      "id": "varying_input_short_queue",
+      "steps": 96,
+      "queue_length": 1,
+      "input_formula": "-0.2+0.3*cos(2*pi*k/29)",
+      "initial_active": [
+        0.15,
+        0.05,
+        0.0,
+        0.3,
+        0.0,
+        0.0,
+        0.0,
+        0.2
+      ],
+      "queue_total": 0.3
+    }
+  ],
+  "initial_queue_rule": "Uniform queue_total/R on all logical slots. Fixed float arrays saved before the first forward call.",
+  "loss": {
+    "terminal_active_weights": "linspace(-0.3,0.7,nodes)",
+    "terminal_queue_weights": "linspace(0.1,0.5,R)",
+    "terminal_target": 0.17,
+    "event_weights": "0.3+0.2*sin(2*pi*k/23)",
+    "formula": "0.5*(a dot p_T+b dot q_T-target)^2+sum(event_weights*events)"
+  },
+  "finite_differences": {
+    "steps": [
+      1e-05,
+      5e-06
+    ],
+    "directions": [
+      "weight_call",
+      "weight_risk",
+      "input_direction",
+      "initial_state_direction"
+    ],
+    "input_direction": "cos(2*pi*k/19)/sqrt(T)",
+    "initial_state_direction": "active first node +0.1, active last node -0.1, queue first slot +0.05, queue last slot -0.05; use accumulation when R=1",
+    "fixed_discretization": true,
+    "atol": 2e-08,
+    "rtol": 2e-06
+  },
+  "mass_adjoint_control": "Terminal adjoints all one, event adjoint zero. Initial adjoints one and weight/input derivatives zero.",
+  "queue_timing": {
+    "queue_lengths": [
+      1,
+      3
+    ],
+    "initial_active": "zero",
+    "initial_queue": "one in last slot",
+    "steps": "R+1",
+    "required": "No active mass before t_R; at t_R exactly reset distribution, no event in release step; released mass does not flow twice. Zero-rate isolated queue shift and full positive-rate model are distinguished."
+  },
+  "constant_rate_panel": {
+    "nodes": [
+      8,
+      16,
+      32
+    ],
+    "domain_length": 1.0,
+    "reset_position": 0.5,
+    "diffusion": 0.5,
+    "minimum_speed": 0.2,
+    "maximum_speed": 0.8,
+    "weight_call": 0.0,
+    "weight_risk": 0.0,
+    "input": 0.0,
+    "step_rule": "1/(4*N*N)",
+    "queue_length_rule": "N*N/4",
+    "refractory": 0.0625,
+    "expected_speed": 0.5,
+    "linear_solves_per_grid": 2,
+    "first_solve": "(-Q.T) t = ones",
+    "second_solve": "(-Q) occupation = reset distribution",
+    "finite_difference_reference": "Closed birth-death hitting-time increments, with corrected top downward rate. No iterative convergence until a favorable result.",
+    "continuum_reference": "Constant negative-drift reflected Brownian mean hitting time on [0,1]. Three predetermined grids; observations do not establish full continuum gradient convergence."
+  },
+  "tolerances": {
+    "mass_absolute": 5e-13,
+    "transition_absolute": 2e-14,
+    "adjoint_mass_absolute": 2e-12,
+    "mean_solve_absolute": 2e-11,
+    "mean_solve_relative": 2e-11,
+    "stationary_absolute": 3e-12,
+    "top_consistency_absolute": 2e-12
+  },
+  "negative_controls": [
+    "cfl_violation",
+    "negative_initial_active",
+    "reset_mass_not_one",
+    "nonfinite_input",
+    "nonfinite_grid_size"
+  ],
+  "raw_persistence": "Create-only input shards before each call; full base and finite-difference trajectories, adjoints, rates and objectives; complete failures and source identities. No clipping, normalization, retries or result-dependent tolerance changes.",
+  "not_claimed": [
+    "Continuum or half-line exactness",
+    "Moving boundary or state-dependent input feedback",
+    "Training a multimodal model",
+    "Gradient with respect to grid, diffusion, queue length or reset distribution",
+    "Speed or energy advantage over BP, Transformer or SNN"
+  ],
+  "runtime_limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "wall_timeout_seconds": 120
+  }
+}

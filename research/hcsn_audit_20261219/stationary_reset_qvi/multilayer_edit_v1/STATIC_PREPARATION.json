@@ -1,0 +1,83 @@
+{
+  "schema": "hcsn.multilayer-finite-edit.static-preparation.v1",
+  "source_identity": [
+    {
+      "file": "log_chart.py",
+      "bytes": 6857,
+      "sha256": "fe063d7de888080de211a63a7e31e001482233b89c6ff52294ce0975450d081a"
+    },
+    {
+      "file": "multilayer_edit.py",
+      "bytes": 10624,
+      "sha256": "ecf03629d59eb62efe256c3e5ec9f84434a3e3e2e53d17b6aabafae49ed97d97"
+    },
+    {
+      "file": "qualify_multilayer_edit.py",
+      "bytes": 27321,
+      "sha256": "a60ed440589b2612321782c66107eb7a8bc554076208a6df5452c2ede76d7cbe"
+    },
+    {
+      "file": "protocol.json",
+      "bytes": 11925,
+      "sha256": "3961c19924c7ba646c8c452703754e4b62a8d004834a8159ac05bbe30f965d80"
+    },
+    {
+      "file": "FINITE_EDIT_THEORY_ZH.md",
+      "bytes": 9055,
+      "sha256": "77395ca9325ece3e75c2e0cbeb201b6c873199148428569870f284c6281065fa"
+    }
+  ],
+  "compilation": [
+    {
+      "file": "log_chart.py",
+      "ast_parsed": true,
+      "in_memory_compile": true,
+      "imported": false,
+      "executed": false
+    },
+    {
+      "file": "multilayer_edit.py",
+      "ast_parsed": true,
+      "in_memory_compile": true,
+      "imported": false,
+      "executed": false
+    },
+    {
+      "file": "qualify_multilayer_edit.py",
+      "ast_parsed": true,
+      "in_memory_compile": true,
+      "imported": false,
+      "executed": false
+    }
+  ],
+  "protocol_structure": {
+    "passed": true,
+    "cases": 4,
+    "layers": 3,
+    "path_scales": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "distinct_lowercase_case_ids": true,
+    "literal_matrix_dimensions_checked": true
+  },
+  "runtime_observation": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "declared_future_execution_counts": {
+    "guard_constructions": 4,
+    "ridge_solves": 4,
+    "baseline_forward_calls": 12,
+    "path_forward_calls": 60,
+    "prediction_calls": 60
+  },
+  "source_module_imports": 0,
+  "scientific_calls_before_freeze": 0,
+  "numpy_svd_or_solve_calls_before_freeze": 0,
+  "qualification_driver_executed_before_freeze": false,
+  "scope": "Static parsing/compilation and JSON structure only. Future execution counts are declarations, not results. No training, heldout, optimizer or network calls."
+}

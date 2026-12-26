@@ -1,0 +1,245 @@
+{
+  "status": "EIGHT_CURRENT_ORIGINAL_LOGS_MATCH_THIS_CLASSIFICATION",
+  "rows": [
+    {
+      "job_id": 159061315552,
+      "name": "Build ptrcomp-sandbox aarch64-unknown-linux-gnu",
+      "log": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/JOB_159061315552.FULL.log",
+        "bytes": 102090,
+        "sha256": "b9677b6fea5cf10b4502bbd83b6af5cbc9cc49af4d7509096c85f723dddb4333",
+        "characters": 102088,
+        "lines": 1216
+      },
+      "event_head": "ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862",
+      "actual_checkout": "2c859b801c7dd70e68b675c2a9ed811db267c2bd",
+      "failed_step": [
+        "Build Bazel V8 release pair"
+      ],
+      "smoke": "skipped",
+      "invocations": [
+        "2026-12-24T00:29:29.4148256Z INFO: Invocation ID: a4a81ace-205f-4c02-aff8-2ec168f7ab30"
+      ],
+      "failure_lines": [
+        "2026-12-24T00:29:36.4346224Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-24T00:29:36.4350418Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:29:36.4395112Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:29:37.1462217Z ##[error]Process completed with exit code 37."
+      ],
+      "classification": "V8 repository fetch/main-repository mapping: BuildBuddy remote capabilities UNAVAILABLE; exit37",
+      "v8_compile_reached": false,
+      "rerun": false
+    },
+    {
+      "job_id": 159061315614,
+      "name": "Build release x86_64-unknown-linux-musl",
+      "log": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/JOB_159061315614.FULL.log",
+        "bytes": 103920,
+        "sha256": "52b8719dba6556e5e2e0c50adedeb8ea11896c932030e021fc2f6aa48e7f5df0",
+        "characters": 103918,
+        "lines": 1248
+      },
+      "event_head": "ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862",
+      "actual_checkout": "2c859b801c7dd70e68b675c2a9ed811db267c2bd",
+      "failed_step": [
+        "Build Bazel V8 release pair"
+      ],
+      "smoke": "skipped",
+      "invocations": [
+        "2026-12-24T00:27:38.0125854Z INFO: Invocation ID: 1187d32a-cee2-4371-a769-4e0cbaad9b54"
+      ],
+      "failure_lines": [
+        "2026-12-24T00:27:45.7806021Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-24T00:27:45.7812729Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:27:45.7918402Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:27:46.8465845Z ##[error]Process completed with exit code 37."
+      ],
+      "classification": "V8 repository fetch/main-repository mapping: BuildBuddy remote capabilities UNAVAILABLE; exit37",
+      "v8_compile_reached": false,
+      "rerun": false
+    },
+    {
+      "job_id": 159061315627,
+      "name": "Build ptrcomp-sandbox x86_64-unknown-linux-gnu",
+      "log": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/JOB_159061315627.FULL.log",
+        "bytes": 102768,
+        "sha256": "3f4fed03a53f20a782d9ce8ecb682120925d1f75d06a95ae8b3f269758df0022",
+        "characters": 102766,
+        "lines": 1230
+      },
+      "event_head": "ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862",
+      "actual_checkout": "2c859b801c7dd70e68b675c2a9ed811db267c2bd",
+      "failed_step": [
+        "Build Bazel V8 release pair"
+      ],
+      "smoke": "skipped",
+      "invocations": [
+        "2026-12-24T00:27:57.8432890Z INFO: Invocation ID: a86bafc7-6c77-489c-a79d-ca74f88a410e"
+      ],
+      "failure_lines": [
+        "2026-12-24T00:28:04.8364612Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-24T00:28:04.8371003Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:28:04.8525413Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:28:05.5589504Z ##[error]Process completed with exit code 37."
+      ],
+      "classification": "V8 repository fetch/main-repository mapping: BuildBuddy remote capabilities UNAVAILABLE; exit37",
+      "v8_compile_reached": false,
+      "rerun": false
+    },
+    {
+      "job_id": 159061315646,
+      "name": "Build release aarch64-unknown-linux-gnu",
+      "log": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/JOB_159061315646.FULL.log",
+        "bytes": 102083,
+        "sha256": "1db74d771838bbcedcbf0237c36d1e1b0d96b5dae6b08ccb2a3a8d872fc0dd72",
+        "characters": 102081,
+        "lines": 1216
+      },
+      "event_head": "ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862",
+      "actual_checkout": "2c859b801c7dd70e68b675c2a9ed811db267c2bd",
+      "failed_step": [
+        "Build Bazel V8 release pair"
+      ],
+      "smoke": "skipped",
+      "invocations": [
+        "2026-12-24T00:27:14.4421038Z INFO: Invocation ID: 0720feee-9564-4394-8b0d-3c7895ebdda8"
+      ],
+      "failure_lines": [
+        "2026-12-24T00:27:22.1531105Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-24T00:27:22.1533644Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:27:22.1622936Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:27:23.1211222Z ##[error]Process completed with exit code 37."
+      ],
+      "classification": "V8 repository fetch/main-repository mapping: BuildBuddy remote capabilities UNAVAILABLE; exit37",
+      "v8_compile_reached": false,
+      "rerun": false
+    },
+    {
+      "job_id": 159061315647,
+      "name": "Build release aarch64-unknown-linux-musl",
+      "log": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/JOB_159061315647.FULL.log",
+        "bytes": 102304,
+        "sha256": "eeda5a6a3e51966e9aceb13b975d98c751bdd275372f1f58c4198e32a5384bb8",
+        "characters": 102302,
+        "lines": 1219
+      },
+      "event_head": "ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862",
+      "actual_checkout": "2c859b801c7dd70e68b675c2a9ed811db267c2bd",
+      "failed_step": [
+        "Build Bazel V8 release pair"
+      ],
+      "smoke": "skipped",
+      "invocations": [
+        "2026-12-24T00:25:29.8506454Z INFO: Invocation ID: 9a237c03-5aca-4f14-98ae-4b3a057ac201"
+      ],
+      "failure_lines": [
+        "2026-12-24T00:25:36.9838556Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-24T00:25:36.9854093Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:25:36.9924026Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:25:37.9259745Z ##[error]Process completed with exit code 37."
+      ],
+      "classification": "V8 repository fetch/main-repository mapping: BuildBuddy remote capabilities UNAVAILABLE; exit37",
+      "v8_compile_reached": false,
+      "rerun": false
+    },
+    {
+      "job_id": 159061315704,
+      "name": "Build release x86_64-unknown-linux-gnu",
+      "log": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/JOB_159061315704.FULL.log",
+        "bytes": 103912,
+        "sha256": "954071007c97f54a260016c51318799101381ccc3d68fbd764bf361e13009e00",
+        "characters": 103910,
+        "lines": 1248
+      },
+      "event_head": "ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862",
+      "actual_checkout": "2c859b801c7dd70e68b675c2a9ed811db267c2bd",
+      "failed_step": [
+        "Build Bazel V8 release pair"
+      ],
+      "smoke": "skipped",
+      "invocations": [
+        "2026-12-24T00:28:44.5812736Z INFO: Invocation ID: bd1143a3-248c-4dde-994c-e6dc73ac19b1"
+      ],
+      "failure_lines": [
+        "2026-12-24T00:28:51.9059775Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-24T00:28:51.9063775Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:28:51.9158893Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:28:52.9902889Z ##[error]Process completed with exit code 37."
+      ],
+      "classification": "V8 repository fetch/main-repository mapping: BuildBuddy remote capabilities UNAVAILABLE; exit37",
+      "v8_compile_reached": false,
+      "rerun": false
+    },
+    {
+      "job_id": 159061315731,
+      "name": "Build ptrcomp-sandbox aarch64-unknown-linux-musl",
+      "log": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/JOB_159061315731.FULL.log",
+        "bytes": 102372,
+        "sha256": "e4b865b73b90aa5d983ba3b5d2aa785ad345fbe9bd06da4d0a90e525f5b2514c",
+        "characters": 102370,
+        "lines": 1220
+      },
+      "event_head": "ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862",
+      "actual_checkout": "2c859b801c7dd70e68b675c2a9ed811db267c2bd",
+      "failed_step": [
+        "Build Bazel V8 release pair"
+      ],
+      "smoke": "skipped",
+      "invocations": [
+        "2026-12-24T00:24:36.9505123Z INFO: Invocation ID: cc34f6ee-3693-4809-8062-621f2a75016e"
+      ],
+      "failure_lines": [
+        "2026-12-24T00:24:44.5610106Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-24T00:24:44.5623833Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:24:44.5737713Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:24:45.5229004Z ##[error]Process completed with exit code 37."
+      ],
+      "classification": "V8 repository fetch/main-repository mapping: BuildBuddy remote capabilities UNAVAILABLE; exit37",
+      "v8_compile_reached": false,
+      "rerun": false
+    },
+    {
+      "job_id": 159061315758,
+      "name": "Build ptrcomp-sandbox x86_64-unknown-linux-musl",
+      "log": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-v8-ci-ae-review-20261223-v1/JOB_159061315758.FULL.log",
+        "bytes": 103222,
+        "sha256": "bd76a4a09f9f37c35267db1bcc77084d8f64eebac9fe940922ed8e6a2d0d4ce4",
+        "characters": 103220,
+        "lines": 1237
+      },
+      "event_head": "ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862",
+      "actual_checkout": "2c859b801c7dd70e68b675c2a9ed811db267c2bd",
+      "failed_step": [
+        "Build Bazel V8 release pair"
+      ],
+      "smoke": "skipped",
+      "invocations": [
+        "2026-12-24T00:29:02.1201510Z INFO: Invocation ID: 9efb3c12-036e-4251-a6cc-93edb587add3"
+      ],
+      "failure_lines": [
+        "2026-12-24T00:29:09.0350934Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-24T00:29:09.0379062Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:29:09.0566448Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-24T00:29:09.6310348Z ##[error]Process completed with exit code 37."
+      ],
+      "classification": "V8 repository fetch/main-repository mapping: BuildBuddy remote capabilities UNAVAILABLE; exit37",
+      "v8_compile_reached": false,
+      "rerun": false
+    }
+  ],
+  "all_actual_merge_equal": true,
+  "all_smoke_skipped": true,
+  "prior_d4_logs_used_as_substitute": false,
+  "limits": [
+    "UNAVAILABLE does not identify a human actor, tenant/credential problem, or remote service root cause.",
+    "The current workflow patch exists in the checked-out source but these jobs never reached its Cargo smoke.",
+    "No changes to credentials, RBE policy, or checks were made."
+  ]
+}

@@ -1,0 +1,1405 @@
+{
+ "audit": {
+  "airline": {
+   "archived_episodes": 600,
+   "empty": 0,
+   "extra_calls": 616,
+   "multi": 197,
+   "tool_missing_name": 0,
+   "unsupported": 169
+  },
+  "retail": {
+   "archived_episodes": 1368,
+   "empty": 0,
+   "extra_calls": 1022,
+   "multi": 488,
+   "tool_missing_name": 0,
+   "unsupported": 0
+  }
+ },
+ "domains": {
+  "airline": {
+   "dev": {
+    "after_open": {
+     "g": {
+      "actions": 1621,
+      "balanced": 0.4904083785351224,
+      "correct": 737,
+      "episodes": 132,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.432419293119605,
+       "gpt-4.1-2025-04-14": 0.5316329459378659,
+       "o4-mini-2025-04-16": 0.5071728965478965
+      },
+      "profiles": 7,
+      "tool_correct": 147,
+      "tool_count": 921
+     },
+     "gs": {
+      "actions": 1621,
+      "balanced": 0.5154615147089691,
+      "correct": 769,
+      "episodes": 132,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.47898836544905954,
+       "gpt-4.1-2025-04-14": 0.5262030761454592,
+       "o4-mini-2025-04-16": 0.5411931025323883
+      },
+      "profiles": 7,
+      "tool_correct": 214,
+      "tool_count": 921
+     },
+     "logistic": {
+      "actions": 1621,
+      "balanced": 0.519537984616452,
+      "correct": 784,
+      "episodes": 132,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.49153753375642717,
+       "gpt-4.1-2025-04-14": 0.5384753584561529,
+       "o4-mini-2025-04-16": 0.5286010616367759
+      },
+      "profiles": 7,
+      "tool_correct": 276,
+      "tool_count": 921
+     },
+     "reply": {
+      "actions": 1621,
+      "balanced": 0.47920148253055245,
+      "correct": 700,
+      "episodes": 132,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.41714539300707115,
+       "gpt-4.1-2025-04-14": 0.5077340811453267,
+       "o4-mini-2025-04-16": 0.5127249734392592
+      },
+      "profiles": 7,
+      "tool_correct": 0,
+      "tool_count": 921
+     },
+     "s": {
+      "actions": 1621,
+      "balanced": 0.5128166491947407,
+      "correct": 794,
+      "episodes": 132,
+      "exact": 2,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.49174602934017636,
+       "gpt-4.1-2025-04-14": 0.5352770118171393,
+       "o4-mini-2025-04-16": 0.5114269064269064
+      },
+      "profiles": 7,
+      "tool_correct": 225,
+      "tool_count": 921
+     },
+     "unsupported": 68
+    },
+    "all": {
+     "g": {
+      "actions": 1753,
+      "balanced": 0.531484330934353,
+      "correct": 869,
+      "episodes": 132,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.46945725039494385,
+       "gpt-4.1-2025-04-14": 0.5707832080200502,
+       "o4-mini-2025-04-16": 0.5542125343880652
+      },
+      "profiles": 7,
+      "tool_correct": 147,
+      "tool_count": 921
+     },
+     "gs": {
+      "actions": 1753,
+      "balanced": 0.555606389179808,
+      "correct": 901,
+      "episodes": 132,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5139740136822732,
+       "gpt-4.1-2025-04-14": 0.565086976515548,
+       "o4-mini-2025-04-16": 0.5877581773416027
+      },
+      "profiles": 7,
+      "tool_correct": 214,
+      "tool_count": 921
+     },
+     "logistic": {
+      "actions": 1753,
+      "balanced": 0.5601673455236591,
+      "correct": 916,
+      "episodes": 132,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5267395025732046,
+       "gpt-4.1-2025-04-14": 0.5767241175699821,
+       "o4-mini-2025-04-16": 0.5770384164277906
+      },
+      "profiles": 7,
+      "tool_correct": 276,
+      "tool_count": 921
+     },
+     "reply": {
+      "actions": 1753,
+      "balanced": 0.5206592310624819,
+      "correct": 832,
+      "episodes": 132,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4561963289302962,
+       "gpt-4.1-2025-04-14": 0.5475929594632603,
+       "o4-mini-2025-04-16": 0.5581884047938892
+      },
+      "profiles": 7,
+      "tool_correct": 0,
+      "tool_count": 921
+     },
+     "s": {
+      "actions": 1753,
+      "balanced": 0.5529175017142177,
+      "correct": 926,
+      "episodes": 132,
+      "exact": 2,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.526828478723105,
+       "gpt-4.1-2025-04-14": 0.5731968960446404,
+       "o4-mini-2025-04-16": 0.5587271303749077
+      },
+      "profiles": 7,
+      "tool_correct": 225,
+      "tool_count": 921
+     },
+     "unsupported": 68
+    }
+   },
+   "test": {
+    "after_open": {
+     "g": {
+      "actions": 1163,
+      "balanced": 0.574038176356059,
+      "correct": 619,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5547411794188568,
+       "gpt-4.1-2025-04-14": 0.6132794289044289,
+       "o4-mini-2025-04-16": 0.5540939207448915
+      },
+      "profiles": 7,
+      "tool_correct": 144,
+      "tool_count": 637
+     },
+     "gs": {
+      "actions": 1163,
+      "balanced": 0.5736027344478841,
+      "correct": 634,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5698160373670619,
+       "gpt-4.1-2025-04-14": 0.570917574489003,
+       "o4-mini-2025-04-16": 0.5800745914875877
+      },
+      "profiles": 7,
+      "tool_correct": 211,
+      "tool_count": 637
+     },
+     "logistic": {
+      "actions": 1163,
+      "balanced": 0.5405834216612652,
+      "correct": 584,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5109233406122466,
+       "gpt-4.1-2025-04-14": 0.5336003777968064,
+       "o4-mini-2025-04-16": 0.5772265465747427
+      },
+      "profiles": 7,
+      "tool_correct": 224,
+      "tool_count": 637
+     },
+     "reply": {
+      "actions": 1163,
+      "balanced": 0.5011871724506888,
+      "correct": 526,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.41782106223987103,
+       "gpt-4.1-2025-04-14": 0.5734126488590773,
+       "o4-mini-2025-04-16": 0.5123278062531177
+      },
+      "profiles": 7,
+      "tool_correct": 0,
+      "tool_count": 637
+     },
+     "s": {
+      "actions": 1163,
+      "balanced": 0.546532603398653,
+      "correct": 605,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5325695771118722,
+       "gpt-4.1-2025-04-14": 0.5808500031714318,
+       "o4-mini-2025-04-16": 0.5261782299126547
+      },
+      "profiles": 7,
+      "tool_correct": 191,
+      "tool_count": 637
+     },
+     "unsupported": 14
+    },
+    "all": {
+     "g": {
+      "actions": 1259,
+      "balanced": 0.6078621927232742,
+      "correct": 715,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.584699267939633,
+       "gpt-4.1-2025-04-14": 0.6480565140422504,
+       "o4-mini-2025-04-16": 0.5908307961879391
+      },
+      "profiles": 7,
+      "tool_correct": 144,
+      "tool_count": 637
+     },
+     "gs": {
+      "actions": 1259,
+      "balanced": 0.6093857285820141,
+      "correct": 730,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6006654567823432,
+       "gpt-4.1-2025-04-14": 0.6123512147160423,
+       "o4-mini-2025-04-16": 0.6151405142476571
+      },
+      "profiles": 7,
+      "tool_correct": 211,
+      "tool_count": 637
+     },
+     "logistic": {
+      "actions": 1259,
+      "balanced": 0.5788723201709665,
+      "correct": 680,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5456489119942648,
+       "gpt-4.1-2025-04-14": 0.5787485715670149,
+       "o4-mini-2025-04-16": 0.6122194769516198
+      },
+      "profiles": 7,
+      "tool_correct": 224,
+      "tool_count": 637
+     },
+     "reply": {
+      "actions": 1259,
+      "balanced": 0.5400569091209391,
+      "correct": 622,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4561529920022024,
+       "gpt-4.1-2025-04-14": 0.6125371722729086,
+       "o4-mini-2025-04-16": 0.5514805630877059
+      },
+      "profiles": 7,
+      "tool_correct": 0,
+      "tool_count": 637
+     },
+     "s": {
+      "actions": 1259,
+      "balanced": 0.5846014580719864,
+      "correct": 701,
+      "episodes": 96,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5662302651649036,
+       "gpt-4.1-2025-04-14": 0.6208979776427809,
+       "o4-mini-2025-04-16": 0.5666761314082742
+      },
+      "profiles": 7,
+      "tool_correct": 191,
+      "tool_count": 637
+     },
+     "unsupported": 14
+    }
+   },
+   "train": {
+    "after_open": {
+     "g": {
+      "actions": 3683,
+      "balanced": 0.5039058678394601,
+      "correct": 1789,
+      "episodes": 360,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4293933846408523,
+       "gpt-4.1-2025-04-14": 0.5848843777750028,
+       "o4-mini-2025-04-16": 0.4974398411025248
+      },
+      "profiles": 20,
+      "tool_correct": 322,
+      "tool_count": 1949
+     },
+     "gs": {
+      "actions": 3683,
+      "balanced": 0.5712261571211436,
+      "correct": 2051,
+      "episodes": 360,
+      "exact": 12,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5606214754250007,
+       "gpt-4.1-2025-04-14": 0.5967756924788175,
+       "o4-mini-2025-04-16": 0.5562813034596122
+      },
+      "profiles": 20,
+      "tool_correct": 638,
+      "tool_count": 1949
+     },
+     "logistic": {
+      "actions": 3683,
+      "balanced": 0.5678901675513595,
+      "correct": 2027,
+      "episodes": 360,
+      "exact": 4,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5536069200629223,
+       "gpt-4.1-2025-04-14": 0.605097839082214,
+       "o4-mini-2025-04-16": 0.5449657435089421
+      },
+      "profiles": 20,
+      "tool_correct": 751,
+      "tool_count": 1949
+     },
+     "reply": {
+      "actions": 3683,
+      "balanced": 0.49847661944181576,
+      "correct": 1734,
+      "episodes": 360,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4119562234363709,
+       "gpt-4.1-2025-04-14": 0.5814729512385763,
+       "o4-mini-2025-04-16": 0.5020006836504998
+      },
+      "profiles": 20,
+      "tool_correct": 0,
+      "tool_count": 1949
+     },
+     "s": {
+      "actions": 3683,
+      "balanced": 0.5263388544191676,
+      "correct": 1899,
+      "episodes": 360,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5457334149651629,
+       "gpt-4.1-2025-04-14": 0.5201483817108816,
+       "o4-mini-2025-04-16": 0.5131347665814577
+      },
+      "profiles": 20,
+      "tool_correct": 568,
+      "tool_count": 1949
+     },
+     "unsupported": 84
+    },
+    "all": {
+     "g": {
+      "actions": 4043,
+      "balanced": 0.5528741757694526,
+      "correct": 2149,
+      "episodes": 360,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4746670363213748,
+       "gpt-4.1-2025-04-14": 0.6270468379659556,
+       "o4-mini-2025-04-16": 0.5569086530210272
+      },
+      "profiles": 20,
+      "tool_correct": 322,
+      "tool_count": 1949
+     },
+     "gs": {
+      "actions": 4043,
+      "balanced": 0.6138727459245288,
+      "correct": 2411,
+      "episodes": 360,
+      "exact": 12,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5954173866900438,
+       "gpt-4.1-2025-04-14": 0.6365315301528536,
+       "o4-mini-2025-04-16": 0.6096693209306889
+      },
+      "profiles": 20,
+      "tool_correct": 638,
+      "tool_count": 1949
+     },
+     "logistic": {
+      "actions": 4043,
+      "balanced": 0.6115801390113128,
+      "correct": 2387,
+      "episodes": 360,
+      "exact": 4,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5890825410101086,
+       "gpt-4.1-2025-04-14": 0.6456301781347737,
+       "o4-mini-2025-04-16": 0.6000276978890563
+      },
+      "profiles": 20,
+      "tool_correct": 751,
+      "tool_count": 1949
+     },
+     "reply": {
+      "actions": 4043,
+      "balanced": 0.5473121497210217,
+      "correct": 2094,
+      "episodes": 360,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.45832474776426035,
+       "gpt-4.1-2025-04-14": 0.6243213373636168,
+       "o4-mini-2025-04-16": 0.5592903640351878
+      },
+      "profiles": 20,
+      "tool_correct": 0,
+      "tool_count": 1949
+     },
+     "s": {
+      "actions": 4043,
+      "balanced": 0.5748507755412688,
+      "correct": 2259,
+      "episodes": 360,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5823008169804138,
+       "gpt-4.1-2025-04-14": 0.570809104090354,
+       "o4-mini-2025-04-16": 0.5714424055530383
+      },
+      "profiles": 20,
+      "tool_correct": 568,
+      "tool_count": 1949
+     },
+     "unsupported": 84
+    }
+   },
+   "unlinked": {
+    "after_open": {
+     "g": {
+      "actions": 203,
+      "balanced": 0.4129389197403903,
+      "correct": 83,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.37415329768270944,
+       "gpt-4.1-2025-04-14": 0.42916666666666664,
+       "o4-mini-2025-04-16": 0.4354967948717949
+      },
+      "profiles": 1,
+      "tool_correct": 9,
+      "tool_count": 119
+     },
+     "gs": {
+      "actions": 203,
+      "balanced": 0.4828114763776529,
+      "correct": 96,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.45962566844919783,
+       "gpt-4.1-2025-04-14": 0.4430555555555556,
+       "o4-mini-2025-04-16": 0.5457532051282051
+      },
+      "profiles": 1,
+      "tool_correct": 24,
+      "tool_count": 119
+     },
+     "logistic": {
+      "actions": 203,
+      "balanced": 0.45178614958026725,
+      "correct": 90,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.382174688057041,
+       "gpt-4.1-2025-04-14": 0.4597222222222222,
+       "o4-mini-2025-04-16": 0.5134615384615384
+      },
+      "profiles": 1,
+      "tool_correct": 24,
+      "tool_count": 119
+     },
+     "reply": {
+      "actions": 203,
+      "balanced": 0.4203499931441108,
+      "correct": 84,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.3594474153297683,
+       "gpt-4.1-2025-04-14": 0.42916666666666664,
+       "o4-mini-2025-04-16": 0.4724358974358974
+      },
+      "profiles": 1,
+      "tool_correct": 0,
+      "tool_count": 119
+     },
+     "s": {
+      "actions": 203,
+      "balanced": 0.4888992679433856,
+      "correct": 97,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.44997771836007133,
+       "gpt-4.1-2025-04-14": 0.46736111111111106,
+       "o4-mini-2025-04-16": 0.5493589743589744
+      },
+      "profiles": 1,
+      "tool_correct": 22,
+      "tool_count": 119
+     },
+     "unsupported": 3
+    },
+    "all": {
+     "g": {
+      "actions": 215,
+      "balanced": 0.4467754115571789,
+      "correct": 95,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.40869034347295213,
+       "gpt-4.1-2025-04-14": 0.45868421052631575,
+       "o4-mini-2025-04-16": 0.47295168067226895
+      },
+      "profiles": 1,
+      "tool_correct": 9,
+      "tool_count": 119
+     },
+     "gs": {
+      "actions": 215,
+      "balanced": 0.512271713395014,
+      "correct": 108,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.48934278282104365,
+       "gpt-4.1-2025-04-14": 0.47184210526315784,
+       "o4-mini-2025-04-16": 0.5756302521008403
+      },
+      "profiles": 1,
+      "tool_correct": 24,
+      "tool_count": 119
+     },
+     "logistic": {
+      "actions": 215,
+      "balanced": 0.483102353343301,
+      "correct": 102,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.41654058501884583,
+       "gpt-4.1-2025-04-14": 0.4874671052631579,
+       "o4-mini-2025-04-16": 0.5452993697478992
+      },
+      "profiles": 1,
+      "tool_correct": 24,
+      "tool_count": 119
+     },
+     "reply": {
+      "actions": 215,
+      "balanced": 0.4536128687622832,
+      "correct": 96,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.39480145458406324,
+       "gpt-4.1-2025-04-14": 0.45868421052631575,
+       "o4-mini-2025-04-16": 0.5073529411764706
+      },
+      "profiles": 1,
+      "tool_correct": 0,
+      "tool_count": 119
+     },
+     "s": {
+      "actions": 215,
+      "balanced": 0.5178761188607736,
+      "correct": 109,
+      "episodes": 12,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4798468439772788,
+       "gpt-4.1-2025-04-14": 0.495,
+       "o4-mini-2025-04-16": 0.578781512605042
+      },
+      "profiles": 1,
+      "tool_correct": 22,
+      "tool_count": 119
+     },
+     "unsupported": 3
+    }
+   }
+  },
+  "retail": {
+   "dev": {
+    "after_open": {
+     "g": {
+      "actions": 4016,
+      "balanced": 0.5379867663063908,
+      "correct": 2128,
+      "episodes": 312,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.48497485775197097,
+       "gpt-4.1-2025-04-14": 0.5878757258025886,
+       "o4-mini-2025-04-16": 0.5411097153646124
+      },
+      "profiles": 11,
+      "tool_correct": 681,
+      "tool_count": 2175
+     },
+     "gs": {
+      "actions": 4016,
+      "balanced": 0.5695514911765494,
+      "correct": 2224,
+      "episodes": 312,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5651090273303857,
+       "gpt-4.1-2025-04-14": 0.6059517905948968,
+       "o4-mini-2025-04-16": 0.5375936556043653
+      },
+      "profiles": 11,
+      "tool_correct": 1060,
+      "tool_count": 2175
+     },
+     "logistic": {
+      "actions": 4016,
+      "balanced": 0.6553625789349753,
+      "correct": 2552,
+      "episodes": 312,
+      "exact": 2,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6317702192545118,
+       "gpt-4.1-2025-04-14": 0.7083174335303927,
+       "o4-mini-2025-04-16": 0.6260000840200213
+      },
+      "profiles": 11,
+      "tool_correct": 975,
+      "tool_count": 2175
+     },
+     "reply": {
+      "actions": 4016,
+      "balanced": 0.459246002815495,
+      "correct": 1841,
+      "episodes": 312,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.416852808543978,
+       "gpt-4.1-2025-04-14": 0.48844106653613156,
+       "o4-mini-2025-04-16": 0.4724441333663753
+      },
+      "profiles": 11,
+      "tool_correct": 0,
+      "tool_count": 2175
+     },
+     "s": {
+      "actions": 4016,
+      "balanced": 0.5914337110921222,
+      "correct": 2287,
+      "episodes": 312,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.613634076461902,
+       "gpt-4.1-2025-04-14": 0.617677236812031,
+       "o4-mini-2025-04-16": 0.5429898200024335
+      },
+      "profiles": 11,
+      "tool_correct": 1126,
+      "tool_count": 2175
+     },
+     "unsupported": 0
+    },
+    "all": {
+     "g": {
+      "actions": 4328,
+      "balanced": 0.5739281610521112,
+      "correct": 2440,
+      "episodes": 312,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5214102214428523,
+       "gpt-4.1-2025-04-14": 0.6232453591912148,
+       "o4-mini-2025-04-16": 0.5771289025222666
+      },
+      "profiles": 11,
+      "tool_correct": 681,
+      "tool_count": 2175
+     },
+     "gs": {
+      "actions": 4328,
+      "balanced": 0.6030334852341949,
+      "correct": 2536,
+      "episodes": 312,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.595563250535545,
+       "gpt-4.1-2025-04-14": 0.6391657236955224,
+       "o4-mini-2025-04-16": 0.5743714814715172
+      },
+      "profiles": 11,
+      "tool_correct": 1060,
+      "tool_count": 2175
+     },
+     "logistic": {
+      "actions": 4328,
+      "balanced": 0.6820157683764003,
+      "correct": 2864,
+      "episodes": 312,
+      "exact": 2,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6574886893676473,
+       "gpt-4.1-2025-04-14": 0.7329410874460833,
+       "o4-mini-2025-04-16": 0.6556175283154704
+      },
+      "profiles": 11,
+      "tool_correct": 975,
+      "tool_count": 2175
+     },
+     "reply": {
+      "actions": 4328,
+      "balanced": 0.501703447296854,
+      "correct": 2153,
+      "episodes": 312,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.45816764300475243,
+       "gpt-4.1-2025-04-14": 0.5327073019071858,
+       "o4-mini-2025-04-16": 0.5142353969786236
+      },
+      "profiles": 11,
+      "tool_correct": 0,
+      "tool_count": 2175
+     },
+     "s": {
+      "actions": 4328,
+      "balanced": 0.623195171487712,
+      "correct": 2599,
+      "episodes": 312,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6405472133059735,
+       "gpt-4.1-2025-04-14": 0.6495941951397729,
+       "o4-mini-2025-04-16": 0.5794441060173899
+      },
+      "profiles": 11,
+      "tool_correct": 1126,
+      "tool_count": 2175
+     },
+     "unsupported": 0
+    }
+   },
+   "test": {
+    "after_open": {
+     "g": {
+      "actions": 3555,
+      "balanced": 0.6170575919732707,
+      "correct": 2040,
+      "episodes": 276,
+      "exact": 2,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5651745045201854,
+       "gpt-4.1-2025-04-14": 0.6729327433832077,
+       "o4-mini-2025-04-16": 0.613065528016419
+      },
+      "profiles": 10,
+      "tool_correct": 617,
+      "tool_count": 1851
+     },
+     "gs": {
+      "actions": 3555,
+      "balanced": 0.5406777520635887,
+      "correct": 1990,
+      "episodes": 276,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5547224394016441,
+       "gpt-4.1-2025-04-14": 0.5514333070395376,
+       "o4-mini-2025-04-16": 0.5158775097495845
+      },
+      "profiles": 10,
+      "tool_correct": 884,
+      "tool_count": 1851
+     },
+     "logistic": {
+      "actions": 3555,
+      "balanced": 0.6848588797158467,
+      "correct": 2371,
+      "episodes": 276,
+      "exact": 5,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6671835077610964,
+       "gpt-4.1-2025-04-14": 0.7509236417392378,
+       "o4-mini-2025-04-16": 0.636469489647206
+      },
+      "profiles": 10,
+      "tool_correct": 880,
+      "tool_count": 1851
+     },
+     "reply": {
+      "actions": 3555,
+      "balanced": 0.5109435120737246,
+      "correct": 1704,
+      "episodes": 276,
+      "exact": 2,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.457448401569826,
+       "gpt-4.1-2025-04-14": 0.5553647577053149,
+       "o4-mini-2025-04-16": 0.5200173769460325
+      },
+      "profiles": 10,
+      "tool_correct": 0,
+      "tool_count": 1851
+     },
+     "s": {
+      "actions": 3555,
+      "balanced": 0.5789005813215089,
+      "correct": 2131,
+      "episodes": 276,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6220155554648547,
+       "gpt-4.1-2025-04-14": 0.6006051749248342,
+       "o4-mini-2025-04-16": 0.5140810135748378
+      },
+      "profiles": 10,
+      "tool_correct": 999,
+      "tool_count": 1851
+     },
+     "unsupported": 0
+    },
+    "all": {
+     "g": {
+      "actions": 3831,
+      "balanced": 0.6494676242518874,
+      "correct": 2316,
+      "episodes": 276,
+      "exact": 2,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5973823552244184,
+       "gpt-4.1-2025-04-14": 0.7033802678802679,
+       "o4-mini-2025-04-16": 0.6476402496509761
+      },
+      "profiles": 10,
+      "tool_correct": 617,
+      "tool_count": 1851
+     },
+     "gs": {
+      "actions": 3831,
+      "balanced": 0.5877409869839668,
+      "correct": 2266,
+      "episodes": 276,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5891537927941549,
+       "gpt-4.1-2025-04-14": 0.6092547360047359,
+       "o4-mini-2025-04-16": 0.5648144321530095
+      },
+      "profiles": 10,
+      "tool_correct": 884,
+      "tool_count": 1851
+     },
+     "logistic": {
+      "actions": 3831,
+      "balanced": 0.712437162187358,
+      "correct": 2647,
+      "episodes": 276,
+      "exact": 5,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6913959559382901,
+       "gpt-4.1-2025-04-14": 0.7752987521737522,
+       "o4-mini-2025-04-16": 0.6706167784500318
+      },
+      "profiles": 10,
+      "tool_correct": 880,
+      "tool_count": 1851
+     },
+     "reply": {
+      "actions": 3831,
+      "balanced": 0.5521444078878472,
+      "correct": 1980,
+      "episodes": 276,
+      "exact": 2,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4986917418685321,
+       "gpt-4.1-2025-04-14": 0.5962476227476227,
+       "o4-mini-2025-04-16": 0.5614938590473866
+      },
+      "profiles": 10,
+      "tool_correct": 0,
+      "tool_count": 1851
+     },
+     "s": {
+      "actions": 3831,
+      "balanced": 0.6224114829918016,
+      "correct": 2407,
+      "episodes": 276,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6505773239516425,
+       "gpt-4.1-2025-04-14": 0.6523487900987902,
+       "o4-mini-2025-04-16": 0.5643083349249725
+      },
+      "profiles": 10,
+      "tool_correct": 999,
+      "tool_count": 1851
+     },
+     "unsupported": 0
+    }
+   },
+   "train": {
+    "after_open": {
+     "g": {
+      "actions": 9494,
+      "balanced": 0.561615802032172,
+      "correct": 5191,
+      "episodes": 756,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5222298009635565,
+       "gpt-4.1-2025-04-14": 0.6114480430075155,
+       "o4-mini-2025-04-16": 0.5511695621254438
+      },
+      "profiles": 31,
+      "tool_correct": 1736,
+      "tool_count": 5039
+     },
+     "gs": {
+      "actions": 9494,
+      "balanced": 0.6049946560723785,
+      "correct": 5622,
+      "episodes": 756,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6116051351482009,
+       "gpt-4.1-2025-04-14": 0.6366053190808196,
+       "o4-mini-2025-04-16": 0.5667735139881146
+      },
+      "profiles": 31,
+      "tool_correct": 2997,
+      "tool_count": 5039
+     },
+     "logistic": {
+      "actions": 9494,
+      "balanced": 0.697293033910451,
+      "correct": 6509,
+      "episodes": 756,
+      "exact": 11,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6833267144836946,
+       "gpt-4.1-2025-04-14": 0.7386848930193521,
+       "o4-mini-2025-04-16": 0.669867494228306
+      },
+      "profiles": 31,
+      "tool_correct": 2787,
+      "tool_count": 5039
+     },
+     "reply": {
+      "actions": 9494,
+      "balanced": 0.47306744282401564,
+      "correct": 4455,
+      "episodes": 756,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4377921176420315,
+       "gpt-4.1-2025-04-14": 0.5064086798520472,
+       "o4-mini-2025-04-16": 0.4750015309779681
+      },
+      "profiles": 31,
+      "tool_correct": 0,
+      "tool_count": 5039
+     },
+     "s": {
+      "actions": 9494,
+      "balanced": 0.6023951731907173,
+      "correct": 5556,
+      "episodes": 756,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6213553986942488,
+       "gpt-4.1-2025-04-14": 0.6263641748893736,
+       "o4-mini-2025-04-16": 0.5594659459885298
+      },
+      "profiles": 31,
+      "tool_correct": 2923,
+      "tool_count": 5039
+     },
+     "unsupported": 0
+    },
+    "all": {
+     "g": {
+      "actions": 10250,
+      "balanced": 0.5952477521735285,
+      "correct": 5947,
+      "episodes": 756,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5563109699969523,
+       "gpt-4.1-2025-04-14": 0.6444010684785179,
+       "o4-mini-2025-04-16": 0.5850312180451158
+      },
+      "profiles": 31,
+      "tool_correct": 1736,
+      "tool_count": 5039
+     },
+     "gs": {
+      "actions": 10250,
+      "balanced": 0.6359834591700214,
+      "correct": 6378,
+      "episodes": 756,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6397875570969059,
+       "gpt-4.1-2025-04-14": 0.6675086767393954,
+       "o4-mini-2025-04-16": 0.6006541436737629
+      },
+      "profiles": 31,
+      "tool_correct": 2997,
+      "tool_count": 5039
+     },
+     "logistic": {
+      "actions": 10250,
+      "balanced": 0.7203818646755558,
+      "correct": 7265,
+      "episodes": 756,
+      "exact": 11,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.7058162699286712,
+       "gpt-4.1-2025-04-14": 0.7608116242195999,
+       "o4-mini-2025-04-16": 0.6945176998783961
+      },
+      "profiles": 31,
+      "tool_correct": 2787,
+      "tool_count": 5039
+     },
+     "reply": {
+      "actions": 10250,
+      "balanced": 0.5142579799106454,
+      "correct": 5211,
+      "episodes": 756,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4784413411218393,
+       "gpt-4.1-2025-04-14": 0.5489237107585287,
+       "o4-mini-2025-04-16": 0.5154088878515684
+      },
+      "profiles": 31,
+      "tool_correct": 0,
+      "tool_count": 5039
+     },
+     "s": {
+      "actions": 10250,
+      "balanced": 0.6335235618487441,
+      "correct": 6312,
+      "episodes": 756,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6490528234491718,
+       "gpt-4.1-2025-04-14": 0.6581844780254191,
+       "o4-mini-2025-04-16": 0.5933333840716417
+      },
+      "profiles": 31,
+      "tool_correct": 2923,
+      "tool_count": 5039
+     },
+     "unsupported": 0
+    }
+   },
+   "unlinked": {
+    "after_open": {
+     "g": {
+      "actions": 279,
+      "balanced": 0.5938573953279835,
+      "correct": 164,
+      "episodes": 24,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5667395104895105,
+       "gpt-4.1-2025-04-14": 0.621708152958153,
+       "o4-mini-2025-04-16": 0.5931245225362872
+      },
+      "profiles": 2,
+      "tool_correct": 55,
+      "tool_count": 140
+     },
+     "gs": {
+      "actions": 279,
+      "balanced": 0.5684652765535119,
+      "correct": 158,
+      "episodes": 24,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5867715617715619,
+       "gpt-4.1-2025-04-14": 0.5775162337662337,
+       "o4-mini-2025-04-16": 0.54110803412274
+      },
+      "profiles": 2,
+      "tool_correct": 86,
+      "tool_count": 140
+     },
+     "logistic": {
+      "actions": 279,
+      "balanced": 0.6552351787645905,
+      "correct": 181,
+      "episodes": 24,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.5794289044289045,
+       "gpt-4.1-2025-04-14": 0.7335407647907648,
+       "o4-mini-2025-04-16": 0.6527358670741024
+      },
+      "profiles": 2,
+      "tool_correct": 70,
+      "tool_count": 140
+     },
+     "reply": {
+      "actions": 279,
+      "balanced": 0.5004126864420982,
+      "correct": 139,
+      "episodes": 24,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.4436771561771562,
+       "gpt-4.1-2025-04-14": 0.5597492784992786,
+       "o4-mini-2025-04-16": 0.49781162464985995
+      },
+      "profiles": 2,
+      "tool_correct": 0,
+      "tool_count": 140
+     },
+     "s": {
+      "actions": 279,
+      "balanced": 0.6276120665826549,
+      "correct": 175,
+      "episodes": 24,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6303321678321678,
+       "gpt-4.1-2025-04-14": 0.628968253968254,
+       "o4-mini-2025-04-16": 0.6235357779475428
+      },
+      "profiles": 2,
+      "tool_correct": 100,
+      "tool_count": 140
+     },
+     "unsupported": 0
+    },
+    "all": {
+     "g": {
+      "actions": 303,
+      "balanced": 0.6261729011729011,
+      "correct": 188,
+      "episodes": 24,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6015130702630702,
+       "gpt-4.1-2025-04-14": 0.6540064102564103,
+       "o4-mini-2025-04-16": 0.622999222999223
+      },
+      "profiles": 2,
+      "tool_correct": 55,
+      "tool_count": 140
+     },
+     "gs": {
+      "actions": 303,
+      "balanced": 0.603215071965072,
+      "correct": 182,
+      "episodes": 24,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6200570263070263,
+       "gpt-4.1-2025-04-14": 0.614423076923077,
+       "o4-mini-2025-04-16": 0.5751651126651127
+      },
+      "profiles": 2,
+      "tool_correct": 86,
+      "tool_count": 140
+     },
+     "logistic": {
+      "actions": 303,
+      "balanced": 0.6826090576090578,
+      "correct": 205,
+      "episodes": 24,
+      "exact": 1,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6130223942723942,
+       "gpt-4.1-2025-04-14": 0.7565705128205129,
+       "o4-mini-2025-04-16": 0.6782342657342657
+      },
+      "profiles": 2,
+      "tool_correct": 70,
+      "tool_count": 140
+     },
+     "reply": {
+      "actions": 303,
+      "balanced": 0.5405740093240092,
+      "correct": 163,
+      "episodes": 24,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.48863636363636365,
+       "gpt-4.1-2025-04-14": 0.5977564102564102,
+       "o4-mini-2025-04-16": 0.535329254079254
+      },
+      "profiles": 2,
+      "tool_correct": 0,
+      "tool_count": 140
+     },
+     "s": {
+      "actions": 303,
+      "balanced": 0.6576893014393015,
+      "correct": 199,
+      "episodes": 24,
+      "exact": 0,
+      "per_teacher": {
+       "claude-3-7-sonnet-20250219": 0.6601211288711288,
+       "gpt-4.1-2025-04-14": 0.6610576923076923,
+       "o4-mini-2025-04-16": 0.6518890831390831
+      },
+      "profiles": 2,
+      "tool_correct": 100,
+      "tool_count": 140
+     },
+     "unsupported": 0
+    }
+   }
+  }
+ },
+ "plan_sha": "309cff0dcb556072ca68767e2d43283b0c5c27a97cd567913c999828ef46db45",
+ "summary": {
+  "after_open": {
+   "means": {
+    "g": 0.5993437149544188,
+    "gs": 0.5542350977512397,
+    "logistic": 0.6254513381639601,
+    "reply": 0.5069261957583568,
+    "s": 0.5655725904120977
+   },
+   "pairs": {
+    "g": {
+     "delta": -0.045108617203179005,
+     "interval": [
+      -0.12440888597990568,
+      0.00809633311273373
+     ],
+     "losses": 8,
+     "wins": 9
+    },
+    "gs": {
+     "delta": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "losses": 0,
+     "wins": 0
+    },
+    "logistic": {
+     "delta": -0.07121624041272041,
+     "interval": [
+      -0.14468596602197895,
+      -0.00758715017783273
+     ],
+     "losses": 12,
+     "wins": 5
+    },
+    "reply": {
+     "delta": 0.04730890199288296,
+     "interval": [
+      -0.03422674031763404,
+      0.10802297112121811
+     ],
+     "losses": 2,
+     "wins": 15
+    },
+    "s": {
+     "delta": -0.011337492660857831,
+     "interval": [
+      -0.05051113298164859,
+      0.028360952810448654
+     ],
+     "losses": 8,
+     "wins": 9
+    }
+   }
+  },
+  "all": {
+   "means": {
+    "g": 0.6323359759753998,
+    "gs": 0.5966535276419863,
+    "logistic": 0.6574398742982556,
+    "reply": 0.5471672025132378,
+    "s": 0.6068426492012895
+   },
+   "pairs": {
+    "g": {
+     "delta": -0.03568244833341336,
+     "interval": [
+      -0.09837241151425791,
+      0.008183274651804946
+     ],
+     "losses": 8,
+     "wins": 9
+    },
+    "gs": {
+     "delta": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "losses": 0,
+     "wins": 0
+    },
+    "logistic": {
+     "delta": -0.060786346656269266,
+     "interval": [
+      -0.11961049145077411,
+      -0.006204658188155027
+     ],
+     "losses": 12,
+     "wins": 5
+    },
+    "reply": {
+     "delta": 0.049486325128748385,
+     "interval": [
+      -0.015875686428449474,
+      0.10048547111692385
+     ],
+     "losses": 2,
+     "wins": 15
+    },
+    "s": {
+     "delta": -0.010189121559303141,
+     "interval": [
+      -0.04603666545316517,
+      0.026273194931048197
+     ],
+     "losses": 8,
+     "wins": 9
+    }
+   }
+  }
+ }
+}

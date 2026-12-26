@@ -1,0 +1,4550 @@
+{
+  "schema": "hepta.wsp.transport-retrospective-summary.v1",
+  "classification_sha256": "31b2ba55eb7bbc622c523b6c53919cb91bde7bdd8758d9162c9e37d94fa3e1af",
+  "economic_original_sha256": "0f82f90ca2533809f810da120a080d8f66fa7dcadcd38ca3397c4ed0cbe8127b",
+  "economic_interned_sha256": "4ffeb43a75f5a78978f7ef6150038d830f3f6a299a246f0de475482b18eb1311",
+  "reconstruction_exact": true,
+  "unique_economic_tables": 8,
+  "repeated_economic_tables": 128,
+  "fixed_arms": 32,
+  "F_all_scenarios_all_wait": true,
+  "five_refusals_passed": true,
+  "statistical_scope": "Retrospective sensitivity description on repeatedly inspected historical F. Not fresh confirmation, simultaneous inference, or a stationarity assertion.",
+  "calendar_scope": "Blocks follow observed date order; missing calendar days have not been imputed.",
+  "model_selection_performed": false,
+  "new_parameters_fitted": false,
+  "seed": 20261214,
+  "bootstrap_repetitions": 20000,
+  "dates": [
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+  ],
+  "comparisons": [
+    {
+      "model": "CE_r128_raw",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.1872327518612113,
+      "sample_standard_deviation": 0.11131620595714865,
+      "better_days": 1,
+      "worse_days": 15,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.1702446387265014,
+      "leave_one_day_out_max": 0.20081730013386245,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.13650431397264867,
+          0.24182049298864292
+        ],
+        "circular_blocks_2_observed_days": [
+          0.13220943477462482,
+          0.24142501836134542
+        ],
+        "circular_blocks_3_observed_days": [
+          0.13089392346011572,
+          0.2383213737452915
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.44205444888185985
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.10984258190329266
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.15975159741725653
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.18192473018289945
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.045411263931020684
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.3022918412346418
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.29709263418834553
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.2733036188165241
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.20295192593440703
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.1671247035121235
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.26212830945190513
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.18815631074385442
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.08673741388954248
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.016535472228556003
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.1374615288629073
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.15602659305735656
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_raw",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.050773219702558395,
+      "sample_standard_deviation": 0.0327904780678607,
+      "better_days": 0,
+      "worse_days": 16,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.04594610957941719,
+      "leave_one_day_out_max": 0.05349719477547505,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0359040146687848,
+          0.0669687873254966
+        ],
+        "circular_blocks_2_observed_days": [
+          0.034965043546781364,
+          0.06917526213796507
+        ],
+        "circular_blocks_3_observed_days": [
+          0.03540641119628798,
+          0.06935721782375208
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.08136090874885515
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.009913593608808613
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.03291866194151305
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.02502379433929025
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.02311849147722378
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.08537357529414369
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.12317987154967647
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.07919116203826992
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.050402773012647395
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.035031506309378346
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.08923593566098642
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.05611921620404592
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.010796196894308108
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.050435964676018186
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.017427184638694637
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.04284267884707438
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_scalar",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0035439182052985907,
+      "sample_standard_deviation": 0.00770911301739552,
+      "better_days": 4,
+      "worse_days": 12,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0020020493914130336,
+      "leave_one_day_out_max": 0.00421095520325081,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.000333351224755827,
+          0.007616093792760892
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0002407484618694931,
+          0.007218923578577669
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0002127167956963748,
+          0.006891819651763486
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.026671950413581946
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.0036355045431872846
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0020903629142068336
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.0013684165142147098
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0008375593619012189
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0101800763801696
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.008406614169764737
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0039708720393329955
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0036357975286567257
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0004897179844192134
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.009567633730575897
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.002527025616223977
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.003478046814900715
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.006461636763984702
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.0013153142334458856
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0019533715487858316
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_scalar",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0017088417296667185,
+      "sample_standard_deviation": 0.0028113292221465724,
+      "better_days": 5,
+      "worse_days": 11,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0014073974413620607,
+      "leave_one_day_out_max": 0.0019842424241624484,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.00039774685247181334,
+          0.00305674557659231
+        ],
+        "circular_blocks_2_observed_days": [
+          0.00042712702540141504,
+          0.003092763436473691
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0004675640369956671,
+          0.0030907048458969476
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.005511321042727779
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.0021067728238056693
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.00027879026758859116
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.0016139966758454971
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.00017749468790739797
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.005234409740128676
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.006230506054236584
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.003566116071368808
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0025260519769743084
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.0004615477424313452
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.004384343582204631
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.001646993083152637
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0024221686877692328
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0034449020626445837
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.0005529663143033492
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0014979913498885944
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_transport",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0005384252787694471,
+      "sample_standard_deviation": 0.0037111159624286807,
+      "better_days": 8,
+      "worse_days": 8,
+      "tied_days": 0,
+      "leave_one_day_out_min": -0.000324088365679609,
+      "leave_one_day_out_max": 0.0007883777394140997,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.000825024227605771,
+          0.0025442789965078017
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.0009016545504831007,
+          0.002479666632271851
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.0009100925787647616,
+          0.0023169486016863887
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.013476129945505289
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.0003324436361613614
+        },
+        {
+          "date": "2026-11-23",
+          "difference": -0.0019562811545084102
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.001357818924521359
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.0005393734676075734
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0005815532780717447
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0024629912251363795
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0010295487468900966
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0006777630056320483
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.000114299195980605
+        },
+        {
+          "date": "2026-12-04",
+          "difference": -0.0001705249321048985
+        },
+        {
+          "date": "2026-12-07",
+          "difference": -0.0019806466981340254
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0032108616309003413
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.00030541213969126346
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.0005113401374097215
+        },
+        {
+          "date": "2026-12-11",
+          "difference": -0.0009962827700680243
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_transport",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.00014909616625170125,
+      "sample_standard_deviation": 0.001480313573870188,
+      "better_days": 10,
+      "worse_days": 6,
+      "tied_days": 0,
+      "leave_one_day_out_min": -0.00015911178112747819,
+      "leave_one_day_out_max": 0.00027320637378425904,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.0004534952855804497,
+          0.0009241946159108449
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.000491182024239506,
+          0.0009039705555445453
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.0004866879941803622,
+          0.0008298021567315626
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.004772215376939393
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.00010739079805710539
+        },
+        {
+          "date": "2026-11-23",
+          "difference": -0.001206323598861192
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.0008149813082855006
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.00020384011720753215
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.00017592390803611302
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.001596387428618229
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0010578312068708629
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0002239422655191392
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -7.728761781033988e-05
+        },
+        {
+          "date": "2026-12-04",
+          "difference": -0.00024785059725462855
+        },
+        {
+          "date": "2026-12-07",
+          "difference": -0.0009131199034729809
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0017125569467366653
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0005662640022148224
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.0001231372163277289
+        },
+        {
+          "date": "2026-12-11",
+          "difference": -0.0006005374241576655
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_raw",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.22665302459636993,
+      "sample_standard_deviation": 0.09242290142097512,
+      "better_days": 1,
+      "worse_days": 15,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.2193793462871861,
+      "leave_one_day_out_max": 0.24513890771991728,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.17903518808616387,
+          0.2654447515468073
+        ],
+        "circular_blocks_2_observed_days": [
+          0.17424029972405425,
+          0.26909133954410613
+        ],
+        "circular_blocks_3_observed_days": [
+          0.1727797775508053,
+          0.2684748477378277
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.3274909256507339
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.21762498616527837
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.25338761027646783
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.22763771892940143
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.11666711020437392
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.2690886302731885
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.335758199234127
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.2746915346827583
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.2536066550620204
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.2586581473971945
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.30393410291788725
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.25140020370251315
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.21728846717176364
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.05063522225684003
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.17351233784752385
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.19633698628352736
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_raw",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.05570454833499451,
+      "sample_standard_deviation": 0.02278037518872877,
+      "better_days": 0,
+      "worse_days": 16,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.05224034009700936,
+      "leave_one_day_out_max": 0.05778377189258703,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.04543308491240101,
+          0.06699719780117996
+        ],
+        "circular_blocks_2_observed_days": [
+          0.04331049752504377,
+          0.0693793212560027
+        ],
+        "circular_blocks_3_observed_days": [
+          0.04224721266828704,
+          0.0697304525121549
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.05423756577053207
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.04070018444126999
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.05643045504548372
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.03669657496533385
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.03472683861604042
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0476179751483059
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.10766767190477178
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0788620270750946
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.05813715983029666
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0702088604143214
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.09433700552352275
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.06309402016659293
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.049434217444058626
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.036778539596423854
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.024516194971106686
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.03782748244675693
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_scalar",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": -0.0003309016877407478,
+      "sample_standard_deviation": 0.0072179415100238975,
+      "better_days": 7,
+      "worse_days": 9,
+      "tied_days": 0,
+      "leave_one_day_out_min": -0.0013517263534135627,
+      "leave_one_day_out_max": 0.001160331274749386,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.00406113796976321,
+          0.002852232235263099
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.004175946175331127,
+          0.002760496598927122
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.0042918668823133214,
+          0.0027025212593474305
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.014981468297351475
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.001325795272820507
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0010431104055543816
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.0008848743786649127
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.0030747332935772143
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0016550005743012353
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0027312510701598125
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0010019024709613245
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0015098364244219287
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.001011186880260917
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0030726125913846936
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 1.256504514923762e-05
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0016567288346018838
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.022699396125092752
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.0010338584118581018
+        },
+        {
+          "date": "2026-12-11",
+          "difference": -0.0016379744467815982
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_scalar",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0005328879432442216,
+      "sample_standard_deviation": 0.00139694394735771,
+      "better_days": 6,
+      "worse_days": 10,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.00027200266659315185,
+      "leave_one_day_out_max": 0.0006390531951182406,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -7.080235044325672e-05,
+          0.0012416739139757343
+        ],
+        "circular_blocks_2_observed_days": [
+          -4.531031826174089e-05,
+          0.0011462064900816765
+        ],
+        "circular_blocks_3_observed_days": [
+          -2.0380307517105226e-05,
+          0.0010838414174683048
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.004446167093010267
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.0007949329355526613
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 4.224691968779393e-05
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.0006868104231716465
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.00027814387059987844
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0006617138812921031
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0018700390318340254
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0014393748042347276
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0012303189739829579
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0004175631742958652
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0014395459444574987
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 3.943979157816635e-06
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0010595908348660643
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0010722715271921368
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.0007041566428012125
+        },
+        {
+          "date": "2026-12-11",
+          "difference": -0.0005733435302461842
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_transport",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0005208063185345169,
+      "sample_standard_deviation": 0.0018482676951885265,
+      "better_days": 8,
+      "worse_days": 8,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.00011417631369498397,
+      "leave_one_day_out_max": 0.0006266730044456399,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.00020541599822880528,
+          0.0015039182707493849
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.00019486406024250627,
+          0.0014045495513261123
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.0001684822116701786,
+          0.0012810381412646152
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.00662025639112751
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.0003277353887538581
+        },
+        {
+          "date": "2026-11-23",
+          "difference": -0.0004032962322741973
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.0010671939701323296
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.00028230393214823124
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 8.537126572116804e-05
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0018563456591103034
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.001209355353636088
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0007003627337445195
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0007275699060771412
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0009787454770116
+        },
+        {
+          "date": "2026-12-07",
+          "difference": -0.0005962286164482578
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0010262991621594608
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0010603245315190524
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.00036118155541498
+        },
+        {
+          "date": "2026-12-11",
+          "difference": -0.000841191364063798
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_transport",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0002826054877436701,
+      "sample_standard_deviation": 0.000845879167745457,
+      "better_days": 9,
+      "worse_days": 7,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.00011810149778393638,
+      "leave_one_day_out_max": 0.0003405409005709107,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -7.592539261653611e-05,
+          0.000718910207054628
+        ],
+        "circular_blocks_2_observed_days": [
+          -8.017348842190713e-05,
+          0.0006861322633678452
+        ],
+        "circular_blocks_3_observed_days": [
+          -7.164246883325041e-05,
+          0.0006429847160620035
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.002750165337139676
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -7.30783989357775e-05
+        },
+        {
+          "date": "2026-11-23",
+          "difference": -0.00025349022815790434
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.000586425704664939
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -9.963938214596624e-05
+        },
+        {
+          "date": "2026-11-27",
+          "difference": -4.4269242051031554e-05
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0012246151216248613
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0009050914274889577
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.000469941743245883
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.00045921661385628365
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0006463214029609476
+        },
+        {
+          "date": "2026-12-07",
+          "difference": -0.00023231200059870005
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0005778359671719802
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0005152701408028815
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.00016695049413961716
+        },
+        {
+          "date": "2026-12-11",
+          "difference": -0.000414932565354853
+        }
+      ]
+    },
+    {
+      "model": "fullprice_raw",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.11994030748278488,
+      "sample_standard_deviation": 0.09055410114117168,
+      "better_days": 3,
+      "worse_days": 13,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.10789673887260971,
+      "leave_one_day_out_max": 0.12880213517850664,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.07726846161549954,
+          0.16385280274672057
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0765077412397197,
+          0.16578692892756003
+        ],
+        "circular_blocks_3_observed_days": [
+          0.07526116303594049,
+          0.16876877714443853
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.15261301185496468
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.11015398980279123
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.16256213078763682
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.1970118728549659
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.009897237161452077
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.3005938366354124
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.20914313518987981
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.21886548006115802
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.16208767425227633
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.012987107953041477
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.06179831018615256
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.10643333257407628
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.010914635951925433
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.09213971263585496
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.04437443532138996
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.13506697863441808
+        }
+      ]
+    },
+    {
+      "model": "fullprice_raw",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.035061194158127564,
+      "sample_standard_deviation": 0.04319426536881387,
+      "better_days": 3,
+      "worse_days": 13,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.02911983111430923,
+      "leave_one_day_out_max": 0.03900358406697942,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.015654204445169052,
+          0.05660062923918722
+        ],
+        "circular_blocks_2_observed_days": [
+          0.014179706313666196,
+          0.058987126509764634
+        ],
+        "circular_blocks_3_observed_days": [
+          0.014485684324652172,
+          0.0592354015650542
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.11037174526018645
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.016068206407893415
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.028963205058195274
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.04035697108473979
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0018718706350778769
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.07426010160137264
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.12418163981540253
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.08286701236866678
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.03543261048975144
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.022182902324012876
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.01438323644480799
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.03306499437468002
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.024074654474650292
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.030783767114352156
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.00406474445888616
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.018696047132463978
+        }
+      ]
+    },
+    {
+      "model": "fullprice_scalar",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.013118460633541398,
+      "sample_standard_deviation": 0.026879805748466983,
+      "better_days": 7,
+      "worse_days": 9,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.007909469484629695,
+      "leave_one_day_out_max": 0.0147263367181095,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0018014031633500325,
+          0.02713715566099346
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0017763472846894363,
+          0.0261113065951492
+        ],
+        "circular_blocks_3_observed_days": [
+          0.001711627913297786,
+          0.025197106052166563
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.09125332786721696
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.010032449265755083
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.011293083520425684
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.0032139478465023075
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.00497999261725135
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.021885299785054935
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.04857720441034186
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.027351474554597077
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.025695809808607972
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.010999680634980136
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.018868097084951962
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.010997889384058546
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.00932605601311387
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.00734408374357165
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.0027966135055190744
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0026660073481008517
+        }
+      ]
+    },
+    {
+      "model": "fullprice_scalar",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.006201414659354164,
+      "sample_standard_deviation": 0.01210635293754458,
+      "better_days": 5,
+      "worse_days": 11,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.004331247595628921,
+      "leave_one_day_out_max": 0.007133142217993364,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0007745467642179064,
+          0.012289727618246092
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0008260843773421141,
+          0.012867996534025383
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0010851487558673437,
+          0.012916715853682616
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.02549288815593309
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.006228908946136147
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0021382210862702644
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.002741724386661204
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0010701286266766585
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.009020531239122498
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0342539206152328
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.021014149186405318
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.009898855963503372
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.007774498720233836
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.009137939384025295
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.0081676446502289
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.005256296915839731
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.005922597413165365
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.006461556665289914
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0015687438632638884
+        }
+      ]
+    },
+    {
+      "model": "fullprice_transport",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.00022717356084828166,
+      "sample_standard_deviation": 0.002804022760023495,
+      "better_days": 8,
+      "worse_days": 8,
+      "tied_days": 0,
+      "leave_one_day_out_min": -0.00015960857564419526,
+      "leave_one_day_out_max": 0.0005508588403340565,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.0010520795358406204,
+          0.0016109755926370566
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.001232927004985605,
+          0.0018479502361628927
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.001222032485140597,
+          0.001947384920405831
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.0038453452931630494
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.00042349764285143365
+        },
+        {
+          "date": "2026-11-23",
+          "difference": -0.0046281056314383395
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.0013382582852841107
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0005003682420610112
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0007368981624420456
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.006028905608235435
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.003555152633285763
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.003280973095623807
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.0006007746527854074
+        },
+        {
+          "date": "2026-12-04",
+          "difference": -0.002052086824192001
+        },
+        {
+          "date": "2026-12-07",
+          "difference": -0.00035290187559233743
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0029955214182373346
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.000181906033574597
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.002488332642509361
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.00038470687807712345
+        }
+      ]
+    },
+    {
+      "model": "fullprice_transport",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0001989707842397423,
+      "sample_standard_deviation": 0.001757117158087929,
+      "better_days": 9,
+      "worse_days": 7,
+      "tied_days": 0,
+      "leave_one_day_out_min": -4.2798944843721226e-05,
+      "leave_one_day_out_max": 0.0003767873943972451,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.0005788448763685099,
+          0.0010834592087669921
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.0006582438042551864,
+          0.0011831118617019513
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.0006299774178692253,
+          0.0011504712060076197
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.003825516720491695
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.00032619632367114626
+        },
+        {
+          "date": "2026-11-23",
+          "difference": -0.0024682783681228004
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.0006524755441235097
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.00018322944974502597
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 4.252564524254154e-05
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0036465986370614045
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.002454312763843336
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0009862387636356829
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.000651332535867466
+        },
+        {
+          "date": "2026-12-04",
+          "difference": -0.0008507476940619041
+        },
+        {
+          "date": "2026-12-07",
+          "difference": -0.0001602560487271587
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.001688728892617175
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.00023808631252619783
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.0010858868793223175
+        },
+        {
+          "date": "2026-12-11",
+          "difference": -0.0003090734581965293
+        }
+      ]
+    },
+    {
+      "model": "original_raw",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.9569123271936057,
+      "sample_standard_deviation": 0.2023558164611569,
+      "better_days": 0,
+      "worse_days": 16,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.9363140651614347,
+      "leave_one_day_out_max": 0.9868011522489458,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.8563262975266036,
+          1.0476438613571784
+        ],
+        "circular_blocks_2_observed_days": [
+          0.8569099670685544,
+          1.058266374186033
+        ],
+        "circular_blocks_3_observed_days": [
+          0.863849465619967,
+          1.0652078654744856
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.6305651898921987
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.8881675784951633
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 1.0633906565830007
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.8734664182638232
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 1.0013350480802896
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.7157123424924456
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 1.1059293874338938
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.9354319194344143
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 1.007469398256355
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 1.1556508775696368
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 1.2658862576761727
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 1.1742345961929277
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 1.0522936976173098
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.5085799513635043
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.9077176088407539
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 1.0247663069058037
+        }
+      ]
+    },
+    {
+      "model": "original_raw",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.3009000241185841,
+      "sample_standard_deviation": 0.0846275104535169,
+      "better_days": 0,
+      "worse_days": 16,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.293603185328002,
+      "leave_one_day_out_max": 0.31554527536765253,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.2578705313938959,
+          0.3382770141457141
+        ],
+        "circular_blocks_2_observed_days": [
+          0.2606459998603132,
+          0.3397283566232047
+        ],
+        "circular_blocks_3_observed_days": [
+          0.26141169354026556,
+          0.3428368374479309
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.08122125538255742
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.296490630134123
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.3370127182625541
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.2456389991491753
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.3258162916723967
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.19177025664678427
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.37920595179786265
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.2955773586144774
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.31669124531729254
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.37079051446245914
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.4103526059773147
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.38635613436357363
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.3474625909282629
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.21580569612213707
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.2739522198653018
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.3402559172010724
+        }
+      ]
+    },
+    {
+      "model": "original_scalar",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0,
+      "sample_standard_deviation": 0.0,
+      "better_days": 0,
+      "worse_days": 0,
+      "tied_days": 16,
+      "leave_one_day_out_min": 0.0,
+      "leave_one_day_out_max": 0.0,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0,
+          0.0
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0,
+          0.0
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0,
+          0.0
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0
+        }
+      ]
+    },
+    {
+      "model": "original_scalar",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0,
+      "sample_standard_deviation": 0.0,
+      "better_days": 0,
+      "worse_days": 0,
+      "tied_days": 16,
+      "leave_one_day_out_min": 0.0,
+      "leave_one_day_out_max": 0.0,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0,
+          0.0
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0,
+          0.0
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0,
+          0.0
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.0
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0
+        }
+      ]
+    },
+    {
+      "model": "original_transport",
+      "control": "B_Laplace1_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0018429623533194744,
+      "sample_standard_deviation": 0.003274990042417834,
+      "better_days": 5,
+      "worse_days": 11,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0012064387383773135,
+      "leave_one_day_out_max": 0.0020910155962815757,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0004546186376901837,
+          0.003586626822725591
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0005261158556990477,
+          0.0033650771207048035
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0005353874300041101,
+          0.0032510227704180272
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.005392521204349077
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.00313498977809612
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0029800005506748217
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.0006920314716667431
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.0008293278244599911
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.01139081657745189
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0019106488585924897
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0009812064668701659
+        },
+        {
+          "date": "2026-12-02",
+          "difference": -0.0001042464256586495
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0024266719468484244
+        },
+        {
+          "date": "2026-12-04",
+          "difference": -0.00183778825208325
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.00043969687415490455
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.001877836291112045
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0032965530334891913
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.002607558450088421
+        },
+        {
+          "date": "2026-12-11",
+          "difference": -0.0011160987658567212
+        }
+      ]
+    },
+    {
+      "model": "original_transport",
+      "control": "B_Laplace1_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0006963335936614953,
+      "sample_standard_deviation": 0.00141938328051625,
+      "better_days": 5,
+      "worse_days": 11,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.00041975762989642597,
+      "leave_one_day_out_max": 0.0008375449855856216,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          8.866473226312559e-05,
+          0.0014360523173345952
+        ],
+        "circular_blocks_2_observed_days": [
+          0.00011996389104127134,
+          0.0013555379149979131
+        ],
+        "circular_blocks_3_observed_days": [
+          0.00010215026017483842,
+          0.0013247738583550622
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.0015368974864945484
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.0013446199798250458
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0017603564579198316
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.00010557043322756421
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.0005531705348745808
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.004844973050137535
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0007760667727699788
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0006848661091765074
+        },
+        {
+          "date": "2026-12-02",
+          "difference": -2.5489586842675216e-05
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0009810485988036577
+        },
+        {
+          "date": "2026-12-04",
+          "difference": -0.0014218372852004002
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.0005015428561933044
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0009455104120151825
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0006624553406293643
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.0011087246306137333
+        },
+        {
+          "date": "2026-12-11",
+          "difference": -0.00021977639827430728
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_raw",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.18934686454843294,
+      "sample_standard_deviation": 0.12018188890520368,
+      "better_days": 1,
+      "worse_days": 15,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.17261782706473117,
+      "leave_one_day_out_max": 0.20691460877541837,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.13308199869239343,
+          0.24678190638894987
+        ],
+        "circular_blocks_2_observed_days": [
+          0.12758250249422592,
+          0.24743633767918097
+        ],
+        "circular_blocks_3_observed_days": [
+          0.1262905808183786,
+          0.2444354720233554
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.44028242680395935
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.1175795808622968
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.16812424590495212
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.18830107295418674
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.03659101103862494
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.30930944262885385
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.3063946722001085
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.28085163196867025
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.20977124383968127
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.17570380858850387
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.27107213203369773
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.19682263842784709
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.09589458721641764
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.07416929885634849
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.143383283814555
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.16363735334892038
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_raw",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.05187160577865444,
+      "sample_standard_deviation": 0.032734033051748095,
+      "better_days": 0,
+      "worse_days": 16,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.046968824384525765,
+      "leave_one_day_out_max": 0.05459523441961356,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0370490852992793,
+          0.06811151089396497
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0359781542684989,
+          0.07046392631574835
+        ],
+        "circular_blocks_3_observed_days": [
+          0.03630793749257486,
+          0.07069029170617358
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.07827040204406233
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.011017176164267672
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.03472198186967734
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.025444484382409094
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.024167230018395602
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.08590328960087612
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.12541332669058458
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0806251223085368
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0514853798778826
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.03713275262242555
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.09172610844991647
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.0580774690237158
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.013153084223865852
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.050642974855698575
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.01796481199681843
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.044200098329338244
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_scalar",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.005658030892520219,
+      "sample_standard_deviation": 0.02001462974124763,
+      "better_days": 2,
+      "worse_days": 14,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.004375237729642804,
+      "leave_one_day_out_max": 0.010308263844806712,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.005161105480290014,
+          0.01302969101213689
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.005214563111246275,
+          0.013138834801605803
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.00487470640079735,
+          0.012940038142721167
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.024899928335681443
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.004101494415816864
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.010463011401902422
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.005007926257072581
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.007982693530494522
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.017197677774381637
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.01770865218152773
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.011518885191479145
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.010455115433930962
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.009068823060799591
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0185114563123685
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.011193353300216646
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.005679126511974442
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.06409546339177719
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.007237069185093592
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.009564131840349654
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_scalar",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0028072278057627645,
+      "sample_standard_deviation": 0.0027732983970228187,
+      "better_days": 4,
+      "worse_days": 12,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0024301122464706355,
+      "leave_one_day_out_max": 0.003073930101662059,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.001519394314795874,
+          0.00416890834785106
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0014190330712365365,
+          0.004365183510279711
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0013812540149706902,
+          0.00442723924751021
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.002420814337934951
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.0010031902683466098
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0020821101957528843
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.001193306632726654
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.001226233229079221
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.005764124046861108
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.008463961195144698
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.005000076341635684
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.003608658842209511
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0016396985706158551
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.006874516371134676
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.003605245902822518
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -6.528135821148862e-05
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.003651912242324973
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -1.533895617955583e-05
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0028554108321524607
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_transport",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0026525379659910753,
+      "sample_standard_deviation": 0.01666018444361227,
+      "better_days": 2,
+      "worse_days": 14,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.002045038547930522,
+      "leave_one_day_out_max": 0.006651268129597228,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.006393440181110425,
+          0.008195154261039778
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.006006729621642476,
+          0.008407592869354797
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.005858791637038199,
+          0.008385718545926502
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.011704107867604785
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.007404555322842787
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0064163673331871784
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.005018523846765932
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.009359626360003315
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.007599154672283781
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.011765029236899371
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.008577561899036246
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.007497080910906284
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.008693404272360983
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.008773297649687706
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.006685680985858644
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.005946311695974815
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.05732841448810122
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.006433095089057428
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0066144775214957985
+        }
+      ]
+    },
+    {
+      "model": "CE_r128_transport",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0012474822423477472,
+      "sample_standard_deviation": 0.0010067471337530628,
+      "better_days": 1,
+      "worse_days": 15,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0010753248872025075,
+      "leave_one_day_out_max": 0.001356933809515374,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0007965982505662298,
+          0.0017520668965857744
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0007237750232794023,
+          0.0018406728777131474
+        ],
+        "circular_blocks_3_observed_days": [
+          0.00070194840374543,
+          0.0018476887840398397
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.0016817086721465646
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.000996191757401954
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0005969963293031011
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.00039429126516665747
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0008448984239642909
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0007056382147685447
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0038298425695263427
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.002491791477137739
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.001306549130754342
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0020239586952368604
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0022423221916754166
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.0010451329161969003
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.0006443303828210789
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0007732741818952116
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.00041449014179606447
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0007568820581062008
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_raw",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.22876713728359158,
+      "sample_standard_deviation": 0.1067578081627478,
+      "better_days": 1,
+      "worse_days": 15,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.22101426395277166,
+      "leave_one_day_out_max": 0.2512362163614732,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.17249016083537336,
+          0.2720040803713291
+        ],
+        "circular_blocks_2_observed_days": [
+          0.16809389494749874,
+          0.27586212007211874
+        ],
+        "circular_blocks_3_observed_days": [
+          0.16726777506301985,
+          0.2754707321646171
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.3257189035728334
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.22536198512428252
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.2617602587641634
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.23401406170068872
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.10784685731197818
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.27610623166740056
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.34506023724588997
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.28223954783490446
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.26042597296729464
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.2672372524735749
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.31287792549967985
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.2600665313865058
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.2264456404986388
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.10826904888463251
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.17943409279917155
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.20394774657509118
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_raw",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.05680293441109056,
+      "sample_standard_deviation": 0.023363069096487544,
+      "better_days": 0,
+      "worse_days": 16,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.05326305490211793,
+      "leave_one_day_out_max": 0.05891954188321456,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.04625842165540005,
+          0.06841505853050733
+        ],
+        "circular_blocks_2_observed_days": [
+          0.044069236833993365,
+          0.07087413061948863
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0429043447058897,
+          0.07124465695789052
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.05114705906573924
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.04180376699672905
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.05823377497364801
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.03711726500845269
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.035775577157212246
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.048147689455038334
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.10990112704567989
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.08029598734536147
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.05921976669553186
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0723101067273686
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0968271783124528
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.06505227298626282
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.05179110477361637
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.03698554977610424
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.02505382232923048
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0391849019290208
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_scalar",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0017832109994808804,
+      "sample_standard_deviation": 0.022610395186799973,
+      "better_days": 2,
+      "worse_days": 14,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0010214619848162077,
+      "leave_one_day_out_max": 0.007257639916305288,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.010361003506506131,
+          0.009123052869196312
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.009987433231590704,
+          0.009348425045911274
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.009867637144532053,
+          0.009321176803871067
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.013209446219450971
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.006411203686183642
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.00941575889324997
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.005491468392622378
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.011894986185972956
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.008672601968513272
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.012033289081922804
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.008549915623107474
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.008329154329696165
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.009590291956641295
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.012016435173177298
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.008678892729141907
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.007500444492273273
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.08033322275288524
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.004887896539789605
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.005972785844782225
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_scalar",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0016312740193402675,
+      "sample_standard_deviation": 0.0012881551099003417,
+      "better_days": 2,
+      "worse_days": 14,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0014664593424468094,
+      "leave_one_day_out_max": 0.0017577669792998055,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0010309645389228145,
+          0.002255485357287041
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0009354076447049529,
+          0.002387510391499355
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0008528771269658408,
+          0.0024505047037419805
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.001355660388217439
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.00030864961990639816
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.001845566847852087
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.00026612038005280336
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0007705946705719446
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0011914281880245348
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.004103494172742139
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.002873335074501604
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0023129258392181606
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0025188094873430655
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.003929718733387544
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.001962196798827698
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.0012972964946916798
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.001279281706872526
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.00016652928467741912
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0007840759520176821
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_transport",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.002634919005756145,
+      "sample_standard_deviation": 0.016418867531002725,
+      "better_days": 2,
+      "worse_days": 14,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.002066688028081668,
+      "leave_one_day_out_max": 0.006582147079224784,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.0062938682983842455,
+          0.008043147948554574
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.0058075167194800124,
+          0.008219010645411487
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.0055459329309380185,
+          0.00826043548121379
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.004848234313227007
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.007409263570250291
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.007969352255421391
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.0053091488011549615
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.009102556824543973
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.007102972659933204
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.011158383670873295
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.008757368505782237
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.007519680639018755
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.009306674982457519
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.009922568058804204
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.008070099067544412
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.008130874164715696
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.05657350209627343
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.005560573396232726
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.006769568927500025
+        }
+      ]
+    },
+    {
+      "model": "direct_m4_r128_transport",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.001380991563839716,
+      "sample_standard_deviation": 0.0011001244728683632,
+      "better_days": 2,
+      "worse_days": 14,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0012425196505934989,
+      "leave_one_day_out_max": 0.0014957470926059073,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0008645373182809763,
+          0.0019189595735081449
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0007956732979242537,
+          0.0020106859410925068
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0007354182394044629,
+          0.0020523732034875342
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": -0.00034034136765315193
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.001030504156523282
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0015498297000063888
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.00016573566154609587
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0009490991590258568
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.00048544506468140014
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.003458070262532975
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.002339051697755834
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0015525486084810858
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.002560462926903484
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.0031364941918909928
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.0017259408190711811
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.001779051362385764
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0007222803204832706
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.0003706768639841762
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0009424869169090133
+        }
+      ]
+    },
+    {
+      "model": "fullprice_raw",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.1220544201700065,
+      "sample_standard_deviation": 0.09441699281381936,
+      "better_days": 3,
+      "worse_days": 13,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.10968395231269865,
+      "leave_one_day_out_max": 0.13143921418493013,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.07801028617865545,
+          0.16834290163518498
+        ],
+        "circular_blocks_2_observed_days": [
+          0.07522644509664055,
+          0.17102309789968362
+        ],
+        "circular_blocks_3_observed_days": [
+          0.07387753248397057,
+          0.173617892474108
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.15084098977706417
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.11789098876179538
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.1709347792753324
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.2033882156262532
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.01871749005384782
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.30761143802962443
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.2184451732016428
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.22641349321330417
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.16890699215755056
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.004408002876661099
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.07074213276794517
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.11509966025806895
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.0017574626250502767
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.03450588600806248
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.050296190273037666
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.1426777389259819
+        }
+      ]
+    },
+    {
+      "model": "fullprice_raw",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.03615958023422361,
+      "sample_standard_deviation": 0.042643803459933446,
+      "better_days": 3,
+      "worse_days": 13,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.030142545919417806,
+      "leave_one_day_out_max": 0.04001807005951135,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.016973656684041317,
+          0.057382278977577736
+        ],
+        "circular_blocks_2_observed_days": [
+          0.015489258254028348,
+          0.05997130594745574
+        ],
+        "circular_blocks_3_observed_days": [
+          0.015917140794181467,
+          0.06024813842841471
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.10728123855539362
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.017171788963352475
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.030766524986359567
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.04077766112785863
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0029206091762497
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.07478981590810507
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.12641509495631065
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.08430097263893366
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.03651521735498664
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.020081656010965676
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.016873409233738035
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.035023247194349905
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.021717767145092548
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.030990777294032545
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.003527117100762367
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.020053466614727844
+        }
+      ]
+    },
+    {
+      "model": "fullprice_scalar",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.015232573320763027,
+      "sample_standard_deviation": 0.03351719216376992,
+      "better_days": 5,
+      "worse_days": 11,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.010282657822859465,
+      "leave_one_day_out_max": 0.02057993890023817,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.0006884985400921255,
+          0.03118319981815865
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.0019057317781801363,
+          0.03145599586499465
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.0018602477710774501,
+          0.03081676396134045
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.08948130578931646
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.0022954503067509346
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.019665732008121273
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.0031623949247849836
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.013800245509647091
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.02890290117926697
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.05787924242210485
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.034899487706743226
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.03251512771388221
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.002420575558599758
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.027811919666744567
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.019664217068051215
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.00016888268623871383
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.06497791037136413
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.003125141446128632
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.010276767639664675
+        }
+      ]
+    },
+    {
+      "model": "fullprice_scalar",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.00729980073545021,
+      "sample_standard_deviation": 0.011853458851670228,
+      "better_days": 5,
+      "worse_days": 11,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0053539624007374964,
+      "leave_one_day_out_max": 0.008181382738291299,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0019985828936234483,
+          0.013259831148765366
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0019833892339759444,
+          0.013995271784392761
+        ],
+        "circular_blocks_3_observed_days": [
+          0.002187318765024894,
+          0.014130408373282069
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.022402381451140263
+        },
+        {
+          "date": "2026-11-20",
+          "difference": -0.005125326390677087
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0039415410144345575
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.002321034343542361
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0021188671678484816
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.00955024554585493
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.036487375756140916
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.022448109456672194
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.010981462828738575
+        },
+        {
+          "date": "2026-12-03",
+          "difference": -0.005673252407186635
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.01162811217295534
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.010125897469898781
+        },
+        {
+          "date": "2026-12-08",
+          "difference": -0.002899409586281987
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.006129607592845754
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.00592392930716612
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0029261633455277547
+        }
+      ]
+    },
+    {
+      "model": "fullprice_transport",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.00234128624806991,
+      "sample_standard_deviation": 0.016720922056761123,
+      "better_days": 2,
+      "worse_days": 14,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.001475309089941342,
+      "leave_one_day_out_max": 0.006327500037555763,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.0067559315187808245,
+          0.008078458383369609
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.006594743903358284,
+          0.008441147102735644
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.00630128876400239,
+          0.00855108813415875
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.002073323215262546
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.007313501316152715
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.003744542856257249
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.00503808448600318
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.00831988465033473
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.007754499556654082
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.015330943619998427
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.011103165785431912
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.010100291000898043
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.00797833042359497
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.006891735757600603
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.008313425808400332
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.006161651908637822
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.05745192059421789
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.0034334223091383453
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.007995467169640946
+        }
+      ]
+    },
+    {
+      "model": "fullprice_transport",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0012973568603357882,
+      "sample_standard_deviation": 0.0016451191074643757,
+      "better_days": 3,
+      "worse_days": 13,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0009918437324935396,
+      "leave_one_day_out_max": 0.001428177880355408,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0005911776869014495,
+          0.0021459820879566713
+        ],
+        "circular_blocks_2_observed_days": [
+          0.00047117134432117465,
+          0.002328985118853735
+        ],
+        "circular_blocks_3_observed_days": [
+          0.00040652746087085304,
+          0.0024118969704549358
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.000735010015698867
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.0007773862317879132
+        },
+        {
+          "date": "2026-11-23",
+          "difference": -0.0006649584399585073
+        },
+        {
+          "date": "2026-11-24",
+          "difference": -0.00023178550100466655
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.001231967990916849
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0005722399519749732
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.005880053777969518
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0038882730341102123
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0020688456288708856
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0014499137771797344
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.001639425094868141
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.0017979967709427225
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.0006681584369405691
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.000445096492206587
+        },
+        {
+          "date": "2026-12-10",
+          "difference": -0.0005482595211985242
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.001048346024067337
+        }
+      ]
+    },
+    {
+      "model": "original_raw",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.9590264398808275,
+      "sample_standard_deviation": 0.2136545248853227,
+      "better_days": 0,
+      "worse_days": 16,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.9379728638556849,
+      "leave_one_day_out_max": 0.9928984608905018,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.8520436156216687,
+          1.054205831521018
+        ],
+        "circular_blocks_2_observed_days": [
+          0.8522575205362545,
+          1.0646353456096629
+        ],
+        "circular_blocks_3_observed_days": [
+          0.8612588615843528,
+          1.0709128523652298
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.6287931678142982
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.8959045774541674
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 1.0717633050706963
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.8798427610351105
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.9925147951878939
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.7227299438866577
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 1.1152314254456568
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.9429799325865604
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 1.0142887161616292
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 1.1642299826460172
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 1.2748300802579653
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 1.1829009238769204
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 1.061450870944185
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.45094612473571183
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.9136393637924016
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 1.0323770671973675
+        }
+      ]
+    },
+    {
+      "model": "original_raw",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.3019984101946801,
+      "sample_standard_deviation": 0.08587850231188847,
+      "better_days": 0,
+      "worse_days": 16,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.29460878562324244,
+      "leave_one_day_out_max": 0.31692292096247443,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.2583175396664581,
+          0.339903649592846
+        ],
+        "circular_blocks_2_observed_days": [
+          0.2610299637886232,
+          0.34139468249502697
+        ],
+        "circular_blocks_3_observed_days": [
+          0.26177092814501485,
+          0.34451113452895527
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.0781307486777646
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.2975942126895821
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.33881603819071837
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.24605968919229415
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.3268650302135685
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.1922999709535167
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.38143940693877076
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.2970113188847443
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.31777385218252774
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.37289176077550634
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.41284277876624476
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.3883143871832435
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.34981947825782067
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.21601270630181746
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.2744898472234256
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.34161333668333627
+        }
+      ]
+    },
+    {
+      "model": "original_scalar",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.002114112687221628,
+      "sample_standard_deviation": 0.01662627766992962,
+      "better_days": 3,
+      "worse_days": 13,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0016349176655855373,
+      "leave_one_day_out_max": 0.006097308641555902,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.0069634440824485645,
+          0.007768990270740215
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.006287449661592317,
+          0.00766415569474066
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.00574556584579597,
+          0.007447979440661929
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": -0.0017720220779005036
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.007736998959004149
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.008372648487695589
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.006376342771287291
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.008820252892395741
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.007017601394212036
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.009302038011762992
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.007548013152146149
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.006819317905274236
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.008579105076380378
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.008943822581792604
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.00866632768399267
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.009157173326875157
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.057633826627792484
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.005921754951647706
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.007610760291563823
+        }
+      ]
+    },
+    {
+      "model": "original_scalar",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.001098386076096046,
+      "sample_standard_deviation": 0.0013334726946539345,
+      "better_days": 1,
+      "worse_days": 15,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.001005600295240446,
+      "leave_one_day_out_max": 0.0013776455948219708,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0004060802528343604,
+          0.0016483808512869175
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0003990418612362691,
+          0.0016847617161397917
+        ],
+        "circular_blocks_3_observed_days": [
+          0.00040010687509811957,
+          0.001713963347638158
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": -0.003090506704792828
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.0011035825554590595
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.001803319928164293
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.00042069004311884317
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.001048738541171823
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.0005297143067324317
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.002233455140908114
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0014339602702668763
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0010826068652352028
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.0021012463130472003
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.002490172788930045
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.001958252819669881
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.002356887329557744
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.00020701017968038915
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.0005376273581237934
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.0013574194822638663
+        }
+      ]
+    },
+    {
+      "model": "original_transport",
+      "control": "B_Jeffreys05_prior",
+      "metric": "nll_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.003957075040541103,
+      "sample_standard_deviation": 0.016553280441876372,
+      "better_days": 2,
+      "worse_days": 14,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0029936521784662477,
+      "leave_one_day_out_max": 0.007843364949530729,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          -0.0050695324630481335,
+          0.009786785536929046
+        ],
+        "circular_blocks_2_observed_days": [
+          -0.004456338123180752,
+          0.009561077517991937
+        ],
+        "circular_blocks_3_observed_days": [
+          -0.004108271078394965,
+          0.009267667350623699
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": 0.003620499126448573
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.010871988737100269
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.01135264903837041
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.007068374242954034
+        },
+        {
+          "date": "2026-11-25",
+          "difference": -0.009649580716855732
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.018408417971663926
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.011212686870355482
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.008529219619016315
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.006715071479615586
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.011005777023228802
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.007106034329709354
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.009106024558147574
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.0072793370357631115
+        },
+        {
+          "date": "2026-12-09",
+          "difference": -0.05433727359430329
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.008529313401736127
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.006494661525707102
+        }
+      ]
+    },
+    {
+      "model": "original_transport",
+      "control": "B_Jeffreys05_prior",
+      "metric": "brier_mean",
+      "sign": "negative is improvement",
+      "equal_observed_day_weight": true,
+      "mean_difference": 0.0017947196697575413,
+      "sample_standard_deviation": 0.0015724709426395353,
+      "better_days": 1,
+      "worse_days": 15,
+      "tied_days": 0,
+      "leave_one_day_out_min": 0.0015560551572833794,
+      "leave_one_day_out_max": 0.0020179415956279294,
+      "empirical_percentile_95": {
+        "iid_observed_days": [
+          0.0010788910875952423,
+          0.0025524840665568506
+        ],
+        "circular_blocks_2_observed_days": [
+          0.0010747314087923275,
+          0.0025375606748470787
+        ],
+        "circular_blocks_3_observed_days": [
+          0.0011674120916794954,
+          0.0024717719494744593
+        ]
+      },
+      "daily_differences": [
+        {
+          "date": "2026-11-19",
+          "difference": -0.0015536092182982797
+        },
+        {
+          "date": "2026-11-20",
+          "difference": 0.0024482025352841053
+        },
+        {
+          "date": "2026-11-23",
+          "difference": 0.0035636763860841247
+        },
+        {
+          "date": "2026-11-24",
+          "difference": 0.0005262604763464074
+        },
+        {
+          "date": "2026-11-25",
+          "difference": 0.0004955680062972423
+        },
+        {
+          "date": "2026-11-27",
+          "difference": 0.005374687356869967
+        },
+        {
+          "date": "2026-11-30",
+          "difference": 0.0030095219136780926
+        },
+        {
+          "date": "2026-12-01",
+          "difference": 0.0021188263794433837
+        },
+        {
+          "date": "2026-12-02",
+          "difference": 0.0010571172783925276
+        },
+        {
+          "date": "2026-12-03",
+          "difference": 0.003082294911850858
+        },
+        {
+          "date": "2026-12-04",
+          "difference": 0.001068335503729645
+        },
+        {
+          "date": "2026-12-07",
+          "difference": 0.0024597956758631856
+        },
+        {
+          "date": "2026-12-08",
+          "difference": 0.0014113769175425617
+        },
+        {
+          "date": "2026-12-09",
+          "difference": 0.0008694655203097534
+        },
+        {
+          "date": "2026-12-10",
+          "difference": 0.0016463519887375266
+        },
+        {
+          "date": "2026-12-11",
+          "difference": 0.001137643083989559
+        }
+      ]
+    }
+  ]
+}

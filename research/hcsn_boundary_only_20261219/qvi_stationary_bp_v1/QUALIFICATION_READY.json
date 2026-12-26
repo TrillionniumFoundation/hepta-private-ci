@@ -1,0 +1,81 @@
+{
+  "schema": "hcsn.stationary-bp.ready.v1",
+  "status": "ready_for_review_and_publication",
+  "fresh_seed_generation_count": 0,
+  "fresh_qualification_execution_count": 0,
+  "source_inventory": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_stationary_bp_v1/stationary_bp.py",
+      "sha256": "cdcb7690878f1796427cbba9b9f700cda9024a026da24f6d24e21bdfb1e9ae58",
+      "bytes": 14851
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_stationary_bp_v1/fraction_review.py",
+      "sha256": "80cf03c8cccec5df621e9a09c78f82e35b80bc39a9ee8befb928acc339917b92",
+      "bytes": 6308
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_stationary_bp_v1/case_factory.py",
+      "sha256": "8816f92441e42d33748d39b5d46b0ec6e4be41fd2c3f8653902243220927e4cd",
+      "bytes": 6211
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_stationary_bp_v1/run_validation.py",
+      "sha256": "506a6c55f8f8114bdb09b9e006116e2dd0eb90b24d6aad25fbcd79130e0045fc",
+      "bytes": 10434
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_stationary_bp_v1/DEVELOPMENT_PROTOCOL.json",
+      "sha256": "cd687b197e82359915fb45f9f8fef7b3d54c89637c06d190a2c02c1d12c69a29",
+      "bytes": 1480
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_stationary_bp_v1/QUALIFICATION_PROTOCOL.json",
+      "sha256": "d2834bfe2fd2f6a901f5b939b54bc7a15cc2aab8d2955e176a5c500a975e7cef",
+      "bytes": 1029
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_numerics_v2/enclosed_network.py",
+      "sha256": "c351101e1066c90cdbb2d2b9e08dd31bc65109a9d188f064e33495fb6b0f0ca4",
+      "bytes": 10926
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_numerics_v3/boundary_and_slope.py",
+      "sha256": "c8b47b141ec8691a287cc2c9c518f1f86d31580bcfea128c979860a804311de3",
+      "bytes": 8134
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_numerics_v2/enclosed_boundary.py",
+      "sha256": "7328d93f7c8f4bb74f11666b9f389e527f3e82c21d77337971f1c600ef8f2145",
+      "bytes": 11634
+    }
+  ],
+  "source_file_count": 9,
+  "planned_cases": 53,
+  "planned_positive_cases": 48,
+  "planned_negative_cases": 5,
+  "source_manifest_contract": {
+    "source_commit": "40 lowercase hexadecimal published commit",
+    "files": "path -> SHA256 for these nine sources"
+  },
+  "command": [
+    "python",
+    "research/hcsn_boundary_only_20261219/qvi_stationary_bp_v1/run_validation.py",
+    "--mode",
+    "qualification",
+    "--source-manifest",
+    "PUBLISHED_MANIFEST.json",
+    "--output",
+    "NEW_OUTPUT_DIRECTORY"
+  ],
+  "result_file": "SUMMARY.json",
+  "passed_key": "passed",
+  "development_evidence": {
+    "path": "stationary_bp_development_originals_v1.tar.gz",
+    "sha256": "ae048a91f40ad3ef3ef7a9cb5b195f48089693bd718eea45d8035a79be0bfb35",
+    "bytes": 914390,
+    "file_members": 19
+  },
+  "prior_development_passed": true,
+  "scope": "stationary fixed-physics eta Jacobian/JVP/VJP; no dynamic/loss-gradient guarantee"
+}

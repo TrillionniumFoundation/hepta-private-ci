@@ -1,0 +1,187 @@
+{
+  "n": 4096,
+  "quoted_service_us": [
+    10.933,
+    13.276
+  ],
+  "exhaustive_checks_8": 1536,
+  "max_enumeration_difference": 8.881784197001252e-16,
+  "cases": [
+    {
+      "batch": 1,
+      "price": 1e-06,
+      "oracle_missed_by_pending": 0,
+      "rust_gate_checks": 4096,
+      "rust_gate_ns_p50_p95": [
+        282.0,
+        360.0
+      ],
+      "arms": {
+        "cache": {
+          "replans": 0,
+          "conditional_ce_gap": 0.0003212105614736137,
+          "realized_ce": 0.9825348292394873
+        },
+        "solve": {
+          "replans": 4096,
+          "conditional_ce_gap": 2.315069936798134e-06,
+          "realized_ce": 0.9833772684522807
+        },
+        "cert_1e-4": {
+          "replans": 82,
+          "conditional_ce_gap": 3.520207323841672e-08,
+          "realized_ce": 0.9833795231552365
+        },
+        "local": {
+          "replans": 175,
+          "conditional_ce_gap": 9.017520871760664e-08,
+          "realized_ce": 0.9833794803687808
+        },
+        "pending": {
+          "replans": 175,
+          "conditional_ce_gap": 9.017520871760664e-08,
+          "realized_ce": 0.9833794803687808,
+          "gap_billing_gate": 3.721752088040615e-07,
+          "ce_billing_gate": 0.9833791983687807
+        },
+        "oracle_free_quotes": {
+          "replans": 33,
+          "conditional_ce_gap": 0.0,
+          "realized_ce": 0.9833842173554548
+        }
+      }
+    },
+    {
+      "batch": 32,
+      "price": 1e-06,
+      "oracle_missed_by_pending": 0,
+      "rust_gate_checks": 4096,
+      "rust_gate_ns_p50_p95": [
+        280.0,
+        358.0
+      ],
+      "arms": {
+        "cache": {
+          "replans": 0,
+          "conditional_ce_gap": 0.00032092428534814593,
+          "realized_ce": 0.9823651621164059
+        },
+        "solve": {
+          "replans": 4096,
+          "conditional_ce_gap": 3.838922490808544e-05,
+          "realized_ce": 0.9831712689458115
+        },
+        "cert_1e-4": {
+          "replans": 82,
+          "conditional_ce_gap": 4.820061661311689e-07,
+          "realized_ce": 0.9832091662168518
+        },
+        "local": {
+          "replans": 175,
+          "conditional_ce_gap": 1.2764212964362568e-06,
+          "realized_ce": 0.9832083790807687
+        },
+        "pending": {
+          "replans": 110,
+          "conditional_ce_gap": 5.896007590860512e-07,
+          "realized_ce": 0.983209072495282,
+          "gap_billing_gate": 5.212955913749931e-06,
+          "ce_billing_gate": 0.9832044476084763
+        },
+        "oracle_free_quotes": {
+          "replans": 29,
+          "conditional_ce_gap": -3.8857805861880494e-16,
+          "realized_ce": 0.9832143214675386
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "price": 1e-05,
+      "oracle_missed_by_pending": 0,
+      "rust_gate_checks": 4096,
+      "rust_gate_ns_p50_p95": [
+        275.0,
+        362.25
+      ],
+      "arms": {
+        "cache": {
+          "replans": 0,
+          "conditional_ce_gap": 0.0003209819491489595,
+          "realized_ce": 0.9824364322394872
+        },
+        "solve": {
+          "replans": 4096,
+          "conditional_ce_gap": 2.3173457612265338e-05,
+          "realized_ce": 0.9832577844522806
+        },
+        "cert_1e-4": {
+          "replans": 82,
+          "conditional_ce_gap": 3.2268039941678944e-07,
+          "realized_ce": 0.9832805674879096
+        },
+        "local": {
+          "replans": 111,
+          "conditional_ce_gap": 5.241538447038292e-07,
+          "realized_ce": 0.983280348012929
+        },
+        "pending": {
+          "replans": 111,
+          "conditional_ce_gap": 5.241538447038292e-07,
+          "realized_ce": 0.983280348012929,
+          "gap_billing_gate": 3.274153844696985e-06,
+          "ce_billing_gate": 0.9832775980129291
+        },
+        "oracle_free_quotes": {
+          "replans": 29,
+          "conditional_ce_gap": 0.0,
+          "realized_ce": 0.9832855810823867
+        }
+      }
+    },
+    {
+      "batch": 32,
+      "price": 1e-05,
+      "oracle_missed_by_pending": 0,
+      "rust_gate_checks": 4096,
+      "rust_gate_ns_p50_p95": [
+        272.0,
+        328.0
+      ],
+      "arms": {
+        "cache": {
+          "replans": 0,
+          "conditional_ce_gap": 0.00031845804241663117,
+          "realized_ce": 0.9807388424986365
+        },
+        "solve": {
+          "replans": 4096,
+          "conditional_ce_gap": 0.00038469003376295297,
+          "realized_ce": 0.9811964340759123
+        },
+        "cert_1e-4": {
+          "replans": 82,
+          "conditional_ce_gap": 5.1377958050919565e-06,
+          "realized_ce": 0.9815760708795848
+        },
+        "local": {
+          "replans": 111,
+          "conditional_ce_gap": 7.844449715751529e-06,
+          "realized_ce": 0.9815732967751049
+        },
+        "pending": {
+          "replans": 69,
+          "conditional_ce_gap": 3.723406179167905e-06,
+          "realized_ce": 0.9815773692755337,
+          "gap_billing_gate": 4.8682448812139985e-05,
+          "ce_billing_gate": 0.9815323953544587
+        },
+        "oracle_free_quotes": {
+          "replans": 24,
+          "conditional_ce_gap": -7.771561172376102e-16,
+          "realized_ce": 0.9815864177255265
+        }
+      }
+    }
+  ]
+}

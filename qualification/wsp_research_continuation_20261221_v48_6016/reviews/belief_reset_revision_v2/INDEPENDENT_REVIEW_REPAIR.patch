@@ -1,0 +1,36 @@
+--- reviewed_2795d35a.md
++++ Hepta_Belief_Three_Phase_And_Law_Interval_Planning_20261221_ZH.md
+@@ -51,7 +51,7 @@
+ \operatorname{RN}(1-u)=-\operatorname{RN}(u-1)
+ \]
+ 
+-由 nearest 舍入的符号对称性成立；当 u=1 时，两次相减都可产生正零，因而这是数值相反关系，不能要求两个原字通过逐位取负互相相等。first-legal 比较中正负零视为相等，不影响三段定理。若实现更换非线性、运算顺序、异常模式或引入 NaN，须重新绑定这些条件，不能从本定理直接接受该实现。
++由 nearest 舍入的符号对称性成立。实际分段使用 \(g_{\rm FP}=q_5=\operatorname{RN}(u-1)\)，并以 \(q_4=-g_{\rm FP}\) 的数值关系代入三段比较，不把理想实数 2p−1 偷换成机器结果；当 u=1 时，两次相减都可产生正零，因而不能要求两个原字通过逐位取负互相相等。first-legal 比较中正负零视为相等，不影响三段定理。若实现更换非线性、运算顺序、异常模式或引入 NaN，须重新绑定这些条件，不能从本定理直接接受该实现。
+ 
+ ### mask 的分支
+ 
+@@ -105,7 +105,7 @@
+ 
+ ## 5. 当候选也改变 learned law 时
+ 
+-当前 `frozen_value_core.py` 从固定 raw law 读取 posterior、terminal rewards、edges、probability-sum error；`prepare_law` 对每个 continuation 行按 \(m_e/R\) 精确归一化。它没有接受 B 参数并自动构造新 law 的入口。因此，沿 B 族复用此 law 只构成**固定外部合同的 counterfactual 评价**，不能自称已得到候选自己的 learned-law 价值。
++当前 `frozen_value_core.py` 从固定 raw law 读取 posterior、terminal rewards、edges、probability-sum error；`prepare_law` 对每个 continuation 行按 \(m_e/R\) 精确归一化。它没有接受 B 参数并自动构造新 law 的入口。因此，仅凭沿 B 族复用此 law，取得的是**冻结外部合同的 counterfactual 评价**。要同时将它解释为候选自己的 law，另须证明该 B 编辑在全域不改变实际共同 law C，并且完整冻结对象 F 与 C 相同；仅有两个候选的 C₀=C₁，并不证明它们等于 F，也不证明相对于 F 的 mismatch 为零。缺少这层实际来源绑定时，不能自称已得到候选自己的 learned-law 价值。
+ 
+ 如果另一实现把候选 Belief、首达参数或 Reset 参数用于 law 构造，应显式提供对整个 I 的以下来源绑定：共同状态及所有可能边、参数相关 raw mass、费用、terminal rewards 的可靠区间。旧 graph 只包含某个端点的正边时，不足以覆盖新候选；区间内可能从零变正的边也必须纳入共同支持。
+ 
+@@ -170,7 +170,14 @@
+ 
+ **证明。** 每个仿射 backup 的非负核保证单调性，共同核界给出 κ-Lipschitz；有界集合的 inf、sup 保留该 Lipschitz 界。Banach 不动点定理给出唯一不动点。对实际候选算子 T_t，有 \(T_I^-x\le T_tx\le T_I^+x\)。从 \(L_I=T_I^-L_I\le T_tL_I\) 出发，单调迭代 T_t 收敛到其唯一价值，故 \(L_I\le V_t\)；从 U_I 的相反不等式同理得到 \(V_t\le U_I\)。
+ 
+-若只能求得近似不动点，残差的加权范数 η 给出误差不超过 \(\eta/(1-\kappa)\)；实际下、上界须分别向外修正。接近 κ=1 时，局部数值误差会被放大。零等待 reset、质量守恒或正确的首达解析解本身都不能代替共同 κ<1。当前实际 BP4 DAG 无需这项循环资格；现有 HCSN／生产 Reset 也尚未被本文证明满足它。
++若只能求得近似不动点，分别令 \(\eta_L=\|T_I^-\widehat L-\widehat L\|_v\)、\(\eta_U=\|T_I^+\widehat U-\widehat U\|_v\)。加权范数误差各不超过 \(\eta_L/(1-\kappa)\)、\(\eta_U/(1-\kappa)\)，因此实际逐分量外界为
++
++\[
++ L^{\rm safe}_s=\widehat L_s-\frac{\eta_L v_s}{1-\kappa},\qquad
++ U^{\rm safe}_s=\widehat U_s+\frac{\eta_U v_s}{1-\kappa}.
++\]
++
++不能省略权重 \(v_s\)；若残差或核界本身是数值包围，还应使用其可靠上界。接近 κ=1 时，局部数值误差会被放大。零等待 reset、质量守恒或正确的首达解析解本身都不能代替共同 κ<1。当前实际 BP4 DAG 无需这项循环资格；现有 HCSN／生产 Reset 也尚未被本文证明满足它。
+ 
+ 一般非线性递归 NDU 可以使用同样的算子夹逼思路，但必须对实际聚合证明单调性、共同收缩以及映入同一完备空间。当前仓库的硬门、Pareto、Q32 溢出／舍入及弃权语义仍独立核验。
+ 

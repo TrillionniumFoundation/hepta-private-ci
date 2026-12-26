@@ -1,0 +1,87 @@
+{
+  "schema": "pft.fixed-dense-field.amplitude.protocol.v1",
+  "scope": "One read-only exact-rational bound for archived dense_mixed and prospective runtime source; no new actual-model acceptance.",
+  "original_run": {
+    "source_commit": "5deb42921713a9267793b6c2ca75b8ad6b809e6f",
+    "scientific_success": false,
+    "primary": "dense_stored",
+    "replace_primary": false
+  },
+  "candidate": {
+    "relative_path": "theory/real_dense_v1/run_v1/CANDIDATES.npz",
+    "sha256": "e6d46c38ec0a88f7f6240236b22f835b1ca46bf47fb6c852d24160758e4e2429",
+    "key": "dense_mixed",
+    "shape": [
+      33,
+      50304
+    ],
+    "dtype": "float64",
+    "raw_sha256": "c1eb003c71960bb5da58512f1a02819f5f01017935ba2505a4f0e4ae451e37c9"
+  },
+  "geometry": {
+    "relative_path": "cloud_fit_v1/run_v1/FIELD.npz",
+    "sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "keys": [
+      "centers",
+      "radii2",
+      "norms2"
+    ],
+    "changes": false
+  },
+  "head_bound": {
+    "relative_path": "theory/fitted_neighborhood_v1/HEAD_NORM_BOUNDS_V2.json",
+    "sha256": "9e5ec640c6ecf5c6f67d639b3661b25c2f93ed260a102315454875af49a7f9a4",
+    "new_scan": false
+  },
+  "checks": {
+    "critical_arithmetic": "Fraction; NumPy only selects finite stored extrema",
+    "expanded_pairs": 528,
+    "minimum_nonzero_coefficient": "2^-256",
+    "maximum_abs_coefficient": 64,
+    "hidden_dtype": "float32",
+    "G_rule": "max(1,ceil(max exact native effective oscillation upper))",
+    "old_G17_reuse": false,
+    "store_error_endpoints": 2
+  },
+  "budgets": {
+    "preparation_runs": 1,
+    "read_only_real_bound_runs": 1,
+    "model_calls": 0,
+    "fits": 0,
+    "coefficient_writes": 0,
+    "new_corpus_reads": 0,
+    "iid_array_reads": 0,
+    "threads": 1,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "timeout_seconds": 30,
+    "retries": 0
+  },
+  "preparation_groups": [
+    "F32 zero-bypass and full-vector center action; parent immutability",
+    "unsupported F64 hidden and nonfinite coefficient rejection"
+  ],
+  "runtime": {
+    "source": "dense_field.py",
+    "representation": "archived F64 dense_mixed; F64 gain/vector/add, then once F32 output",
+    "backbone_head_frozen": true,
+    "zero_bypass_exact": true,
+    "ordinary_F64_and_F32_contract": "PROOF_ZH.md; does not assert arbitrary BLAS/GPU compliance",
+    "no_new_actual_model_run": true
+  },
+  "statistics": {
+    "new_samples": 0,
+    "old_support_bound_requires_same_A_representation_mu": true,
+    "old_G17_numeric_risk_budget_transfers": false,
+    "zero_hit_design": "minimum n with 20*(100*G-1)^n <= (100*G)^n; arithmetic only"
+  },
+  "failure": "Preserve failures, no new coefficients, no changed thresholds, no retries.",
+  "outputs": [
+    "PREPARATION_CHECKS.json",
+    "run_v1/RESULTS.json",
+    "run_v1/EXECUTION.json",
+    "run_v1/RESULT_REVIEW_ZH.md",
+    "DELIVERABLE_MANIFEST.json"
+  ]
+}

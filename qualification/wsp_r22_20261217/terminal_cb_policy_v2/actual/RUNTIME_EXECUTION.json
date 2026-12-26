@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.wsp.r22.cb-v2.actual-runtime-execution.v1",
+  "host": "rog",
+  "idempotency_key": "wsp-r22-t6-cb-policy-ef7f2d66edc9-v2",
+  "source_commit": "9f7aaf1bc10294eaa1d3aabadeb4ce80a94c8d25",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        "import hashlib,json,os,runpy,stat,sys\nfrom pathlib import Path\nROOT=Path(\"/home/qian-qi/wsp-r22-t6-cb-policy-ef7f2d66edc9-v2\")\nos.umask(0o077)\nraw=sys.stdin.buffer.read(1048577)\nif len(raw)>1048576:raise ValueError(\"source packet limit\")\npacket=json.loads(raw)\nif packet[\"schema\"]!=\"hepta.wsp.r22.t6-cb.source-packet.v1\" or packet[\"root\"]!=str(ROOT):\n    raise ValueError(\"fixed source destination\")\nfiles=packet[\"files\"]\nmanifest_raw=files[\"MANIFEST.json\"].encode()\nif hashlib.sha256(manifest_raw).hexdigest()!=\"627f8a846feded60e3efb34abe235cd8c46d90ec187b71604d21e1c84399e0f5\":\n    raise ValueError(\"frozen publication manifest\")\nmanifest=json.loads(manifest_raw)\nif set(files)!=set(manifest[\"files\"])|{\"MANIFEST.json\"} or len(files)!=20:\n    raise ValueError(\"complete source member set\")\nlockraw=files[\"SOURCE_LOCK.json\"].encode()\nlocksha=hashlib.sha256(lockraw).hexdigest()\nif locksha!=\"016376d9da181a6cc330dbba3b46daf08deb3890d3c26ca6fdbf0ac95b310614\":\n    raise ValueError(\"frozen source lock\")\nfor name,text in files.items():\n    p=Path(name)\n    if p.is_absolute() or \"..\" in p.parts or any(x in (\"\",\".\") for x in p.parts) or (len(p.parts)>1 and (len(p.parts)!=2 or p.parts[0]!=\"prior_v1\")):raise ValueError(\"closed source member domain\")\n    b=text.encode()\n    if len(b)>262144:raise ValueError(\"source member cap\")\n    if name!=\"MANIFEST.json\" and {\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}!=manifest[\"files\"][name]:\n        raise ValueError(\"source identity \"+name)\nexe=Path(sys.executable).resolve()\ns=exe.stat()\nif not stat.S_ISREG(s.st_mode) or s.st_size!=21233840:raise ValueError(\"interpreter shape\")\nwith exe.open(\"rb\") as f:h=hashlib.file_digest(f,\"sha256\").hexdigest()\nif h!=\"869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff\" or exe.stat()!=s:\n    raise ValueError(\"interpreter SHA/stability\")\nfs=os.statvfs(ROOT.parent)\nif fs.f_bavail*fs.f_frsize<536870912:raise ValueError(\"staging disk reserve\")\nROOT.mkdir(mode=0o700)\nsource=ROOT/\"source\";source.mkdir(mode=0o700)\n(source/\"prior_v1\").mkdir(mode=0o700)\nfor name,text in files.items():\n    with (source/name).open(\"xb\") as f:f.write(text.encode());f.flush();os.fsync(f.fileno())\nfor name,text in files.items():\n    if (source/name).read_bytes()!=text.encode():raise ValueError(\"source readback\")\nreceipt={\"schema\":\"hepta.wsp.r22.t6-cb.source-staged.v1\",\"source_lock_sha256\":locksha,\n    \"source_members\":len(files),\"packet_bytes\":len(raw),\"packet_sha256\":hashlib.sha256(raw).hexdigest(),\n    \"scientific_payload_decodes_during_staging\":0,\"source_publication_commit\":packet[\"publication_commit\"]}\nwith (ROOT/\"SOURCE_STAGE.json\").open(\"x\") as f:json.dump(receipt,f,sort_keys=True);f.write(\"\\n\");f.flush();os.fsync(f.fileno())\nfor p in (source/\"prior_v1\",source,ROOT,ROOT.parent):\n    fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nprint(json.dumps(receipt),flush=True)\nos.chdir(ROOT)\nsys.argv=[str(source/\"run_policy.py\"),locksha]\nrunpy.run_path(str(source/\"run_policy.py\"),run_name=\"__main__\")\n"
+      ],
+      "created_unix_ms": 1797499324634,
+      "cwd": "/home/qian-qi",
+      "env_keys": [
+        "BLIS_NUM_THREADS",
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "VECLIB_MAXIMUM_THREADS"
+      ],
+      "executable": "/home/qian-qi/wsp28_native_margin_20261214_5177_v1/host_run_v1/python_install/python/bin/python3.12",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2834f08da-774e-144a",
+      "idempotency_key": "wsp-r22-t6-cb-policy-ef7f2d66edc9-v2",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2834f08da-774e-144a",
+      "request_digest": "fd102381ee156fb136241b9d4bf4399272a3dfb03a2558b34963fd33ed1bd097",
+      "request_fingerprint": 18235113932175274000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2834f08da-774e-144a"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2834f08da-774e-144a"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1797499336981,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2834f08da-774e-144a",
+    "launch_nonce": "b427a6dfbedb59d3a73f51ecb749da6e",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1553,
+        "stored": 1553
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "private_raw_weights_or_hidden_published": false
+}

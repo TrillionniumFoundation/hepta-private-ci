@@ -1,0 +1,730 @@
+{
+  "automatic_retry": false,
+  "complete": true,
+  "cost": {
+    "cpu_seconds": 29.458120035,
+    "peak_rss": {
+      "bytes": 1011404800,
+      "source": "getrusage process-lifetime peak RSS; Linux KiB converted to bytes"
+    },
+    "scope": "complete ML checks, loader, old J reads, diagnostic and restoration; launcher/outer costs separate",
+    "wall_seconds": 18.942982725100592
+  },
+  "counts": {
+    "jvp": {
+      "attempts": 1,
+      "input_token_visits_started": 256,
+      "model_forwards_completed": 1,
+      "model_forwards_started": 1,
+      "prompts_started": 2,
+      "transform_calls_completed": 1,
+      "transform_calls_started": 1
+    },
+    "loader_probes_reported_separately": true,
+    "new_reverse_autograd_calls": 0,
+    "ordinary": {
+      "calls_completed": 18,
+      "calls_started": 18,
+      "input_token_visits_started": 4608,
+      "prompts_started": 36
+    }
+  },
+  "diagnostic_result_artifact": {
+    "file_bytes": 47252,
+    "filename": "diagnostic/DIAGNOSTIC_RESULT.json",
+    "sha256": "a066b10070dba494d47bf8c6a8720caac3cee13a569f8e52b0f955fe639e117d"
+  },
+  "external_source_admission_sha256": "a0753b54d216361c74258ede853f6ee421849ec4ec2b9fb7386470367a56e63e",
+  "final_data_loaded": false,
+  "initial_parent_state_verified": true,
+  "input_source_admission_artifact": {
+    "file_bytes": 6313,
+    "filename": "INPUT_AND_SOURCE_ADMISSION.json",
+    "sha256": "f5ebe84b4c7cffa4ec95c0ce5ed978f8cb8e18014c93b318507f565f5c84656c"
+  },
+  "jacobian_F64_array_bytes": 225083392,
+  "jacobian_admission_artifact": {
+    "file_bytes": 38213,
+    "filename": "JACOBIAN_ADMISSION.json",
+    "sha256": "62fd7881b2fe8d9f0372c838af09a88d7da005ae2f4461ec7959868d01aea5dd"
+  },
+  "jacobian_parameter_blocks": 76,
+  "kernel_change_or_curvature_bound_inferred_without_measurement": false,
+  "loader": {
+    "actual_internal_probes": {
+      "backbone_calls": 2,
+      "input_token_visits": 32,
+      "maximum_abs_error": 6.67572021484375e-06,
+      "relative_frobenius": 3.8371154824518617e-07,
+      "synthetic_loader_probe_only": true,
+      "top1_equal": true
+    },
+    "calls_completed": 1,
+    "calls_started": 1
+  },
+  "model": {
+    "attention": "eager",
+    "canonical_last_readout_parity": {
+      "backbone_calls": 2,
+      "input_token_visits": 32,
+      "maximum_abs_error": 6.67572021484375e-06,
+      "relative_frobenius": 3.8371154824518617e-07,
+      "synthetic_loader_probe_only": true,
+      "top1_equal": true
+    },
+    "device": "cpu",
+    "dtype": "float32",
+    "head_shape": [
+      50304,
+      128
+    ],
+    "immutable_parameters_sha256": "89f6f7eaf75bf1eca207ee5774d386fec1ffeb2463e88b33f4ad30bf2da122ad",
+    "interop_threads": 1,
+    "load_hash_qualification_seconds": 0.6010587068740278,
+    "numpy": "2.3.5",
+    "parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590",
+    "parent_parameter_sha256": "edeca2746be8839e6938fefa033d682dfc03768bcffd29b87adf602fcac4af09",
+    "python": "3.12.3",
+    "safetensors": "0.7.0",
+    "stored_model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "threads": 4,
+    "torch": "2.13.0+cpu",
+    "transformers": "4.57.3"
+  },
+  "new_training_or_quality_claim": false,
+  "original_reference_data_modified": false,
+  "parent_parameters_and_buffers_restored": true,
+  "parent_state": {
+    "full_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+    "full_parameter_sha256": "edeca2746be8839e6938fefa033d682dfc03768bcffd29b87adf602fcac4af09",
+    "restorations": 8,
+    "verified": true
+  },
+  "protocol_id": "pft-full-parameter-execution-mode-diagnostic-v1",
+  "reference_result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+  "schema": "pft.precision-diagnostic.execution-result.v1",
+  "source_manifest_sha256": "67e1262c687cc9d28575f076c3f0de476146b21f2efefd1e32afca6b48242876",
+  "summary": {
+    "complete": true,
+    "jvp": {
+      "F32_tangent_conversion_error_norm_squared": 6.496772119067865e-21,
+      "F32_tangent_norm_squared": 9.773873796390058e-06,
+      "actual_jvp": [
+        1.0000176441929733,
+        0.9999941154059258
+      ],
+      "cpu_seconds": 2.4055478819999987,
+      "fallback_permitted": false,
+      "function_calls": 1,
+      "interpretation": "independent forward AD versus stored reverse-AD contraction; neither is a certified derivative-error bound",
+      "jvp_difference": [
+        1.7644115239079383e-05,
+        -5.883953752672255e-06
+      ],
+      "jvp_difference_norm": 1.8599347148045257e-05,
+      "parent_restored": true,
+      "primal_difference_from_grad_baseline": [
+        8.396094783869046e-07,
+        1.9913065241183858e-07
+      ],
+      "primal_log_probs": [
+        -2.480056108941083,
+        -2.9836805160165873
+      ],
+      "status": "evaluated",
+      "stored_J_times_same_F32_tangent": [
+        1.0000000000777343,
+        0.9999999993596784
+      ],
+      "wall_seconds": 1.2767765910830349
+    },
+    "observed_zero_mode_offset": [
+      8.396094783869046e-07,
+      1.9913065241183858e-07
+    ],
+    "original_grad_parent_difference": [
+      0.0,
+      0.0
+    ],
+    "points": {
+      "epsilon_1e-2__inverse__minus": {
+        "epsilon": 0.01,
+        "installation_details_artifact": {
+          "file_bytes": 85096,
+          "filename": "diagnostic/INSTALLATION_DETAILS/epsilon_1e-2__inverse__minus.json",
+          "sha256": "6c2b1046de195460f2c43fe28cc6394425847f8073e6b33dc747f28540c527b2"
+        },
+        "mode_accounting": {
+          "curvature_bound_claim": false,
+          "identity_roundoff_norms": {
+            "cross_minus_baseline_minus_same_inference": 0.0,
+            "remainder_difference_minus_mode_offset_change": 0.0
+          },
+          "norms": {
+            "change_in_mode_offset": 1.394915831406956e-06,
+            "cross_mode_remainder_using_current_grad_parent": 0.00018259559260718947,
+            "endpoint_inference_minus_grad": 6.105147352809066e-07,
+            "parent_inference_minus_grad": 8.629003957161536e-07,
+            "same_grad_mode_remainder": 0.00018294805141115276,
+            "same_inference_mode_remainder": 0.00018264241646206465
+          },
+          "vectors": {
+            "change_in_mode_offset": [
+              -1.2196517786833283e-06,
+              -6.769340554768633e-07
+            ],
+            "cross_mode_remainder_using_current_grad_parent": [
+              -5.1302834806105785e-05,
+              0.0001752403195056096
+            ],
+            "endpoint_inference_minus_grad": [
+              -3.800423002964237e-07,
+              -4.778034030650247e-07
+            ],
+            "parent_inference_minus_grad": [
+              8.396094783869046e-07,
+              1.9913065241183858e-07
+            ],
+            "same_grad_mode_remainder": [
+              -5.092279250580936e-05,
+              0.0001757181229086746
+            ],
+            "same_inference_mode_remainder": [
+              -5.214244428449269e-05,
+              0.00017504118885319775
+            ]
+          }
+        },
+        "new_inference_minus_original_candidate": null,
+        "parent_restored": true,
+        "sign": -1
+      },
+      "epsilon_1e-2__inverse__plus": {
+        "epsilon": 0.01,
+        "installation_details_artifact": {
+          "file_bytes": 84876,
+          "filename": "diagnostic/INSTALLATION_DETAILS/epsilon_1e-2__inverse__plus.json",
+          "sha256": "da7840c65659801209f24433780c9cc6f7a4e6b5375ea0d30cdd08076d8f8323"
+        },
+        "mode_accounting": {
+          "curvature_bound_claim": false,
+          "identity_roundoff_norms": {
+            "cross_minus_baseline_minus_same_inference": 0.0,
+            "remainder_difference_minus_mode_offset_change": 0.0
+          },
+          "norms": {
+            "change_in_mode_offset": 7.579476097470699e-07,
+            "cross_mode_remainder_using_current_grad_parent": 0.00041892497058816934,
+            "endpoint_inference_minus_grad": 1.0662359898615799e-07,
+            "parent_inference_minus_grad": 8.629003957161536e-07,
+            "same_grad_mode_remainder": 0.000418917245291863,
+            "same_inference_mode_remainder": 0.00041872181905003097
+          },
+          "vectors": {
+            "change_in_mode_offset": [
+              -7.332240481439101e-07,
+              -1.9200800593921485e-07
+            ],
+            "cross_mode_remainder_using_current_grad_parent": [
+              2.426738163478076e-06,
+              0.00041891794175492707
+            ],
+            "endpoint_inference_minus_grad": [
+              1.0638543024299452e-07,
+              7.122646472623728e-09
+            ],
+            "parent_inference_minus_grad": [
+              8.396094783869046e-07,
+              1.9913065241183858e-07
+            ],
+            "same_grad_mode_remainder": [
+              2.3203527332350815e-06,
+              0.00041891081910845444
+            ],
+            "same_inference_mode_remainder": [
+              1.5871286850911714e-06,
+              0.00041871881110251523
+            ]
+          }
+        },
+        "new_inference_minus_original_candidate": [
+          0.0,
+          0.0
+        ],
+        "parent_restored": true,
+        "sign": 1
+      },
+      "epsilon_1e-3__inverse__minus": {
+        "epsilon": 0.001,
+        "installation_details_artifact": {
+          "file_bytes": 84929,
+          "filename": "diagnostic/INSTALLATION_DETAILS/epsilon_1e-3__inverse__minus.json",
+          "sha256": "f55101b2a672253a3db6c798490818dc9f24d2f3199ca37408f64b508ab89a92"
+        },
+        "mode_accounting": {
+          "curvature_bound_claim": false,
+          "identity_roundoff_norms": {
+            "cross_minus_baseline_minus_same_inference": 0.0,
+            "remainder_difference_minus_mode_offset_change": 0.0
+          },
+          "norms": {
+            "change_in_mode_offset": 9.17913720538453e-07,
+            "cross_mode_remainder_using_current_grad_parent": 0.00013469701251300352,
+            "endpoint_inference_minus_grad": 1.131922114831236e-07,
+            "parent_inference_minus_grad": 8.629003957161536e-07,
+            "same_grad_mode_remainder": 0.00013480861742827923,
+            "same_inference_mode_remainder": 0.00013419832256370275
+          },
+          "vectors": {
+            "change_in_mode_offset": [
+              -8.64111821652358e-07,
+              -3.0963907704517624e-07
+            ],
+            "cross_mode_remainder_using_current_grad_parent": [
+              5.070274686672007e-05,
+              0.00012478988997550056
+            ],
+            "endpoint_inference_minus_grad": [
+              -2.450234326545342e-08,
+              -1.1050842463333765e-07
+            ],
+            "parent_inference_minus_grad": [
+              8.396094783869046e-07,
+              1.9913065241183858e-07
+            ],
+            "same_grad_mode_remainder": [
+              5.0727249209985524e-05,
+              0.0001249003984001339
+            ],
+            "same_inference_mode_remainder": [
+              4.9863137388333166e-05,
+              0.00012459075932308872
+            ]
+          }
+        },
+        "new_inference_minus_original_candidate": null,
+        "parent_restored": true,
+        "sign": -1
+      },
+      "epsilon_1e-3__inverse__plus": {
+        "epsilon": 0.001,
+        "installation_details_artifact": {
+          "file_bytes": 84741,
+          "filename": "diagnostic/INSTALLATION_DETAILS/epsilon_1e-3__inverse__plus.json",
+          "sha256": "d7b8f68f6b1b7b896d3ffcd25928f898955a18c1ac4dec0ac09a5281e8d6b1e5"
+        },
+        "mode_accounting": {
+          "curvature_bound_claim": false,
+          "identity_roundoff_norms": {
+            "cross_minus_baseline_minus_same_inference": 0.0,
+            "remainder_difference_minus_mode_offset_change": 0.0
+          },
+          "norms": {
+            "change_in_mode_offset": 1.021716682653832e-06,
+            "cross_mode_remainder_using_current_grad_parent": 9.904443962342951e-05,
+            "endpoint_inference_minus_grad": 1.1320247363691235e-06,
+            "parent_inference_minus_grad": 8.629003957161536e-07,
+            "same_grad_mode_remainder": 9.791717934488725e-05,
+            "same_inference_mode_remainder": 9.854696759882223e-05
+          },
+          "vectors": {
+            "change_in_mode_offset": [
+              -5.116824968176559e-07,
+              8.843562642191216e-07
+            ],
+            "cross_mode_remainder_using_current_grad_parent": [
+              3.7210697083201036e-05,
+              9.178869779499776e-05
+            ],
+            "endpoint_inference_minus_grad": [
+              3.279269815692487e-07,
+              1.0834869166309602e-06
+            ],
+            "parent_inference_minus_grad": [
+              8.396094783869046e-07,
+              1.9913065241183858e-07
+            ],
+            "same_grad_mode_remainder": [
+              3.688277010163179e-05,
+              9.07052108783668e-05
+            ],
+            "same_inference_mode_remainder": [
+              3.637108760481413e-05,
+              9.158956714258593e-05
+            ]
+          }
+        },
+        "new_inference_minus_original_candidate": [
+          0.0,
+          0.0
+        ],
+        "parent_restored": true,
+        "sign": 1
+      },
+      "epsilon_5e-2__inverse__minus": {
+        "epsilon": 0.05,
+        "installation_details_artifact": {
+          "file_bytes": 85540,
+          "filename": "diagnostic/INSTALLATION_DETAILS/epsilon_5e-2__inverse__minus.json",
+          "sha256": "cc8f735dcb8c49c782013dab38a27e1895a3f5aad53bc5bf2fc244d75cdf19dd"
+        },
+        "mode_accounting": {
+          "curvature_bound_claim": false,
+          "identity_roundoff_norms": {
+            "cross_minus_baseline_minus_same_inference": 0.0,
+            "remainder_difference_minus_mode_offset_change": 0.0
+          },
+          "norms": {
+            "change_in_mode_offset": 9.132576812508822e-07,
+            "cross_mode_remainder_using_current_grad_parent": 0.00042561135853000256,
+            "endpoint_inference_minus_grad": 1.0134974684874439e-07,
+            "parent_inference_minus_grad": 8.629003957161536e-07,
+            "same_grad_mode_remainder": 0.0004256924106773399,
+            "same_inference_mode_remainder": 0.0004257618542726627
+          },
+          "vectors": {
+            "change_in_mode_offset": [
+              -8.633907486732539e-07,
+              -2.9765081466237575e-07
+            ],
+            "cross_mode_remainder_using_current_grad_parent": [
+              -0.0001685485738616016,
+              0.00039081505441701525
+            ],
+            "endpoint_inference_minus_grad": [
+              -2.3781270286349354e-08,
+              -9.852016225053717e-08
+            ],
+            "parent_inference_minus_grad": [
+              8.396094783869046e-07,
+              1.9913065241183858e-07
+            ],
+            "same_grad_mode_remainder": [
+              -0.00016852479259131525,
+              0.0003909135745792658
+            ],
+            "same_inference_mode_remainder": [
+              -0.0001693881833399885,
+              0.0003906159237646034
+            ]
+          }
+        },
+        "new_inference_minus_original_candidate": null,
+        "parent_restored": true,
+        "sign": -1
+      },
+      "epsilon_5e-2__inverse__plus": {
+        "epsilon": 0.05,
+        "installation_details_artifact": {
+          "file_bytes": 85294,
+          "filename": "diagnostic/INSTALLATION_DETAILS/epsilon_5e-2__inverse__plus.json",
+          "sha256": "cea09018b47d74e6da43cc1d5e2b91e2c630dae247be1d66c4a6035c1efa00c5"
+        },
+        "mode_accounting": {
+          "curvature_bound_claim": false,
+          "identity_roundoff_norms": {
+            "cross_minus_baseline_minus_same_inference": 0.0,
+            "remainder_difference_minus_mode_offset_change": 0.0
+          },
+          "norms": {
+            "change_in_mode_offset": 3.2183927552146937e-07,
+            "cross_mode_remainder_using_current_grad_parent": 0.0005976382339723263,
+            "endpoint_inference_minus_grad": 8.227680374986525e-07,
+            "parent_inference_minus_grad": 8.629003957161536e-07,
+            "same_grad_mode_remainder": 0.0005980163004656681,
+            "same_inference_mode_remainder": 0.0005977211682706009
+          },
+          "vectors": {
+            "change_in_mode_offset": [
+              -2.588675851455946e-08,
+              -3.20796500918874e-07
+            ],
+            "cross_mode_remainder_using_current_grad_parent": [
+              -0.00019276074941186605,
+              0.0005656984640174806
+            ],
+            "endpoint_inference_minus_grad": [
+              8.137227198723451e-07,
+              -1.2166584850703543e-07
+            ],
+            "parent_inference_minus_grad": [
+              8.396094783869046e-07,
+              1.9913065241183858e-07
+            ],
+            "same_grad_mode_remainder": [
+              -0.0001935744721317384,
+              0.0005658201298659876
+            ],
+            "same_inference_mode_remainder": [
+              -0.00019360035889025295,
+              0.0005654993333650687
+            ]
+          }
+        },
+        "new_inference_minus_original_candidate": [
+          0.0,
+          0.0
+        ],
+        "parent_restored": true,
+        "sign": 1
+      }
+    },
+    "signed_differences": {
+      "epsilon_1e-2__inverse": {
+        "grad": {
+          "curvature_bound_claim": false,
+          "epsilon": 0.01,
+          "even_remainder_over_installed_squared_norm_sum": 305061.66945013736,
+          "norms": {
+            "central_installed_J_change_per_epsilon": 1.4141147365319622,
+            "central_observation_minus_installed_J": 0.012447642347033544,
+            "central_observed_change_per_epsilon": 1.424611047913492,
+            "even_remainder_after_installation_asymmetry_correction": 0.0005966119139241664
+          },
+          "vectors": {
+            "central_installed_J_change_per_epsilon": [
+              0.9999462644456769,
+              0.999913974448801
+            ],
+            "central_observation_minus_installed_J": [
+              0.0026621572619522915,
+              0.01215963480998905
+            ],
+            "central_observed_change_per_epsilon": [
+              1.0026084217076292,
+              1.01207360925879
+            ],
+            "even_remainder_after_installation_asymmetry_correction": [
+              -4.860243977257428e-05,
+              0.0005946289420171291
+            ]
+          }
+        },
+        "inference": {
+          "curvature_bound_claim": false,
+          "epsilon": 0.01,
+          "even_remainder_over_installed_squared_norm_sum": 304701.9275228132,
+          "norms": {
+            "central_installed_J_change_per_epsilon": 1.4141147365319622,
+            "central_observation_minus_installed_J": 0.012476543050518403,
+            "central_observed_change_per_epsilon": 1.4246453898273168,
+            "even_remainder_after_installation_asymmetry_correction": 0.0005959083633267856
+          },
+          "vectors": {
+            "central_installed_J_change_per_epsilon": [
+              0.9999462644456769,
+              0.999913974448801
+            ],
+            "central_observation_minus_installed_J": [
+              0.0026864786484792624,
+              0.012183881112465933
+            ],
+            "central_observed_change_per_epsilon": [
+              1.0026327430941562,
+              1.012097855561267
+            ],
+            "even_remainder_after_installation_asymmetry_correction": [
+              -5.055531559984561e-05,
+              0.000593759999955713
+            ]
+          }
+        }
+      },
+      "epsilon_1e-3__inverse": {
+        "grad": {
+          "curvature_bound_claim": false,
+          "epsilon": 0.001,
+          "even_remainder_over_installed_squared_norm_sum": 11751385.581647841,
+          "norms": {
+            "central_installed_J_change_per_epsilon": 1.403027508112348,
+            "central_observation_minus_installed_J": 0.018445734272660726,
+            "central_observed_change_per_epsilon": 1.3860782436413228,
+            "even_remainder_after_installation_asymmetry_correction": 0.00023272579194437274
+          },
+          "vectors": {
+            "central_installed_J_change_per_epsilon": [
+              0.9943493102777,
+              0.9898260643518169
+            ],
+            "central_observation_minus_installed_J": [
+              -0.006922239554176701,
+              -0.01709759376088349
+            ],
+            "central_observed_change_per_epsilon": [
+              0.9874270707235233,
+              0.9727284705909334
+            ],
+            "even_remainder_after_installation_asymmetry_correction": [
+              8.761001931161731e-05,
+              0.0002156056092785007
+            ]
+          }
+        },
+        "inference": {
+          "curvature_bound_claim": false,
+          "epsilon": 0.001,
+          "even_remainder_over_installed_squared_norm_sum": 11752359.832242249,
+          "norms": {
+            "central_installed_J_change_per_epsilon": 1.403027508112348,
+            "central_observation_minus_installed_J": 0.017826343516656875,
+            "central_observed_change_per_epsilon": 1.3866227736741163,
+            "even_remainder_after_installation_asymmetry_correction": 0.00023274508611522267
+          },
+          "vectors": {
+            "central_installed_J_change_per_epsilon": [
+              0.9943493102777,
+              0.9898260643518169
+            ],
+            "central_observation_minus_installed_J": [
+              -0.00674602489175935,
+              -0.01650059609025134
+            ],
+            "central_observed_change_per_epsilon": [
+              0.9876032853859407,
+              0.9733254682615655
+            ],
+            "even_remainder_after_installation_asymmetry_correction": [
+              8.62342249931473e-05,
+              0.00021618032646523056
+            ]
+          }
+        }
+      },
+      "epsilon_5e-2__inverse": {
+        "grad": {
+          "curvature_bound_claim": false,
+          "epsilon": 0.05,
+          "even_remainder_over_installed_squared_norm_sum": 20932.26138734584,
+          "norms": {
+            "central_installed_J_change_per_epsilon": 1.4141797237566545,
+            "central_observation_minus_installed_J": 0.0017669122651491767,
+            "central_observed_change_per_epsilon": 1.4152400710413078,
+            "even_remainder_after_installation_asymmetry_correction": 0.0010229639576906863
+          },
+          "vectors": {
+            "central_installed_J_change_per_epsilon": [
+              0.9999811193838193,
+              0.9999710255604067
+            ],
+            "central_observation_minus_installed_J": [
+              -0.0002504967954042314,
+              0.001749065552867246
+            ],
+            "central_observed_change_per_epsilon": [
+              0.999730622588415,
+              1.001720091113274
+            ],
+            "even_remainder_after_installation_asymmetry_correction": [
+              -0.00036209926472260956,
+              0.0009567337044452534
+            ]
+          }
+        },
+        "inference": {
+          "curvature_bound_claim": false,
+          "epsilon": 0.05,
+          "even_remainder_over_installed_squared_norm_sum": 20926.877963186555,
+          "norms": {
+            "central_installed_J_change_per_epsilon": 1.4141797237566545,
+            "central_observation_minus_installed_J": 0.0017655151202513651,
+            "central_observed_change_per_epsilon": 1.4152458233850866,
+            "even_remainder_after_installation_asymmetry_correction": 0.001022700868634898
+          },
+          "vectors": {
+            "central_installed_J_change_per_epsilon": [
+              0.9999811193838193,
+              0.9999710255604067
+            ],
+            "central_observation_minus_installed_J": [
+              -0.00024212175550264448,
+              0.001748834096004681
+            ],
+            "central_observed_change_per_epsilon": [
+              0.9997389976283166,
+              1.0017198596564114
+            ],
+            "even_remainder_after_installation_asymmetry_correction": [
+              -0.00036298854223024146,
+              0.0009561152571296722
+            ]
+          }
+        }
+      }
+    },
+    "status": "completed",
+    "zero_repeats": {
+      "grad": {
+        "all_values": [
+          [
+            -2.4800569485505615,
+            -2.9836807151472398
+          ],
+          [
+            -2.4800569485505615,
+            -2.9836807151472398
+          ],
+          [
+            -2.4800569485505615,
+            -2.9836807151472398
+          ]
+        ],
+        "baseline": [
+          -2.4800569485505615,
+          -2.9836807151472398
+        ],
+        "baseline_selection": "first predeclared observation, not a fitted correction",
+        "differences_from_first": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "maximum_difference_norm": 0.0
+      },
+      "inference": {
+        "all_values": [
+          [
+            -2.480056108941083,
+            -2.9836805160165873
+          ],
+          [
+            -2.480056108941083,
+            -2.9836805160165873
+          ],
+          [
+            -2.480056108941083,
+            -2.9836805160165873
+          ]
+        ],
+        "baseline": [
+          -2.480056108941083,
+          -2.9836805160165873
+        ],
+        "baseline_selection": "first predeclared observation, not a fitted correction",
+        "differences_from_first": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "maximum_difference_norm": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "pft.local-field.actual-protocol.v1",
+  "candidate_source_commit": "794128383861a55aa6f1bac04ad60651e16d1a87",
+  "candidate_field_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+  "fit_result_sha256": "dd658e7898789dbd41f9520c68f911b0485ebe6a642b16a10bf782dc0ed2f256",
+  "path_floor": 0.95,
+  "protection_max_logit_drift": 0.00001,
+  "protection_max_abs_nll_change": 0.00002,
+  "protection_top1_changes": 0,
+  "old96_risk_half_mean_squared": 0.000025,
+  "panel_mean_nll_increase": 0.01,
+  "maximum_generation_steps": 33,
+  "eos_token": 0,
+  "output_bytes": 134217728,
+  "model_observation_max_seconds": 540,
+  "fitting_allowed": false,
+  "third_panel_replacement_allowed": false,
+  "baseline_and_candidate": "Both use original whole-batch F32 head. Candidate adds field only after original logits; baseline free greedy separately measured.",
+  "generation": "The rollout receives prompt and max_steps/EOS, no target sequence. Candidate argmax forms every next prefix. Compare targets only after full EOS/limit termination.",
+  "scalar_cost": "0.5*sum(amplitude_i^2/norm2_i), for independent local rank-one cells; not shared-head norm",
+  "cloud_fit_status": "Scientific child passed cache checks; provider failed, post-input verification unconfirmed. Actual evaluation does not relabel that platform outcome.",
+  "scope": "Single frozen Pythia-14m local parameter field and finite panels. No full LLM weight identification, broad generalization, decentralized training speedup or production readiness follows."
+}

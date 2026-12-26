@@ -1,0 +1,62 @@
+{
+  "collector_exit_code_not_captured_in_published_result": true,
+  "invalid_empty_result": {
+    "bytes": 0,
+    "json_valid": false,
+    "path": "primary_resume_3_result.json",
+    "preserved_without_overwrite": true,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "manifest_sha256": "1c7a226f9767255bb128ebae5b8cb0faef2866eec4bd2b1b08abd116f32bc1ae",
+  "no_stage0_completion_claim": true,
+  "observation": {
+    "invalid_published_hour_paths": [],
+    "logs": {
+      "stderr": {
+        "bytes": 2928,
+        "exists": true,
+        "sha256": "5dcf95cbec30bed99f9aa2b62d0b61a10a9e0484bb5f1bc100ba408cbd96f13f",
+        "text": "{\"hour\": \"2026/09/05/06h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/05/07h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/05/10h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/05/08h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/05/09h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/05/11h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/05/12h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/05/13h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/05/14h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/06/05h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/05/15h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/06/06h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/06/08h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/06/07h_ticks.bi5\", \"complete\": true}\n{\"hour\": \"2026/09/06/09h_ticks.bi5\", \"complete\": true}\nTraceback (most recent call last):\n  File \"/workspace/scratch/ef7f2d66edc9/hepta-wsp/qualification/wsp_r21_20261214/october/collect.py\", line 315, in <module>\n    print(json.dumps(run(args.root, args.stage, args.freeze), indent=1))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ef7f2d66edc9/hepta-wsp/qualification/wsp_r21_20261214/october/collect.py\", line 306, in run\n    return _run_with_evidence(root, stage, freeze)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ef7f2d66edc9/hepta-wsp/qualification/wsp_r21_20261214/october/collect.py\", line 272, in _run_with_evidence\n    return _run(root, stage, freeze)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ef7f2d66edc9/hepta-wsp/qualification/wsp_r21_20261214/october/collect.py\", line 207, in _run\n    row = future.result()\n          ^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ef7f2d66edc9/hepta-wsp/qualification/wsp_r21_20261214/october/collect.py\", line 157, in fetch_one\n    stage_gate.publish_new(path, body)\n  File \"/workspace/scratch/ef7f2d66edc9/hepta-wsp/qualification/wsp_r21_20261214/october/stage_gate.py\", line 53, in publish_new\n    f.write(body)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py\", line 553, in func_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device\nfailure receipt could not be saved: [Errno 28] No space left on device\n"
+      },
+      "stdout": {
+        "bytes": 0,
+        "exists": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    "result_receipt_empty_due_to_enospc": true,
+    "schema": "hepta.wsp.r21.post-storage-failure-observation.v1",
+    "selection_or_final_accessed": false,
+    "stage0_receipt_bytes": null,
+    "stage0_receipt_exists": false,
+    "verified_local_ready_count": 16,
+    "verified_local_ready_paths": [
+      "2026/09/05/05h_ticks.bi5",
+      "2026/09/05/06h_ticks.bi5",
+      "2026/09/05/07h_ticks.bi5",
+      "2026/09/05/08h_ticks.bi5",
+      "2026/09/05/09h_ticks.bi5",
+      "2026/09/05/10h_ticks.bi5",
+      "2026/09/05/11h_ticks.bi5",
+      "2026/09/05/12h_ticks.bi5",
+      "2026/09/05/13h_ticks.bi5",
+      "2026/09/05/14h_ticks.bi5",
+      "2026/09/05/15h_ticks.bi5",
+      "2026/09/06/05h_ticks.bi5",
+      "2026/09/06/06h_ticks.bi5",
+      "2026/09/06/07h_ticks.bi5",
+      "2026/09/06/08h_ticks.bi5",
+      "2026/09/06/09h_ticks.bi5"
+    ],
+    "wrapper_exit_code_observed": 1
+  },
+  "original_gate_sha256": "9529cfc9315f0b697363c9b43407489c22b636388211744f0310aff70d7c1e73",
+  "schema": "hepta.wsp.r21.collector-storage-failure-observed-result.v1",
+  "selection_or_final_accessed": false,
+  "source_attempt_ordinal": 3,
+  "wrapper_terminal": {
+    "exit_code": 1,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in write_new\nOSError: [Errno 28] No space left on device\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 58, in <module>\n  File \"<stdin>\", line 8, in write_new\nOSError: [Errno 28] No space left on device\n"
+  }
+}

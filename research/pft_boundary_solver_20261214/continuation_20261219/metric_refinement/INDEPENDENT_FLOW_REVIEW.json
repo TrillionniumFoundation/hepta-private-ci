@@ -1,0 +1,77 @@
+{
+  "schema": "pft.metric-refinement.independent-flow-review.v1",
+  "reviewer": "inverse_theory",
+  "reviewed_runner_sha256": "9863891f0fe89f3e427095afbf9c96c41156528f903e22c817bb9d07975f0281",
+  "source_manifest_sha256": "99d26a16d2fa07dd0669e83a941d05eb5c24880a2ebc2f0ae8229d05f3f75614",
+  "all_eight_frozen_entries_match": true,
+  "verified_sources": {
+    "../ce_ray/ce_ray.py": {
+      "sha256": "7b3e1add59ba2c88106da8586b6564cd080934ae13fbd81b7e07a9d9e2cc9a32",
+      "bytes": 23765,
+      "lines": 469
+    },
+    "../ce_ray/curvature_gap.py": {
+      "sha256": "49b6ae47a1bf2bfe968248229df930f256aea327ab0f8d8ba1c5323832cdc7d0",
+      "bytes": 4293,
+      "lines": 87
+    },
+    "../ce_ray/preservation_projection.py": {
+      "sha256": "62a802202f4c854d3e8f89bafe331fd5b42d5f80c961bd09e68ea9baafdbf41f",
+      "bytes": 19045,
+      "lines": 376
+    },
+    "../ce_ray_experiment/PROTOCOL.json": {
+      "sha256": "9ad23bb3273ddac7d1cb3e8cb4fe89069c1f0a679cbaef53c1cf913e8b1544ce",
+      "bytes": 4491,
+      "lines": 72
+    },
+    "../ce_ray_experiment/run_cache_ray.py": {
+      "sha256": "ef738ec8afe9aaff7ad4639a7ff1397889af0771ff2bd7bb6e80287a7a5d186d",
+      "bytes": 24551,
+      "lines": 386
+    },
+    "../field_spd/preservation_interval.py": {
+      "sha256": "30e5032e9d27e6a3e069a1a78557a459560fa45c50554721cdc4af35d7967d5a",
+      "bytes": 10384,
+      "lines": 222
+    },
+    "PROTOCOL.json": {
+      "sha256": "7c5fb2a5229e09cabb4e020f5a63ff04bb97faba898642a7fb9d458f7a380e2e",
+      "bytes": 5671,
+      "lines": 69
+    },
+    "refine_cache.py": {
+      "sha256": "9863891f0fe89f3e427095afbf9c96c41156528f903e22c817bb9d07975f0281",
+      "bytes": 25066,
+      "lines": 367
+    }
+  },
+  "review_file": "/workspace/scratch/53fa14228509/repo/research/pft_boundary_solver_20261214/continuation_20261219/metric_refinement/INDEPENDENT_FLOW_REVIEW_ZH.md",
+  "review_sha256": "5fc6b977c7495f4477848edb26987dcec6fa9dfc43a6a3b1ee35a0c347d50434",
+  "implementation_blocker_found": false,
+  "real_cache_run_by_reviewer": false,
+  "new_tests_run_by_reviewer": false,
+  "existing_test_record_read": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.09,
+    "source_sha256": "9863891f0fe89f3e427095afbf9c96c41156528f903e22c817bb9d07975f0281"
+  },
+  "external_launcher_independently_audited": false,
+  "scopes_reviewed": [
+    "source and data admission",
+    "same-point gradient/slack/constraint adjoint",
+    "projection failure and ray rejection",
+    "raw F64 state write/readback",
+    "cost counters and their limited scope",
+    "one final RN64-add/RN32-store effective-delta diagnosis"
+  ],
+  "nonblocking_caveats": [
+    "module imports precede execute; external source verification before interpreter startup remains required",
+    "counts are stage-specific helper/proposal counts, not all internal factorizations",
+    "FAILED state filename presence is not proof of completed readback",
+    "complete does not equal full_gap_target_met",
+    "F32 result can fail feasibility even when ideal result satisfies target"
+  ]
+}

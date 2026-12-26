@@ -1,0 +1,118 @@
+\section{Gauge-aware field semantics and intrinsic operator channels}
+\label{app:r21-gauge}
+
+The executed R19-V3 coordinates are exactly invariant under the declared role-preserving permutations, but permutation invariance is not the same as invariance under every function-preserving reparameterization. Recent characterizations of canonical Transformer symmetries identify head-wise non-orthogonal gauge actions in addition to head permutations \citep{wang2026complete,wang2026fiber}. This appendix states explicitly what descends to that larger quotient and what does not.
+
+\subsection{How the executed role energies transform}
+
+For one attention head, use the convention
+\[
+Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V,
+\]
+and let \(W_O\) denote the corresponding value-to-output block. On the generic canonical stratum, a head-wise gauge representative may be changed by
+\begin{equation}
+W_Q\mapsto W_QG,\qquad
+W_K\mapsto W_KG^{-\top},\qquad
+W_V\mapsto W_VH,\qquad
+W_O\mapsto H^{-1}W_O ,
+\label{eq:r21-gauge-action}
+\end{equation}
+with \(G\in GL(d_k)\), \(H\in GL(d_v)\), together with head permutations. The attention score operator and value-output operator are unchanged:
+\[
+(W_QG)(W_KG^{-\top})^\top=W_QW_K^\top,\qquad
+(W_VH)(H^{-1}W_O)=W_VW_O .
+\]
+
+By contrast,
+\[
+\|W_QG\|_F^2
+=\operatorname{tr}\!\left(G^\top W_Q^\top W_QG\right),
+\]
+which is generally different from \(\|W_Q\|_F^2\) unless the action is orthogonal or the matrix has special structure. The same issue applies to the reciprocal query/key and value/output factors. Consequently the Transformer-role energy
+\[
+E_{\rm tr}(\theta)=p_{\rm tr}^{-1}\sum_{W\in{\rm tr}}\|W\|_F^2
+\]
+is generally not constant along a non-orthogonal gauge orbit. Since \(u_{\rm tr}\) enters the orthogonal mean/contrast rotation, two parameter vectors representing the same Transformer function can have different executed values of \(U,C_1,C_2\).
+
+\begin{proposition}[Status of the R19 observation map]
+\label{prop:r21-gauge-status}
+Conditional on its frozen anchor, the executed map \(F_A(\theta)=(U,C_1,C_2)\) is exactly invariant under the declared role-preserving permutation group and smooth in the chosen training parameterization. It is not, in general, a function on the full canonical Transformer gauge quotient.
+\end{proposition}
+\begin{proof}
+Permutation invariance is Proposition~\ref{prop:field-invariance}. Equation~\eqref{eq:r21-gauge-action} gives a function-preserving gauge orbit on which the Frobenius factors, and hence \(E_{\rm tr}\), can vary. The anchored affine normalization and the fixed orthogonal role rotation cannot restore invariance lost by \(E_{\rm tr}\).
+\end{proof}
+
+Accordingly, throughout this revision the historical R19 field3 state is called a \emph{permutation-invariant training-coordinate observable}. We do not use it as an intrinsic coordinate on functional model space. This semantic repair changes no historical trace, anchor, endpoint, or V3 outcome.
+
+\subsection{Gauge-invariant attention operator channels}
+
+The same symmetry calculation also gives constructive intrinsic channels. For head \(h\), define
+\[
+M^{QK}_h=W_{Q,h}W_{K,h}^\top,\qquad
+M^{VO}_h=W_{V,h}W_{O,h}.
+\]
+Both are invariant under the continuous head-wise actions in \eqref{eq:r21-gauge-action}; summing symmetric functions over heads removes head labeling as well. For example,
+\begin{align}
+J_{QK}(\theta)
+&=\frac1{H}\sum_{h=1}^H
+\frac{\|M^{QK}_h\|_F^2}{d_{\rm model}^2},\\
+J_{VO}(\theta)
+&=\frac1{H}\sum_{h=1}^H
+\frac{\|M^{VO}_h\|_F^2}{d_{\rm model}^2}.
+\end{align}
+Their anchor-relative increments,
+\[
+\widetilde J(\theta;A_J)
+=\frac{J(\theta)-A_J}{A_J+\epsilon_0},
+\]
+are therefore invariant under the canonical head-wise \(GL\) gauge and head permutations whenever the corresponding architecture lies in that symmetry class. For RoPE architectures the admissible query/key group is restricted to the commutant of the position rotations \citep{wang2026complete}; the same operator-product principle applies after respecting that restricted action.
+
+These channels do not retroactively replace the R19-V3 coordinates. Round 22 freezes and executes a new exact gauge-equivalence audit on fresh traces; the audit validates the invariance semantics of these operator channels while leaving their dynamical closure as a separate prospective question. Function-space probes already present in the descriptive field are likewise gauge invariant because they depend on the represented function rather than a factorization.
+
+
+
+\subsection{Fresh Round-22 exact gauge audit}
+
+The Round-22 protocol freezes seeds \(97003,97021,97039,97057\), both controlled architectures, 40 training steps with checkpoints every 10 steps, and a deterministic non-orthogonal head-wise \(GL\) transform before any gauge outcome is observed. The transform acts jointly on Q/K/V weights, their biases, and the corresponding output-projection blocks. It is therefore an exact reparameterization of the attention computation rather than a weight-only perturbation.
+
+Across 20 fresh audited checkpoints per scale, the maximum represented-logit discrepancy is \(1.19\times10^{-6}\) at base scale and \(1.43\times10^{-6}\) at the larger scale. Thus the transformed representatives are numerically function equivalent at the declared tolerance. Nevertheless the historical Transformer Frobenius role energy moves by as much as \(12.87\%\) and \(10.77\%\), respectively. The maximum relative discrepancy of the intrinsic \(J_{QK}\) and \(J_{VO}\) channels is below \(7.45\times10^{-8}\) at base scale and \(5.77\times10^{-8}\) at the larger scale.
+
+This is the direct empirical separation requested by the referee:
+\begin{enumerate}[leftmargin=*]
+\item the historical training-coordinate field changes under an exact non-orthogonal gauge transform;
+\item the represented function is unchanged to numerical tolerance; and
+\item the proposed operator-product channels are unchanged to numerical tolerance.
+\end{enumerate}
+The exact freeze and machine-readable results are \texttt{R22\_GAUGE\_PROSPECTIVE\_FREEZE.md},
+\texttt{llm\_protocol.r22.gauge.prospective.json}, and
+\texttt{experiments/r22\_gauge\_results/}. This audit establishes gauge invariance, not low-dimensional Markov closure or the full FBSDE dynamics for the intrinsic channels.
+
+\subsection{Precise Galerkin and information-preservation scope}
+
+Let \(\mathfrak P_\theta\in L^2(\Xi,\nu;\R^q)\) denote the full observable field of Appendix~\ref{app:parameter-field}. Let \(\mathcal H_3\) be the three-dimensional subspace generated by the normalized indicator functions of the embedding, Transformer, and output role cells for the role-energy channel, and let \(\Pi_3\) be the corresponding orthogonal projection. Up to the fixed role normalization, the three anchored role energies are the coefficients of \(\Pi_3\mathfrak P_\theta\). The matrix \(Q\) in Appendix~\ref{app:parameter-field} is only an orthogonal change of coordinates \emph{inside this three-dimensional projected subspace}.
+
+Thus
+\[
+\|\widetilde{\mathbf U}\|_2=\|\mathbf U_A\|_2,\qquad
+\mathbf U_A=Q^\top\widetilde{\mathbf U}
+\]
+means information preservation relative to the three role-energy coefficients only. It does not imply recovery of the original parameter tensor, the remaining channels of \(\mathfrak P_\theta\), or the represented function.
+
+A genuine truncation error can be written as
+\[
+\delta_3(\theta)
+=
+\|\mathfrak P_\theta-\Pi_3\mathfrak P_\theta\|_{L^2(\Xi,\nu)}.
+\]
+The present paper does not prove that \(\delta_3\) is uniformly small or that a sequence of empirically fitted low-order dynamics converges as the number of modes grows. The term finite-mode/Galerkin state refers to an explicit projection in a declared field space; dynamic sufficiency is a separate empirical hypothesis, precisely the hypothesis rejected for field3 by the R19-V3 closure test.
+
+\subsection{Three different quotient claims}
+
+For auditability we distinguish:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Permutation quotient:} exact for the historical role-energy and spectral channels proved in Appendix~\ref{app:parameter-field}.
+\item \textbf{Transformer gauge quotient:} not satisfied by raw Frobenius role energies in general; satisfied by operator channels such as \(M^{QK}_h\), \(M^{VO}_h\), their symmetric head aggregates, and frozen function probes.
+\item \textbf{Functional equivalence quotient:} strictly larger questions may remain beyond the characterized generic gauge group; no claim in this paper identifies every possible function-preserving equivalence class.
+\end{enumerate}
+
+This separation lets the executed field remain scientifically interpretable as a training-coordinate observable while making the next intrinsic field construction gauge aware rather than permutation-only.

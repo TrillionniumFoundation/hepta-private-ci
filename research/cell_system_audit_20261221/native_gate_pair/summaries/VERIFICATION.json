@@ -1,0 +1,14 @@
+{
+  "actual_native_calls_by_verifier": 0,
+  "error": {
+    "message": "original frozen memory cell owns the settlement",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/aaa23a80c279/hepta-private-ci/research/cell_system_audit_20261221/native_gate_pair/verify.py\", line 578, in main\n    report.update(verify_run(args.source_root.resolve(), args.run_root.resolve()))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/aaa23a80c279/hepta-private-ci/research/cell_system_audit_20261221/native_gate_pair/verify.py\", line 509, in verify_run\n    result = verify_macro(item, index, heads[index][\"actions\"][policy], actions, scientific[family], axes[policy])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/aaa23a80c279/hepta-private-ci/research/cell_system_audit_20261221/native_gate_pair/verify.py\", line 235, in verify_macro\n    require(receipt[\"identity_digest\"] == state[\"identity\"] and receipt[\"population\"][\"lineage\"] == \"MEM\"\n  File \"/workspace/scratch/aaa23a80c279/hepta-private-ci/research/cell_system_audit_20261221/native_gate_pair/verify.py\", line 38, in require\n    raise ValueError(message)\nValueError: original frozen memory cell owns the settlement\n",
+    "type": "ValueError"
+  },
+  "generated_scientific_data": false,
+  "new_fits": 0,
+  "scope": "one original seed/episode, six families, two policies; functional qualification only; trusted host observations, not production gate admission, new generalization evidence or RSI",
+  "status": "FAILED_INDEPENDENT_VERIFICATION",
+  "verifier_sha256": "70d8319f8908770430fc0b09fbbda081a178141560107dc74ed15e2542f19031",
+  "wall_ns": 274808213
+}

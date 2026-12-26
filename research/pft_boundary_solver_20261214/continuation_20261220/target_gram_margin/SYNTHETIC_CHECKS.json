@@ -1,0 +1,54 @@
+{
+  "schema": "pft.target-gram-synthetic-checks.v1",
+  "tests_passed": 9,
+  "tests_run": 9,
+  "exit_code": 0,
+  "unittest_seconds": 2.022,
+  "new_actual_saved_matrix_accesses": 0,
+  "new_model_loads": 0,
+  "new_model_forwards": 0,
+  "physical_owner_jobs": 0,
+  "source_hashes": {
+    "target_gram_margin.py": "75e8bf7a8b8d1a2b87d8aa223afcf8cd7fea82c00e969309056a87a43754495a",
+    "test_target_gram_margin.py": "52d7a14f635fbbf3f83f2434df335f3a9794933a5db44dd27ecb9538d3b5294d",
+    "compare_actual_matrices.py": "1229f2fa9a20b8d2d948acffbceaa8c1766b5cc0b6e485a0e98cd9e3080f9e9f",
+    "THEORY_ZH.md": "cdf5c8d7305af94cdf06c8a6f968528c8c64293bcd436a41d93bf210d4c906dd",
+    "PROTOCOL.json": "de8d43f26264e9890588e964b3151314093a057d83a98882ac76f50c482bc58d",
+    "SYNTHETIC_TEST_OUTPUT.txt": "31f5dd1358ac3a458d939457fe6721ca68a7e3e40dc7d71c4a21025afe8796e7",
+    "README.md": "9825cc3cc97993fddc2a1e20104ffcee2455791ffe9479981662fa9cfeda7908",
+    "test_comparison_finalization.py": "0a82ef312d443177dac4107ac82fa54a3ab78b7ac8c6a40bac898cdcd9112ab0",
+    "FINALIZATION_TEST_OUTPUT.txt": "ca9d3c68d7a820715f7bd093db72ce4122dd5639fa0179c11cba16e4dc60c779",
+    "check_registration_independent.py": "43c95a882d61606920e63a8a5b7fc336d3e0244ddf35544f128988c378a70113",
+    "INDEPENDENT_REGISTRATION_CHECKS.json": "c0fd524fcd3a86f4bc8d962ed040a531a2cbe74bf6eeaf4835d2cb5b99f15697",
+    "INDEPENDENT_REGISTRATION_TEST_OUTPUT.txt": "e7e53f957b54286cc8f2a3ae5b340e3f19b2e38fc4f8ec83a8f07d152926f90c"
+  },
+  "check_scope": {
+    "core_synthetic_unittests": 9,
+    "comparator": "static syntax and synthetic fail-closed finalizer only; no saved actual matrices or model loading",
+    "actual_saved_matrix_accesses_by_new_method": 0
+  },
+  "finalization_check": {
+    "tests_passed": 1,
+    "tests_run": 1,
+    "exit_code": 0,
+    "unittest_seconds": 0.027,
+    "normal_integrity_pass": true,
+    "changed_and_unreadable_sources_inputs_models_and_freeze_fail_closed": true,
+    "startup_exception_preserved_in_results": true,
+    "terminal_digest_exception_still_writes_results": true,
+    "terminal_integrity_failure_raises_nonzero": true,
+    "actual_saved_matrix_accesses": 0,
+    "model_forwards": 0,
+    "rerun_after_registration_binding_fix": true
+  },
+  "independent_registration_check": {
+    "records_passed": 9,
+    "records_run": 9,
+    "exit_code": 0,
+    "actual_checkpoint_head_reads": 0,
+    "actual_saved_candidate_npz_reads": 0,
+    "model_forwards": 0,
+    "result": "INDEPENDENT_REGISTRATION_CHECKS.json"
+  },
+  "core_tests_repeated_for_registration_fix": false
+}

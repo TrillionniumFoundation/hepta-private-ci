@@ -1,0 +1,91 @@
+{
+  "schema": "online_commit_v1_frozen_synthetic_protocol",
+  "purpose": "single-host persistent plan reservation and bank CAS; no model training or production activation",
+  "source_review_commit": "d2348365f9ba8a26f1dee98b100537e7d87c2d1b",
+  "storage": {
+    "engine": "Python stdlib sqlite3",
+    "journal_mode": "DELETE",
+    "synchronous": "FULL",
+    "write_lock": "BEGIN IMMEDIATE",
+    "reader": "separate connection BEGIN",
+    "filesystem": "one trusted host, local filesystem with functioning locks/fsync",
+    "network_consensus": false
+  },
+  "contract": {
+    "fixed_identities": [
+      "backbone_sha256",
+      "feature_contract_sha256",
+      "field_class_sha256",
+      "support_kernel_sha256",
+      "distribution_sha256",
+      "risk_functional_sha256"
+    ],
+    "risk_arithmetic": "canonical exact nonnegative rational strings; no floating budget",
+    "confidence_arithmetic": "canonical exact nonnegative rational eta strings, total eta < 1",
+    "reservation": "candidate, protocol, mu/class/support/backbone and b_i/eta_i fixed atomically before external assessment",
+    "refunds": false,
+    "statistical_validity": "external conditional validity assumption, not verified by ledger",
+    "composition": "frozen feature/base; pairwise strictly disjoint gamma130-expanded supports; overlapping class rejected",
+    "payload": "bounded bytes and SHA identity persisted in same commit transaction as snapshot/head/terminal receipt",
+    "unknown_result": "query same operation ID and plan hash; no automatic retry; explicit abort fences pending commit"
+  },
+  "experiment": {
+    "groups": [
+      "reservation_race",
+      "eta_reservation_race",
+      "cas_race",
+      "duplicate_race",
+      "exact_and_identity",
+      "rejection_and_payload",
+      "crash_boundaries",
+      "reader_visibility"
+    ],
+    "spawned_child_processes": 19,
+    "spawn_method": "spawn",
+    "commit_crashes": [
+      "after_begin",
+      "after_snapshot_insert",
+      "after_head_update",
+      "after_terminal_update",
+      "after_commit_before_ack"
+    ],
+    "reservation_crashes": [
+      "register_after_budget_update",
+      "register_after_operation_insert",
+      "register_after_commit_before_ack"
+    ],
+    "fault": "owned child os._exit(71); preserve raw marker; not power failure",
+    "barrier_timeout_seconds": 10,
+    "child_join_timeout_seconds": 15,
+    "sqlite_busy_timeout_seconds": 5,
+    "retry_count": 0,
+    "model_calls": 0,
+    "training_calls": 0,
+    "real_panel_reads": 0
+  },
+  "execution": {
+    "requires_parent_source_publication": true,
+    "wall_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "stable_key": "pft-lf-online-commit-consistency-95e8-v1",
+    "fresh_directories_required": true
+  },
+  "artifacts": {
+    "public": [
+      "RESULTS.json",
+      "STATE_DUMPS.json",
+      "PUBLIC_ARTIFACTS.json"
+    ],
+    "private": "synthetic databases, WAL-free rollback journals if retained, raw exception traces, crash markers, durable H receipt"
+  },
+  "limitations": [
+    "not network consensus",
+    "not production artifact authority",
+    "not proof of risk estimates or prior-data independence",
+    "no physical power-loss test",
+    "no live inference/model installation",
+    "no claim that fresh databases can reset one authoritative bank's budget"
+  ]
+}

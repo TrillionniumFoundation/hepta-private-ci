@@ -1,0 +1,106 @@
+--- cloud_actual_v1/cloud_runner.py
++++ cloud_actual_env_repair_v1/cloud_runner.py
+@@ -1,4 +1,4 @@
+-"""Bounded source-only Colab launcher. Bind FREEZE before any real execution."""
++"""Bounded Colab launcher with a frozen isolated pip zipapp environment repair."""
+ import os
+ import sys
+ sys.dont_write_bytecode = True
+@@ -7,6 +7,7 @@
+     os.environ[_name] = "2"
+ import base64
+ import hashlib
++import importlib.util
+ import json
+ from pathlib import Path
+ import platform
+@@ -33,6 +34,12 @@
+     "corpus_bytes": 1115394,
+     "actual_max_seconds": 120
+ }
++PIP_BOOTSTRAP = {
++    "url": "https://bootstrap.pypa.io/pip/zipapp/pip-25.3.pyz",
++    "sha256": "e6f15b8635aae29aa2aa3d5c0e5b19d8998f8012664ce091d79ef2ef0d6b25e9",
++    "bytes": 1721080, "version": "25.3"
++}
++PREDECESSOR_WRAPPER_SHA256 = "f01264133c5c38e7d3b24bc987202190876c89907b995798852d2252d9851f83"
+ TOTAL_SECONDS = 600
+ WORK_SECONDS = 560
+ PINS = {"torch": "2.10.0+cpu", "transformers": "4.57.3", "tokenizers": "0.22.2",
+@@ -75,7 +82,9 @@
+     for name in FIXED_LOGS:
+         (root/name).write_bytes(b"")
+     (work/"WRAPPER_FAILURE.txt").write_bytes(b"")
+-    record = {"schema": "pft.local-field.colab-actual-wrapper.v1", "completed": False,
++    record = {"schema": "pft.local-field.colab-actual-wrapper.environment-repair.v1", "completed": False,
++        "predecessor_wrapper_sha256": PREDECESSOR_WRAPPER_SHA256,
++        "environment_bootstrap": PIP_BOOTSTRAP,
+         "all_scientific_checks": False, "automatic_retries": 0, "fit_calls": 0,
+         "actual_process_launches": 0, "third_blob_download_attempts": 0,
+         "third_blob_decoded": False, "provider_wall_seconds": TOTAL_SECONDS,
+@@ -166,17 +175,48 @@
+         if len(profile["model_files"]) != 6:
+             raise ValueError("expected six frozen model files")
+         record["source_and_candidate_files_verified"] = True
++        save(work/"ENVIRONMENT_PRECHECK.json", {
++            "launcher_python": platform.python_version(),
++            "launcher_has_venv": importlib.util.find_spec("venv") is not None,
++            "launcher_has_ensurepip": importlib.util.find_spec("ensurepip") is not None,
++            "launcher_has_pip": importlib.util.find_spec("pip") is not None,
++            "uses_ensurepip": False,
++            "bootstrap": PIP_BOOTSTRAP})
+         environment = work/"venv"
+-        command("create_isolated_venv", [sys.executable, "-m", "venv", str(environment)], 20)
++        command("create_isolated_venv_without_pip",
++            [sys.executable, "-I", "-B", "-m", "venv", "--without-pip", str(environment)], 20)
+         python = str(environment/"bin/python")
+-        pip = [python, "-m", "pip", "install", "--disable-pip-version-check", "--no-input",
++        isolation_code = (
++            "import json,pathlib,site,sys; expected=pathlib.Path(sys.argv[1]).resolve(); "
++            "observed=pathlib.Path(sys.prefix).resolve(); "
++            "assert observed==expected and sys.prefix!=sys.base_prefix; "
++            "assert site.ENABLE_USER_SITE is False and sys.flags.isolated==1; "
++            "cfg=(expected/'pyvenv.cfg').read_text(); "
++            "assert 'include-system-site-packages = false' in cfg; "
++            "json.dump({'prefix_is_requested':True,'base_prefix_distinct':True,"
++            "'user_site_enabled':False,'system_site_packages':False},"
++            "open(sys.argv[2],'x'),indent=2,sort_keys=True)")
++        command("verify_environment_isolation", [python, "-I", "-B", "-c", isolation_code,
++            str(environment), str(work/"ISOLATION_CHECK.json")], 10)
++        pip_zipapp = work/"pip-25.3.pyz"
++        bootstrap = download(PIP_BOOTSTRAP["url"], pip_zipapp,
++            PIP_BOOTSTRAP["sha256"], PIP_BOOTSTRAP["bytes"])
++        if len(bootstrap) != PIP_BOOTSTRAP["bytes"]:
++            raise ValueError("frozen pip zipapp byte count differs")
++        command("verify_bootstrap_version", [python, "-I", "-B", str(pip_zipapp), "--version"], 10)
++        pip = [python, "-I", "-B", str(pip_zipapp), "--isolated", "install",
++               "--disable-pip-version-check", "--no-input", "--retries", "0",
+                "--no-cache-dir", "--only-binary=:all:"]
+         command("install_cpu_torch", pip+["torch=="+PINS["torch"], "--index-url", "https://download.pytorch.org/whl/cpu"], 180)
+-        command("install_fixed_python_packages", pip+[name+"=="+version for name, version in PINS.items() if name != "torch"], 120)
+-        environment_code = ("import importlib.metadata as m,json,platform,sys; "
++        command("install_fixed_python_packages", pip+[name+"=="+version for name, version in PINS.items() if name != "torch"]+["--index-url", "https://pypi.org/simple"], 120)
++        environment_code = ("import importlib,importlib.metadata as m,json,pathlib,platform,sys; "
+             "wanted="+repr(PINS)+"; actual={k:m.version(k) for k in wanted}; "
+             "assert actual==wanted,(actual,wanted); "
+-            "json.dump({'python':platform.python_version(),'packages':actual,'prefix':sys.prefix},"
++            "inside={k:pathlib.Path(importlib.import_module(k).__file__).resolve().is_relative_to("
++            "pathlib.Path(sys.prefix).resolve()) for k in wanted}; "
++            "assert all(inside.values()),inside; "
++            "json.dump({'python':platform.python_version(),'packages':actual,"
++            "'imports_inside_isolated_environment':inside},"
+             "open("+repr(str(work/"ENVIRONMENT.json"))+",'x'),indent=2,sort_keys=True)")
+         command("verify_installed_versions", [python, "-I", "-B", "-c", environment_code], 20)
+         model = work/"model"
+@@ -227,8 +267,9 @@
+     finally:
+         save(work/"DOWNLOAD_RECEIPT.json", record["downloads"])
+         retained = [work/"WRAPPER_FAILURE.txt", work/"DOWNLOAD_RECEIPT.json"]
+-        if (work/"ENVIRONMENT.json").is_file():
+-            retained.append(work/"ENVIRONMENT.json")
++        for name in ("ENVIRONMENT_PRECHECK.json", "ISOLATION_CHECK.json", "ENVIRONMENT.json"):
++            if (work/name).is_file():
++                retained.append(work/name)
+         if (work/"actual_results").is_dir():
+             retained += sorted(p for p in (work/"actual_results").rglob("*") if p.is_file())
+         retained += [root/name for name in FIXED_LOGS]

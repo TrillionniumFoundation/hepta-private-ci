@@ -1,0 +1,64 @@
+{
+  "schema": "hcsn.hia.q28.functional-protocol.v1",
+  "version": 1,
+  "scope": "Bounded integer inference primitives only; no BP, network, native speed or all-input backend-refinement claim",
+  "publication_freeze_required_before_hia_evaluation": true,
+  "parameters": {
+    "lambda": 1,
+    "gain": 1,
+    "q": 268435456,
+    "encoded_margin_min": 0,
+    "encoded_margin_max": 1073741824,
+    "argument_reduction_divisor": 16,
+    "polynomial_degree": 6,
+    "squarings": 4,
+    "division": "truncate_toward_zero",
+    "original_real_input_encoding": "nearest Q28 grid point, ties arbitrary within the half-unit bound"
+  },
+  "artifacts": {
+    "program_schema": "hepta.hia.program.v6",
+    "workload_schema": "hepta.hia.agent.workload.v1",
+    "exports": ["call_q28", "risk_q28"],
+    "argument_types": ["i64"],
+    "return_types": ["i64"],
+    "helper_exported": false,
+    "effects": ["trap"]
+  },
+  "cases": {
+    "valid_inputs": "Sorted union of k*Q/4+d, k=0..16, d in {-15,-1,0,1,15}, clipped by exclusion to [0,4Q], and {8,16,17,31,32,33,63,64,65}",
+    "invalid_inputs": [-9223372036854775808, -1, 1073741825, 9223372036854775807],
+    "each_input_evaluated_by": ["call_q28", "risk_q28"],
+    "expected_valid": "Exact integer reference result retained in generated/workload.json before HIA evaluation",
+    "expected_invalid": {"status": "trapped"},
+    "repetitions": 1,
+    "warmup_iterations": 0,
+    "maximum_cases": 512
+  },
+  "gates": {
+    "all_workload_outputs_match_exact_integer_reference": true,
+    "all_invalid_inputs_trap_before_integer_arithmetic": true,
+    "all_real_input_call_absolute_errors_strictly_below": "4e-7",
+    "all_real_input_risk_absolute_errors_strictly_below": "2e-6",
+    "arithmetic_bounds_are_exact_rational": true,
+    "all_admitted_intermediates_fit_i64": true,
+    "no_claim_from_local_emulator_of_actual_hia_admission": true,
+    "no_claim_from_finite_workload_of_all_input_native_refinement": true
+  },
+  "development": {
+    "seed": 2026121901,
+    "random_inputs": 2048,
+    "uniform_grid_intervals": 256,
+    "include_all_valid_workload_inputs": true,
+    "reference_decimal_precision": 80,
+    "retain_all_source_snapshots_inputs_outputs_failures_and_timing": true,
+    "classification": "development arithmetic checks, not fresh blinded qualification"
+  },
+  "not_covered": [
+    "HIA Core admission or native execution until separate actual receipts exist",
+    "complete real-domain or all-input native backend equivalence",
+    "arbitrary lambda or gain",
+    "unbounded Brownian population margins or tail truncation",
+    "QVI boundary solves, population renewal equations, network training, parameter gradients",
+    "inference throughput, total training time or end-to-end energy advantage"
+  ]
+}

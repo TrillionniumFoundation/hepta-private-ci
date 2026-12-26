@@ -1,0 +1,86 @@
+{
+  "batch_size": 1,
+  "claim_scope": "Conditional finite-corpus population bound for the frozen contextual output-field and F32 runtime. Does not establish a general-language bound, historical-weight recovery, full-network training, novel-task transfer, online-bank stability or end-to-end training acceleration.",
+  "context_tokens": 128,
+  "corpus": {
+    "acquisition": "Use the previously acquired exact file. No new network fetch. Decode exact bytes as strict UTF-8 without newline normalization.",
+    "bytes": 1115394,
+    "github_blob_sha": "7dcb3a2d4cc3b48b6283dd46870bfeb78f88aac9",
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "source": "https://github.com/karpathy/char-rnn/blob/master/data/tinyshakespeare/input.txt"
+  },
+  "distribution": {
+    "duplicates": "Retain repeated positions and contexts. No de-duplication, prior-panel exclusion, support-based selection, replacement or stopping on a hit.",
+    "eligible_positions": "Every label index t from 128 through N-1 inclusive, where N is the complete token count. Each has probability 1/(N-128).",
+    "input": "The preceding 128 token IDs, T[t-128:t]. Batch 1, attention mask all ones, no KV cache, fixed eager CPU/F32 model.",
+    "name": "uniform-fixed-corpus-token-position",
+    "sampler": "Exactly 5092 calls to secrets.randbelow(N-128), adding 128, under the standard independent uniform sampler assumption. Sampling with replacement; the entire ordered list is fsynced before loading the model.",
+    "scope": "This is a finite, named corpus distribution. Overlapping text windows are allowed because the positions themselves are sampled independently with replacement. No claim for another corpus or a general-language distribution.",
+    "target": "The corpus token T[t].",
+    "tokenization": "Tokenize the entire exact corpus with pinned tokenizer.json and tokenizers 0.22.2, add_special_tokens=False. No window-level retokenization."
+  },
+  "execution": {
+    "backend": "previously qualified local CPU fallback after retained Colab/Kaggle failures",
+    "cpu_quota_percent": 200,
+    "host": "rog",
+    "input_tokens": 651776,
+    "launches": 1,
+    "max_field_apply_calls": 5092,
+    "max_head_calls": 5092,
+    "max_model_observations": 5092,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "promotion": "None. Read-only model and field. Root must publish the final source manifest and verify the GitHub ref before authorizing the first sample draw.",
+    "soft_stop_seconds": 540,
+    "supervisor_timeout_seconds": 600,
+    "threads": "Use the hash-bound existing runtime profile. Batch size 1 for every draw.",
+    "unique_idempotency_key": "pft-local-field-population-iid-95e8-v1"
+  },
+  "frozen_sha256": {
+    "family": {
+      "cloud_fit_v1/run_v1/FIELD.npz": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+      "field.py": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91",
+      "theory/POPULATION_RISK_V2_INDEPENDENT_REVIEW_ZH.md": "979c3348322b8d277c3044cfd8fd037d68a3769a6b9bea486a6c4adb279831fa",
+      "theory/population_risk_v2/PROOF_ZH.md": "73c6b7b2c28e0ba7561d26e61040b4ac7c8c70278a9cd7b224a6432d071ce749",
+      "theory/population_risk_v2/PROTOCOL.json": "ce3d9dd92b264b00b59e21defb7549206fc9600918297938fb785818cfb51aef",
+      "theory/population_risk_v2/SOURCE_MANIFEST.json": "9bfec6c324ad3e2cb27bda7a0628e872da6080bcb1223f8c9538b9a748473789",
+      "theory/population_risk_v2/check_bound.py": "7fb59956a6a3bf609b843a1ba9c0ebcd85aaf5eab921cdc6723b03ee87782971",
+      "theory/population_risk_v2/run_v1/RESULTS.json": "221109191075db1671e51c0667d58e0114007538e9efa271e87d32b2467000b6"
+    },
+    "study": {
+      "fresh64/RUNTIME_PROFILE.json": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76",
+      "fresh64/evidence.py": "fd763c9b1579130461dd55d111d02ef28b9485eb58710b7877a611a16116950d",
+      "fresh64/runtime.py": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618"
+    }
+  },
+  "hypothesis": {
+    "epsilon_nll": "1/100",
+    "eta": "1/20",
+    "exact_design": "20 * 1699**5092 <= 1700**5092, while n=5091 fails. With zero support hits the one-sided fixed-n binomial upper bound is 1-(1/20)**(1/5092), which is at most 1/1700.",
+    "failure_policy": "Retain the draw list, completed prefix, all available returned arrays for the failing draw, failure stage and costs. An incomplete or changed-input run cannot support the confidence statement. No automatic restart or resampling.",
+    "global_effective_f32_logit_increment_upper": 17,
+    "loss": "Exact mathematical negative log softmax probability of the observed F32 logits, with target T[t]. Inactive rows return the parent logits object unchanged, so their loss difference is exactly zero without numerically subtracting two logsumexp values.",
+    "one_sided_confidence_level": 0.95,
+    "positive_hit_policy": "Complete the original ordered draws, retain every hit and all losses, report the registered zero-hit gate as failed. Do not fit a new bank or replace the sample.",
+    "risk_consequence": "Conditional on the reviewed v2 arithmetic/model assumptions, both E[(NLL_candidate-NLL_parent)_+] and E[abs(NLL_candidate-NLL_parent)] are at most 0.01 on this fixed distribution, at one-sided 95% confidence if the registered gate passes.",
+    "support_event": "At least one frozen cell is active under field.py coordinates on the runtime hidden vector. Count a hit even if the rounded output logits happen to be unchanged.",
+    "support_probability_threshold": "1/1700"
+  },
+  "purpose": "One fixed-n independent support-risk observation for the already fitted local field, on a defined finite corpus distribution.",
+  "recording": {
+    "cost": "Report preparation, model loading, model observations, field application, loop, entry wall/CPU and peak RSS. Include failed partial work. No speed comparison is inferred.",
+    "failed_attempt": "FAILED_ATTEMPT.json and, when available, FAILED_ATTEMPT.npz preserve returned arrays before an exception. Outputs never returned by a failing frozen model API are unavailable and not reconstructed.",
+    "hidden": "HIDDEN.partial.npy during execution; verified compressed OBSERVATIONS.npz on finalization. The run-owned partial file is removed only after exact uint32 hidden readback.",
+    "result": "RESULTS.json contains exact input identities, status, counters, sampled geometry, alias/word comparisons, source/model/field invariance and conditional confidence gate.",
+    "rows": "ROWS.jsonl, one completed draw per row; flush each row and fsync at 128-draw boundaries",
+    "samples": "SAMPLES.json, full ordered position list plus population/token identities before model loading"
+  },
+  "runtime_assumptions": [
+    "The reviewed population_risk_v2 RESULTS and independent proof review are fixed and hash-bound. All their stated arithmetic assumptions apply, including nearest standard F64/F32 operations, valid finite parent hidden/logits and the head norm bound.",
+    "The parent model produces well-defined finite outputs on the finite distribution. This experiment checks every sampled output but does not enumerate every population element or prove that assumption universally.",
+    "The sampler provides independent uniform draws, conditional on the frozen field, runtime, corpus and distribution. Sampling integrity is assumed; a sample histogram is not a proof of independence.",
+    "No model or field fit, parameter write, autograd step, candidate selection or sampling-law change occurs in this run."
+  ],
+  "sample_size": 5092,
+  "schema": "pft.local-field.finite-corpus-iid-protocol.v1"
+}

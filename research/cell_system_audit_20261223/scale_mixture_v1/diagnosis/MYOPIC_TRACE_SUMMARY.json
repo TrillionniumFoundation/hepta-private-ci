@@ -1,0 +1,294 @@
+{
+  "status": "COMPLETED_TRACE_ONLY_DIAGNOSTIC",
+  "trace": {
+    "bytes": 454933,
+    "sha256": "a91ee8a8e7c2f2f2c8ed25705e22e55f176c2d428119bb1ca9fc35d1c20d2db1"
+  },
+  "details": {
+    "path": "MYOPIC_TRACE_DIAGNOSIS.json",
+    "bytes": 75325,
+    "sha256": "76c48e896ca4a3c56a8e5f098eb65f26c59a9455b2415501e8b35842fc905d2e"
+  },
+  "observer_executions": 0,
+  "changed_actions": 0,
+  "new_D_runs": 0,
+  "training_runs": 0,
+  "native_MEM_calls": 0,
+  "component_order": [
+    "first_numeric_loss",
+    "latest_numeric_loss",
+    "first_validity_loss",
+    "latest_validity_loss",
+    "projected_call_penalty"
+  ],
+  "models": [
+    {
+      "model": "uniform/nominal",
+      "objective_margin": 0.03947016667807484,
+      "objective_risk": 0.05317930267192391,
+      "delta_components": [
+        -0.0011902138008736372,
+        -0.002136131903777521,
+        0.008479817708333143,
+        0.008479817708333143,
+        7.584628183394688e-05
+      ],
+      "objective_delta": 0.013709135993849486,
+      "memory_delta": 0.013633289712015538,
+      "first_share_of_memory_delta": 0.534691483966258,
+      "projected_call_difference": 233,
+      "first_wrong_steps_margin_risk": [
+        1484,
+        1509
+      ],
+      "latest_wrong_steps_margin_risk": [
+        1197,
+        1601
+      ],
+      "first_max_duration_margin_risk": [
+        152,
+        85
+      ],
+      "risk_first_bouts": 91,
+      "risk_first_onsets_HOLD_to_RESET": 17,
+      "matching_WRITE_first_still_wrong_steps": 144,
+      "seed_deltas": [
+        [
+          2026122305,
+          0.015023769989299279
+        ],
+        [
+          2026122306,
+          0.012394501998399693
+        ]
+      ],
+      "family_deltas": [
+        [
+          "hold_suffix_iid",
+          0.0
+        ],
+        [
+          "hold_suffix_shared",
+          0.0
+        ],
+        [
+          "mixed_iid",
+          -0.0004691826179623604
+        ],
+        [
+          "mixed_shared",
+          0.0005921898409724236
+        ],
+        [
+          "noise_shift_iid",
+          0.039474186138249934
+        ],
+        [
+          "noise_shift_shared",
+          0.04265762260183692
+        ]
+      ]
+    },
+    {
+      "model": "gaussian/nominal",
+      "objective_margin": 0.009478978467329096,
+      "objective_risk": 0.011200912812879925,
+      "delta_components": [
+        0.0011653219815343583,
+        0.0002476929531743129,
+        0.00022786458333333252,
+        0.00022786458333333252,
+        -0.00014680975582450663
+      ],
+      "objective_delta": 0.0017219343455508352,
+      "memory_delta": 0.0018687441013753414,
+      "first_share_of_memory_delta": 0.7455202474444447,
+      "projected_call_difference": -451,
+      "first_wrong_steps_margin_risk": [
+        223,
+        288
+      ],
+      "latest_wrong_steps_margin_risk": [
+        88,
+        745
+      ],
+      "first_max_duration_margin_risk": [
+        23,
+        72
+      ],
+      "risk_first_bouts": 22,
+      "risk_first_onsets_HOLD_to_RESET": 19,
+      "matching_WRITE_first_still_wrong_steps": 73,
+      "seed_deltas": [
+        [
+          2026122305,
+          0.0023842034861445427
+        ],
+        [
+          2026122306,
+          0.0010596652049571274
+        ]
+      ],
+      "family_deltas": [
+        [
+          "hold_suffix_iid",
+          0.0
+        ],
+        [
+          "hold_suffix_shared",
+          0.0
+        ],
+        [
+          "mixed_iid",
+          8.940696716308594e-08
+        ],
+        [
+          "mixed_shared",
+          8.940696716308594e-08
+        ],
+        [
+          "noise_shift_iid",
+          0.004136657225899398
+        ],
+        [
+          "noise_shift_shared",
+          0.006194770033471286
+        ]
+      ]
+    },
+    {
+      "model": "uniform/scale-mixture",
+      "objective_margin": 0.007871011803702763,
+      "objective_risk": 0.01880307292643309,
+      "delta_components": [
+        0.005704775153814465,
+        0.0011807364372846975,
+        0.0020507812499999966,
+        0.0020507812499999966,
+        -5.501296836882795e-05
+      ],
+      "objective_delta": 0.010932061122730374,
+      "memory_delta": 0.010987074091099204,
+      "first_share_of_memory_delta": 0.7058800495481645,
+      "projected_call_difference": -169,
+      "first_wrong_steps_margin_risk": [
+        124,
+        745
+      ],
+      "latest_wrong_steps_margin_risk": [
+        71,
+        928
+      ],
+      "first_max_duration_margin_risk": [
+        25,
+        72
+      ],
+      "risk_first_bouts": 47,
+      "risk_first_onsets_HOLD_to_RESET": 41,
+      "matching_WRITE_first_still_wrong_steps": 162,
+      "seed_deltas": [
+        [
+          2026122305,
+          0.009194446417192617
+        ],
+        [
+          2026122306,
+          0.012669675828268131
+        ]
+      ],
+      "family_deltas": [
+        [
+          "hold_suffix_iid",
+          0.0
+        ],
+        [
+          "hold_suffix_shared",
+          0.0
+        ],
+        [
+          "mixed_iid",
+          -0.0004691826179623604
+        ],
+        [
+          "mixed_shared",
+          0.0005921898409724236
+        ],
+        [
+          "noise_shift_iid",
+          0.021502327197231354
+        ],
+        [
+          "noise_shift_shared",
+          0.04396703231614083
+        ]
+      ]
+    },
+    {
+      "model": "gaussian/scale-mixture",
+      "objective_margin": 0.00862873406537498,
+      "objective_risk": 0.014904264597377401,
+      "delta_components": [
+        0.004540542028068234,
+        0.0005588816440043323,
+        0.0006347656249999977,
+        0.0006347656249999977,
+        -9.342439007014106e-05
+      ],
+      "objective_delta": 0.0062755305320024496,
+      "memory_delta": 0.006368954922072588,
+      "first_share_of_memory_delta": 0.8125834954699415,
+      "projected_call_difference": -287,
+      "first_wrong_steps_margin_risk": [
+        137,
+        542
+      ],
+      "latest_wrong_steps_margin_risk": [
+        77,
+        828
+      ],
+      "first_max_duration_margin_risk": [
+        18,
+        72
+      ],
+      "risk_first_bouts": 31,
+      "risk_first_onsets_HOLD_to_RESET": 24,
+      "matching_WRITE_first_still_wrong_steps": 134,
+      "seed_deltas": [
+        [
+          2026122305,
+          0.007132640946656467
+        ],
+        [
+          2026122306,
+          0.005418420117348432
+        ]
+      ],
+      "family_deltas": [
+        [
+          "hold_suffix_iid",
+          0.0
+        ],
+        [
+          "hold_suffix_shared",
+          0.0
+        ],
+        [
+          "mixed_iid",
+          8.940696716308594e-08
+        ],
+        [
+          "mixed_shared",
+          8.940696716308594e-08
+        ],
+        [
+          "noise_shift_iid",
+          0.019938355847261845
+        ],
+        [
+          "noise_shift_shared",
+          0.01771464853081852
+        ]
+      ]
+    }
+  ]
+}

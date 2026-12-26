@@ -1,0 +1,70 @@
+{
+  "account_omitted_for_standard_readiness_selection": true,
+  "normal_execute_not_requested": true,
+  "only_plan_requested": true,
+  "request": {
+    "args": [
+      "plan",
+      "--provider",
+      "colab",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "60",
+      "--request-id",
+      "wsp601614-jointqb-inner-colab-20261220-v1",
+      "--source",
+      "/home/qian-qi/.local/state/hepta-research/wsp601614-jointqb-inner-colab-20261220-v1/colab_entry.py",
+      "--artifact",
+      "JOINT_EXECUTION_CLAIM.json",
+      "--artifact",
+      "JOINT_BUILD_SPEC.json",
+      "--artifact",
+      "JOINT_BASELINE_RATIONAL_TANGENTS.json.gz",
+      "--artifact",
+      "JOINT_SOLVER_RESULT.json",
+      "--artifact",
+      "JOINT_SOLVER_ENDPOINT_F64LE.bin",
+      "--artifact",
+      "JOINT_EXACT_POSTERIOR.json.gz",
+      "--artifact",
+      "PROPOSAL_F32.safetensors",
+      "--artifact",
+      "JOINT_RESULT.json",
+      "--private-input-manifest",
+      "/home/qian-qi/.local/state/hepta-research/wsp601614-jointqb-inner-colab-20261220-v1/PRIVATE_INPUT_MANIFEST.json",
+      "--colab-private-inputs-v1",
+      "--json"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/.local/state/hepta-research/wsp601614-jointqb-inner-colab-20261220-v1/inputs15",
+    "env": {
+      "TMPDIR": "/home/qian-qi/.local/state/hepta-research/wsp601614-jointqb-inner-colab-20261220-v1/temporary"
+    },
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "host": "rog",
+    "idempotency_key": "wsp601614-jointqb-colab-plan-controller-20261220-v1",
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "scientific_calls": 0,
+  "source_pins": {
+    "entry": {
+      "bytes": 482,
+      "sha256": "0f2ac0caaa28a92fb214385c03a97a1293fa78b4e6a2bf5fac329e4f544e02c5"
+    },
+    "manifest": {
+      "bytes": 4425,
+      "sha256": "936a61cb0ddcb88b023da279c03d02dc739ec7889fa76363a039ff7b3e83fecc"
+    },
+    "scientific_protocol": {
+      "bytes": 6660,
+      "sha256": "8d5eca2894f7166c4ac20080f1f575ac0d37b4e74d4aedba44ebd20ce82b324d"
+    },
+    "wrapper": {
+      "bytes": 468,
+      "sha256": "0bef35e8979494b225d2524eb262d3768e8377b33eea10d20bce80c996eedefe"
+    }
+  }
+}

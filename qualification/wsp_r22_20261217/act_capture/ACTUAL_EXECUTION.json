@@ -1,0 +1,68 @@
+{
+  "schema": "wsp.r22.act.capture-execution.v1",
+  "idempotency_key": "wsp-r22-act-capture4-ef7f2d66edc9-v1",
+  "job_id": "1a28317964a-774e-10df",
+  "request_digest": "eaa39fa78e0b38441cc41117d30d8aba8eb4b4bf1f4bdb63dd48a1b11c5b4e2b",
+  "launch_state": "launched",
+  "reused": false,
+  "public_capture_source_sha256": "fa6513323e9d2101f2cad5952280b2a6ce9e73e25d3abcfc08aad4c4ea17bba8",
+  "protocol_sha256": "b5752b7e4639c5ab6fd120f83a8085d4ada1b5f3bdfd9ca3a7f94b753b2cc141",
+  "source_closure_receipt_sha256": "efda151d64e709060f29f51783f2ed7fc6ca8c5f30d9e92dc4b21af06ac64b64",
+  "request_payload_serialization_sha256": "c3e037660552b09e10cc76bf24779fa98f5892f1d0176e016daf655feecb6aa3",
+  "request_payload_serialization": "UTF-8 JSON.stringify(exact process request), private payload retained; digest is separate from runtime request_digest",
+  "resources": {
+    "memory_max_bytes": 4294967296,
+    "live_memavailable_min_bytes": 4294967296,
+    "cpu_quota_percent": 200,
+    "nice": 15,
+    "timeout_seconds": 300
+  },
+  "formal_terminal": {
+    "at_unix_ms": 1797495708001,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a28317964a-774e-10df",
+    "launch_nonce": "cf63e8d769596ac4822704ae14cdbdba",
+    "log_bytes": {
+      "stderr": {
+        "seen": 110,
+        "stored": 110
+      },
+      "stdout": {
+        "seen": 1045,
+        "stored": 1045
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"event\": \"start\", \"mem_available\": 10964201472}\n{\"base_id\": \"24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7\", \"event\": \"verified_loaded\", \"seconds\": 7.820830516982824}\n{\"attempts\": 1, \"event\": \"forward_started\", \"index\": 0}\n{\"event\": \"row_accepted\", \"exact_old_feature_parity\": true, \"index\": 0}\n{\"attempts\": 2, \"event\": \"forward_started\", \"index\": 1}\n{\"event\": \"row_accepted\", \"exact_old_feature_parity\": true, \"index\": 1}\n{\"attempts\": 3, \"event\": \"forward_started\", \"index\": 2}\n{\"event\": \"row_accepted\", \"exact_old_feature_parity\": true, \"index\": 2}\n{\"attempts\": 4, \"event\": \"forward_started\", \"index\": 3}\n{\"event\": \"row_accepted\", \"exact_old_feature_parity\": true, \"index\": 3}\n{\"accepted\": true, \"attempted_forwards\": 4, \"error\": null, \"event\": \"terminal\", \"forwards\": 4, \"peak_rss\": 2791178240, \"receipt_sha256\": \"4b6cfbbe6d53cb444875c9d0d09e22315a16d45446a9d62e5b542bbc6bb5ee68\", \"seconds\": 15.194861553842202, \"snapshot_sha256\": \"5e33dafd52c752865bfbee8c49cf90da2f6d3f9a9e907a959dfe8f1d03e53ce3\", \"status\": \"SUCCEEDED\"}\n",
+  "stderr": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\n",
+  "result": {
+    "bytes": 9781,
+    "sha256": "4b6cfbbe6d53cb444875c9d0d09e22315a16d45446a9d62e5b542bbc6bb5ee68"
+  },
+  "snapshot": {
+    "bytes": 747600,
+    "sha256": "5e33dafd52c752865bfbee8c49cf90da2f6d3f9a9e907a959dfe8f1d03e53ce3"
+  },
+  "new_training_or_quality_evaluation": false
+}

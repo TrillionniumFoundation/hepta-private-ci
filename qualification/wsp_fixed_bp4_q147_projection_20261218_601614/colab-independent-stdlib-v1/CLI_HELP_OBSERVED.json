@@ -1,0 +1,43 @@
+{
+  "bytes": 4052,
+  "path": "/tmp/wsp601614-q147-colab-cli-help-v1/HELP.json",
+  "read_only": true,
+  "rows": [
+    {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "--help"
+      ],
+      "exit_code": 0,
+      "name": "root",
+      "stderr": "",
+      "stdout": "usage: bootstrap_fixed.py [-h] [--version]\n                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect} ...\n\nSix-account router with a separate signed completed-target adoption route.\nEligibility uses current provider observations, not historical job rows.\nExplicit inspection can still reconcile the original request without replay.\n\npositional arguments:\n  {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect}\n    execute\n    inspect\n    collect\n    adoption-intent     Export the frozen intent for the current Mac to sign\n    authorize-adoption  Verify the transported Mac signature and freeze the\n                        provider plan\n    batch-plan          Freeze independent task sources and spread across\n                        ready account slots; no cloud dispatch\n    batch-execute       Parallel execute of the same frozen independent\n                        children; no account rotation\n    batch-inspect       Parallel inspect of the same frozen independent\n                        children; no account rotation\n    batch-collect       Parallel collect of the same frozen independent\n                        children; no account rotation\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n\nAdoption order: plan (REQUIRED) -> adoption-intent -> Mac hepta-kaggle-\nauthorize -> ROG import-authorization -> authorize-adoption (VERIFIED) ->\nexecute -> inspect/collect. One registered CPU target permits one new frozen\nrequest permanently.\n",
+      "wall_seconds": 0.08677470218390226
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "plan",
+        "--help"
+      ],
+      "exit_code": 0,
+      "name": "plan",
+      "stderr": "",
+      "stdout": "usage: bootstrap_fixed.py plan [-h] [--provider {kaggle,colab}]\n                               [--account ACCOUNT] [--accelerator {T4,cpu}]\n                               [--timeout TIMEOUT] [--json]\n                               --request-id REQUEST_ID --source SOURCE\n                               [--artifact ARTIFACT] [--internet]\n                               [--dataset-source DATASET_SOURCE]\n                               [--kernel-source KERNEL_SOURCE]\n                               [--model-source MODEL_SOURCE]\n                               [--competition-source COMPETITION_SOURCE]\n                               [--private-input-manifest PRIVATE_INPUT_MANIFEST]\n\noptions:\n  -h, --help            show this help message and exit\n  --provider {kaggle,colab}\n  --account ACCOUNT\n  --accelerator {T4,cpu}\n  --timeout TIMEOUT\n  --json                JSON is always emitted\n  --request-id REQUEST_ID\n  --source SOURCE\n  --artifact ARTIFACT\n  --internet            Explicitly allow network access for this frozen Kaggle\n                        task\n  --dataset-source DATASET_SOURCE\n  --kernel-source KERNEL_SOURCE\n  --model-source MODEL_SOURCE\n  --competition-source COMPETITION_SOURCE\n  --private-input-manifest PRIVATE_INPUT_MANIFEST\n                        Complete task-owned private dataset declaration\n",
+      "wall_seconds": 0.08176103606820107
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "execute",
+        "--help"
+      ],
+      "exit_code": 0,
+      "name": "execute",
+      "stderr": "",
+      "stdout": "usage: bootstrap_fixed.py execute [-h] --request-id REQUEST_ID\n\noptions:\n  -h, --help            show this help message and exit\n  --request-id REQUEST_ID\n",
+      "wall_seconds": 0.08417575201019645
+    }
+  ],
+  "sha256": "61683d61d2a64236e121bd1be69b38d8ac1f788f4d347007066edc5d37347169"
+}

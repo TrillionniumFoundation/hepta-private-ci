@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.artifact-packaging-failure-observation.v1",
+  "stage": "copy_geometry_original_members",
+  "original_tool_result": {
+    "chunk_id": "496c01",
+    "wall_time_seconds": 0.012690757,
+    "exit_code": 1,
+    "original_token_count": 162,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/wsp601614-hcsn-geometry-20261220-v1/inputs/original_contract.json'\n"
+  },
+  "reason": "PACKAGE_MANIFEST entries under inputs/ and source_provenance/ are original ZIP members rather than loose files in the source root.",
+  "partial_verified_prefix_preserved": true,
+  "scientific_executions": 0,
+  "ordinary_recovery": "Read the existing complete original ZIP and copy only missing members after exact per-member manifest verification; retain existing matching copies."
+}

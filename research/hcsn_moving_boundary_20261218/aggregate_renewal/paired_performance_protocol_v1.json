@@ -1,0 +1,530 @@
+{
+  "schema": "hepta.hcsn.aggregate-paired-performance.v1",
+  "status": "protocol_frozen_timing_not_started",
+  "scope": "Same-host CPU FP64 comparison of current old/new uncorrected fixed-window APIs. No cusp, Torch/GPU or full-network training benchmark.",
+  "required_qualification_results": [
+    {
+      "path": "aggregate_renewal/results/forward_v1/summary.json",
+      "sha256": "3d4d9e45936cfe35d00dd80196028b662dd443fa11113caebe571cc795c73fa0",
+      "source_commit": "c1d20fefa03021106b3e5ecd90c9c148e00dd22e",
+      "required_passed": true,
+      "required_source_unchanged": true
+    },
+    {
+      "path": "aggregate_renewal/results/vjp_v1/summary.json",
+      "sha256": "ebcb7ecf3b61a94397c49e9cd115afb912650605cd24a17d8c62e3eab7e935d3",
+      "source_commit": "b36744266795e7a258275f5f9b17cca365d717a1",
+      "required_passed": true,
+      "required_source_unchanged": true
+    }
+  ],
+  "scientific_source_sha256": {
+    "aggregate_renewal/__init__.py": "1b69b65948bd633f34e42ccbb952d6717ad64638e4b1ef25262b6b4f4f2feacb",
+    "aggregate_renewal/forward.py": "497028382e2e3e868ee9e7e5274ec90aefaba05cae581fa360f299ef5aeb6056",
+    "aggregate_renewal/manual.py": "d0590fa51f4969b7223acc92cf2e859a06f1ae5919171f2be90f41e6f1f8c81a",
+    "renewal_vjp/manual.py": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d",
+    "renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f"
+  },
+  "requires_runner_publication_before_timing": true,
+  "inputs": {
+    "macro_times": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "macro_boundary": [
+      0.12,
+      0.135,
+      0.15,
+      0.145,
+      0.135,
+      0.12,
+      0.1,
+      0.11,
+      0.12
+    ],
+    "intervals": [
+      8,
+      32,
+      128
+    ],
+    "nodes": 256,
+    "cutoff": 4.0,
+    "refractory": 0.2,
+    "initial_margin": 0.18,
+    "reset_margin": 0.12,
+    "drift": 0.02,
+    "sigma": 0.3,
+    "mass_tolerance": 1e-08,
+    "array_budget_bytes": 67108864,
+    "interpolation": "Same piecewise-linear macro path on each canonical uniform grid; all macro knots align."
+  },
+  "objective": {
+    "count_coefficient": 0.37,
+    "trapezoid_weights": "tau[0]=diff(times)[0]/2; tau[-1]=diff(times)[-1]/2; tau[1:-1]=(diff(times)[:-1]+diff(times)[1:])/2. Use actual canonical-time differences.",
+    "signed_intensity_weights": "u=tau*(cos(2*pi*times/T)-0.3*sin(4*pi*times/T))",
+    "effective_upstream": "v=u+0.37*tau; construct once outside timers; give the same vector to both VJPs, with new count_upstream=0.0."
+  },
+  "calls": {
+    "old_forward": "renewal_vjp.manual.evaluate(old_profile,boundary,x0,xr,mu,sigma)",
+    "new_forward": "aggregate_renewal.forward.evaluate(new_profile,boundary,x0,xr,mu,sigma)",
+    "old_vjp": "old_tape.vjp(v)",
+    "new_vjp": "aggregate_renewal.manual.vjp(new_tape,v,count_upstream=0.0)"
+  },
+  "preflight": {
+    "forward_atol": 2e-12,
+    "forward_rtol": 2e-12,
+    "gradient_atol": 1e-10,
+    "gradient_rtol": 1e-10,
+    "required_quantities": [
+      "complete intensity",
+      "original trapezoid count",
+      "mixed objective",
+      "all boundary/margin/drift/diffusion gradients"
+    ],
+    "both_profile_budgets_and_guard_sets_unchanged": true,
+    "failed_point_policy": "Retain failure and make its timing ineligible. Do not relax tolerances, budgets or guards, change the point, or silently omit it."
+  },
+  "setup": {
+    "common_grid": "Record one cold common quadrature-grid construction separately in a fresh process. Then both profiles use the same warm grid cache.",
+    "profile_construction": "Record each profile construction separately; alternate old-first/new-first across the ordered N list. Single construction observations are descriptive only.",
+    "backward_tapes": "Build and validate both tapes outside backward-only timing; record that setup separately.",
+    "warmup_order_per_block": [
+      "old",
+      "new",
+      "new",
+      "old"
+    ],
+    "warmup_durations_retained_but_excluded": true
+  },
+  "timing": {
+    "primary_metric": "forward_plus_vjp",
+    "secondary_metrics": [
+      "forward",
+      "manual_vjp"
+    ],
+    "pairs_per_case_metric": 8,
+    "seed": 20261218,
+    "blocks": [
+      {
+        "intervals": 32,
+        "metric": "forward",
+        "pair_orders": [
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ]
+        ]
+      },
+      {
+        "intervals": 8,
+        "metric": "manual_vjp",
+        "pair_orders": [
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ]
+        ]
+      },
+      {
+        "intervals": 128,
+        "metric": "manual_vjp",
+        "pair_orders": [
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ]
+        ]
+      },
+      {
+        "intervals": 32,
+        "metric": "forward_plus_vjp",
+        "pair_orders": [
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ]
+        ]
+      },
+      {
+        "intervals": 8,
+        "metric": "forward_plus_vjp",
+        "pair_orders": [
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ]
+        ]
+      },
+      {
+        "intervals": 32,
+        "metric": "manual_vjp",
+        "pair_orders": [
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ]
+        ]
+      },
+      {
+        "intervals": 128,
+        "metric": "forward_plus_vjp",
+        "pair_orders": [
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ]
+        ]
+      },
+      {
+        "intervals": 8,
+        "metric": "forward",
+        "pair_orders": [
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ]
+        ]
+      },
+      {
+        "intervals": 128,
+        "metric": "forward",
+        "pair_orders": [
+          [
+            "new",
+            "old"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "old",
+            "new"
+          ],
+          [
+            "new",
+            "old"
+          ],
+          [
+            "old",
+            "new"
+          ]
+        ]
+      }
+    ],
+    "clock": "perf_counter_ns",
+    "pair_semantics": "GC collection before each pair; execute both arms in the stored order; compare returned outputs and release objects after the pair outside timed regions. Keep normal reference-count behavior.",
+    "forward_plus_vjp": "Every arm constructs a fresh tape and returns that tape plus a fully materialized manual-gradient result. Profile setup stays outside.",
+    "manual_vjp": "Use accepted prebuilt tapes; old cohort replay/save remains inside the timed call, new history was already paid by its forward.",
+    "raw_retention": "Every arm duration, pair order, warmup duration, failed pair and output-consistency check. No retries, deletion of slow samples or time-based pass gate.",
+    "wall_budget_seconds": 300,
+    "wall_budget_policy": "Stop only between complete pairs, retain partial evidence and mark incomplete blocks. Do not claim complete-block speedups from missing pairs."
+  },
+  "environment": {
+    "threads": 1,
+    "set_before_numpy_import": [
+      "OPENBLAS_NUM_THREADS=1",
+      "OMP_NUM_THREADS=1",
+      "MKL_NUM_THREADS=1"
+    ],
+    "runtime_threadpool_limit": 1,
+    "record": [
+      "Python/NumPy/SciPy/BLAS versions",
+      "effective BLAS thread count",
+      "logical CPU and affinity count",
+      "platform",
+      "load averages before and after each block",
+      "selected thread settings",
+      "source hashes before and after",
+      "elapsed wall time"
+    ],
+    "team_jobs": "Coordinate no other team scientific jobs while timing; do not claim exclusive host ownership.",
+    "privacy": "No credentials, account names or full environment dump."
+  },
+  "statistics": {
+    "per_case_metric": [
+      "all raw durations",
+      "median old time",
+      "median new time",
+      "median paired old/new ratio",
+      "paired ratio range and interquartile range",
+      "old-first/new-first strata"
+    ],
+    "quantiles": "Linear interpolation (NumPy quantile method=linear).",
+    "cross_case_pooling": false,
+    "negative_results_retained": true,
+    "interpretation": "A single shared-host experiment is descriptive, not a population confidence claim or training-speed theorem."
+  },
+  "memory": {
+    "report_separately": [
+      "old/new retained forward-tape named-array bytes including profile arrays, deduplicated within each arm",
+      "old saved_mass_bytes allocated during each replay",
+      "new saved_density_bytes retained from forward",
+      "old/new estimated_array_bytes"
+    ],
+    "rss": "Not measured in this panel. These fields have different lifetimes and are not peak process RSS.",
+    "no_cross_metric_memory_ratio_as_rss": true
+  },
+  "api_work_difference": "Old forward retains original cohort tables/diagnostics; new forward retains aggregate history and different local guards. This compares existing accepted APIs at equal J/count/gradient quality, not identical auxiliary work.",
+  "retention": {
+    "fresh_atomic_output_directory": true,
+    "immutable_pair_records": true,
+    "partial_summary": true,
+    "post_run_hash_errors_must_leave_failed_summary": true,
+    "source_change_or_missing_provenance_invalidates_performance_claim": true
+  },
+  "timing_runs_completed": 0,
+  "excluded": [
+    "cusp-corrected values or derivatives",
+    "BP replacement",
+    "full multimodal/encoder training",
+    "cross-window streaming",
+    "GPU or neuromorphic energy",
+    "cross-host speed ratios",
+    "unmeasured RSS savings"
+  ]
+}

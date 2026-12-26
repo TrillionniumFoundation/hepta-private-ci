@@ -1,0 +1,96 @@
+{
+  "schema": "hcsn.terminal-square.independent-static-review.v1",
+  "status": "ready_for_declared_freeze_after_static_corrections",
+  "reviewer": "repo_audit",
+  "identities": [
+    {
+      "file": "README_ZH.md",
+      "bytes": 3584,
+      "sha256": "4188a205832fbcc2dc82d8134cf214e67c099733e484a23132cea4642dbf17df",
+      "matches_static_manifest": true
+    },
+    {
+      "file": "log_chart.py",
+      "bytes": 6857,
+      "sha256": "fe063d7de888080de211a63a7e31e001482233b89c6ff52294ce0975450d081a",
+      "matches_static_manifest": true
+    },
+    {
+      "file": "multilayer_edit.py",
+      "bytes": 10624,
+      "sha256": "ecf03629d59eb62efe256c3e5ec9f84434a3e3e2e53d17b6aabafae49ed97d97",
+      "matches_static_manifest": true
+    },
+    {
+      "file": "original_multilayer_protocol.json",
+      "bytes": 11925,
+      "sha256": "3961c19924c7ba646c8c452703754e4b62a8d004834a8159ac05bbe30f965d80",
+      "matches_static_manifest": true
+    },
+    {
+      "file": "protocol.json",
+      "bytes": 4617,
+      "sha256": "e3f503e751453884b03d77331961383438851278fded504776116f2154875b4b",
+      "matches_static_manifest": true
+    },
+    {
+      "file": "qualify_terminal_square.py",
+      "bytes": 16546,
+      "sha256": "57da3510df763d6bf96e8d8d527afa768e8d25c0a1e17157a9c6df86041c1aa9",
+      "matches_static_manifest": true
+    },
+    {
+      "file": "run_once.py",
+      "bytes": 3648,
+      "sha256": "4137a0762d3113fd1ee71787c2dc1d7ef8f2bce18c10317bea06b1f1e7e0c963",
+      "matches_static_manifest": true
+    },
+    {
+      "file": "terminal_square.py",
+      "bytes": 6165,
+      "sha256": "4a5ec4ca35ff132db951c6f79143b4a42ea41ce56ea841a3409ba959cde51841",
+      "matches_static_manifest": true
+    },
+    {
+      "file": "STATIC_PREPARATION.json",
+      "bytes": 2303,
+      "sha256": "2f15cae3840422dfc93574b5f8576971ee59affa01d1259bcf38633f82f6649e"
+    }
+  ],
+  "scientific_calls_by_reviewer": 0,
+  "producer_module_imports_by_reviewer": 0,
+  "raw_scientific_results_reviewed": false,
+  "expected_qualification_counts": {
+    "successful_solver_calls": 7,
+    "rejected_solver_calls": 5,
+    "guard_calls": 7,
+    "baseline_forward_calls": 21,
+    "path_forward_calls": 63,
+    "total_forward_calls": 84
+  },
+  "static_findings_resolved": [
+    "Stable two-branch positive-ridge gain; nonfinite and positive-product underflow explicitly rejected.",
+    "Unexpected rejection exceptions preserved and final summary retained.",
+    "All four SVD factors, pre-call solve inputs and rejection inputs/outcomes preserved.",
+    "Controller launch/preexec exceptions recorded without retry; requested threads are not mislabeled as native observations."
+  ],
+  "exact_algebra_references": {
+    "terminal_direction": [
+      "3/2",
+      "3/4"
+    ],
+    "ridge_one_dimensional_denominator": "47/8",
+    "reachable_edit_squared_norm": "7/8",
+    "reachable_target_squared_norm": "315/64",
+    "orthogonal_output_target_squared_norm": "25/8",
+    "protected_input_target_squared_norm": "45/8"
+  },
+  "limitations": [
+    "No science executed by this reviewer.",
+    "Zero-ridge claims refer to the declared TSVD model; no generic near-cutoff rank result.",
+    "No native thread-count or CPU-affinity observation.",
+    "No cross-entropy, held-out quality or speed comparison.",
+    "No claim of arbitrary multilayer or time-varying training."
+  ],
+  "branch_tree_commit_ref_mutations_by_reviewer": false
+}

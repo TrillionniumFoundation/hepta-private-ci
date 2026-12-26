@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.wsp.thinning-alias-proof.v1",
+  "synthetic": true,
+  "input_contract": "24 quotes, backwards >=10 seconds, 230-second common window",
+  "dense_points": 93,
+  "sparse_points": 24,
+  "barrier_relative": "1/10000",
+  "shared_sparse_sha256": "902faf5500a01666ade5565c81302c3b96d8f978bab8b8f4eaed695f19635cc1",
+  "dense_a": {
+    "first_passage": 1,
+    "resets": 3,
+    "last_reset": 1
+  },
+  "dense_b": {
+    "first_passage": -1,
+    "resets": 3,
+    "last_reset": -1
+  },
+  "dense_flat": {
+    "first_passage": 0,
+    "resets": 0,
+    "last_reset": 0
+  },
+  "sparse": {
+    "first_passage": 0,
+    "resets": 0,
+    "last_reset": 0
+  },
+  "balanced_a_b_bayes": {
+    "first_or_last_direction_classification_error": "1/2",
+    "single_probability_squared_error": "1/4"
+  },
+  "scope": "Any fixed mapping of the retained input has the same output on both paths. External dense observations or parameter updates conditioned on them add information and are outside this fixed-input result.",
+  "limits": "No statement that historical events predict future returns or that either synthetic path occurs in the observed market."
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.mem-result.raw-package-execution.v1",
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import sys,json,base64,hashlib,tarfile,gzip,io,stat\\nfrom pathlib import Path,PurePosixPath\\nif not __debug__:raise RuntimeError(\\\"optimization forbidden\\\")\\ne=Path(\\\"/home/alex/work/cell-fcf2-mem-result-evidence-20261223\\\")\\ndef need(v,m):\\n if not v:raise RuntimeError(m)\\ndef sha(p):\\n h=hashlib.sha256()\\n with p.open(\\\"rb\\\") as f:\\n  for b in iter(lambda:f.read(65536),b\\\"\\\"):h.update(b)\\n return h.hexdigest()\\np=json.load(sys.stdin)\\nfor a in p[\\\"archives\\\"]:\\n b=base64.b64decode(a[\\\"base64\\\"],validate=True)\\n need(len(b)==a[\\\"size\\\"] and hashlib.sha256(b).hexdigest()==a[\\\"sha256\\\"],\\\"archive identity\\\")\\n with (e/a[\\\"name\\\"]).open(\\\"xb\\\") as f:f.write(b)\\n target=e/a[\\\"directory\\\"];target.mkdir(exist_ok=False)\\n with tarfile.open(fileobj=io.BytesIO(b),mode=\\\"r:gz\\\") as tar:\\n  members=tar.getmembers();need(len(members)<=64,\\\"member limit\\\")\\n  for item in members:\\n   rel=PurePosixPath(item.name);need(item.isfile() and not rel.is_absolute() and \\\"..\\\" not in rel.parts and item.size<=1048576,\\\"member boundary\\\")\\n   dest=target/str(rel);dest.parent.mkdir(parents=True,exist_ok=True)\\n   with tar.extractfile(item) as src,dest.open(\\\"xb\\\") as out:out.write(src.read())\\nwith (e/\\\"README_RAW_ZH.md\\\").open(\\\"x\\\") as f:f.write(p[\\\"readme\\\"])\\nfinal=json.loads((e/\\\"FINAL_SOURCE_V1/FINAL_SOURCE_MANIFEST.json\\\").read_text())\\nr=Path(\\\"/home/alex/work/cell-fcf2-mem-result-20261223\\\")\\nneed(all(sha(r/f[\\\"path\\\"])==f[\\\"sha256\\\"] for f in final[\\\"files\\\"]),\\\"final source drift\\\")\\nfiles=sorted(x for x in e.rglob(\\\"*\\\") if x.is_file())\\nneed(not any(x.is_symlink() for x in files),\\\"symlink excluded\\\")\\nrows=[dict(path=str(x.relative_to(e)),size=x.stat().st_size,sha256=sha(x),mode=stat.S_IMODE(x.stat().st_mode)) for x in files]\\nm=e/\\\"RAW_MANIFEST_V1.json\\\"\\nwith m.open(\\\"x\\\") as f:json.dump(dict(schema=\\\"hepta.mem-result.raw-manifest.v1\\\",published_head=\\\"c2ca640cd7ddf63952439b3b9cbf8c80852a3ec7\\\",files=rows),f,indent=2,sort_keys=True);f.write(\\\"\\\\n\\\")\\narchive=e/\\\"RAW_EVIDENCE_V1.tar.gz\\\"\\nwith archive.open(\\\"xb\\\") as raw:\\n with gzip.GzipFile(fileobj=raw,mode=\\\"wb\\\",mtime=0,compresslevel=6) as gz:\\n  with tarfile.open(fileobj=gz,mode=\\\"w\\\") as tar:\\n   for path in files+[m]:\\n    info=tarfile.TarInfo(str(path.relative_to(e)));info.size=path.stat().st_size;info.mode=stat.S_IMODE(path.stat().st_mode);info.mtime=0\\n    with path.open(\\\"rb\\\") as src:tar.addfile(info,src)\\nreport=dict(path=str(archive),size=archive.stat().st_size,sha256=sha(archive),manifest_sha256=sha(m),member_count=len(files)+1,total_uncompressed_bytes=sum(x[\\\"size\\\"] for x in rows)+m.stat().st_size)\\nwith (e/\\\"RAW_PACKAGE_V1.json\\\").open(\\\"x\\\") as f:json.dump(report,f,indent=2,sort_keys=True);f.write(\\\"\\\\n\\\")\\nprint(json.dumps(report))\\n\"\n    ],\n    \"created_unix_ms\": 1798025840413,\n    \"cwd\": \"/home/alex/work/cell-fcf2-mem-result-evidence-20261223\",\n    \"env_keys\": [\n      \"PYTHONOPTIMIZE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"pocket4\",\n    \"id\": \"1a2a2b1071d-d253-12a6f\",\n    \"idempotency_key\": \"fcf2-mem-result-raw-pack-v1-20261223\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a2b1071d-d253-12a6f\",\n    \"request_digest\": \"5dd6b91d9ca65f1146ae890b8ce8373b722ca16cae2b3a8b70706eafc9c6c302\",\n    \"request_fingerprint\": 6761795427376717585,\n    \"ssh_target\": \"hepta-pocket4\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a2b1071d-d253-12a6f\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a2b1071d-d253-12a6f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "confirmations": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798025841401,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a2b1071d-d253-12a6f\",\n  \"launch_nonce\": \"191e781153ac6d6f6e9802b55def1f32\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 331,\n      \"stored\": 331\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a2b1071d-d253-12a6f\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2270617468223a20222f686f6d652f616c65782f776f726b2f63656c6c2d666366322d6d656d2d726573756c742d65766964656e63652d32303236313232332f5241575f45564944454e43455f56312e7461722e677a222c202273697a65223a20343839353133382c2022736861323536223a202234353965396330303764373762326233386330613630613865333663343636326366373333656236336362376634353036666432383233386132353336346666222c20226d616e69666573745f736861323536223a202235306364383966313765656364613233653862356138343333613734343435343263353339656265636565613533356533303666383566333265653430306433222c20226d656d6265725f636f756e74223a203139372c2022746f74616c5f756e636f6d707265737365645f6279746573223a2032313037303130317d0a\",\n    \"eof\": true,\n    \"next_offset\": 331,\n    \"offset\": 0,\n    \"size\": 331,\n    \"text\": \"{\\\"path\\\": \\\"/home/alex/work/cell-fcf2-mem-result-evidence-20261223/RAW_EVIDENCE_V1.tar.gz\\\", \\\"size\\\": 4895138, \\\"sha256\\\": \\\"459e9c007d77b2b38c0a60a8e36c4662cf733eb63cb7f4506fd28238a25364ff\\\", \\\"manifest_sha256\\\": \\\"50cd89f17eecda23e8b5a8433a7444542c539ebeceea535e306f85f32ee400d3\\\", \\\"member_count\\\": 197, \\\"total_uncompressed_bytes\\\": 21070101}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/alex/work/cell-fcf2-mem-result-evidence-20261223/RAW_EVIDENCE_V1.tar.gz\",\"sha256\":\"459e9c007d77b2b38c0a60a8e36c4662cf733eb63cb7f4506fd28238a25364ff\",\"size\":4895138,\"version\":\"66306:32295648:4895138:1798025841391699818:1798025841391699818\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "name": "MCP_RECEIPTS_V1.tar.gz",
+      "directory": "MCP_RECEIPTS",
+      "size": 33289,
+      "sha256": "eed41b858a27b13e69dc0bcb21d817f9e205903330c6d672b6bfa04b7b6ecf01"
+    },
+    {
+      "name": "FINAL_SOURCES_V1.tar.gz",
+      "directory": "FINAL_SOURCE_V1",
+      "size": 43654,
+      "sha256": "451d7903cb55526cfde476e9bab58f058890f171c324611765370a8fce0ccd25"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+--- completed_capture/entry.py
++++ exact_readout/entry.py
+@@ -1,11 +1,11 @@
+ #!/usr/bin/env python3
+-"""One bounded three-state capture entry. No dependency install or second child."""
++"""One bounded saved-data exact PAIR analysis entry. No dependency install or second child."""
+ import hashlib,json,os,stat,sys,time,traceback
+ from pathlib import Path
+-PROTOCOL=Path("/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_h_preparation_v1/PROTOCOL_FROZEN.json")
+-PROTOCOL_BYTES=7980
+-PROTOCOL_SHA="69be1597270aeb4b326e8dabb12861d4cf943c9268003513ed98ab69bdfdc8c3"
+-KEY="wsp601614-fixed177-three-state-h-20261220-v1"
++PROTOCOL=Path("/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_exact_readout_preparation_v1/PROTOCOL_FROZEN.json")
++PROTOCOL_BYTES=7299
++PROTOCOL_SHA="0ca92308a254f27361d5fb86978f7462d30b0076ba27477d6aa3917aad10cb34"
++KEY="wsp601614-three-state-exact-readout-20261220-v1"
+ def need(v,m):
+     if not v:raise ValueError(m)
+ def sha(b):return hashlib.sha256(b).hexdigest()
+@@ -32,9 +32,9 @@
+     return {"path":str(Path.cwd()/name),"bytes":len(b),"sha256":sha(b)}
+ def main():
+     start=time.monotonic()
+-    report={"schema":"wsp.fixed177.three-state-h.entry-result.v1","scientific_key":KEY,
++    report={"schema":"wsp.three-state-exact-readout.entry-result.v1","scientific_key":KEY,
+             "scientific_worker_called":False,"scientific_completed":False,
+-            "bridge_admitted":False,"provider_attestation":False,
++            "exact_minimum_verified":False,"provider_attestation":False,
+             "is_independent_watchdog":False,"error":None}
+     try:
+         need(len(sys.argv)==1,"no adaptive numerical arguments")
+@@ -44,8 +44,7 @@
+         need(protocol["scientific_key"]==KEY,"frozen scientific key")
+         need(Path.cwd()/ "scientific"==Path(protocol["scientific_output_root"]),"fixed actual work path")
+         source_root=PROTOCOL.parent/"source"
+-        need(set(protocol["source_pins"])=={"capture_three.py","capture_observer.py",
+-                                          "capture_guard.py","actual_actor.py","value_io.py"},
++        need(set(protocol["source_pins"])=={"analyse_three.py","exact_three.py","exact_guard.py","value_io.py"},
+              "complete source closure")
+         for name,pin in protocol["source_pins"].items():
+             need(Path(pin["path"])==source_root/name,"bound local source path")
+@@ -54,11 +53,12 @@
+         save("ENTRY_BEFORE.json",{"scientific_key":KEY,"protocol_sha256":PROTOCOL_SHA,
+              "source_bytes_checked":True,"scientific_worker_not_yet_called":True})
+         sys.path.insert(0,str(source_root))
+-        from capture_three import run
++        from analyse_three import run
+         report["scientific_worker_called"]=True
+         result=run(protocol)
+-        report["scientific_completed"]=result.get("scientific_completed") is True
+-        report["bridge_admitted"]=result.get("bridge_admitted") is True
++        report["scientific_completed"]=bool(result.get("scientific_completed") is True
++            and result.get("finalization_complete") is True and not result.get("errors") and not result.get("denied_events"))
++        report["exact_minimum_verified"]=bool(report["scientific_completed"] and result.get("exact_three_PAIR_minimum_verified") is True)
+         report["scientific_status"]=result.get("status")
+         rp=Path(protocol["scientific_output_root"])/"RESULT.json"
+         b=rp.read_bytes();report["scientific_result"]={"path":str(rp),"bytes":len(b),"sha256":sha(b)}
+@@ -68,7 +68,7 @@
+     report["entry_process_cpu_total_seconds"]=time.process_time()
+     pin=save("ENTRY_RESULT.json",report)
+     print(json.dumps({"entry_result":pin,"scientific_completed":report["scientific_completed"],
+-                      "bridge_admitted":report["bridge_admitted"]}),flush=True)
++                      "exact_minimum_verified":report["exact_minimum_verified"]}),flush=True)
+     return 0 if report["scientific_completed"] and report["error"] is None else 2
+ if __name__=="__main__":raise SystemExit(main())
+ 

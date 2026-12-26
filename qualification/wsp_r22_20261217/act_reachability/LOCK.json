@@ -1,0 +1,99 @@
+{
+  "schema": "wsp.r22.act.reachability-lock.v1",
+  "purpose": "Budget reachability of the real ACT/ESCALATE two-channel head on four previously used configured-parent training states; no quality or economic evaluation",
+  "baseline": {
+    "configured_parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "captured_parent_ACT_B_zero": true,
+    "source94a_full_forward_performed": false,
+    "private_capture_sha256": "5e33dafd52c752865bfbee8c49cf90da2f6d3f9a9e907a959dfe8f1d03e53ce3",
+    "capture_receipt_sha256": "4b6cfbbe6d53cb444875c9d0d09e22315a16d45446a9d62e5b542bbc6bb5ee68",
+    "public_capture_commit": "b57c2228a68c6ca2159d57811926286393048b03",
+    "old_norm_reference_sha256": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55",
+    "all_rows": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "labels_read_for_analysis": false,
+    "held_out": false
+  },
+  "identity_gates": {
+    "all_27_private_arrays_exact_shape_dtype_sha": true,
+    "parent_first4_sha256": "34626e8002429816a0ed25d62edb1598867660fe81e0cce4092f5d35dedc22d4",
+    "parent_output_sha256": "e24759b2dfe6a7ebe00455aee6d4a81f533ebf517aa8aec2010ad312c343e929",
+    "parent_ACT_full_sha256": "1c6eb4f79ccd9167befead4ee916584039d2a58d9551c4965eb01c815d7baff3",
+    "parent_ACT_and_output_exact_norm_integers_match": true
+  },
+  "budget": {
+    "center": "Full configured-parent merged F32 matrices interpreted as real values",
+    "additional_exact_admission": {
+      "per_layer_squared_denominator": 40000,
+      "global_squared_denominator": 160000
+    },
+    "float64_trainer_boundary_only_not_covered": true,
+    "other_parameters_and_biases_fixed": true,
+    "scorer1_rows": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scorer3_rows": [
+      0
+    ],
+    "ACT_rows": [
+      0,
+      1
+    ],
+    "ACT_columns": "0..63",
+    "source_ACT_fixed_cost_not_imposed_on_all_joint_edits": true
+  },
+  "analyses": [
+    {
+      "id": "fixed_actual_ACT_hidden_exact_real_linear",
+      "hidden": "Bit-exact saved configured-parent ACT hidden",
+      "editable": "ACT 2x64 effective delta; other layers configured parent",
+      "test": "Exact rational margin squared against 2*radius_squared*prefix_hidden_norm_squared; outward sqrt upper endpoints with 80 binary fractional bits",
+      "witness_scope": "Only single-state real effective row-pair boundary reachability; no shared-four-state/fixed-A/serialized-candidate existence claim"
+    },
+    {
+      "id": "fixed_actual_ACT_hidden_conditional_standard_FP32",
+      "hidden": "Same fixed saved ACT hidden",
+      "new_narrow_family": "ACT A is exact captured configured-parent A; only its two B coordinates editable, finite abs<=2; configured-parent scorer factors and all other parameters fixed; same exact full-profile budget gate",
+      "unit_roundoff_bound": "2^-23 covers standard IEEE F32 rounding modes; not reduced precision",
+      "intermediate_operand_bound": "2^40 verified by exact inequalities for this input family",
+      "absolute_per_op_envelope": "2^-83 conservatively covers gradual underflow, result flushing and operand flushing when magnitudes <=2^40",
+      "dot_operation_count_bound": "At most 2*n+8 standard F32/FMA roundings for each n-term dot (+bias)",
+      "rounding_kernel_contract_verified": false,
+      "transcendental_calls_in_this_restricted_subgraph": 0,
+      "physical_result_scope": "Conditional arithmetic statement; not blanket Torch backend certification"
+    },
+    {
+      "id": "joint_three_layer_real_operator_outer_diagnostic",
+      "representation": "Exact cached post-LN z and pooled h; only first four scorer hidden coordinates recomputed by exact-erf GELU definition, other764 cached hidden fixed; all matrices are captured merged-F32 operators interpreted as real",
+      "rank_and_global_coupling_relaxed": true,
+      "radii": "Independent min(sqrt(q_layer/40000),sqrt(sumq/160000)) outer radii; all three layers editable",
+      "gelu_lipschitz": "5/4",
+      "gelu_derivative_lipschitz": "1",
+      "price_pair_bound": "Min of triangle and shared-D pair bound, preserving scorer1*scorer3 cross term",
+      "softmax": "Odds intervals and TV<=tanh(oscillation/4)",
+      "confidence": "top1/gap/clipped entropy; fourth k/255 coordinate fixed with seven true markers",
+      "clip_c": "1e-9",
+      "ACT_hidden_bound": "Min of Frobenius, per-column and weighted-row bounds; final ACT delta*hidden-delta cross term retained",
+      "numerical_execution": "Float64 + math.erfc, no outward rounding for this nonlinear branch",
+      "certification_claim": false
+    }
+  ],
+  "forbidden": [
+    "No encoder/Torch model execution",
+    "No optimizer or fitting",
+    "No checkpoint/candidate write",
+    "No production apply",
+    "No label/quality/NDU metric",
+    "No October/SCAN/T6 reads",
+    "No repeat of prior model experiments",
+    "No treating source94a as captured parent"
+  ],
+  "planned_numeric_operations": "One read-only NumPy/Fraction inspection of the fixed four cached arrays and pinned norm summary; head matrix/GELU/softmax arithmetic is named explicitly, not called absence of all forward arithmetic"
+}

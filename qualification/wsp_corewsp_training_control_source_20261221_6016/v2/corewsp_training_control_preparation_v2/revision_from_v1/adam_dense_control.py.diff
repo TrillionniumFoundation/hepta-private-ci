@@ -1,0 +1,49 @@
+--- v1/adam_dense_control.py
++++ v2/adam_dense_control.py
+@@ -147,6 +147,25 @@
+     add(counts, "backward_completed")
+     return loss, gradients
+ 
++def adam_step(np, layers, gradients, moments, variances, step, counts):
++    """One frozen Adam update; exposed only for independent synthetic qualification."""
++    need(isinstance(step, int) and 1 <= step <= STEPS, "Adam step index")
++    add(counts, "adam_step_kernel_started")
++    c1, c2 = 1.0 - BETA1 ** step, 1.0 - BETA2 ** step
++    for index, pair in enumerate(layers):
++        for which in (0, 1):
++            gradient = gradients[index][which]
++            moments[index][which] = (BETA1 * moments[index][which]
++                                    + (1.0 - BETA1) * gradient)
++            variances[index][which] = (BETA2 * variances[index][which]
++                                      + (1.0 - BETA2) * gradient * gradient)
++            m_hat = moments[index][which] / c1
++            v_hat = variances[index][which] / c2
++            pair[which][...] -= LR * m_hat / (np.sqrt(v_hat) + EPSILON)
++            finite(np, pair[which], "Adam parameter")
++            add(counts, "adam_coordinate_updates", pair[which].size)
++    add(counts, "adam_step_kernel_completed")
++
+ def train_fixed(np, x, labels, initial_layers, counts, check_budget, emit_log):
+     """Exactly 1000 updates or a preserved failure; never choose an earlier point."""
+     need(x.dtype == labels.dtype == np.dtype("float64"), "training dtypes")
+@@ -161,19 +180,7 @@
+         check_budget()
+         add(counts, "optimizer_updates_started")
+         loss, gradients = loss_and_gradient(np, x, labels, layers, counts)
+-        c1, c2 = 1.0 - BETA1 ** step, 1.0 - BETA2 ** step
+-        for index, pair in enumerate(layers):
+-            for which in (0, 1):
+-                gradient = gradients[index][which]
+-                moments[index][which] = (BETA1 * moments[index][which]
+-                                        + (1.0 - BETA1) * gradient)
+-                variances[index][which] = (BETA2 * variances[index][which]
+-                                          + (1.0 - BETA2) * gradient * gradient)
+-                m_hat = moments[index][which] / c1
+-                v_hat = variances[index][which] / c2
+-                pair[which][...] -= LR * m_hat / (np.sqrt(v_hat) + EPSILON)
+-                finite(np, pair[which], "Adam parameter")
+-                add(counts, "adam_coordinate_updates", pair[which].size)
++        adam_step(np, layers, gradients, moments, variances, step, counts)
+         add(counts, "optimizer_updates_completed")
+         if step in LOG_STEPS:
+             item = {"completed_updates": step, "loss_at_preceding_iterate": loss,

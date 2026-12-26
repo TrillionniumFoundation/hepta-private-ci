@@ -1,0 +1,16 @@
+# 2026-12-20 v24：当前 H 与实际终值的可核验推进
+
+新增实际执行：固定50行末层读回；原99乘子的当前H有理数复核；原2288输入的STOP条件全扫描。原输入、原标签、原乘子不变，模型新增head50，重算H/完整Actor/DP/LP/训练/候选权重均为0。
+
+当前参考分数分离余量约0.016144334989476657；终端合同完全相同时，统一Q误差充分阈值约0.0006670878549137462。具体实现的全候选误差资格未宣称通过。STOP双终端合法条件行数为0，故不以该假设声称当前模型不可行。
+
+HIA原生KKT消费者的11根源码已完成实际构建来源集成；新共同终端区间规划器完整源与24-case计划已推hepta-runtime，仍待独立native执行。
+
+两个原Colab科学请求在输入准备阶段ConnectionError后保持原unknown。Kaggle最新正常readiness仍HTTP_ERROR。只读管理桥接的完整8项入口试验明确两项ok，第三项无终态，失败保全；没有虚称全过或修改原任务状态。
+
+完整实验包：
+- [Hepta_Current_H_Frozen50_Actual_Head_Readback_Complete_20261220.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-036db8e55460819195e9a0b47d34fb1c_8da960a3c0b48191a74898256d846263&account_id=personal)
+- [Hepta_CurrentH_Fixed99_Actual_Error_Budget_20261220.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-0e86a9f9ae808191a18f2b9905440a4f_8da960a3c0b48191a74898256d846263&account_id=personal)
+- [Hepta_STOP_Rank_Actual_Condition_Check_20261220.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-e12363150bd081918dd9ea0ebb610e21_8da960a3c0b48191a74898256d846263&account_id=personal)
+
+环境重连后的恢复仅重新取得原字节，所有科学次数均按原执行回执计。当前交易候选未来收益、共享权重修复17世界缺口、完整原生Actor/规划/采用闭环仍有实质工作；不宣称全部blocker闭合或20小时连续工作已经满足。

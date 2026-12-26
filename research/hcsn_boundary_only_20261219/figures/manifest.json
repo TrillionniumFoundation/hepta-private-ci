@@ -1,0 +1,176 @@
+{
+  "schema": "hcsn.boundary_only.scientific_figures.v1",
+  "scope": "Visualization of existing analytic API and inherited summaries; no new numerical qualification or training",
+  "reproduce": "python3 research/hcsn_boundary_only_20261219/plot_results.py",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "backend": "Agg"
+  },
+  "render": {
+    "png_dpi": 200,
+    "svg_text": "editable",
+    "svg_hashsalt": "hcsn-scientific-plots-v1"
+  },
+  "sources": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/plot_results.py",
+      "bytes": 11704,
+      "sha256": "6909ef1abc2b030e43325228218521c8e0534d0c7d132b22787f9c5eb42009a1"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "bytes": 10717,
+      "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/test_qvi_boundary_layer.py",
+      "bytes": 16128,
+      "sha256": "221a9f7bb7d26e272de57a7a3a7ed3f4aa48868ced16f6e9370bce2f0b0341b7"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/QUASISTATIC_QVI_BOUNDARY_ZH.md",
+      "bytes": 14392,
+      "sha256": "097b0421dcde67f54b9606c05dd02d89b04c20cfc370575183cc19d94a1cbf2c"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/audit/INDEPENDENT_SUMMARY_REVIEW.json",
+      "bytes": 5896,
+      "sha256": "9dbb1e2cb0a982361a5ab24e3b0db043997b64a8b4d5730177f79b3fd129676e"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/audit/HAR_SUMMARY_REVIEW_ZH.md",
+      "bytes": 2915,
+      "sha256": "8b48572dfc9a99ceae948c186747ed7d3b25b7676a6fd44bc59678ccc7a89565"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "bytes": 13557,
+      "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "bytes": 9004,
+      "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/figures/qvi_boundary_and_derivatives.png",
+      "bytes": 256014,
+      "sha256": "ea17f8b22993fa63934b13af0421d214fcdd738904ae6fc472b9e0fececf08ca"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/figures/qvi_boundary_and_derivatives.svg",
+      "bytes": 66749,
+      "sha256": "146bb76bda2640d6dc99ef33358f7c55295c94d1c84dff6111b9ee930be8d528"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/figures/inherited_har_accuracy_cost.png",
+      "bytes": 302453,
+      "sha256": "a39f5f571400aee86ac62259d5384aa23bc589697ddb8bb4acb85991883714ce"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/figures/inherited_har_accuracy_cost.svg",
+      "bytes": 35720,
+      "sha256": "3ed61dd6d5f3f1d7edb53c31afea4535001dac632856d31a1cfcebc069c52906"
+    }
+  ],
+  "qvi": {
+    "physics": {
+      "drift": 0.1,
+      "diffusion": 0.5,
+      "discount": 0.8,
+      "refractory": 0.4,
+      "reset_level": 1.0,
+      "reward_slope": 1.2,
+      "event_cost": 0.15
+    },
+    "sample_count": 501,
+    "boundary_sampling": "linspace(reset_level - 2, reset_level + 2, 501)",
+    "seam_center": 1.8278573914628182,
+    "epsilon": 0.2738509629263091,
+    "forward_api": "qvi_boundary_layer.boundary_map",
+    "inverse_api": "qvi_boundary_layer.inverse_boundary",
+    "scope": "Visualization of actual API outputs and analytic envelopes; no new qualification"
+  },
+  "har": {
+    "source_commit": "3e8e0c934945244de9478d15e0fc1a9b7cca49ef",
+    "method_means": [
+      {
+        "model": "hcsn",
+        "mean_f1": 0.8848906314186018,
+        "mean_ce": 0.47258021786154786,
+        "mean_acc": 0.8856464200882254,
+        "mean_wall": 11.258851433999988
+      },
+      {
+        "model": "gelu",
+        "mean_f1": 0.8937829102307475,
+        "mean_ce": 0.4486183397584376,
+        "mean_acc": 0.8932247483316367,
+        "mean_wall": 5.0176374653333555
+      },
+      {
+        "model": "lif",
+        "mean_f1": 0.8739601714910133,
+        "mean_ce": 0.5180754619435732,
+        "mean_acc": 0.874335482411492,
+        "mean_wall": 10.439971339333377
+      },
+      {
+        "model": "transformer",
+        "mean_f1": 0.873030088823319,
+        "mean_ce": 0.696198685282061,
+        "mean_acc": 0.8745617011650266,
+        "mean_wall": 24.712838653000006
+      },
+      {
+        "model": "ridge",
+        "mean_f1": 0.6647993774901557,
+        "mean_ce": 1.4219023677743066,
+        "mean_acc": 0.6802397918787467,
+        "mean_wall": 0.7792344916666328
+      }
+    ],
+    "paired_differences": [
+      {
+        "difference": "hcsn-minus-gelu",
+        "mean_macro_f1_difference": -0.008892278812145715,
+        "descriptive_95_percent_interval": [
+          -0.02170129235853174,
+          0.001485439726327052
+        ]
+      },
+      {
+        "difference": "hcsn-minus-lif",
+        "mean_macro_f1_difference": 0.010930459927588454,
+        "descriptive_95_percent_interval": [
+          -0.0009541250720993905,
+          0.02446141576449872
+        ]
+      },
+      {
+        "difference": "hcsn-minus-transformer",
+        "mean_macro_f1_difference": 0.011860542595282908,
+        "descriptive_95_percent_interval": [
+          -0.022605271810882975,
+          0.05448697774851496
+        ]
+      },
+      {
+        "difference": "hcsn-minus-ridge",
+        "mean_macro_f1_difference": 0.22009125392844608,
+        "descriptive_95_percent_interval": [
+          0.1858759262353318,
+          0.2501285703152509
+        ]
+      }
+    ],
+    "interval_scope": "Supplied descriptive 95% subject-bootstrap intervals, 9 test subjects, conditional on 3 fixed training seeds",
+    "intervals_are_seed_uncertainty": false,
+    "timing": "Mean complete per-method recorded wall time, seconds",
+    "scope": "Independent arithmetic from preserved per-seed summary and ledger JSON; no original tensor replay, no renewed GPU timing, no raw-bootstrap regeneration, no training."
+  }
+}

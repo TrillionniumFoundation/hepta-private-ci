@@ -1,0 +1,706 @@
+{
+  "schema": "fit53-global-eight-arm-summary-v1",
+  "execution_site": "local_current_workspace_CPU_not_Colab_or_Kaggle",
+  "science_complete": true,
+  "source_protocol_sha256": "d0b4157de4a61f76666688727ba96c1de401ceec5ae01d7addddca5bb58411aa",
+  "partitions": {
+    "train": 16,
+    "validation": 16,
+    "test": 32
+  },
+  "editor_training_includes_both_iid_and_ood": true,
+  "ood_scope": "Original checkpoint domain label, also used in editor training/validation; test comprises new physical worlds, not an unseen domain for the editor.",
+  "named_arms": 8,
+  "unique_candidate_weight_hashes": 7,
+  "validation_gate": true,
+  "selected": {
+    "exact": {
+      "name": "exact_6",
+      "score": [
+        0.005899125741701952,
+        0.014688161345112062,
+        -0.05624338132005552
+      ]
+    },
+    "gradient": {
+      "name": "gradient_6",
+      "score": [
+        0.005899125741701952,
+        0.014688161345112062,
+        -0.056243381320055526
+      ]
+    },
+    "random": {
+      "name": "random_6",
+      "score": [
+        0.00375,
+        0.014021916865368867,
+        -0.05624338132005551
+      ]
+    },
+    "upstream": {
+      "name": "upstream_7",
+      "score": [
+        0.0,
+        0.0003906249999999999,
+        -0.5210989632672597
+      ]
+    }
+  },
+  "aggregate": {
+    "iid": {
+      "independent": {
+        "exact_belief_only": {
+          "all_state_negative_count": 158,
+          "changed_actions": 213,
+          "mean_belief_brier": 0.0005723246295678262,
+          "mean_delta": 0.0007830789906894923,
+          "mean_utility": 0.22208968932996498,
+          "negative_worlds": 1,
+          "paired_se": 0.00044135759446302787,
+          "worlds": 16,
+          "worst_state_delta": -0.1954531634007471,
+          "worst_world_delta": -4.000000000000009e-05
+        },
+        "exact_q_only": {
+          "all_state_negative_count": 360,
+          "changed_actions": 377,
+          "mean_belief_brier": 0.0006587314847704691,
+          "mean_delta": 0.04771875955019689,
+          "mean_utility": 0.26902536988947234,
+          "negative_worlds": 3,
+          "paired_se": 0.03595026170883413,
+          "worlds": 16,
+          "worst_state_delta": -0.5815347166083189,
+          "worst_world_delta": -0.20948910334394874
+        },
+        "exact_raw": {
+          "all_state_negative_count": 355,
+          "changed_actions": 434,
+          "mean_belief_brier": 0.0005723246295678262,
+          "mean_delta": 0.04676446523842878,
+          "mean_utility": 0.26807107557770427,
+          "negative_worlds": 3,
+          "paired_se": 0.036094421510131,
+          "worlds": 16,
+          "worst_state_delta": -0.5509889231317845,
+          "worst_world_delta": -0.20948910334394874
+        },
+        "exact_validation_gated": {
+          "all_state_negative_count": 355,
+          "changed_actions": 434,
+          "mean_belief_brier": 0.0005723246295678262,
+          "mean_delta": 0.04676446523842878,
+          "mean_utility": 0.26807107557770427,
+          "negative_worlds": 3,
+          "paired_se": 0.036094421510131,
+          "worlds": 16,
+          "worst_state_delta": -0.5509889231317845,
+          "worst_world_delta": -0.20948910334394874
+        },
+        "no_edit": {
+          "all_state_negative_count": 0,
+          "changed_actions": 0,
+          "mean_belief_brier": 0.0006587314847704691,
+          "mean_delta": 0.0,
+          "mean_utility": 0.2213066103392755,
+          "negative_worlds": 0,
+          "paired_se": 0.0,
+          "worlds": 16,
+          "worst_state_delta": 0.0,
+          "worst_world_delta": 0.0
+        },
+        "projected_gradient": {
+          "all_state_negative_count": 355,
+          "changed_actions": 434,
+          "mean_belief_brier": 0.0005723246295678262,
+          "mean_delta": 0.04676446523842878,
+          "mean_utility": 0.26807107557770427,
+          "negative_worlds": 3,
+          "paired_se": 0.036094421510131,
+          "worlds": 16,
+          "worst_state_delta": -0.5509889231317845,
+          "worst_world_delta": -0.20948910334394874
+        },
+        "random_matched": {
+          "all_state_negative_count": 80,
+          "changed_actions": 121,
+          "mean_belief_brier": 0.0006493909384419135,
+          "mean_delta": 0.015322143579136822,
+          "mean_utility": 0.23662875391841234,
+          "negative_worlds": 1,
+          "paired_se": 0.015407011501581072,
+          "worlds": 16,
+          "worst_state_delta": -0.5065986951860278,
+          "worst_world_delta": -0.08032358795649865
+        },
+        "upstream_nullspace": {
+          "all_state_negative_count": 73,
+          "changed_actions": 96,
+          "mean_belief_brier": 0.0006689935481929308,
+          "mean_delta": 0.006899492642732023,
+          "mean_utility": 0.22820610298200752,
+          "negative_worlds": 0,
+          "paired_se": 0.006700597056710375,
+          "worlds": 16,
+          "worst_state_delta": -0.4044669479003155,
+          "worst_world_delta": 0.0
+        }
+      },
+      "learned": {
+        "exact_belief_only": {
+          "all_state_negative_count": 197,
+          "changed_actions": 213,
+          "mean_belief_brier": 0.0008716287752112886,
+          "mean_delta": 0.0005225932284454706,
+          "mean_utility": 0.21255795052207407,
+          "negative_worlds": 2,
+          "paired_se": 0.00044215045452680957,
+          "worlds": 16,
+          "worst_state_delta": -0.21179882483589713,
+          "worst_world_delta": -0.001497627175136335
+        },
+        "exact_q_only": {
+          "all_state_negative_count": 366,
+          "changed_actions": 377,
+          "mean_belief_brier": 0.0008382539604305176,
+          "mean_delta": 0.04655171829165879,
+          "mean_utility": 0.2585870755852874,
+          "negative_worlds": 5,
+          "paired_se": 0.03704854452287677,
+          "worlds": 16,
+          "worst_state_delta": -0.587271637047944,
+          "worst_world_delta": -0.207996258552776
+        },
+        "exact_raw": {
+          "all_state_negative_count": 393,
+          "changed_actions": 434,
+          "mean_belief_brier": 0.0008716287752112886,
+          "mean_delta": 0.04532949119978199,
+          "mean_utility": 0.2573648484934106,
+          "negative_worlds": 6,
+          "paired_se": 0.03720594513516121,
+          "worlds": 16,
+          "worst_state_delta": -0.5615882586953194,
+          "worst_world_delta": -0.207996258552776
+        },
+        "exact_validation_gated": {
+          "all_state_negative_count": 393,
+          "changed_actions": 434,
+          "mean_belief_brier": 0.0008716287752112886,
+          "mean_delta": 0.04532949119978199,
+          "mean_utility": 0.2573648484934106,
+          "negative_worlds": 6,
+          "paired_se": 0.03720594513516121,
+          "worlds": 16,
+          "worst_state_delta": -0.5615882586953194,
+          "worst_world_delta": -0.207996258552776
+        },
+        "no_edit": {
+          "all_state_negative_count": 0,
+          "changed_actions": 0,
+          "mean_belief_brier": 0.0008382539604305176,
+          "mean_delta": 0.0,
+          "mean_utility": 0.2120353572936286,
+          "negative_worlds": 0,
+          "paired_se": 0.0,
+          "worlds": 16,
+          "worst_state_delta": 0.0,
+          "worst_world_delta": 0.0
+        },
+        "projected_gradient": {
+          "all_state_negative_count": 393,
+          "changed_actions": 434,
+          "mean_belief_brier": 0.0008716287752112886,
+          "mean_delta": 0.04532949119978199,
+          "mean_utility": 0.2573648484934106,
+          "negative_worlds": 6,
+          "paired_se": 0.03720594513516121,
+          "worlds": 16,
+          "worst_state_delta": -0.5615882586953194,
+          "worst_world_delta": -0.207996258552776
+        },
+        "random_matched": {
+          "all_state_negative_count": 91,
+          "changed_actions": 121,
+          "mean_belief_brier": 0.0008413523943991783,
+          "mean_delta": 0.01566412205521596,
+          "mean_utility": 0.22769947934884457,
+          "negative_worlds": 1,
+          "paired_se": 0.01625499207259041,
+          "worlds": 16,
+          "worst_state_delta": -0.4935584384295906,
+          "worst_world_delta": -0.08688604459447466
+        },
+        "upstream_nullspace": {
+          "all_state_negative_count": 102,
+          "changed_actions": 96,
+          "mean_belief_brier": 0.000850228311631167,
+          "mean_delta": 0.006498208064613128,
+          "mean_utility": 0.21853356535824175,
+          "negative_worlds": 1,
+          "paired_se": 0.0065987108217389415,
+          "worlds": 16,
+          "worst_state_delta": -0.37787614801986147,
+          "worst_world_delta": -0.001497627175136335
+        }
+      }
+    },
+    "mixed": {
+      "independent": {
+        "exact_belief_only": {
+          "all_state_negative_count": 314,
+          "changed_actions": 464,
+          "mean_belief_brier": 0.001638405205436559,
+          "mean_delta": 0.0005523308760332834,
+          "mean_utility": 0.16479761772449017,
+          "negative_worlds": 3,
+          "paired_se": 0.004050248238835753,
+          "worlds": 32,
+          "worst_state_delta": -0.48470151608282186,
+          "worst_world_delta": -0.09
+        },
+        "exact_q_only": {
+          "all_state_negative_count": 590,
+          "changed_actions": 633,
+          "mean_belief_brier": 0.002152687836492283,
+          "mean_delta": 0.015253609124364655,
+          "mean_utility": 0.17949889597282154,
+          "negative_worlds": 9,
+          "paired_se": 0.02878535630042036,
+          "worlds": 32,
+          "worst_state_delta": -0.5815347166083189,
+          "worst_world_delta": -0.33750541877051105
+        },
+        "exact_raw": {
+          "all_state_negative_count": 564,
+          "changed_actions": 780,
+          "mean_belief_brier": 0.001638405205436559,
+          "mean_delta": 0.021646542313620183,
+          "mean_utility": 0.18589182916207708,
+          "negative_worlds": 7,
+          "paired_se": 0.027198566703892486,
+          "worlds": 32,
+          "worst_state_delta": -0.5509889231317845,
+          "worst_world_delta": -0.27967988899605223
+        },
+        "exact_validation_gated": {
+          "all_state_negative_count": 564,
+          "changed_actions": 780,
+          "mean_belief_brier": 0.001638405205436559,
+          "mean_delta": 0.021646542313620183,
+          "mean_utility": 0.18589182916207708,
+          "negative_worlds": 7,
+          "paired_se": 0.027198566703892486,
+          "worlds": 32,
+          "worst_state_delta": -0.5509889231317845,
+          "worst_world_delta": -0.27967988899605223
+        },
+        "no_edit": {
+          "all_state_negative_count": 0,
+          "changed_actions": 0,
+          "mean_belief_brier": 0.002152687836492283,
+          "mean_delta": 0.0,
+          "mean_utility": 0.16424528684845688,
+          "negative_worlds": 0,
+          "paired_se": 0.0,
+          "worlds": 32,
+          "worst_state_delta": 0.0,
+          "worst_world_delta": 0.0
+        },
+        "projected_gradient": {
+          "all_state_negative_count": 564,
+          "changed_actions": 780,
+          "mean_belief_brier": 0.0016384052054365592,
+          "mean_delta": 0.021646542313620183,
+          "mean_utility": 0.18589182916207708,
+          "negative_worlds": 7,
+          "paired_se": 0.027198566703892486,
+          "worlds": 32,
+          "worst_state_delta": -0.5509889231317845,
+          "worst_world_delta": -0.27967988899605223
+        },
+        "random_matched": {
+          "all_state_negative_count": 139,
+          "changed_actions": 226,
+          "mean_belief_brier": 0.0021141187239681718,
+          "mean_delta": 0.003886269900996842,
+          "mean_utility": 0.16813155674945374,
+          "negative_worlds": 2,
+          "paired_se": 0.010057568768770828,
+          "worlds": 32,
+          "worst_state_delta": -0.7243307392518554,
+          "worst_world_delta": -0.1907936604342902
+        },
+        "upstream_nullspace": {
+          "all_state_negative_count": 115,
+          "changed_actions": 192,
+          "mean_belief_brier": 0.0021321589414183685,
+          "mean_delta": 0.0034497463213660116,
+          "mean_utility": 0.16769503316982287,
+          "negative_worlds": 0,
+          "paired_se": 0.003353552553274284,
+          "worlds": 32,
+          "worst_state_delta": -0.5300723584282194,
+          "worst_world_delta": 0.0
+        }
+      },
+      "learned": {
+        "exact_belief_only": {
+          "all_state_negative_count": 353,
+          "changed_actions": 464,
+          "mean_belief_brier": 0.0016391998994659922,
+          "mean_delta": 0.00041897752868637946,
+          "mean_utility": 0.15425820169822158,
+          "negative_worlds": 4,
+          "paired_se": 0.00404998152930916,
+          "worlds": 32,
+          "worst_state_delta": -0.5596828430468966,
+          "worst_world_delta": -0.09
+        },
+        "exact_q_only": {
+          "all_state_negative_count": 602,
+          "changed_actions": 633,
+          "mean_belief_brier": 0.002023721724769878,
+          "mean_delta": 0.013679049582859756,
+          "mean_utility": 0.16751827375239497,
+          "negative_worlds": 12,
+          "paired_se": 0.02887831033656301,
+          "worlds": 32,
+          "worst_state_delta": -0.587271637047944,
+          "worst_world_delta": -0.32559323725627465
+        },
+        "exact_raw": {
+          "all_state_negative_count": 601,
+          "changed_actions": 780,
+          "mean_belief_brier": 0.0016391998994659922,
+          "mean_delta": 0.019408728659177938,
+          "mean_utility": 0.1732479528287132,
+          "negative_worlds": 11,
+          "paired_se": 0.027496890452639824,
+          "worlds": 32,
+          "worst_state_delta": -0.5615882586953194,
+          "worst_world_delta": -0.2668770104960448
+        },
+        "exact_validation_gated": {
+          "all_state_negative_count": 601,
+          "changed_actions": 780,
+          "mean_belief_brier": 0.0016391998994659922,
+          "mean_delta": 0.019408728659177938,
+          "mean_utility": 0.1732479528287132,
+          "negative_worlds": 11,
+          "paired_se": 0.027496890452639824,
+          "worlds": 32,
+          "worst_state_delta": -0.5615882586953194,
+          "worst_world_delta": -0.2668770104960448
+        },
+        "no_edit": {
+          "all_state_negative_count": 0,
+          "changed_actions": 0,
+          "mean_belief_brier": 0.002023721724769878,
+          "mean_delta": 0.0,
+          "mean_utility": 0.15383922416953522,
+          "negative_worlds": 0,
+          "paired_se": 0.0,
+          "worlds": 32,
+          "worst_state_delta": 0.0,
+          "worst_world_delta": 0.0
+        },
+        "projected_gradient": {
+          "all_state_negative_count": 601,
+          "changed_actions": 780,
+          "mean_belief_brier": 0.0016391998994659926,
+          "mean_delta": 0.019408728659177938,
+          "mean_utility": 0.1732479528287132,
+          "negative_worlds": 11,
+          "paired_se": 0.027496890452639824,
+          "worlds": 32,
+          "worst_state_delta": -0.5615882586953194,
+          "worst_world_delta": -0.2668770104960448
+        },
+        "random_matched": {
+          "all_state_negative_count": 153,
+          "changed_actions": 226,
+          "mean_belief_brier": 0.0020029901576278006,
+          "mean_delta": 0.00559586425589643,
+          "mean_utility": 0.15943508842543164,
+          "negative_worlds": 2,
+          "paired_se": 0.009529056409650597,
+          "worlds": 32,
+          "worst_state_delta": -0.6929784126125305,
+          "worst_world_delta": -0.14155829669476955
+        },
+        "upstream_nullspace": {
+          "all_state_negative_count": 144,
+          "changed_actions": 192,
+          "mean_belief_brier": 0.0020121496969450915,
+          "mean_delta": 0.003249104032306564,
+          "mean_utility": 0.15708832820184176,
+          "negative_worlds": 1,
+          "paired_se": 0.003297746350844528,
+          "worlds": 32,
+          "worst_state_delta": -0.5040362311566172,
+          "worst_world_delta": -0.001497627175136335
+        }
+      }
+    },
+    "ood": {
+      "independent": {
+        "exact_belief_only": {
+          "all_state_negative_count": 156,
+          "changed_actions": 251,
+          "mean_belief_brier": 0.0027044857813052917,
+          "mean_delta": 0.0003215827613770742,
+          "mean_utility": 0.10750554611901533,
+          "negative_worlds": 2,
+          "paired_se": 0.0082221296190473,
+          "worlds": 16,
+          "worst_state_delta": -0.48470151608282186,
+          "worst_world_delta": -0.09
+        },
+        "exact_q_only": {
+          "all_state_negative_count": 230,
+          "changed_actions": 256,
+          "mean_belief_brier": 0.003646644188214097,
+          "mean_delta": -0.017211541301467577,
+          "mean_utility": 0.08997242205617069,
+          "negative_worlds": 6,
+          "paired_se": 0.044630860755658384,
+          "worlds": 16,
+          "worst_state_delta": -0.33750541877051105,
+          "worst_world_delta": -0.33750541877051105
+        },
+        "exact_raw": {
+          "all_state_negative_count": 209,
+          "changed_actions": 346,
+          "mean_belief_brier": 0.0027044857813052917,
+          "mean_delta": -0.0034713806111884155,
+          "mean_utility": 0.10371258274644984,
+          "negative_worlds": 4,
+          "paired_se": 0.04087486337581992,
+          "worlds": 16,
+          "worst_state_delta": -0.3336252253250214,
+          "worst_world_delta": -0.27967988899605223
+        },
+        "exact_validation_gated": {
+          "all_state_negative_count": 209,
+          "changed_actions": 346,
+          "mean_belief_brier": 0.0027044857813052917,
+          "mean_delta": -0.0034713806111884155,
+          "mean_utility": 0.10371258274644984,
+          "negative_worlds": 4,
+          "paired_se": 0.04087486337581992,
+          "worlds": 16,
+          "worst_state_delta": -0.3336252253250214,
+          "worst_world_delta": -0.27967988899605223
+        },
+        "no_edit": {
+          "all_state_negative_count": 0,
+          "changed_actions": 0,
+          "mean_belief_brier": 0.003646644188214097,
+          "mean_delta": 0.0,
+          "mean_utility": 0.10718396335763826,
+          "negative_worlds": 0,
+          "paired_se": 0.0,
+          "worlds": 16,
+          "worst_state_delta": 0.0,
+          "worst_world_delta": 0.0
+        },
+        "projected_gradient": {
+          "all_state_negative_count": 209,
+          "changed_actions": 346,
+          "mean_belief_brier": 0.0027044857813052926,
+          "mean_delta": -0.0034713806111884155,
+          "mean_utility": 0.10371258274644984,
+          "negative_worlds": 4,
+          "paired_se": 0.04087486337581992,
+          "worlds": 16,
+          "worst_state_delta": -0.3336252253250214,
+          "worst_world_delta": -0.27967988899605223
+        },
+        "random_matched": {
+          "all_state_negative_count": 59,
+          "changed_actions": 105,
+          "mean_belief_brier": 0.0035788465094944303,
+          "mean_delta": -0.007549603777143137,
+          "mean_utility": 0.09963435958049513,
+          "negative_worlds": 1,
+          "paired_se": 0.012778607870650723,
+          "worlds": 16,
+          "worst_state_delta": -0.7243307392518554,
+          "worst_world_delta": -0.1907936604342902
+        },
+        "upstream_nullspace": {
+          "all_state_negative_count": 42,
+          "changed_actions": 96,
+          "mean_belief_brier": 0.003595324334643806,
+          "mean_delta": 0.0,
+          "mean_utility": 0.10718396335763826,
+          "negative_worlds": 0,
+          "paired_se": 0.0,
+          "worlds": 16,
+          "worst_state_delta": -0.5300723584282194,
+          "worst_world_delta": 0.0
+        }
+      },
+      "learned": {
+        "exact_belief_only": {
+          "all_state_negative_count": 156,
+          "changed_actions": 251,
+          "mean_belief_brier": 0.0024067710237206962,
+          "mean_delta": 0.00031536182892728803,
+          "mean_utility": 0.0959584528743691,
+          "negative_worlds": 2,
+          "paired_se": 0.00822188865669831,
+          "worlds": 16,
+          "worst_state_delta": -0.5596828430468966,
+          "worst_world_delta": -0.09
+        },
+        "exact_q_only": {
+          "all_state_negative_count": 236,
+          "changed_actions": 256,
+          "mean_belief_brier": 0.003209189489109238,
+          "mean_delta": -0.019193619125939268,
+          "mean_utility": 0.07644947191950256,
+          "negative_worlds": 7,
+          "paired_se": 0.043935693632436316,
+          "worlds": 16,
+          "worst_state_delta": -0.37266299531057634,
+          "worst_world_delta": -0.32559323725627465
+        },
+        "exact_raw": {
+          "all_state_negative_count": 208,
+          "changed_actions": 346,
+          "mean_belief_brier": 0.0024067710237206962,
+          "mean_delta": -0.006512033881426106,
+          "mean_utility": 0.0891310571640157,
+          "negative_worlds": 5,
+          "paired_se": 0.040635690290363624,
+          "worlds": 16,
+          "worst_state_delta": -0.37266299531057634,
+          "worst_world_delta": -0.2668770104960448
+        },
+        "exact_validation_gated": {
+          "all_state_negative_count": 208,
+          "changed_actions": 346,
+          "mean_belief_brier": 0.0024067710237206962,
+          "mean_delta": -0.006512033881426106,
+          "mean_utility": 0.0891310571640157,
+          "negative_worlds": 5,
+          "paired_se": 0.040635690290363624,
+          "worlds": 16,
+          "worst_state_delta": -0.37266299531057634,
+          "worst_world_delta": -0.2668770104960448
+        },
+        "no_edit": {
+          "all_state_negative_count": 0,
+          "changed_actions": 0,
+          "mean_belief_brier": 0.003209189489109238,
+          "mean_delta": 0.0,
+          "mean_utility": 0.09564309104544183,
+          "negative_worlds": 0,
+          "paired_se": 0.0,
+          "worlds": 16,
+          "worst_state_delta": 0.0,
+          "worst_world_delta": 0.0
+        },
+        "projected_gradient": {
+          "all_state_negative_count": 208,
+          "changed_actions": 346,
+          "mean_belief_brier": 0.0024067710237206967,
+          "mean_delta": -0.006512033881426106,
+          "mean_utility": 0.0891310571640157,
+          "negative_worlds": 5,
+          "paired_se": 0.040635690290363624,
+          "worlds": 16,
+          "worst_state_delta": -0.37266299531057634,
+          "worst_world_delta": -0.2668770104960448
+        },
+        "random_matched": {
+          "all_state_negative_count": 62,
+          "changed_actions": 105,
+          "mean_belief_brier": 0.0031646279208564225,
+          "mean_delta": -0.004472393543423097,
+          "mean_utility": 0.09117069750201873,
+          "negative_worlds": 1,
+          "paired_se": 0.009878156562800647,
+          "worlds": 16,
+          "worst_state_delta": -0.6929784126125305,
+          "worst_world_delta": -0.14155829669476955
+        },
+        "upstream_nullspace": {
+          "all_state_negative_count": 42,
+          "changed_actions": 96,
+          "mean_belief_brier": 0.003174071082259016,
+          "mean_delta": 0.0,
+          "mean_utility": 0.09564309104544183,
+          "negative_worlds": 0,
+          "paired_se": 0.0,
+          "worlds": 16,
+          "worst_state_delta": -0.5040362311566172,
+          "worst_world_delta": 0.0
+        }
+      }
+    }
+  },
+  "direct_minus_gradient": {
+    "mean": 0.0,
+    "paired_se": 0.0,
+    "per_world": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "test_cost": {
+    "complete_states_enumerated": 14885,
+    "full_actor_predict_calls": 119080,
+    "representation_feature_calls": 0,
+    "worlds_prepared": 32
+  },
+  "test_exact_evaluator_cost": {
+    "all_action_edges_validated": 32496,
+    "fresh_value_passes": 512,
+    "fresh_value_updates": 238160,
+    "law_graphs_validated": 64
+  },
+  "cost": {
+    "total_wrapper_wall_seconds": 68.04264518499986,
+    "prepare_cpu_seconds": 42.464335084,
+    "test_cpu_seconds": 23.242048515,
+    "all_eight_exact_proposals_cpu_seconds": 0.0163829549999992,
+    "all_eight_gradient_proposals_cpu_seconds": 0.1709352260000001
+  },
+  "quality_acceptance": false,
+  "ndu_acceptance": false,
+  "source_checkpoint_unchanged": true
+}

@@ -1,0 +1,37 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,json,os,pathlib,stat,sys\nx=json.loads(sys.stdin.read())\nfor p in x['pins']:\n q=pathlib.Path(p['path'])\n if not q.is_absolute() or any(z.is_symlink() for z in (q,*q.parents)): raise ValueError('regular absolute original required')\n with q.open('rb') as f:\n  a=os.fstat(f.fileno())\n  if not stat.S_ISREG(a.st_mode) or a.st_nlink!=1 or a.st_size!=p['bytes'] or a.st_size>268435456: raise ValueError('pin size/type')\n  raw=f.read();b=os.fstat(f.fileno())\n if any(getattr(a,k)!=getattr(b,k) for k in ('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns')) or hashlib.sha256(raw).hexdigest()!=p['sha256']: raise ValueError('original pin changed')\nq=pathlib.Path(x['output'])\nif not q.is_absolute() or any(z.is_symlink() for z in (q,*q.parents)): raise ValueError('output path')\nraw=(json.dumps(x['go'],sort_keys=True,indent=2,allow_nan=False)+'\\n').encode()\nwith q.open('xb') as f:\n f.write(raw);f.flush();os.fsync(f.fileno())\nfd=os.open(q.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)\ntry: os.fsync(fd)\nfinally: os.close(fd)\nprint(json.dumps({'path':str(q),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'pins_checked':len(x['pins']),'metadata_only':True}),flush=True)\n"
+    ],
+    "created_unix_ms": 1798090012634,
+    "cwd": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3r2-20261223",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONOPTIMIZE"
+    ],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "pocket4",
+    "id": "1a2a68437da-d253-1880a",
+    "idempotency_key": "cell-fcf2-b2-v3r2-root-metadata-go-pocket4-20261223-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a68437da-d253-1880a",
+    "request_digest": "709f8be328cabb0045c3ffc1d10a47b26375f4967e9320b67ef14d51fcf859dd",
+    "request_fingerprint": 8115358861303134976,
+    "ssh_target": "hepta-pocket4",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a68437da-d253-1880a"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a68437da-d253-1880a"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

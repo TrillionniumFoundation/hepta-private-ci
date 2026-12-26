@@ -1,0 +1,466 @@
+{
+  "schema": "pft.related-repositories.post-mock-recheck.v1",
+  "observed_utc": "2026-12-21T04:36:08Z",
+  "heads": [
+    {
+      "repository": "hepta-private-ci",
+      "previous": "dd25ea192c1be82044066706d38d894f74865ee6",
+      "ref": "refs/heads/main",
+      "sha": "7e6060e2290d126527565933ba74a50836990ed0",
+      "changed": true
+    },
+    {
+      "repository": "hepta-papers",
+      "previous": "4ba80cae8f831747a7df2a07fedfd315ed1aeb5c",
+      "ref": "refs/heads/main",
+      "sha": "4ba80cae8f831747a7df2a07fedfd315ed1aeb5c",
+      "changed": false
+    },
+    {
+      "repository": "Hepta",
+      "previous": "a2bc7dd6d479ca667098b83bc4c9fcce87e92580",
+      "ref": "refs/heads/main",
+      "sha": "a2bc7dd6d479ca667098b83bc4c9fcce87e92580",
+      "changed": false
+    },
+    {
+      "repository": "hepta-runtime",
+      "previous": "7c9ed8d93ea3e5b976375315abef3526135ece5b",
+      "ref": "refs/heads/main",
+      "sha": "7c9ed8d93ea3e5b976375315abef3526135ece5b",
+      "changed": false
+    },
+    {
+      "repository": "HeptaTorch",
+      "previous": "30e8d649009b0b5a82dffc2c973a417fe3b89ae4",
+      "ref": "refs/heads/main",
+      "sha": "3df1af44a543a2fb9960b92fc402df76340bfc44",
+      "changed": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "previous": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "ref": "refs/heads/main",
+      "sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "changed": false
+    }
+  ],
+  "private_ci_compare": {
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "base": "dd25ea192c1be82044066706d38d894f74865ee6",
+    "head": "7e6060e2290d126527565933ba74a50836990ed0",
+    "status": "ahead",
+    "ahead_by": 9,
+    "behind_by": 0,
+    "total_commits": 9,
+    "too_large": null,
+    "base_commit": {
+      "sha": "dd25ea192c1be82044066706d38d894f74865ee6",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/dd25ea192c1be82044066706d38d894f74865ee6",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/dd25ea192c1be82044066706d38d894f74865ee6"
+    },
+    "merge_base_commit": {
+      "sha": "dd25ea192c1be82044066706d38d894f74865ee6",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/dd25ea192c1be82044066706d38d894f74865ee6",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/dd25ea192c1be82044066706d38d894f74865ee6"
+    },
+    "files": [
+      {
+        "filename": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 0,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 0,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 0,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 1,
+        "changes": 4,
+        "previous_filename": null
+      }
+    ]
+  },
+  "private_ci_commit_details": [
+    {
+      "sha": "8e0941c7210617074b0bb123a74dae51d30499c7",
+      "message": "Keep the native Agentd capture fixture on its local executor"
+    },
+    {
+      "sha": "07acdb58f8a3cc6254eecf827f944ffe560f15a5",
+      "message": "Reconcile the audited scope of PR #8482 with current main"
+    },
+    {
+      "sha": "b5626193a77b378721bb8475584843c6c71ed4d7",
+      "message": "Reconcile the exact previously tested scope of PR #8482 with current main"
+    },
+    {
+      "sha": "9cca9b254c329def178f38d6cad685391721fd98",
+      "message": "Reanchor audited Rust fixtures on protected main (#8482)"
+    },
+    {
+      "sha": "0252ab0896deb820ba520ee44c9729735b0436e2",
+      "message": "Reanchor audited native Agentd capture fixtures on protected main (#8482)"
+    },
+    {
+      "sha": "a8a198b5bdfc8f5a47d9389c4959f167571e2245",
+      "message": "Re-anchor audited native terminal capture fixtures on current main"
+    },
+    {
+      "sha": "d8069cba5e353eb33a05180d46795657a66f0e9c",
+      "message": "Merge current main for reviewed ordinary Rust PR #8482"
+    },
+    {
+      "sha": "c3302fffd59e1e5db016abdf251027cb591430e8",
+      "message": "Merge current main for reviewed ordinary Rust PR #8482"
+    },
+    {
+      "sha": "7e6060e2290d126527565933ba74a50836990ed0",
+      "message": "Merge pull request #8482 from TrillionniumFoundation/test/rust-consolidation-agentd-capture-local-executor-20261212-5757\n\ntest(agentd): keep native capture fixtures on a local executor"
+    }
+  ],
+  "private_ci_patches": [
+    {
+      "filename": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+      "patch": "@@ -47,6 +47,10 @@ async fn mount_response(server: &wiremock::MockServer, label: &str) -> responses\n \n #[tokio::test(flavor = \"multi_thread\", worker_threads = 2)]\n async fn actual_driver_captures_censored_evidence_and_recovers_cancelled_reply() -> TestResult<()> {\n+    tokio::task::LocalSet::new().run_until(run_fixture()).await\n+}\n+\n+async fn run_fixture() -> TestResult<()> {\n     let server = responses::start_mock_server().await;\n     let first_mock = mount_response(&server, \"capture-first\").await;\n     let mut host = DriverHost::start(&server.uri()).await?;"
+    },
+    {
+      "filename": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+      "patch": "@@ -35,6 +35,10 @@ mod response;\n #[tokio::test(flavor = \"multi_thread\", worker_threads = 2)]\n async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends()\n -> TestResult<()> {\n+    tokio::task::LocalSet::new().run_until(run_fixture()).await\n+}\n+\n+async fn run_fixture() -> TestResult<()> {\n     let server = responses::start_mock_server().await;\n     let first = response::mount_response(&server, \"durable-first\").await;\n     let mut host = host::DriverHost::start(&server.uri()).await?;"
+    },
+    {
+      "filename": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+      "patch": "@@ -36,6 +36,10 @@ mod response;\n #[tokio::test(flavor = \"multi_thread\", worker_threads = 2)]\n async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission() -> TestResult<()>\n {\n+    tokio::task::LocalSet::new().run_until(run_fixture()).await\n+}\n+\n+async fn run_fixture() -> TestResult<()> {\n     let server = responses::start_mock_server().await;\n     let physical = response::mount_response(&server, \"durable-history-scope\").await;\n     let host = host::DriverHost::start(&server.uri()).await?;"
+    },
+    {
+      "filename": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "patch": "@@ -209,7 +209,9 @@ impl DriverHost {\n         codex_utils_home_dir::set_process_codex_home_override(\n             AbsolutePathBuf::from_absolute_path(identity.home_root.clone())?,\n         )?;\n-        let mut runtime = tokio::spawn(codex_hepta_agentd::run(\n+        // Keep the real Agentd future on the fixture LocalSet; do not require\n+        // the test harness to move it between executor threads on ARM.\n+        let mut runtime = tokio::task::spawn_local(codex_hepta_agentd::run(\n             config,\n             Arg0DispatchPaths {\n                 codex_self_exe: Some(executable),"
+    }
+  ],
+  "torch_compare": {
+    "repository_full_name": "TrillionniumFoundation/HeptaTorch",
+    "base": "30e8d649009b0b5a82dffc2c973a417fe3b89ae4",
+    "head": "3df1af44a543a2fb9960b92fc402df76340bfc44",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "30e8d649009b0b5a82dffc2c973a417fe3b89ae4",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/HeptaTorch/commits/30e8d649009b0b5a82dffc2c973a417fe3b89ae4",
+      "html_url": "https://github.com/TrillionniumFoundation/HeptaTorch/commit/30e8d649009b0b5a82dffc2c973a417fe3b89ae4"
+    },
+    "merge_base_commit": {
+      "sha": "30e8d649009b0b5a82dffc2c973a417fe3b89ae4",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/HeptaTorch/commits/30e8d649009b0b5a82dffc2c973a417fe3b89ae4",
+      "html_url": "https://github.com/TrillionniumFoundation/HeptaTorch/commit/30e8d649009b0b5a82dffc2c973a417fe3b89ae4"
+    },
+    "files": [
+      {
+        "filename": "README.md",
+        "status": "modified",
+        "additions": 37,
+        "deletions": 2,
+        "changes": 39,
+        "previous_filename": null
+      },
+      {
+        "filename": "bindings/python/heptatorch/_rankn.py",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "bindings/python/heptatorch/_tensor.py",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 4,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/runtime-progress.md",
+        "status": "modified",
+        "additions": 20,
+        "deletions": 4,
+        "changes": 24,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/README.md",
+        "status": "added",
+        "additions": 32,
+        "deletions": 0,
+        "changes": 32,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/archive-files.json.gz.b64",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/archive.json",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0,
+        "changes": 37,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/compare.py",
+        "status": "added",
+        "additions": 190,
+        "deletions": 0,
+        "changes": 190,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/config.recorded.json",
+        "status": "added",
+        "additions": 121,
+        "deletions": 0,
+        "changes": 121,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/data/part-0000.b64",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/data/part-0001.b64",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/delta.json",
+        "status": "added",
+        "additions": 27,
+        "deletions": 0,
+        "changes": 27,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/fixture.json",
+        "status": "added",
+        "additions": 450,
+        "deletions": 0,
+        "changes": 450,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/manifest.json",
+        "status": "added",
+        "additions": 83,
+        "deletions": 0,
+        "changes": 83,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/prepare.recorded.py",
+        "status": "added",
+        "additions": 91,
+        "deletions": 0,
+        "changes": 91,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/recorded-comparison.json",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0,
+        "changes": 35,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/run.py",
+        "status": "added",
+        "additions": 214,
+        "deletions": 0,
+        "changes": 214,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/python_factory_none_dtype_v1/verify.py",
+        "status": "added",
+        "additions": 125,
+        "deletions": 0,
+        "changes": 125,
+        "previous_filename": null
+      }
+    ]
+  },
+  "torch_tensor_hashes": [
+    {
+      "ref": "30e8d649009b0b5a82dffc2c973a417fe3b89ae4",
+      "bytes": 36756,
+      "sha256": "05811c222085eedcbc20232e16b47f2743fe9edfc634ed3a1eceb9b9b6ead8a5"
+    },
+    {
+      "ref": "3df1af44a543a2fb9960b92fc402df76340bfc44",
+      "bytes": 36844,
+      "sha256": "f077185407db276919bd7fd28c80129b6197af90c95b5812458996b1337a562e"
+    }
+  ],
+  "torch_binding_diffs": {
+    "rankn": [
+      {
+        "change": "+",
+        "new_line": 34,
+        "text": "        raise NotImplementedError(\"complex literal construction supports ranks 0 through 4\")"
+      },
+      {
+        "change": "-",
+        "old_line": 34,
+        "text": "        raise NotImplementedError(\"complex literal construction currently requires a scalar shape\")"
+      }
+    ],
+    "tensor": [
+      {
+        "change": "+",
+        "new_line": 103,
+        "text": "    if not isinstance(data, numbers.Complex):"
+      },
+      {
+        "change": "+",
+        "new_line": 104,
+        "text": "        raise TypeError(\"tensor data must contain real or complex numbers or booleans\")"
+      },
+      {
+        "change": "-",
+        "old_line": 103,
+        "text": "    if not isinstance(data, numbers.Real):"
+      },
+      {
+        "change": "-",
+        "old_line": 104,
+        "text": "        raise TypeError(\"tensor data must contain real numbers or booleans\")"
+      },
+      {
+        "change": "+",
+        "new_line": 113,
+        "text": "    if any(isinstance(x, numbers.Complex) and not isinstance(x, numbers.Real) for x in values):"
+      },
+      {
+        "change": "+",
+        "new_line": 114,
+        "text": "        return complex64"
+      },
+      {
+        "change": "-",
+        "old_line": 135,
+        "text": "    if dtype in (complex64, complex128) and shape:"
+      },
+      {
+        "change": "-",
+        "old_line": 136,
+        "text": "        raise NotImplementedError(\"complex literal construction currently requires a scalar shape\")"
+      },
+      {
+        "change": "+",
+        "new_line": 237,
+        "text": "        dtype = float32 if dtype is None else dtype"
+      },
+      {
+        "change": "+",
+        "new_line": 241,
+        "text": "        dtype = float32 if dtype is None else dtype"
+      }
+    ]
+  },
+  "torch_report": {
+    "baseline_differences": 16,
+    "baseline_matches": 28,
+    "candidate_differences": 0,
+    "candidate_matches": 44,
+    "cases": 44,
+    "compared_fields": 484,
+    "complete_wire_readback": true,
+    "default_promoted": false,
+    "fixture": {
+      "bytes": 8504,
+      "sha256": "43fc46c349fe0e499f25631cfac70e99ad97e3b0bbe2ff19d81226933df30765"
+    },
+    "full_rewrite_complete": false,
+    "image": {
+      "bytes": 13950976,
+      "sha256": "ff86bbe333432d374c66caf54db42d7d85a9a8f0e4a91e40d179979ffec8636d"
+    },
+    "missing_baseline_reproductions": [],
+    "native_executed": false,
+    "native_frames": 488,
+    "native_sessions": 88,
+    "paired_wire_bytes": 139552,
+    "raw_value_bytes_exact": true,
+    "reference_recaptured": false,
+    "schema": "heptatorch.factory-none-dtype.comparison.v1",
+    "status": "PASS_FACTORY_PARITY",
+    "tolerance": null,
+    "torch_executed": false,
+    "unintended_baseline_differences": [],
+    "worker": {
+      "bytes": 10387,
+      "sha256": "1299fe8b8b2cff0f105b0934e5d509001704c19590851050d3b237087c9c8625"
+    }
+  },
+  "torch_factory_delta": {
+    "after": {
+      "bytes": 36844,
+      "sha256": "f077185407db276919bd7fd28c80129b6197af90c95b5812458996b1337a562e"
+    },
+    "ast_changed_methods": [
+      "TensorSession.ones",
+      "TensorSession.zeros"
+    ],
+    "before": {
+      "bytes": 36740,
+      "sha256": "665eef4b0e38aed6bf48426cb03c1c9a79e378e21c71d70f6fc13009d1a830c3"
+    },
+    "replacements": [
+      {
+        "after": "    def zeros(self, shape, *, dtype=float32, requires_grad=False):\n        dtype = float32 if dtype is None else dtype\n        return self.full(shape, 0, dtype=dtype, requires_grad=requires_grad)\n",
+        "before": "    def zeros(self, shape, *, dtype=float32, requires_grad=False):\n        return self.full(shape, 0, dtype=dtype, requires_grad=requires_grad)\n",
+        "method": "zeros"
+      },
+      {
+        "after": "    def ones(self, shape, *, dtype=float32, requires_grad=False):\n        dtype = float32 if dtype is None else dtype\n        return self.full(shape, 1, dtype=dtype, requires_grad=requires_grad)\n",
+        "before": "    def ones(self, shape, *, dtype=float32, requires_grad=False):\n        return self.full(shape, 1, dtype=dtype, requires_grad=requires_grad)\n",
+        "method": "ones"
+      }
+    ],
+    "whole_file_inverse_verified": true
+  },
+  "new_native_or_torch_executions": 0,
+  "full_37_repository_file_audit_claimed": false
+}

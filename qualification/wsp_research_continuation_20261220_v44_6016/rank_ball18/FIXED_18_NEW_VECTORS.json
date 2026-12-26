@@ -1,0 +1,701 @@
+{
+  "cases": [
+    {
+      "mode": "rank",
+      "name": "finite_numeric_rank_codec",
+      "words": [
+        {
+          "canonical": "ff7fffff",
+          "rank": "00000000",
+          "word": "ff7fffff"
+        },
+        {
+          "canonical": "bf800000",
+          "rank": "3fffffff",
+          "word": "bf800000"
+        },
+        {
+          "canonical": "80000001",
+          "rank": "7f7ffffe",
+          "word": "80000001"
+        },
+        {
+          "canonical": "00000000",
+          "rank": "7f7fffff",
+          "word": "80000000"
+        },
+        {
+          "canonical": "00000000",
+          "rank": "7f7fffff",
+          "word": "00000000"
+        },
+        {
+          "canonical": "00000001",
+          "rank": "7f800000",
+          "word": "00000001"
+        },
+        {
+          "canonical": "3f800000",
+          "rank": "beffffff",
+          "word": "3f800000"
+        },
+        {
+          "canonical": "7f7fffff",
+          "rank": "fefffffe",
+          "word": "7f7fffff"
+        }
+      ]
+    },
+    {
+      "C": [
+        [
+          0,
+          0
+        ]
+      ],
+      "L": [
+        [
+          0,
+          0
+        ]
+      ],
+      "U": [
+        [
+          0,
+          0
+        ]
+      ],
+      "baseline": "80000000",
+      "center": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        "00000000",
+        "00000000",
+        "80000000"
+      ],
+      "name": "zero_only_preserves_baseline_negative_zero",
+      "target": [
+        [
+          -1,
+          -149
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          0,
+          0
+        ]
+      ],
+      "L": [
+        [
+          0,
+          0
+        ]
+      ],
+      "U": [
+        [
+          0,
+          0
+        ]
+      ],
+      "baseline": "3f800000",
+      "center": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "name": "new_zero_is_positive_even_after_negative_target",
+      "target": [
+        [
+          -1,
+          -149
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          0,
+          0
+        ]
+      ],
+      "L": [
+        [
+          1,
+          -150
+        ]
+      ],
+      "U": [
+        [
+          1,
+          -150
+        ]
+      ],
+      "baseline": "00000000",
+      "center": [
+        [
+          1,
+          -150
+        ]
+      ],
+      "empty": "no_F32_in_real_linear_interval",
+      "name": "real_singleton_half_subnormal_has_no_f32",
+      "target": [
+        [
+          1,
+          -150
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          1,
+          -300
+        ]
+      ],
+      "L": [
+        [
+          0,
+          0
+        ]
+      ],
+      "U": [
+        [
+          1,
+          -149
+        ]
+      ],
+      "baseline": "00000000",
+      "center": [
+        [
+          1,
+          -150
+        ]
+      ],
+      "expected": [
+        "00000000",
+        "00000001",
+        "00000000"
+      ],
+      "name": "subnormal_midpoint_tie_admits_both_values",
+      "target": [
+        [
+          1,
+          -150
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          1,
+          -301
+        ]
+      ],
+      "L": [
+        [
+          0,
+          0
+        ]
+      ],
+      "U": [
+        [
+          1,
+          -149
+        ]
+      ],
+      "baseline": "00000000",
+      "center": [
+        [
+          1,
+          -150
+        ]
+      ],
+      "empty": "nearest_linear_F32_outside_ball",
+      "name": "subnormal_nearest_value_outside_smaller_ball",
+      "target": [
+        [
+          1,
+          -150
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          1,
+          -300
+        ]
+      ],
+      "L": [
+        [
+          -1,
+          -149
+        ]
+      ],
+      "U": [
+        [
+          0,
+          0
+        ]
+      ],
+      "baseline": "80000001",
+      "center": [
+        [
+          -1,
+          -150
+        ]
+      ],
+      "expected": [
+        "80000001",
+        "00000000",
+        "00000000"
+      ],
+      "name": "negative_subnormal_tie_uses_new_zero_policy",
+      "target": [
+        [
+          -1,
+          -150
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          0,
+          0
+        ]
+      ],
+      "L": [
+        [
+          0,
+          0
+        ]
+      ],
+      "U": [
+        [
+          2,
+          0
+        ]
+      ],
+      "baseline": "00000000",
+      "center": [
+        [
+          1,
+          0
+        ]
+      ],
+      "expected": [
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "name": "representable_center_with_zero_radius",
+      "target": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          0,
+          0
+        ]
+      ],
+      "L": [
+        [
+          1,
+          0
+        ]
+      ],
+      "U": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          -23
+        ]
+      ],
+      "baseline": "3f800000",
+      "center": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          -24
+        ]
+      ],
+      "empty": "nearest_linear_F32_outside_ball",
+      "name": "nonrepresentable_normal_midpoint_zero_radius",
+      "target": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          -24
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          1,
+          0
+        ]
+      ],
+      "L": [
+        [
+          -2,
+          0
+        ]
+      ],
+      "U": [
+        [
+          2,
+          0
+        ]
+      ],
+      "baseline": "00000000",
+      "center": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        "bf800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "name": "two_sided_ball_excludes_both_linear_ends",
+      "target": [
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          1,
+          0
+        ]
+      ],
+      "L": [
+        [
+          1,
+          0
+        ]
+      ],
+      "U": [
+        [
+          2,
+          0
+        ]
+      ],
+      "baseline": "40000000",
+      "center": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "name": "only_left_linear_endpoint_is_in_ball",
+      "target": [
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          1,
+          0
+        ]
+      ],
+      "L": [
+        [
+          -2,
+          0
+        ]
+      ],
+      "U": [
+        [
+          -1,
+          0
+        ]
+      ],
+      "baseline": "c0000000",
+      "center": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        "bf800000",
+        "bf800000",
+        "bf800000"
+      ],
+      "name": "only_right_linear_endpoint_is_in_ball",
+      "target": [
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          1,
+          0
+        ]
+      ],
+      "L": [
+        [
+          1,
+          128
+        ]
+      ],
+      "U": [
+        [
+          1,
+          128
+        ]
+      ],
+      "baseline": "00000000",
+      "center": [
+        [
+          0,
+          0
+        ]
+      ],
+      "empty": "linear_interval_outside_finite_F32_range",
+      "name": "linear_interval_above_all_finite_values",
+      "target": [
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          0,
+          0
+        ]
+      ],
+      "L": [
+        [
+          16777215,
+          104
+        ]
+      ],
+      "U": [
+        [
+          1,
+          128
+        ]
+      ],
+      "baseline": "3f800000",
+      "center": [
+        [
+          16777215,
+          104
+        ]
+      ],
+      "expected": [
+        "7f7fffff",
+        "7f7fffff",
+        "7f7fffff"
+      ],
+      "name": "positive_maximum_and_out_of_range_target",
+      "target": [
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          1,
+          0
+        ]
+      ],
+      "L": [
+        [
+          1,
+          0
+        ]
+      ],
+      "U": [
+        [
+          0,
+          0
+        ]
+      ],
+      "baseline": "00000000",
+      "center": [
+        [
+          0,
+          0
+        ]
+      ],
+      "empty": "empty_real_linear_interval",
+      "name": "reversed_real_linear_interval",
+      "target": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          -1,
+          0
+        ]
+      ],
+      "L": [
+        [
+          -1,
+          0
+        ]
+      ],
+      "U": [
+        [
+          1,
+          0
+        ]
+      ],
+      "baseline": "00000000",
+      "center": [
+        [
+          0,
+          0
+        ]
+      ],
+      "empty": "negative_remaining_radius_squared",
+      "name": "negative_remaining_squared_radius",
+      "target": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          1,
+          0
+        ]
+      ],
+      "L": [
+        [
+          -1,
+          128
+        ]
+      ],
+      "U": [
+        [
+          -1,
+          128
+        ]
+      ],
+      "baseline": "00000000",
+      "center": [
+        [
+          0,
+          0
+        ]
+      ],
+      "empty": "linear_interval_outside_finite_F32_range",
+      "name": "linear_interval_below_all_finite_values",
+      "target": [
+        [
+          -1,
+          128
+        ]
+      ]
+    },
+    {
+      "C": [
+        [
+          0,
+          0
+        ]
+      ],
+      "L": [
+        [
+          -1,
+          128
+        ]
+      ],
+      "U": [
+        [
+          -16777215,
+          104
+        ]
+      ],
+      "baseline": "bf800000",
+      "center": [
+        [
+          -16777215,
+          104
+        ]
+      ],
+      "expected": [
+        "ff7fffff",
+        "ff7fffff",
+        "ff7fffff"
+      ],
+      "name": "negative_maximum_and_out_of_range_target",
+      "target": [
+        [
+          -1,
+          128
+        ]
+      ]
+    }
+  ],
+  "derived_by_target_functions_during_preparation": false,
+  "expected_results_are_literal": true,
+  "schema": "one-coordinate-rank-ball-fixed-functional-v1",
+  "scientific_inputs_used": false
+}

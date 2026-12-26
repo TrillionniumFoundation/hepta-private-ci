@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.cell-instance-ndu.exact-examples-plan.v1",
+  "status": "STATIC_PLAN_NOT_EXECUTED",
+  "execution_authorized": false,
+  "model_runs": 0,
+  "native_calls": 0,
+  "data_reads": 0,
+  "scheduler_changes": 0,
+  "method": "Future independent exact Fraction / finite enumeration only, after root review. No existing qualification is rerun.",
+  "scope": "Six artificial algebra examples; not software, biological, model, or RSI qualification.",
+  "restrictions": [
+    "No formal T/V/E",
+    "No source-worktree changes",
+    "No imports or execution in this delivery",
+    "No automatic retry",
+    "No production cost or accuracy estimates inferred from these examples"
+  ],
+  "cases": [
+    {
+      "id": "E1_joint_dependence_changes_replication_sign",
+      "inputs": {
+        "prior": "1/2",
+        "single_accuracy": "3/4",
+        "new_instances": "2",
+        "cost_per_new_instance": "1/32"
+      },
+      "worlds": [
+        "conditionally independent symmetric reports",
+        "three exact copies"
+      ],
+      "checks": [
+        "Enumerate label and conditional reports for three-vote majority",
+        "Verify equal single-report marginals in both worlds",
+        "Subtract two incremental instance costs"
+      ],
+      "expected": {
+        "baseline_accuracy": "3/4",
+        "independent_accuracy": "27/32",
+        "copy_accuracy": "3/4",
+        "incremental_cost": "1/16",
+        "independent_net": "1/32",
+        "copy_net": "-1/16"
+      },
+      "boundary": "Shows nonidentifiability from marginals. Extra reports must also be available to an equal-information strong baseline for any architecture claim."
+    },
+    {
+      "id": "E2_duplicate_majority_can_hurt",
+      "inputs": {
+        "prior": "1/2",
+        "a_accuracy": "3/4",
+        "b_accuracy": "7/8",
+        "clone": "exact A",
+        "cost": "0"
+      },
+      "checks": [
+        "Enumerate conditional joint A/B errors",
+        "Bayesian decision uses likelihood ratios 3 and 7",
+        "Majority(A,A,B) equals A in every row"
+      ],
+      "expected": {
+        "bayes_accuracy": "7/8",
+        "duplicate_majority_accuracy": "3/4",
+        "difference": "-1/8"
+      },
+      "boundary": "Suboptimal aggregation, not a decrease in optimal free information value."
+    },
+    {
+      "id": "E3_xor_complementarity",
+      "inputs": {
+        "a_one": "1/2",
+        "b_one": "1/2",
+        "independent": true,
+        "target": "A xor B",
+        "cost_per_observation": "1/8"
+      },
+      "checks": [
+        "Enumerate four equally likely bit pairs",
+        "Compute Bayes accuracy with zero, one, or both observations",
+        "Subtract the predeclared costs"
+      ],
+      "expected": {
+        "zero_accuracy": "1/2",
+        "one_accuracy": "1/2",
+        "both_accuracy": "1",
+        "one_net": "-1/8",
+        "both_net": "1/4"
+      },
+      "boundary": "Refutes general greedy-optimality claim. Not a proposal to provide extra information to only one arm."
+    },
+    {
+      "id": "E4_exclusive_owner_deadline",
+      "inputs": {
+        "parallel_compute_seconds": "2/5",
+        "serial_commit_seconds": "2/5",
+        "deadline_seconds": "1",
+        "aggregation_seconds": "0",
+        "all_results_required": true
+      },
+      "checks": [
+        "T(n)=c+n*s for n=1,2",
+        "Compare with fixed deadline without changing atomicity"
+      ],
+      "expected": {
+        "one_seconds": "4/5",
+        "two_seconds": "6/5",
+        "one_admitted": true,
+        "two_admitted": false
+      },
+      "boundary": "Artificial deterministic service times, not actual owner profiling. CPU resources for the claimed parallel compute must exist."
+    },
+    {
+      "id": "E5_equicorrelated_variance_threshold",
+      "inputs": {
+        "sigma_squared": "1",
+        "rho": "1/2",
+        "n_before": "2",
+        "n_after": "3",
+        "incremental_cost": "1/10"
+      },
+      "checks": [
+        "Expand variance using n variance terms and n(n-1) covariance terms",
+        "Verify marginal variance reduction formula",
+        "Subtract cost"
+      ],
+      "expected": {
+        "before_variance": "3/4",
+        "after_variance": "2/3",
+        "reduction": "1/12",
+        "net": "-1/60"
+      },
+      "boundary": "Only this unbiased equal-variance equal-correlation averaging model; not universal neural capacity."
+    },
+    {
+      "id": "E6_profile_direction_under_restricted_readout",
+      "inputs": {
+        "x1_values": [
+          "-1",
+          "1"
+        ],
+        "x2_values": [
+          "-1",
+          "1"
+        ],
+        "independent": true,
+        "pair_probability": "1/4",
+        "target": "x2",
+        "old_features": [
+          "x1"
+        ],
+        "duplicate_features": [
+          "x1",
+          "x1"
+        ],
+        "new_features": [
+          "x1",
+          "x2"
+        ],
+        "readout": "affine",
+        "new_cost": "1/4"
+      },
+      "checks": [
+        "Enumerate four inputs to obtain exact first/second/cross moments",
+        "Complete the square for E[(a*x1+b-x2)^2]=a^2+b^2+1",
+        "Verify new readout (0,1,0) exactly matches all labels"
+      ],
+      "expected": {
+        "best_duplicate_mse": "1",
+        "new_mse": "0",
+        "utility_gain": "1",
+        "net": "3/4"
+      },
+      "boundary": "Shared raw information; limitation is the declared feature/readout family. An unrestricted single instance may directly use x2."
+    }
+  ],
+  "accounting": "All example constants are artificial and dimensioned in stated units; no estimate of actual speed, utility, energy or capacity.",
+  "failure_policy": "If an independently reviewed future check disagrees, retain the original plan and raw failure, then revise separately; do not edit expected values to obtain a pass."
+}

@@ -1,0 +1,14 @@
+{
+  "reason": "STATIC_CONFIRMED_NEXT_USE_ID_DOMAIN_CONTRADICTION",
+  "formal_job": "1a2a696bd16-d253-18a5b",
+  "caller_pin": "f947577e1f4942feeca2a759bb645d5bef86bc0bfbd2480b232d1a3e9177fb7f",
+  "ledger_pin": "6c7f94cb2c3f922899ede3c73e6afb5e3a534506c5ddb2c926ece693e47d8d94",
+  "record_pin": "19963ef259f69c923ed4c6cc4527092b624e0d31b7e64eedfb1dd7bf4ed6c9c8",
+  "caller_next_use": "curator.rows('T2')[0]",
+  "ledger_allowed": "V1.ids union V2.ids",
+  "protocol_subjects_disjoint": true,
+  "decision": "Cancel original run; preserve complete partial/failure/cost evidence; no outcome claim or E release; only separately frozen source revision may run.",
+  "automatic_retry": false,
+  "implementation_failure_is_not_learning_rule_rejection": true,
+  "possible_normal_failure_mapping": "prepare-closure ValueError -> WorkFailure -> NO_ADOPTION; g1 failure can mark g2 NOT_STARTED while the outer run may continue; cancellation avoids interpreting this implementation defect as negative efficacy."
+}

@@ -1,0 +1,278 @@
+{
+  "schema": "pft.physical-path-floor.independent-packet-readback.v1",
+  "source_commit": "4e434a54af16801763835e65979decbad6fe69e0",
+  "scope": "read-only byte decoding, declared shape/type/finite-value checks and SHA256 verification; no matrix multiplication, optimization or model execution",
+  "all_passed": true,
+  "files": [
+    {
+      "path": "phase_1/owner_0/INPUT.json",
+      "bytes": 34259,
+      "sha256": "d7eb0d32c6510c38f164802e896af9e6a56816c0678427c1dd4fca2c8126ff94",
+      "packed_arrays_verified": 2
+    },
+    {
+      "path": "phase_1/owner_0/phase_1_request.json",
+      "bytes": 361,
+      "sha256": "404f81762d72ab4269cadcc11bc39ce0f6debebf3f9771c0d9384d7fb255a431",
+      "packed_arrays_verified": 0
+    },
+    {
+      "path": "phase_1/owner_0/phase_1_result.json",
+      "bytes": 10073,
+      "sha256": "98f0d80e176b4146559cef751071af6977ebfda7d238b52a7f6e85ec12bbe04a",
+      "packed_arrays_verified": 2
+    },
+    {
+      "path": "phase_2/owner_0/phase_2_request.json",
+      "bytes": 6234,
+      "sha256": "cc5337c90acbb503def9f5e95afe9617b8ed91bd9a56a94bc93b44d480fea4fb",
+      "packed_arrays_verified": 1
+    },
+    {
+      "path": "phase_2/owner_0/phase_2_result.json",
+      "bytes": 19069,
+      "sha256": "d7c0a2595c464e405b45779e628ff53aed30a9fef20bbb3fe9fca765c0771bc4",
+      "packed_arrays_verified": 2
+    },
+    {
+      "path": "phase_2/owner_0/phase_2_residual.json",
+      "bytes": 22683,
+      "sha256": "245e07fca5b9e6988b599a9ebe35bd29b592c7ec75ab0300a7fdf6711b1af123",
+      "packed_arrays_verified": 1
+    },
+    {
+      "path": "phase_1/owner_1/INPUT.json",
+      "bytes": 34261,
+      "sha256": "aa98c5a15c59b4609df115907417603d27326ed623fbb778bc4fef4f26cd0574",
+      "packed_arrays_verified": 2
+    },
+    {
+      "path": "phase_1/owner_1/phase_1_request.json",
+      "bytes": 361,
+      "sha256": "d5f71baf1c2cadc397ef8c3c8e34809e4a42284ba6ee8b049b73821efcc92d1b",
+      "packed_arrays_verified": 0
+    },
+    {
+      "path": "phase_1/owner_1/phase_1_result.json",
+      "bytes": 10080,
+      "sha256": "f4719d91ba8d1bdd842009b25858ac22480d46047c24055dee6c367a6e395894",
+      "packed_arrays_verified": 2
+    },
+    {
+      "path": "phase_2/owner_1/phase_2_request.json",
+      "bytes": 6234,
+      "sha256": "c55a659fb3341023a969ce08d3c400974b7abb6ed90fe04945345e82424fe0a7",
+      "packed_arrays_verified": 1
+    },
+    {
+      "path": "phase_2/owner_1/phase_2_result.json",
+      "bytes": 19076,
+      "sha256": "e7b71cbf328084774a8af768372d8e9ae1555c4debac33cc34ebfce9f7f5236b",
+      "packed_arrays_verified": 2
+    },
+    {
+      "path": "phase_2/owner_1/phase_2_residual.json",
+      "bytes": 22683,
+      "sha256": "ef1f1abfe77848ced2ab0015d23eb60f4b8892efa6a7ab704b6ea75ddf85eddf",
+      "packed_arrays_verified": 1
+    }
+  ],
+  "packed_array_checks": [
+    {
+      "field": "phase_1/owner_0/INPUT.json.H",
+      "shape": [
+        33,
+        64
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 16896,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_1/owner_0/INPUT.json.P",
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 8192,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_1/owner_0/phase_1_result.json.outputs.PP",
+      "shape": [
+        16,
+        16
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 2048,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_1/owner_0/phase_1_result.json.outputs.HP",
+      "shape": [
+        33,
+        16
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 4224,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_2/owner_0/phase_2_request.json.B",
+      "shape": [
+        33,
+        16
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 4224,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_2/owner_0/phase_2_result.json.outputs.K",
+      "shape": [
+        33,
+        33
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 8712,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_2/owner_0/phase_2_result.json.outputs.P_cross",
+      "shape": [
+        16,
+        33
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 4224,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_2/owner_0/phase_2_residual.json",
+      "shape": [
+        33,
+        64
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 16896,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_1/owner_1/INPUT.json.H",
+      "shape": [
+        33,
+        64
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 16896,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_1/owner_1/INPUT.json.P",
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 8192,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_1/owner_1/phase_1_result.json.outputs.PP",
+      "shape": [
+        16,
+        16
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 2048,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_1/owner_1/phase_1_result.json.outputs.HP",
+      "shape": [
+        33,
+        16
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 4224,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_2/owner_1/phase_2_request.json.B",
+      "shape": [
+        33,
+        16
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 4224,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_2/owner_1/phase_2_result.json.outputs.K",
+      "shape": [
+        33,
+        33
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 8712,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_2/owner_1/phase_2_result.json.outputs.P_cross",
+      "shape": [
+        16,
+        33
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 4224,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    },
+    {
+      "field": "phase_2/owner_1/phase_2_residual.json",
+      "shape": [
+        33,
+        64
+      ],
+      "dtype": "<f8",
+      "decoded_bytes": 16896,
+      "shape_bytes_equal": true,
+      "sha256_equal": true,
+      "all_binary64_values_finite": true
+    }
+  ],
+  "file_count": 12,
+  "packed_array_count": 16,
+  "scientific_jobs_started": 0,
+  "owner_replays": 0
+}

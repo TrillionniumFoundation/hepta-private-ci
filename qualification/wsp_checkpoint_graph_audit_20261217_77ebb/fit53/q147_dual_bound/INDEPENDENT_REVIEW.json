@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.fixed-q147.independent-source-public-scalar-review.v1",
+  "reviewer": "neuron_code_audit",
+  "status": "no_blocking_defects_found_in_reviewed_scope",
+  "input_result_sha256": "8a3d80b33e25ec7aaa032a255668e39e201c0b8c70597ad4c6cc6d335c6b012a",
+  "source_sha256": {
+    "exact_dual.py": "55b37937719b9c523d34cc5f4b1f9778aded8ea1fec5dc98416b860007b05747",
+    "diagnose_fixed_q147.py": "c4c2a6db4690f0cd39e838039d45e3c75c5e7ec34c03bdcbb8776dce7ce6b9b7",
+    "FIXED_Q147_DUAL_BOUND.md": "01887a82785cc2cca758cf2c349ecc72943bf361dbe6f95dd008355f6af972c5"
+  },
+  "source_review": [
+    "For Cq>=b, D(lambda)=lambda^T(b-Cq0)-0.5*||C^Tlambda||^2 has the correct sign.",
+    "Every original row and constant row is checked; unselected multipliers are exactly zero; all witness multipliers are nonnegative rational interpretations of finite words.",
+    "Candidate Q147 and fixed Belief49 output-head words are compared byte-for-byte with the pinned NPZ; candidate gzip SHA is b7a831c5cf7f0e76c0e4cbe87735ca7af134d35451d1aa9ebf9245cf94656870.",
+    "The projection distance bound ||q-q*||^2<=2(P-D) is valid for the unique optimizer of the fixed nonempty polyhedron.",
+    "Integer isqrt and the final exact square check make the reported 24-place decimal distance an outward bound."
+  ],
+  "actual_public_scalar_check": {
+    "scope": "public scalar identities and source hashes only; private lambda/constraints not reloaded; no optimizer/Actor execution",
+    "checks": {
+      "source_bytes_match_result": true,
+      "P_minus_D_matches_gap": true,
+      "gap_decomposition_matches": true,
+      "two_gap_matches_proximity_square": true,
+      "primal_half_norm": true,
+      "decimal_distance_is_outward": true,
+      "all_public_nonnegative_terms": true
+    },
+    "result_sha256": "8a3d80b33e25ec7aaa032a255668e39e201c0b8c70597ad4c6cc6d335c6b012a"
+  },
+  "actual_tool_execution": {
+    "chunk_id": "b75bdd",
+    "exit_code": 0,
+    "stdout": "{\"scope\": \"public scalar identities and source hashes only; private lambda/constraints not reloaded; no optimizer/Actor execution\", \"checks\": {\"source_bytes_match_result\": true, \"P_minus_D_matches_gap\": true, \"gap_decomposition_matches\": true, \"two_gap_matches_proximity_square\": true, \"primal_half_norm\": true, \"decimal_distance_is_outward\": true, \"all_public_nonnegative_terms\": true}, \"result_sha256\": \"8a3d80b33e25ec7aaa032a255668e39e201c0b8c70597ad4c6cc6d335c6b012a\"}\n"
+  },
+  "limitations": [
+    "Only source and public scalar identities were independently checked; this reviewer did not reload the private constraint matrix or multipliers.",
+    "No optimizer, Actor, new task world, scientific holdout or random seed was executed or read by this review.",
+    "The certificate is for fixed B and fixed safe witnesses with the original rational rows, not the numerical tightening, a witness union, joint196, the floating Actor circuit or global NDU.",
+    "Belief increment norm was not independently recomputed. The remaining centered-radius observation stays conditional on a separately established valid radius."
+  ],
+  "nonblocking_future_hardening": "If the upstream norm identity flag is false in a future run, label that lineage mismatch explicitly. The current result records true; the fixed-input mathematical certificate does not depend on a numerical optimizer success flag.",
+  "frozen_producer_sources_modified": false,
+  "checks_repeated_for_this_review_file": false
+}
+

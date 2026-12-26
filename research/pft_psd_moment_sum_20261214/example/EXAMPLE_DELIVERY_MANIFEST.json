@@ -1,0 +1,72 @@
+{
+  "base_commit": "5390d01b0c923d4013cc1472cc56680242a974d5",
+  "requires_first_patch_sha256": "eb14f01d7f7080d0635d9605d0385a28d1b015af86639b818e669bf925ee5456",
+  "first_four_files_unchanged": true,
+  "patch_sha256": "f894f95d38041010fe87198d72cb117c2262c572ca89ee07a58f2011fe524397",
+  "patch_stat": " codex-rs/hepta-neuron/examples/head_sdd_compile.rs |  258 +++++++++++++++++---\n .../examples/head_sdd_compile/tests.rs             |  150 ++++++++++++\n .../psd_sum_replay/request.json                    |  187 ++++++++++++++\n .../psd_sum_replay/verify_fraction.py              |  118 +++++++++\n .../psd_sum_replay/README.zh-CN.md                 |   35 +++\n 5 files changed, 708 insertions(+), 40 deletions(-)\n",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_sdd_compile.rs",
+      "baseline_blob": "6a09faa07774149a9df8c31ff8b50c87fc52f317",
+      "final_blob": "fb1d499190f12413c071d57afa050ecae9e0acbe",
+      "sha256": "58f6d28ec318856234a49c29741a8f21a8581897cc5a8e94b3bd794900c631ca",
+      "lines": 387
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_sdd_compile/tests.rs",
+      "baseline_blob": null,
+      "final_blob": "721cd18ae255974bae2f6c81cd66773d6a7fa82d",
+      "sha256": "f9fdd622ae431f222b6080859da3c8c72c0d70313006c2bce62c7d2d4779ba11",
+      "lines": 150
+    },
+    {
+      "path": "research/pft_boundary_solver_20261214/psd_sum_replay/request.json",
+      "baseline_blob": null,
+      "final_blob": "de444013b86ced67e6bfebbebe860a03babd02a9",
+      "sha256": "9c83c4e7c2250a3221395bd5668968f623227d154a627b610489c84524802573",
+      "lines": 187
+    },
+    {
+      "path": "research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py",
+      "baseline_blob": null,
+      "final_blob": "de0d6ba4c636054d3f400b436e25d47378a916b1",
+      "sha256": "7cb455aa847033cc0a6207a2250886aaf1b08d158001dfb3c02840f37a48158b",
+      "lines": 118
+    },
+    {
+      "path": "research/pft_boundary_solver_20261214/psd_sum_replay/README.zh-CN.md",
+      "baseline_blob": null,
+      "final_blob": "6443a9eaaf3bd69b7fa45855a2a377ee499f2031",
+      "sha256": "8e7d8e0b6aeeffbfdd7f7376ecbb7fab51df0f73bef3ab03ee1ec94687867023",
+      "lines": 35
+    }
+  ],
+  "test_host": "mac",
+  "test_platform": "aarch64-apple-darwin",
+  "test_command": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--example",
+      "head_sdd_compile",
+      "--locked",
+      "--offline"
+    ],
+    "exit_code": 0,
+    "seconds": 4.1756283750000005
+  },
+  "test_result": "7 passed, 0 skipped",
+  "source_archive_sha256": "db329dab65c9f56257c65c29b221050b21a285b4dc294a05be1d650cf983547d",
+  "runtime_job_id": "1a2780f3aea-10ced-1c730",
+  "scope": "exact three-crate source projection; only new example tests; no first-patch suite rerun",
+  "evidence_sha256": {
+    "EXAMPLE_REMOTE_REPORT.json": "d9ef691133ecb56f8bb6bcdeb9e7f3d4b56d0b7828423806ccc6b6954bed955c",
+    "EXAMPLE_NATIVE_PLAN.json": "70f5386752aebcc627977349d0485871a98bcb1c84d2c686f0406e3365b0a23e",
+    "EXAMPLE_FRACTION_VERIFIED.json": "3d305fc98c734f1b4cc9b8215f27ae047da61e8fcaafc626cd2329a2bf8c2927",
+    "EXAMPLE_REMOTE_FINAL_TEST.log": "e095aa4f6358af71250e5b8f4683e1a7d88845bc1a13493adc5309f4ca44d3c9",
+    "EXAMPLE_REMOTE_FINAL_RECEIPT.json": "1f497bec2da69c4a5ca702dffe78f1f37e58cc4a47eba1c0779d3215ac09e475",
+    "EXAMPLE_ENVIRONMENT_NOTES.json": "147193e955a61a8cb25676de5e5a6da8077aa563ba3f97ed6b04c3aff13e5e35"
+  }
+}

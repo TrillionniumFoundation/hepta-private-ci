@@ -1,0 +1,127 @@
+{
+  "scope": "pinned retrospective replay only",
+  "evidence": {
+    "two_layer_rectangles": [
+      [
+        0.04900116063007394,
+        0.0020821878778443555
+      ],
+      [
+        0.09800232126014788,
+        0.0020821878778443555
+      ],
+      [
+        0.19600464252029576,
+        0.0020821878778443555
+      ],
+      [
+        0.04900116063007394,
+        0.004164375755688711
+      ]
+    ],
+    "v8_known_gap": 0.07654785372237138,
+    "min_zero_slope": 0.010591282925797772,
+    "known_margin": 0.011976513871624607,
+    "completed_margin": 0.00021246114016602782,
+    "first_cap": 0.04900116063007394,
+    "final_cap": 0.0020821878778443555,
+    "parent_f32_row_cap": "213/100000",
+    "zero_upper_scenarios": 12,
+    "raw_oracle_nll_gap": 0.5635025620249904
+  },
+  "cases": [
+    {
+      "graph": "Y_raw_price",
+      "target": "beat_day_swap_log2",
+      "first": "0.04900116063007394",
+      "final": "0.0020821878778443555",
+      "decision": "skip_proven_infeasible_on_archive"
+    },
+    {
+      "graph": "Y_complete_hours_cached_H_fixed_V",
+      "target": "positive_gain_after_any_two_days_removed",
+      "first": "0",
+      "final": "213/100000",
+      "decision": "skip_proven_infeasible_on_archive"
+    },
+    {
+      "graph": "A_raw_probability_hull",
+      "target": "beat_early_prior_nll",
+      "first": "0",
+      "final": "0",
+      "decision": "skip_proven_infeasible_on_archive"
+    },
+    {
+      "graph": "Y_fixed_v8_last_row",
+      "target": "beat_early_prior_nll_226",
+      "first": "0",
+      "final": "0.0020821878778443555",
+      "decision": "skip_proven_infeasible_on_archive"
+    },
+    {
+      "graph": "Y_early177_reselect_two_calibrators",
+      "target": "any_extra_nll_gain_by_last_row",
+      "first": "0",
+      "final": "0.0020821878778443555",
+      "decision": "skip_proven_infeasible_on_archive"
+    },
+    {
+      "graph": "Y_complete_hours_two_layers_fixed_V",
+      "target": "positive_gain_after_any_two_days_removed",
+      "first": "0.19600464252029576",
+      "final": "0.0020821878778443555",
+      "decision": "skip_proven_infeasible_on_archive"
+    },
+    {
+      "graph": "Y_complete_hours_two_layers_fixed_V",
+      "target": "positive_gain_after_any_two_days_removed",
+      "first": "0.04900116063007394",
+      "final": "0.004164375755688711",
+      "decision": "skip_proven_infeasible_on_archive"
+    },
+    {
+      "graph": "Y_complete_hours_two_layers_fixed_V",
+      "target": "positive_gain_after_any_two_days_removed",
+      "first": "0.19600464252029576",
+      "final": "0.004164375755688711",
+      "decision": "not_excluded_requires_separate_test"
+    },
+    {
+      "graph": "Y_fixed_v8_last_row",
+      "target": "beat_early_prior_nll_232",
+      "first": "0",
+      "final": "0.0020821878778443555",
+      "decision": "not_excluded_requires_separate_test"
+    },
+    {
+      "graph": "Y_raw_price",
+      "target": "beat_day_swap_log2",
+      "first": "0.04900116063007394",
+      "final": "0.004164375755688711",
+      "decision": "not_excluded_requires_separate_test"
+    },
+    {
+      "graph": "Y_recalibrated_price",
+      "target": "beat_day_swap_log2",
+      "first": "0.04900116063007394",
+      "final": "0.0020821878778443555",
+      "decision": "not_excluded_requires_separate_test"
+    },
+    {
+      "graph": "Y_complete_hours_two_layers_fixed_V",
+      "target": "positive_gain_after_any_two_days_removed",
+      "first": "0.04900116063007394",
+      "final": "0.008328751511377422",
+      "decision": "not_excluded_requires_separate_test"
+    },
+    {
+      "graph": "A_adaptive_state_encoder",
+      "target": "beat_early_prior_nll",
+      "first": "0",
+      "final": "0",
+      "decision": "not_excluded_requires_separate_test"
+    }
+  ],
+  "training_jobs_launched": 0,
+  "live_permission": false
+}

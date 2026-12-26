@@ -1,0 +1,244 @@
+{
+  "all_checks_passed": true,
+  "automatic_retries": 0,
+  "child_exit_code": 0,
+  "child_launches": 1,
+  "completed": true,
+  "environment_overrides": {
+    "MALLOC_ARENA_MAX": "2",
+    "MKL_NUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "frozen_commit": "3184be8ea62530d2714ddc7ae15d2073c1a740b5",
+  "model_or_source_mutations_requested": false,
+  "new_unseen_inputs_used": false,
+  "protocol": {
+    "allowed_scientific_launches": 1,
+    "automatic_retries": 0,
+    "candidate_directory": "local_parameter_field_v1/cloud_fit_v1/run_v1",
+    "child_wall_timeout_seconds": 150,
+    "data_scope": "Replays the already exposed original six panels, teacher and both old greedy trajectories; not a new held-out validation, fitting run, or HIA deployment.",
+    "equivalence_contract": "All eleven saved NPZ array sets/dtypes/shapes/raw bytes plus frozen full-vocabulary hashes, panel metrics, path/free generation, model counters, parent state and routes must agree; ZIP archive headers may differ, scientific array hashes may not.",
+    "expected_observed_calls": {
+      "backbone_forward": 118,
+      "compact_actual": 8,
+      "f32_numpy_output_copy": 236,
+      "f32_tensor_numpy_view": 236,
+      "field_apply": 40,
+      "field_coordinates": 40,
+      "field_timer_envelope": 40,
+      "head_forward": 118,
+      "observation": 118,
+      "panel_metrics": 8,
+      "parent_statistics": 9,
+      "path_metrics": 2,
+      "save_npz": 9,
+      "save_observation": 8,
+      "write_result_json": 2
+    },
+    "external_h_timeout_seconds": 600,
+    "failure_contract": "Keep every stdout/stderr, actual partial file, profile error, timeout, parse error and private original traceback. No alternate start, provider or retry.",
+    "load_boundary_contract": {
+      "activation": "start sys.setprofile only after normal load return and target discovery; no driver/function/hook replacement",
+      "cleanup": "remove only owned local events and callbacks before releasing own tool id",
+      "existing_slots_or_profiles_may_not_be_replaced": true,
+      "expected_boundary_callbacks": 2,
+      "expected_load_starts": 1,
+      "expected_normal_returns": 1,
+      "failed_load": "no normal return; no profiling activation; preserve original failure",
+      "global_monitoring_events": 0,
+      "local_slot_preference": [
+        3,
+        4
+      ],
+      "mechanism": "CPython 3.12 sys.monitoring local PY_START/PY_RETURN only on unchanged runtime.load_model.__code__",
+      "unobserved_preload_save_npz_calls": 2
+    },
+    "max_profile_events": 5000000,
+    "mutation_contract": {
+      "candidate": false,
+      "functions": false,
+      "installed_runtime": false,
+      "library_installs": false,
+      "model_forward_routes": false,
+      "model_hooks": false,
+      "network_downloads": false,
+      "scientific_sources": false,
+      "scientific_thresholds": false
+    },
+    "new_unseen_samples": 0,
+    "observation_contract": {
+      "callback_time_not_all_overhead": true,
+      "inclusive_times_overlap": true,
+      "loader_wall_scope": "Two monotonic boundary samples; includes boundary overhead, no import internal breakdown.",
+      "mechanism": "local loader-boundary timer; sys.setprofile on existing Python thread only after loader normal return, with exact code and module-self identities",
+      "no_uninstrumented_speed_estimate_by_subtraction": true,
+      "python_returns": "A profile return event may also be exception unwinding; scientific success comes only from the original receipts and exact output comparison.",
+      "scope_end": "Original scientific driver returns or raises; before independent output comparison.",
+      "scope_start": "Immediately before original load_model returns to the original driver, after its body has completed.",
+      "self_times_exclude_only_other_measured_children": true,
+      "tensor_copy_scope": "F32 Tensor.numpy and ndarray.copy directly inside frozen ActualModel.observation, excluding the I64 input copy.",
+      "unsplit_observation_residual": "Includes shape/finiteness validation, Python/Torch routing, input setup and unmeasured work; not called pure compute or training time."
+    },
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.3"
+    },
+    "python": "3.12.3",
+    "reference_manifest_sha256": "1a76e07171fee989c8c263f0fb084aafec46121675532c3ee5b166e449ec591d",
+    "reference_result_sha256": "befaee1f04a55dd4c882183ff8bc1dbab9068d0eb3b5ec9fc0c8c80f07540beb",
+    "schema": "pft.operator-profile.frozen-old-track-protocol.v2",
+    "science_manifest_sha256": "a1568e825cadb79e7324d4094e5864a430d26d24a6a25b55266cab365ca70dba",
+    "scientific_commit": "fb041a61b1796128090b1babcad745d95bdfdc00",
+    "scientific_driver": "local_parameter_field_v1/actual_v1/run.py",
+    "scientific_max_seconds": 120,
+    "supersedes_failed_profile": {
+      "failure": "global event limit reached during model-load imports",
+      "frozen_commit": "6f2d4f50121334659dd5a2ebfbc78f61d3e0fe7c",
+      "previous_run_preserved": true,
+      "result_sha256": "cd2fac10e00ac4573e42e5acb1a8d75b6154a3335567ef0232ff4719db311f53",
+      "same_request_replayed": false
+    },
+    "thread_environment": {
+      "MALLOC_ARENA_MAX": "2",
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "unchanged_candidate_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c"
+  },
+  "retained_files": {
+    "PROFILE.json": {
+      "bytes": 4638,
+      "sha256": "c101849748f9b23f624de1491c847ff8a53b9797236d162c007a4970c4e92d77"
+    },
+    "STDERR.txt": {
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    },
+    "STDOUT.txt": {
+      "bytes": 333,
+      "sha256": "489c6eb8a0d3e9131cfee2b7a6744c06a250fa6f55f79dc7f2134b7844692b35"
+    },
+    "WORKER_RESULTS.json": {
+      "bytes": 17739,
+      "sha256": "324c735541866481cb80c3187cbcabe9d1faacedfaf3a348e880c49e1b13d7e5"
+    },
+    "actual_results/COMPLETION.json": {
+      "bytes": 187,
+      "sha256": "54631c59302140a9bbde49269a365cba0cc9c3d2f0ae0e60ceeb6f51c9f916f2"
+    },
+    "actual_results/EVALUATION_INPUTS.npz": {
+      "bytes": 1112,
+      "sha256": "13b1b3521794833bc4f0a41a987f00a2d00b1072e7ff8c00d8ed3f2b8b589390"
+    },
+    "actual_results/RESULTS.json": {
+      "bytes": 115938,
+      "sha256": "a5bfaac27c7a339673ffcb5fda11f9b50e69f062a91f642c2363222963f6eace"
+    },
+    "actual_results/THIRD64_INPUTS.npz": {
+      "bytes": 15259,
+      "sha256": "d734badad14ca1b2b03eb48cdd08bfa010f3213d46f4fdea376ad3c8b1d94263"
+    },
+    "actual_results/baseline_greedy.npz": {
+      "bytes": 23308,
+      "sha256": "196b96fd52608dbb4ecbb4e9008b5be37384b4f2a60159aa434d8a805630933e"
+    },
+    "actual_results/calibration64.npz": {
+      "bytes": 77908,
+      "sha256": "84762da8c93d773e74ce08a6b58631954f29ed1b9461af4e5edd7ad36dfce32b"
+    },
+    "actual_results/exposed_first64.npz": {
+      "bytes": 77947,
+      "sha256": "bbdf961d1a46c807ad082d6df05466ccbf5242ab6f38121d29d129ac16cea7b7"
+    },
+    "actual_results/exposed_second64.npz": {
+      "bytes": 77406,
+      "sha256": "695be1c1e969546fff06a440f34baef9515f462693bae45ed656c2e22d8cd4cd"
+    },
+    "actual_results/field_greedy.npz": {
+      "bytes": 33419,
+      "sha256": "05a9a70d907d84afb9e01f68b87160a134b3ddfe0a537062aae5ba399850de6b"
+    },
+    "actual_results/protection16.npz": {
+      "bytes": 21133,
+      "sha256": "7de5778b7066526ed910f46de8a9279f5d5de52411c6d7cf720509817798535c"
+    },
+    "actual_results/teacher.npz": {
+      "bytes": 31772,
+      "sha256": "558e8115adc51bef0b411f8ff4c0a3f23c4693e0900413b88b709e36fc6e2a84"
+    },
+    "actual_results/third64.npz": {
+      "bytes": 78671,
+      "sha256": "610f07957d2e2d6829107e7f3a39b74056c6a3822a3b4dfc47245a40542e0a43"
+    },
+    "actual_results/transfer32.npz": {
+      "bytes": 40840,
+      "sha256": "7f929685af9df0fd453bb4b0b9beae7d9bead6474311a2a2e1db265dd2f5bab2"
+    }
+  },
+  "schema": "pft.operator-profile.supervisor.v2",
+  "source_files": {
+    "PROTOCOL.json": {
+      "bytes": 5008,
+      "sha256": "7e09e2ac85e0ca81485fe04aa1c82975160b0e1b9390e0dd13094dc9b33a5c17"
+    },
+    "README_ZH.md": {
+      "bytes": 4064,
+      "sha256": "e733622438281e0a60022cfbf2698e1e2a714f0a704bde9d8b645e7331f8a30e"
+    },
+    "load_boundary.py": {
+      "bytes": 6156,
+      "sha256": "f62c118c0e737989378a1c7bd0bf2ea27bbd3c3155f46dcfa6249aec83f06853"
+    },
+    "observer.py": {
+      "bytes": 6019,
+      "sha256": "70588f04bf758f592b5dc3b99977d630056b47a95a956d709faa543a4622d8f6"
+    },
+    "run.py": {
+      "bytes": 5103,
+      "sha256": "5d9fba4704dcadfd34faa5ca36f56858c62542974b3b45448dcf6e0795b76183"
+    },
+    "test_load_boundary.py": {
+      "bytes": 4704,
+      "sha256": "ab6343c6f1f72011bd6ddda2ff09b7bfb9462f0dc10f0b373ecc62664d9f609f"
+    },
+    "test_observer.py": {
+      "bytes": 3450,
+      "sha256": "e4405d00e5ee2f12c302c70fc2dcf575dc322db5eb1083d82a9c47ea6285ed98"
+    },
+    "worker.py": {
+      "bytes": 12925,
+      "sha256": "a30a13cb84ce18de12469f5c2095408fefdc687c7ec3f4115a5828225252b6f7"
+    }
+  },
+  "source_manifest": {
+    "bytes": 1148,
+    "sha256": "138dffc82f83d60fe10b263a0fb398d4225635a139b21f8e13306dc554fa37c4"
+  },
+  "timed_out": false,
+  "wall_seconds": 6.976932815974578,
+  "worker_result_file": {
+    "bytes": 17739,
+    "sha256": "324c735541866481cb80c3187cbcabe9d1faacedfaf3a348e880c49e1b13d7e5"
+  },
+  "worker_summary": {
+    "all_checks_passed": true,
+    "all_scientific_checks": true,
+    "completed": true,
+    "cpu_seconds": 7.913723427,
+    "maximum_rss_kib": 576904,
+    "science_completed": true,
+    "scientific_launches": 1,
+    "wall_seconds": 6.4432685191277415
+  }
+}

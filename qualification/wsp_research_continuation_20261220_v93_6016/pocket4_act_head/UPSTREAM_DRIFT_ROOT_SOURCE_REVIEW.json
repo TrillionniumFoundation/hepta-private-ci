@@ -1,0 +1,24 @@
+{
+  "schema": "ACT40.upstream-drift.root-static-review.v1",
+  "source_sha256": "9c9709a70fb7c7ac921e99fae123bb154b20e902ed635c0ece85d0a1ccbfad9c",
+  "protocol_sha256": "2d88aa47f964ea6424c0ec33e09f478108e8bb97863cdf75a411b260f3b97213",
+  "independent_static_reviewer": "/root/wsp_runtime_v72",
+  "root_reviewed_before_execution": true,
+  "new_scientific_executions_authorized": 1,
+  "math_review": {
+    "cross_term_e_times_d_retained": true,
+    "Cauchy_Schwarz_direction_correct": true,
+    "square_root_rational_bounds_correct": true,
+    "numerator_subtracts_upper_denominator_uses_upper": true,
+    "all_40_anchor_classes_equal_captured_classes_from_prior_pinned_result": true,
+    "only_20_captured_wrong_rows_require_correction": true
+  },
+  "resource_clarification": {
+    "five_second_source_gate": "cooperative loop-entry check, not an all-process hard deadline",
+    "external_timeout_seconds": 7,
+    "external_SIGKILL_grace_seconds": 2,
+    "root_acceptance_requires_observed_CPU_through_fsync_at_most_seconds": 4,
+    "root_acceptance_requires_observed_wall_through_fsync_at_most_seconds": 5
+  },
+  "scope": "Necessary ideal-real hidden change to cross the original parent-at-saved-hidden decision; no constructed repair, no F32 universal claim, no new holdout."
+}

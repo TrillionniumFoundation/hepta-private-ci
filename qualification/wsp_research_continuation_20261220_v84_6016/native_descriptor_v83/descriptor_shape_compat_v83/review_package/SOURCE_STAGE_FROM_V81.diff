@@ -1,0 +1,24 @@
+--- v81/SOURCE_STAGE_FROZEN.py
++++ v83/SOURCE_STAGE_FROZEN.py
+@@ -2,9 +2,9 @@
+ from pathlib import Path
+ import base64,hashlib,io,json,os,stat,zipfile
+ BASE=Path('/tmp/wsp0b80-runtime-admission-20261221-v1')
+-ROOT=BASE/'cohort3072_audit_name_wsp601614_v81'
+-BUNDLE_SHA256='17cba611e4b1d908fe676f959e22563224524fa640c3b2130a316d315f067678'
+-BUNDLE_BYTES=121899
++ROOT=BASE/'cohort3072_descriptor_shape_wsp601614_v83'
++BUNDLE_SHA256='aeb07669e69f43dd52e8f81d06668c968ecdd42440f9178b21404a87f2a0c3e3'
++BUNDLE_BYTES=124093
+ BUNDLE_BASE64=[EXACT_PAYLOAD_SEPARATELY_VERIFIED]
+ def need(v,code):
+     if not v:raise ValueError(code)
+@@ -54,7 +54,7 @@
+     fd=os.open(ROOT,os.O_RDONLY|os.O_DIRECTORY)
+     try:os.fsync(fd)
+     finally:os.close(fd)
+-    print(json.dumps({'schema':'hepta-audit-name-source-stage-receipt-v81','root':str(ROOT),
++    print(json.dumps({'schema':'hepta-descriptor-shape-source-stage-receipt-v83','root':str(ROOT),
+         'source_only':True,'bundle_sha256':BUNDLE_SHA256,'files':readback,
+         'builds':0,'native_calls':0,'old_config_unchanged':True,'active_pointer_changes':0},sort_keys=True))
+ if __name__=='__main__':main()

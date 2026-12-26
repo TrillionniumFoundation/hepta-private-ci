@@ -1,0 +1,169 @@
+{
+  "acceptance": {
+    "all_177_exposed_worlds_both_laws_fresh_parent_and_candidate": true,
+    "both_full_original_parents_restored": true,
+    "guard": "FRESH_COMPLETE and qualified true then explicit isolated cleanup",
+    "historical_quality_summary_may_not_satisfy_gate": true,
+    "naive": "FRESH_COMPLETE and qualified false then same-owner automatic native inverse",
+    "quality_gate": "both means strictly improve; expected calls and pooled upper-loss CVaR95 do not increase; no BAD/root failure and no per-world mean decreases",
+    "timeout_or_protocol_failure_is_not_scientific_negative_success": true
+  },
+  "claims": {
+    "HIA_F64_parameter_arithmetic": false,
+    "HIA_native_F64_word_copy": true,
+    "Python_owner_exact_norm_cost_quality_Actor_PMF": true,
+    "independent_confirmation": false,
+    "new_solver_or_gradient": false,
+    "new_worlds": 0,
+    "production_adoption": false
+  },
+  "compiler_commit": "329f2fa161091262ae6f24bff91256a66047e4f5",
+  "configurations": {
+    "guard_rn32_v92": {
+      "bytes": 3702,
+      "sha256": "33788c43d30fdde1d524871f10e76e39261b465c82799793cbea691cab9bb7eb"
+    },
+    "naive_rn32_v91": {
+      "bytes": 3702,
+      "sha256": "08c2a8beb4549cc06bc2851bc9b1c90cecae10a5fa3fb4ced4b5cc4b7a86f597"
+    }
+  },
+  "endpoint_order": [
+    "guard_rn32_v92",
+    "naive_rn32_v91"
+  ],
+  "endpoint_scopes": {
+    "guard_rn32_v92": {
+      "candidate_sha256": "a7e7a611a340de372884e12b6225774e0a253b557130bdf9ec590e14fb5173ec",
+      "candidate_theta_sha256": "ef45ca96080de3d8016fb6a7c044d7929b1ee013d2173759d13ed2b92056631e",
+      "dtype": "f64le",
+      "edited_words": 147,
+      "endpoint": "guard_rn32_v92",
+      "input_manifest_sha256": "8a6478d8044f204d3435fb6778879f338cde9884c22b846d8d58913d14c25166",
+      "inverse_request_key": "181c440f52944d909947a7c3b8b30da8a0e0244463530712fa631c7f78a594f2",
+      "network_words": 4324,
+      "norm_center_sha256": "1683cd02a039d9d16d714418496a2aa9c5694cef270740bef3df2b49da54d38d",
+      "parent_sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d",
+      "parent_theta_sha256": "1683cd02a039d9d16d714418496a2aa9c5694cef270740bef3df2b49da54d38d",
+      "producer_evidence_sha256": "de1afeb28224e949a67bc8f0d3381d98b5952336f126e5a70e12268c43e064d7",
+      "quality_contract_sha256": "33788c43d30fdde1d524871f10e76e39261b465c82799793cbea691cab9bb7eb",
+      "quality_request_key": "f64e08e93029a24a4f1034c848dc12f6bb208f53d583942a0c1ef31040f3748f",
+      "radius_squared_exact": "501547100544088579179142412049/1267650600228229401496703205376",
+      "schema": "hepta.wsp.fresh-actor-pmf-owner.v11",
+      "shape": [
+        3,
+        49
+      ],
+      "stage_request_key": "85bf9c759e0591bd650a31b7897828f4049074957d599bcc9daf3c0628e28971",
+      "storage_policy": "whole-binary64-original-E6-Q147-radius",
+      "tensor_name": "joint-policy-v1.network.Q147",
+      "write_set_sha256": "9cfb158bfb1fdc0eb7239d9a04a4122e51a580ab07430bd1517a956e57ba4961"
+    },
+    "naive_rn32_v91": {
+      "candidate_sha256": "9832dfe478c6ea229095a04de79b2257d6f04c22abd36f9f1a0a9ee4910c6236",
+      "candidate_theta_sha256": "ad82a62a88fb75e7949b57e5ed135c20c5daccd41736ed810df9bd93a30e90db",
+      "dtype": "f64le",
+      "edited_words": 147,
+      "endpoint": "naive_rn32_v91",
+      "input_manifest_sha256": "c2611ec6698fda1dc1a2c42cb567b20997e385d87fa01695fbdd64c92500cc76",
+      "inverse_request_key": "3e6d89b08f22fbb6e685b4541940b46b51ce9e4265068e17905e93308bec57ed",
+      "network_words": 4324,
+      "norm_center_sha256": "1683cd02a039d9d16d714418496a2aa9c5694cef270740bef3df2b49da54d38d",
+      "parent_sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d",
+      "parent_theta_sha256": "1683cd02a039d9d16d714418496a2aa9c5694cef270740bef3df2b49da54d38d",
+      "producer_evidence_sha256": "bc4f3b74a62bfc000b6c52fede1667256504257d525a2d772e4cd1218918542f",
+      "quality_contract_sha256": "08c2a8beb4549cc06bc2851bc9b1c90cecae10a5fa3fb4ced4b5cc4b7a86f597",
+      "quality_request_key": "29a34e53ad6e5d7749bfcae79f7cf14a0b450c49a78beb9312c1afd577303184",
+      "radius_squared_exact": "501547100544088579179142412049/1267650600228229401496703205376",
+      "schema": "hepta.wsp.fresh-actor-pmf-owner.v11",
+      "shape": [
+        3,
+        49
+      ],
+      "stage_request_key": "e3b735a6f1e506db13d58c0457d1bde4af20daa773b298e2180c1ad786527d47",
+      "storage_policy": "whole-binary64-original-E6-Q147-radius",
+      "tensor_name": "joint-policy-v1.network.Q147",
+      "write_set_sha256": "f7823029d970e878a2d771f2cb55f77a90e854592c98cdddde33f2f22ecd8d4a"
+    }
+  },
+  "failure_policy": "retain original namespace and all costs; no replay, new key, transfer, guessed termination, or automatic lease revocation on unknown; a confirmed fresh failure automatically inverses but does not count as completed quality evidence",
+  "hia_budget": {
+    "max_candidates": 1,
+    "max_memory_bytes": "536870912",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 500,
+    "max_total_wall_ms": 30000
+  },
+  "hia_call_caps": {
+    "hia_adopt": 1,
+    "hia_artifact": 4,
+    "hia_candidate": 1,
+    "hia_context": 1,
+    "hia_describe": 1,
+    "hia_emit": 1,
+    "hia_evaluate": 1,
+    "hia_read": 32,
+    "hia_verify": 2
+  },
+  "outer_process": {
+    "cpu_affinity_count": 1,
+    "cpu_hard_seconds": 91,
+    "cpu_quota_percent": 100,
+    "cpu_soft_seconds": 65,
+    "hard91_required_for_reviewed_child_preexec90_91": true,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "parent_CPU_limit_is_not_an_aggregate_child_CPU_limit": true,
+    "per_file_max_bytes": 67108864,
+    "wall_seconds": 400
+  },
+  "parameter_cost_contract": {
+    "cleanup_reserve_ms": 5000,
+    "forward_host_cpu_ms": 2000,
+    "host_cleanup_cpu_ms": 10,
+    "inverse_host_cpu_ms": 5000,
+    "max_host_cpu_ms": 15000,
+    "max_native_calls": 2,
+    "max_pages": 2,
+    "max_total_cpu_ms": 108000,
+    "max_total_wall_ms": 160000,
+    "per_page_wall_ms": 1000,
+    "quality_cpu_cap_ms": 91000,
+    "quality_host_cpu_ms": 8000,
+    "quality_kill_grace_ms": 2000,
+    "quality_tail_reserve_ms": 15000,
+    "quality_wall_cap_ms": 120000,
+    "schema": "hepta.wsp.native-and-fresh-quality-cost.v11"
+  },
+  "public_projection": {
+    "executable_protocol": false,
+    "omitted": "machine aliases, interpreter/configuration paths, source staging payload, private model bytes",
+    "retained": "exact numerical/quality contracts, complete budgets, original input/source identities",
+    "source_protocol": {
+      "bytes": 16242,
+      "sha256": "cabc76629073adad751469dc3a78fab796f9cb40d57735e2c101cc5efff12201"
+    }
+  },
+  "schema": "hepta.wsp.two-endpoint-fresh-quality-native.v11",
+  "target_slot": "wsp601614/fresh-quality-v11/f64-whole-buffer",
+  "whole_batch_reservation": {
+    "actual_Actor_predict_calls_max": 307936,
+    "all_native_calls_max": 6,
+    "complete_PMF_calls_max": 1416,
+    "endpoint_order": [
+      "guard_rn32_v92",
+      "naive_rn32_v91"
+    ],
+    "fresh_children_max": 2,
+    "gradient_steps": 0,
+    "new_solvers": 0,
+    "new_worlds": 0,
+    "no_endpoint_retry_or_unused_budget_reallocation": true,
+    "normal_admission_VM_cases_max_separate": 2,
+    "normal_admission_native_calls_max_separate": 2,
+    "one_new_code_lease_shared_by_two_distinct_fully_reserved_trials": true,
+    "parameter_and_fresh_CPU_cap_ms": 216000,
+    "parameter_native_calls_max": 4,
+    "transaction_wall_sum_cap_ms": 320000
+  }
+}

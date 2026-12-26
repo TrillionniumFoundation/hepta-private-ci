@@ -1,0 +1,36 @@
+{
+  "source": "Synthetic experiment independent of prior V3c or four-row probes. Generated before remote execution. No originals replaced. Use original verified flow parameters and configuration extracted from pinned V3 input only. No real users or production authority.",
+  "source_archive_sha256": "0a4e9410af0d083d3ccd6349123386c3a3bfadaee7247a6b5f02591221d6ba59",
+  "scripts": {
+    "cases.py": "4f9d538bb65d3d72798a493f6f97219ebe2a565ea932b7522a55e3c962c8978d",
+    "scale.py": "5be5759f1207a6879fe75598c110c436e91701eb9cf9f222c36c31334dcfddef"
+  },
+  "synthetic_bytes_sha256": "2d2a32148eb01ad9684d4303272ca46ffcf4d93c294fc0dcc3308752f8fa47b3",
+  "generation": "32 episodes, eight steps each. CPython random.Random(437963). Two dyadic inputs, alternating signed per-episode boundaries. Existing drive maps input to drift. Vary positive durations by step. Synthetic supervised target=(3*x0-2*x1+previous_x0+boundary)/8. No trained generator.",
+  "scope": "Full training on all 256 rows and a separate 24 episode fit on 192 rows with final 8 episodes held out (64 rows). Compare fixed reference native-1-asc. Also compare every mode to its own 1-asc baseline, same-width native, and same-mode reverse. No choosing thresholds, ordering or algorithms by outcome.",
+  "modes": {
+    "native": "Original BatchedFlow.step and original _transport, with passive captures and independently reconstructed augmented action.",
+    "column": "Only replace the lower first-hit column by 18-term Horner in fixed scalar addition order, checked on scaled 6x6 infinity norm below one. Original transport still evaluated to support diagnosis. No wall-speed claim.",
+    "singleton": "Use same external partitions, complete independent size-one calls to original step and head for each episode.",
+    "hybrid": "Additional intervention. Same 18-order column, force input affine transforms and augmented matrix exponential across singleton calls. Other remap, batched products, rewards and continuation solve remain untouched."
+  },
+  "aggregation": "Use canonical_dyadic.add_row in canonical episode and tick order, unmodified canonical_dyadic.solve invoking original validation and StreamingRidge.propose once per fit. Original SUM ridge 0.01 and unpenalized intercept. Extract proposed weights without mutating the active head. Evaluate both a fixed contiguous tensor and actual physical partitions.",
+  "schedule": {
+    "widths": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "orders": [
+      "asc",
+      "desc"
+    ],
+    "process": "private offline Kaggle CPU FP64, one torch intra and inter thread, no new dependencies, 540s process / 600s provider. 48 arms, 96 independent fresh ridge fits."
+  },
+  "endpoint": "Exact binary64 equality and tolerance abs(x-y)<=1e-10*(1+max(abs(x),abs(y))) on flow state including every density, boundary, microsecond clock and common configuration. Score features, Gram, cross, proposal weight and bias, predictions. Distinguish rounded and exact dyadic sums. Count each scalar and affected rows. Report negative results. Analogous numerical checks only, no admission by the original fixture.",
+  "diagnostics": "Locate first differences in raw affine outputs, transformed inputs, remap, augmented generator, augmented action, increments, first hit and feature components. Explicitly separate joint drift and batch-size changes. Fixed order and deterministic inputs do not establish universal cross-architecture or cross-version equivalence.",
+  "artifacts": "Output only INDEX.json, INPUTS.json for synthetic rows, TRACES.bin containing restorable every-field binary64 arrays. Per-field raw digest, first array, bitwise XOR deltas of later arrays. No IO of real profiles or provider secrets."
+}

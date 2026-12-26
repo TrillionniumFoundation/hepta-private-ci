@@ -1,0 +1,28 @@
+{
+  "schema": "root-readonly-retraction-precheck-source-review-v1",
+  "source_sha256": "ef831d40c4bfef58d827d42e6df2533126225c7636d8d09a53fbded24a1f5a93",
+  "request_sha256": "ab91d48024ece0a6e9164e06d259ae7827c6efb2b321f10edb6d1120e5f28be5",
+  "reviewed_complete_source_and_derivation": true,
+  "all_four_pins_and_exact_stdin_verified": true,
+  "scope": "one read-only exact after-only precheck of original retained x, 4133 original rows and original dual; K64 scalar forecast only",
+  "allowed_new_checkpoint_candidates": 0,
+  "allowed_solver_Actor_PMF_BP_native_calls": 0,
+  "limits": {
+    "CPU_soft_hard": [
+      30,
+      31
+    ],
+    "wall_alarm": 45,
+    "outer_wall": 60,
+    "memory_bytes": 536870912,
+    "input_bytes": 33554432
+  },
+  "review_findings": [
+    "exact convex-line rounding bound includes subnormal half-step",
+    "coordinate-box lower and upper bounds use original objective and dual",
+    "full196 radius includes disjoint fixed B49 contribution",
+    "same source inputs verified before and after",
+    "no threshold, domain, hardware or science-stage substitution"
+  ],
+  "decision": "authorize exactly frozen idempotent request and original-output collection; no successor candidate authorized by this receipt"
+}

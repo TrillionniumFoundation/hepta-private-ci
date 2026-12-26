@@ -1,0 +1,494 @@
+{
+  "schema": "hcsn.stationary-qvi.network-development-review.v1",
+  "scope": "Preserved development replay of actual constrained_edit_v2 results; not new task qualification or training",
+  "runs": [
+    {
+      "name": "run_001",
+      "manifest_entries_verified": 12,
+      "manifest_sha256": "ec8c7b0286ccdfe73bb9773932666cf1d57a0fa42901070a4bd81841904ece51",
+      "source_input_freeze": {
+        "utc_start": "2026-12-19T23:44:41.306469+00:00",
+        "sources": {
+          "enclosed_boundary.py": {
+            "bytes": 11634,
+            "sha256": "7328d93f7c8f4bb74f11666b9f389e527f3e82c21d77337971f1c600ef8f2145"
+          },
+          "enclosed_network.py": {
+            "bytes": 10893,
+            "sha256": "3c83e8a076b2861ccee56268b206bbf00d65d7ee4e2db5ca29fd639347b69d18"
+          },
+          "test_enclosed_network.py": {
+            "bytes": 9390,
+            "sha256": "a2f5e68850c032cfd9bbb357aa52f8833340a373c375d112ccb85033c7ed48de"
+          },
+          "run_network_development.py": {
+            "bytes": 9283,
+            "sha256": "4cba0f644f5790d705c9c657077999cccab6403a059be107abe2a89511515cb1"
+          }
+        },
+        "edit_archive_sha256": "7cc1f552a726dcd7b54e9a94addc8b70b231605f56668a6c987d8275386e88e9",
+        "edit_raw_sha256": "692a02120bf0f803b43a26f891d3bd440a3645745257404953ba26469ae44722",
+        "validation_tolerance": 1e-10,
+        "retention_pair_tolerance": 1e-09,
+        "precision_digits": [
+          64,
+          128,
+          256
+        ],
+        "scalar_iteration_budget": 256,
+        "environment": {
+          "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+        },
+        "scope": "Development validation of retained successful edit fixtures; no new edit, optimization or task training"
+      },
+      "execution": {
+        "unittest_exit_code": 0,
+        "unittest_process_seconds": 12.061012382999706,
+        "replay_started": true,
+        "replay_seconds": 32.16995670699998,
+        "replay_passed": true,
+        "sources_unchanged_after_run": true,
+        "controller_seconds_after_imports": 45.17074976599997,
+        "wall_scope": "Unit subprocess includes imports; controller timer starts after imports and includes freeze, subprocess, replay and data writes"
+      },
+      "summary": {
+        "source_edit_cases": 6,
+        "required_validations": 70,
+        "required_validations_accepted": 70,
+        "old_model_target_controls": 6,
+        "old_model_target_controls_accepted": 2,
+        "retention_pairs": [
+          {
+            "case": "dependent_retention_rows/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "2.855572063851627514995225097083488169097944858893950210440752580E-11",
+              "2.361357027123181313618091220899669385833016158331716716248478275E-11",
+              "2.855572063851627514995225097083488169097944858893950210440752580E-11"
+            ],
+            "maximum_true_retention_change_upper": "2.855572063851627514995225097083488169097944858893950210440752580E-11",
+            "target_error_upper": "1.509080962943590075310191307475920889602798418057198528556741562E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": false,
+            "original_edit_was_no_op": false
+          },
+          {
+            "case": "verified_noops/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "2.803107674774211383509625000850474232915849749593734446736730838E-11",
+              "2.317972579650829850713787915325395343276740793891393442052400612E-11",
+              "2.803107674774211383509625000850474232915849749593734446736730838E-11"
+            ],
+            "maximum_true_retention_change_upper": "2.803107674774211383509625000850474232915849749593734446736730838E-11",
+            "target_error_upper": "1.355373826921599145743031644316810170247777207484515498115140016E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": true,
+            "original_edit_was_no_op": true
+          },
+          {
+            "case": "verified_noops/1",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "2.803107674774211383509625000850474232915849749593734446736730838E-11",
+              "2.317972579650829850713787915325395343276740793891393442052400612E-11",
+              "2.803107674774211383509625000850474232915849749593734446736730838E-11"
+            ],
+            "maximum_true_retention_change_upper": "2.803107674774211383509625000850474232915849749593734446736730838E-11",
+            "target_error_upper": "1.355373826921599145743031644316810170247777207484515498115140016E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": true,
+            "original_edit_was_no_op": true
+          },
+          {
+            "case": "masked_edit/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "2.847838116392950033293778744658102907784995342200423506221939758E-11",
+              "2.354961604869874817160992802131736527500370925122809320141743352E-11"
+            ],
+            "maximum_true_retention_change_upper": "2.847838116392950033293778744658102907784995342200423506221939758E-11",
+            "target_error_upper": "1.200772606733647066918166337480441720269770734246818942036440108E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": false,
+            "original_edit_was_no_op": false
+          },
+          {
+            "case": "constrained_mask_with_locked_mass/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "3.374124730621913994910704007750480543921669704469198878638307179E-11"
+            ],
+            "maximum_true_retention_change_upper": "3.374124730621913994910704007750480543921669704469198878638307179E-11",
+            "target_error_upper": "1.140996175357116110683068604558613715517455156143401976332747650E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": false,
+            "original_edit_was_no_op": false
+          },
+          {
+            "case": "old_budget_counterexample_closed/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "4.470663215122544777844099973490345229890549001947380074693326210E-11"
+            ],
+            "maximum_true_retention_change_upper": "4.470663215122544777844099973490345229890549001947380074693326210E-11",
+            "target_error_upper": "1.316921204388818290741236341475005547060443308739398240124772561E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": false,
+            "original_edit_was_no_op": false
+          }
+        ],
+        "failures": [],
+        "maximum_required_fixed_point_error_upper": "2.292979792825279533704437376323980101083295259934429024961611758E-11",
+        "scalar_calls": 441,
+        "replay_seconds": 32.16995670699998,
+        "weight_optimization_steps": 0,
+        "fixed_point_iteration_steps": 0,
+        "new_training_examples": 0,
+        "passed": true
+      },
+      "invalid_request_checks": 7,
+      "replay_counts": {
+        "scalar_enclosure_calls": 441,
+        "scalar_enclosure_calls_not_completed": 0,
+        "completed_scalar_root_iterations": 12519,
+        "weight_optimization_steps": 0,
+        "fixed_point_iteration_steps": 0
+      },
+      "replay_raw_sha256": "11939d64856ee69f6b79e34a6a60bbfd6cd6ab4726947eea1cf7e7f146a29d9d",
+      "unit_raw_sha256": "0d097232590e40ee43bfdcd5e5d0add67df0b9082e9a49134f561cbd16b7432d"
+    },
+    {
+      "name": "run_002",
+      "manifest_entries_verified": 12,
+      "manifest_sha256": "baa70fb0da7154ab5f0461d5c694adf308e62a33ea6ccfd7412ae96520f66e2f",
+      "source_input_freeze": {
+        "utc_start": "2026-12-19T23:47:09.875473+00:00",
+        "sources": {
+          "enclosed_boundary.py": {
+            "bytes": 11634,
+            "sha256": "7328d93f7c8f4bb74f11666b9f389e527f3e82c21d77337971f1c600ef8f2145"
+          },
+          "enclosed_network.py": {
+            "bytes": 10926,
+            "sha256": "c351101e1066c90cdbb2d2b9e08dd31bc65109a9d188f064e33495fb6b0f0ca4"
+          },
+          "test_enclosed_network.py": {
+            "bytes": 9586,
+            "sha256": "5915111ce9a90f632a47b3fbe5af54963de53870b9b54be8a00346816f9da7f8"
+          },
+          "run_network_development.py": {
+            "bytes": 9283,
+            "sha256": "4cba0f644f5790d705c9c657077999cccab6403a059be107abe2a89511515cb1"
+          }
+        },
+        "edit_archive_sha256": "7cc1f552a726dcd7b54e9a94addc8b70b231605f56668a6c987d8275386e88e9",
+        "edit_raw_sha256": "692a02120bf0f803b43a26f891d3bd440a3645745257404953ba26469ae44722",
+        "validation_tolerance": 1e-10,
+        "retention_pair_tolerance": 1e-09,
+        "precision_digits": [
+          64,
+          128,
+          256
+        ],
+        "scalar_iteration_budget": 256,
+        "environment": {
+          "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+        },
+        "scope": "Development validation of retained successful edit fixtures; no new edit, optimization or task training"
+      },
+      "execution": {
+        "unittest_exit_code": 0,
+        "unittest_process_seconds": 10.982209857999806,
+        "replay_started": true,
+        "replay_seconds": 37.747174190999885,
+        "replay_passed": true,
+        "sources_unchanged_after_run": true,
+        "controller_seconds_after_imports": 49.586469940999905,
+        "wall_scope": "Unit subprocess includes imports; controller timer starts after imports and includes freeze, subprocess, replay and data writes"
+      },
+      "summary": {
+        "source_edit_cases": 6,
+        "required_validations": 70,
+        "required_validations_accepted": 70,
+        "old_model_target_controls": 6,
+        "old_model_target_controls_accepted": 2,
+        "retention_pairs": [
+          {
+            "case": "dependent_retention_rows/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "2.855572063851627514995225097083488169097944858893950210440752580E-11",
+              "2.361357027123181313618091220899669385833016158331716716248478275E-11",
+              "2.855572063851627514995225097083488169097944858893950210440752580E-11"
+            ],
+            "maximum_true_retention_change_upper": "2.855572063851627514995225097083488169097944858893950210440752580E-11",
+            "target_error_upper": "1.509080962943590075310191307475920889602798418057198528556741562E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": false,
+            "original_edit_was_no_op": false
+          },
+          {
+            "case": "verified_noops/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "2.803107674774211383509625000850474232915849749593734446736730838E-11",
+              "2.317972579650829850713787915325395343276740793891393442052400612E-11",
+              "2.803107674774211383509625000850474232915849749593734446736730838E-11"
+            ],
+            "maximum_true_retention_change_upper": "2.803107674774211383509625000850474232915849749593734446736730838E-11",
+            "target_error_upper": "1.355373826921599145743031644316810170247777207484515498115140016E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": true,
+            "original_edit_was_no_op": true
+          },
+          {
+            "case": "verified_noops/1",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "2.803107674774211383509625000850474232915849749593734446736730838E-11",
+              "2.317972579650829850713787915325395343276740793891393442052400612E-11",
+              "2.803107674774211383509625000850474232915849749593734446736730838E-11"
+            ],
+            "maximum_true_retention_change_upper": "2.803107674774211383509625000850474232915849749593734446736730838E-11",
+            "target_error_upper": "1.355373826921599145743031644316810170247777207484515498115140016E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": true,
+            "original_edit_was_no_op": true
+          },
+          {
+            "case": "masked_edit/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "2.847838116392950033293778744658102907784995342200423506221939758E-11",
+              "2.354961604869874817160992802131736527500370925122809320141743352E-11"
+            ],
+            "maximum_true_retention_change_upper": "2.847838116392950033293778744658102907784995342200423506221939758E-11",
+            "target_error_upper": "1.200772606733647066918166337480441720269770734246818942036440108E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": false,
+            "original_edit_was_no_op": false
+          },
+          {
+            "case": "constrained_mask_with_locked_mass/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "3.374124730621913994910704007750480543921669704469198878638307179E-11"
+            ],
+            "maximum_true_retention_change_upper": "3.374124730621913994910704007750480543921669704469198878638307179E-11",
+            "target_error_upper": "1.140996175357116110683068604558613715517455156143401976332747650E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": false,
+            "original_edit_was_no_op": false
+          },
+          {
+            "case": "old_budget_counterexample_closed/0",
+            "old_and_new_true_keep_fixed_point_distance_upper": [
+              "4.470663215122544777844099973490345229890549001947380074693326210E-11"
+            ],
+            "maximum_true_retention_change_upper": "4.470663215122544777844099973490345229890549001947380074693326210E-11",
+            "target_error_upper": "1.316921204388818290741236341475005547060443308739398240124772561E-11",
+            "retention_tolerance_exact": "1.0000000000000000622815914577798564188970686927859787829220294952392578125E-9",
+            "passed": true,
+            "old_model_target_control_accepted": false,
+            "original_edit_was_no_op": false
+          }
+        ],
+        "failures": [],
+        "maximum_required_fixed_point_error_upper": "2.292979792825279533704437376323980101083295259934429024961611758E-11",
+        "scalar_calls": 441,
+        "replay_seconds": 37.747174190999885,
+        "weight_optimization_steps": 0,
+        "fixed_point_iteration_steps": 0,
+        "new_training_examples": 0,
+        "passed": true
+      },
+      "invalid_request_checks": 9,
+      "replay_counts": {
+        "scalar_enclosure_calls": 441,
+        "scalar_enclosure_calls_not_completed": 0,
+        "completed_scalar_root_iterations": 12519,
+        "weight_optimization_steps": 0,
+        "fixed_point_iteration_steps": 0
+      },
+      "replay_raw_sha256": "1ae63b930b890c76b7570e148cc9cc079c3046f013524bf4b5551c595f665d2f",
+      "unit_raw_sha256": "84f268b6923535ec4961854cf9e5705415dc0ab5253d7fddc89be335167d8975"
+    }
+  ],
+  "current_sources": {
+    "enclosed_boundary.py": {
+      "bytes": 11634,
+      "sha256": "7328d93f7c8f4bb74f11666b9f389e527f3e82c21d77337971f1c600ef8f2145"
+    },
+    "enclosed_network.py": {
+      "bytes": 10926,
+      "sha256": "c351101e1066c90cdbb2d2b9e08dd31bc65109a9d188f064e33495fb6b0f0ca4"
+    },
+    "test_enclosed_network.py": {
+      "bytes": 9586,
+      "sha256": "5915111ce9a90f632a47b3fbe5af54963de53870b9b54be8a00346816f9da7f8"
+    },
+    "run_network_development.py": {
+      "bytes": 9283,
+      "sha256": "4cba0f644f5790d705c9c657077999cccab6403a059be107abe2a89511515cb1"
+    }
+  },
+  "archive": {
+    "file": "network_enclosure_development_v1.tar.gz",
+    "bytes": 488624,
+    "sha256": "174d9e5eb963d1a3c12a994c92951774199e99f21c7ed085a093b0806bc7c1a8",
+    "members_verified": [
+      {
+        "path": "run_001/UNIT_RAW.json",
+        "bytes": 248030,
+        "sha256": "0d097232590e40ee43bfdcd5e5d0add67df0b9082e9a49134f561cbd16b7432d"
+      },
+      {
+        "path": "run_001/unittest_stderr.txt",
+        "bytes": 1070,
+        "sha256": "66b76d83b47990472723b0a352da0935a31be46adf73578fdcf815bc1a47b033"
+      },
+      {
+        "path": "run_001/SOURCE_INPUT_FREEZE.json",
+        "bytes": 1255,
+        "sha256": "4a870002d455fca134a696d1b4e73ec263c58c564e9b0ada6a17b776c96cffbf"
+      },
+      {
+        "path": "run_001/EXECUTION.json",
+        "bytes": 413,
+        "sha256": "ea0fa17c93a8d7ef8dbdc7f3ffbc4488debf2289109f6c4f859319198b4ab7cb"
+      },
+      {
+        "path": "run_001/original_edit_RAW_CASES.json",
+        "bytes": 137916,
+        "sha256": "692a02120bf0f803b43a26f891d3bd440a3645745257404953ba26469ae44722"
+      },
+      {
+        "path": "run_001/REPLAY_SUMMARY.json",
+        "bytes": 4984,
+        "sha256": "5728241ec5068e6a9d667ae3c52f0238e338e0e7381c4341601e49ed88ee8c39"
+      },
+      {
+        "path": "run_001/REPLAY_RAW.json",
+        "bytes": 2786405,
+        "sha256": "11939d64856ee69f6b79e34a6a60bbfd6cd6ab4726947eea1cf7e7f146a29d9d"
+      },
+      {
+        "path": "run_001/unittest_stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "run_001/FILES.json",
+        "bytes": 1636,
+        "sha256": "ec8c7b0286ccdfe73bb9773932666cf1d57a0fa42901070a4bd81841904ece51"
+      },
+      {
+        "path": "run_001/sources/enclosed_boundary.py",
+        "bytes": 11634,
+        "sha256": "7328d93f7c8f4bb74f11666b9f389e527f3e82c21d77337971f1c600ef8f2145"
+      },
+      {
+        "path": "run_001/sources/enclosed_network.py",
+        "bytes": 10893,
+        "sha256": "3c83e8a076b2861ccee56268b206bbf00d65d7ee4e2db5ca29fd639347b69d18"
+      },
+      {
+        "path": "run_001/sources/test_enclosed_network.py",
+        "bytes": 9390,
+        "sha256": "a2f5e68850c032cfd9bbb357aa52f8833340a373c375d112ccb85033c7ed48de"
+      },
+      {
+        "path": "run_001/sources/run_network_development.py",
+        "bytes": 9283,
+        "sha256": "4cba0f644f5790d705c9c657077999cccab6403a059be107abe2a89511515cb1"
+      },
+      {
+        "path": "run_002/UNIT_RAW.json",
+        "bytes": 248265,
+        "sha256": "84f268b6923535ec4961854cf9e5705415dc0ab5253d7fddc89be335167d8975"
+      },
+      {
+        "path": "run_002/unittest_stderr.txt",
+        "bytes": 1070,
+        "sha256": "334006e153b3ff359db9aab242da4a8ebaa7119e9dbcf79018df7e97c4afe51b"
+      },
+      {
+        "path": "run_002/SOURCE_INPUT_FREEZE.json",
+        "bytes": 1255,
+        "sha256": "94aca7ba4663e533a3d3253213f537dab2590ef33644525380d96f6998afe668"
+      },
+      {
+        "path": "run_002/EXECUTION.json",
+        "bytes": 415,
+        "sha256": "19acbd486602e6763507a58a8604813d83e66a683a4c7677af2bbbc50ec0ef5d"
+      },
+      {
+        "path": "run_002/original_edit_RAW_CASES.json",
+        "bytes": 137916,
+        "sha256": "692a02120bf0f803b43a26f891d3bd440a3645745257404953ba26469ae44722"
+      },
+      {
+        "path": "run_002/REPLAY_SUMMARY.json",
+        "bytes": 4985,
+        "sha256": "cb8ad35c0d2975c37702c284b035291c79533a6f6b155795710961c98b95e8e2"
+      },
+      {
+        "path": "run_002/REPLAY_RAW.json",
+        "bytes": 2786397,
+        "sha256": "1ae63b930b890c76b7570e148cc9cc079c3046f013524bf4b5551c595f665d2f"
+      },
+      {
+        "path": "run_002/unittest_stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "run_002/FILES.json",
+        "bytes": 1636,
+        "sha256": "baa70fb0da7154ab5f0461d5c694adf308e62a33ea6ccfd7412ae96520f66e2f"
+      },
+      {
+        "path": "run_002/sources/enclosed_boundary.py",
+        "bytes": 11634,
+        "sha256": "7328d93f7c8f4bb74f11666b9f389e527f3e82c21d77337971f1c600ef8f2145"
+      },
+      {
+        "path": "run_002/sources/enclosed_network.py",
+        "bytes": 10926,
+        "sha256": "c351101e1066c90cdbb2d2b9e08dd31bc65109a9d188f064e33495fb6b0f0ca4"
+      },
+      {
+        "path": "run_002/sources/test_enclosed_network.py",
+        "bytes": 9586,
+        "sha256": "5915111ce9a90f632a47b3fbe5af54963de53870b9b54be8a00346816f9da7f8"
+      },
+      {
+        "path": "run_002/sources/run_network_development.py",
+        "bytes": 9283,
+        "sha256": "4cba0f644f5790d705c9c657077999cccab6403a059be107abe2a89511515cb1"
+      }
+    ]
+  },
+  "replay_equal_after_removing_elapsed_seconds": true,
+  "canonical_mathematical_replay_sha256": "71a055c30f8f7e277e5672418488bbcac1e3e0a95832b96e343afd70e9e78d95",
+  "independent_mpmath_checks": {
+    "count": 4,
+    "decimal_digits": 90,
+    "max_actual_candidate_error": "1.292286303452585617494461438478460902666763084084230000406546060052905796057043169E-13",
+    "max_inverse_equation_residual": "4.909093465297726553095771954986275642975215512499449565111549117187105254721715856E-91"
+  },
+  "revision_provenance": {
+    "run_001": "All six unit methods and 70 required validations passed",
+    "run_002": "Reject implicit scalar conversion of one-element NumPy arrays and NumPy booleans; add two invalid-input checks; unchanged mathematical outputs",
+    "originals_preserved": true,
+    "new_weight_optimization": 0,
+    "new_network_fixed_point_iterations": 0,
+    "new_training_examples": 0
+  },
+  "trust": "Conditional on pinned reviewed Decimal arithmetic contract; not a machine-level formal proof",
+  "source_edit_archive_sha256": "7cc1f552a726dcd7b54e9a94addc8b70b231605f56668a6c987d8275386e88e9",
+  "source_edit_raw_sha256": "692a02120bf0f803b43a26f891d3bd440a3645745257404953ba26469ae44722"
+}

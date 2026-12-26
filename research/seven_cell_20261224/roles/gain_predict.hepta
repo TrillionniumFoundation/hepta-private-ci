@@ -1,0 +1,47 @@
+hia-asm.v1 hepta.hia.program.v8 gain_predict
+exports(gain_predict)
+fn gain_predict(state:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64)
+  width:u64 = const() {"value":21}
+  mask:u64 = const() {"value":2097151}
+  cap:u64 = const() {"value":4096}
+  n:u64 = int.shr.checked(state,width)
+  total:u64 = bit.and(state,mask)
+  a:bool = compare.le(n,cap)
+  branch a check(n,total) reject()
+block check(count:u64,sum:u64)
+  largest:u64 = const() {"value":392}
+  bound:u64 = int.mul.checked(count,largest)
+  valid:bool = compare.le(sum,bound)
+  branch valid detect(count,sum) reject()
+block detect(mass:u64,value:u64)
+  zero:u64 = const() {"value":0}
+  empty:bool = compare.eq(mass,zero)
+  branch empty default() compute(mass,value)
+block default()
+  flat:u64 = const() {"value":4194304}
+  ret(flat)
+block compute(m:u64,s:u64)
+  mid:u64 = const() {"value":196}
+  scale:u64 = const() {"value":16384}
+  base:u64 = const() {"value":4194304}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  center:u64 = int.mul.checked(mid,m)
+  up:bool = compare.ge(s,center)
+  larger:u64 = select(up,s,center)
+  smaller:u64 = select(up,center,s)
+  d:u64 = int.sub.checked(larger,smaller)
+  v:u64 = int.mul.checked(scale,d)
+  prev:u64 = int.sub.checked(m,one)
+  h:u64 = int.div.checked(prev,two)
+  num:u64 = int.add.checked(v,h)
+  step:u64 = int.div.checked(num,m)
+  higher:u64 = int.add.checked(base,step)
+  lower:u64 = int.sub.checked(base,step)
+  result:u64 = select(up,higher,lower)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":8388609}
+  ret(error)
+end

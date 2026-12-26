@@ -1,0 +1,15 @@
+--- /tmp/wsp601614-value177-causal-preparation-20261220-v1/original_sources/runtime_guard.py
++++ /tmp/wsp601614-causal-parameter-bridge-preparation-20261220-v1/source/capture_guard.py
+@@ -4,9 +4,9 @@
+  if not v:raise ValueError(m)
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ def limits():
+- expected={resource.RLIMIT_CPU:(299,300),resource.RLIMIT_AS:(2147483648,2147483648),
+- resource.RLIMIT_FSIZE:(16777216,16777216),resource.RLIMIT_NOFILE:(64,64),resource.RLIMIT_CORE:(0,0)}
+- need(all(resource.getrlimit(k)==v for k,v in expected.items()),"new independent fixed177 process limits")
++ expected={resource.RLIMIT_CPU:(5,6),resource.RLIMIT_AS:(536870912,536870912),
++ resource.RLIMIT_FSIZE:(4194304,4194304),resource.RLIMIT_NOFILE:(64,64),resource.RLIMIT_CORE:(0,0)}
++ need(all(resource.getrlimit(k)==v for k,v in expected.items()),"new independent three-state capture process limits")
+  need(len(os.sched_getaffinity(0))==1 and os.getpriority(os.PRIO_PROCESS,0)==15,"single affinity/nice15")
+  need(platform.system()=="Linux" and platform.machine()=="x86_64" and sys.byteorder=="little","declared numerical ABI")
+  return {"rlimits":{str(k):list(resource.getrlimit(k)) for k in expected},"affinity":sorted(os.sched_getaffinity(0)),"nice":15}

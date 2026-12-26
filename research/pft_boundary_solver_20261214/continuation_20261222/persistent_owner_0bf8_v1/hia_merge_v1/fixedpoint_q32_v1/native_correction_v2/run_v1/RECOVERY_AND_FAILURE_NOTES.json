@@ -1,0 +1,253 @@
+{
+  "schema": "pft.hia.recovery-and-failure-notes.v1",
+  "first_preparation": {
+    "schema": "pft.q32.first-preparation-observation.v1",
+    "provenance": "Transcribed from completed exec tool output before local executor replacement; this is not the lost original MANIFEST.",
+    "frozen_commit": "c365e1a1146d4351b277a94fdd358737f5c9aa10",
+    "returncode": 0,
+    "whole_process_wall_seconds": 0.31664053599979525,
+    "child_user_cpu_seconds": 0.2443,
+    "child_system_cpu_seconds": 0.065606,
+    "scientific_attempt": 1,
+    "reference_gates_passed": true,
+    "maximum_parameter_difference": {
+      "approximate": 4.5776465257274523e-10,
+      "numerator": "65970839",
+      "denominator": "144115188075855872"
+    },
+    "maximum_same_input_defect": {
+      "approximate": 3.4687188684406443e-10,
+      "numerator": "14408494466995870611911495",
+      "denominator": "41538374868278621028243970633760768"
+    },
+    "final_envelope_approximate": 4.2554567547152046e-10,
+    "final_f64_gradient_norm": 2.5114060927064997e-9,
+    "saved_baseline_recomputed_gradient_norm": 1.0592540501144292e-11,
+    "workloads": [
+      {
+        "path": "WORKLOAD_0.json",
+        "case_count": 512,
+        "case_start": 0,
+        "bytes": 119839,
+        "sha256": "21e660b08d1fee87255d475b442f38fedae1cda75ac2af924c0768e967a0e75b"
+      },
+      {
+        "path": "WORKLOAD_1.json",
+        "case_count": 512,
+        "case_start": 512,
+        "bytes": null,
+        "sha256": "413e97018c4ba8a123ace437bd0c57db9970b87568923c6f933e8dada4c7aad2"
+      },
+      {
+        "path": "WORKLOAD_2.json",
+        "case_count": 512,
+        "case_start": 1024,
+        "bytes": null,
+        "sha256": "95b43a8e91be9ebebfea9ffcb4e27eeb213c814d8ad1e1b5572a37dbd55ef169"
+      },
+      {
+        "path": "WORKLOAD_3.json",
+        "case_count": 512,
+        "case_start": 1536,
+        "bytes": null,
+        "sha256": "aa8ed728ea5e7ee0fd1c91221147b928e93912cd2c4c2f4846de5c3effcb33e2"
+      },
+      {
+        "path": "WORKLOAD_4.json",
+        "case_count": 277,
+        "case_start": 2048,
+        "bytes": null,
+        "sha256": "0f80625da25f890a0a442d0dc93e98f4b2d5109e9efa89f02a4d0add170eedcf"
+      }
+    ],
+    "lost_reference_arrays": {
+      "path": "REFERENCE_ARRAYS.npz",
+      "first_sha256": null,
+      "first_bytes": null,
+      "identity_status": "unknown: digest only existed in lost local MANIFEST"
+    },
+    "native_execution_so_far": false,
+    "recovery_policy": "One explicitly costed deterministic artifact recovery authorized by root. All five recovered workload hashes must match these first observations. Array historical byte identity cannot be established from missing original digest."
+  },
+  "authorized_recovery": {
+    "schema": "pft.q32.deterministic-artifact-recovery.v1",
+    "reason": "Original local executor was replaced and unpersisted reference outputs were lost",
+    "scientific_compute_replay": true,
+    "scientific_attempt": 2,
+    "authorised_recovery_attempt": 1,
+    "returncode": 0,
+    "whole_process_wall_seconds": 0.32127587900004073,
+    "child_user_cpu_seconds": 0.259303,
+    "child_system_cpu_seconds": 0.045648999999999995,
+    "first_scientific_attempt_cost_retained": {
+      "schema": "pft.q32.first-preparation-observation.v1",
+      "provenance": "Transcribed from completed exec tool output before local executor replacement; this is not the lost original MANIFEST.",
+      "frozen_commit": "c365e1a1146d4351b277a94fdd358737f5c9aa10",
+      "returncode": 0,
+      "whole_process_wall_seconds": 0.31664053599979525,
+      "child_user_cpu_seconds": 0.2443,
+      "child_system_cpu_seconds": 0.065606,
+      "scientific_attempt": 1,
+      "reference_gates_passed": true,
+      "maximum_parameter_difference": {
+        "approximate": 4.5776465257274523e-10,
+        "numerator": "65970839",
+        "denominator": "144115188075855872"
+      },
+      "maximum_same_input_defect": {
+        "approximate": 3.4687188684406443e-10,
+        "numerator": "14408494466995870611911495",
+        "denominator": "41538374868278621028243970633760768"
+      },
+      "final_envelope_approximate": 4.2554567547152046e-10,
+      "final_f64_gradient_norm": 2.5114060927064997e-9,
+      "saved_baseline_recomputed_gradient_norm": 1.0592540501144292e-11,
+      "workloads": [
+        {
+          "path": "WORKLOAD_0.json",
+          "case_count": 512,
+          "case_start": 0,
+          "bytes": 119839,
+          "sha256": "21e660b08d1fee87255d475b442f38fedae1cda75ac2af924c0768e967a0e75b"
+        },
+        {
+          "path": "WORKLOAD_1.json",
+          "case_count": 512,
+          "case_start": 512,
+          "bytes": null,
+          "sha256": "413e97018c4ba8a123ace437bd0c57db9970b87568923c6f933e8dada4c7aad2"
+        },
+        {
+          "path": "WORKLOAD_2.json",
+          "case_count": 512,
+          "case_start": 1024,
+          "bytes": null,
+          "sha256": "95b43a8e91be9ebebfea9ffcb4e27eeb213c814d8ad1e1b5572a37dbd55ef169"
+        },
+        {
+          "path": "WORKLOAD_3.json",
+          "case_count": 512,
+          "case_start": 1536,
+          "bytes": null,
+          "sha256": "aa8ed728ea5e7ee0fd1c91221147b928e93912cd2c4c2f4846de5c3effcb33e2"
+        },
+        {
+          "path": "WORKLOAD_4.json",
+          "case_count": 277,
+          "case_start": 2048,
+          "bytes": null,
+          "sha256": "0f80625da25f890a0a442d0dc93e98f4b2d5109e9efa89f02a4d0add170eedcf"
+        }
+      ],
+      "lost_reference_arrays": {
+        "path": "REFERENCE_ARRAYS.npz",
+        "first_sha256": null,
+        "first_bytes": null,
+        "identity_status": "unknown: digest only existed in lost local MANIFEST"
+      },
+      "native_execution_so_far": false,
+      "recovery_policy": "One explicitly costed deterministic artifact recovery authorized by root. All five recovered workload hashes must match these first observations. Array historical byte identity cannot be established from missing original digest."
+    },
+    "workload_checks": [
+      {
+        "path": "WORKLOAD_0.json",
+        "first_sha256": "21e660b08d1fee87255d475b442f38fedae1cda75ac2af924c0768e967a0e75b",
+        "recovered_sha256": "21e660b08d1fee87255d475b442f38fedae1cda75ac2af924c0768e967a0e75b",
+        "exact_match": true
+      },
+      {
+        "path": "WORKLOAD_1.json",
+        "first_sha256": "413e97018c4ba8a123ace437bd0c57db9970b87568923c6f933e8dada4c7aad2",
+        "recovered_sha256": "413e97018c4ba8a123ace437bd0c57db9970b87568923c6f933e8dada4c7aad2",
+        "exact_match": true
+      },
+      {
+        "path": "WORKLOAD_2.json",
+        "first_sha256": "95b43a8e91be9ebebfea9ffcb4e27eeb213c814d8ad1e1b5572a37dbd55ef169",
+        "recovered_sha256": "95b43a8e91be9ebebfea9ffcb4e27eeb213c814d8ad1e1b5572a37dbd55ef169",
+        "exact_match": true
+      },
+      {
+        "path": "WORKLOAD_3.json",
+        "first_sha256": "aa8ed728ea5e7ee0fd1c91221147b928e93912cd2c4c2f4846de5c3effcb33e2",
+        "recovered_sha256": "aa8ed728ea5e7ee0fd1c91221147b928e93912cd2c4c2f4846de5c3effcb33e2",
+        "exact_match": true
+      },
+      {
+        "path": "WORKLOAD_4.json",
+        "first_sha256": "0f80625da25f890a0a442d0dc93e98f4b2d5109e9efa89f02a4d0add170eedcf",
+        "recovered_sha256": "0f80625da25f890a0a442d0dc93e98f4b2d5109e9efa89f02a4d0add170eedcf",
+        "exact_match": true
+      }
+    ],
+    "all_five_workloads_exact_match": true,
+    "recovered_arrays_sha256": "e84fcd17a51ee3abe93f1cc96e88f07d464f6258d5c5d8627b71797a7a9cae46",
+    "arrays_first_sha256": null,
+    "arrays_historical_byte_identity": "unknown: original digest was not retained outside lost local filesystem",
+    "native_execution_performed": false
+  },
+  "readback_interruption": {
+    "schema": "pft.hia.readback-orchestration-amendment.v1",
+    "utc": "2026-12-23T02:50:04.111Z",
+    "reason": "Parent requested prompt completed-native qualification handoff. Stop the slow log-page-only collector and continue read-only collection under original identities or exact retained artifacts. No scientific job is cancelled or relaunched.",
+    "completed_pages": [
+      {
+        "batch": 0,
+        "pages": 0
+      },
+      {
+        "batch": 1,
+        "pages": 0
+      },
+      {
+        "batch": 2,
+        "pages": 0
+      },
+      {
+        "batch": 3,
+        "pages": 0
+      },
+      {
+        "batch": 4,
+        "pages": 0
+      }
+    ],
+    "unfinished_readback_call_cost": "Any in-flight transport-only call without a returned record remains unknown; do not silently count it as zero.",
+    "native_scientific_jobs_all_completed": true
+  },
+  "readback_page_recovery": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/pft-q32-c365e1a1-native-v1/READBACK_PAGE_RECOVERY.json",
+    "sha256": "fdf020bd75f340d851b890c526bd05639f5dfcab470ddd58e9db97b03969f029",
+    "bytes": 14645,
+    "rows": [
+      {
+        "batch": 0,
+        "pages": 15,
+        "next_cursor": "page-4035135fe0ef1d78f6e2d303005f6e65f84398ade84e45df4975e3ccfa87fc98"
+      },
+      {
+        "batch": 1,
+        "pages": 14,
+        "next_cursor": "page-9cf1fa6a71a9d536f5056e2fa2cd13da9863e8d871b932a86af14abc8f360ac6"
+      },
+      {
+        "batch": 2,
+        "pages": 0,
+        "next_cursor": null
+      },
+      {
+        "batch": 3,
+        "pages": 0,
+        "next_cursor": null
+      },
+      {
+        "batch": 4,
+        "pages": 0,
+        "next_cursor": null
+      }
+    ]
+  },
+  "store_checkpoint_correction": "A terminated exec did not commit its in-cell functions-store writes. ROG retained all written pages and receipts. READBACK_PAGE_RECOVERY.json reconstructed 15 pages for batch 0 and 14 for batch 1. Subsequent archive transfer ended each exec after one or two successful pages.",
+  "native_workloads_not_rerun_after_header_fix": true,
+  "original_job_references_preserved": true
+}

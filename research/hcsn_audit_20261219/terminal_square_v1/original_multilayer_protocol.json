@@ -1,0 +1,695 @@
+{
+  "schema": "hcsn.multilayer-finite-edit.protocol.v1",
+  "library_sha256": "fe063d7de888080de211a63a7e31e001482233b89c6ff52294ce0975450d081a",
+  "network_layers": [
+    {
+      "B": [
+        [
+          0.25,
+          0.125,
+          0,
+          0.0625
+        ],
+        [
+          -0.125,
+          0.25,
+          0.0625,
+          0
+        ],
+        [
+          0,
+          0.125,
+          0.25,
+          -0.0625
+        ],
+        [
+          0.0625,
+          -0.125,
+          0.1875,
+          0.125
+        ]
+      ],
+      "D": [
+        [
+          0.125,
+          -0.0625,
+          0,
+          0.03125
+        ],
+        [
+          0,
+          0.125,
+          0.0625,
+          -0.03125
+        ],
+        [
+          -0.0625,
+          0,
+          0.125,
+          0.03125
+        ],
+        [
+          0.0625,
+          0.03125,
+          -0.0625,
+          0.125
+        ]
+      ],
+      "b": [
+        0.125,
+        -0.25,
+        0.1875,
+        -0.0625
+      ],
+      "d": [
+        0.0625,
+        0,
+        -0.0625,
+        0.03125
+      ]
+    },
+    {
+      "B": [
+        [
+          0.25,
+          0,
+          0,
+          0,
+          0.0625,
+          0,
+          -0.03125,
+          0.015625
+        ],
+        [
+          -0.125,
+          0,
+          0,
+          0,
+          0.015625,
+          0.0625,
+          0,
+          -0.03125
+        ],
+        [
+          0.0625,
+          0,
+          0,
+          0,
+          0,
+          0.03125,
+          0.0625,
+          0.015625
+        ],
+        [
+          0.125,
+          0,
+          0,
+          0,
+          -0.03125,
+          0.015625,
+          0,
+          0.0625
+        ]
+      ],
+      "D": [
+        [
+          -1,
+          0,
+          0,
+          0,
+          0.125,
+          0,
+          0.0625,
+          0
+        ],
+        [
+          0,
+          -0.5,
+          0,
+          0,
+          0,
+          -0.0625,
+          0.03125,
+          0.0625
+        ],
+        [
+          0,
+          0,
+          0.5,
+          0,
+          0.03125,
+          0.0625,
+          0,
+          -0.03125
+        ],
+        [
+          0,
+          0,
+          0,
+          -1.5,
+          0,
+          0.03125,
+          0.0625,
+          0.125
+        ]
+      ],
+      "b": [
+        0.0625,
+        -0.125,
+        0.1875,
+        0
+      ],
+      "d": [
+        0.03125,
+        -0.0625,
+        0,
+        0.0625
+      ]
+    },
+    {
+      "B": [
+        [
+          0,
+          0.25,
+          0,
+          0,
+          0.03125,
+          0.0625,
+          0,
+          -0.015625
+        ],
+        [
+          0,
+          -0.125,
+          0,
+          0,
+          0,
+          0.03125,
+          0.0625,
+          0
+        ],
+        [
+          0,
+          0.0625,
+          0,
+          0,
+          0.0625,
+          0,
+          -0.03125,
+          0.015625
+        ],
+        [
+          0,
+          0.125,
+          0,
+          0,
+          0.015625,
+          -0.03125,
+          0,
+          0.0625
+        ]
+      ],
+      "D": [
+        [
+          -1,
+          0,
+          0,
+          -0.5,
+          0.0625,
+          0,
+          0.03125,
+          -0.0625
+        ],
+        [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0.125,
+          -0.03125,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          -0.03125,
+          0.0625,
+          0.125,
+          0.03125
+        ],
+        [
+          0,
+          0,
+          0,
+          -1,
+          0.03125,
+          0,
+          -0.0625,
+          0.0625
+        ]
+      ],
+      "b": [
+        -0.0625,
+        0.125,
+        0,
+        0.0625
+      ],
+      "d": [
+        0.03125,
+        0,
+        -0.03125,
+        0.0625
+      ]
+    }
+  ],
+  "heads": {
+    "standard": {
+      "H_call": [
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "H_risk": [
+        [
+          0.25,
+          -0.125,
+          0.0625,
+          0.125
+        ]
+      ],
+      "bias": [
+        0.03125
+      ]
+    },
+    "full_guard": {
+      "H_call": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "H_risk": [
+        [
+          0.25,
+          -0.125,
+          0.0625,
+          0.125
+        ],
+        [
+          0.125,
+          0.0625,
+          -0.25,
+          0.03125
+        ]
+      ],
+      "bias": [
+        0.03125,
+        -0.0625
+      ]
+    }
+  },
+  "train_inputs": [
+    [
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1
+    ]
+  ],
+  "probe_inputs": [
+    [
+      0.5,
+      -0.75,
+      1.25,
+      0,
+      0,
+      1
+    ],
+    [
+      0.25,
+      1,
+      -0.5,
+      0,
+      0.5,
+      -0.25
+    ],
+    [
+      -0.5,
+      0.25,
+      0.75,
+      0,
+      -0.25,
+      0.5
+    ],
+    [
+      0.25,
+      -0.125,
+      0.375,
+      1,
+      2,
+      -0.5
+    ]
+  ],
+  "protection_basis": [
+    [
+      0
+    ],
+    [
+      0
+    ],
+    [
+      0
+    ],
+    [
+      1
+    ]
+  ],
+  "protection_coefficients": [
+    [
+      -2,
+      -0.5,
+      0,
+      1,
+      2
+    ]
+  ],
+  "target_generator": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0.5,
+      -0.25,
+      0.125,
+      0
+    ],
+    [
+      0.75,
+      0.5,
+      -0.25,
+      0.5
+    ]
+  ],
+  "target_definition": "T=target_generator @ train_inputs. Incompatible target components remain in the objective and saved diagnostics.",
+  "ridge": 0.25,
+  "pinv_rcond": 1e-12,
+  "path_scales": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "expected_propagation": [
+    [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0.5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -0.5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1.5
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        0,
+        0.75
+      ],
+      [
+        0,
+        0.5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -0.5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1.5
+      ]
+    ]
+  ],
+  "analytic_ridge_reference": "S S^T=diag(2,2,2,0); R_gamma=(8/9) diag(expected_left_mask) target_generator diag(1,1,1,0).",
+  "guard_violation": [
+    [
+      0.5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "tolerances": {
+    "algebra_atol": 1e-11,
+    "algebra_rtol": 1e-11,
+    "network_atol": 1e-10,
+    "network_rtol": 1e-10,
+    "normal_atol": 1e-10,
+    "nontrivial_change_minimum": 0.001,
+    "zero_edit_atol": 1e-12
+  },
+  "cases": [
+    {
+      "id": "guarded_nontrivial",
+      "head": "standard",
+      "protect_old_head": true,
+      "applied_edit": "ridge_solution",
+      "expected_guard_rank": 3,
+      "expected_left_mask": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "expected_nonzero_edit": true,
+      "expected_risk_invariant": true,
+      "old_head_mode": "preserve",
+      "expected_left_unreachable_nonzero": true
+    },
+    {
+      "id": "risk_only_old_head_changes",
+      "head": "standard",
+      "protect_old_head": false,
+      "applied_edit": "ridge_solution",
+      "expected_guard_rank": 2,
+      "expected_left_mask": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "expected_nonzero_edit": true,
+      "expected_risk_invariant": true,
+      "old_head_mode": "must_change",
+      "expected_left_unreachable_nonzero": false
+    },
+    {
+      "id": "full_rank_guard_forces_zero",
+      "head": "full_guard",
+      "protect_old_head": true,
+      "applied_edit": "ridge_solution",
+      "expected_guard_rank": 4,
+      "expected_left_mask": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_nonzero_edit": false,
+      "expected_risk_invariant": true,
+      "old_head_mode": "preserve",
+      "expected_left_unreachable_nonzero": true,
+      "interpretation": "Correctly forced zero edit, not a nontrivial success."
+    },
+    {
+      "id": "out_of_guard_risk_drift",
+      "head": "standard",
+      "protect_old_head": true,
+      "applied_edit": "ridge_plus_fixed_guard_violation",
+      "expected_guard_rank": 3,
+      "expected_left_mask": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "expected_nonzero_edit": true,
+      "expected_risk_invariant": false,
+      "old_head_mode": "observe",
+      "expected_left_unreachable_nonzero": true,
+      "interpretation": "Outside the algebraic guard subspace; not numerical-domain overflow."
+    }
+  ],
+  "qualification_scope": {
+    "cases": 4,
+    "layers": 3,
+    "input_sets": [
+      "train",
+      "probe",
+      "protected"
+    ],
+    "input_count_by_set": {
+      "train": 8,
+      "probe": 6,
+      "protected": 5
+    },
+    "finite_path_evaluations": 60,
+    "expected_ridge_solves": 4,
+    "protected_input_rule": "Every layer and the fixed old head are unchanged on span(Q), including the violating edit whose RQ remains zero.",
+    "drift_rule": "For nonzero scales, require downstream risk drift on train/probe in the out-of-guard case; protected inputs stay unchanged.",
+    "call_rule": "For valid guards compare actual finite Call increments to t G_j R X at every layer. For the violating edit, first-layer equality still holds and downstream discrepancy is retained.",
+    "head_rule": "Only the fixed log-linear head is covered, with a risk-only negative control.",
+    "all_inputs_scope": "All preset inputs and scales are evaluated. The separate real-matrix theorem covers all inputs; small floating residuals do not prove bitwise global identity.",
+    "input_svd_scope": "Positive ridge solves with full S. Input TSVD and row residual are diagnostics only; no claim that a discarded nonzero direction is geometrically impossible.",
+    "not_claimed": [
+      "Training or relative speed advantage",
+      "Arbitrary multi-layer edits",
+      "All spike or renewal statistics preserved",
+      "Time-varying global optimal control",
+      "Raw nonlinear old-head invariance",
+      "Terminal label loss solved"
+    ],
+    "baseline_network_evaluations": 12,
+    "actual_forward_calls": 72,
+    "prediction_calls": 60,
+    "nontrivial_signal_rule": "For both nonzero valid-guard cases, every nonzero t on train/probe must have actual and G-predicted Call changes above 1e-3 at each of the three layers, including the terminal layer. Nonzero weights alone do not pass.",
+    "head_activity_rule": "H_call G_terminal must be nonzero and act nontrivially on the risk-only nullspace. The omit-head control must change actual old logits above 1e-3 at every nonzero t on train/probe.",
+    "qualified_solver_branch": "Positive primal ridge only: gamma=0.25, n=8>d=4. No dual, gamma=0, or near-SVD-cutoff qualification is claimed.",
+    "raw_artifacts": "Save all initial/edited layer parameters and head, all inputs/Q/T, complete guard/solve arrays and singular spectra, every actual baseline/path state, analytical predictions/differences, parameter hashes, failures and nonoverlapping phase costs."
+  },
+  "expected_right_mask": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "ridge_reference_factor": {
+    "numerator": 8,
+    "denominator": 9
+  }
+}

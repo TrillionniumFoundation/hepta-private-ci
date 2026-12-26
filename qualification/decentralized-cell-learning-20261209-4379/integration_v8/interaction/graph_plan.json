@@ -1,0 +1,23 @@
+{
+  "when": "2026-12-10 11:54:20 UTC",
+  "scope": "Exploratory fit on aligned data in general. Same fixed five targets and external known source identity when agent supplies it, no target actions used for routing. Each simulated owner is one shard. For each target fit heads by averaging only selected sources' moments. Domain public. Compile selection into 5-entry dispatch table. Stored joint heads count, communication, active training arcs, and logical query count are separate.",
+  "criteria": "31 sources x five lambda. Score dev measured profile and target. Compare independent per source (identity), pooled, dev common subset, exact partition over 52 partitions maximizing equal dev under 1..5 stored heads (component predicts members using their own union), causal-growth greedy merge to same sizes, directed allowing asymmetry: independent receiving source t includes self and at most k other sources. Additional deployability test holding out an entire teacher, select on four remaining teachers only. Cross-entropy via L-BFGS reference on independent and full, hyperparameters .3 3 30. Explicitly distinguish BP approximation from analytic moment editing and source dispatch from spontaneous specialization.",
+  "repro": "Store panels for independent verification. Report target-level losses and gains against strongest supplied identity control. Compare direct without feature training vs CE with exactly same encoder. Results not new sample.",
+  "config": {
+    "edge_budgets": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "partition_heads": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "held_out": "winner among subsets of four by best dev on four; compare all four, average source-specific logits with each head tuned for its own source and always-reply."
+  }
+}

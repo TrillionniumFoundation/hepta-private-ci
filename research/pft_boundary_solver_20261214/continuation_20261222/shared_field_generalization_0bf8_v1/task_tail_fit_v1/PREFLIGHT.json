@@ -1,0 +1,307 @@
+{
+  "scientific_evaluations": 0,
+  "dependency_metadata": {
+    "lbfgsb_source": {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_lbfgsb_py.py",
+      "relevant_lines": [
+        "96:                   bounds=None, m=10, factr=1e7, pgtol=1e-5,",
+        "97:                   epsilon=1e-8,",
+        "98:                   iprint=_NoValue, maxfun=15000, maxiter=15000, disp=_NoValue,",
+        "99:                   callback=None, maxls=20):",
+        "100:     \"\"\"",
+        "157:             This keyword is deprecated and will be removed from SciPy 1.18.0.",
+        "158: ",
+        "159:     maxfun : int, optional",
+        "160:         Maximum number of function evaluations. Note that this function",
+        "161:         may violate the limit because of evaluating gradients by numerical",
+        "162:         differentiation.",
+        "163:     maxiter : int, optional",
+        "164:         Maximum number of iterations.",
+        "165:     callback : callable, optional",
+        "270:     opts = {'disp': disp,",
+        "271:             'iprint': iprint,",
+        "272:             'maxcor': m,",
+        "273:             'ftol': factr * np.finfo(float).eps,",
+        "274:             'gtol': pgtol,",
+        "275:             'eps': epsilon,",
+        "276:             'maxfun': maxfun,",
+        "277:             'maxiter': maxiter,",
+        "278:             'callback': callback,",
+        "279:             'maxls': maxls}",
+        "293: ",
+        "294: def _minimize_lbfgsb(fun, x0, args=(), jac=None, bounds=None,",
+        "295:                      disp=_NoValue, maxcor=10, ftol=2.2204460492503131e-09,",
+        "296:                      gtol=1e-5, eps=1e-8, maxfun=15000, maxiter=15000,",
+        "297:                      iprint=_NoValue, callback=None, maxls=20,",
+        "298:                      finite_diff_rel_step=None, workers=None,",
+        "312:             This keyword is deprecated and will be removed from SciPy 1.18.0.",
+        "313: ",
+        "314:     maxcor : int",
+        "315:         The maximum number of variable metric corrections used to",
+        "316:         define the limited memory matrix. (The limited memory BFGS",
+        "327:         If `jac is None` the absolute step size used for numerical",
+        "328:         approximation of the jacobian via forward differences.",
+        "329:     maxfun : int",
+        "330:         Maximum number of function evaluations before minimization terminates.",
+        "331:         Note that this function may violate the limit if the gradients",
+        "332:         are evaluated by numerical differentiation.",
+        "333:     maxiter : int",
+        "334:         Maximum number of algorithm iterations.",
+        "335:     iprint : int, optional",
+        "365:     arrive at `ftol`.",
+        "366:     If the minimization is slow to converge the optimizer may halt if the",
+        "367:     total number of function evaluations exceeds `maxfun`, or the number of",
+        "368:     algorithm iterations has reached `maxiter` (whichever comes first). If",
+        "369:     this is the case then ``result.success=False``, and an appropriate",
+        "370:     error message is contained in ``result.message``.",
+        "372:     \"\"\"",
+        "373:     _check_unknown_options(unknown_options)",
+        "374:     m = maxcor",
+        "375:     pgtol = gtol",
+        "376:     factr = ftol / np.finfo(float).eps",
+        "451:     dsave = zeros(29, dtype=float64)",
+        "452: ",
+        "453:     n_iterations = 0",
+        "454: ",
+        "455:     while True:",
+        "464:         if task[0] == 3:",
+        "465:             # The minimization routine wants f and g at the current x.",
+        "466:             # Note that interruptions due to maxfun are postponed",
+        "467:             # until the completion of the current minimization iteration.",
+        "468:             # Overwrite f and g:",
+        "470:         elif task[0] == 1:",
+        "471:             # new iteration",
+        "472:             n_iterations += 1",
+        "473: ",
+        "474:             intermediate_result = OptimizeResult(x=x, fun=f)",
+        "476:                 task[0] = 5",
+        "477:                 task[1] = 505",
+        "478:             if n_iterations >= maxiter:",
+        "479:                 task[0] = 5",
+        "480:                 task[1] = 504",
+        "481:             elif sf.nfev > maxfun:",
+        "482:                 task[0] = 5",
+        "483:                 task[1] = 502",
+        "487:     if task[0] == 4:",
+        "488:         warnflag = 0",
+        "489:     elif sf.nfev > maxfun or n_iterations >= maxiter:",
+        "490:         warnflag = 1",
+        "491:     else:",
+        "500:     n_bfgs_updates = isave[30]",
+        "501: ",
+        "502:     n_corrs = min(n_bfgs_updates, maxcor)",
+        "503:     hess_inv = LbfgsInvHessProduct(s[:n_corrs], y[:n_corrs])",
+        "504: ",
+        "507:     return OptimizeResult(fun=f, jac=g, nfev=sf.nfev,",
+        "508:                           njev=sf.ngev,",
+        "509:                           nit=n_iterations, status=warnflag, message=msg,",
+        "510:                           x=x, success=(warnflag == 0), hess_inv=hess_inv)",
+        "511: "
+      ],
+      "sha256": "b24ae44c2d63cd88a34b3a95b1380a219d274f87bb99b84faba2b44f6b6d6dd9"
+    },
+    "packages": {
+      "numpy": {
+        "available": true,
+        "origin": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+        "version": "2.3.5"
+      },
+      "scipy": {
+        "available": true,
+        "origin": "/usr/lib/python3/dist-packages/scipy/__init__.py",
+        "version": "1.16.3"
+      }
+    },
+    "python": "/usr/bin/python3",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "scientific_evaluations": 0
+  },
+  "dependency_start": {
+    "operation": "read_only_installed_optimizer_contract_no_import_or_evaluation",
+    "started_unix_ms": 1797995191179,
+    "finished_unix_ms": 1797995192643,
+    "elapsed_ms": 1464,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-B",
+          "-c",
+          "import hashlib,importlib.metadata,importlib.util,json,pathlib,sys\nout={'scientific_evaluations':0,'python':sys.executable,'python_version':sys.version,'packages':{}}\nfor name in ['numpy','scipy']:\n spec=importlib.util.find_spec(name)\n try: version=importlib.metadata.version(name)\n except importlib.metadata.PackageNotFoundError: version=None\n out['packages'][name]={'available':spec is not None,'version':version,'origin':None if spec is None else spec.origin}\n if name=='scipy' and spec is not None:\n  path=pathlib.Path(spec.origin).parent/'optimize'/'_lbfgsb_py.py'\n  text=path.read_text(); lines=text.splitlines(); relevant=set()\n  for i,line in enumerate(lines):\n   if 'maxfun' in line or 'maxiter' in line or 'maxcor' in line or 'n_iterations' in line or 'StopIteration' in line:\n    relevant.update(range(max(0,i-2),min(len(lines),i+3)))\n  out['lbfgsb_source']={'path':str(path),'sha256':hashlib.sha256(text.encode()).hexdigest(),'relevant_lines':[str(i+1)+': '+lines[i] for i in sorted(relevant)]}\nprint(json.dumps(out,sort_keys=True),flush=True)\n"
+        ],
+        "created_unix_ms": 1797995192104,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a2a0dd5f28-d253-ec27",
+        "idempotency_key": "pft-tail-0bf8-20261222-dependency-metadata-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0dd5f28-d253-ec27",
+        "request_digest": "f7dc8d35f36e8b92c71bbaa6781ba16225dab47d5442a88adbafb21716418e6b",
+        "request_fingerprint": 17860305485101435000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2a0dd5f28-d253-ec27"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2a0dd5f28-d253-ec27"
+      },
+      "local_record_pending": false,
+      "reused": false
+    }
+  },
+  "dependency_status": {
+    "operation": "optimizer_metadata_status",
+    "started_unix_ms": 1797995206010,
+    "finished_unix_ms": 1797995207219,
+    "elapsed_ms": 1209,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "at_unix_ms": 1797995192602,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0dd5f28-d253-ec27",
+      "launch_nonce": "29ebe5a45eb595f287288b4b3e09c77c",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 4963,
+          "stored": 4963
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "static_validation": {
+    "files": {
+      "independent_checks.py": {
+        "bytes": 8807,
+        "lines": 155,
+        "sha256": "ab51aa53d48fa79a9dbe88ff27c5642cad2c6c506a28cb92746e3639192ece70"
+      },
+      "launch.py": {
+        "bytes": 5366,
+        "lines": 100,
+        "sha256": "ff98a08134a74290ca72e77850f98a6666b7a03f53177e71346872e36fc62409"
+      },
+      "legacy_objective.py": {
+        "bytes": 5200,
+        "lines": 113,
+        "sha256": "511d83527a6f0a20293b9ce5a1bce9b07eca890f08c2251f62b39041442f47e0"
+      },
+      "run_fit.py": {
+        "bytes": 15741,
+        "lines": 251,
+        "sha256": "b4f3bcc5641f41ddc958a5860cd5ea88d8f2cc8819e370ad05c1cb312177e5cc"
+      },
+      "runtime_support.py": {
+        "bytes": 7730,
+        "lines": 169,
+        "sha256": "10b99713a2b303cd6d16904d55d8629ee9e9ebb061403d497e24b7250cce94e3"
+      },
+      "tail_field.py": {
+        "bytes": 8734,
+        "lines": 161,
+        "sha256": "79890a4ea17ca7d7ceaab13f773e036e39e826272b7e3be0cae3bb7b720f9d74"
+      }
+    },
+    "scientific_evaluations": 0,
+    "validation": "AST parse and compile only; source modules not imported"
+  },
+  "static_status": {
+    "operation": "tail_final_static_status",
+    "started_unix_ms": 1797995881044,
+    "finished_unix_ms": 1797995882548,
+    "elapsed_ms": 1504,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "at_unix_ms": 1797995849578,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0e7656c-d253-edf5",
+      "launch_nonce": "1ab805d0f7f06f246f836a0151c0d23f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 883,
+          "stored": 883
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "theory_cross_review": {
+    "math_files": [
+      {
+        "name": "tail_field.py",
+        "sha": "4289db476f0f8c9fce26a09300c59498f80c838e",
+        "lines": 161
+      },
+      {
+        "name": "independent_checks.py",
+        "sha": "8f07bae0d12fec36e589ef8e19c37ba02544a632",
+        "lines": 155
+      }
+    ],
+    "reviewed_runner_blob": "b828b29f2061d3fcd28ab8b9ba284b0d9d94145e",
+    "reviewed_support_blob": "9b987b3c3c924b4188f4ae81414d2b63fe593467",
+    "outcome": "No blocking mathematical or qualification/counter issue under fixed32/8/.1/1/.01. Final runner additionally retains raw candidates before checks, failure COMPLETION, and objective callback/budget/completed counters as requested."
+  },
+  "read_new_validation": false,
+  "objective_modules_imported": false
+}

@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v8 task_pair
+exports(task_pair)
+fn task_pair(top:u64,second:u64,other:u64,owner:u64,peer:u64) -> (u64) effects(trap) entry(entry)
+block entry(top:u64,second:u64,other:u64,owner:u64,peer:u64)
+  unit:u64 = const() {"value":1048576}
+  cap:u64 = const() {"value":128}
+  a:bool = compare.le(top,unit)
+  b:bool = compare.le(second,top)
+  c:bool = compare.le(other,unit)
+  d:bool = compare.lt(owner,cap)
+  e:bool = compare.lt(peer,cap)
+  ab:bool = bool.and(a,b)
+  de:bool = bool.and(d,e)
+  abc:bool = bool.and(ab,c)
+  valid:bool = bool.and(abc,de)
+  branch valid distinct(top,second,other,owner,peer) reject()
+block distinct(x:u64,y:u64,z:u64,i:u64,j:u64)
+  duplicate:bool = compare.eq(i,j)
+  branch duplicate reject() margin(x,y,z)
+block margin(first:u64,next:u64,best:u64)
+  pad:u64 = const() {"value":2097152}
+  together:u64 = int.add.checked(first,next)
+  baseline:u64 = int.add.checked(best,best)
+  high:u64 = int.add.checked(pad,together)
+  value:u64 = int.sub.checked(high,baseline)
+  ret(value)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

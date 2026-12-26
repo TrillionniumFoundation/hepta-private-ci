@@ -1,0 +1,97 @@
+{
+  "schema": "pft.matched-readout-cost-accounting-summary.v1",
+  "registered_primary_comparison": "conditional_solve shared-SVD L-BFGS / SVD, each paying target factorization",
+  "supplemental_ratios_status": "Descriptive arithmetic from separately recorded costs; not the registered primary speed comparison and not model-training speedup. Fresh Torch import and fixed warmup dominate array-total/fresh-process differences.",
+  "scope": {
+    "conditional_solve": "P-nullspace + actual target SVD if used for optimization + optimizer/reconstruction",
+    "array_computation": "backend initialization (Torch import plus fixed scalar warmup for L-BFGS; NumPy2x2 SVD for all) + all numerical solve/reference/validation phases",
+    "fresh_worker": "entire child process: interpreter/module startup, source preflight, archive/hash/array loading, all measured phases, output saving and final checks",
+    "excluded_from_all_these": "Actual LLM feature generation/cache creation, actual model installation/full probability/greedy/protection/retention/restoration and decentralized communication"
+  },
+  "measurements": [
+    {
+      "case": "case_01",
+      "arm": "svd",
+      "median_backend_seconds": 0.00013852911069989204,
+      "median_array_compute_seconds": 0.0010433518327772617,
+      "median_fresh_worker_seconds": 0.16392378602176905,
+      "descriptive_array_ratio_to_svd": 1.0,
+      "descriptive_fresh_worker_ratio_to_svd": 1.0
+    },
+    {
+      "case": "case_01",
+      "arm": "lbfgs_shared_svd",
+      "median_backend_seconds": 1.0914498071651906,
+      "median_array_compute_seconds": 1.0940914128441364,
+      "median_fresh_worker_seconds": 1.8677942159119993,
+      "descriptive_array_ratio_to_svd": 1048.631323080933,
+      "descriptive_fresh_worker_ratio_to_svd": 11.394284266128142
+    },
+    {
+      "case": "case_01",
+      "arm": "lbfgs_native",
+      "median_backend_seconds": 1.1602685861289501,
+      "median_array_compute_seconds": 1.1673996150493622,
+      "median_fresh_worker_seconds": 1.8749236620496958,
+      "descriptive_array_ratio_to_svd": 1118.8935298478386,
+      "descriptive_fresh_worker_ratio_to_svd": 11.437776710456811
+    },
+    {
+      "case": "case_02",
+      "arm": "svd",
+      "median_backend_seconds": 0.00013681594282388687,
+      "median_array_compute_seconds": 0.001083951210603118,
+      "median_fresh_worker_seconds": 0.16411729878745973,
+      "descriptive_array_ratio_to_svd": 1.0,
+      "descriptive_fresh_worker_ratio_to_svd": 1.0
+    },
+    {
+      "case": "case_02",
+      "arm": "lbfgs_shared_svd",
+      "median_backend_seconds": 1.104578313883394,
+      "median_array_compute_seconds": 1.1071283165365458,
+      "median_fresh_worker_seconds": 1.8259671698324382,
+      "descriptive_array_ratio_to_svd": 1021.3820564124209,
+      "descriptive_fresh_worker_ratio_to_svd": 11.125988444381838
+    },
+    {
+      "case": "case_02",
+      "arm": "lbfgs_native",
+      "median_backend_seconds": 1.1136608792003244,
+      "median_array_compute_seconds": 1.1247059248853475,
+      "median_fresh_worker_seconds": 1.826522698160261,
+      "descriptive_array_ratio_to_svd": 1037.5982921404307,
+      "descriptive_fresh_worker_ratio_to_svd": 11.129373391196872
+    },
+    {
+      "case": "case_03",
+      "arm": "svd",
+      "median_backend_seconds": 0.00014716479927301407,
+      "median_array_compute_seconds": 0.0016907164826989174,
+      "median_fresh_worker_seconds": 0.2146519620437175,
+      "descriptive_array_ratio_to_svd": 1.0,
+      "descriptive_fresh_worker_ratio_to_svd": 1.0
+    },
+    {
+      "case": "case_03",
+      "arm": "lbfgs_shared_svd",
+      "median_backend_seconds": 1.3055836779531091,
+      "median_array_compute_seconds": 1.3092366652563214,
+      "median_fresh_worker_seconds": 2.1685945470817387,
+      "descriptive_array_ratio_to_svd": 774.3679550378348,
+      "descriptive_fresh_worker_ratio_to_svd": 10.102840553770795
+    },
+    {
+      "case": "case_03",
+      "arm": "lbfgs_native",
+      "median_backend_seconds": 1.2177530908957124,
+      "median_array_compute_seconds": 1.2826632503420115,
+      "median_fresh_worker_seconds": 2.0715245828032494,
+      "descriptive_array_ratio_to_svd": 758.6507042827641,
+      "descriptive_fresh_worker_ratio_to_svd": 9.650620302186422
+    }
+  ],
+  "fresh_27_worker_cpu_seconds_sum": 35.004279999999994,
+  "outer_controller_wall_seconds": 38.21449083299376,
+  "full_pipeline_speedup": null
+}

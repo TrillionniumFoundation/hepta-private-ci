@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.cell-instance-ndu.exact-algebra-results.v1",
+  "status": "SIX_CONDITIONAL_ALGEBRA_EXAMPLES_MATCH",
+  "arithmetic": "normalized BigInt rational; exact finite enumeration and stated square-completion argument",
+  "cases": [
+    {
+      "id": "E1_joint_dependence_changes_replication_sign",
+      "passed": true,
+      "enumeration_rows": 20,
+      "observed": {
+        "baseline_accuracy": "3/4",
+        "independent_accuracy": "27/32",
+        "copy_accuracy": "3/4",
+        "incremental_cost": "1/16",
+        "independent_net": "1/32",
+        "copy_net": "-1/16"
+      },
+      "details": {
+        "independent_marginals": [
+          "3/4",
+          "3/4",
+          "3/4"
+        ],
+        "copy_marginals": [
+          "3/4",
+          "3/4",
+          "3/4"
+        ]
+      }
+    },
+    {
+      "id": "E2_duplicate_majority_can_hurt",
+      "passed": true,
+      "enumeration_rows": 8,
+      "observed": {
+        "bayes_accuracy": "7/8",
+        "duplicate_majority_accuracy": "3/4",
+        "difference": "-1/8"
+      },
+      "details": {
+        "decisions": [
+          {
+            "a": 0,
+            "b": 0,
+            "bayes": 0,
+            "duplicated_majority": 0
+          },
+          {
+            "a": 0,
+            "b": 1,
+            "bayes": 1,
+            "duplicated_majority": 0
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "bayes": 0,
+            "duplicated_majority": 1
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "bayes": 1,
+            "duplicated_majority": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "E3_xor_complementarity",
+      "passed": true,
+      "enumeration_rows": 4,
+      "observed": {
+        "zero_accuracy": "1/2",
+        "one_accuracy": "1/2",
+        "both_accuracy": "1",
+        "one_net": "-1/8",
+        "both_net": "1/4"
+      },
+      "details": {
+        "each_single_observation_accuracy": "1/2"
+      }
+    },
+    {
+      "id": "E4_exclusive_owner_deadline",
+      "passed": true,
+      "enumeration_rows": 2,
+      "observed": {
+        "one_seconds": "4/5",
+        "two_seconds": "6/5",
+        "one_admitted": true,
+        "two_admitted": false
+      },
+      "details": {
+        "scope": "Artificial service model; no actual timing sample."
+      }
+    },
+    {
+      "id": "E5_equicorrelated_variance_threshold",
+      "passed": true,
+      "enumeration_rows": 13,
+      "observed": {
+        "before_variance": "3/4",
+        "after_variance": "2/3",
+        "reduction": "1/12",
+        "net": "-1/60"
+      },
+      "details": {
+        "scope": "13 covariance terms, not samples."
+      }
+    },
+    {
+      "id": "E6_profile_direction_under_restricted_readout",
+      "passed": true,
+      "enumeration_rows": 4,
+      "observed": {
+        "best_duplicate_mse": "1",
+        "new_mse": "0",
+        "utility_gain": "1",
+        "net": "3/4"
+      },
+      "details": {
+        "moments": {
+          "mean_x1": "0",
+          "mean_x2": "0",
+          "x1_square": "1",
+          "x2_square": "1",
+          "cross": "0"
+        },
+        "global_minimum_argument": "MSE(a,b)=a^2+b^2+1; duplicate features only change the combined coefficient a."
+      }
+    }
+  ],
+  "model_calls": 0,
+  "native_calls": 0,
+  "formal_data_reads": 0,
+  "scheduler_changes": 0,
+  "production_accuracy_cost_or_RSI_claim": false
+}

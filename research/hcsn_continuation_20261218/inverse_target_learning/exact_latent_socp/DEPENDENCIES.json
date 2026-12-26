@@ -1,0 +1,48 @@
+{
+  "schema": "hcsn.exact-latent-socp.dependencies.v1",
+  "observed": {
+    "host_alias": "rog",
+    "job_id": "1a28ce28ea4-774e-7838",
+    "python_version": "3.14.4",
+    "python_executable": "/usr/bin/python3",
+    "numpy": {
+      "version": "2.3.5",
+      "origin_sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
+    },
+    "scipy": {
+      "version": "1.16.3",
+      "origin_sha256": "c9326e5349a2f35154f621af16f51adb3eebca35efd16b8aa65e27b0c4782ee8"
+    },
+    "clarabel_available": false,
+    "cvxpy_available": false,
+    "cffi_status": "not inspected in the one capability probe; mandatory future isolated preflight",
+    "proposed_isolation_directory": "/tmp/hepta-exact-latent-socp-20261219-b963"
+  },
+  "clarabel_wheel": {
+    "version": "0.11.1",
+    "filename": "clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "url": "https://files.pythonhosted.org/packages/6b/a9/c76edf781ca3283186ff4b54a9a4fb51367fd04313a68e2b09f062407439/clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "c8c41aaa6f3f8c0f3bd9d86c3e568dcaee079562c075bd2ec9fb3a80287380ef",
+    "declared_requirements": [
+      "numpy",
+      "scipy",
+      "cffi"
+    ],
+    "declared_requirements_source": "https://github.com/oxfordcontrol/Clarabel.rs/blob/main/pyproject.toml",
+    "metadata_policy": "Read and verify the exact pinned wheel METADATA before solving; reject any different requirement declaration.",
+    "native_import_status": "unverified; cp39-abi3 is compatibility metadata, not a completed host import check"
+  },
+  "policy": {
+    "download_performed": false,
+    "installation_performed": false,
+    "qualification_performed": false,
+    "stage": "After freeze and separate authorization, caller supplies the hash-pinned local wheel; runner extracts it only inside its new output directory.",
+    "missing_dependency": "Record preflight failure and execute zero SOCP solves; do not install system packages, silently skip cffi, or switch solvers.",
+    "transitive_identity": "Record actual cffi/backend/pycparser versions and loaded file hashes at authorized execution. Their versions were not observed in the capability probe.",
+    "solver_docs": [
+      "https://clarabel.org/stable/python/getting_started_py/",
+      "https://clarabel.org/stable/api_settings/",
+      "https://pypi.org/project/clarabel/0.11.1/"
+    ]
+  }
+}

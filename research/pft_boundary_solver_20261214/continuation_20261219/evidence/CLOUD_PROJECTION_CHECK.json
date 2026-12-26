@@ -1,0 +1,179 @@
+{
+  "schema": "hepta.pft.cloud-projection-check.v1",
+  "complete": true,
+  "source_pins": {
+    "ce_ray.py": "7b3e1add59ba2c88106da8586b6564cd080934ae13fbd81b7e07a9d9e2cc9a32",
+    "test_ce_ray.py": "5a47adc9cf3c94d3504fbd0a0b6ab4610840b7799802d967d7f3166ee94ae53e",
+    "cloud_projection_check.py": "c0246375d9c293d3ef09527232a317c9a96e741c797c5b96b6c701fa2f42476c"
+  },
+  "seed": 20261219,
+  "data": "synthetic compressed full-vocabulary observations",
+  "dimensions": {
+    "training_rows": 257,
+    "protection_rows": 129,
+    "features": 128,
+    "writable_classes": 846,
+    "complete_vocabulary": 50304
+  },
+  "unit_tests": {
+    "run": 13,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_all_classes_writable_and_single_class_zero_ce (test_ce_ray.RayTests.test_all_classes_writable_and_single_class_zero_ce) ... ok\ntest_analytic_interior_optimum_and_finite_bisection (test_ce_ray.RayTests.test_analytic_interior_optimum_and_finite_bisection) ... ok\ntest_boundary_kkt_has_zero_gap_with_nonzero_gradient (test_ce_ray.RayTests.test_boundary_kkt_has_zero_gap_with_nonzero_gradient) ... ok\ntest_existing_compressed_tail_cache_matches_full_logits (test_ce_ray.RayTests.test_existing_compressed_tail_cache_matches_full_logits) ... ok\ntest_full_vocabulary_oracle_including_immutable_targets_and_affine_base (test_ce_ray.RayTests.test_full_vocabulary_oracle_including_immutable_targets_and_affine_base) ... ok\ntest_gap_and_derivative_uncertainty_against_exact_quadratics (test_ce_ray.RayTests.test_gap_and_derivative_uncertainty_against_exact_quadratics) ... ok\ntest_global_curvature_bounds_over_the_complete_vocabulary (test_ce_ray.RayTests.test_global_curvature_bounds_over_the_complete_vocabulary) ... ok\ntest_input_validation_does_not_change_the_problem (test_ce_ray.RayTests.test_input_validation_does_not_change_the_problem) ... ok\ntest_large_common_parent_logit_shift_is_removed_before_projection (test_ce_ray.RayTests.test_large_common_parent_logit_shift_is_removed_before_projection) ... ok\ntest_singleton_interval_and_exhaustion_status (test_ce_ray.RayTests.test_singleton_interval_and_exhaustion_status) ... ok\ntest_unequal_shards_empty_owner_and_regularizer_once (test_ce_ray.RayTests.test_unequal_shards_empty_owner_and_regularizer_once) ... ok\ntest_zero_base_protection_scalar_reuse_matches_full_objective (test_ce_ray.RayTests.test_zero_base_protection_scalar_reuse_matches_full_objective) ... ok\ntest_zero_direction_is_constant_not_uniquely_identified (test_ce_ray.RayTests.test_zero_direction_is_constant_not_uniquely_identified) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.117s\n\nOK\n"
+  },
+  "partitions": [
+    {
+      "logical_owners": 1,
+      "rows": [
+        257
+      ],
+      "protection_rows": [
+        129
+      ],
+      "maximum_absolute_error": [
+        0.0,
+        6.938893903907228e-18,
+        0.0
+      ],
+      "projection_setup_seconds": 0.02141942800005836,
+      "six_evaluations_seconds": 0.06193138399999043,
+      "minimization_seconds": 0.16866344800007482,
+      "minimum": {
+        "alpha": 0.3923501968383789,
+        "value": 10.83199132221686,
+        "derivative": 2.3081390039710048e-08,
+        "gap_upper_diagnostic": 2.6996832383859373e-15,
+        "bracket_lower": 0.3923492431640625,
+        "bracket_upper": 0.3923511505126953,
+        "evaluations": 22,
+        "iterations": 20,
+        "termination": "gap_tolerance",
+        "numerical_converged": true,
+        "numerical_semantics": "floating-point diagnostic, not a rigorous rounding enclosure"
+      }
+    },
+    {
+      "logical_owners": 2,
+      "rows": [
+        129,
+        128
+      ],
+      "protection_rows": [
+        65,
+        64
+      ],
+      "maximum_absolute_error": [
+        0.0,
+        6.938893903907228e-18,
+        1.3877787807814457e-17
+      ],
+      "projection_setup_seconds": 0.015678805000106877,
+      "six_evaluations_seconds": 0.051722108000035405,
+      "minimization_seconds": 0.15495409499999369,
+      "minimum": {
+        "alpha": 0.3923501968383789,
+        "value": 10.83199132221686,
+        "derivative": 2.3081390039710048e-08,
+        "gap_upper_diagnostic": 2.6996832383859377e-15,
+        "bracket_lower": 0.3923492431640625,
+        "bracket_upper": 0.3923511505126953,
+        "evaluations": 22,
+        "iterations": 20,
+        "termination": "gap_tolerance",
+        "numerical_converged": true,
+        "numerical_semantics": "floating-point diagnostic, not a rigorous rounding enclosure"
+      }
+    },
+    {
+      "logical_owners": 4,
+      "rows": [
+        65,
+        64,
+        64,
+        64
+      ],
+      "protection_rows": [
+        33,
+        32,
+        32,
+        32
+      ],
+      "maximum_absolute_error": [
+        1.7763568394002505e-15,
+        6.938893903907228e-18,
+        1.3877787807814457e-17
+      ],
+      "projection_setup_seconds": 0.015769675999990795,
+      "six_evaluations_seconds": 0.05262564800000291,
+      "minimization_seconds": 0.14998365400003877,
+      "minimum": {
+        "alpha": 0.3923501968383789,
+        "value": 10.83199132221686,
+        "derivative": 2.3081390039710048e-08,
+        "gap_upper_diagnostic": 2.6996832383859377e-15,
+        "bracket_lower": 0.3923492431640625,
+        "bracket_upper": 0.3923511505126953,
+        "evaluations": 22,
+        "iterations": 20,
+        "termination": "gap_tolerance",
+        "numerical_converged": true,
+        "numerical_semantics": "floating-point diagnostic, not a rigorous rounding enclosure"
+      }
+    },
+    {
+      "logical_owners": 8,
+      "rows": [
+        33,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "protection_rows": [
+        17,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "maximum_absolute_error": [
+        1.7763568394002505e-15,
+        6.938893903907228e-18,
+        1.3877787807814457e-17
+      ],
+      "projection_setup_seconds": 0.020401402000061353,
+      "six_evaluations_seconds": 0.0545643039999959,
+      "minimization_seconds": 0.1543773749999673,
+      "minimum": {
+        "alpha": 0.3923501968383789,
+        "value": 10.831991322216858,
+        "derivative": 2.3081390032771154e-08,
+        "gap_upper_diagnostic": 2.699683236762741e-15,
+        "bracket_lower": 0.3923492431640625,
+        "bracket_upper": 0.3923511505126953,
+        "evaluations": 22,
+        "iterations": 20,
+        "termination": "gap_tolerance",
+        "numerical_converged": true,
+        "numerical_semantics": "floating-point diagnostic, not a rigorous rounding enclosure"
+      }
+    }
+  ],
+  "partition_alpha_max_difference": 0.0,
+  "independent_matrix_oracle_seconds": 0.1689784420000251,
+  "wall_seconds_before_serialization": 1.2578414129999373,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6"
+  },
+  "new_model_forwards": 0,
+  "physical_multi_host_execution": false,
+  "model_quality_measured": false,
+  "training_speedup_established": false
+}

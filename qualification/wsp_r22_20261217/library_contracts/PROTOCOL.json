@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.wsp.r22.library_contract_protocol.v1",
+  "upstream_commit": "ca2afba7a241038b22952af3921e6131fb4e285f",
+  "experiment_kind": "Synthetic primitive contract reproduction; not a model quality benchmark",
+  "declared_before_execution": true,
+  "linear_cases": [
+    "axis_aligned_exact_kernel",
+    "full_rank_low_variance_is_not_kernel",
+    "inconsistent_duplicate_edit_keys",
+    "explicit_rank_truncation",
+    "stored_float32_diagnostics",
+    "non_axis_aligned_exact_kernel"
+  ],
+  "rank1_seeds": {"first": 20261217, "count": 32},
+  "rank1_shapes": {"input": 6, "hidden": 8, "output": 6, "positive_states": 4, "negative_states": 4, "background_states": 6},
+  "exact_dyadic_rank_seeds": [20261217, 20261218, 20261219, 20261220],
+  "static_verification_case": "Finite shape-compatible patch with both declared L0 and rank budgets violated",
+  "oracles": [
+    "SymPy exact rational protected interpolation feasibility and minimum Frobenius norm",
+    "Independent residuals evaluated from returned float32 patch converted to exact dyadic rationals",
+    "Independent float64 diagnostics on stored float32 patch",
+    "Dense float32 patch compared with product of separately rounded float32 factors",
+    "Synthetic SwiGLU delta evaluation using fixed gate and downstream projection"
+  ],
+  "all_cases_retained": true,
+  "holdout": "None; constructed examples selected from source inspection",
+  "trained_models": 0,
+  "optimizer_steps": 0,
+  "llm_sampling_calls": 0,
+  "claimed_scope": "Integration semantics, feasibility and serialized representation; no Hepta quality, profitability, or NDU conclusion"
+}

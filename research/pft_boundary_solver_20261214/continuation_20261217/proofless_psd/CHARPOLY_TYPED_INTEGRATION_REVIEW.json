@@ -1,0 +1,111 @@
+{
+  "profile": "charpoly-typed-integration-independent-static-review-20261217",
+  "reviewed_at": "2026-12-18 UTC; user date 2026-12-17 America/New_York",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "integration_artifact": {
+    "tar_blob": "ddeb23ed06af9d4a67c873bdbfd33b2f2ff5d06f",
+    "manifest_blob": "053dda3868a6e6e086ab24d01c88992eac84fb73",
+    "diff_blob": "6b707b7d95daafffcfc6baa20407cf6b94f6bc71"
+  },
+  "conclusion": "No correctness or semantic regression blocker identified by independent static review and executed byte comparisons.",
+  "byte_comparisons": {
+    "profile": "charpoly-typed-static-review-20261217",
+    "files": {
+      "src/head_charpoly_psd_moments.rs": {
+        "bytes": 5557,
+        "sha256": "f302cfda01a954c28d700a61bb2421c109a3c6adad74d07464296ef7d37dfb64"
+      },
+      "src/head_charpoly_psd_moments_tests.rs": {
+        "bytes": 8565,
+        "sha256": "f3fc5993b493ed773343cdc9d93676b1995917831e7f1bc4f12d5026f4d6deca"
+      },
+      "src/head_ridge.rs": {
+        "bytes": 16026,
+        "sha256": "719a8eaab15c739a65555f167fcc5f07e85d4c23d3410eae395fb6375cc36e05"
+      },
+      "src/head_psd_moment_sum.rs": {
+        "bytes": 6336,
+        "sha256": "b7376b1c6fccd9a94d0a63d3dfbb897b6b305233eb35fdce2ec3f47b3737fbab"
+      },
+      "src/lib.rs": {
+        "bytes": 18644,
+        "sha256": "2fe6381c48ff9be20787594325b5e4c6c686bf16198be936d26415fca2407b77"
+      },
+      "examples/head_sdd_compile.rs": {
+        "bytes": 20154,
+        "sha256": "29e40e4e96ca7fd9400c0a5b7fd52b83b3bdc83363fd5695cf94b68b21be1669"
+      },
+      "examples/head_sdd_compile/tests.rs": {
+        "bytes": 5337,
+        "sha256": "54de783087e1f8b3b0a9a6a996de54efa334d1b1b4ba8b797b4c299c3907e497"
+      },
+      "examples/head_sdd_compile/charpoly_tests.rs": {
+        "bytes": 3126,
+        "sha256": "b4fa6e9a1bf01ddf9ea372f7f57bebc731a21c014e7d351f46527a157dbc28a7"
+      },
+      "src/head_charpoly_psd_math.rs": {
+        "bytes": 12979,
+        "sha256": "496a3b418b1f193d32587a447a7ad722e316d34671b3f085227b9ec2fdad5268",
+        "source": "separate mathematics overlay"
+      },
+      "src/head_charpoly_psd_math_tests.rs": {
+        "bytes": 12417,
+        "sha256": "80dfba2a86666ad63b5b53ad09f68872459edd322bb6cf1065aa887b9013a731",
+        "source": "separate mathematics overlay"
+      }
+    },
+    "checks": {
+      "existing_ridge_solver_tail": {
+        "unchanged": true,
+        "sha256": "49ace40b07d20d3c8931af4c2e0fcbbfa35440c5496a9b34bf6f625a70d49334",
+        "bytes": 7018
+      },
+      "merge_and_identity_tail": {
+        "unchanged": true,
+        "sha256": "6fe196142129202f87cc9c0657787da0ff60ec5e902029dcb18f8a7fd4cafefe",
+        "bytes": 2696
+      },
+      "contract_id_shape_bias_rhs_and_range_validation": {
+        "unchanged": true,
+        "sha256": "d03daf438b4a60beb7ff1f1bb990dd976e18c079e8cc96a86b394af549ea21d5",
+        "bytes": 2045
+      },
+      "central_row_oracle_and_entire_solution_comparison": {
+        "unchanged": true,
+        "sha256": "2b5a2c31abd4525f481a5375bd6e173d3f1156bd741e00cabb972186215cc6df",
+        "bytes": 1246
+      },
+      "shard_contract_head_pins_and_moment_parsing": {
+        "unchanged": true,
+        "sha256": "1a0c324d713fcf823601843cccd21c7854dddbd275ea1b4666d48b2aa49e8661",
+        "bytes": 759
+      },
+      "legacy_example_tests_preserved_prefix": {
+        "unchanged": true,
+        "legacy_bytes": 5286
+      }
+    },
+    "all_unchanged_checks_passed": true
+  },
+  "reviewed_properties": [
+    "The constructor first validates the complete immutable learning contract, then nonempty capacity-bounded nonzero distinct sample IDs, exact Gram/RHS shapes, the fixed bias identity, signed entry bounds and bias divisibility. This complete block is byte-identical to the existing exact-PSD constructor.",
+    "The math verifier receives the original symmetric integer Gram. Private immutable fields prevent a caller from replacing coefficients or IDs after admission. A PSD proof does not establish row realizability, RHS kernel compatibility or authenticated sample provenance; documentation explicitly retains that distinction.",
+    "The new domain hepta.head-moments.charpoly-psd.q48.v1 binds contract digest, canonical sorted complete IDs, original Gram and original RHS. There is no change of coordinates, witness, or alternative target representation.",
+    "The Charpoly leaf copies original coefficients into the same PSD sum. Existing merge checks identical contracts and disjoint sample sets, and its checked addition, capacity, identity and getter implementation remain byte-identical.",
+    "The new ridge wrapper passes the original contract, union sample count, Gram, RHS and declaration digest into the unchanged private solver. Its objective/prior binding, n-lambda scaling, error budgets and candidate construction are byte-identical.",
+    "The explicit new row-oracle profile rejects the presence of either transform or exact_psd, including null. Existing profiles retain their guards and branch behavior. Typed serde deserialization still enforces duplicate and unknown field rejection.",
+    "Shard contract and source-head pins and canonical decimal parsing are unchanged. The research row oracle still independently reconstructs statistics from rows and compares the complete ID coverage, original G/RHS and complete compiled solution, with only the declared statistics digest reconciled.",
+    "Only the new profile emits admission=characteristic_polynomial and rank/prime diagnostics. Head installation and action execution flags remain false. No cryptographic authentication claim is introduced."
+  ],
+  "source_tests_read": {
+    "moment_type_tests": 5,
+    "new_example_tests": 3,
+    "native_math_tests": 12,
+    "executed_by_this_reviewer": false
+  },
+  "validation_limits": [
+    "This report is a static source review plus actual Python byte-comparison checks, not a Rust compilation or native execution receipt.",
+    "Remote native test and 5-width real-activation integration receipts must be checked separately against their exact source/binary hashes.",
+    "No claim of lower CPU latency, deployed packet transmission, autonomous decentralized training gain or recovered LLM parameter history follows from the PSD ingress change."
+  ]
+}

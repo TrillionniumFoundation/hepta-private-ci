@@ -1,0 +1,720 @@
+{
+  "schema": "fixed-ridge-teacher-pool-exact-probe-v1",
+  "primary_sampling_reference": "https://arxiv.org/html/2612.07534v1",
+  "paper_status": "preprint; submitted 2026-12-04; not a peer-reviewed result here",
+  "conditions": [
+    "fixed features, samples, lambda and prior",
+    "predictable proposal with positive support on every nonzero correction",
+    "sampling randomization independent of current unobserved teacher response conditional on history",
+    "no clipping, rejection-based reselection, or Q24 rounding in the unbiased-weight statement"
+  ],
+  "Z": [
+    [
+      {
+        "numerator": "1",
+        "denominator": "1",
+        "approx": 1.0
+      },
+      {
+        "numerator": "-1",
+        "denominator": "1",
+        "approx": -1.0
+      },
+      {
+        "numerator": "0",
+        "denominator": "1",
+        "approx": 0.0
+      }
+    ],
+    [
+      {
+        "numerator": "1",
+        "denominator": "1",
+        "approx": 1.0
+      },
+      {
+        "numerator": "0",
+        "denominator": "1",
+        "approx": 0.0
+      },
+      {
+        "numerator": "-1",
+        "denominator": "1",
+        "approx": -1.0
+      }
+    ],
+    [
+      {
+        "numerator": "1",
+        "denominator": "1",
+        "approx": 1.0
+      },
+      {
+        "numerator": "1",
+        "denominator": "1",
+        "approx": 1.0
+      },
+      {
+        "numerator": "0",
+        "denominator": "1",
+        "approx": 0.0
+      }
+    ],
+    [
+      {
+        "numerator": "1",
+        "denominator": "1",
+        "approx": 1.0
+      },
+      {
+        "numerator": "0",
+        "denominator": "1",
+        "approx": 0.0
+      },
+      {
+        "numerator": "1",
+        "denominator": "1",
+        "approx": 1.0
+      }
+    ]
+  ],
+  "ridge_lambda": {
+    "numerator": "1",
+    "denominator": "2",
+    "approx": 0.5
+  },
+  "teacher_mixing_mass": {
+    "numerator": "1",
+    "denominator": "2",
+    "approx": 0.5
+  },
+  "auxiliary_query_probability": {
+    "numerator": "1",
+    "denominator": "4",
+    "approx": 0.25
+  },
+  "auxiliary_weights": [
+    {
+      "numerator": "3",
+      "denominator": "4",
+      "approx": 0.75
+    },
+    {
+      "numerator": "1",
+      "denominator": "4",
+      "approx": 0.25
+    }
+  ],
+  "proposal": [
+    {
+      "numerator": "1",
+      "denominator": "2",
+      "approx": 0.5
+    },
+    {
+      "numerator": "1",
+      "denominator": "2",
+      "approx": 0.5
+    }
+  ],
+  "expected_teacher_queries": {
+    "numerator": "5",
+    "denominator": "4",
+    "approx": 1.25
+  },
+  "exact_pool_teacher_queries": 3,
+  "target": [
+    [
+      {
+        "numerator": "5",
+        "denominator": "8",
+        "approx": 0.625
+      },
+      {
+        "numerator": "3",
+        "denominator": "8",
+        "approx": 0.375
+      }
+    ],
+    [
+      {
+        "numerator": "1",
+        "denominator": "2",
+        "approx": 0.5
+      },
+      {
+        "numerator": "1",
+        "denominator": "2",
+        "approx": 0.5
+      }
+    ],
+    [
+      {
+        "numerator": "1",
+        "denominator": "2",
+        "approx": 0.5
+      },
+      {
+        "numerator": "1",
+        "denominator": "2",
+        "approx": 0.5
+      }
+    ],
+    [
+      {
+        "numerator": "3",
+        "denominator": "8",
+        "approx": 0.375
+      },
+      {
+        "numerator": "5",
+        "denominator": "8",
+        "approx": 0.625
+      }
+    ]
+  ],
+  "outcomes": [
+    {
+      "probability": {
+        "numerator": "3",
+        "denominator": "4",
+        "approx": 0.75
+      },
+      "target": [
+        [
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "approx": 1.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "approx": 1.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          },
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "approx": 1.0
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          },
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "approx": 1.0
+          }
+        ]
+      ],
+      "weights": [
+        [
+          {
+            "numerator": "4",
+            "denominator": "9",
+            "approx": 0.4444444444444444
+          },
+          {
+            "numerator": "4",
+            "denominator": "9",
+            "approx": 0.4444444444444444
+          }
+        ],
+        [
+          {
+            "numerator": "-2",
+            "denominator": "5",
+            "approx": -0.4
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "approx": 0.4
+          }
+        ],
+        [
+          {
+            "numerator": "-2",
+            "denominator": "5",
+            "approx": -0.4
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "approx": 0.4
+          }
+        ]
+      ],
+      "has_negative_pseudotarget": false
+    },
+    {
+      "probability": {
+        "numerator": "1",
+        "denominator": "8",
+        "approx": 0.125
+      },
+      "target": [
+        [
+          {
+            "numerator": "-2",
+            "denominator": "1",
+            "approx": -2.0
+          },
+          {
+            "numerator": "3",
+            "denominator": "1",
+            "approx": 3.0
+          }
+        ],
+        [
+          {
+            "numerator": "-2",
+            "denominator": "1",
+            "approx": -2.0
+          },
+          {
+            "numerator": "3",
+            "denominator": "1",
+            "approx": 3.0
+          }
+        ],
+        [
+          {
+            "numerator": "3",
+            "denominator": "1",
+            "approx": 3.0
+          },
+          {
+            "numerator": "-2",
+            "denominator": "1",
+            "approx": -2.0
+          }
+        ],
+        [
+          {
+            "numerator": "3",
+            "denominator": "1",
+            "approx": 3.0
+          },
+          {
+            "numerator": "-2",
+            "denominator": "1",
+            "approx": -2.0
+          }
+        ]
+      ],
+      "weights": [
+        [
+          {
+            "numerator": "4",
+            "denominator": "9",
+            "approx": 0.4444444444444444
+          },
+          {
+            "numerator": "4",
+            "denominator": "9",
+            "approx": 0.4444444444444444
+          }
+        ],
+        [
+          {
+            "numerator": "2",
+            "denominator": "1",
+            "approx": 2.0
+          },
+          {
+            "numerator": "-2",
+            "denominator": "1",
+            "approx": -2.0
+          }
+        ],
+        [
+          {
+            "numerator": "2",
+            "denominator": "1",
+            "approx": 2.0
+          },
+          {
+            "numerator": "-2",
+            "denominator": "1",
+            "approx": -2.0
+          }
+        ]
+      ],
+      "has_negative_pseudotarget": true
+    },
+    {
+      "probability": {
+        "numerator": "1",
+        "denominator": "8",
+        "approx": 0.125
+      },
+      "target": [
+        [
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "approx": 1.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          },
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "approx": 1.0
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "approx": 1.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          },
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "approx": 1.0
+          }
+        ]
+      ],
+      "weights": [
+        [
+          {
+            "numerator": "4",
+            "denominator": "9",
+            "approx": 0.4444444444444444
+          },
+          {
+            "numerator": "4",
+            "denominator": "9",
+            "approx": 0.4444444444444444
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0.0
+          }
+        ]
+      ],
+      "has_negative_pseudotarget": false
+    }
+  ],
+  "expected_target": [
+    [
+      {
+        "numerator": "5",
+        "denominator": "8",
+        "approx": 0.625
+      },
+      {
+        "numerator": "3",
+        "denominator": "8",
+        "approx": 0.375
+      }
+    ],
+    [
+      {
+        "numerator": "1",
+        "denominator": "2",
+        "approx": 0.5
+      },
+      {
+        "numerator": "1",
+        "denominator": "2",
+        "approx": 0.5
+      }
+    ],
+    [
+      {
+        "numerator": "1",
+        "denominator": "2",
+        "approx": 0.5
+      },
+      {
+        "numerator": "1",
+        "denominator": "2",
+        "approx": 0.5
+      }
+    ],
+    [
+      {
+        "numerator": "3",
+        "denominator": "8",
+        "approx": 0.375
+      },
+      {
+        "numerator": "5",
+        "denominator": "8",
+        "approx": 0.625
+      }
+    ]
+  ],
+  "exact_pool_weights": [
+    [
+      {
+        "numerator": "4",
+        "denominator": "9",
+        "approx": 0.4444444444444444
+      },
+      {
+        "numerator": "4",
+        "denominator": "9",
+        "approx": 0.4444444444444444
+      }
+    ],
+    [
+      {
+        "numerator": "-1",
+        "denominator": "20",
+        "approx": -0.05
+      },
+      {
+        "numerator": "1",
+        "denominator": "20",
+        "approx": 0.05
+      }
+    ],
+    [
+      {
+        "numerator": "-1",
+        "denominator": "20",
+        "approx": -0.05
+      },
+      {
+        "numerator": "1",
+        "denominator": "20",
+        "approx": 0.05
+      }
+    ]
+  ],
+  "expected_unquantized_weights": [
+    [
+      {
+        "numerator": "4",
+        "denominator": "9",
+        "approx": 0.4444444444444444
+      },
+      {
+        "numerator": "4",
+        "denominator": "9",
+        "approx": 0.4444444444444444
+      }
+    ],
+    [
+      {
+        "numerator": "-1",
+        "denominator": "20",
+        "approx": -0.05
+      },
+      {
+        "numerator": "1",
+        "denominator": "20",
+        "approx": 0.05
+      }
+    ],
+    [
+      {
+        "numerator": "-1",
+        "denominator": "20",
+        "approx": -0.05
+      },
+      {
+        "numerator": "1",
+        "denominator": "20",
+        "approx": 0.05
+      }
+    ]
+  ],
+  "target_and_weight_expectation_exactly_equal": true,
+  "clipped_target_weight_bias_squared": {
+    "numerator": "4",
+    "denominator": "25",
+    "approx": 0.16
+  },
+  "q24_weight_expectation_bias_squared": {
+    "numerator": "1529",
+    "denominator": "569986827839078400",
+    "approx": 2.6825181308078843e-15
+  },
+  "expected_fixed_pool_objective_excess": {
+    "numerator": "247",
+    "denominator": "40",
+    "approx": 6.175
+  },
+  "prediction_variance_squared": {
+    "numerator": "247",
+    "denominator": "50",
+    "approx": 4.94
+  },
+  "query_variance_curve": [
+    {
+      "query_probability": {
+        "numerator": "1",
+        "denominator": "8",
+        "approx": 0.125
+      },
+      "expected_queries": {
+        "numerator": "9",
+        "denominator": "8",
+        "approx": 1.125
+      },
+      "expected_objective_excess": {
+        "numerator": "543",
+        "denominator": "40",
+        "approx": 13.575
+      }
+    },
+    {
+      "query_probability": {
+        "numerator": "1",
+        "denominator": "4",
+        "approx": 0.25
+      },
+      "expected_queries": {
+        "numerator": "5",
+        "denominator": "4",
+        "approx": 1.25
+      },
+      "expected_objective_excess": {
+        "numerator": "247",
+        "denominator": "40",
+        "approx": 6.175
+      }
+    },
+    {
+      "query_probability": {
+        "numerator": "1",
+        "denominator": "2",
+        "approx": 0.5
+      },
+      "expected_queries": {
+        "numerator": "3",
+        "denominator": "2",
+        "approx": 1.5
+      },
+      "expected_objective_excess": {
+        "numerator": "99",
+        "denominator": "40",
+        "approx": 2.475
+      }
+    },
+    {
+      "query_probability": {
+        "numerator": "1",
+        "denominator": "1",
+        "approx": 1.0
+      },
+      "expected_queries": {
+        "numerator": "2",
+        "denominator": "1",
+        "approx": 2.0
+      },
+      "expected_objective_excess": {
+        "numerator": "5",
+        "denominator": "8",
+        "approx": 0.625
+      }
+    }
+  ],
+  "development_nullspace_control_clipping_bias_squared": {
+    "numerator": "0",
+    "denominator": "1",
+    "approx": 0.0
+  },
+  "argmax_counterexample": {
+    "score_difference_values": [
+      -1,
+      11
+    ],
+    "probabilities": [
+      {
+        "numerator": "9",
+        "denominator": "10",
+        "approx": 0.9
+      },
+      {
+        "numerator": "1",
+        "denominator": "10",
+        "approx": 0.1
+      }
+    ],
+    "mean_difference": {
+      "numerator": "1",
+      "denominator": "5",
+      "approx": 0.2
+    },
+    "positive_mean_but_negative_action_probability": {
+      "numerator": "9",
+      "denominator": "10",
+      "approx": 0.9
+    }
+  },
+  "empirical_model_training_executed": false,
+  "native_action_only_onehot_profile_compatible": false,
+  "profile_reason": "unbiased sampled pseudo-targets can be negative; onehot contract must not be bypassed",
+  "source_sha256": "306d5636ab284e11064fd47996ebc3e621fc596de1609ec5a14f976f08715f6d"
+}

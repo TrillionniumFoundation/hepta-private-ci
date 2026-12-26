@@ -1,0 +1,141 @@
+{
+  "earlier_dependency_metadata": [
+    {
+      "complete": true,
+      "identity": {
+        "bytes": 6165,
+        "sha256": "5e0b6816547749b968233a18375094b13bd3924b3ac743d6ec9c6ca290d9208a"
+      },
+      "logical_requests_count": 4,
+      "new_body_bytes": 193474,
+      "own_CPU_seconds": null,
+      "phase_wall_seconds": 9.952591822948307,
+      "scope": "Metadata job; no wheel/model payload download or model import.",
+      "source": "METADATA_INITIAL_RESULT.json"
+    },
+    {
+      "complete": false,
+      "identity": {
+        "bytes": 27076,
+        "sha256": "813f355f78d94ed3851b9da40ca2f7936fd91610055ebb009a27c8c047431d60"
+      },
+      "logical_requests_count": 66,
+      "new_body_bytes": 6648589,
+      "own_CPU_seconds": 1.862617236,
+      "phase_wall_seconds": 129.9376790188253,
+      "scope": "Metadata job; no wheel/model payload download or model import.",
+      "source": "DEPENDENCY_METADATA_FAILED_RESULT.json"
+    },
+    {
+      "complete": true,
+      "identity": {
+        "bytes": 55979,
+        "sha256": "598f1f2d0bf1b9c0d92d9b3a887c00e523b034dab74dd77a579199e9cda3f846"
+      },
+      "logical_requests_count": 14,
+      "new_body_bytes": 3856379,
+      "own_CPU_seconds": 2.56616303,
+      "phase_wall_seconds": 36.386789311189204,
+      "scope": "Metadata job; no wheel/model payload download or model import.",
+      "source": "DEPENDENCY_METADATA_V2_RESULT.json"
+    }
+  ],
+  "earlier_metadata_body_bytes_sum": 10698442,
+  "earlier_metadata_logical_requests": 84,
+  "earlier_metadata_wall_seconds_sum": 176.2770601529628,
+  "expanded_recorded_totals": {
+    "CPU_total_complete": false,
+    "known_own_CPU_seconds_sum": 25.839640977,
+    "logical_requests": 112,
+    "missing_CPU_scope": "Initial small dependency metadata job did not supply a CPU timer; control, editing, source-review work also outside this sum.",
+    "new_payload_bytes": 846794144,
+    "phase_wall_seconds_sum": 777.3721748678945
+  },
+  "failed_setup_v1": {
+    "CPU_scope": "Do not add per-child event CPU to these aggregate child counters again; GPU initialization time is not measured separately.",
+    "RECORD_bytes_hashed": 0,
+    "download_SHA256_input_bytes": 653468381,
+    "download_git_SHA1_input_bytes": 653468381,
+    "framework_import_returned": 0,
+    "framework_import_started": 0,
+    "model_bytes_hashed": 0,
+    "model_loads": 0,
+    "network_payload_bytes": 653468381,
+    "network_requests_returned": 19,
+    "network_requests_started": 20,
+    "parent_own_CPU_seconds": 9.327731527,
+    "parent_peak_RSS_KiB": 26828,
+    "pip_check_returned": 0,
+    "pip_check_started": 0,
+    "pip_install_returned": 0,
+    "pip_install_started": 0,
+    "setup_wall_seconds_before_final_evidence": 376.9568139128387,
+    "target_calls": 0,
+    "venv_creations": 0,
+    "waited_child_system_CPU": 0.0,
+    "waited_child_user_CPU": 0.0,
+    "wheel_bytes_hashed": 0
+  },
+  "monetary_cost_unknown": true,
+  "not_calendar_elapsed_or_exclusive_GPU_time": true,
+  "not_in_numeric_sum": [
+    "H controller/transport waiting",
+    "GitHub/web source lookups",
+    "source writing and review/model token consumption",
+    "hardware metadata probes without CPU timers"
+  ],
+  "overlapping_hash_and_copy_counters_not_additive": true,
+  "recovery_setup_v2": {
+    "CPU_scope": "Do not add per-child event CPU to these aggregate child counters again; GPU initialization time is not measured separately.",
+    "RECORD_bytes_hashed": 0,
+    "download_SHA256_input_bytes": 275950585,
+    "download_concurrency_observed_max": 4,
+    "download_git_SHA1_input_bytes": 275950585,
+    "download_objects_active": 0,
+    "framework_import_returned": 0,
+    "framework_import_started": 0,
+    "model_bytes_hashed": 0,
+    "model_loads": 0,
+    "network_payload_bytes": 182627320,
+    "network_requests_returned": 1,
+    "network_requests_started": 5,
+    "parent_own_CPU_seconds": 9.598664268999999,
+    "parent_peak_RSS_KiB": 38984,
+    "pip_check_returned": 0,
+    "pip_check_started": 0,
+    "pip_install_returned": 0,
+    "pip_install_started": 0,
+    "preservation_bytes_hashed": 653542435,
+    "prior_state_bytes_hashed": 661591831,
+    "process_group_peak_memory_not_observed": true,
+    "resume_cached_probe_bytes": 1,
+    "resume_prefix_copy_bytes": 93323264,
+    "resume_source_hash_bytes": 93323264,
+    "setup_wall_seconds_before_final_evidence": 213.04664100287482,
+    "target_calls": 0,
+    "venv_creations": 0,
+    "waited_child_max_RSS_KiB": 0,
+    "waited_child_system_CPU": 0.0,
+    "waited_child_user_CPU": 0.0,
+    "wheel_bytes_hashed": 0
+  },
+  "redirect_HTTP_requests_not_independently_counted": true,
+  "resume_metadata_v2": {
+    "HTTP_body_bytes_consumed": 1,
+    "file_hash_bytes": 653522628,
+    "parent_CPU_seconds": 2.484464915,
+    "parent_peak_RSS_KiB": 24104,
+    "wall_seconds": 11.091659799218178
+  },
+  "schema": "wsp-D8L1-cumulative-setup-costs-v2",
+  "scope": "Only initial setup, range metadata probe and this recovery. Earlier dependency metadata discovery, controller/transfer latency and science are additional; not exclusive GPU time or total task cost.",
+  "totals": {
+    "logical_HTTP_requests_started": 28,
+    "model_loads": 0,
+    "new_payload_bytes": 836095702,
+    "parent_CPU_seconds": 21.410860710999998,
+    "phase_wall_seconds_sum": 601.0951147149317,
+    "target_calls": 0
+  },
+  "wire_bytes_unknown": true
+}

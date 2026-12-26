@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.pft.field-spd-colab-execution-receipt.v1",
+  "experiment": "fixed-archive-field-spd-numerical-replay",
+  "provider": "Google Colab",
+  "accelerator": "NONE",
+  "shape": "STANDARD",
+  "new_runtime_created": false,
+  "dedicated_kernel_created": true,
+  "resource_profile": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600
+    },
+    "name": "legacy-600s-32m-v1",
+    "schema": "hepta-colab-resource-v1",
+    "sha256": "64ff814dbb4f18dcb34d4e695f48bb12812110f62f8b9f683d1bd4451a1ae6ae"
+  },
+  "requested_wall_seconds": 300,
+  "payload_sha256": "ff5aa9e5239060fc88291b649013401ac4a748ee0269fb825b2846b5129afd40",
+  "bundle_sha256": "d23fd11a7d06d27683f7b266e36b9107edffcb2f82db44974f3d14e28956ddcd",
+  "source_freeze": {
+    "schema": "hepta.pft.field-spd-freeze.v1",
+    "component_sha256": {
+      "field_spd.py": "8560bc632667061bf0fcd309a0179568d7c5809496a7f33def31f46a1c8a7bcc",
+      "run_archive.py": "4be7e03c8970d2de649b2a48726aa6552b1102346e606413e72dc1bb431a5aa4",
+      "test_field_spd.py": "31862f91665a0df03b565d78d3f033368d72462a5ffd01c3ebb91e21a8e8e6f4",
+      "arrays.json": "88cea33b215e46b736486b2270e7f4b3adb21241e72ef22f7ccea55e892fffa8",
+      "protocol.json": "f0160ec4ba4ead00b68bebe41ee2f044db1aadb872125ec5782151c425bdd451"
+    },
+    "bundle_sha256": "d23fd11a7d06d27683f7b266e36b9107edffcb2f82db44974f3d14e28956ddcd",
+    "bundle_bytes": 87398,
+    "private_bundle": true,
+    "input_class": "previously observed fixed manuscript archive",
+    "cloud_scope": "independent CPU numeric replay; no training or final test",
+    "resource_profile": "legacy-600s-32m-v1",
+    "wall_seconds": 300,
+    "artifact": "result.json",
+    "new_benchmark_selection": false
+  },
+  "execution": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "submit_attempts": 1,
+    "cloud_observation": "fresh",
+    "execution_started": true,
+    "cloud_execution_stopped": true,
+    "cloud_process_group_alive": false,
+    "started_utc": "2026-12-20T00:01:41.947931+00:00",
+    "finished_utc": "2026-12-20T00:01:42.682669+00:00",
+    "provider_execution_seconds": 0.7347376346588135,
+    "payload_execution_wall_seconds": 0.4750381150006433,
+    "archive_replay_seconds": 0.0974520300005679
+  },
+  "verified_artifacts": {
+    "result.json": {
+      "sha256": "d9a7b735c2b8c95b87095d02727e6ad9fc758feb56ac630d56994b19224c75e4",
+      "size": 95601
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "e6ba8c19028aa97fe402a455e6dc0b996d30ecffa0e339d1d1819cd7280113e7",
+      "size": 469
+    }
+  },
+  "artifact_manifest": {
+    "sha256": "4a6d8bec4200c8f2ae24a1dbd507218cf287d5f8d7eef8f7d34c051ec6879880",
+    "size": 856
+  },
+  "local_artifact_sha256_verified": true,
+  "chunk_sha256_verified": true,
+  "private_inputs_published": false,
+  "validation": {
+    "passed": true,
+    "independent_tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "datasets": 2,
+    "unique_stages": 10,
+    "owner_partition_variants": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "checked_stage_solves": 40,
+    "rhs_per_stage": 3,
+    "maximum_relative_gradient": 6.755913835676162e-16,
+    "maximum_relative_action_error_bound": 6.806901485775277e-16,
+    "maximum_stored_policy_absolute_error": 2.6645352591003757e-15,
+    "maximum_reduced_dimension": 2
+  },
+  "cleanup": {
+    "owned_runtime": false,
+    "owned_kernel": true,
+    "shared_runtime_preserved": true,
+    "task_process_group_stopped": true,
+    "owned_kernel_released": false,
+    "release_attempt_terminal": true,
+    "release_error": "RELEASE_REQUIRES_TASK_OWNED_RUNTIME",
+    "status": "owned_kernel_cleanup_blocked_no_kernel_only_command"
+  },
+  "scope": {
+    "frozen_pretrained_feature_adapter_parameters": 116,
+    "new_model_training": false,
+    "new_quality_test": false,
+    "native_hia": false,
+    "physical_multi_peer_run": false,
+    "timings_establish_training_speedup": false,
+    "original_confirmation_final_replayed": false,
+    "private_raw_inputs_published_in_result": false
+  },
+  "redactions": [
+    "account identity",
+    "host and runtime paths",
+    "cloud endpoint",
+    "kernel and session identities",
+    "raw input arrays"
+  ]
+}

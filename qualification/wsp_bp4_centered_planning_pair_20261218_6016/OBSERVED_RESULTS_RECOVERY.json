@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.observed-local-pair-results-recovery.v1",
+  "provenance": "Full parsed PLAN_RESULT content and supervisor stdout were observed in completed tools before ephemeral /tmp loss. This recovery is not a claimed original-file byte/hash verification.",
+  "candidate_bytes_status": "Unavailable after environment reset; regeneration not yet run.",
+  "original_quality_status": "PENDING_NO_ACTOR_NO_DP",
+  "original_no_adoption": true,
+  "direct": {
+    "PLAN_RESULT": {
+      "all_storage_margin_bounds_pass": true,
+      "candidate_Actor_calls": 0,
+      "candidate_sha256": "6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95",
+      "counts": {
+        "AL_multiplier_updates": 0,
+        "Actor_calls": 0,
+        "analytic_projection_count": 1,
+        "autograd_backward_calls": 0,
+        "autograd_updates": 0,
+        "candidate_count": 1,
+        "compiled_editable_rows": 3423,
+        "entropy": 0,
+        "fixed_comparison_checks": 1138,
+        "fresh128_reads": 0,
+        "new_worlds": 0,
+        "numerical_solver_calls": 1,
+        "value_DP": 0
+      },
+      "exact_continuous_inner_feasible": false,
+      "live_model_mutated": false,
+      "maxrss_linux_KiB": 172316,
+      "method_success": true,
+      "mode": "direct",
+      "planning_gate": false,
+      "protocol_sha256": "9bd0c0262d114fe991e64f93a21ae750209269a57f42a22550932e8b99eca8e6",
+      "status": "COMPLETE_ONE_ENDPOINT_FROZEN",
+      "wall_seconds": 54.43800020300023
+    },
+    "EXECUTION_RECEIPT": {
+      "AS_bytes": 4294967296,
+      "Actor_calls": 0,
+      "CPU_soft_hard_seconds": [
+        220,
+        230
+      ],
+      "command": [
+        "/workspace/scratch/db834df99332/.venv-hcsn/bin/python",
+        "-B",
+        "/tmp/wsp601614-local-planning-pair-20261218-v2/direct/source/run_endpoint.py",
+        "--protocol",
+        "/tmp/wsp601614-local-planning-pair-20261218-v2/direct/PROTOCOL_FROZEN.json",
+        "--protocol-sha256",
+        "9bd0c0262d114fe991e64f93a21ae750209269a57f42a22550932e8b99eca8e6"
+      ],
+      "completed_utc": "2026-12-18T09:03:55.110396+00:00",
+      "exit_code": 0,
+      "mode": "direct",
+      "protocol_sha256": "9bd0c0262d114fe991e64f93a21ae750209269a57f42a22550932e8b99eca8e6",
+      "started_utc": "2026-12-18T09:02:55.256899+00:00",
+      "state": "exited",
+      "wall_cap_seconds": 240,
+      "wall_seconds": 59.853181722000045
+    }
+  },
+  "autograd2048": {
+    "PLAN_RESULT": {
+      "all_storage_margin_bounds_pass": true,
+      "candidate_Actor_calls": 0,
+      "candidate_sha256": "6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe",
+      "counts": {
+        "AL_multiplier_updates": 8,
+        "Actor_calls": 0,
+        "analytic_projection_count": 0,
+        "autograd_backward_calls": 2048,
+        "autograd_updates": 2048,
+        "candidate_count": 1,
+        "compiled_editable_rows": 3423,
+        "entropy": 0,
+        "fixed_comparison_checks": 1138,
+        "fresh128_reads": 0,
+        "new_worlds": 0,
+        "numerical_solver_calls": 0,
+        "value_DP": 0
+      },
+      "exact_continuous_inner_feasible": true,
+      "live_model_mutated": false,
+      "maxrss_linux_KiB": 389184,
+      "method_success": true,
+      "mode": "autograd2048",
+      "planning_gate": true,
+      "protocol_sha256": "fd3521ee4672185f28e936fe5730de69ac5fd0ecb09e81f502fda36803644430",
+      "status": "COMPLETE_ONE_ENDPOINT_FROZEN",
+      "wall_seconds": 66.77926000900061
+    },
+    "EXECUTION_RECEIPT": {
+      "AS_bytes": 4294967296,
+      "Actor_calls": 0,
+      "CPU_soft_hard_seconds": [
+        220,
+        230
+      ],
+      "command": [
+        "/workspace/scratch/db834df99332/.venv-hcsn/bin/python",
+        "-B",
+        "/tmp/wsp601614-local-planning-pair-20261218-v2/autograd2048/source/run_endpoint.py",
+        "--protocol",
+        "/tmp/wsp601614-local-planning-pair-20261218-v2/autograd2048/PROTOCOL_FROZEN.json",
+        "--protocol-sha256",
+        "fd3521ee4672185f28e936fe5730de69ac5fd0ecb09e81f502fda36803644430"
+      ],
+      "completed_utc": "2026-12-18T09:05:07.603397+00:00",
+      "exit_code": 0,
+      "mode": "autograd2048",
+      "protocol_sha256": "fd3521ee4672185f28e936fe5730de69ac5fd0ecb09e81f502fda36803644430",
+      "started_utc": "2026-12-18T09:03:55.121626+00:00",
+      "state": "exited",
+      "wall_cap_seconds": 240,
+      "wall_seconds": 72.48148094800035
+    }
+  },
+  "observed_direct_diagnostics": {
+    "solver": {
+      "iterations": 2,
+      "message": "Optimization terminated successfully",
+      "minimum_numerical_constraint": -5.113320850381477e-17,
+      "nfev": 2,
+      "njev": 2,
+      "objective": 6.000779827091834e-8,
+      "status": 0,
+      "success": true,
+      "wall_seconds": 0.16314529699957347
+    },
+    "projection_feasible": false,
+    "projection_violations": 3,
+    "continuous_inner_violated_rows": [
+      966,
+      1909,
+      2658
+    ],
+    "continuous_inner_minimum": -5.7570083226319e-17,
+    "continuous_inner_objective": 6.000779827091834e-8,
+    "stored_inner_violated_rows": [
+      966,
+      1732
+    ],
+    "stored_inner_minimum": -7.141756488362647e-9,
+    "stored_objective": 6.000694161985526e-8,
+    "maximum_cast_error": 9.260452682458009e-9,
+    "F32_bound_min_excess_above_semantic": 1.4325449531543392e-7,
+    "F32_bound_min_row": 966
+  },
+  "observed_training_diagnostics": {
+    "continuous_inner_feasible": true,
+    "continuous_inner_violations": 0,
+    "continuous_inner_minimum": 0.00007299859610942772,
+    "stored_objective": 0.000020506898592528677,
+    "stored_bound_pass": true
+  }
+}

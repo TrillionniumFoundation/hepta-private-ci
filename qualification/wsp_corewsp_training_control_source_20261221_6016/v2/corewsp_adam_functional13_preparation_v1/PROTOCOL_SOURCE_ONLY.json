@@ -1,0 +1,112 @@
+{
+  "schema": "corewsp-functional13-source-only-v1",
+  "key": "wsp601614-corewsp-adam-qual13-colab-20261221-v1",
+  "ready_for_science": false,
+  "root_admission_required": true,
+  "source_pins": {
+    "adam_dense_control": {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_adam_functional13_preparation_v1/source/adam_dense_control.py",
+      "bytes": 9430,
+      "sha256": "9549ffef6a10df7679ef9456f28978998470136c9cbb5f3321c14dc99ce498b7"
+    },
+    "control_artifacts": {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_adam_functional13_preparation_v1/source/control_artifacts.py",
+      "bytes": 13559,
+      "sha256": "7904cd56b2dbb7742d45bb8980e67ead7daae88cc63a73a90e4af08e69864b3e"
+    },
+    "functional_runtime": {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_adam_functional13_preparation_v1/source/functional_runtime.py",
+      "bytes": 11566,
+      "sha256": "9e6ef1b7e338f06d4b88bb0ad01e1a6b278788fe883afa05dcdfacf5713c37a8"
+    },
+    "qualify_thirteen": {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_adam_functional13_preparation_v1/source/qualify_thirteen.py",
+      "bytes": 12262,
+      "sha256": "15a7cc6409a33e697338dd416aec9bb359e5d03fd076de8ef143aaf772902cfc"
+    },
+    "scalar_reference13": {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_adam_functional13_preparation_v1/source/scalar_reference13.py",
+      "bytes": 3589,
+      "sha256": "e1974936a458645642db835dd09a0295c090dae9c9159faccfc162dc697ce92c"
+    }
+  },
+  "method": {
+    "path": "/home/agent/neuron_native_recovery_v51/corewsp_adam_functional13_preparation_v1/METHOD_SOURCE_ONLY_ZH.md",
+    "bytes": 6828,
+    "sha256": "f6653cb45e4c9748fe79dd89426b19f2e56865b5037a141f82ab6b414a0fcc9f"
+  },
+  "provenance_pins": null,
+  "actual_metadata_handoff": null,
+  "exact_sources_equal_real_control_v2": {
+    "adam_dense_control": {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_adam_functional13_preparation_v1/source/adam_dense_control.py",
+      "bytes": 9430,
+      "sha256": "9549ffef6a10df7679ef9456f28978998470136c9cbb5f3321c14dc99ce498b7"
+    },
+    "control_artifacts": {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_adam_functional13_preparation_v1/source/control_artifacts.py",
+      "bytes": 13559,
+      "sha256": "7904cd56b2dbb7742d45bb8980e67ead7daae88cc63a73a90e4af08e69864b3e"
+    }
+  },
+  "maximum_calls": {
+    "target_gradient_forward": 1,
+    "target_backward": 1,
+    "target_BCE": 1,
+    "target_sigmoid_exp_elements": 4,
+    "target_Adam_step7": 1,
+    "Adam_coordinates": 13,
+    "standardizer_fit": 1,
+    "heldout_standardizer_application": 1,
+    "export": 1,
+    "export_matvec": 1,
+    "target_heldout_forwards": 2,
+    "target_heldout_rows": 4,
+    "independent_scalar_forward_loss": 27,
+    "independent_scalar_rows": 108,
+    "independent_scalar_Adam_coordinates": 13,
+    "real_fixtures": 0,
+    "train_fixed": 0,
+    "RNG_initialization": 0,
+    "RNG_draws": 0,
+    "official_build": 0,
+    "AUC": 0,
+    "fresh6": 0
+  },
+  "ordinary_private_limits": {
+    "CPU_soft_hard": [
+      45,
+      46
+    ],
+    "wall": 60,
+    "AS": 1073741824,
+    "FSIZE": 4194304,
+    "NOFILE": 64,
+    "CORE": 0,
+    "affinity_count": 1,
+    "nice": 15
+  },
+  "entry_cooperative_limits": {
+    "CPU": 5,
+    "wall": 15,
+    "independent_watchdog": false
+  },
+  "qualification_not_universal_gradient_proof": true,
+  "declared_source_artifacts": [
+    "KEY/OUTPUTS.zip",
+    "KEY/CLOUD_SOURCE_RESULT.json"
+  ],
+  "artifact_caps": {
+    "ZIP": 4194304,
+    "terminal": 131072,
+    "prefix": 3407872,
+    "prefix_objects": 272
+  },
+  "remaining": [
+    "actual complete metadata producer and root-reviewed handoff",
+    "actual full provenance pins",
+    "final literal protocol digest and cloud config",
+    "new normal plan and root unique science admission"
+  ],
+  "scientific_execution_so_far": 0
+}

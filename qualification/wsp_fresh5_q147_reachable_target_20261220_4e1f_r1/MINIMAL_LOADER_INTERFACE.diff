@@ -1,0 +1,11 @@
+--- original_frozen/full_value_gate.py
++++ independent_validation/validation_full_gate.py
+@@ -50,7 +50,7 @@
+     from event_io import write_json, save_npz
+     need(cost['Actor_calls'] == cost['fresh_value_passes'] == cost['fresh_value_updates'] == 0,
+          'one candidate-only Actor/value event')
+-    _, Actor, *_ = load_context(np, saved['original_source_root'], saved['original_source_pins'], cost)
++    _, Actor, *_ = load_context(np, saved['original_source_root'], {n: {k: pin[k] for k in ('bytes', 'sha256')} for n, pin in saved['original_source_pins'].items()}, cost)
+     actor = Actor(candidate)
+     cost['candidate_Actor_instances'] += 1
+     old_group, old_safe = build_old_membership(context['problem']['centers'])

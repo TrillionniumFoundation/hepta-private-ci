@@ -1,0 +1,19 @@
+{
+  "when": "2026-12-10 12:12:58 UTC",
+  "goal": "After observing poor held-out bundle transfer, allow m teacher to join. Use only m training templates, all 300 eg completed trajectories sorted by archive end_time. Online prequential: at an episode start predict from the last snapshot of strictly earlier completions, use teacher-visible prefixes within the episode but no weight update until end. Real archive has concurrency and no cross-agent clock assumptions. Evaluate on unchanged template test panel at selected completion counts, never load their labels into state.",
+  "prior": "Start with cfo plan template training only, fixed ridge 0.3 selected without m. Prehistoric cfo model treated as an available initial checkpoint, not a date claim. Keep original X. Direct: weighted episodic ridge 25 units per m episode and the earlier balanced 7500-unit checkpoint. Warm direct fusion vs local-only using same ridge. Transferred residual prior anchored on initial W0: initial geometry replaced with isotropic penalty 30, 300, 3000, lambda W0 right-hand side. Include prior/10 = tenfold faster adaptation, normal equations old mass scaled 0.1 including regularization. Keep previous model unchanged for other agents as a distinct dispatch policy. Single shared model scored on known and m, on workflow variants; keep old performance as deployment control. Unknown tuples appear only after end time, freeze lexicographic tie order within existing labels, append novel labels when first observed. No dev selection of anchor.",
+  "snapshots": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    300
+  ],
+  "limits": "All simulation. No attestation, payment, hidden side state, original tool arguments or raw agent responses emitted. 24 test tasks share three templates. Old observation was used to motivate experiment. Explicit baselines and display all methods."
+}

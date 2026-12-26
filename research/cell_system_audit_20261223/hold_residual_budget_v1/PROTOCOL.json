@@ -1,0 +1,313 @@
+{
+  "schema": "hepta.hold-residual-budget.protocol.v1",
+  "scope": "One optional fixed HOLD refinement after an already complete original generic interval; at most 8 tags and h in {0,1,2}. No generalized planning method, training, D/E, native, owner, or effect operation.",
+  "phase": "prepared_for_first_execution; no numerical execution has occurred",
+  "common": {
+    "future_steps": 2,
+    "discount": "99/100",
+    "cost": "41943/4194304",
+    "root_mass": "1",
+    "epsilon": "0",
+    "max_expansions": 13,
+    "max_nodes": 100000
+  },
+  "budget": {
+    "unit": "declared numeric checkpoints, inherited successful generic/HOLD/merge counters plus six new admitted checks",
+    "kappa": 6,
+    "admission_checkpoints": [
+      "positive_mass",
+      "interval_0",
+      "interval_1",
+      "interval_2",
+      "generic_candidate",
+      "budget_partition"
+    ],
+    "post_reserve": 64,
+    "failure_trigger_reserve": 1,
+    "admit_when": "B - g >= 6 + 64 + 1 + 1",
+    "hold_cap": "m = B - g - 6 - 64 - 1",
+    "success_bound": "g + 6 + h + p <= B - 1, when h <= m and p <= 64",
+    "hold_work_failure_bound": "h = m + 1; g + 6 + h <= B - 64",
+    "merge_work_failure_bound": "p = 65; prior complete h <= m; g + 6 + h + 65 <= B",
+    "checked_bits": 4096,
+    "checked_bits_scope": "Checked retained values only; Fraction temporaries and actual host RAM/CPU are not all bounded by these counters.",
+    "host_scope": "Ownership, admission preflight, source hashing, logging, timers, object construction and final identity checks are outside numeric units and measured/reported as host overhead. This is not an equal-total-physical-cost dominance claim.",
+    "no_double_spend": "Each CompletedGeneric owns a one-use local refinement claim. No retry, adapted budget, or recomputation of generic.",
+    "no_generic_partial_cost_claim": "If the unchanged generic call fails, no completed generic exists and its unavailable partial work is unknown, not zero."
+  },
+  "roster": [
+    {
+      "name": "original_0_B256",
+      "kind": "original",
+      "fixture": 0,
+      "max_work": 256,
+      "expected": "skipped_budget",
+      "selected_status": "unresolved",
+      "selected_action": null
+    },
+    {
+      "name": "original_1_B256",
+      "kind": "original",
+      "fixture": 1,
+      "max_work": 256,
+      "expected": "skipped_budget",
+      "selected_status": "unresolved",
+      "selected_action": null
+    },
+    {
+      "name": "original_2_B256",
+      "kind": "original",
+      "fixture": 2,
+      "max_work": 256,
+      "expected": "skipped_budget",
+      "selected_status": "unresolved",
+      "selected_action": null
+    },
+    {
+      "name": "original_3_B256",
+      "kind": "original",
+      "fixture": 3,
+      "max_work": 256,
+      "expected": "skipped_budget",
+      "selected_status": "unresolved",
+      "selected_action": null
+    },
+    {
+      "name": "original_0_B512",
+      "kind": "original",
+      "fixture": 0,
+      "max_work": 512,
+      "expected": "complete",
+      "selected_status": "exact_action",
+      "selected_action": 0
+    },
+    {
+      "name": "original_1_B512",
+      "kind": "original",
+      "fixture": 1,
+      "max_work": 512,
+      "expected": "complete",
+      "selected_status": "unresolved",
+      "selected_action": null
+    },
+    {
+      "name": "original_0_B128_failure",
+      "kind": "generic_reject",
+      "fixture": 0,
+      "max_work": 128,
+      "expected": "generic_work_failure"
+    },
+    {
+      "name": "three_tag_work_failure",
+      "kind": "cycle_work",
+      "max_work": 256,
+      "overrides": {
+        "future_steps": 0,
+        "discount": "1/2",
+        "cost": "0",
+        "max_expansions": 0
+      },
+      "expected": "work_limit",
+      "paper_expected_generic_work": 42,
+      "paper_expected_hold_cap": 143,
+      "paper_expected_count_including_failure": 144
+    },
+    {
+      "name": "three_tag_checked_bits_failure",
+      "kind": "cycle_bits",
+      "max_work": 1000000,
+      "overrides": {
+        "future_steps": 0,
+        "discount": "1/(2**2045)",
+        "cost": "0",
+        "max_expansions": 0
+      },
+      "expected": "checked_bits_limit",
+      "paper_expected_generic_work": 42,
+      "paper_failed_checked_bits": 6136
+    },
+    {
+      "name": "already_exact_skip",
+      "kind": "decided_skip",
+      "fixture": 0,
+      "max_work": 256,
+      "overrides": {
+        "future_steps": 0,
+        "discount": "0",
+        "max_expansions": 1
+      },
+      "expected": "skipped_already_decided",
+      "selected_status": "exact_action"
+    },
+    {
+      "name": "formal_zero_skip",
+      "kind": "zero_skip",
+      "fixture": 0,
+      "max_work": 256,
+      "overrides": {
+        "root_mass": "0"
+      },
+      "expected": "skipped_already_decided",
+      "selected_status": "formal_zero"
+    },
+    {
+      "name": "gamma_one_even_zero_rejected",
+      "kind": "zero_gamma_reject",
+      "fixture": 0,
+      "max_work": 256,
+      "overrides": {
+        "root_mass": "0",
+        "discount": "1"
+      },
+      "expected": "invalid_gamma"
+    },
+    {
+      "name": "original_epsilon_preserved",
+      "kind": "epsilon_preserved",
+      "fixture": 1,
+      "max_work": 512,
+      "overrides": {
+        "future_steps": 0,
+        "discount": "0",
+        "epsilon": "1",
+        "max_expansions": 0
+      },
+      "expected": "complete",
+      "base_status": "epsilon_action",
+      "selected_status": "epsilon_action",
+      "selected_action": 1
+    },
+    {
+      "name": "same_completion_second_attempt",
+      "kind": "repeat",
+      "reuse": "original_0_B512",
+      "expected": "reuse_rejected",
+      "extra_generic_calls": 0
+    },
+    {
+      "name": "foreign_completion_rejected",
+      "kind": "foreign",
+      "reuse": "original_0_B512",
+      "expected": "foreign_rejected",
+      "extra_generic_calls": 0
+    },
+    {
+      "name": "context_fault_is_internal",
+      "kind": "context_fault",
+      "fixture": 0,
+      "max_work": 512,
+      "expected": "internal_error",
+      "host_fixture": "replace private-owned immutable request using object.__setattr__; no security claim against malicious Python"
+    },
+    {
+      "name": "epsilon_fault_is_internal",
+      "kind": "epsilon_fault",
+      "fixture": 0,
+      "max_work": 512,
+      "expected": "internal_error",
+      "host_fixture": "same private-fixture replacement, epsilon only"
+    },
+    {
+      "name": "partial_merge_checked_bits",
+      "kind": "merge_bits_fault",
+      "fixture": 0,
+      "max_work": 512,
+      "expected": "checked_bits_limit",
+      "host_fixture": "third real merge checked value completed, then one deliberate extra check of Fraction(2**4096); restore helper afterward"
+    },
+    {
+      "name": "merge_internal_is_not_budget",
+      "kind": "merge_internal_fault",
+      "fixture": 0,
+      "max_work": 512,
+      "expected": "internal_error",
+      "host_fixture": "one comparison checkpoint then explicit ArithmeticError; restore helper afterward"
+    },
+    {
+      "name": "merge_failure_trigger_count",
+      "kind": "merge_work_fault",
+      "fixture": 0,
+      "max_work": 512,
+      "expected": "work_limit",
+      "host_fixture": "65 comparison checkpoints against unchanged merge cap64; restore helper afterward"
+    }
+  ],
+  "cycle": {
+    "tags": [
+      0,
+      1,
+      2
+    ],
+    "edges": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        "1"
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        "1"
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        "1"
+      ]
+    ],
+    "initial_moments": {
+      "tag": 0,
+      "values": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "actual": {
+      "first": 0,
+      "latest": 0,
+      "valid": false
+    },
+    "payload": 0,
+    "payload_scale": 1,
+    "selection": "fixed paper mechanism before execution; no scan or parameter adaptation"
+  },
+  "planned": {
+    "roster_rows": 20,
+    "generic_calls": 18,
+    "generic_completed": 16,
+    "generic_rejected": 2,
+    "claimed_optional_attempts": 16,
+    "reused_claim_rejections": 1,
+    "hold_attempts": 8,
+    "merge_attempts": 6,
+    "natural_complete_merges": 3,
+    "new_reference_oracle_calls": 0,
+    "native_calls": 0,
+    "training": 0,
+    "T_D_E_reads": 0
+  },
+  "qualification": {
+    "baselines": "Read only the seven exact retained original rows in BASELINE_RECORDS.json; do not rerun the old scientific qualification or its oracle.",
+    "before_optional": "Each complete G and original request are written and closed in a separate create-only base file before try_hold_refinement. This is test evidence, not a crash-safe production journal.",
+    "raw": "Every attempt/exception retains params, exact values, full counters, checkpoint, timings and traceback in JSONL.gz; record active progress before calls and close raw streams on failure.",
+    "counter_assertions": "Total equals g+kappa_used+hold_actual+merge_actual; no invented generic failure counters; HOLD and merge work failures include the triggering +1.",
+    "atomicity": "selected is base by object identity for every skip/failure/internal error; successful replacement only after all merge work and invariant checks.",
+    "context": "Retain original context, epsilon, limits and version contract. No caller-supplied already-complete JSON.",
+    "source_identity": "Before and after hashes of all new files plus seven exact old source dependencies. Keep all original failure evidence.",
+    "execution": "Only root may freeze and perform the first numerical run; current preparation permits static AST and input-file hashing only."
+  }
+}

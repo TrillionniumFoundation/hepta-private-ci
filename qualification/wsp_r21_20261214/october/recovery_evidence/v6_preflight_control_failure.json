@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.wsp.r21.stage0.v6-preflight-control-failure.v1",
+  "observed_utc": "2026-12-15T06:48:13.352Z",
+  "stage": 0,
+  "source_sha256": "18d0bf5e84716aa80e08a5deae24d468411b6eafc6d9afb7eefb60d778fb84bb",
+  "manifest_sha256": "1c7a226f9767255bb128ebae5b8cb0faef2866eec4bd2b1b08abd116f32bc1ae",
+  "frozen_launch_template_sha256": "74e82771e5c1471dc7eb9c0b2d5b422fbd82ffc340709d4885fe3d35fd1cdb0b",
+  "predecessor_terminal_record": {
+    "file": "v5_terminal.json",
+    "sha256": "44c8f8c997adb721cbf1a797a8f9451c0d0cf57ea6491162a561614532c0214d",
+    "terminal": {
+      "at_unix_ms": 1797313134317,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 2,
+      "job_id": "1a278328d4f-10ced-1c91f",
+      "launch_nonce": "b9a8f31a497d76221a445dfb47fc4d6d",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1715,
+          "stored": 1715
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "new_predecessor_status_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_status`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "local_backfill_files": [
+    {
+      "path": "2026/09/06/13h_ticks.bi5",
+      "bytes": 30505,
+      "sha256": "24228b2aa296494b2fb93e13489a28c31ff914533fbb0ef2b543e0e95febe6af"
+    },
+    {
+      "path": "2026/09/06/14h_ticks.bi5",
+      "bytes": 28518,
+      "sha256": "ade61230f71b8c16dafc863dc6a24d6df43073174a9050467ec4665f0e2441ab"
+    }
+  ],
+  "backfill13_attempt": {
+    "path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/2026/09/06/13h_ticks.bi5",
+    "bytes": 30505,
+    "sha256": "24228b2aa296494b2fb93e13489a28c31ff914533fbb0ef2b543e0e95febe6af",
+    "expected_version": "absent",
+    "observed_utc": "2026-12-15T06:45:48.817Z",
+    "prior_status_sha256": "44c8f8c997adb721cbf1a797a8f9451c0d0cf57ea6491162a561614532c0214d"
+  },
+  "backfill13_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.binary_write`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "backfill13_remote_outcome": "unknown: binary_write request timed out; reconcile exact remote path before any subsequent write or helper start",
+  "backfill14_attempted": false,
+  "helper_v6_started": false,
+  "helper_idempotency_key_reserved": "wsp-r21-stage0-recover-ef7f2d66edc9-v6-after-v5-503-cooldown",
+  "additional_helper_attempts_consumed": 0,
+  "source_requests_dispatched_by_this_attempt": 0,
+  "local_ready_count": 21,
+  "selection_or_final_accessed": false,
+  "threshold_or_source_changed": false
+}

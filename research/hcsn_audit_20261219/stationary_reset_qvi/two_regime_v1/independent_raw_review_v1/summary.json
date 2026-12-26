@@ -1,0 +1,334 @@
+{
+  "schema": "hcsn.two-regime.raw-review.summary.v1",
+  "passed": true,
+  "original_source_commit": "8f1d1ff6c0d6dab17a9ef1bf4395cf0f158ddf1e",
+  "original_manifest_sha256": "017332d0e3559291112a1a9d42e686f55809d9ddacdfafcc3abda44c9149e89e",
+  "original_archive_sha256": "4a8f701b6d6f10234c680c54661c4f692d68d2c1ca3e035840a83bc0ac35886f",
+  "review_manifest_sha256": "a4577529f03a003c864a5adb883f08af1efb187508a40f124dbf3ead6a7bd32d",
+  "checks_total": 66501,
+  "checks_failed": 0,
+  "failed_checks": [],
+  "exceptions": [],
+  "original_checks_reconstructed": 1187,
+  "original_failed_checks_reconstructed": [],
+  "original_files_verified": 1766,
+  "npz_files_loaded": 790,
+  "explicit_calls_reconstructed": {
+    "boundary": 135,
+    "evaluate": 134,
+    "event_forward": 138,
+    "event_jacobian": 14,
+    "diagnostics": 6,
+    "mp_reference": 6,
+    "fd_parameter_pairs": 64,
+    "main_cases_completed": 4,
+    "seam_neighbors_completed": 2,
+    "legacy_points": 1,
+    "successful_mp_lambert_calls": 3
+  },
+  "physical_boundary_candidates_checked": 135,
+  "high_precision_state_references": 141,
+  "actual_rejections": [
+    {
+      "name": "cycle_zero_drift/reject_state_exact",
+      "reason": "state_threshold_uncertainty",
+      "state": [
+        1.0
+      ]
+    },
+    {
+      "name": "cycle_zero_drift/reject_state_band",
+      "reason": "state_threshold_uncertainty",
+      "state": [
+        1.000000000000007
+      ]
+    },
+    {
+      "name": "cycle_negative_drift/reject_state_exact",
+      "reason": "state_threshold_uncertainty",
+      "state": [
+        1.781966011250105
+      ]
+    },
+    {
+      "name": "cycle_negative_drift/reject_state_band",
+      "reason": "state_threshold_uncertainty",
+      "state": [
+        1.7819660112501177
+      ]
+    },
+    {
+      "name": "new_positive_gap/reject_state_exact",
+      "reason": "state_threshold_uncertainty",
+      "state": [
+        0.17437506369793532
+      ]
+    },
+    {
+      "name": "new_positive_gap/reject_state_band",
+      "reason": "state_threshold_uncertainty",
+      "state": [
+        0.17437506369794242
+      ]
+    },
+    {
+      "name": "computed_seam/reject_regime_active",
+      "reason": "regime_seam_uncertainty",
+      "state": [
+        0.5
+      ]
+    },
+    {
+      "name": "computed_seam/reject_regime_state_intersection",
+      "reason": "regime_seam_uncertainty",
+      "state": [
+        0.0
+      ]
+    },
+    {
+      "name": "near_regime_control/reject_jacobian",
+      "reason": "regime_seam_uncertainty",
+      "state": [
+        0.5
+      ]
+    }
+  ],
+  "maxima": {
+    "native_physical_root_bound": 1.1592442133851452e-15,
+    "native_math_value_error": 1.9984014443252818e-15,
+    "native_math_jacobian_error": 1.021405182655144e-14,
+    "smooth_fd_error": 1.99994687477356e-05,
+    "event_fd_error": 1.1527339083272636e-09,
+    "boundary_fd_error": 4.999866670907238e-06
+  },
+  "cases": [
+    {
+      "case": "cycle_zero_drift",
+      "native_delta": -0.5,
+      "native_branch": "immediate_cycle",
+      "mp_delta": "-0.4999999999999999768095318615370035761525391207115203157906640120146824790253174836326928170627572272",
+      "mp_delta_sign": -1,
+      "mp_branch": "immediate_cycle",
+      "boundary": 1.0,
+      "y": -1.0,
+      "D": 0.5,
+      "A": -2.0,
+      "state": [
+        0.5,
+        0.875,
+        1.0,
+        1.125,
+        1.5,
+        0.0
+      ],
+      "value": [
+        -2.0,
+        -2.0,
+        -2.0,
+        -1.985006194830809,
+        -1.7869386805747332,
+        -2.0
+      ],
+      "surplus": [
+        0.0,
+        0.0,
+        0.0,
+        0.0149938051691908,
+        0.21306131942526685,
+        0.0
+      ],
+      "smooth_risk": [
+        1.0,
+        1.0,
+        1.0,
+        0.9928090154076697,
+        0.9097959895689501,
+        1.0
+      ],
+      "event_count": [
+        2.0,
+        2.0,
+        2.0,
+        1.7649938051691907,
+        1.2130613194252668,
+        2.0
+      ],
+      "computed_gate_count": 290,
+      "scientific_failed_count": 0
+    },
+    {
+      "case": "cycle_negative_drift",
+      "native_delta": -0.6279120294685581,
+      "native_branch": "immediate_cycle",
+      "mp_delta": "-0.6279120294685580791120478021915645604276182654450685251045810292440782698209292725452382817377960584",
+      "mp_delta_sign": -1,
+      "mp_branch": "immediate_cycle",
+      "boundary": 1.781966011250105,
+      "y": -1.2558240589371161,
+      "D": 0.5,
+      "A": -1.5,
+      "state": [
+        1.281966011250105,
+        1.656966011250105,
+        1.781966011250105,
+        1.906966011250105,
+        2.281966011250105,
+        -0.25
+      ],
+      "value": [
+        -1.5,
+        -1.5,
+        -1.5,
+        -1.4882339564520075,
+        -1.3253118422690007,
+        -1.5
+      ],
+      "surplus": [
+        0.0,
+        0.0,
+        0.0,
+        0.011766043547992539,
+        0.17468815773099938,
+        0.0
+      ],
+      "smooth_risk": [
+        1.0,
+        1.0,
+        1.0,
+        0.9971652184406365,
+        0.9610387725156456,
+        1.0
+      ],
+      "event_count": [
+        2.0,
+        2.0,
+        2.0,
+        1.851308954673143,
+        1.4683365863779934,
+        2.0
+      ],
+      "computed_gate_count": 290,
+      "scientific_failed_count": 0
+    },
+    {
+      "case": "new_positive_gap",
+      "native_delta": 1.7601007954680596,
+      "native_branch": "positive_gap",
+      "mp_delta": "1.760100795468059757731587656236920871290987050571648834905129808007660397782024801666158842208277488",
+      "mp_delta_sign": 1,
+      "mp_branch": "positive_gap",
+      "boundary": 0.17437506369793532,
+      "y": 2.235752318696127,
+      "D": 0.9430597222211698,
+      "A": 1.1296681884334863,
+      "state": [
+        -0.3256249363020647,
+        0.04937506369793532,
+        0.17437506369793532,
+        0.2993750636979353,
+        0.6743750636979353,
+        1.4
+      ],
+      "value": [
+        1.1296681884334863,
+        1.1296681884334863,
+        1.1296681884334863,
+        1.1542329596704564,
+        1.4491110317331712,
+        2.4965990575139676
+      ],
+      "surplus": [
+        0.0,
+        0.0,
+        0.0,
+        0.024564771236970158,
+        0.319442843299685,
+        1.3669308690804816
+      ],
+      "smooth_risk": [
+        1.0,
+        1.0,
+        1.0,
+        0.9776366582052561,
+        0.7680568508791743,
+        0.3459396774447626
+      ],
+      "event_count": [
+        1.0603782310251995,
+        1.0603782310251995,
+        1.0603782310251995,
+        0.8441745442572269,
+        0.4259382067963447,
+        0.11336680533018095
+      ],
+      "computed_gate_count": 301,
+      "scientific_failed_count": 0
+    },
+    {
+      "case": "computed_seam",
+      "native_delta": 0.0,
+      "native_branch": "immediate_cycle",
+      "mp_delta": "0.00000000000000001159523406923149821192373043964423984210466799399265876048734125818365359146862138637578404088396736",
+      "mp_delta_sign": 1,
+      "mp_branch": "positive_gap",
+      "boundary": 0.0,
+      "y": 0.0,
+      "D": 0.5,
+      "A": -2.0,
+      "state": [
+        -0.5,
+        -0.125,
+        0.0,
+        0.125,
+        0.5,
+        0.0
+      ],
+      "value": [
+        -2.0,
+        -2.0,
+        -2.0,
+        -1.985006194830809,
+        -1.7869386805747332,
+        -2.0
+      ],
+      "surplus": [
+        0.0,
+        0.0,
+        0.0,
+        0.0149938051691908,
+        0.21306131942526685,
+        0.0
+      ],
+      "smooth_risk": [
+        1.0,
+        1.0,
+        1.0,
+        0.9928090154076697,
+        0.9097959895689501,
+        1.0
+      ],
+      "event_count": [
+        2.0,
+        2.0,
+        2.0,
+        1.7649938051691907,
+        1.2130613194252668,
+        2.0
+      ],
+      "computed_gate_count": 202,
+      "scientific_failed_count": 0
+    }
+  ],
+  "original_driver_wall_after_summary_seconds": 1.5518519520010159,
+  "original_controller_wall_seconds": 1.8265187990000413,
+  "independent_review_wall_before_summary_seconds": 4.592351541003154,
+  "independent_review_scope": "Saved arrays only; 120-dps elementary verification at saved candidate roots, no W/root solve, no producer module or scientific panel replay.",
+  "limitations": [
+    "This verifies declared moderate panel, not all floating-point domain rejection paths.",
+    "Native computed delta=0 and high-precision physical delta from the same binary64 tuple can differ in sign; both facts are retained.",
+    "Root defining-residual bounds are not interval arithmetic certificates.",
+    "Smooth value/surplus/risk are C1; the joint event Jacobian deliberately rejects regime and state guard bands.",
+    "Diagnostic curvature at a numerical threshold follows the declared native action-side convention; curvature is not C1.",
+    "No long-run rate, training, classification, generalization or GPU advantage is measured."
+  ]
+}

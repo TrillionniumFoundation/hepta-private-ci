@@ -1,0 +1,46 @@
+{
+  "schema": "hcsn.population.independent-audit.controller.v1",
+  "passed": true,
+  "review_freeze_sha256": "102e1a2dee6a3e9c32c092bd64b5f8a2e5c8d4306bfbec2f15f568b64f5a2bda",
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_exception": null,
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 120,
+    "wall_seconds": 180
+  },
+  "requested_thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "child_affinity_cpu": 0,
+  "thread_scope": "Six environment requests and child single-CPU affinity; native thread getter not queried.",
+  "wall_seconds": 14.30510859300557,
+  "child_user_seconds": 13.821827,
+  "child_system_seconds": 0.230154,
+  "child_maxrss_bytes_linux": 48828416,
+  "source_before": {
+    "review_population.py": "4d10bf172e821747164a8072ba89f54fa26b7e94b648c1d2a91fe4fe0fd8f6d0",
+    "run_review_once.py": "3cdad70bb1f139d387e1e0790da5903850637ddd972a4a0e1d439af8d4e036fd",
+    "review_protocol.json": "2cca2b1d730350a8898ee70127bea212a0841c09a4ab05c4fefd55a714625d40",
+    "REVIEW_METHOD_ZH.md": "dd3661c300637e9d8071e842d6defcdcc51bb083415fde69468ab592963c4610",
+    "STATIC_PREPARATION.json": "90358ed4f9555d27e3791cf452f9e6bb384424ba1af961acae72c6d8f3be2abe"
+  },
+  "source_after": {
+    "review_population.py": "4d10bf172e821747164a8072ba89f54fa26b7e94b648c1d2a91fe4fe0fd8f6d0",
+    "run_review_once.py": "3cdad70bb1f139d387e1e0790da5903850637ddd972a4a0e1d439af8d4e036fd",
+    "review_protocol.json": "2cca2b1d730350a8898ee70127bea212a0841c09a4ab05c4fefd55a714625d40",
+    "REVIEW_METHOD_ZH.md": "dd3661c300637e9d8071e842d6defcdcc51bb083415fde69468ab592963c4610",
+    "STATIC_PREPARATION.json": "90358ed4f9555d27e3791cf452f9e6bb384424ba1af961acae72c6d8f3be2abe"
+  },
+  "sources_unchanged": true,
+  "producer_calls": 0,
+  "producer_imports": 0,
+  "new_linear_solves": 0,
+  "cost_scope": "This audit child only. Do not add to original producer timings as if they shared scope."
+}

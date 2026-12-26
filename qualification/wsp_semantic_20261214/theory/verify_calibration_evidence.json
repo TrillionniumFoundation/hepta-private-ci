@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.wsp.calibration-aggregate-independent-check.v1",
+  "source_sha256": "0877cd9061fce5583293e491793aa4377f657b3898a5970113336773e22697ca",
+  "inputs": {
+    "native_sha256": "9597f09f77d96414666a521ace9e59eddcf6ae12ef2fd9c506a5cc0825bcaa80",
+    "B200_sha256": "bc331250b754885ab4c8c8de1d3c08521b2bba96bd00a3d4dc6d8e0d521c4fc6"
+  },
+  "scope": "Checks already-produced public aggregate receipts and scalar optimality algebra; no independent private-row or new checkpoint forward.",
+  "frozen_v8": {
+    "weight": 0.0397510467570488,
+    "native_candidates": 31,
+    "native_rows": 28985,
+    "certified_rows": 28985,
+    "flips": 0,
+    "raw_threshold_ties": 0,
+    "largest_observed_residual": 6.119578711664348e-16,
+    "formula_exact_checks": 30855,
+    "deployment_original": {
+      "rows": 935,
+      "phase_flips": {
+        "B": 0,
+        "C": 0,
+        "F": 0
+      },
+      "total_direction_flips": 0,
+      "exact_raw_threshold_ties": 0,
+      "minimum_raw_threshold_distance": 3.6209821701049805e-05,
+      "minimum_calibrated_threshold_distance": 1.441345901076474e-06,
+      "maximum_affine_observed_residual": 3.9448983947581035e-08,
+      "median_affine_observed_residual": 1.2446957227249776e-09,
+      "exact_observed_residual_margin_certified_rows": 935,
+      "residual_certificate_arithmetic": "Exact Fraction of the observed F64 values and fixed intercepts; finite observed rows only",
+      "raw_threshold_matches_native_report": null,
+      "raw_threshold_native_report_error": null,
+      "native_f64_vs_deployment_f32_raw_partition_flips": 0
+    },
+    "native_to_deployment": {
+      "rows": 935,
+      "phase_flips": {
+        "B": 0,
+        "C": 0,
+        "F": 0
+      },
+      "total_direction_flips": 0,
+      "exact_raw_threshold_ties": 0,
+      "minimum_raw_threshold_distance": 3.566127438914268e-05,
+      "minimum_calibrated_threshold_distance": 1.441345901076474e-06,
+      "maximum_affine_observed_residual": 3.204036187498576e-07,
+      "median_affine_observed_residual": 3.205719205925346e-08,
+      "exact_observed_residual_margin_certified_rows": 935,
+      "residual_certificate_arithmetic": "Exact Fraction of the observed F64 values and fixed intercepts; finite observed rows only",
+      "raw_threshold_matches_native_report": null,
+      "raw_threshold_native_report_error": null,
+      "residual_scope": "Includes native F64 versus Torch F32 softmax input discrepancy and post-calibrator floating arithmetic"
+    }
+  },
+  "B200": {
+    "rows": 200,
+    "models": [
+      {
+        "model": "original",
+        "weight": 0.0,
+        "maximum": 0.01659523620661157,
+        "positive_slope_requirement_satisfied": false,
+        "scalar_KKT_violation": 0,
+        "B_brier": 0.7314439076757918,
+        "F_metrics": {
+          "valid_labels": 426,
+          "hits": 228,
+          "nll_day": 1.3279058996517192,
+          "brier": 0.6566495051900236
+        }
+      },
+      {
+        "model": "direct_m4_r128",
+        "weight": 0.06120038783131648,
+        "maximum": 0.06120038783131648,
+        "positive_slope_requirement_satisfied": true,
+        "scalar_KKT_violation": 0,
+        "B_brier": 0.7298710691725677,
+        "F_metrics": {
+          "valid_labels": 426,
+          "hits": 228,
+          "nll_day": 1.3275749979639784,
+          "brier": 0.6568983762508915
+        }
+      },
+      {
+        "model": "CE_r128",
+        "weight": 0.08770629169791333,
+        "maximum": 0.08770629169791333,
+        "positive_slope_requirement_satisfied": true,
+        "scalar_KKT_violation": 0,
+        "B_brier": 0.7292865214783575,
+        "F_metrics": {
+          "valid_labels": 426,
+          "hits": 228,
+          "nll_day": 1.3314498178570178,
+          "brier": 0.6578382810065614
+        }
+      },
+      {
+        "model": "fullprice",
+        "weight": 0.3114583624278395,
+        "maximum": 0.3114583624278395,
+        "positive_slope_requirement_satisfied": true,
+        "scalar_KKT_violation": 0,
+        "B_brier": 0.7228989178060112,
+        "F_metrics": {
+          "valid_labels": 426,
+          "hits": 223,
+          "nll_day": 1.3410243602852607,
+          "brier": 0.6605480984310471
+        }
+      }
+    ],
+    "profiles_frozen_before_C_F": true,
+    "production_eligible": false,
+    "original_equals_Laplace1": true,
+    "F_Laplace1": {
+      "valid_labels": 426,
+      "hits": 228,
+      "nll_day": 1.3279058996517192,
+      "brier": 0.6566495051900236
+    },
+    "F_Jeffreys05": {
+      "valid_labels": 426,
+      "hits": 228,
+      "nll_day": 1.3257917869644977,
+      "brier": 0.6552564323959278
+    }
+  },
+  "limitations": [
+    "The 30 edited native arms use an identity-incompatible fixed original profile only as interventions.",
+    "The 224 native B input rows and the 200 B rows with valid class labels have different roles.",
+    "The exact positive-slope theorem does not cover original B200 lambda=0.",
+    "Brier-family optimality does not imply NLL, market return, or future partition guarantees.",
+    "F has prior exploratory reuse; no model was selected or recalibrated using it here."
+  ]
+}

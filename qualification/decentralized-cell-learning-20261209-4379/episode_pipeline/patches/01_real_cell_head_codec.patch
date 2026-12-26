@@ -1,0 +1,466 @@
+diff --git a/codex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs b/codex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..eebb06e94d847af36479cf03f4f09233d96ef000
+--- /dev/null
++++ b/codex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs
+@@ -0,0 +1,87 @@
++//! Explicit software fixtures: real Q24 heads and owner construction, synthetic
++//! features/labels. These are not an external-user learning efficacy cohort.
++
++use codex_hepta_neuron::*;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::CellHeadPolicyV1;
++
++pub(super) type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
++pub(super) const Q: i64 = 1 << 24;
++
++pub(super) fn id(value: &str) -> StableId {
++    StableId::new(value).expect("fixture identifier")
++}
++
++pub(super) fn digest(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
++}
++
++pub(super) fn policy(
++    action_weights: [i64; 4],
++    uncertainty: i64,
++    margin: i64,
++) -> TestResult<CellHeadPolicyV1> {
++    let generation = Generation::new(1)?;
++    let mut weights = action_weights.to_vec();
++    weights.extend_from_slice(&[0; 4]);
++    let bias = vec![0, 0, 0, uncertainty];
++    let cell = id("fixture-cell");
++    let encoder = digest("fixture-identity-encoder");
++    let head_digest = canonical_cell_head_digest_v1(
++        &cell, generation, encoder, /*input_width*/ 2, /*action_width*/ 2, &weights,
++        &bias, /*abstain_threshold_q24*/ Q,
++    );
++    let head = CellHeadV1::new(
++        cell,
++        generation,
++        encoder,
++        head_digest,
++        /*input_width*/ 2,
++        /*action_width*/ 2,
++        weights,
++        bias,
++        /*abstain_threshold_q24*/ Q,
++    )?;
++    Ok(CellHeadPolicyV1::new(
++        head,
++        vec![id("a"), id("b")],
++        id("abstain"),
++        margin,
++    )?)
++}
++
++struct IdentityFixture;
++impl SharedEncoderDriver for IdentityFixture {
++    fn encode(
++        &mut self,
++        request: &SharedEncoderRequestV1,
++    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        Ok(SharedEncoderOutputV1 {
++            request_id: request.request_id.clone(),
++            generation: request.generation,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&request.input_features_q24),
++            feature_vector_q24: request.input_features_q24.clone(),
++        })
++    }
++}
++
++pub(super) fn batch(name: &str, values: [i64; 2]) -> TestResult<SharedFeatureBatchV1> {
++    let generation = Generation::new(1)?;
++    let encoder = digest("fixture-identity-encoder");
++    let mut owner = SharedEncoderOwnerV1::new(encoder, generation, IdentityFixture)?;
++    Ok(owner.encode_for_cells(
++        &SharedEncoderRequestV1 {
++            request_id: id(name),
++            generation,
++            encoder_digest: encoder,
++            input_digest: canonical_shared_encoder_input_digest_v1(&values),
++            input_features_q24: values.to_vec(),
++        },
++        &[id("fixture-cell")],
++    )?)
++}
+diff --git a/codex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs b/codex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..8d727be0cbe474f7645aa6099b6cc2b341dff26b
+--- /dev/null
++++ b/codex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs
+@@ -0,0 +1,252 @@
++//! Bounded persistence and deterministic action semantics for a real CellHead.
++//!
++//! This is the HCHPOL01 profile, not the native cell-circuit JSON profile. A
++//! decoded artifact is reconstructed by CellHeadV1::new, including its canonical
++//! parameter digest. Source permission and deployment remain host-owned.
++
++use std::collections::BTreeSet;
++use std::error::Error;
++use std::fmt;
++
++use codex_hepta_neuron::CellHeadError;
++use codex_hepta_neuron::CellHeadOutputV1;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::MAX_CELL_HEAD_ACTION_WIDTH_V1;
++use codex_hepta_neuron::MAX_CELL_HEAD_INPUT_WIDTH_V1;
++use codex_hepta_neuron::MAX_CELL_HEAD_PARAMS_V1;
++use codex_hepta_neuron::MAX_CELL_HEAD_Q24_V1;
++use codex_hepta_neuron::SharedFeatureBatchV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++const MAGIC: &[u8; 8] = b"HCHPOL01";
++const MAX_BYTES: usize = 16 * 1024 * 1024;
++const MAX_ID_BYTES: usize = 256;
++
++/// Actual head plus ordered labels and a complete deterministic action rule.
++/// Ties, insufficient positive margin and native uncertainty abstention select
++/// the explicit abstention action. No softmax or teacher probability is inferred.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadPolicyV1 {
++    head: CellHeadV1,
++    ordered_actions: Vec<StableId>,
++    abstention_action: StableId,
++    minimum_margin_q24: i64,
++}
++
++impl CellHeadPolicyV1 {
++    pub fn new(
++        head: CellHeadV1,
++        ordered_actions: Vec<StableId>,
++        abstention_action: StableId,
++        minimum_margin_q24: i64,
++    ) -> Result<Self, CellHeadPolicyErrorV1> {
++        let actions: BTreeSet<_> = ordered_actions.iter().collect();
++        if ordered_actions.len() != head.action_width()
++            || actions.len() != ordered_actions.len()
++            || actions.contains(&abstention_action)
++            || !(0..=2 * MAX_CELL_HEAD_Q24_V1).contains(&minimum_margin_q24)
++        {
++            return Err(CellHeadPolicyErrorV1::ActionContract);
++        }
++        Ok(Self {
++            head,
++            ordered_actions,
++            abstention_action,
++            minimum_margin_q24,
++        })
++    }
++
++    #[must_use]
++    pub fn head(&self) -> &CellHeadV1 {
++        &self.head
++    }
++
++    #[must_use]
++    pub fn ordered_actions(&self) -> &[StableId] {
++        &self.ordered_actions
++    }
++
++    #[must_use]
++    pub fn abstention_action(&self) -> &StableId {
++        &self.abstention_action
++    }
++
++    /// Execute the actual Q24 head; a returned probability-one action follows
++    /// this profile's declared rule, not an inferred stochastic teacher policy.
++    pub fn evaluate(
++        &self,
++        batch: &SharedFeatureBatchV1,
++    ) -> Result<(StableId, CellHeadOutputV1), CellHeadPolicyErrorV1> {
++        let output = self.head.evaluate(batch)?;
++        let mut ranked: Vec<_> = output
++            .action_logits_q24
++            .iter()
++            .copied()
++            .enumerate()
++            .collect();
++        ranked.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));
++        let winner = ranked
++            .first()
++            .ok_or(CellHeadPolicyErrorV1::ActionContract)?;
++        let insufficient_margin = ranked.get(1).is_some_and(|runner_up| {
++            let margin = winner.1 - runner_up.1;
++            margin == 0 || margin < self.minimum_margin_q24
++        });
++        let action = if output.abstain || insufficient_margin {
++            self.abstention_action.clone()
++        } else {
++            self.ordered_actions[winner.0].clone()
++        };
++        Ok((action, output))
++    }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum CellHeadPolicyErrorV1 {
++    Encoding,
++    ResourceLimit,
++    ActionContract,
++    Head(CellHeadError),
++}
++
++impl fmt::Display for CellHeadPolicyErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++impl Error for CellHeadPolicyErrorV1 {}
++impl From<CellHeadError> for CellHeadPolicyErrorV1 {
++    fn from(value: CellHeadError) -> Self {
++        Self::Head(value)
++    }
++}
++
++/// Identity of the codec and action rule; exact runtime bytes are bound
++/// separately by ProductArtifactPayloadV1's runtime_digest.
++#[must_use]
++pub fn cell_head_policy_adapter_digest_v1() -> Digest32 {
++    Digest32::of_bytes(b"hepta.cell-head.policy.HCHPOL01.be.v1;canonical-head;ordered-actions;strict-unique-max;gap-at-least-minimum;native-uncertainty-or-tie-or-low-gap=explicit-abstention")
++}
++
++/// Canonical owned bytes for later immutable ProductArtifactPayloadV1 borrowing.
++pub fn encode_cell_head_policy_v1(policy: &CellHeadPolicyV1) -> Vec<u8> {
++    let head = &policy.head;
++    let mut bytes = MAGIC.to_vec();
++    push_id(&mut bytes, head.cell_id());
++    bytes.extend_from_slice(&head.generation().get().to_be_bytes());
++    bytes.extend_from_slice(head.encoder_digest().as_array());
++    bytes.extend_from_slice(head.head_digest().as_array());
++    bytes.extend_from_slice(&(head.input_width() as u32).to_be_bytes());
++    bytes.extend_from_slice(&(head.action_width() as u32).to_be_bytes());
++    bytes.extend_from_slice(&head.abstain_threshold_q24().to_be_bytes());
++    bytes.extend_from_slice(&policy.minimum_margin_q24.to_be_bytes());
++    for action in &policy.ordered_actions {
++        push_id(&mut bytes, action);
++    }
++    push_id(&mut bytes, &policy.abstention_action);
++    for value in head.weights_q24().iter().chain(head.bias_q24()) {
++        bytes.extend_from_slice(&value.to_be_bytes());
++    }
++    bytes
++}
++
++/// Decode only this bounded profile, reject trailing/truncated input, and
++/// reconstruct the real head. Neither bytes nor their digest grant source use.
++pub fn decode_cell_head_policy_v1(bytes: &[u8]) -> Result<CellHeadPolicyV1, CellHeadPolicyErrorV1> {
++    if bytes.len() > MAX_BYTES {
++        return Err(CellHeadPolicyErrorV1::ResourceLimit);
++    }
++    let mut reader = Reader { bytes, offset: 0 };
++    if reader.take(MAGIC.len())? != MAGIC {
++        return Err(CellHeadPolicyErrorV1::Encoding);
++    }
++    let cell_id = reader.id()?;
++    let generation = Generation::new(u64::from_be_bytes(reader.array()?))
++        .map_err(|_| CellHeadPolicyErrorV1::Encoding)?;
++    let encoder = Digest32::from_array(reader.array()?);
++    let expected_head = Digest32::from_array(reader.array()?);
++    let width = u32::from_be_bytes(reader.array()?) as usize;
++    let actions = u32::from_be_bytes(reader.array()?) as usize;
++    if !(1..=MAX_CELL_HEAD_INPUT_WIDTH_V1).contains(&width)
++        || !(1..=MAX_CELL_HEAD_ACTION_WIDTH_V1).contains(&actions)
++    {
++        return Err(CellHeadPolicyErrorV1::ResourceLimit);
++    }
++    let rows = actions + 2;
++    let count = rows
++        .checked_mul(width)
++        .filter(|value| *value <= MAX_CELL_HEAD_PARAMS_V1)
++        .ok_or(CellHeadPolicyErrorV1::ResourceLimit)?;
++    let threshold = i64::from_be_bytes(reader.array()?);
++    let margin = i64::from_be_bytes(reader.array()?);
++    let ordered_actions = (0..actions)
++        .map(|_| reader.id())
++        .collect::<Result<Vec<_>, _>>()?;
++    let abstention = reader.id()?;
++    if bytes.len() - reader.offset != (count + rows) * 8 {
++        return Err(CellHeadPolicyErrorV1::Encoding);
++    }
++    let weights = (0..count)
++        .map(|_| reader.array().map(i64::from_be_bytes))
++        .collect::<Result<Vec<_>, _>>()?;
++    let bias = (0..rows)
++        .map(|_| reader.array().map(i64::from_be_bytes))
++        .collect::<Result<Vec<_>, _>>()?;
++    let head = CellHeadV1::new(
++        cell_id,
++        generation,
++        encoder,
++        expected_head,
++        width,
++        actions,
++        weights,
++        bias,
++        threshold,
++    )?;
++    CellHeadPolicyV1::new(head, ordered_actions, abstention, margin)
++}
++
++fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
++    bytes.extend_from_slice(&(value.as_str().len() as u16).to_be_bytes());
++    bytes.extend_from_slice(value.as_str().as_bytes());
++}
++
++struct Reader<'a> {
++    bytes: &'a [u8],
++    offset: usize,
++}
++
++impl<'a> Reader<'a> {
++    fn take(&mut self, count: usize) -> Result<&'a [u8], CellHeadPolicyErrorV1> {
++        let end = self
++            .offset
++            .checked_add(count)
++            .filter(|end| *end <= self.bytes.len())
++            .ok_or(CellHeadPolicyErrorV1::Encoding)?;
++        let value = &self.bytes[self.offset..end];
++        self.offset = end;
++        Ok(value)
++    }
++
++    fn array<const N: usize>(&mut self) -> Result<[u8; N], CellHeadPolicyErrorV1> {
++        self.take(N)?
++            .try_into()
++            .map_err(|_| CellHeadPolicyErrorV1::Encoding)
++    }
++
++    fn id(&mut self) -> Result<StableId, CellHeadPolicyErrorV1> {
++        let length = u16::from_be_bytes(self.array()?) as usize;
++        if !(1..=MAX_ID_BYTES).contains(&length) {
++            return Err(CellHeadPolicyErrorV1::ResourceLimit);
++        }
++        let text =
++            std::str::from_utf8(self.take(length)?).map_err(|_| CellHeadPolicyErrorV1::Encoding)?;
++        StableId::new(text).map_err(|_| CellHeadPolicyErrorV1::Encoding)
++    }
++}
++
++#[cfg(test)]
++#[path = "cell_head_policy_artifact_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs b/codex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f2bfaaf805509125664295530f5a83f44b2723c7
+--- /dev/null
++++ b/codex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs
+@@ -0,0 +1,84 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++use crate::cell_head_evaluation_test_support::*;
++
++#[test]
++fn persisted_policy_reconstructs_exact_head_and_executes_the_same_q24_forward() -> TestResult {
++    let policy = policy([Q, Q / 2, -Q, Q], /*uncertainty*/ 0, /*margin*/ 0)?;
++    let encoded = encode_cell_head_policy_v1(&policy);
++    let decoded = decode_cell_head_policy_v1(&encoded)?;
++    assert_eq!(decoded, policy);
++    let features = batch("roundtrip-input", [Q, Q / 2])?;
++    assert_eq!(decoded.evaluate(&features)?, policy.evaluate(&features)?);
++    assert_eq!(encode_cell_head_policy_v1(&decoded), encoded);
++    Ok(())
++}
++
++#[test]
++fn every_truncated_prefix_and_trailing_data_are_rejected() -> TestResult {
++    let encoded = encode_cell_head_policy_v1(&policy(
++        [Q, 0, 0, Q],
++        /*uncertainty*/ 0,
++        /*margin*/ 0,
++    )?);
++    for end in 0..encoded.len() {
++        assert!(decode_cell_head_policy_v1(&encoded[..end]).is_err());
++    }
++    let mut extra = encoded.clone();
++    extra.push(0);
++    assert_eq!(
++        decode_cell_head_policy_v1(&extra),
++        Err(CellHeadPolicyErrorV1::Encoding)
++    );
++    let mut corrupt = encoded;
++    let last = corrupt.len() - 1;
++    corrupt[last] ^= 1;
++    assert_eq!(
++        decode_cell_head_policy_v1(&corrupt),
++        Err(CellHeadPolicyErrorV1::Head(
++            CellHeadError::ParameterDigestMismatch
++        ))
++    );
++    Ok(())
++}
++
++#[test]
++fn action_order_and_abstention_are_executed_semantics() -> TestResult {
++    let base = policy([Q, 0, 0, 0], /*uncertainty*/ 0, /*margin*/ 0)?;
++    let reversed = CellHeadPolicyV1::new(
++        base.head().clone(),
++        vec![id("b"), id("a")],
++        id("abstain"),
++        /*minimum_margin_q24*/ 0,
++    )?;
++    let features = batch("ordered-actions", [Q, 0])?;
++    assert_eq!(base.evaluate(&features)?.0, id("a"));
++    assert_eq!(
++        decode_cell_head_policy_v1(&encode_cell_head_policy_v1(&reversed))?
++            .evaluate(&features)?
++            .0,
++        id("b")
++    );
++    assert_ne!(
++        encode_cell_head_policy_v1(&base),
++        encode_cell_head_policy_v1(&reversed)
++    );
++    for candidate in [
++        policy([Q, 0, Q, 0], /*uncertainty*/ 0, /*margin*/ 0)?,
++        policy([Q, 0, Q - 1, 0], /*uncertainty*/ 0, /*margin*/ 2)?,
++        policy([Q, 0, 0, 0], /*uncertainty*/ Q + 1, /*margin*/ 0)?,
++    ] {
++        assert_eq!(candidate.evaluate(&features)?.0, id("abstain"));
++    }
++    assert!(
++        CellHeadPolicyV1::new(
++            base.head().clone(),
++            vec![id("a"), id("a")],
++            id("abstain"),
++            /*minimum_margin_q24*/ 0
++        )
++        .is_err()
++    );
++    Ok(())
++}
+diff --git a/codex-rs/hepta-intelligence/src/lib.rs b/codex-rs/hepta-intelligence/src/lib.rs
+index 8d2afc130980c21fbe96b7c3d211c5004da1a323..68a780e78e0c3d19a4b0a2884536939068597a68 100644
+--- a/codex-rs/hepta-intelligence/src/lib.rs
++++ b/codex-rs/hepta-intelligence/src/lib.rs
+@@ -44,12 +44,20 @@ pub use canonical::decide_boundary;
+ pub use canonical::prepare_intelligence_run;
+ pub use canonical::validate_current_snapshot;
+ 
++#[cfg(test)]
++mod cell_head_evaluation_test_support;
++mod cell_head_policy_artifact;
+ mod evaluated_shadow;
+ mod ndu_stochastic_admission;
+ mod neuron_observation;
+ mod neuron_runtime;
+ mod outcome_credit_v2;
+ 
++pub use cell_head_policy_artifact::CellHeadPolicyErrorV1;
++pub use cell_head_policy_artifact::CellHeadPolicyV1;
++pub use cell_head_policy_artifact::cell_head_policy_adapter_digest_v1;
++pub use cell_head_policy_artifact::decode_cell_head_policy_v1;
++pub use cell_head_policy_artifact::encode_cell_head_policy_v1;
+ pub use evaluated_shadow::EvaluatedShadowError;
+ pub use evaluated_shadow::EvaluatedShadowReceiptV1;
+ pub use evaluated_shadow::EvaluatedShadowRequestV1;

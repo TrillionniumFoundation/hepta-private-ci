@@ -35,6 +35,9 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
+#[path = "owner_service_revocation.rs"]
+mod revocation;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -125,13 +128,16 @@ impl LearningArtifactOwnerService {
         };
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
-        let recovery = host.recovery_required_operations()?;
+        let mut recovery: Vec<_> = host
+            .recovery_required_operations()?
+            .into_iter()
+            .map(|checkpoint| checkpoint.operation_id)
+            .collect();
+        recovery.extend(host.pending_dataset_revocations()?);
         if recovery.len() > 1 {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
         }
-        let recovery_required = recovery
-            .first()
-            .map(|checkpoint| checkpoint.operation_id.clone());
+        let recovery_required = recovery.first().cloned();
         Ok(Self {
             host,
             withdrawal_registry: config.withdrawal_registry,
@@ -370,6 +376,7 @@ impl LearningArtifactOwnerService {
         request: &LearningArtifactPublishRequestV1,
         payload: &PublicationPayloadV1<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.host.require_no_pending_dataset_revocation()?;
         self.validate_request(request)?;
         payload.validate_bytes(request)?;
 

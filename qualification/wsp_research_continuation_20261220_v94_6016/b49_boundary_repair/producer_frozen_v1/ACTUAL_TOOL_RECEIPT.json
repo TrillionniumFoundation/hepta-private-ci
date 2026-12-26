@@ -1,0 +1,53 @@
+{
+  "schema": "root-b49-B-original-tool-receipts-v1",
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/.local/share/hepta-research/wsp601614-b49-exact-ray-producer-v94-v1/validate_original_producer_once_v1.py\",\n      \"5a171fc63562423124e5c56c16a81042d05f0083dffcb31483b75a1844eb3ffe\"\n    ],\n    \"created_unix_ms\": 1797959124641,\n    \"cwd\": \"/home/qian-qi/.local/share/hepta-research/wsp601614-b49-exact-ray-producer-v94-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29eb706a1-d253-bb46\",\n    \"idempotency_key\": \"wsp601614-b49-exact-ray-v94-v1-original-producer-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29eb706a1-d253-bb46\",\n    \"request_digest\": \"1ccdae56baed1c9b6a6dd963262b70f082c93c679505d36ec89a34576cc8a419\",\n    \"request_fingerprint\": 2075506690814188699,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29eb706a1-d253-bb46\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29eb706a1-d253-bb46\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797959125598,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29eb706a1-d253-bb46\",\n  \"launch_nonce\": \"8c48ed5e0d46d064c6943dfdd3cf18b1\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 258,\n      \"stored\": 258\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29eb706a1-d253-bb46\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b224350555f7365636f6e64735f7468726f7567685f6673796e63223a20302e3133303432333638332c20226163636570746564223a20747275652c2022636f6d706c65746564223a20747275652c2022726573756c74223a207b226279746573223a20323738302c20226e616d65223a2022524553554c542e6a736f6e222c2022736861323536223a202266386537323762333332363532666464656537393862613838653638333232356538323333306630343331363439363164336539353734393839343866626339227d2c202277616c6c5f7365636f6e64735f7468726f7567685f6673796e63223a20302e323936343933343332303138393035397d0a\",\n    \"eof\": true,\n    \"next_offset\": 258,\n    \"offset\": 0,\n    \"size\": 258,\n    \"text\": \"{\\\"CPU_seconds_through_fsync\\\": 0.130423683, \\\"accepted\\\": true, \\\"completed\\\": true, \\\"result\\\": {\\\"bytes\\\": 2780, \\\"name\\\": \\\"RESULT.json\\\", \\\"sha256\\\": \\\"f8e727b332652fddee798ba88e683225e82330f043164961d3e957498948fbc9\\\"}, \\\"wall_seconds_through_fsync\\\": 0.2964934320189059}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "result_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/.local/share/hepta-research/wsp601614-b49-exact-ray-producer-v94-v1/actual_producer_v1/RESULT.json\",\"sha256\":\"f8e727b332652fddee798ba88e683225e82330f043164961d3e957498948fbc9\",\"size\":2780,\"version\":\"66306:42864201:2780:1797959125561531851:1797959125561531851\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "result_binary_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"chunk_sha256\":\"f8e727b332652fddee798ba88e683225e82330f043164961d3e957498948fbc9\",\"data_base64\":\"ewogICJDUFVfc2Vjb25kc19iZWZvcmVfcmVzdWx0IjogMC4xMjk3MDY3MjIsCiAgImFjY2VwdGVkIjogdHJ1ZSwKICAiY2FjaGVkX2hlYWRfY2FsbHMiOiAyNDcyLAogICJjYW5kaWRhdGVfc2hhMjU2IjogImYwMDMyN2ZlYjY3NzAwZjFlNjIyZWRlYzg2NjlhM2M4M2YyZTYxNDQ3ZjgwMzU4Nzg4MjEyYzA3ZTg5YjY3YmQiLAogICJjb21wbGV0ZWQiOiB0cnVlLAogICJpbmRlcGVuZGVudF9sYXdfb3JfY2FsaWJyYXRpb25fb3JfcHJvZHVjdGlvbl9ORFVfcHJvdmVkIjogZmFsc2UsCiAgImluaGVyaXRhbmNlX3Njb3BlIjogInNhbWUgcHJldmlvdXNseSBmaXhlZDE3NyBvd24tbGF3IHRlYWNoZXIgc3VwcG9ydCwgaW5pdGlhbCBzdGF0ZSwgbWFza3MsIGNvc3RzLCB0ZXJtaW5hbCBwYXlvZmZzOyBubyBuZXcgUE1GIGV2YWx1YXRpb24iLAogICJsZWRnZXIiOiB7CiAgICAiY2FuZGlkYXRlX2NhbGxzX2NvbXBsZXRlZCI6IDEyMzYsCiAgICAiY2FuZGlkYXRlX2NhbGxzX3N0YXJ0ZWQiOiAxMjM2LAogICAgImdyYWRpZW50X29yX29wdGltaXplcl9jYWxscyI6IDAsCiAgICAiaW5wdXRfYnl0ZXNfcmVhZCI6IDIyMzc5OTYsCiAgICAibmV3X2VuY29kZXJfb3JfUE1GX29yX3dvcmxkcyI6IDAsCiAgICAib3V0cHV0X2J5dGVzIjogNDE4MjQxLAogICAgInBhcmFtZXRlcl90cmFuc2FjdGlvbnMiOiAwLAogICAgInBhcmVudF9jYWxsc19jb21wbGV0ZWQiOiAxMjM2LAogICAgInBhcmVudF9jYWxsc19zdGFydGVkIjogMTIzNgogIH0sCiAgIm5ld19BY3Rvcl9mdWxsX3JlcHJlc2VudGF0aW9uX2NhbGxzIjogMCwKICAibm9fcmVzdGFydF9ub19yZXNlbGVjdGlvbiI6IHRydWUsCiAgIm9yaWdpbmFsX2lucHV0c181MzNfbm90X3Jlb3BlbmVkIjogdHJ1ZSwKICAib3JpZ2luYWxfcmFkaXVzX3Bhc3MiOiB0cnVlLAogICJvcmlnaW5hbF9zcXVhcmVkX2VkaXRfbm9ybSI6ICIzNjU4MTgxNDExNzAzMDU2MTI3MTAyMTUwODYzNjkzMjY3NDg5LzIxMjY3NjQ3OTMyNTU4NjUzOTY2NDYwOTEyOTY0NDg1NTEzMjE2IiwKICAicGFyZW50X1E2X2FsbF9ieXRlc19tYXRjaCI6IHRydWUsCiAgInByb2ZpbGVfdW5jaGFuZ2VkIjogdHJ1ZSwKICAicHJvdGVjdGVkMTQ3X2V4YWN0IjogdHJ1ZSwKICAicmVmcyI6IHsKICAgICJjYW5kaWRhdGUiOiB7CiAgICAgICJRNiI6IHsKICAgICAgICAiYnl0ZXMiOiA1OTMyOCwKICAgICAgICAibmFtZSI6ICJjYW5kaWRhdGVfUTYuZjY0bGUiLAogICAgICAgICJzaGEyNTYiOiAiN2U5MzNmOGVjYzQ3YTFmOTI3YjEzZTZlZmQxOThiZjgyNjM0NDc0ODE1YzMxYmUwYTUzNjc1YTMwNDJhY2RmOSIKICAgICAgfSwKICAgICAgImFjdGlvbnMiOiB7CiAgICAgICAgImJ5dGVzIjogMTIzNiwKICAgICAgICAibmFtZSI6ICJjYW5kaWRhdGVfQUNUSU9OUy51OCIsCiAgICAgICAgInNoYTI1NiI6ICI5YjA2MTY2YjhkY2M4Y2RlMDAyNjlmNTBlNmQyN2E4YzRmZTA5Y2YxYzBkNDc4Y2NhNDI0NmRiOTliYWUzNmFlIgogICAgICB9LAogICAgICAicm93cyI6IHsKICAgICAgICAiYnl0ZXMiOiAxNDY1NDEsCiAgICAgICAgIm5hbWUiOiAiY2FuZGlkYXRlX1JPV1MucHJpdmF0ZS5qc29uIiwKICAgICAgICAic2hhMjU2IjogIjNhNTFlZWY0MjJlODY4OWYxNjU5MWRlNDZjMWY1NTJlNjIzODkzMjMxNDY4ZGQyY2ZjNDc0MzgxZGZmY2MwOTIiCiAgICAgIH0KICAgIH0sCiAgICAicGFyZW50IjogewogICAgICAiUTYiOiB7CiAgICAgICAgImJ5dGVzIjogNTkzMjgsCiAgICAgICAgIm5hbWUiOiAicGFyZW50X1E2LmY2NGxlIiwKICAgICAgICAic2hhMjU2IjogIjVkMTAwNzE5MjdiOTA3MjIyNTFlOTY2YWE5ZDAwMTAyYTlkZDFlNmJiOTkwNGQ1OTM2NTZjNWIxNjhjYzQ4NTQiCiAgICAgIH0sCiAgICAgICJhY3Rpb25zIjogewogICAgICAgICJieXRlcyI6IDEyMzYsCiAgICAgICAgIm5hbWUiOiAicGFyZW50X0FDVElPTlMudTgiLAogICAgICAgICJzaGEyNTYiOiAiYjk5ODU3OWZkNmU4MWZhYmIzMGRlYTMwNTY3YmE1OGNjNDY0ZGQ4ZDEyY2Q3YjQ3ODEwNDQ3YjIwYjIwNDA2ZiIKICAgICAgfSwKICAgICAgInJvd3MiOiB7CiAgICAgICAgImJ5dGVzIjogMTQ2NTY5LAogICAgICAgICJuYW1lIjogInBhcmVudF9ST1dTLnByaXZhdGUuanNvbiIsCiAgICAgICAgInNoYTI1NiI6ICJhNzA4ZDg1MWE0N2NlMDcxZDM4NTc2ZTQ5Yzc1ZTc3MjNhNDcwYjNiNzc3YWNiNDBhYTEzNmEyZGU4MDFkZGIzIgogICAgICB9CiAgICB9CiAgfSwKICAicnVudGltZV9oYXNoX2J5dGVzIjogMTM1NDg2MzA0LAogICJydW50aW1lX2hhc2hfcHJlY2hhcmdlIjogMTM1NDg2MzE4LAogICJydW50aW1lX21hcHNfYnl0ZXMiOiAzMDY0NCwKICAic2NoZW1hIjogInJvb3QtYjQ5LWV4YWN0LXJheS1vcmlnaW5hbC1wcm9kdWNlci1yZXN1bHQtdjEiLAogICJzdGF0cyI6IHsKICAgICJjYW5kaWRhdGUiOiB7CiAgICAgICJjYWxscyI6IDEyMzYsCiAgICAgICJmaXhlZF9zY29yZV9taXNtYXRjaGVzIjogW10sCiAgICAgICJtaXNtYXRjaGVzIjogW10KICAgIH0sCiAgICAiY2hhbmdlZF9zdXBwb3J0ZWRfYWN0aW9uc192c19wYXJlbnQiOiAyNCwKICAgICJwYXJlbnQiOiB7CiAgICAgICJjYWxscyI6IDEyMzYsCiAgICAgICJmaXhlZF9zY29yZV9taXNtYXRjaGVzIjogW10sCiAgICAgICJtaXNtYXRjaGVzIjogW10KICAgIH0KICB9LAogICJ0ZWFjaGVyX293bl9sYXdfcGF0aF9pbmhlcml0YW5jZV9jb25kaXRpb25fbWV0IjogdHJ1ZSwKICAid2FsbF9zZWNvbmRzX2JlZm9yZV9yZXN1bHQiOiAwLjI5NDA3NDg4ODEwODI5ODIKfQo=\",\"eof\":true,\"next_offset\":2780,\"offset\":0,\"path\":\"/home/qian-qi/.local/share/hepta-research/wsp601614-b49-exact-ray-producer-v94-v1/actual_producer_v1/RESULT.json\",\"size\":2780,\"version\":\"66306:42864201:2780:1797959125561531851:1797959125561531851\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

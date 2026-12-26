@@ -1,0 +1,187 @@
+{
+  "schema": "hcsn.saved-gn-holdout.adapter-independent-tests.v1",
+  "recorded_at_utc": "2026-12-21 16:42:54 UTC",
+  "status": "passed_after_single_line_repair",
+  "test_command": "python -B -m unittest -v test_qualify_saved",
+  "test_file_sha256": "ed8022ca160a61687b66dfada4abb2b294b895538910c9a7ca01cedda2113244",
+  "only_declared_single_line_fix": true,
+  "repair": {
+    "field": "standalone_through_arm_report_seconds",
+    "original_expression": "common + time.perf_counter() - clock",
+    "repaired_expression": "startup_seconds + time.perf_counter() - started",
+    "original_adapter_sha256": "b1c5cfc8b7530a6afbe6abd4ad1d95ee170ca924c5bc32f6df4eda22dd736f0e",
+    "repaired_adapter_sha256": "f2bf5e4e9773ed5549fe28b05ac9fd3c37122c3860415217de2463f67ab4d66d",
+    "old_adapter_identity_reproduced_by_in_memory_single_line_reversal": true
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "source_manifest": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/PROTOCOL.json",
+      "bytes": 1566,
+      "sha256": "8b655d3d533bc6f128c6776ab99a1c5a7ecafa25b3077dd9da8b34fdb229e35e"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/qvi_dynamic.py",
+      "bytes": 14850,
+      "sha256": "3c1a1508e3208f8674158e578ee50d86975548ea8abeea117daf9a1ab84cd463"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/test_qvi_dynamic.py",
+      "bytes": 11289,
+      "sha256": "5337b1b7d67ed917441e9f6a6cc1323718460775f749a07aef198647701270f5"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/run_training.py",
+      "bytes": 13608,
+      "sha256": "a2f17d3c49a2a66caca407f0f1e5efcec08aed87454e96de5343cf1d0ac1c2d4"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "bytes": 10717,
+      "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "bytes": 13557,
+      "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "bytes": 9004,
+      "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/PROTOCOL.json",
+      "bytes": 3879,
+      "sha256": "bcce3383b935d27b85b0939a3dd8f6cd8783a85b8691d4ac9969eb5ce5918b67"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/latent_fit.py",
+      "bytes": 14153,
+      "sha256": "a3c061b5fe03918074d339fb48755acc70be706e0d67247343fb35800333df61"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/run_forecast.py",
+      "bytes": 13801,
+      "sha256": "887b153eaa3e3db530b9b7b11ee37e635528130e6bca128240f29a2fc144cbe8"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/block_jacobian.py",
+      "bytes": 9417,
+      "sha256": "9f339d0168dff96f9aef79d2e62a1ec4912aef40eca91434d9d37b9082a19f6c"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/fit_gn.py",
+      "bytes": 15699,
+      "sha256": "c14d8b106c353bdf2f34c1403953a88f9dc52a12b22e560cfa3f06b78638c688"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/qualify_saved.py",
+      "bytes": 10128,
+      "sha256": "f2bf5e4e9773ed5549fe28b05ac9fd3c37122c3860415217de2463f67ab4d66d"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/HOLDOUT_PROTOCOL.json",
+      "bytes": 2855,
+      "sha256": "7f9f8a688aae20b8260d627b8b0b469a0eeba7afe6db0e0ff9d40f983037126b"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/HOLDOUT_INTENT.json",
+      "bytes": 3173,
+      "sha256": "e2aa2c40ad80d8835273820ade86480b7289a965ed1ada90643f1e422106afb4"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/test_qualify_saved.py",
+      "bytes": 24249,
+      "sha256": "ed8022ca160a61687b66dfada4abb2b294b895538910c9a7ca01cedda2113244"
+    }
+  ],
+  "runs": [
+    {
+      "phase": "original_draft",
+      "adapter_sha256": "b1c5cfc8b7530a6afbe6abd4ad1d95ee170ca924c5bc32f6df4eda22dd736f0e",
+      "test_file_sha256": "ed8022ca160a61687b66dfada4abb2b294b895538910c9a7ca01cedda2113244",
+      "tests_run": 8,
+      "passed": 7,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "unittest_elapsed_seconds": 0.189,
+      "status": "failed",
+      "metrics": {
+        "actual_qualification_fits": 0,
+        "experimental_rng_calls": 0,
+        "fit_core_calls": 0,
+        "future_label_perturbation_preserved_three_selections": true,
+        "pre_fit_rejection_cases": 17,
+        "real_template": {
+          "qvi_calls": 3,
+          "reference_restored": true,
+          "root_iterations": 158
+        },
+        "standalone_clock": {
+          "expected_seconds": 7.125,
+          "reported_seconds": 0.125
+        },
+        "success_spy_dimensions": [
+          65,
+          20,
+          20
+        ]
+      },
+      "captured_output": "test_admission_rejects_bad_bytes_arrays_and_cases_before_setup_or_fit (test_qualify_saved.QualifySavedTests.test_admission_rejects_bad_bytes_arrays_and_cases_before_setup_or_fit) ... ok\ntest_existing_observation_evidence_is_never_overwritten (test_qualify_saved.QualifySavedTests.test_existing_observation_evidence_is_never_overwritten) ... ok\ntest_future_labels_do_not_change_any_selected_vector (test_qualify_saved.QualifySavedTests.test_future_labels_do_not_change_any_selected_vector) ... ok\ntest_partial_forecast_and_detail_persistence_failures_keep_prior_work (test_qualify_saved.QualifySavedTests.test_partial_forecast_and_detail_persistence_failures_keep_prior_work) ... ok\ntest_real_template_counts_restore_and_successful_prefix_only_workflow (test_qualify_saved.QualifySavedTests.test_real_template_counts_restore_and_successful_prefix_only_workflow) ... ok\ntest_recorded_fit_and_each_calibration_rejection_preserve_known_counts (test_qualify_saved.QualifySavedTests.test_recorded_fit_and_each_calibration_rejection_preserve_known_counts) ... ok\ntest_setup_failure_and_failure_record_error_restore_the_original_callable (test_qualify_saved.QualifySavedTests.test_setup_failure_and_failure_record_error_restore_the_original_callable) ... ok\ntest_standalone_time_includes_work_between_common_and_arm_clocks (test_qualify_saved.QualifySavedTests.test_standalone_time_includes_work_between_common_and_arm_clocks) ... FAIL\n\n======================================================================\nFAIL: test_standalone_time_includes_work_between_common_and_arm_clocks (test_qualify_saved.QualifySavedTests.test_standalone_time_includes_work_between_common_and_arm_clocks)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/f4360fd243d5/hcsn-repo/research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/test_qualify_saved.py\", line 393, in test_standalone_time_includes_work_between_common_and_arm_clocks\n    self.assertEqual(actual, expected)\nAssertionError: 0.125 != 7.125\n\n----------------------------------------------------------------------\nRan 8 tests in 0.189s\n\nFAILED (failures=1)\nHOLDOUT_ADAPTER_SYNTHETIC_METRICS {\"actual_qualification_fits\": 0, \"experimental_rng_calls\": 0, \"fit_core_calls\": 0, \"future_label_perturbation_preserved_three_selections\": true, \"pre_fit_rejection_cases\": 17, \"real_template\": {\"qvi_calls\": 3, \"reference_restored\": true, \"root_iterations\": 158}, \"standalone_clock\": {\"expected_seconds\": 7.125, \"reported_seconds\": 0.125}, \"success_spy_dimensions\": [65, 20, 20]}\n"
+    },
+    {
+      "phase": "single_line_repair",
+      "adapter_sha256": "f2bf5e4e9773ed5549fe28b05ac9fd3c37122c3860415217de2463f67ab4d66d",
+      "test_file_sha256": "ed8022ca160a61687b66dfada4abb2b294b895538910c9a7ca01cedda2113244",
+      "tests_run": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "unittest_elapsed_seconds": 0.13,
+      "status": "passed",
+      "metrics": {
+        "actual_qualification_fits": 0,
+        "experimental_rng_calls": 0,
+        "fit_core_calls": 0,
+        "future_label_perturbation_preserved_three_selections": true,
+        "pre_fit_rejection_cases": 17,
+        "real_template": {
+          "qvi_calls": 3,
+          "reference_restored": true,
+          "root_iterations": 158
+        },
+        "standalone_clock": {
+          "expected_seconds": 7.125,
+          "reported_seconds": 7.125
+        },
+        "success_spy_dimensions": [
+          65,
+          20,
+          20
+        ]
+      },
+      "captured_output": "test_admission_rejects_bad_bytes_arrays_and_cases_before_setup_or_fit (test_qualify_saved.QualifySavedTests.test_admission_rejects_bad_bytes_arrays_and_cases_before_setup_or_fit) ... ok\ntest_existing_observation_evidence_is_never_overwritten (test_qualify_saved.QualifySavedTests.test_existing_observation_evidence_is_never_overwritten) ... ok\ntest_future_labels_do_not_change_any_selected_vector (test_qualify_saved.QualifySavedTests.test_future_labels_do_not_change_any_selected_vector) ... ok\ntest_partial_forecast_and_detail_persistence_failures_keep_prior_work (test_qualify_saved.QualifySavedTests.test_partial_forecast_and_detail_persistence_failures_keep_prior_work) ... ok\ntest_real_template_counts_restore_and_successful_prefix_only_workflow (test_qualify_saved.QualifySavedTests.test_real_template_counts_restore_and_successful_prefix_only_workflow) ... ok\ntest_recorded_fit_and_each_calibration_rejection_preserve_known_counts (test_qualify_saved.QualifySavedTests.test_recorded_fit_and_each_calibration_rejection_preserve_known_counts) ... ok\ntest_setup_failure_and_failure_record_error_restore_the_original_callable (test_qualify_saved.QualifySavedTests.test_setup_failure_and_failure_record_error_restore_the_original_callable) ... ok\ntest_standalone_time_includes_work_between_common_and_arm_clocks (test_qualify_saved.QualifySavedTests.test_standalone_time_includes_work_between_common_and_arm_clocks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.130s\n\nOK\nHOLDOUT_ADAPTER_SYNTHETIC_METRICS {\"actual_qualification_fits\": 0, \"experimental_rng_calls\": 0, \"fit_core_calls\": 0, \"future_label_perturbation_preserved_three_selections\": true, \"pre_fit_rejection_cases\": 17, \"real_template\": {\"qvi_calls\": 3, \"reference_restored\": true, \"root_iterations\": 158}, \"standalone_clock\": {\"expected_seconds\": 7.125, \"reported_seconds\": 7.125}, \"success_spy_dimensions\": [65, 20, 20]}\n"
+    }
+  ],
+  "scope": [
+    "No actual qualification fits, optimizer calls, or experimental RNG.",
+    "Fitting and prediction are explicitly marked synthetic spies; production prefix filtering, persistence and forecast orchestration execute.",
+    "Template construction uses the real reference boundary and independently records three solves and 158 root iterations.",
+    "Input fixtures use unit identifier 45125 and shortened horizons; no declared qualification data are generated or read.",
+    "Source/provider/case joins and publication authorization remain external wrapper responsibilities.",
+    "No new directory task or paired-driver change is included."
+  ]
+}

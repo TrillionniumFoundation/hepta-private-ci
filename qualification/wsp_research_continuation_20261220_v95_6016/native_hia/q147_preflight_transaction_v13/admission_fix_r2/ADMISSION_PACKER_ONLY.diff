@@ -1,0 +1,11 @@
+--- retained_failed_v13/admit_preflight_code_v13.py
++++ revision02/admit_preflight_code_v13.py
+@@ -121,7 +121,7 @@
+         "max_candidates": 1, "max_memory_bytes": "536870912", "max_model_tokens": 0,
+         "max_native_wall_ms": 1000, "max_total_wall_ms": 10000},
+         "fixed separate normal code-admission budget")
+-    image = layout.pack_original_center_image(bytes(4324 * 8), bytes(4324 * 8), bytes(147 * 8))
++    image = layout.pack_fixture_image(bytes(4324 * 8), bytes(4324 * 8), bytes(147 * 8))
+     certificate = struct.pack("<14Q", layout.CERT_MAGIC, 1, 0, 4324, 4177, 147, 147,
+                               66, 2148, 4224, 0, (1 << 64) - 1, 0, 0) + bytes(66 * 8)
+     need(len(image) == 70424 and len(certificate) == 640, "fixed synthetic admission extents")

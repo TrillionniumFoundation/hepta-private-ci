@@ -1,0 +1,57 @@
+hia-asm.v1 hepta.hia.program.v8 symmetric_location
+exports(symmetric_location)
+fn symmetric_location(low:u64,high:u64,stable:u64,switched:u64,radius:u64) -> (u64) effects(trap) entry(entry)
+block entry(low:u64,high:u64,stable:u64,switched:u64,radius:u64)
+  one:u64 = const() {"value":1}
+  cap:u64 = const() {"value":4194304}
+  a:bool = compare.ge(radius,one)
+  b:bool = compare.le(radius,cap)
+  c:bool = compare.le(low,high)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok bounds(low,high,stable,switched,radius) invalid()
+block bounds(l:u64,h:u64,n:u64,k:u64,r:u64)
+  two:u64 = const() {"value":2}
+  single:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  top:u64 = int.mul.checked(r,two)
+  max:u64 = int.add.checked(top,single)
+  inside:bool = compare.le(h,top)
+  small:bool = compare.le(k,max)
+  safehigh:u64 = select(inside,h,top)
+  safelow:u64 = select(inside,l,top)
+  width:u64 = int.sub.checked(safehigh,safelow)
+  mass:u64 = int.add.checked(width,single)
+  matches:bool = compare.eq(mass,n)
+  empty:bool = compare.eq(n,zero)
+  none:bool = compare.eq(h,zero)
+  possible:bool = compare.gt(k,zero)
+  nop:bool = bool.and(empty,none)
+  no:bool = bool.and(nop,possible)
+  actual:bool = bool.or(no,matches)
+  room:bool = bool.and(inside,small)
+  keep:bool = bool.and(room,actual)
+  branch keep solve(l,h,n,k,r,top) invalid()
+block solve(left:u64,right:u64,m:u64,cases:u64,mid:u64,span:u64)
+  pair:u64 = const() {"value":2}
+  first:u64 = const() {"value":1}
+  sum:u64 = int.add.checked(left,right)
+  up:bool = compare.ge(sum,span)
+  large:u64 = select(up,sum,span)
+  little:u64 = select(up,span,sum)
+  separation:u64 = int.sub.checked(large,little)
+  numerator:u64 = int.mul.checked(separation,m)
+  extra:u64 = int.mul.checked(pair,cases)
+  total:u64 = int.add.checked(m,extra)
+  den:u64 = int.mul.checked(pair,total)
+  half:u64 = int.sub.checked(total,first)
+  plus:u64 = int.add.checked(numerator,half)
+  d:u64 = int.div.checked(plus,den)
+  above:u64 = int.add.checked(mid,d)
+  below:u64 = int.sub.checked(mid,d)
+  result:u64 = select(up,above,below)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":8388609}
+  ret(error)
+end

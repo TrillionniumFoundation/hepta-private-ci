@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.learn.a1.execution-go.v1",
+  "status": "GO",
+  "source_manifest_sha256": "6a9eb20354cf2094f3e80d7e2a6d3fb7fc40eecee01cac1213a911af8f692101",
+  "permitted_phases": [
+    "build_hia",
+    "build_reader",
+    "qualify"
+  ],
+  "reader_base_commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+  "public_data_reads": 0,
+  "training_runs": 0,
+  "expected_native_calls": 106,
+  "expected_reader_forwards": 52,
+  "first_failure_stops": true,
+  "automatic_retry": false,
+  "execution_conditions": [
+    "Record actual HeptaRuntime Colab/Kaggle availability first; prefer available suitable cloud, otherwise record reason and use ROG Linux x86_64",
+    "Record Python, linker and actual Rust/Cargo1.96 identities and extra override key names; refuse unreviewed overrides",
+    "Exact frozen compiler export and B3 recovery receipt; no changed dependencies",
+    "Separate clean797 worktree; no R1 Pocket shared-target collision",
+    "FourGiB maximum Reader build, one Cargo job; original 1200s build timeout retained",
+    "Only after both successful original build receipts may the single frozen qualification run",
+    "Retained checker performs no new native or Reader execution",
+    "No test/scientific invocation after subsequent format/fix starts"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "0": {
+    "command": [
+      "git",
+      "-C",
+      "/home/alex/hepta-cell-audit-aaa23-canary-v1/source",
+      "checkout",
+      "--detach",
+      "020701128df50632221f2c81f5c5ea9ece806256"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "HEAD is now at 020701128d fix(plasticity): reconcile cumulative canary regressions before promotion\n"
+  },
+  "1": {
+    "command": [
+      "git",
+      "-C",
+      "/home/alex/hepta-cell-audit-aaa23-canary-v1/source",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "020701128df50632221f2c81f5c5ea9ece806256\n",
+    "stderr": ""
+  },
+  "2": {
+    "command": [
+      "git",
+      "-C",
+      "/home/alex/hepta-cell-audit-aaa23-canary-v1/source",
+      "status",
+      "--porcelain"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "3": {
+    "command": [
+      "rustfmt",
+      "+1.96.0",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\n",
+    "stderr": ""
+  },
+  "source_commit": "020701128df50632221f2c81f5c5ea9ece806256",
+  "started_unix": 1797902374.9422078,
+  "completed_unix": 1797902439.6644452
+}

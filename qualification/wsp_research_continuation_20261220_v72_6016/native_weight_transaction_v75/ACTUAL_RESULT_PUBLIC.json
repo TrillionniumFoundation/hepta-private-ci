@@ -1,0 +1,63 @@
+{
+  "actual_parameter_call_counts": {
+    "rea_inspect_model": 1,
+    "weight_artifact_patch": 1,
+    "weight_artifact_restore": 1
+  },
+  "baseline_sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+  "changed_bytes": 4083,
+  "client_active_CAS": false,
+  "client_cpu_seconds": 0.351062172,
+  "client_time_is_not_total_native_CPU_cost": true,
+  "client_wall_seconds": 1.154151225,
+  "complete_candidate_elements": 3072,
+  "complete_native_inverse_byte_equality": true,
+  "configuration_modified": false,
+  "dtype": "F32",
+  "force_signals_sent": false,
+  "full3072_transaction_performed": false,
+  "full_candidate_evidence_reused_as_subset_quality": false,
+  "hia_evaluate_calls": 0,
+  "manifest_sha256": {
+    "patch": "f65b7178c30e800b773943c8ad6fd8ddc234575fc43685692948562329a6c713",
+    "restore": "49c82bb5bbdf3625cd5555b7db5d9d704e416e1b2d43ab331e13af26ba3d2784"
+  },
+  "model_forward_calls": 0,
+  "native_restored_sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+  "native_store_actual_files_read_back": 4,
+  "operator_exit_code": 0,
+  "partial_candidate_sha256": "fb817d3cf2bcc1d52200d55a382cc99750078933dde6f676faaebd5cd02f321d",
+  "production_owner_commit": false,
+  "qualification_scope": "one normal immutable artifact patch and verified inverse; no cancellation/crash/timeout qualification",
+  "quality_qualified": false,
+  "reasons": [
+    "UNQUALIFIED_PARTIAL_EDIT",
+    "NO_SCIENTIFIC_EVALUATION",
+    "NO_NDU_OR_PRODUCTION_QUALIFICATION"
+  ],
+  "runtime_exit_code": 0,
+  "runtime_source_commit_attested": false,
+  "schema": "hepta-native-subset1024-public-actual-v1",
+  "selected_elements": 1024,
+  "selected_file_byte_range": [
+    936,
+    5032
+  ],
+  "server_enforced_quality_gate": false,
+  "source_bytes": 16364,
+  "source_files_unchanged": true,
+  "source_pins": {
+    "actual_RPC_transcript": "87ba30a62b973a72a0ed33c37a332c56bf0027e8584cbcf059f9ab18d4225875",
+    "actual_result": "b348904260c7894857568dcf1803d92b441cbc925d1b7a94f5e08a32f6eeedcf",
+    "protocol": "2408a89fa88298e10b986adbfb9e660c07ae2959174959d91041c9054cb31515",
+    "runner": "f751285bdb72d369d53727a5f99bff851019bd7d4aec378fd12de9cad1c2da28",
+    "tool_contracts": "6dc7f59382fcfeb7ff4a18ef76e790bb178fc405620bdf76e96aab4320a469f8"
+  },
+  "status": "COMPLETED_REJECTED_PARTIAL_AND_NATIVE_RESTORED",
+  "tensor": "model.scorer.1.A",
+  "tensor_shape": [
+    4,
+    768
+  ],
+  "training_steps": 0
+}

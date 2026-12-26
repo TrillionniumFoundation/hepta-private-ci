@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.pft.preservation-cache-inventory.v1",
+  "scope": "Manifest/source-schema inspection only; no cache arrays or final-panel observations loaded; no model or quality run started.",
+  "note_before_sha256": "aff33e3bb0dc44b2893e17bc8f0b5d0fcec1d880543d9554dcdcb9ef6d5ac19b",
+  "note_after_sha256": "b245df039fcd8a4d615c6aae247e82c5c8e835692590ece580ac5e5d3d14a5a5",
+  "source_commit": "8f3bc8e91cbf060066c1d8f1e0f040e941f5f27d",
+  "original_writer": {
+    "git_blob": "dcbcc1ba4267fb1803c57b5dadb6fb0b2a4d6324",
+    "sha256": "4383e085391587ce082fd6836aff9de31e9b168303286d9bcf6734e638c90b32",
+    "actual_fetched_blob_and_sha256_recomputed": true
+  },
+  "source_metadata_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8f3bc8e91cbf060066c1d8f1e0f040e941f5f27d/research/pft_boundary_solver_20261214/continuation_20261217/fresh_model/partial_fit/feature_complete.json",
+  "input_manifest_sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+  "prefit_no_final_test_loaded": true,
+  "files": [
+    {
+      "logical_name": "TRAINING_OBSERVATIONS.npz",
+      "historical_sha256": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4",
+      "roles": [
+        "adaptation_train",
+        "protection_train"
+      ],
+      "source_declared_fields": [
+        "hidden",
+        "class_logits",
+        "rest_logsumexp",
+        "maximum_logits",
+        "own_logits",
+        "parent_nll",
+        "parent_gradient",
+        "protected_hidden",
+        "classes",
+        "labels"
+      ],
+      "adaptation_rows": 2048,
+      "protection_rows": 256,
+      "hidden_columns": 128,
+      "writable_classes": 846,
+      "full_vocabulary": 50304,
+      "protection_full_logits_present_in_source_schema": false,
+      "protection_margins_present_in_source_schema": false,
+      "latest_retained_successful_read": "Prior independent cached FP32 diagnostic, bound to this exact SHA; not rerun in this review."
+    },
+    {
+      "logical_name": "CALIBRATION_OBSERVATIONS.npz",
+      "historical_sha256": "4fcb56b23ea5ba5f3e489ec245e013d8f7327f64338b92412e6567e18debd5b1",
+      "roles": [
+        "adaptation_calibration",
+        "protection_calibration"
+      ],
+      "source_declared_fields": [
+        "adaptation_hidden",
+        "adaptation_logits",
+        "protection_hidden",
+        "protection_logits"
+      ],
+      "adaptation_rows": 512,
+      "protection_rows": 128,
+      "hidden_columns": 128,
+      "full_vocabulary": 50304,
+      "parent_full_logits_present_in_source_schema": true,
+      "stored_margin_field": false,
+      "margins_derivable_after_authorized_verified_cache_read": true,
+      "prior_selection_exposure": true,
+      "fresh_holdout": false
+    }
+  ],
+  "fresh_metadata_attempts": [
+    {
+      "operation": "fit_directory_inventory",
+      "result": "original SSH deadline expired",
+      "automatic_retry": false
+    },
+    {
+      "operation": "training_cache_file_info",
+      "result": "original SSH deadline expired",
+      "automatic_retry": false
+    },
+    {
+      "operation": "calibration_cache_file_info",
+      "result": "original SSH deadline expired",
+      "automatic_retry": false
+    }
+  ],
+  "current_remote_file_availability": "not re-established by this review",
+  "original_final_panel_read": false,
+  "original_jobs_replayed": false,
+  "new_model_evaluation_started": false,
+  "scientific_arrays_loaded": false,
+  "constraints_or_models_executed": false
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "hcsn.coupled.local-n512-execution-start.v2",
+  "manifest_sha256": "104ebd31161bd568d1476e3130a1f9c17b0c145205b0592a3203dc9f15f9a591",
+  "publication_commit": "198e90eb927c2689d1687b11d522a92af0dddf3c",
+  "started_at_utc": "2026-12-19T07:20:48.848375+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "machine": "x86_64",
+    "python_executable_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "openblas_libraries": [
+      {
+        "name": "libscipy_openblas64_-fdde5778.so",
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12",
+        "getter": "scipy_openblas_get_num_threads64_",
+        "num_threads": 1
+      },
+      {
+        "name": "libscipy_openblas-6cdc3b4a.so",
+        "sha256": "8fb864c29cac4b25f6e2c139491ea96f2724dde42d51394f84e9c4a622e34790",
+        "getter": "scipy_openblas_get_num_threads",
+        "num_threads": 1
+      }
+    ],
+    "process_threads_after_full_import": 1,
+    "scope": "Full frozen numerical imports; native read-only get_num_threads observations.",
+    "cpu_affinity": [
+      0
+    ],
+    "address_space_limit_bytes": [
+      1073741824,
+      1073741824
+    ],
+    "observed_max_rss_bytes": 89907200
+  },
+  "new_grids": [
+    512
+  ],
+  "prior_grids_reexecuted": 0,
+  "prior_run_status": "timed_out",
+  "remote_unknown_history": {
+    "official_retirement_state": "retired_unobserved",
+    "future_original_launch_fenced": true,
+    "retirement_publication_confirmed": true,
+    "historical_execution_outcome": "unknown",
+    "business_effects_reverted": false,
+    "current_process_quiescence_verified": false,
+    "original_request_must_not_be_replayed": true,
+    "public_receipt_git_blob_sha": "908b3d8f77480caae56f91129ba7901b16063a65",
+    "fence_sha256": "b81ad3234043556bfe189375abb6e99af1d1bf031d3f0556ee0ba353b1c3c0df"
+  },
+  "original_offline_npz_available": false
+}

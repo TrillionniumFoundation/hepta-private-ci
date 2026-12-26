@@ -1,0 +1,178 @@
+{
+  "created_at": "2026-12-10T11:18:28.570363+00:00",
+  "updated_at": "2026-12-10T11:26:12.652584+00:00",
+  "digest": "32d6f53f67e50fc435f41ab3484d95c15c5ff69009f8015c6142e669e9fd8a79",
+  "state": "COLLECTED",
+  "request_id": "hepta-route-service-cpu-4379-20261210-v1",
+  "provider_request_id": "hc-6331bb82e481da813695c091f05dfa4e442d5286",
+  "provider": "kaggle",
+  "execution_configuration": {
+    "network": "disabled",
+    "visibility": "private_notebook"
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "COMPLETE"
+  },
+  "events": [
+    {
+      "at": "2026-12-10T11:18:28.570370+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-10T11:18:40.225038+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-10T11:18:43.183881+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-10T11:18:57.487767+00:00",
+      "event": "effect_response_received",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-10T11:19:10.579866+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:21:10.775397+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:24:01.077655+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:24:39.143969+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:24:56.339545+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:26:12.649012+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-10T11:26:12.652589+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "execution_source": {
+    "manifest_name": "hepta-execution-manifest.json",
+    "original_sha256": "cdbbcd8173e8ecede8f581edd9f5369ea5ea8d86155305d9c646d0fed18c60ab",
+    "protocol": "kaggle-execution-manifest-v1",
+    "sha256": "82dddc20dfdfa12c5aba880bb86996e9309f11feda4aca3617edacec8c011b5c"
+  },
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "qwen_route_service.tar.xz"
+    ],
+    "kaggle_internet": false,
+    "kaggle_model_sources": [
+      "qwen-lm/qwen-3/transformers/0.6b/1"
+    ],
+    "kaggle_private": true,
+    "requested_provider": "kaggle",
+    "source_sha256": "cdbbcd8173e8ecede8f581edd9f5369ea5ea8d86155305d9c646d0fed18c60ab",
+    "timeout": 600
+  },
+  "outputs": {
+    "files": [
+      {
+        "bytes": 237,
+        "name": "hepta-execution-manifest.json",
+        "sha256": "8e6c419d384d9582d463e268a997c28e5a98897bba3608fd1bcf33a3607bc70b"
+      },
+      {
+        "bytes": 654784,
+        "name": "qwen_route_service.tar.xz",
+        "sha256": "e463f70e8db892390f0883de5c2e4c7a741d3e4b9123ed04a60efffaa80fb227"
+      }
+    ],
+    "logs": {
+      "stdout": {
+        "bytes": 7394,
+        "complete": true,
+        "provider_snapshot_sha256": "c32bf0142232c1183524449cd031330e52d9ed1233cf0a554649a663f179cb90",
+        "redacted": false,
+        "sha256": "c32bf0142232c1183524449cd031330e52d9ed1233cf0a554649a663f179cb90"
+      }
+    },
+    "missing_expected_artifacts": []
+  },
+  "receipts": {
+    "observation": {
+      "event_count": 10,
+      "identity_verified": true,
+      "input_digest": "7955003a526c171ac984f130dac7c362265287dbc508f0e962f613332ff975b8",
+      "kernel_id": 151004978,
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "COMPLETE",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-6331bb82e481da813695c091f05dfa4e442d5286",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-10T11:24:56.298386+00:00"
+    },
+    "submit": {
+      "event_count": 5,
+      "identity_verified": false,
+      "input_digest": "7955003a526c171ac984f130dac7c362265287dbc508f0e962f613332ff975b8",
+      "kernel_id": 151004978,
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "UNKNOWN",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-6331bb82e481da813695c091f05dfa4e442d5286",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-10T11:18:57.435486+00:00"
+    }
+  },
+  "processes": [
+    {
+      "stage": "plan",
+      "job_id": "1a25facc144-10ced-342b",
+      "exit_code": 0,
+      "router_state": "PLANNED",
+      "stdout_sha256": "1841e8d1ecbbba1fccee74276f073912e21006a21d1ee6bab5544b13561274ef",
+      "raw_sha256": "9f4904778c762b1312f1819bad228c004ef9cd009828c0e51462006fb8010521",
+      "request_id": "hepta-route-service-cpu-4379-20261210-v1",
+      "request_digest": "32d6f53f67e50fc435f41ab3484d95c15c5ff69009f8015c6142e669e9fd8a79",
+      "provider_request_id": "hc-6331bb82e481da813695c091f05dfa4e442d5286"
+    },
+    {
+      "stage": "execute",
+      "job_id": "1a25fad3bea-10ced-3436",
+      "exit_code": 0,
+      "router_state": "RUNNING",
+      "stdout_sha256": "682c37eb68464575e2d951e3cbf2beaf3f55763c23fd967d97fd5a1f8b7158c5",
+      "raw_sha256": "8224d5016968ab2c58f839167d5b079bc76c6fc2a657bdf6ef75edee0d451e9f",
+      "request_id": "hepta-route-service-cpu-4379-20261210-v1",
+      "request_digest": "32d6f53f67e50fc435f41ab3484d95c15c5ff69009f8015c6142e669e9fd8a79",
+      "provider_request_id": "hc-6331bb82e481da813695c091f05dfa4e442d5286"
+    },
+    {
+      "stage": "collect",
+      "job_id": "1a25fb2d7a6-10ced-34dd",
+      "exit_code": 0,
+      "router_state": "COLLECTED",
+      "stdout_sha256": "236420325edd6ca46bd163cc366d41a083b5bb58a5df7da49a9ff1ce0e82cf58",
+      "raw_sha256": "25d9e3d727ebda057440058107f5f705b4a85b6f72d7cff7aedb773bb1ce3230",
+      "request_id": "hepta-route-service-cpu-4379-20261210-v1",
+      "request_digest": "32d6f53f67e50fc435f41ab3484d95c15c5ff69009f8015c6142e669e9fd8a79",
+      "provider_request_id": "hc-6331bb82e481da813695c091f05dfa4e442d5286"
+    }
+  ],
+  "derived_excerpt": true,
+  "issuer_signature": null
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "pft.scalar_stochastic_terminal.pre_execution_sources.v1",
+  "parameters": {
+    "a": 1,
+    "T": 1,
+    "sigma": 1,
+    "kappas": [
+      1,
+      4,
+      16,
+      256,
+      4096,
+      65536
+    ]
+  },
+  "files": {
+    "STOCHASTIC_TERMINAL_CONSTRAINT_ZH.md": {
+      "bytes": 6329,
+      "sha256": "2f1f2bdea1a2155f2693ad984ee21c231a9d5f0a8f8cbf95cfe0983ba359f617",
+      "lines": 144
+    },
+    "check_stochastic_terminal_constraint.py": {
+      "bytes": 3808,
+      "sha256": "096ebaf27faaf873e4950c71ae0dcdb37368384b12b74f4fab205ea1ea3b92fd",
+      "lines": 78
+    }
+  },
+  "planned_execution": "single standard-library closed-form evaluation; no simulation/model/remote run",
+  "formula_identity_tolerance": "5e-14 * max(1, abs(value_at_zero))",
+  "result_not_yet_executed": true
+}

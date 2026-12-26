@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_draw
+fn draw(rank:u32,a:u32,b:u32,c:u32,d:u32) -> (u32) effects() entry(entry)
+block entry(rank:u32,a:u32,b:u32,c:u32,d:u32)
+  zero:u32 = const() {"value":0}
+  one:u32 = const() {"value":1}
+  two:u32 = const() {"value":2}
+  three:u32 = const() {"value":3}
+  four:u32 = const() {"value":4}
+  reject:u32 = const() {"value":5}
+  total:u32 = const() {"value":1073741824}
+  t0:bool = compare.lt(rank,a)
+  t1:bool = compare.lt(rank,b)
+  t2:bool = compare.lt(rank,c)
+  t3:bool = compare.lt(rank,d)
+  p3:u32 = select(t3,three,four)
+  p2:u32 = select(t2,two,p3)
+  p1:u32 = select(t1,one,p2)
+  p0:u32 = select(t0,zero,p1)
+  bad_ab:bool = compare.gt(a,b)
+  bad_bc:bool = compare.gt(b,c)
+  bad_cd:bool = compare.gt(c,d)
+  bad_d:bool = compare.gt(d,total)
+  ok:bool = compare.lt(rank,total)
+  s1:u32 = select(bad_ab,reject,p0)
+  s2:u32 = select(bad_bc,reject,s1)
+  s3:u32 = select(bad_cd,reject,s2)
+  s4:u32 = select(bad_d,reject,s3)
+  result:u32 = select(ok,s4,reject)
+  ret(result)
+end

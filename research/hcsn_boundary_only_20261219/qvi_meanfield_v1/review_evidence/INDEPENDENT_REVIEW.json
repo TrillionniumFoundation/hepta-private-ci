@@ -1,0 +1,2804 @@
+{
+  "schema": "hcsn.true-qvi-meanfield.independent-review.v1",
+  "source_commit": "33f2b4e4fd60d743b1edbbc80e9ffa00056f7f1b",
+  "reviewer_source_sha256": "a66516eb098c9054328296069962a67bcae63cbb6cdb7fc0495045add4f13710",
+  "integrity_passed": true,
+  "checks_passed": 476,
+  "checks_total": 476,
+  "all_scientific_gates_passed": false,
+  "cases": [
+    {
+      "case": "mixed_drift_pair",
+      "completed": false,
+      "scientific_passed": false
+    },
+    {
+      "case": "positive_drift_single",
+      "completed": true,
+      "scientific_passed": true,
+      "gates": {
+        "fixed_flux_accuracy": true,
+        "fixed_flux_refines": true,
+        "fixed_mass": true,
+        "dynamic_mass": true,
+        "dynamic_flux_difference": true,
+        "dynamic_flux_refines": true,
+        "flux_jacobian_difference": true,
+        "flux_jacobian_refines": true,
+        "quadrature_state": true,
+        "quadrature_gradient": true,
+        "directional_gradient": true,
+        "probability_and_gap_domain": true
+      },
+      "fixed_errors": [
+        {
+          "intervals": 16,
+          "maximum_flux_error": 0.000503442652859204,
+          "maximum_mass_residual": 0.0003806792854323948
+        },
+        {
+          "intervals": 32,
+          "maximum_flux_error": 0.0002086286366893425,
+          "maximum_mass_residual": 0.00011068015989001978
+        },
+        {
+          "intervals": 64,
+          "maximum_flux_error": 5.31710668835797e-05,
+          "maximum_mass_residual": 2.8106617648182564e-05
+        }
+      ],
+      "refinement": [
+        {
+          "flux": 0.0003825030758130288,
+          "velocity": 1.1270147637753442e-05,
+          "boundaries": 4.478188246559434e-06,
+          "moments": 0.0006020553165957399,
+          "flux_jacobian": 2.9146742886086707e-05,
+          "velocity_jacobian": 4.6243060500342215e-05,
+          "boundary_jacobian": 3.177626989966497e-06,
+          "moment_jacobian": 2.479448918493027e-05
+        },
+        {
+          "flux": 0.00015428343548366807,
+          "velocity": 3.4571224311781557e-06,
+          "boundaries": 1.186676894304739e-06,
+          "moments": 0.00018038292113953247,
+          "flux_jacobian": 1.195507836092291e-05,
+          "velocity_jacobian": 1.3309070530841127e-05,
+          "boundary_jacobian": 8.732537303602662e-07,
+          "moment_jacobian": 7.496016914422185e-06
+        }
+      ],
+      "quadrature": {
+        "flux": 3.0059288391726113e-13,
+        "velocity": 4.1772141301521515e-15,
+        "boundaries": 2.220446049250313e-16,
+        "moments": 1.5654144647214707e-14,
+        "flux_jacobian": 3.1624008967057193e-14,
+        "velocity_jacobian": 1.2420620087993939e-15,
+        "boundary_jacobian": 6.418476861114186e-17,
+        "moment_jacobian": 8.335346302068558e-16
+      },
+      "finite_difference_errors": {
+        "flux": 2.9136189036525068e-09,
+        "velocity": 4.812900295317335e-12,
+        "boundaries": 5.130551040434528e-12,
+        "moments": 1.9548436183864943e-10
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "source:research/hcsn_boundary_only_20261219/qvi_meanfield_v1/meanfield.py",
+      "passed": true
+    },
+    {
+      "name": "source:research/hcsn_boundary_only_20261219/qvi_meanfield_v1/develop.py",
+      "passed": true
+    },
+    {
+      "name": "source:research/hcsn_boundary_only_20261219/qvi_meanfield_v1/QUALIFICATION_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "source:research/hcsn_boundary_only_20261219/qvi_meanfield_v1/run_qualification.py",
+      "passed": true
+    },
+    {
+      "name": "source:research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "passed": true
+    },
+    {
+      "name": "source:research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "passed": true
+    },
+    {
+      "name": "source:research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "passed": true
+    },
+    {
+      "name": "protocol matches exact source snapshot",
+      "passed": true
+    },
+    {
+      "name": "mixed_drift_pair:failure retained",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:name",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:horizon",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:physics",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:initial_boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:initial_positions",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:speed_limits",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:bias",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:call_weights",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:risk_weights",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:W",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:input_amplitudes",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:input_frequencies",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:config:input_phases",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:initial QVI centers",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:all solve records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:nonnegative solve clocks",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:solve clock sum",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 1e-09
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:time grid",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:shape:flux",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:shape:velocity",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:shape:boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:shape:moments",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:real-delay refractory integral",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:mass arithmetic",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:integrated centers",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:independent scalar QVI roots",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:uniform reset gap",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller equation",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 3e-10
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 1",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 2",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 3",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 4",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 5",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 6",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 7",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 8",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 9",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 10",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 11",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 12",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 13",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 14",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 15",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:controller residual at 16",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N16:node admission records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:time grid",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:shape:flux",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:shape:velocity",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:shape:boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:shape:moments",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:real-delay refractory integral",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:mass arithmetic",
+      "passed": true,
+      "maximum_error": 1.1102230246251565e-16,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:integrated centers",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:independent scalar QVI roots",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:uniform reset gap",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller equation",
+      "passed": true,
+      "maximum_error": 1.734723475976807e-17,
+      "tolerance": 3e-10
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 1",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 2",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 3",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 4",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 5",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 6",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 7",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 8",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 9",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 10",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 11",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 12",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 13",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 14",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 15",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:controller residual at 16",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:QVI chain derivative",
+      "passed": true,
+      "maximum_error": 6.938893903907228e-18,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "positive_drift_single:dynamic_N16:node admission records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:time grid",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:shape:flux",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:shape:velocity",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:shape:boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:shape:moments",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:real-delay refractory integral",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:mass arithmetic",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:integrated centers",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:independent scalar QVI roots",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:uniform reset gap",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller equation",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 3e-10
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 1",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 2",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 3",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 4",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 5",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 6",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 7",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 8",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 9",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 10",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 11",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 12",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 13",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 14",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 15",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 16",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 17",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 18",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 19",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 20",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 21",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 22",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 23",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 24",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 25",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 26",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 27",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 28",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 29",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 30",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 31",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:controller residual at 32",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N32:node admission records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:time grid",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:shape:flux",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:shape:velocity",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:shape:boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:shape:moments",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:real-delay refractory integral",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:mass arithmetic",
+      "passed": true,
+      "maximum_error": 1.1102230246251565e-16,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:integrated centers",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:independent scalar QVI roots",
+      "passed": true,
+      "maximum_error": 2.220446049250313e-16,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:uniform reset gap",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller equation",
+      "passed": true,
+      "maximum_error": 9.107298248878237e-18,
+      "tolerance": 3e-10
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 1",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 2",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 3",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 4",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 5",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 6",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 7",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 8",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 9",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 10",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 11",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 12",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 13",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 14",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 15",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 16",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 17",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 18",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 19",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 20",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 21",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 22",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 23",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 24",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 25",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 26",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 27",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 28",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 29",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 30",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 31",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:controller residual at 32",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:QVI chain derivative",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "positive_drift_single:dynamic_N32:node admission records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:time grid",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:shape:flux",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:shape:velocity",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:shape:boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:shape:moments",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:real-delay refractory integral",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:mass arithmetic",
+      "passed": true,
+      "maximum_error": 1.1102230246251565e-16,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:integrated centers",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:independent scalar QVI roots",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:uniform reset gap",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller equation",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 3e-10
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 1",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 2",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 3",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 4",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 5",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 6",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 7",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 8",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 9",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 10",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 11",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 12",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 13",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 14",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 15",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 16",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 17",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 18",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 19",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 20",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 21",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 22",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 23",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 24",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 25",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 26",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 27",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 28",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 29",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 30",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 31",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 32",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 33",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 34",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 35",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 36",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 37",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 38",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 39",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 40",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 41",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 42",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 43",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 44",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 45",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 46",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 47",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 48",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 49",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 50",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 51",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 52",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 53",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 54",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 55",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 56",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 57",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 58",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 59",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 60",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 61",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 62",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 63",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:controller residual at 64",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:fixed_N64:node admission records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:time grid",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:shape:flux",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:shape:velocity",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:shape:boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:shape:moments",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:real-delay refractory integral",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:mass arithmetic",
+      "passed": true,
+      "maximum_error": 1.1102230246251565e-16,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:integrated centers",
+      "passed": true,
+      "maximum_error": 2.7755575615628914e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:independent scalar QVI roots",
+      "passed": true,
+      "maximum_error": 2.220446049250313e-16,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:uniform reset gap",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller equation",
+      "passed": true,
+      "maximum_error": 1.0408340855860843e-17,
+      "tolerance": 3e-10
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 1",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 2",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 3",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 4",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 5",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 6",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 7",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 8",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 9",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 10",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 11",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 12",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 13",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 14",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 15",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 16",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 17",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 18",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 19",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 20",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 21",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 22",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 23",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 24",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 25",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 26",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 27",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 28",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 29",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 30",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 31",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 32",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 33",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 34",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 35",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 36",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 37",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 38",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 39",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 40",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 41",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 42",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 43",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 44",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 45",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 46",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 47",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 48",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 49",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 50",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 51",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 52",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 53",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 54",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 55",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 56",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 57",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 58",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 59",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 60",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 61",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 62",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 63",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:controller residual at 64",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:QVI chain derivative",
+      "passed": true,
+      "maximum_error": 1.734723475976807e-17,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "positive_drift_single:dynamic_N64:node admission records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:time grid",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:shape:flux",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:shape:velocity",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:shape:boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:shape:moments",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:real-delay refractory integral",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:mass arithmetic",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:integrated centers",
+      "passed": true,
+      "maximum_error": 2.7755575615628914e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:independent scalar QVI roots",
+      "passed": true,
+      "maximum_error": 2.220446049250313e-16,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:uniform reset gap",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller equation",
+      "passed": true,
+      "maximum_error": 3.9065972678997696e-15,
+      "tolerance": 3e-10
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 1",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 2",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 3",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 4",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 5",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 6",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 7",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 8",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 9",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 10",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 11",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 12",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 13",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 14",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 15",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 16",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 17",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 18",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 19",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 20",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 21",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 22",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 23",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 24",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 25",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 26",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 27",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 28",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 29",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 30",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 31",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:controller residual at 32",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:QVI chain derivative",
+      "passed": true,
+      "maximum_error": 1.0408340855860843e-17,
+      "tolerance": 2e-11
+    },
+    {
+      "name": "positive_drift_single:dynamic_quadrature_comparison:node admission records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_plus:time grid",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:directional_plus:shape:flux",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_plus:shape:velocity",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_plus:shape:boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_plus:shape:moments",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_plus:real-delay refractory integral",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:mass arithmetic",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:integrated centers",
+      "passed": true,
+      "maximum_error": 2.7755575615628914e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:independent scalar QVI roots",
+      "passed": true,
+      "maximum_error": 2.220446049250313e-16,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:directional_plus:uniform reset gap",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller equation",
+      "passed": true,
+      "maximum_error": 2.0816681711721685e-17,
+      "tolerance": 3e-10
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 1",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 2",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 3",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 4",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 5",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 6",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 7",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 8",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 9",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 10",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 11",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 12",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 13",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 14",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 15",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:controller residual at 16",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_plus:node admission records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_minus:time grid",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:directional_minus:shape:flux",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_minus:shape:velocity",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_minus:shape:boundaries",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_minus:shape:moments",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:directional_minus:real-delay refractory integral",
+      "passed": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:mass arithmetic",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:integrated centers",
+      "passed": true,
+      "maximum_error": 2.7755575615628914e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:independent scalar QVI roots",
+      "passed": true,
+      "maximum_error": 1.1102230246251565e-16,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:directional_minus:uniform reset gap",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 2e-12
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller equation",
+      "passed": true,
+      "maximum_error": 2.0816681711721685e-17,
+      "tolerance": 3e-10
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 1",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 2",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 3",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 4",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 5",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 6",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 7",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 8",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 9",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 10",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 11",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 12",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 13",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 14",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 15",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:controller residual at 16",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional_minus:node admission records",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:N16:independent renewal sum",
+      "passed": true,
+      "maximum_error": 1.6653345369377348e-16,
+      "tolerance": 2e-13
+    },
+    {
+      "name": "positive_drift_single:N32:independent renewal sum",
+      "passed": true,
+      "maximum_error": 1.6653345369377348e-16,
+      "tolerance": 2e-13
+    },
+    {
+      "name": "positive_drift_single:N64:independent renewal sum",
+      "passed": true,
+      "maximum_error": 1.6653345369377348e-16,
+      "tolerance": 2e-13
+    },
+    {
+      "name": "positive_drift_single:N16:maximum_flux_error",
+      "passed": true,
+      "maximum_error": 1.6653345369377348e-16,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:N16:maximum_mass_residual",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:N32:maximum_flux_error",
+      "passed": true,
+      "maximum_error": 2.7755575615628914e-17,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:N32:maximum_mass_residual",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:N64:maximum_flux_error",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:N64:maximum_mass_residual",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement0:flux",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement0:velocity",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement0:boundaries",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement0:moments",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement0:flux_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement0:velocity_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement0:boundary_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement0:moment_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement1:flux",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement1:velocity",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement1:boundaries",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement1:moments",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement1:flux_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement1:velocity_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement1:boundary_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:refinement1:moment_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:quadrature:flux",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:quadrature:velocity",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:quadrature:boundaries",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:quadrature:moments",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:quadrature:flux_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:quadrature:velocity_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:quadrature:boundary_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:quadrature:moment_jacobian",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:direction frozen",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "positive_drift_single:directional FD arrays:flux",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 1e-14
+    },
+    {
+      "name": "positive_drift_single:directional analytic arrays:flux",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 1e-14
+    },
+    {
+      "name": "positive_drift_single:directional error:flux",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional FD arrays:velocity",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 1e-14
+    },
+    {
+      "name": "positive_drift_single:directional analytic arrays:velocity",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 1e-14
+    },
+    {
+      "name": "positive_drift_single:directional error:velocity",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional FD arrays:boundaries",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 1e-14
+    },
+    {
+      "name": "positive_drift_single:directional analytic arrays:boundaries",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 1e-14
+    },
+    {
+      "name": "positive_drift_single:directional error:boundaries",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:directional FD arrays:moments",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 1e-14
+    },
+    {
+      "name": "positive_drift_single:directional analytic arrays:moments",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 1e-14
+    },
+    {
+      "name": "positive_drift_single:directional error:moments",
+      "passed": true,
+      "maximum_error": 0.0,
+      "tolerance": 5e-13
+    },
+    {
+      "name": "positive_drift_single:all gate decisions recomputed",
+      "passed": true
+    },
+    {
+      "name": "positive_drift_single:scientific pass attribution",
+      "passed": true
+    },
+    {
+      "name": "top-level scientific pass attribution",
+      "passed": true
+    },
+    {
+      "name": "raw input files unchanged",
+      "passed": true
+    }
+  ],
+  "audit_seconds": 13.382105140999556,
+  "scope": "Raw retained arrays and frozen gates independently recomputed; no new training, qualification solve, continuum theorem or all-coordinate FD claim."
+}

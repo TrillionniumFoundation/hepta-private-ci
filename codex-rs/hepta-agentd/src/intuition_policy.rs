@@ -830,7 +830,7 @@ fn validate_legacy_pins(
     Ok(())
 }
 
-fn validate_product_pins(
+pub(crate) fn validate_product_pins(
     spawn_generation: u64,
     pins: &AgentdIntuitionPolicyPinsV2,
 ) -> Result<(), AgentdIntuitionPolicyError> {

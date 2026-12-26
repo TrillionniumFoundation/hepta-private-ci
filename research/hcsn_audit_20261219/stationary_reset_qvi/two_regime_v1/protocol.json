@@ -1,0 +1,216 @@
+{
+  "schema": "hcsn.stationary-qvi-two-regime.protocol.v1",
+  "parameter_order": [
+    "drift",
+    "diffusion",
+    "discount",
+    "refractory",
+    "reset_level",
+    "reward_center",
+    "reward_slope",
+    "event_cost"
+  ],
+  "reference_source": {
+    "file": "stationary_reset_qvi.py",
+    "git_blob_sha": "4c9b3aaddfe08cba5c6462be33bace2efe06397c",
+    "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead"
+  },
+  "core_file": "two_regime.py",
+  "cases": [
+    {
+      "id": "cycle_zero_drift",
+      "parameters": [
+        0,
+        1,
+        0.5,
+        1.3862943611198906,
+        0,
+        3,
+        1,
+        1
+      ],
+      "expected_branch": "immediate_cycle",
+      "regime_uncertain": false
+    },
+    {
+      "id": "cycle_negative_drift",
+      "parameters": [
+        -0.5,
+        1,
+        0.5,
+        1.3862943611198906,
+        -0.25,
+        3,
+        1.25,
+        0.75
+      ],
+      "expected_branch": "immediate_cycle",
+      "regime_uncertain": false
+    },
+    {
+      "id": "new_positive_gap",
+      "parameters": [
+        0.2,
+        0.8,
+        0.7,
+        0.9,
+        1.4,
+        0.4,
+        1.3,
+        0.2
+      ],
+      "expected_branch": "positive_gap",
+      "regime_uncertain": false,
+      "compare_frozen_positive": true
+    },
+    {
+      "id": "computed_seam",
+      "parameters": [
+        0,
+        1,
+        0.5,
+        1.3862943611198906,
+        0,
+        2,
+        1,
+        1
+      ],
+      "expected_native_delta": 0,
+      "expected_branch": "immediate_cycle",
+      "regime_uncertain": true
+    }
+  ],
+  "state_rule": {
+    "boundary_offsets": [
+      -0.5,
+      -0.125,
+      0,
+      0.125,
+      0.5
+    ],
+    "append_reset_level": true,
+    "threshold_index": 2,
+    "event_interior_indices": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "freeze_before_parameter_perturbations": true
+  },
+  "seam_neighbors": {
+    "base_case": "computed_seam",
+    "parameter": "reward_center",
+    "additions": [
+      -0.0001,
+      0.0001
+    ],
+    "states": "Reuse saved base binary64 states.",
+    "count_slope_atol": 0.01,
+    "count_slope_rtol": 0.005,
+    "limit_semantics": "Computed delta=0 limits at fixed lambda,q,H; not a unique event Jacobian at the physical binary64 base tuple."
+  },
+  "scientific_calls_before_freeze": 0,
+  "derivative_controls": {
+    "state_exact_and_half_band_in_each_interior_case": true,
+    "regime_at_strict_active_state": true,
+    "regime_state_intersection": true,
+    "regime_near_control": "computed_seam reward_center=nextafter(value,+inf); state=reset_level+0.5.",
+    "rejection_priority": [
+      "regime_seam_uncertainty",
+      "state_threshold_uncertainty"
+    ]
+  },
+  "reference": {
+    "mpmath_version": "1.3.0",
+    "decimal_precision": 100,
+    "serialized_digits": 100,
+    "parameter_lift": "mp.mpf(float(saved_binary64_value)); no decimal repr or symbolic log(2).",
+    "state_lift": "mp.mpf(float(saved_binary64_state)); hold saved state fixed for parameter perturbations.",
+    "positive_root": "Principal Lambert W on physical MP parameters",
+    "negative_boundary": "Direct cyclic closed form, independently differentiated",
+    "base_value": "Direct linear intercept at MP precision, not the native stable quotient",
+    "save_native_and_mp_delta_and_sign": true,
+    "branch_rule": "No branch equality requirement inside the native regime uncertainty band."
+  },
+  "finite_differences": {
+    "base_steps": [
+      0.00001,
+      0.000005
+    ],
+    "step_rule": "base_step*max(1,abs(parameter)); use actual saved plus-minus parameter denominator.",
+    "outputs": [
+      "value",
+      "surplus",
+      "smooth_risk"
+    ],
+    "event_outputs": [
+      "discounted_first_event",
+      "discounted_count"
+    ],
+    "event_scope": "Only three interior cases and declared event_interior_indices.",
+    "state_fixed": true,
+    "interior_atol": 1e-7,
+    "interior_rtol": 0.000005,
+    "c1_seam_atol": 0.0005,
+    "c1_seam_rtol": 0.0005,
+    "c1_rule": "C1 gate at computed regime seam or native threshold index. Save both step errors; no O(h^2) requirement.",
+    "boundary_jacobian_fd": true
+  },
+  "tolerances": {
+    "mp_value_atol": 2e-10,
+    "mp_value_rtol": 2e-9,
+    "mp_jacobian_atol": 2e-10,
+    "mp_jacobian_rtol": 2e-9,
+    "qvi_atol": 2e-9,
+    "qvi_rtol": 2e-9,
+    "cost_identity_atol": 2e-10,
+    "cost_identity_rtol": 2e-9,
+    "legacy_atol": 2e-10,
+    "legacy_rtol": 2e-9
+  },
+  "mathematical_sources": {
+    "seam": "b8c8c07e1fc16cc9e17db704487dabd818451763",
+    "cost": "11825563fc4c84d06c708b4a7069479c211396b4"
+  },
+  "required_checks": [
+    "Raw all-state U/Call/risk and eight-parameter smooth J",
+    "Actual QVI and value matching",
+    "Root width and residual/epsilon as engineering checks",
+    "b_K=-rho/(aD), U_K=-N, C_K=(1-R)/D",
+    "Full-state event values and active/inactive event J away from both seams",
+    "Separate state and regime derivative rejections, near bands and intersection",
+    "Both native and physical-MP seam facts",
+    "One independent new positive point compared with the old byte-exact source"
+  ],
+  "not_claimed": [
+    "Long-run rate nu API",
+    "All-domain correctly rounded classification or root guarantee",
+    "Finite logC/logitP or inverse on action states",
+    "C2 or O(h^2) across seams",
+    "Historical positive-panel replay",
+    "Training, BP replacement, GPU speed or dynamic networks"
+  ],
+  "failure_policy": "Create-only per-call shards; input before calls; save all exceptions and rejected derivatives. No retries or result-dependent parameter changes. Nonzero exit for any missing or failed required check.",
+  "core_constants": {
+    "ROOT_ITERATIONS": 96,
+    "ROOT_ATOL": 2e-13,
+    "ROOT_RTOL": 2e-13,
+    "REGIME_GUARD_FACTOR": 64,
+    "STATE_GUARD_FACTOR": 64,
+    "MINIMUM_RENEWAL_DENOMINATOR": 1e-8
+  },
+  "expected_explicit_counts": {
+    "boundary": 135,
+    "evaluate": 134,
+    "event_forward": 138,
+    "event_jacobian": 14,
+    "diagnostics": 6,
+    "mp_reference": 6,
+    "fd_parameter_pairs": 64,
+    "main_cases_completed": 4,
+    "seam_neighbors_completed": 2,
+    "legacy_points": 1
+  }
+}

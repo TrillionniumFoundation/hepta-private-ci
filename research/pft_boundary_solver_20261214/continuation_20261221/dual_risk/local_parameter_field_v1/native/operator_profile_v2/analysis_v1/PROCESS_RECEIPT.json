@@ -1,0 +1,100 @@
+{
+  "schema": "pft.operator-profile-v2.actual-process-receipt.v1",
+  "host_role": "ROG existing fixed CPU environment",
+  "job_id": "1a299d57cf1-d253-505a",
+  "idempotency_key": "pft-operator-profile-actual-95e8-v2",
+  "request_digest": "d83ca4e5d970b2de80b8a255cb7a739a8bb315e99d04db0a288addf353ab3e99",
+  "reused": false,
+  "frozen_commit": "3184be8ea62530d2714ddc7ae15d2073c1a740b5",
+  "source_manifest_sha256": "138dffc82f83d60fe10b263a0fb398d4225635a139b21f8e13306dc554fa37c4",
+  "limits": {
+    "scientific_seconds": 120,
+    "child_wall_seconds": 150,
+    "external_h_seconds": 600,
+    "profile_events": 5000000
+  },
+  "terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true
+  },
+  "stdout": "{\"completed\": true, \"all_checks_passed\": true, \"child_launches\": 1, \"timed_out\": false, \"wall_seconds\": 6.976932815974578}\n",
+  "stderr": "",
+  "science_launches": 1,
+  "automatic_retries": 0,
+  "new_unseen_inputs": 0,
+  "fitting_calls": 0,
+  "native_builds": 0,
+  "model_or_scientific_source_mutations": 0,
+  "profile_succeeded": true,
+  "scientific_checks": true,
+  "scientific_equivalence": true,
+  "checks": {
+    "array_equalities": 130,
+    "result_projection_equalities": 28,
+    "expected_call_classes": 15,
+    "local_load_boundary_events": 2,
+    "profile_events": 3442909
+  },
+  "cost": {
+    "worker_wall_seconds": 6.4432685191277415,
+    "worker_cpu_seconds": 7.913723427,
+    "worker_peak_rss_kib": 576904,
+    "supervisor_wall_seconds": 6.976932815974578,
+    "scientific_driver_wall_seconds": 6.166647528996691,
+    "scientific_driver_cpu_seconds": 7.503975931,
+    "model_counts": {
+      "backbone_calls_started": 118,
+      "backbone_calls": 118,
+      "head_calls_started": 118,
+      "head_calls": 118,
+      "prompts_started": 403,
+      "prompts": 403,
+      "input_tokens_started": 53168,
+      "input_tokens": 53168
+    },
+    "field_cost": {
+      "wall_seconds": 0.016101919813081622,
+      "cpu_seconds": 0.029168423000000665,
+      "calls_started": 40,
+      "calls_completed": 40,
+      "failed_calls": 0,
+      "rows_started": 370,
+      "rows_completed": 370,
+      "scope": "Includes all gate distances, dot products, correction and writes, including failed calls; zero activation is not zero computation"
+    },
+    "cloud_jobs": 0,
+    "currency_cost": null,
+    "currency_cost_reason": "self-hosted CPU execution; no provider invoice observed"
+  },
+  "environment": {
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.3"
+    },
+    "python": "3.12.3",
+    "thread_environment": {
+      "MALLOC_ARENA_MAX": "2",
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "analysis": {
+    "job_id": "1a299d7f052-d253-509a",
+    "model_calls": 0,
+    "checks": 64
+  },
+  "v1_failure_retained": true
+}

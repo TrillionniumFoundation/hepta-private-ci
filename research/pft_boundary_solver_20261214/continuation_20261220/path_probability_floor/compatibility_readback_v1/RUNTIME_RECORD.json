@@ -1,0 +1,27 @@
+{
+  "schema": "pft.prompt-compatibility-runtime-record.v1",
+  "first_attempt": {
+    "job_id": "1a296855871-d253-1e17",
+    "state": "failed",
+    "exit_code": 1,
+    "timed_out": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "failure": "System Python3.12 NumPy binary import mismatch, before array access."
+  },
+  "second_attempt": {
+    "job_id": "1a296863856-d253-1e2d",
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "executable": "isolated task venv Python3.12.3",
+    "actual_npz_members_read": 6,
+    "model_calls": 0
+  },
+  "source": "readback_inputs.py is exact second stdin script; first source differs only in destination directory suffix.",
+  "transport_and_session_fields_excluded": true
+}

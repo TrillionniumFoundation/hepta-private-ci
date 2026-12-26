@@ -1,0 +1,29 @@
+{
+  "schema": "fit53-fresh128-independent-review-execution.v2",
+  "checker_sha256": "e5e1b08143f085d836366c2d0664f9c1b82f826c67d7dbf0c992f6982982ddc9",
+  "command": [
+    "python",
+    "-B",
+    "verify_retained_results.py",
+    "--root",
+    "/tmp/wsp77_fresh128",
+    "--output",
+    "INDEPENDENT_RESULT_REVIEW.json"
+  ],
+  "initial": {
+    "chunk_id": "f1c84b",
+    "wall_time_seconds": 1.000526438,
+    "session_id": 17999,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "completion": {
+    "chunk_id": "d15044",
+    "wall_time_seconds": 0.00003299,
+    "exit_code": 0,
+    "original_token_count": 61,
+    "output": "{\"all_four_primary_pass\": false, \"ok\": true, \"saved_exact_value_entries\": 785358, \"saved_forward_rows\": 392679, \"states_descriptive\": 56097, \"verified_inner_file_hashes\": 640, \"verified_world_archives\": 128, \"wall_seconds\": 3.8969499039958464}\n"
+  },
+  "original_failed_audit_attempt_retained": "REVIEW_ATTEMPT_V1_SCHEMA_ERROR.json",
+  "science_rerun": false
+}

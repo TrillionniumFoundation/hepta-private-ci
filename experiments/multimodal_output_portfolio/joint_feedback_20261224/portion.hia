@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_portion
+fn portion(prior:u64,quantity:u64,digit:u64) -> (u64) effects() entry(entry)
+block entry(prior:u64,quantity:u64,digit:u64)
+  limit:u64 = const() {"value":281474976710656}
+  refuse:u64 = const() {"value":281474976710657}
+  last:u64 = const() {"value":15}
+  qty2:u64 = int.add.wrap(quantity,quantity)
+  qty4:u64 = int.add.wrap(qty2,qty2)
+  qty8:u64 = int.add.wrap(qty4,qty4)
+  bit8:u64 = const() {"value":8}
+  enough8:bool = compare.ge(digit,bit8)
+  add8:u64 = int.add.wrap(prior,qty8)
+  total8:u64 = select(enough8,add8,prior)
+  less8:u64 = int.sub.wrap(digit,bit8)
+  left8:u64 = select(enough8,less8,digit)
+  bit4:u64 = const() {"value":4}
+  enough4:bool = compare.ge(left8,bit4)
+  add4:u64 = int.add.wrap(total8,qty4)
+  total4:u64 = select(enough4,add4,total8)
+  less4:u64 = int.sub.wrap(left8,bit4)
+  left4:u64 = select(enough4,less4,left8)
+  bit2:u64 = const() {"value":2}
+  enough2:bool = compare.ge(left4,bit2)
+  add2:u64 = int.add.wrap(total4,qty2)
+  total2:u64 = select(enough2,add2,total4)
+  less2:u64 = int.sub.wrap(left4,bit2)
+  left2:u64 = select(enough2,less2,left4)
+  bit1:u64 = const() {"value":1}
+  enough1:bool = compare.ge(left2,bit1)
+  add1:u64 = int.add.wrap(total2,quantity)
+  total1:u64 = select(enough1,add1,total2)
+  bp:bool = compare.gt(prior,limit)
+  bq:bool = compare.gt(quantity,limit)
+  bd:bool = compare.gt(digit,last)
+  bf:bool = compare.gt(total1,limit)
+  r0:u64 = select(bf,refuse,total1)
+  r1:u64 = select(bd,refuse,r0)
+  r2:u64 = select(bq,refuse,r1)
+  result:u64 = select(bp,refuse,r2)
+  ret(result)
+end

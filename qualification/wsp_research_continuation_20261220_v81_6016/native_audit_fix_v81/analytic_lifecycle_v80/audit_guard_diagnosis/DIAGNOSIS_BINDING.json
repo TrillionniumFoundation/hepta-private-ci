@@ -1,0 +1,82 @@
+{
+  "actual_retained_inspect_record_bytes": 257,
+  "audit_limit_record_bytes": 2048,
+  "audit_limit_records_global": 512,
+  "audit_limit_records_owner": 128,
+  "audit_policy_bypass": false,
+  "compiled_audit_source_sha256": "aa321326aec60dd3c1e56246c7c01b7e4e394202355c08e2b44de42b40f8bd10",
+  "compiled_batch_source_sha256": "b417b69b208841d491d5efee3c7d0a372acb15a169743f2442251a80b6d11530",
+  "compiled_server_source_sha256": "8bc03ff479def7ce978240a0830156c7007ee4eee36111893363931723abe165",
+  "current_artifact_store_present": false,
+  "current_cohort_journal_present": false,
+  "evidence_zip_sha256": "8374d061c561c1cc3935b0cfc590cad279821fc7c2d11260de1aebec9b9da3dd",
+  "failure_cause": "registered canonical tool contains digits, rejected by shared lowercase-or-underscore-only valid_tool before begin disk lock/open and before router.call",
+  "new_build_or_native_execution": false,
+  "new_parameter_handler_calls": 0,
+  "original_audit_record_count_this_read": 1,
+  "original_audit_tools_this_read": [
+    "rea_inspect_model"
+  ],
+  "original_controller": "1a29c3738f3-d253-7f70",
+  "original_exit_code": 1,
+  "original_patch_rpc_attempts": 1,
+  "original_request_replayed": false,
+  "original_restore_rpc_attempts": 0,
+  "original_trace_sha256": "40b46e4086f28da55e8508b836639d44bca0f57397b1e23fb681d3bf1e470b5f",
+  "presence_observation_scope": "original stopped scope, per-file stable bounded reads; not an atomic filesystem snapshot",
+  "remediation": "exact three registered names in shared valid_tool; all begin/lock/sync/archive/outcome paths preserved",
+  "schema": "hepta-native3072-audit-guard-diagnosis.v81",
+  "trace_projection": [
+    {
+      "direction": "request",
+      "id": 1,
+      "method": "initialize"
+    },
+    {
+      "direction": "response",
+      "id": 1,
+      "method": null
+    },
+    {
+      "direction": "request",
+      "id": null,
+      "method": "notifications/initialized"
+    },
+    {
+      "direction": "request",
+      "id": 2,
+      "method": "tools/list"
+    },
+    {
+      "direction": "response",
+      "id": 2,
+      "method": null
+    },
+    {
+      "direction": "request",
+      "id": 3,
+      "method": "tools/call",
+      "tool": "rea_inspect_model"
+    },
+    {
+      "direction": "response",
+      "id": 3,
+      "method": null
+    },
+    {
+      "direction": "request",
+      "id": 4,
+      "method": "tools/call",
+      "tool": "weight_cohort3072_patch_v1"
+    },
+    {
+      "direction": "response",
+      "error": {
+        "code": -32603,
+        "message": "request audit unavailable; dispatch refused"
+      },
+      "id": 4,
+      "method": null
+    }
+  ]
+}

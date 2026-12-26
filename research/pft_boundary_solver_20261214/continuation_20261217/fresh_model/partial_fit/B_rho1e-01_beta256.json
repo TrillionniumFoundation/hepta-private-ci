@@ -1,0 +1,100 @@
+{
+  "artifact": {
+    "file": "B_rho1e-01_beta256.npz",
+    "sha256": "83e40f05410a4ca07d143eb890d5f9d8d2927e0336c06ca5068c26b5fb507df9"
+  },
+  "beta": 256,
+  "calibration": {
+    "adaptation": {
+      "actual_head_seconds": 0.5283185080625117,
+      "full_vocabulary_size": 50304,
+      "logits_sha256": "da5fa0b35c2c32842037ece51d21ab847fcca224a845c0961cc506af94bed24e",
+      "nll": 4.366865822927568,
+      "perplexity": 78.79628278150086,
+      "rows": 512,
+      "top1_accuracy": 0.24609375
+    },
+    "protection": {
+      "actual_head_seconds": 0.012546100188046694,
+      "full_vocabulary_size": 50304,
+      "logits_sha256": "f912ab2d3346fb3b221c45593ee48e54d0df9b62a8737fcf00bcccd314d8da5b",
+      "maximum_abs_logit_change": 0.0038623809814453125,
+      "mean_kl_parent_to_candidate": 5.182351635606281e-08,
+      "nll": 4.803442222527046,
+      "nll_increase": -5.693698317443818e-05,
+      "perplexity": 121.92940412404367,
+      "rows": 128,
+      "top1_accuracy": 0.2421875,
+      "top1_changes": 0
+    }
+  },
+  "calibration_seconds": 2.57531110313721,
+  "candidate_total_seconds": 31.823788181878626,
+  "diagnostic_seconds": 0.16249186382628977,
+  "eligible": false,
+  "fit": {
+    "accepted_point_recomputed": true,
+    "closure_evaluations": 848,
+    "converged": false,
+    "failure": null,
+    "final_evaluation_failure": null,
+    "final_objective": 4.501668986157585,
+    "global_fit_evaluations": 850,
+    "gradient_frobenius": 0.0018762714097291498,
+    "infinity_stop_tolerance": 1.3326175562478463e-09,
+    "initial_gradient_frobenius": 4.385263526431558,
+    "initial_objective": 4.501970105934924,
+    "iterations": 724,
+    "maximum_global_fit_evaluations": 10000,
+    "maximum_iterations": 2000,
+    "optimization_objective": "original_full_vocabulary_JB_minus_parent_NLL_constant",
+    "relative_gradient": 0.00042785830279530254,
+    "reserved_postfit_objective_checks": 2,
+    "step_return_ignored": true,
+    "strong_convexity_suboptimality_bound": 1.7505056820737695e-07,
+    "terminal_evaluation_attempted": true,
+    "terminal_point_recomputed": true,
+    "terminal_point_status": "optimizer_returned",
+    "tolerance_change": 0.0,
+    "torch_version": "2.13.0+rocm10.0.0"
+  },
+  "fit_seconds": 28.85747397597879,
+  "id": "B_rho1e-01_beta256",
+  "ideal_diagnostics": {
+    "B_suboptimality_bound": 1.7505056820737695e-07,
+    "D_suboptimality_bound": 89.1831209920342,
+    "JB": 4.501668986157585,
+    "JD": 20.180799872791063,
+    "floating_diagnostic_not_interval_certificate": true,
+    "gradient_B_frobenius": 0.0018762714097291498,
+    "gradient_D_frobenius": 42.35017719664831,
+    "lambda": 10.055364112833125,
+    "norm": "Frobenius"
+  },
+  "installation": {
+    "immutable_head_complement_sha256": "abec7806d2f099d7d021468fbe1a7ac41406d36b54ef4c54617e36b4fab90de8",
+    "immutable_parameters_sha256": "89f6f7eaf75bf1eca207ee5774d386fec1ffeb2463e88b33f4ad30bf2da122ad",
+    "installation_verification_seconds": 0.12062740488909185,
+    "installed_delta_frobenius": 0.0009430431924752267,
+    "installed_delta_sha256": "6adfbdb3168b59de90f5c49825196b65ce20b28fa668b25c9e8cc27c8acfb18f",
+    "installed_rows_sha256": "4266064d38d57d8f68d873c8bae222525de5ec3eb0612c15e17f8f7a6c5634f2",
+    "parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590",
+    "restoration_verification_seconds": 0.04454333195462823,
+    "restored_parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590"
+  },
+  "installed_diagnostics": {
+    "B_suboptimality_bound": 7.565856818005621e-05,
+    "D_suboptimality_bound": 89.17845868284398,
+    "JB": 4.501668987164378,
+    "JD": 20.180799826614958,
+    "floating_diagnostic_not_interval_certificate": true,
+    "gradient_B_frobenius": 0.03900703657818869,
+    "gradient_D_frobenius": 42.349070192325144,
+    "lambda": 10.055364112833125,
+    "norm": "Frobenius"
+  },
+  "method": "B",
+  "postfit_objective_evaluations": 2,
+  "rho": 0.1,
+  "total_B_candidate_objective_evaluations": 852
+}

@@ -1,0 +1,11 @@
+--- a/codex-rs/hepta-neuron/src/cell_mem_credit_parameters.rs
++++ b/codex-rs/hepta-neuron/src/cell_mem_credit_parameters.rs
+@@ -64,7 +64,7 @@
+                 head_content_digest,
+             ]
+             .iter()
+-            .any(Digest32::is_zero)
++            .any(|digest| digest.is_zero())
+             || !(-CREDIT_Q24..=CREDIT_Q24).contains(&bias_q24)
+             || bias_q24 % 4 != 0
+         {

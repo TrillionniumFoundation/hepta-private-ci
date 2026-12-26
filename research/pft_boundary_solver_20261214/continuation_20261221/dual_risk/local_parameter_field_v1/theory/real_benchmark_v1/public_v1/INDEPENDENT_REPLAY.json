@@ -1,0 +1,125 @@
+{
+  "schema": "pft.coefficient-benchmark.independent-replay.v1",
+  "completed": true,
+  "source_sha256": "4ef1cfee9d3af0d00ce3abc5393586c9b1944f0df717900c499d9428f6e8296b",
+  "public_results_sha256": "b0b8da013662c2d9fcd636b3d477aa47c449e315e1743d484accae77f0c08a2d",
+  "original_inputs_unchanged": true,
+  "all_checks_passed": true,
+  "reviewed": [
+    {
+      "method": "safeguarded_newton",
+      "numbers": {
+        "loss": 0.050241044348552415,
+        "energy": 0.14124699677974684,
+        "floating_dual_lower": 0.14124691277517393,
+        "floating_primal_dual_gap": 8.400457290891339e-08,
+        "floating_relative_gap": 5.947352851679085e-07,
+        "stationarity_inf": 5.491718191308337e-13,
+        "path_probability": 0.9510001636558869
+      },
+      "maximum_report_difference": 0.0,
+      "checks": {
+        "loss_violation_within_numerical_comparison_tolerance": true,
+        "coordinates_nonnegative_within_numerical_comparison_tolerance": true,
+        "stationarity_small": true,
+        "relative_gap_small": true
+      },
+      "all_reported_gates_agree": true,
+      "numpy_replay_strict_feasible": true,
+      "original_strict_feasible": true,
+      "independent_scalar_fsum_loss": 0.050241044348552415,
+      "scalar_fsum_loss_minus_alpha": -1.6208819437341093e-07,
+      "scalar_fsum_does_not_replace_frozen_numpy_gate": true
+    },
+    {
+      "method": "monotone_dual",
+      "numbers": {
+        "loss": 0.05024120643674679,
+        "energy": 0.1412469127753224,
+        "floating_dual_lower": 0.1412469127753224,
+        "floating_primal_dual_gap": 0.0,
+        "floating_relative_gap": 0.0,
+        "stationarity_inf": 4.163336342344337e-16,
+        "path_probability": 0.95100000951
+      },
+      "maximum_report_difference": 0.0,
+      "checks": {
+        "loss_violation_within_numerical_comparison_tolerance": true,
+        "coordinates_nonnegative_within_numerical_comparison_tolerance": true,
+        "stationarity_small": true,
+        "relative_gap_small": true
+      },
+      "all_reported_gates_agree": true,
+      "numpy_replay_strict_feasible": true,
+      "original_strict_feasible": true,
+      "independent_scalar_fsum_loss": 0.05024120643674679,
+      "scalar_fsum_loss_minus_alpha": 0.0,
+      "scalar_fsum_does_not_replace_frozen_numpy_gate": true
+    },
+    {
+      "method": "slsqp_analytic",
+      "numbers": {
+        "loss": 0.05024120643677262,
+        "energy": 0.14124691277531073,
+        "floating_dual_lower": 0.1412469127753044,
+        "floating_primal_dual_gap": 6.328271240363392e-15,
+        "floating_relative_gap": 4.480289951844911e-14,
+        "stationarity_inf": 8.047351275630721e-08,
+        "path_probability": 0.9510000095099754
+      },
+      "maximum_report_difference": 0.0,
+      "checks": {
+        "loss_violation_within_numerical_comparison_tolerance": true,
+        "coordinates_nonnegative_within_numerical_comparison_tolerance": true,
+        "stationarity_small": true,
+        "relative_gap_small": true
+      },
+      "all_reported_gates_agree": true,
+      "numpy_replay_strict_feasible": false,
+      "original_strict_feasible": false,
+      "independent_scalar_fsum_loss": 0.050241206436772615,
+      "scalar_fsum_loss_minus_alpha": 2.5826563110342704e-14,
+      "scalar_fsum_does_not_replace_frozen_numpy_gate": true
+    },
+    {
+      "method": "slsqp_autograd",
+      "numbers": {
+        "loss": 0.05024120643677265,
+        "energy": 0.14124691277531073,
+        "floating_dual_lower": 0.14124691277530443,
+        "floating_primal_dual_gap": 6.300515664747763e-15,
+        "floating_relative_gap": 4.460639557319275e-14,
+        "stationarity_inf": 8.047348838691182e-08,
+        "path_probability": 0.9510000095099754
+      },
+      "maximum_report_difference": 0.0,
+      "checks": {
+        "loss_violation_within_numerical_comparison_tolerance": true,
+        "coordinates_nonnegative_within_numerical_comparison_tolerance": true,
+        "stationarity_small": true,
+        "relative_gap_small": true
+      },
+      "all_reported_gates_agree": true,
+      "numpy_replay_strict_feasible": false,
+      "original_strict_feasible": false,
+      "independent_scalar_fsum_loss": 0.050241206436772656,
+      "scalar_fsum_loss_minus_alpha": 2.5868196473766147e-14,
+      "scalar_fsum_does_not_replace_frozen_numpy_gate": true
+    }
+  ],
+  "counter_consistency": {
+    "two_unique_attempted_solves": true,
+    "newton_scalar_vector_accounting": true,
+    "newton_lambda_accounting": true,
+    "newton_attempted_successful_lambda_accounting": true,
+    "monotone_bisection_accounting": true,
+    "monotone_outer_accounting": true,
+    "no_model_or_parameter_work": true
+  },
+  "counter_scope": "Saved aggregate consistency and source contract, not a new instrumentation trace.",
+  "solver_calls": 0,
+  "model_calls": 0,
+  "new_data_reads": 0,
+  "candidate_changes": 0,
+  "scope": "Ordinary F64 diagnostics only; no interval enclosure, solver rerun or statistical speedup claim."
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.ci470.failure-classification.v1",
+  "head": "47067a56e3dfdb2196e694e8fbbd7bf5037cd43c",
+  "workflow_run": 51404265285,
+  "workflow": ".github/workflows/v8-canary.yml",
+  "snapshot_utc": "2026-12-23T18:45:27Z",
+  "counts": {
+    "success": 21,
+    "skipped": 4,
+    "failure": 8,
+    "neutral": 1,
+    "in_progress": 17,
+    "queued": 10
+  },
+  "jobs": [
+    {
+      "job": 158839796060,
+      "name": "Build release x86_64-unknown-linux-gnu",
+      "characters": 102314,
+      "errors": [
+        "2026-12-23T18:34:33.5990831Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-23T18:34:33.6011568Z \t\tdownload_info = ctx.download_and_extract(",
+        "2026-12-23T18:34:33.6012965Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:34:33.6106227Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:34:34.5019511Z ##[error]Process completed with exit code 37."
+      ]
+    },
+    {
+      "job": 158839796010,
+      "name": "Build ptrcomp-sandbox aarch64-unknown-linux-musl",
+      "characters": 102366,
+      "errors": [
+        "2026-12-23T18:36:37.6444872Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-23T18:36:37.6447807Z \t\tdownload_info = ctx.download_and_extract(",
+        "2026-12-23T18:36:37.6523545Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:36:37.6525827Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:36:38.5981197Z ##[error]Process completed with exit code 37."
+      ]
+    },
+    {
+      "job": 158839795924,
+      "name": "Build release x86_64-unknown-linux-musl",
+      "characters": 102454,
+      "errors": [
+        "2026-12-23T18:42:18.2838765Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-23T18:42:18.2844865Z \t\tdownload_info = ctx.download_and_extract(",
+        "2026-12-23T18:42:18.2846023Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:42:18.2922543Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:42:19.1927877Z ##[error]Process completed with exit code 37."
+      ]
+    },
+    {
+      "job": 158839795906,
+      "name": "Build ptrcomp-sandbox x86_64-unknown-linux-gnu",
+      "characters": 103980,
+      "errors": [
+        "2026-12-23T18:37:56.2679015Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-23T18:37:56.2696457Z \t\tdownload_info = ctx.download_and_extract(",
+        "2026-12-23T18:37:56.2699088Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:37:56.2871715Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:37:57.4953792Z ##[error]Process completed with exit code 37."
+      ]
+    },
+    {
+      "job": 158839795904,
+      "name": "Build release aarch64-unknown-linux-gnu",
+      "characters": 102354,
+      "errors": [
+        "2026-12-23T18:36:53.6872917Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-23T18:36:53.6878091Z \t\tdownload_info = ctx.download_and_extract(",
+        "2026-12-23T18:36:53.6879592Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:36:53.6945263Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:36:54.6488829Z ##[error]Process completed with exit code 37."
+      ]
+    },
+    {
+      "job": 158839795882,
+      "name": "Build ptrcomp-sandbox x86_64-unknown-linux-musl",
+      "characters": 102134,
+      "errors": [
+        "2026-12-23T18:37:33.4095984Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-23T18:37:33.4098003Z \t\tdownload_info = ctx.download_and_extract(",
+        "2026-12-23T18:37:33.4098926Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:37:33.4188115Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:37:34.2888760Z ##[error]Process completed with exit code 37."
+      ]
+    },
+    {
+      "job": 158839795869,
+      "name": "Build release aarch64-unknown-linux-musl",
+      "characters": 102366,
+      "errors": [
+        "2026-12-23T18:35:20.7544947Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-23T18:35:20.7595149Z \t\tdownload_info = ctx.download_and_extract(",
+        "2026-12-23T18:35:20.7596970Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:35:20.7715272Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:35:21.7411165Z ##[error]Process completed with exit code 37."
+      ]
+    },
+    {
+      "job": 158839795849,
+      "name": "Build ptrcomp-sandbox aarch64-unknown-linux-gnu",
+      "characters": 102025,
+      "errors": [
+        "2026-12-23T18:36:36.5545617Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':",
+        "2026-12-23T18:36:36.5549010Z \t\tdownload_info = ctx.download_and_extract(",
+        "2026-12-23T18:36:36.5549837Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:36:36.5612355Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact",
+        "2026-12-23T18:36:37.2420426Z ##[error]Process completed with exit code 37."
+      ]
+    }
+  ],
+  "classification": "All eight retained original jobs fail v8+ external-repository download_and_extract with RemoteExecutionCapabilitiesException / grpc UNAVAILABLE from BuildBuddy and exit 37 before target compilation. This is observed behavior, not an authentication root-cause diagnosis.",
+  "no_whole_ci_pass": true,
+  "new_builds_tests_reruns": 0
+}

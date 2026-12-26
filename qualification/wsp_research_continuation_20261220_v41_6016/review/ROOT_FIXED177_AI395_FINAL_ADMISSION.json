@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.wsp.fixed177.root-final-ai395-admission.v1",
+  "scientific_key": "wsp601614-q147-native-adam-value-fixed177-20261220-v1",
+  "admitted": true,
+  "allowed_launches": 1,
+  "only_physical_venue": "ai395",
+  "controller_idempotency_key": "wsp601614-value177-ai395-controller-20261220-v1",
+  "request": {
+    "bytes": 786,
+    "sha256": "97539a48c1d8fb1c50bc36186518e36f27ff9f0dedf4b076751ebd63c2944974",
+    "object": {
+      "args": [
+        "-I",
+        "-B",
+        "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/ai395_preparation_v1/run_once.py",
+        "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/ai395_preparation_v1/EXECUTION_ENVELOPE_FROZEN.json",
+        "f53cd8d926c598d0ce3ffc761d79d427e4e41aa6477f742e7af11b10bf1a45e2"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/ai395_preparation_v1",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "executable": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/venv/bin/python3.14",
+      "host": "ai395",
+      "idempotency_key": "wsp601614-value177-ai395-controller-20261220-v1",
+      "memory_max_bytes": 3221225472,
+      "nice": 15,
+      "timeout_seconds": 480
+    }
+  },
+  "envelope": {
+    "bytes": 7839,
+    "sha256": "f53cd8d926c598d0ce3ffc761d79d427e4e41aa6477f742e7af11b10bf1a45e2"
+  },
+  "protocol_sha256": "5df444a848fe55d16e02af9dc27ac19367afada5114f221b3b599d86e608b48d",
+  "root_exact_parent_entry_reverse_to_prior": {
+    "parent_original_match": true,
+    "entry_original_match": true,
+    "scientific_calls": 0
+  },
+  "independent_peer_review": {
+    "agent": "wsp_resume20",
+    "decision": "PASS",
+    "scope": "Complete venue/path/digest deltas independently applied to original retained protocol/envelope; exact new files matched; seven scientific sources and frozen workload unchanged."
+  },
+  "scientific_scope": {
+    "models": [
+      "reference_r3",
+      "native_final",
+      "adam_final"
+    ],
+    "worlds": 177,
+    "states": 76984,
+    "Actor_calls": 230952,
+    "DP_calls": 1062,
+    "DP_updates": 461904,
+    "all_support_previously_exposed": true,
+    "Fresh6_read": false,
+    "old_structural_rejections_retained": true,
+    "new_candidates": 0,
+    "new_optimization": 0,
+    "new_training": 0
+  },
+  "caps": {
+    "child_CPU": [
+      299,
+      300
+    ],
+    "child_wall_seconds": 360,
+    "child_AS_bytes": 2147483648,
+    "outer_controller_CPU_quota_percent": 100,
+    "outer_memory_bytes": 3221225472,
+    "outer_wall_seconds": 480
+  },
+  "guards": {
+    "original_local_science_never_started": true,
+    "only_remote_claim_may_be_created": true,
+    "no_local_fallback_or_duplicate": true,
+    "normal_h_process_start_only": true,
+    "no_replay_after_unknown": true,
+    "keep_partial_outputs_on_failure": true,
+    "do_not_change_candidate_law_or_thresholds_after_results": true,
+    "do_not_replace_firstsweep_with_cumulative8": true
+  },
+  "prior_data_retention": {
+    "original_preparation_library": "libfile_fde3_f-5030163fc9808191b66a14ae3462d047_8da960a3c0b48191a74898256d846263",
+    "migration_delta_library": "libfile_fde3_f-5180edd008888191bfc0b8979fd0a5a4_8da960a3c0b48191a74898256d846263"
+  },
+  "record_state": "FINAL_REVIEW_COMPLETE_SCIENTIFIC_DISPATCH_NOT_YET_OBSERVED"
+}

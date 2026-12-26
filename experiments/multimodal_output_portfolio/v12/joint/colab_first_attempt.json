@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "request_id": "ndu-omni-colab-cpu-b71688c105c0ecb49ac99687",
+      "source_sha256": "b71688c105c0ecb49ac99687c32ce918fee5bd13c1685a4b324341bcb6b42928",
+      "provider": "colab",
+      "accelerator": "cpu"
+    },
+    {
+      "step": "plan",
+      "state": "PLANNED",
+      "updated_at": "2026-12-15T02:21:21.169692+00:00",
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1"
+    },
+    {
+      "step": "execute",
+      "state": "REJECTED",
+      "updated_at": "2026-12-15T02:23:16.457197+00:00",
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1"
+    }
+  ],
+  "diagnostic": "review current request before resuming",
+  "inspect_outcome": {
+    "compute_succeeded": false,
+    "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+    "resource_released": false
+  }
+}

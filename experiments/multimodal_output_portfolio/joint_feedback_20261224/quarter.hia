@@ -1,0 +1,27 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_quarter
+fn quarter(prior:u64,quantity:u64,digit:u64) -> (u64) effects() entry(entry)
+block entry(prior:u64,quantity:u64,digit:u64)
+  limit:u64 = const() {"value":281474976710656}
+  refuse:u64 = const() {"value":281474976710657}
+  last:u64 = const() {"value":3}
+  qty2:u64 = int.add.wrap(quantity,quantity)
+  bit2:u64 = const() {"value":2}
+  enough2:bool = compare.ge(digit,bit2)
+  add2:u64 = int.add.wrap(prior,qty2)
+  total2:u64 = select(enough2,add2,prior)
+  less2:u64 = int.sub.wrap(digit,bit2)
+  left2:u64 = select(enough2,less2,digit)
+  bit1:u64 = const() {"value":1}
+  enough1:bool = compare.ge(left2,bit1)
+  add1:u64 = int.add.wrap(total2,quantity)
+  total1:u64 = select(enough1,add1,total2)
+  bp:bool = compare.gt(prior,limit)
+  bq:bool = compare.gt(quantity,limit)
+  bd:bool = compare.gt(digit,last)
+  bf:bool = compare.gt(total1,limit)
+  r0:u64 = select(bf,refuse,total1)
+  r1:u64 = select(bd,refuse,r0)
+  r2:u64 = select(bq,refuse,r1)
+  result:u64 = select(bp,refuse,r2)
+  ret(result)
+end

@@ -1,0 +1,11 @@
+--- /workspace/scratch/601614ff46a5/neuron_q147_lp_preparation_v2/source/lp_pages.py
++++ /workspace/scratch/601614ff46a5/neuron_q147_exact_obstruction_source_v1/source/obstruction_pages.py
+@@ -31,7 +31,7 @@
+     def write_piece(self, item, raw):
+         need((item['terminal'] or not self.poisoned) and type(raw) is bytes
+              and item['record']['bytes'] + len(raw) <= MIB
+-             and self.total + len(raw) <= (64 if item['terminal'] else 62) * MIB,
++             and self.total + len(raw) <= (32 if item['terminal'] else 30) * MIB,
+              'per-file and cumulative physical prefix cap')
+         try:
+             at = 0

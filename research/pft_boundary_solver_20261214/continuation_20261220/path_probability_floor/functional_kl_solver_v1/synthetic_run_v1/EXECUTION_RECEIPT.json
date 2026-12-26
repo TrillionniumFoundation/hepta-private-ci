@@ -1,0 +1,240 @@
+{
+  "schema": "pft.functional-kl-solver.synthetic-execution.v1",
+  "started_utc": "2026-12-21T04:07:57.308599+00:00",
+  "source_commit": "c1a2aeec7be66c5726191df978905799face5cf8",
+  "source_commit_supplied_by_coordinator": true,
+  "expected_freeze_sha256": "d966fd6a3be09ef70d1e3829c5ab5c60fa99685df9b8a858aa74562f6a46a3be",
+  "source_directory": "/dev/shm/pft-functional-kl-solver-aa90530a/functional_kl_solver_v1",
+  "output_directory": "/dev/shm/pft-functional-kl-solver-aa90530a/functional_kl_solver_v1/synthetic_run_v1",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "child_started": true,
+  "accepted": true,
+  "synthetic_attempt": 1,
+  "model_calls": 0,
+  "actual_feature_arrays_opened": 0,
+  "actual_freeze_sha256": "d966fd6a3be09ef70d1e3829c5ab5c60fa99685df9b8a858aa74562f6a46a3be",
+  "source_before": [
+    {
+      "path": "functional_kl.py",
+      "bytes": 7128,
+      "sha256": "a71528bf5bf5df1b42f5ed48f871f70c73996b367fce93a032ae928e6c546d01",
+      "matches": true
+    },
+    {
+      "path": "newton_cg.py",
+      "bytes": 9995,
+      "sha256": "d7614235d4ac757ee1562b576d01074ccd5f67e949d07a1e50a14b138f0dc4c7",
+      "matches": true
+    },
+    {
+      "path": "joint_solver.py",
+      "bytes": 36503,
+      "sha256": "eff79a6db246108692a68899355a60a2925be434bdb79424e715ed10b13425a7",
+      "matches": true
+    },
+    {
+      "path": "run_synthetic_review.py",
+      "bytes": 21490,
+      "sha256": "90e1eb2905bda8277b856c1cf4300ac6f866d72e2056b9b7795f1c253ef2eb7e",
+      "matches": true
+    },
+    {
+      "path": "execute_registered_synthetic.py",
+      "bytes": 7225,
+      "sha256": "89abc004fb1aa88fd36faf143b8b1a5fc640cc2794d40e272d84532fd1e73902",
+      "matches": true
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 6959,
+      "sha256": "fadd49c3a5f45a5f534c9d51e6e68ab3d79d5c090f248f05ca4ea43239646aa2",
+      "matches": true
+    },
+    {
+      "path": "MATHEMATICS.md",
+      "bytes": 6628,
+      "sha256": "91192ab370b5a99579faa2a622bc6fceccfba8ff999375e45f34a8229a16d4be",
+      "matches": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 1583,
+      "sha256": "9ab023061a9c38eac471a46b09f2fcba5caca57e4183719ff1a40f830e753ca8",
+      "matches": true
+    },
+    {
+      "path": "STATIC_SOURCE_REVIEW.json",
+      "bytes": 2260,
+      "sha256": "09e7a8e58f9e4976e717e92ecefcd6a3d69abb1d2057f202220890cb6521169d",
+      "matches": true
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "environment_overrides": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/dev/shm/pft-functional-kl-solver-aa90530a/functional_kl_solver_v1/run_synthetic_review.py",
+    "--output",
+    "/dev/shm/pft-functional-kl-solver-aa90530a/functional_kl_solver_v1/synthetic_run_v1"
+  ],
+  "timeout_seconds": 180,
+  "process_exit_code": 0,
+  "process_status": "exited",
+  "suite_passed": true,
+  "completed_check_groups": 10,
+  "results_sha256": "0e5f0d19e6a4aad92c3c89c3394e6393b76c320917fa7a6ac5f8e736b5066220",
+  "source_after": [
+    {
+      "path": "functional_kl.py",
+      "bytes": 7128,
+      "sha256": "a71528bf5bf5df1b42f5ed48f871f70c73996b367fce93a032ae928e6c546d01",
+      "matches": true
+    },
+    {
+      "path": "newton_cg.py",
+      "bytes": 9995,
+      "sha256": "d7614235d4ac757ee1562b576d01074ccd5f67e949d07a1e50a14b138f0dc4c7",
+      "matches": true
+    },
+    {
+      "path": "joint_solver.py",
+      "bytes": 36503,
+      "sha256": "eff79a6db246108692a68899355a60a2925be434bdb79424e715ed10b13425a7",
+      "matches": true
+    },
+    {
+      "path": "run_synthetic_review.py",
+      "bytes": 21490,
+      "sha256": "90e1eb2905bda8277b856c1cf4300ac6f866d72e2056b9b7795f1c253ef2eb7e",
+      "matches": true
+    },
+    {
+      "path": "execute_registered_synthetic.py",
+      "bytes": 7225,
+      "sha256": "89abc004fb1aa88fd36faf143b8b1a5fc640cc2794d40e272d84532fd1e73902",
+      "matches": true
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 6959,
+      "sha256": "fadd49c3a5f45a5f534c9d51e6e68ab3d79d5c090f248f05ca4ea43239646aa2",
+      "matches": true
+    },
+    {
+      "path": "MATHEMATICS.md",
+      "bytes": 6628,
+      "sha256": "91192ab370b5a99579faa2a622bc6fceccfba8ff999375e45f34a8229a16d4be",
+      "matches": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 1583,
+      "sha256": "9ab023061a9c38eac471a46b09f2fcba5caca57e4183719ff1a40f830e753ca8",
+      "matches": true
+    },
+    {
+      "path": "STATIC_SOURCE_REVIEW.json",
+      "bytes": 2260,
+      "sha256": "09e7a8e58f9e4976e717e92ecefcd6a3d69abb1d2057f202220890cb6521169d",
+      "matches": true
+    }
+  ],
+  "freeze_unchanged": true,
+  "sources_unchanged": true,
+  "status": "passed",
+  "finished_utc": "2026-12-21T04:07:58.695677+00:00",
+  "wall_seconds": 1.3871124889992643,
+  "child_user_cpu_seconds": 1.098293,
+  "child_system_cpu_seconds": 0.267854,
+  "child_max_rss_kib": 65000,
+  "original_files": [
+    {
+      "path": "EVENTS.jsonl",
+      "bytes": 1556,
+      "sha256": "68313fe7db36e2a640f60fd3e3d84286eca83f84ad4bdfbed92809d0ba8586a3"
+    },
+    {
+      "path": "RESULTS.json",
+      "bytes": 2462,
+      "sha256": "0e5f0d19e6a4aad92c3c89c3394e6393b76c320917fa7a6ac5f8e736b5066220"
+    },
+    {
+      "path": "STARTED.json",
+      "bytes": 751,
+      "sha256": "668f3ec4b78c42452e27874d5947dc547976d1cb15bf62cfe3866f5b7fd8c1c2"
+    },
+    {
+      "path": "cases/analytic_toy_kappa_0.json",
+      "bytes": 111903,
+      "sha256": "61ac502b4b75ced49fa7010cde8d7812aa098fd3e70b856bdc6ab8be89acee5f"
+    },
+    {
+      "path": "cases/analytic_toy_kappa_0p1.json",
+      "bytes": 122547,
+      "sha256": "50bbfe85eba9b1f18110c0932e53235dedd67c4419b202d5f01ba3eae700a343"
+    },
+    {
+      "path": "cases/analytic_toy_kappa_1.json",
+      "bytes": 137320,
+      "sha256": "cd67ee47d75f10b3bb7a400f3c627f6a6bea7b83d0b3e2bdb6bc81dfc2a6f22d"
+    },
+    {
+      "path": "cases/analytic_toy_kappa_10.json",
+      "bytes": 135528,
+      "sha256": "8bedd6a471ce137d4fab73ebac2082a43ce0e00018bb1f83a6904c67ffcad876"
+    },
+    {
+      "path": "cases/full_vocabulary_derivatives_and_complete_Hessian.json",
+      "bytes": 1417,
+      "sha256": "2f529b20604020e8ef931e7a98c3259bbdbf311ea671027e5e38290a33ea286f"
+    },
+    {
+      "path": "cases/invalid_input_controls.json",
+      "bytes": 25086,
+      "sha256": "54f1a7dfc7342eee7a442d0e87e0720cc7090dcd3ca7f03dc23f66ac3b206542"
+    },
+    {
+      "path": "cases/non_diagonal_metric_and_joint_null_projection.json",
+      "bytes": 1383,
+      "sha256": "4fe9bfeb9649f7bef19a1cd3d087a0d619208d7e15876c12adcb2b1b1b9b5f3b"
+    },
+    {
+      "path": "cases/protected_metric_analytic_toy.json",
+      "bytes": 135002,
+      "sha256": "d3cd650c4ff9460f2ead5f2a9d1344494975895d9cb4422bc5fda04da3d0f1d9"
+    },
+    {
+      "path": "cases/two_token_whole_path_analytic_toy.json",
+      "bytes": 123801,
+      "sha256": "7732730f7fabb892b5fe1e842da5c73954ce9ceffcc5ac773a6d3595183810ec"
+    },
+    {
+      "path": "cases/zero_update_zero_space_and_bounded_failures.json",
+      "bytes": 43505,
+      "sha256": "8d9d503a85ac12afc2ccfbfce2783779feb05e6c28b94dd96f6d47d32182cfc8"
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stdout.log",
+      "bytes": 2078,
+      "sha256": "6ed2a6fc44787c441788601ddf209b555d4440295fa8de8999912dce2f414d55"
+    }
+  ]
+}

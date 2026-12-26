@@ -1,0 +1,555 @@
+{
+  "schema": "hepta.visible-semantic-role-sharing.v1",
+  "input_sha256": "f2747bda8f716d4ad374aa83b16dbbefb97dfc6efb93cfc391a3faa6399b77c1",
+  "new_user_tasks": 0,
+  "new_teacher_calls": 0,
+  "new_hidden_grade_calls": 0,
+  "new_native_circuit_calls": 0,
+  "original_tool_submissions": 0,
+  "fit_sources": 8,
+  "exposed_select_sources": 8,
+  "fit_offline_candidate_probes": 32,
+  "fit_public_cases": 64,
+  "fit_unique_pass_admitted": 8,
+  "fit_records": [
+    {
+      "observation": "eeaabbddc304c5dcafe043abee8e0bc81500e11141131807e370e2d18c9f2429",
+      "offline_probes": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "passing": [
+        "C"
+      ]
+    },
+    {
+      "observation": "bdbae59a61bcef40b1543fb3a51f4b26123fc28bc4192308695586537278a05c",
+      "offline_probes": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "passing": [
+        "A"
+      ]
+    },
+    {
+      "observation": "4a1852fa2fdead0b6e0e1a72b96b0187f863ec03a136861b6273cb6342c5c03c",
+      "offline_probes": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "passing": [
+        "D"
+      ]
+    },
+    {
+      "observation": "f148e06c88eac0215d27c272794afa9a17b4d41cb823fbd49885dab17af93dc8",
+      "offline_probes": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "passing": [
+        "D"
+      ]
+    },
+    {
+      "observation": "d58bcc7415cbb8bd79348687022edbe1896f911018bc3a639d8c823d5c8468d4",
+      "offline_probes": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "passing": [
+        "D"
+      ]
+    },
+    {
+      "observation": "79bceff3af170dc37b39108289791d100235b3ae084530f2bdbe3e63224cc26f",
+      "offline_probes": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "passing": [
+        "B"
+      ]
+    },
+    {
+      "observation": "f6da06d838a3743f92d49a3f1edb4d6eb0a02b9332a9eb22196733b7d01e3285",
+      "offline_probes": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "passing": [
+        "C"
+      ]
+    },
+    {
+      "observation": "2534f3303deb6220eef25e137cfa2b0eec1f921ab91df9be087f78856a476fd3",
+      "offline_probes": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "passing": [
+        "B"
+      ]
+    }
+  ],
+  "frozen_integer_weights": {
+    "whole": [
+      [
+        "(('counts', 'whole', 'Return (person id, matching visit count) for EVERY person, including people with zero matching visits. Count only visits whose kind equals the supplied wanted parameter. Sort rows by person id ascending. NULL owners do not match a person.'), ('SELECT p.id, COUNT(v.event_id) FROM people_# p LEFT JOIN visits_# v ON v.owner_id = p.id AND v.kind = ? GROUP BY p.id ORDER BY p.id;',))",
+        2
+      ],
+      [
+        "(('interval', 'whole', 'Keep values between low and high. Exclude the lower endpoint and exclude the upper endpoint. Preserve input order and multiplicity.'), ('<', '<'))",
+        1
+      ],
+      [
+        "(('interval', 'whole', 'Keep values between low and high. Include the lower endpoint and exclude the upper endpoint. Preserve input order and multiplicity.'), ('<=', '<'))",
+        1
+      ],
+      [
+        "(('missing', 'whole', 'Return the ids of people with NO matching visit. Visits may have NULL owners; a NULL owner never visits a person and must not hide unvisited people. Sort ids ascending.'), ('SELECT p.id FROM people_# p WHERE NOT EXISTS (SELECT 1 FROM visits_# v WHERE v.owner_id = p.id) ORDER BY p.id;',))",
+        2
+      ],
+      [
+        "(('unique', 'whole', 'Remove duplicates, keeping each first ORIGINAL spelling in original input order. For comparison keys, preserve whitespace and compare case-sensitively. Do not normalize the returned spelling.'), (False, False))",
+        1
+      ],
+      [
+        "(('unique', 'whole', 'Remove duplicates, keeping each first ORIGINAL spelling in original input order. For comparison keys, strip surrounding whitespace and use casefold(). Do not normalize the returned spelling.'), (True, True))",
+        1
+      ]
+    ],
+    "factorized": [
+      [
+        "(('counts', '0', 'Return (person id, matching visit count) for EVERY person, including people with zero matching visits. Count only visits whose kind equals the supplied wanted parameter. Sort rows by person id ascending. NULL owners do not match a person.'), 'SELECT p.id, COUNT(v.event_id) FROM people_# p LEFT JOIN visits_# v ON v.owner_id = p.id AND v.kind = ? GROUP BY p.id ORDER BY p.id;')",
+        2
+      ],
+      [
+        "(('interval', '0', 'exclude'), '<')",
+        1
+      ],
+      [
+        "(('interval', '0', 'include'), '<=')",
+        1
+      ],
+      [
+        "(('interval', '1', 'exclude'), '<')",
+        2
+      ],
+      [
+        "(('missing', '0', 'Return the ids of people with NO matching visit. Visits may have NULL owners; a NULL owner never visits a person and must not hide unvisited people. Sort ids ascending.'), 'SELECT p.id FROM people_# p WHERE NOT EXISTS (SELECT 1 FROM visits_# v WHERE v.owner_id = p.id) ORDER BY p.id;')",
+        2
+      ],
+      [
+        "(('unique', '0', 'preserve whitespace'), False)",
+        1
+      ],
+      [
+        "(('unique', '0', 'strip surrounding whitespace'), True)",
+        1
+      ],
+      [
+        "(('unique', '1', 'compare case-sensitively'), False)",
+        1
+      ],
+      [
+        "(('unique', '1', 'use casefold()'), True)",
+        1
+      ]
+    ],
+    "shared": [
+      [
+        "(('counts', '0', 'Return (person id, matching visit count) for EVERY person, including people with zero matching visits. Count only visits whose kind equals the supplied wanted parameter. Sort rows by person id ascending. NULL owners do not match a person.'), 'SELECT p.id, COUNT(v.event_id) FROM people_# p LEFT JOIN visits_# v ON v.owner_id = p.id AND v.kind = ? GROUP BY p.id ORDER BY p.id;')",
+        2
+      ],
+      [
+        "(('interval', 'shared-endpoint', 'exclude'), '<')",
+        3
+      ],
+      [
+        "(('interval', 'shared-endpoint', 'include'), '<=')",
+        1
+      ],
+      [
+        "(('missing', '0', 'Return the ids of people with NO matching visit. Visits may have NULL owners; a NULL owner never visits a person and must not hide unvisited people. Sort ids ascending.'), 'SELECT p.id FROM people_# p WHERE NOT EXISTS (SELECT 1 FROM visits_# v WHERE v.owner_id = p.id) ORDER BY p.id;')",
+        2
+      ],
+      [
+        "(('unique', '0', 'preserve whitespace'), False)",
+        1
+      ],
+      [
+        "(('unique', '0', 'strip surrounding whitespace'), True)",
+        1
+      ],
+      [
+        "(('unique', '1', 'compare case-sensitively'), False)",
+        1
+      ],
+      [
+        "(('unique', '1', 'use casefold()'), True)",
+        1
+      ]
+    ]
+  },
+  "frozen_weight_digest": "fe418dbc25c2491cb08138f1e406f9239ce7bd872aae3410cd01b7cc1cfe297d",
+  "sealed_choices_pregrade_digest": "1cb0e667cc3d8a1f43e1f04b7046eebb59902960cf23393a1457383d6968c6db",
+  "selection_ns_24_choices": 718330,
+  "results": {
+    "whole": {
+      "attempted": 5,
+      "public_pass": 5,
+      "abstained": 3,
+      "public_cases": 10,
+      "relabeling_checks": 192,
+      "rows": [
+        {
+          "observation": "2713baa20cce4eabe1f50ab7f8f2fa0008aa6f410255ff6b9df56cebfac0ea0f",
+          "choice": null
+        },
+        {
+          "observation": "c0eb2b51c2dd8f5719aef483ab9f9d4edde9c7cea46a4c327f4276264975516f",
+          "choice": null
+        },
+        {
+          "observation": "894514943643dc400c0c86db6d6770490ba0afafff800fcbfb57ff1941f1ffd3",
+          "choice": null
+        },
+        {
+          "observation": "58d559d5617688eb12bcd67c99f29fa431cac752854b0488b01c36aaca228549",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "d994bd0e009868f96b89a0874e177eba89180d04e1fa9757f298982b76a5ccd0",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "961281f267034527261d171843704e389e6929c6f446635f9627695e7c240af2",
+          "choice": "C",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "eb906f378fbdbcd8842bcbb6eec3799e3aa3e484807a48a4ef0b45c73c97ec40",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "a47f3a15a9b8447cb29b3d649282ddfa392cd44053b69798e82a20a3379ff90d",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "factorized": {
+      "attempted": 6,
+      "public_pass": 6,
+      "abstained": 2,
+      "public_cases": 12,
+      "relabeling_checks": 192,
+      "rows": [
+        {
+          "observation": "2713baa20cce4eabe1f50ab7f8f2fa0008aa6f410255ff6b9df56cebfac0ea0f",
+          "choice": null
+        },
+        {
+          "observation": "c0eb2b51c2dd8f5719aef483ab9f9d4edde9c7cea46a4c327f4276264975516f",
+          "choice": null
+        },
+        {
+          "observation": "894514943643dc400c0c86db6d6770490ba0afafff800fcbfb57ff1941f1ffd3",
+          "choice": "C",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "58d559d5617688eb12bcd67c99f29fa431cac752854b0488b01c36aaca228549",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "d994bd0e009868f96b89a0874e177eba89180d04e1fa9757f298982b76a5ccd0",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "961281f267034527261d171843704e389e6929c6f446635f9627695e7c240af2",
+          "choice": "C",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "eb906f378fbdbcd8842bcbb6eec3799e3aa3e484807a48a4ef0b45c73c97ec40",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "a47f3a15a9b8447cb29b3d649282ddfa392cd44053b69798e82a20a3379ff90d",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "shared": {
+      "attempted": 8,
+      "public_pass": 8,
+      "abstained": 0,
+      "public_cases": 16,
+      "relabeling_checks": 192,
+      "rows": [
+        {
+          "observation": "2713baa20cce4eabe1f50ab7f8f2fa0008aa6f410255ff6b9df56cebfac0ea0f",
+          "choice": "B",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "c0eb2b51c2dd8f5719aef483ab9f9d4edde9c7cea46a4c327f4276264975516f",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "894514943643dc400c0c86db6d6770490ba0afafff800fcbfb57ff1941f1ffd3",
+          "choice": "C",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "58d559d5617688eb12bcd67c99f29fa431cac752854b0488b01c36aaca228549",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "d994bd0e009868f96b89a0874e177eba89180d04e1fa9757f298982b76a5ccd0",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "961281f267034527261d171843704e389e6929c6f446635f9627695e7c240af2",
+          "choice": "C",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "eb906f378fbdbcd8842bcbb6eec3799e3aa3e484807a48a4ef0b45c73c97ec40",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        },
+        {
+          "observation": "a47f3a15a9b8447cb29b3d649282ddfa392cd44053b69798e82a20a3379ff90d",
+          "choice": "D",
+          "offline_public_cases": [
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  },
+  "retraction_checks": [
+    {
+      "removed": "eeaabbddc304c5dcafe043abee8e0bc81500e11141131807e370e2d18c9f2429",
+      "matches_fresh": true,
+      "changed_choices": 0
+    },
+    {
+      "removed": "bdbae59a61bcef40b1543fb3a51f4b26123fc28bc4192308695586537278a05c",
+      "matches_fresh": true,
+      "changed_choices": 2
+    },
+    {
+      "removed": "4a1852fa2fdead0b6e0e1a72b96b0187f863ec03a136861b6273cb6342c5c03c",
+      "matches_fresh": true,
+      "changed_choices": 2
+    },
+    {
+      "removed": "f148e06c88eac0215d27c272794afa9a17b4d41cb823fbd49885dab17af93dc8",
+      "matches_fresh": true,
+      "changed_choices": 1
+    },
+    {
+      "removed": "d58bcc7415cbb8bd79348687022edbe1896f911018bc3a639d8c823d5c8468d4",
+      "matches_fresh": true,
+      "changed_choices": 0
+    },
+    {
+      "removed": "79bceff3af170dc37b39108289791d100235b3ae084530f2bdbe3e63224cc26f",
+      "matches_fresh": true,
+      "changed_choices": 0
+    },
+    {
+      "removed": "f6da06d838a3743f92d49a3f1edb4d6eb0a02b9332a9eb22196733b7d01e3285",
+      "matches_fresh": true,
+      "changed_choices": 0
+    },
+    {
+      "removed": "2534f3303deb6220eef25e137cfa2b0eec1f921ab91df9be087f78856a476fd3",
+      "matches_fresh": true,
+      "changed_choices": 0
+    }
+  ],
+  "nonproduction_scope": "Handwritten grammar and topology, integer edits learned on fit public tests. Historical exposed tasks only. No original hidden grader, real submissions, or learned parser."
+}

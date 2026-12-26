@@ -1,0 +1,120 @@
+{
+  "schema": "pft.physical-path-floor.operator-correction-registration.v1",
+  "correction_id": "phase2-interpreter-correction1",
+  "status": "prepared_and_deployed_only_pending_root_publication_and_authorization",
+  "scientific_source_commit": "4e434a54af16801763835e65979decbad6fe69e0",
+  "published_inputs_commit": "aad17b032561d5a5eeac15e7b164dbdf8ab6621c",
+  "phase1_evidence_commit": "cd8054d1ada3da44d54f490e9d6ed0eb16273cb7",
+  "failed_phase2_evidence_commit": "dd6deb37a1ff42b89cfd18ae6250db2b7d96dd1d",
+  "failed_attempt": {
+    "job_id": "1a296cf78f1-d253-2375",
+    "state": "failed",
+    "exit_code": 1,
+    "timed_out": false,
+    "terminal_publication_confirmed": true,
+    "actual_wrong_interpreter": "/usr/bin/python3",
+    "stderr_sha256": "ddb794ad47e9961378225f1cde98b4135e7da60f26d189e4e21ebb9a617b54d8",
+    "failure_source_location": "run_local_stage.py:15",
+    "failure_class": "operator interpreter selection; import dependency before any controller/scientific entry",
+    "index_blob": "dda440d1fa2372d99dd58d5be732da01f3d2eafd"
+  },
+  "counts_at_registration": {
+    "operator_launch_failures": 1,
+    "corrected_launches": 0,
+    "scientific_coordinator_executions_before_correction": 0,
+    "successful_owner_scientific_jobs": 4,
+    "owner_replays": 0,
+    "phase3_owner_jobs": 0
+  },
+  "registered_counts_for_one_correction": {
+    "operator_launch_failures": 1,
+    "corrected_launches": 1,
+    "phase2_total_operator_launches": 2,
+    "scientific_coordinator_executions_before_correction": 0
+  },
+  "plan": {
+    "host": "rog",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "args": [
+      "-u",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1/launch_phase2_correction1.py"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "MALLOC_ARENA_MAX": "2"
+    },
+    "timeout_seconds": 1200,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "idempotency_key": "pft-aa90530a-physical-floor-v1-phase2-interpreter-correction1-science-once"
+  },
+  "wrapper": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1/launch_phase2_correction1.py",
+    "bytes": 9793,
+    "sha256": "4b59cb86995942d70a24ff178b0c34e8010f9734c73aa040613c7f1a41de7766",
+    "blob_sha": "284e7b35eebedecd30185ac992d604d4563ca452",
+    "python_ast_parse_passed": true,
+    "executed": false
+  },
+  "guards": {
+    "absolute_venv_python_required": true,
+    "sys_executable_and_sys_prefix_verified": true,
+    "registered_package_versions_verified": true,
+    "prior_files_bound_by_sha256": 27,
+    "owner_input_request_result_residual_pairs_unchanged": 12,
+    "actual_read_file_count": 24,
+    "scientific_output_absence_required": [
+      "PHASE2_CONTROLLER_STARTED.json",
+      "PHASE2_CONTROLLER.json",
+      "PULLBACK.json",
+      "PULLBACK.npz",
+      "owner_0/phase_3_request.json",
+      "owner_1/phase_3_request.json",
+      "PHASE3_CONTROLLER_STARTED.json",
+      "PHYSICAL_PROPOSAL.npz"
+    ],
+    "external_resources": "100% CPU / 1 GiB / nice15 / timeout1200s",
+    "blas_environment_threads": 2,
+    "no_fallback_interpreter": true,
+    "no_owner_relaunch": true,
+    "no_source_or_parameter_change": true,
+    "original_failure_outputs_preserved": true,
+    "separate_exclusive_correction_marker_and_logs": true
+  },
+  "deployment": {
+    "result": {
+      "mode": 384,
+      "sha256": "4b59cb86995942d70a24ff178b0c34e8010f9734c73aa040613c7f1a41de7766",
+      "size": 9793,
+      "version": "66306:45399185:9793:1797826941246905076:1797826941254284009",
+      "written": 9793
+    },
+    "tool_wall_seconds": 16.499
+  },
+  "deployment_independent_readback": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1/launch_phase2_correction1.py",
+    "sha256": "4b59cb86995942d70a24ff178b0c34e8010f9734c73aa040613c7f1a41de7766",
+    "size": 9793,
+    "version": "66306:45399185:9793:1797826941246905076:1797826941254284009"
+  },
+  "root_must_publish_and_authorize_before_dispatch": true,
+  "large_coordinator_inputs_git_archived": false,
+  "complete_offline_package": false
+}

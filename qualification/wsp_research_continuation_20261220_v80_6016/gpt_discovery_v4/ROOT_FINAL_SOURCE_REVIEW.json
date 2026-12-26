@@ -1,0 +1,24 @@
+{
+  "actual_directory_absent": true,
+  "actual_numerical_semantics": "F64 array intermediates, explicit final F32; this must be explicit in subsequent scientific protocol",
+  "checked": "typed DAG admission before arrays; fixed output F32; exact 2688-word coordinate/global bounds; immutable local CAS and restore conflict; single child; all25 finite test oracles",
+  "full_source_read": [
+    "source/bounded_dag.py",
+    "source/candidate_words.py",
+    "source/run_graph_once.py",
+    "qualification/qualify_local_once.py"
+  ],
+  "input_pins_verified": 13,
+  "ready": {
+    "bytes": 2374,
+    "sha256": "bc31551fdffc95ed74ea0d360323a65f30307188a8c61e91a0d013873ad02a1b"
+  },
+  "request": {
+    "bytes": 2205,
+    "sha256": "e8ba0392e13ea867db8b41424a93f4b5bae260a83736b1fc8765bfd03c92d251"
+  },
+  "schema": "root.reviewed-finite-dag-qualification.v1",
+  "scientific_execution": false,
+  "scope": "local finite correctness qualification; no model/editor/provider calls; no native HIA or task quality claim",
+  "status": "REVIEWED_BEFORE_SINGLE_EXECUTION"
+}

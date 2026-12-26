@@ -1,0 +1,92 @@
+{
+  "schema": "pft.safeguarded-newton-preparation.v1",
+  "scope": "Frozen cell coefficient problem only. No real 33-input solve before source publication and root authorization.",
+  "source_api": "safeguarded_newton.solve(s,q,alpha, max_inner=64,max_outer=64,max_doublings=64)",
+  "coordinate": "b=a/sqrt(q); common d-based objective as solver_comparison_v1",
+  "limits": {
+    "inner": 64,
+    "outer": 64,
+    "doublings": 64,
+    "inner_residual_inf": 1e-12,
+    "forced_bisection_every": 3
+  },
+  "quality": {
+    "absolute_loss_violation_max": 1e-10,
+    "minimum_coordinate_min": -1e-12,
+    "stationarity_inf_max": 1e-7,
+    "relative_gap_min": -1e-10,
+    "relative_primal_dual_gap_max": 0.000001,
+    "relative_denominator_floor": 1e-30,
+    "additional_strict_saved_f64_loss_le_alpha": true
+  },
+  "arithmetic": "ordinary float64; neither residual bands nor dual lower values are directed error enclosures",
+  "counters": "All scalar/vector residual evaluations, lambda attempts, successful lambda evaluations, Newton/bisection/feasible-side proposals; no AD.",
+  "zero_case": {
+    "s": [
+      -2,
+      1
+    ],
+    "q": [
+      1,
+      4
+    ],
+    "alpha": 3
+  },
+  "analytic_case": {
+    "s": [
+      1,
+      4,
+      9
+    ],
+    "q": [
+      4,
+      16,
+      36
+    ],
+    "alpha_expression": "3*math.log(2)",
+    "expected_b": [
+      0.5,
+      1,
+      1.5
+    ],
+    "expected_lambda": 0.5,
+    "expected_derivative_expression": "-40/11"
+  },
+  "heterogeneous_case": {
+    "s": [
+      -4,
+      0,
+      7,
+      12
+    ],
+    "q": [
+      0.25,
+      1,
+      9,
+      64
+    ],
+    "alpha": 0.02,
+    "oracle_inner": 80,
+    "oracle_outer": 80,
+    "relative_energy_difference_max": 0.000002
+  },
+  "budget_case": {
+    "s": [
+      10
+    ],
+    "q": [
+      1
+    ],
+    "alpha": 0.000001,
+    "max_doublings": 0,
+    "expected_accepted": false
+  },
+  "invalid_cases": [
+    "complex_q",
+    "nonfinite_s",
+    "nonpositive_q",
+    "oversized_limit"
+  ],
+  "tests": "One fixed synthetic run after source manifest; retained failures. No real inputs, models, data or candidate updates.",
+  "immutable_real_candidate_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c"
+}

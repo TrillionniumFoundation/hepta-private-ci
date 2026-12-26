@@ -1,0 +1,1427 @@
+{
+  "schema": "hcsn.qvi.risk-preserving-encoder.result.v1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "full_rank_exact:train_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "full_rank_exact:off_input_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "full_rank_exact:exact_call_shift",
+      "passed": true,
+      "error": 2.220446049250313e-16
+    },
+    {
+      "name": "full_rank_exact:protection",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "full_rank_exact:normal_equation",
+      "passed": true,
+      "error": 3.232185178522696e-16
+    },
+    {
+      "name": "full_rank_exact:exact_target_reached",
+      "passed": true
+    },
+    {
+      "name": "full_rank_exact:known_minimum_norm_solution",
+      "passed": true,
+      "error": 1.6653345369377348e-16
+    },
+    {
+      "name": "full_rank_exact:quadratic_objective_identity",
+      "passed": true,
+      "error": 2.2551405187698492e-17
+    },
+    {
+      "name": "full_rank_exact:sampled_paired_risk_path",
+      "passed": true
+    },
+    {
+      "name": "full_rank_exact:linear_call_path",
+      "passed": true,
+      "error": 2.220446049250313e-16
+    },
+    {
+      "name": "full_rank_exact:changing_B_changes_risk",
+      "passed": true,
+      "change": 0.4492790956620637
+    },
+    {
+      "name": "full_rank_exact:vjp_B_0",
+      "passed": true,
+      "error": 1.3722889491418755e-10,
+      "limit": 1.375340297437964e-05
+    },
+    {
+      "name": "full_rank_exact:vjp_B_1",
+      "passed": true,
+      "error": 8.463452161322493e-11,
+      "limit": 1.375340297437964e-05
+    },
+    {
+      "name": "full_rank_exact:vjp_D_0",
+      "passed": true,
+      "error": 2.4011903576592886e-11,
+      "limit": 3.063256943866769e-06
+    },
+    {
+      "name": "full_rank_exact:vjp_D_1",
+      "passed": true,
+      "error": 5.7721161184076664e-11,
+      "limit": 3.063256943866769e-06
+    },
+    {
+      "name": "full_rank_exact:vjp_X_0",
+      "passed": true,
+      "error": 3.6599834274397836e-11,
+      "limit": 1.6112727418494752e-06
+    },
+    {
+      "name": "full_rank_exact:vjp_X_1",
+      "passed": true,
+      "error": 5.251965529140534e-11,
+      "limit": 1.6112727418494752e-06
+    },
+    {
+      "name": "protected_exact:train_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "protected_exact:off_input_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "protected_exact:exact_call_shift",
+      "passed": true,
+      "error": 1.8041124150158794e-16
+    },
+    {
+      "name": "protected_exact:protection",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "protected_exact:normal_equation",
+      "passed": true,
+      "error": 2.0032945299106863e-17
+    },
+    {
+      "name": "protected_exact:exact_target_reached",
+      "passed": true
+    },
+    {
+      "name": "protected_exact:known_minimum_norm_solution",
+      "passed": true,
+      "error": 1.3877787807814457e-17
+    },
+    {
+      "name": "protected_exact:protected_both_channels",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "protected_exact:quadratic_objective_identity",
+      "passed": true,
+      "error": 2.6020852139652106e-18
+    },
+    {
+      "name": "protected_exact:sampled_paired_risk_path",
+      "passed": true
+    },
+    {
+      "name": "protected_exact:linear_call_path",
+      "passed": true,
+      "error": 2.220446049250313e-16
+    },
+    {
+      "name": "protected_exact:changing_B_changes_risk",
+      "passed": true,
+      "change": 0.24255113031417042
+    },
+    {
+      "name": "protected_exact:vjp_B_0",
+      "passed": true,
+      "error": 9.460787708803764e-11,
+      "limit": 9.455029050723595e-06
+    },
+    {
+      "name": "protected_exact:vjp_B_1",
+      "passed": true,
+      "error": 2.382538610845586e-11,
+      "limit": 9.455029050723595e-06
+    },
+    {
+      "name": "protected_exact:vjp_D_0",
+      "passed": true,
+      "error": 1.5815238008087817e-11,
+      "limit": 1.585728460430832e-06
+    },
+    {
+      "name": "protected_exact:vjp_D_1",
+      "passed": true,
+      "error": 2.209632476990464e-11,
+      "limit": 1.585728460430832e-06
+    },
+    {
+      "name": "protected_exact:vjp_X_0",
+      "passed": true,
+      "error": 3.3604119487051776e-11,
+      "limit": 1.2104318684477823e-06
+    },
+    {
+      "name": "protected_exact:vjp_X_1",
+      "passed": true,
+      "error": 1.2336009991287256e-10,
+      "limit": 1.2104318684477823e-06
+    },
+    {
+      "name": "ridge_primal:train_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "ridge_primal:off_input_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "ridge_primal:exact_call_shift",
+      "passed": true,
+      "error": 1.6653345369377348e-16
+    },
+    {
+      "name": "ridge_primal:protection",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "ridge_primal:normal_equation",
+      "passed": true,
+      "error": 3.469446951953614e-17
+    },
+    {
+      "name": "ridge_primal:intended_solver",
+      "passed": true
+    },
+    {
+      "name": "ridge_primal:protected_both_channels",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "ridge_primal:quadratic_objective_identity",
+      "passed": true,
+      "error": 4.163336342344337e-17
+    },
+    {
+      "name": "ridge_primal:sampled_paired_risk_path",
+      "passed": true
+    },
+    {
+      "name": "ridge_primal:linear_call_path",
+      "passed": true,
+      "error": 2.220446049250313e-16
+    },
+    {
+      "name": "ridge_primal:changing_B_changes_risk",
+      "passed": true,
+      "change": 0.2808804819437476
+    },
+    {
+      "name": "ridge_primal:vjp_B_0",
+      "passed": true,
+      "error": 1.319833131674386e-12,
+      "limit": 5.807579890416383e-06
+    },
+    {
+      "name": "ridge_primal:vjp_B_1",
+      "passed": true,
+      "error": 9.373879450436107e-11,
+      "limit": 5.807579890416383e-06
+    },
+    {
+      "name": "ridge_primal:vjp_D_0",
+      "passed": true,
+      "error": 7.1630479325790475e-12,
+      "limit": 2.1561418770568975e-06
+    },
+    {
+      "name": "ridge_primal:vjp_D_1",
+      "passed": true,
+      "error": 1.672006977315732e-11,
+      "limit": 2.1561418770568975e-06
+    },
+    {
+      "name": "ridge_primal:vjp_X_0",
+      "passed": true,
+      "error": 8.24680324029714e-11,
+      "limit": 7.40379901581707e-07
+    },
+    {
+      "name": "ridge_primal:vjp_X_1",
+      "passed": true,
+      "error": 1.6435686145399586e-11,
+      "limit": 7.40379901581707e-07
+    },
+    {
+      "name": "ridge_dual:train_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "ridge_dual:off_input_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "ridge_dual:exact_call_shift",
+      "passed": true,
+      "error": 2.654126918244515e-16
+    },
+    {
+      "name": "ridge_dual:protection",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "ridge_dual:normal_equation",
+      "passed": true,
+      "error": 1.0408340855860843e-17
+    },
+    {
+      "name": "ridge_dual:intended_solver",
+      "passed": true
+    },
+    {
+      "name": "ridge_dual:protected_both_channels",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "ridge_dual:quadratic_objective_identity",
+      "passed": true,
+      "error": 3.469446951953614e-18
+    },
+    {
+      "name": "ridge_dual:sampled_paired_risk_path",
+      "passed": true
+    },
+    {
+      "name": "ridge_dual:linear_call_path",
+      "passed": true,
+      "error": 2.220446049250313e-16
+    },
+    {
+      "name": "ridge_dual:changing_B_changes_risk",
+      "passed": true,
+      "change": 0.3042979672089774
+    },
+    {
+      "name": "ridge_dual:vjp_B_0",
+      "passed": true,
+      "error": 3.056710440318966e-11,
+      "limit": 6.016916946933824e-06
+    },
+    {
+      "name": "ridge_dual:vjp_B_1",
+      "passed": true,
+      "error": 4.7688519799748974e-11,
+      "limit": 6.016916946933824e-06
+    },
+    {
+      "name": "ridge_dual:vjp_D_0",
+      "passed": true,
+      "error": 1.6436893512938866e-11,
+      "limit": 3.3953443548854056e-07
+    },
+    {
+      "name": "ridge_dual:vjp_D_1",
+      "passed": true,
+      "error": 3.729364039806171e-12,
+      "limit": 3.3953443548854056e-07
+    },
+    {
+      "name": "ridge_dual:vjp_X_0",
+      "passed": true,
+      "error": 3.381162017035422e-11,
+      "limit": 1.6106820771476802e-06
+    },
+    {
+      "name": "ridge_dual:vjp_X_1",
+      "passed": true,
+      "error": 1.339875987937944e-10,
+      "limit": 1.6106820771476802e-06
+    },
+    {
+      "name": "duplicate_conflict:train_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "duplicate_conflict:off_input_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "duplicate_conflict:exact_call_shift",
+      "passed": true,
+      "error": 1.9428902930940238e-17
+    },
+    {
+      "name": "duplicate_conflict:protection",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "duplicate_conflict:normal_equation",
+      "passed": true,
+      "error": 5.551115123125783e-17
+    },
+    {
+      "name": "duplicate_conflict:conflicting_exact_target_rejected",
+      "passed": true,
+      "target_residual": 0.20000000000000004
+    },
+    {
+      "name": "duplicate_conflict:quadratic_objective_identity",
+      "passed": true,
+      "error": 2.2551405187698492e-17
+    },
+    {
+      "name": "duplicate_conflict:sampled_paired_risk_path",
+      "passed": true
+    },
+    {
+      "name": "duplicate_conflict:linear_call_path",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "duplicate_conflict:changing_B_changes_risk",
+      "passed": true,
+      "change": 0.09727383134752954
+    },
+    {
+      "name": "duplicate_conflict:vjp_B_0",
+      "passed": true,
+      "error": 2.864375403532904e-13,
+      "limit": 5.527056993791364e-06
+    },
+    {
+      "name": "duplicate_conflict:vjp_B_1",
+      "passed": true,
+      "error": 1.4527135050457218e-10,
+      "limit": 5.527056993791364e-06
+    },
+    {
+      "name": "duplicate_conflict:vjp_D_0",
+      "passed": true,
+      "error": 1.0757839064012842e-11,
+      "limit": 3.3066339613353917e-06
+    },
+    {
+      "name": "duplicate_conflict:vjp_D_1",
+      "passed": true,
+      "error": 3.831734929349295e-11,
+      "limit": 3.3066339613353917e-06
+    },
+    {
+      "name": "duplicate_conflict:vjp_X_0",
+      "passed": true,
+      "error": 2.2354118556222602e-11,
+      "limit": 2.320899798331141e-06
+    },
+    {
+      "name": "duplicate_conflict:vjp_X_1",
+      "passed": true,
+      "error": 1.2980838626219793e-10,
+      "limit": 2.320899798331141e-06
+    },
+    {
+      "name": "protected_conflict:train_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "protected_conflict:off_input_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "protected_conflict:exact_call_shift",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "protected_conflict:protection",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "protected_conflict:normal_equation",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "protected_conflict:conflicting_exact_target_rejected",
+      "passed": true,
+      "target_residual": 0.2
+    },
+    {
+      "name": "protected_conflict:protected_both_channels",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "protected_conflict:quadratic_objective_identity",
+      "passed": true,
+      "error": 2.2768245622195593e-18
+    },
+    {
+      "name": "protected_conflict:sampled_paired_risk_path",
+      "passed": true
+    },
+    {
+      "name": "protected_conflict:linear_call_path",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "protected_conflict:changing_B_changes_risk",
+      "passed": true,
+      "change": 0.1778620256348925
+    },
+    {
+      "name": "protected_conflict:vjp_B_0",
+      "passed": true,
+      "error": 1.0578649067838342e-11,
+      "limit": 5.908684515481181e-06
+    },
+    {
+      "name": "protected_conflict:vjp_B_1",
+      "passed": true,
+      "error": 7.815526004151252e-12,
+      "limit": 5.908684515481181e-06
+    },
+    {
+      "name": "protected_conflict:vjp_D_0",
+      "passed": true,
+      "error": 1.7386092565629951e-12,
+      "limit": 2.027129768173486e-06
+    },
+    {
+      "name": "protected_conflict:vjp_D_1",
+      "passed": true,
+      "error": 3.6415315207705135e-13,
+      "limit": 2.027129768173486e-06
+    },
+    {
+      "name": "protected_conflict:vjp_X_0",
+      "passed": true,
+      "error": 5.713207684721056e-13,
+      "limit": 8.749381188059154e-07
+    },
+    {
+      "name": "protected_conflict:vjp_X_1",
+      "passed": true,
+      "error": 2.8188562595232725e-11,
+      "limit": 8.749381188059154e-07
+    },
+    {
+      "name": "all_protected:train_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "all_protected:off_input_risk_invariant",
+      "passed": true
+    },
+    {
+      "name": "all_protected:exact_call_shift",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "all_protected:protection",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "all_protected:normal_equation",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "all_protected:conflicting_exact_target_rejected",
+      "passed": true,
+      "target_residual": 0.12692910482279188
+    },
+    {
+      "name": "all_protected:protected_both_channels",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "all_protected:quadratic_objective_identity",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "all_protected:sampled_paired_risk_path",
+      "passed": true
+    },
+    {
+      "name": "all_protected:linear_call_path",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "all_protected:changing_B_changes_risk",
+      "passed": true,
+      "change": 0.1955545600564872
+    },
+    {
+      "name": "all_protected:vjp_B_0",
+      "passed": true,
+      "error": 4.4016790212708656e-11,
+      "limit": 3.6071336248222917e-06
+    },
+    {
+      "name": "all_protected:vjp_B_1",
+      "passed": true,
+      "error": 7.0738970237016474e-12,
+      "limit": 3.6071336248222917e-06
+    },
+    {
+      "name": "all_protected:vjp_D_0",
+      "passed": true,
+      "error": 2.0294876890147862e-13,
+      "limit": 2.4134054033287986e-06
+    },
+    {
+      "name": "all_protected:vjp_D_1",
+      "passed": true,
+      "error": 1.5609513681624776e-11,
+      "limit": 2.4134054033287986e-06
+    },
+    {
+      "name": "all_protected:vjp_X_0",
+      "passed": true,
+      "error": 1.028189200447116e-10,
+      "limit": 1.021530915357339e-06
+    },
+    {
+      "name": "all_protected:vjp_X_1",
+      "passed": true,
+      "error": 1.2724615805481676e-10,
+      "limit": 1.021530915357339e-06
+    },
+    {
+      "name": "truncation:declared_rank",
+      "passed": true
+    },
+    {
+      "name": "truncation:fit_failure_is_not_infeasibility",
+      "passed": true
+    },
+    {
+      "name": "truncation:original_problem_optimum_not_claimed",
+      "passed": true
+    },
+    {
+      "name": "general_path:call_concavity_bound",
+      "passed": true,
+      "min_deficit": -4.440892098500626e-16,
+      "max_excess": 4.440892098500626e-16
+    },
+    {
+      "name": "general_path:risk_endpoint_interval",
+      "passed": true
+    },
+    {
+      "name": "general_path:q_inverse_one_lipschitz",
+      "passed": true
+    },
+    {
+      "name": "domain:nonorthogonal_Q",
+      "passed": true
+    },
+    {
+      "name": "domain:negative_ridge",
+      "passed": true
+    },
+    {
+      "name": "domain:target_shape",
+      "passed": true
+    },
+    {
+      "name": "domain:encoder_shape",
+      "passed": true
+    },
+    {
+      "name": "domain:cotangent_shape",
+      "passed": true
+    },
+    {
+      "name": "domain:invalid_step",
+      "passed": true
+    },
+    {
+      "name": "domain:overflowing_log_state",
+      "passed": true
+    },
+    {
+      "name": "domain:nonfinite_input",
+      "passed": true
+    },
+    {
+      "name": "all_frozen_controls",
+      "passed": true
+    },
+    {
+      "name": "source_unchanged",
+      "passed": true
+    }
+  ],
+  "checks_total": 135,
+  "checks_failed": 0,
+  "cases": [
+    {
+      "objective": 1.0991041451374907e-31,
+      "exact_fit_within_tolerance": true,
+      "exact_fit_threshold": 1.2974635590323696e-10,
+      "ridge": 0.0,
+      "method": "truncated_svd",
+      "pinv_rcond": 1e-12,
+      "retained_rank": 4,
+      "singular_cutoff": 2.1113252931064607e-12,
+      "name": "full_rank_exact",
+      "failed_checks": 0
+    },
+    {
+      "objective": 7.771428252156307e-34,
+      "exact_fit_within_tolerance": true,
+      "exact_fit_threshold": 1.1293673662545804e-10,
+      "ridge": 0.0,
+      "method": "truncated_svd",
+      "pinv_rcond": 1e-12,
+      "retained_rank": 2,
+      "singular_cutoff": 1.1675232656806623e-12,
+      "name": "protected_exact",
+      "failed_checks": 0
+    },
+    {
+      "objective": 0.10715797886936279,
+      "exact_fit_within_tolerance": false,
+      "exact_fit_threshold": 1.3055293605422468e-10,
+      "ridge": 0.2,
+      "method": "ridge_primal",
+      "pinv_rcond": null,
+      "retained_rank": null,
+      "singular_cutoff": null,
+      "singular_values": null,
+      "name": "ridge_primal",
+      "failed_checks": 0
+    },
+    {
+      "objective": 0.003765467141605586,
+      "exact_fit_within_tolerance": false,
+      "exact_fit_threshold": 1.118594816167445e-10,
+      "ridge": 0.2,
+      "method": "ridge_dual",
+      "pinv_rcond": null,
+      "retained_rank": null,
+      "singular_cutoff": null,
+      "singular_values": null,
+      "name": "ridge_dual",
+      "failed_checks": 0
+    },
+    {
+      "objective": 0.10000000000000002,
+      "exact_fit_within_tolerance": false,
+      "exact_fit_threshold": 1.2e-10,
+      "ridge": 0.0,
+      "method": "truncated_svd",
+      "pinv_rcond": 1e-12,
+      "retained_rank": 2,
+      "singular_cutoff": 1.4142135623730952e-12,
+      "name": "duplicate_conflict",
+      "failed_checks": 0
+    },
+    {
+      "objective": 0.05000000000000001,
+      "exact_fit_within_tolerance": false,
+      "exact_fit_threshold": 1.2e-10,
+      "ridge": 0.0,
+      "method": "truncated_svd",
+      "pinv_rcond": 1e-12,
+      "retained_rank": 1,
+      "singular_cutoff": 1e-12,
+      "name": "protected_conflict",
+      "failed_checks": 0
+    },
+    {
+      "objective": 0.03672674760930712,
+      "exact_fit_within_tolerance": false,
+      "exact_fit_threshold": 1.1269291048227919e-10,
+      "ridge": 0.2,
+      "method": "ridge_primal",
+      "pinv_rcond": null,
+      "retained_rank": null,
+      "singular_cutoff": null,
+      "singular_values": null,
+      "name": "all_protected",
+      "failed_checks": 0
+    }
+  ],
+  "call_counts": {
+    "forward": 201,
+    "vjp": 7,
+    "edit_solve": 8
+  },
+  "scope": "Synthetic algebra, structured forward/VJP and protected squared-error edits; no classification or statistical generalization experiment.",
+  "files_before_summary": [
+    {
+      "file": "all_protected/base_off_inputs.npz",
+      "bytes": 522,
+      "sha256": "e95c257a6aa2faeedc7cacd7a9ced836f04012b03a9777c7074728482c1d07ba"
+    },
+    {
+      "file": "all_protected/base_train.npz",
+      "bytes": 351,
+      "sha256": "f2e25913a98e73aa0577f81ca98b1577127f4651a11ec686acfff73ce0e1f704"
+    },
+    {
+      "file": "all_protected/changed_B_control.npz",
+      "bytes": 763,
+      "sha256": "0ebf1c248526dbd3221e96cb23446c5060e16e6c8382a61753926e854def8d1c"
+    },
+    {
+      "file": "all_protected/edit.npz",
+      "bytes": 3205,
+      "sha256": "0437b70ffba17a91c94d509132416f39ce8e2f7ff5658eb611faeb209b06235c"
+    },
+    {
+      "file": "all_protected/fd_b_0.npz",
+      "bytes": 1474,
+      "sha256": "debebc0185acefcad332d8efc478000c5b2187e5ac6307f849f2a1a03d34b7b8"
+    },
+    {
+      "file": "all_protected/fd_b_1.npz",
+      "bytes": 1474,
+      "sha256": "ef42c36fbbdd30019694222e99537bc5163b8192eef4ee175c536be24e19230d"
+    },
+    {
+      "file": "all_protected/fd_d_0.npz",
+      "bytes": 1474,
+      "sha256": "f947acaf99c39f2d11dbc8a5fd71c9753e158466d29fd2e7506b913dfd8ca5d1"
+    },
+    {
+      "file": "all_protected/fd_d_1.npz",
+      "bytes": 1475,
+      "sha256": "9e6dd070a34b55650983c1a2671e48fbb06072240a039ebe66170b35e04d92d5"
+    },
+    {
+      "file": "all_protected/fd_x_0.npz",
+      "bytes": 1526,
+      "sha256": "063d7954b4de7589572a44c3e0f399c1b89e9ecb9a0216f3a1d4a97376018260"
+    },
+    {
+      "file": "all_protected/fd_x_1.npz",
+      "bytes": 1526,
+      "sha256": "2a70f8352ce6bea73d7f53333d64965d3fad2db6f235f9583700a3de2752c52d"
+    },
+    {
+      "file": "all_protected/input.npz",
+      "bytes": 2112,
+      "sha256": "eafa648c604498843d7222856baf4ed233f691bb5d04568eddddfb9e05d4a648"
+    },
+    {
+      "file": "all_protected/paired_path.npz",
+      "bytes": 569,
+      "sha256": "85ac6a4287e5a753d8db5210e6a7950d59cc6ff48624a4848673fc97676b3a16"
+    },
+    {
+      "file": "all_protected/protected.npz",
+      "bytes": 602,
+      "sha256": "8e7b3fcdffd19d526fe2e5aa0034323c461ebd0f08dc52191affa4b19a77553f"
+    },
+    {
+      "file": "all_protected/quadratic_optimality.npz",
+      "bytes": 606,
+      "sha256": "8ad8f2ae736d3cd61768da67729f6f5cda2e2bbe1d06d8fefe41309a9f0d1014"
+    },
+    {
+      "file": "all_protected/raw_solve.json",
+      "bytes": 272,
+      "sha256": "712265dbd1f6ff5f9475d7954b51880a472d0e7b6e0420ff848ee2fa70eb0789"
+    },
+    {
+      "file": "all_protected/raw_solve.npz",
+      "bytes": 1318,
+      "sha256": "e62bdb9a3ee1c11059982b9231a7caafac024d708a983231bab78d876a0849f8"
+    },
+    {
+      "file": "all_protected/summary.json",
+      "bytes": 321,
+      "sha256": "83e9ebd64abb857a78a99bc11d227a9db68a52726a00f6f28987082005762801"
+    },
+    {
+      "file": "all_protected/vjp.npz",
+      "bytes": 755,
+      "sha256": "8f13bb54188c7e3aeb237d351e9310b5222643d40bd1d6a3407eb25e759dd90a"
+    },
+    {
+      "file": "domain_controls.json",
+      "bytes": 1153,
+      "sha256": "71a9574139597302a265c7ac2134c964f23899c3a79f8d9a672cbbabca392813"
+    },
+    {
+      "file": "duplicate_conflict/base_off_inputs.npz",
+      "bytes": 521,
+      "sha256": "5eb32ad7e0624473e5bc4cf5de0ef7ee2fcc656d4bb38656a55b40f4c5601f99"
+    },
+    {
+      "file": "duplicate_conflict/base_train.npz",
+      "bytes": 286,
+      "sha256": "fe2e500434a590f8872f4e65273beb31baf03439f5acc27f4f6afbc4fbc72d11"
+    },
+    {
+      "file": "duplicate_conflict/changed_B_control.npz",
+      "bytes": 747,
+      "sha256": "f727b48de831c3b9b2bfbf4b5e79a7c653d2f858644eaaa84d0be3466fe8975d"
+    },
+    {
+      "file": "duplicate_conflict/edit.npz",
+      "bytes": 3255,
+      "sha256": "24be7e515c74a2b5214781e2a6f73391282fc7a80a595c9991bf510d55fb1b62"
+    },
+    {
+      "file": "duplicate_conflict/fd_b_0.npz",
+      "bytes": 1325,
+      "sha256": "4e2761ff9cf4c325b81cce6384a8c6f6c8d9adeccb85684ec3f2b58ae8067a0a"
+    },
+    {
+      "file": "duplicate_conflict/fd_b_1.npz",
+      "bytes": 1325,
+      "sha256": "1dbeb4412374dbea2138344ed1973a784c237745546b6e16e05057c664bac664"
+    },
+    {
+      "file": "duplicate_conflict/fd_d_0.npz",
+      "bytes": 1328,
+      "sha256": "f92616c7cc06d90ad23fbfc9be35cdcd3560778637ad6caef2c79f7089ff6854"
+    },
+    {
+      "file": "duplicate_conflict/fd_d_1.npz",
+      "bytes": 1328,
+      "sha256": "b65b0f9696883b7346772ad4608348e69e3eed0a81d073a3915974c59396413c"
+    },
+    {
+      "file": "duplicate_conflict/fd_x_0.npz",
+      "bytes": 1396,
+      "sha256": "9e64a6c0c78ac2e516d020e7b29ff24cf1b86405887115c4df84535209083a96"
+    },
+    {
+      "file": "duplicate_conflict/fd_x_1.npz",
+      "bytes": 1391,
+      "sha256": "032a072d29c1f8fb1e4d12b2a3bc525f967211204ec2b71c99684b12ba1b591f"
+    },
+    {
+      "file": "duplicate_conflict/input.npz",
+      "bytes": 1848,
+      "sha256": "02aaa2f690bcc3f6e985440f055f6fa323c6ce9df6ffc6914d19e723482c34cd"
+    },
+    {
+      "file": "duplicate_conflict/paired_path.npz",
+      "bytes": 503,
+      "sha256": "7db8d05a99bc5ddae7745cb78114d3b5460055a968390310bc6716e730053594"
+    },
+    {
+      "file": "duplicate_conflict/quadratic_optimality.npz",
+      "bytes": 749,
+      "sha256": "ad24a7775ef98cf7fd73677f2ba6f46fa6d0501f85e4556454a34156c8f32a29"
+    },
+    {
+      "file": "duplicate_conflict/raw_solve.json",
+      "bytes": 247,
+      "sha256": "a73220c648050cdba9cc49e11217996953a56ae590ee7784486f0d28a1d640cd"
+    },
+    {
+      "file": "duplicate_conflict/raw_solve.npz",
+      "bytes": 1517,
+      "sha256": "789a9b2e08addf20daa07064a8e5996e59794bee94224347aad86b035f043c01"
+    },
+    {
+      "file": "duplicate_conflict/summary.json",
+      "bytes": 301,
+      "sha256": "ebce20beb3c8adc7d1693599de2995e84f4041388754aa278ce4117f4adbad5a"
+    },
+    {
+      "file": "duplicate_conflict/vjp.npz",
+      "bytes": 671,
+      "sha256": "fff1605552da8efe1a6705c1396ef1091104b17a7d6fabc82ae2ed78f1af29f0"
+    },
+    {
+      "file": "execution_start.json",
+      "bytes": 2169,
+      "sha256": "67fa27594f9d2a822bd6b96f453805b142131d56af6f5b46c1618fea87b62ce6"
+    },
+    {
+      "file": "full_rank_exact/base_off_inputs.npz",
+      "bytes": 674,
+      "sha256": "d31914bd3f8f18eec4a41d96d82f0949748252eb6a66293307655429cd7b66b7"
+    },
+    {
+      "file": "full_rank_exact/base_train.npz",
+      "bytes": 523,
+      "sha256": "877d5c4d4d7b860b199bd16c9048d196740217f414a98fdecc6c8837fe72a114"
+    },
+    {
+      "file": "full_rank_exact/changed_B_control.npz",
+      "bytes": 967,
+      "sha256": "4697b3560363a73118cb24b7516d8abe89405172b230718d882f721b30dbfa0b"
+    },
+    {
+      "file": "full_rank_exact/edit.npz",
+      "bytes": 4525,
+      "sha256": "611ec9dc959365318a4eb39d51a8ae4807925fc9bc19fd1c2213b8ea78663cd9"
+    },
+    {
+      "file": "full_rank_exact/fd_b_0.npz",
+      "bytes": 1869,
+      "sha256": "ae529a11562c824f1f04eb474bd6907d515b7e0de9e6ebcf97ca3a5564262da0"
+    },
+    {
+      "file": "full_rank_exact/fd_b_1.npz",
+      "bytes": 1867,
+      "sha256": "147991d61e441732fedef9957a27b139a5f4441c316a6835dba326aca495ac2d"
+    },
+    {
+      "file": "full_rank_exact/fd_d_0.npz",
+      "bytes": 1868,
+      "sha256": "a691fa69b249f20d49ff6feb6ad43b597e97231dd060d511f8512a4701311644"
+    },
+    {
+      "file": "full_rank_exact/fd_d_1.npz",
+      "bytes": 1867,
+      "sha256": "6f987dc9f399308d5ffb67521c320dcd3099f65fd3c79fd49a763b1431ae9337"
+    },
+    {
+      "file": "full_rank_exact/fd_x_0.npz",
+      "bytes": 1968,
+      "sha256": "195fe60a19e1d2c7713a70155963322ca3baefdeac1dc6b535bd0ff5b4788e9e"
+    },
+    {
+      "file": "full_rank_exact/fd_x_1.npz",
+      "bytes": 1969,
+      "sha256": "c4829e063884b60a169b9dc7d9b615809818abd271ce95cc094cbd1c436593e5"
+    },
+    {
+      "file": "full_rank_exact/input.npz",
+      "bytes": 2739,
+      "sha256": "3893c25d81b4966bb0f9c7bcbcfca9ec92bd9e617bd044779dc9099764c663b8"
+    },
+    {
+      "file": "full_rank_exact/paired_path.npz",
+      "bytes": 1938,
+      "sha256": "b6659b929c9b22209a2cec45a388f565030b6c44033decc44a2fcb4fd3558d90"
+    },
+    {
+      "file": "full_rank_exact/quadratic_optimality.npz",
+      "bytes": 949,
+      "sha256": "c812e4aa4b79e468ada4f2412410ecf02ce7c207858a14a4227a582cf0272876"
+    },
+    {
+      "file": "full_rank_exact/raw_solve.json",
+      "bytes": 264,
+      "sha256": "38763a6a0f98564f21e8bff46bf04cdec107b28a89ce6236e5aa1f93b98a6c80"
+    },
+    {
+      "file": "full_rank_exact/raw_solve.npz",
+      "bytes": 1938,
+      "sha256": "6399fba5871b354218fc6172ff182db7f436986d09cdf14994eb26f4b9165080"
+    },
+    {
+      "file": "full_rank_exact/summary.json",
+      "bytes": 315,
+      "sha256": "98c30b18f4a418d877a4cd97e4d6829475d90d98b4b883352715fd5f4460514d"
+    },
+    {
+      "file": "full_rank_exact/vjp.npz",
+      "bytes": 959,
+      "sha256": "6c69de3a4e26158d5ec11434b447dc49caba2c3e2094d13e1d815e3a08802823"
+    },
+    {
+      "file": "general_path/arrays.npz",
+      "bytes": 2945,
+      "sha256": "c18ec5abdfe36e1090ca12d9c156f199c7f624334d3d57bead06df01c98ea522"
+    },
+    {
+      "file": "protected_conflict/base_off_inputs.npz",
+      "bytes": 522,
+      "sha256": "3c4661bd7acdee3764ab6f2021bd4759d472a6166e7e884282ea4b635736f5d3"
+    },
+    {
+      "file": "protected_conflict/base_train.npz",
+      "bytes": 281,
+      "sha256": "6fbe8bc91eb01f610cee9fcfb8dc0eab38d654f012ab8d1cef23a3206262323e"
+    },
+    {
+      "file": "protected_conflict/changed_B_control.npz",
+      "bytes": 746,
+      "sha256": "8ca7d3ad48f55df01f5c0f2ad190d40c9309116504e2f55d53caf72e2510eaf4"
+    },
+    {
+      "file": "protected_conflict/edit.npz",
+      "bytes": 3208,
+      "sha256": "b3d61ad229a993f1df68e59d6d2b5b9de56b81f2e2f92b3ad49261c4d2db0555"
+    },
+    {
+      "file": "protected_conflict/fd_b_0.npz",
+      "bytes": 1316,
+      "sha256": "6d349566ac7858a2f8feb215d88f468afdffb3e96c95d6d21f59680c20321058"
+    },
+    {
+      "file": "protected_conflict/fd_b_1.npz",
+      "bytes": 1316,
+      "sha256": "1914fe3a7d34c901288269e086636f143d1839b9c6ed4486d8c5e51cd6f57071"
+    },
+    {
+      "file": "protected_conflict/fd_d_0.npz",
+      "bytes": 1317,
+      "sha256": "fda875ba717505e1e7d984688acf61e9a902cf4e38bf77f1013dac6d0d66fd8f"
+    },
+    {
+      "file": "protected_conflict/fd_d_1.npz",
+      "bytes": 1317,
+      "sha256": "d3ebf440e96ffa9631ef50d75cce65a7226a7e5c9162675cc946df667741c8a4"
+    },
+    {
+      "file": "protected_conflict/fd_x_0.npz",
+      "bytes": 1317,
+      "sha256": "9172d1b3c12d31e2f180f704667e2387938f1dd5929b5b8c016d373d1e4237c2"
+    },
+    {
+      "file": "protected_conflict/fd_x_1.npz",
+      "bytes": 1316,
+      "sha256": "aed874a1c22ba6e89e0f26376db8ab4e05335ec375c5b5a2ea0aa9498faf89a3"
+    },
+    {
+      "file": "protected_conflict/input.npz",
+      "bytes": 1802,
+      "sha256": "703e6f0f55846ba866a1e367b2fac8b86383fe2f74f210a344a92881115dcada"
+    },
+    {
+      "file": "protected_conflict/paired_path.npz",
+      "bytes": 494,
+      "sha256": "790cca2588334bfecb01fef82054ecb7bd5dc0a47cb58a69eedec4d3d63b9ed3"
+    },
+    {
+      "file": "protected_conflict/protected.npz",
+      "bytes": 466,
+      "sha256": "478b3cbe3427dbc84f1be42bcecc684e6da695d9225b2786a84a7751aa300720"
+    },
+    {
+      "file": "protected_conflict/quadratic_optimality.npz",
+      "bytes": 704,
+      "sha256": "3eb0206b3d2a99df03f458afc0d9d4f14f9fb4be48138ac56f77f4bd4d2200b3"
+    },
+    {
+      "file": "protected_conflict/raw_solve.json",
+      "bytes": 230,
+      "sha256": "e7dbc231fe5eeae48c512ba34fe7f45d1ef5a83ea8b324f8803885fb319e68ca"
+    },
+    {
+      "file": "protected_conflict/raw_solve.npz",
+      "bytes": 1478,
+      "sha256": "3d6a842a8578c47c7b507280dc0c623938e0b6f460de3e097e0712232e4a176c"
+    },
+    {
+      "file": "protected_conflict/summary.json",
+      "bytes": 284,
+      "sha256": "8bb3e3c0adc1b20e9088c1df050d89e9503c6c15996051d2a7ec420511d37e3c"
+    },
+    {
+      "file": "protected_conflict/vjp.npz",
+      "bytes": 653,
+      "sha256": "0aac5633f12da22d9450bbcb0080e39f2a68b044738bdc51b038d72b52de150e"
+    },
+    {
+      "file": "protected_exact/base_off_inputs.npz",
+      "bytes": 675,
+      "sha256": "4c11aacf09611270faf5a720d54d8568feca8dec58eadd2f080447fd2185ca3c"
+    },
+    {
+      "file": "protected_exact/base_train.npz",
+      "bytes": 521,
+      "sha256": "fdcf64ee7b105234b578a06b0bd328a42e21ea158645bfd5a6b89187f2a69d8e"
+    },
+    {
+      "file": "protected_exact/changed_B_control.npz",
+      "bytes": 966,
+      "sha256": "5665368e853809362354795a04055310e501372fefc9dbc1257ab63ef214bd1e"
+    },
+    {
+      "file": "protected_exact/edit.npz",
+      "bytes": 4288,
+      "sha256": "d7a5b28b02e4b99ed657b8abc364e1d6ef350bfed408f728ad70333b197a545c"
+    },
+    {
+      "file": "protected_exact/fd_b_0.npz",
+      "bytes": 1862,
+      "sha256": "a55e06ec493c570695d453fb7fa150f2220c3b477feaf323a6873129f7939672"
+    },
+    {
+      "file": "protected_exact/fd_b_1.npz",
+      "bytes": 1862,
+      "sha256": "bb56c007692dd08cf26bd6726e4269385f8d477bfd5b21ddbf0c3a565f9f639b"
+    },
+    {
+      "file": "protected_exact/fd_d_0.npz",
+      "bytes": 1866,
+      "sha256": "3bc7b7e1fd111f6f2bccd73349747ea46ad50d0cfdfd9f41cefb8a5bdc4fa71c"
+    },
+    {
+      "file": "protected_exact/fd_d_1.npz",
+      "bytes": 1866,
+      "sha256": "b9597297da540232c9ee9133246b22b674376b526f8c775f482d34c4a55a7dd4"
+    },
+    {
+      "file": "protected_exact/fd_x_0.npz",
+      "bytes": 1968,
+      "sha256": "dab1825d0d415b6c40276fbffb3460427251508fb1d5b2f37fd3da1bea594da2"
+    },
+    {
+      "file": "protected_exact/fd_x_1.npz",
+      "bytes": 1968,
+      "sha256": "aa19857b1809e862ed12d9e8123357cc31529d3b0e14cab4bc01adfa19d6afaf"
+    },
+    {
+      "file": "protected_exact/input.npz",
+      "bytes": 2703,
+      "sha256": "f3c55b9b600366fc61f7313b83e9c200e414ba8e6039143ba752f7d55d7ed648"
+    },
+    {
+      "file": "protected_exact/paired_path.npz",
+      "bytes": 1904,
+      "sha256": "8308e4702d020eacf32a81a9670110dd05639261362b5c56ce0961a9f8e23afd"
+    },
+    {
+      "file": "protected_exact/protected.npz",
+      "bytes": 600,
+      "sha256": "4a5d6027b9815a2af0fb0162557e1e6191dd042f58edf50fcb7b29092816c867"
+    },
+    {
+      "file": "protected_exact/quadratic_optimality.npz",
+      "bytes": 810,
+      "sha256": "09d97533f1f34ecee22d04a3956b718f095f7bed1db75ccae20ddd2787656777"
+    },
+    {
+      "file": "protected_exact/raw_solve.json",
+      "bytes": 263,
+      "sha256": "711fde3a40ed1ff63c6ec66c9a90ef29b21cc645f14492f837f1340c1a6f45df"
+    },
+    {
+      "file": "protected_exact/raw_solve.npz",
+      "bytes": 1703,
+      "sha256": "0acbe0bc0eb557ce2880ee561e6e0af1424539214a6ff50cd543443662e9251f"
+    },
+    {
+      "file": "protected_exact/summary.json",
+      "bytes": 314,
+      "sha256": "bb0bb9daaa77b6432d1e5ef44f86f5a82c470d312f632e5000d4c6f5ccd13e71"
+    },
+    {
+      "file": "protected_exact/vjp.npz",
+      "bytes": 958,
+      "sha256": "58c83d498c61cec22443dc6c335b853df4370763fb681d46f21229031ac50b98"
+    },
+    {
+      "file": "ridge_dual/base_off_inputs.npz",
+      "bytes": 523,
+      "sha256": "c1b16c7b2ab920660cd43c9a7daefbcc312c638086e495927282de6b52399c22"
+    },
+    {
+      "file": "ridge_dual/base_train.npz",
+      "bytes": 317,
+      "sha256": "7e6f15f303843a07c32d2702fa2cddd0d6e845369cb5da364360ee969b506b23"
+    },
+    {
+      "file": "ridge_dual/changed_B_control.npz",
+      "bytes": 815,
+      "sha256": "4bf59d1f02423327b4e8d7392e4fc0af77217c4d54d6bf64ebd2fc4d100d271c"
+    },
+    {
+      "file": "ridge_dual/edit.npz",
+      "bytes": 3421,
+      "sha256": "4eeb63723f591e1748025dac26574cbf7e44f2e78400bffa0b1b70d21eddedcd"
+    },
+    {
+      "file": "ridge_dual/fd_b_0.npz",
+      "bytes": 1456,
+      "sha256": "3c782b219298bf48c9b82ae28e9fbc9fb90c771a474a7e9a0294cfb95e1c6a08"
+    },
+    {
+      "file": "ridge_dual/fd_b_1.npz",
+      "bytes": 1456,
+      "sha256": "b7a5010d2077f6ab558b95162a99fbde9bb0fc9b0d7fe3ffb079779c896fd215"
+    },
+    {
+      "file": "ridge_dual/fd_d_0.npz",
+      "bytes": 1457,
+      "sha256": "a7eb01d346ace89c832c7d2f7e915e58991fd37771a95337e4567f95a454d667"
+    },
+    {
+      "file": "ridge_dual/fd_d_1.npz",
+      "bytes": 1456,
+      "sha256": "aa6c0794897b0645c73a576ffb7b24003e0f13d90c7891a9e5e073b17ac97113"
+    },
+    {
+      "file": "ridge_dual/fd_x_0.npz",
+      "bytes": 1509,
+      "sha256": "3d9a328dbac966f67b558110d9701a5f7436a12b36dcad7aea0a2292f86b7555"
+    },
+    {
+      "file": "ridge_dual/fd_x_1.npz",
+      "bytes": 1509,
+      "sha256": "699c26467c0bdda05c6811417ad230ff56834891eaeabb675f8f76f7834a0ede"
+    },
+    {
+      "file": "ridge_dual/input.npz",
+      "bytes": 2531,
+      "sha256": "445a07eb8faeb676791c9b31a502e3baf4400cf6e1255c493291d7899952320b"
+    },
+    {
+      "file": "ridge_dual/paired_path.npz",
+      "bytes": 939,
+      "sha256": "83681472476b0f7a7e3c4caaafa24cd37e9b93014743479ce451775191c5c23e"
+    },
+    {
+      "file": "ridge_dual/protected.npz",
+      "bytes": 468,
+      "sha256": "0d0369f090b2080130bc50995dc8b87845e52d55f67193bb0e6d54bfd71cebe9"
+    },
+    {
+      "file": "ridge_dual/quadratic_optimality.npz",
+      "bytes": 913,
+      "sha256": "89d3f2cebf598b73741acc7f580351b1135379671b4628a18380d67813eec230"
+    },
+    {
+      "file": "ridge_dual/raw_solve.json",
+      "bytes": 270,
+      "sha256": "8a5ee6d915142761efd8ef4d06f8d0e52582235cff49bf33e549453701071d7e"
+    },
+    {
+      "file": "ridge_dual/raw_solve.npz",
+      "bytes": 1549,
+      "sha256": "9bef82d48f5c0de2b84bbbb081b10a4336501acc67ecc2c70cc580651751723e"
+    },
+    {
+      "file": "ridge_dual/summary.json",
+      "bytes": 316,
+      "sha256": "237f13310d4d72ea0997552ee81a7e36e30104fc36a8ae28d2e56897888e7402"
+    },
+    {
+      "file": "ridge_dual/vjp.npz",
+      "bytes": 907,
+      "sha256": "2a6a51ffb6295ab0b6423eef1aefc876d6dfe58ecd8ac692ac201a3ee4f54f00"
+    },
+    {
+      "file": "ridge_primal/base_off_inputs.npz",
+      "bytes": 674,
+      "sha256": "b7ac6f25d5f474558e922140e50bb9e8b18741fd1e2f846f186b201ed9c0bf80"
+    },
+    {
+      "file": "ridge_primal/base_train.npz",
+      "bytes": 523,
+      "sha256": "8b07d11686be277e7a6e270dc43283a04056dbac39a3c382615e14c86ecfd0f8"
+    },
+    {
+      "file": "ridge_primal/changed_B_control.npz",
+      "bytes": 966,
+      "sha256": "2196af6e845b045be996dedf19296884ac58296febea728e783ae77518845700"
+    },
+    {
+      "file": "ridge_primal/edit.npz",
+      "bytes": 4249,
+      "sha256": "dd928533ae9ad4f26e0dc76f5d07ae0f3d826dcf2bab681bbaf56bb6249b1bda"
+    },
+    {
+      "file": "ridge_primal/fd_b_0.npz",
+      "bytes": 1866,
+      "sha256": "e19816992906c646af01b229a2773c90a14eb4c95f321c72447637ccd1453bb9"
+    },
+    {
+      "file": "ridge_primal/fd_b_1.npz",
+      "bytes": 1864,
+      "sha256": "348fdd27480b5796394c7149064ac91dd8d8745318e30a0ac1b25eb0356470ef"
+    },
+    {
+      "file": "ridge_primal/fd_d_0.npz",
+      "bytes": 1865,
+      "sha256": "1fb20fe7791a3a2fcd7520921313d2de8a3fc499f61556745dcb0e9d67b946dc"
+    },
+    {
+      "file": "ridge_primal/fd_d_1.npz",
+      "bytes": 1868,
+      "sha256": "816e9da7731eb9e9bc839a190a51df26eb3882904cc0e1730311a4d353c6d1ec"
+    },
+    {
+      "file": "ridge_primal/fd_x_0.npz",
+      "bytes": 1965,
+      "sha256": "891804b6ab3bfb6547ab83ffde65852bb4e8e5d14739efcca09bc0bc9613f707"
+    },
+    {
+      "file": "ridge_primal/fd_x_1.npz",
+      "bytes": 1966,
+      "sha256": "b6422e5f974e0d084c52150f22cdd0f37a47ad874a09e55869e26a8aaaf2e199"
+    },
+    {
+      "file": "ridge_primal/input.npz",
+      "bytes": 2729,
+      "sha256": "d208ebe1e9e797bf1207a9d430ba97ea45cd7f64b1b5be2707db4b1e583923bb"
+    },
+    {
+      "file": "ridge_primal/paired_path.npz",
+      "bytes": 1885,
+      "sha256": "a7476a20ab0640aa0bcd4bbcbddd022cf07ab5668c8c6adf8e5619f4aedcc3fd"
+    },
+    {
+      "file": "ridge_primal/protected.npz",
+      "bytes": 500,
+      "sha256": "c078911da2a00bbe5a75b55ab23deb5afcdaef9a536bd428266f558a67189038"
+    },
+    {
+      "file": "ridge_primal/quadratic_optimality.npz",
+      "bytes": 886,
+      "sha256": "70d0c696742ff5f4f0f61d63d9fbfd02943e19418578cc840ae481f8ca5103c1"
+    },
+    {
+      "file": "ridge_primal/raw_solve.json",
+      "bytes": 272,
+      "sha256": "ae721e65683cdab264bd65eb5089f6faf780ffc58f9a3817a667253a21ea1bce"
+    },
+    {
+      "file": "ridge_primal/raw_solve.npz",
+      "bytes": 1664,
+      "sha256": "424da0925af7042171f436d502f3838ada6ab47a99c76935c2ff6937ae32da4b"
+    },
+    {
+      "file": "ridge_primal/summary.json",
+      "bytes": 320,
+      "sha256": "48b57fd9d421acf6200c103cf60aaa5d2e9d690e29bfa26012ad4104c5cde27f"
+    },
+    {
+      "file": "ridge_primal/vjp.npz",
+      "bytes": 959,
+      "sha256": "a569e0140bea5c83b5f2a49d6a9a795894e3652a56b9617407e92278239d88f3"
+    },
+    {
+      "file": "truncation_control.npz",
+      "bytes": 1803,
+      "sha256": "c80d9f0c9e056d3a3456c952ee59c1bad340b466a67b472383ab4d2f6ad7e304"
+    }
+  ],
+  "call_counts_scope": "Qualified wrapper calls only; each VJP internally recomputes forward once. Domain controls are listed separately.",
+  "publication": "a1ecb045e087b489b648ca269bfdaaddb1c124f8",
+  "manifest_sha256": "03573dcf737a8aacace4fcb14bf50f5ea7cfaf931288c0ff464c684c93a258b1",
+  "wall_before_summary_seconds": 0.1994532030003029
+}

@@ -1,0 +1,24 @@
+{
+  "tool": "ruff check --fix on only three new files",
+  "exit_code": 0,
+  "stdout": "Found 8 errors (8 fixed, 0 remaining).\n",
+  "stderr": "",
+  "source_identity": {
+    "inverse.py": {
+      "before_sha256": "ff8b8182c62767ac6892585bf9bc7b9b43f569c140649cd1c4ab20381459f637",
+      "after_sha256": "4ef872ade5bf8aa400574adb96495cc7391b442a7e8838b9cf9fd40a1fe5affc",
+      "non_import_top_level_ast_unchanged": true
+    },
+    "test_inverse.py": {
+      "before_sha256": "9563dc52c42ba585eba0e34c0333cefc6cf902c69a988d08a1871aa133ff54c1",
+      "after_sha256": "1c06a59b16c9280b4d07ffedbae8cb04ddce91b32b882c148e724fdb07ea0b6e",
+      "non_import_top_level_ast_unchanged": true
+    },
+    "verify.py": {
+      "before_sha256": "cbf717a9883a5d7e83ac586e0209e4d7cd2890cc823fd19fa3b5ce2e159b2277",
+      "after_sha256": "9c4fffdfd1b8befa4633677d990c2bf9d0874b6baab0246093d2cd15180aa2da",
+      "non_import_top_level_ast_unchanged": false
+    }
+  },
+  "note": "Core and tested functions are unchanged; their only lint fix reorders imports. Runner UTC alias and fixed loop binding are before its first formal execution."
+}

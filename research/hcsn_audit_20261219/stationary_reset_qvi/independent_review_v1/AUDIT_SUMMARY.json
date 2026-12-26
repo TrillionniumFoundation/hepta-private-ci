@@ -1,0 +1,93 @@
+{
+  "schema": "hcsn.stationary-qvi.saved-audit.result.v1",
+  "passed": true,
+  "audit_seconds": 0.6104251850010769,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "check_count": 5672,
+  "failed_check_count": 0,
+  "details": {
+    "source_manifest": "9a14aacb6ddf461054fa14d3a8b60090d75f65257128ccdf11c7750edd4732e4",
+    "original_archive": {
+      "file": "stationary_reset_qvi_results_v1.tar.gz",
+      "bytes": 260405,
+      "sha256": "13ec709aed6e6cd6aba02d31bf891c84dc72d85a058c03fd5da586b3fac83c82",
+      "git_blob_sha1": "66f49ea882e6f18bf04e42ce0d048a5e324c0cb2",
+      "files": 135,
+      "original_result_files": 129
+    },
+    "original_result_files": 129,
+    "read_npz_files": 120,
+    "fd_comparisons": 80,
+    "integrals": 15,
+    "saved_quadrature_function_evaluations": 4935,
+    "original_science_gates": 140,
+    "array_reconstructed_original_gates": 135,
+    "summary_only_brent_gates": 5,
+    "saved_science_seconds_before_final_summary": 0.3225645649981743,
+    "case_science_seconds_sum_before_case_summaries": 0.31031401599830133,
+    "source_inferred_call_counts": {
+      "boundary_api_attempts": 172,
+      "brentq": 5,
+      "quad": 15
+    },
+    "maxima": {
+      "fd_absolute_error": 1.748087186115299e-07,
+      "fd_fraction": 0.001783540752369605,
+      "integral_difference": 7.771561172376096e-16,
+      "ode_absolute_residual": 1.8849081495631026e-07,
+      "envelope_absolute_error": 8.881784197001252e-16
+    }
+  },
+  "cases": [
+    {
+      "case": "positive_drift",
+      "boundary": 0.3084843298748131,
+      "reset_gap": 0.791515670125187,
+      "fd_max_absolute_error": 4.666478314874212e-10,
+      "saved_science_seconds_before_case_summary": 0.089677378997294
+    },
+    {
+      "case": "negative_drift",
+      "boundary": -0.10449193118871725,
+      "reset_gap": 1.0044919311887173,
+      "fd_max_absolute_error": 6.786635697864085e-10,
+      "saved_science_seconds_before_case_summary": 0.05120336199979647
+    },
+    {
+      "case": "zero_drift",
+      "boundary": 0.11121497234064426,
+      "reset_gap": 0.8887850276593557,
+      "fd_max_absolute_error": 5.750908638191277e-10,
+      "saved_science_seconds_before_case_summary": 0.05262456499986001
+    },
+    {
+      "case": "near_cycle_regime",
+      "boundary": -0.547887576010262,
+      "reset_gap": 0.047887576010261945,
+      "fd_max_absolute_error": 1.748087186115299e-07,
+      "saved_science_seconds_before_case_summary": 0.05453587699958007
+    },
+    {
+      "case": "higher_diffusion",
+      "boundary": -0.227073248855983,
+      "reset_gap": 1.427073248855983,
+      "fd_max_absolute_error": 2.882495131473206e-09,
+      "saved_science_seconds_before_case_summary": 0.06227283300177078
+    }
+  ],
+  "limitations": [
+    "Brent root scalar/trace was not saved; its five comparison gates are summary-level evidence only.",
+    "Domain/API rejection records are original execution logs; rejection calls were not replayed.",
+    "Saved quadrature arrays and comparison values were checked without reintegrating the density.",
+    "Quadrature error estimates are not interval-certified error bounds.",
+    "This is stationary mathematical qualification, not training, time-varying optimality, or a speed advantage claim."
+  ],
+  "exception": null,
+  "original_execution_cost": {
+    "exit_code": 0,
+    "tool_wall_seconds": 0.982817178,
+    "elapsed_after_summary_seconds": 0.324370991998876,
+    "times_overlap_do_not_sum": true
+  }
+}

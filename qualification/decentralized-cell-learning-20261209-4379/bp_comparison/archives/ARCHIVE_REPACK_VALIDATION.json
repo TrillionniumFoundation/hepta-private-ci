@@ -1,0 +1,32 @@
+{
+  "schema": "hepta-bp-archive-repack-validation-v1",
+  "current_archive_sha256": "48c75eb5243ed32317fc0502e0e7d7ea5841056d48c4947779c1c7da892ec9d8",
+  "original_archive_sha256": "7912937f33842eceb868248063a28706be4312b59eb6104fe974799f343eeffc",
+  "member_byte_comparisons": 22,
+  "all_member_bytes_equal": true,
+  "extractor_sha256": "643b75feb4535bb0d4371055cda599c64059d4536b93c7d54d636b248a44b4b7",
+  "reader_sha256": "3b10676bc60df7bb607765128373a06e1379b858d68fdc3e9aaeed18168e97df",
+  "original_review_sha256": "8097c396753b9afe735ba1d5b70347210aab98d5195261cc4f7babe9db5bd109",
+  "new_review_sha256": "ffefc49df43ce893a732250ba8345850140b9cfcb63a6c0c8b81c2e40e10c93c",
+  "checks": 2199,
+  "all_checks_passed": true,
+  "raw_prediction_audit_performed": true,
+  "only_changed_review_fields": [
+    "/artifact_files/implementation/PROTOCOL.json/path",
+    "/artifact_files/implementation/CODE_FREEZE.json/path",
+    "/artifact_files/TERMINAL_MANIFEST.json/path",
+    "/artifact_files/terminal_evidence/EXTERNAL_STOP_STATEMENT.json/path",
+    "/artifact_files/sealed_readout/ALL_SELECTIONS_FROZEN.json/path",
+    "/artifact_files/sealed_readout/SEALED_READOUT_RESULT.json/path",
+    "/raw_prediction_audit/prediction_files/0/path",
+    "/raw_prediction_audit/prediction_files/1/path",
+    "/raw_prediction_audit/prediction_files/2/path",
+    "/raw_prediction_audit/sealed_split/path",
+    "/preexisting_official_edit_replay/result_path"
+  ],
+  "all_nonpath_values_equal": true,
+  "validation_note": "The first comparison wrapper accepted only keys ending /path and stopped on the preexisting result_path field. The already completed successful reader output was then compared against the exact eleven path fields declared by the original assembly record; no reader/model rerun.",
+  "new_model_calls": 0,
+  "new_backward_calls": 0,
+  "new_native_model_executions": 0
+}

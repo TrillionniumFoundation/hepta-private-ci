@@ -1,0 +1,204 @@
+{
+  "algebra": {
+    "covariance": "Uncentered X.T@X/64 from original 64 cached training hidden rows only.",
+    "empirical_risk_definition": "mean over64 contexts of sum over50304 vocabulary coordinates of squared logit perturbation; no division by vocabulary size.",
+    "epsilon": "trace(C)/128; reject zero/nonfinite/underflowed epsilon without alternative ridge.",
+    "equality_atol": 1e-08,
+    "fixed_endpoint": "D and Euclidean right factor are exact original archive arrays; no margin reconstruction or candidate search.",
+    "hidden_dimension": 128,
+    "identity_scaled_tolerance": 1e-08,
+    "independent": "Original-coordinate 168x168 KKT for Q and I, covariance from64 outer products; each family compares all6438912 patch coordinates in25 blocks,100 block GEMMs total.",
+    "independent_scaled_tolerance": 1e-08,
+    "maximum_projected_condition": 100000000,
+    "maximum_whitened_condition": 100000000,
+    "protection_rows": 32,
+    "rank_guards": "P full numerical column rank 32; projected U and whitened V rank8; reference scales include ||H||2 as declared in source; no pseudoinverse rescue of the original-coordinate KKT.",
+    "solution": "N=ker(P.T), G=N.T Q N=L L.T, U=N.T H, V=solve(L,U), right_Q=Vplus@solve(L,N.T), AQ=D@right_Q.",
+    "strict_risk_margin_scale": 1e-10,
+    "svd_relative_rank_tolerance": 1e-10,
+    "target_count": 8,
+    "training_articles": 32,
+    "training_rows": 64,
+    "vocabulary": 50304
+  },
+  "binding_schema": "pft.fixed_endpoint_covariance_head.evaluation_binding.v1",
+  "dataset": {
+    "base_url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1",
+    "config": "wikitext-2-raw-v1",
+    "files": {
+      "test": {
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "train": {
+        "bytes": 6357543,
+        "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+      },
+      "validation": {
+        "bytes": 657209,
+        "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+      }
+    },
+    "name": "Salesforce/wikitext",
+    "pretraining_overlap_unknown": true,
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "task": "One top-level article, preserving section rows; qualification at least129 tokenizer tokens; no target/loss filtering."
+  },
+  "deployment": {
+    "early_eos_stop": false,
+    "greedy_steps": 8,
+    "native_write": "get_output_embeddings().weight.copy_(AQ_head_float32)",
+    "no_duplicate_euclidean_head_output": true,
+    "old_euclidean_reconstruction": "Require bitwise F32 agreement between frozen AE stored head and float32(W0+D@right_E).",
+    "parent_dtype": "float32",
+    "sampling": false,
+    "solve_dtype": "float64",
+    "stored_head_dtype": "float32",
+    "use_cache": false
+  },
+  "execution": {
+    "accounting_detail": "Named software operations are not every internal BLAS kernel. Partial kernel counts are unknown after exceptions; complete child/phase wall and CPU remain reported. Core includes four H/P constraint GEMMs, three dense energy passes and two eigvalsh calls; stored energy has two passes; independent KKT has100 block GEMMs; all row normalizers are counted.",
+    "actual_blas_getters": "Report observed getters; unavailable getters remain unavailable, not claimed as a measured pass.",
+    "automatic_reruns": 0,
+    "cgroup_cpu_budget": 2,
+    "memory_max_bytes": 4294967296,
+    "new_covariance_hidden_observations": 0,
+    "new_covariance_model_input_tokens": 0,
+    "on_failure": "Preserve inputs, any materialized AQ head/factors, all partial phases and failure traceback; no fallback candidate.",
+    "original_observation_costs_preserved": true,
+    "resource_costs": "Count full parent loading/hashes, all dense energy products,100 independent KKT block GEMMs, actual native scores/greedy/finite protection, all independent score matvecs, serialization and complete child lifecycle.",
+    "science_build_attempts": 1,
+    "science_evaluation_attempts": 1,
+    "stage_child_timeout_seconds": 270,
+    "stage_native_timeout_seconds": 300,
+    "stage_wrapper_timeout_seconds": 285,
+    "threads": 2,
+    "total_two_stage_supervised_seconds": 600
+  },
+  "fresh": {
+    "count": 8,
+    "duplicate_policy": "After fixed index exclusion and eligible draw, article SHA or first64 token-prefix duplication with prior32 or withinnew8 fails without redraw.",
+    "minimum_tokens": 129,
+    "no_fit_or_threshold_changes_from_any_exposed_validation": true,
+    "positions": [
+      63,
+      127
+    ],
+    "primary_candidate": "AQ only; parent and original stored AE are frozen references.",
+    "prior_development": {
+      "count": 16,
+      "seed": 2026122202
+    },
+    "prior_stage_b": {
+      "count": 16,
+      "excludes_prior_development": true,
+      "seed": 2026122213
+    },
+    "read_barrier": "No validation-file open, hash, download, article selection or model evaluation until committed AQ artifact binding has been checked.",
+    "seed": 2026122214,
+    "split": "validation"
+  },
+  "gates": {
+    "f64_empirical_and_regularized_risk_strictly_below_euclidean": true,
+    "f64_equalities_and_independent_checks": true,
+    "fresh_mean_delta_nll_max": 0,
+    "fresh_mean_kl_max": 0.01,
+    "fresh_worst_two_mean_delta_nll_max": 0,
+    "independent_metric_difference": 0.0001,
+    "independent_score_max_error": 0.0002,
+    "protected_argmax_changes": 0,
+    "protected_full_forward_probe_error": 0.0002,
+    "protected_max_logit_delta": 0.0002,
+    "risk_strictness": "difference > 1e-10 * max(1, reference risk), separately F64 and actual stored F32.",
+    "stored_f32_empirical_risk_strictly_below_stored_euclidean": true,
+    "target_exact_eight_token_rollout": true,
+    "target_teacher_forced_minimum_margin": 0.9998
+  },
+  "inputs": {
+    "direct_results": {
+      "name": "RESULTS.json",
+      "sha256": "a3b01b24a18866a898af339ea6162179b401b6f6e817d2c9e2cc5e0a9cb66a95"
+    },
+    "euclidean_head": {
+      "name": "EDITED_HEAD.npz",
+      "sha256": "80872c57935bb45079efea5fb934ae6ae76fc67422aa5f8cfe4069771f1ca921"
+    },
+    "factors": {
+      "name": "PATCH_FACTORS.npz",
+      "sha256": "c81abf9fdd856bda9fb644aae10e202ff5c8e909baafc774bc3cf5a84585e160"
+    },
+    "observations": {
+      "name": "OBSERVATIONS.npz",
+      "selected_keys": [
+        "train_hidden",
+        "train_task"
+      ],
+      "sha256": "0c2b7e96aacb5cbfe86f14ef83a3b7dc10420d62548c69669a511c44ca9120ed"
+    },
+    "prepatch": {
+      "name": "PREPATCH_INPUTS.npz",
+      "sha256": "d3fe4231cb4315b691fd2c6e2faa66ee55e3cbf2ff54658fd696055da2a7968d"
+    },
+    "study_results": {
+      "name": "RESULTS.json",
+      "sha256": "00b63c0d7287791910ae597f0410a4c35a7c70662cf87a2df5843aee76a8e8fc"
+    }
+  },
+  "model": {
+    "attention": "eager",
+    "backbone_backward_calls": 0,
+    "base_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "device": "cpu",
+    "dtype": "float32",
+    "files": {
+      "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "generation_config.json": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+      "model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+      "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+      "tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    },
+    "name": "EleutherAI/pythia-14m",
+    "parent_parameter_writes": "one output head in isolated loaded model only; original public files remain intact",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac"
+  },
+  "parent": {
+    "backbone_sha256": "7052da11c2a4ac4fedb15b18e04762ee47dbafa2f8077bc95299440797c3567b",
+    "euclidean_head_array_sha256": "e9a1867e145760fea6987ea225ad5d55c220ab22b349eea76db801b34a105caf",
+    "full_state_sha256": "2e6695dc5cc6a952cab29389ecaf714e6faa175af1356976562517c1f05701d6",
+    "head_array_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6"
+  },
+  "paths": {
+    "dataset_cache": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/dataset_cache",
+    "direct": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1",
+    "model_cache": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/model_cache",
+    "pyarrow_deps": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/pyarrow_deps",
+    "python": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/venv/bin/python",
+    "study": "/home/qian-qi/.local/state/hepta-compute/jobs/70d5d60759d9173b9218f0fe3ebeb5653163df881d10ffe77eca6209a8f4f60a/outputs/artifacts/study_run_v2"
+  },
+  "prior_packages": {
+    "numpy": "2.4.6",
+    "pyarrow": "23.0.1",
+    "safetensors": "0.8.0",
+    "scipy": "1.16.3",
+    "tokenizers": "0.23.3",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.24.1"
+  },
+  "purpose": "One covariance-weighted protected output-head solution for the original fixed H/P/D; independent fresh-eight evaluation after actual AQ head Git commit.",
+  "schema": "pft.fixed_endpoint_covariance_head.v1",
+  "scope": "Frozen backbone and untied linear output head. No recovery of original weights, joint-margin search, optimizer, resampling, interval proof, or generalization guarantee.",
+  "source_sha256": {
+    "boundary_core.py": "9c23334a965917d262177e8c088c3c63e63fb5b8940ec2045b282ebd8f68d41d",
+    "build_candidate.py": "805441e358eaba31469e0ea00f2498389399b014ef31d9e3e63f74a96c052fa7",
+    "data_model.py": "523a3b71faf623c9170f729d2321ba9a9321f04e9441d32653b3dd1708b02c91",
+    "evaluate_fresh.py": "3a22d9e9879283c98223f732c183a96a91bd495a1b9282599d40c8be50fd5d14",
+    "execution_support.py": "e4b9c2e61cc0e733a2f800f68da4530edf16b3277c963f87048c689792a89969",
+    "independent_checks.py": "700e6c419dd07e0775666b146ab84cb552ddde364a3d35bd48b8d239615d54ef",
+    "launch_stage.py": "0311e73e29f2b4e890e935c5b95da060f433b71add7fcec22de05cb2c8f37237",
+    "metric_core.py": "cc7cdc39e6d68023603a85d75bd9307c4f42e7b148cea723d8998bcc38021137",
+    "prior_run_boundary.py": "ac0708b8e142d5f1cf1d1a3c77a950873f423b10865612ff0201d1dfa294111d",
+    "run_stage.py": "6b636abfd7435b9db6f34ba87ec78bdda947bc72438db2a8bb3fc9392aea5537"
+  },
+  "theory_blob": "26af53345c2e93369cc283bf22c117b1ee2a64a0"
+}

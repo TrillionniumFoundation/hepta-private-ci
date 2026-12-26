@@ -1,0 +1,177 @@
+{
+  "schema": "pft.cost-integration.unknown-original-calibration.v1",
+  "source_uncertainty": {
+    "path": "pft-confirmation-recovery02/ORIGINAL_ATTEMPT_UNCERTAINTY.json",
+    "bytes": 4726,
+    "sha256": "6b471812e557b6e00bd7014fe50d67deaa0cd1ec30dea8363cb57fca93015acf"
+  },
+  "known_training_source": {
+    "path": "pft-newton-target/NEWTON_TRAINING_FROZEN.json",
+    "bytes": 68206,
+    "sha256": "72fd3223a840b26ee5c46737a07a1a0b5f37ec712214cd2f2451eabed9eca774"
+  },
+  "known_training_audit_source": {
+    "path": "pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json",
+    "bytes": 17683,
+    "sha256": "d76227f97755da4fce98d9a3765b5f61f91da284a65066360522977157ffccc3"
+  },
+  "historical_attempt": {
+    "original_job_id": "1a28816c5c5-774e-49a3",
+    "original_idempotency_key": "pft66c-confirm-01_newton_calibration-42bef774bfcd-20261218-v1",
+    "original_request_digest": "b961bb91cd5a50e677099873eebd939cb2ed622fb879cbe9c1aeede3670e5e8f",
+    "historical_execution_outcome": "unknown",
+    "historical_child_wall_seconds": null,
+    "historical_child_cpu_seconds": null,
+    "historical_cost_must_not_be_recorded_as_zero": true,
+    "original_start_must_not_be_replayed": true,
+    "future_original_launch_fenced": true,
+    "fence_sha256": "281af8f24d11d8ae495129c72394523614a906eb5fa6140f305a994ad5f41cb4",
+    "fence_bytes": 818,
+    "retirement_receipt_current_process_quiescence_verified": false,
+    "post_fence_observations": "Original named unit not found in both system/user scopes; original wrapper/calibration directories not observed. These observations do not establish historical non-execution or measured zero cost.",
+    "late_result_policy": "Any recovered original output must be retained and independently audited. No choosing the better calibration result and no changing candidates, thresholds, source or test workload."
+  },
+  "historical_wrapper_seconds": null,
+  "historical_transfer_seconds": null,
+  "historical_observed_wall_upper_bound_seconds": null,
+  "cost_scope": "Unknown historical execution is an additional ledger term. Work upper bounds are not duration estimates. Absence of directories/unit and retirement fencing does not prove non-execution or zero cost; no original process overlap assumption is made.",
+  "unknown_original_work_bounds": {
+    "head_readout_rows": 5760,
+    "installed_CE_attempts_all_candidates": 9,
+    "installed_CE_attempts_per_candidate": 1,
+    "loader_probe_input_token_visits": 32,
+    "loader_qualification_invocations": 1,
+    "new_full_backbone_scientific_input_token_visits": 0,
+    "shared_parent_objective_gradient_evaluations": 2,
+    "head_readout_batches_derived": 360
+  },
+  "candidate_rows": [
+    {
+      "candidate_total_upper_bound_including_unknown_original": 22,
+      "id": "N_rho1e-01_beta16",
+      "known_independent_audit_evaluations": 1,
+      "known_training_mixed_calls": 19,
+      "planned_replacement_installed_CE_attempt_upper_bound": 1,
+      "unknown_original_installed_CE_attempt_upper_bound": 1
+    },
+    {
+      "candidate_total_upper_bound_including_unknown_original": 22,
+      "id": "N_rho1e-01_beta256",
+      "known_independent_audit_evaluations": 1,
+      "known_training_mixed_calls": 19,
+      "planned_replacement_installed_CE_attempt_upper_bound": 1,
+      "unknown_original_installed_CE_attempt_upper_bound": 1
+    },
+    {
+      "candidate_total_upper_bound_including_unknown_original": 22,
+      "id": "N_rho1e-06_beta16",
+      "known_independent_audit_evaluations": 1,
+      "known_training_mixed_calls": 19,
+      "planned_replacement_installed_CE_attempt_upper_bound": 1,
+      "unknown_original_installed_CE_attempt_upper_bound": 1
+    },
+    {
+      "candidate_total_upper_bound_including_unknown_original": 22,
+      "id": "N_rho1e-06_beta256",
+      "known_independent_audit_evaluations": 1,
+      "known_training_mixed_calls": 19,
+      "planned_replacement_installed_CE_attempt_upper_bound": 1,
+      "unknown_original_installed_CE_attempt_upper_bound": 1
+    },
+    {
+      "candidate_total_upper_bound_including_unknown_original": 29,
+      "id": "N_rho1e-01_beta1",
+      "known_independent_audit_evaluations": 1,
+      "known_training_mixed_calls": 26,
+      "planned_replacement_installed_CE_attempt_upper_bound": 1,
+      "unknown_original_installed_CE_attempt_upper_bound": 1
+    },
+    {
+      "candidate_total_upper_bound_including_unknown_original": 37,
+      "id": "N_rho1e-06_beta1",
+      "known_independent_audit_evaluations": 1,
+      "known_training_mixed_calls": 34,
+      "planned_replacement_installed_CE_attempt_upper_bound": 1,
+      "unknown_original_installed_CE_attempt_upper_bound": 1
+    },
+    {
+      "candidate_total_upper_bound_including_unknown_original": 37,
+      "id": "N_rho1e-03_beta1",
+      "known_independent_audit_evaluations": 1,
+      "known_training_mixed_calls": 34,
+      "planned_replacement_installed_CE_attempt_upper_bound": 1,
+      "unknown_original_installed_CE_attempt_upper_bound": 1
+    },
+    {
+      "candidate_total_upper_bound_including_unknown_original": 22,
+      "id": "N_rho1e-03_beta16",
+      "known_independent_audit_evaluations": 1,
+      "known_training_mixed_calls": 19,
+      "planned_replacement_installed_CE_attempt_upper_bound": 1,
+      "unknown_original_installed_CE_attempt_upper_bound": 1
+    },
+    {
+      "candidate_total_upper_bound_including_unknown_original": 22,
+      "id": "N_rho1e-03_beta256",
+      "known_independent_audit_evaluations": 1,
+      "known_training_mixed_calls": 19,
+      "planned_replacement_installed_CE_attempt_upper_bound": 1,
+      "unknown_original_installed_CE_attempt_upper_bound": 1
+    }
+  ],
+  "candidate_oracle_ledger": {
+    "known_actual_training_plus_independent_candidate_audit": 217,
+    "unknown_original_installed_CE_actual": null,
+    "unknown_original_installed_CE_lower_bound": 0,
+    "unknown_original_installed_CE_upper_bound": 9,
+    "replacement_installed_CE_actual_pending_receipt": null,
+    "replacement_installed_CE_planned_upper_bound": 9,
+    "combined_current_known_plus_two_possible_attempts_lower_bound": 217,
+    "combined_current_known_plus_two_possible_attempts_upper_bound": 235,
+    "conditional_on_all9_replacement_installed_checks_completed": {
+      "lower_bound": 226,
+      "upper_bound": 235
+    },
+    "max_candidate_upper_bound": 37,
+    "unchanged_candidate_cap": 10000,
+    "mixed_calls_are_not_equal_cost_CE_evaluations": true,
+    "shared_parent_checks_counted_separately": true
+  },
+  "conditional_completed_pipeline_loader_work": {
+    "condition": "Original fit, replacement calibration, original4 final, new2 final all complete their one32-token loader probe.",
+    "known_successful_path_probe_tokens": 128,
+    "additional_original_unknown_probe_tokens": null,
+    "additional_original_unknown_probe_token_bounds": [
+      0,
+      32
+    ],
+    "full_history_probe_token_bounds": [
+      128,
+      160
+    ],
+    "do_not_add": "The old final cumulative64 or new final normal128 again; both are already cumulative normal-path views."
+  },
+  "conditional_completed_replacement_calibration_head_work": {
+    "known_successful_replacement_rows": 5760,
+    "unknown_original_rows": null,
+    "full_history_row_bounds": [
+      5760,
+      11520
+    ],
+    "known_successful_replacement_batches": 360,
+    "full_history_batch_bounds": [
+      360,
+      720
+    ]
+  },
+  "scientific_backbone_budget": {
+    "unknown_original_added_token_visits": 0,
+    "unchanged_cumulative_upper_bound": 1200512,
+    "scope": "No final tests were started according to the bound uncertainty record; this records that observation, not a later global status."
+  },
+  "current_cost_expression": "prior_covered_windows + replacement/real-final_wrapper_windows_when_available + UNKNOWN_original_calibration_window + separately_unmeasured_setup_publication_transfer",
+  "existing_baseline_covered_windows_seconds_unchanged": 769.7707608381752,
+  "exact_project_total_or_speed_claim_allowed": false,
+  "stage_receipt_priority": "Ingest actual replacement calibration and final receipts before any speed comparison.",
+  "audit_scope": "Read-only original metadata, exact candidate count reconciliation, new additive ledger only. No scientific source, threshold, test workload, model, remote job or Git mutation."
+}

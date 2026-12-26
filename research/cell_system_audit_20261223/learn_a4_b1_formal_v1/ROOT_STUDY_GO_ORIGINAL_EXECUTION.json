@@ -1,0 +1,74 @@
+{
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-c",
+        "import pathlib,json,hashlib,sys\nv=json.load(sys.stdin)\nfor p in v['pins']:\n b=pathlib.Path(p['path']).read_bytes();assert len(b)==p['bytes'] and hashlib.sha256(b).hexdigest()==p['sha256']\nb=(json.dumps(v['go'],indent=2,sort_keys=True)+'\\n').encode();p=pathlib.Path(v['path'])\nwith p.open('xb') as f:f.write(b)\nprint(json.dumps({'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'new_scientific_commands':0}))"
+      ],
+      "created_unix_ms": 1798079926174,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-learn-a4-accounting-b1-20261223",
+      "env_keys": [],
+      "executable": "/usr/bin/python3.14",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a5ea4f9e-d253-1783e",
+      "idempotency_key": "fcf2-root-b1-original-study-go-20261223-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5ea4f9e-d253-1783e",
+      "request_digest": "089e3eec68a9ed5bc071290ff8e0d2a050c513c52ba9a79a377cbb2a3b06c356",
+      "request_fingerprint": 621002983712878000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a5ea4f9e-d253-1783e"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a5ea4f9e-d253-1783e"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1798079926900,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a5ea4f9e-d253-1783e",
+    "launch_nonce": "64bd509ec26a88b06b00a65685721d58",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 230,
+        "stored": 230
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"path\": \"/home/qian-qi/hepta-cell-fcf2-learn-a4-b1-formal-preparation-20261223-v1/ROOT_STUDY_GO_B1.json\", \"bytes\": 4885, \"sha256\": \"c466d5fc4df3ecc3855a5c53cf0e6d1d656d7b357315f7bef169f6e225d7a42c\", \"new_scientific_commands\": 0}\n",
+  "stderr": ""
+}

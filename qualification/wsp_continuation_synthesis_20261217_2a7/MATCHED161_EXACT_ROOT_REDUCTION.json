@@ -1,0 +1,113 @@
+{
+  "schema": "matched161-root-independent-exact-reduction-v1",
+  "source_commit": "6f68b433bfa782de724da86d7a5d327bb7d51f90",
+  "review_sha256": "8b4d3b34d9e3ccce955288b8048c588667283069776480e80cc9618e941b6a6c",
+  "unique_world_labels": 161,
+  "checks": [
+    {
+      "group": "all161",
+      "law": "independent",
+      "n": 161,
+      "mean_exact_matches": true,
+      "worst_exact_matches": true,
+      "sign_counts_match": true,
+      "state_counts_match": true,
+      "mean_value": 0.00041578365695127466,
+      "worst_value": -0.46264992867598836
+    },
+    {
+      "group": "all161",
+      "law": "learned",
+      "n": 161,
+      "mean_exact_matches": true,
+      "worst_exact_matches": true,
+      "sign_counts_match": true,
+      "state_counts_match": true,
+      "mean_value": 0.0001401770591360622,
+      "worst_value": -0.4753715675506399
+    },
+    {
+      "group": "new128",
+      "law": "independent",
+      "n": 128,
+      "mean_exact_matches": true,
+      "worst_exact_matches": true,
+      "sign_counts_match": true,
+      "state_counts_match": true,
+      "mean_value": -0.002658327979161885,
+      "worst_value": -0.46264992867598836
+    },
+    {
+      "group": "new128",
+      "law": "learned",
+      "n": 128,
+      "mean_exact_matches": true,
+      "worst_exact_matches": true,
+      "sign_counts_match": true,
+      "state_counts_match": true,
+      "mean_value": -0.002795509685902795,
+      "worst_value": -0.4753715675506399
+    },
+    {
+      "group": "old33",
+      "law": "independent",
+      "n": 33,
+      "mean_exact_matches": true,
+      "worst_exact_matches": true,
+      "sign_counts_match": true,
+      "state_counts_match": true,
+      "mean_value": 0.012339610609147773,
+      "worst_value": 0
+    },
+    {
+      "group": "old33",
+      "law": "learned",
+      "n": 33,
+      "mean_exact_matches": true,
+      "worst_exact_matches": true,
+      "sign_counts_match": true,
+      "state_counts_match": true,
+      "mean_value": 0.011527083221711023,
+      "worst_value": 0
+    }
+  ],
+  "loss_worlds": [
+    {
+      "laws": {
+        "independent": {
+          "equal_states": 201,
+          "minimum_delta": [
+            "-0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+            "0x7ffffffffffedb0000000000a6e480000000000000"
+          ],
+          "negative_states": 5,
+          "positive_states": 0,
+          "root_delta": [
+            "-0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+            "0x7ffffffffffedb0000000000a6e480000000000000"
+          ]
+        },
+        "learned": {
+          "equal_states": 201,
+          "minimum_delta": [
+            "-0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+            "0x800000000005ff000000000fe1b880000000000000"
+          ],
+          "negative_states": 5,
+          "positive_states": 0,
+          "root_delta": [
+            "-0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+            "0x800000000005ff000000000fe1b880000000000000"
+          ]
+        }
+      },
+      "stratum": "new128",
+      "world": "iid_45"
+    }
+  ],
+  "all_passed": true,
+  "new_actor": 0,
+  "new_value_dp": 0,
+  "new_training": 0,
+  "new_worlds": 0
+}

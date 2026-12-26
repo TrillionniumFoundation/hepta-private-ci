@@ -1,0 +1,185 @@
+{
+  "new_covariance_hidden_observations": 0,
+  "new_covariance_input_tokens": 0,
+  "original_direct": {
+    "counts": {
+      "backbone_backward_calls": 0,
+      "backbone_calls": 26,
+      "full_model_calls": 17,
+      "head_calls": 29,
+      "head_rows": 1352,
+      "input_tokens": 5432,
+      "optimizer_steps": 0
+    },
+    "cpu_seconds_before_final_artifacts": 9.110046132999999,
+    "environment": {
+      "packages": {
+        "numpy": "2.4.6",
+        "pyarrow": "23.0.1",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.23.3",
+        "torch": "2.14.1+cpu",
+        "transformers": "5.24.1"
+      },
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    "independent_score_reconstruction_cost": {
+      "cpu_seconds": 1.3167648689999991,
+      "full_vocabulary_score_coordinates": 6438912,
+      "metric_implementation": "row_metrics is shared; this is not an independent metrics implementation.",
+      "numpy_full_vocabulary_row_matvecs": 128,
+      "outside_torch_module_counts": true,
+      "score_reconstruction": "Independent NumPy F64 row matvecs compared with Torch F32 matrix products.",
+      "wall_seconds": 0.6613094578497112
+    },
+    "instrumented_module_counts": {
+      "backbone_calls": 26,
+      "full_model_calls": 17,
+      "head_module_calls": 28,
+      "head_module_rows": 1320,
+      "input_tokens": 5432
+    },
+    "model": {
+      "backbone_after_edit": "7052da11c2a4ac4fedb15b18e04762ee47dbafa2f8077bc95299440797c3567b",
+      "backbone_before": "7052da11c2a4ac4fedb15b18e04762ee47dbafa2f8077bc95299440797c3567b",
+      "full_state_after_edit": "a6ea1a36c62c652b92a461420297ea16e36371c5acaf48bd779f2f717611c0b2",
+      "full_state_before": "2e6695dc5cc6a952cab29389ecaf714e6faa175af1356976562517c1f05701d6",
+      "head_parameter_name": "lm_head.weight",
+      "public_file_identities": {
+        "config.json": {
+          "bytes": 698,
+          "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+        },
+        "generation_config.json": {
+          "bytes": 111,
+          "sha256": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090"
+        },
+        "model.safetensors": {
+          "bytes": 28143920,
+          "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+        },
+        "special_tokens_map.json": {
+          "bytes": 441,
+          "sha256": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c"
+        },
+        "tokenizer.json": {
+          "bytes": 2114042,
+          "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+        },
+        "tokenizer_config.json": {
+          "bytes": 4834,
+          "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+        }
+      }
+    },
+    "wall_seconds_before_final_artifacts": 9.57086381292902
+  },
+  "original_language_observations": {
+    "environment": {
+      "packages": {
+        "numpy": "2.4.6",
+        "pyarrow": "23.0.1",
+        "safetensors": "0.8.0",
+        "scipy": "1.16.3",
+        "tokenizers": "0.23.3",
+        "torch": "2.14.1+cpu",
+        "transformers": "5.24.1"
+      },
+      "platform": "linux",
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "requested_threads": 2
+    },
+    "model": {
+      "backbone_backward_calls": 0,
+      "backbone_forward_calls_including_probe": 27,
+      "files": {
+        "config.json": {
+          "bytes": 698,
+          "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+        },
+        "generation_config.json": {
+          "bytes": 111,
+          "sha256": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090"
+        },
+        "model.safetensors": {
+          "bytes": 28143920,
+          "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+        },
+        "special_tokens_map.json": {
+          "bytes": 441,
+          "sha256": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c"
+        },
+        "tokenizer.json": {
+          "bytes": 2114042,
+          "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+        },
+        "tokenizer_config.json": {
+          "bytes": 4834,
+          "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+        }
+      },
+      "hidden_size": 128,
+      "observational_forward_calls": 24,
+      "observational_forward_seconds": 1.1487264110000979,
+      "observational_input_tokens": 12288,
+      "output_head_forward_calls_including_probe": 27,
+      "output_head_rows_including_probe": 322,
+      "paired_forward_batches_including_probe": 27,
+      "parameters": 14067712,
+      "public_head_class": "Linear",
+      "public_head_weight_shape": [
+        50304,
+        128
+      ],
+      "requires_grad_count": 0,
+      "state_sha256_after": "2e6695dc5cc6a952cab29389ecaf714e6faa175af1356976562517c1f05701d6",
+      "state_sha256_before": "2e6695dc5cc6a952cab29389ecaf714e6faa175af1356976562517c1f05701d6",
+      "total_input_tokens_including_probe": 12672,
+      "vocabulary": 50304
+    },
+    "timing": {
+      "all_fits_and_pretest_evaluation_seconds": 41.44407030599996,
+      "entry_cpu_through_artifact_preparation_seconds": 105.159577363,
+      "entry_wall_through_artifact_preparation_seconds": 81.91772227799993,
+      "independent_checker_seconds": 7.0356064409998,
+      "model_load_and_environment_seconds": 21.16709723000008,
+      "pretest_data_and_observations_seconds": 3.517943634999938,
+      "run_cpu_through_artifact_preparation_seconds": 104.321259899,
+      "run_wall_through_artifact_preparation_seconds": 81.31127167600016,
+      "test_download_tokenize_observe_seconds": 1.459058215000141
+    }
+  },
+  "reused_observations_are_not_claimed_cost_free": true,
+  "source_file_identities": {
+    "direct_results": {
+      "bytes": 89186,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/RESULTS.json",
+      "sha256": "a3b01b24a18866a898af339ea6162179b401b6f6e817d2c9e2cc5e0a9cb66a95"
+    },
+    "euclidean_head": {
+      "bytes": 15214928,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/EDITED_HEAD.npz",
+      "sha256": "80872c57935bb45079efea5fb934ae6ae76fc67422aa5f8cfe4069771f1ca921"
+    },
+    "factors": {
+      "bytes": 51433,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/PATCH_FACTORS.npz",
+      "sha256": "c81abf9fdd856bda9fb644aae10e202ff5c8e909baafc774bc3cf5a84585e160"
+    },
+    "observations": {
+      "bytes": 135503,
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/70d5d60759d9173b9218f0fe3ebeb5653163df881d10ffe77eca6209a8f4f60a/outputs/artifacts/study_run_v2/OBSERVATIONS.npz",
+      "sha256": "0c2b7e96aacb5cbfe86f14ef83a3b7dc10420d62548c69669a511c44ca9120ed"
+    },
+    "prepatch": {
+      "bytes": 21150,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/PREPATCH_INPUTS.npz",
+      "sha256": "d3fe4231cb4315b691fd2c6e2faa66ee55e3cbf2ff54658fd696055da2a7968d"
+    },
+    "study_results": {
+      "bytes": 206406,
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/70d5d60759d9173b9218f0fe3ebeb5653163df881d10ffe77eca6209a8f4f60a/outputs/artifacts/study_run_v2/RESULTS.json",
+      "sha256": "00b63c0d7287791910ae597f0410a4c35a7c70662cf87a2df5843aee76a8e8fc"
+    }
+  }
+}

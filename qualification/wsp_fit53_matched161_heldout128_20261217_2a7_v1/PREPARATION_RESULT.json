@@ -1,0 +1,70 @@
+{
+  "schema": "heldout128-frozen-preparation-result-v1",
+  "status": "PREPARED_AND_FROZEN_NOT_SCIENTIFICALLY_LAUNCHED",
+  "protocol_sha256": "4b375b2b4bcbb046b8b3e9407de9822dbc69f6c8b5e481115b72f1ffe3cf5cc6",
+  "preparation_job": {
+    "host": "desktop",
+    "job_id": "1a287af46f3-774e-464c",
+    "request_digest": "59d0c9cc3372f8dc46d38bf5d1b423273d010f6661d06650544bb7e1f899d30e",
+    "authoritative_terminal": {
+      "at_unix_ms": 1797572747647,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a287af46f3-774e-464c",
+      "launch_nonce": "eaeae9fb01073601e1fde6e4ce4967b8",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2023,
+          "stored": 2023
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "original_stdout": "{\"inputs\": 32, \"input_bytes\": 2179386, \"arms\": 4, \"history\": 3824, \"Actor\": 0, \"worlds\": 0, \"entropy\": 0}\n{\"schema\": \"parent-death-data-free-control-v1\", \"passed\": true, \"error\": null, \"installed_receipt\": {\"parent_pid\": 1108342, \"pid\": 1108349, \"pdeathsig\": 9, \"scope\": \"this scientific PID, not arbitrary descendants\"}, \"wait_status\": 9, \"child_signal\": 9, \"source_sha256\": \"733e155e043fc96a8e0045c676e431adc08f94e201bbfce241d8be5932675cf6\", \"qualifier_sha256\": \"6875baf468ce9dc8a48573916a48462a104533c7fc40a21806c0daa05c405a32\", \"python_executable\": \"/tmp/wsp2a7-matched161-environment-v1/venv/bin/python\", \"wall_seconds\": 0.14884469704702497, \"scientific_driver_exec\": 0, \"Actor\": 0, \"DP\": 0, \"training\": 0, \"worlds\": 0, \"entropy\": 0, \"scope\": \"One real Linux fixture: detached child with installed signal dies when original fixture parent exits. Not a general process-tree or malicious-host proof.\"}\n{\"checks\": 12, \"passed\": true, \"actor_calls\": 0, \"worlds\": 0, \"entropy\": 0}\n{\"status\": \"FROZEN_NOT_LAUNCHED\", \"protocol_sha256\": \"4b375b2b4bcbb046b8b3e9407de9822dbc69f6c8b5e481115b72f1ffe3cf5cc6\", \"sources\": 17, \"declarations\": 13, \"Actor\": 0, \"entropy\": 0}\n{\"status\": \"PREPARATION_AND_FREEZE_ONLY\", \"files\": [{\"path\": \"PROTOCOL_FROZEN.json\", \"bytes\": 16282, \"sha256\": \"4b375b2b4bcbb046b8b3e9407de9822dbc69f6c8b5e481115b72f1ffe3cf5cc6\"}, {\"path\": \"INPUT_MANIFEST.json\", \"bytes\": 4577, \"sha256\": \"9316e98e81af9076d308bf9b7a38f9ceb43b116fda8aa3629b1e050169893533\"}, {\"path\": \"ARMS_PREPARED.json\", \"bytes\": 2034, \"sha256\": \"411d1b48043ac04a58c9ac01b2d8a7f61ab8804f91b0b362162b82004ba46a23\"}, {\"path\": \"NUMERIC_PROFILE_FROZEN.json\", \"bytes\": 2530, \"sha256\": \"91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a\"}, {\"path\": \"QUALIFICATION.json\", \"bytes\": 2548, \"sha256\": \"40b0c597b4f2d8193f3fab63e5cf0aa41cf3ac34d8bf86445727bd37e4a17068\"}, {\"path\": \"GUARD_QUALIFICATION.json\", \"bytes\": 855, \"sha256\": \"b10b015d4cf2ef3991238d5375a0860b16184936c8a5f4f41896bcb1d9a7a7d2\"}], \"Actor\": 0, \"worlds\": 0, \"entropy\": 0}\n",
+  "closure": {
+    "sources": 17,
+    "declarations": 13,
+    "protocol_sha256": "4b375b2b4bcbb046b8b3e9407de9822dbc69f6c8b5e481115b72f1ffe3cf5cc6",
+    "status": "EXACT_SOURCE_DECLARATION_CLOSURE_PASS",
+    "science_calls": 0
+  },
+  "metadata_collection": {
+    "job_id": "1a287b50feb-774e-467c",
+    "uncompressed_bytes": 73897,
+    "uncompressed_sha256": "709809b08eab995b9a8b758420e0bcf80546e63c72edfe21c63bdd71d4ad8b46",
+    "files": 14
+  },
+  "scientific_actor_calls": 0,
+  "original_generator_calls": 0,
+  "scientific_worlds": 0,
+  "entropy_calls": 0,
+  "synthetic_checks": 12,
+  "synthetic_stub_records": 128,
+  "synthetic_value_updates": 4,
+  "guard_scope": "One protected PID dies on its original parent death in the real Linux fixture; not arbitrary-descendant or hostile-host proof.",
+  "preparation_transport_error_retained": "One initial status read returned SSH connection closed; the same original job was subsequently authoritatively reconciled as succeeded. No preparation or science rerun."
+}

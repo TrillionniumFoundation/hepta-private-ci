@@ -1,0 +1,5 @@
+# 特征不确定性边界文件
+
+先阅读 FEATURE_UNCERTAINTY_BOUNDARY_ZH.md，再结合 FROZEN_VOCABULARY_COMPRESSION_REVIEW_ZH.md。后者明确所有η_k控制相对目标的算术误差 e_k−e_y，而不只是竞争logit自身误差，并推导可报告的压缩保守性界。
+
+原理论、合成源码和协议冻结于9abf45d3f1939ad9b838269f648b824e3d9bdd02，随后一次合成执行结果在2b171b449640eb27e5dfe701c2c768404de398a8发布。新增独立推导没有重跑或改写原结果。合成等式1e-14误差检查与实际模型严格.95验收属于不同检查。

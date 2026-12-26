@@ -1,0 +1,16 @@
+{
+  "schema": "pft.matched-readout-independent-prepatch-finding.v1",
+  "finding": "Malformed successful child record can raise again in final summarization and prevent terminal failure aggregation",
+  "observed_study_sha256": "4c0980f2074ad57b090a06e255d8fb18397a388a1cab4b5c073d43d84c71342a",
+  "reproduction": {
+    "operation": "Execute only the actual summarize AST with 27 synthetic case/arm/repetition records",
+    "valid_control_all_primary_pairs_matched": true,
+    "single_mutation": "Remove worker_result.result.costs from the first SVD record; retain its success and complete flags",
+    "exception": "KeyError('costs')",
+    "finalizer_source_observation": "The outer finally invokes summarize(records) again without a guard before durable_json(STUDY_RESULTS)"
+  },
+  "actual_case_arrays_read": 0,
+  "actual_checkpoint_reads": 0,
+  "model_calls": 0,
+  "scope": "A synthetic failure-path observation, not an actual experimental failure or evidence against the numerical method"
+}

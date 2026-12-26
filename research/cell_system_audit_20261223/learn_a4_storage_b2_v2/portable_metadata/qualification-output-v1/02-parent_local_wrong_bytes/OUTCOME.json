@@ -1,0 +1,6 @@
+{
+  "message": "actual pinned artifact bytes",
+  "state": "RAISED",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-portable-metadata-qualification-20261223-v1/qualify_portable_metadata.py\", line 244, in main\n    returned = qualified_a2(actual)\n  File \"/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v2/source/storage_contract.py\", line 55, in qualified_a2\n    parent = portable_parent(config, q)\n  File \"/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v2/source/storage_contract.py\", line 43, in portable_parent\n    return decode(pinned(local, 1048576))\n                  ~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v2/source/bindings.py\", line 86, in pinned\n    require(len(raw) == record[\"bytes\"] and sha(raw) == record[\"sha256\"], \"actual pinned artifact bytes\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v2/source/bindings.py\", line 24, in require\n    raise ValueError(message)\nValueError: actual pinned artifact bytes\n",
+  "type": "ValueError"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "pft.local-field.neighborhood-arithmetic-scope.v1",
+  "bound_result_sha256": "399af5513d7ce0884020fe8f0be98804db00ec1ba21e56643674b2b297df4b02",
+  "cached_affine_radius_exact": "7/1000",
+  "conditional_f32_radius_exact": "3/500",
+  "cached_design_radius_exact": "4/10000000",
+  "all_three_rational_comparisons_verified": true,
+  "native_f32_additional_conditions": [
+    "full F32 product/add or FMA path contract with nearest rounding; no reduced-precision products",
+    "runtime normalizer equals stored FIELD norms2, in addition to specified F64 adapter arithmetic",
+    "saved frozen logmass absolute error at most 1e-10 against exact logsumexp of original F32 full frozen logits"
+  ],
+  "all_native_conditions_independently_established": false,
+  "source_and_results_unchanged": true,
+  "third_panel_reads": 0
+}

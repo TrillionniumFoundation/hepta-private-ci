@@ -1,0 +1,24 @@
+{
+  "schema": "wsp.technical-readback-rejection.v1",
+  "scientific_rerun": false,
+  "read_only": true,
+  "attempted_expected_version": "66306:78317251:529576:1797823348211340122",
+  "correct_expected_version": "66306:78317251:529576:1797823348211340122:1797823348211340122",
+  "first_returned_failure": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on ai395-lan failed with 1\nstdout:\n\nstderr:\nValueError: source version changed"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "other_batch_results": "awaited but not individually retained because first-result assertion ended loop; no mutation or scientific function calls",
+  "next_action": "correct immutable-read version only"
+}

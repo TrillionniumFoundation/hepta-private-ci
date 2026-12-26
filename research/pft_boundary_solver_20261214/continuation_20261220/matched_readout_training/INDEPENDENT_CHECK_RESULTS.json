@@ -1,0 +1,137 @@
+{
+  "schema": "pft.matched-readout-independent-checks.v1",
+  "all_passed": true,
+  "count": 26,
+  "records": [
+    {
+      "name": "complete_synthetic_27_record_control",
+      "passed": true
+    },
+    {
+      "name": "summary_refuses_missing_cost",
+      "passed": true
+    },
+    {
+      "name": "summary_refuses_nonfinite_cost",
+      "passed": true
+    },
+    {
+      "name": "summary_refuses_omitted_preconditioner_cost",
+      "passed": true
+    },
+    {
+      "name": "summary_refuses_false_quality",
+      "passed": true
+    },
+    {
+      "name": "summary_refuses_truncated_identity",
+      "passed": true
+    },
+    {
+      "name": "duplicate_worker_cannot_be_silently_chosen",
+      "passed": true
+    },
+    {
+      "name": "study_complete_27_mocked_children",
+      "passed": true
+    },
+    {
+      "name": "study_preserves_failure_and_withholds_missing_cost",
+      "passed": true
+    },
+    {
+      "name": "study_preserves_failure_and_withholds_nonfinite_json",
+      "passed": true
+    },
+    {
+      "name": "study_terminal_record_survives_source_change",
+      "passed": true,
+      "error": "ValueError: injected_source_change"
+    },
+    {
+      "name": "study_terminal_record_survives_summary_failure",
+      "passed": true,
+      "error": "RuntimeError: injected_summary_failure"
+    },
+    {
+      "name": "source_preflight_exact_committed_bytes_without_array_or_torch_import",
+      "passed": true
+    },
+    {
+      "name": "changed_committed_source_refused",
+      "passed": true,
+      "error": "ValueError: local frozen source hash mismatch: matched_readout.py"
+    },
+    {
+      "name": "wrong_torch_distribution_refused_before_import",
+      "passed": true
+    },
+    {
+      "name": "metadata_only_manifest_valid_control",
+      "passed": true
+    },
+    {
+      "name": "metadata_only_manifest_refuses_different_parent_P",
+      "passed": true,
+      "error": "ValueError: all cases must share exactly the same protected rows"
+    },
+    {
+      "name": "metadata_only_manifest_refuses_different_probability",
+      "passed": true,
+      "error": "ValueError: input probability objective differs from registration"
+    },
+    {
+      "name": "metadata_only_manifest_refuses_different_registration",
+      "passed": true,
+      "error": "ValueError: input manifest refers to another source registration"
+    },
+    {
+      "name": "worker_preserves_original_failure_and_final_source_failure",
+      "passed": true
+    },
+    {
+      "name": "fixed_warmup_and_actual_optimizer_are_distinct_zero_initialized_instances",
+      "passed": true
+    },
+    {
+      "name": "actual_backward_and_callback_entries_match_including_warmup",
+      "passed": true,
+      "observed_backward": 5,
+      "observed_callback_entries": 5
+    },
+    {
+      "name": "all_common_and_optimizer_diagnostic_gradients_counted",
+      "passed": true
+    },
+    {
+      "name": "real_synthetic_arm_costs_and_quality_accepted_by_consumer",
+      "passed": true
+    },
+    {
+      "name": "hard_budget_counts_refused_callback_without_objective_or_backward",
+      "passed": true,
+      "callback_entries": 2,
+      "objective_evaluations": 1,
+      "refused_callbacks": 1,
+      "backward_calls": 1
+    },
+    {
+      "name": "budget_failure_discards_trial_and_actually_resets_parameter",
+      "passed": true
+    }
+  ],
+  "actual_saved_case_arrays_read": 0,
+  "checkpoint_reads": 0,
+  "actual_model_calls": 0,
+  "actual_registered_workers_launched": 0,
+  "mocked_study_child_dispatches": 83,
+  "scope": "Pure receipts and mocked lifecycle failures; isolated local source Git fixture; one tiny synthetic shared-SVD solve and one forced-budget solve. No real case arrays.",
+  "source_sha256": {
+    "matched_readout.py": "998eac9485fe8dc20c6652be54aef9952eab48b2397dbd6cb99f410cf6be7ef2",
+    "run_registered_arrays.py": "8f5952842a0c5d0aa72a113b0feab70e19a4b633618af2dd50d186bbd723e577",
+    "run_registered_study.py": "e7ac3fcb16756616f18e4f402dc2c7a2fce33dbc08200ad7372ce682ae1277e0",
+    "PROTOCOL.json": "8b21ca2fa35b52f786afc310e4b42df0ddd1765dee3d87adf58a80284728fb7c",
+    "check_synthetic.py": "bdf189993f5c4c2d1eefac31d737d1e3bc9796b8f9c3a94d2f2ecd3619df661c",
+    "check_independent_review.py": "97852fb809bfb2e0da9faea4387b9c80529adf689a56df2796752dbffc709ba0"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "pft.task_tail.math_protocol.v1",
+  "purpose": "Check finite-task top-k/epigraph identities, conflict versus common-descent optima, and simultaneous parameter-residual / dual-gap bounds in deterministic scalar logistic examples.",
+  "model_calls": 0,
+  "training_updates": 0,
+  "random_draws": 0,
+  "mu": 0.1,
+  "gamma": 0.25,
+  "cases": {
+    "task_count": 4,
+    "signs": [
+      [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "k": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "grid": "j/10 for j=-20,...,20",
+    "solver": "100 fixed bisections on [0,8]; closed parent optimum for conflicting tasks at k=1 or 2",
+    "dual_weights": "Exact top-k weights and uniform feasible weights"
+  },
+  "tolerances": {
+    "dual_feasibility": 1e-14,
+    "identity_and_stationarity": 1e-13,
+    "parameter_and_objective_bounds": 1e-12
+  },
+  "execution": {
+    "local_runs": 1,
+    "colab_replications": 1,
+    "no_adaptive_tuning": true,
+    "retain_failures": true
+  },
+  "interpretation": "Ordinary floating-point diagnostics of stated real-number theorems. Not interval proofs; no evidence about new LLM test tasks, dynamic NDU, native HIA, or decentralized speed."
+}

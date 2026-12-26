@@ -245,6 +245,31 @@ fn controlled_evaluation_has_the_same_target_and_bounded_work() {
 }
 
 #[test]
+fn cancellation_during_result_finalization_discards_the_completed_estimate() {
+    let fitted_model = model(&[("a", 0), ("b", 0)]);
+    let frozen_target = target(/*eta*/ 0.7, &[("a", 1.0), ("b", 3.0)]);
+    let expected = call(&fitted_model, &frozen_target).unwrap();
+    let (control, cancellation) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 6,
+    )
+    .unwrap();
+    let mut finalization_ran = false;
+
+    let actual = finish_estimate(Some(&control), /*completed*/ 6, || {
+        let completed = expected.clone();
+        finalization_ran = true;
+        cancellation.cancel();
+        completed
+    });
+
+    assert!(finalization_ran);
+    assert_eq!(
+        actual,
+        Err(JointEntropicError::WorkControl(WorkControlError::Cancelled))
+    );
+}
+
+#[test]
 fn tilted_weights_match_frozen_continuation_derivatives_with_shared_successors() {
     let quarter = FixedQ32::ONE.raw() / 4;
     let fitted_model = model(&[

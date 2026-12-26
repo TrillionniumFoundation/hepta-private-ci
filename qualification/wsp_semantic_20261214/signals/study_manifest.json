@@ -1,0 +1,68 @@
+{
+  "study": "R18 causal-state / direct-weight / end-to-end study",
+  "date": "2026-12-14",
+  "source_npz_sha256": "0f24be9610e2a9d1874c5edccb56dfae4341274d631a7d6566885c47d9773f25",
+  "interpretation": "retrospective archive; no newly independent blind F evidence",
+  "raw_quotes_or_per_state_tensors_published": false,
+  "production_model_modified": false,
+  "resources": "isolated source-host CPU, one thread, nice10, memory cap1GiB; no training-service control",
+  "files": {
+    "README.md": "ebad20f71bff3d41f689f8c83a786aa36928dfbc8d78cfc48b5e78d35265a9e8",
+    "implementation_notes.md": "4cba1c2ee9827ff6ae67e2979621c0251a8f6d1e76060930ec834886e71d3b8e",
+    "state.py": "ec9e29ab6341575f8e5b6491955c70428a7abe5dccabe3df749d6e484000cb9e",
+    "encoding.py": "4f169ec0b3091d84d503ce56d3cbec9a42545fbf21029287ba3b31692f332b5c",
+    "run.py": "cc57d3ee656c02b8d5eab247775ee8a18ab11e1dcbecb556876f4f33f5a96d67",
+    "kernel.py": "c6d25cb1ea009c9aff664a755d9114d7fc2765810eb45c575a177fbb01009849",
+    "dense.py": "648a69585ce59af20fe19d06f53ff9ebc66277947cdbde6cd114a35d4efe4602",
+    "dense_encoding.py": "e618b187a62efcb65f1331ec2a3c5831186d3d9643c9d47e8276ae9e25eff8fc",
+    "gradient.py": "c1d0a4b1e19625fa112b6dc0d32b2c2aa4e24c398cfc6b24cb1c814ddc7bfdce",
+    "repair.py": "db21a2d0cc8bc18ade61d2c50043b7e797f7724bdc2d709d8cd86593918b5624",
+    "paired.py": "ba801300d47c74bf03d88c5ce41349f3cf1afb6d85e7f6165fe2572ce3d44181",
+    "rolling.py": "f15be621555f5fc880006ae6ef5cb57f574beca5fcb0710fe285a0e0c902dc57",
+    "dense_information.py": "cdc681722d55517adca95998999ad5edf23d47f83c8d1c44ab21b78c52bd238c",
+    "protocol.json": "9fd23ca5cc53c9cf1aabf1650a75627d9f641846ec12c16929c492e875199ee5",
+    "kernel_protocol.json": "cbace6944910a572291c99d32e722a43eaa991fb0a54cbf955ed4b26080a67c3",
+    "dense_protocol.json": "7f04d93e00cc45976b5996bd6529fbeff09eb7417d5b6846aedcea01782ab7ae",
+    "gradient_protocol.json": "4ecc5275584c51b8b6cd0dc53866c01567202254e7ae7c9ff7b6bd9a4018ba5b",
+    "paired_protocol.json": "e0cc9df511298174bf098d7d51a6b05f4da3b178790cbb7dd057aebb2ef33a6a",
+    "rolling_protocol.json": "d0ce11db7bd491e94ad6f0875edf9865aee89ee53658da61f84509ab8df585c8",
+    "corrected_ridge.json": "aa9b2957cbabe55298f0376e9a93bdac0a1bd48a230fb60be6cf8830148e5f37",
+    "corrected_kernel.json": "e696edad50b453138c36d537a0d9c52b90fc2306b69ffb45c0b53ed04b3a7ca6",
+    "dense2.json": "62b3cc286f5dd8ab85562ea629f4d2a66489cc685dc4cfad5e7401b345193f7e",
+    "dense_audit.json": "1671099b6475c11b1a92fd01d68bfcff44084d7934269594952e3f69959fa36a",
+    "gradient1.json": "757b5a25bd8dc441561d25fb0d203c0942fc90c1acee94610dac683d5b686a68",
+    "repair.json": "99131ccaf80d5714e216fd180b9f5d986363203d84f950e196761fb47874a59a",
+    "paired.json": "07ad374465139d685835c81d16460c4207f258bdc8e88751a5475d9eca9e2674",
+    "rolling.json": "4746798d8cf0015bfabaa16bc3fb07c0de1221c404b1de9b098e98a447d401b8",
+    "information.json": "b68bdc8b837f4453442f0dce5cee14d38d3ebac33f2acc5e1b7eb63e41f83f8f",
+    "derived_tables.json": "abe1d010b60526b778269296e006da4eeb1840d26e08cfbd74fff1f8e0e16c14",
+    "verify_results.py": "3f419266c5afe9b76e42413ab90da075178b7f3d841689003039fc346fa74958",
+    "PUBLISH_FILES.txt": "4889c54c75c0cbea837866cad70b525799286b163ead120fde73431e71bc9a3b"
+  },
+  "valid_runs": [
+    "corrected sparse ridge and kernel",
+    "dense2",
+    "gradient1",
+    "analysis1 repair and paired",
+    "rolling3 and dense_information"
+  ],
+  "excluded_or_superseded": [
+    "initial wrong quote-age feature",
+    "kernel initial wrong quote-age feature",
+    "pilot inconsistent self exclusion",
+    "dense1 relative timestamp lookup error",
+    "rolling1 unsupported Unicode numpy maximum",
+    "rolling2 empty-input-date reduction"
+  ],
+  "selection_notes": "static remains the C-selected rolling winner; all-past positive F remains a declared control",
+  "source_baseline_commits": [
+    "179744d7162a99509504be3cf490b7bb064a10fb",
+    "03ee8cbce7ad673a81c8c8cb616d5b96b19f75fa"
+  ],
+  "unresolved": [
+    "independent future-date utility gain",
+    "missing execution quotes",
+    "production raw tokenizer encoder end-to-end parity",
+    "global multiple-right credit NDU quality"
+  ]
+}

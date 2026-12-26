@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.moment-future.reference.protocol.v1",
+  "status": "fixed_before_exact_qualification",
+  "purpose": "Conditional seven-moment sufficiency for a declared finite passive kernel, with full-belief contrasts",
+  "reference": {
+    "path": "../finite_future_v1/finite_future.py",
+    "sha256": "4ccfb2d27bdc598f668f8b8e34ed3b2d1a8ea62f8f11acec097189e4ad6837fb"
+  },
+  "assumptions": [
+    "Finite K(target_tag,event,visible_payload,visible_observation | source_tag) ignores ideal Memory",
+    "Actual MEM actions do not change the external kernel",
+    "Current posterior is supplied after the current observation",
+    "First/latest validity is paired; invalid values are zero",
+    "Loss is additive per-slot squared numeric error plus validity error, without cross-slot terms"
+  ],
+  "state": ["w", "first_valid_mass", "first_raw_mean", "first_raw_second", "latest_valid_mass", "latest_raw_mean", "latest_raw_second"],
+  "state_scope": "Seven unnormalized Fraction components per hidden tag; not seven global scalars and not a minimal-dimension claim",
+  "future_steps": [0, 1, 2],
+  "default_cost": "167772/16777216",
+  "default_discount": "1",
+  "tie_order": ["HOLD", "WRITE", "RESET"],
+  "fixtures": ["conditional_presence", "correlated", "anticorrelated", "three_point", "tag_association_a", "tag_association_b"],
+  "additional_coefficient_cases": [
+    {"fixture": "conditional_presence", "h": 2, "cost": "0", "discount": "1"},
+    {"fixture": "conditional_presence", "h": 2, "cost": "167772/16777216", "discount": "0"},
+    {"fixture": "conditional_presence", "h": 2, "cost": "167772/16777216", "discount": "1/2"},
+    {"fixture": "conditional_presence", "h": 2, "cost": "1/10", "discount": "1"}
+  ],
+  "qualification": "22 cases, 66 exact root-action cost comparisons to the fixed full-belief planner, six same-moment pair/horizon checks, two boundary counterexamples, 14 rejection cases; source frozen before execution",
+  "counterexamples": [
+    "Same global moments but different tag/Memory association changes legal tag-dependent future values",
+    "X=+-1 with mass 1/2 versus X=-2,0,2 with mass 1/8,3/4,1/8 has equal per-tag moments but different probability of memory-dependent observation 1{X=0}"
+  ],
+  "limits": {"hidden_tags": 8, "model_edges": 64, "observation_symbols": 16, "payload_scale_max": 2048, "decision_nodes": 100000, "work_units": 1000000, "checked_scalar_bits": 4096},
+  "resource_scope": "Logical retained moment rows and selected arithmetic checkpoints; not all Fraction temporaries, total RSS, matched CPU cost or a hard wall-time bound",
+  "training_reads": 0,
+  "D_reads": 0,
+  "new_D_runs": 0,
+  "scientific_E_runs": 0,
+  "native_calls": 0,
+  "deployment": "No scale-observer adapter, native ABI, persistence codec, owner commit or effect authority is added"
+}

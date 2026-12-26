@@ -1,0 +1,536 @@
+{
+  "absolute_numeric_tolerance": 1e-11,
+  "cases": [
+    {
+      "expected_retained_rank": 2,
+      "group": "protected_rank2",
+      "id": "protected_rank2",
+      "oracle_basis": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "p": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "r": [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "x": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "expected_retained_rank": 0,
+      "group": "unprotected",
+      "id": "unprotected",
+      "oracle_basis": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "p": [],
+      "r": [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "x": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "expected_retained_rank": 4,
+      "group": "fully_protected",
+      "id": "fully_protected",
+      "oracle_basis": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "p": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "r": [
+        [
+          2,
+          -1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "x": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "expected_retained_rank": 0,
+      "group": "zero_features",
+      "id": "zero_features",
+      "oracle_basis": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "p": [],
+      "r": [
+        [
+          1
+        ],
+        [
+          -2
+        ],
+        [
+          3
+        ]
+      ],
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "expected_retained_rank": 1,
+      "group": "rank_threshold",
+      "id": "threshold_weak",
+      "oracle_basis": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "p": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1.3877787807814457e-17
+        ]
+      ],
+      "r": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "x": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "expected_retained_rank": 2,
+      "group": "rank_threshold",
+      "id": "threshold_rescaled",
+      "oracle_basis": [
+        [],
+        []
+      ],
+      "p": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "r": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "x": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "expected_retained_rank": 1,
+      "group": "architecture",
+      "id": "colliding_features",
+      "oracle_basis": [
+        []
+      ],
+      "p": [
+        [
+          1
+        ]
+      ],
+      "r": [
+        [
+          -1
+        ],
+        [
+          1
+        ]
+      ],
+      "x": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "expected_retained_rank": 1,
+      "group": "architecture",
+      "id": "augmented_features",
+      "oracle_basis": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "p": [
+        [
+          1,
+          0
+        ]
+      ],
+      "r": [
+        [
+          -1
+        ],
+        [
+          1
+        ]
+      ],
+      "x": [
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "cross_case_requirements": {
+    "augmented_feature_mse_lt": 0.001,
+    "augmented_feature_sign_correct": 2,
+    "colliding_feature_mse_ge": 1.0,
+    "rescaled_threshold_update_max_abs_le": 1e-11,
+    "weak_threshold_unit_span_drift_gt": 0.5
+  },
+  "device": "cpu",
+  "expected_torch_version": "2.13.0+rocm7.14.0",
+  "input_dtype": "torch.float64",
+  "maximum_internal_wall_seconds": 80,
+  "minimum_mem_available_bytes_before_torch_import": 3221225472,
+  "number_of_groups": 6,
+  "number_of_official_calls": 8,
+  "oracle": {
+    "arithmetic": "Python Fraction Gaussian elimination; independent constrained primal normal equations",
+    "basis": "Predeclared exact rational basis of the retained nullspace. In threshold_weak this is deliberately not the nullspace of the full exact-real P.",
+    "certification_limit": "Real-algebraic oracle with numeric comparison tolerance, not an outward-rounded execution certificate.",
+    "equations": "[(XU)^T(XU)/n + lambda U^TU]B=(XU)^TR/n; Delta=UB",
+    "lambda": "Fraction.from_float(max(0.01 * mean(original X squared), binary64 epsilon)); same binary64 scalar as the official code"
+  },
+  "prohibitions": [
+    "No dataset or holdout access",
+    "No model checkpoint",
+    "No optimizer or backward",
+    "No tuning after outcomes",
+    "No architecture or source modification inside the official function",
+    "No new idempotency key after unknown launch"
+  ],
+  "protection_absolute_tolerance": 1e-11,
+  "schema": "msp-protected-ridge-finite-contract-v1",
+  "scope": "Unmodified official primitive, synthetic matrices only; not MSP-Bench or model capability reproduction.",
+  "source": {
+    "commit": "9ed2aebf8a03c66efb418c1c19b5c4c096947ce6",
+    "git_blob_sha1": "2728a7bba3162257009118d88471345e95230409",
+    "license": "MIT",
+    "path": "baselines/fwsp/native/protected_ridge.py",
+    "repository": "dengzhe-hou/Model-Space-Programming",
+    "sha256": "05343fe260aee58a6ae7211c8f2b7f9fc741d64cb849e88fca1006f450764cc0"
+  },
+  "stationarity_absolute_tolerance": 1e-10,
+  "thread_count": 1
+}

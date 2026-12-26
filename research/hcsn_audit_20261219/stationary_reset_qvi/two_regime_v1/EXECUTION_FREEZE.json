@@ -1,0 +1,14 @@
+{
+  "schema": "hcsn.two-regime.execution-freeze.v1",
+  "controller_file": "run_once.py",
+  "controller_sha256": "ee00c12f50b50e746a1843f3f6ce03ce9dc30c7f987a84928fbbc25bd3a5d5e9",
+  "producer_manifest_file": "SOURCE_FREEZE.json",
+  "producer_manifest_sha256": "017332d0e3559291112a1a9d42e686f55809d9ddacdfafcc3abda44c9149e89e",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "wall_timeout_seconds": 120
+  },
+  "scientific_executions_before_publication": 0,
+  "execution_policy": "One original producer invocation after immutable source commit publication; no retry. Preserve controller and producer failures. Controller and source manifests are separate to retain the independently reviewed producer identity."
+}

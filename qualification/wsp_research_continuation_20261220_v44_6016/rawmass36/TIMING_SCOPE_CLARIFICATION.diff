@@ -1,0 +1,11 @@
+--- QUALIFICATION_REPORT_ZH.v1.md
++++ QUALIFICATION_REPORT_ZH.md
+@@ -53,6 +53,8 @@
+ 
+ launcher 自身另用 CPU 0.334863 s，其总 wall 为 1.538215407 s。wait4 最大 RSS 为 49,824 KiB，采样 RSS 总和峰值为 51,019,776 B；这不是 cgroup 峰值。原限额为每进程 CPU 30 s、child wall 45 s、outer timeout 55 s、child AS 1 GiB；跨 session 后代采样与终态 wait4 均保留，没有把采样上限描述为硬件聚合配额。
+ 
++逐项计时还显示：maximum_nodes_and_edges 的原生 wall 为 218,338,643 ns，占原生累计 wall 219,474,856 ns 的主要部分；该用例参考自身 CPU 为 0.038201 s，参考 wall 为 0.038221873 s。两种实现的这些阶段口径不能直接当作严格的整体速度比，也没有提供原生更快的证据。其余 35 个用例的 process_time_ns 差均为 0，全部 219,896,496 ns 原生 CPU 读数落在最大用例；零读数仅代表本次计时差为零，受计时分辨率与计费粒度限制，不表示这些调用没有成本。此次没有为补速度数字追加 benchmark。
++
+ 本次实现验证的成本不能用来宣称训练加速比。构建、参考和原生调用分别列出；未运行任何实际 checkpoint 的新价值验收。
+ 
+ ## 字节保全与关键身份

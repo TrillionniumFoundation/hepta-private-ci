@@ -1,0 +1,130 @@
+{
+  "started_utc": "2026-12-18T07:37:40.017249+00:00",
+  "run_label": "reconstructed_v3",
+  "source_commit": "b8edcbf57159150d02e4c635d2f3d9c4b4bf7268",
+  "source_sha256": {
+    "run_risk_calibration.py": "255a2bee453b682db32d821346e8fba4409865056f08cfa1fd963a643ffab9f5",
+    "risk_calibration.py": "10349411cb371804c4e4fde42e7ef3fcb49ab77f759e49e84870d1c5c753fe19",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "torch_boundary.py": "5334117d7060237751c0ad49aa0e6c05eeff8a174f377b16d2a2c26de1ede044",
+    "risk_calibration_protocol.json": "35842a95ab469c8d5b2679237fc722dc34feacffcf0d66c9601c536cd8cd4239",
+    "test_risk_calibration.py": "6c1c2019e15b364950768fcf04c4ed4cdc921c7055c8dd32f53217d9389256dd"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.16.0+cpu",
+    "mpmath": "1.3.0",
+    "device": "cpu",
+    "torch_threads": 1,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpu_count": 9,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "load_average_start": [
+      10.57958984375,
+      8.82861328125,
+      5.42333984375
+    ]
+  },
+  "protocol": {
+    "schema": "hepta.hcsn.affine-risk-calibration.protocol.v2-post-reset",
+    "frozen_before_execution": true,
+    "task": "One scalar deterministic affine boundary slope, with known initial margin, drift, diffusion and horizon",
+    "ordinary_physical_cases": [
+      {
+        "name": "nominal",
+        "distance": 0.32,
+        "drift": 0.03,
+        "sigma": 0.25,
+        "horizon": 1.0
+      },
+      {
+        "name": "short_near",
+        "distance": 0.05,
+        "drift": -0.02,
+        "sigma": 0.4,
+        "horizon": 0.25
+      },
+      {
+        "name": "long_far",
+        "distance": 1.0,
+        "drift": 0.1,
+        "sigma": 0.7,
+        "horizon": 4.0
+      },
+      {
+        "name": "low_diffusion",
+        "distance": 0.2,
+        "drift": 0.0,
+        "sigma": 0.1,
+        "horizon": 2.0
+      }
+    ],
+    "ordinary_targets": [
+      1e-12,
+      0.01,
+      0.1,
+      0.5,
+      0.9,
+      0.99,
+      0.999999999999
+    ],
+    "stress_physical_cases": [
+      {
+        "name": "near_initial_contact",
+        "distance": 1e-05,
+        "drift": 0.03,
+        "sigma": 0.25,
+        "horizon": 1.0
+      },
+      {
+        "name": "initial_float64_underflow",
+        "distance": 0.5,
+        "drift": 0.0,
+        "sigma": 0.02,
+        "horizon": 0.25
+      }
+    ],
+    "stress_targets": [
+      0.01,
+      0.5,
+      0.99
+    ],
+    "methods": [
+      "bisect",
+      "brent",
+      "newton",
+      "adam"
+    ],
+    "repetitions": 2,
+    "order_seed": 1801218,
+    "acceptance_absolute_logit_residual": 1e-08,
+    "independent_reference_dps": 100,
+    "independent_acceptance_absolute_logit_residual": 2e-08,
+    "root_max_iterations": 256,
+    "bracket_max_expansions": 32,
+    "adam_max_updates": 4000,
+    "adam_learning_rate": 0.1,
+    "all_start_velocity": "Reference center mu; initial root bracket mu +/- (x/T+sigma/sqrt(T)); Adam, Newton and bisection initialize candidate at mu; Brent starts from the bracket.",
+    "cost_accounting": "Each method includes setup, all objective calls, final candidate acceptance and sensitivity diagnostic. Adam includes tensor and optimizer construction. Shared imports, warmup, independent reference checking and full process wall time are reported separately. Failure costs remain in aggregate totals. CPU wall times are descriptive and not a claim about GPU or large models.",
+    "restrictions": [
+      "No dataset, encoder, hidden-state inference, general language-model editing, or training-from-scratch claim",
+      "The target probability is supplied, not inferred from noisy labels",
+      "No hyperparameter selection from benchmark outcomes",
+      "Preserve failed methods, budget exhaustion and infeasible bounded edits",
+      "Root calibration may require a slope outside an application trust region",
+      "Benchmark code and dependencies must retain identical hashes throughout a run"
+    ],
+    "run_label": "reconstructed_v3",
+    "source_status": "Reconstructed after executor reset; new published source identity and fresh raw observations required.",
+    "historical_protocol_sha256": "97f51dec82d6d99d40c14d078141d2d412ea6328ec6d574f0828db0b7bd9db51",
+    "previous_run_raw_status": "raw_unavailable; only previously observed aggregate values survive in historical_observations/",
+    "diagnostic_change": "Normalize iterations=0 only when the returned Brent root equals a bracket endpoint; leave the SciPy solve and acceptance unchanged."
+  },
+  "shared_import_seconds": 15.435397200999887
+}

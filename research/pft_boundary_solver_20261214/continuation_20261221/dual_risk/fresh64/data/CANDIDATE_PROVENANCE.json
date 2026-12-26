@@ -1,0 +1,70 @@
+{
+  "schema": "pft.fresh64.fixed-candidate-copy.v1",
+  "candidate_source_commit": "12388229faf0d5510fded62e47b81289f0289eef",
+  "candidate_fits": 0,
+  "model_calls": 0,
+  "new64_tokenizations": 0,
+  "source_inputs_unchanged": true,
+  "arms": [
+    {
+      "id": "design951",
+      "source": "zero_risk_design_energy_local_v1/CANDIDATE.npz",
+      "sha256": "27bf18b5823073fd4baddcc44722054980b7cb83729ef65eb1f52acb995c2c02",
+      "member": "ideal_update"
+    },
+    {
+      "id": "lp",
+      "source": "zero_risk_local_v1/CANDIDATE.npz",
+      "sha256": "ada00e37988d5632ee921e7aac815baf63afe3e871ea83af46d060a815243389",
+      "member": "ideal_update"
+    },
+    {
+      "id": "kappa10",
+      "source": "inputs/INPUTS.npz",
+      "sha256": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+      "member": "archived_kappa10_update"
+    }
+  ],
+  "arrays": {
+    "parent_rows": {
+      "shape": [
+        28,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "2e2139c8fa1ebd68aad90814f2a942fd6847cd9e4e1b9e1a88a47947eb3dd8cd"
+    },
+    "writable": {
+      "shape": [
+        28
+      ],
+      "dtype": "int64",
+      "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+    },
+    "kappa10_update": {
+      "shape": [
+        128,
+        28
+      ],
+      "dtype": "float64",
+      "sha256": "d477d074aef0ca8ae430f90565a00b504922b37476312385424cff63f18292e9"
+    },
+    "design951_update": {
+      "shape": [
+        128,
+        28
+      ],
+      "dtype": "float64",
+      "sha256": "3dbbc1725301e2e6790f0438be46c34cb0622a8b9dfb18b91b4b419cffc1dea8"
+    },
+    "lp_update": {
+      "shape": [
+        128,
+        28
+      ],
+      "dtype": "float64",
+      "sha256": "a2e5e6ab8241c848e43a066f45f6704a3dde09906111e76da30d1ca99aa859c5"
+    }
+  },
+  "candidate_archive_sha256": "4e7200a1e4deb65baabfaf6dd53c91608c03a380034257483f2619fc246da5da"
+}

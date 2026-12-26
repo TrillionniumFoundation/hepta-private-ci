@@ -1,0 +1,40 @@
+{
+  "schema": "hcsn.physical-target-learning.freeze-receipt.v3",
+  "status": "frozen_pending_remote_publication",
+  "client_date": "2026-12-19",
+  "training_executed": false,
+  "formal_v3_lp_executed": false,
+  "v3_data_factory_executed": false,
+  "scientific_execution_retries": 0,
+  "frozen_file_count": 15,
+  "frozen_bytes": 81478,
+  "protocol_sha256": "eee756575a5a6b362f4f421d91d926edeeffa9d0fd03d22ef0217d6ee31deb5f",
+  "manifest_sha256": "eb51bd548b0e185c826fefbd9ca02bd2f6d4e2242f0257493488c2556850a9bc",
+  "v2_sources_unchanged": true,
+  "v2_result_cases_unchanged": 15,
+  "serialization_qualification": {
+    "schema": "hcsn.physical-target.serialization-qualification.v1",
+    "checks": 14,
+    "passed": true,
+    "training_executed": false,
+    "lp_executed": false,
+    "data_factory_executed": false,
+    "wall_seconds": 0.006183973000588594
+  },
+  "serialization_qualification_sha256": "32d88bb8eaedc7686225f0cf5e42f425db4b2ff49776842e1a90aad98e65eab4",
+  "qualification_runs": [
+    {
+      "passed": true,
+      "checks": 14,
+      "wall_seconds": 0.012048625998431817,
+      "scope": "initial immutable writer qualification"
+    },
+    {
+      "passed": true,
+      "checks": 14,
+      "wall_seconds": 0.006183973000588594,
+      "scope": "after adding shard outcome metadata and final terminology"
+    }
+  ],
+  "publication_required_before_run": true
+}

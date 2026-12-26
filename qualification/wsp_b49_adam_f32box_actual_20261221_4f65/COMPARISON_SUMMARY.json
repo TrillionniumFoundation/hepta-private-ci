@@ -1,0 +1,109 @@
+{
+  "baseline": {
+    "correct": 2267,
+    "same50_correct": 46,
+    "total": 2288
+  },
+  "comparability_limits": [
+    "Historical direct edit targeted50; Adam CE trained2271. This is not an equal-objective or equal-data ablation.",
+    "All2288 rows exposed. No fresh OOS, NDU or deployment result.",
+    "Fixed1000 updates does not prove convergence or represent every possible training method.",
+    "Storage repair is a new method and second candidate; original single-candidate failure remains.",
+    "Same new platform baseline/candidate is paired; historical direct candidate was not rerun in this new experiment."
+  ],
+  "historical_direct_edit": {
+    "accepted": false,
+    "correct": 2186,
+    "new_execution_this_turn": false,
+    "regressions": 86,
+    "repairs": 5,
+    "same50_correct": 50,
+    "source": {
+      "bytes": 13587,
+      "path": "historical_sources/DIRECT_PAIRED2288_RESULT.json",
+      "sha256": "e8f808cfe34af37bc36e46e8b8d866babca27aa0cb25f80efbcdeaab7396b062"
+    },
+    "target_states": 50,
+    "total": 2288
+  },
+  "new_model_or_loss_calls": 0,
+  "new_saved_output_aggregation_only": true,
+  "new_storage_repaired_adam": {
+    "accepted": false,
+    "baseline_Q03_and_candidate_Q03_byte_identity": true,
+    "baseline_Q_bytes_equal_historical": true,
+    "baseline_action_counts": {
+      "1": 922,
+      "2": 318,
+      "3": 137,
+      "4": 496,
+      "5": 415
+    },
+    "baseline_actions_equal_historical": true,
+    "baseline_correct": 2267,
+    "both_terminal_actions_legal_count": 2288,
+    "candidate_action_counts": {
+      "1": 401,
+      "2": 112,
+      "3": 88,
+      "4": 881,
+      "5": 806
+    },
+    "candidate_correct": 1481,
+    "candidate_number": 2,
+    "continuation_to_terminal_regressions": 763,
+    "new_training_updates": 0,
+    "protected_2271_correct": 1480,
+    "protected_2271_failures": 791,
+    "protected_label_counts": {
+      "1": 917,
+      "2": 307,
+      "3": 137,
+      "4": 495,
+      "5": 415
+    },
+    "regression_transitions": {
+      "1->4": 241,
+      "1->5": 275,
+      "2->4": 104,
+      "2->5": 94,
+      "3->4": 32,
+      "3->5": 17,
+      "4->5": 10,
+      "5->4": 16
+    },
+    "regressions": 789,
+    "remaining_exposed17_correct": 1,
+    "repair_transitions": {
+      "1->5": 2,
+      "2->5": 1
+    },
+    "repairs": 3,
+    "rows": 2288,
+    "same50_correct": 27,
+    "terminal_to_terminal_regressions": 26
+  },
+  "original_fixed_1000_step_adam": {
+    "accepted": false,
+    "actual_heads": 0,
+    "candidate_number": 1,
+    "reason": "RN32 stored eta violation",
+    "training_CE_final_unrounded": 1.1195416328786318,
+    "training_CE_initial": 1.2026513241815247,
+    "training_states": 2271,
+    "training_updates": 1000
+  },
+  "schema": "hepta.b49-historical-and-new-comparison.v1",
+  "scientific_totals": {
+    "actual_heads": 4576,
+    "candidates": 2,
+    "child_system_CPU_seconds": 1.018733,
+    "child_user_CPU_seconds": 5.324066999999999,
+    "child_wall_seconds": 6.5709121039999445,
+    "training_updates": 1000,
+    "worker_CPU_seconds": 6.040753067000001,
+    "worker_wall_seconds": 6.207388698001523,
+    "wrapper_CPU_seconds": 0.05191042099999999,
+    "wrapper_inclusive_wall_seconds": 6.604821350001657
+  }
+}

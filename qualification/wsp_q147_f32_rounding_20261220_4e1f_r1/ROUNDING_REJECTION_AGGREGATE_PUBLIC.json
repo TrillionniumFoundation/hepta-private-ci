@@ -1,0 +1,90 @@
+{
+  "Actor_quality_of_rounded_point_not_evaluated": true,
+  "accepted": false,
+  "all_F32_candidates_infeasible_claimed": false,
+  "all_trust_constraints_pass": true,
+  "cost": {
+    "Actor_calls": 0,
+    "Dykstra_calls": 0,
+    "HiGHS_LP_calls": 0,
+    "SLSQP_calls": 0,
+    "cloud_GPU_seconds": 0,
+    "exact_checks_completed": 1,
+    "fresh_value_passes": 0,
+    "fresh_value_updates": 0,
+    "independent_exact_checks": 1,
+    "model_Q_word_exact_lifts": 147,
+    "model_Q_word_neighbour_checks": 147,
+    "model_Q_word_roundings": 147,
+    "network_backward_calls": 0,
+    "new_parameter_candidates": 1,
+    "new_seeds": 0,
+    "new_worlds": 0,
+    "training_steps": 0
+  },
+  "cumulative_recorded_scientific_wall_seconds_decimal": "799.511273658998109",
+  "current_fresh_arms_unchanged": true,
+  "fixed_Belief_and_non_Q_unchanged": true,
+  "maximum_Q_rounding_error_display": 8.575592513881958e-09,
+  "maximum_Q_rounding_error_exact": "154484141/18014398509481984",
+  "minimum_comparison_slack_display": -1.3127269402642669e-08,
+  "minimum_comparison_slack_exact": "-906010836430245838380161501807426643024896437332412395616249089/69017463467905637874347558622770254524511089721703865551625242237992960",
+  "negative_constraint_count": 7,
+  "original_RESULT": {
+    "bytes": 6502,
+    "sha256": "bbec33db099d566e7eb21f3e234c469dd71775f9e98263b90bba8493dea65887"
+  },
+  "original_radius4_pass": true,
+  "postrun_index_counting_not_constraint_recomputation": true,
+  "prior_F64_success_remains_true": true,
+  "prior_LP_failure_remains_false": true,
+  "runtime": {
+    "Actor_DAG_stage_wall_limit_seconds": 120,
+    "CPU_affinity": [
+      0
+    ],
+    "CPU_soft_guard_seconds": 359,
+    "cpu_seconds": 39.531359471,
+    "exact_stage_wall_limit_seconds": 240,
+    "max_rss_KiB_linux": 193752,
+    "stages": [
+      {
+        "cpu_seconds": 4.616416534,
+        "stage": "preflight_and_original_fixed_point_binding",
+        "status": "completed",
+        "wall_seconds": 5.133682439998665
+      },
+      {
+        "cpu_seconds": 0.3974003640000001,
+        "stage": "unique_RN_even_rounding_and_candidate_freeze",
+        "status": "completed",
+        "wall_seconds": 0.39991921999899205
+      },
+      {
+        "cpu_seconds": 34.076544059,
+        "stage": "one_original_exact_check",
+        "status": "rejected",
+        "wall_seconds": 36.68087657200158
+      },
+      {
+        "cpu_seconds": 0.4406481000000042,
+        "stage": "post_execution_binding",
+        "status": "completed",
+        "wall_seconds": 0.44445534400074393
+      }
+    ],
+    "total_process_CPU_hard_limit_seconds": 360,
+    "total_wall_limit_seconds": 420,
+    "wall_seconds": 42.66024213399942
+  },
+  "saved_negative_index_categories": {
+    "old_comparisons": 6,
+    "radius": 0,
+    "selected_path16": 1,
+    "trust": 0
+  },
+  "schema": "hepta.q147-f32-rounding.rejection-aggregate.v1",
+  "source_F64_minimum_comparison_slack_display": 1.4551729170650552e-11,
+  "source_F64_minimum_comparison_slack_exact": "251080859107557805556475519378089837659823772675922181865551/17254365866976409468586889655692563631127772430425966387906310559498240",
+  "status": "DETERMINISTIC_F32_ROUNDING_ORIGINAL_EXACT_GATE_REJECTED"
+}

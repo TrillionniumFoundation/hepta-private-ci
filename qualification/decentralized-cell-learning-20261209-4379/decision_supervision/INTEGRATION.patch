@@ -1,0 +1,357 @@
+--- a/codex-rs/hepta-learning-ledger/src/production.rs
++++ b/codex-rs/hepta-learning-ledger/src/production.rs
+@@ -74,6 +74,11 @@
+ pub use episode_projection::OwnerLearningEpisodeProjectionV1;
+ pub use episode_projection::OwnerLearningEpisodeV1;
+ 
++#[path = "decision_supervision.rs"]
++mod decision_supervision;
++pub use decision_supervision::OwnerLearningDecisionProjectionV1;
++pub use decision_supervision::OwnerLearningDecisionV1;
++
+ const MAX_PRODUCTION_CANDIDATES: usize = 128;
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+--- a/codex-rs/hepta-learning-ledger/src/lib.rs
++++ b/codex-rs/hepta-learning-ledger/src/lib.rs
+@@ -114,6 +114,8 @@
+ pub use production::HistoricalAppendStateV1;
+ pub use production::LearningEpisodeInputV1;
+ pub use production::LedgerWriter;
++pub use production::OwnerLearningDecisionProjectionV1;
++pub use production::OwnerLearningDecisionV1;
+ pub use production::OwnerLearningEpisodeProjectionV1;
+ pub use production::OwnerLearningEpisodeV1;
+ pub use production::ProductionDecisionV2;
+--- a/codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs
++++ b/codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs
+@@ -11,6 +11,9 @@
+ 
+ #[path = "episode_projection_tests.rs"]
+ mod episode_projection_tests;
++
++#[path = "decision_supervision_tests.rs"]
++mod decision_supervision_tests;
+ 
+ fn sign_current(
+     writer: &LedgerWriter,
+--- /dev/null
++++ b/codex-rs/hepta-learning-ledger/src/decision_supervision.rs
+@@ -0,0 +1,165 @@
++//! Read-only, current-owner Decision facts before an Outcome exists.
++//!
++//! This is not a DatasetSnapshotReceiptV3, source-use permission, training
++//! capability or utility label. Memory Replay and a real learner still require
++//! their own admission. The reward-oriented dataset contract is unchanged.
++
++use codex_hepta_types::Digest32;
++
++use super::LearningEpisodeInputV1;
++use super::LedgerWriter;
++use super::ProductionLedgerError;
++use crate::AuthenticatedDecisionRecordV2;
++use crate::LedgerEvent;
++use crate::LedgerWitnessFrontier;
++
++/// Immutable historical Generator facts with input and teacher target separated.
++/// Only the existing LedgerWriter constructs this view from active records.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct OwnerLearningDecisionV1 {
++    decision: AuthenticatedDecisionRecordV2,
++    decision_event_digest: Digest32,
++}
++
++impl OwnerLearningDecisionV1 {
++    /// Context commitments only. Their timing and raw body require their source
++    /// owner; the chosen action, propensity and postdecision support stay out.
++    #[must_use]
++    pub fn input(&self) -> LearningEpisodeInputV1<'_> {
++        LearningEpisodeInputV1 {
++            run_snapshot_digest: self.decision.run_snapshot_digest,
++            objective_digest: self.decision.objective_digest,
++            policy_digest: self.decision.policy_digest,
++            candidate_ids: &self.decision.candidate_ids,
++            candidate_completeness_digest: self.decision.candidate_completeness_digest,
++        }
++    }
++
++    /// Preserve the attested chosen action and exact chosen propensity. This
++    /// does not manufacture probabilities for any unchosen teacher action.
++    #[must_use]
++    pub fn teacher_decision(&self) -> &AuthenticatedDecisionRecordV2 {
++        &self.decision
++    }
++
++    #[must_use]
++    pub const fn decision_event_digest(&self) -> Digest32 {
++        self.decision_event_digest
++    }
++}
++
++/// A bounded, owner-constructed read view in original source sequence order.
++/// It has no serialized constructor and cannot become a reward dataset receipt.
++/// Revalidation is required before current use; copied data are not revocable.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct OwnerLearningDecisionProjectionV1 {
++    ledger_binding_digest: Digest32,
++    trust_distribution_digest: Digest32,
++    trust_generation: u64,
++    objective_digest: Digest32,
++    frontier: LedgerWitnessFrontier,
++    maximum_records: usize,
++    decisions: Vec<OwnerLearningDecisionV1>,
++}
++
++impl OwnerLearningDecisionProjectionV1 {
++    #[must_use]
++    pub fn decisions(&self) -> &[OwnerLearningDecisionV1] {
++        &self.decisions
++    }
++
++    /// Recheck the same logical ledger, complete current cut, witness and trust
++    /// distribution. This is not a lease over another owner's source data or a
++    /// new verification of historical signer expiry at the current wall clock.
++    pub fn revalidate(&self, writer: &LedgerWriter) -> Result<(), ProductionLedgerError> {
++        let core = writer.backend.core()?;
++        if writer.backend.binding() != self.ledger_binding_digest
++            || writer.trust_distribution_digest() != self.trust_distribution_digest
++            || writer.trust_generation() != self.trust_generation
++            || writer.verifier().objective_digest() != self.objective_digest
++            || core.records().len() > self.maximum_records
++            || writer.backend.frontier()? != self.frontier
++            || writer.witness.frontier()? != self.frontier
++        {
++            return Err(ProductionLedgerError::Binding(
++                "Decision supervision current owner/cut",
++            ));
++        }
++        for decision in &self.decisions {
++            if core
++                .active_record_by_digest(&decision.decision_event_digest)?
++                .is_none()
++            {
++                return Err(ProductionLedgerError::Binding(
++                    "Decision supervision source inactive",
++                ));
++            }
++        }
++        Ok(())
++    }
++}
++
++impl LedgerWriter {
++    /// Read authenticated, active Decisions for this writer's current objective
++    /// without requiring or creating an Observer Outcome. All historical records
++    /// count toward the bound; this never silently truncates a cohort. Outcome
++    /// admission, dataset freezing and training authorization are unchanged.
++    pub fn read_current_learning_decisions_v1(
++        &self,
++        maximum_records: usize,
++    ) -> Result<OwnerLearningDecisionProjectionV1, ProductionLedgerError> {
++        let core = self.backend.core()?;
++        if !(1..=4096).contains(&maximum_records) || core.records().len() > maximum_records {
++            return Err(ProductionLedgerError::Binding(
++                "Decision supervision materialization bound",
++            ));
++        }
++        let frontier = self.backend.frontier()?;
++        if frontier != self.witness.frontier()? {
++            return Err(ProductionLedgerError::WitnessLag);
++        }
++        let objective_digest = self.verifier().objective_digest();
++        let mut active = core.active_records();
++        active.sort_unstable_by_key(|record| record.sequence);
++        let mut decisions = Vec::new();
++        for record in active {
++            match &record.event {
++                LedgerEvent::AuthenticatedDecisionV2(decision)
++                    if decision.objective_digest == objective_digest =>
++                {
++                    decisions.push(OwnerLearningDecisionV1 {
++                        decision: decision.clone(),
++                        decision_event_digest: record.event_digest,
++                    });
++                }
++                LedgerEvent::Decision(decision)
++                    if decision.objective_digest == objective_digest =>
++                {
++                    return Err(ProductionLedgerError::AuthenticatedDecisionRequired);
++                }
++                LedgerEvent::Decision(_)
++                | LedgerEvent::AuthenticatedDecisionV2(_)
++                | LedgerEvent::Outcome(_)
++                | LedgerEvent::AuthenticatedOutcomeV2(_)
++                | LedgerEvent::RetrievalAssignment(_)
++                | LedgerEvent::Credit(_)
++                | LedgerEvent::CreditBatchV2(_)
++                | LedgerEvent::PromptDelivery(_)
++                | LedgerEvent::Revocation(_)
++                | LedgerEvent::UnlearningLineageV1(_) => {}
++            }
++        }
++        if decisions.is_empty() {
++            return Err(ProductionLedgerError::AuthenticatedDecisionRequired);
++        }
++        Ok(OwnerLearningDecisionProjectionV1 {
++            ledger_binding_digest: self.backend.binding(),
++            trust_distribution_digest: self.trust_distribution_digest(),
++            trust_generation: self.trust_generation(),
++            objective_digest,
++            frontier,
++            maximum_records,
++            decisions,
++        })
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-learning-ledger/src/decision_supervision_tests.rs
+@@ -0,0 +1,149 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++fn append_only_decision(writer: &mut LedgerWriter, name: &str, action: &str) -> TestResult {
++    let mut request = decision();
++    request.record_id = id(&format!("decision-{name}"));
++    request.episode_id = id(&format!("episode-{name}"));
++    request.objective_digest = writer.verifier().objective_digest();
++    request.selected_candidate_id = id(action);
++    request.selected_propensity = ProbabilityQ32::from_raw(17)?;
++    request.support_digest = digest(&format!("postdecision-support-{name}"));
++    let evidence = sign_current(
++        writer,
++        "generator",
++        LearningEvidenceRoleV1::Generator,
++        &decision_signing_payload_v2(&request)?,
++    );
++    writer.append_decision(
++        writer.snapshot()?.head_digest,
++        request,
++        &evidence,
++        /*now*/ 50,
++    )?;
++    Ok(())
++}
++
++#[test]
++fn decision_supervision_reads_before_any_outcome_without_faking_reward_receipt() -> TestResult {
++    let fixture = Fixture::new();
++    let mut writer = fixture.writer();
++    append_only_decision(&mut writer, "z-first", "action")?;
++    append_only_decision(&mut writer, "a-second", "abstain")?;
++    assert!(matches!(
++        freeze_current(&writer),
++        Err(ProductionLedgerError::OutcomeWatermarkRequired)
++    ));
++    let projection = writer.read_current_learning_decisions_v1(64)?;
++    projection.revalidate(&writer)?;
++    let records = writer.records()?;
++    assert_eq!(records.len(), 2);
++    assert_eq!(
++        projection
++            .decisions()
++            .iter()
++            .map(|row| row.decision_event_digest())
++            .collect::<Vec<_>>(),
++        records.iter().map(|record| record.event_digest).collect::<Vec<_>>()
++    );
++    for (row, original) in projection.decisions().iter().zip(&records) {
++        assert_eq!(
++            original.event,
++            LedgerEvent::AuthenticatedDecisionV2(row.teacher_decision().clone())
++        );
++        assert_eq!(row.teacher_decision().selected_propensity.raw(), 17);
++    }
++    Ok(())
++}
++
++#[test]
++fn decision_supervision_keeps_teacher_action_and_support_out_of_input() -> TestResult {
++    let fixture = Fixture::new();
++    let mut writer = fixture.writer();
++    append_only_decision(&mut writer, "left", "action")?;
++    append_only_decision(&mut writer, "right", "abstain")?;
++    let projection = writer.read_current_learning_decisions_v1(64)?;
++    let rows = projection.decisions();
++    assert_eq!(rows[0].input(), rows[1].input());
++    assert_ne!(rows[0].teacher_decision(), rows[1].teacher_decision());
++    assert_ne!(rows[0].decision_event_digest(), rows[1].decision_event_digest());
++    Ok(())
++}
++
++#[test]
++fn decision_supervision_invalidates_after_append_and_trust_rotation() -> TestResult {
++    let fixture = Fixture::new();
++    let mut writer = fixture.writer();
++    append_only_decision(&mut writer, "a", "action")?;
++    let old = writer.read_current_learning_decisions_v1(64)?;
++    append_retrieval(&mut writer)?;
++    assert!(old.revalidate(&writer).is_err());
++    let refreshed = writer.read_current_learning_decisions_v1(64)?;
++    assert_eq!(old.decisions(), refreshed.decisions());
++    let same_objective = writer.verifier().objective_digest();
++    rotate_objective(&mut writer, same_objective)?;
++    assert!(refreshed.revalidate(&writer).is_err());
++    let current = writer.read_current_learning_decisions_v1(64)?;
++    current.revalidate(&writer)?;
++    assert_eq!(current.decisions(), old.decisions());
++    rotate_objective(&mut writer, digest("different-objective"))?;
++    assert!(current.revalidate(&writer).is_err());
++    assert!(writer.read_current_learning_decisions_v1(64).is_err());
++    Ok(())
++}
++
++#[test]
++fn decision_supervision_rebuild_omits_decision_revoked_by_original_owner() -> TestResult {
++    let fixture = Fixture::new();
++    let mut writer = fixture.writer();
++    // This independent test uses an actual terminal fixture only so the
++    // existing reward-dataset unlearning API can exercise its own contract.
++    append_episode(&mut writer, "observed")?;
++    append_only_decision(&mut writer, "unobserved", "action")?;
++    let old = writer.read_current_learning_decisions_v1(64)?;
++    let dataset = freeze_current(&writer)?;
++    let request = UnlearningLineageRequestV1 {
++        record_id: id("decision-withdrawal-record"),
++        lineage_id: id("decision-withdrawal"),
++        source_record_id: id("decision-observed"),
++        dataset_snapshot_id: dataset.snapshot.snapshot_id.clone(),
++        dataset_digest: dataset.snapshot.dataset_digest,
++        artifact_id: id("withdrawn-artifact"),
++        reason_digest: digest("source-withdrawn"),
++    };
++    let evidence = sign_current(
++        &writer,
++        "privacy-owner",
++        LearningEvidenceRoleV1::UnlearningAuthority,
++        &unlearning_signing_payload_v1(&request),
++    );
++    writer.append_unlearning(
++        writer.snapshot()?.head_digest,
++        request,
++        &dataset,
++        &evidence,
++        /*now*/ 50,
++    )?;
++    assert!(old.revalidate(&writer).is_err());
++    let current = writer.read_current_learning_decisions_v1(64)?;
++    current.revalidate(&writer)?;
++    assert_eq!(current.decisions(), &old.decisions()[1..]);
++    Ok(())
++}
++
++#[test]
++fn decision_supervision_bounds_the_complete_ledger_instead_of_truncating() -> TestResult {
++    let fixture = Fixture::new();
++    let mut writer = fixture.writer();
++    assert!(writer.read_current_learning_decisions_v1(2).is_err());
++    append_only_decision(&mut writer, "a", "action")?;
++    append_only_decision(&mut writer, "b", "abstain")?;
++    let bounded = writer.read_current_learning_decisions_v1(2)?;
++    assert_eq!(bounded.decisions().len(), 2);
++    append_retrieval(&mut writer)?;
++    assert!(bounded.revalidate(&writer).is_err());
++    assert!(writer.read_current_learning_decisions_v1(2).is_err());
++    let complete = writer.read_current_learning_decisions_v1(3)?;
++    assert_eq!(complete.decisions(), bounded.decisions());
++    Ok(())
++}

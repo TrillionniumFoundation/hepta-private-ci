@@ -1,0 +1,22 @@
+{
+  "schema": "pft.preparation-recovery.v1",
+  "scientific_model_forwards_during_preparation": 0,
+  "observations": [
+    "Shared workspace filled during dependency installation; initial torch installation attempts and first input archive write failed before scientific model execution.",
+    "Only task-owned disposable wheel and bytecode were removed; a complete hash-verified CPU wheel was installed without cache.",
+    "A temporary attempted move outside the persistent workspace was interrupted by executor recovery; all scientific source, inputs and the pinned model were restored within the workspace."
+  ],
+  "torch_install": {
+    "schema": "pft.torch-install-recovery.v1",
+    "wheel_sha256": "ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d",
+    "returncode": 0,
+    "wall_seconds": 15.812902416000725,
+    "scientific_model_calls": 0
+  },
+  "registered_input_sha256": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6",
+  "incomplete_input_removed": {
+    "name": "INPUTS_INCOMPLETE_DISK_FULL.npz",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

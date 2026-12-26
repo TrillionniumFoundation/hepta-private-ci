@@ -1,0 +1,38 @@
+{
+  "schema": "pft.hia.closed-loop-q32.serialization-recovery.v1",
+  "status": "candidate_requires_recovery_freeze_and_go",
+  "source_files": [
+    "RECOVERY_PROTOCOL.json",
+    "recover_verification.py"
+  ],
+  "purpose": "Finish saved-data verification output after numpy.bool_ serialization failure; do not rerun the optimizer or native kernel.",
+  "original_root": "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1",
+  "original_science_commit": "09d01ad6464d1ea65aadff68b95440113851c487",
+  "original_verifier_sha256": "3e2ea0fabbb7b2004ac9259bfc4aecbef7a329f20c71e0a43b1284273b29ecc7",
+  "original_frozen_sha256": "0a2b9294e43d00fd3c1642f09f92f30a333c9897d56ba361e2f900d6ef978294",
+  "original_run_manifest_sha256": "ca3d794ec471f22c27954580964bdf3b36d2419b11f47c99b2d6c6dc793e278e",
+  "original_execution_sha256": "c8bb44e266dda0135cb053d4f7ca9aa9e08c9f7b70c21ef9f292a3ffc5801b0a",
+  "original_failed_report_sha256": "59466fa1c483074c20ff4e991d7b7c07c88224f8c49949b243eeeaf589f4510c",
+  "original_verify_stderr_sha256": "82d44851c79cfd30375aba5629d8281dd5734f0d41777129d61ad2d10113ff77",
+  "change": "Module-local JSON proxy: delegate original operations; only json.dump default converts numpy.bool_ to equivalent Python bool. Unsupported types still raise. No global JSON monkeypatch.",
+  "original_source_modified": false,
+  "numeric_or_gate_change": false,
+  "execution": "One additional invocation of original frozen verifier.main on identical saved arrays; all original freeze/source/artifact checks still run.",
+  "additional_actions": {
+    "saved_owner_gradient_calls": 48,
+    "saved_f64_gradient_calls": 24,
+    "terminal_gradient_calls": 2,
+    "gradient_rows": 19200,
+    "bigint_checks": 2304,
+    "exact_quantization_checks": 4608,
+    "native_calls": 0,
+    "owner_process_starts": 0,
+    "new_optimization_trajectories": 0,
+    "model_forward_calls": 0,
+    "model_backward_calls": 0,
+    "torch_module_calls": 0
+  },
+  "output": "New directory only; original partial JSON, failure stderr, exit1 and costs remain immutable.",
+  "failure": "No optimizer rerun or automatic retry. Preserve recovery errors and costs; a false original gate stays false.",
+  "authorization": "Separate recovery source freeze and explicit root GO required."
+}

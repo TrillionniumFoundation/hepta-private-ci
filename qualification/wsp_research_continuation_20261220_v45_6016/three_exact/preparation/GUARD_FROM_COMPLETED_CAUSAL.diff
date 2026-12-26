@@ -1,0 +1,25 @@
+--- completed_causal_guard.py
++++ exact_guard.py
+@@ -4,7 +4,7 @@
+ def need(v,m):
+     if not v:raise ValueError(m)
+ def limits():
+-    expected={resource.RLIMIT_CPU:(20,21),resource.RLIMIT_AS:(536870912,536870912),
++    expected={resource.RLIMIT_CPU:(5,6),resource.RLIMIT_AS:(268435456,268435456),
+         resource.RLIMIT_FSIZE:(4194304,4194304),resource.RLIMIT_NOFILE:(64,64),resource.RLIMIT_CORE:(0,0)}
+     need(all(resource.getrlimit(k)==v for k,v in expected.items()),"frozen independent diagnostic limits")
+     need(len(os.sched_getaffinity(0))==1 and os.getpriority(os.PRIO_PROCESS,0)==15,"one CPU/nice15")
+@@ -44,8 +44,11 @@
+                 attempts.append("numerical/SDK import:"+top);raise PermissionError("model, solver, or SDK import forbidden")
+     sys.addaudithook(audit)
+     need(len(list(Path("/proc/self/task").iterdir()))==1,"one actual thread")
+-    return {"native_process_thread_network_denials":native,"no_new_privs":1,"seccomp_mode":2,
+-        "numpy_and_model_libraries_forbidden":True,"integer_Fraction_only":True,
++    lm=ctypes.CDLL("libm.so.6",mode=os.RTLD_NOLOAD)
++    fe=lm.fegetround;fe.argtypes=[];fe.restype=ctypes.c_int
++    need(fe()==0,"FE_TONEAREST for original JSON F64 interpretation")
++    return {"FE_TONEAREST":True,"native_process_thread_network_denials":native,"no_new_privs":1,"seccomp_mode":2,
++        "numpy_and_model_libraries_forbidden":True,"Fraction_only_for_matrix_and_projection_arithmetic":True,
+         "python":list(sys.version_info[:3]),"python_executable":sys.executable,
+         "uname":dict(zip(("sysname","nodename","release","version","machine"),os.uname())),
+         "limits":limits(),"not_a_provider_attestation":True},attempts

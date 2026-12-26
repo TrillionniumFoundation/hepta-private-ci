@@ -1,0 +1,106 @@
+{
+  "shards": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final_test_evaluated": false,
+  "validation_only": {
+    "experience65/full": {
+      "shards": [
+        0,
+        1
+      ],
+      "n": 16,
+      "retained": 4,
+      "covered_choice": "original",
+      "best_new_unconstrained": 0,
+      "old_em": 0.997,
+      "new_em": 0
+    },
+    "experience65/program_mask_257": {
+      "shards": [
+        2,
+        3
+      ],
+      "n": 16,
+      "retained": 16,
+      "covered_choice": "experience65:program_mask_257:0.1:30",
+      "best_new_unconstrained": 35,
+      "old_em": 0.997,
+      "new_em": 0.013623978201634877
+    },
+    "rules1024_plus_experience65/full": {
+      "shards": [
+        4
+      ],
+      "n": 8,
+      "retained": 0,
+      "covered_choice": "original",
+      "best_new_unconstrained": 2539,
+      "old_em": 0.997,
+      "new_em": 0
+    }
+  },
+  "decomposition": {
+    "new": {
+      "mobius_counts": {
+        "100": 0,
+        "101": 1469,
+        "110": 0,
+        "111": 405,
+        "000": 0,
+        "001": 592,
+        "010": 0,
+        "011": 99
+      },
+      "shapley_counts": [
+        869.5,
+        184.5,
+        1511.0
+      ]
+    },
+    "old": {
+      "mobius_counts": {
+        "100": 0,
+        "101": 0,
+        "110": 0,
+        "111": 0,
+        "000": 997,
+        "001": 0,
+        "010": 0,
+        "011": 0
+      },
+      "shapley_counts": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "additional_checks": {
+    "4": {
+      "device": "Tesla T4",
+      "scope": "full",
+      "dataset": "rules1024_plus_experience65",
+      "max_changed": 758612,
+      "min_changed": 750432
+    },
+    "2": {
+      "device": "Tesla T4",
+      "scope": "program_mask_257",
+      "dataset": "experience65",
+      "max_changed": 257,
+      "min_changed": 257
+    },
+    "3": {
+      "device": "Tesla T4",
+      "scope": "program_mask_257",
+      "dataset": "experience65",
+      "max_changed": 257,
+      "min_changed": 257
+    }
+  }
+}

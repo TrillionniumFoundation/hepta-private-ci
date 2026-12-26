@@ -1,0 +1,42 @@
+{
+  "schema": "pft.hia-prefilter.synthetic-process.v1",
+  "request_id": "pft-hia-prefilter-synthetic-95e8-v1",
+  "job_id": "1a2997d0029-d253-482f",
+  "request_digest": "5fb61ba53b3d23b2fe8cdcf89311abd697739a934dec2f27d021d51a894b9012",
+  "source_manifest_sha256": "80e435e7df427e2bb7b6c55831568fcdcd988deb4645125f0dc4907b2ffeff13",
+  "configured_outer_h_timeout_seconds": 90,
+  "internal_budget_seconds": 60,
+  "source_and_binary_prechecks_completed": true,
+  "launch": {
+    "created_unix_ms": 1797871435817,
+    "backend": "systemd",
+    "reused": false
+  },
+  "environment_overrides": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "terminal": {
+    "at_unix_ms": 1797871436866,
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "stdout": "{\"completed\": true, \"passed\": true, \"error\": null, \"wall_seconds\": 0.42612126911990345, \"cpu_seconds\": 0.42185840399999996, \"model_calls\": 0, \"real_panel_reads\": 0}\n",
+  "stderr": "",
+  "model_calls": 0,
+  "real_panel_reads": 0,
+  "monetary_charge": null,
+  "scope": "One explicitly authorized synthetic qualification and component benchmark. Private owner paths and endpoint omitted; original request/job identities preserved."
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.research.har.a4-portable-metadata-execution-plan.b2.v2",
+  "state": "FROZEN_NOT_EXECUTION_GO",
+  "source_root": "/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v2",
+  "source_manifest_sha256": "439f768a54c896725949f8ae176aa1fe21d2e1826d6977facf9b14193a004959",
+  "case_names": [
+    "portable_actual_complete",
+    "parent_local_wrong_bytes",
+    "parent_local_wrong_identity",
+    "outer_h_nonzero",
+    "outer_observed_fail",
+    "outer_observed_deadline_equal",
+    "outer_request_nonce_mismatch"
+  ],
+  "metadata_calls": 7,
+  "positive": 1,
+  "expected_rejections": 6,
+  "semantic_message_checks": true,
+  "negative_embedded_raw_main_and_all_checked_and_outer_pins_recomputed": true,
+  "actual_model_native_Reader_build_calls": 0,
+  "official_payload_reads": 0,
+  "original_qualifications_reexecuted": 0,
+  "internal_original_budget_seconds": 45,
+  "logical_output_limit_bytes": 4194304,
+  "actual_command": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-portable-metadata-qualification-20261223-v1/qualify_portable_metadata.py",
+      "--go-sha256",
+      "ACTUAL_ROOT_GO_SHA256_ONLY"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-portable-metadata-qualification-20261223-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONOPTIMIZE": "0"
+    },
+    "idempotency_key": "cell-fcf2-a4-b2-portable-seven-metadata-cases-20261223-v1",
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "no_retry": true,
+  "success_requires": [
+    "original h authoritative exit0/no timeout/no cancel",
+    "all7 matching actual outcomes",
+    "RESULT PASS",
+    "TERMINAL PASS before original45s"
+  ],
+  "report_binary_identity_only_not_new_execution": true,
+  "history_cost": "one original observed metadata-engineering interval; original nested capacity model counts never added again; bootstrap/final terminal write excluded and kept explicit",
+  "formal_study_authorized": false
+}

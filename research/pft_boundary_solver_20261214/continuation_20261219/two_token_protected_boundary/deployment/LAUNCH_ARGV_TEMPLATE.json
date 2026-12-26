@@ -1,0 +1,37 @@
+{
+  "archive": {
+    "bytes": 58657,
+    "name": "two_token_protected_boundary_bundle_v1.zip",
+    "sha256": "9c8f12bb87b4e94dd4733366fbac22a8d120e6ac3b3ae01d28e38fab01dbf9be"
+  },
+  "automatic_retry": false,
+  "extract_argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "-c",
+    "import hashlib,io,json,os,stat,zipfile\nfrom pathlib import Path,PurePosixPath\narchive=Path('/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_protected_boundary_bundle_v1.zip')\ndestination=Path('/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_protected_boundary_bundle_v1')\nexpected={'calibration_forward/PROTOCOL.json': {'bytes': 5586, 'sha256': '882d14bc747c2c87a1621510c661e68ec91cc24517bd1d7edfa11d15a9e4086a'}, 'calibration_forward/calibration_forward.py': {'bytes': 22725, 'sha256': '87bbdf7f03dabb21d4a4c9d5af870c2c06da5027cef7e80106c1677aa92f6612'}, 'calibration_forward/original_worker/natural_protocol.py': {'bytes': 1251, 'sha256': '78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad'}, 'calibration_forward/original_worker/natural_runtime.py': {'bytes': 15233, 'sha256': '91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450'}, 'full_parameter_inverse/deployment/supervise_full_parameter.py': {'bytes': 16617, 'sha256': 'cfe9ab2665204ff7854792c924442dd70e2f9d724e31838f9129ab23f2e60f27'}, 'full_parameter_inverse/inverse_math.py': {'bytes': 9909, 'sha256': '0625c242acf8362330483adc72bc03862c760e909e96a50ab76f52fa1828c7eb'}, 'full_parameter_inverse/parameter_identity.py': {'bytes': 7831, 'sha256': 'f9101a4de5443b852e964d0147c224cde5905bb13aba4c7b7affab71c24d9244'}, 'two_token_boundary/SOURCE_FREEZE.json': {'bytes': 2783, 'sha256': 'd8829335aba84d38e07fa6170b611f3b2dc25657c659ded40693a7fd3b237bcc'}, 'two_token_boundary/boundary_io.py': {'bytes': 4854, 'sha256': 'ed346ae20a3e434080792ddd4dcb3a3b56a4d4125b833497e8e507ca72aa7fcb'}, 'two_token_boundary/boundary_math.py': {'bytes': 6102, 'sha256': '87777a7148ec3e1594f26c52fdaafa8e917f2c35dbb0b086c12d0c107e5d1633'}, 'two_token_boundary/boundary_observer.py': {'bytes': 5849, 'sha256': '46626debe9c97626c917394ad2173d8e88d26c3bba82ac5b9ec66ec3f7befbd0'}, 'two_token_protected_boundary/PROTOCOL.json': {'bytes': 13075, 'sha256': '93bff765cd06a1eeeca604a8e7dd15af283f4edd3f1ab706b604af550ebddaa7'}, 'two_token_protected_boundary/SOURCE_FREEZE.json': {'bytes': 3086, 'sha256': '9cab7d8be6994e7e42ba4175156661d513283d948beef529fbe920173159281d'}, 'two_token_protected_boundary/deployment/supervise_two_token_protected_boundary.py': {'bytes': 10544, 'sha256': '189aec025cd4b597b7241418a1388c594968385bcf6c1fe0986c9e0cc6249936'}, 'two_token_protected_boundary/launch_protected.py': {'bytes': 6864, 'sha256': '7959da9601d321c3dffd65e9cbb0108a2a9c4ce0fda28fb2858c23a87072e57e'}, 'two_token_protected_boundary/protected_core.py': {'bytes': 12074, 'sha256': '146786db7b4d1b3b90bdd24128b8efe8cc5c38d746bacf9949d45f89b57219fa'}, 'two_token_protected_boundary/protected_math.py': {'bytes': 6416, 'sha256': '8c2c890654fe34ce722f246d0b184dbec0c2d81f52c8601d9aa0ba01c448eef0'}, 'two_token_protected_boundary/run_protected.py': {'bytes': 19783, 'sha256': '52b3140eb6473683446eb3f8e7b9ab6b186c5c7f4f3a569a1fa9329b488ff223'}}\ndef need(ok,message):\n    if not ok: raise ValueError(message)\nfor path in (archive,destination):\n    need(path.is_absolute() and not any(p.is_symlink() for p in (path,*path.parents)),'absolute non-symlink path required')\nneed(not destination.exists(),'fresh destination required; no retry')\nneed(archive.is_file() and archive.stat().st_size==58657,'archive size differs')\nraw=archive.read_bytes()\nneed(hashlib.sha256(raw).hexdigest()=='9c8f12bb87b4e94dd4733366fbac22a8d120e6ac3b3ae01d28e38fab01dbf9be','archive SHA differs')\ncontents={}\nwith zipfile.ZipFile(io.BytesIO(raw)) as package:\n    need(len(package.namelist())==len(expected) and set(package.namelist())==set(expected),'exact archive members required')\n    for name,record in expected.items():\n        relative=PurePosixPath(name)\n        need(not relative.is_absolute() and '..' not in relative.parts,'invalid member path')\n        item=package.getinfo(name)\n        need(not item.is_dir() and not stat.S_ISLNK(item.external_attr >> 16),'regular source member required')\n        need(item.file_size==record['bytes'],'source member size differs')\n        content=package.read(name)\n        need(hashlib.sha256(content).hexdigest()==record['sha256'],'source member SHA differs')\n        contents[name]=content\ndestination.mkdir(mode=0o700,exist_ok=False)\nfor name,content in sorted(contents.items()):\n    target=destination/name\n    target.parent.mkdir(parents=True,exist_ok=True)\n    with target.open('xb') as stream:\n        stream.write(content);stream.flush();os.fsync(stream.fileno())\nreceipt={'schema':'pft.two-token-protected-boundary.source-unpack.v1','archive_sha256':'9c8f12bb87b4e94dd4733366fbac22a8d120e6ac3b3ae01d28e38fab01dbf9be','archive_members':len(contents),'source_manifest_sha256':'9cab7d8be6994e7e42ba4175156661d513283d948beef529fbe920173159281d','deployed':True,'scientific_experiment_executed':False,'automatic_retry':False}\nwith (destination/'DEPLOYMENT_RECEIPT.json').open('x') as stream:\n    json.dump(receipt,stream,sort_keys=True);stream.write('\\n');stream.flush();os.fsync(stream.fileno())\nprint(json.dumps(receipt,sort_keys=True),flush=True)\n"
+  ],
+  "extract_script_sha256": "2bf71519eeff3a945d44337a2b83ff6538e999012e0f399d8d6e77513800c85a",
+  "launch_argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "-X",
+    "pycache_prefix=/dev/null",
+    "-c",
+    "import hashlib,sys\nfrom pathlib import Path\npath=Path('/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_protected_boundary_bundle_v1/two_token_protected_boundary/deployment/supervise_two_token_protected_boundary.py')\nif not path.is_absolute() or any(p.is_symlink() for p in (path,*path.parents)): raise ValueError('absolute non-symlink wrapper required')\nraw=path.read_bytes()\nif hashlib.sha256(raw).hexdigest()!='189aec025cd4b597b7241418a1388c594968385bcf6c1fe0986c9e0cc6249936': raise ValueError('outer wrapper SHA differs before execution')\nsys.argv=[str(path),'--source-manifest-sha256','9cab7d8be6994e7e42ba4175156661d513283d948beef529fbe920173159281d']\nexec(compile(raw,str(path),'exec'),{'__name__':'__main__','__file__':str(path)})\n"
+  ],
+  "launch_bootstrap_sha256": "66a18ca06ad087bd809e6acaf4480a0d9e6693c7f5cea0a85fc10194bda3af32",
+  "remote_execution_performed_by_builder": false,
+  "schema": "pft.two-token-protected-boundary.argv-template.v1",
+  "separate_ordered_actions": [
+    "upload exact ZIP",
+    "verify and unpack once",
+    "review admission and start once"
+  ],
+  "source_manifest_sha256": "9cab7d8be6994e7e42ba4175156661d513283d948beef529fbe920173159281d",
+  "status": "prepared_locally_not_executed",
+  "upload_requires_absent_destination": true,
+  "upload_target": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_protected_boundary_bundle_v1.zip"
+}

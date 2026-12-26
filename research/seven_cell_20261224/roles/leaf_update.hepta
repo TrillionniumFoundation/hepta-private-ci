@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v8 leaf_update
+exports(leaf_update)
+fn leaf_update(old:u64,previous:u64,current:u64,rows:u64,ones:u64) -> (u64) effects(trap) entry(entry)
+block entry(old:u64,previous:u64,current:u64,rows:u64,ones:u64)
+  base:u64 = const() {"value":4294967296}
+  pathlimit:u64 = const() {"value":82944}
+  zero:u64 = const() {"value":0}
+  a:bool = compare.lt(previous,pathlimit)
+  b:bool = compare.eq(previous,current)
+  c:bool = compare.gt(rows,zero)
+  d:bool = compare.lt(rows,base)
+  e:bool = compare.le(ones,rows)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abcd:bool = bool.and(ab,cd)
+  ok:bool = bool.and(abcd,e)
+  branch ok update(old,rows,ones,base) reject()
+block update(word:u64,r:u64,y:u64,unit:u64)
+  low:u64 = const() {"value":4294967295}
+  high:u64 = const() {"value":32}
+  n:u64 = bit.and(word,low)
+  s:u64 = int.shr.checked(word,high)
+  good:bool = compare.le(s,n)
+  nextn:u64 = int.add.checked(n,r)
+  nexts:u64 = int.add.checked(s,y)
+  inside:bool = compare.lt(nextn,unit)
+  fits:bool = bool.and(good,inside)
+  branch fits done(nextn,nexts,high) reject()
+block done(count:u64,total:u64,bits:u64)
+  shifted:u64 = int.shl.checked(total,bits)
+  packed:u64 = bit.or(shifted,count)
+  ret(packed)
+block reject()
+  error:u64 = const() {"value":0}
+  ret(error)
+end

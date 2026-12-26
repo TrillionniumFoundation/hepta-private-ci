@@ -1,0 +1,40 @@
+hia-asm.v1 hepta.hia.program.v8 vote_encoder
+exports(vote_encoder)
+fn vote_encoder(labels:u64) -> (u64) effects(trap) entry(entry)
+block entry(labels:u64)
+  max:u64 = const() {"value":268435455}
+  zero:u64 = const() {"value":0}
+  n:u64 = const() {"value":7}
+  valid:bool = compare.le(labels,max)
+  branch valid step(labels,n,zero,zero) reject()
+block step(seq:u64,left:u64,hist:u64,top:u64)
+  mask:u64 = const() {"value":15}
+  last:u64 = const() {"value":9}
+  digit:u64 = bit.and(seq,mask)
+  ok:bool = compare.le(digit,last)
+  branch ok add(seq,left,hist,top,digit) reject()
+block add(list:u64,remain:u64,counts:u64,best:u64,x:u64)
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  one:u64 = const() {"value":1}
+  seven:u64 = const() {"value":7}
+  offset:u64 = int.mul.checked(three,x)
+  inc:u64 = int.shl.checked(one,offset)
+  fresh:u64 = int.add.checked(counts,inc)
+  raw:u64 = int.shr.checked(fresh,offset)
+  freq:u64 = bit.and(raw,seven)
+  higher:bool = compare.gt(freq,best)
+  peak:u64 = select(higher,freq,best)
+  tail:u64 = int.shr.checked(list,four)
+  less:u64 = int.sub.checked(remain,one)
+  lastone:bool = compare.eq(remain,one)
+  branch lastone finish(fresh,peak) step(tail,less,fresh,peak)
+block finish(payload:u64,high:u64)
+  bits:u64 = const() {"value":30}
+  shifted:u64 = int.shl.checked(high,bits)
+  result:u64 = bit.or(shifted,payload)
+  ret(result)
+block reject()
+  bad:u64 = const() {"value":8589934592}
+  ret(bad)
+end

@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.hcsn.calibration.historical-summary-observations.v1",
+  "status": "raw_unavailable_after_executor_reset",
+  "raw_available": false,
+  "evidence": "Aggregate values observed in prior tool stdout, not a recovered original result file. No per-attempt candidates, histories, independent references or raw timing records are reconstructed here.",
+  "reported_original_summary_sha256": "2f49deec8c0e9ab6c5dafe4b791df5046261911bc82c4b6c19d48b649c07e823",
+  "observed_finished_utc": "2026-12-18T06:50:19.858594+00:00",
+  "observed_source_unchanged": true,
+  "observed_attempts": 272,
+  "observed_complete_process_wall_seconds": 168.89191920899975,
+  "observed_shared_import_seconds": 2.8704093319993262,
+  "observed_shared_optimizer_warmup_seconds": 1.6082580499996766,
+  "observed_independent_reference_seconds": 0.25904805599839165,
+  "reported_original_source_sha256": {
+    "run_risk_calibration.py": "a1bd2b517cd04d82e7f7aae49da0b9c02d2f46e33bc8f6e0af504147a5b10511",
+    "risk_calibration.py": "89aa8c4d0b711e77b07d3741f71b9ca89aa3a9b9a2fe541c4d7486fe9c2c5704",
+    "test_risk_calibration.py": "20f2fff21c5afe305855541345d78fb5bb255bac17c7efa2c288964086c50ad0",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "torch_boundary.py": "5334117d7060237751c0ad49aa0e6c05eeff8a174f377b16d2a2c26de1ede044",
+    "risk_calibration_protocol.json": "97f51dec82d6d99d40c14d078141d2d412ea6328ec6d574f0828db0b7bd9db51"
+  },
+  "observed_ordinary": {
+    "bisect": {"attempts": 56, "accepted": 56, "median_seconds": 0.0044466880003710685, "median_objective_evaluations": 32.0},
+    "brent": {"attempts": 56, "accepted": 56, "median_seconds": 0.002019039499828068, "median_objective_evaluations": 12.0},
+    "newton": {"attempts": 56, "accepted": 56, "median_seconds": 0.0020571740001287253, "median_objective_evaluations": 12.0},
+    "adam": {"attempts": 56, "accepted": 56, "median_seconds": 1.0453502180002943, "median_objective_evaluations": 327.5}
+  },
+  "observed_all": {
+    "bisect": {"attempts": 68, "accepted": 68, "total_seconds_including_failures": 0.3928224979981678, "total_backwards": 0, "maximum_accepted_independent_logit_residual": 9.64192168726954e-9},
+    "brent": {"attempts": 68, "accepted": 68, "total_seconds_including_failures": 0.18514816499737208, "total_backwards": 0, "maximum_accepted_independent_logit_residual": 2.2882773537764306e-12},
+    "newton": {"attempts": 68, "accepted": 68, "total_seconds_including_failures": 0.17978569000661082, "total_backwards": 0, "maximum_accepted_independent_logit_residual": 8.849373147829196e-9},
+    "adam": {"attempts": 68, "accepted": 56, "total_seconds_including_failures": 163.20226152499072, "total_backwards": 47602, "maximum_accepted_independent_logit_residual": 9.936650273288736e-9}
+  },
+  "observed_adam_stress_failures": {"budget_exhaustion": 6, "initial_probability_underflow": 6},
+  "observed_prior_shared_cpu_trial": {
+    "exit_code": 130,
+    "completed_attempts": 166,
+    "timings_qualified": false,
+    "raw_available": false,
+    "note": "The shared-CPU trial was deliberately stopped before the complete v2 run; its raw records were also lost in the later executor reset."
+  }
+}

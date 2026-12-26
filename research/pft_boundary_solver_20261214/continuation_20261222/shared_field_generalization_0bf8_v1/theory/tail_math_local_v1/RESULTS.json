@@ -1,0 +1,215 @@
+{
+  "schema": "pft.task_tail.math_diagnostic.v1",
+  "source_sha256": "0a5fe436f9583cf0ed0c2b40ff7830e4aad8feb236ac839400369176f02bb91e",
+  "python": "3.12.16",
+  "mu": 0.1,
+  "gamma": 0.25,
+  "checks_by_group": {
+    "dual_feasible": 8,
+    "active_dual_gap": 8,
+    "stationarity": 8,
+    "training_tail_bound": 8,
+    "conflicting_parent_optimal": 2,
+    "epigraph_identity": 328,
+    "dual_gap_nonnegative": 656,
+    "objective_bound": 656,
+    "parameter_bound": 656,
+    "mean_gain_harms_one": 1,
+    "common_nonzero_gain": 4
+  },
+  "checks": 2335,
+  "failures": [],
+  "passed": true,
+  "cases": [
+    {
+      "aligned": false,
+      "k": 1,
+      "b": 0.0,
+      "task_delta_nll": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_delta_nll": 0.0,
+      "worst_delta_nll": 0.0,
+      "tail_delta_nll": 0.0,
+      "objective": 0.0,
+      "worst_weights": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.5
+      ],
+      "gradient_residual": 1.3877787807814457e-17,
+      "dual_gap": 0.0
+    },
+    {
+      "aligned": false,
+      "k": 2,
+      "b": 0.0,
+      "task_delta_nll": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_delta_nll": 0.0,
+      "worst_delta_nll": 0.0,
+      "tail_delta_nll": 0.0,
+      "objective": 0.0,
+      "worst_weights": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.5
+      ],
+      "gradient_residual": 1.3877787807814457e-17,
+      "dual_gap": 0.0
+    },
+    {
+      "aligned": false,
+      "k": 3,
+      "b": 0.4082660873670537,
+      "task_delta_nll": [
+        -0.18344100721540435,
+        -0.18344100721540435,
+        -0.18344100721540435,
+        0.22482508015164937
+      ],
+      "mean_delta_nll": -0.08137448537364092,
+      "worst_delta_nll": 0.22482508015164937,
+      "tail_delta_nll": -0.04735231142638644,
+      "objective": -0.03384524240465566,
+      "worst_weights": [
+        0.2222222222222222,
+        0.2222222222222222,
+        0.2222222222222222,
+        0.3333333333333333
+      ],
+      "gradient_residual": 0.0,
+      "dual_gap": -1.3877787807814457e-17
+    },
+    {
+      "aligned": false,
+      "k": 4,
+      "b": 0.6205902506004195,
+      "task_delta_nll": [
+        -0.262906855625922,
+        -0.262906855625922,
+        -0.262906855625922,
+        0.3576833949744974
+      ],
+      "mean_delta_nll": -0.10775929297581713,
+      "worst_delta_nll": 0.3576833949744974,
+      "tail_delta_nll": -0.10775929297581713,
+      "objective": -0.07665561260023064,
+      "worst_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "gradient_residual": 6.938893903907228e-17,
+      "dual_gap": 0.0
+    },
+    {
+      "aligned": true,
+      "k": 1,
+      "b": 1.3412687111716943,
+      "task_delta_nll": [
+        -0.46083485307078753,
+        -0.46083485307078753,
+        -0.46083485307078753,
+        -0.46083485307078753
+      ],
+      "mean_delta_nll": -0.46083485307078753,
+      "worst_delta_nll": -0.46083485307078753,
+      "tail_delta_nll": -0.46083485307078753,
+      "objective": -0.3184348896636138,
+      "worst_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "gradient_residual": 2.498001805406602e-16,
+      "dual_gap": 0.0
+    },
+    {
+      "aligned": true,
+      "k": 2,
+      "b": 1.3412687111716943,
+      "task_delta_nll": [
+        -0.46083485307078753,
+        -0.46083485307078753,
+        -0.46083485307078753,
+        -0.46083485307078753
+      ],
+      "mean_delta_nll": -0.46083485307078753,
+      "worst_delta_nll": -0.46083485307078753,
+      "tail_delta_nll": -0.46083485307078753,
+      "objective": -0.3184348896636138,
+      "worst_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "gradient_residual": 2.498001805406602e-16,
+      "dual_gap": 0.0
+    },
+    {
+      "aligned": true,
+      "k": 3,
+      "b": 1.3412687111716943,
+      "task_delta_nll": [
+        -0.46083485307078753,
+        -0.46083485307078753,
+        -0.46083485307078753,
+        -0.46083485307078753
+      ],
+      "mean_delta_nll": -0.46083485307078753,
+      "worst_delta_nll": -0.46083485307078753,
+      "tail_delta_nll": -0.46083485307078753,
+      "objective": -0.3184348896636138,
+      "worst_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "gradient_residual": 2.498001805406602e-16,
+      "dual_gap": 0.0
+    },
+    {
+      "aligned": true,
+      "k": 4,
+      "b": 1.3412687111716943,
+      "task_delta_nll": [
+        -0.46083485307078753,
+        -0.46083485307078753,
+        -0.46083485307078753,
+        -0.46083485307078753
+      ],
+      "mean_delta_nll": -0.46083485307078753,
+      "worst_delta_nll": -0.46083485307078753,
+      "tail_delta_nll": -0.46083485307078753,
+      "objective": -0.3184348896636138,
+      "worst_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "gradient_residual": 2.498001805406602e-16,
+      "dual_gap": 0.0
+    }
+  ],
+  "model_calls": 0,
+  "training_updates": 0,
+  "random_samples": 0,
+  "wall_seconds": 0.008946417999993628,
+  "cpu_seconds": 0.00894652,
+  "scope": "Deterministic scalar real-theorem diagnostics in ordinary floating point; no new language-model experiment or interval-arithmetic guarantee."
+}

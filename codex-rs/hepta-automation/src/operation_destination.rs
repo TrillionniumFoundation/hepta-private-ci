@@ -6,6 +6,7 @@ use codex_hepta_operations::DestinationDedupeStore;
 use codex_hepta_operations::DestinationOperationIdentity;
 use codex_hepta_operations::DurableOperationError;
 use codex_hepta_operations::DurableOperationIntentV1 as OperationIntentV1;
+use codex_hepta_operations::DurableOperationStore;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -27,6 +28,16 @@ pub struct AutomationOperationReceipt {
     pub disposition: DestinationApplyDisposition,
     pub task: AutomationTask,
     pub destination_receipt: DestinationApplyReceipt,
+}
+
+/// One bounded pass over this owner's outstanding task creates.
+/// A last key on a full page is a continuation, not evidence of more work.
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+pub struct TaskOperationRecoveryPage {
+    pub confirmed: u32,
+    pub unresolved: u32,
+    pub concurrently_settled: u32,
+    pub next_after: Option<StableId>,
 }
 
 /// Canonical payload digest consumed by both the source operation and the
@@ -170,6 +181,58 @@ impl AutomationStore {
                 })
             }
         }
+    }
+
+    /// Recover one page in the current owner's scope without dispatching a task.
+    /// Use the generation granted by the owner. Restart at None on a later pass
+    /// to observe delayed receipts and insertions behind the previous cursor.
+    /// Each successful reconciliation persists even if a later row fails.
+    pub async fn reconcile_task_operation_page(
+        &self,
+        source: &DurableOperationStore,
+        observer_id: &StableId,
+        generation: Generation,
+        after: Option<&StableId>,
+        limit: u32,
+    ) -> Result<TaskOperationRecoveryPage, AutomationError> {
+        let destination = StableId::new(AUTOMATION_OPERATION_DESTINATION)
+            .map_err(|_| AutomationError::Invalid)?;
+        let scope =
+            StableId::new(self.owner_agent_id().as_str()).map_err(|_| AutomationError::Invalid)?;
+        let ids = source
+            .unsettled_operation_ids_after(&destination, &scope, after, limit)
+            .await
+            .map_err(map_operation_error)?;
+        let mut page = TaskOperationRecoveryPage::default();
+        for id in &ids {
+            let record = match source
+                .adopt_unsettled_generation(&scope, id, generation)
+                .await
+            {
+                Ok(record) => record,
+                Err(DurableOperationError::InvalidTransition { from, .. })
+                    if from.is_terminal() =>
+                {
+                    page.concurrently_settled += 1;
+                    continue;
+                }
+                Err(error) => return Err(map_operation_error(error)),
+            };
+            let Some(receipt) = self.observe_task_operation(&record.intent).await? else {
+                // A dispatched task can commit after this point-in-time observation.
+                page.unresolved += 1;
+                continue;
+            };
+            source
+                .reconcile_destination_receipt(&receipt, observer_id.clone(), generation)
+                .await
+                .map_err(map_operation_error)?;
+            page.confirmed += 1;
+        }
+        if ids.len() == limit as usize {
+            page.next_after = ids.into_iter().last();
+        }
+        Ok(page)
     }
 
     /// Authoritative terminal observer for the local automation destination.

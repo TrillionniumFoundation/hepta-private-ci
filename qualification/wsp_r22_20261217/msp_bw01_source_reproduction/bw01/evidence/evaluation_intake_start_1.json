@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path\\nimport hashlib,sys\\nroot=Path('/home/alex/work/wsp-r22-msp-bw01-core-ef7f2d66edc9-v1/evaluation')\\nsource=(root/'download_evaluation.py').read_bytes()\\nif hashlib.sha256(source).hexdigest()!='b8ff9b45ee1a7cc49c5d07c4b685d448f82cd06e26486761961c4754e235ca26':raise RuntimeError('evaluation program identity')\\nif hashlib.sha256((root/'SOURCE_LOCK.json').read_bytes()).hexdigest()!='88c38b4ca8fcd43e1f9c088338c99e6726c7e878a66678734173a38434b927b3':raise RuntimeError('evaluation lock identity')\\nsys.argv=[str(root/'download_evaluation.py'),'88c38b4ca8fcd43e1f9c088338c99e6726c7e878a66678734173a38434b927b3']\\nexec(compile(source,str(root/'download_evaluation.py'),'exec'),{'__name__':'__main__','__file__':str(root/'download_evaluation.py')})\\n\"\n    ],\n    \"created_unix_ms\": 1797492577758,\n    \"cwd\": \"/home/alex/work/wsp-r22-msp-bw01-core-ef7f2d66edc9-v1/evaluation\",\n    \"env_keys\": [],\n    \"executable\": \"/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"pocket4\",\n    \"id\": \"1a282e815de-774e-da0\",\n    \"idempotency_key\": \"wsp-r22-msp-bw01-eval-intake-ef7f2d66edc9-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a282e815de-774e-da0\",\n    \"request_digest\": \"2987ee70a0b1bdb61339f73f4a70511e06b11265be05b591bbed92af54e89129\",\n    \"request_fingerprint\": 2992622644910734774,\n    \"ssh_target\": \"hepta-pocket4\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a282e815de-774e-da0\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a282e815de-774e-da0\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

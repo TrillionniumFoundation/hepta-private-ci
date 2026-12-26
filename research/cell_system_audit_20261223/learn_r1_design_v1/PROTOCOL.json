@@ -1,0 +1,297 @@
+{
+  "schema": "hepta.learn-r1-local-plasticity.design.v1",
+  "status": "DESIGN_FROZEN_CANDIDATE_NOT_EXECUTION_AUTHORIZED",
+  "date": "2026-12-23",
+  "purpose": "real head parameters -> original Reader -> committed scalar -> independent held-out utility",
+  "execution": {
+    "authorized": false,
+    "new_rust_tests": 0,
+    "new_native_calls": 0,
+    "new_model_runs": 0,
+    "new_task_data_reads": 0,
+    "default_provider_installed": false,
+    "rsi_verified": false
+  },
+  "scope": {
+    "rows": 16,
+    "width": 12,
+    "plastic_parameters": 25,
+    "fixed_parameters": 24,
+    "plastic": [
+      "value_q24",
+      "local_q24",
+      "bias_q24"
+    ],
+    "fixed": [
+      "query_q24",
+      "key_q24",
+      "encoder",
+      "adapter",
+      "preprocessing_after_T1_fit",
+      "attention_policy",
+      "readout",
+      "selection_rule"
+    ],
+    "attention": "Causal",
+    "modality": "Multimodal: inertial accelerometer and gyroscope",
+    "spatial_coordinates": [
+      0,
+      0
+    ],
+    "row_time_step_micros": 160000
+  },
+  "numeric": {
+    "Q": 16777216,
+    "feature_abs_limit_int": 349525,
+    "feature_l1_limit_int": 4194304,
+    "vector_weight_bounds_int": [
+      -16777216,
+      16777216
+    ],
+    "bias_bounds_int": [
+      4194304,
+      12582912
+    ],
+    "frozen_qk_abs_int": 8388608,
+    "initial_vl_abs_int": 262144,
+    "initial_bias_int": 8388608,
+    "rounding": "nearest-even except Reader mixed division uses toward-zero",
+    "projection": "nearest lattice point in explicit rectangular domain; nearest-even ties",
+    "eta": {
+      "num": 1,
+      "den": 2
+    },
+    "lambda": {
+      "num": 1,
+      "den": 1024
+    },
+    "regularizer_reference": "actual accepted parent at start of this learning_generation; fixed within generation",
+    "native_abi_status": "not implemented; must be independently versioned/pinned, never reuse old ABI claims"
+  },
+  "data": {
+    "name": "UCI Human Activity Recognition Using Smartphones",
+    "doi": "10.24432/C54S4K",
+    "official_url": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+    "archive_sha256": null,
+    "curator_manifest_sha256": null,
+    "archive_pin_required_before_execution": true,
+    "classes": {
+      "2": 1,
+      "3": 0
+    },
+    "channels": [
+      "body_acc_x",
+      "body_acc_y",
+      "body_acc_z",
+      "body_gyro_x",
+      "body_gyro_y",
+      "body_gyro_z"
+    ],
+    "excluded": "561-feature table and any other prior T/D/E datasets",
+    "subject_split_rule": {
+      "source": "official train/test subject partition",
+      "train_subjects_expected": 21,
+      "test_subjects_expected": 9,
+      "validation1_rank_mod7": 5,
+      "validation2_rank_mod7": 6,
+      "rank_zero_based": true,
+      "others": "T"
+    },
+    "window_selection": "original even global row index only; sorted subject and class lists; round-robin subjects; no fallback if insufficient",
+    "T1_per_class": 128,
+    "T2_per_class": 128,
+    "V_per_subject_per_class_cap": 32,
+    "E_per_subject_per_class_cap": 64,
+    "min_validation_or_test_per_subject_per_class": 16,
+    "generation2_training": "first64/class T1 + first64/class T2",
+    "E_name": "LEARN_R1_HAR_E_V1",
+    "E_open_condition": "all arms and seeds complete both selections or recorded failures; one final batch; no subsequent tuning"
+  },
+  "preprocess": {
+    "fit": "T1 only, shared across all arms/seeds",
+    "scale": "3*RMS per channel; exact zero RMS -> scale1 in original units, explicitly recorded",
+    "clip": [
+      -1,
+      1
+    ],
+    "block_samples": 8,
+    "features_per_channel": [
+      "signed_mean",
+      "mean_absolute"
+    ],
+    "feature_scale_denominator": 48,
+    "quantization": "RNE to Q24 then clamp to +/-floor(Q/48); retain clip/quantization counts",
+    "normalizer_artifact_sha256": null
+  },
+  "seeds": [
+    20261223101,
+    20261223102,
+    20261223103,
+    20261223104,
+    20261223105,
+    20261223106,
+    20261223107,
+    20261223108
+  ],
+  "randomness": {
+    "engine": "NumPy PCG64; exact package/source pin required before execution",
+    "streams": "SeedSequence([seed,role,generation,epoch]); role0 Q/K, role1 theta0, role2 shared permutations, role3 two-sided directions",
+    "selection_seed_search": false,
+    "failed_seed_replacement": false
+  },
+  "training": {
+    "generations": 2,
+    "batch_size": 16,
+    "examples_per_generation": 256,
+    "common_reader_forward_ceiling_per_generation": 1024,
+    "main_epochs": 4,
+    "main_updates_per_generation": 64,
+    "main_eligibility_calls_per_generation": 1024,
+    "main_update_calls_per_generation": 64,
+    "main_planned_native_per_seed_two_generations": 2176,
+    "no_preclaimed_pass_or_exact_execution_counts": true
+  },
+  "arms": [
+    {
+      "id": "frozen",
+      "definition": "theta0 unchanged"
+    },
+    {
+      "id": "hia_local",
+      "definition": "THEORY_ZH.md full fixed-attention eligibility and projected integer update"
+    },
+    {
+      "id": "reverse_mode",
+      "definition": "float64 reverse AD of same affine surrogate, same eta/lambda/4epochs; project each step to Q24; utility from actual Reader"
+    },
+    {
+      "id": "box_lsq",
+      "definition": "bounded convex least squares over same feature and lambda; max_iter500, tol1e-10, independent KKT check; actual Reader after quantization",
+      "solver_source_pin": null
+    },
+    {
+      "id": "two_sided",
+      "definition": "projected Rademacher two-sided actual Reader loss; c1/128, eta1/8,32updates/2epochs,1024forwards; no unbiasedness claim under projection/quantization"
+    },
+    {
+      "id": "last_row",
+      "definition": "same forward/parameters/label budget; last-row credit only, bias1; limits qualified separately"
+    },
+    {
+      "id": "shuffled_credit",
+      "definition": "eligibility shifted by1 within each actual fixed batch against original residuals; labels/splits unchanged; bias1"
+    }
+  ],
+  "admission": {
+    "candidate_count_per_arm_generation": 1,
+    "validation_by_generation": [
+      "V1",
+      "V2"
+    ],
+    "primary": "subject-class macro Brier, exact integer/Fraction aggregation",
+    "minimum_strict_brier_improvement": {
+      "num": 1,
+      "den": 512
+    },
+    "maximum_balanced_accuracy_drop": {
+      "num": 1,
+      "den": 50
+    },
+    "prediction_threshold_int": 8388608,
+    "threshold_tie": "upstairs",
+    "on_reject": "retain actual parent; no new candidate/search/retry",
+    "posthoc_E_changes": false
+  },
+  "adoption": {
+    "experiment_generation_is_cell_generation": false,
+    "mode": "isolated legal research scope/run and genuine R1 current record; external experimental selection/next-use",
+    "require_real_reload_and_original_consumer": true,
+    "gen2_initial_parameters_equal_gen1_accepted_bytes": true,
+    "prohibited": [
+      "mutate existing CJ04 definition",
+      "fake source generation",
+      "clone owner as authority",
+      "serve a noncurrent parameter record",
+      "pass candidate digest as weights",
+      "call research next-use production hot install"
+    ]
+  },
+  "sparse_readout": {
+    "width": 5,
+    "top_k": 1,
+    "drive_index": 0,
+    "temporal_decay_q24": 0,
+    "inhibition_gain_q24": 0,
+    "inhibition": [],
+    "threshold_rate_q24": 0,
+    "threshold_min_q24": 0,
+    "threshold_max_q24": 0,
+    "eligibility_decay_q24": 0,
+    "activity_decay_q24": 0,
+    "target_activity_q24": 0,
+    "identity_check": "actual Reader score equals actual committed activation[0] for every evaluated window"
+  },
+  "analysis": {
+    "primary_comparison": "adopted2 vs frozen and box_lsq on E",
+    "chain_differences": [
+      "adopted1-theta0",
+      "adopted2-adopted1"
+    ],
+    "unit": "paired seed and held-out subject; windows not independent",
+    "descriptive_success": "at least6of8 V double-accept chains and mean E Brier gain positive on both transitions",
+    "significance_claim": false,
+    "universal_RSI_claim": false,
+    "all_failures_in_denominator": true
+  },
+  "resource_design_ceiling": {
+    "cpu_workers_per_arm_seed": 1,
+    "blas_threads": 1,
+    "wall_seconds_per_arm_seed": 1200,
+    "rss_bytes": 2147483648,
+    "output_bytes": 134217728,
+    "total_arm_seed_units": 56,
+    "max_unit_wall_sum_seconds": 67200,
+    "not_a_runtime_estimate_or_instruction_to_spend_ceiling": true,
+    "preferred": "HeptaRuntime Colab CPU",
+    "fallback": "Kaggle only as explicit same-protocol attempt, no automatic seed replacement"
+  },
+  "cost": {
+    "shared_and_duplicated_views": true,
+    "include": [
+      "preprocess",
+      "source encoding",
+      "head decode",
+      "actual Reader forward",
+      "attention/eligibility",
+      "HIA attempts and confirmed/unknown calls",
+      "all optimizer/baseline compute",
+      "publication and CURRENT",
+      "journal/witness",
+      "validation and E",
+      "serialization and cold load",
+      "RSS",
+      "disk",
+      "logging"
+    ],
+    "no_claim_of_equal_cpu_from_equal_forward_ceiling": true,
+    "no_energy_claim_without_measurement": true
+  },
+  "execution_prerequisites": {
+    "R1_final_commit": null,
+    "R1_source_manifest": null,
+    "source_and_numeric_qualification_manifest": null,
+    "HIA_library_sha256": null,
+    "independent_reader_oracle_manifest": null,
+    "dataset_manifest": null,
+    "normalizer_artifact": null,
+    "package_lock": null,
+    "root_execution_go": null
+  },
+  "retention": {
+    "create_only": true,
+    "preserve_original_failed_attempts": true,
+    "no_native_auto_retry": true,
+    "checker_original_artifacts_only": true,
+    "partial_stage_counts_never_promoted_to_full_pass": true
+  }
+}

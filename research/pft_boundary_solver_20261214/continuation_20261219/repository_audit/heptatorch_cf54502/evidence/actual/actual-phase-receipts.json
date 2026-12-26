@@ -1,0 +1,340 @@
+{
+  "additional_outer_timeout_seconds": null,
+  "old_physical_qualification_transferred": false,
+  "original35_qualified": false,
+  "original_phase_timeout_seconds": 1200,
+  "paired_qualification_granted": false,
+  "public_entry_qualification_granted": false,
+  "receipts": [
+    {
+      "name": "preparation",
+      "receipt": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/source-inputs/prepare.py"
+        ],
+        "cleanup_errors": [],
+        "elapsed_seconds": 7.236056826001004,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "pid": 6,
+        "running_descendants_after_cleanup": [],
+        "started": true,
+        "stderr_EOF": true,
+        "stderr_bytes": 0,
+        "stderr_mirrored": false,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_EOF": true,
+        "stdout_bytes": 1519,
+        "stdout_sha256": "a4d03d7c23fb6f7c3732e2d61d870323e9068445e5a23efbae4435b3ae213317",
+        "terminated_process_groups": [],
+        "termination_method": "exact-PID-starttime-and-pidfd-signals",
+        "timeout_seconds": 1200,
+        "tracked_processes": [
+          {
+            "pid": 6,
+            "ppid": 5,
+            "process_group": 6,
+            "session": 6,
+            "start_ticks": 2364870,
+            "state": "R"
+          }
+        ]
+      }
+    },
+    {
+      "name": "source",
+      "receipt": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/package/run.py",
+          "--source-lock-sha256",
+          "010cfb5eb0064baad2b4d887547f5526c34a458d136cb5d0b5d1509e36a13ee6",
+          "--mode",
+          "source",
+          "--output",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/source-actual-v1"
+        ],
+        "cleanup_errors": [],
+        "elapsed_seconds": 3.8674386700004106,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "pid": 7,
+        "running_descendants_after_cleanup": [],
+        "started": true,
+        "stderr_EOF": true,
+        "stderr_bytes": 0,
+        "stderr_mirrored": false,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_EOF": true,
+        "stdout_bytes": 146,
+        "stdout_sha256": "d7d8549333f2d198d13985cb3707136fddfbb531468a8c795624bed1e268424b",
+        "terminated_process_groups": [],
+        "termination_method": "exact-PID-starttime-and-pidfd-signals",
+        "timeout_seconds": 1200,
+        "tracked_processes": [
+          {
+            "pid": 7,
+            "ppid": 5,
+            "process_group": 7,
+            "session": 7,
+            "start_ticks": 2365933,
+            "state": "R"
+          }
+        ]
+      }
+    },
+    {
+      "name": "native84",
+      "receipt": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/package/run.py",
+          "--source-lock-sha256",
+          "010cfb5eb0064baad2b4d887547f5526c34a458d136cb5d0b5d1509e36a13ee6",
+          "--mode",
+          "native",
+          "--kind",
+          "ad84",
+          "--output",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/native84-v1"
+        ],
+        "cleanup_errors": [],
+        "elapsed_seconds": 13.688270284997998,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "pid": 8,
+        "running_descendants_after_cleanup": [],
+        "started": true,
+        "stderr_EOF": true,
+        "stderr_bytes": 0,
+        "stderr_mirrored": false,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_EOF": true,
+        "stdout_bytes": 6168,
+        "stdout_sha256": "160f206972248bc899fa71ca5c9dc0bf305d15eddcbbe24645ee590ab547e125",
+        "terminated_process_groups": [],
+        "termination_method": "exact-PID-starttime-and-pidfd-signals",
+        "timeout_seconds": 1200,
+        "tracked_processes": [
+          {
+            "pid": 8,
+            "ppid": 5,
+            "process_group": 8,
+            "session": 8,
+            "start_ticks": 2366320,
+            "state": "R"
+          }
+        ]
+      }
+    },
+    {
+      "name": "compare84",
+      "receipt": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/package/run.py",
+          "--source-lock-sha256",
+          "010cfb5eb0064baad2b4d887547f5526c34a458d136cb5d0b5d1509e36a13ee6",
+          "--mode",
+          "compare",
+          "--kind",
+          "ad84",
+          "--actual",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/native84-v1",
+          "--output",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/compare84-v1"
+        ],
+        "cleanup_errors": [],
+        "elapsed_seconds": 1.123191571001371,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "pid": 93,
+        "running_descendants_after_cleanup": [],
+        "started": true,
+        "stderr_EOF": true,
+        "stderr_bytes": 0,
+        "stderr_mirrored": false,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_EOF": true,
+        "stdout_bytes": 889,
+        "stdout_sha256": "0262d7d06c3d92e83f2cb2b9bd17ce847b98511642656d9a52e605acd82c38ee",
+        "terminated_process_groups": [],
+        "termination_method": "exact-PID-starttime-and-pidfd-signals",
+        "timeout_seconds": 1200,
+        "tracked_processes": [
+          {
+            "pid": 93,
+            "ppid": 5,
+            "process_group": 93,
+            "session": 93,
+            "start_ticks": 2367689,
+            "state": "R"
+          }
+        ]
+      }
+    },
+    {
+      "name": "native36",
+      "receipt": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/package/run.py",
+          "--source-lock-sha256",
+          "010cfb5eb0064baad2b4d887547f5526c34a458d136cb5d0b5d1509e36a13ee6",
+          "--mode",
+          "native",
+          "--kind",
+          "reshape36",
+          "--output",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/native36-v1"
+        ],
+        "cleanup_errors": [],
+        "elapsed_seconds": 7.147075298002164,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "pid": 94,
+        "running_descendants_after_cleanup": [],
+        "started": true,
+        "stderr_EOF": true,
+        "stderr_bytes": 0,
+        "stderr_mirrored": false,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_EOF": true,
+        "stdout_bytes": 2946,
+        "stdout_sha256": "cbf463be161a483ba52a149cacaeac2298e8bc25bf68c59761450834155f5f92",
+        "terminated_process_groups": [],
+        "termination_method": "exact-PID-starttime-and-pidfd-signals",
+        "timeout_seconds": 1200,
+        "tracked_processes": [
+          {
+            "pid": 94,
+            "ppid": 5,
+            "process_group": 94,
+            "session": 94,
+            "start_ticks": 2367801,
+            "state": "R"
+          }
+        ]
+      }
+    },
+    {
+      "name": "compare36",
+      "receipt": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/package/run.py",
+          "--source-lock-sha256",
+          "010cfb5eb0064baad2b4d887547f5526c34a458d136cb5d0b5d1509e36a13ee6",
+          "--mode",
+          "compare",
+          "--kind",
+          "reshape36",
+          "--actual",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/native36-v1",
+          "--output",
+          "/run/heptatorch-f64-strided-ad84-reshape36-v1/compare36-v1"
+        ],
+        "cleanup_errors": [],
+        "elapsed_seconds": 1.0261971429972618,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "pid": 131,
+        "running_descendants_after_cleanup": [],
+        "started": true,
+        "stderr_EOF": true,
+        "stderr_bytes": 0,
+        "stderr_mirrored": false,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_EOF": true,
+        "stdout_bytes": 845,
+        "stdout_sha256": "c1280e3caf957504550a702c1f11daa2e00b896991dd14a5c0b0dc4a2afb207a",
+        "terminated_process_groups": [],
+        "termination_method": "exact-PID-starttime-and-pidfd-signals",
+        "timeout_seconds": 1200,
+        "tracked_processes": [
+          {
+            "pid": 131,
+            "ppid": 5,
+            "process_group": 131,
+            "session": 131,
+            "start_ticks": 2368516,
+            "state": "R"
+          }
+        ]
+      }
+    }
+  ],
+  "results": {
+    "36": {
+      "Torch_executed": false,
+      "cases": 36,
+      "complete_original_raw_replay_executed": true,
+      "differences": 0,
+      "failed": 0,
+      "fields": 2240,
+      "frames": 942,
+      "kind": "reshape36",
+      "native_executed": false,
+      "negative_controls": 21,
+      "original35_qualified": false,
+      "original_comparison_functions_unchanged": true,
+      "original_paired_admission_main_not_executed": true,
+      "original_strict_result": {
+        "bytes": 12126,
+        "sha256": "7acef5bf88af351855893d0a2ecd02e5eb9bb004f8d58c9d9292d9041f3e941d"
+      },
+      "paired_qualification_granted": false,
+      "passed": 36,
+      "public_entry_qualification_granted": false,
+      "scope": "SINGLE_COLD_FUNCTIONAL_ONLY_PAIRED_AND_PUBLIC_ENTRY_UNQUALIFIED",
+      "snapshots": 179,
+      "status": "PASS_SINGLE_COLD_ORIGINAL_NUMERICAL_FUNCTIONS"
+    },
+    "84": {
+      "Torch_executed": false,
+      "cases": 84,
+      "complete_original_raw_replay_executed": true,
+      "differences": 0,
+      "failed": 0,
+      "fields": 7056,
+      "frames": 3198,
+      "kind": "ad84",
+      "native_executed": false,
+      "negative_controls": 18,
+      "original35_qualified": false,
+      "original_comparison_functions_unchanged": true,
+      "original_paired_admission_main_not_executed": true,
+      "original_strict_result": {
+        "bytes": 20939,
+        "sha256": "ed4551235dd19179ba5615dc24db3a09bcbca319fefcb196af4df3963f687056"
+      },
+      "paired_qualification_granted": false,
+      "passed": 84,
+      "public_entry_qualification_granted": false,
+      "scope": "SINGLE_COLD_FUNCTIONAL_ONLY_PAIRED_AND_PUBLIC_ENTRY_UNQUALIFIED",
+      "snapshots": 504,
+      "status": "PASS_SINGLE_COLD_ORIGINAL_NUMERICAL_FUNCTIONS"
+    }
+  },
+  "scope": "SINGLE_COLD_FUNCTIONAL_ONLY_PAIRED_AND_PUBLIC_ENTRY_UNQUALIFIED",
+  "status": "PASS_C_SINGLE_COLD_ORIGINAL84_AND_RESHAPE36"
+}

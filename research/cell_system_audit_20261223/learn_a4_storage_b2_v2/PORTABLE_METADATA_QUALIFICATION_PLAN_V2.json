@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.research.har.a4-portable-capacity-metadata-plan.b2.v2",
+  "status": "FROZEN_ROSTER_ONLY_NOT_EXECUTION_GO",
+  "input_basis": "Actual passed B2 W/H/R/T/O and original V9 parent; exact originals retained, all mutations separately marked METADATA_MUTATION_ONLY",
+  "cases": [
+    {
+      "id": "portable_actual_complete",
+      "expected": "RETURN",
+      "change": null
+    },
+    {
+      "id": "parent_local_wrong_bytes",
+      "expected": "ValueError",
+      "change": "flip one byte in independent local parent copy, preserve original claimed bytes/SHA"
+    },
+    {
+      "id": "parent_local_wrong_identity",
+      "expected": "ValueError",
+      "change": "local parent claimed bytes +1; original q parent stays unchanged"
+    },
+    {
+      "id": "outer_h_nonzero",
+      "expected": "ValueError",
+      "change": "independent embedded H exit_code=1; repin only mutated raw metadata, retain actual parent/source/W"
+    },
+    {
+      "id": "outer_observed_fail",
+      "expected": "ValueError",
+      "change": "independent embedded O status=FAIL while original W/R/T PASS"
+    },
+    {
+      "id": "outer_observed_deadline_equal",
+      "expected": "ValueError",
+      "change": "independent O end equals original deadline, update derived elapsed only; no renewed deadline"
+    },
+    {
+      "id": "outer_request_nonce_mismatch",
+      "expected": "ValueError",
+      "change": "independent request launch_nonce differs from original H and receipt"
+    }
+  ],
+  "direct_checked_calls": 7,
+  "successful": 1,
+  "expected_rejections": 6,
+  "models": 0,
+  "native": 0,
+  "Reader": 0,
+  "official_payload_reads": 0,
+  "old_qualifications_reexecuted": 0,
+  "prospective_formal_study_authorized": false,
+  "source_guard": "all candidate manifest files before and after",
+  "output_cap_bytes": 4194304,
+  "original_budget_seconds": 45,
+  "proposed_h": {
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "ordinary_root_receipt_not_rewritten": true,
+  "mutation_output_must_not_be_consumed_by_formal_science_gate": true,
+  "remaining_before_execution": [
+    "freeze exact metadata-only runner, inputs and actual GO"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.mem.direct-quarter.build-scope.v1",
+  "decision": "GO",
+  "request_id": "cell-fcf2-mem-direct-quarter-build-v1",
+  "stage": "build",
+  "wrapper_sha256": "91d571f776846070b3e16b5e8968bb8fd538ea28f9e48dfa164b92c2d578407a",
+  "source_manifest_sha256": "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e",
+  "render_receipt_sha256": "5e8769b8729dbd8707cb2f020e6705b01637175187e1abcf0e404cde59604ad4",
+  "prepared_sha256": "f90bda06e2956520699ba27b90486bd5b0e8a96c495cb754094c522b1fada0d8",
+  "compiler_f0_max": 1,
+  "application_f0_max": 0,
+  "new_render_max": 0,
+  "provider": "colab",
+  "account": "qiqian",
+  "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "wrapper_wall_seconds": 300,
+  "provider_wall_seconds": 600,
+  "prerequisites": [
+    "root full source/contract/request review",
+    "exact actual GO FilePin in normal private manifest",
+    "fresh normal plan on fixed account"
+  ],
+  "subsequent_application_authorized": false,
+  "automatic_retry": false,
+  "unknown_policy": "Stop and reconcile the original request; no replacement execution.",
+  "root_review": {
+    "full_wrapper_source_reviewed": true,
+    "contract_and_request_reviewed": true,
+    "actual_render_commit": "77ecd4b9f9e4c8ed82dc9155597ef75e481b3d04",
+    "actual_render_job": "1a2a6e7ef0f-d253-19547",
+    "metadata_freeze_job": "1a2a6f278cc-d253-196ad",
+    "metadata_freeze_exit": 0,
+    "source_files": 23,
+    "compiler_source_files": 254,
+    "private_packages_bytes": 1360254,
+    "unknown_count_policy": "A dispatched or possibly dispatched compiler remains [0,1] without the complete original return; no automatic replacement.",
+    "application_admission": "Actual resulting ELF, frames and maximal call stack must be reviewed before any separate 33+6 application request."
+  }
+}

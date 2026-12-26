@@ -1,0 +1,137 @@
+{
+  "expected_analytic_gradient": [
+    -0.875,
+    -1.0
+  ],
+  "expected_cone_shape": [
+    19,
+    8
+  ],
+  "expected_exact_loss": "57/64",
+  "expected_minimizer": "(sqrt(1/8),sqrt(1/8))",
+  "fixed_problem": {
+    "H": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "box": [
+      -2,
+      2
+    ],
+    "center": [
+      0,
+      0
+    ],
+    "lower": [
+      1,
+      1,
+      2
+    ],
+    "radius": 0.5,
+    "start": [
+      0,
+      0
+    ],
+    "upper": [
+      1,
+      1,
+      2
+    ]
+  },
+  "key": "wsp4f65-b49-matched-synthetic-numeric-20261221-v1",
+  "launcher": {
+    "bytes": 2808,
+    "sha256": "941a7fca6857b212734b3b62026734dbef82eba2eb3e1af379beadff10c7a262"
+  },
+  "maximum_real_model_calls": 0,
+  "maximum_real_scientific_solver_calls": 0,
+  "maximum_real_training_steps": 0,
+  "maximum_synthetic_Adam_updates": 2,
+  "maximum_synthetic_Torch_surrogate_forwards": 8,
+  "maximum_synthetic_autograd_backward_calls": 3,
+  "maximum_synthetic_solver_calls": 1,
+  "real_input_reads_allowed": false,
+  "resource": {
+    "AS_bytes": 4294967296,
+    "CPU_hard_seconds": 31,
+    "CPU_soft_seconds": 30,
+    "parent_wait_timeout_seconds": 60
+  },
+  "settings": {
+    "direct_solve_method": "qdldl",
+    "max_iter": 200,
+    "max_threads": 1,
+    "time_limit": 60.0,
+    "tol_feas": 1e-08,
+    "tol_gap_abs": 1e-08,
+    "tol_gap_rel": 1e-08,
+    "verbose": false
+  },
+  "settings_repr": "DefaultSettings {\n    max_iter: 200,\n    time_limit: 60.0,\n    verbose: false,\n    max_step_fraction: 0.99,\n    tol_gap_abs: 1e-8,\n    tol_gap_rel: 1e-8,\n    tol_feas: 1e-8,\n    tol_infeas_abs: 1e-8,\n    tol_infeas_rel: 1e-8,\n    tol_ktratio: 1e-6,\n    reduced_tol_gap_abs: 5e-5,\n    reduced_tol_gap_rel: 5e-5,\n    reduced_tol_feas: 0.0001,\n    reduced_tol_infeas_abs: 5e-12,\n    reduced_tol_infeas_rel: 5e-5,\n    reduced_tol_ktratio: 0.0001,\n    equilibrate_enable: true,\n    equilibrate_max_iter: 10,\n    equilibrate_min_scaling: 0.0001,\n    equilibrate_max_scaling: 10000.0,\n    linesearch_backtrack_step: 0.8,\n    min_switch_step_length: 0.1,\n    min_terminate_step_length: 0.0001,\n    max_threads: 1,\n    direct_kkt_solver: true,\n    direct_solve_method: \"qdldl\",\n    static_regularization_enable: true,\n    static_regularization_constant: 1e-8,\n    static_regularization_proportional: 4.930380657631324e-32,\n    dynamic_regularization_enable: true,\n    dynamic_regularization_eps: 1e-13,\n    dynamic_regularization_delta: 2e-7,\n    iterative_refinement_enable: true,\n    iterative_refinement_reltol: 1e-13,\n    iterative_refinement_abstol: 1e-12,\n    iterative_refinement_max_iter: 10,\n    iterative_refinement_stop_ratio: 5.0,\n    presolve_enable: true,\n    input_sparse_dropzeros: false,\n    chordal_decomposition_enable: true,\n    chordal_decomposition_merge_method: \"clique_graph\",\n    chordal_decomposition_compact: true,\n    chordal_decomposition_complete_dual: true,\n    pardiso_iparm: iparm array [i32; 64],\n    pardiso_verbose: false,\n}",
+  "source_pins": {
+    "arm_worker.py": {
+      "bytes": 8123,
+      "sha256": "b28de351db1b4c95df7802f72835bdac03dc7aee5d7d4bdceedd3a0bb3cd6d2a"
+    },
+    "common_problem.py": {
+      "bytes": 3817,
+      "sha256": "61841d4a7022c8d5c232ca02a991bb88cf6248882f77dfa4be11e11d74b0cfc5"
+    },
+    "exact_numeric.py": {
+      "bytes": 4749,
+      "sha256": "ca39b9bc013a0e3b219627843b01eb56527c04e7905f45ba4c7e2897f69554cd"
+    },
+    "f32_box_projection.py": {
+      "bytes": 5156,
+      "sha256": "377ad1672e4fc7ad73601771e98c8fd8b8b2664a44c0043b33d92df06d2fab3b"
+    },
+    "input_compile.py": {
+      "bytes": 7480,
+      "sha256": "06507547ac8d35c98c7a07124aa0bba2cf6a2cc59529f635da26023e37d68c7f"
+    },
+    "matched_core.py": {
+      "bytes": 10744,
+      "sha256": "b5228a2a55fb1f79eca1b1061227742881887a1a6b7437c454fc534d2982d0c1"
+    },
+    "matched_io.py": {
+      "bytes": 2794,
+      "sha256": "f871496e21ee9f69fb60f33ff3f6d9074f8c6edb31c4429b79bf07b4650cb5dc"
+    },
+    "retained_input_validation.py": {
+      "bytes": 5672,
+      "sha256": "c3cc66853e7a39e5993218a6a53d7ed442e4a7024dab5efdcbd2ea4d4a5498f9"
+    },
+    "run_once.py": {
+      "bytes": 8922,
+      "sha256": "6939581be41dfce8a6f994a5ed112a7e9ebe3e8d665c375898e6e942800daade"
+    },
+    "runtime_environment.py": {
+      "bytes": 3205,
+      "sha256": "86ec1527512d9169c20e0580d5de340a60173b2cd57f2121c0d35da4e3f0dbff"
+    },
+    "verify_worker.py": {
+      "bytes": 14104,
+      "sha256": "4115840248657c760613f660005df6b4c68e25f5e086d418c8ec6655b548bdc6"
+    },
+    "worker_once.py": {
+      "bytes": 1727,
+      "sha256": "10657e11364b9ee146a2796fcd39012ab1c18f4e058121c85a97ddd0e13dc4a2"
+    }
+  },
+  "storage_R4_counterexamples": "zero parent versus Q=5 reference; all-.5 B reference versus zero parent",
+  "test_source": {
+    "bytes": 9447,
+    "sha256": "a47b2a63eab3d710325be6f7256967f540b52972290d503284d1c7cd3ebb53bb"
+  },
+  "wrapper_fault_tests_separate": true
+}

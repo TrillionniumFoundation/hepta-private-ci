@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.learn.har.a4-boundary-execution-plan.v4",
+  "state": "FROZEN_NOT_EXECUTED",
+  "host": "pocket4",
+  "source_manifest": {
+    "path": "/home/alex/work/cell-fcf2-learn-a4-boundary-exec-v4-20261223/SOURCE_MANIFEST_V4.json",
+    "bytes": 15728,
+    "sha256": "06d350f7c1f98f113aa245297b4d05dc996fc482690e3f0b32d6e6b4998ba0b7"
+  },
+  "execution_inputs": {
+    "path": "/home/alex/work/cell-fcf2-learn-a4-boundary-exec-v4-20261223/EXECUTION_INPUTS_V4.json",
+    "bytes": 767,
+    "sha256": "1e976b9701950cc3212d91d141ed7bfcfe0d4df1f6797f696b1d0ad58c9ae6da"
+  },
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "scope": {
+    "original_cases": 20,
+    "gross_cases_in_this_attempt": 0,
+    "new_Reader_native_optimizer_calls": 0,
+    "official_dataset_reads": 0,
+    "E_reads": 0,
+    "full_study_authorized": false,
+    "first_failure_stops": true,
+    "automatic_retries": 0,
+    "prior_A2_calls_not_recounted": true
+  },
+  "source_preparation": {
+    "job": "1a2a59b2076-d253-171e1",
+    "authoritative_exit": 0,
+    "AST_only": true,
+    "imports": 0
+  },
+  "artifact_retention": {
+    "all_failures": true,
+    "original_authoritative_h_terminal_required": true,
+    "retained_output_limit_bytes": 134217728,
+    "source_guard_before_after": true
+  },
+  "qualification": {
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a4-boundary-exec-v4-20261223/qualification/qualify_boundaries.py",
+      "--inputs",
+      "/home/alex/work/cell-fcf2-learn-a4-boundary-exec-v4-20261223/EXECUTION_INPUTS_V4.json",
+      "--inputs-sha256",
+      "1e976b9701950cc3212d91d141ed7bfcfe0d4df1f6797f696b1d0ad58c9ae6da",
+      "--go",
+      "/home/alex/work/cell-fcf2-learn-a4-boundary-exec-v4-20261223/ROOT_EXECUTION_GO_V4.json",
+      "--go-sha256",
+      "<ACTUAL_ROOT_WRITTEN_GO_SHA256>",
+      "--output",
+      "/home/alex/work/cell-fcf2-learn-a4-boundary-result-v4-20261223"
+    ],
+    "idempotency_key": "cell-fcf2-a4-original-20-boundary-qualification-v4-20261223",
+    "cwd": "/home/alex/work/cell-fcf2-learn-a4-boundary-exec-v4-20261223",
+    "timeout_seconds": 240,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "env": {
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONOPTIMIZE": "0",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "go_fields": {
+    "schema": "hepta.learn.har.a4-boundary-execution-go.v3",
+    "status": "GO",
+    "stage": "20_artificial_boundary_cases",
+    "execution_inputs_sha256": "1e976b9701950cc3212d91d141ed7bfcfe0d4df1f6797f696b1d0ad58c9ae6da",
+    "source_manifest_sha256": "06d350f7c1f98f113aa245297b4d05dc996fc482690e3f0b32d6e6b4998ba0b7",
+    "planned_case_count": 20,
+    "reader_calls": 0,
+    "native_calls": 0,
+    "optimizer_calls": 0,
+    "official_data_reads": 0,
+    "active_limit_ns": 180000000000,
+    "automatic_retries": 0
+  },
+  "pending_field": "Only actual SHA256 of root-written GO replaces the one placeholder; this plan is not execution approval."
+}

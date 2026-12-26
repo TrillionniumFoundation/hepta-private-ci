@@ -1,0 +1,54 @@
+{
+  "actual_command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "-p",
+    "codex-hepta-agentd",
+    "--locked",
+    "--retries",
+    "0",
+    "--test-threads",
+    "1",
+    "--status-level",
+    "skip",
+    "--final-status-level",
+    "none"
+  ],
+  "cancel_or_failure": "fail-stop; no automatic retry; no later fresh deadline",
+  "inner_session": {
+    "bytes": 709,
+    "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_PHASED_V7/SESSION.json",
+    "sha256": "f9e83e89b9f21d5daf0b48c8bc7aa95c3046e16490800c5964f180430edd44b4"
+  },
+  "last_attempt_for_original_session": true,
+  "launch": {
+    "args": [
+      "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/run_ordinary_full_final_v11.py",
+      "--request",
+      "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_FULL_V11.json",
+      "--request-sha256",
+      "ce8844c6839e6448265c887c9b75c5e5fde999fa0930903ac91adee136781c00",
+      "--go",
+      "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ROOT_ORDINARY_FULL_FINAL_GO_V11.json",
+      "--go-sha256",
+      "<ROOT_GO_SHA256>"
+    ],
+    "cpu_quota_percent": 200,
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1",
+    "executable": "/usr/bin/python3",
+    "host": "rog",
+    "idempotency_key": "fcf2-cj04-ordinary-full-final-v11-20261223",
+    "memory_max_bytes": 8589934592,
+    "nice": 5,
+    "timeout_seconds": 6166
+  },
+  "new_cargo": 0,
+  "new_native": 0,
+  "original_deadline_never_renewed": true,
+  "stage": "ordinary-v11-full",
+  "status": "FROZEN_PENDING_ROOT_GO"
+}

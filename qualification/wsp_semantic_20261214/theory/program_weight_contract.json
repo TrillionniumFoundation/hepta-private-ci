@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.wsp.program-weight-contract-probe.v1",
+  "source_sha256": "180df761f6bccb24a69bb830337e010c5ef6763633cc36ed921da1974644f4e5",
+  "sources": {
+    "PAW": {
+      "repository": "programasweights/compiler",
+      "commit": "13f144537fde0a58e6d9161ec876dc6470280960",
+      "file": "compile.py",
+      "git_blob": "bb4c1189311acb59833395a98da7ed45c6e475cf",
+      "sha256": "198351a5d485de885c715b5a540b03de1db5ef410836a3a7c3cbfa91d43882cb"
+    },
+    "Tracr": {
+      "repository": "google-deepmind/tracr",
+      "commit": "9ce2b8c82b6ba10e62e86cf6f390e7536d4fd2cd",
+      "file": "tracr/compiler/compiling.py",
+      "git_blob": "ae8a5720cc1e1d7b22da957db848d2055cf92f40",
+      "sha256": "45a432183b455219f70fd55d84e5d412b0d483d69019bedc4942bc283ebf0ebf"
+    },
+    "HIA_oracle_sha256": "6305cc6fece7ac2cf7e5197cb97b21e3031c4249979471a406853426b3cc15b8"
+  },
+  "PAW": {
+    "executed_whitelisted_functions": [
+      "build_compiler_input",
+      "bundle_program",
+      "compiler_prompt_examples",
+      "pseudo_token_budget",
+      "render_chat",
+      "render_interpreter_prompt",
+      "runtime_manifest"
+    ],
+    "checks": [
+      "short_spec_budget",
+      "last_valid_spec_budget",
+      "long_spec_rejected",
+      "trained_prefix_prompt_exact",
+      "wrong_prefix_vocabulary_rejected",
+      "compact_prompt_exact",
+      "standard_reserved_marker_rejected",
+      "standard_runtime_bound_to_interpreter",
+      "standard_synthetic_bundle_manifest_exact",
+      "compact_reserved_marker_rejected",
+      "compact_runtime_bound_to_interpreter",
+      "compact_synthetic_bundle_manifest_exact"
+    ],
+    "compiler_configs": {
+      "standard": {
+        "checkpoint": "programasweights/paw-4b-qwen3-0.6b",
+        "revision": "20260407",
+        "interpreter": "Qwen/Qwen3-0.6B",
+        "layers": 28,
+        "runtime_id": "qwen3-0.6b-q6_k",
+        "modules": [
+          "down_proj",
+          "gate_proj",
+          "k_proj",
+          "o_proj",
+          "q_proj",
+          "up_proj",
+          "v_proj"
+        ]
+      },
+      "compact": {
+        "checkpoint": "programasweights/paw-4b-gpt2",
+        "revision": "20260406",
+        "interpreter": "gpt2",
+        "layers": 12,
+        "runtime_id": "gpt2-q8_0",
+        "modules": [
+          "attn_c_proj",
+          "c_attn",
+          "c_fc",
+          "mlp_c_proj"
+        ]
+      }
+    },
+    "neural_mapper_executed": false,
+    "compiler_checkpoint_loaded": false,
+    "standard_tokenizer_downloaded": false,
+    "full_author_test_suite_run": false,
+    "directly_compatible_with_Hepta_price_adapter_ABI": false
+  },
+  "Tracr": {
+    "required_domain_inputs": [
+      "program",
+      "vocab",
+      "max_seq_len"
+    ],
+    "mlp_exactness_default": 100,
+    "warns_unsupported_silent_errors": true,
+    "warns_approximation_and_numerical_issues": true,
+    "actual_Tracr_compile_executed": false
+  },
+  "HIA": {
+    "validated_synthetic_graphs": {
+      "global_root": {
+        "nodes": 341,
+        "outputs": 4,
+        "relu": 86,
+        "multiply_and_add_checks": 872,
+        "largest_magnitude": 1377997128,
+        "magnitude_bits": 31,
+        "input_scale": 15,
+        "input_integer_range": [
+          -135,
+          135
+        ],
+        "claim": "Exact integer operations on the declared lattice; no semantic or market guarantee"
+      },
+      "after_reset": {
+        "nodes": 66,
+        "outputs": 4,
+        "relu": 16,
+        "multiply_and_add_checks": 158,
+        "largest_magnitude": 13381200,
+        "magnitude_bits": 24,
+        "input_scale": 15,
+        "input_integer_range": [
+          -135,
+          135
+        ],
+        "claim": "Exact integer operations on the declared lattice; no semantic or market guarantee"
+      },
+      "four_slot_two_right_simplified": {
+        "nodes": 344,
+        "outputs": 2,
+        "relu": 86,
+        "multiply_and_add_checks": 878,
+        "largest_magnitude": 5757088851000,
+        "magnitude_bits": 43,
+        "input_scale": 15,
+        "input_integer_range": [
+          -135,
+          135
+        ],
+        "claim": "Exact integer operations on the declared lattice; no semantic or market guarantee"
+      }
+    },
+    "rejected_malformed_proposals": [
+      "input_order",
+      "negative_scale",
+      "forward_parent",
+      "boolean_coefficient",
+      "float_coefficient",
+      "overflow_product",
+      "relu_scale",
+      "understated_bound",
+      "GELU_without_contract",
+      "negative_output",
+      "duplicate_action",
+      "unknown_action"
+    ],
+    "runtime_integration": false,
+    "new_native_machine_execution": false
+  },
+  "limits": [
+    "No pretrained PAW model or FuzzyBench benchmark was executed.",
+    "Pure author functions and synthetic archive assets do not establish neural semantic correctness.",
+    "HIA arithmetic admission is necessary but not sufficient: a finite-law semantic proof and artifact identity are still required.",
+    "No natural-language contract is treated as an executable proof of NDU or cash performance.",
+    "The existing HIA oracle is synthetic and finite-horizon; no actual cross-reset market law was fitted."
+  ]
+}

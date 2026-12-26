@@ -1,0 +1,133 @@
+{
+  "schema": "wsp.r22.act.latest-source-four-state-capture.v1",
+  "status": "FROZEN_BEFORE_MODEL_EXECUTION",
+  "purpose": "Factual capture of the verified latest trained candidate94a on exactly the same four already-used training states; compare its ACT prefixes with the separate configured-parent capture. No fit, selection, new quality evaluation, or production application.",
+  "selection": {
+    "source": "Original pinned job.training_row_ids in unchanged order",
+    "available_rows": 32,
+    "indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "first4_ordered_ids_sha256": "0f5715e948be5370d364179e64c04c05a9b4635a26e32022fa2182c3e8579096",
+    "known_tokens": [
+      381,
+      843,
+      837,
+      842
+    ],
+    "horizon_seconds": 300,
+    "labels_emitted": false,
+    "independent_holdout": false
+  },
+  "pinned_input_sha256": {
+    "job": "6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5",
+    "dataset": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+    "features": "72aed869035adf187ae3e600908c6e413fd55e76f895691bcea735b2fa65e117",
+    "scorer_state": "f91d2098bfe95a2edd4f0b03bee8bb0dd5ca09ad4451f393cbea4b7930fea58d",
+    "snapshot4": "5488195934446041204128ac980b75dbe1a17e8a3133065b531cfc71674c9331",
+    "parent": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "source": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "parent_act_capture": "5e33dafd52c752865bfbee8c49cf90da2f6d3f9a9e907a959dfe8f1d03e53ce3",
+    "parent_act_receipt": "4b6cfbbe6d53cb444875c9d0d09e22315a16d45446a9d62e5b542bbc6bb5ee68"
+  },
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "base_id": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+  "base_manifest_sha256": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+  "model_source_sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+  "resident_model_source_sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb",
+  "upstream_common_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+  "original_producer_sha256": "c46d20d081bf1700cced6ea65503e8779ef2901f83dd7d58e4fcf976dd21958f",
+  "original_feature_manifest_sha256": "7c3cc980d387d5e2459e9931548abe503c6672c9cd7ea2e843e04651d19a0797",
+  "graph": {
+    "production_module_modification": false,
+    "ast_rewrite": false,
+    "observation": "Read-only PyTorch forward/pre-forward hooks that return None",
+    "restore_parent_allow_scorer_only": true,
+    "act_target": "Source94a answer correctness ACT=0, ESCALATE=1; not trade permission or Call/Put",
+    "parent_act_adapter_B": "Initialized zero; retained only as independent parent reference",
+    "factor_family_claim": false,
+    "source_act_adapter_B": "Two nonzero source words, exact file-pinned state",
+    "restore_source_all_six_before_each_forward": true
+  },
+  "numeric": {
+    "device": "cpu",
+    "dtype": "float32",
+    "torch_version": "2.13.0+rocm7.14.0",
+    "numpy_version": "2.4.1",
+    "threads": 2,
+    "interop_threads": 1,
+    "per_row_batch_size": 1,
+    "gradient_mode": "torch.no_grad",
+    "model_mode": "eval",
+    "price_input_profile": "LEGACY_RAW_CAUSAL_QUOTES_V1",
+    "max_len": 1024,
+    "head_max_len": 256,
+    "autocast": false,
+    "deterministic_or_flush_mode_changes": false,
+    "gpu_parity_claim": false
+  },
+  "gates": {
+    "source_closure_must_finish_before_launch": true,
+    "original_source_prefix_verifier": true,
+    "all_original_python_runtime_hashes": true,
+    "full_base_tokenizer_snapshot": true,
+    "old_feature_same_bytes": true,
+    "exact_old_first4_features": "F32 raw byte equality per row; no approximate tolerance",
+    "exact_old_snapshot_post_ln_z": "F32 raw byte equality",
+    "expected_token_counts": true,
+    "all_arrays_finite": true,
+    "all_model_parameters_unchanged": true,
+    "all_source_files_unchanged": true,
+    "exact_old_first4_source_hidden_and_probabilities": "F32 raw bytes vs old snapshot4 first4 hidden and source logits/probs, plus32row latest_probs[:4]",
+    "exact_unchanged_remaining764_hidden": "Source rows[:,4:] exact vs old parent_hidden",
+    "exact_parent_pooled_and_ACT_first_layer": "Same input token/mask hashes, pooled768, ACT first/base-final weights/bias, complete parent factors exact vs newly captured parent NPZ",
+    "parent_capture_all27_arrays": "Exact shape/dtype/raw C-order SHA from pinned parent receipt",
+    "source_all6_factor_bytes_unchanged_during_capture": true,
+    "latest_role": "Immutable94a target identified by completed prior bounded inventory; no automatic switching to a different file"
+  },
+  "resource": {
+    "live_memavailable_min_bytes": 4294967296,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 200,
+    "nice": 15,
+    "supervisor_timeout_seconds": 300,
+    "cooperative_source_verification_seconds": 60,
+    "cooperative_capture_seconds": 240,
+    "once_only": true,
+    "retry_after_failure": false,
+    "expected_peak_bytes_from_parent": 2791178240,
+    "expected_runtime_reference_parent_seconds": 15.194861553842202,
+    "parent_review_before_dispatch": true
+  },
+  "permitted_output": {
+    "private_npz": "Exactly4 source rows: ACT input/pooled/pre/hidden/logits, original PRICE source features/postLN/hidden/logits/probs; fixed head/base matrices, full parent6 and source6 factors. No labels.",
+    "public_receipt": "Input/parameter SHA, exact bit parity gates, per-layer min/max/L2/channel logit aggregates and source-vs-parent confidence/prefix deltas; source/parent explicitly separate. No individual parameter arrays.",
+    "output_directory_policy": "Create-only independent research directory; original producer outputs never overwritten",
+    "no_extra_head_forward": "Only4 full source forwards; comparison diagnostics are cached NumPy F64 affine/array arithmetic, no extra Torch/model call"
+  },
+  "exclusions": [
+    "No optimizer or gradients",
+    "No source/candidate weight mutation",
+    "No production service or trading control",
+    "No October, SCAN or T6 input",
+    "No C/F/B quality selection",
+    "No claim of unseen data or NDU improvement",
+    "No claim of whole-factor-family FP32 certification",
+    "No parent model re-forward; reference comes from immutable successful parent capture",
+    "No re-selection of the four old states or fallback to new source/data",
+    "On any failure preserve attempts/completed counts and stop; do not run second model attempt without a separately reviewed scope"
+  ],
+  "baseline": {
+    "captured_model": "Latest trained candidate94a (as of2026-12-17T09:08:42.920140Z); not asserted deployed",
+    "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "configured_parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "parent_capture_commit": "b57c2228a68c6ca2159d57811926286393048b03",
+    "current_inventory_summary_sha256": "5d45490854d0c260dee23a9184ea9151b5003158e91563b052524779fff9228b",
+    "factor_audit_sha256": "d442c5585ce48cf6be6eb02c827dea9d370761dd79cbff5021d93ed23352fba4",
+    "parent_capture_source_sha256": "fa6513323e9d2101f2cad5952280b2a6ce9e73e25d3abcfc08aad4c4ea17bba8",
+    "old_snapshot4_producer_git_blob": "b1e8e843d733a27a7616a2de6ec01c5ebc987061"
+  }
+}

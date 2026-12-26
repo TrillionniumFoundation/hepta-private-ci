@@ -1,0 +1,76 @@
+{
+  "authorization": "SOURCE_ONLY; one five-case functional child awaits root review",
+  "base_resolver_sha256": "4515dece5c1da55d7a10b37f591f8f0279cedacc69cf3bbb6234703f53d2c12b",
+  "case_count": 5,
+  "cases": [
+    "test_01_new_control_reads_exact_registered_chunk_job",
+    "test_02_new_control_reads_retained_legacy_job",
+    "test_03_new_control_reads_retained_sink_job",
+    "test_04_changed_retained_adapter_is_not_auto_admitted",
+    "test_05_changed_control_chunk_adapter_is_not_auto_admitted"
+  ],
+  "child_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/scratch/601614ff46a5/research_resume21/colab_control/private_chunk_stage_abi_compat_preparation_v2/child_once.py"
+  ],
+  "child_count": 1,
+  "entry_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/scratch/601614ff46a5/research_resume21/colab_control/private_chunk_stage_abi_compat_preparation_v2/run_once.py"
+  ],
+  "execution_directory": "/tmp/wsp601614-private-chunk-stage-abi-functional-20261220-v1",
+  "external_source_count": 48,
+  "failure_policy": "retain original status/streams/available prefix; no automatic retry or budget increase",
+  "fake_provider_constructions_max": 3,
+  "fake_provider_memory_reads_max": 12,
+  "fixture_retention": {
+    "content_bytes_per_case": 4194304,
+    "files_per_case": 128,
+    "phase": "doCleanups before original cleanup, including available failed-setUp prefix",
+    "single_file_bytes": 2097152
+  },
+  "fixture_synthetic_jobs_max": 10,
+  "limits": {
+    "child_address_space_bytes": 268435456,
+    "child_core_bytes": 0,
+    "child_cpu_hard": 6,
+    "child_cpu_soft": 5,
+    "child_file_bytes": 8388608,
+    "child_wall_seconds": 15
+  },
+  "native_dispatcher_guards_changed": false,
+  "new_adapter_sha256": "0f6cd786bbe622fd3f45a9088cb5817cbaf098a6c19e296ebeebf31f65fb1417",
+  "new_resolver_sha256": "123960b146bd9d5131f55cd8123432114b4f452cef15dbeb70c7af2ee1de5d54",
+  "normal_HOME_and_pwd_preserved": true,
+  "old_cases_allowed": false,
+  "original_probe_business_key": "wsp601614-private-chunk-probe-20261220-v1",
+  "original_probe_job_id": "74477ccd-5f61-4924-885b-28a892dfcfba",
+  "original_unknown_reexecute": false,
+  "parent_bookkeeping_cost_separate": true,
+  "preparation_directory": "/workspace/scratch/601614ff46a5/research_resume21/colab_control/private_chunk_stage_abi_compat_preparation_v2",
+  "production_installation": false,
+  "python": {
+    "bytes": 13363368,
+    "nlink": 1,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "scheduler": {
+    "nice_minimum": 15,
+    "single_minimum_inherited_cpu": true
+  },
+  "schema": "hepta-colab-explicit-chunk-readonly-abi-qualification-v1",
+  "science_allowed": false,
+  "sdk_network_real_account_registry_allowed": false,
+  "source_revision": "v2 fixture-only preexecution correction; v1 executed cases = 0",
+  "total_retained_fixture_content_max_bytes": 20971520
+}

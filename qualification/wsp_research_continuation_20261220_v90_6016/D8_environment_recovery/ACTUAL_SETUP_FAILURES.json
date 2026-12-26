@@ -1,0 +1,119 @@
+{
+  "D8_completed_arms": 0,
+  "D8_forward_bound_unchanged": 1248,
+  "automatic_retry_in_v2": false,
+  "first_failure_error": "The read operation timed out",
+  "first_failure_object": "nvidia-curand",
+  "future_recovery_status": "Preparation authorized; no new recovery execution or scientific launch represented here.",
+  "new_GPU_model_or_training_calls": 0,
+  "new_complete_files": [
+    {
+      "bytes": 1223672,
+      "elapsed_wall_seconds": 13.122426770627499,
+      "event": "DOWNLOAD_RETURN",
+      "final_host": "files.pythonhosted.org",
+      "git_blob": "cbd4b872db1050c375679318bb097a1f734c449b",
+      "kind": "wheel",
+      "new_network_bytes": 1223672,
+      "object_key": "nvidia-cufile",
+      "sha256": "08a3ecefae5a01c7f5117351c64f17c7c62efa5fffdbe24fc7d298da19cd0b44",
+      "wall_seconds": 5.0060172714293
+    }
+  ],
+  "new_network_or_model_work": false,
+  "new_venv_or_global_install": 0,
+  "nominal_remaining_full_plan_payload_bytes": 3270419943,
+  "operator_timeout_seconds": 3670,
+  "original_complete_bytes": 560145117,
+  "original_complete_files_preserved": 19,
+  "original_cudnn_prefix_preserved_separately": {
+    "bytes": 93323264,
+    "sha256": "0abcdf7a350bd437f5d408aede5f4aef2a920e744a854abfc9a4ab9c2d31e91c"
+  },
+  "original_prior_files_preserved": true,
+  "partial_objects": [
+    {
+      "elapsed_wall_seconds": 182.26907340576872,
+      "error": "The read operation timed out",
+      "error_type": "TimeoutError",
+      "filename": "nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl.partial",
+      "independent_post_terminal_file_hash_done": false,
+      "new_network_bytes_this_v2": 47185920,
+      "object_key": "nvidia-curand",
+      "object_wall_seconds": 173.85269878199324,
+      "original_full_bytes": 59544258,
+      "original_full_sha256": "1aee33a5da6e1db083fe2b90082def8915f30f3248d5896bcec36a579d941bfc",
+      "prefix_sha256_from_actual_event": "1cc670144659f74b37c912d6358479c3f4404065fbdfff20848eb0fcf548f2be",
+      "remaining_suffix_bytes": 12358338,
+      "retained_prefix_bytes": 47185920
+    },
+    {
+      "elapsed_wall_seconds": 190.14853394962847,
+      "error": "peer_download_failed",
+      "error_type": "RuntimeError",
+      "filename": "nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl.partial",
+      "independent_post_terminal_file_hash_done": false,
+      "new_network_bytes_this_v2": 25165824,
+      "object_key": "nvidia-cusolver",
+      "object_wall_seconds": 177.01683417800814,
+      "original_full_bytes": 200941980,
+      "original_full_sha256": "0a759da5dea5c0ea10fd307de75cdeb59e7ea4fcb8add0924859b944babf1112",
+      "prefix_sha256_from_actual_event": "841222485ff20d0b139bf7bbe3b609db1e274abd67aa2b29a6a4853b506e895b",
+      "remaining_suffix_bytes": 175776156,
+      "retained_prefix_bytes": 25165824
+    },
+    {
+      "elapsed_wall_seconds": 194.24740705778822,
+      "error": "peer_download_failed",
+      "error_type": "RuntimeError",
+      "filename": "nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl.resume-v2.partial",
+      "independent_post_terminal_file_hash_done": false,
+      "new_network_bytes_this_v2": 59768832,
+      "object_key": "nvidia-cudnn-cu13",
+      "object_wall_seconds": 186.13193493383005,
+      "original_full_bytes": 553099438,
+      "original_full_sha256": "71f181cd810e90f9b6023b01186fe82d13d65f0ec098581ee201d39fad769e4b",
+      "prefix_sha256_from_actual_event": "225e66db96e6d92b6e5923bb5f2151b9b0930c052d84d52d5c71e778d8d5f425",
+      "remaining_suffix_bytes": 400007341,
+      "retained_prefix_bytes": 153092097
+    },
+    {
+      "elapsed_wall_seconds": 210.71669974690303,
+      "error": "peer_download_failed",
+      "error_type": "RuntimeError",
+      "filename": "nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.partial",
+      "independent_post_terminal_file_hash_done": false,
+      "new_network_bytes_this_v2": 49283072,
+      "object_key": "nvidia-cufft",
+      "object_wall_seconds": 202.60138217220083,
+      "original_full_bytes": 214085489,
+      "original_full_sha256": "6c44f692dce8fd5ffd3e3df134b6cdb9c2f72d99cf40b62c32dde45eea9ddad3",
+      "prefix_sha256_from_actual_event": "b776ba15977cde13587b45eb6af3c2f4222d18867bc759a7569985d83c8174d7",
+      "remaining_suffix_bytes": 164802417,
+      "retained_prefix_bytes": 49283072
+    }
+  ],
+  "projection_only": true,
+  "remaining_bytes_condition": "Requires independent rehash of actual partials and original full files, same-object strong ETag/Range confirmation; no v3 metadata or resume executed at projection freeze.",
+  "schema": "D8L1-setup-failures-public-projection-v2",
+  "science_source_or_candidate_changed": false,
+  "scientific_timeout_seconds_unchanged": 600,
+  "setup_complete": false,
+  "socket_read_timeout_seconds_in_frozen_source": 30,
+  "stderr_bytes": 0,
+  "stdout_bytes": 2005,
+  "terminal": {
+    "exit_code": 2,
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "total_complete_bytes": 561368789,
+  "total_complete_files": 20,
+  "unique_retained_payload_bytes_excluding_old_duplicate_prefix": 836095702,
+  "v2_installed_version_spelling_only": {
+    "cuda-toolkit": "13.0.3.0"
+  }
+}

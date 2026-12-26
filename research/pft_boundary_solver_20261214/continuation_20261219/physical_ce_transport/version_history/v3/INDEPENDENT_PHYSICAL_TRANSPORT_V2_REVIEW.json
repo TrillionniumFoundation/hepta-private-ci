@@ -1,0 +1,70 @@
+{
+  "schema": "pft.physical-ce.transport-independent-static-review.v2",
+  "source_freeze_sha256": "9fdcbde242a6b091a38d55f4bc39c76ba37789d9cb96cfbba77b80690f2402d1",
+  "supervise_sha256": "2e128b81769410c5326591de01a169b8cd169bb29ee8ed9d8d72a993696ed018",
+  "reviewed": "v1-to-v2 source diff, new regression source and author LOCAL_VALIDATION; all four current identities recomputed locally",
+  "scope": "Independent static review; no rerun of 18 author tests, no remote execution or private input/model access",
+  "closed": [
+    "waitid WNOWAIT holds direct leader across all group observations/signals; final wait4 has no later numeric PGID action",
+    "lost reservation suppresses all later numeric-group operations",
+    "pending signal handler cannot unwind cleanup/fsync; command receipt persists before stop-signal event and deferred Stopped"
+  ],
+  "author_test_evidence": "18 passed in 4.635 s; four new regressions cover held zombie/final reap, repeated actual signals in TERM/KILL cleanup, repeated actual signals during receipt fsync, and no group operations after lost reservation",
+  "remaining_blockers": [],
+  "limits": "Runtime/vendor compatibility and real Colab job still require the separate actual run; unchanged scientific 6 files and prior identity/payload/fetch review apply.",
+  "client_date": "2026-12-19",
+  "reviewed_files": {
+    "TRANSPORT_SOURCE_FREEZE.json": "9fdcbde242a6b091a38d55f4bc39c76ba37789d9cb96cfbba77b80690f2402d1",
+    "supervise.py": "2e128b81769410c5326591de01a169b8cd169bb29ee8ed9d8d72a993696ed018",
+    "verified_entry.py": "c13b1ae812e79a2056175389a3020f565dbc173ead711f733dd5034bddc9d9bb",
+    "PROTOCOL.json": "0cab27c4fccf5d0446329b0628bc4de9687ed5e57c7e1a6eb35c2352cc25d35e"
+  },
+  "previous_freeze_sha256": "cfc3970c5a8ebfef3ce66d1ddae8bd6dec75ab940cdae9bf38381d0796762844",
+  "scientific_freeze_sha256": "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "predeployment-blocking-in-v1",
+      "prior": "wait4 reaped the leader before later group observation/signalling, so the numeric identifier no longer retained its original ownership anchor",
+      "fix": "peek_child_exit uses waitid WNOWAIT; finish_owned_child completes all observations/signals before sole final wait4; lost reservation suppresses PGID operations",
+      "status": "closed-by-static-review",
+      "test_evidence": [
+        "test_waitid_keeps_zombie_leader_reserved_until_last_group_observation",
+        "test_lost_leader_reservation_never_signals_or_observes_numeric_group"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "predeployment-blocking-in-v1",
+      "prior": "exception-raising signal handler could unwind cleanup or receipt persistence",
+      "fix": "request_stop records pending signal/count only; normal loops respond; cleanup/fsync finishes and command receipt persists before deferred stop",
+      "status": "closed-by-static-review",
+      "test_evidence": [
+        "test_repeated_signals_during_cleanup_preserve_kill_and_receipt",
+        "test_signals_during_receipt_fsync_are_deferred_until_after_persistence"
+      ]
+    }
+  ],
+  "author_tests": {
+    "count": 18,
+    "seconds": 4.635,
+    "result": "passed",
+    "independently_rerun": false,
+    "source": "LOCAL_VALIDATION.json and four added test bodies inspected"
+  },
+  "actual_review_actions": [
+    "read frozen vendor contracts and v1 source",
+    "recomputed v1 hashes",
+    "read v1-to-v2 implementation/test diffs",
+    "read author validation JSON",
+    "recomputed all four v2 hashes"
+  ],
+  "no_remote_execution": true,
+  "no_private_data_or_model_access": true,
+  "no_scientific_source_modified": true,
+  "limitations": [
+    "static closure of the two reviewed lifecycle defects is not evidence of a successful real Colab run",
+    "SIGKILL/host loss and unknown group observations do not acquire a false stopped result",
+    "existing runtime/credential/kernel compatibility remains a first-run admission matter"
+  ]
+}

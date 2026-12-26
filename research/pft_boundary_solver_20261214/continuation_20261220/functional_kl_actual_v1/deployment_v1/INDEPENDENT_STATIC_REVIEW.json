@@ -1,0 +1,108 @@
+{
+  "schema": "pft.functional-kl-actual.independent-deployment-static-review.v1",
+  "reviewer": "actual_v2_recovery",
+  "review_mode": "Read-only source, AST, archive membership and byte-identity review. No deployment script, launcher, scientific code or test was executed.",
+  "reviewed_plan_commit": "e529f7bab3173d5fffae4b145359d3be1a0c4964",
+  "verdict": "Source/input deployment and launcher admission checks pass static review. Actual launch requires a separately published correction to the outer host timeout.",
+  "source_identities": {
+    "deploy_source.py": {
+      "bytes": 4008,
+      "sha256": "20ce8a4c61ad025c4c856b78643a67ac3dd991a43702a495dd5a18a020390618"
+    },
+    "launch_actual_once.py": {
+      "bytes": 4354,
+      "sha256": "62b8a17fb2b0714d6a10c843d164b6ce52780087412053baad2983d550bf0f21"
+    },
+    "DEPLOYMENT_MANIFEST.json": {
+      "bytes": 6598,
+      "sha256": "df256e224e0ca010172f9785745fe17c5615e951890586a230445ad7815a1cef"
+    }
+  },
+  "science_source_commit": "d7fb3b6e42feeb627d45b7c5c96c590ca4bcd1d6",
+  "mock_results_commit": "701fcddbbf23b2dfbb019c7be58a35ee52e6e4fe",
+  "source_freeze_sha256": "1fea64d51244f2b31b201062e8f78bc0e63fabb7b2e8893f97d065b4899c6eb2",
+  "checks": [
+    {
+      "item": "exact_transport_graph",
+      "passed": true,
+      "details": "The 153515-byte archive hash matches the deployer constant and manifest. Its 33 unique members are exactly 27 source bindings, 5 input bindings and the source-freeze file, with no missing or additional member. Every decompressed outer-ZIP member size and SHA256 matches both manifest and freeze. Inner NPZ archives remain opaque bytes.",
+      "archive_sha256": "bb5bdfc240cbfd7351bb0a04eaddc50a48c69eafdd512a7337c935d667a8856a",
+      "payload_bytes_compact_JSON": 216195,
+      "payload_read_limit_sufficient": true
+    },
+    {
+      "item": "create_only_deployment",
+      "passed": true,
+      "details": "Existing stage/final/wrapper/receipt identities, including leaf symlinks, are rejected. Fresh stage creation and binary-exclusive file creation avoid overwriting prior artifacts. Every staged file and launch wrapper is independently read back before the stage rename. No automatic retry or scientific execution is present."
+    },
+    {
+      "item": "absolute_runtime_and_versions",
+      "passed": true,
+      "details": "Launcher requires the exact absolute venv executable and prefix, isolated Python 3.12.3, and the five exact registered package metadata versions. Version checks use importlib.metadata without importing Torch or loading a checkpoint."
+    },
+    {
+      "item": "source_input_model_admission",
+      "passed": true,
+      "details": "Launcher checks the fixed freeze identity, then all 27 source, 5 input and 6 model file hashes before exec. This is code-path verification, not evidence that these runtime checks have passed on ROG."
+    },
+    {
+      "item": "environment_and_resources",
+      "passed": true,
+      "details": "All registered environment overrides are required exactly. OPENBLAS/OMP/MKL/NUMEXPR are 2; the frozen model runner sets Torch2 and interop1. Launcher reads cgroup-v2 cpu.max=200000 100000, memory.max=2147483648, and nice=15 and rejects any mismatch.",
+      "environment": {
+        "MALLOC_ARENA_MAX": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "NUMEXPR_NUM_THREADS": "2",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "item": "single_admitted_execution",
+      "passed": true,
+      "details": "Prior output, run claim, execution receipt, stdout and stderr identities are rejected. ACTUAL_LAUNCH_ADMISSION_v1.json is opened exclusively and fsynced before the single os.execv. A competing/repeated admission cannot pass that exclusive creation. The frozen execution wrapper additionally creates its own exclusive run claim. No retry loop exists."
+    },
+    {
+      "item": "prelaunch_observation_boundary",
+      "passed": true,
+      "details": "Deployment and admission only read whole NPZ file bytes for transport/hashing; they do not open any NPZ member or load a model. After successful admission, the launcher intentionally execs the registered actual-study wrapper exactly once. The frozen runner's candidate seal controls the subsequent first transfer-member access."
+    }
+  ],
+  "finding": {
+    "id": "DEPLOYMENT-OUTER-DEADLINE-001",
+    "status": "Coordinator accepted the finding; separate operational-envelope correction must be published before actual launch.",
+    "location": "LAUNCH_PLANS.json.actual_once.timeout_seconds in the reviewed plan",
+    "observed_outer_host_timeout_seconds": 1200,
+    "frozen_inner_subprocess_timeout_seconds": 1200,
+    "frozen_scientific_whole_process_seconds": 1200,
+    "frozen_soft_stop_seconds": 1185,
+    "reason": "The inner subprocess timer begins after launcher admission and wrapper hash preflight. With an outer host deadline of the same 1200 seconds, the host can terminate the process before the wrapper reaches its TimeoutExpired branch and writes raw logs/execution_receipt. The soft-stop path does not establish the hard-hang path's cleanup guarantee.",
+    "required_correction": "Publish a separate outer host timeout of 1230 seconds for admission/preflight/receipt cleanup only. Preserve the original 1200-second outer plan as history. Do not change frozen scientific whole_process=1200, soft_stop=1185, wrapper subprocess timeout=1200, source, coefficients, data, or numerical acceptance gates.",
+    "actual_launch_gate": "The correction must be published and selected for the actual launch; this review alone is not a launch receipt."
+  },
+  "coordinator_update": {
+    "reported_deployment_job": "1a296ea75f5-d253-24d1",
+    "reported_deployment_status": "succeeded",
+    "reported_actual_science_started": false,
+    "evidence_source": "Coordinator message only; reviewer did not contact ROG or independently query the job.",
+    "reported_resolution": "Coordinator will publish a separate outer-1230-second operational-envelope correction and preserve the original plan."
+  },
+  "remaining_operational_gates": [
+    "Coordinator publishes the outer-timeout correction before actual launch.",
+    "Authoritative prior ROG physical-job state and timing remain the coordinator/matched agent's responsibility.",
+    "Selected-environment check-only and launch admission must succeed; static review does not claim they have already passed."
+  ],
+  "execution_record": {
+    "deployment_scripts_executed": 0,
+    "launchers_executed": 0,
+    "tests_executed": 0,
+    "NPZ_members_opened": 0,
+    "actual_solver_calls": 0,
+    "actual_model_calls": 0,
+    "ROG_calls": 0,
+    "reviewed_code_modified": false,
+    "git_refs_modified": false
+  }
+}
+

@@ -1,0 +1,42 @@
+{
+  "request_id": "pft-global-tail-cpu-20261214-27970-v1",
+  "source_sha256": "2c1a4a4f6ce49b53d752df345607ca26eef5a1db14b2e0abe72da7bdf22b4c5a",
+  "source_bytes": 14084,
+  "returncode": 2,
+  "timed_out": false,
+  "elapsed_seconds": 0.08789525600150228,
+  "stdout_sha256": "635485dfee90d1029db16d3869c1a2097725f920afb8d54cdf0758e7784276d6",
+  "stdout_bytes": 522,
+  "stderr_bytes": 0,
+  "ok": false,
+  "state": null,
+  "provider": null,
+  "account_identity_sha256": null,
+  "error": {
+    "code": "NO_READY_ACCOUNT",
+    "details": {
+      "evaluation": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "authenticated": false,
+            "blockers": [
+              "ACCOUNT_OR_REQUEST_BUSY"
+            ],
+            "completed_at": "2026-12-14T13:56:35.446501+00:00",
+            "observed_at": "2026-12-14T13:56:35.446152+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          }
+        ],
+        "elapsed_seconds": 0.001,
+        "observed_at": "2026-12-14T13:56:35.446648+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    }
+  }
+}

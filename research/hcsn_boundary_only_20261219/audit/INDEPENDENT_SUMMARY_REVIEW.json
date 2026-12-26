@@ -1,0 +1,248 @@
+{
+  "schema": "hcsn.har.summary_arithmetic_review.v1",
+  "source_commit": "3e8e0c934945244de9478d15e0fc1a9b7cca49ef",
+  "sources": [
+    {
+      "name": "HAR_AUDIT_BUNDLE_IDENTITY.json",
+      "sha256": "3f10137dd989a6e8737ba82d8f482d2180d73c20c4ceb6a54b01db32426e6c6d"
+    },
+    {
+      "name": "HAR_COST_SUMMARY.json",
+      "sha256": "4ff942cd0269957d5106a6255c495daf274500554e0d0ca765d3eba57f3dc4d4"
+    },
+    {
+      "name": "HAR_ORIGINAL_RESULTS_AUDIT.json",
+      "sha256": "6b320ea960c6af76798966e6a86be6ab1a77bf22ecdb72baba7c3aa8e426711f"
+    },
+    {
+      "name": "HAR_PAIRED_ANALYSIS.json",
+      "sha256": "6891d08ea20c88c4c107a288ff41ed350555158cd14501bd572b7bb5df0ca5d4"
+    }
+  ],
+  "checks": [
+    {
+      "check": "hcsn_three_unique_seeds",
+      "passed": true
+    },
+    {
+      "check": "hcsn_mean_f1",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "hcsn_mean_ce",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "hcsn_mean_acc",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "hcsn_mean_wall",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "gelu_three_unique_seeds",
+      "passed": true
+    },
+    {
+      "check": "gelu_mean_f1",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "gelu_mean_ce",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "gelu_mean_acc",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "gelu_mean_wall",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "lif_three_unique_seeds",
+      "passed": true
+    },
+    {
+      "check": "lif_mean_f1",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "lif_mean_ce",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "lif_mean_acc",
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "check": "lif_mean_wall",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "transformer_three_unique_seeds",
+      "passed": true
+    },
+    {
+      "check": "transformer_mean_f1",
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "check": "transformer_mean_ce",
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "check": "transformer_mean_acc",
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "check": "transformer_mean_wall",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "ridge_three_unique_seeds",
+      "passed": true
+    },
+    {
+      "check": "ridge_mean_f1",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "ridge_mean_ce",
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16
+    },
+    {
+      "check": "ridge_mean_acc",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "ridge_mean_wall",
+      "passed": true,
+      "absolute_error": 0.0
+    },
+    {
+      "check": "paired_analysis_sha256_bound_by_original_audit",
+      "passed": true
+    },
+    {
+      "check": "all_neural_update_counts",
+      "passed": true
+    },
+    {
+      "check": "full_update_sum",
+      "passed": true
+    },
+    {
+      "check": "difference_gelu",
+      "passed": true
+    },
+    {
+      "check": "difference_lif",
+      "passed": true
+    },
+    {
+      "check": "difference_transformer",
+      "passed": true
+    },
+    {
+      "check": "difference_ridge",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "method_means_recomputed": [
+    {
+      "model": "hcsn",
+      "mean_f1": 0.8848906314186018,
+      "mean_ce": 0.47258021786154786,
+      "mean_acc": 0.8856464200882254,
+      "mean_wall": 11.258851433999988
+    },
+    {
+      "model": "gelu",
+      "mean_f1": 0.8937829102307475,
+      "mean_ce": 0.4486183397584376,
+      "mean_acc": 0.8932247483316367,
+      "mean_wall": 5.0176374653333555
+    },
+    {
+      "model": "lif",
+      "mean_f1": 0.8739601714910133,
+      "mean_ce": 0.5180754619435732,
+      "mean_acc": 0.874335482411492,
+      "mean_wall": 10.439971339333377
+    },
+    {
+      "model": "transformer",
+      "mean_f1": 0.873030088823319,
+      "mean_ce": 0.696198685282061,
+      "mean_acc": 0.8745617011650266,
+      "mean_wall": 24.712838653000006
+    },
+    {
+      "model": "ridge",
+      "mean_f1": 0.6647993774901557,
+      "mean_ce": 1.4219023677743066,
+      "mean_acc": 0.6802397918787467,
+      "mean_wall": 0.7792344916666328
+    }
+  ],
+  "hcsn_to_gelu_method_wall_ratio": 2.243855103479858,
+  "hcsn_to_transformer_method_wall_ratio": 0.4555871380090617,
+  "hcsn_minus_ridge_f1_percentage_points": 22.00912539284461,
+  "comparisons": [
+    {
+      "difference": "hcsn-minus-gelu",
+      "mean_macro_f1_difference": -0.008892278812145715,
+      "descriptive_95_percent_interval": [
+        -0.02170129235853174,
+        0.001485439726327052
+      ]
+    },
+    {
+      "difference": "hcsn-minus-lif",
+      "mean_macro_f1_difference": 0.010930459927588454,
+      "descriptive_95_percent_interval": [
+        -0.0009541250720993905,
+        0.02446141576449872
+      ]
+    },
+    {
+      "difference": "hcsn-minus-transformer",
+      "mean_macro_f1_difference": 0.011860542595282908,
+      "descriptive_95_percent_interval": [
+        -0.022605271810882975,
+        0.05448697774851496
+      ]
+    },
+    {
+      "difference": "hcsn-minus-ridge",
+      "mean_macro_f1_difference": 0.22009125392844608,
+      "descriptive_95_percent_interval": [
+        0.1858759262353318,
+        0.2501285703152509
+      ]
+    }
+  ],
+  "scope": "Independent arithmetic from preserved per-seed summary and ledger JSON; no original tensor replay, no renewed GPU timing, no raw-bootstrap regeneration, no training."
+}

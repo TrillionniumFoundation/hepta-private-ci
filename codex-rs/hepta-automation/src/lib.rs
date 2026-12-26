@@ -112,6 +112,7 @@ pub use neural_circuit::NeuralCircuitCandidateV1;
 pub use neural_circuit::validate_circuit_successor_v1;
 pub use operation_destination::AUTOMATION_OPERATION_DESTINATION;
 pub use operation_destination::AutomationOperationReceipt;
+pub use operation_destination::TaskOperationRecoveryPage;
 pub use operation_destination::automation_task_operation_intent;
 pub use operation_destination::automation_task_payload_digest;
 pub use runtime_policy::AUTOMATION_RUNTIME_POLICY_SCHEMA_VERSION;

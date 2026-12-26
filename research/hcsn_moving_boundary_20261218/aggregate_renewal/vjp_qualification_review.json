@@ -1,0 +1,242 @@
+{
+  "schema": "hepta.hcsn.aggregate-vjp-result-review.v1",
+  "review_method": "Standard-library JSON aggregation and actual byte hashes only; no scientific rerun.",
+  "source_commit": "b36744266795e7a258275f5f9b17cca365d717a1",
+  "passed": true,
+  "source_unchanged": true,
+  "all_current_source_hashes_match": true,
+  "bound_sources": 11,
+  "stages": 61,
+  "stage_counts": {
+    "output_reserved": 1,
+    "base_point": 2,
+    "finite_difference": 52,
+    "case_complete": 2,
+    "mixed_direction": 2,
+    "contracts_complete": 1,
+    "one_step_complete": 1
+  },
+  "fd_coordinate_comparisons": 104,
+  "cases": [
+    {
+      "name": "hump_with_reset",
+      "passed": true,
+      "values": [
+        0.4844281797373927,
+        0.6984458045604436
+      ],
+      "old_forward_maximum_error": 2.220446049250313e-16,
+      "old_gradient_maximum_error": 1.7763568394002505e-15,
+      "torch_maximum_error": 0,
+      "invariant_value_errors": [
+        4.440892098500626e-16,
+        3.3306690738754696e-16
+      ],
+      "gradient_identities": [
+        [
+          -8.881784197001252e-16,
+          -1.1102230246251565e-16
+        ],
+        [
+          -2.220446049250313e-16,
+          -2.220446049250313e-16
+        ]
+      ],
+      "reset_gradient_check": true,
+      "release_index_check": {
+        "applicable": true,
+        "indices": [
+          3,
+          4
+        ],
+        "reset_gradients": [
+          0,
+          -1.9515317275683186
+        ],
+        "passed": true
+      },
+      "fixed_zero_check": true,
+      "saved_density_bytes": 9216,
+      "old_saved_mass_bytes": 35840,
+      "new_array_estimate_bytes": 2140288,
+      "old_array_estimate_bytes": 2212784,
+      "kernel_reverse_steps": [
+        6,
+        6
+      ],
+      "additional_cohort_replays": [
+        0,
+        0
+      ],
+      "maximum_fd_error": 6.379137218459618e-10,
+      "sigma_and_reset_count_gradients": [
+        2.1230594518541404,
+        -0.5324712570754833
+      ]
+    },
+    {
+      "name": "flat_no_reset",
+      "passed": true,
+      "values": [
+        0.3053805664312986,
+        0.484424845202188
+      ],
+      "old_forward_maximum_error": 5.551115123125783e-17,
+      "old_gradient_maximum_error": 6.661338147750939e-16,
+      "torch_maximum_error": 0,
+      "invariant_value_errors": [
+        0,
+        0
+      ],
+      "gradient_identities": [
+        [
+          0,
+          -8.326672684688674e-17
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reset_gradient_check": true,
+      "release_index_check": {
+        "applicable": false,
+        "passed": true
+      },
+      "fixed_zero_check": true,
+      "saved_density_bytes": 9216,
+      "old_saved_mass_bytes": 35840,
+      "new_array_estimate_bytes": 2140288,
+      "old_array_estimate_bytes": 2212784,
+      "kernel_reverse_steps": [
+        6,
+        6
+      ],
+      "additional_cohort_replays": [
+        0,
+        0
+      ],
+      "maximum_fd_error": 2.8308044797142884e-10,
+      "sigma_and_reset_count_gradients": [
+        1.3199379387576369,
+        0
+      ]
+    }
+  ],
+  "direction": {
+    "direction": [
+      -0.41274775921086965,
+      -0.33904280220892863,
+      -0.2653378452069876,
+      -0.19163288820504662,
+      -0.1179279312031056,
+      -0.04422297420116458,
+      0.02948198280077643,
+      0.10318693980271745,
+      0.17689189680465847,
+      0.25059685380659946,
+      0.3243018108085405,
+      0.3980067678104815,
+      0.4717117248124225
+    ],
+    "analytic": 0.8424426605151293,
+    "rows": [
+      {
+        "step": 0.000001,
+        "plus": 0.7428539698659864,
+        "minus": 0.7428522849806661,
+        "finite_difference": 0.8424426601316704,
+        "absolute_error": 3.8345893127456065e-10,
+        "passed": true
+      },
+      {
+        "step": 5e-7,
+        "plus": 0.7428535486457292,
+        "minus": 0.7428527062030693,
+        "finite_difference": 0.8424426598541146,
+        "absolute_error": 6.610146874308498e-10,
+        "passed": true
+      }
+    ],
+    "linearity_maximum_error": 1.7763568394002505e-15,
+    "passed": true
+  },
+  "contracts": {
+    "checks": [
+      {
+        "name": "upstream_shape",
+        "exception_type": "ValueError",
+        "message": "one finite intensity adjoint per fixed time is required",
+        "passed": true
+      },
+      {
+        "name": "nonfinite_count",
+        "exception_type": "ValueError",
+        "message": "a finite scalar count adjoint is required",
+        "passed": true
+      },
+      {
+        "name": "non_fp64_boundary",
+        "exception_type": "ValueError",
+        "message": "a CPU/FP64 boundary vector matching fixed times is required",
+        "passed": true
+      },
+      {
+        "name": "input_version",
+        "exception_type": "RuntimeError",
+        "message": "one of the variables needed for gradient computation has been modified by an inplace operation: [torch.DoubleTensor [9]] is at version 1; expected version 0 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True, check_nan=False).",
+        "passed": true
+      },
+      {
+        "name": "second_derivative",
+        "exception_type": "RuntimeError",
+        "message": "element 0 of tensors does not require grad and does not have a grad_fn",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "one_step": {
+    "target": 0.6740977933826227,
+    "before_count": 0.6984458045604436,
+    "after_count": 0.698438899232517,
+    "before_loss": 0.0002964128241576464,
+    "after_loss": 0.0002962447169978805,
+    "loss_reset_gradient": -0.012964616119142229,
+    "before_reset": 0.12,
+    "after_reset": 0.12001296461611914,
+    "passed": true
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "torch": "2.16.0+cpu",
+    "bytecode_disabled": true,
+    "requested_threads": 1,
+    "actual_torch_threads": 1
+  },
+  "started_utc": "2026-12-18T10:32:04.502230+00:00",
+  "finished_utc": "2026-12-18T10:32:09.064008+00:00",
+  "artifacts": {
+    "aggregate_renewal/results/vjp_v1/summary.json": {
+      "sha256": "ebcb7ecf3b61a94397c49e9cd115afb912650605cd24a17d8c62e3eab7e935d3",
+      "bytes": 76057
+    },
+    "aggregate_renewal/results/vjp_v1/partial.json": {
+      "sha256": "84778a73dd95c7f2bfefe77fa7fa6b1d8f64cfbc722ad46dfea7044cbbbd1d4d",
+      "bytes": 74813
+    },
+    "aggregate_renewal/results/vjp_v1_console.log": {
+      "sha256": "723da5aed64e25f08a25d31f6ff43a3d2f5db452143956109321a2b3e4ac5c2f",
+      "bytes": 2742
+    },
+    "aggregate_renewal/results/vjp_v1_started.json": {
+      "sha256": "866b625595ded2162db62c220d22f03a629d766ec245665b85ce92101320a7e4",
+      "bytes": 1090
+    },
+    "aggregate_renewal/results/vjp_v1_execution_receipt.json": {
+      "sha256": "5920f5e464aec780f6e6e4136137a7c44853dbd0b7a97bb457fac6436977fe30",
+      "bytes": 1533
+    }
+  }
+}

@@ -1,0 +1,29 @@
+--- original_v2/run_once.py
++++ joint_v1/run_once.py
+@@ -1,7 +1,7 @@
+ """Bounded one-child supervisor for one fixed Q147 LP and stored exact posterior."""
+ import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-six-root-Q147-single-lp-20261221-v2"
++KEY="wsp601614-six-root-Q147-joint-robust-lp-20261221-v1"
+ MIB=1048576
+ def need(ok,why):
+     if not ok:raise ValueError(why)
+@@ -112,7 +112,7 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="six-root-Q147-single-lp-local-envelope-v1",
++    need(env["scientific_key"]==KEY and env["schema"]=="six-root-Q147-joint-robust-lp-local-envelope-v1",
+          "fixed scientific problem and supervisor schema")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+     need(env["limits"]=={'parent_cpu_soft': 8, 'parent_cpu_hard_after_spawn': 10, 'parent_cpu_hard_until_spawn': 49, 'parent_wall_seconds': 90, 'parent_AS_soft_until_spawn': 536870912, 'parent_AS_hard_until_spawn': 1073741824, 'parent_AS_after_spawn': 536870912, 'child_cpu_soft': 45, 'child_cpu_hard': 46, 'child_wall_seconds': 60, 'child_AS_bytes': 1073741824, 'child_FSIZE_bytes': 1048576, 'child_NOFILE': 64, 'worker_alarm_seconds': 58, 'cooperative_cpu_seconds': 42, 'raw_work_bytes': 69206016, 'archive_bytes': 83886080, 'minimum_free_bytes': 201326592, 'affinity': [0], 'nice': 15},"literal independent resource envelope")
+@@ -250,7 +250,7 @@
+                        "message":str(exc)[:4000]})
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and manifest_qualified and ending and not errors)
+-    receipt={"schema":"six-root-Q147-single-lp-local-process-v1","scientific_key":KEY,
++    receipt={"schema":"six-root-Q147-joint-robust-lp-local-process-v1","scientific_key":KEY,
+         "new_independent_Q147_LP_and_stored_posterior":True,"archive_profile_is_not_cloud_attestation":True,
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,

@@ -1,0 +1,11 @@
+{
+  "candidate_modified": false,
+  "completed_original_context_loads": 0,
+  "failure_before_legacy_source_read_counter_increment": true,
+  "first_original_source_byte_read_attempts": 1,
+  "first_original_source_name": "checked_replay.py",
+  "kind": "post-failure immutable byte inspection",
+  "new_scientific_calls": 0,
+  "original_source_files_changed": false,
+  "reason": "Original common.read compares identity dict with exact {bytes,sha256}; new adapter passed retained pin dict also containing locator. The first equality fails before any Actor construction. Original replay uses explicit two-key projection."
+}

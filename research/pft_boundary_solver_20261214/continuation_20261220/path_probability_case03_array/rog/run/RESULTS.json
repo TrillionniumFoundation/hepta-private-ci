@@ -1,0 +1,378 @@
+{
+  "schema": "pft.rog-case03-array-result.v1",
+  "protocol": "pft-rog-path-floor-case03-array-20261220-aa905-v1",
+  "complete": true,
+  "scope": "Transparent ROG CPU fallback after Colab AUTH_KEYRING_LOCKED and Kaggle HTTP_ERROR. Exactly one preexposed case_03 matrix solve with original H/P/Z bytes; no actual model installation and not the three-case actual-model protocol.",
+  "execution_provider": "rog_cpu_fallback",
+  "phases": {
+    "pinned_input_download": {
+      "complete": true,
+      "wall_seconds": 0.02267665578983724,
+      "process_cpu_seconds": 0.013786539999999986
+    },
+    "fixed_arrays_read": {
+      "complete": true,
+      "wall_seconds": 0.4128202919382602,
+      "process_cpu_seconds": 0.41242051
+    },
+    "parent_full_vocabulary_metrics": {
+      "complete": true,
+      "wall_seconds": 0.09323099302127957,
+      "process_cpu_seconds": 0.07833337600000001
+    },
+    "same_q_boundary_construction": {
+      "complete": true,
+      "wall_seconds": 0.020123997004702687,
+      "process_cpu_seconds": 0.01991182800000002
+    },
+    "same_q_protected_decomposition": {
+      "complete": true,
+      "wall_seconds": 0.0010915789753198624,
+      "process_cpu_seconds": 0.0006914330000000746
+    },
+    "same_q_solve": {
+      "complete": true,
+      "wall_seconds": 0.0003136091399937868,
+      "process_cpu_seconds": 5.7566999999925095e-05
+    },
+    "same_q_independent_complete_vocabulary_check": {
+      "complete": true,
+      "wall_seconds": 0.21165974508039653,
+      "process_cpu_seconds": 0.21076251699999993
+    },
+    "frozen_probability_floor_solve": {
+      "complete": true,
+      "wall_seconds": 1.5770519839134067,
+      "process_cpu_seconds": 1.57669009
+    }
+  },
+  "new_model_loads": 0,
+  "new_model_forwards": 0,
+  "new_network_backprop_calls": 0,
+  "floor_solver_calls": 1,
+  "same_q_solver_calls": 1,
+  "no_probability_buffer_or_posthoc_retry": true,
+  "integrity_errors": [],
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "threadpoolctl": "3.6.0",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "cpu_count": 32,
+    "affinity": [
+      31
+    ],
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libopenblas",
+        "filepath": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so",
+        "version": "0.3.32",
+        "threading_layer": "pthreads",
+        "architecture": "Cooperlake"
+      }
+    ],
+    "GPU_requested": false,
+    "matrix_BLAS_threads": 1
+  },
+  "source_hashes_observed": {
+    "path_probability_floor.py": "22c3bd99789fe503bb687e6a42cecd43c1cb499cef6b2be5d0867bd527ceca57",
+    "original_space_dual.py": "5b7bd9b2ad8637c7c4f11c5467a10567c6270efba2c7f7080f7661e54cc930da",
+    "probability_boundary.py": "f1f7bc7693b62e97785620c01f8846bb74e10a64cc5420e673b4d03290b6c37a",
+    "case03_array_runner.py": "f11da396f4865c1f34604b13a46eb918ea35c0d67bbb5e9e5a23adc74f4060c3"
+  },
+  "input_download": {
+    "bytes": 12377376,
+    "sha256": "200f628fda3a9de5726c4510946817bac447176246220535aecff3d50868a97c"
+  },
+  "arrays": {
+    "hidden": {
+      "shape": [
+        33,
+        128
+      ],
+      "dtype": "float64",
+      "sha256": "919cfc812a195087b4e465c97b4dd3199a13736170869d0fb61baf7b1a320ffc"
+    },
+    "protection": {
+      "shape": [
+        16,
+        128
+      ],
+      "dtype": "float64",
+      "sha256": "45aae5cabaa1a28b5f3ebf8bfd32cd2da2437dff07c8af5cbd37521fc002aff8"
+    },
+    "logits": {
+      "shape": [
+        33,
+        50304
+      ],
+      "dtype": "float64",
+      "sha256": "97b1179beac0acf691b484becfde74a5815a26d9faf8e1b5363afa5c3294476b"
+    },
+    "targets": {
+      "shape": [
+        33
+      ],
+      "dtype": "int64",
+      "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+    },
+    "writable": {
+      "shape": [
+        28
+      ],
+      "dtype": "int64",
+      "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+    },
+    "parent_rows": {
+      "shape": [
+        28,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "2e2139c8fa1ebd68aad90814f2a942fd6847cd9e4e1b9e1a88a47947eb3dd8cd"
+    },
+    "offline_update": {
+      "shape": [
+        128,
+        28
+      ],
+      "dtype": "float64",
+      "sha256": "fb07ea192c7dcdc719b8bff5adb088de9d69ab1adce394c596c4398b9f9c336d"
+    }
+  },
+  "input_design": {
+    "source": "bitwise registered COORDINATOR_INPUTS.npz H/P/Z",
+    "new_head_products": 0,
+    "same_full_vocabulary_Z_used_by_both_methods": true,
+    "rho": 0.95,
+    "metric": "identity",
+    "case": "case_03",
+    "preexposed_case_no_generalization_claim": true
+  },
+  "parent": {
+    "complete_vocabulary_nll": 131.68158386252514,
+    "nll_minus_alpha": 131.63029056813758,
+    "path_probability_F64": 6.477609455617026e-58,
+    "conditional_target_probabilities_F64": [
+      0.10259260187450761,
+      0.006361562372611179,
+      0.04477292061595648,
+      0.026680496071413373,
+      0.025229214916596517,
+      0.007880499064576486,
+      0.05908127562130351,
+      0.13154473677109252,
+      0.7243795336049907,
+      0.0033333081130565174,
+      0.3701444867096665,
+      0.10168743118789712,
+      0.0098138514137283,
+      0.2682989677961528,
+      0.06423758018924808,
+      0.0006590067366826013,
+      0.11573133558207926,
+      0.00011491202135048753,
+      0.06413071879394322,
+      0.01494775473787822,
+      0.2848979499990812,
+      0.0024195751257712326,
+      0.027609040641220706,
+      0.00031455010945700073,
+      0.026608685974768172,
+      0.010191831338231512,
+      0.004954697212065858,
+      0.06700769913165848,
+      0.2983987187303245,
+      0.02279835187932732,
+      0.0014254490180066538,
+      0.024255923152545822,
+      3.284064111281396e-05
+    ],
+    "strict_loss_floor_passed": false,
+    "strict_probability_floor_passed": false,
+    "strict_path_floor_passed": false,
+    "max_abs_original_P_U": 0.0,
+    "protection_tolerance_passed": true,
+    "identity_energy": 0.0,
+    "teacher_top1": [
+      247,
+      320,
+      368,
+      281,
+      309,
+      187,
+      187,
+      187,
+      187,
+      10186,
+      310,
+      1425,
+      285,
+      871,
+      13,
+      309,
+      13,
+      309,
+      13,
+      84,
+      13,
+      309,
+      352,
+      673,
+      2816,
+      32,
+      253,
+      15,
+      313,
+      187,
+      2993,
+      309,
+      369
+    ],
+    "full_vocabulary_logits_sha256": "97b1179beac0acf691b484becfde74a5815a26d9faf8e1b5363afa5c3294476b",
+    "actual_model_evaluated": false
+  },
+  "same_problem_exact_q": {
+    "complete_vocabulary_nll": 0.05129329438754905,
+    "nll_minus_alpha": -1.5265566588595902e-15,
+    "path_probability_F64": 0.9500000000000014,
+    "conditional_target_probabilities_F64": [
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.99844686511012,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199,
+      0.9984468651101199
+    ],
+    "strict_loss_floor_passed": true,
+    "strict_probability_floor_passed": true,
+    "strict_path_floor_passed": true,
+    "max_abs_original_P_U": 8.952865640217837e-15,
+    "protection_tolerance_passed": true,
+    "identity_energy": 1.9520133506409805,
+    "teacher_top1": [
+      281,
+      1642,
+      731,
+      752,
+      253,
+      1416,
+      273,
+      253,
+      187,
+      18362,
+      310,
+      13,
+      368,
+      871,
+      15,
+      7764,
+      13,
+      7057,
+      457,
+      312,
+      13,
+      310,
+      436,
+      1457,
+      12123,
+      390,
+      6976,
+      7721,
+      187,
+      9,
+      395,
+      703,
+      0
+    ],
+    "full_vocabulary_logits_sha256": "a7a2376f6a24c6267cfb6568c61ea5e1df4108fe34062ebc3796182fd6149b84",
+    "actual_model_evaluated": false,
+    "relative_boundary_residual": 2.0147137904973283e-15,
+    "desired_per_token_probability": 0.9984468651101199,
+    "same_H_P_Z_tokens_rho_identity_metric": true,
+    "strict_boundary_rounding_failure_preserved": true,
+    "solver_diagnostics": {
+      "energy": 1.95201335064098,
+      "energy_scope": "returned_increment_cholesky_metric_float64",
+      "regularization": 0.0,
+      "numerical_target_rank": 33,
+      "numerical_preservation_rank": 16,
+      "target_cutoff": 2.6504165383666226e-10,
+      "preservation_cutoff": 2.9838891021997177e-10,
+      "arithmetic": "ordinary_float64_diagnostic"
+    }
+  },
+  "floor_solver": {
+    "accepted": false,
+    "status": "final_original_coordinate_gates_rejected",
+    "counts": {
+      "inner_solves": 55,
+      "lbfgs_objective_requests": 1354,
+      "lbfgs_objective_gradient_evaluations": 1354,
+      "grouped_loss_gradient_evaluations": 1409,
+      "lower_diagnostic_evaluations": 56,
+      "full_vocabulary_loss_gradient_evaluations": 2,
+      "lbfgs_reported_iterations": 887,
+      "lbfgs_reported_nfev": 1354,
+      "lbfgs_reported_njev": 1354,
+      "lbfgs_callback_iterations": 887,
+      "inner_budget_exhaustions": 0,
+      "bracket_evaluations": 3,
+      "bisection_evaluations": 52,
+      "network_forward_calls": 0,
+      "network_backprop_calls": 0
+    },
+    "file": "FLOOR_SOLVER.json",
+    "sha256": "b2ba198330259004ddf174a370ef12101198b6383675fe8563e37dc841b9ee33"
+  },
+  "proposals": {
+    "sha256": "0aae64bd2fd4aeff53d6d91de180a565876ed41e91c8ff8fddbdaa75d1ad0580",
+    "bytes": 28257,
+    "array_sha256": {
+      "same_q_update": "46387f1c81bb8b237afc77b9c431908a688d118d56fb48c0189832f9d61ec793",
+      "targets": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd",
+      "writable": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+    }
+  },
+  "floor_independent_checks": null,
+  "original_space_dual": null,
+  "array_candidate_accepted": false,
+  "no_accepted_candidate_is_not_general_infeasibility": true,
+  "wall_seconds": 2.54150546900928,
+  "process_cpu_seconds": 2.445967121,
+  "peak_rss_KiB_linux": 199572,
+  "finished_utc": "2026-12-21T01:43:26.233486+00:00",
+  "source_and_input_unchanged": true,
+  "scientific_success": false
+}

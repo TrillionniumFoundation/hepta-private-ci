@@ -1,0 +1,17 @@
+{
+  "scope": "Retrospective Y panel. Prior analyses used these data. This is not a fresh blind split.",
+  "fit": ["2026-12-01", "2026-12-02"],
+  "validation": ["2026-12-03"],
+  "test": ["2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"],
+  "primary": "Mean by day of within-day, different-label, paired swap logistic loss on known labels.",
+  "secondary": ["raw NLL", "raw Brier", "raw hits", "calibrated NLL", "calibrated Brier", "top-1 changes", "original hits lost", "validation-selected nonnegative inverse-temperature baseline"],
+  "supports": ["row64", "row768", "joint16", "joint1536"],
+  "row_multiples": [1, 64, 256],
+  "first_multiple": 1,
+  "direct": "Minimize squared margin residual to target two by constrained spectral solve in row space. In joint16, use centered finite secants, then eight alternating block solves.",
+  "training": "Projected full-batch Adam on the same quadratic, exact pair logistic and ordinary seven-way CE, 256 updates at 0.05 and 0.005 per normalized coordinate. Include wider first-layer support as a reference.",
+  "controls": "No-op, flat, constant prior, scalar inverse temperature, matched random direction, within-day shuffled labels, gradient descent on the row quadratic.",
+  "selection": "Per method and support, minimize validation pair loss among the allowed grid, with ties resolved by first occurrence. Report separately for the parent cap alone and the exploratory stress grid. No deployment.",
+  "acceptance": "Observed test pair loss below flat and no validation or test regression in raw NLL or Brier versus the source at radius one are necessary, never sufficient, to progress.",
+  "seed": 18123
+}

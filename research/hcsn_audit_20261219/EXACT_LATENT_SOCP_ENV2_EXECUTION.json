@@ -1,0 +1,58 @@
+{
+  "schema": "hcsn.exact-latent-socp.environment-execution.v2",
+  "environment_commit": "3c55c533837ed2e765ff6923cb326d56b4f0bb20",
+  "child_started": true,
+  "empirical_training": false,
+  "heldout": false,
+  "system_installation": false,
+  "pip_called": false,
+  "network_access": false,
+  "phases": [
+    {
+      "phase": "environment_and_source_validation",
+      "seconds": 0.0019456029403954744
+    },
+    {
+      "phase": "supplemental_staging_and_native_import",
+      "seconds": 0.03591643297113478
+    },
+    {
+      "phase": "original_runner_process",
+      "seconds": 0.3142199811991304
+    }
+  ],
+  "platform": {
+    "python_version": "3.14.4",
+    "implementation": "cpython",
+    "system": "Linux",
+    "machine": "x86_64",
+    "soabi": "cpython-314-x86_64-linux-gnu",
+    "py_gil_disabled": 0
+  },
+  "mathematical_source_commit": "032e6bc920dbe1d3811bfc7d98e325ec35ebd568",
+  "mathematical_manifest_sha256": "28ec32abb6560d8e91133923488c0adffab8c3ea6570331b9c0ae3e8dd438c5c",
+  "child_arguments": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "research.hcsn_continuation_20261218.inverse_target_learning.exact_latent_socp.run_qualification",
+    "--source-commit",
+    "032e6bc920dbe1d3811bfc7d98e325ec35ebd568",
+    "--manifest-sha256",
+    "28ec32abb6560d8e91133923488c0adffab8c3ea6570331b9c0ae3e8dd438c5c",
+    "--clarabel-wheel",
+    "/tmp/hepta-exact-latent-socp-20261219-b963-032e6bc9/clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "--output",
+    "/tmp/hepta-exact-latent-socp-20261219-b963-environment-v2/qualification_v2"
+  ],
+  "child_exit_code": 1,
+  "child_summary_sha256": null,
+  "child_summary_status": null,
+  "child_qualification_passed": false,
+  "status": "original_runner_completed",
+  "environment_unchanged": true,
+  "mathematical_sources_unchanged": true,
+  "supplemental_vendor_unchanged": true,
+  "qualification_passed": false,
+  "wall_seconds_before_final_summary": 0.3547337339259684
+}

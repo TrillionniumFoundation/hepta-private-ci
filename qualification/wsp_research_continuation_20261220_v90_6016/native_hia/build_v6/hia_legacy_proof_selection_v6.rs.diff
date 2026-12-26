@@ -1,0 +1,81 @@
+--- hia_legacy_proof_selection_v6.rs.original
++++ hia_legacy_proof_selection_v6.rs.formatted
+@@ -11,16 +11,11 @@
+ 
+ use super::*;
+ 
+-const LEGACY_CATALOG: &str =
+-    "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8";
+-const LEGACY_WORKER: &str =
+-    "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642";
+-const LEGACY_BACKEND: &str =
+-    "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe";
+-const LEGACY_VALIDATION: &str =
+-    "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32";
+-const LEGACY_TARGET: &str =
+-    "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538";
++const LEGACY_CATALOG: &str = "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8";
++const LEGACY_WORKER: &str = "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642";
++const LEGACY_BACKEND: &str = "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe";
++const LEGACY_VALIDATION: &str = "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32";
++const LEGACY_TARGET: &str = "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538";
+ const LEGACY_BACKEND_PROFILE: &str =
+     "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee";
+ 
+@@ -85,13 +80,24 @@
+     }
+     pinned_profile(profile)?;
+     let value = crate::mcp::rea_evidence::parse_unique_json(stdout)?;
+-    let fields = value.as_object().context("legacy report must be an object")?;
++    let fields = value
++        .as_object()
++        .context("legacy report must be an object")?;
+     const REPORT_FIELDS: &[&str] = &[
+-        "schema", "tool", "request_sha256", "profile_sha256", "catalog_sha256",
+-        "worker_sha256", "backend_sha256", "complete", "response",
++        "schema",
++        "tool",
++        "request_sha256",
++        "profile_sha256",
++        "catalog_sha256",
++        "worker_sha256",
++        "backend_sha256",
++        "complete",
++        "response",
+     ];
+     if fields.len() != REPORT_FIELDS.len()
+-        || fields.keys().any(|field| !REPORT_FIELDS.contains(&field.as_str()))
++        || fields
++            .keys()
++            .any(|field| !REPORT_FIELDS.contains(&field.as_str()))
+     {
+         bail!("legacy report differs from its closed producer envelope");
+     }
+@@ -118,17 +124,23 @@
+         .as_object()
+         .context("legacy proof checker must be an object")?;
+     const CHECKER_FIELDS: &[&str] = &[
+-        "name", "method", "installation", "python", "auxiliary_checker_sha256", "solver",
++        "name",
++        "method",
++        "installation",
++        "python",
++        "auxiliary_checker_sha256",
++        "solver",
+     ];
+     if checker.len() != CHECKER_FIELDS.len()
+-        || checker.keys().any(|field| !CHECKER_FIELDS.contains(&field.as_str()))
++        || checker
++            .keys()
++            .any(|field| !CHECKER_FIELDS.contains(&field.as_str()))
+     {
+         // In particular, a native_selection field is not accepted, even null
+         // or the modern None digest. This producer never emitted that field.
+         bail!("legacy proof checker differs from its closed producer field set");
+     }
+-    if check["subject"]["target_profile"]
+-        != json!({"id":"hia-target-v1","sha256":LEGACY_TARGET})
++    if check["subject"]["target_profile"] != json!({"id":"hia-target-v1","sha256":LEGACY_TARGET})
+         || check["subject"]["candidate_core_sha256"] != arguments["candidate"]["sha256"]
+         || !check["subject"]["base_core_sha256"].is_null()
+         || !checker["auxiliary_checker_sha256"].is_null()

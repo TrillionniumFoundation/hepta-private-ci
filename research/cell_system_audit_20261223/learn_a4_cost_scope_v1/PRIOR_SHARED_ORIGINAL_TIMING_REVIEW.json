@@ -1,0 +1,689 @@
+{
+  "schema": "hepta.learn.prior-shared-original-timing-review.v1",
+  "status": "READ_ONLY_REVIEW_COMPLETE_NO_A4_COST_ADMISSION_CREATED",
+  "scope": {
+    "new_workload_launches": 0,
+    "model_calls": 0,
+    "reader_calls": 0,
+    "native_calls": 0,
+    "numerical_qualification_runs": 0,
+    "dataset_payload_files_opened": 0,
+    "original_receipts_modified": 0,
+    "scope_note": "Existing source and metadata only. CURATOR_RESULT metadata was read; no referenced T/V/E payload was opened."
+  },
+  "result": {
+    "known_original_terminal_jobs": 5,
+    "exact_full_original_job_monotonic_active_ns_available": false,
+    "whole_job_complete_a4_cost_projection_written": false,
+    "root_decision_required": "Measured child intervals are complete for their explicitly bounded command scopes. Older whole-wrapper records end before final receipt writes and omit some preludes. Supervisor envelopes cover the original workload but use Unix realtime without retained monotonic endpoints. A4 COMPLETE whole-job active_ns cannot be silently manufactured from these fields.",
+    "same_category_nested_intervals_must_not_be_summed": true,
+    "unknown_prior_must_not_be_zero": true
+  },
+  "observations": [
+    {
+      "name": "A1 two HIA compilation roles in one successful build",
+      "job_id": "1a2a485e936-d253-157d6",
+      "original_result": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/evidence/build/BUILD_RESULT.json",
+        "bytes": 8126,
+        "sha256": "eaa110ec546ba160f834c830e1133d4312ee0c9a2f8560386698b597ff83b172"
+      },
+      "pocket_copy": {
+        "path": "/home/alex/work/cell-fcf2-a1-reader555b-20261223-v1/inputs/HIA_BUILD_RESULT.json",
+        "bytes": 8126,
+        "sha256": "eaa110ec546ba160f834c830e1133d4312ee0c9a2f8560386698b597ff83b172"
+      },
+      "copy_equals_original": true,
+      "measurements": [
+        {
+          "receipt": {
+            "path": "/home/alex/work/cell-fcf2-a1-reader555b-20261223-v1/inputs/HIA_BUILD_RESULT.json",
+            "bytes": 8126,
+            "sha256": "eaa110ec546ba160f834c830e1133d4312ee0c9a2f8560386698b597ff83b172"
+          },
+          "field": "wall_ns",
+          "value_ns": 361855761,
+          "clock_api": "time.perf_counter_ns()",
+          "scope": "build_hia.py main entry to BUILD_RESULT preparation",
+          "complete_for_declared_interval": true,
+          "whole_process_complete": false,
+          "excludes": [
+            "Python startup/imports before main",
+            "BUILD_RESULT serialization/write/fsync and stdout/teardown"
+          ]
+        },
+        {
+          "receipt": {
+            "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/evidence/BUILD_HIA.COMMAND.json",
+            "bytes": 311,
+            "sha256": "edeeba12a6c8935a64b61dbb7f8ee11875c1d15fdeda145f49603e4a9b24f120"
+          },
+          "field": "wall_ns",
+          "value_ns": 422242978,
+          "clock_api": "time.perf_counter_ns()",
+          "scope": "parent command timer before stdout/stderr open and subprocess.run through child exit and stdout/stderr flush+fsync",
+          "complete_for_declared_interval": true,
+          "whole_process_complete": false,
+          "includes": [
+            "both compiler roles and links",
+            "child imports, all child result writes and child process exit"
+          ],
+          "excludes": [
+            "parent BEGIN write",
+            "parent command digest/receipt write",
+            "subsequent readelf checks and tool/library verification",
+            "parent final receipt and teardown"
+          ]
+        },
+        {
+          "receipt": {
+            "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/evidence/HOST_BUILD_RESULT.json",
+            "bytes": 2602,
+            "sha256": "aff0fc4e451caf8b1bebeaf88b305f11a48000aab153d1699172fe4b28dddcee"
+          },
+          "field": "wall_ns_before_final_receipt",
+          "value_ns": 481017850,
+          "clock_api": "time.perf_counter_ns()",
+          "scope": "outer main after argument parsing to final receipt preparation, after actual library/tool checks",
+          "complete_for_declared_interval": true,
+          "whole_process_complete": false,
+          "excludes": [
+            "outer interpreter/import/argparse prelude",
+            "later compiler-role-file/cgroup observations",
+            "HOST_BUILD_RESULT serialization/write/fsync, stdout and process teardown"
+          ]
+        }
+      ],
+      "compiler_subintervals": {
+        "eligibility": {
+          "native_elapsed_ns": 40942678,
+          "wall_elapsed_ns": 75289363
+        },
+        "update": {
+          "native_elapsed_ns": 29339582,
+          "wall_elapsed_ns": 54305315
+        },
+        "scope_note": "Preserved compiler receipt field names. These are nested in the driver and command intervals; not two additional full-build costs."
+      },
+      "cpu_rss": {
+        "outer_process_cpu_ns": 21796124,
+        "outer_children_cpu_seconds": 0.313337,
+        "cgroup_usage_usec_before": 61029,
+        "cgroup_usage_usec_after": 388485,
+        "cgroup_usage_usec_delta": 327456,
+        "cgroup_memory_peak_bytes": 75743232,
+        "driver_child_cpu_seconds": 0.122707,
+        "note": "CPU differs from elapsed wall. Do not sum nested driver/outer/cgroup CPU. Individual child ru_maxrss is not simultaneous tree RSS. Older cgroup observations do not retroactively establish A4 runtime_owner binding."
+      },
+      "full_job_monotonic_active_ns": null
+    },
+    {
+      "name": "HAR original six-source curator",
+      "job_id": "1a2a53c6ead-d253-1698c",
+      "original_result": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-attempt-v2/prepared/CURATOR_RESULT.json",
+        "bytes": 24212,
+        "sha256": "382d72519a2be93a74e57ab18a44b127c25c80fc615b72c9ce3c5c9543e0ce8b"
+      },
+      "measurements": [
+        {
+          "receipt": {
+            "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-attempt-v2/prepared/CURATOR_RESULT.json",
+            "bytes": 24212,
+            "sha256": "382d72519a2be93a74e57ab18a44b127c25c80fc615b72c9ce3c5c9543e0ce8b"
+          },
+          "field": "wall_ns_before_result",
+          "value_ns": 12015320556,
+          "clock_api": "time.perf_counter_ns()",
+          "scope": "prepare_har.py after argument parsing through archive close, before final result preparation",
+          "complete_for_declared_interval": true,
+          "whole_process_complete": false,
+          "excludes": [
+            "interpreter/import/argument parsing",
+            "post-sample resource/output-byte inspection",
+            "CURATOR_RESULT serialization/write/fsync and stdout/process exit"
+          ]
+        },
+        {
+          "receipt": {
+            "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-attempt-v2/CURATOR.COMMAND.json",
+            "bytes": 424,
+            "sha256": "7af303824be555a5431becdf72fc51cd78a394342031a859e738fddb3c5d9328"
+          },
+          "field": "wall_ns",
+          "value_ns": 12085384665,
+          "clock_api": "time.monotonic_ns()",
+          "scope": "parent before opening output streams through subprocess return and stream flush/fsync",
+          "complete_for_declared_interval": true,
+          "whole_process_complete": false,
+          "includes": [
+            "entire original curator child including final result write and process exit"
+          ],
+          "excludes": [
+            "outer preflight and BEGIN receipts",
+            "post-child normalizer/public-manifest/archive checks",
+            "COMMAND and final WRAPPER_RESULT writes"
+          ]
+        },
+        {
+          "receipt": {
+            "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-attempt-v2/WRAPPER_RESULT.json",
+            "bytes": 1775,
+            "sha256": "305ad7ab1275d149717db842cfc02bd44e016b98f4957e6ff6fea96b31ff34b7"
+          },
+          "field": "wall_ns",
+          "value_ns": 12150225158,
+          "clock_api": "time.monotonic_ns()",
+          "scope": "outer after GO/original download/source/archive identity validation and output-directory synchronization through post-child result/archive rechecks",
+          "complete_for_declared_interval": true,
+          "whole_process_complete": false,
+          "excludes": [
+            "all pre-timer GO/source/download/archive prechecks including archive hashing",
+            "outer interpreter/import/argparse",
+            "post-sample resource accounting and WRAPPER_RESULT write/fsync/print/process exit"
+          ]
+        }
+      ],
+      "cpu_rss": {
+        "wrapper_process_cpu_ns": 70482153,
+        "wrapper_children_cpu_seconds": 12.022918,
+        "self_peak_rss_bytes": 26202112,
+        "largest_individual_child_peak_rss_bytes": 232026112,
+        "not_simultaneous_total": true
+      },
+      "full_job_monotonic_active_ns": null
+    },
+    {
+      "name": "HAR successful official GET V2",
+      "job_id": "1a2a53a332c-d253-1695f",
+      "original_result": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/download-attempt-v2/DOWNLOAD_RESULT.json",
+        "bytes": 1784,
+        "sha256": "a24a90dd8039e44e17f1cfbac22d309640254ada2112dbeb0c5d6756c3b2fd5d"
+      },
+      "measurements": [
+        {
+          "receipt": {
+            "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/download-attempt-v2/DOWNLOAD_RESULT.json",
+            "bytes": 1784,
+            "sha256": "a24a90dd8039e44e17f1cfbac22d309640254ada2112dbeb0c5d6756c3b2fd5d"
+          },
+          "field": "wall_ns",
+          "value_ns": 39474622013,
+          "clock_api": "time.monotonic_ns()",
+          "scope": "after GO/source prechecks and output-directory sync through complete GET, archive fsync/admission, directory-only inspection and postchecks, just before DOWNLOAD_RESULT",
+          "complete_for_declared_interval": true,
+          "whole_process_complete": false,
+          "excludes": [
+            "pre-timer interpreter/import/GO/source checks",
+            "DOWNLOAD_RESULT serialization/write/fsync, stdout/process exit"
+          ]
+        }
+      ],
+      "archive_bytes": 61005872,
+      "archive_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+      "dataset_rows_interpreted": 0,
+      "full_job_monotonic_active_ns": null
+    },
+    {
+      "name": "HAR original failed GET V1, retained failure",
+      "job_id": "1a2a52fc2d3-d253-16874",
+      "original_result": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/download-attempt-v1/DOWNLOAD_FAILURE.json",
+        "bytes": 1795,
+        "sha256": "1698c75481094cc6fbd472ba591da3bd417508c536a6c94a35c8c3f4207d1b05"
+      },
+      "measurements": [
+        {
+          "field": "wall_ns",
+          "value_ns": 1476995570,
+          "clock_api": "time.monotonic_ns()",
+          "scope": "recorded failed downloader interval before failure inventory/receipt",
+          "whole_process_complete": false
+        }
+      ],
+      "confirmed_archive_bytes": 0,
+      "official_archive_request_attempts": 1,
+      "operation_exit_code": 1,
+      "full_job_monotonic_active_ns": null,
+      "note": "Zero retained body bytes does not mean zero attempt or zero cost. Failure status must not be rewritten to success."
+    },
+    {
+      "name": "HAR HEAD-only observation",
+      "job_id": "1a2a534ae14-d253-168e8",
+      "original_result": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/head-observation-v1/RESULT.json",
+        "bytes": 1474,
+        "sha256": "30f3d528a4a4147fb1f1eb46decd6b64d403fb1f5e0d752dfecffee98b91f39a"
+      },
+      "measurements": [
+        {
+          "field": "wall_ns",
+          "value_ns": 1632009643,
+          "clock_api": "time.monotonic_ns()",
+          "scope": "HEAD source main timer through response/identity checks before final RESULT write",
+          "whole_process_complete": false
+        }
+      ],
+      "get_requests": 0,
+      "head_requests": 1,
+      "response_body_read_api_calls": 0,
+      "full_job_monotonic_active_ns": null
+    }
+  ],
+  "supervisor_realtime_envelopes": [
+    {
+      "job_id": "1a2a485e936-d253-157d6",
+      "started": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a485e936-d253-157d6/started.json",
+        "bytes": 332,
+        "sha256": "37345930ac99e1cd9262909d260f07079a8ac6fc3ea7fc816eecaf408876cf36"
+      },
+      "terminal": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a485e936-d253-157d6/exit.json",
+        "bytes": 501,
+        "sha256": "dae24c97c25de8fa5c51919bcfebb9b1e0e068d56af25a074b6d3953b96909de"
+      },
+      "launch_nonce": "26c2d9dfd9e7e6e9db1194f7fc9b3277",
+      "started_unix_ms": 1798056569603,
+      "terminal_unix_ms": 1798056570161,
+      "reported_realtime_delta_ns": 558000000,
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "output_complete": true,
+      "output_durable": true,
+      "clock_api": "int(time.time()*1000)",
+      "monotonic_elapsed_ns": null,
+      "exact_monotonic_active_ns_admissible": false,
+      "coverage": "supervisor ownership intent before child dispatch to terminal preparation after log drain/fsync; excludes earlier supervisor startup and terminal publication/witness writes",
+      "limitations": [
+        "Unix realtime, millisecond representation; no retained monotonic start/end pair",
+        "no original clock-step or suspend observation; proc_start_ticks binds identity, not a terminal duration",
+        "created_unix_ms is not substituted for started.json; no controller/worker clock subtraction"
+      ]
+    },
+    {
+      "job_id": "1a2a53c6ead-d253-1698c",
+      "started": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53c6ead-d253-1698c/started.json",
+        "bytes": 333,
+        "sha256": "6763734a744ab266f52acca09a98d75e36d4650f1b7645a3b66cc3d7c1946640"
+      },
+      "terminal": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53c6ead-d253-1698c/exit.json",
+        "bytes": 499,
+        "sha256": "148f3ddd8c9a0885eb2f59c5848d333d83968c63e8d756f9b181d4d9f7ca4e22"
+      },
+      "launch_nonce": "6ba853804200d2500cc694472ba7df09",
+      "started_unix_ms": 1798068531182,
+      "terminal_unix_ms": 1798068543460,
+      "reported_realtime_delta_ns": 12278000000,
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "output_complete": true,
+      "output_durable": true,
+      "clock_api": "int(time.time()*1000)",
+      "monotonic_elapsed_ns": null,
+      "exact_monotonic_active_ns_admissible": false,
+      "coverage": "supervisor ownership intent before child dispatch to terminal preparation after log drain/fsync; excludes earlier supervisor startup and terminal publication/witness writes",
+      "limitations": [
+        "Unix realtime, millisecond representation; no retained monotonic start/end pair",
+        "no original clock-step or suspend observation; proc_start_ticks binds identity, not a terminal duration",
+        "created_unix_ms is not substituted for started.json; no controller/worker clock subtraction"
+      ]
+    },
+    {
+      "job_id": "1a2a53a332c-d253-1695f",
+      "started": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53a332c-d253-1695f/started.json",
+        "bytes": 333,
+        "sha256": "472337deffd0fbac019ca9f87b0aec220747ea24e0b979aeebe969cc6b53cfb5"
+      },
+      "terminal": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53a332c-d253-1695f/exit.json",
+        "bytes": 499,
+        "sha256": "869b747c614fc0331752d6d4c4cdfcce21d5d520d3c161eb95e1daca4cb64382"
+      },
+      "launch_nonce": "0445095f74e66d7402e10ca2bafcf89d",
+      "started_unix_ms": 1798068384880,
+      "terminal_unix_ms": 1798068424471,
+      "reported_realtime_delta_ns": 39591000000,
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "output_complete": true,
+      "output_durable": true,
+      "clock_api": "int(time.time()*1000)",
+      "monotonic_elapsed_ns": null,
+      "exact_monotonic_active_ns_admissible": false,
+      "coverage": "supervisor ownership intent before child dispatch to terminal preparation after log drain/fsync; excludes earlier supervisor startup and terminal publication/witness writes",
+      "limitations": [
+        "Unix realtime, millisecond representation; no retained monotonic start/end pair",
+        "no original clock-step or suspend observation; proc_start_ticks binds identity, not a terminal duration",
+        "created_unix_ms is not substituted for started.json; no controller/worker clock subtraction"
+      ]
+    },
+    {
+      "job_id": "1a2a52fc2d3-d253-16874",
+      "started": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a52fc2d3-d253-16874/started.json",
+        "bytes": 333,
+        "sha256": "e6035e109e1128423ae131437e0f665ac7b7dcf5089866cfe87d5429734a10ad"
+      },
+      "terminal": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a52fc2d3-d253-16874/exit.json",
+        "bytes": 499,
+        "sha256": "1d093da1ff379d7766cc4502cc0d5be754577327690c8e907d60f56fa6021a6c"
+      },
+      "launch_nonce": "e469e1fad96da6cc0f59dbfdee05d085",
+      "started_unix_ms": 1798067700779,
+      "terminal_unix_ms": 1798067702347,
+      "reported_realtime_delta_ns": 1568000000,
+      "exit_code": 1,
+      "timed_out": false,
+      "cancelled": false,
+      "output_complete": true,
+      "output_durable": true,
+      "clock_api": "int(time.time()*1000)",
+      "monotonic_elapsed_ns": null,
+      "exact_monotonic_active_ns_admissible": false,
+      "coverage": "supervisor ownership intent before child dispatch to terminal preparation after log drain/fsync; excludes earlier supervisor startup and terminal publication/witness writes",
+      "limitations": [
+        "Unix realtime, millisecond representation; no retained monotonic start/end pair",
+        "no original clock-step or suspend observation; proc_start_ticks binds identity, not a terminal duration",
+        "created_unix_ms is not substituted for started.json; no controller/worker clock subtraction"
+      ]
+    },
+    {
+      "job_id": "1a2a534ae14-d253-168e8",
+      "started": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a534ae14-d253-168e8/started.json",
+        "bytes": 333,
+        "sha256": "841b5027c61d1ab4f0f707048c8e54bdec78d9e591dd91ea6689a5319b75c118"
+      },
+      "terminal": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a534ae14-d253-168e8/exit.json",
+        "bytes": 499,
+        "sha256": "62aa0389c05a3000be6cd1e6c777578fce9eb58c254c06c0765626e72a6debe6"
+      },
+      "launch_nonce": "e7bb030fb651de884c10036bf0792c7d",
+      "started_unix_ms": 1798068023123,
+      "terminal_unix_ms": 1798068024843,
+      "reported_realtime_delta_ns": 1720000000,
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "output_complete": true,
+      "output_durable": true,
+      "clock_api": "int(time.time()*1000)",
+      "monotonic_elapsed_ns": null,
+      "exact_monotonic_active_ns_admissible": false,
+      "coverage": "supervisor ownership intent before child dispatch to terminal preparation after log drain/fsync; excludes earlier supervisor startup and terminal publication/witness writes",
+      "limitations": [
+        "Unix realtime, millisecond representation; no retained monotonic start/end pair",
+        "no original clock-step or suspend observation; proc_start_ticks binds identity, not a terminal duration",
+        "created_unix_ms is not substituted for started.json; no controller/worker clock subtraction"
+      ]
+    }
+  ],
+  "supervisor_source": {
+    "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a485e936-d253-157d6/runner.py",
+    "bytes": 40463,
+    "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1",
+    "same_bytes_observed_for_all_five_jobs": true,
+    "timing_code": "started owner_binding uses int(time.time()*1000); normal terminal samples the same API only after stream drain/fsync, before publish_terminal writes exit.json and witness"
+  },
+  "a4_admission_contract": {
+    "path": "/home/alex/work/cell-fcf2-learn-a4-coordinator-v3-20261223/source/shared_costs.py",
+    "bytes": 2421,
+    "sha256": "4b569da0fdb8d9632d70f76b7e4ab11aff9f036aa256daf354ef015ec9e154fd",
+    "reviewed_behavior": "Requires one original-backed COMPLETE shared_science row per receipt, finished_ns == observed_through_ns, all priors known, and actual build/prepare_data stages. It validates the offline projection; it does not create a timing fact from receipt content.",
+    "disallowed_shortcuts": [
+      "started_ns=0 and finished_ns=arbitrary known prefix silently relabeled full original process",
+      "relabeling realtime deltas as CLOCK_MONOTONIC measurements",
+      "adding inner native/compiler/driver/outer measurements",
+      "discarding original failed calls or UNKNOWN history to fit 1200 seconds",
+      "using duration or role counts as proof of model/RSI benefit"
+    ],
+    "possible_future_decision": "Root may separately freeze an explicit accounting scope for original complete command intervals and name any engineering/instrumentation exclusion, or preserve unknown full cost and refuse scientific admission. Any conservative cap/clock assumption must be separately declared and must not replace original records. This report selects neither amendment."
+  },
+  "catalogue_limits": [
+    "This narrow review is not the complete historical engineering/scientific cost catalogue.",
+    "Earlier cloud admission failures, two cancelled Reader builds, metadata observations, transfers and later result retention retain their original evidence; none are assigned zero or silently included here.",
+    "A2 actual build timing is handled by the sibling reviewer."
+  ],
+  "evidence_files": [
+    {
+      "path": "/home/alex/work/cell-fcf2-a1-reader555b-20261223-v1/inputs/HIA_BUILD_RESULT.json",
+      "bytes": 8126,
+      "sha256": "eaa110ec546ba160f834c830e1133d4312ee0c9a2f8560386698b597ff83b172"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-coordinator-v3-20261223/source/shared_costs.py",
+      "bytes": 2421,
+      "sha256": "4b569da0fdb8d9632d70f76b7e4ab11aff9f036aa256daf354ef015ec9e154fd"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a485e936-d253-157d6/child.json",
+      "bytes": 117,
+      "sha256": "cc8f1d21919f7b25af8ddd7ba472a198baa5afcc1b6f50d758ff9fb3eb2f1052"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a485e936-d253-157d6/exit.json",
+      "bytes": 501,
+      "sha256": "dae24c97c25de8fa5c51919bcfebb9b1e0e068d56af25a074b6d3953b96909de"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a485e936-d253-157d6/request.json",
+      "bytes": 1024,
+      "sha256": "b5072871ca67e0c76c96a72f0d401cdcb791226eaa0486cbc4d630e5d9be1201"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a485e936-d253-157d6/runner.py",
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a485e936-d253-157d6/started.json",
+      "bytes": 332,
+      "sha256": "37345930ac99e1cd9262909d260f07079a8ac6fc3ea7fc816eecaf408876cf36"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a52fc2d3-d253-16874/exit.json",
+      "bytes": 499,
+      "sha256": "1d093da1ff379d7766cc4502cc0d5be754577327690c8e907d60f56fa6021a6c"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a52fc2d3-d253-16874/started.json",
+      "bytes": 333,
+      "sha256": "e6035e109e1128423ae131437e0f665ac7b7dcf5089866cfe87d5429734a10ad"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a534ae14-d253-168e8/exit.json",
+      "bytes": 499,
+      "sha256": "62aa0389c05a3000be6cd1e6c777578fce9eb58c254c06c0765626e72a6debe6"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a534ae14-d253-168e8/started.json",
+      "bytes": 333,
+      "sha256": "841b5027c61d1ab4f0f707048c8e54bdec78d9e591dd91ea6689a5319b75c118"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53a332c-d253-1695f/exit.json",
+      "bytes": 499,
+      "sha256": "869b747c614fc0331752d6d4c4cdfcce21d5d520d3c161eb95e1daca4cb64382"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53a332c-d253-1695f/started.json",
+      "bytes": 333,
+      "sha256": "472337deffd0fbac019ca9f87b0aec220747ea24e0b979aeebe969cc6b53cfb5"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53c6ead-d253-1698c/child.json",
+      "bytes": 118,
+      "sha256": "2e5ec5820880a4761e086de635f77f60eee1c068d1897bb0c043a8048baed000"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53c6ead-d253-1698c/exit.json",
+      "bytes": 499,
+      "sha256": "148f3ddd8c9a0885eb2f59c5848d333d83968c63e8d756f9b181d4d9f7ca4e22"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53c6ead-d253-1698c/request.json",
+      "bytes": 1112,
+      "sha256": "07b3e7c4ec34ba18e41326e72bbc12958acf4dd362af99cbb4dfda4e80896793"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a53c6ead-d253-1698c/started.json",
+      "bytes": 333,
+      "sha256": "6763734a744ab266f52acca09a98d75e36d4650f1b7645a3b66cc3d7c1946640"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-attempt-v2/BEGIN.json",
+      "bytes": 2949,
+      "sha256": "4ba3470757743745f3fb4f8eed3f06b2744c09a9dbe17745ef66009e5661f01f"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-attempt-v2/CURATOR.BEGIN.json",
+      "bytes": 876,
+      "sha256": "c869619e2cba611cff7d1fe360b5a05d4fd56b899d6e46f687be6e03750a1694"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-attempt-v2/CURATOR.COMMAND.json",
+      "bytes": 424,
+      "sha256": "7af303824be555a5431becdf72fc51cd78a394342031a859e738fddb3c5d9328"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-attempt-v2/prepared/CURATOR_RESULT.json",
+      "bytes": 24212,
+      "sha256": "382d72519a2be93a74e57ab18a44b127c25c80fc615b72c9ce3c5c9543e0ce8b"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-attempt-v2/WRAPPER_RESULT.json",
+      "bytes": 1775,
+      "sha256": "305ad7ab1275d149717db842cfc02bd44e016b98f4957e6ff6fea96b31ff34b7"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/curator-original/source/prepare_har.py",
+      "bytes": 13901,
+      "sha256": "700461880b52d4a32dd050fbeab4b639c29d56ee136dbf58a683f438d749c90d"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/dispatch-curator-v2/MCP_FINAL.json",
+      "bytes": 953,
+      "sha256": "103b6b03266a6b4406e94b8e025b7e4ed06db4570d96b285fcdbb308c61d71ce"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/dispatch-curator-v2/MCP_START.json",
+      "bytes": 1586,
+      "sha256": "0e2274f91132a1a1d4cce74fd5f96223c96b00b19ec85168a229d64b898034ec"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/dispatch-download-v1/MCP_FINAL.json",
+      "bytes": 950,
+      "sha256": "925b5969079e5e8d0f81825ce38b89e7b5240873d8c923770bf3a327dc202beb"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/dispatch-download-v1/MCP_START.json",
+      "bytes": 1578,
+      "sha256": "4412293da05d290ee9cd1236be0ac2f8cdfcd78075c7ec0c0e4b38a944f7814d"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/dispatch-download-v2/MCP_FINAL.json",
+      "bytes": 953,
+      "sha256": "45a51ce5385d93063b98ef7399b7feddbc3ffe20966143dfba1b136210c7501b"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/dispatch-download-v2/MCP_START.json",
+      "bytes": 1589,
+      "sha256": "243b617e7f9e06b4c43253b1589905d1086ccfd6865c81f3e9391da6dbdb23e7"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/dispatch-head-v1/MCP_FINAL.json",
+      "bytes": 953,
+      "sha256": "015883d69e4f81f56211faf956a3d67e837c43fe544880509836457108f1d039"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/dispatch-head-v1/MCP_START.json",
+      "bytes": 1358,
+      "sha256": "e174cfe333b32eb1d13b7eeca5c94ec41d1fb170103430c0d12da5f4a7d9d0d4"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/download_har_v1.py",
+      "bytes": 15051,
+      "sha256": "a22aae6e7f60c4f0847ea8feb1ae794f6267f8de9dc3b5f1a7ed0d1b1e259d1c"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/download-attempt-v1/DOWNLOAD_FAILURE.json",
+      "bytes": 1795,
+      "sha256": "1698c75481094cc6fbd472ba591da3bd417508c536a6c94a35c8c3f4207d1b05"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/download-attempt-v2/DOWNLOAD_RESULT.json",
+      "bytes": 1784,
+      "sha256": "a24a90dd8039e44e17f1cfbac22d309640254ada2112dbeb0c5d6756c3b2fd5d"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/head-observation-v1/RESULT.json",
+      "bytes": 1474,
+      "sha256": "30f3d528a4a4147fb1f1eb46decd6b64d403fb1f5e0d752dfecffee98b91f39a"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/OBSERVE_ARCHIVE_HEAD_V1.py",
+      "bytes": 4557,
+      "sha256": "9087b381ca491d74baf746074a2a0aaf176b2e50b60e83aae69dcbf4d7d55ad6"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/revision-v2/download_har_v2.py",
+      "bytes": 17315,
+      "sha256": "f7c21ca09636ba114f4d4c5f088631cd19a444f4a0acfcd97d2333aa0db44846"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-har-download-plan-20261223-v1/revision-v2/run_curator_v2.py",
+      "bytes": 11866,
+      "sha256": "bfdb5b6aacf80a243ad59a19ae2c3ebd1bdc03d7f190fd983d067a1c40818d19"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/candidate/source/build_hia.py",
+      "bytes": 7316,
+      "sha256": "f0949446f1b61bb6262bfb55e454c22ffc054db9d9f5252065a3c0f31f25f6cc"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/evidence/BUILD_HIA.BEGIN.json",
+      "bytes": 941,
+      "sha256": "e0d19bd31629522e8d9409e9bb42db88662addb5f2c800aa1cc7a3d3f1611e08"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/evidence/BUILD_HIA.COMMAND.json",
+      "bytes": 311,
+      "sha256": "edeeba12a6c8935a64b61dbb7f8ee11875c1d15fdeda145f49603e4a9b24f120"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/evidence/build/BUILD_RESULT.json",
+      "bytes": 8126,
+      "sha256": "eaa110ec546ba160f834c830e1133d4312ee0c9a2f8560386698b597ff83b172"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/evidence/HOST_BUILD_RESULT.json",
+      "bytes": 2602,
+      "sha256": "aff0fc4e451caf8b1bebeaf88b305f11a48000aab153d1699172fe4b28dddcee"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/HIA_MCP_FINAL_STATUS.json",
+      "bytes": 955,
+      "sha256": "260f2a0f0ede4f5678045292a95560ab4521946276b3b9b3574edc9d37e977b8"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/HIA_MCP_START.json",
+      "bytes": 1471,
+      "sha256": "2e91e3cb7baef1e73f8c94cdf54b9d4c3f76cf16997d7dd65184b0734dc836ca"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/rog-fallback-v1/ROG_HIA_BUILD_V1.py",
+      "bytes": 11357,
+      "sha256": "478be89234843148e0144d083f885e869c7c35d72443473abbc94e1a2de0ade5"
+    }
+  ]
+}

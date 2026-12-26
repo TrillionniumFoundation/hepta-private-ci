@@ -1,0 +1,293 @@
+{
+  "controls": {
+    "corrupt": {
+      "damaged": "bad snapshot checksum",
+      "missing": "unavailable",
+      "swap": "wrong snapshot owner",
+      "wrong_site": "authority identity or clock"
+    },
+    "expiry": {
+      "expire": "expired",
+      "fresh": "done"
+    },
+    "faults": {
+      "advance_after_commit": {
+        "committed": true,
+        "events": 2,
+        "status": "done"
+      },
+      "advance_before_commit": {
+        "committed": false,
+        "events": 1,
+        "status": "pending"
+      },
+      "advance_body": {
+        "committed": false,
+        "events": 1,
+        "status": "pending"
+      },
+      "retire_after_commit": {
+        "committed": true,
+        "events": 2,
+        "status": "retired"
+      },
+      "retire_before_commit": {
+        "committed": false,
+        "events": 1,
+        "status": "pending"
+      },
+      "retire_one_child": {
+        "committed": false,
+        "events": 1,
+        "status": "pending"
+      }
+    },
+    "lineage": {
+      "cumulative_after_weights": [
+        "a",
+        "copy",
+        "join",
+        "left",
+        "other",
+        "right"
+      ],
+      "denials": {
+        "changed_parent": "changed snapshot",
+        "changed_prefix": "request not pending or wrong context",
+        "cross_feedback": "request not pending or wrong context",
+        "cross_model": "wrong model",
+        "late_descendant": "retired",
+        "reinstall": "retired",
+        "renamed_snapshot": "changed snapshot"
+      },
+      "grant_closure": [
+        "a",
+        "copy",
+        "join",
+        "left"
+      ],
+      "identical_scores": true,
+      "retained": [
+        "b",
+        "common"
+      ]
+    },
+    "races": {
+      "forced": [
+        {
+          "operation": "paused_service",
+          "result": [
+            "denied",
+            "retired"
+          ]
+        },
+        {
+          "operation": "paused_feedback",
+          "result": [
+            "denied",
+            "retired"
+          ]
+        }
+      ],
+      "retirement": [
+        {
+          "events": [
+            "service",
+            "grant"
+          ],
+          "results": [
+            [
+              "denied",
+              "retired"
+            ],
+            [
+              "ok",
+              2
+            ]
+          ]
+        },
+        {
+          "events": [
+            "service",
+            "feedback",
+            "grant"
+          ],
+          "results": [
+            [
+              "ok",
+              2
+            ],
+            [
+              "ok",
+              3
+            ]
+          ]
+        },
+        {
+          "events": [
+            "service",
+            "feedback",
+            "grant"
+          ],
+          "results": [
+            [
+              "ok",
+              2
+            ],
+            [
+              "ok",
+              3
+            ]
+          ]
+        },
+        {
+          "events": [
+            "service",
+            "feedback",
+            "grant"
+          ],
+          "results": [
+            [
+              "ok",
+              2
+            ],
+            [
+              "ok",
+              3
+            ]
+          ]
+        }
+      ],
+      "same_feedback": [
+        {
+          "events": [
+            "service",
+            "feedback"
+          ],
+          "results": [
+            [
+              "ok",
+              2
+            ],
+            [
+              "denied",
+              "changed snapshot"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "service",
+            "feedback"
+          ],
+          "results": [
+            [
+              "ok",
+              2
+            ],
+            [
+              "denied",
+              "changed snapshot"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "service",
+            "feedback"
+          ],
+          "results": [
+            [
+              "ok",
+              2
+            ],
+            [
+              "denied",
+              "changed snapshot"
+            ]
+          ]
+        },
+        {
+          "events": [
+            "service",
+            "feedback"
+          ],
+          "results": [
+            [
+              "denied",
+              "changed snapshot"
+            ],
+            [
+              "ok",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "volatile": {
+      "served_after_restart": 40,
+      "volatile_reinstall_denied": true
+    }
+  },
+  "executable": "737a43c510e1d9163ac1d4e2131079b3f9cee960a8c8ceffe5e8e06e1aab0dd4",
+  "model": "61fe98a5cfdc3a07f6b03426f6cd68a5667e168fbff7d27674dca251d8686c2f",
+  "payload": "6412bd91f4e94b2f8ad8a3200293fce351f3ec92d923f1a72cf052ec408946cf",
+  "replay": {
+    "cache": {
+      "collisions": 174,
+      "hits": 10821,
+      "misses": 1359
+    },
+    "calls": {
+      "replay_and_feedback": [
+        21075,
+        1539,
+        1359,
+        5653,
+        4116,
+        288,
+        1071,
+        1517
+      ],
+      "serve": [
+        20212,
+        198,
+        0,
+        5623,
+        3620,
+        0,
+        0,
+        170
+      ]
+    },
+    "checked_probability_coordinates": 7056,
+    "database_bytes": 299008,
+    "encodes": {
+      "replay_and_feedback": 29823,
+      "serve": 29823
+    },
+    "events": 1176,
+    "excluded_oracle_wire": 7991551,
+    "native_invocations": 1176,
+    "operation_ns": {
+      "replay_and_feedback": 11659001446,
+      "serve": 8433592863
+    },
+    "reference": "318c0cf6826dd1e563f8278699491b75c751d6b04e80f2b4e8b2e421483995a0",
+    "sequences": {
+      "gpt": 294,
+      "o4": 294
+    },
+    "snapshot_bytes": {
+      "cumulative": 8997330,
+      "peak": 22833
+    },
+    "steps": 29823,
+    "task_count": 588,
+    "wire_bytes": {
+      "replay_and_feedback": 25716102,
+      "serve": 16623959
+    }
+  }
+}

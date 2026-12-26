@@ -1,0 +1,11 @@
+{
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/usr/bin/timeout --signal=KILL 30s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B -u /workspace/scratch/601614ff46a5/research_resume21/hia_common/q147_shared_metadata_admission_preparation_v2/admit_shared_native.py --protocol /workspace/scratch/601614ff46a5/research_resume21/hia_common/q147_shared_metadata_admission_preparation_v2/PROTOCOL_FROZEN.json",
+    "workdir": "/workspace/scratch/601614ff46a5",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 4000
+  },
+  "expected_protocol_sha256": "e2cc13cb3a0e171e7a869a8657e251ca9475213c9eadba5b3abd7276dd538aa0",
+  "automatic_retry": false
+}

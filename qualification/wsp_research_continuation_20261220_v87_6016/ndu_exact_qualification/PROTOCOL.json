@@ -1,0 +1,48 @@
+{
+  "schema": "wsp601614.exact-path-ndu.protocol.v1",
+  "state": "FROZEN_BEFORE_EXECUTION",
+  "source": {
+    "path": "exact_path_ndu_qualification.py",
+    "bytes": 8862,
+    "sha256": "83e833eb11b837a8a589b341806b06963bc2f853db664dd1bb4a8201b8ac522c"
+  },
+  "single_event": true,
+  "policies": 8,
+  "ordered_pairs": 64,
+  "risk_prices": [
+    "0",
+    "1/4",
+    "1",
+    "4"
+  ],
+  "call_prices": [
+    "0",
+    "1/20"
+  ],
+  "alpha": "3/4",
+  "exact_identities": 512,
+  "exact_bounds": 512,
+  "manual_witness_families": [
+    "approximate_eta_false_improvement",
+    "two_tight_path_error_constants",
+    "fee_prefix_collapse",
+    "fixed_frontier_alias"
+  ],
+  "resource": {
+    "cpu_soft": 10,
+    "cpu_hard": 11,
+    "wall_alarm": 20,
+    "AS_bytes": 268435456,
+    "file_bytes_max": 1048576
+  },
+  "source_review_only_ast_parse_completed": true,
+  "scientific_executions": 0,
+  "scope": "Deterministic exact finite qualification, not checkpoint quality; primary runtime, no Colab/GPU or model needed",
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "/tmp/wsp601614_ndu_math_v87/exact_path_ndu_qualification.py",
+    "/tmp/wsp601614_ndu_math_v87/actual_once"
+  ]
+}

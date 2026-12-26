@@ -1,0 +1,94 @@
+{
+  "schema": "pft.stored-head-refinement-finite-toy-check.v1",
+  "passed": true,
+  "seed": 20261220,
+  "records": [
+    {
+      "case": "independent_original_coordinate_KKT_and_minimum_norm",
+      "max_update_error": 1.97758476261356e-16,
+      "rank": 3
+    },
+    {
+      "case": "F32_dyadic_one_step_correction_preserves_null_direction_and_inputs",
+      "head_observations": 2,
+      "selected_null_coordinate": 3.0
+    },
+    {
+      "case": "stored_energy_change_identity",
+      "energy_change": -0.15625
+    },
+    {
+      "case": "rank_refusal_without_jitter_or_hidden_repair",
+      "rank": 1
+    },
+    {
+      "case": "rounding_stagnation_is_not_success",
+      "status": "rounding_stagnation",
+      "observations": 1
+    },
+    {
+      "case": "analytic_full_rank_F32_stagnation_despite_feasible_parent",
+      "initial_error": 1.52587890625e-05,
+      "absolute_continuous_correction": 1.4901161193847656e-08,
+      "status": "rounding_stagnation",
+      "scope": "fixed paired F32 toy reduction, not the actual Torch head"
+    },
+    {
+      "case": "cycle_stops_at_last_observed_state_without_best_iterate_search",
+      "observed_rows": [
+        1.0,
+        -1.0
+      ]
+    },
+    {
+      "case": "four_fixed_attempt_limit",
+      "observed_rows": [
+        1.0,
+        0.5,
+        0.25,
+        0.125,
+        0.0625
+      ],
+      "fit_passed": false
+    },
+    {
+      "case": "small_real_F32_numpy_GEMM_error_identity",
+      "identity_error": 8.07359710715032e-19,
+      "status": "corrected_fit_passed",
+      "scope": "synthetic 3 by 6 by 7 arrays, not the actual head kernel"
+    },
+    {
+      "case": "nonfinite_and_reduced_vocabulary_observer_refused",
+      "count": 2
+    },
+    {
+      "case": "row_streaming_full_vocabulary_metric_equivalence",
+      "rows": 65,
+      "vocabulary": 11,
+      "row_block": 16
+    },
+    {
+      "case": "declared_last_position_view_stride",
+      "stride_in_elements": [
+        16384,
+        1
+      ],
+      "actual_torch_layout_not_executed": true
+    },
+    {
+      "case": "import_has_no_torch_checkpoint_or_model_execution",
+      "torch_imported": false
+    }
+  ],
+  "record_count": 13,
+  "source_sha256": {
+    "refinement.py": "0fd172d600cc5c45136771c525248d675e34e98d4fb6b5c4a76168d2b5bd9e17",
+    "run_model_experiment.py": "74f5b371c63d8ecbe68d5f89f5461cb605fed8c25acfd421106b8e781d9e6ef1",
+    "check_stored_head_refinement.py": "0e340b83aaabc3f55cd2ca873415cb7c7ca39b53ff6ea6a68368325031fe64a4",
+    "PROTOCOL.json": "1ffb2f8914058d123327be4c0fe0655ebdd689acbf262625d5bdafceb61e54fc"
+  },
+  "actual_checkpoint_loads": 0,
+  "actual_stored_head_calls": 0,
+  "actual_model_forward_calls": 0,
+  "scope": "Finite toy arrays, independent dense KKT and synthetic failure callbacks only"
+}

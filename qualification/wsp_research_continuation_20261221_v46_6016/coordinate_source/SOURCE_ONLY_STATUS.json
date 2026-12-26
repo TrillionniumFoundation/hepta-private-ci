@@ -1,0 +1,112 @@
+{
+  "Fresh6_data_read": false,
+  "actual_BLAS_monotonicity_proved": false,
+  "all_other_parameters_fixed": true,
+  "baseline_actual_library_file_id": "libfile_fde3_f-90ee0740a5808191accdcf6e43190959_8da960a3c0b48191a74898256d846263",
+  "baseline_checkpoint_sha256": "e6e85fcf88331ac130ac08ca2cd0afcf1482d8526abd6542664ee71360de7de4",
+  "baseline_original46686_result_sha256": "543243d1d46a5e9b657997e8e9cc0464ec12a7067dabc0fb368c8352f6a681f1",
+  "current_H_or_V_dataset_read": false,
+  "exact_rational_backend_is_actual_BLAS": false,
+  "execution_request_prepared": false,
+  "future_source_binding_and_runtime_budget_required": true,
+  "new_numeric_model_DP_native_reference_training_threshold_search_candidate_calls": 0,
+  "new_original_constraint_replay": false,
+  "old25_and18_functional_gates_repeated": false,
+  "prior_experiments_modified": false,
+  "qualified_helpers_whole_bytes_reused": true,
+  "schema": "wsp.coordinate56-policy-value-source-only.v1",
+  "scientific_objective_and_protected_floors_frozen": false,
+  "source_AST_checks_only": [
+    {
+      "AST_parse_only": true,
+      "bytes": 8104,
+      "classes": [
+        "AffineRow",
+        "Switch",
+        "Cell",
+        "Partition"
+      ],
+      "function_calls_executed": 0,
+      "functions": [
+        "need",
+        "charge",
+        "valid_rank",
+        "rank_word",
+        "rank_value",
+        "prepare_fixed_competitor",
+        "action_at_rank",
+        "partition_exact_rational_rows",
+        "apply_cell_changes"
+      ],
+      "module_imported": false,
+      "path": "source/exact_affine_policy_cells.py",
+      "sha256": "14ca95ec11eaa6ea6d0244e48f966e4ecf0f5633ca790732a1efecdf7d6dd3dd"
+    },
+    {
+      "AST_parse_only": true,
+      "bytes": 8349,
+      "classes": [
+        "Edge",
+        "LawInput",
+        "PreparedLaw",
+        "PolicyChange"
+      ],
+      "function_calls_executed": 0,
+      "functions": [
+        "need",
+        "charge",
+        "prepare_law",
+        "exact_row",
+        "full_seed_values",
+        "reverse_ancestor_closure",
+        "update_after_cell"
+      ],
+      "module_imported": false,
+      "path": "source/exact_incremental_fixed_law.py",
+      "sha256": "07110fe50700f896cb4e0c4f23acc0531570953e2d8b7490cd275e841c898ce1"
+    },
+    {
+      "AST_parse_only": true,
+      "bytes": 7973,
+      "classes": [],
+      "function_calls_executed": 0,
+      "functions": [
+        "need",
+        "add",
+        "finite_word_rank",
+        "rank_word",
+        "rank_value",
+        "rounded_numeric_rank",
+        "linear_rank_interval",
+        "nearest_rank",
+        "squared_ball_member",
+        "sphere_rank_interval",
+        "objective_optimal_word"
+      ],
+      "module_imported": false,
+      "path": "source/f32_coordinate_interval.py",
+      "sha256": "6681695be2b6a718f525db6381bc363c4595e33dae5b4e81333dd49f1d6e8894"
+    },
+    {
+      "AST_parse_only": true,
+      "bytes": 4105,
+      "classes": [],
+      "function_calls_executed": 0,
+      "functions": [
+        "need",
+        "positive_f32_value",
+        "f32_value",
+        "round_rational_to_f32",
+        "verify_rational_nearest_even"
+      ],
+      "module_imported": false,
+      "path": "source/rational_f32.py",
+      "sha256": "0b3b6505e95a7ab1c8f53484f53d190a40f5b2a6606b1cfc463be78d101b8f3d"
+    }
+  ],
+  "status": "SOURCE_ONLY_READY_FOR_INDEPENDENT_STATIC_REVIEW_NOT_EXECUTION",
+  "variable_action_index": 2,
+  "variable_action_name": "READ",
+  "variable_coordinate_zero_based": 56,
+  "variable_original_parameter": "network.w2[1][7]"
+}

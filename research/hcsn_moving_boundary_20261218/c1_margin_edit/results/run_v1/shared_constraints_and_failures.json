@@ -1,0 +1,337 @@
+{
+  "consistent": {
+    "accepted": true,
+    "error": null,
+    "proposed_weights": [
+      0.19999999999999993,
+      0.10000000000000003,
+      0.39999999999999997
+    ],
+    "delta": [
+      -7.521504573391105e-17,
+      0.10000000000000003,
+      0.39999999999999997
+    ],
+    "edited_margins": [
+      0.29999999999999993,
+      0.5999999999999999
+    ],
+    "edit_residual": [
+      -5.551115123125783e-17,
+      -1.1102230246251565e-16
+    ],
+    "protected_delta": [
+      -7.521504573391105e-17,
+      -7.521504573391105e-17
+    ],
+    "protected_actual_change": [
+      -8.326672684688674e-17,
+      -8.326672684688674e-17
+    ],
+    "maximum_edit_residual": 1.1102230246251565e-16,
+    "maximum_protection_residual": 8.326672684688674e-17,
+    "delta_norm": 0.412310562561766,
+    "maximum_update_norm": null,
+    "rank": 3,
+    "rank_threshold": 1.8969529991873353e-15,
+    "rank_rtol": 8.881784197001252e-16,
+    "singular_values": [
+      2.135779205069857,
+      1.0,
+      0.6621534468619562
+    ],
+    "svd_calls": 1,
+    "seconds": 0.0003957600001740502,
+    "interpretation": "Frozen-feature candidate; unchanged provided rows only, no adoption or global retention claim."
+  },
+  "expected_delta_error": 7.521504573391105e-17,
+  "expected_failures": [
+    {
+      "case": "unbracketed_target",
+      "passed": true,
+      "receipt": {
+        "target": 0.5,
+        "margin": 0.02,
+        "risk": 0.9957590371069466,
+        "residual": 0.4957590371069466,
+        "accepted": false,
+        "solver_converged": false,
+        "error": "target is not bracketed inside the supplied margin limits",
+        "margin_bounds": [
+          0.0,
+          0.02
+        ],
+        "probability_tolerance": 1e-10,
+        "margin_xtol": 1e-12,
+        "iterations": 0,
+        "function_requests": 2,
+        "channel_evaluations": 2,
+        "normalization_reused": true,
+        "profile_identity": "5900dae61605a566ee1e0e1b6e1391338917d8b65feab32b97e31565c42f3acb",
+        "contact_quadratic_coefficient": 11.112779150537007,
+        "contact_asymptotic_inverse_sensitivity": -0.21211611314169768,
+        "seconds": 0.0003823449997071293,
+        "history": [
+          {
+            "margin": 0.0,
+            "risk": 1.0,
+            "residual": 0.5,
+            "unallocated_mass": 0.0,
+            "endpoint_tail_bound": 0.0
+          },
+          {
+            "margin": 0.02,
+            "risk": 0.9957590371069466,
+            "residual": 0.4957590371069466,
+            "unallocated_mass": 2.0816681711721685e-17,
+            "endpoint_tail_bound": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "root_budget",
+      "passed": true,
+      "receipt": {
+        "target": 0.37,
+        "margin": 0.9450216283694847,
+        "risk": 0.009190356202658151,
+        "residual": -0.3608096437973418,
+        "accepted": false,
+        "solver_converged": false,
+        "error": "root iteration budget exhausted",
+        "margin_bounds": [
+          0.0,
+          1.5
+        ],
+        "probability_tolerance": 1e-10,
+        "margin_xtol": 1e-12,
+        "iterations": 1,
+        "function_requests": 6,
+        "channel_evaluations": 3,
+        "normalization_reused": true,
+        "profile_identity": "5900dae61605a566ee1e0e1b6e1391338917d8b65feab32b97e31565c42f3acb",
+        "contact_quadratic_coefficient": 11.112779150537007,
+        "contact_asymptotic_inverse_sensitivity": -0.18896805275962145,
+        "seconds": 0.0007056260001263581,
+        "history": [
+          {
+            "margin": 0.0,
+            "risk": 1.0,
+            "residual": 0.63,
+            "unallocated_mass": 0.0,
+            "endpoint_tail_bound": 0.0
+          },
+          {
+            "margin": 1.5,
+            "risk": 2.2886639665595077e-05,
+            "residual": -0.3699771133603344,
+            "unallocated_mass": 0.0,
+            "endpoint_tail_bound": 0.0
+          },
+          {
+            "margin": 0.9450216283694847,
+            "risk": 0.009190356202658151,
+            "residual": -0.3608096437973418,
+            "unallocated_mass": 1.1102230246251565e-16,
+            "endpoint_tail_bound": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "target_zero",
+      "passed": true,
+      "error_type": "ValueError",
+      "error": "target must be strictly between zero and one"
+    },
+    {
+      "case": "target_one",
+      "passed": true,
+      "error_type": "ValueError",
+      "error": "target must be strictly between zero and one"
+    },
+    {
+      "case": "duplicate_feature_conflict",
+      "passed": true,
+      "receipt": {
+        "accepted": false,
+        "error": "shared edit and protection constraints are inconsistent at the declared tolerance",
+        "proposed_weights": [
+          0.29999999999999993,
+          0.09999999999999995,
+          0.0
+        ],
+        "delta": [
+          0.09999999999999992,
+          0.09999999999999995,
+          0.0
+        ],
+        "edited_margins": [
+          0.3999999999999999,
+          0.3999999999999999
+        ],
+        "edit_residual": [
+          0.09999999999999992,
+          -0.10000000000000009
+        ],
+        "protected_delta": [],
+        "protected_actual_change": [],
+        "maximum_edit_residual": 0.10000000000000009,
+        "maximum_protection_residual": 0.0,
+        "delta_norm": 0.14142135623730942,
+        "maximum_update_norm": null,
+        "rank": 1,
+        "rank_threshold": 1.3322676295501878e-15,
+        "rank_rtol": 6.661338147750939e-16,
+        "singular_values": [
+          2.0,
+          1.434936932798653e-17
+        ],
+        "svd_calls": 1,
+        "seconds": 0.00021040399951743893,
+        "interpretation": "Frozen-feature candidate; unchanged provided rows only, no adoption or global retention claim."
+      }
+    },
+    {
+      "case": "fully_protected",
+      "passed": true,
+      "receipt": {
+        "accepted": false,
+        "error": "shared edit and protection constraints are inconsistent at the declared tolerance",
+        "proposed_weights": [
+          0.26153846153846155,
+          0.061538461538461584,
+          0.030769230769230774
+        ],
+        "delta": [
+          0.06153846153846154,
+          0.061538461538461584,
+          0.030769230769230774
+        ],
+        "edited_margins": [
+          0.33846153846153854
+        ],
+        "edit_residual": [
+          -0.061538461538461486
+        ],
+        "protected_delta": [
+          0.06153846153846154,
+          0.061538461538461584,
+          0.030769230769230774
+        ],
+        "protected_actual_change": [
+          0.06153846153846154,
+          0.061538461538461584,
+          0.030769230769230774
+        ],
+        "maximum_edit_residual": 0.061538461538461486,
+        "maximum_protection_residual": 0.061538461538461584,
+        "delta_norm": 0.09230769230769234,
+        "maximum_update_norm": null,
+        "rank": 3,
+        "rank_threshold": 1.6011864169946882e-15,
+        "rank_rtol": 8.881784197001252e-16,
+        "singular_values": [
+          1.8027756377319943,
+          1.0,
+          1.0
+        ],
+        "svd_calls": 1,
+        "seconds": 0.00012060500012012199,
+        "interpretation": "Frozen-feature candidate; unchanged provided rows only, no adoption or global retention claim."
+      }
+    },
+    {
+      "case": "update_budget",
+      "passed": true,
+      "receipt": {
+        "accepted": false,
+        "error": "minimum-norm candidate exceeds the supplied update budget",
+        "proposed_weights": [
+          0.2888888888888889,
+          0.08888888888888889,
+          0.044444444444444446
+        ],
+        "delta": [
+          0.08888888888888889,
+          0.08888888888888889,
+          0.044444444444444446
+        ],
+        "edited_margins": [
+          0.4
+        ],
+        "edit_residual": [
+          0.0
+        ],
+        "protected_delta": [],
+        "protected_actual_change": [],
+        "maximum_edit_residual": 0.0,
+        "maximum_protection_residual": 0.0,
+        "delta_norm": 0.13333333333333333,
+        "maximum_update_norm": 0.001,
+        "rank": 1,
+        "rank_threshold": 9.992007221626409e-16,
+        "rank_rtol": 6.661338147750939e-16,
+        "singular_values": [
+          1.5
+        ],
+        "svd_calls": 1,
+        "seconds": 0.00014157399982650531,
+        "interpretation": "Frozen-feature candidate; unchanged provided rows only, no adoption or global retention claim."
+      }
+    },
+    {
+      "case": "zero_feature",
+      "passed": true,
+      "receipt": {
+        "accepted": false,
+        "error": "shared edit and protection constraints are inconsistent at the declared tolerance",
+        "proposed_weights": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edited_margins": [
+          0.0
+        ],
+        "edit_residual": [
+          -0.1
+        ],
+        "protected_delta": [],
+        "protected_actual_change": [],
+        "maximum_edit_residual": 0.1,
+        "maximum_protection_residual": 0.0,
+        "delta_norm": 0.0,
+        "maximum_update_norm": null,
+        "rank": 0,
+        "rank_threshold": 0.0,
+        "rank_rtol": 6.661338147750939e-16,
+        "singular_values": [
+          0.0
+        ],
+        "svd_calls": 1,
+        "seconds": 9.291799960919889e-05,
+        "interpretation": "Frozen-feature candidate; unchanged provided rows only, no adoption or global retention claim."
+      }
+    }
+  ],
+  "costs": {
+    "root_solves": 2,
+    "function_requests": 8,
+    "actual_channel_evaluations_inside_roots": 5,
+    "root_iterations": 1,
+    "root_seconds": 0.0010879709998334874,
+    "separate_coarse_validation_evaluations": 0,
+    "separate_reference_validation_evaluations": 0,
+    "svd_calls": 5,
+    "svd_seconds": 0.0009612609992473153
+  },
+  "passed": true,
+  "stage_seconds": 0.0022517110000990215
+}

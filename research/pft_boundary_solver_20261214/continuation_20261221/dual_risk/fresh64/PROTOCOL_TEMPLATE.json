@@ -1,0 +1,63 @@
+{
+  "schema": "pft.fresh64.sealed-candidates.v1",
+  "status": "TEMPLATE_NOT_EXECUTABLE",
+  "source_commit": null,
+  "scientific_gates_frozen": true,
+  "fresh64_used_for_fitting_or_selection": false,
+  "primary_candidate": "design951",
+  "candidates": [
+    {
+      "id": "design951",
+      "update_key": "design951_update"
+    },
+    {
+      "id": "lp",
+      "update_key": "lp_update"
+    },
+    {
+      "id": "kappa10",
+      "update_key": "kappa10_update"
+    }
+  ],
+  "source_files": {
+    "run_actual.py": "ad16dca141d5c22c1bacc6775585a27e3f5ac9aac5033c5b212140faac1e9a6f",
+    "admission.py": "771c5521626778b8e7e70e6d9e671fe5271d233810fbd7279406e5d7c7185916",
+    "evidence.py": "fd763c9b1579130461dd55d111d02ef28b9485eb58710b7877a611a16116950d",
+    "runtime.py": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618",
+    "FRESH64_DATA_PROTOCOL.json": "d8a585f9d4213bb8b02d8e0f4959bb5950ba44ff4cd63966bd79696e1d1e0f70",
+    "RUNTIME_PROFILE.json": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76"
+  },
+  "parent_state_sha256": "ebb22308c7b862665b14e718abd8c2e8d5552a48fbd00ce421dd05ea0aa19f51",
+  "data_files": {
+    "old_inputs": {
+      "path": "data/OLD_INPUTS.npz",
+      "sha256": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6"
+    },
+    "old_transfer": {
+      "path": "data/OLD_TRANSFER_INPUTS.npz",
+      "sha256": "ee771a1f32ab704fb602ecfa56ab6ee4acf466dafe1ea688405f6d8fd66b2834"
+    },
+    "exposed_cache": {
+      "path": "data/EXPOSED_CACHE.npz",
+      "sha256": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01"
+    },
+    "corpus_prefix": {
+      "path": "data/tinyshakespeare_prefix.txt",
+      "sha256": "6ecb14ae69476c437037abfd1a16b348e2ff0dc994c04a08a5f9970a4492034f"
+    },
+    "candidate_archive": {
+      "path": "data/CANDIDATES.npz",
+      "sha256": "4e7200a1e4deb65baabfaf6dd53c91608c03a380034257483f2619fc246da5da"
+    }
+  },
+  "scientific_gates": {
+    "rho": 0.95,
+    "protection_max_logit_drift": 1e-05,
+    "protection_max_abs_nll_change": 2e-05,
+    "protection_top1_changes_max": 0,
+    "exposed96_mean_nll_increase_max": 0.01,
+    "fresh64_mean_nll_increase_max": 0.01,
+    "effective_risk96_max": 2.5e-05,
+    "actual_risk96_max": 2.5e-05
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "pft.dense-population-0bf8.actual-execution.v1",
+  "source_commit": "1add7c9f9c059ba27610d3ecba11fd5bc301039a",
+  "manifest_sha256": "dbf3e928ec913b2a701e2bf8da477c231c0fc32cae3a35d1bd46dda5a450e641",
+  "source_readback": {
+    "commit": "1add7c9f9c059ba27610d3ecba11fd5bc301039a",
+    "checks": [
+      {
+        "file": "run.py",
+        "exact_utf8_match": true,
+        "blob_sha": "5de274b5cfd4abf0be45e12bf6e70aa6761e7642"
+      },
+      {
+        "file": "PROTOCOL.json",
+        "exact_utf8_match": true,
+        "blob_sha": "4d6345e240811f2960d64c26058643788106ea73"
+      },
+      {
+        "file": "DESIGN_ZH.md",
+        "exact_utf8_match": true,
+        "blob_sha": "d4400e8f1e70fbb98d99ba097c09cb3de17bd772"
+      },
+      {
+        "file": "INDEPENDENT_SOURCE_REVIEW_ZH.md",
+        "exact_utf8_match": true,
+        "blob_sha": "83ad5371b32542556721584b597a160fccedc107"
+      },
+      {
+        "file": "INDEPENDENT_SAVED_HIDDEN_METHOD_ZH.md",
+        "exact_utf8_match": true,
+        "blob_sha": "012839d058fe18b26db229b09907db376f359e9d"
+      },
+      {
+        "file": "MANIFEST.json",
+        "exact_utf8_match": true,
+        "blob_sha": "b80531005ba6320003939ec4ec31f2fb09b605ef"
+      },
+      {
+        "file": "REGISTRATION.json",
+        "exact_utf8_match": true,
+        "blob_sha": "e1c8b7b2127e76239e3116bf8653460bc6aba482"
+      }
+    ],
+    "all_exact": true,
+    "manifest_sha256": "dbf3e928ec913b2a701e2bf8da477c231c0fc32cae3a35d1bd46dda5a450e641"
+  },
+  "job_id": "1a29b53192e-d253-6f3a",
+  "idempotency_key": "pft-0bf8-dense-G18-iid5391-once-v1",
+  "request_digest": "8102a888b7ee9f7fe19dd0447f202b7075d3c7ca10a9353bc85b7d6e94fec5f0",
+  "host_alias": "rog",
+  "backend": "systemd",
+  "requested_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 600
+  },
+  "observed_systemd_properties": {
+    "query_job": "1a29b5356ab-d253-6f44",
+    "ActiveState": "active",
+    "CPUQuotaPerSecUSec": "2s",
+    "CPUQuotaPeriodUSec": "infinity",
+    "MemoryMax": 2147483648,
+    "Nice": 15,
+    "observation_kind": "Read-only systemctl user-unit properties while model job was active; quota-period infinity is systemd's default-period property, not unlimited CPU quota."
+  },
+  "authoritative_terminal": {
+    "at_unix_ms": 1797902293010,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29b53192e-d253-6f3a",
+    "launch_nonce": "ab12ef95dadfa0d562116362aff32a43",
+    "log_bytes": {
+      "stderr": {
+        "seen": 50,
+        "stored": 50
+      },
+      "stdout": {
+        "seen": 2223,
+        "stored": 2223
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "completion": {
+    "completed": true,
+    "completed_draws": 5391,
+    "support_hits": 0,
+    "gate_passed": true,
+    "finalization_errors": []
+  },
+  "public_small_artifacts": [
+    {
+      "name": "RESULTS.json",
+      "bytes": 17573,
+      "sha256": "714891fb8349ce22df8d8cdf1bfdf92dd6cdeaf02f9e9393730ee8433d5956d6"
+    },
+    {
+      "name": "COMPLETION.json",
+      "bytes": 358,
+      "sha256": "6a13ac3f1215b00d940ac5af7b5c4da92e9e865926b38a6c1a487c4a16eb1fa9"
+    },
+    {
+      "name": "SAMPLES.json",
+      "bytes": 63736,
+      "sha256": "ec388ed911b6c380bcbfba6f6926c342da7d81991ed1c237cd53277a6c2fb0e0"
+    }
+  ],
+  "logs": {
+    "stdout": {
+      "bytes": 2223,
+      "eof": true,
+      "complete": true,
+      "retained": "STDOUT.txt"
+    },
+    "stderr": {
+      "bytes": 50,
+      "eof": true,
+      "complete": true,
+      "retained": "STDERR.txt",
+      "interpretation": "Torch deprecation warning only; authoritative exit code 0."
+    }
+  },
+  "sample_lists": 1,
+  "model_retries": 0,
+  "additional_draws": 0,
+  "candidate_refits": 0,
+  "raw_array_location": "Original ROG study, theory/dense_population_0bf8_v1/run_v1; exact filenames and SHA256 in RESULTS.json artifacts.",
+  "raw_arrays_uploaded_to_git": false,
+  "acceptance_basis": "Successful authoritative terminal, complete artifact identities, completed registered run, all runtime checks and zero hits. Independent saved-array verification is a separate result.",
+  "statistical_scope": "Frozen finite Shakespeare token-position distribution; conditional arithmetic and IID assumptions.",
+  "whole_project_simultaneous_confidence": false
+}

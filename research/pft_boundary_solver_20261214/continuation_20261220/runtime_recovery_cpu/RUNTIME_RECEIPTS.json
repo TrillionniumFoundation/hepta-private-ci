@@ -1,0 +1,233 @@
+{
+  "schema": "pft.cpu-setup-attempt-observations.v1",
+  "host": "rog",
+  "original": {
+    "job_id": "1a2967504ee-d253-1cd1",
+    "state": "failed",
+    "exit_code": 1,
+    "cancelled": false,
+    "timed_out": false,
+    "output_complete": true,
+    "output_durable": true,
+    "automatic_retry": false,
+    "at_unix_ms": 1797821134349,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2994,
+        "stored": 2994
+      }
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    }
+  },
+  "single_stream_continuation": {
+    "job_id": "1a2967f2146-d253-1d6b",
+    "state": "cancelled",
+    "exit_code": -15,
+    "cancelled": true,
+    "timed_out": false,
+    "output_complete": true,
+    "output_durable": true,
+    "automatic_retry": false,
+    "at_unix_ms": 1797821409410,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 204,
+        "stored": 204
+      }
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    }
+  },
+  "network_probe": [
+    {
+      "host": "download.pytorch.org",
+      "status": 206,
+      "content_length": "1048576",
+      "content_range": "bytes 0-1048575/188943803",
+      "bytes_read": 1048576,
+      "wall_seconds": 7.801878097001463
+    },
+    {
+      "host": "download-r2.pytorch.org",
+      "status": 206,
+      "content_length": "1048576",
+      "content_range": "bytes 0-1048575/188943803",
+      "bytes_read": 1048576,
+      "wall_seconds": 15.544384295120835
+    }
+  ],
+  "official_wheel_index": {
+    "index": "https://download.pytorch.org/whl/cpu/torch/",
+    "wheel_url": "https://download-r2.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d",
+    "attributes": {
+      "href": "https://download-r2.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d",
+      "data-dist-info-metadata": "sha256=d6031f9f56089c835e78a75875c1be87a34bcfdf5a79ef9f069084ed9244a5d4",
+      "data-core-metadata": "sha256=d6031f9f56089c835e78a75875c1be87a34bcfdf5a79ef9f069084ed9244a5d4",
+      "data-upload-time": "2026-01-23T15:10:27Z"
+    }
+  },
+  "parallel_continuation_job": "1a296830753-d253-1dcd",
+  "model_loads_during_setup": 0,
+  "scientific_runs_during_setup": 0,
+  "record_scope": "External runtime readbacks. Original failed and cancelled attempts remain separate. Successful setup consumed only its own eight range parts. The separately completed alternate last range was unused. Setup and readiness perform zero model loads, forwards or scientific cases.",
+  "parallel_continuation": {
+    "job_id": "1a296830753-d253-1dcd",
+    "state": "succeeded",
+    "exit_code": 0,
+    "cancelled": false,
+    "timed_out": false,
+    "output_complete": true,
+    "output_durable": true,
+    "automatic_retry": false,
+    "at_unix_ms": 1797821796376,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3307,
+        "stored": 3307
+      }
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    }
+  },
+  "independent_readiness": {
+    "job_id": "1a29688fafc-d253-1e66",
+    "state": "succeeded",
+    "exit_code": 0,
+    "cancelled": false,
+    "timed_out": false,
+    "output_complete": true,
+    "output_durable": true,
+    "automatic_retry": false,
+    "at_unix_ms": 1797821892870,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 341,
+        "stored": 341
+      }
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    }
+  },
+  "unused_alternate_download": {
+    "job_id": "1a296871794-d253-1e3b",
+    "state": "succeeded",
+    "exit_code": 0,
+    "cancelled": false,
+    "timed_out": false,
+    "output_complete": true,
+    "output_durable": true,
+    "automatic_retry": false,
+    "at_unix_ms": 1797821818684,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1174,
+        "stored": 1174
+      }
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "result": {
+      "schema": "pft.official-wheel-alternate-range.v1",
+      "complete": true,
+      "scope": "Bounded setup download only; no import/model/scientific execution",
+      "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "total": 188943803,
+      "start": 165325832,
+      "end": 188943802,
+      "parts": [
+        {
+          "i": 0,
+          "start": 165325832,
+          "end": 171230324,
+          "bytes": 5904493,
+          "sha256": "2d456fe73d2438a097b43d8a84f15f4a1b801017114c0486b89054fe50d79f00",
+          "wall_seconds": 20.34305038792081
+        },
+        {
+          "i": 1,
+          "start": 171230325,
+          "end": 177134817,
+          "bytes": 5904493,
+          "sha256": "29b1db16357deb0061d7f3f7d9f15006530d37b5cbcec7459931dcfb9f844475",
+          "wall_seconds": 17.253499989863485
+        },
+        {
+          "i": 2,
+          "start": 177134818,
+          "end": 183039310,
+          "bytes": 5904493,
+          "sha256": "336ec646bb508524023f10a8f2121d468900c6abb1773ef05a6b8a89315b009b",
+          "wall_seconds": 8.460216518957168
+        },
+        {
+          "i": 3,
+          "start": 183039311,
+          "end": 188943802,
+          "bytes": 5904492,
+          "sha256": "f1316022be9684b82ad6436ad36b1d83273da4adcc9ac9f2c1755e24e4b984d0",
+          "wall_seconds": 52.30321480706334
+        }
+      ],
+      "bytes": 23617971,
+      "sha256": "f6b555eb58c61408a47a9c5997184b274b4d57e934f82af83150c347c970faea",
+      "wall_seconds": 52.323278655065224
+    },
+    "used_by_successful_setup": false
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.pft13.archive_input_audit.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reference_commit": "6b6cb63eeefb81cce3a7f1e1be4f62664fca62d3",
+  "pft13_ledger_blob": "de781cc6c57a7059019f5d690f44df10ea05e0bd",
+  "pft13_status": "not_established_existing_negative_results",
+  "pft13_required": "A new frozen model/data intervention with same-information strong baselines and retained downstream failures.",
+  "original_sources": {
+    "protocol": "f4cd87ce9de42e5b79097aa93f4d0070bacf9dfe",
+    "task": "88b3475d9d06ac9f17ef37fd2d6fab2b0e3b0741",
+    "live_worker": "5dfc5fb27797e99ba8cc0a071b7e9d584c73305b",
+    "r1_results_report": "e230cc50eba79cf3c317f62ef9f1d77c07edb09f",
+    "r1_raw_result": "5c5d9fde1f33f330c3020c54aa74a305db4f50b5",
+    "static_protocol": "7849dbff4310e1c0c358d1b445a9c70cb0929831",
+    "static_live_worker": "6634da4861e6b6042fba294a5e01f67cf4bfe140",
+    "static_numerical_solvers": "99b588c4c4af2dafe3ee10133c6b6a9ba4d5e998"
+  },
+  "original_model": {
+    "name": "EleutherAI/pythia-70m",
+    "parameters_reported_in_original_receipt": 70426624,
+    "required_file_sha256": {
+      "model.safetensors": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+      "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+      "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+    },
+    "original_profile": "FP32, eager attention, TF32 disabled, frozen backbone, untied bias-free output head"
+  },
+  "data_audit": {
+    "original_raw_prompts_and_targets_found": true,
+    "known_artificial_key_code_associations": 16,
+    "training_templates": 4,
+    "training_prompts": 64,
+    "training_prefixes_with_eos": 244,
+    "calibration_templates": 2,
+    "calibration_prompts": 32,
+    "original_heldout_templates": 4,
+    "original_heldout_prompts": 64,
+    "historical_regression_templates": 3,
+    "negative_prompts": {
+      "train": 24,
+      "calibration": 64,
+      "test": 128
+    },
+    "artificial_panel_scope": "Known artificial associations under new wording, not natural-task generalization or unseen factual knowledge.",
+    "heldout_model_performance_read_from_archive_only": true,
+    "new_model_forward_executed_by_this_audit": false
+  },
+  "cache_npz": {
+    "fresh_training.npz": {
+      "git_blob": "6cf07a862f17d63f13399cd70a1c932f39ca7cb5",
+      "bytes": 862163,
+      "sha256": "7d4ea6b231b9a4e231609d6de5c98d31232913ea186f2c5d6d2860f729968b82",
+      "use": "archived training observations; never count as a new forward"
+    },
+    "fresh_negative.npz": {
+      "git_blob": "4d6029b7bf535198c6a271177fef81d2e0951823",
+      "bytes": 236519,
+      "use": "archived negative first-state observations, not raw full trajectories"
+    }
+  },
+  "reusable_implementation": {
+    "actual_weight_installation": "HeadInstallation writes only candidate FP32 rows, reads back exact uint32 words, restores parent in finally, hashes full restored head",
+    "numerical_baseline": "independent per-column CG, true residual <=1e-8, 4096 iteration cap; direct and CG share the same quadratic",
+    "fit_information": "training only; calibration eligibility before selection; held-out generation follows saved selection hash",
+    "warning": "CG controls numerical solver quality, not a conventional supervised-learning baseline; add a same-information head cross-entropy baseline for a new model-quality comparison."
+  },
+  "resource_finding_from_hia_not_independently_read_here": {
+    "existing_model": "A different Pythia-14M safetensors cache was found; do not label it as the pinned 70M run.",
+    "natural_dataset_cache_names": [
+      "SST-2",
+      "WikiText-2-raw-v1"
+    ],
+    "pending": [
+      "exact new model/config/tokenizer pins",
+      "raw dataset cache hashes/schema",
+      "usable data reader and standard inference environment"
+    ],
+    "cloud_priority": "Colab readiness reported AUTH_KEYRING_LOCKED; existing Kaggle identities remain unknown/HTTP_ERROR without resubmission."
+  }
+}

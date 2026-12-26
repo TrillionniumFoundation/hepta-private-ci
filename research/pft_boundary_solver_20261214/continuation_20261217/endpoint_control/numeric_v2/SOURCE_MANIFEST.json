@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.pft.endpoint-controls-stable-numerics-source.v2",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "sources": [
+    {
+      "path": "endpoint_controls.py",
+      "git_blob": "8669f5b9621fe04aa09bbbd0657a95bd60c7f662"
+    },
+    {
+      "path": "shared_affine/shared_affine_moments.py",
+      "git_blob": "0d1188487265343117aa7db81867276bd1c68f4c"
+    },
+    {
+      "path": "test_stable_endpoint_boundaries.py",
+      "git_blob": "f718a849c7ff377aa7a3c1e5213917958d952f7d"
+    },
+    {
+      "path": "qualify_stable_endpoint_v2.py",
+      "git_blob": "1aaa3a954ad85f219cd9b81f4545517d32152ddb"
+    },
+    {
+      "path": "test_endpoint_controls.py",
+      "git_blob": "f375ed08462d9a308786eaa2a86659e64692ca2e"
+    },
+    {
+      "path": "test_shared_affine.py",
+      "git_blob": "4abe02f3cc33ede859d41e97359a2221ea59709d"
+    },
+    {
+      "path": "shared_affine/test_shared_affine_moments.py",
+      "git_blob": "3ba42ced2a7adcb3d9dfe29853c95bf6d9731df5"
+    }
+  ],
+  "original_source": "4190cd952b43ef20fd1cf0bbfbb5f75ee1b8a070",
+  "original_moments_source": "9465b421533286a9525fcaedab579e2b590cd913",
+  "retained_v1_receipts": [
+    "dcc909bbbbea98bac67becc1809bbb9a5313924d",
+    "e483abcd92c26eea1cf124001c4c431570974cdf"
+  ],
+  "retained_observed_v1_failures": "91c376126a93f1cb31fba61fd792050e9e3a2d37",
+  "previous_unexecuted_candidate": "eeee1a7a9c5af4cf19a34ff0483b6b7cef4a7e45",
+  "source_hash_scope": "Each Git blob SHA-1 is checked before tests; every participating source also receives SHA-256 before and after execution.",
+  "command": "/opt/homebrew/bin/python3 qualify_stable_endpoint_v2.py --output qualification_v2_run1",
+  "expected_original_tests": 23,
+  "expected_new_boundary_tests": 16,
+  "scope": "Independent v2 directory. Original tests are byte-identical. No v1 artifact is overwritten. New source has not been executed at freeze."
+}
