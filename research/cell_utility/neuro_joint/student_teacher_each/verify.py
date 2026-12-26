@@ -115,7 +115,7 @@ def run(raw,packet):
         for side in (75,95):
             now=c.tick()
             data[side]=solve(side,889,score,laws,fn)
-            clocks[side]=c.clock(now)
+            clocks[str(side)]=c.clock(now)
             print(side,data[side],file=sys.stderr,flush=True)
     for h in range(2166,2169):
         check(data[75]["upper"][h]*1024<=U and data[95]["upper"][h]*20<=U)
