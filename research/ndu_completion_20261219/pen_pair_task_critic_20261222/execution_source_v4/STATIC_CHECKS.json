@@ -566,3 +566,314 @@
     {
       "name": "eight_same_wire_names",
       "passed": true
+    },
+    {
+      "name": "bounded_metadata_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "source_full_read_delta",
+      "passed": true
+    },
+    {
+      "name": "exact_forward:EXECUTION_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse:EXECUTION_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "exact_forward:SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse:SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "exact_forward:MATERIALIZATION_MAP.json",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse:MATERIALIZATION_MAP.json",
+      "passed": true
+    },
+    {
+      "name": "exact_forward:AUTH_build.template.json",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse:AUTH_build.template.json",
+      "passed": true
+    },
+    {
+      "name": "exact_forward:AUTH_science.template.json",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse:AUTH_science.template.json",
+      "passed": true
+    },
+    {
+      "name": "exact_forward:REQUESTS.template.json",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse:REQUESTS.template.json",
+      "passed": true
+    },
+    {
+      "name": "exact_forward:IO_CONTRACT_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse:IO_CONTRACT_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "exact_forward:BUDGET_DELTA.json",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse:BUDGET_DELTA.json",
+      "passed": true
+    },
+    {
+      "name": "exact_forward:ARTIFACT_INTERFACE.json",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse:ARTIFACT_INTERFACE.json",
+      "passed": true
+    }
+  ],
+  "source_delta": {
+    "patch": {
+      "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/CARGO_LINKS_AND_PATHS.patch",
+      "blob_sha": "9ea790f3ceb245a34e97e410595a65e08be9aaad",
+      "bytes": 13697,
+      "sha256": "26cec67e66fa2d4c00c1612155b2e154830a3acae0e72154fcd7170278e4d4e2",
+      "lines": 213,
+      "full_readback": true
+    },
+    "hunks": 10,
+    "added": 116,
+    "removed": 16,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "metadata_delta": {
+    "scope": "Nine directly consumed/support metadata files; this STATIC_CHECKS file itself is excluded to avoid self-reference. The final metadata patch includes its exact replacement.",
+    "files": [
+      {
+        "path": "EXECUTION_PLAN.json",
+        "hunks": 9,
+        "added": 192,
+        "removed": 14
+      },
+      {
+        "path": "SOURCE_FREEZE.json",
+        "hunks": 3,
+        "added": 7,
+        "removed": 7
+      },
+      {
+        "path": "MATERIALIZATION_MAP.json",
+        "hunks": 28,
+        "added": 46,
+        "removed": 46
+      },
+      {
+        "path": "AUTH_build.template.json",
+        "hunks": 1,
+        "added": 3,
+        "removed": 3
+      },
+      {
+        "path": "AUTH_science.template.json",
+        "hunks": 3,
+        "added": 7,
+        "removed": 7
+      },
+      {
+        "path": "REQUESTS.template.json",
+        "hunks": 7,
+        "added": 16,
+        "removed": 16
+      },
+      {
+        "path": "IO_CONTRACT_ZH.md",
+        "hunks": 3,
+        "added": 18,
+        "removed": 4
+      },
+      {
+        "path": "BUDGET_DELTA.json",
+        "hunks": 1,
+        "added": 48,
+        "removed": 0
+      },
+      {
+        "path": "ARTIFACT_INTERFACE.json",
+        "hunks": 3,
+        "added": 27,
+        "removed": 12
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "native_source_map": {
+    "files": 32,
+    "bytes": 2493967,
+    "unchanged_native": 27,
+    "changed_native": [
+      "pen_pair_build.py",
+      "run_pen_pair.py",
+      "pen_pair_transport.py",
+      "EXECUTION_PLAN.json",
+      "SOURCE_FREEZE.json"
+    ],
+    "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v3"
+  },
+  "compile_link_boundary_review": [
+    {
+      "case": "regular_nlink1",
+      "expected": "Original single=True; no scan; full before/after and copy gates remain."
+    },
+    {
+      "case": "regular_nlink2_known_pair",
+      "expected": "Only after bounded direct deps discovery of exact two names and all stamps equal may single=False run."
+    },
+    {
+      "case": "more_than_two",
+      "expected": "Reject before full artifact read."
+    },
+    {
+      "case": "nlink2_missing_second_name",
+      "expected": "Complete bounded scan then reject; no full artifact read or copy."
+    },
+    {
+      "case": "candidate_outside_fixed_main_or_direct_deps",
+      "expected": "Reject before full artifact read."
+    },
+    {
+      "case": "symlink_or_different_inode_metadata",
+      "expected": "The selected ordinary-file, canonical checks or complete pair equality reject."
+    },
+    {
+      "case": "entry_4097",
+      "expected": "Count the returned overflow and reject before its lstat/read; no scan continuation."
+    },
+    {
+      "case": "after_changed_pair_or_metadata",
+      "expected": "Same exact first names/stamp gate rejects before final full read."
+    },
+    {
+      "case": "after_changed_content_only",
+      "expected": "Original full-file SHA/bytes and final metadata gate rejects."
+    },
+    {
+      "case": "retained_copy_aliases_original_or_has_second_link",
+      "expected": "Original materialize/readback and independent inode/nlink1/0755 gates reject."
+    }
+  ],
+  "boundary_cases_status": "Declarative source/path review only, not newly executed qualifications or filesystem experiments.",
+  "old_failure_scope": {
+    "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+    "evidence": [
+      {
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/ROOT_REVIEW.json",
+        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+        "blob_sha": "6a9855de7019fa9a49ebe688128e136fffaf0bc0",
+        "bytes": 3634,
+        "sha256": "8d55a2a9d41d5e8315d2a5f6e00aaba001973d1052c1a07d3876b169c2feeb99",
+        "read_full": true
+      },
+      {
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/MANIFEST.json",
+        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+        "blob_sha": "f4f9f00fe5a19ef7b395ef561dcda057c88def78",
+        "bytes": 782,
+        "sha256": "91409a4ad9e45cda8e055610215a7f278e7b251147cf0c4a3d93cb2a79bcf173",
+        "read_full": true
+      },
+      {
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/compile_pair_binary.stdout.bin",
+        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+        "blob_sha": "c33ce42be40d574c2d9e93eae5384edba2798de8",
+        "bytes": 32012,
+        "sha256": "6c8a9486ac10def3958a89f18335257dc59904a8d6e034db593c6678f3eeebb2",
+        "read_full": true
+      }
+    ],
+    "H": {
+      "job_id": "1a2b14d6f3c-d253-2d85f",
+      "request_digest": "49a36eb824d1c258c42fec1bfa1042941f66d8bab179b6baccfa9339563889de",
+      "status": {
+        "at_unix_ms": 1798270994759,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2b14d6f3c-d253-2d85f",
+        "launch_nonce": "66ef7784ad4e0d014aa502fafe764471",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 21620,
+            "stored": 21620
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout_bytes": 21620,
+      "stderr_bytes": 0,
+      "double_EOF": true
+    },
+    "scope": "Full Root review, original manifest and complete 32012-byte Cargo stdout read here. Root accepted complete RESULT; this revision did not reread it.",
+    "original_inference_attempt": {
+      "source_pin": null,
+      "source_metadata": null,
+      "first_error": "ordinary_file_link_contract"
+    },
+    "nlink_two_fact": "The complete post-run file_info is a distinct later observation, not a value saved by the failed retention attempt.",
+    "second_alias": "Original compiler-artifact.filenames lists only the main executable. No historical second name is claimed."
+  },
+  "preserved_parent_static": {
+    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/STATIC_CHECKS.json",
+    "blob_sha": "8307bcbba2da66353fa83800504e59f8352daf5a",
+    "bytes": 18528,
+    "sha256": "5402effd268588ef16936d9f7f5f6af28a45745024a73f84af9f5dafb4785c97",
+    "lines": 721,
+    "full_readback": true
+  },
+  "coverage": "Three changed runtime Python source strings and directly consumed metadata. Original math, full 183-file parent workspace semantics and new live target are not re-executed or claimed newly reviewed.",
+  "current_execution_scope": "Root alone materializes/approves/dispatches. No new installer in this package.",
+  "new_actual": {
+    "build": null,
+    "science": null,
+    "data_replay": false
+  }
+}
