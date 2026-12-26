@@ -2,7 +2,10 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-learning-artifacts",
-    compile_data = glob(["tests/fixtures/hcsn_v2/*.vector"]),
+    compile_data = glob([
+        "tests/fixtures/hcsn_v2/*.vector",
+        "tests/fixtures/hcsn_v3/*.vector",
+    ]),
     crate_name = "codex_hepta_learning_artifacts",
     deps_extra = ["@crates//:pretty_assertions"],
     unit_test_deps_extra = ["@crates//:tempfile"],
