@@ -80,3 +80,24 @@ python3 -B -m unittest test_main14
 - [Hepta 按位原生推理](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f6b4ed36b600005ab13833cd2e042295cd649cbd/research/cell_utility/circuit_transfer/PLANES.md)在 64 条满批报告相对宿主遍历快 2.17 至 2.33 倍。单条图访问与小域预展开另有优势。本文[重选](RESELECT_HIA.md)的对照是同算法 C++，比较对象和负载不同。
 - [Chain 的 330 个混合界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4fb37fd2d48fd0f74c88ba0509f91142e5f2a7b3/qualification/trajectory-useful-learning/circuit_transfer/RISK.md)显示相对全查在原构成获益约 0.146 的学生，在某种构成下可损失约 0.1807。
 - [Chain 432 个分支头的后续清单](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/545fcd8d03cd06427c07953c6264bea97d0ed084/qualification/trajectory-useful-learning/public_fit_next.md)涉及 305,100 个不同路径与对象组合，相关研究所需 60 个位置中独立容量乐观上限仍为 31。这个门槛属于该研究。
+
+## 14:22 UTC 的主线与相邻研究分支
+
+[三个新提交](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/f36123c1ea558187fd893dab88b332d9dec0e718...9401953172233b11358783d826fc36e927664786)共增 34 个文件、193,976 字节，总数增至 20,402。无原文件覆盖或删除。Chain 主线仍为 660e56dd。[对象清单](main_files15.json) · [重跑与独立检查](main15.py) · [复算结果](main15_results.json)。主线还附带 threadpoolctl 依赖准备说明，不能用来证明训练已运行。
+
+两次在临时目录从固定源码重跑以下两种人工检验，保留其资源上限。每次剔除处理器时间、经过时间、驻留内存后与上游结果逐项相等。未接触真实模型、候选选择或未来留出世界。
+
+- [配对有限样本界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9401953172233b11358783d826fc36e927664786/research/wsp_continuation_20261226_e044/root_theory/PAIRED_NDU_FINITE_SAMPLE.zh.md)核对 151 个分布、729 项矩阵和 256 项方差例子。目标中有条件尾部风险时，离散网格的最大值仍有误差，例子中紧界为 19/80。需要固定完整条件分布和独立世界。不能直接套用到相关的示范位置。
+- [自适应 eta 上界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9401953172233b11358783d826fc36e927664786/research/wsp_continuation_20261226_e044/root_theory/ADAPTIVE_ETA_GLOBAL_BOUND.zh.md)核对 70 种策略分布、192 组包络和 15,552 处不等式。策略之间取上确界后未必保持凹性。每个输入若只约束一项策略，不能推及整个模型族。
+
+[固定表示的两根节点反例](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9401953172233b11358783d826fc36e927664786/research/wsp_continuation_20261226_e044/literature/fixed_representation_bound/RESULT_REPORT.zh.md)另外逐项复算四组原始、对偶可行值。未读取原始 E6 权重。两等质量节点的最优动作相反。若必须共享一个动作，最优 J=49/100。能区别时为 31/25。把占用约束共同上界放宽为 M∈[1/2,1]，正确动作占用之和不大于 M(z₀+z₁)=M。取两动作比例均为 1/2，每个节点给正确动作 M/2、另一动作 (1−M)/2 达界。最大化完整损失支持的固定阈值函数得
+
+    J_relax(M) = M − 1/100 + max(0,(20M−19)/4)
+
+程序核对 51 个 M 值和每个 M 下 65 个阈值。这个上界针对人工例子，没有给 E6 的完整状态收益定值。由此可见，过松的占用上限会抹掉表示所致损失。在[对话调用时机](DIALOGUE.md)中直接按可见信息分组测算了另一类静态上界。
+
+相邻研究分支还有三条与验收相关的更新，以下引用各自记录。Hepta 的[更正回放](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/896c120c574565879a51598fb962579d069fcf13/research/cell_utility/circuit_transfer/VERIFIED.md)排除三份相互冲突配置，两个迁入方向相对训练端最强对照改善 11 和 50 项。但一侧不及同入度随机重连，另一侧额外调用 4,180 次。Chain 的[增量计价](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/ca2761b9216e7c6678a4ef3fa7bae55d817a05d4/qualification/trajectory-useful-learning/circuit_transfer/SUFFIX_PRICES.md)区分八个任务组的正确、改选与额外输出代价。[432 头复查](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0e23d9bb0046e3e12fc2da27100dc589154eee95/qualification/trajectory-useful-learning/public_fit_next.md)统计 305,144 个路径和对象组合，独立位置容量仍至多 31/60。
+
+~~~sh
+python3 -B main15.py "$HEPTA_94019531" | cmp - main15_results.json
+~~~
