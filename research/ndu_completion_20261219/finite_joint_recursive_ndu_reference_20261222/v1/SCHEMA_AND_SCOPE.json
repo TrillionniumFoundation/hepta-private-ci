@@ -1,0 +1,11 @@
+{
+  "schema": "hepta.joint-exact-reference.contract.v1",
+  "role": "Pure finite mathematical reference; no PEN/UJI/model/runtime execution",
+  "module": {
+    "function": "jointExactReference",
+    "input_schema": "hepta.joint-exact-reference.input.v1",
+    "result_schema": "hepta.joint-exact-reference.result.v1"
+  },
+  "representation": {
+    "integer": "Signed base-10 strings; rational numerator/positive denominator strings; BigInt arithmetic",
+    "rational_policy": "Normalize with gcd; check each arithmetic intermediate against 128 bits before reduction; overflow rejects",
