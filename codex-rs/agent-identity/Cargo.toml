@@ -20,12 +20,12 @@ codex-protocol = { workspace = true }
 crypto_box = { workspace = true }
 ed25519-dalek = { workspace = true }
 http = { workspace = true }
-jiff = { workspace = true }
 jsonwebtoken = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
+time = { workspace = true, features = ["formatting", "macros", "wasm-bindgen"] }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }

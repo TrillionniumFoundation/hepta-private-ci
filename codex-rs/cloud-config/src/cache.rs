@@ -7,7 +7,7 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64_STANDARD;
 use codex_config::AbsolutePathBuf;
 use codex_config::CloudConfigBundle;
-use codex_utils_time::Timestamp;
+use codex_utils_time::CanonicalUtcTimestamp;
 use hmac::Hmac;
 use hmac::Mac;
 use serde::Deserialize;
@@ -15,7 +15,11 @@ use serde::Serialize;
 use sha2::Sha256;
 use std::path::Path;
 use std::time::Duration;
+use std::time::SystemTime;
+use std::time::SystemTimeError;
+use std::time::UNIX_EPOCH;
 use thiserror::Error;
+use time::OffsetDateTime;
 use tokio::fs;
 
 const CLOUD_CONFIG_BUNDLE_CACHE_VERSION: u32 = 1;
@@ -97,7 +101,12 @@ impl CloudConfigBundleCache {
             return Err(CacheLoadStatus::CacheIdentityMismatch);
         }
 
-        if cache_file.signed_payload.expires_at <= Timestamp::now() {
+        if !cache_file
+            .signed_payload
+            .expires_at
+            .compare_to_instant(cache_now_utc(SystemTime::now().duration_since(UNIX_EPOCH)))
+            .is_gt()
+        {
             return Err(CacheLoadStatus::CacheExpired);
         }
 
@@ -129,14 +138,19 @@ impl CloudConfigBundleCache {
         account_id: Option<String>,
         bundle: CloudConfigBundle,
     ) -> Result<(), CloudConfigBundleCacheError> {
-        let now = Timestamp::now();
+        let now = cache_now_utc(SystemTime::now().duration_since(UNIX_EPOCH));
         let expires_at = now
-            .expires_after(CLOUD_CONFIG_BUNDLE_CACHE_TTL)
+            .checked_add(
+                time::Duration::try_from(CLOUD_CONFIG_BUNDLE_CACHE_TTL)
+                    .map_err(|_| CloudConfigBundleCacheError)?,
+            )
             .ok_or(CloudConfigBundleCacheError)?;
         let signed_payload = CloudConfigBundleCacheSignedPayload {
             version: CLOUD_CONFIG_BUNDLE_CACHE_VERSION,
-            cached_at: now,
-            expires_at,
+            cached_at: CanonicalUtcTimestamp::from_instant(now)
+                .map_err(|_| CloudConfigBundleCacheError)?,
+            expires_at: CanonicalUtcTimestamp::from_instant(expires_at)
+                .map_err(|_| CloudConfigBundleCacheError)?,
             chatgpt_user_id,
             account_id,
             bundle,
@@ -159,6 +173,19 @@ impl CloudConfigBundleCache {
             .await
             .map_err(|_| CloudConfigBundleCacheError)?;
         Ok(())
+    }
+}
+
+// Keep system-clock failures distinct from valid historical timestamps parsed from
+// disk. The previous chrono 0.4.45 clock rejected pre-epoch and out-of-range clocks.
+fn cache_now_utc(elapsed: Result<Duration, SystemTimeError>) -> OffsetDateTime {
+    let elapsed = match elapsed {
+        Ok(elapsed) => elapsed,
+        Err(error) => panic!("system time before Unix epoch: {error:?}"),
+    };
+    match codex_utils_time::from_unix_parts(elapsed.as_secs() as i64, elapsed.subsec_nanos()) {
+        Ok(now) => now,
+        Err(error) => panic!("system time outside timestamp range: {error}"),
     }
 }
 
@@ -199,8 +226,8 @@ pub(super) struct CloudConfigBundleCacheFile {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub(super) struct CloudConfigBundleCacheSignedPayload {
     pub(super) version: u32,
-    pub(super) cached_at: Timestamp,
-    pub(super) expires_at: Timestamp,
+    pub(super) cached_at: CanonicalUtcTimestamp,
+    pub(super) expires_at: CanonicalUtcTimestamp,
     pub(super) chatgpt_user_id: Option<String>,
     pub(super) account_id: Option<String>,
     pub(super) bundle: CloudConfigBundle,
@@ -246,3 +273,7 @@ fn verify_cache_signature_with_key(
 #[cfg(test)]
 #[path = "cache_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cache_time_tests.rs"]
+mod time_tests;

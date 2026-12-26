@@ -33,6 +33,8 @@ use serde::de::DeserializeOwned;
 use sha2::Digest as _;
 use sha2::Sha512;
 
+mod timestamp;
+
 const AGENT_TASK_REGISTRATION_TIMEOUT: Duration = Duration::from_secs(30);
 const AGENT_IDENTITY_JWKS_TIMEOUT: Duration = Duration::from_secs(10);
 const AGENT_IDENTITY_JWT_AUDIENCE: &str = "codex-app-server";
@@ -231,7 +233,7 @@ pub fn authorization_header_for_agent_task(
     key: AgentIdentityKey<'_>,
     task_id: &str,
 ) -> Result<String> {
-    let timestamp = format!("{:.0}", jiff::Timestamp::now());
+    let timestamp = timestamp::seconds_now();
     let envelope = AgentAssertionEnvelope {
         agent_runtime_id: key.agent_runtime_id.to_string(),
         task_id: task_id.to_string(),
@@ -315,7 +317,7 @@ pub async fn register_agent_task(
     agent_identity_authapi_base_url: &str,
     key: AgentIdentityKey<'_>,
 ) -> Result<String> {
-    let timestamp = format!("{:.0}", jiff::Timestamp::now());
+    let timestamp = timestamp::seconds_now();
     let request = RegisterTaskRequest {
         signature: sign_task_registration_payload(key, &timestamp)?,
         timestamp,
@@ -622,6 +624,8 @@ mod tests {
                 signature: envelope.signature.clone(),
             }
         );
+        assert!(envelope.timestamp.ends_with('Z'));
+        assert!(!envelope.timestamp.contains('.'));
         let signature_bytes = BASE64_STANDARD
             .decode(&envelope.signature)
             .expect("valid base64 signature");
