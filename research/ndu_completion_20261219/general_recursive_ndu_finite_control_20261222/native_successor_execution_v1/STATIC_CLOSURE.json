@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.native26.static-source-closure.v1",
+  "method": "Deterministic source/JSON/string/hash checks only; no Python parse/import/AST, Cargo, tests, H or host writes.",
+  "source_only": true,
+  "changed_from_three_fixed_parent_helpers": [
+    {
+      "file": "run_native26.py",
+      "hunks": 13,
+      "added": 252,
+      "deleted": 198,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "file": "native26_install.py",
+      "hunks": 3,
+      "added": 98,
+      "deleted": 92,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "file": "native26_tests.py",
+      "hunks": 3,
+      "added": 130,
+      "deleted": 267,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "unchanged_parent_functions": {
+    "need": true,
+    "digest": true,
+    "boot_stamp": true,
+    "boot_read": true,
+    "put": true,
+    "pinned": true,
+    "closed_command": true,
+    "closed_h": true,
+    "saved_parents": true,
+    "environment": true
+  },
+  "original_result_manifest_and_finalization_tail_exact": true,
+  "original_headroom_owner_meter_files_unchanged": true,
+  "owner_loaded_from_parent_source": true,
+  "checks_run_identity_gate": true,
+  "runtime": {
+    "names": [
+      "EXECUTION_PLAN.json",
+      "SOURCE_CANDIDATES.json",
+      "SOURCE_TARGET_MAP.json",
+      "TEST_PLAN.json",
+      "native26_install.py",
+      "native26_tests.py",
+      "run_native26.py"
+    ],
+    "native_count": 8,
+    "native_bytes": 181576,
+    "external_count": 24,
+    "external_bytes_per_pass": 16037836,
+    "bootstrap_reads": 18,
+    "bootstrap_fixed_bytes_before_authority": 355234,
+    "complete_current_paths": {
+      "root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+      "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v1",
+      "tree": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+      "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+      "cache": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+      "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_run_v1",
+      "authority": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_finite_recursive26_v1/AUTH.json",
+      "parent_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+      "unit29": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5",
+      "cli6": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5"
+    },
+    "freeze_roots_equal_runtime": true,
+    "AUTH_paths_equal_plan": true,
+    "materialization_destinations_match_source_root": true,
+    "authority_separate_from_freeze": true
+  },
+  "actual_null_slots": {
+    "approved": false,
+    "unit29_result": null,
+    "unit29_tree": null,
+    "unit29_H": null,
+    "cli6_result": null,
+    "cli6_H": null,
+    "new_H": null,
+    "new_result": null
+  },
+  "install": {
+    "before_files": 10494,
+    "before_bytes": 110737433,
+    "after_files": 10502,
+    "after_bytes": 110811945,
+    "new_files": 8,
+    "hook_files": 2,
+    "hunks": 3,
+    "inserted_lines": 39,
+    "deleted_lines": 0,
+    "candidate_bytes": 86117,
+    "backup_bytes": 11605,
+    "normal_write_bytes": 97722,
+    "net_bytes": 74512,
+    "full_before_tree_precedes_first_write": true,
+    "two_literal_parent_hook_checks_precede_first_write": true,
+    "bundle_whole_raw_same_original": true
+  },
+  "test_inventory": {
+    "count": 26,
+    "names": [
+      "finite_recursive::tests::c01_affine_zero_noise",
+      "finite_recursive::tests::c02_z_weights_keep_physical_law",
+      "finite_recursive::tests::c03_nonlinear_relu_all_slopes",
+      "finite_recursive::tests::c04_next_z_is_not_euler_z",
+      "finite_recursive::tests::c05_nonzero_orthogonal_residual",
+      "finite_recursive::tests::c06_noise_coordinate_conversion",
+      "finite_recursive::tests::c07_clip_order_changes_utility",
+      "finite_recursive::tests::c08_q32_positive_half_even",
+      "finite_recursive::tests::c09_q32_negative_half_even",
+      "finite_recursive::tests::c10_existing_ndu_gv001_arithmetic",
+      "finite_recursive::tests::c11_bellman_and_all_eight_maps",
+      "finite_recursive::tests::c12_clipping_only_weak_consistency",
+      "finite_recursive::tests::c13_reject_lipschitz_noncomparison",
+      "finite_recursive::tests::c14_reject_singular_designated_noise",
+      "finite_recursive::tests::c15_reject_uncentered_increment",
+      "finite_recursive::tests::c16_reject_false_full_representation",
+      "finite_recursive::tests::c17_expected_cost_cannot_hide_bad_branch",
+      "finite_recursive::tests::c18_reject_wrong_remaining_budget",
+      "finite_recursive::tests::c19_fail_before_unbudgeted_integer",
+      "finite_recursive::tests::c20_reject_noncanonical_fraction",
+      "finite_recursive::tests::p01_reject_result_outside_small_numeric_profile",
+      "finite_recursive::tests::p02_reject_limit_expansion_before_work",
+      "finite_recursive::tests::p03_encoding_budget_is_reserved_first",
+      "finite_recursive::tests::p04_failed_second_action_keeps_prefix_work",
+      "finite_recursive::tests::p05_bind_scope_and_all_coefficients",
+      "finite_recursive::tests::p06_oversized_law_rejected_before_hash_or_math"
+    ],
+    "original_source_names_equal": true,
+    "original_plan_equal": true,
+    "new_test_helper_equal": true,
+    "new_execution_plan_equal": true,
+    "not_executed": true
+  },
+  "command_inventory": [
+    {
+      "name": "compile_finite_recursive26_lib_test",
+      "seconds": 1500,
+      "stream_bytes_each": 16777216
+    },
+    {
+      "name": "finite_recursive26_list",
+      "seconds": 10,
+      "stream_bytes_each": 1048576
+    },
+    {
+      "name": "finite_recursive26_run",
+      "seconds": 60,
+      "stream_bytes_each": 1048576
+    }
+  ],
+  "process_scope": {
+    "old_base_unit_count": 20,
+    "retained_v3_extra": 1,
+    "accepted_parent_extra": 2,
+    "total_unit_count": 23,
+    "old_base_roots": 19,
+    "extra_roots": 3,
+    "total_root_count": 22,
+    "labels": [
+      "before_warm",
+      "before_compile"
+    ]
+  },
+  "limitations": [
+    "No prior Native35 v5 success exists in this candidate.",
+    "Static closure is not Python execution or Rust compilation.",
+    "No broader neural/CLI/recursive-model source semantics are re-certified by this outer.",
+    "Global read/time/disk caps may stop a run even if the fixed source is internally consistent."
+  ]
+}

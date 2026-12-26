@@ -1,0 +1,117 @@
+--- a/source_v5/run_native35.py
++++ b/finite_recursive26_source_v1/run_native26.py
+@@ -1,4 +1,4 @@
+-"""Native35 resume with measured growth headroom; original unit29 and separate CLI6."""
++"""Original bounded Owner: accept closed Native35, append fixed opt-in sources, compile/list/run26."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -9,19 +9,20 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5")
++SOURCE = ROOT / "finite_recursive26_source_v1"
++PARENT_SOURCE = ROOT / "source_v5"
++UNIT_OUTPUT = ROOT / "unit29_v5"
++CLI_OUTPUT = ROOT / "cli6_v5"
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ TREE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1")
+ TARGET = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1")
+ CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+-UNIT_OUTPUT = ROOT / "unit29_v5"
+-CLI_OUTPUT = ROOT / "cli6_v5"
+-FAILED_OUTPUT = ROOT / "unit29_v3"
+ V16_OUTPUT = OLD_SOURCE.parent / "validation_run_v1"
+ C01_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/probe_run_v1")
+ REMAINING_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1/run_v1")
+ PRIOR = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/build_run_v1/RESULT.json")
++PARENT_FREEZE_PIN = {"bytes":5977,"sha256":"c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"}
+ EXTERNAL = {
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/byte_inputs.py": {
+         "bytes": 9535,
+@@ -94,39 +95,60 @@
+     "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v3/SOURCE_TREE.json": {
+         "bytes": 1788354,
+         "sha256": "37d0a16d92bdd721b94019d41443c37407d188c51b548f34c37c5320493a951f"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/owned_command.py": {
++        "bytes": 11465,
++        "sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/native35_disk.py": {
++        "bytes": 20891,
++        "sha256": "b8f810d17ccfb992163f155819ec53774a3fddf8612a1c9159426ff5c601f2b0"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/native35_proc.py": {
++        "bytes": 10139,
++        "sha256": "8dae83824fa108e7151044d662dfba22ca81a49446760d08f40fcc69c6636f89"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/native35_tests.py": {
++        "bytes": 20637,
++        "sha256": "ff6be5bb1d304f81621c6165d8c5bbc180f66722252964c81eb137a321d22803"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/TEST_PLAN.json": {
++        "bytes": 22319,
++        "sha256": "56fad42ba0dcbce101d484402963094a3e54f9cb223273d284f0b6faa2413022"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/SOURCE_FREEZE.json": {
++        "bytes": 5977,
++        "sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+     }
+ }
+-RUNTIME_NAMES = {"run_native35.py", "native35_install.py", "native35_tests.py", "native35_disk.py",
+-                 "native35_proc.py", "owned_command.py", "SOURCE_TARGET_MAP.json",
+-                 "SOURCE_CANDIDATES.json", "TEST_PLAN.json"}
++RUNTIME_NAMES = {"run_native26.py", "native26_install.py", "native26_tests.py",
++                 "SOURCE_TARGET_MAP.json", "SOURCE_CANDIDATES.json", "TEST_PLAN.json", "EXECUTION_PLAN.json"}
+ OLD_MODULES = ("byte_inputs", "build_profile", "worker_checks", "worker_inputs", "cargo_disk")
+-NEW_MODULES = ("owned_command", "native35_install", "native35_tests", "native35_disk", "native35_proc")
++PARENT_MODULES = ("owned_command", "native35_disk", "native35_proc", "native35_tests")
++NEW_MODULES = ("native26_install", "native26_tests")
+ START = time.monotonic()
+ STAGE = sys.argv[2] if len(sys.argv) == 7 and sys.argv[1] == "--stage" else ""
+-WORK = START + (1680 if STAGE == "unit29" else 540)
+-FINAL = START + (1760 if STAGE == "unit29" else 580)
+-OUTPUT = UNIT_OUTPUT if STAGE == "unit29" else CLI_OUTPUT
+-AUTH_PATH = ROOT / "transport_v5" / ("AUTH." + STAGE + ".json")
++WORK, FINAL = START + 1680, START + 1760
++OUTPUT = ROOT / "finite_recursive26_run_v1"
++AUTH_PATH = ROOT / "transport_finite_recursive26_v1/AUTH.json"
+ BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
+ BOOT_SEEN = {}
+ META_WRITTEN = 0
+ OUTPUT_CREATED = False
+ LAST_RESULT = None
+-bio = checks = build_profile = inputs = install = tests = disk = proc = None
++bio = checks = build_profile = inputs = install = tests = disk = proc = parent_tests = None
++
+ def need(ok, rule):
+     if not ok:
+         raise RuntimeError(rule)
+ 
+-
+ def digest(raw):
+     return {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+ 
+-
+ def boot_stamp(st):
+     return (st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid,
+             st.st_nlink, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+ 
+-
+ def boot_read(path, expected=None, deadline=None):
+     deadline = WORK if deadline is None else deadline
+     need(time.monotonic() < deadline, "bootstrap_deadline")
+@@ -149,7 +171,6 @@
+     BOOT_SEEN[str(path)] = {"pin": digest(raw), "metadata": list(boot_stamp(before))}
+     return raw
+ 
+-
+ def put(name, value):
+     global META_WRITTEN
+     raw = (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+@@ -172,14 +193,11 @@
+             os.close(fd)
+     return digest(raw)
