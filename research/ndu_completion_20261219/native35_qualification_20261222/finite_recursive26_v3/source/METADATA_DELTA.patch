@@ -677,3 +677,144 @@
 @@ -13,31 +13,44 @@
      "Rust_core": "986b3a7047681f007a8632c45df685ddb79a863b"
    },
+   "CLI6_source": {
+-    "index": "4af62060cc1d34ce83ecd8f905fe8944aee66fdd",
++    "index": "3ffc6a0390324f6bd5f3b3ae8fadc3b8c4c1087c",
++    "revision": "CLI7",
+     "freeze": {
+-      "blob_sha": "213b0251e74fc749a8ee15345563785edf3acf65",
+-      "bytes": 7100,
+-      "sha256": "41c01dcf0b3c0923f900070d3476a4a8e0af9766036adfd9a2919f005f2dd0bf"
++      "blob_sha": "5014b6f0011c3729eb2ce1aa3546336e2e620e9b",
++      "bytes": 8016,
++      "sha256": "b08b1c7ac4cf07bf6e2f13aaec4d2e180f95736c2c4897fd731bade01af86972"
+     },
+     "helper": {
+-      "blob_sha": "ebc4db9ad429737755ce3801e77adb52aa362b11",
++      "name": "native_cli6.py",
++      "blob_sha": "089b01e775e262eaf54b9b109e1e6d273d9cb9b2",
+       "bytes": 13541,
+-      "sha256": "e1b6a37bbbc4a4f47e756c8a71bc90f8159212a8f8a062a91834aad4ad6a15b7"
++      "sha256": "85a66fa133ed28adc1276af25f0590ab98388996013ad40454988e1528391b2b",
++      "lines": 247,
++      "full_readback": true
+     },
+     "meter": {
+-      "blob_sha": "bec6dfb5ff37a31940b2188456fcefd7a09c51ab",
+-      "bytes": 21983,
+-      "sha256": "090991aef198b454262caa5f46c8775ec1056daf6fa6a046714a84f2050059f1"
++      "name": "native35_disk.py",
++      "blob_sha": "638f3794897e8f2e6cfdd15ab15eec1565784b68",
++      "bytes": 22888,
++      "sha256": "30d5e754b7df68ed3f7e8e1adf640246ab41f9725327e50981824ad8c7c0b486",
++      "lines": 380,
++      "full_readback": true
+     },
++    "source_entry": {
++      "name": "run_native35.py",
++      "blob_sha": "6d943acd4efabe3e1392527ca26b57aac7ca3460",
++      "bytes": 56324,
++      "sha256": "521d3904cad97895ff6a9616631835c4da28ca5daaad82eb9131ce8d8fc61cf2",
++      "lines": 870,
++      "full_readback": true
++    },
+     "actual_success": null
+   },
+   "entry_parent": {
+     "file": "run_native26.py",
+-    "blob_sha": "9327649ad8f8d252cf4eb6709390433a4ae46cb4",
+-    "bytes": 45526,
+-    "sha256": "6c7541bc7435292af7201835ecc518541d4149016b2b02ca2114c94fd64818a5",
+-    "lines": 720,
+-    "readback_equal": true
++    "blob_sha": "61fb6b1d2baaa2d42804d06ff6127c074803c138",
++    "bytes": 52830,
++    "sha256": "cba637a1640649aca261eb7cb213781027b2a5471adeb06d964d4ffd88148571"
+   },
+   "unchanged_runtime": [
+     {
+@@ -100,20 +113,77 @@
+   },
+   "current_paths": {
+     "root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v2",
++    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v3",
+     "tree": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+     "cache": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+-    "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_run_v2",
+-    "authority": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_finite_recursive26_v2/AUTH.json",
+-    "parent_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6",
++    "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_run_v3",
++    "authority": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_finite_recursive26_v3/AUTH.json",
++    "parent_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7",
+     "unit29": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5",
+-    "cli6": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6",
++    "cli6": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7",
+     "unit_parent_source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+-    "short_tmp": "/home/qian-qi/.cache/n35c6-282018167c22-v1"
++    "short_tmp": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
++    "retained_short_tmp": "/home/qian-qi/.cache/n35c6-282018167c22-v1"
+   },
+   "new_actual": null,
+   "H": 0,
+   "host_writes": 0,
+-  "ref_writes": 0
++  "ref_writes": 0,
++  "parent_Native26": {
++    "index": "9ab501fc4a81ace9a3ca480f81c18ddf9abe2dc6",
++    "bytes": 8181,
++    "sha256": "1f9d98c5f6d37cc8d3c051b0b111eb4dfd44cb6eb704096d85022e0ec7a67936",
++    "freeze": {
++      "blob_sha": "749b3e81b00ac73f7aaa6dbe345a1e8394e4b2cb",
++      "bytes": 8572,
++      "sha256": "fc7e5b7755a4ed13972182b714e7c67551ac3cf033ef3b5374cd309c31fcd6b7"
++    }
++  },
++  "prior_failed_CLI6_v6": {
++    "commit": "9b5004288985f81155f23b6a9c472babdf3a42fc",
++    "result": {
++      "bytes": 49350,
++      "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8"
++    },
++    "passed": false,
++    "Owner": 0,
++    "Cargo": 0,
++    "tests": 0,
++    "original_failure_preserved": true
++  },
++  "cache_recovery": {
++    "inventory_actual_ref": "d9d3a5d2916af97e8dfa84b175738b2fb8b5dde2",
++    "inventory_original": {
++      "bytes": 2346863,
++      "sha256": "1193568f2eabbc5c8e7b07b602981bce25d72d6e0ef6b9d9ede527f0f31a2b0b"
++    },
++    "repair_source_index": "9481a373fcee8c86c2e09bf92b47cad4211bba8f",
++    "repair_actual": null,
++    "CLI7_actual": null,
++    "consume": "Two exact full originals and closed H identities must be bound in the successful CLI7 result, then reread by this successor before/after. Original cache guard remains active."
++  },
++  "code_reuse": {
++    "CLI7_functions": [
++      "retained_cli6_cache_failure",
++      "cache_recovery_binding"
++    ],
++    "literal_equal": true,
++    "helper_text_pin": {
++      "bytes": 6853,
++      "sha256": "d4996ded3ed127f91f21339783f047d6f460b0086bbb209f59f7ec5797d66a13",
++      "lines": 100
++    },
++    "original_Native26": {
++      "limits_unchanged": true,
++      "commands_and_install_unchanged": true,
++      "finalization_unchanged": true,
++      "environment_unchanged": true,
++      "closed_short_unchanged": true,
++      "original_saved_parents_unchanged": true,
++      "cli7_recovery_functions_literal": true
++    },
++    "new_Owner": false
++  },
++  "current_pack_metadata_scope": "Historical observations remain distinct; this source does not assert a future inode, link count or successful repair."
+ }

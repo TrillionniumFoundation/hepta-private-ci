@@ -1,0 +1,226 @@
+{
+  "schema": "hepta.native26.cli7-adaptation.static-closure.v1",
+  "status": "source_only_not_executed",
+  "parent_index": "9ab501fc4a81ace9a3ca480f81c18ddf9abe2dc6",
+  "parent_stage_index": "3ffc6a0390324f6bd5f3b3ae8fadc3b8c4c1087c",
+  "entry_delta": {
+    "file": "CLI7_PARENT_DELTA.patch",
+    "bytes": 18267,
+    "sha256": "db1057e92ac9bf0f3e9446938aa282602eee11b1a15b72ece90b45f24de56882",
+    "lines": 278,
+    "hunks": 11,
+    "added": 159,
+    "deleted": 24,
+    "forward_equal": true,
+    "reverse_equal": true
+  },
+  "metadata_delta": {
+    "file": "METADATA_DELTA.patch",
+    "bytes": 50973,
+    "sha256": "85daa1712d3305ac69eede50114ce7e66bab84bbbd2c3c7307825ee94e9f6166",
+    "lines": 820,
+    "files": [
+      {
+        "file": "EXECUTION_PLAN.json",
+        "hunks": 4,
+        "added": 27,
+        "deleted": 17,
+        "forward_equal": true,
+        "reverse_equal": true
+      },
+      {
+        "file": "SOURCE_FREEZE.json",
+        "hunks": 3,
+        "added": 36,
+        "deleted": 19,
+        "forward_equal": true,
+        "reverse_equal": true
+      },
+      {
+        "file": "AUTH.template.json",
+        "hunks": 1,
+        "added": 8,
+        "deleted": 7,
+        "forward_equal": true,
+        "reverse_equal": true
+      },
+      {
+        "file": "REQUESTS.json",
+        "hunks": 3,
+        "added": 23,
+        "deleted": 12,
+        "forward_equal": true,
+        "reverse_equal": true
+      },
+      {
+        "file": "MATERIALIZATION_MAP.json",
+        "hunks": 3,
+        "added": 70,
+        "deleted": 43,
+        "forward_equal": true,
+        "reverse_equal": true
+      },
+      {
+        "file": "BUDGET.json",
+        "hunks": 5,
+        "added": 51,
+        "deleted": 21,
+        "forward_equal": true,
+        "reverse_equal": true
+      },
+      {
+        "file": "PROTOCOL_ZH.md",
+        "hunks": 1,
+        "added": 23,
+        "deleted": 12,
+        "forward_equal": true,
+        "reverse_equal": true
+      },
+      {
+        "file": "SOURCE_BINDINGS.json",
+        "hunks": 3,
+        "added": 92,
+        "deleted": 22,
+        "forward_equal": true,
+        "reverse_equal": true
+      }
+    ],
+    "hunks": 23,
+    "added": 330,
+    "deleted": 153
+  },
+  "literal_preservation": {
+    "limits_unchanged": true,
+    "commands_and_install_unchanged": true,
+    "finalization_unchanged": true,
+    "environment_unchanged": true,
+    "closed_short_unchanged": true,
+    "original_saved_parents_unchanged": true,
+    "cli7_recovery_functions_literal": true
+  },
+  "unchanged": [
+    {
+      "name": "native26_install.py",
+      "pin": {
+        "bytes": 7980,
+        "sha256": "7f49fcdedfccfe59235486bd667f2044916f1fbfa9a32bd0bc382ce9f9de30a2",
+        "lines": 153
+      },
+      "literal": true
+    },
+    {
+      "name": "native26_tests.py",
+      "pin": {
+        "bytes": 9939,
+        "sha256": "b9555be53c29b3ff303d4890c17d09eed623673848b11533ffa9c58e5d5cd512",
+        "lines": 171
+      },
+      "literal": true
+    },
+    {
+      "name": "SOURCE_TARGET_MAP.json",
+      "pin": {
+        "bytes": 7224,
+        "sha256": "6cf74b72d53d2278a4f093374add316cdd99a75b8ba041f9c9cedcb054af9a4a",
+        "lines": 169
+      },
+      "literal": true
+    },
+    {
+      "name": "SOURCE_CANDIDATES.json",
+      "pin": {
+        "bytes": 89989,
+        "sha256": "8916645d8f493719e293b65afa43282ba354a715776d8d663d828b227d348d9c",
+        "lines": 15
+      },
+      "literal": true
+    },
+    {
+      "name": "TEST_PLAN.json",
+      "pin": {
+        "bytes": 6029,
+        "sha256": "13a25e58dd03557abb8decd214cffc02f4e4b20b8231508b28841c2defcf0a50",
+        "lines": 159
+      },
+      "literal": true
+    }
+  ],
+  "fixed_26": {
+    "count": 26,
+    "names_equal": true,
+    "feature": "finite-recursive-v1",
+    "commands": 3,
+    "default_off": true,
+    "new_dependencies": [],
+    "lock_changed": false
+  },
+  "sources": {
+    "runtime_payloads": 7,
+    "with_freeze": 8,
+    "bytes": 202825,
+    "static_external_files": 35,
+    "static_external_bytes": 16332328,
+    "actual_dynamic_files": 9,
+    "actual_pins": null
+  },
+  "budget": {
+    "limits_unchanged": true,
+    "bootstrap": {
+      "native_files": 8,
+      "native_bytes": 202825,
+      "source_payloads": 7,
+      "source_payload_bytes": 193336,
+      "fixed_external_module_reads": 9,
+      "fixed_external_module_bytes": 175655,
+      "normal_before_reads": 18,
+      "normal_before_bytes_excluding_authority": 378480,
+      "AUTH_template_bytes": 3088,
+      "approved_authority_bytes": null,
+      "cap_reads": 32,
+      "cap_bytes": 2097152
+    },
+    "external_delta": {
+      "fixed_files_added": 4,
+      "fixed_bytes_per_pass": 181062,
+      "fixed_two_pass_bytes": 362124,
+      "dynamic_files_added": 2,
+      "dynamic_two_pass_upper_bytes": 33554432,
+      "actual_added_bytes": null,
+      "unmodified_global_caps": true
+    },
+    "roots": {
+      "assets": 1,
+      "retained": 19,
+      "active": 3,
+      "total": 23
+    },
+    "known_unit_checks": 27,
+    "cwd_diagnostic_roots": 26,
+    "observed_runtime_bytes": null
+  },
+  "authority": {
+    "approved": false,
+    "null_slots": [
+      "Native35_actual.unit29.result",
+      "Native35_actual.unit29.tree",
+      "Native35_actual.unit29.H",
+      "Native35_actual.cli6.result",
+      "Native35_actual.cli6.H"
+    ],
+    "source_approval_is_not_actual": true,
+    "CLI7_success": null,
+    "repair_success": null
+  },
+  "failure_and_scope": [
+    "Old CLI6 v5 and v6 failures remain failed.",
+    "Prior recovery evidence is reread and matched to CLI7; live original cache guard still runs twice.",
+    "Default artifact and new feature artifact checks, installation/Cargo/list/run and finalization blocks are literal parent text.",
+    "Original Owner remains add9c9520cfbf54fa8cacab0e5a03dda94cb9120; no new executor.",
+    "The optional free-space/process checks are observations, not global writer exclusion or hard response-time proofs."
+  ],
+  "candidate_Python_Rust_executions": 0,
+  "H_calls": 0,
+  "host_writes": 0,
+  "ref_writes": 0,
+  "peer_review_current_revision": null
+}
