@@ -444,6 +444,98 @@ QUALIFICATION_SOURCE_SHA256 = {
         "qualification/decentralized-cell-learning-r20-20261214/graph/"
         "decisions.npz.zlib.b64.txt"
     ): "21c52ef6cd003684acf2c88bdf8bc46c74d927cedb33a32d4d359c48dd17a8c9",
+    # Original captured inputs and transcripts from the audited Rust merge.
+    # Exact bytes only; this grants no runtime or scientific qualification.
+    (
+        "qualification/decentralized_learning_20261206/"
+        "calibrated_cell_activation_qualification/attempt_02/step1.stderr.log"
+    ): "f5c245ebf27e53590df0815370e260c523f5e1eb3921b0f9a240d029c1b3154d",
+    (
+        "qualification/decentralized_learning_20261206/"
+        "calibrated_cell_activation_qualification/attempt_03/step0.stderr.log"
+    ): "fa9f2410aed4c1eea78514f37724d234f7fcf211528d347031ec8fbf7b0991c8",
+    (
+        "qualification/decentralized_learning_20261206/"
+        "calibrated_cell_activation_qualification/attempt_04/step1.stderr.log"
+    ): "b5f3b1adbae78f1a74a8a2307cedb0cff2c28f34832c67efca24fa1d9fad3b78",
+    (
+        "qualification/memory_source_fit_unified_20261205_5362/"
+        "control-evidence/control-evidence.tar.xz.part005"
+    ): "9c10e9adf4be1eb407e81a8ec3c939ce6519a29fa74c7f53d9df7cfd2cdb602c",
+    (
+        "qualification/memory_source_fit_unified_20261205_5362/"
+        "control-evidence/control-evidence.tar.xz.part008"
+    ): "46f55c3da69957c10bb72887c0838b0d1ebdb6a3889aa0a1d310fffccddadb2f",
+    (
+        "qualification/native_critical_lifecycle_20261206_dcd2/native/"
+        "lifecycle-test-attempt-01/client-tests.stderr.log"
+    ): "5f991bd2a7e5f9c3941e40ab71baef9289749d28f9c1e45cfab604e5e9a7269f",
+    (
+        "qualification/native_critical_lifecycle_20261206_dcd2/native/"
+        "lifecycle-test-attempt-02/client-fix.stderr.log"
+    ): "6ad31891f871c10dce4fe9f16dbffd44c112a0d96bd373c30a2503e892c93964",
+    (
+        "qualification/native_critical_lifecycle_20261206_dcd2/native/"
+        "lifecycle-test-attempt-02/client-tests.stderr.log"
+    ): "35c5ec5ad72e6070e30d23f6be911832785b8906e18b0c6c6338b3f198e34dd2",
+    (
+        "qualification/native_critical_lifecycle_20261206_dcd2/native/"
+        "lifecycle-test-attempt-02/driver-tests.stderr.log"
+    ): "067826c6dfdbbe25cb5ceaf0a116c7ff243787a635e648c5c865e7f7561be996",
+    (
+        "qualification/native_critical_lifecycle_20261206_dcd2/native/"
+        "lifecycle-test-attempt-02/worker-fix.stderr.log"
+    ): "f0d328659587ffe5855105e093077ec4724b35dc81876a67f3367770e6703494",
+    (
+        "qualification/native_final_answer_capture_20261206_dcd2/stage1/"
+        "test-attempt-01/fix.stderr.log"
+    ): "5997efb50b750916a89fe253cebdbfc91633142ece33b0547065e59cf7994158",
+    (
+        "qualification/native_final_answer_capture_20261206_dcd2/stage1/"
+        "test-attempt-01/worker-tests.stderr.log"
+    ): "331621652ae6d8248be778fc7490c65008bf61097fadaf4540d744b0ded562ba",
+    (
+        "qualification/native_observed_turn_export_20261206_dcd2/"
+        "test-attempt-01/codex-build.stderr.log"
+    ): "bca3bc17bbef9cd8899687b480728b766bf8aa50cff24c987daa1d0b8301b5d2",
+    (
+        "qualification/native_observed_turn_export_20261206_dcd2/"
+        "test-attempt-01/worker-tests.stderr.log"
+    ): "35c923f28bbecf64da517a21da4091facb02a32e97a66693cced35d0a47d8d1e",
+    (
+        "qualification/native_observed_turn_export_20261206_dcd2/"
+        "test-attempt-02/fix.stderr.log"
+    ): "f7c04e9a46ee260ae9b667063d032dea2039ea958a74d9d557e9859b2f54210f",
+    (
+        "qualification/native_observed_turn_export_20261206_dcd2/"
+        "test-attempt-02/worker-tests.stderr.log"
+    ): "09590fc432f36c062eebedc69edb42e9e21a423719e13ac4ac695d8ba5478882",
+    (
+        "qualification/reserved_memory_owner_20261206_f0372/native/gate-fix-v1/"
+        "stderr.log"
+    ): "d2f1fd37d4f5d8e7f578e54e60917091129b6f035857f9c7f1ba8ae702a2b904",
+    (
+        "qualification/reserved_memory_owner_20261206_f0372/native/"
+        "gate-test-v1/stderr.log"
+    ): "f239506a5abc69d6bb6b7136163917958c664d737441b2cc7b31857e6efaaa67",
+    (
+        "qualification/source_set_durable_20261204_5362/native-evidence/"
+        "native-evidence.tar.xz.part03"
+    ): "448cf20a89d64e470bf25dd301c3952d4dce369b55e5e4e5bfec3503138cff7e",
+    (
+        "qualification/terminal_runtime_ingress_20261206_dcd2/native/stderr.log"
+    ): "196d087ff0fddb885e269a826d636b9eb5b6fdf13c3b6c83db43d781ebea202e",
+    (
+        "qualification/windows-job-terminal-contract-22661/run.py"
+    ): "7ccdea65a06474fb7f8a2883f98b7845dfd4e7aa42605b272a927b559f7e0cf3",
+    (
+        "research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/"
+        "candidate/threadpoolctl.py"
+    ): "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+    (
+        "research/wsp_continuation_20261225_3b67/var_tail_farkas/"
+        "ROOT_INDEPENDENT_VERIFY.py"
+    ): "1bacf12b495f1a681870738ce4a53adef94b08ef856663e4e8bd01976a517caa",
 }
 
 
