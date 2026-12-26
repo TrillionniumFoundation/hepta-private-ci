@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.usps-next512.prepare-request.v1",
+  "Root_only_dispatcher": true,
+  "dispatch_count": 1,
+  "actual": null,
+  "authorization": {
+    "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/AUTH_prepare_next512_v2.json",
+    "template": {
+      "relative": "usps_next512_prepare_v2/AUTH.template.json",
+      "blob_sha": "37aeb626477bcc381c6702f86f3d40f720a987f4",
+      "bytes": 2269,
+      "sha256": "5574618489d3995ae0c310397a7370c5cc402b10d1ddae1c9228c9292d5a2849",
+      "lines": 40,
+      "full_readback": "full_equal"
+    },
+    "actual_pin": {
+      "bytes": 2305,
+      "sha256": "4a13e1f32f891e7bfb28c0557efe77d2fd5a3749d7762b6ff41a8da739ec36be"
+    }
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_run_v2/pycache",
+      "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/run_prepare_next512.py",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/AUTH_prepare_next512_v2.json",
+      "--authorization-sha256",
+      "4a13e1f32f891e7bfb28c0557efe77d2fd5a3749d7762b6ff41a8da739ec36be"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1",
+    "env": {
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 300,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-usps-next512-data-prepare-282018167c22-v2"
+  },
+  "before_dispatch": [
+    "Root normal-ref source publication and whole readback; fill reviewed AUTH and exact SHA",
+    "17 fixed source files create-only and all 8 original inputs current whole pins",
+    "fresh output directory; source/current 14+2+2 preflight is performed inside H, not prefilled"
+  ],
+  "successful_order": "one request: original-history admission; eight synthetic cases; one full unchanged converter; fixed next512 selection; four-array output/readback",
+  "automatic_retry": false,
+  "no_models_or_training": true
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "hepta.usps-next512.materialization-observations.v1",
+  "previous_interrupted_orchestration": {
+    "cell": "g36:229",
+    "observation": "Root terminated prolonged orchestration; its V8 state writes did not persist",
+    "confirmed_text_create": {
+      "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/bootstrap.py",
+      "bytes": 3560,
+      "helper_response": {
+        "created": 1,
+        "total": 17,
+        "bytes": 3560
+      }
+    },
+    "possible_atomic_binary_targets": [
+      {
+        "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/CURRENT_PROFILE_1.json",
+        "bytes": 64682,
+        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/CURRENT_RUNTIME_ROOT_REVIEW.json",
+        "bytes": 2670,
+        "sha256": "715fa746bef60930a323a44138293576b7f2dfbf27ec9b7f270750e11465a849"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/EPOCH_BINDINGS.json",
+        "bytes": 1323,
+        "sha256": "6b9e6b432fe619e3af95884ee3887cc2335d6f2838b5608693d595c407044f89"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/EVALUATION_INPUTS.actual.json",
+        "bytes": 2670,
+        "sha256": "91f31a2923062c2c1fb836d1dccea2cc18adc8fff5daf888b670f504135d4ca4"
+      },
+      {
+        "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/EXECUTION_PLAN.json",
+        "bytes": 8771,
+        "sha256": "b7c078a9e2f33adf5c8e84a6dbc538b97fb0ef12d030742ce70562314c0795fc"
+      }
+    ],
+    "no_experiment_H_dispatched": true,
+    "reconciliation_owner": "repository_audit_v3 read-only exception; Root does not repeat writes until exact current observation"
+  },
+  "host_health": {
+    "request": {
+      "host": "rog"
+    },
+    "response": {
+      "received": true,
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"rog\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 129.99075,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "interpretation": "Inspect original tool response; not automatically business success."
+  },
+  "current_observations": {
+    "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/bootstrap.py": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 432,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 432,
+      "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/bootstrap.py",
+      "sha256": "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b",
+      "size": 3560,
+      "version": "66306:47637743:3560:1798247318489107955:1798247318502694065",
+      "operation_id": "2292dfc679220f1a24fc23887da98d510cebcd5f5968e71b8a8c3872560ef405",
+      "original_payload_sha256": "dc628436c59e05181a0070179cd30bcff4b425b3cbcb1c373757fa440462e7b5"
+    },
+    "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/CURRENT_PROFILE_1.json": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/CURRENT_PROFILE_1.json",
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4",
+      "size": 64682,
+      "version": "66306:47637754:64682:1798247418629763420:1798247418629944999",
+      "operation_id": "e6c08c0ac791ab91ae54d5ebca173a723d5309aba04919c7d0a696bd139d586a",
+      "original_payload_sha256": "367f7cefcf8114a04ca892fec9a0381d1eb4e3c52c585fab5ac7b3c8c1232297"
+    },
+    "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/CURRENT_RUNTIME_ROOT_REVIEW.json": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/CURRENT_RUNTIME_ROOT_REVIEW.json",
+      "sha256": "715fa746bef60930a323a44138293576b7f2dfbf27ec9b7f270750e11465a849",
+      "size": 2670,
+      "version": "66306:47637763:2670:1798247495143092596:1798247495145132866",
+      "operation_id": "b105473dad2aca1963af7b86b0196695a506b082cd900da3700eb5571cbb2df4",
+      "original_payload_sha256": "44565280924992f7a2aad979a3bfd2bda147141da750b1671d8ad9fd72e462d3"
+    },
+    "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/EPOCH_BINDINGS.json": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/EPOCH_BINDINGS.json",
+      "sha256": "6b9e6b432fe619e3af95884ee3887cc2335d6f2838b5608693d595c407044f89",
+      "size": 1323,
+      "version": "66306:47637777:1323:1798247583672463264:1798247583675346695",
+      "operation_id": "8c07017ac08d85c2e6f2398eeee7d3039a1c8541f7a328af2c302bc8ca209be2",
+      "original_payload_sha256": "0a1f5dfc6b1f98767ee929272d4bbb300b61080611d4f79a897fa4c28c3280b9"
+    },
+    "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/EVALUATION_INPUTS.actual.json": {
+      "original_payload": {
+        "resultType": "complete",
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'EVALUATION_INPUTS.actual.json'"
+          }
+        ],
+        "isError": true
+      },
+      "observation_error": "Error: [{\"type\":\"text\",\"text\":\"remote helper on rog-ts failed with 1\\nstdout:\\n\\nstderr:\\nFileNotFoundError: [Errno 2] No such file or directory: 'EVALUATION_INPUTS.actual.json'\"}]",
+      "operation_id": "f1e11a2bec143c97fa2f47302582b0ec51fc2c85e2d31ba443eb6b12507f2343",
+      "original_payload_sha256": "6e0e9ad3c157d4d31aafec42babe0123fe715f1156ea0abbeaa01840312b079e"
+    },
+    "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/EXECUTION_PLAN.json": {
+      "original_payload": {
+        "resultType": "complete",
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'EXECUTION_PLAN.json'"
+          }
+        ],
+        "isError": true
+      },
+      "observation_error": "Error: [{\"type\":\"text\",\"text\":\"remote helper on rog-ts failed with 1\\nstdout:\\n\\nstderr:\\nFileNotFoundError: [Errno 2] No such file or directory: 'EXECUTION_PLAN.json'\"}]",
+      "operation_id": "a8a94c4e84e5d70e87952389f8cb1aa8e2ab51a57e17c078b43e5a9b2fa75c89",
+      "original_payload_sha256": "36e4c04b4660641f33daf67b8d9db72088f61eec649d2b05b2cf42772f86b0a2"
+    }
+  },
+  "source_writes_not_replayed": true,
+  "experiment_H_dispatched": false
+}
