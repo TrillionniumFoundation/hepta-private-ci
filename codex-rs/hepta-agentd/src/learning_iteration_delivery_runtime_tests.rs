@@ -255,7 +255,7 @@ async fn admitted_state(
     Arc<AgentdState>,
     codex_hepta_cognitive_store::DurableCognitiveStore,
 ) {
-    let state = daemon.ready_state();
+    let state = daemon.unattached_state();
     ok(state.refresh_generation());
     let cognitive =
         ok(codex_hepta_cognitive_store::DurableCognitiveStore::open(&daemon.identity.layout).await);
