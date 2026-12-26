@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.root.cli7.actual-authority-review.v1",
+  "approved": true,
+  "source_publication": "5daae7bd7017208c98353356a3c89fa0b9bed6e7",
+  "source_review": {
+    "schema": "hepta.root.cli7-source-review.v1",
+    "candidate_index": "3ffc6a0390324f6bd5f3b3ae8fadc3b8c4c1087c",
+    "all_23_payload_full_pins": true,
+    "delta": [
+      {
+        "file": "REVISION_07.patch",
+        "files": 4,
+        "hunks": 19,
+        "added": 149,
+        "removed": 20,
+        "full_forward_reverse_equal": true
+      },
+      {
+        "file": "METADATA_07.patch",
+        "files": 6,
+        "hunks": 21,
+        "added": 449,
+        "removed": 322,
+        "full_forward_reverse_equal": true
+      }
+    ],
+    "new_runtime_delta_full_semantic_read": true,
+    "six_support_payloads_full_equal": true,
+    "native_files": 11,
+    "native_bytes": 194849,
+    "unchanged_limits": true,
+    "Cargo": 0,
+    "overlay": 0,
+    "test_names": 6,
+    "Owner_commands": 8,
+    "source_semantics": "Retain complete CLI6 v5/v6 failures; consume full inventory/Root-reviewed repair; preserve live full cache/tree/compiler/artifact guards; exact six original independent tests; retained short root and new short root counted across23 roots.",
+    "actual_cache_repair_review": "5404ce2b7de7b0ba93befb97074ba5b52642d8e6",
+    "actual_cache_repair_passed": true,
+    "peer_manifest": "33739e5c7c50a355460f03bf743a9005a36d09a8",
+    "peer_review_full_read": true,
+    "Root_stage_AUTH_approved": false,
+    "actual_CLI7": null,
+    "actual_Native26": null
+  },
+  "actual_cache_recovery": {
+    "inventory": {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0262154-d253-2b439/stdout.log",
+      "pin": {
+        "bytes": 2346863,
+        "sha256": "1193568f2eabbc5c8e7b07b602981bce25d72d6e0ef6b9d9ede527f0f31a2b0b"
+      },
+      "H": {
+        "job_id": "1a2b0262154-d253-2b439",
+        "request_digest": "239421e7c4f5e601d22400855313b4941c1c51cc7576f055a764e5249cd4c226",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal_confirmed": true,
+        "stdout_eof": true,
+        "stderr_eof": true
+      }
+    },
+    "repair": {
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/run_v1/RESULT.json",
+      "pin": {
+        "bytes": 95809,
+        "sha256": "3db0bb74c6c98bc55a91bd46d0f99abef86324f917935d56a7d5e86a1d6571ac"
+      },
+      "H": {
+        "job_id": "1a2b0552d46-d253-2b9de",
+        "request_digest": "6b6a50db5363a686ed1c7f3047ec7c7077daa448bb0010c8a3df973a83c73bb6",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal_confirmed": true,
+        "stdout_eof": true,
+        "stderr_eof": true
+      }
+    },
+    "publication_commit": "5404ce2b7de7b0ba93befb97074ba5b52642d8e6",
+    "root_reviewed_success": true
+  },
+  "authority": {
+    "bytes": 4454,
+    "sha256": "6f03530d595b0705f9fe335517e7c672907449b81ed126c1d70c2070ff6b0633"
+  },
+  "request_key": "ndu-native35-cli6-282018167c22-v7",
+  "actual_CLI7": null,
+  "scope": "Exactly six existing CLI tests under unchanged original cache/compiler/tree/artifact and resource guards; no Cargo or source overlay."
+}
