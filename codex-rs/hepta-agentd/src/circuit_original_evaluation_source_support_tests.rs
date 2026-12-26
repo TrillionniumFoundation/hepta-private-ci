@@ -465,8 +465,8 @@ fn original_b_ledger_activates_before_history_and_rejects_clock_regression() -> 
         .into();
     assert!(matches!(
         error.downcast_ref::<ProductionLedgerError>(),
-        Some(ProductionLedgerError::Evidence(
-            SignedEvidenceError::ValidityWindow
+        Some(ProductionLedgerError::Binding(
+            "learning trust is not current"
         ))
     ));
     assert_eq!(writer.snapshot()?, snapshot);
