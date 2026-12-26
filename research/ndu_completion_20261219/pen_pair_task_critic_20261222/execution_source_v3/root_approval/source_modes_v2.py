@@ -1,0 +1,64 @@
+"""Set the 32 newly created, pinned PEN source files to the declared 0600 mode."""
+import hashlib
+import json
+import os
+import stat
+import time
+
+RECORDS=json.loads("[{\"name\":\"pen_pair_data.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/pen_pair_data.py\",\"bytes\":6471,\"sha256\":\"d5880f22b60ac69efce5b1ef3bba325c18bf99efa1694611603b6d42a1fd8a37\",\"version\":\"66306:48940670:6471:1798270608171787067:1798270608174787060\"},{\"name\":\"pen_pair_policy.rs\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/pen_pair_policy.rs\",\"bytes\":9969,\"sha256\":\"468c29c17f935410fcc8e9cd095cd5e79aba76bc0acdd233c986e1a1cb70b8f8\",\"version\":\"66306:48940671:9969:1798270623437098932:1798270623446751985\"},{\"name\":\"pen_pair_critic.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/pen_pair_critic.py\",\"bytes\":9561,\"sha256\":\"8cbf8428709121cb9d7758079b1f7c04ec4577b225c2d426311d61aed8eba69f\",\"version\":\"66306:48940673:9561:1798270641815402671:1798270641825711206\"},{\"name\":\"test_pen_pair_core.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/test_pen_pair_core.py\",\"bytes\":3869,\"sha256\":\"7e372f26ab3cae605571d0eeac94748553b4f1a13ed18905246135bd5fd80989\",\"version\":\"66306:48940674:3869:1798270647957524620:1798270647966697921\"},{\"name\":\"byte_inputs.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/byte_inputs.py\",\"bytes\":9535,\"sha256\":\"f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757\",\"version\":\"66306:48940676:9535:1798270651544862194:1798270651548690249\"},{\"name\":\"owned_command.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/owned_command.py\",\"bytes\":10535,\"sha256\":\"3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e\",\"version\":\"66306:48940677:10535:1798270654263827778:1798270654270684457\"},{\"name\":\"worker_checks.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/worker_checks.py\",\"bytes\":15909,\"sha256\":\"0cebf7d0c59fdc612c4f9961044eeb140657eb3ba4f1832f64427535589534d1\",\"version\":\"66306:48940678:15909:1798270656538090559:1798270656540679651\"},{\"name\":\"build_profile.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/build_profile.py\",\"bytes\":1778,\"sha256\":\"a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e\",\"version\":\"66306:48940679:1778:1798270658992674485:1798270658998674472\"},{\"name\":\"pen_prepare.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/pen_prepare.py\",\"bytes\":11856,\"sha256\":\"328f43403a1136d1883e026b9d0bc5f68d50f395455154115cdc36ab47b7bee8\",\"version\":\"66306:48940680:11856:1798270684020452060:1798270684031623202\"},{\"name\":\"pen_checks.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/pen_checks.py\",\"bytes\":15013,\"sha256\":\"99c265b3bb71463f389e2a0a35b41ca7771488156bca5f44c867da7cddd380db\",\"version\":\"66306:48940682:15013:1798270688164850528:1798270688226614867\"},{\"name\":\"bootstrap.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/bootstrap.py\",\"bytes\":3560,\"sha256\":\"246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b\",\"version\":\"66306:48940684:3560:1798270691444608521:1798270691455608500\"},{\"name\":\"recovered_runtime.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/recovered_runtime.py\",\"bytes\":11678,\"sha256\":\"93abf140d802ba69e19d37690175f7b171811b0acb3b37582ec8f97004bf4ef6\",\"version\":\"66306:48940686:11678:1798270693928483839:1798270693930603648\"},{\"name\":\"rescore_runtime.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/rescore_runtime.py\",\"bytes\":17066,\"sha256\":\"e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab\",\"version\":\"66306:48940687:17066:1798270698763464027:1798270698822594131\"},{\"name\":\"RUNTIME.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/RUNTIME.json\",\"bytes\":9668,\"sha256\":\"dde3f6042758d77479a2da875f3380564de967b1cac6ee95e2e69c4d204c4dec\",\"version\":\"66306:48940689:9668:1798270701587588795:1798270701588588793\"},{\"name\":\"EPOCH_BINDINGS.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/EPOCH_BINDINGS.json\",\"bytes\":1323,\"sha256\":\"6b9e6b432fe619e3af95884ee3887cc2335d6f2838b5608693d595c407044f89\",\"version\":\"66306:48940691:1323:1798270704236094911:1798270704238583707\"},{\"name\":\"CURRENT_PROFILE_1.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/CURRENT_PROFILE_1.json\",\"bytes\":64682,\"sha256\":\"76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4\",\"version\":\"66306:48940692:64682:1798270706975209803:1798270706975578483\"},{\"name\":\"CURRENT_RUNTIME_ROOT_REVIEW.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/CURRENT_RUNTIME_ROOT_REVIEW.json\",\"bytes\":2670,\"sha256\":\"715fa746bef60930a323a44138293576b7f2dfbf27ec9b7f270750e11465a849\",\"version\":\"66306:48940694:2670:1798270711257520701:1798270711268570349\"},{\"name\":\"interval_math.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/interval_math.py\",\"bytes\":7826,\"sha256\":\"d676ccf409997dc7ffd40c9490a79b242c38de478416eba20105a611b1fa017d\",\"version\":\"66306:48940695:7826:1798270714091803469:1798270714097565029\"},{\"name\":\"canonical_reward_math.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/canonical_reward_math.py\",\"bytes\":7593,\"sha256\":\"5dc36c50b4a2f9a52c4574d42fc855e9cc16874def706891fc1a2658fea66e56\",\"version\":\"66306:48940696:7593:1798270716154561180:1798270716161561167\"},{\"name\":\"SOURCE_BUNDLE_01.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/SOURCE_BUNDLE_01.json\",\"bytes\":497872,\"sha256\":\"73251aaacab1635d50d5b969af8bd47c242a02ae863cda696b6530861302a683\",\"version\":\"66306:48940697:497872:1798270724533545669:1798270724538545660\"},{\"name\":\"SOURCE_BUNDLE_02.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/SOURCE_BUNDLE_02.json\",\"bytes\":511253,\"sha256\":\"38337082324c0446dace67d5f2ffc4ca479c0f79b4267512bcc813c96199b1ed\",\"version\":\"66306:48940698:511253:1798270745146337709:1798270745150508634\"},{\"name\":\"SOURCE_BUNDLE_03.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/SOURCE_BUNDLE_03.json\",\"bytes\":564836,\"sha256\":\"a2d39e75c0f0c7c6f77a54a643333a9a8a3fcdd9a029a7ccc42c79c783a813f6\",\"version\":\"66306:48940699:564836:1798270763406833247:1798270763419525609\"},{\"name\":\"SOURCE_BUNDLE_04.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/SOURCE_BUNDLE_04.json\",\"bytes\":504838,\"sha256\":\"9b1dc73a4596ec9aed81884aebdae1a39772cfd190ce3dc44c03682bfde918b6\",\"version\":\"66306:48940700:504838:1798270779079690671:1798270779080451043\"},{\"name\":\"BASE_PEN_PLAN.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/BASE_PEN_PLAN.json\",\"bytes\":69222,\"sha256\":\"fd2efe991f27ff0cb853f2da08a11745020a567befe60ba5aef46759fc6820f9\",\"version\":\"66306:48940701:69222:1798270781343801075:1798270781343801075\"},{\"name\":\"hepta-pen-pair-experiment.rs\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/hepta-pen-pair-experiment.rs\",\"bytes\":11326,\"sha256\":\"e020e9d1f84ac56e8a8c97af6be047a3f897454808d291f82924ae81b54e9a6f\",\"version\":\"66306:48940702:11326:1798270790356679027:1798270790357432788\"},{\"name\":\"pen_pair_transport.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/pen_pair_transport.py\",\"bytes\":10108,\"sha256\":\"a40eb4bd48bca0df70f4153b5703c519f89504593bd47b95d90660b9b6961cdf\",\"version\":\"66306:48940703:10108:1798270791732501118:1798270791732501118\"},{\"name\":\"pen_pair_verify.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/pen_pair_verify.py\",\"bytes\":7123,\"sha256\":\"8494f5faad4d4d9f37526ccbc4368d877ac67b311866ac5967e7d269591e31ca\",\"version\":\"66306:48940705:7123:1798270793886490712:1798270793887427162\"},{\"name\":\"pen_pair_science.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/pen_pair_science.py\",\"bytes\":12311,\"sha256\":\"d86175e781be896a91eba3fd48daf623ebee64470fc56b39da2ca86813f30953\",\"version\":\"66306:48940706:12311:1798270797359178029:1798270797360041242\"},{\"name\":\"pen_pair_build.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/pen_pair_build.py\",\"bytes\":15040,\"sha256\":\"1d67750a43b67979681f397d9960d8318342bba682196e045e76b266edf68349\",\"version\":\"66306:48940707:15040:1798270804694410194:1798270804695410192\"},{\"name\":\"run_pen_pair.py\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/run_pen_pair.py\",\"bytes\":20526,\"sha256\":\"7e909c1b90453fb9f704821653fbe0257a5e1fa286ce99218c16b22cff07849a\",\"version\":\"66306:48940708:20526:1798270807625097020:1798270807626405656\"},{\"name\":\"EXECUTION_PLAN.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/EXECUTION_PLAN.json\",\"bytes\":30816,\"sha256\":\"afbf1e2e55485c5f77a64e32a15593cc08b804cdd9801ed934feece4cfc3b074\",\"version\":\"66306:48940709:30816:1798270809940148203:1798270809947402084\"},{\"name\":\"SOURCE_FREEZE.json\",\"path\":\"/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/SOURCE_FREEZE.json\",\"bytes\":4511,\"sha256\":\"1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb\",\"version\":\"66306:48940711:4511:1798270812269233735:1798270812287398500\"}]")
+START=time.monotonic()
+fds=[]
+changed=[]
+observed=[]
+error=None
+def check(ok, message):
+    if not ok: raise RuntimeError(message)
+def version(s):
+    return ":".join(str(x) for x in (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns))
+def whole(fd, limit):
+    os.lseek(fd,0,os.SEEK_SET)
+    h=hashlib.sha256();total=0
+    while True:
+        check(time.monotonic()<START+20,"fixed_deadline")
+        b=os.read(fd,min(65536,limit-total+1))
+        if not b: break
+        total+=len(b);check(total<=limit,"exact_source_size")
+        h.update(b)
+    return total,h.hexdigest()
+try:
+    check(len(RECORDS)==32 and len({r["path"] for r in RECORDS})==32,"fixed_inventory")
+    for r in RECORDS:
+        check(os.path.realpath(r["path"])==r["path"],"canonical_source")
+        fd=os.open(r["path"],os.O_RDONLY|os.O_NOFOLLOW);fds.append((r,fd))
+        s=os.fstat(fd)
+        check(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==os.getuid()
+              and stat.S_IMODE(s.st_mode)==0o660 and version(s)==r["version"],
+              "original_source_identity")
+        check(whole(fd,r["bytes"])==(r["bytes"],r["sha256"]),"whole_source_before")
+        check(version(os.fstat(fd))==r["version"]==version(os.lstat(r["path"])),"stable_source_before")
+    for r,fd in fds:
+        check(time.monotonic()<START+20,"fixed_deadline")
+        check(version(os.fstat(fd))==r["version"]==version(os.lstat(r["path"])),"same_file_at_mode_change")
+        os.fchmod(fd,0o600)
+        changed.append(r["name"])
+        os.fsync(fd)
+        s=os.fstat(fd)
+        check(stat.S_IMODE(s.st_mode)==0o600 and s.st_nlink==1 and
+              (s.st_dev,s.st_ino)==tuple(int(x) for x in r["version"].split(":")[:2]),
+              "declared_mode_same_inode")
+        check(whole(fd,r["bytes"])==(r["bytes"],r["sha256"]),"whole_source_after")
+        check(version(os.fstat(fd))==version(s)==version(os.lstat(r["path"])),"stable_source_after")
+        observed.append(dict(name=r["name"],path=r["path"],bytes=r["bytes"],sha256=r["sha256"],
+                             mode=stat.S_IMODE(s.st_mode),version=version(s)))
+except BaseException as exc:
+    error=dict(type=type(exc).__name__,message=str(exc))
+finally:
+    for r,fd in fds:
+        try: os.close(fd)
+        except OSError as exc:
+            error=error or dict(type=type(exc).__name__,message=str(exc))
+print(json.dumps(dict(schema="hepta.pen-pair.source-modes.v2",passed=error is None and len(observed)==32,
+                      changed=changed,observed=observed,first_error=error,
+                      source_content_writes=0,mode_changes=len(changed),
+                      automatic_replay_allowed=False),sort_keys=True),flush=True)
+raise SystemExit(0 if error is None and len(observed)==32 else 1)
