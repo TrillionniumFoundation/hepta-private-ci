@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.root.minilm-install-failure-review.v1",
+  "user_date": "2026-12-22",
+  "original_job": "1a2b36e2c91-d253-320bf",
+  "original_request_digest": "2dcb9e8b9a33da150a98abed26f12357f0febc65306a150bb177e9ef84885d96",
+  "status": {
+    "at_unix_ms": 1798306673037,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b36e2c91-d253-320bf",
+    "launch_nonce": "007b7ab613d0fa15e8214fb01ab0fded",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 209,
+        "stored": 209
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "output_manifest": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3/OUTPUT_MANIFEST.json",
+    "sha256": "482ee6d025d119caf1dcd0c58bcdfc7f2d15915240db70bb875b85f236462c14",
+    "size": 304,
+    "version": "66306:55500048:304:1798306672970747528:1798306672970747528"
+  },
+  "result": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3/RESULT.json",
+    "sha256": "2c072b3d64d279398e3917bd4f43cd4d9986b44939e82c7f909d799a2fadeff0",
+    "size": 717510,
+    "version": "66306:55500047:717510:1798306672966039395:1798306672966039395"
+  },
+  "full_original_result_readback_sha256_verified": true,
+  "first_error": {
+    "message": "actual_filename_wheel_tag_compatibility",
+    "type": "RuntimeError"
+  },
+  "commands": 0,
+  "inference_library_imports": 0,
+  "numeric_forward_calls": 0,
+  "training_calls": 0,
+  "phases": {
+    "acquisition_inputs": "complete",
+    "admission": "complete"
+  },
+  "source_before_after_equal": true,
+  "install_completed": false,
+  "scientific_qualification_completed": false,
+  "automatic_retry": false,
+  "next": "Diagnose exact filename versus WHEEL tag normalization before an independently reviewed continuation."
+}
