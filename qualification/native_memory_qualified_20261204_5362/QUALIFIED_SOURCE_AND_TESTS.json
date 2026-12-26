@@ -1,0 +1,200 @@
+{
+  "actual_test_cgroup": {
+    "cpu_ceiling": 2.0,
+    "limits": [
+      {
+        "cpu.max": "200000 100000",
+        "memory.max": "4294967296",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a243f9d363-e37d-ccb6.service"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice"
+      },
+      {
+        "path": "/sys/fs/cgroup"
+      }
+    ],
+    "membership": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a243f9d363-e37d-ccb6.service",
+    "memory_ceiling_bytes": 4294967296
+  },
+  "after_final_tests_executed": false,
+  "archive_bytes": 1946712,
+  "archive_members": 59,
+  "archive_sha256": "fbc2e0e26b435e19c739636306f4249aaa3133dd56c670ad83d8a38f1f0ecb97",
+  "authoritative_base_commit": "61361a05ab7e5f57e301d2472ac258a83ff66c62",
+  "command_wall_seconds": 418.13867944991216,
+  "common_base_tree": "56200b8084bbf7c3db77c147102a39553fc69ccb",
+  "complete_source_identity_entries": 11782,
+  "entire_workspace_qualified": false,
+  "execution_baseline_head": "80f312f6a7861fb322c48a112d1450eaa3b7c8f0",
+  "failed": 0,
+  "final_changed_paths": [],
+  "final_commands": [
+    {
+      "command": [
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=10s",
+        "480s",
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked",
+        "--allow-staged"
+      ],
+      "exit_code": 0,
+      "seconds": 186.9935392839834
+    },
+    {
+      "command": [
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "60s",
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3991883790586144
+    }
+  ],
+  "final_job": "1a244028cdb-e37d-cd3a",
+  "final_receipt_sha256": "472cd91195f6432c66c93d7b94e244c1569810c05cae9e181357fe45f10ed904",
+  "fixture_cli_sha256": "b4e7070b4ac49f402fa5d11c326ed74ede2484460449da60d2f911cf5b039784",
+  "fixture_cli_source_equal_candidate_claimed": false,
+  "full_source_input_digest": "57f62b04633175ff198b772ad3dbf37eb1a2c6fb49f9e2795ba88c25dc01b2e7",
+  "junit_wall_seconds": 8.381,
+  "original_test_command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "840s",
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--lib",
+    "--offline",
+    "--locked",
+    "--retries",
+    "0",
+    "--test-threads",
+    "1",
+    "--status-level",
+    "skip",
+    "-E",
+    "test(=native_app_server::tests::memory_tests::native_memory_preserves_full_input_terminal_output_and_cold_replay) | test(=native_app_server::tests::memory_tests::native_replay_requires_exact_owner_consumer_scope_revision_and_current_grant) | test(=native_app_server::tests::memory_tests::cold_native_memory_rejects_self_consistent_wrong_owner_source_and_withdrawn_revision) | test(=native_app_server::tests::memory_tests::native_memory_whole_document_limit_precedes_both_persistent_appends) | test(=native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone)"
+  ],
+  "out_of_scope_filtered": 116,
+  "passed": 5,
+  "qualified_source_tree": "2e77f19bed3e5a4b8c5c7d23d6ac62c1dd7e8881",
+  "retries": 0,
+  "schema": "hepta.native-memory.qualified-source-and-tests.v1",
+  "selected_skipped": 0,
+  "sources": [
+    {
+      "bytes": 421125,
+      "git_blob": "3c045079a2114900c7e1d8be7cf3cfe129a64ad5",
+      "git_mode": "100644",
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "e70cac377a215c76d0442dfde0db0c5cff0ace1069a35fbb2ebf3aeef55285c7"
+    },
+    {
+      "bytes": 1533,
+      "git_blob": "66731f0dc4eec2c37205c5c731cad32c1ed4563c",
+      "git_mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "sha256": "358009d91b7ad322500cf655f715e1aba39553c9ca76026e4b9ce107a419185b"
+    },
+    {
+      "bytes": 66450,
+      "git_blob": "28c92b7d81cb5c78bb1326d7b0f8f21915ecb3f9",
+      "git_mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "sha256": "48fda27557c0480f5bd5ca95ac2ed89b1ba00ae4ff3a72e0fd307ad02dcf1f60"
+    },
+    {
+      "bytes": 33719,
+      "git_blob": "8069cfdb2608259e48c2545fa50a910e7c8d4c98",
+      "git_mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "sha256": "22fadacfd31fd7069beb6955ee7b331f6c35a25965a658de8f30d246513c90e8"
+    },
+    {
+      "bytes": 5854,
+      "git_blob": "264e4f3fbb4bc687478eb63fefde47a4d8acbf1c",
+      "git_mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+      "sha256": "a0850a6bae097b8aa7f543b403f258fd8b61863f6165e01b8e25575026d83f51"
+    },
+    {
+      "bytes": 11610,
+      "git_blob": "9380733b00f26a635249c75afb11d7749c60ab55",
+      "git_mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_memory.rs",
+      "sha256": "8ad5965552f08d6dc545339a275077a46e1c699c2f184d7b2c64d5580dcb1ba6"
+    },
+    {
+      "bytes": 10943,
+      "git_blob": "b64c32bdd75ab16b5ae569aacc34d5b8006abdc6",
+      "git_mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_memory_document.rs",
+      "sha256": "89471ce72b67bfbb89ca3e63fe297cf31caecb347a11c9d562f54a42c503188f"
+    },
+    {
+      "bytes": 20227,
+      "git_blob": "7c54b57d61013ba04dae88ff84a7e95e4f33f58f",
+      "git_mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_memory_tests.rs",
+      "sha256": "481d4e884c0c763c7c20a2a881065eb34ae4cb480d9ee246b5176d30b4da2677"
+    }
+  ],
+  "test_job": "1a243f9d363-e37d-ccb6",
+  "test_junit_sha256": "30723f2fc010e46401df96c23fcc0c72bd36caf835f1eb203845ec1730b50de1",
+  "test_memory_events": "low 0\nhigh 0\nmax 1321\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+  "test_memory_peak_bytes": 4294967296,
+  "test_receipt_sha256": "ca63fcd4080cdcacd6f1d4d63801e540aac7698454b739ec4a122039ced10be1",
+  "testcases": [
+    {
+      "name": "native_app_server::tests::memory_tests::cold_native_memory_rejects_self_consistent_wrong_owner_source_and_withdrawn_revision",
+      "seconds": 0.787
+    },
+    {
+      "name": "native_app_server::tests::memory_tests::native_memory_preserves_full_input_terminal_output_and_cold_replay",
+      "seconds": 0.734
+    },
+    {
+      "name": "native_app_server::tests::memory_tests::native_memory_whole_document_limit_precedes_both_persistent_appends",
+      "seconds": 0.699
+    },
+    {
+      "name": "native_app_server::tests::memory_tests::native_replay_requires_exact_owner_consumer_scope_revision_and_current_grant",
+      "seconds": 1.392
+    },
+    {
+      "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "seconds": 4.765
+    }
+  ]
+}

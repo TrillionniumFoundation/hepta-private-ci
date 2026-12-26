@@ -102,6 +102,13 @@ pub use replay::NativeTurnRecordDestinationV1;
 pub use replay::NativeTurnRecordReceiptV1;
 pub use replay::NativeTurnReplayInputV1;
 
+#[path = "native_turn_memory.rs"]
+mod memory;
+pub use memory::MAX_NATIVE_MEMORY_DOCUMENT_BYTES_V1;
+pub use memory::NativeReplayTurnV1;
+pub use memory::NativeStoredTurnV1 as NativeMemoryStoredTurnV1;
+pub use memory::NativeTurnReplayErrorV1;
+
 #[path = "native_terminal_learning.rs"]
 mod learning;
 pub use learning::NativeIntelligenceLearningRunV1;
