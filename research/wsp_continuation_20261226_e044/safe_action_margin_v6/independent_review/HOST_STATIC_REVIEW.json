@@ -1,0 +1,156 @@
+{
+  "execution": {
+    "Actor_calls": 0,
+    "host_driver_runs": 0,
+    "models_read": 0,
+    "package_installs": 0,
+    "remote_calls": 0,
+    "science_runs": 0,
+    "worlds": 0
+  },
+  "host_sources": {
+    "prepare_packet.py": {
+      "bytes": 7118,
+      "sha256": "968a0105a76b06fe02805b2839afab93706f2e93b646a6955c8eb31a097155a8"
+    },
+    "prepare_protocol.py": {
+      "bytes": 12447,
+      "sha256": "bc23e4d32303a182f006b31ee866027611f04d7eac66cf4e931e3248ac9a5ad5"
+    },
+    "run_bounded_rog_pipeline.py": {
+      "bytes": 20550,
+      "sha256": "f74ff2c93060dfec708dc3f18e6efa3726f9a5133fad8f455636978d8baf6e49"
+    }
+  },
+  "phase_input_completeness": {
+    "aggregate": [
+      "stripped model",
+      "seal",
+      "materialization",
+      "entropy",
+      "32 block receipts",
+      "32 complete PMF files"
+    ],
+    "compile": [
+      "stripped model"
+    ],
+    "entropy": [
+      "stripped model",
+      "seal",
+      "materialization",
+      "full checkpoints",
+      "all research staging"
+    ],
+    "finalize": [
+      "stripped model",
+      "global aggregate/support/statistics",
+      "materialization",
+      "seal",
+      "full before gzip",
+      "all research staging"
+    ],
+    "fit": [
+      "stripped model",
+      "compiled receipt",
+      "margin matrices"
+    ],
+    "materialize": [
+      "stripped model",
+      "seal",
+      "fixed compile fixture",
+      "full original checkpoint",
+      "selected non-E6 recipes and learner checkpoints"
+    ],
+    "merge_train": [
+      "same frozen family",
+      "2 TRAIN block receipts",
+      "2 complete PMF files"
+    ],
+    "select": [
+      "same frozen family",
+      "merged TRAIN validation"
+    ],
+    "statistics": [
+      "all outcome inputs",
+      "global aggregate"
+    ],
+    "support_block": [
+      "stripped model",
+      "global aggregate",
+      "own test receipt",
+      "saved PMF and graph"
+    ],
+    "support_merge": [
+      "stripped model",
+      "global aggregate",
+      "32 support receipts"
+    ],
+    "test_block": [
+      "full inputs",
+      "evaluation law",
+      "post-seal entropy"
+    ],
+    "validate_train_block": [
+      "stripped model",
+      "compiled receipt",
+      "20 fit receipts",
+      "available raw checkpoints and recipes",
+      "TRAIN publics"
+    ]
+  },
+  "protocol": {
+    "bytes": 11495,
+    "sha256": "ea3981b2befb5bf46ccaa443816633bf0468cc3be8c42e09bf357df32fada875"
+  },
+  "reviewed_at_utc": "2026-12-26T13:46:18.168080+00:00",
+  "schema": "hepta.v6.independent-rog-host-static-review.v1",
+  "scope": "static review and exact byte/AST checks only; execution success, runtime readiness and model-quality outcomes remain unobserved",
+  "static_findings": {
+    "all_children_CPU_includes_preflight_and_failed_science": true,
+    "authority_binds_all_three_host_source_pins_before_packet_import_and_model_read": true,
+    "completed_science_CPU_separate": true,
+    "coordinator_wall_seconds": 7200,
+    "exact_no_difference_stages": 27,
+    "failed_child_CPU_recorded": true,
+    "failure_stops_without_retry": true,
+    "input_files_max": 16,
+    "input_total_bytes_max": 8388608,
+    "internal_child_alarm_seconds": 60,
+    "max_science_stages": 95,
+    "nice_at_least_15": true,
+    "no_full_checkpoint_or_nominal_law_read_before_seal": true,
+    "no_production_change": true,
+    "one_core_child_affinity": true,
+    "ordered_stages_match_protocol": true,
+    "original_absolute_interpreter_executed_realpath_only_recorded": true,
+    "original_failed_output_retained": true,
+    "request_input_output_source_pins_checked": true,
+    "scientific_CPU_soft_hard_seconds": [
+      45,
+      46
+    ],
+    "single_input_or_output_file_and_output_zip_max": 4194304,
+    "single_threads_before_numeric_import": true,
+    "stdlib_coordinator_separate_from_27_scientific_sources": true,
+    "stdout_stderr_exclusive_regular_files": true,
+    "whole_process_child_timeout_seconds": 65
+  },
+  "status": "PASS_WITH_SCOPE",
+  "superseded_host_snapshots": [
+    {
+      "bytes": 19308,
+      "finding": "completed-only CPU sum omitted failed stage and dependency preflight; final source separates completed and cumulative children CPU",
+      "sha256": "1b8890ca7ca43e23be1ae6b9c41b15be6144d1043ebabc9b9f5807d6762c800d"
+    },
+    {
+      "bytes": 19889,
+      "finding": "resolved interpreter path could bypass a venv launcher; final source executes original absolute path and records realpath separately",
+      "sha256": "7d67757881fd59c31347b3580391be555d24d3a94f6ffc432378cd3c414d707c"
+    },
+    {
+      "bytes": 20216,
+      "finding": "final source additionally requires authority host_sources equal all three current host pins",
+      "sha256": "a3cc8a62d4cc01444405025b4a0a91c456f1b2a21395092dd3d72d7c9fa6ef54"
+    }
+  ]
+}
