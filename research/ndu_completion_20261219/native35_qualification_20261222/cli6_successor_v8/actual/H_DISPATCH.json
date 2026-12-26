@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.root.durable-H-dispatch.v1",
+  "intent_path": "/home/qian-qi/.cache/ndu-root-publications-282018167c22-v1/CLI8_RUN138_INTENT.json",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v8/run_native35.py",
+      "--stage",
+      "cli6",
+      "--source-freeze-sha256",
+      "c009a270ab84a0118283c86bbc15f8eaf90857d9ee7147bdf9eb2d282b8e08cb",
+      "--authority-sha256",
+      "4b181fce3cadd786057ec4ffc812fa509c0d9cb624576ec7d52b55a5b5b36388"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v8",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-native35-cli6-282018167c22-v8"
+  },
+  "start_response": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v8/run_native35.py",
+        "--stage",
+        "cli6",
+        "--source-freeze-sha256",
+        "c009a270ab84a0118283c86bbc15f8eaf90857d9ee7147bdf9eb2d282b8e08cb",
+        "--authority-sha256",
+        "4b181fce3cadd786057ec4ffc812fa509c0d9cb624576ec7d52b55a5b5b36388"
+      ],
+      "created_unix_ms": 1798258908382,
+      "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v8",
+      "env_keys": [],
+      "executable": "/usr/bin/python3.14",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2b0955cde-d253-2c1b8",
+      "idempotency_key": "ndu-native35-cli6-282018167c22-v8",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0955cde-d253-2c1b8",
+      "request_digest": "5d9aceb5293aef3fe1fae0c690b483eed3cb1be8ba1bbceccaba3e8bb850d0f3",
+      "request_fingerprint": "6744930669416869695",
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b0955cde-d253-2c1b8"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b0955cde-d253-2c1b8"
+    },
+    "local_record_pending": false,
+    "reused": false
+  }
+}
